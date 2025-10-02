@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { loginWithEmail } from "./login.api";
 
 const highlights = [
@@ -22,13 +22,7 @@ const highlights = [
   },
 ];
 
-const footerLinks = [
-  { label: "Centro de ayuda", href: "#" },
-  { label: "Términos", href: "#" },
-  { label: "Privacidad", href: "#" },
-];
-
-export default function LoginPage({ onLogin } = {}) {
+export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -36,9 +30,7 @@ export default function LoginPage({ onLogin } = {}) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const onLoginCallback = typeof onLogin === "function" ? onLogin : undefined;
-
-  const canSubmit = useMemo(() => Boolean(email.trim() && password.trim()), [email, password]);
+  const canSubmit = Boolean(email.trim() && password.trim());
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -48,13 +40,8 @@ export default function LoginPage({ onLogin } = {}) {
 
     try {
       const res = await loginWithEmail({ email, password });
-      if (rememberMe) {
-        localStorage.setItem("token", res.token);
-      }
+      localStorage.setItem("token", res.token);
       alert("Login correcto");
-      if (onLoginCallback) {
-        onLoginCallback();
-      }
     } catch (err) {
       setError(err.message || "Error de autenticación");
     } finally {
@@ -63,51 +50,42 @@ export default function LoginPage({ onLogin } = {}) {
   }
 
   return (
-    <div className="container-fluid min-vh-100 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-slate-100 d-flex align-items-center py-5">
+    <div className="container-fluid min-vh-100 bg-slate-950 text-slate-100 d-flex align-items-center py-5">
       <div className="row w-100 justify-content-center g-0">
-        <aside className="col-11 col-lg-5 mb-5 mb-lg-0 d-flex flex-column justify-content-center pe-lg-5">
-          <div className="card border-0 bg-slate-950/40 backdrop-blur rounded-4 shadow-lg overflow-hidden">
-            <div className="card-body p-4 p-xl-5">
-              <div className="d-flex align-items-center gap-3 mb-4">
-                <span className="d-inline-flex align-items-center justify-content-center rounded-circle bg-gradient-to-tr from-indigo-500 to-sky-500 text-white shadow-lg p-4">
-                  <i className="fa-solid fa-newspaper fa-2x" aria-hidden="true"></i>
-                </span>
-                <div>
-                  <p className="h2 fw-semibold mb-1 text-white">Noticias 24/7</p>
-                  <p className="mb-0 text-slate-300">
-                    Mantente informado con las historias más relevantes del día.
-                  </p>
-                </div>
-              </div>
-
-              <ul className="list-unstyled d-flex flex-column gap-3 mb-4">
-                {highlights.map((item) => (
-                  <li
-                    key={item.title}
-                    className="d-flex gap-3 align-items-start p-4 rounded-4 shadow-sm bg-slate-900/70 border border-slate-800/70"
-                  >
-                    <span className="d-inline-flex align-items-center justify-content-center rounded-circle bg-slate-800 text-indigo-300 shadow-sm p-3">
-                      <i className={`fa-solid ${item.icon} fa-lg`} aria-hidden="true"></i>
-                    </span>
-                    <div>
-                      <h3 className="h6 fw-semibold text-white mb-1">{item.title}</h3>
-                      <p className="mb-0 text-slate-300 small">{item.description}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="d-flex align-items-center gap-3 text-slate-400 small">
-                <i className="fa-solid fa-shield-halved text-indigo-400" aria-hidden="true"></i>
-                <span>Protegemos tus datos con estándares de cifrado líderes en la industria.</span>
-              </div>
+        <div className="col-lg-5 d-none d-lg-flex flex-column justify-content-center pe-lg-5">
+          <div className="d-flex align-items-center gap-3 mb-5">
+            <span className="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary-subtle text-primary shadow-lg p-4">
+              <i className="fa-solid fa-newspaper fa-2x" aria-hidden="true"></i>
+            </span>
+            <div>
+              <p className="h2 fw-semibold mb-1 text-white">Noticias 24/7</p>
+              <p className="mb-0 text-slate-300">
+                Mantente informado con las historias más relevantes del día.
+              </p>
             </div>
           </div>
-        </aside>
 
-        <section className="col-11 col-lg-5">
-          <div className="card border-0 shadow-xl rounded-4 bg-slate-950/75 backdrop-blur text-slate-100">
-            <div className="card-body p-4 p-xl-5">
+          <div className="d-flex flex-column gap-4">
+            {highlights.map((item) => (
+              <div
+                key={item.title}
+                className="d-flex gap-3 align-items-start p-4 rounded-4 shadow-lg bg-slate-900/60 border border-slate-800/60 backdrop-blur"
+              >
+                <span className="d-inline-flex align-items-center justify-content-center rounded-circle bg-slate-800 text-primary shadow-sm p-3">
+                  <i className={`fa-solid ${item.icon} fa-lg`} aria-hidden="true"></i>
+                </span>
+                <div>
+                  <h3 className="h5 fw-semibold text-white mb-1">{item.title}</h3>
+                  <p className="mb-0 text-slate-300 small">{item.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="col-11 col-md-8 col-lg-5">
+          <div className="card border-0 shadow-lg rounded-4 bg-slate-900/80 backdrop-blur text-slate-100">
+            <div className="card-body p-4 p-md-5">
               <div className="text-center mb-4">
                 <span className="d-inline-flex align-items-center justify-content-center rounded-circle bg-indigo-500 shadow-lg p-3 mb-3">
                   <i className="fa-solid fa-user-lock fa-lg text-white" aria-hidden="true"></i>
@@ -116,77 +94,35 @@ export default function LoginPage({ onLogin } = {}) {
                 <p className="text-slate-300 mb-0">Ingresa para personalizar tu experiencia de noticias.</p>
               </div>
 
-              <form className="d-flex flex-column gap-4" onSubmit={handleSubmit} noValidate>
+              <form className="d-flex flex-column gap-3" onSubmit={handleSubmit} noValidate>
                 <div>
                   <label htmlFor="email" className="form-label text-slate-300 fw-semibold">
                     Correo electrónico
                   </label>
-                  <div className="input-group input-group-lg">
-                    <span className="input-group-text bg-slate-900 border-slate-800 text-slate-300">
-                      <i className="fa-solid fa-envelope" aria-hidden="true"></i>
-                    </span>
-                    <input
-                      id="email"
-                      className="form-control bg-slate-950/60 border-slate-800 text-slate-100 placeholder-slate-500"
-                      type="email"
-                      placeholder="tu@correo.com"
-                      autoComplete="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                    />
-                  </div>
+                  <input
+                    id="email"
+                    className="form-control form-control-lg bg-slate-950/60 border-slate-700 text-slate-100 placeholder-slate-500"
+                    type="email"
+                    placeholder="tu@correo.com"
+                    autoComplete="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
                 </div>
 
                 <div>
                   <label htmlFor="password" className="form-label text-slate-300 fw-semibold">
                     Contraseña
                   </label>
-                  <div className="input-group input-group-lg">
-                    <span className="input-group-text bg-slate-900 border-slate-800 text-slate-300">
-                      <i className="fa-solid fa-lock" aria-hidden="true"></i>
-                    </span>
-                    <input
-                      id="password"
-                      className="form-control bg-slate-950/60 border-slate-800 text-slate-100 placeholder-slate-500"
-                      type={showPassword ? "text" : "password"}
-                      placeholder="********"
-                      autoComplete="current-password"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                    />
-                    <button
-                      type="button"
-                      className="btn btn-outline-secondary bg-slate-900 border-slate-800 text-slate-300"
-                      onClick={() => setShowPassword((prev) => !prev)}
-                    >
-                      <i className={`fa-solid ${showPassword ? "fa-eye-slash" : "fa-eye"}`} aria-hidden="true"></i>
-                      <span className="visually-hidden">
-                        {showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
-                      </span>
-                    </button>
-                  </div>
-                </div>
-
-                <div className="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
-                  <div className="form-check">
-                    <input
-                      className="form-check-input border-slate-700 bg-slate-900"
-                      type="checkbox"
-                      value="remember"
-                      id="remember"
-                      checked={rememberMe}
-                      onChange={(e) => setRememberMe(e.target.checked)}
-                    />
-                    <label className="form-check-label text-slate-300" htmlFor="remember">
-                      Recordarme en este dispositivo
-                    </label>
-                  </div>
-                  <a
-                    href="#"
-                    className="link-offset-2 link-underline link-underline-opacity-0 text-indigo-300 hover:text-indigo-200"
-                  >
-                    ¿Olvidaste tu contraseña?
-                  </a>
+                  <input
+                    id="password"
+                    className="form-control form-control-lg bg-slate-950/60 border-slate-700 text-slate-100 placeholder-slate-500"
+                    type="password"
+                    placeholder="********"
+                    autoComplete="current-password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
                 </div>
 
                 <button
@@ -217,30 +153,15 @@ export default function LoginPage({ onLogin } = {}) {
                     <span>{error}</span>
                   </div>
                 )}
+
+                <p className="form-text text-center text-slate-400">
+                  Al continuar, aceptas nuestros <span className="text-slate-200 fw-semibold">Términos</span> y la
+                  <span className="text-slate-200 fw-semibold"> Política de privacidad</span>.
+                </p>
               </form>
             </div>
-
-            <div className="card-footer border-0 bg-transparent pt-0">
-              <div className="d-flex flex-column align-items-center gap-3 text-slate-400 small">
-                <div className="d-flex align-items-center gap-2">
-                  <i className="fa-solid fa-circle-nodes" aria-hidden="true"></i>
-                  <span>Conecta tu cuenta para recibir alertas personalizadas en tiempo real.</span>
-                </div>
-                <div className="d-flex flex-wrap justify-content-center gap-3">
-                  {footerLinks.map((link) => (
-                    <a
-                      key={link.label}
-                      href={link.href}
-                      className="text-slate-400 hover:text-slate-200 link-offset-2"
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
           </div>
-        </section>
+        </div>
       </div>
     </div>
   );
