@@ -114,7 +114,6 @@ export default function HomePage({ onLogout } = {}) {
         </aside>
 
         <section className={styles.feed}>
-          <header className={styles.feedHeader}>Inicio</header>
           <Composer />
           {posts.map((post) => (
             <Post key={post.id} post={post} />
