@@ -1,5 +1,5 @@
 import styles from "./Home.module.css";
-import { Post } from "./components/Post";
+import { Post } from "../../components/Post";
 
 const navItems = [
   { icon: "fa-solid fa-house", label: "Inicio", active: true },
