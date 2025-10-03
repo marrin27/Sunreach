@@ -1,26 +1,10 @@
 import styles from "../../interfaces/Home/Home.module.css";
 
 const ACTION_ITEMS = [
-  {
-    icon: "fa-regular fa-comment-dots",
-    label: "Responder",
-    key: "replies",
-  },
-  {
-    icon: "fa-solid fa-retweet",
-    label: "Repostear",
-    key: "retweets",
-  },
-  {
-    icon: "fa-regular fa-heart",
-    label: "Me gusta",
-    key: "likes",
-  },
-  {
-    icon: "fa-solid fa-arrow-up-from-bracket",
-    label: "Compartir",
-    key: "shares",
-  },
+  { icon: "fa-solid fa-comment-dots", label: "Responder", key: "replies" }, // antes: fa-regular
+  { icon: "fa-solid fa-retweet",      label: "Repostear", key: "retweets" },
+  { icon: "fa-solid fa-heart",        label: "Me gusta",  key: "likes" },   // antes: fa-regular
+  { icon: "fa-solid fa-arrow-up-from-bracket", label: "Compartir", key: "shares" },
 ];
 
 export default function PostActions({ stats }) {

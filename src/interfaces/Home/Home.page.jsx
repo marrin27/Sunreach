@@ -2,15 +2,16 @@ import styles from "./Home.module.css";
 import { Post } from "../../components/Post";
 
 const navItems = [
-  { icon: "fa-solid fa-house", label: "Inicio", active: true },
-  { icon: "fa-solid fa-hashtag", label: "Explorar" },
-  { icon: "fa-regular fa-bell", label: "Notificaciones" },
-  { icon: "fa-regular fa-envelope", label: "Mensajes" },
-  { icon: "fa-regular fa-bookmark", label: "Guardados" },
-  { icon: "fa-regular fa-rectangle-list", label: "Listas" },
-  { icon: "fa-regular fa-user", label: "Perfil" },
-  { icon: "fa-solid fa-ellipsis", label: "Más" },
+  { icon: "fa-solid fa-house",          label: "Inicio",       active: true },
+  { icon: "fa-solid fa-hashtag",        label: "Explorar" },
+  { icon: "fa-regular fa-bell",         label: "Notificaciones" }, // esta suele estar OK en free
+  { icon: "fa-regular fa-envelope",     label: "Mensajes" },       // OK en free
+  { icon: "fa-regular fa-bookmark",     label: "Guardados" },      // OK en free
+  { icon: "fa-solid fa-rectangle-list", label: "Listas" },         // antes: regular (no free)
+  { icon: "fa-solid fa-user",           label: "Perfil" },         // antes: regular (no free)
+  { icon: "fa-solid fa-ellipsis",       label: "Más" },
 ];
+
 
 const posts = [
   {
