@@ -1,0 +1,246 @@
+:root {
+  --secondary-color: #0f172a;
+  --muted-text: #657786;
+  --border-color: #e5e7eb;
+  --background-muted: #f5f8fa;
+}
+
+.page {
+  min-height: 100vh;
+  background-color: var(--background-muted);
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+  color: #0f172a;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 600px);
+  gap: 32px;
+  width: min(1040px, 100%);
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--secondary-color);
+}
+
+.navList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding: 12px 16px;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  color: inherit;
+}
+
+.navItem i {
+  font-size: 1.4rem;
+}
+
+.logoutButton {
+  border: none;
+  background: none;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+
+.navItemActive {
+  color: var(--secondary-color);
+  background-color: rgba(15, 23, 42, 0.1);
+  font-weight: 700;
+}
+
+.navItem:hover {
+  background-color: rgba(15, 23, 42, 0.08);
+  color: var(--secondary-color);
+}
+
+.postButton {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--secondary-color), #1d4ed8);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.1rem;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.postButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.2);
+}
+
+.feed {
+  background-color: #fff;
+  border-radius: 24px;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  box-shadow: 0 24px 45px rgba(15, 23, 42, 0.08);
+}
+
+.feedHeader {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border-color);
+  font-weight: 700;
+  font-size: 1.35rem;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--secondary-color), #1e3a8a);
+  text-transform: uppercase;
+}
+
+.postCard {
+  display: flex;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: #fff;
+}
+
+.postContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.postHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+}
+
+.displayName {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.handle,
+.time {
+  color: var(--muted-text);
+}
+
+.postText {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #1f2937;
+}
+
+.postMedia {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.postMedia img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.postActions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 420px;
+}
+
+.postActionButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted-text);
+  font-weight: 500;
+  font-size: 0.95rem;
+  border-radius: 999px;
+  padding: 8px 12px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+}
+
+.postActionButton:hover {
+  background-color: rgba(37, 99, 235, 0.1);
+  color: #1d4ed8;
+}
+
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .postButton {
+    width: 180px;
+  }
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 16px;
+  }
+
+  .navItem {
+    gap: 12px;
+    padding: 10px 12px;
+    font-size: 1rem;
+  }
+
+  .postCard {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sidebar {
+    display: none;
+  }
+
+  .feed {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+}
