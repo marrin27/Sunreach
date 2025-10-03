@@ -1,4 +1,5 @@
 import styles from "./Home.module.css";
+import { Post } from "./components/Post";
 
 const navItems = [
   { icon: "fa-solid fa-house", label: "Inicio", active: true },
@@ -46,26 +47,6 @@ const posts = [
   },
 ];
 
-function PostActions({ stats }) {
-  const actions = [
-    { icon: "fa-regular fa-comment", label: "Responder", value: stats.replies },
-    { icon: "fa-solid fa-retweet", label: "Repostear", value: stats.retweets },
-    { icon: "fa-regular fa-heart", label: "Me gusta", value: stats.likes },
-    { icon: "fa-solid fa-arrow-up-from-bracket", label: "Compartir", value: stats.shares },
-  ];
-
-  return (
-    <div className={styles.postActions}>
-      {actions.map((action) => (
-        <button key={action.label} type="button" className={styles.postActionButton}>
-          <i className={action.icon} aria-hidden="true"></i>
-          <span>{action.value}</span>
-        </button>
-      ))}
-    </div>
-  );
-}
-
 function Composer() {
   return (
     <div className={styles.composer}>
@@ -90,33 +71,6 @@ function Composer() {
         </div>
       </div>
     </div>
-  );
-}
-
-function Post({ post }) {
-  return (
-    <article className={styles.postCard}>
-      <span className={styles.avatar}>{post.initials}</span>
-      <div className={styles.postContent}>
-        <header className={styles.postHeader}>
-          <span className={styles.displayName}>{post.displayName}</span>
-          <span className={styles.handle}>{post.handle}</span>
-          <span className={styles.time}>· {post.time}</span>
-          {post.tone ? (
-            <span className="badge rounded-pill bg-slate-800 text-white ms-2 px-3 py-1 small">
-              {post.tone}
-            </span>
-          ) : null}
-        </header>
-        <p className={styles.postText}>{post.text}</p>
-        {post.media ? (
-          <div className={styles.postMedia}>
-            <img src={post.media} alt="Ilustración del post" loading="lazy" />
-          </div>
-        ) : null}
-        <PostActions stats={post.stats} />
-      </div>
-    </article>
   );
 }
 
