@@ -1,5 +1,6 @@
 import PostActions from "./PostActions";
-import styles from "../../interfaces/Home/Home.module.css";
+import PostComments from "./PostComments";
+import styles from "./Post.module.css";
 
 export default function Post({ post }) {
   return (
@@ -25,6 +26,7 @@ export default function Post({ post }) {
           </div>
         ) : null}
         <PostActions stats={post.stats} />
+        <PostComments comments={post.comments} />
       </div>
     </article>
   );

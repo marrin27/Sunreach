@@ -24,7 +24,40 @@ const posts = [
     initials: "JM",
     tone: "Noticias",
     text: "¡Día increíble! ¿Alguien en una rueda de prensa?",
-    stats: { replies: 18, retweets: 42, likes: 210, shares: 4 },
+    stats: { replies: 18, retweets: 42, likes: 210, dislikes: 6, shares: 4 },
+    comments: [
+      {
+        id: "c-1-1",
+        displayName: "El Canal Random",
+        handle: "@elcanalrandom",
+        time: "11 m",
+        initials: "ER",
+        text: "Felicidades, José. ¡Qué manera de cubrir la rueda de prensa!",
+        likes: 42,
+        dislikes: 1,
+        isVerified: true,
+      },
+      {
+        id: "c-1-2",
+        displayName: "Bug",
+        handle: "@killer_buug",
+        time: "12 m",
+        initials: "BG",
+        text: "Nunca olvidaré cómo narraste aquel apagón en vivo. ¡Eres un crack!",
+        likes: 31,
+        dislikes: 0,
+      },
+      {
+        id: "c-1-3",
+        displayName: "Kajobo",
+        handle: "@ckajobo",
+        time: "15 m",
+        initials: "KJ",
+        text: "Ese día estaba ahí. Lo contaste mejor que nadie ✨",
+        likes: 18,
+        dislikes: 2,
+      },
+    ],
   },
   {
     id: 2,
@@ -36,7 +69,40 @@ const posts = [
     text: "No juego desde agosto pero sigo soñando en Shanghái. ¿Quién se apunta a una revancha?",
     media:
       "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=80",
-    stats: { replies: 32, retweets: 108, likes: 502, shares: 16 },
+    stats: { replies: 32, retweets: 108, likes: 502, dislikes: 9, shares: 16 },
+    comments: [
+      {
+        id: "c-2-1",
+        displayName: "Chilin de Cojones",
+        handle: "@Samuel160565648",
+        time: "8 m",
+        initials: "CC",
+        text: "¡Qué fotón! Me dieron ganas de desempolvar la raqueta.",
+        likes: 56,
+        dislikes: 3,
+      },
+      {
+        id: "c-2-2",
+        displayName: "Anita Topspin",
+        handle: "@anitatopspin",
+        time: "12 m",
+        initials: "AT",
+        text: "La gente subestima lo que lograste en Shanghái. ¡Vamos por más!",
+        likes: 73,
+        dislikes: 4,
+        isVerified: true,
+      },
+      {
+        id: "c-2-3",
+        displayName: "Guille Coach",
+        handle: "@gcoach",
+        time: "19 m",
+        initials: "GC",
+        text: "Revancha aceptada, pero esta vez no hay tie-break 😅",
+        likes: 22,
+        dislikes: 5,
+      },
+    ],
   },
   {
     id: 3,
@@ -46,14 +112,37 @@ const posts = [
     initials: "PA",
     tone: "Última hora",
     text: "🛑 BREAKING | Corea del Norte emite comunicado de última hora. Estamos siguiendo minuto a minuto la situación.",
-    stats: { replies: 96, retweets: 280, likes: 910, shares: 53 },
+    stats: { replies: 96, retweets: 280, likes: 910, dislikes: 25, shares: 53 },
+    comments: [
+      {
+        id: "c-3-1",
+        displayName: "mskinszsz",
+        handle: "@mskinszsz",
+        time: "1 h",
+        initials: "MS",
+        text: "Se viene madrugada informativa, gracias por cubrirlo al instante.",
+        likes: 88,
+        dislikes: 6,
+      },
+      {
+        id: "c-3-2",
+        displayName: "FaroTownCouncil",
+        handle: "@faro_news",
+        time: "2 h",
+        initials: "FT",
+        text: "Tenemos confirmación local de la alerta. Reenviamos detalles pronto.",
+        likes: 41,
+        dislikes: 3,
+        isVerified: true,
+      },
+    ],
   },
 ];
 
 function Composer({ onOpenModal }) {
   return (
     <div className={styles.composer}>
-      <span className={styles.avatar}>NM</span>
+      <span className={styles.composerAvatar}>NM</span>
       <div className={styles.composerBody}>
         <button
           type="button"
