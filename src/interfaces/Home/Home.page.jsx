@@ -100,11 +100,21 @@ export default function HomePage({ onLogout } = {}) {
     setIsModalOpen(false);
     setContentValue("");
     setContentError(false);
-    setMediaItems([]);
+    setMediaItems((previous) => {
+      previous.forEach((item) => {
+        if (item.previewUrl) {
+          URL.revokeObjectURL(item.previewUrl);
+        }
+      });
+      return [];
+    });
     setLinkItems([]);
     setIsAddingLink(false);
     setLinkValue("");
     setAttachmentError(false);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
   };
 
   const handleAddMediaClick = () => {
@@ -121,6 +131,7 @@ export default function HomePage({ onLogout } = {}) {
         id: `${Date.now()}-${index}`,
         name: file.name,
         type: file.type.startsWith("video") ? "video" : "image",
+        previewUrl: URL.createObjectURL(file),
       })),
     ]);
 
@@ -153,17 +164,26 @@ export default function HomePage({ onLogout } = {}) {
 
   const handleRemoveAttachment = (collection, id) => {
     if (collection === "media") {
-      setMediaItems((previous) => previous.filter((item) => item.id !== id));
+      setMediaItems((previous) => {
+        const removed = previous.find((item) => item.id === id);
+        if (removed?.previewUrl) {
+          URL.revokeObjectURL(removed.previewUrl);
+        }
+        return previous.filter((item) => item.id !== id);
+      });
     } else {
       setLinkItems((previous) => previous.filter((item) => item.id !== id));
     }
   };
 
+  const hasAttachments = mediaItems.length > 0 || linkItems.length > 0;
+  const canPublish = Boolean(contentValue.trim()) && hasAttachments;
+
   const handleSubmit = (event) => {
     event.preventDefault();
 
     const contentIsEmpty = !contentValue.trim();
-    const attachmentsAreEmpty = mediaItems.length === 0 && linkItems.length === 0;
+    const attachmentsAreEmpty = !hasAttachments;
 
     if (contentIsEmpty) {
       setContentError(true);
@@ -264,7 +284,9 @@ export default function HomePage({ onLogout } = {}) {
               <label
                 className={`${styles.modalField} ${contentError ? styles.modalFieldError : ""}`.trim()}
               >
-                <span className={styles.modalFieldLabel}>Contenido de la noticia</span>
+                <span className={styles.modalFieldLabel}>
+                  Contenido de la noticia <span className={styles.requiredMark}>*</span>
+                </span>
                 <textarea
                   name="content"
                   placeholder="Comparte los detalles principales..."
@@ -279,6 +301,7 @@ export default function HomePage({ onLogout } = {}) {
                   }}
                   aria-invalid={contentError || undefined}
                 ></textarea>
+                <span className={styles.fieldHelper}>Este campo es obligatorio.</span>
                 {contentError ? (
                   <span className={styles.fieldNote} role="alert">
                     Describe la noticia. Este campo no puede quedar vacío.
@@ -288,7 +311,9 @@ export default function HomePage({ onLogout } = {}) {
               <div
                 className={`${styles.modalField} ${attachmentError ? styles.modalFieldError : ""}`.trim()}
               >
-                <span className={styles.modalFieldLabel}>Recursos multimedia o enlaces</span>
+                <span className={styles.modalFieldLabel}>
+                  Recursos multimedia o enlaces <span className={styles.requiredMark}>*</span>
+                </span>
                 <div
                   className={`${styles.attachmentArea} ${
                     attachmentError ? styles.attachmentAreaError : ""
@@ -347,13 +372,27 @@ export default function HomePage({ onLogout } = {}) {
                     <ul className={styles.attachmentList}>
                       {mediaItems.map((item) => (
                         <li key={item.id} className={styles.attachmentItem}>
-                          <span className={styles.attachmentIcon}>
-                            <i
-                              className={`fa-solid ${item.type === "video" ? "fa-video" : "fa-image"}`}
-                              aria-hidden="true"
-                            ></i>
-                          </span>
-                          <span className={styles.attachmentText}>{item.name}</span>
+                          <div className={styles.attachmentPreview}>
+                            {item.type === "video" ? (
+                              <video
+                                src={item.previewUrl}
+                                className={styles.attachmentVideo}
+                                controls
+                              />
+                            ) : (
+                              <img
+                                src={item.previewUrl}
+                                alt={item.name}
+                                className={styles.attachmentImage}
+                              />
+                            )}
+                          </div>
+                          <div className={styles.attachmentInfo}>
+                            <span className={styles.attachmentText}>{item.name}</span>
+                            <span className={styles.attachmentMeta}>
+                              {item.type === "video" ? "Vídeo" : "Imagen"}
+                            </span>
+                          </div>
                           <button
                             type="button"
                             className={styles.attachmentRemove}
@@ -390,6 +429,9 @@ export default function HomePage({ onLogout } = {}) {
                     </ul>
                   ) : null}
                 </div>
+                <span className={styles.fieldHelper}>
+                  Añade al menos un recurso multimedia o un enlace.
+                </span>
                 {attachmentError ? (
                   <span className={styles.fieldNote} role="alert">
                     Añade al menos un recurso multimedia o un enlace. Este campo no puede quedar vacío.
@@ -407,6 +449,8 @@ export default function HomePage({ onLogout } = {}) {
                 <button
                   type="submit"
                   className={`${styles.modalAction} ${styles.modalPrimary}`}
+                  disabled={!canPublish}
+                  aria-disabled={!canPublish}
                 >
                   Publicar
                 </button>
