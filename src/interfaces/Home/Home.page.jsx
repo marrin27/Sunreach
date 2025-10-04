@@ -53,7 +53,7 @@ const posts = [
 function Composer({ onOpenModal }) {
   return (
     <div className={styles.composer}>
-      <span className={styles.avatar}>NM</span>
+      <span className={styles.composerAvatar}>NM</span>
       <div className={styles.composerBody}>
         <button
           type="button"

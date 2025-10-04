@@ -1,4 +1,4 @@
-import styles from "../../interfaces/Home/Home.module.css";
+import styles from "./Post.module.css";
 
 const ACTION_ITEMS = [
   { icon: "fa-solid fa-comment-dots", label: "Responder", key: "replies" }, // antes: fa-regular
