@@ -1,3 +1,5 @@
+import { useRef, useState } from "react";
+
 import styles from "./Home.module.css";
 import { Post } from "../../components/Post";
 
@@ -48,39 +50,157 @@ const posts = [
   },
 ];
 
-function Composer() {
+function Composer({ onOpenModal }) {
   return (
     <div className={styles.composer}>
       <span className={styles.avatar}>NM</span>
-      <div style={{ flex: 1 }}>
-        <textarea placeholder="¿Qué está pasando?" rows={2}></textarea>
-        <div className={styles.composerFooter}>
-          <div className={styles.composerActions}>
-            <button type="button" aria-label="Agregar imagen">
-              <i className="fa-regular fa-image" aria-hidden="true"></i>
-            </button>
-            <button type="button" aria-label="Agregar encuesta">
-              <i className="fa-solid fa-chart-column" aria-hidden="true"></i>
-            </button>
-            <button type="button" aria-label="Agregar emoji">
-              <i className="fa-regular fa-face-smile" aria-hidden="true"></i>
-            </button>
-          </div>
-          <button type="button" className={styles.composerButton}>
-            Publicar
-          </button>
-        </div>
+      <div className={styles.composerBody}>
+        <button
+          type="button"
+          className={styles.composerPrompt}
+          onClick={() => onOpenModal?.()}
+        >
+          Añadir noticia...
+        </button>
       </div>
+      <button
+        type="button"
+        className={styles.composerButton}
+        onClick={() => onOpenModal?.()}
+      >
+        Añadir noticia
+      </button>
     </div>
   );
 }
 
 export default function HomePage({ onLogout } = {}) {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [contentValue, setContentValue] = useState("");
+  const [contentError, setContentError] = useState(false);
+  const [mediaItems, setMediaItems] = useState([]);
+  const [linkItems, setLinkItems] = useState([]);
+  const [isAddingLink, setIsAddingLink] = useState(false);
+  const [linkValue, setLinkValue] = useState("");
+  const [attachmentError, setAttachmentError] = useState(false);
+  const fileInputRef = useRef(null);
+
   const handleLogout = () => {
     localStorage.removeItem("token");
     if (typeof onLogout === "function") {
       onLogout();
     }
+  };
+
+  const handleOpenModal = () => {
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setContentValue("");
+    setContentError(false);
+    setMediaItems((previous) => {
+      previous.forEach((item) => {
+        if (item.previewUrl) {
+          URL.revokeObjectURL(item.previewUrl);
+        }
+      });
+      return [];
+    });
+    setLinkItems([]);
+    setIsAddingLink(false);
+    setLinkValue("");
+    setAttachmentError(false);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
+
+  const handleAddMediaClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleFilesSelected = (event) => {
+    const files = Array.from(event.target.files || []);
+    if (!files.length) return;
+
+    setMediaItems((previous) => [
+      ...previous,
+      ...files.map((file, index) => ({
+        id: `${Date.now()}-${index}`,
+        name: file.name,
+        type: file.type.startsWith("video") ? "video" : "image",
+        previewUrl: URL.createObjectURL(file),
+      })),
+    ]);
+
+    event.target.value = "";
+    setAttachmentError(false);
+  };
+
+  const handleToggleLinkInput = () => {
+    setIsAddingLink((previous) => !previous);
+    setLinkValue("");
+  };
+
+  const handleAddLink = () => {
+    const value = linkValue.trim();
+    if (!value) {
+      return;
+    }
+
+    setLinkItems((previous) => [
+      ...previous,
+      {
+        id: `${Date.now()}-${previous.length}`,
+        url: value,
+      },
+    ]);
+    setLinkValue("");
+    setIsAddingLink(false);
+    setAttachmentError(false);
+  };
+
+  const handleRemoveAttachment = (collection, id) => {
+    if (collection === "media") {
+      setMediaItems((previous) => {
+        const removed = previous.find((item) => item.id === id);
+        if (removed?.previewUrl) {
+          URL.revokeObjectURL(removed.previewUrl);
+        }
+        return previous.filter((item) => item.id !== id);
+      });
+    } else {
+      setLinkItems((previous) => previous.filter((item) => item.id !== id));
+    }
+  };
+
+  const hasAttachments = mediaItems.length > 0 || linkItems.length > 0;
+  const canPublish = Boolean(contentValue.trim()) && hasAttachments;
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    const contentIsEmpty = !contentValue.trim();
+    const attachmentsAreEmpty = !hasAttachments;
+
+    if (contentIsEmpty) {
+      setContentError(true);
+    }
+
+    if (attachmentsAreEmpty) {
+      setAttachmentError(true);
+    }
+
+    if (contentIsEmpty || attachmentsAreEmpty) {
+      return;
+    }
+
+    setContentError(false);
+    setAttachmentError(false);
+
+    handleCloseModal();
   };
 
   return (
@@ -104,8 +224,12 @@ export default function HomePage({ onLogout } = {}) {
               ))}
             </ul>
           </nav>
-          <button type="button" className={styles.postButton}>
-            Publicar
+          <button
+            type="button"
+            className={styles.postButton}
+            onClick={handleOpenModal}
+          >
+            Añadir noticia
           </button>
           <button type="button" className={`${styles.navItem} ${styles.logoutButton}`} onClick={handleLogout}>
             <i className="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
@@ -114,12 +238,227 @@ export default function HomePage({ onLogout } = {}) {
         </aside>
 
         <section className={styles.feed}>
-          <Composer />
+          <Composer onOpenModal={handleOpenModal} />
           {posts.map((post) => (
             <Post key={post.id} post={post} />
           ))}
         </section>
       </div>
+      {isModalOpen ? (
+        <div
+          className={styles.modalOverlay}
+          role="presentation"
+          onClick={handleCloseModal}
+        >
+          <div
+            className={styles.modal}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="composer-modal-title"
+            onClick={(event) => {
+              event.stopPropagation();
+            }}
+          >
+            <header className={styles.modalHeader}>
+              <span id="composer-modal-title" className={styles.modalTitle}>
+                Añadir noticia
+              </span>
+              <button
+                type="button"
+                className={styles.modalClose}
+                aria-label="Cerrar"
+                onClick={handleCloseModal}
+              >
+                <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </header>
+            <form className={styles.modalForm} onSubmit={handleSubmit}>
+              <label className={styles.modalField}>
+                <span className={styles.modalFieldLabel}>Temática</span>
+                <input
+                  type="text"
+                  name="topic"
+                  placeholder="Ej. Política, Deportes, Tecnología"
+                />
+              </label>
+              <label
+                className={`${styles.modalField} ${contentError ? styles.modalFieldError : ""}`.trim()}
+              >
+                <span className={styles.modalFieldLabel}>
+                  Contenido de la noticia <span className={styles.requiredMark}>*</span>
+                </span>
+                <textarea
+                  name="content"
+                  placeholder="Comparte los detalles principales..."
+                  rows={5}
+                  value={contentValue}
+                  onChange={(event) => {
+                    const { value } = event.target;
+                    setContentValue(value);
+                    if (value.trim()) {
+                      setContentError(false);
+                    }
+                  }}
+                  aria-invalid={contentError || undefined}
+                ></textarea>
+                <span className={styles.fieldHelper}>Este campo es obligatorio.</span>
+                {contentError ? (
+                  <span className={styles.fieldNote} role="alert">
+                    Describe la noticia. Este campo no puede quedar vacío.
+                  </span>
+                ) : null}
+              </label>
+              <div
+                className={`${styles.modalField} ${attachmentError ? styles.modalFieldError : ""}`.trim()}
+              >
+                <span className={styles.modalFieldLabel}>
+                  Recursos multimedia o enlaces <span className={styles.requiredMark}>*</span>
+                </span>
+                <div
+                  className={`${styles.attachmentArea} ${
+                    attachmentError ? styles.attachmentAreaError : ""
+                  }`.trim()}
+                  aria-invalid={attachmentError || undefined}
+                >
+                  <div className={styles.attachmentToolbar}>
+                    <button
+                      type="button"
+                      className={styles.attachmentButton}
+                      onClick={handleAddMediaClick}
+                      title="Añadir imagen o vídeo"
+                      aria-label="Añadir imagen o vídeo"
+                    >
+                      <i className="fa-solid fa-photo-film" aria-hidden="true"></i>
+                    </button>
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="image/*,video/*"
+                      multiple
+                      className={styles.hiddenInput}
+                      onChange={handleFilesSelected}
+                      tabIndex={-1}
+                    />
+                    <button
+                      type="button"
+                      className={styles.attachmentButton}
+                      onClick={handleToggleLinkInput}
+                      title="Añadir enlace"
+                      aria-label="Añadir enlace"
+                    >
+                      <i className="fa-solid fa-link" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                  {isAddingLink ? (
+                    <div className={styles.linkForm}>
+                      <input
+                        type="url"
+                        value={linkValue}
+                        onChange={(event) => setLinkValue(event.target.value)}
+                        placeholder="Pega aquí el enlace..."
+                        required
+                      />
+                      <div className={styles.linkActions}>
+                        <button type="button" onClick={handleToggleLinkInput}>
+                          Cancelar
+                        </button>
+                        <button type="button" onClick={handleAddLink}>
+                          Añadir
+                        </button>
+                      </div>
+                    </div>
+                  ) : null}
+                  {mediaItems.length > 0 || linkItems.length > 0 ? (
+                    <ul className={styles.attachmentList}>
+                      {mediaItems.map((item) => (
+                        <li key={item.id} className={styles.attachmentItem}>
+                          <div className={styles.attachmentPreview}>
+                            {item.type === "video" ? (
+                              <video
+                                src={item.previewUrl}
+                                className={styles.attachmentVideo}
+                                controls
+                              />
+                            ) : (
+                              <img
+                                src={item.previewUrl}
+                                alt={item.name}
+                                className={styles.attachmentImage}
+                              />
+                            )}
+                          </div>
+                          <div className={styles.attachmentInfo}>
+                            <span className={styles.attachmentText}>{item.name}</span>
+                            <span className={styles.attachmentMeta}>
+                              {item.type === "video" ? "Vídeo" : "Imagen"}
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            className={styles.attachmentRemove}
+                            onClick={() => handleRemoveAttachment("media", item.id)}
+                            aria-label="Quitar archivo"
+                          >
+                            <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                          </button>
+                        </li>
+                      ))}
+                      {linkItems.map((item) => (
+                        <li key={item.id} className={styles.attachmentItem}>
+                          <span className={styles.attachmentIcon}>
+                            <i className="fa-solid fa-link" aria-hidden="true"></i>
+                          </span>
+                          <a
+                            href={item.url}
+                            className={styles.attachmentLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {item.url}
+                          </a>
+                          <button
+                            type="button"
+                            className={styles.attachmentRemove}
+                            onClick={() => handleRemoveAttachment("links", item.id)}
+                            aria-label="Quitar enlace"
+                          >
+                            <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
+                <span className={styles.fieldHelper}>
+                  Añade al menos un recurso multimedia o un enlace.
+                </span>
+                {attachmentError ? (
+                  <span className={styles.fieldNote} role="alert">
+                    Añade al menos un recurso multimedia o un enlace. Este campo no puede quedar vacío.
+                  </span>
+                ) : null}
+              </div>
+              <div className={styles.modalFooter}>
+                <button
+                  type="button"
+                  className={`${styles.modalAction} ${styles.modalSecondary}`}
+                  onClick={handleCloseModal}
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  className={`${styles.modalAction} ${styles.modalPrimary}`}
+                  disabled={!canPublish}
+                  aria-disabled={!canPublish}
+                >
+                  Publicar
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
