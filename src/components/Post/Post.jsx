@@ -2,9 +2,40 @@ import PostActions from "./PostActions";
 import PostComments from "./PostComments";
 import styles from "./Post.module.css";
 
-export default function Post({ post }) {
+export default function Post({ post, onSelect, showComments = false, onOpenReply }) {
+  const isInteractive = typeof onSelect === "function";
+
+  const handleOpenReply = () => {
+    if (typeof onOpenReply === "function") {
+      onOpenReply(post);
+    }
+  };
+
+  const handleClick = () => {
+    if (isInteractive) {
+      onSelect(post);
+    }
+  };
+
+  const handleKeyDown = (event) => {
+    if (!isInteractive) return;
+
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      onSelect(post);
+    }
+  };
+
   return (
-    <article className={styles.postCard}>
+    <article
+      className={`${styles.postCard} ${
+        isInteractive ? styles.postCardInteractive : ""
+      }`}
+      onClick={handleClick}
+      onKeyDown={handleKeyDown}
+      role={isInteractive ? "button" : undefined}
+      tabIndex={isInteractive ? 0 : undefined}
+    >
       <span className={styles.avatar} aria-hidden="true">
         {post.initials}
       </span>
@@ -25,8 +56,10 @@ export default function Post({ post }) {
             <img src={post.media} alt="Contenido relacionado con la publicación" loading="lazy" />
           </div>
         ) : null}
-        <PostActions stats={post.stats} />
-        <PostComments comments={post.comments} />
+        <PostActions stats={post.stats} onReply={handleOpenReply} />
+        {showComments ? (
+          <PostComments comments={post.comments} onCompose={handleOpenReply} />
+        ) : null}
       </div>
     </article>
   );

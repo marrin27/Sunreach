@@ -24,7 +24,7 @@ const posts = [
     initials: "JM",
     tone: "Noticias",
     text: "¡Día increíble! ¿Alguien en una rueda de prensa?",
-    stats: { replies: 18, retweets: 42, likes: 210, dislikes: 6, shares: 4 },
+    stats: { replies: 18, retweets: 42, likes: 210, dislikes: 6, views: 12800 },
     comments: [
       {
         id: "c-1-1",
@@ -69,7 +69,7 @@ const posts = [
     text: "No juego desde agosto pero sigo soñando en Shanghái. ¿Quién se apunta a una revancha?",
     media:
       "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=80",
-    stats: { replies: 32, retweets: 108, likes: 502, dislikes: 9, shares: 16 },
+    stats: { replies: 32, retweets: 108, likes: 502, dislikes: 9, views: 45200 },
     comments: [
       {
         id: "c-2-1",
@@ -112,7 +112,7 @@ const posts = [
     initials: "PA",
     tone: "Última hora",
     text: "🛑 BREAKING | Corea del Norte emite comunicado de última hora. Estamos siguiendo minuto a minuto la situación.",
-    stats: { replies: 96, retweets: 280, likes: 910, dislikes: 25, shares: 53 },
+    stats: { replies: 96, retweets: 280, likes: 910, dislikes: 25, views: 120300 },
     comments: [
       {
         id: "c-3-1",
@@ -172,7 +172,34 @@ export default function HomePage({ onLogout } = {}) {
   const [isAddingLink, setIsAddingLink] = useState(false);
   const [linkValue, setLinkValue] = useState("");
   const [attachmentError, setAttachmentError] = useState(false);
+  const [selectedPostId, setSelectedPostId] = useState(null);
+  const [commentComposerPostId, setCommentComposerPostId] = useState(null);
+  const [commentValue, setCommentValue] = useState("");
   const fileInputRef = useRef(null);
+
+  const selectedPost = posts.find((post) => post.id === selectedPostId) ?? null;
+  const commentComposerPost =
+    posts.find((post) => post.id === commentComposerPostId) ?? null;
+
+  const handleOpenCommentComposer = (post) => {
+    setCommentComposerPostId(post?.id ?? null);
+    setCommentValue("");
+  };
+
+  const handleCloseCommentComposer = () => {
+    setCommentComposerPostId(null);
+    setCommentValue("");
+  };
+
+  const handleSubmitComment = (event) => {
+    event.preventDefault();
+
+    if (!commentValue.trim()) {
+      return;
+    }
+
+    handleCloseCommentComposer();
+  };
 
   const handleLogout = () => {
     localStorage.removeItem("token");
@@ -204,6 +231,15 @@ export default function HomePage({ onLogout } = {}) {
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
+  };
+
+  const handleSelectPost = (post) => {
+    setSelectedPostId(post?.id ?? null);
+  };
+
+  const handleClosePostDetail = () => {
+    setSelectedPostId(null);
+    handleCloseCommentComposer();
   };
 
   const handleAddMediaClick = () => {
@@ -327,12 +363,126 @@ export default function HomePage({ onLogout } = {}) {
         </aside>
 
         <section className={styles.feed}>
-          <Composer onOpenModal={handleOpenModal} />
-          {posts.map((post) => (
-            <Post key={post.id} post={post} />
-          ))}
+          {!selectedPost ? (
+            <div className={styles.feedTimeline}>
+              <div className={styles.feedHeader}>Inicio</div>
+              <Composer onOpenModal={handleOpenModal} />
+              <div className={styles.feedList}>
+                {posts.map((post) => (
+                  <Post
+                    key={post.id}
+                    post={post}
+                    onSelect={handleSelectPost}
+                    onOpenReply={handleOpenCommentComposer}
+                  />
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className={styles.postDetail}>
+              <header className={styles.postDetailHeader}>
+                <button
+                  type="button"
+                  className={styles.postDetailBack}
+                  onClick={handleClosePostDetail}
+                  aria-label="Volver al inicio"
+                >
+                  <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                </button>
+                <span className={styles.postDetailTitle}>Noticia</span>
+              </header>
+              <div className={styles.postDetailContent}>
+                <div className={styles.postDetailScroll}>
+                  <Post
+                    post={selectedPost}
+                    showComments
+                    onOpenReply={handleOpenCommentComposer}
+                  />
+                </div>
+              </div>
+            </div>
+          )}
         </section>
       </div>
+
+      {commentComposerPost ? (
+        <div
+          className={styles.commentModalOverlay}
+          role="presentation"
+          onClick={handleCloseCommentComposer}
+        >
+          <div
+            className={styles.commentModal}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="comment-modal-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <header className={styles.commentModalHeader}>
+              <span id="comment-modal-title" className={styles.commentModalTitle}>
+                Responder a {commentComposerPost.displayName}
+              </span>
+              <button
+                type="button"
+                className={styles.commentModalClose}
+                onClick={handleCloseCommentComposer}
+                aria-label="Cerrar"
+              >
+                <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </header>
+            <div className={styles.commentModalBody}>
+              <div className={styles.commentModalContext}>
+                <span className={styles.commentModalAvatar} aria-hidden="true">
+                  {commentComposerPost.initials}
+                </span>
+                <div className={styles.commentModalPost}>
+                  <div className={styles.commentModalMeta}>
+                    <span className={styles.commentModalName}>
+                      {commentComposerPost.displayName}
+                    </span>
+                    <span className={styles.commentModalHandle}>
+                      {commentComposerPost.handle}
+                    </span>
+                    <span className={styles.commentModalTime}>
+                      · {commentComposerPost.time}
+                    </span>
+                  </div>
+                  <p className={styles.commentModalText}>{commentComposerPost.text}</p>
+                </div>
+              </div>
+              <form className={styles.commentModalForm} onSubmit={handleSubmitComment}>
+                <label className={styles.commentModalField}>
+                  <textarea
+                    value={commentValue}
+                    onChange={(event) => setCommentValue(event.target.value)}
+                    placeholder="Escribe tu comentario..."
+                    rows={4}
+                    aria-label="Escribe tu comentario"
+                  ></textarea>
+                </label>
+                <div className={styles.commentModalActions}>
+                  <button
+                    type="button"
+                    className={styles.commentModalSecondary}
+                    onClick={handleCloseCommentComposer}
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="submit"
+                    className={styles.commentModalPrimary}
+                    disabled={!commentValue.trim()}
+                  >
+                    Responder
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
       {isModalOpen ? (
         <div
           className={styles.modalOverlay}
