@@ -31,6 +31,13 @@ const ACTION_ITEMS = [
     activeIcon: "fa-solid fa-thumbs-down",
     interactive: true,
   },
+  {
+    key: "views",
+    label: "Visualizaciones",
+    icon: "fa-solid fa-chart-simple",
+    activeIcon: "fa-solid fa-chart-simple",
+    interactive: false,
+  }
 ];
 
 const TOGGLABLE_KEYS = new Set(["retweets", "likes", "dislikes"]);

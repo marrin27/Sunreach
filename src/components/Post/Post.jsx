@@ -1,7 +1,7 @@
 import PostActions from "./PostActions";
 import PostComments from "./PostComments";
 import styles from "./Post.module.css";
-import { formatAbsoluteTime, formatNumber } from "../../shared/utils/date";
+import { formatAbsoluteTime } from "../../shared/utils/date";
 
 export default function Post({
   post,
@@ -70,14 +70,6 @@ export default function Post({
         {showComments && post.postedAt ? (
           <div className={styles.postTimestamp}>
             <time dateTime={post.postedAt}>{formatAbsoluteTime(post.postedAt)}</time>
-            {typeof post.stats?.views === "number" ? (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className={styles.postTimestampMetric}>
-                  {formatNumber(post.stats.views)} visualizaciones
-                </span>
-              </>
-            ) : null}
           </div>
         ) : null}
         <PostActions stats={post.stats} onReply={handleOpenReply} />
