@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import styles from "./Home.module.css";
 import { Post } from "../../components/Post";
@@ -24,7 +24,40 @@ const posts = [
     initials: "JM",
     tone: "Noticias",
     text: "¡Día increíble! ¿Alguien en una rueda de prensa?",
-    stats: { replies: 18, retweets: 42, likes: 210, shares: 4 },
+    stats: { replies: 18, retweets: 42, likes: 210, dislikes: 6, views: 12800 },
+    comments: [
+      {
+        id: "c-1-1",
+        displayName: "El Canal Random",
+        handle: "@elcanalrandom",
+        time: "11 m",
+        initials: "ER",
+        text: "Felicidades, José. ¡Qué manera de cubrir la rueda de prensa!",
+        likes: 42,
+        dislikes: 1,
+        isVerified: true,
+      },
+      {
+        id: "c-1-2",
+        displayName: "Bug",
+        handle: "@killer_buug",
+        time: "12 m",
+        initials: "BG",
+        text: "Nunca olvidaré cómo narraste aquel apagón en vivo. ¡Eres un crack!",
+        likes: 31,
+        dislikes: 0,
+      },
+      {
+        id: "c-1-3",
+        displayName: "Kajobo",
+        handle: "@ckajobo",
+        time: "15 m",
+        initials: "KJ",
+        text: "Ese día estaba ahí. Lo contaste mejor que nadie ✨",
+        likes: 18,
+        dislikes: 2,
+      },
+    ],
   },
   {
     id: 2,
@@ -36,7 +69,40 @@ const posts = [
     text: "No juego desde agosto pero sigo soñando en Shanghái. ¿Quién se apunta a una revancha?",
     media:
       "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=80",
-    stats: { replies: 32, retweets: 108, likes: 502, shares: 16 },
+    stats: { replies: 32, retweets: 108, likes: 502, dislikes: 9, views: 45200 },
+    comments: [
+      {
+        id: "c-2-1",
+        displayName: "Chilin de Cojones",
+        handle: "@Samuel160565648",
+        time: "8 m",
+        initials: "CC",
+        text: "¡Qué fotón! Me dieron ganas de desempolvar la raqueta.",
+        likes: 56,
+        dislikes: 3,
+      },
+      {
+        id: "c-2-2",
+        displayName: "Anita Topspin",
+        handle: "@anitatopspin",
+        time: "12 m",
+        initials: "AT",
+        text: "La gente subestima lo que lograste en Shanghái. ¡Vamos por más!",
+        likes: 73,
+        dislikes: 4,
+        isVerified: true,
+      },
+      {
+        id: "c-2-3",
+        displayName: "Guille Coach",
+        handle: "@gcoach",
+        time: "19 m",
+        initials: "GC",
+        text: "Revancha aceptada, pero esta vez no hay tie-break 😅",
+        likes: 22,
+        dislikes: 5,
+      },
+    ],
   },
   {
     id: 3,
@@ -46,14 +112,37 @@ const posts = [
     initials: "PA",
     tone: "Última hora",
     text: "🛑 BREAKING | Corea del Norte emite comunicado de última hora. Estamos siguiendo minuto a minuto la situación.",
-    stats: { replies: 96, retweets: 280, likes: 910, shares: 53 },
+    stats: { replies: 96, retweets: 280, likes: 910, dislikes: 25, views: 120300 },
+    comments: [
+      {
+        id: "c-3-1",
+        displayName: "mskinszsz",
+        handle: "@mskinszsz",
+        time: "1 h",
+        initials: "MS",
+        text: "Se viene madrugada informativa, gracias por cubrirlo al instante.",
+        likes: 88,
+        dislikes: 6,
+      },
+      {
+        id: "c-3-2",
+        displayName: "FaroTownCouncil",
+        handle: "@faro_news",
+        time: "2 h",
+        initials: "FT",
+        text: "Tenemos confirmación local de la alerta. Reenviamos detalles pronto.",
+        likes: 41,
+        dislikes: 3,
+        isVerified: true,
+      },
+    ],
   },
 ];
 
 function Composer({ onOpenModal }) {
   return (
     <div className={styles.composer}>
-      <span className={styles.avatar}>NM</span>
+      <span className={styles.composerAvatar}>NM</span>
       <div className={styles.composerBody}>
         <button
           type="button"
@@ -83,7 +172,46 @@ export default function HomePage({ onLogout } = {}) {
   const [isAddingLink, setIsAddingLink] = useState(false);
   const [linkValue, setLinkValue] = useState("");
   const [attachmentError, setAttachmentError] = useState(false);
+  const [selectedPostId, setSelectedPostId] = useState(null);
+  const [commentComposerPostId, setCommentComposerPostId] = useState(null);
+  const [commentValue, setCommentValue] = useState("");
+  const inlineComposerRef = useRef(null);
+  const [inlineCommentValue, setInlineCommentValue] = useState("");
+  const [isInlineComposerVisible, setInlineComposerVisible] = useState(true);
   const fileInputRef = useRef(null);
+
+  const selectedPost = posts.find((post) => post.id === selectedPostId) ?? null;
+  const commentComposerPost =
+    posts.find((post) => post.id === commentComposerPostId) ?? null;
+
+  const handleOpenCommentComposer = (post) => {
+    if (!post) {
+      return;
+    }
+
+    if (post.id === selectedPostId && isInlineComposerVisible) {
+      inlineComposerRef.current?.focus();
+      return;
+    }
+
+    setCommentComposerPostId(post.id);
+    setCommentValue("");
+  };
+
+  const handleCloseCommentComposer = () => {
+    setCommentComposerPostId(null);
+    setCommentValue("");
+  };
+
+  const handleSubmitComment = (event) => {
+    event.preventDefault();
+
+    if (!commentValue.trim()) {
+      return;
+    }
+
+    handleCloseCommentComposer();
+  };
 
   const handleLogout = () => {
     localStorage.removeItem("token");
@@ -115,6 +243,17 @@ export default function HomePage({ onLogout } = {}) {
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
+  };
+
+  const handleSelectPost = (post) => {
+    setSelectedPostId(post?.id ?? null);
+  };
+
+  const handleClosePostDetail = () => {
+    setSelectedPostId(null);
+    handleCloseCommentComposer();
+    setInlineCommentValue("");
+    setInlineComposerVisible(true);
   };
 
   const handleAddMediaClick = () => {
@@ -179,6 +318,19 @@ export default function HomePage({ onLogout } = {}) {
   const hasAttachments = mediaItems.length > 0 || linkItems.length > 0;
   const canPublish = Boolean(contentValue.trim()) && hasAttachments;
 
+  useEffect(() => {
+    setInlineCommentValue("");
+    setInlineComposerVisible(true);
+  }, [selectedPostId]);
+
+  const handleInlineCommentSubmit = () => {
+    if (!inlineCommentValue.trim()) {
+      return;
+    }
+
+    setInlineCommentValue("");
+  };
+
   const handleSubmit = (event) => {
     event.preventDefault();
 
@@ -238,12 +390,140 @@ export default function HomePage({ onLogout } = {}) {
         </aside>
 
         <section className={styles.feed}>
-          <Composer onOpenModal={handleOpenModal} />
-          {posts.map((post) => (
-            <Post key={post.id} post={post} />
-          ))}
+          {!selectedPost ? (
+            <div className={styles.feedTimeline}>
+              <div className={styles.feedHeader}>Inicio</div>
+              <Composer onOpenModal={handleOpenModal} />
+              <div className={styles.feedList}>
+                {posts.map((post) => (
+                  <Post
+                    key={post.id}
+                    post={post}
+                    onSelect={handleSelectPost}
+                    onOpenReply={handleOpenCommentComposer}
+                  />
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className={styles.postDetail}>
+              <header className={styles.postDetailHeader}>
+                <button
+                  type="button"
+                  className={styles.postDetailBack}
+                  onClick={handleClosePostDetail}
+                  aria-label="Volver al inicio"
+                >
+                  <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                </button>
+                <span className={styles.postDetailTitle}>Noticia</span>
+                {!isInlineComposerVisible ? (
+                  <button
+                    type="button"
+                    className={`${styles.postDetailReplyButton} btn btn-outline-primary ms-auto`}
+                    onClick={() => handleOpenCommentComposer(selectedPost)}
+                  >
+                    Comentar
+                  </button>
+                ) : null}
+              </header>
+              <div className={styles.postDetailContent}>
+                <div className={styles.postDetailScroll}>
+                  <Post
+                    post={selectedPost}
+                    showComments
+                    onOpenReply={handleOpenCommentComposer}
+                    inlineComposerRef={inlineComposerRef}
+                    onComposerVisibilityChange={setInlineComposerVisible}
+                    inlineCommentValue={inlineCommentValue}
+                    onInlineCommentChange={setInlineCommentValue}
+                    onInlineCommentSubmit={handleInlineCommentSubmit}
+                  />
+                </div>
+              </div>
+            </div>
+          )}
         </section>
       </div>
+
+      {commentComposerPost ? (
+        <div
+          className={styles.commentModalOverlay}
+          role="presentation"
+          onClick={handleCloseCommentComposer}
+        >
+          <div
+            className={styles.commentModal}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="comment-modal-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <header className={styles.commentModalHeader}>
+              <span id="comment-modal-title" className={styles.commentModalTitle}>
+                Responder a {commentComposerPost.displayName}
+              </span>
+              <button
+                type="button"
+                className={styles.commentModalClose}
+                onClick={handleCloseCommentComposer}
+                aria-label="Cerrar"
+              >
+                <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </header>
+            <div className={styles.commentModalBody}>
+              <div className={styles.commentModalContext}>
+                <span className={styles.commentModalAvatar} aria-hidden="true">
+                  {commentComposerPost.initials}
+                </span>
+                <div className={styles.commentModalPost}>
+                  <div className={styles.commentModalMeta}>
+                    <span className={styles.commentModalName}>
+                      {commentComposerPost.displayName}
+                    </span>
+                    <span className={styles.commentModalHandle}>
+                      {commentComposerPost.handle}
+                    </span>
+                    <span className={styles.commentModalTime}>
+                      · {commentComposerPost.time}
+                    </span>
+                  </div>
+                  <p className={styles.commentModalText}>{commentComposerPost.text}</p>
+                </div>
+              </div>
+              <form className={styles.commentModalForm} onSubmit={handleSubmitComment}>
+                <label className={styles.commentModalField}>
+                  <textarea
+                    value={commentValue}
+                    onChange={(event) => setCommentValue(event.target.value)}
+                    placeholder="Escribe tu comentario..."
+                    rows={4}
+                    aria-label="Escribe tu comentario"
+                  ></textarea>
+                </label>
+                <div className={styles.commentModalActions}>
+                  <button
+                    type="button"
+                    className={styles.commentModalSecondary}
+                    onClick={handleCloseCommentComposer}
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="submit"
+                    className={styles.commentModalPrimary}
+                    disabled={!commentValue.trim()}
+                  >
+                    Responder
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
       {isModalOpen ? (
         <div
           className={styles.modalOverlay}
