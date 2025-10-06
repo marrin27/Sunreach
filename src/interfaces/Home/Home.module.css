@@ -88,8 +88,11 @@
   align-items: center;
   padding: 14px 0;
   border-radius: 999px;
-  background: linear-gradient(135deg, var(--secondary-color), #1d4ed8);
-  color: #fff;
+  background: var(
+    --button-primary-gradient,
+    linear-gradient(135deg, #0f172a, #2563eb)
+  );
+  color: var(--button-primary-text-color, #ffffff);
   font-weight: 600;
   font-size: 1.1rem;
   border: none;
@@ -152,6 +155,16 @@
   border-radius: 999px;
   font-weight: 600;
   padding: 8px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  background: var(
+    --button-primary-gradient,
+    linear-gradient(135deg, #0f172a, #2563eb)
+  );
+  color: var(--button-primary-text-color, #ffffff);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -258,8 +271,11 @@
 .composerButton {
   padding: 10px 20px;
   border-radius: 999px;
-  background: linear-gradient(135deg, var(--secondary-color), #2563eb);
-  color: #fff;
+  background: var(
+    --button-primary-gradient,
+    linear-gradient(135deg, #0f172a, #2563eb)
+  );
+  color: var(--button-primary-text-color, #ffffff);
   font-weight: 600;
   border: none;
   cursor: pointer;
@@ -477,8 +493,11 @@
 
 .linkActions button:last-of-type {
   border: none;
-  background: linear-gradient(135deg, var(--secondary-color), #2563eb);
-  color: #fff;
+  background: var(
+    --button-primary-gradient,
+    linear-gradient(135deg, #0f172a, #2563eb)
+  );
+  color: var(--button-primary-text-color, #ffffff);
 }
 
 .linkActions button:last-of-type:hover {
@@ -623,8 +642,11 @@
 }
 
 .modalPrimary {
-  background: linear-gradient(135deg, var(--secondary-color), #2563eb);
-  color: #fff;
+  background: var(
+    --button-primary-gradient,
+    linear-gradient(135deg, #0f172a, #2563eb)
+  );
+  color: var(--button-primary-text-color, #ffffff);
 }
 
 .modalPrimary:hover {
@@ -809,8 +831,11 @@
 }
 
 .commentModalPrimary {
-  background: linear-gradient(135deg, var(--secondary-color), #2563eb);
-  color: #fff;
+  background: var(
+    --button-primary-gradient,
+    linear-gradient(135deg, #0f172a, #2563eb)
+  );
+  color: var(--button-primary-text-color, #ffffff);
   box-shadow: 0 16px 32px rgba(37, 99, 235, 0.25);
 }
 
