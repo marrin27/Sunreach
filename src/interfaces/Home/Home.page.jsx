@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import styles from "./Home.module.css";
 import { Post } from "../../components/Post";
@@ -175,6 +175,9 @@ export default function HomePage({ onLogout } = {}) {
   const [selectedPostId, setSelectedPostId] = useState(null);
   const [commentComposerPostId, setCommentComposerPostId] = useState(null);
   const [commentValue, setCommentValue] = useState("");
+  const inlineComposerRef = useRef(null);
+  const [inlineCommentValue, setInlineCommentValue] = useState("");
+  const [isInlineComposerVisible, setInlineComposerVisible] = useState(true);
   const fileInputRef = useRef(null);
 
   const selectedPost = posts.find((post) => post.id === selectedPostId) ?? null;
@@ -182,7 +185,16 @@ export default function HomePage({ onLogout } = {}) {
     posts.find((post) => post.id === commentComposerPostId) ?? null;
 
   const handleOpenCommentComposer = (post) => {
-    setCommentComposerPostId(post?.id ?? null);
+    if (!post) {
+      return;
+    }
+
+    if (post.id === selectedPostId && isInlineComposerVisible) {
+      inlineComposerRef.current?.focus();
+      return;
+    }
+
+    setCommentComposerPostId(post.id);
     setCommentValue("");
   };
 
@@ -240,6 +252,8 @@ export default function HomePage({ onLogout } = {}) {
   const handleClosePostDetail = () => {
     setSelectedPostId(null);
     handleCloseCommentComposer();
+    setInlineCommentValue("");
+    setInlineComposerVisible(true);
   };
 
   const handleAddMediaClick = () => {
@@ -303,6 +317,19 @@ export default function HomePage({ onLogout } = {}) {
 
   const hasAttachments = mediaItems.length > 0 || linkItems.length > 0;
   const canPublish = Boolean(contentValue.trim()) && hasAttachments;
+
+  useEffect(() => {
+    setInlineCommentValue("");
+    setInlineComposerVisible(true);
+  }, [selectedPostId]);
+
+  const handleInlineCommentSubmit = () => {
+    if (!inlineCommentValue.trim()) {
+      return;
+    }
+
+    setInlineCommentValue("");
+  };
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -390,6 +417,15 @@ export default function HomePage({ onLogout } = {}) {
                   <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
                 </button>
                 <span className={styles.postDetailTitle}>Noticia</span>
+                {!isInlineComposerVisible ? (
+                  <button
+                    type="button"
+                    className={`${styles.postDetailReplyButton} btn btn-outline-primary ms-auto`}
+                    onClick={() => handleOpenCommentComposer(selectedPost)}
+                  >
+                    Comentar
+                  </button>
+                ) : null}
               </header>
               <div className={styles.postDetailContent}>
                 <div className={styles.postDetailScroll}>
@@ -397,6 +433,11 @@ export default function HomePage({ onLogout } = {}) {
                     post={selectedPost}
                     showComments
                     onOpenReply={handleOpenCommentComposer}
+                    inlineComposerRef={inlineComposerRef}
+                    onComposerVisibilityChange={setInlineComposerVisible}
+                    inlineCommentValue={inlineCommentValue}
+                    onInlineCommentChange={setInlineCommentValue}
+                    onInlineCommentSubmit={handleInlineCommentSubmit}
                   />
                 </div>
               </div>

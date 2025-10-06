@@ -147,6 +147,21 @@
   z-index: 5;
 }
 
+.postDetailReplyButton {
+  margin-left: auto;
+  border-radius: 999px;
+  font-weight: 600;
+  padding: 8px 18px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.postDetailReplyButton:hover,
+.postDetailReplyButton:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.16);
+  outline: none;
+}
+
 .postDetailBack {
   width: 40px;
   height: 40px;

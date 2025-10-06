@@ -2,7 +2,17 @@ import PostActions from "./PostActions";
 import PostComments from "./PostComments";
 import styles from "./Post.module.css";
 
-export default function Post({ post, onSelect, showComments = false, onOpenReply }) {
+export default function Post({
+  post,
+  onSelect,
+  showComments = false,
+  onOpenReply,
+  inlineComposerRef,
+  onComposerVisibilityChange,
+  inlineCommentValue,
+  onInlineCommentChange,
+  onInlineCommentSubmit,
+}) {
   const isInteractive = typeof onSelect === "function";
 
   const handleOpenReply = () => {
@@ -58,7 +68,14 @@ export default function Post({ post, onSelect, showComments = false, onOpenReply
         ) : null}
         <PostActions stats={post.stats} onReply={handleOpenReply} />
         {showComments ? (
-          <PostComments comments={post.comments} onCompose={handleOpenReply} />
+          <PostComments
+            comments={post.comments}
+            composerRef={inlineComposerRef}
+            onVisibilityChange={onComposerVisibilityChange}
+            value={inlineCommentValue}
+            onValueChange={onInlineCommentChange}
+            onSubmit={onInlineCommentSubmit}
+          />
         ) : null}
       </div>
     </article>

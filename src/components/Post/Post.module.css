@@ -99,6 +99,7 @@
   list-style: none;
 }
 
+
 .postActionButton {
   display: flex;
   align-items: center;
@@ -108,16 +109,15 @@
   font-size: 0.95rem;
   border-radius: 999px;
   padding: 8px 12px;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: color 0.2s ease, transform 0.2s ease;
   cursor: pointer;
   border: none;
   background: transparent;
 }
 
 .postActionButton:hover {
-  background-color: rgba(37, 99, 235, 0.1);
-  color: #1d4ed8;
+  color: #2563eb;
+  transform: translateY(-1px);
 }
 
 .postActionButton:focus-visible {
@@ -126,9 +126,7 @@
 }
 
 .postActionButtonActive {
-  background-color: var(--secondary-color, #0f172a);
-  color: #fff;
-  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.25);
+  color: var(--secondary-accent, #2563eb);
   transform: translateY(-1px);
 }
 
@@ -137,11 +135,11 @@
 }
 
 .postActionButtonActive .postActionIcon {
-  color: #fff;
+  color: var(--secondary-accent, #2563eb);
 }
 
 .postActionButtonActive .postActionCount {
-  color: #fff;
+  color: var(--secondary-accent, #2563eb);
 }
 
 .postActionCount {
@@ -175,7 +173,7 @@
 
 .commentComposer {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
   padding: 12px 16px;
   border-radius: 16px;
@@ -197,28 +195,26 @@
   text-transform: uppercase;
 }
 
-.commentPrompt {
+.commentField {
   flex: 1;
+}
+
+.commentInput {
+  width: 100%;
+  min-height: 64px;
   padding: 10px 16px;
-  text-align: left;
   font-size: 0.95rem;
-  color: var(--muted-text, #657786);
-  border-radius: 999px;
+  color: #1f2937;
+  border-radius: 12px;
   border: 1px solid rgba(37, 99, 235, 0.15);
   background-color: #fff;
-  transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  resize: vertical;
 }
 
-.commentPrompt:hover {
-  color: #1d4ed8;
-  border-color: rgba(37, 99, 235, 0.35);
-  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.12);
-}
-
-.commentPrompt:focus-visible {
+.commentInput:focus {
   outline: none;
-  border-color: rgba(37, 99, 235, 0.5);
+  border-color: rgba(37, 99, 235, 0.45);
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
 }
 
@@ -240,23 +236,17 @@
   outline: none;
 }
 
+.commentSubmit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
 .commentListWrapper {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  max-height: clamp(240px, 40vh, 420px);
-  overflow-y: auto;
-  padding-right: 6px;
-  scrollbar-gutter: stable;
-}
-
-.commentListWrapper::-webkit-scrollbar {
-  width: 6px;
-}
-
-.commentListWrapper::-webkit-scrollbar-thumb {
-  background-color: rgba(15, 23, 42, 0.15);
-  border-radius: 999px;
 }
 
 .commentList {

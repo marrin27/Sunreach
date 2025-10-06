@@ -156,7 +156,7 @@ export default function PostActions({ stats, onReply }) {
               type="button"
               className={`${styles.postActionButton} ${
                 isActive ? styles.postActionButtonActive : ""
-              }`}
+              } btn btn-link p-0 d-inline-flex align-items-center gap-2 flex items-center`}
               aria-label={`${label} (${formatCount(count)})`}
               title={label}
               onClick={handleClick}
