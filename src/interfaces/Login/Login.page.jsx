@@ -180,7 +180,7 @@ export default function LoginPage({ onLogin } = {}) {
                         />
                         <button
                           type="button"
-                          className="btn btn-link text-decoration-none position-absolute top-50 translate-middle-y end-0 me-2"
+                          className="btn text-decoration-none position-absolute top-50 translate-middle-y end-0 me-2"
                           onClick={() => setShowPassword((prev) => !prev)}
                           aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
                         >

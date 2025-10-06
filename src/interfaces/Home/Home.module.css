@@ -569,10 +569,6 @@
   word-break: break-all;
 }
 
-.attachmentLink:hover {
-  text-decoration: underline;
-}
-
 .attachmentRemove {
   width: 32px;
   height: 32px;

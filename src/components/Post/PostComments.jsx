@@ -144,7 +144,7 @@ export default function PostComments({
                   <div className={`${styles.commentActions} d-flex flex-wrap gap-3`}>
                     <button
                       type="button"
-                      className={`${styles.commentActionButton} btn btn-link p-0`}
+                      className={`${styles.commentActionButton} btn p-0`}
                       aria-label={`Me gusta (${comment.likes ?? 0})`}
                     >
                       <i className="fa-regular fa-thumbs-up" aria-hidden="true"></i>
@@ -152,13 +152,13 @@ export default function PostComments({
                     </button>
                     <button
                       type="button"
-                      className={`${styles.commentActionButton} btn btn-link p-0`}
+                      className={`${styles.commentActionButton} btn p-0`}
                       aria-label={`No me gusta (${comment.dislikes ?? 0})`}
                     >
                       <i className="fa-regular fa-thumbs-down" aria-hidden="true"></i>
                       <span>{formatCount(comment.dislikes ?? 0)}</span>
                     </button>
-                    <button type="button" className={`${styles.commentSecondaryAction} btn btn-link p-0`}>
+                    <button type="button" className={`${styles.commentSecondaryAction} btn p-0`}>
                       Responder
                     </button>
                   </div>
