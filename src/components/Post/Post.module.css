@@ -156,7 +156,6 @@
 
 .postActionButtonActive {
   color: #1d4ed8;
-  background-color: rgba(37, 99, 235, 0.16);
   transform: translateY(-1px);
 }
 
