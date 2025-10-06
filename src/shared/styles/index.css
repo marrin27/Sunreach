@@ -1,3 +1,14 @@
+:root {
+  --button-primary-color-start: #0f172a;
+  --button-primary-color-end: #2563eb;
+  --button-primary-gradient: linear-gradient(
+    135deg,
+    var(--button-primary-color-start),
+    var(--button-primary-color-end)
+  );
+  --button-primary-text-color: #ffffff;
+}
+
 html, body, #root {
   height: 100%;
 }

@@ -630,7 +630,7 @@ export default function HomePage({ onLogout } = {}) {
                 {!isInlineComposerVisible ? (
                   <button
                     type="button"
-                    className={`${styles.postDetailReplyButton} btn btn-outline-primary ms-auto`}
+                    className={styles.postDetailReplyButton}
                     onClick={() => handleOpenCommentComposer(selectedPost)}
                   >
                     Comentar

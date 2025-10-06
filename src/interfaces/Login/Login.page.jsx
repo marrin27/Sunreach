@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { loginWithEmail } from "./login.api";
+import styles from "./Login.module.css";
 
 const highlights = [
   {
@@ -203,13 +204,7 @@ export default function LoginPage({ onLogin } = {}) {
                     </div>
 
                     <button
-                      className="btn btn-lg w-100 d-flex align-items-center justify-content-center gap-2"
-                      style={{
-                        background: "linear-gradient(135deg, #0f172a, #1d4ed8)",
-                        border: "none",
-                        color: "#ffffff",
-                        fontWeight: 600,
-                      }}
+                      className={styles.submitButton}
                       type="submit"
                       disabled={!canSubmit || loading}
                     >
