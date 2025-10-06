@@ -205,13 +205,13 @@
 }
 
 .commentAvatar {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: #fff;
   background: linear-gradient(135deg, #0f172a, #1d4ed8);
@@ -261,7 +261,7 @@
   background: linear-gradient(135deg, var(--secondary-color, #0f172a), #1d4ed8);
   color: #fff;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .commentSubmit:hover,
@@ -274,7 +274,6 @@
 .commentSubmit:disabled {
   opacity: 0.55;
   cursor: not-allowed;
-  transform: none;
   box-shadow: none;
 }
 
@@ -287,7 +286,7 @@
 .commentList {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -295,14 +294,14 @@
 
 .commentItem {
   display: flex;
-  gap: 14px;
+  gap: 16px;
 }
 
 .commentBody {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .commentMeta {
@@ -346,7 +345,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
+  padding: 6px 14px;
   border-radius: 999px;
   border: none;
   background: transparent;
