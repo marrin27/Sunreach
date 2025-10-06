@@ -31,13 +31,6 @@ const ACTION_ITEMS = [
     activeIcon: "fa-solid fa-thumbs-down",
     interactive: true,
   },
-  {
-    key: "views",
-    label: "Visualizaciones",
-    icon: "fa-solid fa-chart-simple",
-    activeIcon: "fa-solid fa-chart-simple",
-    interactive: false,
-  },
 ];
 
 const TOGGLABLE_KEYS = new Set(["retweets", "likes", "dislikes"]);
@@ -156,12 +149,13 @@ export default function PostActions({ stats, onReply }) {
               type="button"
               className={`${styles.postActionButton} ${
                 isActive ? styles.postActionButtonActive : ""
-              } btn p-0 d-inline-flex align-items-center gap-2 flex items-center`}
+              }`}
               aria-label={`${label} (${formatCount(count)})`}
               title={label}
               onClick={handleClick}
               aria-pressed={isTogglable ? isActive : undefined}
               aria-haspopup={isReplyAction ? "dialog" : undefined}
+              data-action={key}
             >
               <i className={`${iconClass} ${styles.postActionIcon}`} aria-hidden="true"></i>
               <span className={styles.postActionCount}>{formatCount(count)}</span>
