@@ -418,7 +418,7 @@ export default function PostComments({
   if (!selectedComment) {
     return (
       <section
-        className={`${styles.commentsSection} tw-flex tw-flex-col tw-gap-6`}
+        className={`${styles.commentsSection} ${styles.commentListSection} tw-flex tw-flex-col tw-gap-6`}
         aria-label="Comentarios de la noticia"
       >
         <header className={styles.commentsHeader}>
@@ -452,7 +452,7 @@ export default function PostComments({
   return (
     <section
       className={`${styles.commentsSection} ${styles.commentThreadSection}`}
-      aria-label="Conversación del comentario seleccionado"
+      aria-label="Respuestas del comentario seleccionado"
     >
       <header className={styles.commentThreadHeader}>
         <button
@@ -464,32 +464,9 @@ export default function PostComments({
           <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
         </button>
         <h3 className={`${styles.commentsTitle} ${styles.commentThreadTitle}`}>
-          Comentario
+          Respuestas
         </h3>
       </header>
-
-      {post ? (
-        <article className={styles.commentThreadPost} aria-label="Publicación original">
-          <span className={`${styles.commentAvatar} rounded-circle`} aria-hidden="true">
-            {post.initials}
-          </span>
-          <div className={styles.commentThreadPostBody}>
-            <div className={styles.commentThreadPostMeta}>
-              <span className={styles.commentThreadPostDisplayName}>
-                {post.displayName}
-              </span>
-              <span className={styles.commentThreadPostHandle}>{post.handle}</span>
-              {post.time ? (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span className={styles.commentThreadPostTime}>{post.time}</span>
-                </>
-              ) : null}
-            </div>
-            <p className={styles.commentThreadPostText}>{post.text}</p>
-          </div>
-        </article>
-      ) : null}
 
       <article className={styles.commentThreadFocus} aria-label="Comentario seleccionado">
         <span className={`${styles.commentAvatar} rounded-circle`} aria-hidden="true">
