@@ -413,17 +413,6 @@
   gap: 16px;
 }
 
-.commentThreadHeaderInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.commentThreadCount {
-  font-size: 0.85rem;
-  color: var(--muted-text, #657786);
-}
-
 .commentThreadBackButton {
   width: 40px;
   height: 40px;
@@ -444,6 +433,10 @@
   background-color: rgba(37, 99, 235, 0.16);
   transform: translateX(-1px);
   outline: none;
+}
+
+.commentThreadTitle {
+  margin: 0;
 }
 
 .commentThreadPost {
@@ -513,14 +506,6 @@
 
 .commentThreadList {
   gap: 20px;
-}
-
-.commentThreadEmpty {
-  margin: 0;
-  padding: 32px 0;
-  text-align: center;
-  font-size: 0.95rem;
-  color: var(--muted-text, #657786);
 }
 
 .commentThreadEmpty {

@@ -250,7 +250,7 @@ export default function PostComments({
           className={`${styles.commentActionButton} ${
             isThreadActive ? styles.commentActionButtonActive : ""
           }`}
-          aria-label={`Subcomentarios (${formatNumber(totalReplies)})`}
+          aria-label={`Respuestas (${formatNumber(totalReplies)})`}
           aria-pressed={isThreadActive}
           onClick={(event) => {
             event.stopPropagation();
@@ -452,7 +452,7 @@ export default function PostComments({
   return (
     <section
       className={`${styles.commentsSection} ${styles.commentThreadSection}`}
-      aria-label="Subcomentarios del comentario seleccionado"
+      aria-label="Conversación del comentario seleccionado"
     >
       <header className={styles.commentThreadHeader}>
         <button
@@ -463,14 +463,9 @@ export default function PostComments({
         >
           <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
         </button>
-        <div className={styles.commentThreadHeaderInfo}>
-          <h3 className={styles.commentsTitle}>Subcomentarios</h3>
-          <span className={styles.commentThreadCount}>
-            {combinedReplies.length === 1
-              ? "1 subcomentario"
-              : `${combinedReplies.length} subcomentarios`}
-          </span>
-        </div>
+        <h3 className={`${styles.commentsTitle} ${styles.commentThreadTitle}`}>
+          Comentario
+        </h3>
       </header>
 
       {post ? (
@@ -589,7 +584,7 @@ export default function PostComments({
           </ul>
         ) : (
           <p className={styles.commentThreadEmpty}>
-            Aún no hay subcomentarios. Sé el primero en participar.
+            Aún no hay respuestas. Sé el primero en participar.
           </p>
         )}
       </div>
