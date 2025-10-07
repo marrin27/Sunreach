@@ -523,6 +523,14 @@
   color: var(--muted-text, #657786);
 }
 
+.commentThreadEmpty {
+  margin: 0;
+  padding: 32px 0;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--muted-text, #657786);
+}
+
 .commentEmpty {
   margin: 0;
   padding: 24px 0;
