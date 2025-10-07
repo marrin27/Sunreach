@@ -308,13 +308,20 @@ export default function PostComments({
                           handleReaction(comment.id, "likes");
                         }}
                       >
-                        <i className="fa-regular fa-thumbs-up" aria-hidden="true"></i>
+                        <i
+                          className={`${
+                            reaction.liked
+                              ? "fa-solid fa-thumbs-up"
+                              : "fa-regular fa-thumbs-up"
+                          }`}
+                          aria-hidden="true"
+                        ></i>
                         <span>{formatNumber(reaction.likes)}</span>
                       </button>
                       <button
                         type="button"
                         className={`${styles.commentActionButton} ${
-                          reaction.disliked ? styles.commentActionButtonDanger : ""
+                          reaction.disliked ? styles.commentActionButtonActive : ""
                         }`}
                         aria-label={`No me gusta (${formatNumber(reaction.dislikes)})`}
                         aria-pressed={reaction.disliked}
@@ -324,7 +331,14 @@ export default function PostComments({
                           handleReaction(comment.id, "dislikes");
                         }}
                       >
-                        <i className="fa-regular fa-thumbs-down" aria-hidden="true"></i>
+                        <i
+                          className={`${
+                            reaction.disliked
+                              ? "fa-solid fa-thumbs-down"
+                              : "fa-regular fa-thumbs-down"
+                          }`}
+                          aria-hidden="true"
+                        ></i>
                         <span>{formatNumber(reaction.dislikes)}</span>
                       </button>
                       <button
