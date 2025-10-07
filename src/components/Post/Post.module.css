@@ -179,6 +179,10 @@
   border-top: 1px solid var(--border-color, #e5e7eb);
 }
 
+.commentListSection {
+  animation: commentViewFade 0.24s ease;
+}
+
 .commentsHeader {
   display: flex;
   align-items: baseline;
@@ -405,6 +409,7 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
+  animation: commentViewSlide 0.28s ease;
 }
 
 .commentThreadHeader {
@@ -514,6 +519,30 @@
   text-align: center;
   font-size: 0.95rem;
   color: var(--muted-text, #657786);
+}
+
+@keyframes commentViewFade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes commentViewSlide {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .commentEmpty {
