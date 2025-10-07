@@ -75,6 +75,7 @@ export default function Post({
         <PostActions stats={post.stats} onReply={handleOpenReply} />
         {showComments ? (
           <PostComments
+            post={post}
             comments={post.comments}
             composerRef={inlineComposerRef}
             onVisibilityChange={onComposerVisibilityChange}
