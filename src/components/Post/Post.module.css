@@ -372,11 +372,7 @@
 
 .commentActionButtonActive,
 .commentActionButtonDanger {
-  background: var(
-    --button-primary-gradient,
-    linear-gradient(135deg, #0f172a, #2563eb)
-  );
-  color: var(--button-primary-text-color, #ffffff);
+  color: #1d4ed8;
   transform: translateY(-1px);
 }
 
