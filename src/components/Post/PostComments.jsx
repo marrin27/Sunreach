@@ -451,24 +451,31 @@ export default function PostComments({
 
   return (
     <section
-      className={`${styles.commentsSection} tw-flex tw-flex-col tw-gap-6`}
-      aria-label="Comentarios de la noticia"
+      className={`${styles.commentsSection} ${styles.commentThreadSection}`}
+      aria-label="Subcomentarios del comentario seleccionado"
     >
-      <header className={styles.commentsHeader}>
+      <header className={styles.commentThreadHeader}>
         <button
           type="button"
           className={styles.commentThreadBackButton}
           onClick={handleThreadClose}
+          aria-label="Volver a los comentarios"
         >
           <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-          <span>Volver</span>
         </button>
-        <h3 className={styles.commentsTitle}>Subcomentarios</h3>
+        <div className={styles.commentThreadHeaderInfo}>
+          <h3 className={styles.commentsTitle}>Subcomentarios</h3>
+          <span className={styles.commentThreadCount}>
+            {combinedReplies.length === 1
+              ? "1 subcomentario"
+              : `${combinedReplies.length} subcomentarios`}
+          </span>
+        </div>
       </header>
 
       {post ? (
         <article className={styles.commentThreadPost} aria-label="Publicación original">
-          <span className={styles.commentThreadPostAvatar} aria-hidden="true">
+          <span className={`${styles.commentAvatar} rounded-circle`} aria-hidden="true">
             {post.initials}
           </span>
           <div className={styles.commentThreadPostBody}>
@@ -493,7 +500,7 @@ export default function PostComments({
         <span className={`${styles.commentAvatar} rounded-circle`} aria-hidden="true">
           {selectedComment.initials}
         </span>
-        <div className={styles.commentThreadFocusBody}>
+        <div className={`${styles.commentBody} ${styles.commentThreadFocusBody}`}>
           <div className={styles.commentMeta}>
             <span className={styles.commentDisplayName}>
               {selectedComment.displayName}
@@ -516,16 +523,16 @@ export default function PostComments({
       </article>
 
       <form
-        className={styles.commentThreadComposer}
+        className={`${styles.commentComposer} ${styles.commentThreadComposer}`}
         onSubmit={(event) => handleSubcommentSubmit(event, selectedComment.id)}
       >
-        <span className={styles.commentThreadComposerAvatar} aria-hidden="true">
+        <span className={`${styles.commentAvatar} rounded-circle`} aria-hidden="true">
           {CURRENT_USER_INITIALS}
         </span>
-        <div className={styles.commentThreadComposerField}>
+        <div className={styles.commentField}>
           <textarea
             ref={threadComposerRef}
-            className={styles.commentThreadComposerTextarea}
+            className={styles.commentInput}
             placeholder={`Responder a ${selectedComment.displayName}`}
             value={subcommentDraft}
             onChange={(event) =>
@@ -533,10 +540,10 @@ export default function PostComments({
             }
             aria-label={`Responder a ${selectedComment.displayName}`}
           ></textarea>
-          <div className={styles.commentThreadComposerActions}>
+          <div className={styles.commentSubmitRow}>
             <button
               type="submit"
-              className={styles.commentThreadComposerSubmit}
+              className={styles.commentSubmit}
               disabled={!subcommentDraft.trim()}
             >
               Responder
@@ -547,29 +554,35 @@ export default function PostComments({
 
       <div className={styles.commentThreadListWrapper}>
         {combinedReplies.length > 0 ? (
-          <ul className={styles.commentThreadList}>
+          <ul className={`${styles.commentList} ${styles.commentThreadList}`}>
             {combinedReplies.map((reply) => (
-              <li key={reply.id} className={styles.commentThreadItem}>
+              <li key={reply.id} className={styles.commentItem}>
                 <span
-                  className={styles.commentThreadItemAvatar}
+                  className={`${styles.commentAvatar} rounded-circle`}
                   aria-hidden="true"
                 >
                   {reply.initials ?? CURRENT_USER_INITIALS}
                 </span>
-                <div className={styles.commentThreadItemBody}>
-                  <div className={styles.commentThreadItemMeta}>
-                    <span className={styles.commentThreadItemDisplayName}>
+                <div className={styles.commentBody}>
+                  <div className={styles.commentMeta}>
+                    <span className={styles.commentDisplayName}>
                       {reply.displayName}
                     </span>
-                    <span className={styles.commentThreadItemHandle}>
-                      {reply.handle}
+                    {reply.isVerified ? (
+                      <i
+                        className={`fa-solid fa-circle-check ${styles.commentVerifiedIcon}`}
+                        aria-label="Cuenta verificada"
+                      ></i>
+                    ) : null}
+                    <span className={styles.commentHandle}>
+                      {reply.handle ?? CURRENT_USER_HANDLE}
                     </span>
                     <span aria-hidden="true">·</span>
-                    <span className={styles.commentThreadItemTime}>
+                    <span className={styles.commentTime}>
                       {reply.relativeTime ?? reply.time}
                     </span>
                   </div>
-                  <p className={styles.commentThreadItemText}>{reply.text}</p>
+                  <p className={styles.commentText}>{reply.text}</p>
                 </div>
               </li>
             ))}
