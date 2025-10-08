@@ -94,6 +94,7 @@ export default function HomePage({ onLogout } = {}) {
   const [inlineCommentValue, setInlineCommentValue] = useState("");
   const [isInlineComposerVisible, setInlineComposerVisible] = useState(true);
   const fileInputRef = useRef(null);
+  const [topicValue, setTopicValue] = useState("");
 
   const posts = useMemo(
     () => postCollection.map((post) => decoratePost(post, timeReference)),
@@ -220,6 +221,7 @@ export default function HomePage({ onLogout } = {}) {
     setIsModalOpen(false);
     setContentValue("");
     setContentError(false);
+    setTopicValue("");
     setMediaItems((previous) => {
       previous.forEach((item) => {
         if (item.previewUrl) {
@@ -256,9 +258,18 @@ export default function HomePage({ onLogout } = {}) {
     const files = Array.from(event.target.files || []);
     if (!files.length) return;
 
+    const acceptedFiles = files.filter(
+      (file) => file.type.startsWith("image/") || file.type.startsWith("video/")
+    );
+
+    if (!acceptedFiles.length) {
+      event.target.value = "";
+      return;
+    }
+
     setMediaItems((previous) => [
       ...previous,
-      ...files.map((file, index) => ({
+      ...acceptedFiles.map((file, index) => ({
         id: `${Date.now()}-${index}`,
         name: file.name,
         type: file.type.startsWith("video") ? "video" : "image",
@@ -379,8 +390,7 @@ export default function HomePage({ onLogout } = {}) {
 
     setIsPublishingPost(true);
 
-    const formData = new FormData(event.target);
-    const topic = (formData.get("topic") || "").trim();
+    const topic = topicValue.trim();
 
     const payload = {
       topic: topic || null,
@@ -601,15 +611,12 @@ export default function HomePage({ onLogout } = {}) {
             className={styles.modal}
             role="dialog"
             aria-modal="true"
-            aria-labelledby="composer-modal-title"
+            aria-label="Añadir noticia"
             onClick={(event) => {
               event.stopPropagation();
             }}
           >
             <header className={styles.modalHeader}>
-              <span id="composer-modal-title" className={styles.modalTitle}>
-                Añadir noticia
-              </span>
               <button
                 type="button"
                 className={styles.modalClose}
@@ -620,82 +627,55 @@ export default function HomePage({ onLogout } = {}) {
               </button>
             </header>
             <form className={styles.modalForm} onSubmit={handleSubmit}>
-              <label className={styles.modalField}>
-                <span className={styles.modalFieldLabel}>Temática</span>
-                <input
-                  type="text"
-                  name="topic"
-                  placeholder="Ej. Política, Deportes, Tecnología"
-                />
-              </label>
-              <label
-                className={`${styles.modalField} ${contentError ? styles.modalFieldError : ""}`.trim()}
-              >
-                <span className={styles.modalFieldLabel}>
-                  Contenido de la noticia <span className={styles.requiredMark}>*</span>
+              <div className={styles.modalComposer}>
+                <span className={styles.modalComposerAvatar} aria-hidden="true">
+                  {CURRENT_USER.initials}
                 </span>
-                <textarea
-                  name="content"
-                  placeholder="Comparte los detalles principales..."
-                  rows={5}
-                  value={contentValue}
-                  onChange={(event) => {
-                    const { value } = event.target;
-                    setContentValue(value);
-                    if (value.trim()) {
-                      setContentError(false);
-                    }
-                  }}
-                  aria-invalid={contentError || undefined}
-                ></textarea>
-                <span className={styles.fieldHelper}>Este campo es obligatorio.</span>
-                {contentError ? (
-                  <span className={styles.fieldNote} role="alert">
-                    Describe la noticia. Este campo no puede quedar vacío.
-                  </span>
-                ) : null}
-              </label>
-              <div
-                className={`${styles.modalField} ${attachmentError ? styles.modalFieldError : ""}`.trim()}
-              >
-                <span className={styles.modalFieldLabel}>
-                  Recursos multimedia o enlaces <span className={styles.requiredMark}>*</span>
-                </span>
-                <div
-                  className={`${styles.attachmentArea} ${
-                    attachmentError ? styles.attachmentAreaError : ""
-                  }`.trim()}
-                  aria-invalid={attachmentError || undefined}
-                >
-                  <div className={styles.attachmentToolbar}>
-                    <button
-                      type="button"
-                      className={styles.attachmentButton}
-                      onClick={handleAddMediaClick}
-                      title="Añadir imagen o vídeo"
-                      aria-label="Añadir imagen o vídeo"
-                    >
-                      <i className="fa-solid fa-photo-film" aria-hidden="true"></i>
-                    </button>
-                    <input
-                      ref={fileInputRef}
-                      type="file"
-                      accept="image/*,video/*"
-                      multiple
-                      className={styles.hiddenInput}
-                      onChange={handleFilesSelected}
-                      tabIndex={-1}
-                    />
-                    <button
-                      type="button"
-                      className={styles.attachmentButton}
-                      onClick={handleToggleLinkInput}
-                      title="Añadir enlace"
-                      aria-label="Añadir enlace"
-                    >
-                      <i className="fa-solid fa-link" aria-hidden="true"></i>
-                    </button>
+                <div className={styles.modalComposerFields}>
+                  <div
+                    className={`${styles.modalContentField} ${
+                      contentError ? styles.modalContentFieldError : ""
+                    }`.trim()}
+                  >
+                    <textarea
+                      name="content"
+                      placeholder="Comparte los detalles principales..."
+                      rows={4}
+                      value={contentValue}
+                      onChange={(event) => {
+                        const { value } = event.target;
+                        setContentValue(value);
+                        if (value.trim()) {
+                          setContentError(false);
+                        }
+                      }}
+                      aria-invalid={contentError || undefined}
+                      className={styles.modalTextarea}
+                    ></textarea>
                   </div>
+                  <div className={styles.modalFieldFeedback}>
+                    {contentError ? (
+                      <span className={styles.modalError} role="alert">
+                        Describe la noticia. Este campo no puede quedar vacío.
+                      </span>
+                    ) : (
+                      <span className={styles.modalHelper}>Este campo es obligatorio.</span>
+                    )}
+                  </div>
+                  <label className={styles.modalTopicRow}>
+                    <span className={styles.modalTopicIcon} aria-hidden="true">
+                      <i className="fa-solid fa-tag"></i>
+                    </span>
+                    <span className={styles.modalTopicText}>Temática</span>
+                    <input
+                      type="text"
+                      name="topic"
+                      value={topicValue}
+                      onChange={(event) => setTopicValue(event.target.value)}
+                      placeholder="Añade la temática (Ej. Política, Deportes, Tecnología)"
+                      className={styles.modalTopicInput}
+                    />
+                  </label>
                   {isAddingLink ? (
                     <div className={styles.linkForm}>
                       <input
@@ -776,32 +756,66 @@ export default function HomePage({ onLogout } = {}) {
                     </ul>
                   ) : null}
                 </div>
-                <span className={styles.fieldHelper}>
+              </div>
+              <div className={styles.modalHints}>
+                <span className={styles.modalHelper}>
                   Añade al menos un recurso multimedia o un enlace.
                 </span>
                 {attachmentError ? (
-                  <span className={styles.fieldNote} role="alert">
+                  <span className={styles.modalError} role="alert">
                     Añade al menos un recurso multimedia o un enlace. Este campo no puede quedar vacío.
                   </span>
                 ) : null}
               </div>
               <div className={styles.modalFooter}>
-                <button
-                  type="button"
-                  className={`${styles.modalAction} ${styles.modalSecondary}`}
-                  onClick={handleCloseModal}
-                  disabled={isPublishingPost}
-                >
-                  Cancelar
-                </button>
-                <button
-                  type="submit"
-                  className={`${styles.modalAction} ${styles.modalPrimary}`}
-                  disabled={!canPublish || isPublishingPost}
-                  aria-disabled={!canPublish || isPublishingPost}
-                >
-                  {isPublishingPost ? "Publicando..." : "Publicar"}
-                </button>
+                <div className={styles.modalToolbar}>
+                  <button
+                    type="button"
+                    className={styles.attachmentButton}
+                    onClick={handleAddMediaClick}
+                    title="Añadir imagen o vídeo"
+                    aria-label="Añadir imagen o vídeo"
+                  >
+                    <i className="fa-regular fa-image" aria-hidden="true"></i>
+                  </button>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*,video/*"
+                    multiple
+                    className={styles.hiddenInput}
+                    onChange={handleFilesSelected}
+                    tabIndex={-1}
+                  />
+                  <button
+                    type="button"
+                    className={styles.attachmentButton}
+                    onClick={handleToggleLinkInput}
+                    title="Añadir enlace"
+                    aria-label="Añadir enlace"
+                    aria-pressed={isAddingLink}
+                  >
+                    <i className="fa-solid fa-link" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <div className={styles.modalActions}>
+                  <button
+                    type="button"
+                    className={`${styles.modalAction} ${styles.modalCancel}`}
+                    onClick={handleCloseModal}
+                    disabled={isPublishingPost}
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="submit"
+                    className={`${styles.modalAction} ${styles.modalPublish}`}
+                    disabled={!canPublish || isPublishingPost}
+                    aria-disabled={!canPublish || isPublishingPost}
+                  >
+                    {isPublishingPost ? "Publicando..." : "Publicar"}
+                  </button>
+                </div>
               </div>
             </form>
           </div>

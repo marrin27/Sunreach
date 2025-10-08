@@ -277,12 +277,71 @@ export default function PostComments({
     else setInternalValue(nextValue);
   };
 
-  const handleComposerSubmit = (e) => {
-    e.preventDefault();
-    if (isComposerSubmitting || !commentValue.trim()) return;
-    if (typeof onSubmit === "function") onSubmit(commentValue.trim(), post);
-    if (typeof onValueChange === "function") onValueChange("");
-    else setInternalValue("");
+  const ensureDraftHasMention = (draft = "", mention = "") => {
+    if (!mention) {
+      return draft;
+    }
+
+    const trimmedDraft = draft.trimStart();
+    if (
+      trimmedDraft.startsWith(mention) ||
+      trimmedDraft.startsWith(`${mention} `)
+    ) {
+      return draft;
+    }
+
+    const existingContent = draft.trim() ? ` ${draft.trim()}` : " ";
+    return `${mention}${existingContent}`;
+  };
+
+  const removeLeadingMention = (draft = "", mention = "") => {
+    if (!mention) {
+      return draft;
+    }
+
+    const trimmedStart = draft.trimStart();
+
+    if (!trimmedStart) {
+      return "";
+    }
+
+    if (trimmedStart === mention) {
+      return "";
+    }
+
+    if (trimmedStart.startsWith(`${mention} `)) {
+      return trimmedStart.slice(mention.length).trimStart();
+    }
+
+    return draft;
+  };
+
+  const handleChange = (event) => {
+    const nextValue = event.target.value;
+
+    if (typeof onValueChange === "function") {
+      onValueChange(nextValue);
+    } else {
+      setInternalValue(nextValue);
+    }
+  };
+
+  const handleComposerSubmit = (event) => {
+    event.preventDefault();
+
+    if (isComposerSubmitting || !commentValue.trim()) {
+      return;
+    }
+
+    if (typeof onSubmit === "function") {
+      onSubmit(commentValue.trim(), post);
+    }
+
+    if (typeof onValueChange === "function") {
+      onValueChange("");
+    } else {
+      setInternalValue("");
+    }
   };
 
   const handleComposerCancel = () => {
