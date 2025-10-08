@@ -190,6 +190,28 @@ export default function PostComments({
     return `${mention}${existingContent}`;
   };
 
+  const removeLeadingMention = (draft = "", mention = "") => {
+    if (!mention) {
+      return draft;
+    }
+
+    const trimmedStart = draft.trimStart();
+
+    if (!trimmedStart) {
+      return "";
+    }
+
+    if (trimmedStart === mention) {
+      return "";
+    }
+
+    if (trimmedStart.startsWith(`${mention} `)) {
+      return trimmedStart.slice(mention.length).trimStart();
+    }
+
+    return draft;
+  };
+
   const handleChange = (event) => {
     const nextValue = event.target.value;
 
@@ -329,25 +351,26 @@ export default function PostComments({
     setSubcommentDrafts((previous) => {
       const existingDraft = previous[commentId] ?? "";
 
-      if (!comment) {
+      if (
+        !comment ||
+        !activeReplyTarget ||
+        activeReplyTarget.commentId !== commentId ||
+        !activeReplyTarget.replyId
+      ) {
         return {
           ...previous,
           [commentId]: existingDraft,
         };
       }
 
-      const mention = formatMention(comment.handle, comment.displayName);
-
-      if (!existingDraft.trim() && mention) {
-        return {
-          ...previous,
-          [commentId]: `${mention} `,
-        };
-      }
+      const mentionToRemove = formatMention(
+        activeReplyTarget.handle,
+        activeReplyTarget.displayName
+      );
 
       return {
         ...previous,
-        [commentId]: existingDraft,
+        [commentId]: removeLeadingMention(existingDraft, mentionToRemove),
       };
     });
   };
@@ -414,9 +437,10 @@ export default function PostComments({
       activeReplyTarget && activeReplyTarget.commentId === commentId
         ? activeReplyTarget
         : null;
-    const mention = replyTarget
-      ? formatMention(replyTarget.handle, replyTarget.displayName)
-      : null;
+    const mention =
+      replyTarget?.replyId
+        ? formatMention(replyTarget.handle, replyTarget.displayName)
+        : null;
     const textWithMention = mention ? ensureDraftHasMention(draft, mention) : draft;
 
     const newReply = {
@@ -533,60 +557,79 @@ export default function PostComments({
     );
   };
 
-  const renderReplyActions = (commentId, reply, reaction) => (
-    <div className={styles.commentActions}>
-      <button
-        type="button"
-        className={styles.commentActionButton}
-        aria-label={`Responder a ${reply.displayName}`}
-        onClick={() => handleReplyTargetSelect(commentId, reply)}
-      >
-        <i
-          className={`fa-solid fa-reply ${styles.commentActionIcon}`}
-          aria-hidden="true"
-        ></i>
-        <span>Responder</span>
-      </button>
-      <button
-        type="button"
-        className={`${styles.commentActionButton} ${
-          reaction.liked ? styles.commentActionButtonActive : ""
-        }`}
-        aria-label={`Me gusta (${formatNumber(reaction.likes)})`}
-        aria-pressed={reaction.liked}
-        onClick={() => handleReplyReaction(commentId, reply.id, "likes")}
-      >
-        <i
-          className={`${
-            reaction.liked
-              ? "fa-solid fa-thumbs-up"
-              : "fa-regular fa-thumbs-up"
-          } ${styles.commentActionIcon}`}
-          aria-hidden="true"
-        ></i>
-        <span>{formatNumber(reaction.likes)}</span>
-      </button>
-      <button
-        type="button"
-        className={`${styles.commentActionButton} ${
-          reaction.disliked ? styles.commentActionButtonActive : ""
-        }`}
-        aria-label={`No me gusta (${formatNumber(reaction.dislikes)})`}
-        aria-pressed={reaction.disliked}
-        onClick={() => handleReplyReaction(commentId, reply.id, "dislikes")}
-      >
-        <i
-          className={`${
-            reaction.disliked
-              ? "fa-solid fa-thumbs-down"
-              : "fa-regular fa-thumbs-down"
-          } ${styles.commentActionIcon}`}
-          aria-hidden="true"
-        ></i>
-        <span>{formatNumber(reaction.dislikes)}</span>
-      </button>
-    </div>
-  );
+  const renderReplyActions = (commentId, reply, reaction) => {
+    const isActive =
+      activeReplyTarget?.commentId === commentId &&
+      activeReplyTarget?.replyId === reply.id;
+
+    return (
+      <div className={styles.commentActions}>
+        <button
+          type="button"
+          className={`${styles.commentActionButton} ${
+            styles.commentActionButtonIconOnly
+          } ${isActive ? styles.commentActionButtonActive : ""}`}
+          aria-label={`Responder a ${reply.displayName}`}
+          aria-pressed={isActive}
+          title={`Responder a ${reply.displayName}`}
+          onClick={() => {
+            if (isActive) {
+              handleCommentSelect(commentId);
+            } else {
+              handleReplyTargetSelect(commentId, reply);
+            }
+          }}
+        >
+          <i
+            className={`${
+              isActive
+                ? "fa-solid fa-comment-dots"
+                : "fa-regular fa-comment-dots"
+            } ${styles.commentActionIcon}`}
+            aria-hidden="true"
+          ></i>
+        </button>
+        <button
+          type="button"
+          className={`${styles.commentActionButton} ${
+            reaction.liked ? styles.commentActionButtonActive : ""
+          }`}
+          aria-label={`Me gusta (${formatNumber(reaction.likes)})`}
+          aria-pressed={reaction.liked}
+          onClick={() => handleReplyReaction(commentId, reply.id, "likes")}
+        >
+          <i
+            className={`${
+              reaction.liked
+                ? "fa-solid fa-thumbs-up"
+                : "fa-regular fa-thumbs-up"
+            } ${styles.commentActionIcon}`}
+            aria-hidden="true"
+          ></i>
+          <span>{formatNumber(reaction.likes)}</span>
+        </button>
+        <button
+          type="button"
+          className={`${styles.commentActionButton} ${
+            reaction.disliked ? styles.commentActionButtonActive : ""
+          }`}
+          aria-label={`No me gusta (${formatNumber(reaction.dislikes)})`}
+          aria-pressed={reaction.disliked}
+          onClick={() => handleReplyReaction(commentId, reply.id, "dislikes")}
+        >
+          <i
+            className={`${
+              reaction.disliked
+                ? "fa-solid fa-thumbs-down"
+                : "fa-regular fa-thumbs-down"
+            } ${styles.commentActionIcon}`}
+            aria-hidden="true"
+          ></i>
+          <span>{formatNumber(reaction.dislikes)}</span>
+        </button>
+      </div>
+    );
+  };
 
   const renderCommentList = () => (
     <>
@@ -721,9 +764,54 @@ export default function PostComments({
     activeReplyTarget && activeReplyTarget.commentId === selectedComment.id
       ? activeReplyTarget
       : null;
-  const replyPlaceholder = replyTarget?.displayName
-    ? `Responder a ${replyTarget.displayName}`
-    : `Responder a ${selectedComment.displayName}`;
+  const commentComposerTarget = replyTarget ?? {
+    commentId: selectedComment.id,
+    replyId: null,
+    displayName: selectedComment.displayName,
+    handle: selectedComment.handle,
+  };
+
+  const renderThreadComposer = (target) => {
+    if (!target || target.commentId !== selectedComment.id) {
+      return null;
+    }
+
+    const placeholder = target.replyId
+      ? `Responder a ${target.displayName}`
+      : `Responder a ${selectedComment.displayName}`;
+
+    return (
+      <form
+        className={`${styles.commentComposer} ${styles.commentThreadComposer}`}
+        onSubmit={(event) => handleSubcommentSubmit(event, selectedComment.id)}
+      >
+        <span className={`${styles.commentAvatar} rounded-circle`} aria-hidden="true">
+          {CURRENT_USER_INITIALS}
+        </span>
+        <div className={styles.commentField}>
+          <textarea
+            ref={threadComposerRef}
+            className={styles.commentInput}
+            placeholder={placeholder}
+            value={subcommentDraft}
+            onChange={(event) =>
+              handleSubcommentChange(selectedComment.id, event.target.value)
+            }
+            aria-label={placeholder}
+          ></textarea>
+          <div className={styles.commentSubmitRow}>
+            <button
+              type="submit"
+              className={styles.commentSubmit}
+              disabled={!subcommentDraft.trim()}
+            >
+              Responder
+            </button>
+          </div>
+        </div>
+      </form>
+    );
+  };
 
   return (
     <section
@@ -736,6 +824,7 @@ export default function PostComments({
           className={styles.commentThreadBackButton}
           onClick={handleThreadClose}
           aria-label="Volver a los comentarios"
+          title="Volver a los comentarios"
         >
           <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
         </button>
@@ -767,38 +856,13 @@ export default function PostComments({
           </div>
           <p className={styles.commentText}>{selectedComment.text}</p>
           {renderCommentActions(selectedComment, reaction, true)}
+          {commentComposerTarget && !commentComposerTarget.replyId ? (
+            <div className={styles.commentThreadComposerContainer}>
+              {renderThreadComposer(commentComposerTarget)}
+            </div>
+          ) : null}
         </div>
       </article>
-
-      <form
-        className={`${styles.commentComposer} ${styles.commentThreadComposer}`}
-        onSubmit={(event) => handleSubcommentSubmit(event, selectedComment.id)}
-      >
-        <span className={`${styles.commentAvatar} rounded-circle`} aria-hidden="true">
-          {CURRENT_USER_INITIALS}
-        </span>
-        <div className={styles.commentField}>
-          <textarea
-            ref={threadComposerRef}
-            className={styles.commentInput}
-            placeholder={replyPlaceholder}
-            value={subcommentDraft}
-            onChange={(event) =>
-              handleSubcommentChange(selectedComment.id, event.target.value)
-            }
-            aria-label={replyPlaceholder}
-          ></textarea>
-          <div className={styles.commentSubmitRow}>
-            <button
-              type="submit"
-              className={styles.commentSubmit}
-              disabled={!subcommentDraft.trim()}
-            >
-              Responder
-            </button>
-          </div>
-        </div>
-      </form>
 
       <div className={styles.commentThreadListWrapper}>
         {combinedReplies.length > 0 ? (
@@ -842,6 +906,11 @@ export default function PostComments({
                     </div>
                     <p className={styles.commentText}>{reply.text}</p>
                     {renderReplyActions(selectedComment.id, reply, replyReaction)}
+                    {replyTarget?.replyId === reply.id ? (
+                      <div className={styles.commentReplyComposerContainer}>
+                        {renderThreadComposer(replyTarget)}
+                      </div>
+                    ) : null}
                   </div>
                 </li>
               );

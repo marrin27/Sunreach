@@ -405,6 +405,14 @@
   font-size: 0.95rem;
 }
 
+.commentActionButtonIconOnly {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  justify-content: center;
+  gap: 0;
+}
+
 .commentThreadSection {
   display: flex;
   flex-direction: column;
@@ -518,6 +526,15 @@
 .commentThreadComposer {
   border: 1px solid rgba(15, 23, 42, 0.08);
   background-color: rgba(248, 250, 252, 0.85);
+}
+
+.commentThreadComposerContainer,
+.commentReplyComposerContainer {
+  margin-top: 12px;
+}
+
+.commentReplyComposerContainer .commentComposer {
+  background-color: rgba(255, 255, 255, 0.92);
 }
 
 .commentThreadListWrapper {
