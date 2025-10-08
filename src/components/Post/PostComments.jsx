@@ -240,6 +240,14 @@ export default function PostComments({
     }
   };
 
+  const handleComposerCancel = () => {
+    if (typeof onValueChange === "function") {
+      onValueChange("");
+    } else {
+      setInternalValue("");
+    }
+  };
+
   const handleReaction = (commentId, type) => {
     setCommentReactions((previous) => {
       const current = previous[commentId];
@@ -407,22 +415,21 @@ export default function PostComments({
     setSubcommentDrafts((previous) => {
       const currentDraft = previous[commentId] ?? "";
 
-      // ✅ Quitar cualquier @ previo antes de añadir el nuevo
-      const cleanedDraft = currentDraft.replace(/^@\S+\s*/, "");
-
-      // Si no hay texto, poner solo la mención
-      if (!cleanedDraft.trim()) {
+      if (!currentDraft.trim()) {
         return {
           ...previous,
           [commentId]: mention ? `${mention} ` : "",
         };
       }
 
-      // Si hay texto, anteponer solo la nueva mención
-      return {
-        ...previous,
-        [commentId]: `${mention} ${cleanedDraft.trim()}`,
-      };
+      if (mention && !currentDraft.trimStart().startsWith(mention)) {
+        return {
+          ...previous,
+          [commentId]: `${mention} ${currentDraft.trim()}`,
+        };
+      }
+
+      return previous;
     });
   };
 
@@ -475,6 +482,26 @@ export default function PostComments({
             }
           : current
       );
+    }
+  };
+
+  const handleSubcommentCancel = (commentId, shouldResetTarget = false) => {
+    setSubcommentDrafts((previous) => ({
+      ...previous,
+      [commentId]: "",
+    }));
+
+    if (
+      shouldResetTarget &&
+      selectedComment &&
+      selectedComment.id === commentId
+    ) {
+      setActiveReplyTarget({
+        commentId,
+        replyId: null,
+        displayName: selectedComment.displayName,
+        handle: selectedComment.handle,
+      });
     }
   };
 
@@ -656,6 +683,13 @@ export default function PostComments({
           ></textarea>
           <div className={styles.commentSubmitRow}>
             <button
+              type="button"
+              className={styles.commentCancel}
+              onClick={handleComposerCancel}
+            >
+              Cancelar
+            </button>
+            <button
               type="submit"
               className={styles.commentSubmit}
               disabled={!commentValue.trim()}
@@ -801,6 +835,15 @@ export default function PostComments({
             aria-label={placeholder}
           ></textarea>
           <div className={styles.commentSubmitRow}>
+            <button
+              type="button"
+              className={styles.commentCancel}
+              onClick={() =>
+                handleSubcommentCancel(selectedComment.id, Boolean(target.replyId))
+              }
+            >
+              Cancelar
+            </button>
             <button
               type="submit"
               className={styles.commentSubmit}
