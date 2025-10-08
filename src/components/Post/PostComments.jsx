@@ -118,6 +118,7 @@ function CommentComposerForm({
   onCancel,
   submitLabel,
   isSubmitDisabled,
+  isCancelDisabled = false,
 }) {
   return (
     <form
@@ -142,6 +143,7 @@ function CommentComposerForm({
             type="button"
             className={styles.commentCancel}
             onClick={onCancel}
+            disabled={isCancelDisabled}
           >
             Cancelar
           </button>
@@ -166,6 +168,7 @@ export default function PostComments({
   value,
   onValueChange,
   onSubmit,
+  isSubmitting: isComposerSubmitting = false,
 }) {
   const [internalValue, setInternalValue] = useState("");
   const [commentReactions, setCommentReactions] = useState(() =>
@@ -341,12 +344,12 @@ export default function PostComments({
   const handleComposerSubmit = (event) => {
     event.preventDefault();
 
-    if (!commentValue.trim()) {
+    if (isComposerSubmitting || !commentValue.trim()) {
       return;
     }
 
     if (typeof onSubmit === "function") {
-      onSubmit(commentValue.trim());
+      onSubmit(commentValue.trim(), post);
     }
 
     if (typeof onValueChange === "function") {
@@ -700,8 +703,9 @@ export default function PostComments({
         onChange={handleChange}
         onSubmit={handleComposerSubmit}
         onCancel={handleComposerCancel}
-        submitLabel="Comentar"
-        isSubmitDisabled={!commentValue.trim()}
+        submitLabel={isComposerSubmitting ? "Comentando..." : "Comentar"}
+        isSubmitDisabled={!commentValue.trim() || isComposerSubmitting}
+        isCancelDisabled={isComposerSubmitting}
       />
 
       <div className={styles.commentListWrapper}>

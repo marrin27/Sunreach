@@ -13,6 +13,7 @@ export default function Post({
   inlineCommentValue,
   onInlineCommentChange,
   onInlineCommentSubmit,
+  isInlineCommentSubmitting = false,
 }) {
   const isInteractive = typeof onSelect === "function";
 
@@ -82,6 +83,7 @@ export default function Post({
             value={inlineCommentValue}
             onValueChange={onInlineCommentChange}
             onSubmit={onInlineCommentSubmit}
+            isSubmitting={isInlineCommentSubmitting}
           />
         ) : null}
       </div>
