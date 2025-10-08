@@ -316,15 +316,6 @@ export default function PostComments({
     return draft;
   };
 
-  const handleChange = (event) => {
-    const nextValue = event.target.value;
-
-    if (typeof onValueChange === "function") {
-      onValueChange(nextValue);
-    } else {
-      setInternalValue(nextValue);
-    }
-  };
 
   const handleComposerSubmit = (event) => {
     event.preventDefault();
