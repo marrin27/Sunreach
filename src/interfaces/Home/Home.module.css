@@ -131,6 +131,17 @@
   padding-bottom: 32px;
 }
 
+.feedStatus {
+  padding: 32px 24px;
+  text-align: center;
+  color: var(--muted-text, #657786);
+  font-weight: 500;
+}
+
+.feedStatusError {
+  color: #b91c1c;
+}
+
 .postDetail {
   display: flex;
   flex-direction: column;
@@ -301,9 +312,9 @@
 
 .modal {
   background-color: #fff;
-  border-radius: 24px;
-  box-shadow: 0 30px 60px rgba(15, 23, 42, 0.2);
-  width: min(640px, 100%);
+  border-radius: 20px;
+  box-shadow: 0 30px 60px rgba(15, 23, 42, 0.18);
+  width: min(600px, 100%);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -311,145 +322,177 @@
 
 .modalHeader {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 24px;
+  justify-content: space-between;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--border-color);
 }
 
-.modalTitle {
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--secondary-color);
-}
-
 .modalClose {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
   border: none;
-  background: none;
-  font-size: 1.25rem;
-  color: var(--muted-text);
+  background: transparent;
+  color: var(--secondary-color);
   cursor: pointer;
-  transition: color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.modalClose:hover {
-  color: var(--secondary-color);
+.modalClose:hover,
+.modalClose:focus-visible {
+  background-color: rgba(37, 99, 235, 0.1);
+  color: #1d4ed8;
+  outline: none;
+  transform: rotate(90deg);
 }
 
 .modalForm {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  padding: 24px;
+  padding: 16px 20px 20px;
 }
 
-.modalField { 
+.modalComposer {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.modalComposerAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--secondary-color), #1e3a8a);
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.modalComposerFields {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
 }
 
-.modalFieldLabel {
-  font-weight: 600;
-  color: var(--secondary-color);
+.modalContentField {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 8px;
 }
 
-.requiredMark {
-  color: #ef4444;
-  margin-left: 4px;
+.modalContentFieldError {
+  border-bottom-color: #ef4444;
 }
 
-.fieldHelper {
-  font-size: 0.85rem;
-  color: var(--muted-text);
-}
-
-.modalField input,
-.modalField textarea {
+.modalTextarea {
   width: 100%;
-  border-radius: 16px;
-  border: 1px solid var(--border-color);
-  padding: 14px 16px;
-  font-size: 1rem;
+  border: none;
+  resize: none;
+  background: transparent;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--secondary-color);
   font-family: inherit;
-  resize: vertical;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  min-height: 140px;
 }
 
-.modalField input:focus,
-.modalField textarea:focus {
-  border-color: rgba(37, 99, 235, 0.7);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+.modalTextarea:focus {
   outline: none;
 }
 
-.modalFieldError input,
-.modalFieldError textarea {
-  border-color: #ef4444;
-  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
-}
-
-.modalFieldError input:focus,
-.modalFieldError textarea:focus {
-  border-color: #dc2626;
-  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.18);
-}
-
-.fieldNote {
+.modalFieldFeedback {
   font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+.modalHelper {
+  color: var(--muted-text);
+}
+
+.modalError {
   color: #ef4444;
 }
 
-.attachmentArea {
+.modalTopicRow {
   display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 16px;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
   border: 1px solid var(--border-color);
-  border-radius: 16px;
   background-color: #f8fafc;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  margin-top: 12px;
 }
 
-.attachmentArea:focus-within {
+.modalTopicRow:focus-within {
   border-color: rgba(37, 99, 235, 0.6);
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
-.attachmentAreaError {
-  border-color: #ef4444;
-  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2);
-  background-color: #fef2f2;
+.modalTopicIcon {
+  color: #1d4ed8;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modalTopicText {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--secondary-color);
+}
+
+.modalTopicInput {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 0.95rem;
+  color: var(--secondary-color);
+  font-family: inherit;
+}
+
+.modalTopicInput:focus {
+  outline: none;
 }
 
 .attachmentToolbar {
   display: flex;
+  align-items: center;
   gap: 12px;
 }
 
 .attachmentButton {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  border: 1px solid var(--border-color);
-  background-color: #f8fafc;
-  color: var(--secondary-color);
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: none;
+  background-color: rgba(37, 99, 235, 0.08);
+  color: #1d4ed8;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease,
-    transform 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .attachmentButton i {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
 }
 
 .attachmentButton:hover,
 .attachmentButton:focus-visible {
-  background-color: #e0e7ff;
-  border-color: #c7d2fe;
+  background-color: rgba(37, 99, 235, 0.18);
   color: #1e3a8a;
   outline: none;
   transform: translateY(-1px);
@@ -460,10 +503,26 @@
 }
 
 .linkForm {
-  margin-top: 16px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  background-color: #f8fafc;
+  margin-top: 12px;
+}
+
+.linkForm input {
+  border: none;
+  background: transparent;
+  font-size: 0.95rem;
+  color: var(--secondary-color);
+  font-family: inherit;
+}
+
+.linkForm input:focus {
+  outline: none;
 }
 
 .linkActions {
@@ -507,7 +566,7 @@
 .attachmentList {
   list-style: none;
   padding: 0;
-  margin: 16px 0 0;
+  margin: 12px 0 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -517,16 +576,16 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 12px 16px;
+  padding: 12px 14px;
   border-radius: 16px;
-  border: 1px solid var(--border-color);
+  border: 1px solid rgba(148, 163, 184, 0.35);
   background-color: #f8fafc;
 }
 
 .attachmentPreview {
-  width: 84px;
-  height: 84px;
-  border-radius: 16px;
+  width: 80px;
+  height: 80px;
+  border-radius: 14px;
   overflow: hidden;
   background: #0f172a;
   display: flex;
@@ -559,8 +618,8 @@
   width: 32px;
   height: 32px;
   border-radius: 10px;
-  background-color: #e0e7ff;
-  color: #1e3a8a;
+  background-color: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -609,56 +668,83 @@
   outline: none;
 }
 
+.modalHints {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  margin-top: 14px;
+}
+
 .modalFooter {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+.modalToolbar {
+  display: flex;
+  align-items: center;
   gap: 12px;
-  padding-top: 8px;
+}
+
+.modalActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .modalAction {
-  padding: 12px 24px;
+  padding: 10px 22px;
   border-radius: 999px;
   font-weight: 600;
   border: none;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease,
-    color 0.2s ease;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 .modalAction:hover {
   transform: translateY(-1px);
-  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.16);
 }
 
-.modalSecondary {
-  background-color: transparent;
+.modalCancel {
+  background: transparent;
   color: var(--secondary-color);
-  border: 1px solid rgba(15, 23, 42, 0.15);
+  border: 1px solid rgba(15, 23, 42, 0.12);
 }
 
-.modalSecondary:hover {
+.modalCancel:hover,
+.modalCancel:focus-visible {
   background-color: rgba(15, 23, 42, 0.05);
+  outline: none;
 }
 
-.modalPrimary {
+.modalPublish {
   background: var(
     --button-primary-gradient,
     linear-gradient(135deg, #0f172a, #2563eb)
   );
   color: var(--button-primary-text-color, #ffffff);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.25);
 }
 
-.modalPrimary:hover {
-  box-shadow: 0 18px 36px rgba(37, 99, 235, 0.35);
+.modalPublish:hover,
+.modalPublish:focus-visible {
+  box-shadow: 0 18px 32px rgba(37, 99, 235, 0.3);
+  outline: none;
 }
 
 .modalAction:disabled,
 .modalAction[aria-disabled="true"] {
   opacity: 0.5;
   cursor: not-allowed;
-  box-shadow: none;
   transform: none;
+  box-shadow: none;
 }
 
 .commentModalOverlay {
@@ -815,19 +901,30 @@
   border: none;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease,
-    color 0.2s ease;
+    color 0.2s ease, border-color 0.2s ease;
 }
 
 .commentModalSecondary {
-  background-color: rgba(15, 23, 42, 0.08);
+  background-color: #ffffff;
   color: #0f172a;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  box-shadow: none;
 }
 
 .commentModalSecondary:hover,
 .commentModalSecondary:focus-visible {
-  background-color: rgba(15, 23, 42, 0.12);
+  color: #1d4ed8;
+  border-color: rgba(37, 99, 235, 0.45);
+  background-color: rgba(59, 130, 246, 0.08);
   transform: translateY(-1px);
   outline: none;
+}
+
+.commentModalSecondary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  border-color: rgba(148, 163, 184, 0.4);
+  transform: none;
 }
 
 .commentModalPrimary {

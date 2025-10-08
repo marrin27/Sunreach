@@ -1,8 +1,13 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import styles from "./Home.module.css";
 import { Post } from "../../components/Post";
 import { formatRelativeTime } from "../../shared/utils/date";
+import {
+  createPost,
+  createPostComment,
+  listPosts,
+} from "./home.api";
 
 const navItems = [
   { icon: "fa-solid fa-house",          label: "Inicio",       active: true },
@@ -15,614 +20,16 @@ const navItems = [
   { icon: "fa-solid fa-ellipsis",       label: "Más" },
 ];
 
-const now = Date.now();
+const CURRENT_USER = {
+  displayName: "Redacción 24/7",
+  handle: "@tu_redaccion",
+  initials: "TU",
+};
 
-const minutesAgo = (value) => new Date(now - value * 60 * 1000).toISOString();
-const hoursAgo = (value) => new Date(now - value * 60 * 60 * 1000).toISOString();
-const daysAgo = (value) => new Date(now - value * 24 * 60 * 60 * 1000).toISOString();
-
-function decorateComment(comment, currentNow) {
-  return {
-    ...comment,
-    time: formatRelativeTime(comment.postedAt, { now: currentNow }),
-    replies: (comment.replies ?? []).map((reply) => ({
-      ...reply,
-      time: formatRelativeTime(reply.postedAt, { now: currentNow }),
-    })),
-  };
-}
-
-function decoratePost(post, currentNow) {
-  return {
-    ...post,
-    time: formatRelativeTime(post.postedAt, { now: currentNow }),
-    comments: (post.comments ?? []).map((comment) => decorateComment(comment, currentNow)),
-  };
-}
-
-const basePosts = [
-  {
-    id: 1,
-    displayName: "Agencia Global",
-    handle: "@agenciaglobal",
-    initials: "AG",
-    tone: "Última hora",
-    postedAt: minutesAgo(95),
-    text:
-      "🚨 Actualización | La cumbre energética en Bruselas termina con un preacuerdo para limitar el precio del gas destinado a generación eléctrica. Los negociadores aseguran que habrá revisión trimestral y cláusula de emergencia para invierno.",
-    media:
-      "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80",
-    stats: { replies: 143, retweets: 321, likes: 1284, dislikes: 37, views: 98200 },
-    comments: [
-      {
-        id: "1-1",
-        displayName: "Lara Campos",
-        handle: "@laracampos",
-        initials: "LC",
-        postedAt: minutesAgo(82),
-        text: "Ojo al dato: el borrador incluye objetivos vinculantes de eficiencia. Esto puede cambiar el plan de inversiones de las eléctricas en 2024.",
-        likes: 214,
-        dislikes: 4,
-        isVerified: true,
-        replies: [
-          {
-            id: "1-1-1",
-            displayName: "DataHub Energy",
-            handle: "@datahub_energy",
-            initials: "DE",
-            postedAt: minutesAgo(74),
-            text: "Estamos actualizando la hoja de cálculo en vivo con el detalle de consumo previsto por país.",
-            likes: 61,
-            dislikes: 1,
-          },
-          {
-            id: "1-1-2",
-            displayName: "María Grid",
-            handle: "@maria_grid",
-            initials: "MG",
-            postedAt: minutesAgo(71),
-            text: "Las comercializadoras ya piden webinar urgente con la CNMC para saber cómo reportar el nuevo tope.",
-            likes: 43,
-            dislikes: 0,
-          },
-          {
-            id: "1-1-3",
-            displayName: "Economía Pública",
-            handle: "@ec_publica",
-            initials: "EP",
-            postedAt: minutesAgo(69),
-            text: "Si fijan revisión trimestral habrá que reescribir todos los presupuestos autonómicos de energía.",
-            likes: 52,
-            dislikes: 2,
-          },
-        ],
-      },
-      {
-        id: "1-2",
-        displayName: "Gabriel S.",
-        handle: "@gabrielstream",
-        initials: "GS",
-        postedAt: minutesAgo(68),
-        text: "¿Algún país se opuso? Porque si Alemania duda, esto no pasa del titular.",
-        likes: 131,
-        dislikes: 12,
-        replies: [
-          {
-            id: "1-2-1",
-            displayName: "Analítica Bruselas",
-            handle: "@an_brussels",
-            initials: "AB",
-            postedAt: minutesAgo(66),
-            text: "Polonia pidió salvaguarda para industrias intensivas. Alemania se sumó si hay auditoría semestral.",
-            likes: 38,
-            dislikes: 4,
-          },
-          {
-            id: "1-2-2",
-            displayName: "Foro Energético",
-            handle: "@foro_ener",
-            initials: "FE",
-            postedAt: minutesAgo(63),
-            text: "Atentos al anexo tercero: fija cupo de importaciones LNG con prima especial hasta marzo.",
-            likes: 29,
-            dislikes: 3,
-          },
-        ],
-      },
-      {
-        id: "1-3",
-        displayName: "Periodismo Sin Filtro",
-        handle: "@psinfiltro",
-        initials: "PF",
-        postedAt: minutesAgo(59),
-        text: "El compromiso real será cuánto inviertan en infraestructura para almacenamiento. Seguimos el minuto a minuto.",
-        likes: 87,
-        dislikes: 3,
-        replies: [
-          {
-            id: "1-3-1",
-            displayName: "Almacena Datos",
-            handle: "@almacena_datos",
-            initials: "AD",
-            postedAt: minutesAgo(55),
-            text: "El borrador fija 2.400 millones para depósitos subterráneos. Falta ver cómo lo financian.",
-            likes: 41,
-            dislikes: 1,
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 2,
-    displayName: "Radar Deportivo",
-    handle: "@radardeportivo",
-    initials: "RD",
-    tone: "Deportes",
-    postedAt: hoursAgo(4),
-    text:
-      "McLaren confirma que mantendrá la especificación aerodinámica de Singapur para Austin. Norris dijo en conferencia que prefieren sacrificar recta por estabilidad en curvas medias. El box ya prueba nuevo piso con sensores de presión.",
-    media:
-      "https://images.unsplash.com/photo-1615309662473-4e7f1d7c1589?auto=format&fit=crop&w=1200&q=80",
-    stats: { replies: 96, retweets: 205, likes: 1897, dislikes: 22, views: 154200 },
-    comments: [
-      {
-        id: "2-1",
-        displayName: "Helena PitLane",
-        handle: "@helenapitlane",
-        initials: "HP",
-        postedAt: hoursAgo(3.4),
-        text: "El nuevo piso reduce 0.18s por vuelta según telemetría interna. Van con todo para cerrar subcampeonato.",
-        likes: 256,
-        dislikes: 8,
-        replies: [
-          {
-            id: "2-1-1",
-            displayName: "Tobias Analytics",
-            handle: "@tobiracing",
-            initials: "TA",
-            postedAt: hoursAgo(3.2),
-            text: "Confirmado en la planilla FIA: sensor en eje trasero para estudiar degradación en stint largo.",
-            likes: 48,
-            dislikes: 0,
-          },
-          {
-            id: "2-1-2",
-            displayName: "Boxes Latam",
-            handle: "@boxeslatam",
-            initials: "BL",
-            postedAt: hoursAgo(3.1),
-            text: "La telemetría filtrada muestra mejora de tracción en curva 11. McLaren lo probará en simulador nocturno.",
-            likes: 32,
-            dislikes: 1,
-          },
-          {
-            id: "2-1-3",
-            displayName: "Ingeniera PitWall",
-            handle: "@pitwall_ing",
-            initials: "PI",
-            postedAt: hoursAgo(3),
-            text: "Atentos a los sensores de presión: si llueve en Austin tocará recalibrar el ala trasera.",
-            likes: 27,
-            dislikes: 2,
-          },
-        ],
-      },
-      {
-        id: "2-2",
-        displayName: "Marcos L.",
-        handle: "@mlaposta",
-        initials: "ML",
-        postedAt: hoursAgo(3),
-        text: "Ferrari probó algo similar en Monza y terminaron desmontándolo. O se adaptan rápido o pierden viernes entero.",
-        likes: 142,
-        dislikes: 17,
-        replies: [
-          {
-            id: "2-2-1",
-            displayName: "Racing Data",
-            handle: "@racingdata",
-            initials: "RD",
-            postedAt: hoursAgo(2.9),
-            text: "La correlación túnel-pista fue 0.78 en Monza. Si McLaren clava Austin, Ferrari tendrá que copiar mapa.",
-            likes: 24,
-            dislikes: 3,
-          },
-        ],
-      },
-      {
-        id: "2-3",
-        displayName: "Claudia Timing",
-        handle: "@ctiming",
-        initials: "CT",
-        postedAt: hoursAgo(2.5),
-        text: "Horner dijo en la radio que mirarán onboard de Norris para Qualy. Esto ya es guerra fría aerodinámica.",
-        likes: 119,
-        dislikes: 9,
-        replies: [
-          {
-            id: "2-3-1",
-            displayName: "FanGarage",
-            handle: "@fangarage",
-            initials: "FG",
-            postedAt: hoursAgo(2.3),
-            text: "Checo también pidió cámara térmica. Quieren ver cómo gestiona McLaren el blistering.",
-            likes: 21,
-            dislikes: 2,
-          },
-          {
-            id: "2-3-2",
-            displayName: "Laura Overcut",
-            handle: "@lauraovercut",
-            initials: "LO",
-            postedAt: hoursAgo(2.1),
-            text: "Si cae safety temprano, la estrategia de Norris es doble parada. Se filtró briefing interno.",
-            likes: 19,
-            dislikes: 1,
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 3,
-    displayName: "Investigación Ciudadana",
-    handle: "@investigacionciudadana",
-    initials: "IC",
-    tone: "Contexto",
-    postedAt: hoursAgo(7.5),
-    text:
-      "Publicamos el especial sobre el negocio de la vivienda turística: 30 entrevistas, 12 bases de datos cruzadas y visualizaciones interactivas para entender cómo cambió el alquiler en el centro en cinco años.",
-    stats: { replies: 211, retweets: 512, likes: 2784, dislikes: 44, views: 209300 },
-    comments: [
-      {
-        id: "3-1",
-        displayName: "Mapas Urbanos",
-        handle: "@mapasurbanos",
-        initials: "MU",
-        postedAt: hoursAgo(6.8),
-        text: "El mapa comparativo 2019 vs 2023 es brutal. Gracias por liberar los datos en CSV.",
-        likes: 401,
-        dislikes: 6,
-        replies: [
-          {
-            id: "3-1-1",
-            displayName: "GeoLab",
-            handle: "@geolab_io",
-            initials: "GL",
-            postedAt: hoursAgo(6.5),
-            text: "Importamos las capas a QGIS y ya vemos correlación con licencias turísticas.",
-            likes: 58,
-            dislikes: 2,
-          },
-        ],
-      },
-      {
-        id: "3-2",
-        displayName: "Irene Housing",
-        handle: "@irene_housing",
-        initials: "IH",
-        postedAt: hoursAgo(6.2),
-        text: "Ya tengo cita con inquilinos para comentar el reportaje. Las cifras por barrio explican por qué suben los desahucios.",
-        likes: 318,
-        dislikes: 11,
-        replies: [
-          {
-            id: "3-2-1",
-            displayName: "Frente Vecinal",
-            handle: "@frentevecinal",
-            initials: "FV",
-            postedAt: hoursAgo(5.9),
-            text: "Vamos a usarlo en la asamblea del sábado. Gracias por el acceso anticipado.",
-            likes: 77,
-            dislikes: 2,
-          },
-          {
-            id: "3-2-2",
-            displayName: "Observatorio Alquiler",
-            handle: "@obsalquiler",
-            initials: "OA",
-            postedAt: hoursAgo(5.7),
-            text: "El dataset incluye hipotecas por distrito. Eso permite cruzar con los desalojos de 2022.",
-            likes: 49,
-            dislikes: 1,
-          },
-        ],
-      },
-      {
-        id: "3-3",
-        displayName: "Nuria Reporter",
-        handle: "@nuriReporter",
-        initials: "NR",
-        postedAt: hoursAgo(5.5),
-        text: "Dejen fijo el gráfico de inversión extranjera. Da contexto a la historia de Airbnb en Latinoamérica.",
-        likes: 195,
-        dislikes: 5,
-        replies: [
-          {
-            id: "3-3-1",
-            displayName: "Datos Turismo",
-            handle: "@datos_turismo",
-            initials: "DT",
-            postedAt: hoursAgo(5.2),
-            text: "Les mandamos comparativa con Lisboa y Ciudad de México para complementar la historia.",
-            likes: 33,
-            dislikes: 0,
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 4,
-    displayName: "Clima en Directo",
-    handle: "@clima_directo",
-    initials: "CD",
-    tone: "Tiempo real",
-    postedAt: minutesAgo(35),
-    text:
-      "Radar actualizado: el frente frío deja precipitaciones intensas en Galicia y desplazará las tormentas hacia León durante la madrugada. Protección Civil pide evitar desplazamientos en carreteras secundarias.",
-    media:
-      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80",
-    stats: { replies: 64, retweets: 138, likes: 932, dislikes: 14, views: 88400 },
-    comments: [
-      {
-        id: "4-1",
-        displayName: "Meteo Ourense",
-        handle: "@meteoourense",
-        initials: "MO",
-        postedAt: minutesAgo(28),
-        text: "Confirmamos ráfagas de 90 km/h en la estación del puerto. Subimos vídeo en breve.",
-        likes: 173,
-        dislikes: 3,
-        replies: [
-          {
-            id: "4-1-1",
-            displayName: "Alertas Galicia",
-            handle: "@alertas_gal",
-            initials: "AG",
-            postedAt: minutesAgo(26),
-            text: "Protección Civil despliega generadores en A Gudiña. Aviso naranja hasta las 05:00.",
-            likes: 36,
-            dislikes: 1,
-          },
-        ],
-      },
-      {
-        id: "4-2",
-        displayName: "Camila Tráfico",
-        handle: "@camilatrafic",
-        initials: "CT",
-        postedAt: minutesAgo(24),
-        text: "La A-52 ya tiene desvío preventivo. Eviten salir si no es imprescindible.",
-        likes: 142,
-        dislikes: 7,
-        replies: [
-          {
-            id: "4-2-1",
-            displayName: "DGT Noroeste",
-            handle: "@dgt_noroeste",
-            initials: "DN",
-            postedAt: minutesAgo(22),
-            text: "Se habilita carril reversible entre Verín y Xinzo. Actualizaremos cada 30 minutos.",
-            likes: 28,
-            dislikes: 1,
-          },
-        ],
-      },
-      {
-        id: "4-3",
-        displayName: "Edu Meteo",
-        handle: "@edumeteo",
-        initials: "EM",
-        postedAt: minutesAgo(20),
-        text: "Gracias por el radar en tiempo real. La celda llega a Ponferrada a las 23:40 según modelo WRF.",
-        likes: 121,
-        dislikes: 2,
-        replies: [
-          {
-            id: "4-3-1",
-            displayName: "Radar Castilla",
-            handle: "@radarcastilla",
-            initials: "RC",
-            postedAt: minutesAgo(18),
-            text: "El modelo ICON coincide con WRF. Se espera granizo mediano en El Bierzo.",
-            likes: 23,
-            dislikes: 0,
-          },
-          {
-            id: "4-3-2",
-            displayName: "Meteo Lugo",
-            handle: "@meteolugo",
-            initials: "ML",
-            postedAt: minutesAgo(16),
-            text: "Nuestra estación marca 12 litros en 20 minutos. Alerta en comarcas interiores.",
-            likes: 19,
-            dislikes: 0,
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 5,
-    displayName: "TecnoFiles",
-    handle: "@tecnofiles",
-    initials: "TF",
-    tone: "Tecnología",
-    postedAt: daysAgo(1),
-    text:
-      "Meta adelantó en exclusiva que probará etiquetas obligatorias para contenidos generados por IA en Stories. El test inicial cubre 12 países y tendrá revisión en vivo con moderadores regionales.",
-    stats: { replies: 178, retweets: 402, likes: 2190, dislikes: 58, views: 302500 },
-    comments: [
-      {
-        id: "5-1",
-        displayName: "Noelia Codes",
-        handle: "@noeliacodes",
-        initials: "NC",
-        postedAt: hoursAgo(19),
-        text: "Esto obliga a TikTok a mover ficha en disclosure. Revisen la letra pequeña: penalización si ocultas procedencia.",
-        likes: 267,
-        dislikes: 15,
-        isVerified: true,
-        replies: [
-          {
-            id: "5-1-1",
-            displayName: "LegalTech Now",
-            handle: "@legaltechnow",
-            initials: "LN",
-            postedAt: hoursAgo(18.7),
-            text: "El contrato piloto obliga a etiquetar antes de las 24 horas o se suspende la cuenta publicitaria.",
-            likes: 46,
-            dislikes: 2,
-          },
-        ],
-      },
-      {
-        id: "5-2",
-        displayName: "Streaming Insider",
-        handle: "@streaming_ins",
-        initials: "SI",
-        postedAt: hoursAgo(18.4),
-        text: "Las agencias ya piden dashboard compartido para revisar cuántas piezas detectó la IA. Buen paso.",
-        likes: 189,
-        dislikes: 9,
-        replies: [
-          {
-            id: "5-2-1",
-            displayName: "MarTech Club",
-            handle: "@martech_club",
-            initials: "MC",
-            postedAt: hoursAgo(18.1),
-            text: "Meta incluirá alerta push para creativos cuando el clasificador marque una historia como IA.",
-            likes: 28,
-            dislikes: 1,
-          },
-        ],
-      },
-      {
-        id: "5-3",
-        displayName: "Javi Moderador",
-        handle: "@javier_mod",
-        initials: "JM",
-        postedAt: hoursAgo(17.9),
-        text: "Trabajo en el piloto. El etiquetado se añade en menos de 45 segundos tras subir la historia.",
-        likes: 165,
-        dislikes: 6,
-        replies: [
-          {
-            id: "5-3-1",
-            displayName: "IA Policies",
-            handle: "@iapolicies",
-            initials: "IP",
-            postedAt: hoursAgo(17.5),
-            text: "¿Aplicará también a reels patrocinados? El documento interno lo deja en manos del anunciante.",
-            likes: 24,
-            dislikes: 2,
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 6,
-    displayName: "Cultura Urbana",
-    handle: "@culturaurbana",
-    initials: "CU",
-    tone: "Cultura",
-    postedAt: hoursAgo(10.5),
-    text:
-      "El festival Sonidos del Barrio suma a Trueno, Villano Antillano y Ana Tijoux para el cierre del domingo. Habrá streaming multicámara y acceso libre a archivo de sesiones anteriores.",
-    media:
-      "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=1200&q=80",
-    stats: { replies: 87, retweets: 245, likes: 1734, dislikes: 19, views: 133800 },
-    comments: [
-      {
-        id: "6-1",
-        displayName: "Agenda Indie",
-        handle: "@agenda_indie",
-        initials: "AI",
-        postedAt: hoursAgo(9.8),
-        text: "Se agotan los abonos de domingo. El streaming será vía app municipal y YouTube simultáneo.",
-        likes: 203,
-        dislikes: 5,
-        replies: [
-          {
-            id: "6-1-1",
-            displayName: "Ticket Radar",
-            handle: "@ticketradar",
-            initials: "TR",
-            postedAt: hoursAgo(9.5),
-            text: "Confirman segunda tanda de entradas el viernes a las 10:00. Venta sólo online.",
-            likes: 31,
-            dislikes: 1,
-          },
-        ],
-      },
-      {
-        id: "6-2",
-        displayName: "Lupe en Vivo",
-        handle: "@lupeenvivo",
-        initials: "LV",
-        postedAt: hoursAgo(9.1),
-        text: "Necesitamos mapa de escenarios. ¿Lo publican mañana?",
-        likes: 118,
-        dislikes: 7,
-        replies: [
-          {
-            id: "6-2-1",
-            displayName: "Cultura Joven",
-            handle: "@culturajoven",
-            initials: "CJ",
-            postedAt: hoursAgo(8.9),
-            text: "El área de prensa dijo que suben PDF interactivo con accesos y horarios nocturnos.",
-            likes: 22,
-            dislikes: 1,
-          },
-          {
-            id: "6-2-2",
-            displayName: "Mapa Festival",
-            handle: "@mapafestival",
-            initials: "MF",
-            postedAt: hoursAgo(8.8),
-            text: "Preparando versión en Google Maps con rutas accesibles. La compartimos en unas horas.",
-            likes: 18,
-            dislikes: 0,
-          },
-        ],
-      },
-      {
-        id: "6-3",
-        displayName: "Santiago Crew",
-        handle: "@santiagocrew",
-        initials: "SC",
-        postedAt: hoursAgo(8.7),
-        text: "El documental del año pasado quedó libre en Vimeo. Buenísima decisión sumar archivo.",
-        likes: 149,
-        dislikes: 6,
-        replies: [
-          {
-            id: "6-3-1",
-            displayName: "Archivo Sonidos",
-            handle: "@archivosonidos",
-            initials: "AS",
-            postedAt: hoursAgo(8.4),
-            text: "Estamos remasterizando los shows de Trueno de 2022. Van a quedar en 4K.",
-            likes: 26,
-            dislikes: 1,
-          },
-        ],
-      },
-    ],
-  },
-];
-
-const posts = basePosts.map((post) => decoratePost(post, now));
-
-function Composer({ onOpenModal }) {
+function Composer({ onOpenModal, initials = CURRENT_USER.initials }) {
   return (
     <div className={styles.composer}>
-      <span className={styles.composerAvatar}>NM</span>
+      <span className={styles.composerAvatar}>{initials}</span>
       <div className={styles.composerBody}>
         <button
           type="button"
@@ -643,7 +50,35 @@ function Composer({ onOpenModal }) {
   );
 }
 
+function decorateComment(comment, currentNow) {
+  return {
+    ...comment,
+    time: formatRelativeTime(comment.postedAt, { now: currentNow }),
+    replies: (comment.replies ?? []).map((reply) => ({
+      ...reply,
+      time: formatRelativeTime(reply.postedAt, { now: currentNow }),
+    })),
+  };
+}
+
+function decoratePost(post, currentNow) {
+  return {
+    ...post,
+    time: formatRelativeTime(post.postedAt, { now: currentNow }),
+    comments: (post.comments ?? []).map((comment) =>
+      decorateComment(comment, currentNow)
+    ),
+  };
+}
+
 export default function HomePage({ onLogout } = {}) {
+  const [postCollection, setPostCollection] = useState([]);
+  const [isLoadingPosts, setIsLoadingPosts] = useState(true);
+  const [postsError, setPostsError] = useState(null);
+  const [timeReference, setTimeReference] = useState(() => Date.now());
+  const [isPublishingPost, setIsPublishingPost] = useState(false);
+  const [isSubmittingComment, setIsSubmittingComment] = useState(false);
+  const [isSubmittingInlineComment, setIsSubmittingInlineComment] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [contentValue, setContentValue] = useState("");
   const [contentError, setContentError] = useState(false);
@@ -659,10 +94,55 @@ export default function HomePage({ onLogout } = {}) {
   const [inlineCommentValue, setInlineCommentValue] = useState("");
   const [isInlineComposerVisible, setInlineComposerVisible] = useState(true);
   const fileInputRef = useRef(null);
+  const [topicValue, setTopicValue] = useState("");
 
+  const posts = useMemo(
+    () => postCollection.map((post) => decoratePost(post, timeReference)),
+    [postCollection, timeReference]
+  );
   const selectedPost = posts.find((post) => post.id === selectedPostId) ?? null;
+  const selectedPostRaw =
+    postCollection.find((post) => post.id === selectedPostId) ?? null;
   const commentComposerPost =
     posts.find((post) => post.id === commentComposerPostId) ?? null;
+  const commentComposerPostRaw =
+    postCollection.find((post) => post.id === commentComposerPostId) ?? null;
+
+  useEffect(() => {
+    let isActive = true;
+
+    const loadPosts = async () => {
+      setIsLoadingPosts(true);
+      setPostsError(null);
+
+      try {
+        const data = await listPosts();
+        if (!isActive) {
+          return;
+        }
+
+        setPostCollection(data);
+        setTimeReference(Date.now());
+      } catch (error) {
+        if (!isActive) {
+          return;
+        }
+
+        console.error("Error al cargar las noticias", error);
+        setPostsError("No se pudieron cargar las noticias. Inténtalo de nuevo más tarde.");
+      } finally {
+        if (isActive) {
+          setIsLoadingPosts(false);
+        }
+      }
+    };
+
+    loadPosts();
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
 
   const handleOpenCommentComposer = (post) => {
     if (!post) {
@@ -679,18 +159,50 @@ export default function HomePage({ onLogout } = {}) {
   };
 
   const handleCloseCommentComposer = () => {
+    setIsSubmittingComment(false);
     setCommentComposerPostId(null);
     setCommentValue("");
   };
 
-  const handleSubmitComment = (event) => {
+  const handleSubmitComment = async (event) => {
     event.preventDefault();
 
-    if (!commentValue.trim()) {
+    const trimmed = commentValue.trim();
+    if (!trimmed || !commentComposerPostRaw) {
       return;
     }
 
-    handleCloseCommentComposer();
+    setIsSubmittingComment(true);
+
+    try {
+      const newComment = await createPostComment(commentComposerPostRaw.id, {
+        text: trimmed,
+      });
+
+      setPostCollection((previous) =>
+        previous.map((post) =>
+          post.id === commentComposerPostRaw.id
+            ? {
+                ...post,
+                comments: [...(post.comments ?? []), newComment],
+                stats: post.stats
+                  ? {
+                      ...post.stats,
+                      replies: (post.stats.replies ?? 0) + 1,
+                    }
+                  : post.stats,
+              }
+            : post
+        )
+      );
+
+      setTimeReference(Date.now());
+      handleCloseCommentComposer();
+    } catch (error) {
+      console.error("Error al enviar el comentario", error);
+    } finally {
+      setIsSubmittingComment(false);
+    }
   };
 
   const handleLogout = () => {
@@ -705,9 +217,11 @@ export default function HomePage({ onLogout } = {}) {
   };
 
   const handleCloseModal = () => {
+    setIsPublishingPost(false);
     setIsModalOpen(false);
     setContentValue("");
     setContentError(false);
+    setTopicValue("");
     setMediaItems((previous) => {
       previous.forEach((item) => {
         if (item.previewUrl) {
@@ -744,9 +258,18 @@ export default function HomePage({ onLogout } = {}) {
     const files = Array.from(event.target.files || []);
     if (!files.length) return;
 
+    const acceptedFiles = files.filter(
+      (file) => file.type.startsWith("image/") || file.type.startsWith("video/")
+    );
+
+    if (!acceptedFiles.length) {
+      event.target.value = "";
+      return;
+    }
+
     setMediaItems((previous) => [
       ...previous,
-      ...files.map((file, index) => ({
+      ...acceptedFiles.map((file, index) => ({
         id: `${Date.now()}-${index}`,
         name: file.name,
         type: file.type.startsWith("video") ? "video" : "image",
@@ -801,17 +324,50 @@ export default function HomePage({ onLogout } = {}) {
   useEffect(() => {
     setInlineCommentValue("");
     setInlineComposerVisible(true);
+    setIsSubmittingInlineComment(false);
   }, [selectedPostId]);
 
-  const handleInlineCommentSubmit = () => {
-    if (!inlineCommentValue.trim()) {
+  const handleInlineCommentSubmit = async (submittedValue, post) => {
+    const trimmed = (submittedValue ?? "").trim();
+    const targetPostId = post?.id ?? selectedPostRaw?.id ?? null;
+
+    if (!trimmed || !targetPostId) {
       return;
     }
 
-    setInlineCommentValue("");
+    setIsSubmittingInlineComment(true);
+
+    try {
+      const newComment = await createPostComment(targetPostId, {
+        text: trimmed,
+      });
+
+      setPostCollection((previous) =>
+        previous.map((entry) =>
+          entry.id === targetPostId
+            ? {
+                ...entry,
+                comments: [...(entry.comments ?? []), newComment],
+                stats: entry.stats
+                  ? {
+                      ...entry.stats,
+                      replies: (entry.stats.replies ?? 0) + 1,
+                    }
+                  : entry.stats,
+              }
+            : entry
+        )
+      );
+
+      setTimeReference(Date.now());
+    } catch (error) {
+      console.error("Error al enviar el comentario", error);
+    } finally {
+      setIsSubmittingInlineComment(false);
+    }
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     const contentIsEmpty = !contentValue.trim();
@@ -832,7 +388,31 @@ export default function HomePage({ onLogout } = {}) {
     setContentError(false);
     setAttachmentError(false);
 
-    handleCloseModal();
+    setIsPublishingPost(true);
+
+    const topic = topicValue.trim();
+
+    const payload = {
+      topic: topic || null,
+      text: contentValue.trim(),
+      media: mediaItems.map((item) => ({
+        id: item.id,
+        name: item.name,
+        type: item.type,
+      })),
+      links: linkItems.map((item) => item.url),
+    };
+
+    try {
+      const newPost = await createPost(payload);
+      setPostCollection((previous) => [newPost, ...previous]);
+      setTimeReference(Date.now());
+      handleCloseModal();
+    } catch (error) {
+      console.error("Error al publicar la noticia", error);
+    } finally {
+      setIsPublishingPost(false);
+    }
   };
 
   return (
@@ -875,14 +455,29 @@ export default function HomePage({ onLogout } = {}) {
               <div className={styles.feedHeader}>Inicio</div>
               <Composer onOpenModal={handleOpenModal} />
               <div className={styles.feedList}>
-                {posts.map((post) => (
-                  <Post
-                    key={post.id}
-                    post={post}
-                    onSelect={handleSelectPost}
-                    onOpenReply={handleOpenCommentComposer}
-                  />
-                ))}
+                {isLoadingPosts ? (
+                  <div className={styles.feedStatus}>Cargando noticias...</div>
+                ) : postsError ? (
+                  <div
+                    className={`${styles.feedStatus} ${styles.feedStatusError}`.trim()}
+                    role="alert"
+                  >
+                    {postsError}
+                  </div>
+                ) : posts.length > 0 ? (
+                  posts.map((post) => (
+                    <Post
+                      key={post.id}
+                      post={post}
+                      onSelect={handleSelectPost}
+                      onOpenReply={handleOpenCommentComposer}
+                    />
+                  ))
+                ) : (
+                  <div className={styles.feedStatus}>
+                    Aún no hay noticias disponibles.
+                  </div>
+                )}
               </div>
             </div>
           ) : (
@@ -918,6 +513,7 @@ export default function HomePage({ onLogout } = {}) {
                     inlineCommentValue={inlineCommentValue}
                     onInlineCommentChange={setInlineCommentValue}
                     onInlineCommentSubmit={handleInlineCommentSubmit}
+                    isInlineCommentSubmitting={isSubmittingInlineComment}
                   />
                 </div>
               </div>
@@ -987,15 +583,16 @@ export default function HomePage({ onLogout } = {}) {
                     type="button"
                     className={styles.commentModalSecondary}
                     onClick={handleCloseCommentComposer}
+                    disabled={isSubmittingComment}
                   >
                     Cancelar
                   </button>
                   <button
                     type="submit"
                     className={styles.commentModalPrimary}
-                    disabled={!commentValue.trim()}
+                    disabled={!commentValue.trim() || isSubmittingComment}
                   >
-                    Responder
+                    {isSubmittingComment ? "Enviando..." : "Responder"}
                   </button>
                 </div>
               </form>
@@ -1014,15 +611,12 @@ export default function HomePage({ onLogout } = {}) {
             className={styles.modal}
             role="dialog"
             aria-modal="true"
-            aria-labelledby="composer-modal-title"
+            aria-label="Añadir noticia"
             onClick={(event) => {
               event.stopPropagation();
             }}
           >
             <header className={styles.modalHeader}>
-              <span id="composer-modal-title" className={styles.modalTitle}>
-                Añadir noticia
-              </span>
               <button
                 type="button"
                 className={styles.modalClose}
@@ -1033,82 +627,55 @@ export default function HomePage({ onLogout } = {}) {
               </button>
             </header>
             <form className={styles.modalForm} onSubmit={handleSubmit}>
-              <label className={styles.modalField}>
-                <span className={styles.modalFieldLabel}>Temática</span>
-                <input
-                  type="text"
-                  name="topic"
-                  placeholder="Ej. Política, Deportes, Tecnología"
-                />
-              </label>
-              <label
-                className={`${styles.modalField} ${contentError ? styles.modalFieldError : ""}`.trim()}
-              >
-                <span className={styles.modalFieldLabel}>
-                  Contenido de la noticia <span className={styles.requiredMark}>*</span>
+              <div className={styles.modalComposer}>
+                <span className={styles.modalComposerAvatar} aria-hidden="true">
+                  {CURRENT_USER.initials}
                 </span>
-                <textarea
-                  name="content"
-                  placeholder="Comparte los detalles principales..."
-                  rows={5}
-                  value={contentValue}
-                  onChange={(event) => {
-                    const { value } = event.target;
-                    setContentValue(value);
-                    if (value.trim()) {
-                      setContentError(false);
-                    }
-                  }}
-                  aria-invalid={contentError || undefined}
-                ></textarea>
-                <span className={styles.fieldHelper}>Este campo es obligatorio.</span>
-                {contentError ? (
-                  <span className={styles.fieldNote} role="alert">
-                    Describe la noticia. Este campo no puede quedar vacío.
-                  </span>
-                ) : null}
-              </label>
-              <div
-                className={`${styles.modalField} ${attachmentError ? styles.modalFieldError : ""}`.trim()}
-              >
-                <span className={styles.modalFieldLabel}>
-                  Recursos multimedia o enlaces <span className={styles.requiredMark}>*</span>
-                </span>
-                <div
-                  className={`${styles.attachmentArea} ${
-                    attachmentError ? styles.attachmentAreaError : ""
-                  }`.trim()}
-                  aria-invalid={attachmentError || undefined}
-                >
-                  <div className={styles.attachmentToolbar}>
-                    <button
-                      type="button"
-                      className={styles.attachmentButton}
-                      onClick={handleAddMediaClick}
-                      title="Añadir imagen o vídeo"
-                      aria-label="Añadir imagen o vídeo"
-                    >
-                      <i className="fa-solid fa-photo-film" aria-hidden="true"></i>
-                    </button>
-                    <input
-                      ref={fileInputRef}
-                      type="file"
-                      accept="image/*,video/*"
-                      multiple
-                      className={styles.hiddenInput}
-                      onChange={handleFilesSelected}
-                      tabIndex={-1}
-                    />
-                    <button
-                      type="button"
-                      className={styles.attachmentButton}
-                      onClick={handleToggleLinkInput}
-                      title="Añadir enlace"
-                      aria-label="Añadir enlace"
-                    >
-                      <i className="fa-solid fa-link" aria-hidden="true"></i>
-                    </button>
+                <div className={styles.modalComposerFields}>
+                  <div
+                    className={`${styles.modalContentField} ${
+                      contentError ? styles.modalContentFieldError : ""
+                    }`.trim()}
+                  >
+                    <textarea
+                      name="content"
+                      placeholder="Comparte los detalles principales..."
+                      rows={4}
+                      value={contentValue}
+                      onChange={(event) => {
+                        const { value } = event.target;
+                        setContentValue(value);
+                        if (value.trim()) {
+                          setContentError(false);
+                        }
+                      }}
+                      aria-invalid={contentError || undefined}
+                      className={styles.modalTextarea}
+                    ></textarea>
                   </div>
+                  <div className={styles.modalFieldFeedback}>
+                    {contentError ? (
+                      <span className={styles.modalError} role="alert">
+                        Describe la noticia. Este campo no puede quedar vacío.
+                      </span>
+                    ) : (
+                      <span className={styles.modalHelper}>Este campo es obligatorio.</span>
+                    )}
+                  </div>
+                  <label className={styles.modalTopicRow}>
+                    <span className={styles.modalTopicIcon} aria-hidden="true">
+                      <i className="fa-solid fa-tag"></i>
+                    </span>
+                    <span className={styles.modalTopicText}>Temática</span>
+                    <input
+                      type="text"
+                      name="topic"
+                      value={topicValue}
+                      onChange={(event) => setTopicValue(event.target.value)}
+                      placeholder="Añade la temática (Ej. Política, Deportes, Tecnología)"
+                      className={styles.modalTopicInput}
+                    />
+                  </label>
                   {isAddingLink ? (
                     <div className={styles.linkForm}>
                       <input
@@ -1189,31 +756,66 @@ export default function HomePage({ onLogout } = {}) {
                     </ul>
                   ) : null}
                 </div>
-                <span className={styles.fieldHelper}>
+              </div>
+              <div className={styles.modalHints}>
+                <span className={styles.modalHelper}>
                   Añade al menos un recurso multimedia o un enlace.
                 </span>
                 {attachmentError ? (
-                  <span className={styles.fieldNote} role="alert">
+                  <span className={styles.modalError} role="alert">
                     Añade al menos un recurso multimedia o un enlace. Este campo no puede quedar vacío.
                   </span>
                 ) : null}
               </div>
               <div className={styles.modalFooter}>
-                <button
-                  type="button"
-                  className={`${styles.modalAction} ${styles.modalSecondary}`}
-                  onClick={handleCloseModal}
-                >
-                  Cancelar
-                </button>
-                <button
-                  type="submit"
-                  className={`${styles.modalAction} ${styles.modalPrimary}`}
-                  disabled={!canPublish}
-                  aria-disabled={!canPublish}
-                >
-                  Publicar
-                </button>
+                <div className={styles.modalToolbar}>
+                  <button
+                    type="button"
+                    className={styles.attachmentButton}
+                    onClick={handleAddMediaClick}
+                    title="Añadir imagen o vídeo"
+                    aria-label="Añadir imagen o vídeo"
+                  >
+                    <i className="fa-regular fa-image" aria-hidden="true"></i>
+                  </button>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*,video/*"
+                    multiple
+                    className={styles.hiddenInput}
+                    onChange={handleFilesSelected}
+                    tabIndex={-1}
+                  />
+                  <button
+                    type="button"
+                    className={styles.attachmentButton}
+                    onClick={handleToggleLinkInput}
+                    title="Añadir enlace"
+                    aria-label="Añadir enlace"
+                    aria-pressed={isAddingLink}
+                  >
+                    <i className="fa-solid fa-link" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <div className={styles.modalActions}>
+                  <button
+                    type="button"
+                    className={`${styles.modalAction} ${styles.modalCancel}`}
+                    onClick={handleCloseModal}
+                    disabled={isPublishingPost}
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="submit"
+                    className={`${styles.modalAction} ${styles.modalPublish}`}
+                    disabled={!canPublish || isPublishingPost}
+                    aria-disabled={!canPublish || isPublishingPost}
+                  >
+                    {isPublishingPost ? "Publicando..." : "Publicar"}
+                  </button>
+                </div>
               </div>
             </form>
           </div>
