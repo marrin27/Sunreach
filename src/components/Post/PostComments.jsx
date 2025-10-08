@@ -16,6 +16,10 @@ function assignRef(node, forwardedRef) {
   }
 }
 
+function combineClassNames(...classes) {
+  return classes.filter(Boolean).join(" ");
+}
+
 function buildReactionState(comments = []) {
   return comments.reduce((accumulator, comment) => {
     accumulator[comment.id] = {
@@ -40,6 +44,118 @@ function buildReplyCollection(comment, authoredReplies) {
   }));
 
   return [...baseReplies, ...userReplies];
+}
+
+function CommentActionButton({
+  isActive = false,
+  onClick,
+  onKeyDown,
+  icon,
+  activeIcon,
+  label,
+  title,
+  count,
+  showCount = true,
+  className = "",
+}) {
+  return (
+    <button
+      type="button"
+      className={combineClassNames(
+        styles.commentActionButton,
+        className,
+        isActive ? styles.commentActionButtonActive : ""
+      )}
+      aria-label={label}
+      aria-pressed={isActive}
+      title={title ?? (!showCount ? label : undefined)}
+      onClick={onClick}
+      onKeyDown={onKeyDown}
+    >
+      <i
+        className={`${isActive ? activeIcon : icon} ${styles.commentActionIcon}`}
+        aria-hidden="true"
+      ></i>
+      {showCount && typeof count === "number" ? (
+        <span>{formatNumber(count)}</span>
+      ) : null}
+    </button>
+  );
+}
+
+function ReactionButtons({ reaction, onLike, onDislike }) {
+  return (
+    <>
+      <CommentActionButton
+        isActive={reaction.liked}
+        icon="fa-regular fa-thumbs-up"
+        activeIcon="fa-solid fa-thumbs-up"
+        label={`Me gusta (${formatNumber(reaction.likes)})`}
+        count={reaction.likes}
+        onClick={onLike}
+      />
+      <CommentActionButton
+        isActive={reaction.disliked}
+        icon="fa-regular fa-thumbs-down"
+        activeIcon="fa-solid fa-thumbs-down"
+        label={`No me gusta (${formatNumber(reaction.dislikes)})`}
+        count={reaction.dislikes}
+        onClick={onDislike}
+      />
+    </>
+  );
+}
+
+function CommentComposerForm({
+  formRef,
+  className,
+  textareaRef,
+  value,
+  placeholder,
+  ariaLabel,
+  onChange,
+  onSubmit,
+  onCancel,
+  submitLabel,
+  isSubmitDisabled,
+}) {
+  return (
+    <form
+      ref={formRef}
+      className={combineClassNames(styles.commentComposer, className)}
+      onSubmit={onSubmit}
+    >
+      <span className={`${styles.commentAvatar} rounded-circle`} aria-hidden="true">
+        {CURRENT_USER_INITIALS}
+      </span>
+      <div className={styles.commentField}>
+        <textarea
+          ref={(node) => assignRef(node, textareaRef)}
+          className={styles.commentInput}
+          placeholder={placeholder}
+          value={value}
+          onChange={onChange}
+          aria-label={ariaLabel ?? placeholder}
+        ></textarea>
+        <div className={styles.commentSubmitRow}>
+          <button
+            type="button"
+            className={styles.commentCancel}
+            onClick={onCancel}
+          >
+            Cancelar
+          </button>
+          <button
+            type="submit"
+            className={styles.commentSubmit}
+            disabled={isSubmitDisabled}
+          >
+            {submitLabel}
+          </button>
+        </div>
+      </div>
+    </form>
+  );
 }
 
 export default function PostComments({
@@ -511,76 +627,62 @@ export default function PostComments({
 
     return (
       <div className={styles.commentActions}>
-        <button
-          type="button"
-          className={`${styles.commentActionButton} ${
-            isThreadActive ? styles.commentActionButtonActive : ""
-          }`}
-          aria-label={`Respuestas (${formatNumber(totalReplies)})`}
-          aria-pressed={isThreadActive}
+        <CommentActionButton
+          isActive={isThreadActive}
+          icon="fa-regular fa-comment-dots"
+          activeIcon="fa-solid fa-comment-dots"
+          label={`Respuestas (${formatNumber(totalReplies)})`}
+          title={`Respuestas (${formatNumber(totalReplies)})`}
+          count={totalReplies}
           onClick={(event) => {
             event.stopPropagation();
             handleCommentSelect(comment.id);
           }}
           onKeyDown={(event) => event.stopPropagation()}
-          data-action="thread"
-        >
-          <i
-            className={`${
-              isThreadActive
-                ? "fa-solid fa-comment-dots"
-                : "fa-regular fa-comment-dots"
-            } ${styles.commentActionIcon}`}
-            aria-hidden="true"
-          ></i>
-          <span>{formatNumber(totalReplies)}</span>
-        </button>
-        <button
-          type="button"
-          className={`${styles.commentActionButton} ${
-            reaction.liked ? styles.commentActionButtonActive : ""
-          }`}
-          aria-label={`Me gusta (${formatNumber(reaction.likes)})`}
-          aria-pressed={reaction.liked}
-          data-action="likes"
-          onClick={(event) => {
+        />
+        <ReactionButtons
+          reaction={reaction}
+          onLike={(event) => {
             event.stopPropagation();
             handleReaction(comment.id, "likes");
           }}
-        >
-          <i
-            className={`${
-              reaction.liked
-                ? "fa-solid fa-thumbs-up"
-                : "fa-regular fa-thumbs-up"
-            } ${styles.commentActionIcon}`}
-            aria-hidden="true"
-          ></i>
-          <span>{formatNumber(reaction.likes)}</span>
-        </button>
-        <button
-          type="button"
-          className={`${styles.commentActionButton} ${
-            reaction.disliked ? styles.commentActionButtonActive : ""
-          }`}
-          aria-label={`No me gusta (${formatNumber(reaction.dislikes)})`}
-          aria-pressed={reaction.disliked}
-          data-action="dislikes"
-          onClick={(event) => {
+          onDislike={(event) => {
             event.stopPropagation();
             handleReaction(comment.id, "dislikes");
           }}
-        >
-          <i
-            className={`${
-              reaction.disliked
-                ? "fa-solid fa-thumbs-down"
-                : "fa-regular fa-thumbs-down"
-            } ${styles.commentActionIcon}`}
-            aria-hidden="true"
-          ></i>
-          <span>{formatNumber(reaction.dislikes)}</span>
-        </button>
+        />
+      </div>
+    );
+  };
+
+  const renderReplyActions = (commentId, reply, reaction) => {
+    const isActive =
+      activeReplyTarget?.commentId === commentId &&
+      activeReplyTarget?.replyId === reply.id;
+
+    return (
+      <div className={styles.commentActions}>
+        <CommentActionButton
+          isActive={isActive}
+          className={styles.commentActionButtonIconOnly}
+          icon="fa-regular fa-comment-dots"
+          activeIcon="fa-solid fa-comment-dots"
+          label={`Responder a ${reply.displayName}`}
+          title={`Responder a ${reply.displayName}`}
+          showCount={false}
+          onClick={() => {
+            if (isActive) {
+              handleCommentSelect(commentId);
+            } else {
+              handleReplyTargetSelect(commentId, reply);
+            }
+          }}
+        />
+        <ReactionButtons
+          reaction={reaction}
+          onLike={() => handleReplyReaction(commentId, reply.id, "likes")}
+          onDislike={() => handleReplyReaction(commentId, reply.id, "dislikes")}
+        />
       </div>
     );
   };
@@ -661,44 +763,19 @@ export default function PostComments({
 
   const renderCommentList = () => (
     <>
-      <form
-        ref={composerContainerRef}
-        className={`${styles.commentComposer} flex items-start gap-3`}
+      <CommentComposerForm
+        formRef={composerContainerRef}
+        className="flex items-start gap-3"
+        textareaRef={composerRef}
+        value={commentValue}
+        placeholder="Escribe un comentario público..."
+        ariaLabel="Escribe un comentario público"
+        onChange={handleChange}
         onSubmit={handleComposerSubmit}
-      >
-        <span
-          className={`${styles.commentAvatar} rounded-circle`}
-          aria-hidden="true"
-        >
-          {CURRENT_USER_INITIALS}
-        </span>
-        <div className={styles.commentField}>
-          <textarea
-            ref={(node) => assignRef(node, composerRef)}
-            className={styles.commentInput}
-            placeholder="Escribe un comentario público..."
-            value={commentValue}
-            onChange={handleChange}
-            aria-label="Escribe un comentario público"
-          ></textarea>
-          <div className={styles.commentSubmitRow}>
-            <button
-              type="button"
-              className={styles.commentCancel}
-              onClick={handleComposerCancel}
-            >
-              Cancelar
-            </button>
-            <button
-              type="submit"
-              className={styles.commentSubmit}
-              disabled={!commentValue.trim()}
-            >
-              Comentar
-            </button>
-          </div>
-        </div>
-      </form>
+        onCancel={handleComposerCancel}
+        submitLabel="Comentar"
+        isSubmitDisabled={!commentValue.trim()}
+      />
 
       <div className={styles.commentListWrapper}>
         {comments.length > 0 ? (
@@ -816,44 +893,21 @@ export default function PostComments({
       : `Responder a ${selectedComment.displayName}`;
 
     return (
-      <form
-        className={`${styles.commentComposer} ${styles.commentThreadComposer}`}
+      <CommentComposerForm
+        className={styles.commentThreadComposer}
+        textareaRef={threadComposerRef}
+        value={subcommentDraft}
+        placeholder={placeholder}
+        onChange={(event) =>
+          handleSubcommentChange(selectedComment.id, event.target.value)
+        }
         onSubmit={(event) => handleSubcommentSubmit(event, selectedComment.id)}
-      >
-        <span className={`${styles.commentAvatar} rounded-circle`} aria-hidden="true">
-          {CURRENT_USER_INITIALS}
-        </span>
-        <div className={styles.commentField}>
-          <textarea
-            ref={threadComposerRef}
-            className={styles.commentInput}
-            placeholder={placeholder}
-            value={subcommentDraft}
-            onChange={(event) =>
-              handleSubcommentChange(selectedComment.id, event.target.value)
-            }
-            aria-label={placeholder}
-          ></textarea>
-          <div className={styles.commentSubmitRow}>
-            <button
-              type="button"
-              className={styles.commentCancel}
-              onClick={() =>
-                handleSubcommentCancel(selectedComment.id, Boolean(target.replyId))
-              }
-            >
-              Cancelar
-            </button>
-            <button
-              type="submit"
-              className={styles.commentSubmit}
-              disabled={!subcommentDraft.trim()}
-            >
-              Responder
-            </button>
-          </div>
-        </div>
-      </form>
+        onCancel={() =>
+          handleSubcommentCancel(selectedComment.id, Boolean(target.replyId))
+        }
+        submitLabel="Responder"
+        isSubmitDisabled={!subcommentDraft.trim()}
+      />
     );
   };
 
