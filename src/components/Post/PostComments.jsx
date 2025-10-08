@@ -407,21 +407,22 @@ export default function PostComments({
     setSubcommentDrafts((previous) => {
       const currentDraft = previous[commentId] ?? "";
 
-      if (!currentDraft.trim()) {
+      // ✅ Quitar cualquier @ previo antes de añadir el nuevo
+      const cleanedDraft = currentDraft.replace(/^@\S+\s*/, "");
+
+      // Si no hay texto, poner solo la mención
+      if (!cleanedDraft.trim()) {
         return {
           ...previous,
           [commentId]: mention ? `${mention} ` : "",
         };
       }
 
-      if (mention && !currentDraft.trimStart().startsWith(mention)) {
-        return {
-          ...previous,
-          [commentId]: `${mention} ${currentDraft.trim()}`,
-        };
-      }
-
-      return previous;
+      // Si hay texto, anteponer solo la nueva mención
+      return {
+        ...previous,
+        [commentId]: `${mention} ${cleanedDraft.trim()}`,
+      };
     });
   };
 

@@ -219,7 +219,7 @@ export default function LoginPage({ onLogin } = {}) {
                         </>
                       ) : (
                         <>
-                          <i className="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+                          <i aria-hidden="true"></i>
                           <span>Iniciar sesión</span>
                         </>
                       )}
