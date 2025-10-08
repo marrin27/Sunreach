@@ -687,6 +687,80 @@ export default function PostComments({
     );
   };
 
+  const renderReplyActions = (commentId, reply, reaction) => {
+    const isActive =
+      activeReplyTarget?.commentId === commentId &&
+      activeReplyTarget?.replyId === reply.id;
+
+    return (
+      <div className={styles.commentActions}>
+        <button
+          type="button"
+          className={`${styles.commentActionButton} ${
+            styles.commentActionButtonIconOnly
+          } ${isActive ? styles.commentActionButtonActive : ""}`}
+          aria-label={`Responder a ${reply.displayName}`}
+          aria-pressed={isActive}
+          title={`Responder a ${reply.displayName}`}
+          onClick={() => {
+            if (isActive) {
+              handleCommentSelect(commentId);
+            } else {
+              handleReplyTargetSelect(commentId, reply);
+            }
+          }}
+        >
+          <i
+            className={`${
+              isActive
+                ? "fa-solid fa-comment-dots"
+                : "fa-regular fa-comment-dots"
+            } ${styles.commentActionIcon}`}
+            aria-hidden="true"
+          ></i>
+        </button>
+        <button
+          type="button"
+          className={`${styles.commentActionButton} ${
+            reaction.liked ? styles.commentActionButtonActive : ""
+          }`}
+          aria-label={`Me gusta (${formatNumber(reaction.likes)})`}
+          aria-pressed={reaction.liked}
+          onClick={() => handleReplyReaction(commentId, reply.id, "likes")}
+        >
+          <i
+            className={`${
+              reaction.liked
+                ? "fa-solid fa-thumbs-up"
+                : "fa-regular fa-thumbs-up"
+            } ${styles.commentActionIcon}`}
+            aria-hidden="true"
+          ></i>
+          <span>{formatNumber(reaction.likes)}</span>
+        </button>
+        <button
+          type="button"
+          className={`${styles.commentActionButton} ${
+            reaction.disliked ? styles.commentActionButtonActive : ""
+          }`}
+          aria-label={`No me gusta (${formatNumber(reaction.dislikes)})`}
+          aria-pressed={reaction.disliked}
+          onClick={() => handleReplyReaction(commentId, reply.id, "dislikes")}
+        >
+          <i
+            className={`${
+              reaction.disliked
+                ? "fa-solid fa-thumbs-down"
+                : "fa-regular fa-thumbs-down"
+            } ${styles.commentActionIcon}`}
+            aria-hidden="true"
+          ></i>
+          <span>{formatNumber(reaction.dislikes)}</span>
+        </button>
+      </div>
+    );
+  };
+
   const renderCommentList = () => (
     <>
       <CommentComposerForm
