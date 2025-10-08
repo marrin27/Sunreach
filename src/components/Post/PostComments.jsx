@@ -52,16 +52,6 @@ function formatMention(handle, displayName) {
   return n ? `@${n}` : "";
 }
 
-function ensureDraftHasMention(draft = "", mention = "") {
-  if (!mention) return draft;
-  const trimmed = draft.trimStart();
-  if (trimmed.startsWith(mention) || trimmed.startsWith(`${mention} `)) {
-    return draft;
-  }
-  const rest = draft.trim() ? ` ${draft.trim()}` : " ";
-  return `${mention}${rest}`;
-}
-
 /* ---------- componentes reutilizables ---------- */
 function CommentActionButton({
   isActive = false,
@@ -292,28 +282,6 @@ export default function PostComments({
 
     const existingContent = draft.trim() ? ` ${draft.trim()}` : " ";
     return `${mention}${existingContent}`;
-  };
-
-  const removeLeadingMention = (draft = "", mention = "") => {
-    if (!mention) {
-      return draft;
-    }
-
-    const trimmedStart = draft.trimStart();
-
-    if (!trimmedStart) {
-      return "";
-    }
-
-    if (trimmedStart === mention) {
-      return "";
-    }
-
-    if (trimmedStart.startsWith(`${mention} `)) {
-      return trimmedStart.slice(mention.length).trimStart();
-    }
-
-    return draft;
   };
 
 
