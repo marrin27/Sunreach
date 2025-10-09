@@ -54,6 +54,9 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .navItem {
@@ -66,6 +69,11 @@
   font-size: 1.1rem;
   font-weight: 500;
   transition: background-color 0.2s ease, color 0.2s ease;
+  width: 100%;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
 }
 
 .navItem i {
@@ -89,6 +97,11 @@
 .navItem:hover {
   color: var(--secondary-color);
   background-color: rgba(15, 23, 42, 0.08);
+}
+
+.navItem:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
 }
 
 /* ========================================
@@ -1167,6 +1180,11 @@
   .subscriptionNotice {
     padding: 12px 20px;
   }
+
+
+
+
+
 }
 
 @media (max-width: 600px) {
@@ -1183,4 +1201,6 @@
   .modal {
     border-radius: 20px;
   }
+
+
 }

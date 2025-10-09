@@ -8,17 +8,8 @@ import {
   createPostComment,
   listPosts,
 } from "./home.api";
+import { NAV_ITEMS } from "../../shared/constants/navigation";
 
-const navItems = [
-  { icon: "fa-solid fa-house",          label: "Inicio",       active: true },
-  { icon: "fa-solid fa-hashtag",        label: "Explorar" },
-  { icon: "fa-regular fa-bell",         label: "Notificaciones" }, // esta suele estar OK en free
-  { icon: "fa-regular fa-envelope",     label: "Mensajes" },       // OK en free
-  { icon: "fa-regular fa-bookmark",     label: "Guardados" },      // OK en free
-  { icon: "fa-solid fa-rectangle-list", label: "Listas" },         // antes: regular (no free)
-  { icon: "fa-solid fa-user",           label: "Perfil" },         // antes: regular (no free)
-  { icon: "fa-solid fa-ellipsis",       label: "Más" },
-];
 
 const CURRENT_USER = {
   displayName: "Redacción 24/7",
@@ -110,7 +101,13 @@ function decoratePost(post, currentNow) {
   };
 }
 
-export default function HomePage({ onLogout } = {}) {
+export default function HomePage({
+  onLogout,
+  activeSection = "Inicio",
+  onNavigateSection,
+  shouldOpenComposer = false,
+  onComposerIntentHandled,
+} = {}) {
   const [postCollection, setPostCollection] = useState([]);
   const [isLoadingPosts, setIsLoadingPosts] = useState(true);
   const [postsError, setPostsError] = useState(null);
@@ -188,6 +185,8 @@ export default function HomePage({ onLogout } = {}) {
     });
   }, [posts, activeSubscriptionId]);
 
+  const isHomeActive = activeSection === "Inicio";
+
   useEffect(() => {
     let isActive = true;
 
@@ -244,6 +243,15 @@ export default function HomePage({ onLogout } = {}) {
     setCommentValue("");
   };
 
+  const handleNavClick = (label) => {
+    if (label === "Inicio" || label === "Explorar") {
+      onNavigateSection?.(label);
+      return;
+    }
+
+    console.info(`La sección ${label} estará disponible próximamente.`);
+  };
+
   const handleSubmitComment = async (event) => {
     event.preventDefault();
 
@@ -295,6 +303,13 @@ export default function HomePage({ onLogout } = {}) {
   const handleOpenModal = () => {
     setIsModalOpen(true);
   };
+
+  useEffect(() => {
+    if (shouldOpenComposer) {
+      handleOpenModal();
+      onComposerIntentHandled?.();
+    }
+  }, [shouldOpenComposer, onComposerIntentHandled]);
 
   const handleCloseModal = () => {
     setIsPublishingPost(false);
@@ -412,6 +427,13 @@ export default function HomePage({ onLogout } = {}) {
   const canPublish = Boolean(contentValue.trim()) && hasAttachments;
 
   useEffect(() => {
+    if (!isHomeActive) {
+      setSelectedPostId(null);
+      handleCloseCommentComposer();
+    }
+  }, [isHomeActive]);
+
+  useEffect(() => {
     setInlineCommentValue("");
     setInlineComposerVisible(true);
     setIsSubmittingInlineComment(false);
@@ -515,15 +537,24 @@ export default function HomePage({ onLogout } = {}) {
           </div>
           <nav>
             <ul className={styles.navList}>
-              {navItems.map((item) => (
-                <li
-                  key={item.label}
-                  className={`${styles.navItem} ${item.active ? styles.navItemActive : ""}`.trim()}
-                >
-                  <i className={item.icon} aria-hidden="true"></i>
-                  <span>{item.label}</span>
-                </li>
-              ))}
+              {NAV_ITEMS.map((item) => {
+                const isActive = item.label === activeSection;
+                return (
+                  <li key={item.label}>
+                    <button
+                      type="button"
+                      className={`${styles.navItem} ${
+                        isActive ? styles.navItemActive : ""
+                      }`.trim()}
+                      onClick={() => handleNavClick(item.label)}
+                      aria-current={isActive ? "page" : undefined}
+                    >
+                      <i className={item.icon} aria-hidden="true"></i>
+                      <span>{item.label}</span>
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
           <button
@@ -634,7 +665,7 @@ export default function HomePage({ onLogout } = {}) {
         </section>
       </div>
 
-      {commentComposerPost ? (
+      {isHomeActive && commentComposerPost ? (
         <div
           className={styles.commentModalOverlay}
           role="presentation"
