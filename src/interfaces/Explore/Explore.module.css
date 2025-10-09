@@ -1,15 +1,39 @@
 /* ========================================
    Explore layout
    ======================================== */
+.exploreLayout {
+  grid-template-columns: 296px minmax(0, 1fr);
+  width: min(1440px, 100%);
+}
+
+.contentArea {
+  display: grid;
+  grid-template-columns: minmax(0, 720px) minmax(320px, 360px);
+  gap: 40px;
+  align-items: flex-start;
+  height: 100%;
+  padding: 0 24px 64px;
+}
+
 .exploreFeed {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  border: 1px solid var(--border-color);
+  border-radius: 32px;
   background-color: #ffffff;
+  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  min-height: 0;
 }
 
 .scrollArea {
   display: flex;
   flex-direction: column;
   height: 100%;
+  flex: 1;
   overflow-y: auto;
+  scrollbar-gutter: stable;
 }
 
 .pageHeader {
@@ -152,11 +176,10 @@
   box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
 }
 
-.body {
-  display: grid;
-  grid-template-columns: minmax(0, 660px) minmax(300px, 360px);
-  align-items: flex-start;
-  gap: 48px;
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
   padding: 28px 40px 56px;
 }
 
@@ -365,12 +388,13 @@
 /* ========================================
    Right column
    ======================================== */
-.rightColumn {
+.rightRail {
   display: flex;
   flex-direction: column;
   gap: 24px;
   position: sticky;
-  top: 120px;
+  top: 96px;
+  padding-right: 8px;
 }
 
 .panel {
@@ -536,18 +560,38 @@
 /* ========================================
    Responsive adjustments
    ======================================== */
-@media (max-width: 1280px) {
-  .body {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 1360px) {
+  .contentArea {
+    grid-template-columns: minmax(0, 640px) minmax(280px, 340px);
     gap: 32px;
   }
+}
 
-  .rightColumn {
+@media (max-width: 1280px) {
+  .exploreLayout {
+    width: min(1180px, 100%);
+  }
+
+  .contentArea {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rightRail {
     position: static;
+    padding-right: 0;
   }
 }
 
 @media (max-width: 900px) {
+  .contentArea {
+    padding: 0 16px 48px;
+    gap: 24px;
+  }
+
+  .exploreFeed {
+    border-radius: 28px;
+  }
+
   .pageHeader {
     flex-direction: column;
     align-items: stretch;
@@ -562,7 +606,7 @@
     padding: 0 24px;
   }
 
-  .body {
+  .timeline {
     padding: 24px 24px 48px;
   }
 
@@ -577,6 +621,10 @@
 }
 
 @media (max-width: 640px) {
+  .contentArea {
+    padding: 0 12px 40px;
+  }
+
   .tablist {
     gap: 16px;
   }

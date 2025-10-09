@@ -499,7 +499,7 @@ export default function ExplorePage({
 
   return (
     <div className={layoutStyles.page}>
-      <div className={layoutStyles.layout}>
+      <div className={`${layoutStyles.layout} ${styles.exploreLayout}`}>
         <aside className={layoutStyles.sidebar}>
           <div className={layoutStyles.brand}>
             <i className="fa-solid fa-newspaper" aria-hidden="true"></i>
@@ -546,167 +546,169 @@ export default function ExplorePage({
           </button>
         </aside>
 
-        <section className={`${layoutStyles.feed} ${styles.exploreFeed}`}>
-          <div className={`${layoutStyles.feedTimeline} ${styles.scrollArea}`}>
-            <header className={styles.pageHeader}>
-              <h1 className={styles.pageTitle}>Explorar</h1>
-              <label className={styles.search}>
-                <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                <input
-                  type="search"
-                  placeholder="Buscar noticias"
-                  aria-label="Buscar noticias"
-                />
-              </label>
-            </header>
+        <div className={styles.contentArea}>
+          <section className={styles.exploreFeed} aria-label="Descubrimiento">
+            <div className={styles.scrollArea}>
+              <header className={styles.pageHeader}>
+                <h1 className={styles.pageTitle}>Explorar</h1>
+                <label className={styles.search}>
+                  <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                  <input
+                    type="search"
+                    placeholder="Buscar noticias"
+                    aria-label="Buscar noticias"
+                  />
+                </label>
+              </header>
 
-            <div
-              className={styles.tablist}
-              role="tablist"
-              aria-label="Secciones de exploración"
-            >
-              {exploreTabs.map((tab) => {
-                const isActive = tab.id === activeTab;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    className={`${styles.tabButton} ${
-                      isActive ? styles.tabButtonActive : ""
-                    }`.trim()}
-                    onClick={() => setActiveTab(tab.id)}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className={styles.body}>
-              <div className={styles.mainColumn}>
-                <article className={styles.spotlight}>
-                  <header className={styles.spotlightHeader}>
-                    <span className={styles.spotlightLabel}>
-                      {activeTimeline.spotlight.label}
-                    </span>
-                    <span className={styles.spotlightBadge}>Destacado</span>
-                  </header>
-                  <h2 className={styles.spotlightTitle}>
-                    {activeTimeline.spotlight.title}
-                  </h2>
-                  <p className={styles.spotlightDescription}>
-                    {activeTimeline.spotlight.description}
-                  </p>
-                  <footer className={styles.spotlightFooter}>
-                    <span>{activeTimeline.spotlight.author}</span>
-                    <span>{activeTimeline.spotlight.stats}</span>
-                  </footer>
-                  <span
-                    className={styles.spotlightHalo}
-                    aria-hidden="true"
-                    style={{ "--spotlight-accent": activeTimeline.spotlight.accent }}
-                  ></span>
-                </article>
-
-                <section
-                  className={styles.trendSection}
-                  aria-label="Temas destacados"
-                >
-                  <ul className={styles.trendList}>
-                    {activeTimeline.trends.map((trend) => (
-                      <li key={trend.id} className={styles.trendItem}>
-                        <div className={styles.trendRank} aria-hidden="true">
-                          {trend.rank}
-                        </div>
-                        <div className={styles.trendText}>
-                          <span className={styles.trendContext}>{trend.context}</span>
-                          <span className={styles.trendTopic}>{trend.topic}</span>
-                          <p className={styles.trendDescription}>{trend.description}</p>
-                          <div className={styles.trendMeta}>
-                            <span>{trend.activity}</span>
-                            <span>{trend.contributor}</span>
-                          </div>
-                        </div>
-                        <button
-                          type="button"
-                          className={styles.trendAction}
-                          aria-label={`Ver opciones para ${trend.topic}`}
-                        >
-                          <i className="fa-solid fa-ellipsis" aria-hidden="true"></i>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                  <button type="button" className={styles.showMore}>
-                    Mostrar más
-                  </button>
-                </section>
+              <div
+                className={styles.tablist}
+                role="tablist"
+                aria-label="Secciones de exploración"
+              >
+                {exploreTabs.map((tab) => {
+                  const isActive = tab.id === activeTab;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      className={`${styles.tabButton} ${
+                        isActive ? styles.tabButtonActive : ""
+                      }`.trim()}
+                      onClick={() => setActiveTab(tab.id)}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
               </div>
 
-              <aside className={styles.rightColumn} aria-label="Comunidad">
-                <section className={styles.panel}>
-                  <h2 className={styles.panelTitle}>Creadoras destacadas</h2>
-                  <p className={styles.panelSubtitle}>
-                    Voces ciudadanas que informan a pie de calle.
-                  </p>
-                  <ul className={styles.voiceList}>
-                    {communityVoices.map((voice) => (
-                      <li key={voice.id} className={styles.voiceItem}>
-                        <div
-                          className={styles.voiceAvatar}
-                          aria-hidden="true"
-                          style={{ "--voice-accent": voice.accent }}
-                        >
-                          {getInitials(voice.name)}
-                        </div>
-                        <div className={styles.voiceInfo}>
-                          <span className={styles.voiceName}>{voice.name}</span>
-                          <span className={styles.voiceHandle}>{voice.handle}</span>
-                          <p className={styles.voiceBio}>{voice.bio}</p>
-                        </div>
-                        <button type="button" className={styles.voiceAction}>
-                          Seguir
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                  <button type="button" className={styles.showMoreLink}>
-                    Ver todas las recomendaciones
-                  </button>
-                </section>
+              <div className={styles.timeline}>
+                <div className={styles.mainColumn}>
+                  <article className={styles.spotlight}>
+                    <header className={styles.spotlightHeader}>
+                      <span className={styles.spotlightLabel}>
+                        {activeTimeline.spotlight.label}
+                      </span>
+                      <span className={styles.spotlightBadge}>Destacado</span>
+                    </header>
+                    <h2 className={styles.spotlightTitle}>
+                      {activeTimeline.spotlight.title}
+                    </h2>
+                    <p className={styles.spotlightDescription}>
+                      {activeTimeline.spotlight.description}
+                    </p>
+                    <footer className={styles.spotlightFooter}>
+                      <span>{activeTimeline.spotlight.author}</span>
+                      <span>{activeTimeline.spotlight.stats}</span>
+                    </footer>
+                    <span
+                      className={styles.spotlightHalo}
+                      aria-hidden="true"
+                      style={{ "--spotlight-accent": activeTimeline.spotlight.accent }}
+                    ></span>
+                  </article>
 
-                <section className={styles.panel}>
-                  <h2 className={styles.panelTitle}>Eventos en vivo</h2>
-                  <ul className={styles.liveList}>
-                    {livePanels.map((panel) => (
-                      <li key={panel.id} className={styles.liveItem}>
-                        <span className={styles.liveTitle}>{panel.title}</span>
-                        <span className={styles.liveMeta}>{panel.meta}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <button type="button" className={styles.showMoreLink}>
-                    Explorar agenda completa
-                  </button>
-                </section>
-
-                <section className={styles.panel}>
-                  <h2 className={styles.panelTitle}>Listas colaborativas</h2>
-                  <ul className={styles.listCollection}>
-                    {collaborativeLists.map((list) => (
-                      <li key={list.id} className={styles.listItem}>
-                        <span className={styles.listTitle}>{list.title}</span>
-                        <p className={styles.listDescription}>{list.description}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              </aside>
+                  <section
+                    className={styles.trendSection}
+                    aria-label="Temas destacados"
+                  >
+                    <ul className={styles.trendList}>
+                      {activeTimeline.trends.map((trend) => (
+                        <li key={trend.id} className={styles.trendItem}>
+                          <div className={styles.trendRank} aria-hidden="true">
+                            {trend.rank}
+                          </div>
+                          <div className={styles.trendText}>
+                            <span className={styles.trendContext}>{trend.context}</span>
+                            <span className={styles.trendTopic}>{trend.topic}</span>
+                            <p className={styles.trendDescription}>{trend.description}</p>
+                            <div className={styles.trendMeta}>
+                              <span>{trend.activity}</span>
+                              <span>{trend.contributor}</span>
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            className={styles.trendAction}
+                            aria-label={`Ver opciones para ${trend.topic}`}
+                          >
+                            <i className="fa-solid fa-ellipsis" aria-hidden="true"></i>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                    <button type="button" className={styles.showMore}>
+                      Mostrar más
+                    </button>
+                  </section>
+                </div>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+
+          <aside className={styles.rightRail} aria-label="Comunidad">
+            <section className={styles.panel}>
+              <h2 className={styles.panelTitle}>Creadoras destacadas</h2>
+              <p className={styles.panelSubtitle}>
+                Voces ciudadanas que informan a pie de calle.
+              </p>
+              <ul className={styles.voiceList}>
+                {communityVoices.map((voice) => (
+                  <li key={voice.id} className={styles.voiceItem}>
+                    <div
+                      className={styles.voiceAvatar}
+                      aria-hidden="true"
+                      style={{ "--voice-accent": voice.accent }}
+                    >
+                      {getInitials(voice.name)}
+                    </div>
+                    <div className={styles.voiceInfo}>
+                      <span className={styles.voiceName}>{voice.name}</span>
+                      <span className={styles.voiceHandle}>{voice.handle}</span>
+                      <p className={styles.voiceBio}>{voice.bio}</p>
+                    </div>
+                    <button type="button" className={styles.voiceAction}>
+                      Seguir
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <button type="button" className={styles.showMoreLink}>
+                Ver todas las recomendaciones
+              </button>
+            </section>
+
+            <section className={styles.panel}>
+              <h2 className={styles.panelTitle}>Eventos en vivo</h2>
+              <ul className={styles.liveList}>
+                {livePanels.map((panel) => (
+                  <li key={panel.id} className={styles.liveItem}>
+                    <span className={styles.liveTitle}>{panel.title}</span>
+                    <span className={styles.liveMeta}>{panel.meta}</span>
+                  </li>
+                ))}
+              </ul>
+              <button type="button" className={styles.showMoreLink}>
+                Explorar agenda completa
+              </button>
+            </section>
+
+            <section className={styles.panel}>
+              <h2 className={styles.panelTitle}>Listas colaborativas</h2>
+              <ul className={styles.listCollection}>
+                {collaborativeLists.map((list) => (
+                  <li key={list.id} className={styles.listItem}>
+                    <span className={styles.listTitle}>{list.title}</span>
+                    <p className={styles.listDescription}>{list.description}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </aside>
+        </div>
       </div>
     </div>
   );
