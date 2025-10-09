@@ -8,17 +8,8 @@ import {
   createPostComment,
   listPosts,
 } from "./home.api";
+import { NAV_ITEMS } from "../../shared/constants/navigation";
 
-const navItems = [
-  { icon: "fa-solid fa-house",          label: "Inicio",       active: true },
-  { icon: "fa-solid fa-hashtag",        label: "Explorar" },
-  { icon: "fa-regular fa-bell",         label: "Notificaciones" }, // esta suele estar OK en free
-  { icon: "fa-regular fa-envelope",     label: "Mensajes" },       // OK en free
-  { icon: "fa-regular fa-bookmark",     label: "Guardados" },      // OK en free
-  { icon: "fa-solid fa-rectangle-list", label: "Listas" },         // antes: regular (no free)
-  { icon: "fa-solid fa-user",           label: "Perfil" },         // antes: regular (no free)
-  { icon: "fa-solid fa-ellipsis",       label: "Más" },
-];
 
 const CURRENT_USER = {
   displayName: "Redacción 24/7",
@@ -26,25 +17,64 @@ const CURRENT_USER = {
   initials: "TU",
 };
 
-function Composer({ onOpenModal, initials = CURRENT_USER.initials }) {
-  return (
-    <div className={styles.composer}>
-      <span className={styles.composerAvatar}>{initials}</span>
-      <div className={styles.composerBody}>
+function SubscriptionBar({
+  items,
+  activeId,
+  onToggle,
+  onOpenAll,
+}) {
+  if (!items?.length) {
+    return (
+      <div className={styles.subscriptionBar}>
+        <div className={styles.subscriptionScroll}>
+          <span className={styles.subscriptionEmpty}>
+            Aún no sigues a ningún medio.
+          </span>
+        </div>
         <button
           type="button"
-          className={styles.composerPrompt}
-          onClick={() => onOpenModal?.()}
+          className={styles.subscriptionAllButton}
+          onClick={onOpenAll}
         >
-          Añadir noticia...
+          <i className="fa-solid fa-rectangle-list" aria-hidden="true"></i>
+          <span>Suscripciones</span>
         </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className={styles.subscriptionBar}>
+      <div className={styles.subscriptionScroll}>
+        {items.map((item) => {
+          const isActive = item.id === activeId;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              className={`${styles.subscriptionItem} ${
+                isActive ? styles.subscriptionItemActive : ""
+              }`.trim()}
+              aria-pressed={isActive}
+              onClick={() => onToggle?.(item.id)}
+            >
+              <span className={styles.subscriptionAvatar} aria-hidden="true">
+                {item.initials}
+              </span>
+              <span className={styles.subscriptionLabel} title={item.displayName}>
+                {item.displayName}
+              </span>
+            </button>
+          );
+        })}
       </div>
       <button
         type="button"
-        className={styles.composerButton}
-        onClick={() => onOpenModal?.()}
+        className={styles.subscriptionAllButton}
+        onClick={onOpenAll}
       >
-        Añadir noticia
+        <i className="fa-solid fa-rectangle-list" aria-hidden="true"></i>
+        <span>Suscripciones</span>
       </button>
     </div>
   );
@@ -71,7 +101,13 @@ function decoratePost(post, currentNow) {
   };
 }
 
-export default function HomePage({ onLogout } = {}) {
+export default function HomePage({
+  onLogout,
+  activeSection = "Inicio",
+  onNavigateSection,
+  shouldOpenComposer = false,
+  onComposerIntentHandled,
+} = {}) {
   const [postCollection, setPostCollection] = useState([]);
   const [isLoadingPosts, setIsLoadingPosts] = useState(true);
   const [postsError, setPostsError] = useState(null);
@@ -95,6 +131,7 @@ export default function HomePage({ onLogout } = {}) {
   const [isInlineComposerVisible, setInlineComposerVisible] = useState(true);
   const fileInputRef = useRef(null);
   const [topicValue, setTopicValue] = useState("");
+  const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
 
   const posts = useMemo(
     () => postCollection.map((post) => decoratePost(post, timeReference)),
@@ -107,6 +144,48 @@ export default function HomePage({ onLogout } = {}) {
     posts.find((post) => post.id === commentComposerPostId) ?? null;
   const commentComposerPostRaw =
     postCollection.find((post) => post.id === commentComposerPostId) ?? null;
+
+  const subscriptions = useMemo(() => {
+    const map = new Map();
+
+    postCollection.forEach((entry) => {
+      const key = entry.handle ?? entry.displayName ?? entry.id;
+      if (!key || map.has(key)) {
+        return;
+      }
+
+      const initials = entry.initials
+        ? entry.initials
+        : (entry.displayName ?? "?").slice(0, 2).toUpperCase();
+
+      map.set(key, {
+        id: key,
+        displayName: entry.displayName ?? entry.handle ?? "Cuenta",
+        handle: entry.handle ?? null,
+        initials,
+      });
+    });
+
+    return Array.from(map.values());
+  }, [postCollection]);
+
+  const activeSubscription = useMemo(
+    () => subscriptions.find((item) => item.id === activeSubscriptionId) ?? null,
+    [subscriptions, activeSubscriptionId]
+  );
+
+  const timelinePosts = useMemo(() => {
+    if (!activeSubscriptionId) {
+      return posts;
+    }
+
+    return posts.filter((post) => {
+      const key = post.handle ?? post.displayName ?? post.id;
+      return key === activeSubscriptionId;
+    });
+  }, [posts, activeSubscriptionId]);
+
+  const isHomeActive = activeSection === "Inicio";
 
   useEffect(() => {
     let isActive = true;
@@ -164,6 +243,15 @@ export default function HomePage({ onLogout } = {}) {
     setCommentValue("");
   };
 
+  const handleNavClick = (label) => {
+    if (label === "Inicio" || label === "Explorar") {
+      onNavigateSection?.(label);
+      return;
+    }
+
+    console.info(`La sección ${label} estará disponible próximamente.`);
+  };
+
   const handleSubmitComment = async (event) => {
     event.preventDefault();
 
@@ -215,6 +303,13 @@ export default function HomePage({ onLogout } = {}) {
   const handleOpenModal = () => {
     setIsModalOpen(true);
   };
+
+  useEffect(() => {
+    if (shouldOpenComposer) {
+      handleOpenModal();
+      onComposerIntentHandled?.();
+    }
+  }, [shouldOpenComposer, onComposerIntentHandled]);
 
   const handleCloseModal = () => {
     setIsPublishingPost(false);
@@ -318,8 +413,25 @@ export default function HomePage({ onLogout } = {}) {
     }
   };
 
+  const handleToggleSubscription = (subscriptionId) => {
+    setActiveSubscriptionId((current) =>
+      current === subscriptionId ? null : subscriptionId
+    );
+  };
+
+  const handleOpenSubscriptionsPanel = () => {
+    console.info("Abrir listado completo de suscripciones");
+  };
+
   const hasAttachments = mediaItems.length > 0 || linkItems.length > 0;
   const canPublish = Boolean(contentValue.trim()) && hasAttachments;
+
+  useEffect(() => {
+    if (!isHomeActive) {
+      setSelectedPostId(null);
+      handleCloseCommentComposer();
+    }
+  }, [isHomeActive]);
 
   useEffect(() => {
     setInlineCommentValue("");
@@ -425,15 +537,24 @@ export default function HomePage({ onLogout } = {}) {
           </div>
           <nav>
             <ul className={styles.navList}>
-              {navItems.map((item) => (
-                <li
-                  key={item.label}
-                  className={`${styles.navItem} ${item.active ? styles.navItemActive : ""}`.trim()}
-                >
-                  <i className={item.icon} aria-hidden="true"></i>
-                  <span>{item.label}</span>
-                </li>
-              ))}
+              {NAV_ITEMS.map((item) => {
+                const isActive = item.label === activeSection;
+                return (
+                  <li key={item.label}>
+                    <button
+                      type="button"
+                      className={`${styles.navItem} ${
+                        isActive ? styles.navItemActive : ""
+                      }`.trim()}
+                      onClick={() => handleNavClick(item.label)}
+                      aria-current={isActive ? "page" : undefined}
+                    >
+                      <i className={item.icon} aria-hidden="true"></i>
+                      <span>{item.label}</span>
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
           <button
@@ -452,8 +573,28 @@ export default function HomePage({ onLogout } = {}) {
         <section className={styles.feed}>
           {!selectedPost ? (
             <div className={styles.feedTimeline}>
-              <div className={styles.feedHeader}>Inicio</div>
-              <Composer onOpenModal={handleOpenModal} />
+              <div className={styles.feedHeader}>
+                <span className={styles.feedTitle}>Inicio</span>
+                <button
+                  type="button"
+                  className={styles.feedActionButton}
+                  onClick={handleOpenModal}
+                >
+                  Añadir noticia
+                </button>
+              </div>
+              <SubscriptionBar
+                items={subscriptions}
+                activeId={activeSubscriptionId}
+                onToggle={handleToggleSubscription}
+                onOpenAll={handleOpenSubscriptionsPanel}
+              />
+              {activeSubscription ? (
+                <div className={styles.subscriptionNotice}>
+                  Mostrando noticias de <strong>{activeSubscription.displayName}</strong>.
+                  Pulsa de nuevo para ver todo.
+                </div>
+              ) : null}
               <div className={styles.feedList}>
                 {isLoadingPosts ? (
                   <div className={styles.feedStatus}>Cargando noticias...</div>
@@ -464,8 +605,8 @@ export default function HomePage({ onLogout } = {}) {
                   >
                     {postsError}
                   </div>
-                ) : posts.length > 0 ? (
-                  posts.map((post) => (
+                ) : timelinePosts.length > 0 ? (
+                  timelinePosts.map((post) => (
                     <Post
                       key={post.id}
                       post={post}
@@ -475,7 +616,9 @@ export default function HomePage({ onLogout } = {}) {
                   ))
                 ) : (
                   <div className={styles.feedStatus}>
-                    Aún no hay noticias disponibles.
+                    {activeSubscription
+                      ? "No hay noticias recientes de esta suscripción."
+                      : "Aún no hay noticias disponibles."}
                   </div>
                 )}
               </div>
@@ -522,7 +665,7 @@ export default function HomePage({ onLogout } = {}) {
         </section>
       </div>
 
-      {commentComposerPost ? (
+      {isHomeActive && commentComposerPost ? (
         <div
           className={styles.commentModalOverlay}
           role="presentation"

@@ -1,3 +1,6 @@
+/* ========================================
+   Design tokens
+   ======================================== */
 :root {
   --secondary-color: #0f172a;
   --muted-text: #657786;
@@ -5,16 +8,19 @@
   --background-muted: #f5f8fa;
 }
 
+/* ========================================
+   Global layout
+   ======================================== */
 .page {
-  min-height: 100vh;
-  height: 100vh;
-  background-color: var(--background-muted);
   display: flex;
   justify-content: center;
+  min-height: 100vh;
+  height: 100vh;
   padding: 24px 32px;
+  overflow: hidden;
   color: #0f172a;
   font-family: "Inter", "Segoe UI", sans-serif;
-  overflow: hidden;
+  background-color: var(--background-muted);
 }
 
 .layout {
@@ -36,27 +42,38 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-weight: 700;
   font-size: 1.35rem;
+  font-weight: 700;
   color: var(--secondary-color);
 }
 
+/* ========================================
+   Navigation
+   ======================================== */
 .navList {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .navItem {
   display: flex;
   align-items: center;
   gap: 16px;
-  font-size: 1.1rem;
-  font-weight: 500;
   padding: 12px 16px;
   border-radius: 999px;
-  transition: background-color 0.2s ease, color 0.2s ease;
   color: inherit;
+  font-size: 1.1rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  width: 100%;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
 }
 
 .navItem i {
@@ -64,39 +81,47 @@
 }
 
 .logoutButton {
+  width: 100%;
   border: none;
   background: none;
   cursor: pointer;
-  width: 100%;
   text-align: left;
 }
 
 .navItemActive {
+  font-weight: 700;
   color: var(--secondary-color);
   background-color: rgba(15, 23, 42, 0.1);
-  font-weight: 700;
 }
 
 .navItem:hover {
-  background-color: rgba(15, 23, 42, 0.08);
   color: var(--secondary-color);
+  background-color: rgba(15, 23, 42, 0.08);
 }
 
+.navItem:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* ========================================
+   Primary actions
+   ======================================== */
 .postButton {
   display: inline-flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   padding: 14px 0;
+  border: none;
   border-radius: 999px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
   background: var(
     --button-primary-gradient,
     linear-gradient(135deg, #0f172a, #2563eb)
   );
   color: var(--button-primary-text-color, #ffffff);
-  font-weight: 600;
-  font-size: 1.1rem;
-  border: none;
-  cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -105,15 +130,18 @@
   box-shadow: 0 10px 20px rgba(15, 23, 42, 0.2);
 }
 
+/* ========================================
+   Feed layout
+   ======================================== */
 .feed {
-  background-color: #fff;
-  border-radius: 32px;
-  border: 1px solid var(--border-color);
-  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
   display: flex;
   flex-direction: column;
   height: 100%;
+  border: 1px solid var(--border-color);
+  border-radius: 32px;
   overflow: hidden;
+  background-color: #fff;
+  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
 }
@@ -142,6 +170,9 @@
   color: #b91c1c;
 }
 
+/* ========================================
+   Post detail view
+   ======================================== */
 .postDetail {
   display: flex;
   flex-direction: column;
@@ -150,27 +181,27 @@
 }
 
 .postDetailHeader {
+  position: sticky;
+  top: 0;
+  z-index: 5;
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 16px 24px;
   border-bottom: 1px solid var(--border-color);
-  position: sticky;
-  top: 0;
   background-color: #fff;
-  z-index: 5;
 }
 
 .postDetailReplyButton {
-  margin-left: auto;
-  border-radius: 999px;
-  font-weight: 600;
-  padding: 8px 18px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  margin-left: auto;
+  padding: 8px 18px;
   border: none;
+  border-radius: 999px;
+  font-weight: 600;
   background: var(
     --button-primary-gradient,
     linear-gradient(135deg, #0f172a, #2563eb)
@@ -187,13 +218,13 @@
 }
 
 .postDetailBack {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
   font-size: 1.1rem;
   color: var(--secondary-color);
   background-color: rgba(15, 23, 42, 0.08);
@@ -203,20 +234,20 @@
 
 .postDetailBack:hover,
 .postDetailBack:focus-visible {
-  background-color: rgba(37, 99, 235, 0.16);
   transform: translateX(-1px);
+  background-color: rgba(37, 99, 235, 0.16);
   outline: none;
 }
 
 .postDetailTitle {
-  font-weight: 700;
-  font-size: 1.1rem;
   color: #0f172a;
+  font-size: 1.1rem;
+  font-weight: 700;
 }
 
 .postDetailContent {
-  flex: 1;
   display: flex;
+  flex: 1;
   overflow: hidden;
 }
 
@@ -226,98 +257,220 @@
   padding-bottom: 40px;
 }
 
+/* ========================================
+   Feed header & subscriptions
+   ======================================== */
 .feedHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   padding: 22px 32px;
   border-bottom: 1px solid var(--border-color);
-  font-weight: 700;
+}
+
+.feedTitle {
   font-size: 1.45rem;
-}
-
-.composer {
-  padding: 20px 32px;
-  border-bottom: 1px solid var(--border-color);
-  display: flex;
-  gap: 16px;
-  align-items: center;
-}
-
-.composerAvatar {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
   font-weight: 700;
-  color: #fff;
-  background: linear-gradient(135deg, var(--secondary-color), #1e3a8a);
-  text-transform: uppercase;
-}
-
-.composerBody {
-  flex: 1;
-}
-
-.composerPrompt {
-  width: 100%;
-  border: 1px solid var(--border-color);
-  border-radius: 16px;
-  padding: 14px 18px;
-  text-align: left;
-  background-color: #f8fafc;
-  color: var(--muted-text);
-  font-size: 1.05rem;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.composerPrompt:hover {
-  background-color: #fff;
-  border-color: rgba(37, 99, 235, 0.4);
   color: var(--secondary-color);
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
 }
 
-.composerButton {
-  padding: 10px 20px;
+.feedActionButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 22px;
+  border: none;
   border-radius: 999px;
+  font-weight: 600;
   background: var(
     --button-primary-gradient,
     linear-gradient(135deg, #0f172a, #2563eb)
   );
   color: var(--button-primary-text-color, #ffffff);
-  font-weight: 600;
-  border: none;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.composerButton:hover {
+.feedActionButton:hover,
+.feedActionButton:focus-visible {
   transform: translateY(-1px);
   box-shadow: 0 15px 30px rgba(37, 99, 235, 0.3);
+  outline: none;
 }
 
+.subscriptionBar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 24px 16px 32px;
+  border-bottom: 1px solid var(--border-color);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.02), rgba(37, 99, 235, 0.06));
+}
+
+.subscriptionScroll {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(84px, 1fr);
+  gap: 20px;
+  flex: 1;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.subscriptionScroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.subscriptionScroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background-color: rgba(37, 99, 235, 0.35);
+}
+
+.subscriptionScroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.subscriptionItem {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--secondary-color);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.subscriptionItem:hover,
+.subscriptionItem:focus-visible {
+  transform: translateY(-1px);
+  background: rgba(59, 130, 246, 0.18);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.2);
+  outline: none;
+}
+
+.subscriptionItem:hover .subscriptionAvatar,
+.subscriptionItem:focus-visible .subscriptionAvatar {
+  background: linear-gradient(135deg, #60a5fa, #2563eb);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.32);
+}
+
+.subscriptionItemActive {
+  background: rgba(37, 99, 235, 0.12);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22);
+}
+
+.subscriptionAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #0f172a);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+}
+
+.subscriptionItemActive .subscriptionAvatar {
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.35),
+    0 12px 24px rgba(37, 99, 235, 0.35);
+}
+
+.subscriptionLabel {
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.75rem;
+}
+
+.subscriptionAllButton {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  min-width: 72px;
+  border: none;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #2563eb;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.subscriptionAllButton i {
+  font-size: 1rem;
+}
+
+.subscriptionAllButton:hover,
+.subscriptionAllButton:focus-visible {
+  transform: translateY(-1px);
+  background: rgba(37, 99, 235, 0.15);
+  color: #0f172a;
+  box-shadow: 0 12px 20px rgba(37, 99, 235, 0.25);
+  outline: none;
+}
+
+.subscriptionEmpty {
+  color: var(--muted-text);
+  font-weight: 500;
+}
+
+.subscriptionNotice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 32px;
+  border-bottom: 1px solid rgba(37, 99, 235, 0.15);
+  background: rgba(37, 99, 235, 0.08);
+  color: #1d4ed8;
+  font-size: 0.9rem;
+}
+
+.subscriptionNotice strong {
+  font-weight: 700;
+}
+
+/* ========================================
+   Modal container & header
+   ======================================== */
 .modalOverlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(15, 23, 42, 0.55);
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 48px 16px;
-  overflow-y: auto;
   z-index: 999;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 16px;
+  background-color: rgba(15, 23, 42, 0.55);
+  overflow-y: auto;
 }
 
 .modal {
-  background-color: #fff;
-  border-radius: 20px;
-  box-shadow: 0 30px 60px rgba(15, 23, 42, 0.18);
-  width: min(600px, 100%);
   display: flex;
   flex-direction: column;
+  width: min(600px, 100%);
+  border-radius: 20px;
   overflow: hidden;
+  background-color: #fff;
+  box-shadow: 0 30px 60px rgba(15, 23, 42, 0.18);
 }
 
 .modalHeader {
@@ -329,28 +482,31 @@
 }
 
 .modalClose {
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  border: none;
-  background: transparent;
-  color: var(--secondary-color);
-  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 999px;
   font-size: 1.2rem;
+  color: var(--secondary-color);
+  background: transparent;
+  cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .modalClose:hover,
 .modalClose:focus-visible {
-  background-color: rgba(37, 99, 235, 0.1);
   color: #1d4ed8;
-  outline: none;
+  background-color: rgba(37, 99, 235, 0.1);
   transform: rotate(90deg);
+  outline: none;
 }
 
+/* ========================================
+   Modal form structure
+   ======================================== */
 .modalForm {
   display: flex;
   flex-direction: column;
@@ -360,33 +516,33 @@
 
 .modalComposer {
   display: flex;
-  gap: 16px;
   align-items: flex-start;
+  gap: 16px;
 }
 
 .modalComposerAvatar {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 50%;
   font-weight: 700;
+  text-transform: uppercase;
   color: #fff;
   background: linear-gradient(135deg, var(--secondary-color), #1e3a8a);
-  text-transform: uppercase;
-  flex-shrink: 0;
 }
 
 .modalComposerFields {
-  flex: 1;
   display: flex;
+  flex: 1;
   flex-direction: column;
 }
 
 .modalContentField {
-  border-bottom: 1px solid var(--border-color);
   padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .modalContentFieldError {
@@ -396,11 +552,11 @@
 .modalTextarea {
   width: 100%;
   border: none;
-  resize: none;
   background: transparent;
-  line-height: 1.5;
   color: var(--secondary-color);
   font-family: inherit;
+  line-height: 1.5;
+  resize: none;
 }
 
 .modalTextarea:focus {
@@ -408,8 +564,8 @@
 }
 
 .modalFieldFeedback {
-  font-size: 0.85rem;
   margin-top: 4px;
+  font-size: 0.85rem;
 }
 
 .modalHelper {
@@ -420,16 +576,19 @@
   color: #ef4444;
 }
 
+/* ========================================
+   Modal topic & inputs
+   ======================================== */
 .modalTopicRow {
   display: flex;
   align-items: center;
   gap: 6px;
+  margin-top: 12px;
   padding: 10px 14px;
-  border-radius: 999px;
   border: 1px solid var(--border-color);
+  border-radius: 999px;
   background-color: #f8fafc;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  margin-top: 12px;
 }
 
 .modalTopicRow:focus-within {
@@ -438,11 +597,11 @@
 }
 
 .modalTopicIcon {
-  color: #1d4ed8;
-  font-size: 0.9rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  font-size: 0.9rem;
+  color: #1d4ed8;
 }
 
 .modalTopicText {
@@ -455,15 +614,18 @@
   flex: 1;
   border: none;
   background: transparent;
-  font-size: 0.9rem;
   color: var(--secondary-color);
   font-family: inherit;
+  font-size: 0.9rem;
 }
 
 .modalTopicInput:focus {
   outline: none;
 }
 
+/* ========================================
+   Attachments & link helpers
+   ======================================== */
 .attachmentToolbar {
   display: flex;
   align-items: center;
@@ -471,15 +633,15 @@
 }
 
 .attachmentButton {
-  width: 38px;
-  height: 38px;
-  border-radius: 999px;
-  border: none;
-  background-color: rgba(37, 99, 235, 0.08);
-  color: #1d4ed8;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 999px;
+  background-color: rgba(37, 99, 235, 0.08);
+  color: #1d4ed8;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
@@ -490,10 +652,10 @@
 
 .attachmentButton:hover,
 .attachmentButton:focus-visible {
-  background-color: rgba(37, 99, 235, 0.18);
   color: #1e3a8a;
-  outline: none;
+  background-color: rgba(37, 99, 235, 0.18);
   transform: translateY(-1px);
+  outline: none;
 }
 
 .hiddenInput {
@@ -504,19 +666,19 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 14px;
-  border-radius: 16px;
-  border: 1px solid var(--border-color);
-  background-color: #f8fafc;
   margin-top: 12px;
+  padding: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background-color: #f8fafc;
 }
 
 .linkForm input {
   border: none;
   background: transparent;
-  font-size: 0.95rem;
   color: var(--secondary-color);
   font-family: inherit;
+  font-size: 0.95rem;
 }
 
 .linkForm input:focus {
@@ -562,12 +724,12 @@
 }
 
 .attachmentList {
-  list-style: none;
-  padding: 0;
-  margin: 12px 0 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 .attachmentItem {
@@ -575,29 +737,29 @@
   align-items: center;
   gap: 16px;
   padding: 12px 14px;
-  border-radius: 16px;
   border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 16px;
   background-color: #f8fafc;
 }
 
 .attachmentPreview {
-  width: 80px;
-  height: 80px;
-  border-radius: 14px;
-  overflow: hidden;
-  background: #0f172a;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 80px;
+  height: 80px;
   flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #0f172a;
 }
 
 .attachmentImage,
 .attachmentVideo {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
 }
 
 .attachmentVideo {
@@ -606,21 +768,21 @@
 
 .attachmentInfo {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 4px;
-  flex: 1;
   min-width: 0;
 }
 
 .attachmentIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 32px;
   height: 32px;
   border-radius: 10px;
   background-color: rgba(37, 99, 235, 0.12);
   color: #1d4ed8;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   font-size: 1rem;
   flex-shrink: 0;
 }
@@ -632,10 +794,10 @@
 }
 
 .attachmentMeta {
-  font-size: 0.8rem;
   color: var(--muted-text);
-  text-transform: uppercase;
+  font-size: 0.8rem;
   letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .attachmentLink {
@@ -646,31 +808,34 @@
 }
 
 .attachmentRemove {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: none;
-  background: transparent;
-  color: var(--muted-text);
-  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted-text);
+  cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .attachmentRemove:hover,
 .attachmentRemove:focus-visible {
-  background-color: rgba(220, 38, 38, 0.1);
   color: #b91c1c;
+  background-color: rgba(220, 38, 38, 0.1);
   outline: none;
 }
 
+/* ========================================
+   Modal footer & actions
+   ======================================== */
 .modalHints {
   display: flex;
   flex-direction: column;
-  font-size: 0.85rem;
   margin-top: 14px;
+  font-size: 0.85rem;
 }
 
 .modalFooter {
@@ -696,11 +861,11 @@
 
 .modalAction {
   padding: 10px 22px;
-  border-radius: 999px;
-  font-weight: 600;
   border: none;
-  cursor: pointer;
+  border-radius: 999px;
   font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease,
     transform 0.2s ease;
 }
@@ -710,9 +875,9 @@
 }
 
 .modalCancel {
+  border: 1px solid rgba(15, 23, 42, 0.12);
   background: transparent;
   color: var(--secondary-color);
-  border: 1px solid rgba(15, 23, 42, 0.12);
 }
 
 .modalCancel:hover,
@@ -744,48 +909,51 @@
   box-shadow: none;
 }
 
+/* ========================================
+   Comment modal
+   ======================================== */
 .commentModalOverlay {
   position: fixed;
   inset: 0;
+  z-index: 990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
   background: rgba(15, 23, 42, 0.5);
   backdrop-filter: blur(4px);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 32px 16px;
-  z-index: 990;
 }
 
 .commentModal {
-  width: min(640px, 100%);
-  max-height: min(90vh, 720px);
-  background-color: #fff;
-  border-radius: 24px;
-  box-shadow: 0 24px 54px rgba(15, 23, 42, 0.25);
   display: flex;
   flex-direction: column;
+  width: min(640px, 100%);
+  max-height: min(90vh, 720px);
+  border-radius: 24px;
   overflow: hidden;
+  background-color: #fff;
+  box-shadow: 0 24px 54px rgba(15, 23, 42, 0.25);
 }
 
 .commentModalHeader {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   padding: 16px 24px;
   border-bottom: 1px solid var(--border-color);
 }
 
 .commentModalTitle {
+  color: #0f172a;
   font-size: 1.2rem;
   font-weight: 700;
-  color: #0f172a;
 }
 
 .commentModalClose {
   border: none;
   background: transparent;
-  font-size: 1.35rem;
   color: var(--secondary-color);
+  font-size: 1.35rem;
   cursor: pointer;
   transition: transform 0.2s ease, color 0.2s ease;
 }
@@ -798,10 +966,10 @@
 }
 
 .commentModalBody {
-  padding: 20px 24px 28px;
   display: flex;
   flex-direction: column;
   gap: 20px;
+  padding: 20px 24px 28px;
   overflow-y: auto;
 }
 
@@ -811,20 +979,20 @@
 }
 
 .commentModalAvatar {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--secondary-color), #1e3a8a);
-  color: #fff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
   font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--secondary-color), #1e3a8a);
 }
 
 .commentModalPost {
-  flex: 1;
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 6px;
 }
@@ -833,13 +1001,13 @@
   display: flex;
   align-items: baseline;
   gap: 8px;
-  color: var(--muted-text);
   font-size: 0.95rem;
+  color: var(--muted-text);
 }
 
 .commentModalName {
-  font-weight: 700;
   color: #0f172a;
+  font-weight: 700;
 }
 
 .commentModalHandle {
@@ -869,8 +1037,8 @@
   width: 100%;
   min-height: 140px;
   padding: 16px;
-  border-radius: 18px;
   border: 1px solid var(--border-color);
+  border-radius: 18px;
   line-height: 1.5;
   resize: vertical;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -890,19 +1058,19 @@
 
 .commentModalSecondary,
 .commentModalPrimary {
-  border-radius: 999px;
   padding: 10px 22px;
-  font-weight: 600;
   border: none;
+  border-radius: 999px;
+  font-weight: 600;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease,
     color 0.2s ease, border-color 0.2s ease;
 }
 
 .commentModalSecondary {
+  border: 1px solid rgba(148, 163, 184, 0.6);
   background-color: #ffffff;
   color: #0f172a;
-  border: 1px solid rgba(148, 163, 184, 0.6);
   box-shadow: none;
 }
 
@@ -941,10 +1109,13 @@
 .commentModalPrimary:disabled {
   opacity: 0.55;
   cursor: not-allowed;
-  box-shadow: none;
   transform: none;
+  box-shadow: none;
 }
 
+/* ========================================
+   Responsive adjustments
+   ======================================== */
 @media (max-width: 1024px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
@@ -973,20 +1144,47 @@
     font-size: 1rem;
   }
 
-  .postCard,
-  .composer {
+  .postCard {
     padding: 16px;
   }
 
-  .composer {
+  .feedHeader {
     flex-direction: column;
     align-items: stretch;
     gap: 12px;
+    padding: 20px;
   }
 
-  .composerButton {
+  .feedActionButton {
     width: 100%;
   }
+
+  .subscriptionBar {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 18px 16px 20px;
+  }
+
+  .subscriptionScroll {
+    grid-auto-columns: minmax(72px, 1fr);
+    gap: 16px;
+  }
+
+  .subscriptionAllButton {
+    flex-direction: row;
+    gap: 10px;
+    min-width: auto;
+    padding: 10px 16px;
+  }
+
+  .subscriptionNotice {
+    padding: 12px 20px;
+  }
+
+
+
+
+
 }
 
 @media (max-width: 600px) {
@@ -995,12 +1193,14 @@
   }
 
   .feed {
-    border-radius: 0;
     border-left: none;
     border-right: none;
+    border-radius: 0;
   }
 
   .modal {
     border-radius: 20px;
   }
+
+
 }
