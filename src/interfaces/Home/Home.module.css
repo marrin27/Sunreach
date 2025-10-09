@@ -245,63 +245,29 @@
 }
 
 /* ========================================
-   Feed header & composer
+   Feed header & subscriptions
    ======================================== */
 .feedHeader {
-  padding: 22px 32px;
-  border-bottom: 1px solid var(--border-color);
-  font-size: 1.45rem;
-  font-weight: 700;
-}
-
-.composer {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 16px;
-  padding: 20px 32px;
+  padding: 22px 32px;
   border-bottom: 1px solid var(--border-color);
 }
 
-.composerAvatar {
+.feedTitle {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.feedActionButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #fff;
-  background: linear-gradient(135deg, var(--secondary-color), #1e3a8a);
-}
-
-.composerBody {
-  flex: 1;
-}
-
-.composerPrompt {
-  width: 100%;
-  padding: 14px 18px;
-  border: 1px solid var(--border-color);
-  border-radius: 16px;
-  text-align: left;
-  font-size: 1.05rem;
-  color: var(--muted-text);
-  background-color: #f8fafc;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.composerPrompt:hover {
-  color: var(--secondary-color);
-  background-color: #fff;
-  border-color: rgba(37, 99, 235, 0.4);
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
-}
-
-.composerButton {
-  padding: 10px 20px;
+  gap: 10px;
+  padding: 10px 22px;
   border: none;
   border-radius: 999px;
   font-weight: 600;
@@ -314,9 +280,152 @@
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.composerButton:hover {
+.feedActionButton:hover,
+.feedActionButton:focus-visible {
   transform: translateY(-1px);
   box-shadow: 0 15px 30px rgba(37, 99, 235, 0.3);
+  outline: none;
+}
+
+.subscriptionBar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 32px;
+  border-bottom: 1px solid var(--border-color);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.02), rgba(37, 99, 235, 0.06));
+}
+
+.subscriptionScroll {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(84px, 1fr);
+  gap: 20px;
+  flex: 1;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.subscriptionScroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.subscriptionScroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background-color: rgba(37, 99, 235, 0.35);
+}
+
+.subscriptionScroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.subscriptionItem {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--secondary-color);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.subscriptionItem:hover,
+.subscriptionItem:focus-visible {
+  transform: translateY(-1px);
+  background-color: rgba(255, 255, 255, 0.6);
+  outline: none;
+}
+
+.subscriptionItemActive {
+  background: rgba(37, 99, 235, 0.12);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22);
+}
+
+.subscriptionAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #0f172a);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+}
+
+.subscriptionItemActive .subscriptionAvatar {
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.35),
+    0 12px 24px rgba(37, 99, 235, 0.35);
+}
+
+.subscriptionLabel {
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.75rem;
+}
+
+.subscriptionAllButton {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  min-width: 72px;
+  border: none;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #2563eb;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.subscriptionAllButton i {
+  font-size: 1rem;
+}
+
+.subscriptionAllButton:hover,
+.subscriptionAllButton:focus-visible {
+  transform: translateY(-1px);
+  background: rgba(37, 99, 235, 0.15);
+  color: #0f172a;
+  box-shadow: 0 12px 20px rgba(37, 99, 235, 0.25);
+  outline: none;
+}
+
+.subscriptionEmpty {
+  color: var(--muted-text);
+  font-weight: 500;
+}
+
+.subscriptionNotice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 32px;
+  border-bottom: 1px solid rgba(37, 99, 235, 0.15);
+  background: rgba(37, 99, 235, 0.08);
+  color: #1d4ed8;
+  font-size: 0.9rem;
+}
+
+.subscriptionNotice strong {
+  font-weight: 700;
 }
 
 /* ========================================
@@ -1015,19 +1124,41 @@
     font-size: 1rem;
   }
 
-  .postCard,
-  .composer {
+  .postCard {
     padding: 16px;
   }
 
-  .composer {
+  .feedHeader {
     flex-direction: column;
     align-items: stretch;
     gap: 12px;
+    padding: 20px;
   }
 
-  .composerButton {
+  .feedActionButton {
     width: 100%;
+  }
+
+  .subscriptionBar {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 20px;
+  }
+
+  .subscriptionScroll {
+    grid-auto-columns: minmax(72px, 1fr);
+    gap: 16px;
+  }
+
+  .subscriptionAllButton {
+    flex-direction: row;
+    gap: 10px;
+    min-width: auto;
+    padding: 10px 16px;
+  }
+
+  .subscriptionNotice {
+    padding: 12px 20px;
   }
 }
 
