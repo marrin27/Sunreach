@@ -1,3 +1,6 @@
+/* ========================================
+   Global theme tokens
+   ======================================== */
 :root {
   --button-primary-color-start: #0f172a;
   --button-primary-color-end: #2563eb;
@@ -9,7 +12,12 @@
   --button-primary-text-color: #ffffff;
 }
 
-html, body, #root {
+/* ========================================
+   Base document styles
+   ======================================== */
+html,
+body,
+#root {
   height: 100%;
 }
 
@@ -19,7 +27,7 @@ html, body, #root {
 
 body {
   margin: 0;
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  background-color: #ffffff;
   color: #0f172a;
+  background-color: #ffffff;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }

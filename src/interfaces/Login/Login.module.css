@@ -1,21 +1,26 @@
+/* ========================================
+   Primary submit button
+   ----------------------------------------
+   Shared styles for the login action CTA.
+   ======================================== */
 .submitButton {
-  width: 100%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  width: 100%;
   padding: 0.85rem 1.5rem;
-  border-radius: 999px;
   border: none;
-  font-weight: 600;
+  border-radius: 999px;
   font-size: 1.05rem;
+  font-weight: 600;
   background: var(
     --button-primary-gradient,
     linear-gradient(135deg, #0f172a, #2563eb)
   );
   color: var(--button-primary-text-color, #ffffff);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
   cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .submitButton:hover:not(:disabled),
@@ -28,6 +33,6 @@
 .submitButton:disabled {
   opacity: 0.6;
   cursor: not-allowed;
-  box-shadow: none;
   transform: none;
+  box-shadow: none;
 }
