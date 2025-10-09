@@ -7,490 +7,494 @@ import { NAV_ITEMS } from "../../shared/constants/navigation";
 const exploreTabs = [
   { id: "para-ti", label: "Para ti" },
   { id: "actualidad", label: "Actualidad" },
-  { id: "politica", label: "Política" },
   { id: "economia", label: "Economía" },
   { id: "deportes", label: "Deportes" },
   { id: "cultura", label: "Cultura" },
   { id: "internacional", label: "Internacional" },
 ];
 
-const exploreContentByTab = {
+const exploreTimelines = {
   "para-ti": {
-    heading: "Noticias destacadas para ti",
-    highlights: [
+    spotlight: {
+      id: "spotlight-para-ti",
+      label: "Para ti · Conversación destacada",
+      title:
+        "Vecinos convierten una estación abandonada en biblioteca abierta",
+      description:
+        "Más de 80 voluntarios del barrio de Santa Bárbara organizan turnos para mantener el espacio abierto y compartir libros donados.",
+      author: "Lucía Ortega · Impulsora vecinal",
+      stats: "Tema impulsado por vecindario y grupos escolares",
+      accent: "linear-gradient(120deg, #2563eb, #60a5fa)",
+    },
+    trends: [
       {
         id: "para-ti-1",
-        category: "Última hora",
-        title: "El Congreso aprueba la nueva ley de movilidad sostenible",
-        summary:
-          "El texto recibe el apoyo de una amplia mayoría y plantea incentivos para el transporte público y la micromovilidad.",
-        meta: "El País · Hace 12 minutos",
-        stats: "3,4 mil comentarios",
-        accent: "linear-gradient(135deg, #2563eb, #22d3ee)",
-        icon: "fa-solid fa-bus-simple",
+        rank: 1,
+        context: "Tendencia en España",
+        topic: "#EstacionViva",
+        description:
+          "Residentes comparten fotos de la biblioteca comunitaria recién inaugurada.",
+        activity: "28,4 mil publicaciones",
+        contributor: "Impulsado por @LecturasBarrio",
       },
       {
         id: "para-ti-2",
-        category: "Sociedad",
-        title: "Las aulas españolas incorporan inteligencia artificial personalizada",
-        summary:
-          "Centros públicos de Madrid y Barcelona estrenan pilotos para adaptar los contenidos al ritmo de cada estudiante.",
-        meta: "El Mundo · Hace 35 minutos",
-        stats: "2,1 mil compartidos",
-        accent: "linear-gradient(135deg, #f97316, #fb7185)",
-        icon: "fa-solid fa-graduation-cap",
+        rank: 2,
+        context: "Debate",
+        topic: "Plazas sin coches",
+        description:
+          "Urbanistas amateurs y repartidores comentan el plan piloto de calles tranquilas.",
+        activity: "19,7 mil publicaciones",
+        contributor: "Iniciado por Laura · Repartidora en Zaragoza",
       },
       {
         id: "para-ti-3",
-        category: "Medio ambiente",
-        title: "España supera su récord de generación solar en primavera",
-        summary:
-          "La aportación fotovoltaica cubre el 42% de la demanda eléctrica diaria con especial protagonismo en el sur.",
-        meta: "La Vanguardia · Hace 1 hora",
-        stats: "1,8 mil lecturas",
-        accent: "linear-gradient(135deg, #10b981, #14b8a6)",
-        icon: "fa-solid fa-sun",
-      },
-    ],
-    digestTitle: "Resumen del día",
-    digest: [
-      {
-        id: "para-ti-d1",
-        category: "España · Sigue en directo",
-        headline: "Temporal atlántico deja avisos por lluvias en seis comunidades",
-        meta: "5.200 personas lo siguen",
+        rank: 3,
+        context: "Tecnología cívica",
+        topic: "Mapas de calor vecinales",
+        description:
+          "Estudiantes y bomberos colaboran para localizar zonas sin sombra durante el verano.",
+        activity: "12,3 mil publicaciones",
+        contributor: "Proyecto colaborativo de @SombraParaTodos",
       },
       {
-        id: "para-ti-d2",
-        category: "Tecnología",
-        headline: "Las grandes telecos pactan compartir redes 5G en zonas rurales",
-        meta: "3,1 mil comentarios",
+        id: "para-ti-4",
+        rank: 4,
+        context: "Cultura urbana",
+        topic: "Mercadillo editorial independiente",
+        description:
+          "Autores autoeditados y librerías de barrio relatan ventas récord del fin de semana.",
+        activity: "9,1 mil publicaciones",
+        contributor: "Organiza Clara · Librera itinerante",
       },
       {
-        id: "para-ti-d3",
-        category: "Cultura",
-        headline: "El Festival de Málaga anuncia programación paritaria",
-        meta: "1,2 mil reservas anticipadas",
-      },
-    ],
-    trendsTitle: "Tendencias en España",
-    trends: [
-      {
-        id: "para-ti-t1",
-        context: "Tendencia en Política",
-        topic: "Reforma fiscal",
-        meta: "32,1 mil publicaciones",
-      },
-      {
-        id: "para-ti-t2",
-        context: "Tendencia en Tecnología",
-        topic: "IA generativa",
-        meta: "27,4 mil publicaciones",
-      },
-      {
-        id: "para-ti-t3",
-        context: "Tendencia en Cultura",
-        topic: "Premios Goya",
-        meta: "18,9 mil publicaciones",
-      },
-      {
-        id: "para-ti-t4",
-        context: "Tendencia en Deportes",
-        topic: "Final Copa del Rey",
-        meta: "45,6 mil publicaciones",
+        id: "para-ti-5",
+        rank: 5,
+        context: "Foro ciudadano",
+        topic: "Huertos en azoteas",
+        description:
+          "Comunidades de vecinos comparten cosechas y tutoriales de riego eficiente.",
+        activity: "7,4 mil publicaciones",
+        contributor: "Miguel · Arquitecto técnico y hortelano",
       },
     ],
   },
   actualidad: {
-    heading: "Actualidad al minuto",
-    highlights: [
+    spotlight: {
+      id: "spotlight-actualidad",
+      label: "Actualidad · Cobertura colaborativa",
+      title: "Reporteras locales narran la riada en Girona",
+      description:
+        "Equipos de protección civil y vecinas transmiten en directo la crecida del Ter y coordinan centros de ayuda.",
+      author: "Red de Radioaficionadas de Girona",
+      stats: "Seguimiento en tiempo real por 1.800 voluntarias",
+      accent: "linear-gradient(120deg, #7c3aed, #38bdf8)",
+    },
+    trends: [
       {
         id: "actualidad-1",
-        category: "Gobierno",
-        title: "Moncloa presenta un plan de vivienda joven con ayudas directas",
-        summary:
-          "El programa cubrirá hasta el 25% del alquiler durante dos años en ciudades con mayores precios.",
-        meta: "ABC · Hace 9 minutos",
-        stats: "2,9 mil reacciones",
-        accent: "linear-gradient(135deg, #3b82f6, #60a5fa)",
-        icon: "fa-solid fa-building",
+        rank: 1,
+        context: "Lo último",
+        topic: "Plan de vivienda joven",
+        description:
+          "Inquilinos y propietarias debaten ayudas directas al alquiler en ciudades saturadas.",
+        activity: "23,2 mil publicaciones",
+        contributor: "Moderado por Sofía · Trabajadora social",
       },
       {
         id: "actualidad-2",
-        category: "Sanidad",
-        title: "Sanidad lanza una campaña de vacunación reforzada en otoño",
-        summary:
-          "Las comunidades coordinan puntos móviles para llegar a zonas rurales antes del invierno.",
-        meta: "El Diario · Hace 27 minutos",
-        stats: "1,5 mil compartidos",
-        accent: "linear-gradient(135deg, #a855f7, #6366f1)",
-        icon: "fa-solid fa-syringe",
-      },
-    ],
-    digestTitle: "Claves de la jornada",
-    digest: [
-      {
-        id: "actualidad-d1",
-        category: "Transporte",
-        headline: "Renfe refuerza los AVE ante el puente de mayo",
-        meta: "2,4 mil plazas extra",
+        rank: 2,
+        context: "Directo",
+        topic: "Temporal atlántico",
+        description:
+          "Marineros y meteorólogos ciudadanos comparten avisos desde la costa noroeste.",
+        activity: "17,5 mil publicaciones",
+        contributor: "Coordinado por @RedMeteoBarrial",
       },
       {
-        id: "actualidad-d2",
-        category: "Medio ambiente",
-        headline: "Aemet prevé una subida generalizada de temperaturas",
-        meta: "Hasta 6ºC más en el norte",
+        id: "actualidad-3",
+        rank: 3,
+        context: "Opinión",
+        topic: "Semana laboral de cuatro días",
+        description:
+          "Pequeñas empresas y autónomos relatan pruebas piloto en Valencia y Bilbao.",
+        activity: "14,8 mil publicaciones",
+        contributor: "Voceras: Cooperativa Obrera Norte",
       },
       {
-        id: "actualidad-d3",
-        category: "Internacional",
-        headline: "Acuerdo histórico entre la UE y Mercosur se reactiva",
-        meta: "Análisis en curso",
-      },
-    ],
-    trendsTitle: "Qué está pasando ahora",
-    trends: [
-      {
-        id: "actualidad-t1",
-        context: "Tendencia en Sociedad",
-        topic: "Huelga de taxis",
-        meta: "18,2 mil publicaciones",
+        id: "actualidad-4",
+        rank: 4,
+        context: "Servicio público",
+        topic: "Consultorios móviles",
+        description:
+          "Personal sanitario y asociaciones gitanas anuncian rutas médicas por pueblos.",
+        activity: "10,6 mil publicaciones",
+        contributor: "Colectivo Salud Cercana",
       },
       {
-        id: "actualidad-t2",
-        context: "Tendencia en Economía",
-        topic: "Inflación",
-        meta: "22,6 mil publicaciones",
-      },
-      {
-        id: "actualidad-t3",
-        context: "Tendencia en Medio ambiente",
-        topic: "Ola de calor",
-        meta: "11,4 mil publicaciones",
-      },
-    ],
-  },
-  politica: {
-    heading: "Política nacional e internacional",
-    highlights: [
-      {
-        id: "politica-1",
-        category: "Congreso",
-        title: "Debate sobre la reforma electoral concentra el foco",
-        summary:
-          "Los partidos negocian cambios en la ley para reforzar la representación territorial.",
-        meta: "Europa Press · Hace 5 minutos",
-        stats: "1,2 mil comentarios",
-        accent: "linear-gradient(135deg, #2563eb, #1d4ed8)",
-        icon: "fa-solid fa-scale-balanced",
-      },
-      {
-        id: "politica-2",
-        category: "Internacional",
-        title: "Cumbre europea aborda la autonomía energética",
-        summary:
-          "Los líderes acuerdan acelerar la implantación de renovables y fortalecer las interconexiones.",
-        meta: "El País · Hace 43 minutos",
-        stats: "980 compartidos",
-        accent: "linear-gradient(135deg, #db2777, #ec4899)",
-        icon: "fa-solid fa-handshake-simple",
-      },
-    ],
-    digestTitle: "En el radar",
-    digest: [
-      {
-        id: "politica-d1",
-        category: "Justicia",
-        headline: "El Constitucional admite a trámite el recurso sobre la ley de vivienda",
-        meta: "Seguimiento especial",
-      },
-      {
-        id: "politica-d2",
-        category: "Parlamento",
-        headline: "Se reabre la comisión de investigación sobre financiación",
-        meta: "Sesión convocada",
-      },
-    ],
-    trendsTitle: "Debates políticos",
-    trends: [
-      {
-        id: "politica-t1",
-        context: "Tendencia",
-        topic: "Pacto territorial",
-        meta: "12,8 mil publicaciones",
-      },
-      {
-        id: "politica-t2",
-        context: "Tendencia",
-        topic: "Ley de transparencia",
-        meta: "9,7 mil publicaciones",
+        id: "actualidad-5",
+        rank: 5,
+        context: "Ciudad",
+        topic: "Peajes urbanos",
+        description:
+          "Taxistas, ciclistas y comercios debaten la propuesta de Madrid centro.",
+        activity: "9,9 mil publicaciones",
+        contributor: "Mesa abierta organizada por @MovilidadMadrid",
       },
     ],
   },
   economia: {
-    heading: "Economía y mercados",
-    highlights: [
+    spotlight: {
+      id: "spotlight-economia",
+      label: "Economía · Idea destacada",
+      title: "Cooperativa textil lanza bonos vecinales para financiar maquinaria",
+      description:
+        "Costureras de Terrassa ofrecen retornos en prendas personalizadas a cambio de inversión comunitaria.",
+      author: "Colectivo Aguja Norte",
+      stats: "1.200 aportantes en 48 horas",
+      accent: "linear-gradient(120deg, #22c55e, #0ea5e9)",
+    },
+    trends: [
       {
         id: "economia-1",
-        category: "Mercados",
-        title: "El Ibex 35 encadena su quinta subida consecutiva",
-        summary:
-          "Los valores bancarios lideran la sesión tras la mejora de perspectivas por parte del BCE.",
-        meta: "Cinco Días · Hace 18 minutos",
-        stats: "1,1 mil comentarios",
-        accent: "linear-gradient(135deg, #16a34a, #22c55e)",
-        icon: "fa-solid fa-chart-line",
+        rank: 1,
+        context: "Mercados locales",
+        topic: "Monedas de barrio",
+        description:
+          "Comerciantes de Sevilla celebran diez años de la moneda Giralda.",
+        activity: "15,4 mil publicaciones",
+        contributor: "Impulsado por @MercadoTriana",
       },
       {
         id: "economia-2",
-        category: "Empresa",
-        title: "Una startup española capta 120 millones para biotecnología",
-        summary:
-          "La ronda de inversión impulsa nuevas terapias celulares y la expansión internacional.",
-        meta: "Expansión · Hace 54 minutos",
-        stats: "640 compartidos",
-        accent: "linear-gradient(135deg, #f59e0b, #f97316)",
-        icon: "fa-solid fa-dna",
-      },
-    ],
-    digestTitle: "Indicadores clave",
-    digest: [
-      {
-        id: "economia-d1",
-        category: "Macroeconomía",
-        headline: "El PIB crece un 0,6% en el primer trimestre",
-        meta: "Dato provisional",
+        rank: 2,
+        context: "Trabajo",
+        topic: "Reparto de beneficios",
+        description:
+          "Panaderías familiares explican cómo reparten dividendos entre empleados.",
+        activity: "13,1 mil publicaciones",
+        contributor: "Experiencia compartida por Sonia · Maestra panadera",
       },
       {
-        id: "economia-d2",
-        category: "Consumo",
-        headline: "El gasto en comercio minorista sube un 3,2%",
-        meta: "INE",
-      },
-    ],
-    trendsTitle: "Temas económicos",
-    trends: [
-      {
-        id: "economia-t1",
-        context: "Tendencia",
-        topic: "Reforma laboral",
-        meta: "16,4 mil publicaciones",
+        id: "economia-3",
+        rank: 3,
+        context: "Innovación",
+        topic: "Comunidades energéticas",
+        description:
+          "Agricultores, instaladores y vecinos muestran cómo reducen la factura eléctrica.",
+        activity: "11,3 mil publicaciones",
+        contributor: "Documentado por @EnergiaDeTodos",
       },
       {
-        id: "economia-t2",
-        context: "Tendencia",
-        topic: "Startups",
-        meta: "8,2 mil publicaciones",
+        id: "economia-4",
+        rank: 4,
+        context: "Autónomos",
+        topic: "Cuotas flexibles",
+        description:
+          "Diseñadoras y fontaneros comentan cambios en la base de cotización.",
+        activity: "8,7 mil publicaciones",
+        contributor: "Mesa en directo de Víctor · Gestor laboral",
+      },
+      {
+        id: "economia-5",
+        rank: 5,
+        context: "Inversión ciudadana",
+        topic: "Bonos verdes comunitarios",
+        description:
+          "Plataformas cooperativas financian cubiertas solares en colegios públicos.",
+        activity: "7,9 mil publicaciones",
+        contributor: "Impulso de @EscuelasSolares",
       },
     ],
   },
   deportes: {
-    heading: "Deportes en directo",
-    highlights: [
+    spotlight: {
+      id: "spotlight-deportes",
+      label: "Deportes · Crónica fan",
+      title: "Peñas femeninas de fútbol sala retransmiten su propio torneo",
+      description:
+        "Once equipos autogestionados emiten desde sus móviles y comparten estadísticas en directo.",
+      author: "Colectivo FutSal Somos Todas",
+      stats: "65.000 visualizaciones acumuladas",
+      accent: "linear-gradient(120deg, #f97316, #ef4444)",
+    },
+    trends: [
       {
         id: "deportes-1",
-        category: "Fútbol",
-        title: "El derbi madrileño se decide en el descuento",
-        summary:
-          "Un gol de cabeza en el tiempo añadido da la victoria al Atlético en el Bernabéu.",
-        meta: "Marca · Hace 7 minutos",
-        stats: "4,5 mil reacciones",
-        accent: "linear-gradient(135deg, #dc2626, #f87171)",
-        icon: "fa-solid fa-futbol",
+        rank: 1,
+        context: "Tendencia",
+        topic: "Final de liga vecinal",
+        description:
+          "Narradores amateurs narran el gol decisivo del Atlético La Latina.",
+        activity: "26,8 mil publicaciones",
+        contributor: "Narrado por @RadioBarrioSur",
       },
       {
         id: "deportes-2",
-        category: "Baloncesto",
-        title: "El Barça fuerza el quinto partido en la Euroliga",
-        summary:
-          "Los blaugranas igualan la serie tras una remontada en el último cuarto.",
-        meta: "Gigantes del Basket · Hace 31 minutos",
-        stats: "2,2 mil comentarios",
-        accent: "linear-gradient(135deg, #2563eb, #4f46e5)",
-        icon: "fa-solid fa-basketball",
-      },
-    ],
-    digestTitle: "Agenda deportiva",
-    digest: [
-      {
-        id: "deportes-d1",
-        category: "Tenis",
-        headline: "Alcaraz avanza a semifinales en Madrid",
-        meta: "Partido este viernes",
+        rank: 2,
+        context: "En directo",
+        topic: "Ruta ciclista solidaria",
+        description:
+          "Ciclistas aficionados transmiten su trayecto Zaragoza-Pirineos para recaudar fondos.",
+        activity: "18,1 mil publicaciones",
+        contributor: "Coordinado por Irene · Bombera voluntaria",
       },
       {
-        id: "deportes-d2",
-        category: "Ciclismo",
-        headline: "El Giro arranca con una contrarreloj urbana",
-        meta: "Etapa inaugural",
-      },
-    ],
-    trendsTitle: "Lo que se comenta",
-    trends: [
-      {
-        id: "deportes-t1",
+        id: "deportes-3",
+        rank: 3,
         context: "Tendencia",
-        topic: "Final Champions",
-        meta: "55,1 mil publicaciones",
+        topic: "Cantera femenina",
+        description:
+          "Familias y entrenadoras celebran el ascenso del Club Miraflores.",
+        activity: "14,6 mil publicaciones",
+        contributor: "Crónicas de @PadresEnLaBanda",
       },
       {
-        id: "deportes-t2",
-        context: "Tendencia",
-        topic: "MVP Liga ACB",
-        meta: "9,4 mil publicaciones",
+        id: "deportes-4",
+        rank: 4,
+        context: "Debate",
+        topic: "Horarios de pabellones",
+        description:
+          "Clubes escolares piden ampliar el acceso nocturno con testimonios de jugadoras.",
+        activity: "9,8 mil publicaciones",
+        contributor: "Foro organizado por Diego · Entrenador juvenil",
+      },
+      {
+        id: "deportes-5",
+        rank: 5,
+        context: "Afición",
+        topic: "Liga de barrio fantasy",
+        description:
+          "Usuarios publican estadísticas colaborativas de su liga virtual semanal.",
+        activity: "8,2 mil publicaciones",
+        contributor: "Tablón gestionado por @FantasyDistrito",
       },
     ],
   },
   cultura: {
-    heading: "Cultura y espectáculos",
-    highlights: [
+    spotlight: {
+      id: "spotlight-cultura",
+      label: "Cultura · Escenario abierto",
+      title: "Teatro comunitario ocupa la antigua fábrica de harinas",
+      description:
+        "Actrices amateurs y asociaciones de memoria histórica estrenan obra sobre el barrio obrero.",
+      author: "Colectivo Escena Molino",
+      stats: "Estreno cofinanciado por 620 vecinos",
+      accent: "linear-gradient(120deg, #ec4899, #8b5cf6)",
+    },
+    trends: [
       {
         id: "cultura-1",
-        category: "Cine",
-        title: "La nueva película de Almodóvar arrasa en Cannes",
-        summary:
-          "El director manchego recibe una ovación de diez minutos tras el preestreno.",
-        meta: "Fotogramas · Hace 22 minutos",
-        stats: "7,8 mil comentarios",
-        accent: "linear-gradient(135deg, #9333ea, #6366f1)",
-        icon: "fa-solid fa-film",
+        rank: 1,
+        context: "Tendencia",
+        topic: "Festival de cine barrial",
+        description:
+          "Directorxs independientes proyectan cortos grabados con móviles.",
+        activity: "16,5 mil publicaciones",
+        contributor: "Curado por @PantallasDeBarrio",
       },
       {
         id: "cultura-2",
-        category: "Libros",
-        title: "Un autor español lidera la lista de best sellers en EE UU",
-        summary:
-          "La novela histórica rompe récords de ventas tras su traducción.",
-        meta: "El Cultural · Hace 48 minutos",
-        stats: "3,6 mil compartidos",
-        accent: "linear-gradient(135deg, #f97316, #fb7185)",
-        icon: "fa-solid fa-book-open",
-      },
-    ],
-    digestTitle: "Recomendaciones",
-    digest: [
-      {
-        id: "cultura-d1",
-        category: "Teatro",
-        headline: "Estreno de una obra inmersiva en Madrid",
-        meta: "Entradas casi agotadas",
+        rank: 2,
+        context: "Recomendación",
+        topic: "Club de lectura virtual",
+        description:
+          "Bibliotecarias y estudiantes analizan novelas latinoamericanas.",
+        activity: "13,4 mil publicaciones",
+        contributor: "Moderado por Carla · Docente de Lengua",
       },
       {
-        id: "cultura-d2",
-        category: "Arte",
-        headline: "El Prado inaugura una muestra sobre Sorolla",
-        meta: "Visitas guiadas disponibles",
-      },
-    ],
-    trendsTitle: "Escena cultural",
-    trends: [
-      {
-        id: "cultura-t1",
-        context: "Tendencia",
-        topic: "Premios Goya",
-        meta: "18,9 mil publicaciones",
+        id: "cultura-3",
+        rank: 3,
+        context: "Música",
+        topic: "Jam session en terrazas",
+        description:
+          "Músicos autodidactas retransmiten conciertos colaborativos al atardecer.",
+        activity: "11,1 mil publicaciones",
+        contributor: "Iniciativa de @SuenaEnMiPlaza",
       },
       {
-        id: "cultura-t2",
-        context: "Tendencia",
-        topic: "Feria del Libro",
-        meta: "4,7 mil publicaciones",
+        id: "cultura-4",
+        rank: 4,
+        context: "Arte urbano",
+        topic: "Murales por la memoria",
+        description:
+          "Artistas barriales documentan murales participativos en Málaga.",
+        activity: "8,9 mil publicaciones",
+        contributor: "Archivo abierto por Dani · Fotógrafo comunitario",
+      },
+      {
+        id: "cultura-5",
+        rank: 5,
+        context: "Podcast",
+        topic: "Historias de mi portal",
+        description:
+          "Vecinas cuentan anécdotas del edificio y recuperan su archivo familiar.",
+        activity: "6,8 mil publicaciones",
+        contributor: "Grabado por Silvia · Podcaster autodidacta",
       },
     ],
   },
   internacional: {
-    heading: "Internacional",
-    highlights: [
+    spotlight: {
+      id: "spotlight-internacional",
+      label: "Internacional · Relato ciudadano",
+      title: "Colectivos migrantes coordinan red de apoyo en Lisboa",
+      description:
+        "Personas cuidadoras organizan un mapa colaborativo con alojamiento temporal y asesoría legal.",
+      author: "Red Ibérica de Cuidados",
+      stats: "Más de 50 historias compartidas hoy",
+      accent: "linear-gradient(120deg, #0ea5e9, #38bdf8)",
+    },
+    trends: [
       {
         id: "internacional-1",
-        category: "UE",
-        title: "Bruselas lanza un plan para impulsar la competitividad",
-        summary:
-          "La Comisión propone incentivos fiscales y colaboración público-privada.",
-        meta: "Politico · Hace 14 minutos",
-        stats: "1,9 mil comentarios",
-        accent: "linear-gradient(135deg, #2563eb, #1d4ed8)",
-        icon: "fa-solid fa-earth-europe",
+        rank: 1,
+        context: "Tendencia",
+        topic: "#MercadosSolidarios",
+        description:
+          "Organizaciones vecinales en Montevideo organizan ferias de trueque con relatores locales.",
+        activity: "21,2 mil publicaciones",
+        contributor: "Coordinado por @TejiendoSur",
       },
       {
         id: "internacional-2",
-        category: "Asia",
-        title: "Japón aprueba un paquete de estímulo económico",
-        summary:
-          "El gobierno destina 200.000 millones de yenes a innovación y transición energética.",
-        meta: "Nikkei Asia · Hace 1 hora",
-        stats: "1,1 mil compartidos",
-        accent: "linear-gradient(135deg, #0ea5e9, #22d3ee)",
-        icon: "fa-solid fa-hand-holding-dollar",
-      },
-    ],
-    digestTitle: "Mapa global",
-    digest: [
-      {
-        id: "internacional-d1",
-        category: "Estados Unidos",
-        headline: "El Senado desbloquea el techo de deuda",
-        meta: "Votación en marcha",
+        rank: 2,
+        context: "Actualidad",
+        topic: "Elecciones municipales en Lisboa",
+        description:
+          "Periodistas independientes y taxistas informan sobre participación de barrios periféricos.",
+        activity: "17,9 mil publicaciones",
+        contributor: "Cobertura abierta por Joana · Cronista comunitaria",
       },
       {
-        id: "internacional-d2",
-        category: "Latinoamérica",
-        headline: "México anuncia reformas fiscales",
-        meta: "Análisis de expertos",
-      },
-    ],
-    trendsTitle: "Perspectiva internacional",
-    trends: [
-      {
-        id: "internacional-t1",
+        id: "internacional-3",
+        rank: 3,
         context: "Tendencia",
-        topic: "Guerra comercial",
-        meta: "21,3 mil publicaciones",
+        topic: "Escuelas bilingües en Quito",
+        description:
+          "Docentes y familias migrantes comparten recursos para nuevas aulas interculturales.",
+        activity: "12,2 mil publicaciones",
+        contributor: "Impulsado por @AulasQueAcogen",
       },
       {
-        id: "internacional-t2",
-        context: "Tendencia",
-        topic: "Cumbre del clima",
-        meta: "15,6 mil publicaciones",
+        id: "internacional-4",
+        rank: 4,
+        context: "Historias",
+        topic: "Cocinas comunitarias en Atenas",
+        description:
+          "Voluntarias publican recetas y necesidades de sus centros de apoyo.",
+        activity: "9,5 mil publicaciones",
+        contributor: "Colectivo Cocina Pnyka",
+      },
+      {
+        id: "internacional-5",
+        rank: 5,
+        context: "Debate",
+        topic: "Transporte público en Berlín",
+        description:
+          "Pasajeras, conductores y makers analizan la ampliación de carriles bici.",
+        activity: "8,3 mil publicaciones",
+        contributor: "Moderado por Malik · Ingeniero ciudadano",
       },
     ],
   },
 };
 
-export default function ExplorePage({
-  onLogout,
-  activeSection = "Explorar",
-  onNavigateSection,
-  onRequestAddNews,
-} = {}) {
-  const [activeTab, setActiveTab] = useState(exploreTabs[0].id);
+const communityVoices = [
+  {
+    id: "voice-1",
+    name: "María Ruiz",
+    handle: "@MariaCuenta",
+    bio: "Crónicas desde los mercados municipales de Sevilla.",
+    accent: "linear-gradient(135deg, #2563eb, #60a5fa)",
+  },
+  {
+    id: "voice-2",
+    name: "Raúl Pacheco",
+    handle: "@ReporteroKM0",
+    bio: "Bombero voluntario que retransmite emergencias y prevención.",
+    accent: "linear-gradient(135deg, #f97316, #fb7185)",
+  },
+  {
+    id: "voice-3",
+    name: "Sandra Delgado",
+    handle: "@NotasDeTeatro",
+    bio: "Dramaturga amateur que abre ensayos comunitarios.",
+    accent: "linear-gradient(135deg, #a855f7, #6366f1)",
+  },
+  {
+    id: "voice-4",
+    name: "Óscar Benítez",
+    handle: "@HuertoEnAzotea",
+    bio: "Tips diarios para cultivar verduras en edificios altos.",
+    accent: "linear-gradient(135deg, #22c55e, #14b8a6)",
+  },
+];
 
-  const activeContent = useMemo(
-    () => exploreContentByTab[activeTab] ?? exploreContentByTab["para-ti"],
+const livePanels = [
+  {
+    id: "live-1",
+    title: "Mesa abierta sobre transporte público",
+    meta: "Hoy · 20:00 · Organiza Asociación Barrio Circular",
+  },
+  {
+    id: "live-2",
+    title: "Asamblea virtual de cooperativas energéticas",
+    meta: "Mañana · 18:30 · Conecta @EnergiaDeTodos",
+  },
+  {
+    id: "live-3",
+    title: "Cobertura colaborativa del temporal en Girona",
+    meta: "En directo · Sala de radioaficionadas",
+  },
+];
+
+const collaborativeLists = [
+  {
+    id: "list-1",
+    title: "Historias que conmueven",
+    description: "Recopilación diaria de relatos ciudadanos recomendados.",
+  },
+  {
+    id: "list-2",
+    title: "Reportajes DIY",
+    description: "Guías para montar tu propio set de cobertura móvil.",
+  },
+];
+
+const getInitials = (name) =>
+  name
+    .split(" ")
+    .map((part) => part.charAt(0))
+    .filter(Boolean)
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+
+export default function ExplorePage({
+  activeSection,
+  onNavigateSection,
+  onLogout,
+  onRequestAddNews,
+}) {
+  const [activeTab, setActiveTab] = useState("para-ti");
+
+  const activeTimeline = useMemo(
+    () => exploreTimelines[activeTab] ?? exploreTimelines["para-ti"],
     [activeTab]
   );
 
-  const handleNavClick = (label) => {
-    if (label === "Inicio" || label === "Explorar") {
-      onNavigateSection?.(label);
-      return;
-    }
-
-    console.info(`La sección ${label} estará disponible próximamente.`);
+  const handleNavigate = (label) => {
+    onNavigateSection?.(label);
   };
 
   const handleLogout = () => {
-    localStorage.removeItem("token");
     onLogout?.();
   };
 
   const handleAddNews = () => {
-    if (typeof onRequestAddNews === "function") {
-      onRequestAddNews();
-      return;
-    }
-
-    onNavigateSection?.("Inicio");
+    onRequestAddNews?.();
   };
 
   return (
@@ -499,9 +503,9 @@ export default function ExplorePage({
         <aside className={layoutStyles.sidebar}>
           <div className={layoutStyles.brand}>
             <i className="fa-solid fa-newspaper" aria-hidden="true"></i>
-            Noticias 24/7
+            <span>Noticias 24/7</span>
           </div>
-          <nav>
+          <nav aria-label="Secciones principales">
             <ul className={layoutStyles.navList}>
               {NAV_ITEMS.map((item) => {
                 const isActive = item.label === activeSection;
@@ -512,8 +516,7 @@ export default function ExplorePage({
                       className={`${layoutStyles.navItem} ${
                         isActive ? layoutStyles.navItemActive : ""
                       }`.trim()}
-                      onClick={() => handleNavClick(item.label)}
-                      aria-current={isActive ? "page" : undefined}
+                      onClick={() => handleNavigate(item.label)}
                     >
                       <i className={item.icon} aria-hidden="true"></i>
                       <span>{item.label}</span>
@@ -532,25 +535,33 @@ export default function ExplorePage({
           </button>
           <button
             type="button"
-            className={`${layoutStyles.navItem} ${layoutStyles.logoutButton}`}
+            className={`${layoutStyles.navItem} ${layoutStyles.logoutButton}`.trim()}
             onClick={handleLogout}
           >
-            <i className="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+            <i
+              className="fa-solid fa-arrow-right-from-bracket"
+              aria-hidden="true"
+            ></i>
             <span>Cerrar sesión</span>
           </button>
         </aside>
 
-        <section className={layoutStyles.feed}>
-          <div className={`${layoutStyles.feedTimeline} ${styles.exploreTimeline}`}>
-            <div className={styles.exploreHeader}>
-              <span className={styles.exploreTitle}>Explorar</span>
-              <label className={styles.exploreSearch}>
+        <section className={`${layoutStyles.feed} ${styles.exploreFeed}`}>
+          <div className={`${layoutStyles.feedTimeline} ${styles.scrollArea}`}>
+            <header className={styles.pageHeader}>
+              <h1 className={styles.pageTitle}>Explorar</h1>
+              <label className={styles.search}>
                 <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                <input type="search" placeholder="Buscar noticias" aria-label="Buscar noticias" />
+                <input
+                  type="search"
+                  placeholder="Buscar noticias"
+                  aria-label="Buscar noticias"
+                />
               </label>
-            </div>
+            </header>
+
             <div
-              className={styles.exploreTabs}
+              className={styles.tablist}
               role="tablist"
               aria-label="Secciones de exploración"
             >
@@ -562,8 +573,8 @@ export default function ExplorePage({
                     type="button"
                     role="tab"
                     aria-selected={isActive}
-                    className={`${styles.exploreTab} ${
-                      isActive ? styles.exploreTabActive : ""
+                    className={`${styles.tabButton} ${
+                      isActive ? styles.tabButtonActive : ""
                     }`.trim()}
                     onClick={() => setActiveTab(tab.id)}
                   >
@@ -572,101 +583,122 @@ export default function ExplorePage({
                 );
               })}
             </div>
-            <div className={styles.exploreContent}>
-              <section
-                className={styles.exploreHighlights}
-                aria-labelledby="explore-highlights-heading"
-              >
-                <h2
-                  id="explore-highlights-heading"
-                  className={styles.exploreSectionTitle}
+
+            <div className={styles.body}>
+              <div className={styles.mainColumn}>
+                <article className={styles.spotlight}>
+                  <header className={styles.spotlightHeader}>
+                    <span className={styles.spotlightLabel}>
+                      {activeTimeline.spotlight.label}
+                    </span>
+                    <span className={styles.spotlightBadge}>Destacado</span>
+                  </header>
+                  <h2 className={styles.spotlightTitle}>
+                    {activeTimeline.spotlight.title}
+                  </h2>
+                  <p className={styles.spotlightDescription}>
+                    {activeTimeline.spotlight.description}
+                  </p>
+                  <footer className={styles.spotlightFooter}>
+                    <span>{activeTimeline.spotlight.author}</span>
+                    <span>{activeTimeline.spotlight.stats}</span>
+                  </footer>
+                  <span
+                    className={styles.spotlightHalo}
+                    aria-hidden="true"
+                    style={{ "--spotlight-accent": activeTimeline.spotlight.accent }}
+                  ></span>
+                </article>
+
+                <section
+                  className={styles.trendSection}
+                  aria-label="Temas destacados"
                 >
-                  {activeContent.heading}
-                </h2>
-                <ul className={styles.exploreStories}>
-                  {activeContent.highlights.map((story) => (
-                    <li key={story.id} className={styles.exploreStory}>
-                      <div className={styles.exploreStoryBody}>
-                        <span className={styles.exploreStoryCategory}>
-                          {story.category}
-                        </span>
-                        <h3 className={styles.exploreStoryTitle}>{story.title}</h3>
-                        <p className={styles.exploreStorySummary}>{story.summary}</p>
-                        <div className={styles.exploreStoryMeta}>
-                          <span>{story.meta}</span>
-                          {story.stats ? <span>{story.stats}</span> : null}
+                  <ul className={styles.trendList}>
+                    {activeTimeline.trends.map((trend) => (
+                      <li key={trend.id} className={styles.trendItem}>
+                        <div className={styles.trendRank} aria-hidden="true">
+                          {trend.rank}
                         </div>
-                      </div>
-                      <div
-                        className={styles.exploreStoryVisual}
-                        aria-hidden="true"
-                        style={{ "--explore-story-accent": story.accent }}
-                      >
-                        <i
-                          className={story.icon ?? "fa-solid fa-newspaper"}
-                          aria-hidden="true"
-                        ></i>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-              <aside className={styles.exploreSidebar} aria-label="Temas destacados">
-                <section
-                  className={styles.exploreDigest}
-                  aria-labelledby="explore-digest-heading"
-                >
-                  <h2
-                    id="explore-digest-heading"
-                    className={styles.exploreSectionTitle}
-                  >
-                    {activeContent.digestTitle}
-                  </h2>
-                  <ul className={styles.exploreDigestList}>
-                    {activeContent.digest.map((item) => (
-                      <li key={item.id} className={styles.exploreDigestItem}>
-                        <span className={styles.exploreDigestCategory}>
-                          {item.category}
-                        </span>
-                        <h3 className={styles.exploreDigestHeadline}>
-                          {item.headline}
-                        </h3>
-                        <p className={styles.exploreDigestMeta}>{item.meta}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-                <section
-                  className={styles.exploreTrends}
-                  aria-labelledby="explore-trends-heading"
-                >
-                  <h2
-                    id="explore-trends-heading"
-                    className={styles.exploreSectionTitle}
-                  >
-                    {activeContent.trendsTitle}
-                  </h2>
-                  <ul className={styles.exploreTrendList}>
-                    {activeContent.trends.map((trend) => (
-                      <li key={trend.id} className={styles.exploreTrendItem}>
-                        <div className={styles.exploreTrendText}>
-                          <span className={styles.exploreTrendContext}>
-                            {trend.context}
-                          </span>
-                          <span className={styles.exploreTrendTopic}>
-                            {trend.topic}
-                          </span>
-                          <span className={styles.exploreTrendMeta}>
-                            {trend.meta}
-                          </span>
+                        <div className={styles.trendText}>
+                          <span className={styles.trendContext}>{trend.context}</span>
+                          <span className={styles.trendTopic}>{trend.topic}</span>
+                          <p className={styles.trendDescription}>{trend.description}</p>
+                          <div className={styles.trendMeta}>
+                            <span>{trend.activity}</span>
+                            <span>{trend.contributor}</span>
+                          </div>
                         </div>
                         <button
                           type="button"
-                          className={styles.exploreTrendAction}
+                          className={styles.trendAction}
                           aria-label={`Ver opciones para ${trend.topic}`}
                         >
                           <i className="fa-solid fa-ellipsis" aria-hidden="true"></i>
                         </button>
+                      </li>
+                    ))}
+                  </ul>
+                  <button type="button" className={styles.showMore}>
+                    Mostrar más
+                  </button>
+                </section>
+              </div>
+
+              <aside className={styles.rightColumn} aria-label="Comunidad">
+                <section className={styles.panel}>
+                  <h2 className={styles.panelTitle}>Creadoras destacadas</h2>
+                  <p className={styles.panelSubtitle}>
+                    Voces ciudadanas que informan a pie de calle.
+                  </p>
+                  <ul className={styles.voiceList}>
+                    {communityVoices.map((voice) => (
+                      <li key={voice.id} className={styles.voiceItem}>
+                        <div
+                          className={styles.voiceAvatar}
+                          aria-hidden="true"
+                          style={{ "--voice-accent": voice.accent }}
+                        >
+                          {getInitials(voice.name)}
+                        </div>
+                        <div className={styles.voiceInfo}>
+                          <span className={styles.voiceName}>{voice.name}</span>
+                          <span className={styles.voiceHandle}>{voice.handle}</span>
+                          <p className={styles.voiceBio}>{voice.bio}</p>
+                        </div>
+                        <button type="button" className={styles.voiceAction}>
+                          Seguir
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                  <button type="button" className={styles.showMoreLink}>
+                    Ver todas las recomendaciones
+                  </button>
+                </section>
+
+                <section className={styles.panel}>
+                  <h2 className={styles.panelTitle}>Eventos en vivo</h2>
+                  <ul className={styles.liveList}>
+                    {livePanels.map((panel) => (
+                      <li key={panel.id} className={styles.liveItem}>
+                        <span className={styles.liveTitle}>{panel.title}</span>
+                        <span className={styles.liveMeta}>{panel.meta}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <button type="button" className={styles.showMoreLink}>
+                    Explorar agenda completa
+                  </button>
+                </section>
+
+                <section className={styles.panel}>
+                  <h2 className={styles.panelTitle}>Listas colaborativas</h2>
+                  <ul className={styles.listCollection}>
+                    {collaborativeLists.map((list) => (
+                      <li key={list.id} className={styles.listItem}>
+                        <span className={styles.listTitle}>{list.title}</span>
+                        <p className={styles.listDescription}>{list.description}</p>
                       </li>
                     ))}
                   </ul>
