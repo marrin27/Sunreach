@@ -595,13 +595,16 @@ export default function HomePage({
     <div className={`${layoutStyles.page} ${styles.homePage}`}>
       <div className={`${layoutStyles.layout} ${styles.homeLayout}`}>
         <NavigationSidebar
+          className={layoutStyles.sidebarRail}
           activeSection={activeSection}
           onNavigate={handleNavClick}
           onAddNews={handleOpenModal}
           onLogout={handleLogout}
         />
 
-        <div className={styles.contentArea}>
+        <div
+          className={`${layoutStyles.contentRegion} ${styles.contentArea}`.trim()}
+        >
           <div className={styles.mainColumn}>
             <section className={styles.feed}>
               {!selectedPost ? (
