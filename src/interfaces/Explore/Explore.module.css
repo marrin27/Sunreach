@@ -8,7 +8,6 @@
 
 .explorePage {
   overflow-x: hidden;
-  overflow-y: auto;
 }
 
 .contentArea {
@@ -483,17 +482,19 @@
   padding: 8px 16px;
   border-radius: 999px;
   border: none;
-  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  background: #2563eb;
   color: #ffffff;
   font-weight: 600;
   cursor: pointer;
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.25);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .voiceAction:hover {
   transform: translateY(-1px);
   box-shadow: 0 18px 32px rgba(37, 99, 235, 0.28);
+  background-color: #1d4ed8;
 }
 
 .voiceAction:focus-visible {
@@ -580,8 +581,7 @@
   }
 
   .rightRail {
-    position: static;
-    padding-right: 0;
+    display: none;
   }
 }
 
