@@ -37,7 +37,7 @@
   font-weight: 700;
   color: #fff;
   text-transform: uppercase;
-  background: var(--avatar-gradient, linear-gradient(135deg, #6366f1, #ec4899, #f97316));
+  background-color: var(--avatar-color, #2563eb);
 }
 
 /* ========================================
@@ -241,7 +241,7 @@
   font-weight: 700;
   color: #fff;
   text-transform: uppercase;
-  background: var(--avatar-gradient, linear-gradient(135deg, #6366f1, #ec4899, #f97316));
+  background-color: var(--avatar-color, #2563eb);
 }
 
 .commentField {

@@ -2,10 +2,12 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  overflow: hidden;
   position: sticky;
   top: 24px;
   align-self: flex-start;
+  width: 100%;
+  padding-right: 8px;
+  padding-bottom: 24px;
 }
 
 .brand {
@@ -115,6 +117,12 @@
 @media (max-width: 600px) {
   .sidebar {
     display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    top: 16px;
   }
 }
 
