@@ -501,13 +501,16 @@ export default function ExplorePage({
     <div className={`${layoutStyles.page} ${styles.explorePage}`}>
       <div className={`${layoutStyles.layout} ${styles.exploreLayout}`}>
         <NavigationSidebar
+          className={layoutStyles.sidebarRail}
           activeSection={activeSection}
           onNavigate={handleNavigate}
           onAddNews={handleAddNews}
           onLogout={handleLogout}
         />
 
-        <div className={styles.contentArea}>
+        <div
+          className={`${layoutStyles.contentRegion} ${styles.contentArea}`.trim()}
+        >
           <section className={styles.exploreFeed} aria-label="Descubrimiento">
             <div className={styles.scrollArea}>
               <header className={styles.pageHeader}>

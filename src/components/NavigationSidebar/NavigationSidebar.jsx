@@ -33,6 +33,8 @@ export function NavigationSidebar({
                   }`.trim()}
                   onClick={() => onNavigate?.(item.label)}
                   aria-current={isActive ? "page" : undefined}
+                  aria-label={item.label}
+                  title={item.label}
                 >
                   <i className={item.icon} aria-hidden="true"></i>
                   <span>{item.label}</span>
@@ -47,13 +49,18 @@ export function NavigationSidebar({
         type="button"
         className={styles.postButton}
         onClick={() => onAddNews?.()}
+        aria-label="Añadir noticia"
+        title="Añadir noticia"
       >
-        Añadir noticia
+        <i className="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+        <span>Añadir noticia</span>
       </button>
       <button
         type="button"
         className={`${styles.navItem} ${styles.logoutButton}`.trim()}
         onClick={() => onLogout?.()}
+        aria-label="Cerrar sesión"
+        title="Cerrar sesión"
       >
         <i className="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
         <span>Cerrar sesión</span>
