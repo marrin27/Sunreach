@@ -2,14 +2,10 @@
    Global theme tokens
    ======================================== */
 :root {
-  --button-primary-color-start: #0f172a;
-  --button-primary-color-end: #2563eb;
-  --button-primary-gradient: linear-gradient(
-    135deg,
-    var(--button-primary-color-start),
-    var(--button-primary-color-end)
-  );
+  --button-primary-bg: #0f172a;
+  --button-primary-hover-bg: #15213b;
   --button-primary-text-color: #ffffff;
+  --avatar-gradient: linear-gradient(135deg, #2563eb, #9333ea);
 }
 
 /* ========================================

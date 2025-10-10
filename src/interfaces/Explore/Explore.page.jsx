@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 
-import layoutStyles from "../Home/Home.module.css";
+import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import styles from "./Explore.module.css";
-import { NAV_ITEMS } from "../../shared/constants/navigation";
+import { NavigationSidebar } from "../../components/NavigationSidebar";
 
 const exploreTabs = [
   { id: "para-ti", label: "Para ti" },
@@ -500,51 +500,12 @@ export default function ExplorePage({
   return (
     <div className={`${layoutStyles.page} ${styles.explorePage}`}>
       <div className={`${layoutStyles.layout} ${styles.exploreLayout}`}>
-        <aside className={layoutStyles.sidebar}>
-          <div className={layoutStyles.brand}>
-            <i className="fa-solid fa-newspaper" aria-hidden="true"></i>
-            <span>Noticias 24/7</span>
-          </div>
-          <nav aria-label="Secciones principales">
-            <ul className={layoutStyles.navList}>
-              {NAV_ITEMS.map((item) => {
-                const isActive = item.label === activeSection;
-                return (
-                  <li key={item.label}>
-                    <button
-                      type="button"
-                      className={`${layoutStyles.navItem} ${
-                        isActive ? layoutStyles.navItemActive : ""
-                      }`.trim()}
-                      onClick={() => handleNavigate(item.label)}
-                    >
-                      <i className={item.icon} aria-hidden="true"></i>
-                      <span>{item.label}</span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-          <button
-            type="button"
-            className={layoutStyles.postButton}
-            onClick={handleAddNews}
-          >
-            Añadir noticia
-          </button>
-          <button
-            type="button"
-            className={`${layoutStyles.navItem} ${layoutStyles.logoutButton}`.trim()}
-            onClick={handleLogout}
-          >
-            <i
-              className="fa-solid fa-arrow-right-from-bracket"
-              aria-hidden="true"
-            ></i>
-            <span>Cerrar sesión</span>
-          </button>
-        </aside>
+        <NavigationSidebar
+          activeSection={activeSection}
+          onNavigate={handleNavigate}
+          onAddNews={handleAddNews}
+          onLogout={handleLogout}
+        />
 
         <div className={styles.contentArea}>
           <section className={styles.exploreFeed} aria-label="Descubrimiento">
@@ -658,11 +619,7 @@ export default function ExplorePage({
               <ul className={styles.voiceList}>
                 {communityVoices.map((voice) => (
                   <li key={voice.id} className={styles.voiceItem}>
-                    <div
-                      className={styles.voiceAvatar}
-                      aria-hidden="true"
-                      style={{ "--voice-accent": voice.accent }}
-                    >
+                    <div className={styles.voiceAvatar} aria-hidden="true">
                       {getInitials(voice.name)}
                     </div>
                     <div className={styles.voiceInfo}>
