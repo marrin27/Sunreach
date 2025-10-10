@@ -498,7 +498,7 @@ export default function ExplorePage({
   };
 
   return (
-    <div className={layoutStyles.page}>
+    <div className={`${layoutStyles.page} ${styles.explorePage}`}>
       <div className={`${layoutStyles.layout} ${styles.exploreLayout}`}>
         <aside className={layoutStyles.sidebar}>
           <div className={layoutStyles.brand}>
