@@ -1,0 +1,38 @@
+:root {
+  --secondary-color: #0f172a;
+  --muted-text: #657786;
+  --border-color: #e5e7eb;
+  --background-muted: #f5f8fa;
+}
+
+.page {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  height: 100vh;
+  padding: 24px 32px;
+  overflow: hidden;
+  color: #0f172a;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background-color: var(--background-muted);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 296px minmax(0, 1fr);
+  gap: 36px;
+  width: min(1440px, 100%);
+  height: 100%;
+}
+
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 16px;
+  }
+}

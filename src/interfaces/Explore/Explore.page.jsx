@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 
-import layoutStyles from "../Home/Home.module.css";
+import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import styles from "./Explore.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 

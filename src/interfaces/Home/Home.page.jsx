@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import styles from "./Home.module.css";
+import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import { Post } from "../../components/Post";
 import { formatRelativeTime } from "../../shared/utils/date";
 import {
@@ -16,6 +17,69 @@ const CURRENT_USER = {
   handle: "@tu_redaccion",
   initials: "TU",
 };
+
+const HOME_TRENDS = [
+  {
+    id: "trend-1",
+    context: "En tu redacción",
+    topic: "#EstacionViva",
+    meta: "12,4 mil conversaciones hoy",
+  },
+  {
+    id: "trend-2",
+    context: "Reportajes colaborativos",
+    topic: "Mercadillos solidarios",
+    meta: "Vecindarios de 18 ciudades participando",
+  },
+  {
+    id: "trend-3",
+    context: "Última hora",
+    topic: "Tormenta atlántica",
+    meta: "Cobertura abierta en directo",
+  },
+];
+
+const HOME_SOURCES = [
+  {
+    id: "source-1",
+    displayName: "Alerta Ciudadana Bilbao",
+    handle: "@BilbaoVigilante",
+    initials: "AB",
+  },
+  {
+    id: "source-2",
+    displayName: "Movilidad Sevilla",
+    handle: "@SevillaMueve",
+    initials: "MS",
+  },
+  {
+    id: "source-3",
+    displayName: "Radio Costa Comunitaria",
+    handle: "@RadioCosta",
+    initials: "RC",
+  },
+];
+
+const HOME_BULLETINS = [
+  {
+    id: "bulletin-1",
+    title: "Ronda matinal de corresponsales",
+    schedule: "Cada mañana · 08:30",
+    actionLabel: "Escuchar",
+  },
+  {
+    id: "bulletin-2",
+    title: "Radar climático de proximidad",
+    schedule: "Actualización horaria",
+    actionLabel: "Abrir panel",
+  },
+  {
+    id: "bulletin-3",
+    title: "Agenda cultural vecinal",
+    schedule: "Todos los viernes",
+    actionLabel: "Ver calendario",
+  },
+];
 
 function SubscriptionBar({
   items,
@@ -528,8 +592,8 @@ export default function HomePage({
   };
 
   return (
-    <div className={styles.page}>
-      <div className={styles.layout}>
+    <div className={`${layoutStyles.page} ${styles.homePage}`}>
+      <div className={`${layoutStyles.layout} ${styles.homeLayout}`}>
         <NavigationSidebar
           activeSection={activeSection}
           onNavigate={handleNavClick}
@@ -537,99 +601,181 @@ export default function HomePage({
           onLogout={handleLogout}
         />
 
-        <section className={styles.feed}>
-          {!selectedPost ? (
-            <div className={styles.feedTimeline}>
-              <div className={styles.feedHeader}>
-                <span className={styles.feedTitle}>Inicio</span>
-                <button
-                  type="button"
-                  className={styles.feedActionButton}
-                  onClick={handleOpenModal}
-                >
-                  Añadir noticia
-                </button>
-              </div>
-              <SubscriptionBar
-                items={subscriptions}
-                activeId={activeSubscriptionId}
-                onToggle={handleToggleSubscription}
-                onOpenAll={handleOpenSubscriptionsPanel}
-              />
-              {activeSubscription ? (
-                <div className={styles.subscriptionNotice}>
-                  Mostrando noticias de <strong>{activeSubscription.displayName}</strong>.
-                  Pulsa de nuevo para ver todo.
-                </div>
-              ) : null}
-              <div className={styles.feedList}>
-                {isLoadingPosts ? (
-                  <div className={styles.feedStatus}>Cargando noticias...</div>
-                ) : postsError ? (
-                  <div
-                    className={`${styles.feedStatus} ${styles.feedStatusError}`.trim()}
-                    role="alert"
-                  >
-                    {postsError}
+        <div className={styles.contentArea}>
+          <div className={styles.mainColumn}>
+            <section className={styles.feed}>
+              {!selectedPost ? (
+                <div className={styles.feedTimeline}>
+                  <div className={styles.feedHeader}>
+                    <span className={styles.feedTitle}>Inicio</span>
+                    <button
+                      type="button"
+                      className={styles.feedActionButton}
+                      onClick={handleOpenModal}
+                    >
+                      Añadir noticia
+                    </button>
                   </div>
-                ) : timelinePosts.length > 0 ? (
-                  timelinePosts.map((post) => (
-                    <Post
-                      key={post.id}
-                      post={post}
-                      onSelect={handleSelectPost}
-                      onOpenReply={handleOpenCommentComposer}
-                    />
-                  ))
-                ) : (
-                  <div className={styles.feedStatus}>
-                    {activeSubscription
-                      ? "No hay noticias recientes de esta suscripción."
-                      : "Aún no hay noticias disponibles."}
-                  </div>
-                )}
-              </div>
-            </div>
-          ) : (
-            <div className={styles.postDetail}>
-              <header className={styles.postDetailHeader}>
-                <button
-                  type="button"
-                  className={styles.postDetailBack}
-                  onClick={handleClosePostDetail}
-                  aria-label="Volver al inicio"
-                >
-                  <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                </button>
-                <span className={styles.postDetailTitle}>Noticia</span>
-                {!isInlineComposerVisible ? (
-                  <button
-                    type="button"
-                    className={styles.postDetailReplyButton}
-                    onClick={() => handleOpenCommentComposer(selectedPost)}
-                  >
-                    Comentar
-                  </button>
-                ) : null}
-              </header>
-              <div className={styles.postDetailContent}>
-                <div className={styles.postDetailScroll}>
-                  <Post
-                    post={selectedPost}
-                    showComments
-                    onOpenReply={handleOpenCommentComposer}
-                    inlineComposerRef={inlineComposerRef}
-                    onComposerVisibilityChange={setInlineComposerVisible}
-                    inlineCommentValue={inlineCommentValue}
-                    onInlineCommentChange={setInlineCommentValue}
-                    onInlineCommentSubmit={handleInlineCommentSubmit}
-                    isInlineCommentSubmitting={isSubmittingInlineComment}
+                  <SubscriptionBar
+                    items={subscriptions}
+                    activeId={activeSubscriptionId}
+                    onToggle={handleToggleSubscription}
+                    onOpenAll={handleOpenSubscriptionsPanel}
                   />
+                  {activeSubscription ? (
+                    <div className={styles.subscriptionNotice}>
+                      Mostrando noticias de <strong>{activeSubscription.displayName}</strong>.
+                      Pulsa de nuevo para ver todo.
+                    </div>
+                  ) : null}
+                  <div className={styles.feedList}>
+                    {isLoadingPosts ? (
+                      <div className={styles.feedStatus}>Cargando noticias...</div>
+                    ) : postsError ? (
+                      <div
+                        className={`${styles.feedStatus} ${styles.feedStatusError}`.trim()}
+                        role="alert"
+                      >
+                        {postsError}
+                      </div>
+                    ) : timelinePosts.length > 0 ? (
+                      timelinePosts.map((post) => (
+                        <Post
+                          key={post.id}
+                          post={post}
+                          onSelect={handleSelectPost}
+                          onOpenReply={handleOpenCommentComposer}
+                        />
+                      ))
+                    ) : (
+                      <div className={styles.feedStatus}>
+                        {activeSubscription
+                          ? "No hay noticias recientes de esta suscripción."
+                          : "Aún no hay noticias disponibles."}
+                      </div>
+                    )}
+                  </div>
                 </div>
+              ) : (
+                <div className={styles.postDetail}>
+                  <header className={styles.postDetailHeader}>
+                    <button
+                      type="button"
+                      className={styles.postDetailBack}
+                      onClick={handleClosePostDetail}
+                      aria-label="Volver al inicio"
+                    >
+                      <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    </button>
+                    <span className={styles.postDetailTitle}>Noticia</span>
+                    {!isInlineComposerVisible ? (
+                      <button
+                        type="button"
+                        className={styles.postDetailReplyButton}
+                        onClick={() => handleOpenCommentComposer(selectedPost)}
+                      >
+                        Comentar
+                      </button>
+                    ) : null}
+                  </header>
+                  <div className={styles.postDetailContent}>
+                    <div className={styles.postDetailScroll}>
+                      <Post
+                        post={selectedPost}
+                        showComments
+                        onOpenReply={handleOpenCommentComposer}
+                        inlineComposerRef={inlineComposerRef}
+                        onComposerVisibilityChange={setInlineComposerVisible}
+                        inlineCommentValue={inlineCommentValue}
+                        onInlineCommentChange={setInlineCommentValue}
+                        onInlineCommentSubmit={handleInlineCommentSubmit}
+                        isInlineCommentSubmitting={isSubmittingInlineComment}
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+            </section>
+          </div>
+
+          <aside className={styles.insightsColumn} aria-label="Panel de contexto">
+            <section className={styles.insightCard} aria-labelledby="home-trends-title">
+              <div className={styles.insightHeader}>
+                <h2 id="home-trends-title" className={styles.insightTitle}>
+                  Tendencias del vecindario
+                </h2>
+                <button
+                  type="button"
+                  className={styles.insightLink}
+                  onClick={() => handleNavClick("Explorar")}
+                >
+                  Ver más
+                  <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </button>
               </div>
-            </div>
-          )}
-        </section>
+              <ol className={styles.trendList}>
+                {HOME_TRENDS.map((trend) => (
+                  <li key={trend.id} className={styles.trendItem}>
+                    <span className={styles.trendContext}>{trend.context}</span>
+                    <span className={styles.trendTopic}>{trend.topic}</span>
+                    <span className={styles.trendMeta}>{trend.meta}</span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            <section className={styles.insightCard} aria-labelledby="home-sources-title">
+              <div className={styles.insightHeader}>
+                <h2 id="home-sources-title" className={styles.insightTitle}>
+                  Fuentes sugeridas
+                </h2>
+                <button
+                  type="button"
+                  className={styles.insightLink}
+                  onClick={handleOpenSubscriptionsPanel}
+                >
+                  Ver todas
+                  <i className="fa-solid fa-users" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div className={styles.sourceList}>
+                {HOME_SOURCES.map((source) => (
+                  <div key={source.id} className={styles.sourceItem}>
+                    <span className={styles.sourceAvatar} aria-hidden="true">
+                      {source.initials}
+                    </span>
+                    <div className={styles.sourceMeta}>
+                      <span className={styles.sourceName}>{source.displayName}</span>
+                      <span className={styles.sourceHandle}>{source.handle}</span>
+                    </div>
+                    <button type="button" className={styles.sourceAction}>
+                      Seguir
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className={styles.insightCard} aria-labelledby="home-bulletins-title">
+              <div className={styles.insightHeader}>
+                <h2 id="home-bulletins-title" className={styles.insightTitle}>
+                  Boletines rápidos
+                </h2>
+              </div>
+              <div className={styles.bulletinList}>
+                {HOME_BULLETINS.map((bulletin) => (
+                  <div key={bulletin.id} className={styles.bulletinItem}>
+                    <span className={styles.bulletinTitle}>{bulletin.title}</span>
+                    <span className={styles.bulletinMeta}>{bulletin.schedule}</span>
+                    <button type="button" className={styles.bulletinAction}>
+                      {bulletin.actionLabel}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </aside>
+        </div>
       </div>
 
       {isHomeActive && commentComposerPost ? (
