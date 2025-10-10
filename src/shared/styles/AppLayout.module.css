@@ -9,25 +9,39 @@
   display: flex;
   justify-content: center;
   min-height: 100vh;
-  height: 100vh;
   padding: 24px 32px;
-  overflow: hidden;
   color: #0f172a;
   font-family: "Inter", "Segoe UI", sans-serif;
   background-color: var(--background-muted);
 }
 
 .layout {
+  --sidebar-width: 296px;
+  --layout-gap: 36px;
   display: grid;
-  grid-template-columns: 296px minmax(0, 1fr);
-  gap: 36px;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  gap: var(--layout-gap);
   width: min(1440px, 100%);
-  height: 100%;
+  align-items: flex-start;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1400px) {
   .layout {
-    grid-template-columns: minmax(0, 1fr);
+    width: min(1320px, 100%);
+  }
+}
+
+@media (max-width: 1280px) {
+  .layout {
+    --sidebar-width: clamp(72px, 16vw, 96px);
+    --layout-gap: 28px;
+    width: min(1180px, 100%);
+  }
+}
+
+@media (max-width: 900px) {
+  .layout {
+    --layout-gap: 24px;
   }
 }
 

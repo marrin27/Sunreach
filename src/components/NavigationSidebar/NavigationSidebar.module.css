@@ -2,7 +2,12 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  overflow: hidden;
+  position: sticky;
+  top: 24px;
+  align-self: flex-start;
+  width: 100%;
+  padding-right: 8px;
+  padding-bottom: 24px;
 }
 
 .brand {
@@ -76,36 +81,29 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 12px;
   padding: 14px 0;
   border: none;
   border-radius: 999px;
   font-size: 1.1rem;
   font-weight: 600;
   cursor: pointer;
-  background: var(
-    --button-primary-gradient,
-    linear-gradient(135deg, #0f172a, #2563eb)
-  );
+  background: var(--button-primary-gradient, #2563eb);
   color: var(--button-primary-text-color, #ffffff);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 
-.postButton:hover {
+.postButton i {
+  font-size: 1.15rem;
+}
+
+.postButton:hover,
+.postButton:focus-visible {
   transform: translateY(-1px);
-  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.2);
-}
-
-@media (max-width: 1024px) {
-  .sidebar {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 16px;
-  }
-
-  .postButton {
-    width: 180px;
-  }
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+  background-color: #1d4ed8;
+  outline: none;
 }
 
 @media (max-width: 768px) {
@@ -118,6 +116,55 @@
 
 @media (max-width: 600px) {
   .sidebar {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    top: 16px;
+  }
+}
+
+@media (max-width: 1280px) {
+  .sidebar {
+    align-items: center;
+    padding-right: 4px;
+  }
+
+  .brand {
+    justify-content: center;
+  }
+
+  .brand span {
+    display: none;
+  }
+
+  .navItem {
+    justify-content: center;
+    gap: 0;
+    width: 64px;
+    height: 52px;
+    padding: 12px;
+  }
+
+  .navItem span {
+    display: none;
+  }
+
+  .postButton {
+    width: 64px;
+    height: 64px;
+    padding: 0;
+    border-radius: 50%;
+    gap: 0;
+  }
+
+  .postButton span {
+    display: none;
+  }
+
+  .logoutButton span {
     display: none;
   }
 }
