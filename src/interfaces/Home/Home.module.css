@@ -7,6 +7,9 @@
   justify-content: flex-start;
 }
 
+/* ========================================
+   Feed layout
+   ======================================== */
 .feed {
   display: flex;
   flex-direction: column;
