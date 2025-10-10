@@ -37,7 +37,7 @@
   font-weight: 700;
   color: #fff;
   text-transform: uppercase;
-  background: linear-gradient(135deg, var(--secondary-color, #0f172a), #1e3a8a);
+  background: var(--avatar-gradient, linear-gradient(135deg, #6366f1, #ec4899, #f97316));
 }
 
 /* ========================================
@@ -241,7 +241,7 @@
   font-weight: 700;
   color: #fff;
   text-transform: uppercase;
-  background: linear-gradient(135deg, #0f172a, #1d4ed8);
+  background: var(--avatar-gradient, linear-gradient(135deg, #6366f1, #ec4899, #f97316));
 }
 
 .commentField {
@@ -286,19 +286,18 @@
   border: none;
   border-radius: 999px;
   font-weight: 600;
-  background: var(
-    --button-primary-gradient,
-    linear-gradient(135deg, #0f172a, #2563eb)
-  );
+  background: var(--button-primary-gradient, #2563eb);
   color: var(--button-primary-text-color, #ffffff);
   cursor: pointer;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 .commentSubmit:hover,
 .commentSubmit:focus-visible {
   transform: translateY(-1px);
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.25);
+  background-color: #1d4ed8;
   outline: none;
 }
 

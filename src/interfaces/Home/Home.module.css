@@ -1,6 +1,5 @@
 .homePage {
   overflow-x: hidden;
-  overflow-y: auto;
 }
 
 .homeLayout {
@@ -131,8 +130,9 @@
   height: 44px;
   border-radius: 50%;
   font-weight: 700;
-  color: #1d4ed8;
-  background-color: rgba(37, 99, 235, 0.12);
+  color: #ffffff;
+  background: var(--avatar-gradient, linear-gradient(135deg, #6366f1, #ec4899, #f97316));
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
 }
 
 .sourceMeta {
@@ -293,18 +293,17 @@
   border: none;
   border-radius: 999px;
   font-weight: 600;
-  background: var(
-    --button-primary-gradient,
-    linear-gradient(135deg, #0f172a, #2563eb)
-  );
+  background: var(--button-primary-gradient, #2563eb);
   color: var(--button-primary-text-color, #ffffff);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .postDetailReplyButton:hover,
 .postDetailReplyButton:focus-visible {
   transform: translateY(-1px);
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.16);
+  background-color: #1d4ed8;
   outline: none;
 }
 
@@ -375,19 +374,18 @@
   border: none;
   border-radius: 999px;
   font-weight: 600;
-  background: var(
-    --button-primary-gradient,
-    linear-gradient(135deg, #0f172a, #2563eb)
-  );
+  background: var(--button-primary-gradient, #2563eb);
   color: var(--button-primary-text-color, #ffffff);
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .feedActionButton:hover,
 .feedActionButton:focus-visible {
   transform: translateY(-1px);
   box-shadow: 0 15px 30px rgba(37, 99, 235, 0.3);
+  background-color: #1d4ed8;
   outline: none;
 }
 
@@ -452,7 +450,7 @@
 
 .subscriptionItem:hover .subscriptionAvatar,
 .subscriptionItem:focus-visible .subscriptionAvatar {
-  background: linear-gradient(135deg, #60a5fa, #2563eb);
+  filter: brightness(1.1);
   box-shadow: 0 8px 20px rgba(37, 99, 235, 0.32);
 }
 
@@ -471,7 +469,7 @@
   font-weight: 700;
   text-transform: uppercase;
   color: #fff;
-  background: linear-gradient(135deg, #2563eb, #0f172a);
+  background: var(--avatar-gradient, linear-gradient(135deg, #6366f1, #ec4899, #f97316));
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
 }
 
@@ -622,7 +620,7 @@
   font-weight: 700;
   text-transform: uppercase;
   color: #fff;
-  background: linear-gradient(135deg, var(--secondary-color), #1e3a8a);
+  background: var(--avatar-gradient, linear-gradient(135deg, #6366f1, #ec4899, #f97316));
 }
 
 .modalComposerFields {
@@ -803,15 +801,13 @@
 
 .linkActions button:last-of-type {
   border: none;
-  background: var(
-    --button-primary-gradient,
-    linear-gradient(135deg, #0f172a, #2563eb)
-  );
+  background: var(--button-primary-gradient, #2563eb);
   color: var(--button-primary-text-color, #ffffff);
 }
 
 .linkActions button:last-of-type:hover {
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
+  background-color: #1d4ed8;
 }
 
 .attachmentList {
@@ -978,10 +974,7 @@
 }
 
 .modalPublish {
-  background: var(
-    --button-primary-gradient,
-    linear-gradient(135deg, #0f172a, #2563eb)
-  );
+  background: var(--button-primary-gradient, #2563eb);
   color: var(--button-primary-text-color, #ffffff);
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.25);
 }
@@ -989,6 +982,7 @@
 .modalPublish:hover,
 .modalPublish:focus-visible {
   box-shadow: 0 18px 32px rgba(37, 99, 235, 0.3);
+  background-color: #1d4ed8;
   outline: none;
 }
 
@@ -1078,7 +1072,7 @@
   border-radius: 50%;
   font-weight: 700;
   color: #fff;
-  background: linear-gradient(135deg, var(--secondary-color), #1e3a8a);
+  background: var(--avatar-gradient, linear-gradient(135deg, #6366f1, #ec4899, #f97316));
 }
 
 .commentModalPost {
@@ -1182,10 +1176,7 @@
 }
 
 .commentModalPrimary {
-  background: var(
-    --button-primary-gradient,
-    linear-gradient(135deg, #0f172a, #2563eb)
-  );
+  background: var(--button-primary-gradient, #2563eb);
   color: var(--button-primary-text-color, #ffffff);
   box-shadow: 0 16px 32px rgba(37, 99, 235, 0.25);
 }
@@ -1194,6 +1185,7 @@
 .commentModalPrimary:focus-visible {
   transform: translateY(-1px);
   box-shadow: 0 20px 42px rgba(37, 99, 235, 0.32);
+  background-color: #1d4ed8;
   outline: none;
 }
 
@@ -1207,13 +1199,13 @@
 /* ========================================
    Responsive adjustments
    ======================================== */
-@media (max-width: 1200px) {
+@media (max-width: 1280px) {
   .contentArea {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .insightsColumn {
-    position: static;
+    display: none;
   }
 }
 
