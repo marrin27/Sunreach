@@ -1,3 +1,6 @@
+/* ========================================
+   Post card layout
+   ======================================== */
 .postCard {
   display: flex;
   gap: 18px;
@@ -20,38 +23,44 @@
   outline-offset: 2px;
 }
 
+/* ========================================
+   Author avatar
+   ======================================== */
 .avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  font-weight: 700;
   font-size: 1rem;
+  font-weight: 700;
   color: #fff;
-  background: linear-gradient(135deg, var(--secondary-color, #0f172a), #1e3a8a);
   text-transform: uppercase;
+  background: linear-gradient(135deg, var(--secondary-color, #0f172a), #1e3a8a);
 }
 
+/* ========================================
+   Post content structure
+   ======================================== */
 .postContent {
-  flex: 1;
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 8px;
 }
 
 .postHeader {
   display: flex;
-  flex-wrap: wrap;
   align-items: baseline;
+  flex-wrap: wrap;
   gap: 8px;
   font-size: 0.95rem;
 }
 
 .displayName {
-  font-weight: 700;
   color: #0f172a;
+  font-weight: 700;
 }
 
 .handle,
@@ -65,48 +74,51 @@
   gap: 6px;
   padding: 4px 12px;
   border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   background: var(
     --button-primary-gradient,
     linear-gradient(135deg, #0f172a, #2563eb)
   );
   color: var(--button-primary-text-color, #ffffff);
-  font-size: 0.72rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
 }
 
 .postText {
-  line-height: 1.58;
   color: #0f172a;
+  line-height: 1.58;
 }
 
 .postMedia {
-  border-radius: 20px;
   overflow: hidden;
   border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 20px;
 }
 
 .postMedia img {
+  display: block;
   width: 100%;
   height: auto;
-  display: block;
 }
 
+/* ========================================
+   Timestamp & metrics
+   ======================================== */
 .postTimestamp {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
+  padding-bottom: 12px;
   font-size: 0.88rem;
   color: var(--muted-text, #657786);
   border-bottom: 1px solid var(--border-color, #e5e7eb);
-  padding-bottom: 12px;
 }
 
 .postTimestamp time {
-  font-weight: 600;
   color: #0f172a;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -115,13 +127,16 @@
   font-weight: 500;
 }
 
+/* ========================================
+   Post actions
+   ======================================== */
 .postActions {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(94px, 1fr));
   gap: 10px;
   max-width: 560px;
-  padding: 0;
   margin: 0;
+  padding: 0;
   list-style: none;
 }
 
@@ -129,15 +144,16 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: var(--muted-text, #657786);
-  font-weight: 500;
-  font-size: 0.92rem;
-  border-radius: 999px;
   padding: 8px 12px;
-  transition: color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
-  cursor: pointer;
   border: none;
+  border-radius: 999px;
   background: transparent;
+  color: var(--muted-text, #657786);
+  font-size: 0.92rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
 }
 
 .postActionButton:hover,
@@ -169,6 +185,9 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* ========================================
+   Comments section
+   ======================================== */
 .commentsSection {
   display: flex;
   flex-direction: column;
@@ -188,43 +207,46 @@
 }
 
 .commentsTitle {
+  color: #0f172a;
   font-size: 1rem;
   font-weight: 700;
-  color: #0f172a;
 }
 
 .commentsCount {
-  font-size: 0.85rem;
   color: var(--muted-text, #657786);
+  font-size: 0.85rem;
 }
 
+/* ========================================
+   Comment composer
+   ======================================== */
 .commentComposer {
   display: flex;
   align-items: flex-start;
   gap: 12px;
   padding: 14px 16px;
-  border-radius: 16px;
   border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
   background-color: rgba(248, 250, 252, 0.85);
 }
 
 .commentAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
   font-size: 0.9rem;
   font-weight: 700;
   color: #fff;
-  background: linear-gradient(135deg, #0f172a, #1d4ed8);
   text-transform: uppercase;
+  background: linear-gradient(135deg, #0f172a, #1d4ed8);
 }
 
 .commentField {
-  flex: 1;
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 10px;
 }
@@ -233,14 +255,14 @@
   width: 100%;
   min-height: 74px;
   padding: 10px 0;
-  font-size: 0.98rem;
-  line-height: 1.55;
-  color: #0f172a;
   border: none;
   border-bottom: 1px solid transparent;
   background-color: transparent;
-  transition: border-color 0.2s ease;
+  color: #0f172a;
+  font-size: 0.98rem;
+  line-height: 1.55;
   resize: vertical;
+  transition: border-color 0.2s ease;
 }
 
 .commentInput::placeholder {
@@ -248,21 +270,21 @@
 }
 
 .commentInput:focus {
-  outline: none;
   border-bottom-color: rgba(37, 99, 235, 0.45);
+  outline: none;
 }
 
 .commentSubmitRow {
   display: flex;
-  justify-content: flex-end;
   align-items: center;
+  justify-content: flex-end;
   gap: 12px;
 }
 
 .commentSubmit {
   padding: 8px 20px;
-  border-radius: 999px;
   border: none;
+  border-radius: 999px;
   font-weight: 600;
   background: var(
     --button-primary-gradient,
@@ -288,8 +310,8 @@
 
 .commentCancel {
   padding: 8px 16px;
-  border-radius: 999px;
   border: 1px solid rgba(148, 163, 184, 0.6);
+  border-radius: 999px;
   background: transparent;
   color: #0f172a;
   font-weight: 600;
@@ -311,6 +333,9 @@
   border-color: rgba(148, 163, 184, 0.4);
 }
 
+/* ========================================
+   Comment list
+   ======================================== */
 .commentListWrapper {
   display: flex;
   flex-direction: column;
@@ -332,8 +357,8 @@
 }
 
 .commentBody {
-  flex: 1;
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 10px;
 }
@@ -341,14 +366,14 @@
 .commentMeta {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   font-size: 0.86rem;
-  flex-wrap: wrap;
 }
 
 .commentDisplayName {
-  font-weight: 600;
   color: #0f172a;
+  font-weight: 600;
 }
 
 .commentVerifiedIcon {
@@ -363,17 +388,17 @@
 
 .commentText {
   margin: 0;
+  color: #1f2937;
   font-size: 0.94rem;
   line-height: 1.5;
-  color: #1f2937;
 }
 
 .commentInteractiveArea {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 10px 12px;
   margin: -6px 0 2px;
+  padding: 10px 12px;
   border-radius: 16px;
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
@@ -385,16 +410,16 @@
 }
 
 .commentInteractiveArea:focus-visible {
-  outline: none;
   background-color: rgba(37, 99, 235, 0.12);
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  outline: none;
 }
 
 .commentActions {
   display: flex;
   align-items: center;
-  gap: 14px;
   flex-wrap: wrap;
+  gap: 14px;
 }
 
 .commentActionButton {
@@ -402,8 +427,8 @@
   align-items: center;
   gap: 6px;
   padding: 6px 14px;
-  border-radius: 999px;
   border: none;
+  border-radius: 999px;
   background: transparent;
   color: var(--muted-text, #657786);
   font-size: 0.85rem;
@@ -438,21 +463,24 @@
   gap: 0;
 }
 
+/* ========================================
+   Comment thread view
+   ======================================== */
 .commentThreadSection {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 24px;
   animation: commentViewSlide 0.28s ease;
-  position: relative;
 }
 
 .commentThreadHeader {
-  display: flex;
-  align-items: center;
-  gap: 16px;
   position: sticky;
   top: 0;
   z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 16px;
   padding: 12px 0;
   background: linear-gradient(
     135deg,
@@ -464,19 +492,19 @@
 }
 
 .commentThreadBackButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   width: 40px;
   height: 40px;
   border: none;
   border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  color: var(--secondary-color, #0f172a);
   background-color: rgba(15, 23, 42, 0.08);
+  color: var(--secondary-color, #0f172a);
+  font-size: 1rem;
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.2s ease;
-  flex-shrink: 0;
 }
 
 .commentThreadBackButton:hover,
@@ -488,20 +516,15 @@
 
 .commentThreadTitle {
   flex: 1;
-}
-
-.commentThreadTitle {
   margin: 0;
 }
-
-
 
 .commentThreadFocus {
   display: flex;
   gap: 16px;
   padding: 18px 20px;
-  border-radius: 20px;
   border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 20px;
   background-color: rgba(248, 250, 252, 0.85);
 }
 
@@ -538,10 +561,13 @@
   margin: 0;
   padding: 32px 0;
   text-align: center;
-  font-size: 0.95rem;
   color: var(--muted-text, #657786);
+  font-size: 0.95rem;
 }
 
+/* ========================================
+   Animations & empty states
+   ======================================== */
 @keyframes commentViewFade {
   from {
     opacity: 0;
@@ -569,7 +595,7 @@
 .commentEmpty {
   margin: 0;
   padding: 24px 0;
-  font-size: 0.95rem;
-  color: var(--muted-text, #657786);
   text-align: center;
+  color: var(--muted-text, #657786);
+  font-size: 0.95rem;
 }
