@@ -8,7 +8,7 @@ import {
   createPostComment,
   listPosts,
 } from "./home.api";
-import { NAV_ITEMS } from "../../shared/constants/navigation";
+import { NavigationSidebar } from "../../components/NavigationSidebar";
 
 
 const CURRENT_USER = {
@@ -530,45 +530,12 @@ export default function HomePage({
   return (
     <div className={styles.page}>
       <div className={styles.layout}>
-        <aside className={styles.sidebar}>
-          <div className={styles.brand}>
-            <i className="fa-solid fa-newspaper" aria-hidden="true"></i>
-            Noticias 24/7
-          </div>
-          <nav>
-            <ul className={styles.navList}>
-              {NAV_ITEMS.map((item) => {
-                const isActive = item.label === activeSection;
-                return (
-                  <li key={item.label}>
-                    <button
-                      type="button"
-                      className={`${styles.navItem} ${
-                        isActive ? styles.navItemActive : ""
-                      }`.trim()}
-                      onClick={() => handleNavClick(item.label)}
-                      aria-current={isActive ? "page" : undefined}
-                    >
-                      <i className={item.icon} aria-hidden="true"></i>
-                      <span>{item.label}</span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-          <button
-            type="button"
-            className={styles.postButton}
-            onClick={handleOpenModal}
-          >
-            Añadir noticia
-          </button>
-          <button type="button" className={`${styles.navItem} ${styles.logoutButton}`} onClick={handleLogout}>
-            <i className="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
-            <span>Cerrar sesión</span>
-          </button>
-        </aside>
+        <NavigationSidebar
+          activeSection={activeSection}
+          onNavigate={handleNavClick}
+          onAddNews={handleOpenModal}
+          onLogout={handleLogout}
+        />
 
         <section className={styles.feed}>
           {!selectedPost ? (

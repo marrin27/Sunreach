@@ -1,0 +1,123 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow: hidden;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.brand i {
+  font-size: 1.4rem;
+}
+
+.navList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  color: inherit;
+  font-size: 1.1rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  width: 100%;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.navItem i {
+  font-size: 1.4rem;
+}
+
+.logoutButton {
+  width: 100%;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.navItemActive {
+  font-weight: 700;
+  color: var(--secondary-color);
+  background-color: rgba(15, 23, 42, 0.1);
+}
+
+.navItem:hover {
+  color: var(--secondary-color);
+  background-color: rgba(15, 23, 42, 0.08);
+}
+
+.navItem:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.postButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 0;
+  border: none;
+  border-radius: 999px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(
+    --button-primary-gradient,
+    linear-gradient(135deg, #0f172a, #2563eb)
+  );
+  color: var(--button-primary-text-color, #ffffff);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.postButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.2);
+}
+
+@media (max-width: 1024px) {
+  .sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .postButton {
+    width: 180px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navItem {
+    gap: 12px;
+    padding: 10px 12px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .sidebar {
+    display: none;
+  }
+}
