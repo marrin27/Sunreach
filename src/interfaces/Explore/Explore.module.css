@@ -394,7 +394,7 @@
   flex-direction: column;
   gap: 24px;
   position: sticky;
-  top: 96px;
+  top: calc(var(--layout-offset, 24px) + 72px);
   padding-right: 8px;
 }
 
