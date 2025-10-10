@@ -31,16 +31,12 @@
   box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
   overflow: hidden;
   min-height: 0;
-  height: 100%;
 }
 
 .scrollArea {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  flex: 1;
-  overflow-y: auto;
-  scrollbar-gutter: stable;
+  gap: 0;
 }
 
 .pageHeader {
