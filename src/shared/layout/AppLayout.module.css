@@ -1,0 +1,186 @@
+/* ========================================
+   Design tokens
+   ======================================== */
+:root {
+  --secondary-color: #0f172a;
+  --muted-text: #657786;
+  --border-color: #e5e7eb;
+  --background-muted: #f5f8fa;
+}
+
+/* ========================================
+   Global layout
+   ======================================== */
+.page {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px 32px;
+  color: #0f172a;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background-color: var(--background-muted);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 296px minmax(0, 1fr);
+  gap: 36px;
+  width: min(1440px, 100%);
+  align-items: flex-start;
+}
+
+.sidebarColumn {
+  position: relative;
+}
+
+.sidebar {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-height: calc(100vh - 48px);
+  padding-right: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.brand span {
+  display: inline-flex;
+  align-items: center;
+}
+
+.navList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  color: inherit;
+  font-size: 1.1rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  width: 100%;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.navItem i {
+  font-size: 1.4rem;
+}
+
+.navItemActive {
+  font-weight: 700;
+  color: var(--secondary-color);
+  background-color: rgba(15, 23, 42, 0.1);
+}
+
+.navItem:hover {
+  color: var(--secondary-color);
+  background-color: rgba(15, 23, 42, 0.08);
+}
+
+.navItem:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.logoutButton {
+  width: 100%;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.postButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 0;
+  border: none;
+  border-radius: 999px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(
+    --button-primary-gradient,
+    linear-gradient(135deg, #0f172a, #2563eb)
+  );
+  color: var(--button-primary-text-color, #ffffff);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.postButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.2);
+}
+
+.main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+@media (max-width: 1200px) {
+  .layout {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .sidebar {
+    top: 16px;
+    max-height: calc(100vh - 32px);
+    padding-right: 0;
+  }
+
+  .brand span {
+    display: none;
+  }
+
+  .navItem {
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .navItem span {
+    display: none;
+  }
+
+  .postButton {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding: 16px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebarColumn {
+    display: none;
+  }
+}
