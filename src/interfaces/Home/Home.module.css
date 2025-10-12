@@ -275,7 +275,7 @@
 .postDetailHeader {
   position: sticky;
   top: 0;
-  z-index: 5;
+  z-index: 10;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -350,7 +350,7 @@
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
+  overflow-y: visible;
   scroll-padding-top: var(--post-detail-header-height);
   --comment-thread-sticky-top: var(--post-detail-header-height);
 }
