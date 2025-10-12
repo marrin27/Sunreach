@@ -194,6 +194,7 @@ export default function HomePage({
   const [inlineCommentValue, setInlineCommentValue] = useState("");
   const [isInlineComposerVisible, setInlineComposerVisible] = useState(true);
   const fileInputRef = useRef(null);
+  const contentRegionRef = useRef(null);
   const [topicValue, setTopicValue] = useState("");
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
 
@@ -250,6 +251,18 @@ export default function HomePage({
   }, [posts, activeSubscriptionId]);
 
   const isHomeActive = activeSection === "Inicio";
+
+  useEffect(() => {
+    if (!selectedPost || !contentRegionRef.current) {
+      return;
+    }
+
+    if (typeof contentRegionRef.current.scrollTo === "function") {
+      contentRegionRef.current.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      contentRegionRef.current.scrollTop = 0;
+    }
+  }, [selectedPost]);
 
   useEffect(() => {
     let isActive = true;
@@ -603,6 +616,7 @@ export default function HomePage({
         />
 
         <div
+          ref={contentRegionRef}
           className={`${layoutStyles.contentRegion} ${styles.contentArea}`.trim()}
         >
           <div className={styles.mainColumn}>
@@ -661,28 +675,28 @@ export default function HomePage({
                 </div>
               ) : (
                 <div className={styles.postDetail}>
-                  <header className={styles.postDetailHeader}>
-                    <button
-                      type="button"
-                      className={styles.postDetailBack}
-                      onClick={handleClosePostDetail}
-                      aria-label="Volver al inicio"
-                    >
-                      <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                    </button>
-                    <span className={styles.postDetailTitle}>Noticia</span>
-                    {!isInlineComposerVisible ? (
+                  <div className={styles.postDetailScroll}>
+                    <header className={styles.postDetailHeader}>
                       <button
                         type="button"
-                        className={styles.postDetailReplyButton}
-                        onClick={() => handleOpenCommentComposer(selectedPost)}
+                        className={styles.postDetailBack}
+                        onClick={handleClosePostDetail}
+                        aria-label="Volver al inicio"
                       >
-                        Comentar
+                        <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
                       </button>
-                    ) : null}
-                  </header>
-                  <div className={styles.postDetailContent}>
-                    <div className={styles.postDetailScroll}>
+                      <span className={styles.postDetailTitle}>Noticia</span>
+                      {!isInlineComposerVisible ? (
+                        <button
+                          type="button"
+                          className={styles.postDetailReplyButton}
+                          onClick={() => handleOpenCommentComposer(selectedPost)}
+                        >
+                          Comentar
+                        </button>
+                      ) : null}
+                    </header>
+                    <div className={styles.postDetailContent}>
                       <Post
                         post={selectedPost}
                         showComments
