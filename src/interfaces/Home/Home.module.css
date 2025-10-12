@@ -265,9 +265,11 @@
    Post detail view
    ======================================== */
 .postDetail {
+  --post-detail-header-height: calc(16px * 2 + 40px);
   display: flex;
   flex-direction: column;
   height: 100%;
+  min-height: 0;
   overflow: hidden;
 }
 
@@ -338,13 +340,17 @@
 .postDetailContent {
   display: flex;
   flex: 1;
+  min-height: 0;
   overflow: hidden;
 }
 
 .postDetailScroll {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding-bottom: 40px;
+  scroll-padding-top: var(--post-detail-header-height);
+  --comment-thread-sticky-top: var(--post-detail-header-height);
 }
 
 /* ========================================
