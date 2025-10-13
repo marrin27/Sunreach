@@ -194,6 +194,10 @@ export default function HomePage({
   const [inlineCommentValue, setInlineCommentValue] = useState("");
   const [isInlineComposerVisible, setInlineComposerVisible] = useState(true);
   const fileInputRef = useRef(null);
+  const contentRegionRef = useRef(null);
+  const postDetailScrollRef = useRef(null);
+  const postDetailHeaderRef = useRef(null);
+  const [postDetailHeaderHeight, setPostDetailHeaderHeight] = useState(72);
   const [topicValue, setTopicValue] = useState("");
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
 
@@ -250,6 +254,61 @@ export default function HomePage({
   }, [posts, activeSubscriptionId]);
 
   const isHomeActive = activeSection === "Inicio";
+
+  useEffect(() => {
+    if (!selectedPost) {
+      return;
+    }
+
+    if (contentRegionRef.current) {
+      if (typeof contentRegionRef.current.scrollTo === "function") {
+        contentRegionRef.current.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        contentRegionRef.current.scrollTop = 0;
+      }
+    }
+
+    if (postDetailScrollRef.current) {
+      if (typeof postDetailScrollRef.current.scrollTo === "function") {
+        postDetailScrollRef.current.scrollTo({ top: 0, behavior: "auto" });
+      } else {
+        postDetailScrollRef.current.scrollTop = 0;
+      }
+    }
+  }, [selectedPost]);
+
+  useEffect(() => {
+    const headerEl = postDetailHeaderRef.current;
+
+    if (!headerEl) {
+      return;
+    }
+
+    const updateHeaderMetrics = () => {
+      const nextHeight = headerEl.getBoundingClientRect().height;
+      if (nextHeight) {
+        setPostDetailHeaderHeight((current) => {
+          const normalized = Math.round(nextHeight);
+          return current === normalized ? current : normalized;
+        });
+      }
+    };
+
+    updateHeaderMetrics();
+
+    if (typeof ResizeObserver === "function") {
+      const observer = new ResizeObserver(() => updateHeaderMetrics());
+      observer.observe(headerEl);
+
+      return () => observer.disconnect();
+    }
+
+    if (typeof window !== "undefined") {
+      const handleResize = () => updateHeaderMetrics();
+      window.addEventListener("resize", handleResize);
+      return () => window.removeEventListener("resize", handleResize);
+    }
+  }, [selectedPost, isInlineComposerVisible]);
 
   useEffect(() => {
     let isActive = true;
@@ -603,6 +662,7 @@ export default function HomePage({
         />
 
         <div
+          ref={contentRegionRef}
           className={`${layoutStyles.contentRegion} ${styles.contentArea}`.trim()}
         >
           <div className={styles.mainColumn}>
@@ -661,28 +721,35 @@ export default function HomePage({
                 </div>
               ) : (
                 <div className={styles.postDetail}>
-                  <header className={styles.postDetailHeader}>
-                    <button
-                      type="button"
-                      className={styles.postDetailBack}
-                      onClick={handleClosePostDetail}
-                      aria-label="Volver al inicio"
-                    >
-                      <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                    </button>
-                    <span className={styles.postDetailTitle}>Noticia</span>
-                    {!isInlineComposerVisible ? (
+                  <div
+                    ref={postDetailScrollRef}
+                    className={styles.postDetailScroll}
+                    style={{
+                      "--post-detail-header-height": `${postDetailHeaderHeight}px`,
+                      "--comment-thread-sticky-top": `${postDetailHeaderHeight}px`,
+                    }}
+                  >
+                    <header ref={postDetailHeaderRef} className={styles.postDetailHeader}>
                       <button
                         type="button"
-                        className={styles.postDetailReplyButton}
-                        onClick={() => handleOpenCommentComposer(selectedPost)}
+                        className={styles.postDetailBack}
+                        onClick={handleClosePostDetail}
+                        aria-label="Volver al inicio"
                       >
-                        Comentar
+                        <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
                       </button>
-                    ) : null}
-                  </header>
-                  <div className={styles.postDetailContent}>
-                    <div className={styles.postDetailScroll}>
+                      <span className={styles.postDetailTitle}>Noticia</span>
+                      {!isInlineComposerVisible ? (
+                        <button
+                          type="button"
+                          className={styles.postDetailReplyButton}
+                          onClick={() => handleOpenCommentComposer(selectedPost)}
+                        >
+                          Comentar
+                        </button>
+                      ) : null}
+                    </header>
+                    <div className={styles.postDetailContent}>
                       <Post
                         post={selectedPost}
                         showComments
