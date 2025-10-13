@@ -268,7 +268,10 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 .postDetailHeader {
@@ -339,11 +342,11 @@
   display: flex;
   flex: 1;
   overflow: hidden;
+  min-height: 0;
 }
 
 .postDetailScroll {
   flex: 1;
-  overflow-y: auto;
   padding-bottom: 40px;
 }
 
