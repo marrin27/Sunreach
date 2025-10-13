@@ -24,6 +24,8 @@
   flex-direction: column;
   min-width: 0;
   height: 100%;
+  min-height: 0;
+  align-self: stretch;
   gap: 24px;
 }
 
@@ -229,6 +231,8 @@
 .feed {
   display: flex;
   flex-direction: column;
+  flex: 1;
+  min-height: 0;
   height: 100%;
   border: 1px solid var(--border-color);
   border-radius: 32px;
@@ -272,6 +276,7 @@
   --post-detail-header-height: calc(16px * 2 + 40px);
   display: flex;
   flex-direction: column;
+  flex: 1;
   height: 100%;
   min-height: 0;
   flex: 1;
@@ -280,7 +285,7 @@
 .postDetailHeader {
   position: sticky;
   top: 0;
-  z-index: 5;
+  z-index: 10;
   display: flex;
   align-items: center;
   gap: 12px;
