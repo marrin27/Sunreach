@@ -4,6 +4,144 @@ import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import styles from "./Explore.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 
+const exploreVoiceProfiles = {
+  "marina-sola": {
+    name: "Marina Solà",
+    role: "Reportera en Diario Horizonte",
+    avatar:
+      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=facearea&w=80&h=80&q=80",
+  },
+  "diego-marin": {
+    name: "Diego Marín",
+    role: "Vecino corresponsal en Radio Barrio",
+    avatar:
+      "https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=facearea&w=80&h=80&q=80",
+  },
+  "laura-ribas": {
+    name: "Laura Ribas",
+    role: "Bibliotecaria comunitaria",
+    avatar:
+      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=facearea&w=80&h=80&q=80",
+  },
+  "andres-gil": {
+    name: "Andrés Gil",
+    role: "Analista de movilidad urbana",
+    avatar:
+      "https://images.unsplash.com/photo-1531891437562-4301cf35b7e4?auto=format&fit=facearea&w=80&h=80&q=80",
+  },
+  "rita-hernandez": {
+    name: "Rita Hernández",
+    role: "Fotoperiodista en Revista Urbana",
+    avatar:
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=facearea&w=80&h=80&q=80",
+  },
+  "santi-nomada": {
+    name: "Santi Nómada",
+    role: "Cronista móvil ciudadano",
+    avatar:
+      "https://images.unsplash.com/photo-1457449940276-e8deed18bfff?auto=format&fit=facearea&w=80&h=80&q=80",
+  },
+  "gabriela-costa": {
+    name: "Gabriela Costa",
+    role: "Periodista en Agencia Territorio",
+    avatar:
+      "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=facearea&w=80&h=80&q=80",
+  },
+  "marco-villalba": {
+    name: "Marco Villalba",
+    role: "Productor en Canal Comunitario 5",
+    avatar:
+      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=facearea&w=80&h=80&q=80",
+  },
+  "ines-fiscal": {
+    name: "Inés Fiscal",
+    role: "Editora en Periodismo Federal",
+    avatar:
+      "https://images.unsplash.com/photo-1524502397800-2eeaad7c3fe5?auto=format&fit=facearea&w=80&h=80&q=80",
+  },
+  "joel-patino": {
+    name: "Joel Patiño",
+    role: "Divulgador en Nodo Científico",
+    avatar:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=facearea&w=80&h=80&q=80",
+  },
+  "ximena-cobos": {
+    name: "Ximena Cobos",
+    role: "Reportera en Mundo Global",
+    avatar:
+      "https://images.unsplash.com/photo-1502685104226-ee32379fefbe?auto=format&fit=facearea&w=80&h=80&q=80",
+  },
+  "ricardo-sierra": {
+    name: "Ricardo Sierra",
+    role: "Periodista en PressLatino",
+    avatar:
+      "https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?auto=format&fit=facearea&w=80&h=80&q=80",
+  },
+  "paula-garrido": {
+    name: "Paula Garrido",
+    role: "Gestora de Red Solidaria",
+    avatar:
+      "https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=facearea&w=80&h=80&q=80",
+  },
+  "sergio-ruiz": {
+    name: "Sergio Ruiz",
+    role: "Locutor en Voz Deportivo",
+    avatar:
+      "https://images.unsplash.com/photo-1544723795-432537d12f6d?auto=format&fit=facearea&w=80&h=80&q=80",
+  },
+  "lina-acevedo": {
+    name: "Lina Acevedo",
+    role: "Redactora en Revista Artes Vivas",
+    avatar:
+      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=facearea&w=80&h=80&q=80",
+  },
+  "esteban-olvera": {
+    name: "Esteban Olvera",
+    role: "Especialista en datos urbanos",
+    avatar:
+      "https://images.unsplash.com/photo-1544723795-3fbced27d6f4?auto=format&fit=facearea&w=80&h=80&q=80",
+  },
+  "ana-beltran": {
+    name: "Ana Beltrán",
+    role: "Conductora en Voz Latina",
+    avatar:
+      "https://images.unsplash.com/photo-1544005313-3b3d3d4771f6?auto=format&fit=facearea&w=80&h=80&q=80",
+  },
+};
+
+const voiceGroups = {
+  bibliotecaAbierta: ["marina-sola", "diego-marin", "laura-ribas"],
+  movilidadTranquila: ["andres-gil", "gabriela-costa", "paula-garrido"],
+  cienciaVecinal: ["joel-patino", "laura-ribas", "gabriela-costa"],
+  culturaBarrio: ["rita-hernandez", "marco-villalba", "lina-acevedo"],
+  huertosUrbanos: ["santi-nomada", "paula-garrido", "esteban-olvera"],
+  viviendaJoven: ["marina-sola", "ines-fiscal", "paula-garrido"],
+  temporalAtlantico: ["gabriela-costa", "santi-nomada", "ricardo-sierra"],
+  jornadaCuatroDias: ["ines-fiscal", "andres-gil", "diego-marin"],
+  consultoriosMoviles: ["gabriela-costa", "paula-garrido", "marco-villalba"],
+  peajesUrbanos: ["andres-gil", "esteban-olvera", "paula-garrido"],
+  monedasBarrio: ["marina-sola", "ines-fiscal", "diego-marin"],
+  beneficiosCooperativos: ["ines-fiscal", "diego-marin", "paula-garrido"],
+  comunidadesEnergeticas: ["santi-nomada", "gabriela-costa", "esteban-olvera"],
+  cuotasFlexibles: ["ines-fiscal", "esteban-olvera", "joel-patino"],
+  bonosVerdes: ["santi-nomada", "gabriela-costa", "paula-garrido"],
+  finalLigaBarrial: ["sergio-ruiz", "andres-gil", "santi-nomada"],
+  rutaCiclista: ["sergio-ruiz", "andres-gil", "paula-garrido"],
+  canteraFemenina: ["sergio-ruiz", "rita-hernandez", "lina-acevedo"],
+  horariosPabellones: ["sergio-ruiz", "paula-garrido", "marco-villalba"],
+  ligaFantasy: ["sergio-ruiz", "joel-patino", "andres-gil"],
+  festivalCine: ["lina-acevedo", "rita-hernandez", "marina-sola"],
+  clubLectura: ["laura-ribas", "lina-acevedo", "rita-hernandez"],
+  jamTerrazas: ["rita-hernandez", "lina-acevedo", "santi-nomada"],
+  muralesMemoria: ["rita-hernandez", "paula-garrido", "marina-sola"],
+  historiasPortal: ["laura-ribas", "marco-villalba", "paula-garrido"],
+  mercadosSolidarios: ["ricardo-sierra", "paula-garrido", "santi-nomada"],
+  eleccionesLisboa: ["ximena-cobos", "gabriela-costa", "ricardo-sierra"],
+  escuelasQuito: ["joel-patino", "ximena-cobos", "paula-garrido"],
+  cocinasAtenas: ["paula-garrido", "ricardo-sierra", "santi-nomada"],
+  transporteBerlin: ["andres-gil", "ximena-cobos", "esteban-olvera"],
+};
+
 const exploreTabs = [
   { id: "para-ti", label: "Para ti" },
   { id: "actualidad", label: "Actualidad" },
@@ -31,6 +169,7 @@ const exploreTimelines = {
         description:
           "Residentes comparten fotos de la biblioteca comunitaria recién inaugurada.",
         activity: "28,4 mil publicaciones",
+        voices: voiceGroups.bibliotecaAbierta,
       },
       {
         id: "para-ti-2",
@@ -39,6 +178,7 @@ const exploreTimelines = {
         description:
           "Urbanistas amateurs y repartidores comentan el plan piloto de calles tranquilas.",
         activity: "19,7 mil publicaciones",
+        voices: voiceGroups.movilidadTranquila,
       },
       {
         id: "para-ti-3",
@@ -47,6 +187,7 @@ const exploreTimelines = {
         description:
           "Estudiantes y bomberos colaboran para localizar zonas sin sombra durante el verano.",
         activity: "12,3 mil publicaciones",
+        voices: voiceGroups.cienciaVecinal,
       },
       {
         id: "para-ti-4",
@@ -55,6 +196,7 @@ const exploreTimelines = {
         description:
           "Autores autoeditados y librerías de barrio relatan ventas récord del fin de semana.",
         activity: "9,1 mil publicaciones",
+        voices: voiceGroups.culturaBarrio,
       },
       {
         id: "para-ti-5",
@@ -63,6 +205,7 @@ const exploreTimelines = {
         description:
           "Comunidades de vecinos comparten cosechas y tutoriales de riego eficiente.",
         activity: "7,4 mil publicaciones",
+        voices: voiceGroups.huertosUrbanos,
       },
     ],
   },
@@ -82,6 +225,7 @@ const exploreTimelines = {
         description:
           "Inquilinos y propietarias debaten ayudas directas al alquiler en ciudades saturadas.",
         activity: "23,2 mil publicaciones",
+        voices: voiceGroups.viviendaJoven,
       },
       {
         id: "actualidad-2",
@@ -90,6 +234,7 @@ const exploreTimelines = {
         description:
           "Marineros y meteorólogos ciudadanos comparten avisos desde la costa noroeste.",
         activity: "17,5 mil publicaciones",
+        voices: voiceGroups.temporalAtlantico,
       },
       {
         id: "actualidad-3",
@@ -98,6 +243,7 @@ const exploreTimelines = {
         description:
           "Pequeñas empresas y autónomos relatan pruebas piloto en Valencia y Bilbao.",
         activity: "14,8 mil publicaciones",
+        voices: voiceGroups.jornadaCuatroDias,
       },
       {
         id: "actualidad-4",
@@ -106,6 +252,7 @@ const exploreTimelines = {
         description:
           "Personal sanitario y asociaciones gitanas anuncian rutas médicas por pueblos.",
         activity: "10,6 mil publicaciones",
+        voices: voiceGroups.consultoriosMoviles,
       },
       {
         id: "actualidad-5",
@@ -114,6 +261,7 @@ const exploreTimelines = {
         description:
           "Taxistas, ciclistas y comercios debaten la propuesta de Madrid centro.",
         activity: "9,9 mil publicaciones",
+        voices: voiceGroups.peajesUrbanos,
       },
     ],
   },
@@ -133,6 +281,7 @@ const exploreTimelines = {
         description:
           "Comerciantes de Sevilla celebran diez años de la moneda Giralda.",
         activity: "15,4 mil publicaciones",
+        voices: voiceGroups.monedasBarrio,
       },
       {
         id: "economia-2",
@@ -141,6 +290,7 @@ const exploreTimelines = {
         description:
           "Panaderías familiares explican cómo reparten dividendos entre empleados.",
         activity: "13,1 mil publicaciones",
+        voices: voiceGroups.beneficiosCooperativos,
       },
       {
         id: "economia-3",
@@ -149,6 +299,7 @@ const exploreTimelines = {
         description:
           "Agricultores, instaladores y vecinos muestran cómo reducen la factura eléctrica.",
         activity: "11,3 mil publicaciones",
+        voices: voiceGroups.comunidadesEnergeticas,
       },
       {
         id: "economia-4",
@@ -157,6 +308,7 @@ const exploreTimelines = {
         description:
           "Diseñadoras y fontaneros comentan cambios en la base de cotización.",
         activity: "8,7 mil publicaciones",
+        voices: voiceGroups.cuotasFlexibles,
       },
       {
         id: "economia-5",
@@ -165,6 +317,7 @@ const exploreTimelines = {
         description:
           "Plataformas cooperativas financian cubiertas solares en colegios públicos.",
         activity: "7,9 mil publicaciones",
+        voices: voiceGroups.bonosVerdes,
       },
     ],
   },
@@ -184,6 +337,7 @@ const exploreTimelines = {
         description:
           "Narradores amateurs narran el gol decisivo del Atlético La Latina.",
         activity: "26,8 mil publicaciones",
+        voices: voiceGroups.finalLigaBarrial,
       },
       {
         id: "deportes-2",
@@ -192,6 +346,7 @@ const exploreTimelines = {
         description:
           "Ciclistas aficionados transmiten su trayecto Zaragoza-Pirineos para recaudar fondos.",
         activity: "18,1 mil publicaciones",
+        voices: voiceGroups.rutaCiclista,
       },
       {
         id: "deportes-3",
@@ -200,6 +355,7 @@ const exploreTimelines = {
         description:
           "Familias y entrenadoras celebran el ascenso del Club Miraflores.",
         activity: "14,6 mil publicaciones",
+        voices: voiceGroups.canteraFemenina,
       },
       {
         id: "deportes-4",
@@ -208,6 +364,7 @@ const exploreTimelines = {
         description:
           "Clubes escolares piden ampliar el acceso nocturno con testimonios de jugadoras.",
         activity: "9,8 mil publicaciones",
+        voices: voiceGroups.horariosPabellones,
       },
       {
         id: "deportes-5",
@@ -216,6 +373,7 @@ const exploreTimelines = {
         description:
           "Usuarios publican estadísticas colaborativas de su liga virtual semanal.",
         activity: "8,2 mil publicaciones",
+        voices: voiceGroups.ligaFantasy,
       },
     ],
   },
@@ -235,6 +393,7 @@ const exploreTimelines = {
         description:
           "Directorxs independientes proyectan cortos grabados con móviles.",
         activity: "16,5 mil publicaciones",
+        voices: voiceGroups.festivalCine,
       },
       {
         id: "cultura-2",
@@ -243,6 +402,7 @@ const exploreTimelines = {
         description:
           "Bibliotecarias y estudiantes analizan novelas latinoamericanas.",
         activity: "13,4 mil publicaciones",
+        voices: voiceGroups.clubLectura,
       },
       {
         id: "cultura-3",
@@ -251,6 +411,7 @@ const exploreTimelines = {
         description:
           "Músicos autodidactas retransmiten conciertos colaborativos al atardecer.",
         activity: "11,1 mil publicaciones",
+        voices: voiceGroups.jamTerrazas,
       },
       {
         id: "cultura-4",
@@ -259,6 +420,7 @@ const exploreTimelines = {
         description:
           "Artistas barriales documentan murales participativos en Málaga.",
         activity: "8,9 mil publicaciones",
+        voices: voiceGroups.muralesMemoria,
       },
       {
         id: "cultura-5",
@@ -267,6 +429,7 @@ const exploreTimelines = {
         description:
           "Vecinas cuentan anécdotas del edificio y recuperan su archivo familiar.",
         activity: "6,8 mil publicaciones",
+        voices: voiceGroups.historiasPortal,
       },
     ],
   },
@@ -286,6 +449,7 @@ const exploreTimelines = {
         description:
           "Organizaciones vecinales en Montevideo organizan ferias de trueque con relatores locales.",
         activity: "21,2 mil publicaciones",
+        voices: voiceGroups.mercadosSolidarios,
       },
       {
         id: "internacional-2",
@@ -294,6 +458,7 @@ const exploreTimelines = {
         description:
           "Periodistas independientes y taxistas informan sobre participación de barrios periféricos.",
         activity: "17,9 mil publicaciones",
+        voices: voiceGroups.eleccionesLisboa,
       },
       {
         id: "internacional-3",
@@ -302,6 +467,7 @@ const exploreTimelines = {
         description:
           "Docentes y familias migrantes comparten recursos para nuevas aulas interculturales.",
         activity: "12,2 mil publicaciones",
+        voices: voiceGroups.escuelasQuito,
       },
       {
         id: "internacional-4",
@@ -310,6 +476,7 @@ const exploreTimelines = {
         description:
           "Voluntarias publican recetas y necesidades de sus centros de apoyo.",
         activity: "9,5 mil publicaciones",
+        voices: voiceGroups.cocinasAtenas,
       },
       {
         id: "internacional-5",
@@ -318,6 +485,7 @@ const exploreTimelines = {
         description:
           "Pasajeras, conductores y makers analizan la ampliación de carriles bici.",
         activity: "8,3 mil publicaciones",
+        voices: voiceGroups.transporteBerlin,
       },
     ],
   },
@@ -482,27 +650,59 @@ export default function ExplorePage({
                     aria-label="Temas destacados"
                   >
                     <ul className={styles.trendList}>
-                      {activeTimeline.trends.map((trend) => (
-                        <li key={trend.id} className={styles.trendItem}>
-                          <div className={styles.trendRank} aria-hidden="true">
-                            {trend.rank}
-                          </div>
-                          <div className={styles.trendText}>
-                            <span className={styles.trendTopic}>{trend.topic}</span>
-                            <p className={styles.trendDescription}>{trend.description}</p>
-                            <div className={styles.trendMeta}>
-                              <span>{trend.activity}</span>
+                      {activeTimeline.trends.map((trend) => {
+                        const voiceProfiles = (trend.voices ?? [])
+                          .map((id) => exploreVoiceProfiles[id])
+                          .filter(Boolean);
+                        const voiceNames = voiceProfiles.map(
+                          (profile) => profile.name
+                        );
+                        const voiceGroupProps = voiceProfiles.length
+                          ? {
+                              role: "group",
+                              "aria-label": `Perfiles que difunden ${trend.topic}: ${voiceNames.join(", ")}`,
+                            }
+                          : { "aria-hidden": true };
+
+                        return (
+                          <li key={trend.id} className={styles.trendItem}>
+                            <div className={styles.trendRank} aria-hidden="true">
+                              {trend.rank}
                             </div>
-                          </div>
-                          <button
-                            type="button"
-                            className={styles.trendAction}
-                            aria-label={`Ver opciones para ${trend.topic}`}
-                          >
-                            <i className="fa-solid fa-ellipsis" aria-hidden="true"></i>
-                          </button>
-                        </li>
-                      ))}
+                            <div className={styles.trendText}>
+                              <span className={styles.trendTopic}>{trend.topic}</span>
+                              <p className={styles.trendDescription}>{trend.description}</p>
+                              {voiceProfiles.length > 0 && (
+                                <div
+                                  className={styles.trendAvatars}
+                                  {...voiceGroupProps}
+                                >
+                                  {voiceProfiles.map((profile, index) => (
+                                    <img
+                                      key={`${trend.id}-${profile.name}-${index}`}
+                                      className={styles.trendAvatar}
+                                      src={profile.avatar}
+                                      alt={`${profile.name}, ${profile.role}`}
+                                      title={`${profile.name} · ${profile.role}`}
+                                      loading="lazy"
+                                    />
+                                  ))}
+                                </div>
+                              )}
+                              <div className={styles.trendMeta}>
+                                <span>{trend.activity}</span>
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              className={styles.trendAction}
+                              aria-label={`Ver opciones para ${trend.topic}`}
+                            >
+                              <i className="fa-solid fa-ellipsis" aria-hidden="true"></i>
+                            </button>
+                          </li>
+                        );
+                      })}
                     </ul>
                     <button type="button" className={styles.showMore}>
                       Mostrar más
