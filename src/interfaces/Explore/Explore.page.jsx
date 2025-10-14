@@ -646,6 +646,13 @@ export default function ExplorePage({
                               "aria-label": `Perfiles que difunden ${trend.topic}: ${voiceNames.join(", ")}`,
                             }
                           : { "aria-hidden": true };
+                        const trendActivityClasses = [styles.trendActivity];
+
+                        if (voiceProfiles.length > 0) {
+                          trendActivityClasses.push(
+                            styles.trendActivityWithAvatars
+                          );
+                        }
 
                         return (
                           <li key={trend.id} className={styles.trendItem}>
@@ -680,8 +687,18 @@ export default function ExplorePage({
                                     </div>
                                   )}
                                   {trend.activity && (
-                                    <div className={styles.trendMeta}>
-                                      <span>{trend.activity}</span>
+                                    <div className={trendActivityClasses.join(" ")}>
+                                      {voiceProfiles.length > 0 && (
+                                        <span
+                                          className={styles.trendBullet}
+                                          aria-hidden="true"
+                                        >
+                                          &middot;
+                                        </span>
+                                      )}
+                                      <span className={styles.trendActivityText}>
+                                        {trend.activity}
+                                      </span>
                                     </div>
                                   )}
                                 </div>
