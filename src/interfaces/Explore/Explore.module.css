@@ -312,30 +312,38 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 12px;
-  margin-bottom: 6px;
+  margin: 0;
 }
 
 .trendAvatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: 999px;
-  object-fit: cover;
-  border: 2px solid #ffffff;
-  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.trendAvatar:hover,
-.trendAvatar:focus-visible {
-  transform: translateY(-1px);
-  box-shadow: 0 18px 32px rgba(37, 99, 235, 0.22);
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: var(--trend-avatar-accent);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.15);
 }
 
 .trendText {
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+
+.trendFooter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-top: 6px;
 }
 
 .trendContext {
@@ -365,6 +373,8 @@
   font-size: 0.85rem;
   font-weight: 600;
   color: rgba(15, 23, 42, 0.65);
+  margin-left: auto;
+  text-align: right;
 }
 
 .trendAction {

@@ -8,104 +8,87 @@ const exploreVoiceProfiles = {
   "marina-sola": {
     name: "Marina Solà",
     role: "Reportera en Diario Horizonte",
-    avatar:
-      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=facearea&w=80&h=80&q=80",
+    accent: "linear-gradient(135deg, #2563eb, #38bdf8)",
   },
   "diego-marin": {
     name: "Diego Marín",
     role: "Vecino corresponsal en Radio Barrio",
-    avatar:
-      "https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=facearea&w=80&h=80&q=80",
+    accent: "linear-gradient(135deg, #f97316, #fb7185)",
   },
   "laura-ribas": {
     name: "Laura Ribas",
     role: "Bibliotecaria comunitaria",
-    avatar:
-      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=facearea&w=80&h=80&q=80",
+    accent: "linear-gradient(135deg, #9333ea, #6366f1)",
   },
   "andres-gil": {
     name: "Andrés Gil",
     role: "Analista de movilidad urbana",
-    avatar:
-      "https://images.unsplash.com/photo-1531891437562-4301cf35b7e4?auto=format&fit=facearea&w=80&h=80&q=80",
+    accent: "linear-gradient(135deg, #0ea5e9, #22d3ee)",
   },
   "rita-hernandez": {
     name: "Rita Hernández",
     role: "Fotoperiodista en Revista Urbana",
-    avatar:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=facearea&w=80&h=80&q=80",
+    accent: "linear-gradient(135deg, #ec4899, #f472b6)",
   },
   "santi-nomada": {
     name: "Santi Nómada",
     role: "Cronista móvil ciudadano",
-    avatar:
-      "https://images.unsplash.com/photo-1457449940276-e8deed18bfff?auto=format&fit=facearea&w=80&h=80&q=80",
+    accent: "linear-gradient(135deg, #facc15, #f97316)",
   },
   "gabriela-costa": {
     name: "Gabriela Costa",
     role: "Periodista en Agencia Territorio",
-    avatar:
-      "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=facearea&w=80&h=80&q=80",
+    accent: "linear-gradient(135deg, #22c55e, #4ade80)",
   },
   "marco-villalba": {
     name: "Marco Villalba",
     role: "Productor en Canal Comunitario 5",
-    avatar:
-      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=facearea&w=80&h=80&q=80",
+    accent: "linear-gradient(135deg, #f59e0b, #facc15)",
   },
   "ines-fiscal": {
     name: "Inés Fiscal",
     role: "Editora en Periodismo Federal",
-    avatar:
-      "https://images.unsplash.com/photo-1524502397800-2eeaad7c3fe5?auto=format&fit=facearea&w=80&h=80&q=80",
+    accent: "linear-gradient(135deg, #a855f7, #38bdf8)",
   },
   "joel-patino": {
     name: "Joel Patiño",
     role: "Divulgador en Nodo Científico",
-    avatar:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=facearea&w=80&h=80&q=80",
+    accent: "linear-gradient(135deg, #14b8a6, #34d399)",
   },
   "ximena-cobos": {
     name: "Ximena Cobos",
     role: "Reportera en Mundo Global",
-    avatar:
-      "https://images.unsplash.com/photo-1502685104226-ee32379fefbe?auto=format&fit=facearea&w=80&h=80&q=80",
+    accent: "linear-gradient(135deg, #f43f5e, #fb7185)",
   },
   "ricardo-sierra": {
     name: "Ricardo Sierra",
     role: "Periodista en PressLatino",
-    avatar:
-      "https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?auto=format&fit=facearea&w=80&h=80&q=80",
+    accent: "linear-gradient(135deg, #2563eb, #6366f1)",
   },
   "paula-garrido": {
     name: "Paula Garrido",
     role: "Gestora de Red Solidaria",
-    avatar:
-      "https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=facearea&w=80&h=80&q=80",
+    accent: "linear-gradient(135deg, #6366f1, #a855f7)",
   },
   "sergio-ruiz": {
     name: "Sergio Ruiz",
     role: "Locutor en Voz Deportivo",
-    avatar:
-      "https://images.unsplash.com/photo-1544723795-432537d12f6d?auto=format&fit=facearea&w=80&h=80&q=80",
+    accent: "linear-gradient(135deg, #0ea5e9, #2563eb)",
   },
   "lina-acevedo": {
     name: "Lina Acevedo",
     role: "Redactora en Revista Artes Vivas",
-    avatar:
-      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=facearea&w=80&h=80&q=80",
+    accent: "linear-gradient(135deg, #f472b6, #f9a8d4)",
   },
   "esteban-olvera": {
     name: "Esteban Olvera",
     role: "Especialista en datos urbanos",
-    avatar:
-      "https://images.unsplash.com/photo-1544723795-3fbced27d6f4?auto=format&fit=facearea&w=80&h=80&q=80",
+    accent: "linear-gradient(135deg, #22c55e, #16a34a)",
   },
   "ana-beltran": {
     name: "Ana Beltrán",
     role: "Conductora en Voz Latina",
-    avatar:
-      "https://images.unsplash.com/photo-1544005313-3b3d3d4771f6?auto=format&fit=facearea&w=80&h=80&q=80",
+    accent: "linear-gradient(135deg, #f97316, #facc15)",
   },
 };
 
@@ -672,26 +655,37 @@ export default function ExplorePage({
                             <div className={styles.trendText}>
                               <span className={styles.trendTopic}>{trend.topic}</span>
                               <p className={styles.trendDescription}>{trend.description}</p>
-                              {voiceProfiles.length > 0 && (
-                                <div
-                                  className={styles.trendAvatars}
-                                  {...voiceGroupProps}
-                                >
-                                  {voiceProfiles.map((profile, index) => (
-                                    <img
-                                      key={`${trend.id}-${profile.name}-${index}`}
-                                      className={styles.trendAvatar}
-                                      src={profile.avatar}
-                                      alt={`${profile.name}, ${profile.role}`}
-                                      title={`${profile.name} · ${profile.role}`}
-                                      loading="lazy"
-                                    />
-                                  ))}
+                              {(voiceProfiles.length > 0 || trend.activity) && (
+                                <div className={styles.trendFooter}>
+                                  {voiceProfiles.length > 0 && (
+                                    <div
+                                      className={styles.trendAvatars}
+                                      {...voiceGroupProps}
+                                    >
+                                      {voiceProfiles.map((profile, index) => (
+                                        <span
+                                          key={`${trend.id}-${profile.name}-${index}`}
+                                          className={styles.trendAvatar}
+                                          style={{
+                                            "--trend-avatar-accent":
+                                              profile.accent ??
+                                              "linear-gradient(135deg, #2563eb, #38bdf8)",
+                                          }}
+                                          aria-hidden="true"
+                                          title={`${profile.name} · ${profile.role}`}
+                                        >
+                                          {getInitials(profile.name)}
+                                        </span>
+                                      ))}
+                                    </div>
+                                  )}
+                                  {trend.activity && (
+                                    <div className={styles.trendMeta}>
+                                      <span>{trend.activity}</span>
+                                    </div>
+                                  )}
                                 </div>
                               )}
-                              <div className={styles.trendMeta}>
-                                <span>{trend.activity}</span>
-                              </div>
                             </div>
                             <button
                               type="button"
