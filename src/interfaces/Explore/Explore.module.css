@@ -290,6 +290,7 @@
   background: #ffffff;
   box-shadow: 0 18px 38px rgba(15, 23, 42, 0.06);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  align-items: start;
 }
 
 .trendItem:hover {
@@ -305,6 +306,30 @@
   font-size: 1.25rem;
   font-weight: 700;
   color: rgba(15, 23, 42, 0.55);
+}
+
+.trendAvatars {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  margin-bottom: 6px;
+}
+
+.trendAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 2px solid #ffffff;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.trendAvatar:hover,
+.trendAvatar:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 32px rgba(37, 99, 235, 0.22);
 }
 
 .trendText {
@@ -617,7 +642,7 @@
   }
 
   .trendItem {
-    grid-template-columns: 32px minmax(0, 1fr) 32px;
+    grid-template-columns: 32px 76px minmax(0, 1fr) 32px;
     padding: 18px 20px;
   }
 }
@@ -637,7 +662,12 @@
   }
 
   .trendItem {
-    grid-template-columns: 28px minmax(0, 1fr) 28px;
+    grid-template-columns: 28px 64px minmax(0, 1fr) 28px;
+  }
+
+  .trendAvatar {
+    --trend-avatar-size: 28px;
+    font-size: 0.65rem;
   }
 
   .voiceItem {
