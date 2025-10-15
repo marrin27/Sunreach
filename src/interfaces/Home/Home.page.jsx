@@ -696,24 +696,6 @@ export default function HomePage({
               </div>
             </section>
 
-            <section className={styles.insightCard} aria-labelledby="home-bulletins-title">
-              <div className={styles.insightHeader}>
-                <h2 id="home-bulletins-title" className={styles.insightTitle}>
-                  Boletines rápidos
-                </h2>
-              </div>
-              <div className={styles.bulletinList}>
-                {HOME_BULLETINS.map((bulletin) => (
-                  <div key={bulletin.id} className={styles.bulletinItem}>
-                    <span className={styles.bulletinTitle}>{bulletin.title}</span>
-                    <span className={styles.bulletinMeta}>{bulletin.schedule}</span>
-                    <button type="button" className={styles.bulletinAction}>
-                      {bulletin.actionLabel}
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </section>
           </aside>
         </div>
       </div>
