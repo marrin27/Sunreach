@@ -1,105 +1,90 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import styles from "./Home.module.css";
-import layoutStyles from "../../shared/styles/AppLayout.module.css";
+import { NavigationSidebar } from "../../components/NavigationSidebar";
 import { Post } from "../../components/Post";
 import { formatRelativeTime } from "../../shared/utils/date";
-import {
-  createPost,
-  createPostComment,
-  listPosts,
-} from "./home.api";
-import { NavigationSidebar } from "../../components/NavigationSidebar";
 import {
   CURRENT_USER,
   HOME_BULLETINS,
   HOME_SOURCES,
   HOME_TRENDS,
 } from "./Home.data";
+import {
+  createPost,
+  createPostComment,
+  listPosts,
+} from "./home.api";
 
-
-function SubscriptionBar({
-  items,
-  activeId,
-  onToggle,
-  onOpenAll,
-}) {
+function SubscriptionBar({ items, activeId, onToggle, onOpenAll }) {
   if (!items?.length) {
     return (
-      <div className={styles.subscriptionBar}>
-        <div className={styles.subscriptionScroll}>
-          <span className={styles.subscriptionEmpty}>
-            Aún no sigues a ningún medio.
-          </span>
-        </div>
+      <div className="flex w-full items-center justify-between rounded-2xl border border-slate-800/60 bg-slate-900/40 px-4 py-3 text-slate-300">
+        <span className="text-sm">Aún no sigues a ningún medio.</span>
         <button
           type="button"
-          className={styles.subscriptionAllButton}
+          className="btn btn-sm btn-outline-light"
           onClick={onOpenAll}
         >
-          <i className="fa-solid fa-rectangle-list" aria-hidden="true"></i>
-          <span>Seguidos</span>
+          Ver todos
         </button>
       </div>
     );
   }
 
   return (
-    <div className={styles.subscriptionBar}>
-      <div className={styles.subscriptionScroll}>
-        {items.map((item) => {
-          const isActive = item.id === activeId;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              className={`${styles.subscriptionItem} ${
-                isActive ? styles.subscriptionItemActive : ""
-              }`.trim()}
-              aria-pressed={isActive}
-              onClick={() => onToggle?.(item.id)}
-            >
-              <span className={styles.subscriptionAvatar} aria-hidden="true">
-                {item.initials}
-              </span>
-              <span className={styles.subscriptionLabel} title={item.displayName}>
-                {item.displayName}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+    <div className="flex flex-wrap gap-3">
+      {items.map((item) => {
+        const isActive = activeId === item.id;
+        return (
+          <button
+            key={item.id}
+            type="button"
+            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition ${
+              isActive
+                ? "border-brand-primary/70 bg-brand-primary/20 text-brand-primary"
+                : "border-slate-700 bg-slate-900/60 text-slate-200 hover:border-brand-primary/40 hover:text-brand-primary"
+            }`}
+            onClick={() => onToggle?.(item.id)}
+            aria-pressed={isActive}
+          >
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-primary/20 text-xs font-semibold uppercase text-brand-primary">
+              {item.initials}
+            </span>
+            <span className="truncate">{item.displayName}</span>
+          </button>
+        );
+      })}
       <button
         type="button"
-        className={styles.subscriptionAllButton}
+        className="inline-flex items-center gap-2 rounded-full border border-dashed border-slate-700 px-4 py-2 text-sm font-semibold text-slate-300 transition hover:border-brand-primary/50 hover:text-brand-primary"
         onClick={onOpenAll}
       >
-        <i className="fa-solid fa-rectangle-list" aria-hidden="true"></i>
-        <span>Seguidos</span>
+        <i className="fa-solid fa-users" aria-hidden="true"></i>
+        Ver todos
       </button>
     </div>
   );
 }
 
-function decorateComment(comment, currentNow) {
-  return {
-    ...comment,
-    time: formatRelativeTime(comment.postedAt, { now: currentNow }),
-    replies: (comment.replies ?? []).map((reply) => ({
-      ...reply,
-      time: formatRelativeTime(reply.postedAt, { now: currentNow }),
-    })),
-  };
-}
-
-function decoratePost(post, currentNow) {
-  return {
-    ...post,
-    time: formatRelativeTime(post.postedAt, { now: currentNow }),
-    comments: (post.comments ?? []).map((comment) =>
-      decorateComment(comment, currentNow)
-    ),
-  };
+function InsightCard({ title, actionLabel, onAction, children }) {
+  return (
+    <section className="flex flex-col gap-5 rounded-3xl border border-slate-800/60 bg-slate-900/50 p-6 shadow-brand-card">
+      <header className="flex items-center justify-between gap-4">
+        <h3 className="m-0 text-lg font-semibold text-white">{title}</h3>
+        {actionLabel ? (
+          <button
+            type="button"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-brand-primary transition hover:text-brand-primary-dark"
+            onClick={onAction}
+          >
+            {actionLabel}
+            <i className="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
+          </button>
+        ) : null}
+      </header>
+      {children}
+    </section>
+  );
 }
 
 export default function HomePage({
@@ -113,48 +98,65 @@ export default function HomePage({
   const [isLoadingPosts, setIsLoadingPosts] = useState(true);
   const [postsError, setPostsError] = useState(null);
   const [timeReference, setTimeReference] = useState(() => Date.now());
-  const [isPublishingPost, setIsPublishingPost] = useState(false);
-  const [isSubmittingComment, setIsSubmittingComment] = useState(false);
-  const [isSubmittingInlineComment, setIsSubmittingInlineComment] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const [contentValue, setContentValue] = useState("");
-  const [contentError, setContentError] = useState(false);
+  const [topicValue, setTopicValue] = useState("");
   const [mediaItems, setMediaItems] = useState([]);
   const [linkItems, setLinkItems] = useState([]);
-  const [isAddingLink, setIsAddingLink] = useState(false);
   const [linkValue, setLinkValue] = useState("");
-  const [attachmentError, setAttachmentError] = useState(false);
-  const [selectedPostId, setSelectedPostId] = useState(null);
-  const [commentComposerPostId, setCommentComposerPostId] = useState(null);
-  const [commentValue, setCommentValue] = useState("");
-  const inlineComposerRef = useRef(null);
-  const [inlineCommentValue, setInlineCommentValue] = useState("");
-  const [isInlineComposerVisible, setInlineComposerVisible] = useState(true);
-  const fileInputRef = useRef(null);
-  const [topicValue, setTopicValue] = useState("");
+  const [isPublishingPost, setIsPublishingPost] = useState(false);
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
+  const [activeCommentsPostId, setActiveCommentsPostId] = useState(null);
+  const [commentDrafts, setCommentDrafts] = useState({});
+  const [isCommentSubmittingId, setCommentSubmittingId] = useState(null);
 
-  const posts = useMemo(
-    () => postCollection.map((post) => decoratePost(post, timeReference)),
-    [postCollection, timeReference]
-  );
-  const selectedPost = posts.find((post) => post.id === selectedPostId) ?? null;
-  const selectedPostRaw =
-    postCollection.find((post) => post.id === selectedPostId) ?? null;
-  const commentComposerPost =
-    posts.find((post) => post.id === commentComposerPostId) ?? null;
-  const commentComposerPostRaw =
-    postCollection.find((post) => post.id === commentComposerPostId) ?? null;
+  const composerCardRef = useRef(null);
+  const fileInputRef = useRef(null);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadPosts() {
+      setIsLoadingPosts(true);
+      setPostsError(null);
+      try {
+        const data = await listPosts();
+        if (!isMounted) return;
+        setPostCollection(data);
+        setTimeReference(Date.now());
+      } catch (error) {
+        if (!isMounted) return;
+        console.error("Error al cargar las noticias", error);
+        setPostsError(
+          "No se pudieron cargar las noticias. Inténtalo de nuevo más tarde."
+        );
+      } finally {
+        if (isMounted) {
+          setIsLoadingPosts(false);
+        }
+      }
+    }
+
+    loadPosts();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (shouldOpenComposer && composerCardRef.current) {
+      composerCardRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+      onComposerIntentHandled?.();
+    }
+  }, [shouldOpenComposer, onComposerIntentHandled]);
 
   const subscriptions = useMemo(() => {
     const map = new Map();
-
     postCollection.forEach((entry) => {
       const key = entry.handle ?? entry.displayName ?? entry.id;
       if (!key || map.has(key)) {
         return;
       }
-
       const initials = entry.initials
         ? entry.initials
         : (entry.displayName ?? "?").slice(0, 2).toUpperCase();
@@ -166,16 +168,23 @@ export default function HomePage({
         initials,
       });
     });
-
     return Array.from(map.values());
   }, [postCollection]);
 
-  const activeSubscription = useMemo(
-    () => subscriptions.find((item) => item.id === activeSubscriptionId) ?? null,
-    [subscriptions, activeSubscriptionId]
+  const posts = useMemo(
+    () =>
+      postCollection.map((post) => ({
+        ...post,
+        time: formatRelativeTime(post.postedAt, { now: timeReference }),
+        comments: (post.comments ?? []).map((comment) => ({
+          ...comment,
+          time: formatRelativeTime(comment.postedAt, { now: timeReference }),
+        })),
+      })),
+    [postCollection, timeReference]
   );
 
-  const timelinePosts = useMemo(() => {
+  const filteredPosts = useMemo(() => {
     if (!activeSubscriptionId) {
       return posts;
     }
@@ -186,164 +195,21 @@ export default function HomePage({
     });
   }, [posts, activeSubscriptionId]);
 
-  const isHomeActive = activeSection === "Inicio";
-
-  useEffect(() => {
-    let isActive = true;
-
-    const loadPosts = async () => {
-      setIsLoadingPosts(true);
-      setPostsError(null);
-
-      try {
-        const data = await listPosts();
-        if (!isActive) {
-          return;
-        }
-
-        setPostCollection(data);
-        setTimeReference(Date.now());
-      } catch (error) {
-        if (!isActive) {
-          return;
-        }
-
-        console.error("Error al cargar las noticias", error);
-        setPostsError("No se pudieron cargar las noticias. Inténtalo de nuevo más tarde.");
-      } finally {
-        if (isActive) {
-          setIsLoadingPosts(false);
-        }
-      }
-    };
-
-    loadPosts();
-
-    return () => {
-      isActive = false;
-    };
-  }, []);
-
-  const handleOpenCommentComposer = (post) => {
-    if (!post) {
-      return;
-    }
-
-    if (post.id === selectedPostId && isInlineComposerVisible) {
-      inlineComposerRef.current?.focus();
-      return;
-    }
-
-    setCommentComposerPostId(post.id);
-    setCommentValue("");
-  };
-
-  const handleCloseCommentComposer = () => {
-    setIsSubmittingComment(false);
-    setCommentComposerPostId(null);
-    setCommentValue("");
-  };
-
-  const handleNavClick = (label) => {
+  const handleNavigateSection = (label) => {
     if (label === "Inicio" || label === "Explorar") {
       onNavigateSection?.(label);
-      return;
-    }
-
-    console.info(`La sección ${label} estará disponible próximamente.`);
-  };
-
-  const handleSubmitComment = async (event) => {
-    event.preventDefault();
-
-    const trimmed = commentValue.trim();
-    if (!trimmed || !commentComposerPostRaw) {
-      return;
-    }
-
-    setIsSubmittingComment(true);
-
-    try {
-      const newComment = await createPostComment(commentComposerPostRaw.id, {
-        text: trimmed,
-      });
-
-      setPostCollection((previous) =>
-        previous.map((post) =>
-          post.id === commentComposerPostRaw.id
-            ? {
-                ...post,
-                comments: [...(post.comments ?? []), newComment],
-                stats: post.stats
-                  ? {
-                      ...post.stats,
-                      replies: (post.stats.replies ?? 0) + 1,
-                    }
-                  : post.stats,
-              }
-            : post
-        )
-      );
-
-      setTimeReference(Date.now());
-      handleCloseCommentComposer();
-    } catch (error) {
-      console.error("Error al enviar el comentario", error);
-    } finally {
-      setIsSubmittingComment(false);
     }
   };
 
   const handleLogout = () => {
     localStorage.removeItem("token");
-    if (typeof onLogout === "function") {
-      onLogout();
-    }
+    onLogout?.();
   };
 
-  const handleOpenModal = () => {
-    setIsModalOpen(true);
-  };
-
-  useEffect(() => {
-    if (shouldOpenComposer) {
-      handleOpenModal();
-      onComposerIntentHandled?.();
-    }
-  }, [shouldOpenComposer, onComposerIntentHandled]);
-
-  const handleCloseModal = () => {
-    setIsPublishingPost(false);
-    setIsModalOpen(false);
-    setContentValue("");
-    setContentError(false);
-    setTopicValue("");
-    setMediaItems((previous) => {
-      previous.forEach((item) => {
-        if (item.previewUrl) {
-          URL.revokeObjectURL(item.previewUrl);
-        }
-      });
-      return [];
-    });
-    setLinkItems([]);
-    setIsAddingLink(false);
-    setLinkValue("");
-    setAttachmentError(false);
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
-    }
-  };
-
-  const handleSelectPost = (post) => {
-    setSelectedPostId(post?.id ?? null);
-  };
-
-  const handleClosePostDetail = () => {
-    setSelectedPostId(null);
-    handleCloseCommentComposer();
-    setInlineCommentValue("");
-    setInlineComposerVisible(true);
+  const handleToggleSubscription = (subscriptionId) => {
+    setActiveSubscriptionId((current) =>
+      current === subscriptionId ? null : subscriptionId
+    );
   };
 
   const handleAddMediaClick = () => {
@@ -354,8 +220,8 @@ export default function HomePage({
     const files = Array.from(event.target.files || []);
     if (!files.length) return;
 
-    const acceptedFiles = files.filter(
-      (file) => file.type.startsWith("image/") || file.type.startsWith("video/")
+    const acceptedFiles = files.filter((file) =>
+      file.type.startsWith("image/") || file.type.startsWith("video/")
     );
 
     if (!acceptedFiles.length) {
@@ -374,12 +240,16 @@ export default function HomePage({
     ]);
 
     event.target.value = "";
-    setAttachmentError(false);
   };
 
-  const handleToggleLinkInput = () => {
-    setIsAddingLink((previous) => !previous);
-    setLinkValue("");
+  const handleRemoveMedia = (id) => {
+    setMediaItems((previous) => {
+      const removed = previous.find((item) => item.id === id);
+      if (removed?.previewUrl) {
+        URL.revokeObjectURL(removed.previewUrl);
+      }
+      return previous.filter((item) => item.id !== id);
+    });
   };
 
   const handleAddLink = () => {
@@ -396,118 +266,43 @@ export default function HomePage({
       },
     ]);
     setLinkValue("");
-    setIsAddingLink(false);
-    setAttachmentError(false);
   };
 
-  const handleRemoveAttachment = (collection, id) => {
-    if (collection === "media") {
-      setMediaItems((previous) => {
-        const removed = previous.find((item) => item.id === id);
-        if (removed?.previewUrl) {
-          URL.revokeObjectURL(removed.previewUrl);
+  const handleRemoveLink = (id) => {
+    setLinkItems((previous) => previous.filter((item) => item.id !== id));
+  };
+
+  const resetComposer = () => {
+    setContentValue("");
+    setTopicValue("");
+    setMediaItems((previous) => {
+      previous.forEach((item) => {
+        if (item.previewUrl) {
+          URL.revokeObjectURL(item.previewUrl);
         }
-        return previous.filter((item) => item.id !== id);
       });
-    } else {
-      setLinkItems((previous) => previous.filter((item) => item.id !== id));
+      return [];
+    });
+    setLinkItems([]);
+    setLinkValue("");
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
     }
   };
 
-  const handleToggleSubscription = (subscriptionId) => {
-    setActiveSubscriptionId((current) =>
-      current === subscriptionId ? null : subscriptionId
-    );
-  };
-
-  const handleOpenSubscriptionsPanel = () => {
-    console.info("Abrir listado completo de seguidos");
-  };
-
-  const hasAttachments = mediaItems.length > 0 || linkItems.length > 0;
-  const canPublish = Boolean(contentValue.trim()) && hasAttachments;
-
-  useEffect(() => {
-    if (!isHomeActive) {
-      setSelectedPostId(null);
-      handleCloseCommentComposer();
-    }
-  }, [isHomeActive]);
-
-  useEffect(() => {
-    setInlineCommentValue("");
-    setInlineComposerVisible(true);
-    setIsSubmittingInlineComment(false);
-  }, [selectedPostId]);
-
-  const handleInlineCommentSubmit = async (submittedValue, post) => {
-    const trimmed = (submittedValue ?? "").trim();
-    const targetPostId = post?.id ?? selectedPostRaw?.id ?? null;
-
-    if (!trimmed || !targetPostId) {
-      return;
-    }
-
-    setIsSubmittingInlineComment(true);
-
-    try {
-      const newComment = await createPostComment(targetPostId, {
-        text: trimmed,
-      });
-
-      setPostCollection((previous) =>
-        previous.map((entry) =>
-          entry.id === targetPostId
-            ? {
-                ...entry,
-                comments: [...(entry.comments ?? []), newComment],
-                stats: entry.stats
-                  ? {
-                      ...entry.stats,
-                      replies: (entry.stats.replies ?? 0) + 1,
-                    }
-                  : entry.stats,
-              }
-            : entry
-        )
-      );
-
-      setTimeReference(Date.now());
-    } catch (error) {
-      console.error("Error al enviar el comentario", error);
-    } finally {
-      setIsSubmittingInlineComment(false);
-    }
-  };
-
-  const handleSubmit = async (event) => {
+  const handleSubmitPost = async (event) => {
     event.preventDefault();
 
-    const contentIsEmpty = !contentValue.trim();
-    const attachmentsAreEmpty = !hasAttachments;
-
-    if (contentIsEmpty) {
-      setContentError(true);
-    }
-
-    if (attachmentsAreEmpty) {
-      setAttachmentError(true);
-    }
-
-    if (contentIsEmpty || attachmentsAreEmpty) {
+    const content = contentValue.trim();
+    if (!content) {
       return;
     }
-
-    setContentError(false);
-    setAttachmentError(false);
 
     setIsPublishingPost(true);
 
-    const topic = topicValue.trim();
-
     const payload = {
-      topic: topic || null,
-      text: contentValue.trim(),
+      topic: topicValue.trim() || null,
+      text: content,
       media: mediaItems.map((item) => ({
         id: item.id,
         name: item.name,
@@ -520,7 +315,7 @@ export default function HomePage({
       const newPost = await createPost(payload);
       setPostCollection((previous) => [newPost, ...previous]);
       setTimeReference(Date.now());
-      handleCloseModal();
+      resetComposer();
     } catch (error) {
       console.error("Error al publicar la noticia", error);
     } finally {
@@ -528,477 +323,358 @@ export default function HomePage({
     }
   };
 
-  return (
-    <div className={`${layoutStyles.page} ${styles.homePage}`}>
-      <div className={`${layoutStyles.layout} ${styles.homeLayout}`}>
-        <NavigationSidebar
-          className={layoutStyles.sidebarRail}
-          activeSection={activeSection}
-          onNavigate={handleNavClick}
-          onAddNews={handleOpenModal}
-          onLogout={handleLogout}
-        />
+  const handleToggleComments = (postId) => {
+    setActiveCommentsPostId((current) => (current === postId ? null : postId));
+  };
 
-        <div
-          className={`${layoutStyles.contentRegion} ${styles.contentArea}`.trim()}
-        >
-          <div className={styles.mainColumn}>
-            <section className={styles.feed}>
-              {!selectedPost ? (
-                <div className={styles.feedTimeline}>
-                  <div className={styles.feedHeader}>
-                    <span className={styles.feedTitle}>Inicio</span>
-                    <button
-                      type="button"
-                      className={styles.feedActionButton}
-                      onClick={handleOpenModal}
-                    >
-                      Añadir noticia
-                    </button>
-                  </div>
-                  <SubscriptionBar
-                    items={subscriptions}
-                    activeId={activeSubscriptionId}
-                    onToggle={handleToggleSubscription}
-                    onOpenAll={handleOpenSubscriptionsPanel}
+  const handleCommentDraftChange = (postId, value) => {
+    setCommentDrafts((previous) => ({ ...previous, [postId]: value }));
+  };
+
+  const handleCommentSubmit = async (post, value) => {
+    const trimmed = (value ?? "").trim();
+    if (!trimmed || !post?.id) {
+      return;
+    }
+
+    setCommentSubmittingId(post.id);
+
+    try {
+      const newComment = await createPostComment(post.id, { text: trimmed });
+      setPostCollection((previous) =>
+        previous.map((entry) =>
+          entry.id === post.id
+            ? {
+                ...entry,
+                comments: [...(entry.comments ?? []), newComment],
+                stats: entry.stats
+                  ? { ...entry.stats, replies: (entry.stats.replies ?? 0) + 1 }
+                  : entry.stats,
+              }
+            : entry
+        )
+      );
+      setTimeReference(Date.now());
+      setCommentDrafts((previous) => ({ ...previous, [post.id]: "" }));
+    } catch (error) {
+      console.error("Error al enviar el comentario", error);
+    } finally {
+      setCommentSubmittingId(null);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-slate-100">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-10 lg:flex-row">
+        <div className="lg:w-80">
+          <div className="sticky top-8 hidden lg:block">
+            <NavigationSidebar
+              activeSection={activeSection}
+              onNavigate={handleNavigateSection}
+              onAddNews={() => composerCardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
+              onLogout={handleLogout}
+            />
+          </div>
+        </div>
+
+        <main className="flex-1 space-y-8">
+          <header className="flex flex-col gap-3 rounded-3xl border border-slate-800/60 bg-slate-900/40 p-6 shadow-brand-card">
+            <div className="flex items-center gap-4">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-brand-primary text-lg font-semibold uppercase text-white shadow-lg shadow-brand-primary/40">
+                {CURRENT_USER.initials}
+              </span>
+              <div>
+                <p className="text-sm text-slate-400">Bienvenido de vuelta</p>
+                <h1 className="text-2xl font-bold text-white">{CURRENT_USER.displayName}</h1>
+              </div>
+            </div>
+            <div className="flex flex-col gap-2 text-sm text-slate-300">
+              <p>
+                Explora las tendencias, gestiona tus fuentes y publica nuevas
+                noticias para tu comunidad.
+              </p>
+              <SubscriptionBar
+                items={subscriptions.slice(0, 4)}
+                activeId={activeSubscriptionId}
+                onToggle={handleToggleSubscription}
+                onOpenAll={() => console.info("Abrir listado completo de seguidos")}
+              />
+            </div>
+          </header>
+
+          <section
+            ref={composerCardRef}
+            className="rounded-3xl border border-slate-800/60 bg-slate-900/50 p-6 shadow-brand-card"
+          >
+            <header className="mb-4 flex items-center justify-between gap-3">
+              <div>
+                <h2 className="text-xl font-semibold text-white">Crear noticia</h2>
+                <p className="text-sm text-slate-400">
+                  Comparte actualizaciones, enlaces y recursos con tu audiencia.
+                </p>
+              </div>
+              <button
+                type="button"
+                className="btn btn-outline-light"
+                onClick={() => handleNavigateSection("Explorar")}
+              >
+                Explorar
+              </button>
+            </header>
+
+            <form className="space-y-4" onSubmit={handleSubmitPost}>
+              <div className="grid gap-4 md:grid-cols-2">
+                <label className="flex flex-col gap-2 text-sm text-slate-200">
+                  Tema (opcional)
+                  <input
+                    type="text"
+                    value={topicValue}
+                    onChange={(event) => setTopicValue(event.target.value)}
+                    className="rounded-2xl border border-slate-800/70 bg-slate-950/60 px-4 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/60"
+                    placeholder="Clima, economía, política..."
                   />
-                  {activeSubscription ? (
-                    <div className={styles.subscriptionNotice}>
-                      Mostrando noticias de <strong>{activeSubscription.displayName}</strong>.
-                      Pulsa de nuevo para ver todo.
-                    </div>
-                  ) : null}
-                  <div className={styles.feedList}>
-                    {isLoadingPosts ? (
-                      <div className={styles.feedStatus}>Cargando noticias...</div>
-                    ) : postsError ? (
-                      <div
-                        className={`${styles.feedStatus} ${styles.feedStatusError}`.trim()}
-                        role="alert"
-                      >
-                        {postsError}
-                      </div>
-                    ) : timelinePosts.length > 0 ? (
-                      timelinePosts.map((post) => (
-                        <Post
-                          key={post.id}
-                          post={post}
-                          onSelect={handleSelectPost}
-                          onOpenReply={handleOpenCommentComposer}
-                        />
-                      ))
-                    ) : (
-                      <div className={styles.feedStatus}>
-                        {activeSubscription
-                          ? "No hay noticias recientes de esta suscripción."
-                          : "Aún no hay noticias disponibles."}
-                      </div>
-                    )}
-                  </div>
+                </label>
+                <label className="flex flex-col gap-2 text-sm text-slate-200 md:col-span-2">
+                  Contenido
+                  <textarea
+                    value={contentValue}
+                    onChange={(event) => setContentValue(event.target.value)}
+                    className="min-h-[140px] rounded-2xl border border-slate-800/70 bg-slate-950/60 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/60"
+                    placeholder="Escribe tu noticia con contexto, datos o enlaces relevantes"
+                  ></textarea>
+                </label>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*,video/*"
+                  multiple
+                  className="hidden"
+                  onChange={handleFilesSelected}
+                />
+                <button
+                  type="button"
+                  className="btn btn-outline-light btn-sm"
+                  onClick={handleAddMediaClick}
+                >
+                  <i className="fa-solid fa-paperclip me-2" aria-hidden="true"></i>
+                  Adjuntar multimedia
+                </button>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="url"
+                    value={linkValue}
+                    onChange={(event) => setLinkValue(event.target.value)}
+                    placeholder="https://"
+                    className="w-56 rounded-2xl border border-slate-800/70 bg-slate-950/60 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/60"
+                  />
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-primary"
+                    onClick={handleAddLink}
+                    disabled={!linkValue.trim()}
+                  >
+                    Añadir enlace
+                  </button>
                 </div>
-              ) : (
-                <div className={styles.postDetail}>
-                  <header className={styles.postDetailHeader}>
-                    <button
-                      type="button"
-                      className={styles.postDetailBack}
-                      onClick={handleClosePostDetail}
-                      aria-label="Volver al inicio"
-                    >
-                      <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                    </button>
-                    <span className={styles.postDetailTitle}>Noticia</span>
-                    {!isInlineComposerVisible ? (
-                      <button
-                        type="button"
-                        className={styles.postDetailReplyButton}
-                        onClick={() => handleOpenCommentComposer(selectedPost)}
+              </div>
+
+              {(mediaItems.length > 0 || linkItems.length > 0) && (
+                <div className="rounded-2xl border border-slate-800/60 bg-slate-950/40 p-4">
+                  <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-400">
+                    Adjuntos
+                  </h3>
+                  <div className="flex flex-wrap gap-3">
+                    {mediaItems.map((item) => (
+                      <div
+                        key={item.id}
+                        className="flex items-center gap-3 rounded-2xl border border-slate-800/60 bg-slate-900/50 px-3 py-2 text-sm"
                       >
-                        Comentar
-                      </button>
-                    ) : null}
-                  </header>
-                  <div className={styles.postDetailContent}>
-                    <div className={styles.postDetailScroll}>
-                      <Post
-                        post={selectedPost}
-                        showComments
-                        onOpenReply={handleOpenCommentComposer}
-                        inlineComposerRef={inlineComposerRef}
-                        onComposerVisibilityChange={setInlineComposerVisible}
-                        inlineCommentValue={inlineCommentValue}
-                        onInlineCommentChange={setInlineCommentValue}
-                        onInlineCommentSubmit={handleInlineCommentSubmit}
-                        isInlineCommentSubmitting={isSubmittingInlineComment}
-                      />
-                    </div>
+                        <i
+                          className={`$ {
+                            item.type === "video"
+                              ? "fa-solid fa-video"
+                              : "fa-solid fa-image"
+                          } text-brand-primary`}
+                          aria-hidden="true"
+                        ></i>
+                        <span className="max-w-[160px] truncate text-slate-200">
+                          {item.name}
+                        </span>
+                        <button
+                          type="button"
+                          className="btn-close btn-close-white"
+                          aria-label="Eliminar adjunto"
+                          onClick={() => handleRemoveMedia(item.id)}
+                        ></button>
+                      </div>
+                    ))}
+                    {linkItems.map((item) => (
+                      <div
+                        key={item.id}
+                        className="flex items-center gap-3 rounded-2xl border border-slate-800/60 bg-slate-900/50 px-3 py-2 text-sm"
+                      >
+                        <i className="fa-solid fa-link text-brand-primary" aria-hidden="true"></i>
+                        <a
+                          href={item.url}
+                          className="max-w-[180px] truncate text-brand-primary"
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {item.url}
+                        </a>
+                        <button
+                          type="button"
+                          className="btn-close btn-close-white"
+                          aria-label="Eliminar enlace"
+                          onClick={() => handleRemoveLink(item.id)}
+                        ></button>
+                      </div>
+                    ))}
                   </div>
                 </div>
               )}
-            </section>
-          </div>
 
-          <aside className={styles.insightsColumn} aria-label="Panel de contexto">
-            <section className={styles.insightCard} aria-labelledby="home-trends-title">
-              <div className={styles.insightHeader}>
-                <h2 id="home-trends-title" className={styles.insightTitle}>
-                  Tendencias del vecindario
-                </h2>
+              <div className="flex items-center justify-end gap-3">
                 <button
                   type="button"
-                  className={styles.insightLink}
-                  onClick={() => handleNavClick("Explorar")}
+                  className="btn btn-outline-light"
+                  onClick={resetComposer}
+                  disabled={
+                    !contentValue.trim() &&
+                    !topicValue.trim() &&
+                    mediaItems.length === 0 &&
+                    linkItems.length === 0
+                  }
                 >
-                  Ver más
-                  <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                  Limpiar
                 </button>
-              </div>
-              <ol className={styles.trendList}>
-                {HOME_TRENDS.map((trend) => (
-                  <li key={trend.id} className={styles.trendItem}>
-                    <span className={styles.trendContext}>{trend.context}</span>
-                    <span className={styles.trendTopic}>{trend.topic}</span>
-                    <span className={styles.trendMeta}>{trend.meta}</span>
-                  </li>
-                ))}
-              </ol>
-            </section>
-
-            <section className={styles.insightCard} aria-labelledby="home-sources-title">
-              <div className={styles.insightHeader}>
-                <h2 id="home-sources-title" className={styles.insightTitle}>
-                  Fuentes sugeridas
-                </h2>
                 <button
-                  type="button"
-                  className={styles.insightLink}
-                  onClick={handleOpenSubscriptionsPanel}
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled={isPublishingPost || !contentValue.trim()}
                 >
-                  Ver todas
-                  <i className="fa-solid fa-users" aria-hidden="true"></i>
+                  {isPublishingPost ? "Publicando..." : "Publicar noticia"}
                 </button>
-              </div>
-              <div className={styles.sourceList}>
-                {HOME_SOURCES.map((source) => (
-                  <div key={source.id} className={styles.sourceItem}>
-                    <span className={styles.sourceAvatar} aria-hidden="true">
-                      {source.initials}
-                    </span>
-                    <div className={styles.sourceMeta}>
-                      <span className={styles.sourceName}>{source.displayName}</span>
-                      <span className={styles.sourceHandle}>{source.handle}</span>
-                    </div>
-                    <button type="button" className={styles.sourceAction}>
-                      Seguir
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-          </aside>
-        </div>
-      </div>
-
-      {isHomeActive && commentComposerPost ? (
-        <div
-          className={styles.commentModalOverlay}
-          role="presentation"
-          onClick={handleCloseCommentComposer}
-        >
-          <div
-            className={styles.commentModal}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="comment-modal-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <header className={styles.commentModalHeader}>
-              <span id="comment-modal-title" className={styles.commentModalTitle}>
-                Responder a {commentComposerPost.displayName}
-              </span>
-              <button
-                type="button"
-                className={styles.commentModalClose}
-                onClick={handleCloseCommentComposer}
-                aria-label="Cerrar"
-              >
-                <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-              </button>
-            </header>
-            <div className={styles.commentModalBody}>
-              <div className={styles.commentModalContext}>
-                <span className={styles.commentModalAvatar} aria-hidden="true">
-                  {commentComposerPost.initials}
-                </span>
-                <div className={styles.commentModalPost}>
-                  <div className={styles.commentModalMeta}>
-                    <span className={styles.commentModalName}>
-                      {commentComposerPost.displayName}
-                    </span>
-                    <span className={styles.commentModalHandle}>
-                      {commentComposerPost.handle}
-                    </span>
-                    <span className={styles.commentModalTime}>
-                      · {commentComposerPost.time}
-                    </span>
-                  </div>
-                  <p className={styles.commentModalText}>{commentComposerPost.text}</p>
-                </div>
-              </div>
-              <form className={styles.commentModalForm} onSubmit={handleSubmitComment}>
-                <label className={styles.commentModalField}>
-                  <textarea
-                    value={commentValue}
-                    onChange={(event) => setCommentValue(event.target.value)}
-                    placeholder="Escribe tu comentario..."
-                    rows={4}
-                    aria-label="Escribe tu comentario"
-                  ></textarea>
-                </label>
-                <div className={styles.commentModalActions}>
-                  <button
-                    type="button"
-                    className={styles.commentModalSecondary}
-                    onClick={handleCloseCommentComposer}
-                    disabled={isSubmittingComment}
-                  >
-                    Cancelar
-                  </button>
-                  <button
-                    type="submit"
-                    className={styles.commentModalPrimary}
-                    disabled={!commentValue.trim() || isSubmittingComment}
-                  >
-                    {isSubmittingComment ? "Enviando..." : "Responder"}
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
-        </div>
-      ) : null}
-
-      {isModalOpen ? (
-        <div
-          className={styles.modalOverlay}
-          role="presentation"
-          onClick={handleCloseModal}
-        >
-          <div
-            className={styles.modal}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Añadir noticia"
-            onClick={(event) => {
-              event.stopPropagation();
-            }}
-          >
-            <header className={styles.modalHeader}>
-              <button
-                type="button"
-                className={styles.modalClose}
-                aria-label="Cerrar"
-                onClick={handleCloseModal}
-              >
-                <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-              </button>
-            </header>
-            <form className={styles.modalForm} onSubmit={handleSubmit}>
-              <div className={styles.modalComposer}>
-                <span className={styles.modalComposerAvatar} aria-hidden="true">
-                  {CURRENT_USER.initials}
-                </span>
-                <div className={styles.modalComposerFields}>
-                  <div
-                    className={`${styles.modalContentField} ${
-                      contentError ? styles.modalContentFieldError : ""
-                    }`.trim()}
-                  >
-                    <textarea
-                      name="content"
-                      placeholder="Comparte los detalles principales..."
-                      rows={4}
-                      value={contentValue}
-                      onChange={(event) => {
-                        const { value } = event.target;
-                        setContentValue(value);
-                        if (value.trim()) {
-                          setContentError(false);
-                        }
-                      }}
-                      aria-invalid={contentError || undefined}
-                      className={styles.modalTextarea}
-                    ></textarea>
-                  </div>
-                  <div className={styles.modalFieldFeedback}>
-                    {contentError ? (
-                      <span className={styles.modalError} role="alert">
-                        Describe la noticia. Este campo no puede quedar vacío.
-                      </span>
-                    ) : (
-                      <span className={styles.modalHelper}>Este campo es obligatorio.</span>
-                    )}
-                  </div>
-                  <label className={styles.modalTopicRow}>
-                    <span className={styles.modalTopicIcon} aria-hidden="true">
-                      <i className="fa-solid fa-tag"></i>
-                    </span>
-                    <span className={styles.modalTopicText}>Temática</span>
-                    <input
-                      type="text"
-                      name="topic"
-                      value={topicValue}
-                      onChange={(event) => setTopicValue(event.target.value)}
-                      placeholder="Añade la temática (Ej. Política, Deportes, Tecnología)"
-                      className={styles.modalTopicInput}
-                    />
-                  </label>
-                  {isAddingLink ? (
-                    <div className={styles.linkForm}>
-                      <input
-                        type="url"
-                        value={linkValue}
-                        onChange={(event) => setLinkValue(event.target.value)}
-                        placeholder="Pega aquí el enlace..."
-                        required
-                      />
-                      <div className={styles.linkActions}>
-                        <button type="button" onClick={handleToggleLinkInput}>
-                          Cancelar
-                        </button>
-                        <button type="button" onClick={handleAddLink}>
-                          Añadir
-                        </button>
-                      </div>
-                    </div>
-                  ) : null}
-                  {mediaItems.length > 0 || linkItems.length > 0 ? (
-                    <ul className={styles.attachmentList}>
-                      {mediaItems.map((item) => (
-                        <li key={item.id} className={styles.attachmentItem}>
-                          <div className={styles.attachmentPreview}>
-                            {item.type === "video" ? (
-                              <video
-                                src={item.previewUrl}
-                                className={styles.attachmentVideo}
-                                controls
-                              />
-                            ) : (
-                              <img
-                                src={item.previewUrl}
-                                alt={item.name}
-                                className={styles.attachmentImage}
-                              />
-                            )}
-                          </div>
-                          <div className={styles.attachmentInfo}>
-                            <span className={styles.attachmentText}>{item.name}</span>
-                            <span className={styles.attachmentMeta}>
-                              {item.type === "video" ? "Vídeo" : "Imagen"}
-                            </span>
-                          </div>
-                          <button
-                            type="button"
-                            className={styles.attachmentRemove}
-                            onClick={() => handleRemoveAttachment("media", item.id)}
-                            aria-label="Quitar archivo"
-                          >
-                            <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                          </button>
-                        </li>
-                      ))}
-                      {linkItems.map((item) => (
-                        <li key={item.id} className={styles.attachmentItem}>
-                          <span className={styles.attachmentIcon}>
-                            <i className="fa-solid fa-link" aria-hidden="true"></i>
-                          </span>
-                          <a
-                            href={item.url}
-                            className={styles.attachmentLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            {item.url}
-                          </a>
-                          <button
-                            type="button"
-                            className={styles.attachmentRemove}
-                            onClick={() => handleRemoveAttachment("links", item.id)}
-                            aria-label="Quitar enlace"
-                          >
-                            <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
-              </div>
-              <div className={styles.modalHints}>
-                <span className={styles.modalHelper}>
-                  Añade al menos un recurso multimedia o un enlace.
-                </span>
-                {attachmentError ? (
-                  <span className={styles.modalError} role="alert">
-                    Añade al menos un recurso multimedia o un enlace. Este campo no puede quedar vacío.
-                  </span>
-                ) : null}
-              </div>
-              <div className={styles.modalFooter}>
-                <div className={styles.modalToolbar}>
-                  <button
-                    type="button"
-                    className={styles.attachmentButton}
-                    onClick={handleAddMediaClick}
-                    title="Añadir imagen o vídeo"
-                    aria-label="Añadir imagen o vídeo"
-                  >
-                    <i className="fa-regular fa-image" aria-hidden="true"></i>
-                  </button>
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept="image/*,video/*"
-                    multiple
-                    className={styles.hiddenInput}
-                    onChange={handleFilesSelected}
-                    tabIndex={-1}
-                  />
-                  <button
-                    type="button"
-                    className={styles.attachmentButton}
-                    onClick={handleToggleLinkInput}
-                    title="Añadir enlace"
-                    aria-label="Añadir enlace"
-                    aria-pressed={isAddingLink}
-                  >
-                    <i className="fa-solid fa-link" aria-hidden="true"></i>
-                  </button>
-                </div>
-                <div className={styles.modalActions}>
-                  <button
-                    type="button"
-                    className={`${styles.modalAction} ${styles.modalCancel}`}
-                    onClick={handleCloseModal}
-                    disabled={isPublishingPost}
-                  >
-                    Cancelar
-                  </button>
-                  <button
-                    type="submit"
-                    className={`${styles.modalAction} ${styles.modalPublish}`}
-                    disabled={!canPublish || isPublishingPost}
-                    aria-disabled={!canPublish || isPublishingPost}
-                  >
-                    {isPublishingPost ? "Publicando..." : "Publicar"}
-                  </button>
-                </div>
               </div>
             </form>
+          </section>
+
+          <section className="space-y-6">
+            <div className="flex items-center justify-between">
+              <h2 className="text-xl font-semibold text-white">Últimas noticias</h2>
+              {activeSubscriptionId ? (
+                <button
+                  type="button"
+                  className="btn btn-sm btn-outline-light"
+                  onClick={() => setActiveSubscriptionId(null)}
+                >
+                  Ver todo
+                </button>
+              ) : null}
+            </div>
+
+            {isLoadingPosts ? (
+              <div className="space-y-4">
+                {Array.from({ length: 3 }).map((_, index) => (
+                  <div
+                    key={index}
+                    className="h-48 animate-pulse rounded-3xl bg-slate-900/40"
+                  ></div>
+                ))}
+              </div>
+            ) : postsError ? (
+              <div className="rounded-3xl border border-red-500/40 bg-red-500/10 p-6 text-sm text-red-200">
+                {postsError}
+              </div>
+            ) : filteredPosts.length ? (
+              filteredPosts.map((post) => {
+                const commentValue = commentDrafts[post.id] ?? "";
+                const showComments = activeCommentsPostId === post.id;
+                return (
+                  <Post
+                    key={post.id}
+                    post={post}
+                    showComments={showComments}
+                    onOpenReply={() => {
+                      handleToggleComments(post.id);
+                    }}
+                    inlineCommentValue={commentValue}
+                    onInlineCommentChange={(value) =>
+                      handleCommentDraftChange(post.id, value)
+                    }
+                    onInlineCommentSubmit={(value, currentPost) =>
+                      handleCommentSubmit(currentPost ?? post, value)
+                    }
+                    isInlineCommentSubmitting={isCommentSubmittingId === post.id}
+                  />
+                );
+              })
+            ) : (
+              <p className="rounded-3xl border border-slate-800/60 bg-slate-900/40 p-6 text-center text-sm text-slate-400">
+                No hay noticias para mostrar con los filtros actuales.
+              </p>
+            )}
+          </section>
+        </main>
+
+        <aside className="flex w-full flex-col gap-6 lg:w-80">
+          <div className="sticky top-8 space-y-6">
+            <InsightCard title="Tendencias globales" actionLabel="Ver todo">
+              <ul className="space-y-4">
+                {HOME_TRENDS.map((trend) => (
+                  <li key={trend.id} className="flex flex-col gap-1 text-sm text-slate-300">
+                    <span className="text-xs uppercase tracking-wide text-slate-500">
+                      {trend.category}
+                    </span>
+                    <span className="text-base font-semibold text-white">
+                      {trend.topic}
+                    </span>
+                    <span>{trend.meta}</span>
+                  </li>
+                ))}
+              </ul>
+            </InsightCard>
+
+            <InsightCard title="Fuentes sugeridas" actionLabel="Explorar">
+              <ul className="space-y-3">
+                {HOME_SOURCES.map((source) => (
+                  <li key={source.id} className="flex items-center gap-3">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand-primary/20 text-sm font-semibold uppercase text-brand-primary">
+                      {source.initials}
+                    </span>
+                    <div className="flex-1">
+                      <p className="m-0 text-sm font-semibold text-white">
+                        {source.displayName}
+                      </p>
+                      <p className="m-0 text-xs text-slate-400">{source.handle}</p>
+                    </div>
+                    <button type="button" className="btn btn-sm btn-outline-light">
+                      Seguir
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </InsightCard>
+
+            <InsightCard title="Boletines destacados" actionLabel="Gestionar">
+              <ul className="space-y-3">
+                {HOME_BULLETINS.map((bulletin) => (
+                  <li
+                    key={bulletin.id}
+                    className="rounded-2xl border border-slate-800/60 bg-slate-900/40 px-4 py-3 text-sm text-slate-200"
+                  >
+                    <p className="m-0 font-semibold text-white">{bulletin.title}</p>
+                    <p className="m-0 text-xs text-slate-400">{bulletin.meta}</p>
+                  </li>
+                ))}
+              </ul>
+            </InsightCard>
           </div>
-        </div>
-      ) : null}
+        </aside>
+      </div>
     </div>
   );
 }

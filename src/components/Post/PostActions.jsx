@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
 
-import styles from "./Post.module.css";
-
 const ACTION_ITEMS = [
   {
     key: "replies",
@@ -43,6 +41,12 @@ const ACTION_ITEMS = [
 const TOGGLABLE_KEYS = new Set(["retweets", "likes", "dislikes"]);
 
 const formatCount = (value = 0) => new Intl.NumberFormat("es-ES").format(value);
+
+const actionListClass =
+  "mt-2 grid max-w-xl grid-cols-2 gap-3 text-sm sm:grid-cols-3 lg:grid-cols-5";
+
+const baseButtonClass =
+  "inline-flex w-full items-center justify-center gap-2 rounded-full border border-transparent bg-slate-800/60 px-4 py-2 text-sm font-semibold text-slate-300 transition hover:border-brand-primary/40 hover:bg-slate-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary";
 
 export default function PostActions({ stats, onReply }) {
   const [interactions, setInteractions] = useState(() => ({
@@ -125,7 +129,7 @@ export default function PostActions({ stats, onReply }) {
   };
 
   return (
-    <ul className={styles.postActions}>
+    <ul className={actionListClass}>
       {ACTION_ITEMS.map(({ key, label, icon, activeIcon, interactive }) => {
         const isTogglable = TOGGLABLE_KEYS.has(key) && interactive;
         const isReplyAction = key === "replies" && interactive;
@@ -151,11 +155,11 @@ export default function PostActions({ stats, onReply }) {
         };
 
         return (
-          <li key={key}>
+          <li key={key} className="flex">
             <button
               type="button"
-              className={`${styles.postActionButton} ${
-                isActive ? styles.postActionButtonActive : ""
+              className={`${baseButtonClass} ${
+                isActive ? "border-brand-primary/60 bg-brand-primary/20 text-brand-primary" : ""
               }`}
               aria-label={`${label} (${formatCount(count)})`}
               title={label}
@@ -164,8 +168,8 @@ export default function PostActions({ stats, onReply }) {
               aria-haspopup={isReplyAction ? "dialog" : undefined}
               data-action={key}
             >
-              <i className={`${iconClass} ${styles.postActionIcon}`} aria-hidden="true"></i>
-              <span className={styles.postActionCount}>{formatCount(count)}</span>
+              <i className={`${iconClass} text-base`} aria-hidden="true"></i>
+              <span className="font-medium tabular-nums">{formatCount(count)}</span>
             </button>
           </li>
         );

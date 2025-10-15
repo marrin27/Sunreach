@@ -1,7 +1,5 @@
 import { useMemo, useState } from "react";
 
-import layoutStyles from "../../shared/styles/AppLayout.module.css";
-import styles from "./Explore.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import {
   communityVoices,
@@ -10,7 +8,8 @@ import {
   exploreVoiceProfiles,
   livePanels,
 } from "./Explore.data";
-const getInitials = (name) =>
+
+const getInitials = (name = "") =>
   name
     .split(" ")
     .map((part) => part.charAt(0))
@@ -19,6 +18,13 @@ const getInitials = (name) =>
     .join("")
     .toUpperCase();
 
+const tabButtonClass = (isActive) =>
+  `rounded-full px-4 py-2 text-sm font-semibold transition ${
+    isActive
+      ? "bg-brand-primary text-white shadow-lg shadow-brand-primary/40"
+      : "bg-slate-900/50 text-slate-300 hover:bg-slate-800/80 hover:text-white"
+  }`;
+
 export default function ExplorePage({
   activeSection,
   onNavigateSection,
@@ -26,6 +32,7 @@ export default function ExplorePage({
   onRequestAddNews,
 }) {
   const [activeTab, setActiveTab] = useState("para-ti");
+  const [searchValue, setSearchValue] = useState("");
 
   const activeTimeline = useMemo(
     () => exploreTimelines[activeTab] ?? exploreTimelines["para-ti"],
@@ -35,213 +42,183 @@ export default function ExplorePage({
   const timelineEntries = activeTimeline.entries ?? [];
 
   const handleNavigate = (label) => {
-    onNavigateSection?.(label);
-  };
-
-  const handleLogout = () => {
-    onLogout?.();
-  };
-
-  const handleAddNews = () => {
-    onRequestAddNews?.();
+    if (label === "Inicio" || label === "Explorar") {
+      onNavigateSection?.(label);
+    }
   };
 
   return (
-    <div className={`${layoutStyles.page} ${styles.explorePage}`}>
-      <div className={`${layoutStyles.layout} ${styles.exploreLayout}`}>
-        <NavigationSidebar
-          className={layoutStyles.sidebarRail}
-          activeSection={activeSection}
-          onNavigate={handleNavigate}
-          onAddNews={handleAddNews}
-          onLogout={handleLogout}
-        />
-
-        <div
-          className={`${layoutStyles.contentRegion} ${styles.contentArea}`.trim()}
-        >
-          <section className={styles.exploreFeed} aria-label="Descubrimiento">
-            <div className={styles.scrollArea}>
-              <header className={styles.pageHeader}>
-                <h1 className={styles.pageTitle}>Explorar</h1>
-                <label className={styles.search}>
-                  <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                  <input
-                    type="search"
-                    placeholder="Buscar noticias"
-                    aria-label="Buscar noticias"
-                  />
-                </label>
-              </header>
-
-              <div
-                className={styles.tablist}
-                role="tablist"
-                aria-label="Secciones de exploración"
-              >
-                {exploreTabs.map((tab) => {
-                  const isActive = tab.id === activeTab;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      className={`${styles.tabButton} ${
-                        isActive ? styles.tabButtonActive : ""
-                      }`.trim()}
-                      onClick={() => setActiveTab(tab.id)}
-                    >
-                      {tab.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className={styles.timeline}>
-                <div className={styles.mainColumn}>
-                  <section
-                    className={styles.trendSection}
-                    aria-label="Temas destacados"
-                  >
-                    <ul className={styles.trendList}>
-                      {timelineEntries.map((trend) => {
-                        const voiceProfiles = (trend.voices ?? [])
-                          .map((id) => exploreVoiceProfiles[id])
-                          .filter(Boolean);
-                        const voiceNames = voiceProfiles.map(
-                          (profile) => profile.name
-                        );
-                        const voiceGroupProps = voiceProfiles.length
-                          ? {
-                              role: "group",
-                              "aria-label": `Perfiles que difunden ${trend.topic}: ${voiceNames.join(", ")}`,
-                            }
-                          : { "aria-hidden": true };
-
-                        const trendItemClasses = [styles.trendItem];
-
-                        if (trend.media) {
-                          trendItemClasses.push(styles.trendItemWithMedia);
-                        }
-
-                        return (
-                          <li
-                            key={trend.id}
-                            className={trendItemClasses.join(" ")}
-                          >
-                            <div className={styles.trendText}>
-                              <span className={styles.trendTopic}>{trend.topic}</span>
-                              <p className={styles.trendDescription}>{trend.description}</p>
-                              {(voiceProfiles.length > 0 || trend.activity) && (
-                                <div className={styles.trendFooter}>
-                                  {voiceProfiles.length > 0 && (
-                                    <div
-                                      className={styles.trendAvatars}
-                                      {...voiceGroupProps}
-                                    >
-                                      {voiceProfiles.map((profile, index) => (
-                                        <span
-                                          key={`${trend.id}-${profile.name}-${index}`}
-                                          className={styles.trendAvatar}
-                                          style={{
-                                            "--trend-avatar-accent":
-                                              profile.accent ??
-                                              "linear-gradient(135deg, #2563eb, #38bdf8)",
-                                          }}
-                                          aria-hidden="true"
-                                          title={`${profile.name} · ${profile.role}`}
-                                        >
-                                          {getInitials(profile.name)}
-                                        </span>
-                                      ))}
-                                    </div>
-                                  )}
-                                  {trend.activity && (
-                                    <div className={styles.trendActivity}>
-                                      {voiceProfiles.length > 0 && (
-                                        <span
-                                          className={styles.trendBullet}
-                                          aria-hidden="true"
-                                        >
-                                          &middot;
-                                        </span>
-                                      )}
-                                      <span className={styles.trendActivityText}>
-                                        {trend.activity}
-                                      </span>
-                                    </div>
-                                  )}
-                                </div>
-                              )}
-                            </div>
-                            {trend.media && (
-                              <figure className={styles.trendMedia}>
-                                <img
-                                  src={trend.media}
-                                  alt={trend.mediaAlt ?? ""}
-                                  loading="lazy"
-                                />
-                              </figure>
-                            )}
-                          </li>
-                        );
-                      })}
-                    </ul>
-                    <button type="button" className={styles.showMore}>
-                      Mostrar más
-                    </button>
-                  </section>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <aside className={styles.rightRail} aria-label="Comunidad">
-            <section className={styles.panel}>
-              <h2 className={styles.panelTitle}>Creadoras destacadas</h2>
-              <ul className={styles.voiceList}>
-                {communityVoices.map((voice) => (
-                  <li key={voice.id} className={styles.voiceItem}>
-                    <div
-                      className={styles.voiceAvatar}
-                      aria-hidden="true"
-                      style={{ "--voice-accent": voice.accent }}
-                    >
-                      {getInitials(voice.name)}
-                    </div>
-                    <div className={styles.voiceInfo}>
-                      <span className={styles.voiceName}>{voice.name}</span>
-                      <span className={styles.voiceHandle}>{voice.handle}</span>
-                      <p className={styles.voiceBio}>{voice.bio}</p>
-                    </div>
-                    <button type="button" className={styles.voiceAction}>
-                      Seguir
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              <button type="button" className={styles.showMoreLink}>
-                Ver todas las recomendaciones
-              </button>
-            </section>
-
-            <section className={styles.panel}>
-              <h2 className={styles.panelTitle}>Eventos en vivo</h2>
-              <ul className={styles.liveList}>
-                {livePanels.map((panel) => (
-                  <li key={panel.id} className={styles.liveItem}>
-                    <span className={styles.liveTitle}>{panel.title}</span>
-                    <span className={styles.liveMeta}>{panel.meta}</span>
-                  </li>
-                ))}
-              </ul>
-              <button type="button" className={styles.showMoreLink}>
-                Explorar agenda completa
-              </button>
-            </section>
-          </aside>
+    <div className="min-h-screen bg-slate-950 text-slate-100">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-10 lg:flex-row">
+        <div className="lg:w-80">
+          <div className="sticky top-8 hidden lg:block">
+            <NavigationSidebar
+              activeSection={activeSection}
+              onNavigate={handleNavigate}
+              onAddNews={onRequestAddNews}
+              onLogout={onLogout}
+            />
+          </div>
         </div>
+
+        <main className="flex-1 space-y-8">
+          <header className="flex flex-col gap-4 rounded-3xl border border-slate-800/60 bg-slate-900/50 p-6 shadow-brand-card">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p className="text-sm text-slate-400">Descubre lo que ocurre ahora</p>
+                <h1 className="text-3xl font-bold text-white">Explorar</h1>
+              </div>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={onRequestAddNews}
+              >
+                Publicar noticia
+              </button>
+            </div>
+            <label className="flex items-center gap-3 rounded-2xl border border-slate-800/70 bg-slate-950/60 px-4 py-2 text-sm text-slate-300">
+              <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <input
+                type="search"
+                value={searchValue}
+                onChange={(event) => setSearchValue(event.target.value)}
+                placeholder="Buscar noticias, autores o etiquetas"
+                className="flex-1 bg-transparent text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none"
+                aria-label="Buscar en explorar"
+              />
+            </label>
+            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Secciones de exploración">
+              {exploreTabs.map((tab) => {
+                const isActive = tab.id === activeTab;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={tabButtonClass(isActive)}
+                    onClick={() => setActiveTab(tab.id)}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          </header>
+
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+            <section className="space-y-6" aria-label="Temas destacados">
+              {timelineEntries.map((trend) => {
+                const voiceProfiles = (trend.voices ?? [])
+                  .map((id) => exploreVoiceProfiles[id])
+                  .filter(Boolean);
+                const voiceNames = voiceProfiles.map((profile) => profile.name);
+
+                return (
+                  <article
+                    key={trend.id}
+                    className="flex flex-col gap-4 rounded-3xl border border-slate-800/60 bg-slate-900/40 p-6 shadow-brand-card"
+                  >
+                    <header className="flex flex-col gap-2">
+                      <span className="text-xs uppercase tracking-wide text-slate-500">
+                        #{trend.id}
+                      </span>
+                      <h2 className="text-xl font-semibold text-white">{trend.topic}</h2>
+                      <p className="text-sm text-slate-300">{trend.description}</p>
+                    </header>
+
+                    {(voiceProfiles.length > 0 || trend.activity) && (
+                      <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400">
+                        {voiceProfiles.length > 0 ? (
+                          <div
+                            className="flex items-center -space-x-3"
+                            role="group"
+                            aria-label={`Perfiles que difunden ${trend.topic}: ${voiceNames.join(", ")}`}
+                          >
+                            {voiceProfiles.map((profile, index) => (
+                              <span
+                                key={`${trend.id}-${profile.name}-${index}`}
+                                className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-slate-950 text-sm font-semibold text-white"
+                                style={{ backgroundImage: profile.accent }}
+                                title={`${profile.name} · ${profile.role}`}
+                              >
+                                {getInitials(profile.name)}
+                              </span>
+                            ))}
+                          </div>
+                        ) : null}
+                        {trend.activity ? (
+                          <span className="inline-flex items-center gap-2 rounded-full bg-slate-900/60 px-3 py-1 text-sm text-slate-300">
+                            <i className="fa-solid fa-signal" aria-hidden="true"></i>
+                            {trend.activity}
+                          </span>
+                        ) : null}
+                      </div>
+                    )}
+
+                    {trend.media ? (
+                      <figure className="overflow-hidden rounded-3xl border border-slate-800/60">
+                        <img
+                          src={trend.media}
+                          alt={trend.mediaAlt ?? ""}
+                          loading="lazy"
+                          className="h-auto w-full object-cover"
+                        />
+                      </figure>
+                    ) : null}
+                  </article>
+                );
+              })}
+            </section>
+
+            <aside className="space-y-6" aria-label="Comunidad">
+              <section className="rounded-3xl border border-slate-800/60 bg-slate-900/40 p-6 shadow-brand-card">
+                <header className="mb-4 flex items-center justify-between gap-3">
+                  <h2 className="text-lg font-semibold text-white">Voces en directo</h2>
+                  <button type="button" className="btn btn-sm btn-outline-light">
+                    Ver agenda
+                  </button>
+                </header>
+                <ul className="space-y-4">
+                  {livePanels.map((panel) => (
+                    <li key={panel.id} className="flex flex-col gap-1 text-sm text-slate-300">
+                      <span className="text-xs uppercase tracking-wide text-slate-500">
+                        {panel.time}
+                      </span>
+                      <span className="font-semibold text-white">{panel.title}</span>
+                      <span>{panel.host}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <section className="rounded-3xl border border-slate-800/60 bg-slate-900/40 p-6 shadow-brand-card">
+                <header className="mb-4 flex items-center justify-between gap-3">
+                  <h2 className="text-lg font-semibold text-white">Comunidad destacada</h2>
+                  <button type="button" className="btn btn-sm btn-outline-light">
+                    Seguir
+                  </button>
+                </header>
+                <ul className="space-y-4">
+                  {communityVoices.map((voice) => (
+                    <li key={voice.id} className="flex items-center gap-3">
+                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-brand-primary/20 text-sm font-semibold uppercase text-brand-primary">
+                        {getInitials(voice.name)}
+                      </span>
+                      <div className="flex-1">
+                        <p className="m-0 text-sm font-semibold text-white">{voice.name}</p>
+                        <p className="m-0 text-xs text-slate-400">{voice.role}</p>
+                      </div>
+                      <button type="button" className="btn btn-sm btn-outline-light">
+                        Añadir
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </aside>
+          </div>
+        </main>
       </div>
     </div>
   );

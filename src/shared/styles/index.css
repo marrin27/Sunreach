@@ -1,6 +1,7 @@
-/* ========================================
-   Global theme tokens
-   ======================================== */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
   --button-primary-color-start: #2563eb;
   --button-primary-color-end: #2563eb;
@@ -9,22 +10,20 @@
   --avatar-color: #2563eb;
 }
 
-/* ========================================
-   Base document styles
-   ======================================== */
 html,
 body,
 #root {
   min-height: 100%;
 }
 
-* {
-  box-sizing: border-box;
+body {
+  @apply m-0 bg-slate-950 text-slate-100 font-sans antialiased;
 }
 
-body {
-  margin: 0;
-  color: #0f172a;
-  background-color: #ffffff;
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+a {
+  @apply text-brand-primary hover:text-brand-primary-dark transition-colors;
+}
+
+button {
+  @apply font-medium;
 }

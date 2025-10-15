@@ -1,299 +1,106 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 
-import styles from "./Post.module.css";
 import { formatNumber, formatRelativeTime } from "../../shared/utils/date";
 
 const CURRENT_USER_INITIALS = "TU";
-const CURRENT_USER_DISPLAY_NAME = "Redacción 24/7";
 const CURRENT_USER_HANDLE = "@tu_redaccion";
 
-/* ---------- utilidades ---------- */
-function assignRef(node, forwardedRef) {
-  if (!forwardedRef) return;
-  if (typeof forwardedRef === "function") forwardedRef(node);
-  else forwardedRef.current = node;
-}
+const baseSectionClass = "mt-6 flex flex-col gap-6 rounded-3xl bg-slate-900/40 p-6";
 
-function combineClassNames(...classes) {
-  return classes.filter(Boolean).join(" ");
-}
-
-function buildReactionState(comments = []) {
-  return comments.reduce((acc, c) => {
-    acc[c.id] = {
-      likes: c.likes ?? 0,
-      dislikes: c.dislikes ?? 0,
-      liked: false,
-      disliked: false,
-    };
-    return acc;
-  }, {});
-}
-
-function buildReplyCollection(comment, authoredReplies) {
-  const baseReplies = (comment.replies ?? []).map((r) => ({
-    ...r,
-    relativeTime: r.time ?? formatRelativeTime(r.postedAt),
-  }));
-
-  const userReplies = (authoredReplies ?? []).map((r) => ({
-    ...r,
-    relativeTime: formatRelativeTime(r.postedAt),
-  }));
-
-  return [...baseReplies, ...userReplies];
-}
-
-function formatMention(handle, displayName) {
-  const h = handle?.trim();
-  if (h) return h.startsWith("@") ? h : `@${h}`;
-
-  const n = displayName?.trim();
-  return n ? `@${n}` : "";
-}
-
-/* ---------- componentes reutilizables ---------- */
-function CommentActionButton({
-  isActive = false,
-  onClick,
-  onKeyDown,
-  icon,
-  activeIcon,
-  label,
-  title,
-  count,
-  showCount = true,
-  className = "",
-}) {
-  return (
-    <button
-      type="button"
-      className={combineClassNames(
-        styles.commentActionButton,
-        className,
-        isActive ? styles.commentActionButtonActive : ""
-      )}
-      aria-label={label}
-      aria-pressed={isActive}
-      title={title ?? (!showCount ? label : undefined)}
-      onClick={onClick}
-      onKeyDown={onKeyDown}
-    >
-      <i
-        className={`${isActive ? activeIcon : icon} ${styles.commentActionIcon}`}
-        aria-hidden="true"
-      ></i>
-      {showCount && typeof count === "number" ? (
-        <span>{formatNumber(count)}</span>
-      ) : null}
-    </button>
+function CommentItem({ comment }) {
+  const replies = useMemo(
+    () => (comment.replies ?? []).map((reply) => ({
+      ...reply,
+      relativeTime: reply.time ?? formatRelativeTime(reply.postedAt),
+    })),
+    [comment.replies]
   );
-}
 
-function ReactionButtons({ reaction, onLike, onDislike }) {
   return (
-    <>
-      <CommentActionButton
-        isActive={reaction.liked}
-        icon="fa-regular fa-thumbs-up"
-        activeIcon="fa-solid fa-thumbs-up"
-        label={`Me gusta (${formatNumber(reaction.likes)})`}
-        count={reaction.likes}
-        onClick={onLike}
-      />
-      <CommentActionButton
-        isActive={reaction.disliked}
-        icon="fa-regular fa-thumbs-down"
-        activeIcon="fa-solid fa-thumbs-down"
-        label={`No me gusta (${formatNumber(reaction.dislikes)})`}
-        count={reaction.dislikes}
-        onClick={onDislike}
-      />
-    </>
-  );
-}
-
-function CommentComposerForm({
-  formRef,
-  className,
-  textareaRef,
-  value,
-  placeholder,
-  ariaLabel,
-  onChange,
-  onSubmit,
-  onCancel,
-  submitLabel,
-  isSubmitDisabled,
-  isCancelDisabled = false,
-}) {
-  return (
-    <form
-      ref={formRef}
-      className={combineClassNames(styles.commentComposer, className)}
-      onSubmit={onSubmit}
-    >
-      <span className={`${styles.commentAvatar} rounded-circle`} aria-hidden="true">
-        {CURRENT_USER_INITIALS}
+    <li className="flex gap-4">
+      <span className="mt-1 inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-brand-primary/20 text-sm font-semibold uppercase text-brand-primary">
+        {comment.initials}
       </span>
-      <div className={styles.commentField}>
-        <textarea
-          ref={(node) => assignRef(node, textareaRef)}
-          className={styles.commentInput}
-          placeholder={placeholder}
-          value={value}
-          onChange={onChange}
-          aria-label={ariaLabel ?? placeholder}
-        ></textarea>
-        <div className={styles.commentSubmitRow}>
-          <button
-            type="button"
-            className={styles.commentCancel}
-            onClick={onCancel}
-            disabled={isCancelDisabled}
-          >
-            Cancelar
-          </button>
-          <button
-            type="submit"
-            className={styles.commentSubmit}
-            disabled={isSubmitDisabled}
-          >
-            {submitLabel}
-          </button>
+      <div className="flex flex-1 flex-col gap-2">
+        <div className="flex flex-wrap items-baseline gap-2 text-sm text-slate-400">
+          <span className="font-semibold text-white">{comment.displayName}</span>
+          <span>{comment.handle}</span>
+          <span aria-hidden="true">·</span>
+          <span>{comment.time}</span>
         </div>
+        <p className="text-sm leading-relaxed text-slate-100">{comment.text}</p>
+        {(comment.likes ?? 0) + (comment.dislikes ?? 0) > 0 ? (
+          <div className="inline-flex items-center gap-4 text-xs text-slate-400">
+            <span className="inline-flex items-center gap-1">
+              <i className="fa-solid fa-thumbs-up text-brand-primary" aria-hidden="true"></i>
+              {formatNumber(comment.likes)}
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <i className="fa-solid fa-thumbs-down text-brand-primary" aria-hidden="true"></i>
+              {formatNumber(comment.dislikes)}
+            </span>
+          </div>
+        ) : null}
+
+        {replies.length ? (
+          <ul className="mt-4 space-y-4 border-l border-slate-800/60 pl-4">
+            {replies.map((reply) => (
+              <li key={reply.id} className="flex gap-3">
+                <span className="mt-1 inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-brand-primary/20 text-xs font-semibold uppercase text-brand-primary">
+                  {reply.initials ?? CURRENT_USER_INITIALS}
+                </span>
+                <div className="flex flex-1 flex-col gap-1">
+                  <div className="flex flex-wrap items-baseline gap-2 text-xs text-slate-400">
+                    <span className="font-semibold text-white">{reply.displayName}</span>
+                    <span>{reply.handle ?? CURRENT_USER_HANDLE}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{reply.relativeTime}</span>
+                  </div>
+                  <p className="text-sm leading-relaxed text-slate-100">{reply.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
-    </form>
+    </li>
   );
 }
 
-/* ---------- componente principal ---------- */
 export default function PostComments({
   post,
   comments = [],
   composerRef,
-  onVisibilityChange,
   value,
   onValueChange,
   onSubmit,
-  isSubmitting: isComposerSubmitting = false,
+  isSubmitting = false,
 }) {
   const [internalValue, setInternalValue] = useState("");
-  const [commentReactions, setCommentReactions] = useState(() =>
-    buildReactionState(comments)
-  );
-  const [replyReactions, setReplyReactions] = useState({});
-  const [userSubcomments, setUserSubcomments] = useState({});
-  const [subcommentDrafts, setSubcommentDrafts] = useState({});
-  const [selectedCommentId, setSelectedCommentId] = useState(null);
-  const [activeReplyTarget, setActiveReplyTarget] = useState(null);
-  const composerContainerRef = useRef(null);
-  const threadComposerRef = useRef(null);
-
-  const commentValue = useMemo(
-    () => (typeof value === "string" ? value : internalValue),
-    [value, internalValue]
+  const commentValue = typeof value === "string" ? value : internalValue;
+  const totalReplies = useMemo(
+    () => comments.reduce((acc, comment) => acc + (comment.replies?.length ?? 0), 0),
+    [comments]
   );
 
-  const selectedComment = useMemo(
-    () => comments.find((c) => c.id === selectedCommentId) ?? null,
-    [comments, selectedCommentId]
-  );
-
-  /* estados iniciales de reacciones para comentarios y respuestas */
-  useEffect(() => {
-    setCommentReactions(buildReactionState(comments));
-  }, [comments]);
-
-  useEffect(() => {
-    setReplyReactions((prev) => {
-      const next = {};
-      comments.forEach((c) => {
-        (c.replies ?? []).forEach((r) => {
-          const key = `${c.id}:${r.id}`;
-          const ex = prev[key];
-          next[key] = ex
-            ? ex
-            : { likes: r.likes ?? 0, dislikes: r.dislikes ?? 0, liked: false, disliked: false };
-        });
-      });
-      return next;
-    });
-  }, [comments]);
-
-  useEffect(() => {
-    setReplyReactions((prev) => {
-      const next = { ...prev };
-      Object.entries(userSubcomments).forEach(([commentId, replies]) => {
-        replies.forEach((r) => {
-          const key = `${commentId}:${r.id}`;
-          if (!next[key]) {
-            next[key] = { likes: r.likes ?? 0, dislikes: r.dislikes ?? 0, liked: false, disliked: false };
-          }
-        });
-      });
-      return next;
-    });
-  }, [userSubcomments]);
-
-  /* observador de visibilidad del composer */
-  useEffect(() => {
-    if (!composerContainerRef.current || typeof onVisibilityChange !== "function") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const [entry] = entries;
-        onVisibilityChange(entry?.isIntersecting ?? false);
-      },
-      { threshold: 0.3 }
-    );
-    observer.observe(composerContainerRef.current);
-    return () => observer.disconnect();
-  }, [onVisibilityChange]);
-
-  /* cerrar hilo si el comentario desaparece por cambios */
-  useEffect(() => {
-    if (selectedCommentId && !selectedComment) setSelectedCommentId(null);
-  }, [selectedCommentId, selectedComment]);
-
-  useEffect(() => {
-    if (!selectedCommentId) return;
-    threadComposerRef.current?.focus();
-  }, [selectedCommentId, activeReplyTarget]);
-
-  /* handlers comunes */
-  const handleChange = (e) => {
-    const nextValue = e.target.value;
-    if (typeof onValueChange === "function") onValueChange(nextValue);
-    else setInternalValue(nextValue);
+  const handleChange = (event) => {
+    const nextValue = event.target.value;
+    if (typeof onValueChange === "function") {
+      onValueChange(nextValue);
+    } else {
+      setInternalValue(nextValue);
+    }
   };
 
-  const ensureDraftHasMention = (draft = "", mention = "") => {
-    if (!mention) {
-      return draft;
-    }
-
-    const trimmedDraft = draft.trimStart();
-    if (
-      trimmedDraft.startsWith(mention) ||
-      trimmedDraft.startsWith(`${mention} `)
-    ) {
-      return draft;
-    }
-
-    const existingContent = draft.trim() ? ` ${draft.trim()}` : " ";
-    return `${mention}${existingContent}`;
-  };
-
-
-  const handleComposerSubmit = (event) => {
+  const handleSubmit = (event) => {
     event.preventDefault();
-
-    if (isComposerSubmitting || !commentValue.trim()) {
+    const trimmed = commentValue.trim();
+    if (!trimmed) {
       return;
     }
 
     if (typeof onSubmit === "function") {
-      onSubmit(commentValue.trim(), post);
+      onSubmit(trimmed, post);
     }
 
     if (typeof onValueChange === "function") {
@@ -303,500 +110,66 @@ export default function PostComments({
     }
   };
 
-  const handleComposerCancel = () => {
-    if (typeof onValueChange === "function") onValueChange("");
-    else setInternalValue("");
-  };
-
-  const handleReaction = (commentId, type) => {
-    setCommentReactions((prev) => {
-      const current = prev[commentId];
-      if (!current) return prev;
-      const next = { ...prev };
-      if (type === "likes") {
-        const liked = !current.liked;
-        const disliked = liked && current.disliked ? false : current.disliked;
-        next[commentId] = {
-          ...current,
-          liked,
-          likes: Math.max(current.likes + (liked ? 1 : -1), 0),
-          disliked,
-          dislikes: disliked ? Math.max(current.dislikes - 1, 0) : current.dislikes,
-        };
-        return next;
-      }
-      if (type === "dislikes") {
-        const disliked = !current.disliked;
-        const liked = disliked && current.liked ? false : current.liked;
-        next[commentId] = {
-          ...current,
-          disliked,
-          dislikes: Math.max(current.dislikes + (disliked ? 1 : -1), 0),
-          liked,
-          likes: liked ? Math.max(current.likes - 1, 0) : current.likes,
-        };
-        return next;
-      }
-      return prev;
-    });
-  };
-
-  const handleReplyReaction = (commentId, replyId, type) => {
-    const key = `${commentId}:${replyId}`;
-    setReplyReactions((prev) => {
-      const current = prev[key];
-      if (!current) return prev;
-      const next = { ...prev };
-      if (type === "likes") {
-        const liked = !current.liked;
-        const disliked = liked && current.disliked ? false : current.disliked;
-        next[key] = {
-          ...current,
-          liked,
-          likes: Math.max(current.likes + (liked ? 1 : -1), 0),
-          disliked,
-          dislikes: disliked ? Math.max(current.dislikes - 1, 0) : current.dislikes,
-        };
-        return next;
-      }
-      if (type === "dislikes") {
-        const disliked = !current.disliked;
-        const liked = disliked && current.liked ? false : current.liked;
-        next[key] = {
-          ...current,
-          disliked,
-          dislikes: Math.max(current.dislikes + (disliked ? 1 : -1), 0),
-          liked,
-          likes: liked ? Math.max(current.likes - 1, 0) : current.likes,
-        };
-        return next;
-      }
-      return prev;
-    });
-  };
-
-  const handleCommentSelect = (commentId) => {
-    const comment = comments.find((x) => x.id === commentId) ?? null;
-    setSelectedCommentId(commentId);
-    setActiveReplyTarget(
-      comment
-        ? { commentId, replyId: null, displayName: comment.displayName, handle: comment.handle }
-        : null
-    );
-
-    // Si veníamos de responder a alguien concreto, quitar esa mención al pasar a responder al comentario raíz
-    setSubcommentDrafts((prev) => {
-      const existingDraft = prev[commentId] ?? "";
-      if (
-        !comment ||
-        !activeReplyTarget ||
-        activeReplyTarget.commentId !== commentId ||
-        !activeReplyTarget.replyId
-      ) {
-        return { ...prev, [commentId]: existingDraft };
-      }
-      const mentionToRemove = formatMention(activeReplyTarget.handle, activeReplyTarget.displayName);
-      const trimmedStart = existingDraft.trimStart();
-      let cleaned = existingDraft;
-      if (trimmedStart === mentionToRemove) cleaned = "";
-      else if (trimmedStart.startsWith(`${mentionToRemove} `))
-        cleaned = trimmedStart.slice(mentionToRemove.length).trimStart();
-      return { ...prev, [commentId]: cleaned };
-    });
-  };
-
-  const handleCommentKeyDown = (e, commentId) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      handleCommentSelect(commentId);
-    }
-  };
-
-  const handleThreadClose = () => {
-    setSelectedCommentId(null);
-    setActiveReplyTarget(null);
-  };
-
-  const handleSubcommentChange = (commentId, nextValue) => {
-    setSubcommentDrafts((prev) => ({ ...prev, [commentId]: nextValue }));
-  };
-
-  /* ←——— FIX: sustituir mención en lugar de acumular ———→ */
-  const handleReplyTargetSelect = (commentId, reply) => {
-    const mention = formatMention(reply.handle, reply.displayName);
-
-    setActiveReplyTarget({
-      commentId,
-      replyId: reply.id,
-      displayName: reply.displayName,
-      handle: reply.handle,
-    });
-
-    setSubcommentDrafts((prev) => {
-      const currentDraft = prev[commentId] ?? "";
-
-      // Elimina una mención inicial previa (p.ej. "@ec_publica ") antes de añadir la nueva
-      const cleanedDraft = currentDraft.replace(/^@\S+\s*/, "");
-
-      // Si no quedaba texto, deja solo la @ nueva + espacio
-      if (!cleanedDraft.trim()) {
-        return { ...prev, [commentId]: mention ? `${mention} ` : "" };
-      }
-
-      // Si había texto, anteponer solo la nueva mención
-      return { ...prev, [commentId]: `${mention} ${cleanedDraft.trim()}` };
-    });
-  };
-
-  const handleSubcommentSubmit = (e, commentId) => {
-    e.preventDefault();
-    const draft = (subcommentDrafts[commentId] ?? "").trim();
-    if (!draft) return;
-
-    const replyTarget =
-      activeReplyTarget && activeReplyTarget.commentId === commentId ? activeReplyTarget : null;
-
-    const mention = replyTarget?.replyId
-      ? formatMention(replyTarget.handle, replyTarget.displayName)
-      : null;
-    const textWithMention = mention ? ensureDraftHasMention(draft, mention) : draft;
-
-    const newReply = {
-      id: `${commentId}-reply-${Date.now()}`,
-      displayName: CURRENT_USER_DISPLAY_NAME,
-      handle: CURRENT_USER_HANDLE,
-      initials: CURRENT_USER_INITIALS,
-      text: textWithMention,
-      postedAt: new Date().toISOString(),
-      inReplyTo: replyTarget?.replyId ?? null,
-    };
-
-    setUserSubcomments((prev) => ({
-      ...prev,
-      [commentId]: [...(prev[commentId] ?? []), newReply],
-    }));
-
-    setSubcommentDrafts((prev) => ({ ...prev, [commentId]: "" }));
-
-    if (replyTarget?.replyId) {
-      setActiveReplyTarget((current) =>
-        current && current.commentId === commentId
-          ? {
-              commentId,
-              replyId: null,
-              displayName: selectedComment?.displayName ?? "",
-              handle: selectedComment?.handle ?? "",
-            }
-          : current
-      );
-    }
-  };
-
-  const handleSubcommentCancel = (commentId, shouldResetTarget = false) => {
-    setSubcommentDrafts((prev) => ({ ...prev, [commentId]: "" }));
-    if (shouldResetTarget && selectedComment && selectedComment.id === commentId) {
-      setActiveReplyTarget({
-        commentId,
-        replyId: null,
-        displayName: selectedComment.displayName,
-        handle: selectedComment.handle,
-      });
-    }
-  };
-
-  /* ---------- UI helpers (reutilizan los mismos componentes) ---------- */
-  const renderCommentActions = (comment, reaction, isThreadActive) => {
-    const authored = userSubcomments[comment.id] ?? [];
-    const totalReplies = (comment.replies?.length ?? 0) + authored.length;
-
-    return (
-      <div className={styles.commentActions}>
-        <CommentActionButton
-          isActive={isThreadActive}
-          icon="fa-regular fa-comment-dots"
-          activeIcon="fa-solid fa-comment-dots"
-          label={`Respuestas (${formatNumber(totalReplies)})`}
-          title={`Respuestas (${formatNumber(totalReplies)})`}
-          count={totalReplies}
-          onClick={(e) => {
-            e.stopPropagation();
-            handleCommentSelect(comment.id);
-          }}
-          onKeyDown={(e) => e.stopPropagation()}
-        />
-        <ReactionButtons
-          reaction={reaction}
-          onLike={(e) => {
-            e.stopPropagation();
-            handleReaction(comment.id, "likes");
-          }}
-          onDislike={(e) => {
-            e.stopPropagation();
-            handleReaction(comment.id, "dislikes");
-          }}
-        />
-      </div>
-    );
-  };
-
-  const renderReplyActions = (commentId, reply, reaction) => {
-    const isActive =
-      activeReplyTarget?.commentId === commentId && activeReplyTarget?.replyId === reply.id;
-
-    return (
-      <div className={styles.commentActions}>
-        <CommentActionButton
-          isActive={isActive}
-          className={styles.commentActionButtonIconOnly}
-          icon="fa-regular fa-comment-dots"
-          activeIcon="fa-solid fa-comment-dots"
-          label={`Responder a ${reply.displayName}`}
-          title={`Responder a ${reply.displayName}`}
-          showCount={false}
-          onClick={() => {
-            if (isActive) handleCommentSelect(commentId);
-            else handleReplyTargetSelect(commentId, reply);
-          }}
-        />
-        <ReactionButtons
-          reaction={reaction}
-          onLike={() => handleReplyReaction(commentId, reply.id, "likes")}
-          onDislike={() => handleReplyReaction(commentId, reply.id, "dislikes")}
-        />
-      </div>
-    );
-  };
-
-  /* ---------- render ---------- */
-  const renderCommentList = () => (
-    <>
-      <CommentComposerForm
-        formRef={composerContainerRef}
-        className="flex items-start gap-3"
-        textareaRef={composerRef}
-        value={commentValue}
-        placeholder="Escribe un comentario público..."
-        ariaLabel="Escribe un comentario público"
-        onChange={handleChange}
-        onSubmit={handleComposerSubmit}
-        onCancel={handleComposerCancel}
-        submitLabel={isComposerSubmitting ? "Comentando..." : "Comentar"}
-        isSubmitDisabled={!commentValue.trim() || isComposerSubmitting}
-        isCancelDisabled={isComposerSubmitting}
-      />
-
-      <div className={styles.commentListWrapper}>
-        {comments.length > 0 ? (
-          <ul className={styles.commentList}>
-            {comments.map((comment) => {
-              const reaction =
-                commentReactions[comment.id] ?? {
-                  likes: comment.likes ?? 0,
-                  dislikes: comment.dislikes ?? 0,
-                  liked: false,
-                  disliked: false,
-                };
-              const isThreadActive = selectedCommentId === comment.id;
-
-              return (
-                <li key={comment.id} className={styles.commentItem}>
-                  <span className={`${styles.commentAvatar} rounded-circle`} aria-hidden="true">
-                    {comment.initials}
-                  </span>
-                  <div className={styles.commentBody}>
-                    <div
-                      className={styles.commentInteractiveArea}
-                      role="button"
-                      tabIndex={0}
-                      onClick={() => handleCommentSelect(comment.id)}
-                      onKeyDown={(e) => handleCommentKeyDown(e, comment.id)}
-                    >
-                      <div className={styles.commentMeta}>
-                        <span className={styles.commentDisplayName}>{comment.displayName}</span>
-                        {comment.isVerified ? (
-                          <i
-                            className={`fa-solid fa-circle-check ${styles.commentVerifiedIcon}`}
-                            aria-label="Cuenta verificada"
-                          ></i>
-                        ) : null}
-                        <span className={styles.commentHandle}>{comment.handle}</span>
-                        <span aria-hidden="true">·</span>
-                        <span className={styles.commentTime}>{comment.time}</span>
-                      </div>
-                      <p className={styles.commentText}>{comment.text}</p>
-                    </div>
-                    {renderCommentActions(comment, reaction, isThreadActive)}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        ) : (
-          <p className={styles.commentEmpty}>Sé el primero en comentar</p>
-        )}
-      </div>
-    </>
-  );
-
-  if (!selectedComment) {
-    return (
-      <section
-        className={`${styles.commentsSection} ${styles.commentListSection} tw-flex tw-flex-col tw-gap-6`}
-        aria-label="Comentarios de la noticia"
-      >
-        <header className={styles.commentsHeader}>
-          <h3 className={styles.commentsTitle}>Comentarios</h3>
-          <span className={styles.commentsCount}>
-            {comments.length === 1 ? "1 comentario" : `${comments.length} comentarios`}
-          </span>
-        </header>
-
-        {renderCommentList()}
-      </section>
-    );
-  }
-
-  const reaction =
-    commentReactions[selectedComment.id] ?? {
-      likes: selectedComment.likes ?? 0,
-      dislikes: selectedComment.dislikes ?? 0,
-      liked: false,
-      disliked: false,
-    };
-  const authoredReplies = userSubcomments[selectedComment.id] ?? [];
-  const combinedReplies = buildReplyCollection(selectedComment, authoredReplies);
-  const subcommentDraft = subcommentDrafts[selectedComment.id] ?? "";
-  const replyTarget =
-    activeReplyTarget && activeReplyTarget.commentId === selectedComment.id
-      ? activeReplyTarget
-      : null;
-  const commentComposerTarget = replyTarget ?? {
-    commentId: selectedComment.id,
-    replyId: null,
-    displayName: selectedComment.displayName,
-    handle: selectedComment.handle,
-  };
-
-  const renderThreadComposer = (target) => {
-    if (!target || target.commentId !== selectedComment.id) return null;
-
-    const placeholder = target.replyId
-      ? `Responder a ${target.displayName}`
-      : `Responder a ${selectedComment.displayName}`;
-
-    return (
-      <CommentComposerForm
-        className={styles.commentThreadComposer}
-        textareaRef={threadComposerRef}
-        value={subcommentDraft}
-        placeholder={placeholder}
-        onChange={(e) => handleSubcommentChange(selectedComment.id, e.target.value)}
-        onSubmit={(e) => handleSubcommentSubmit(e, selectedComment.id)}
-        onCancel={() => handleSubcommentCancel(selectedComment.id, Boolean(target.replyId))}
-        submitLabel="Responder"
-        isSubmitDisabled={!subcommentDraft.trim()}
-      />
-    );
-  };
-
   return (
-    <section
-      className={`${styles.commentsSection} ${styles.commentThreadSection}`}
-      aria-label="Respuestas del comentario seleccionado"
-    >
-      <header className={styles.commentThreadHeader}>
-        <button
-          type="button"
-          className={styles.commentThreadBackButton}
-          onClick={handleThreadClose}
-          aria-label="Volver a los comentarios"
-          title="Volver a los comentarios"
-        >
-          <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-        </button>
-        <h3 className={`${styles.commentsTitle} ${styles.commentThreadTitle}`}>Respuestas</h3>
+    <section className={baseSectionClass} aria-label="Comentarios">
+      <header className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h3 className="text-lg font-semibold text-white">Comentarios</h3>
+          <p className="text-sm text-slate-400">
+            {formatNumber(comments.length)} respuestas · {formatNumber(totalReplies)} réplicas
+          </p>
+        </div>
       </header>
 
-      <article className={styles.commentThreadFocus} aria-label="Comentario seleccionado">
-        <span className={`${styles.commentAvatar} rounded-circle`} aria-hidden="true">
-          {selectedComment.initials}
+      <form className="flex items-start gap-3" onSubmit={handleSubmit}>
+        <span className="mt-1 inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-brand-primary text-sm font-semibold uppercase text-white">
+          {CURRENT_USER_INITIALS}
         </span>
-        <div className={`${styles.commentBody} ${styles.commentThreadFocusBody}`}>
-          <div className={styles.commentMeta}>
-            <span className={styles.commentDisplayName}>{selectedComment.displayName}</span>
-            {selectedComment.isVerified ? (
-              <i
-                className={`fa-solid fa-circle-check ${styles.commentVerifiedIcon}`}
-                aria-label="Cuenta verificada"
-              ></i>
-            ) : null}
-            <span className={styles.commentHandle}>{selectedComment.handle}</span>
-            <span aria-hidden="true">·</span>
-            <span className={styles.commentTime}>{selectedComment.time}</span>
+        <div className="flex flex-1 flex-col gap-3">
+          <textarea
+            ref={composerRef}
+            className="min-h-[96px] w-full resize-y rounded-2xl border border-slate-800/70 bg-slate-950/60 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/60"
+            placeholder="Comparte tu opinión sobre esta noticia"
+            value={commentValue}
+            onChange={handleChange}
+          ></textarea>
+          <div className="flex items-center justify-end gap-2">
+            <button
+              type="button"
+              className="btn btn-outline-light btn-sm"
+              onClick={() => {
+                if (typeof onValueChange === "function") {
+                  onValueChange("");
+                } else {
+                  setInternalValue("");
+                }
+              }}
+              disabled={!commentValue.trim() || isSubmitting}
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              className="btn btn-primary btn-sm"
+              disabled={!commentValue.trim() || isSubmitting}
+            >
+              {isSubmitting ? "Publicando..." : "Comentar"}
+            </button>
           </div>
-          <p className={styles.commentText}>{selectedComment.text}</p>
-          {renderCommentActions(selectedComment, reaction, true)}
-          {commentComposerTarget && !commentComposerTarget.replyId ? (
-            <div className={styles.commentThreadComposerContainer}>
-              {renderThreadComposer(commentComposerTarget)}
-            </div>
-          ) : null}
         </div>
-      </article>
+      </form>
 
-      <div className={styles.commentThreadListWrapper}>
-        {combinedReplies.length > 0 ? (
-          <ul className={`${styles.commentList} ${styles.commentThreadList}`}>
-            {combinedReplies.map((reply) => {
-              const key = `${selectedComment.id}:${reply.id}`;
-              const replyReaction =
-                replyReactions[key] ?? {
-                  likes: reply.likes ?? 0,
-                  dislikes: reply.dislikes ?? 0,
-                  liked: false,
-                  disliked: false,
-                };
-
-              return (
-                <li key={reply.id} className={styles.commentItem}>
-                  <span className={`${styles.commentAvatar} rounded-circle`} aria-hidden="true">
-                    {reply.initials ?? CURRENT_USER_INITIALS}
-                  </span>
-                  <div className={styles.commentBody}>
-                    <div className={styles.commentMeta}>
-                      <span className={styles.commentDisplayName}>{reply.displayName}</span>
-                      {reply.isVerified ? (
-                        <i
-                          className={`fa-solid fa-circle-check ${styles.commentVerifiedIcon}`}
-                          aria-label="Cuenta verificada"
-                        ></i>
-                      ) : null}
-                      <span className={styles.commentHandle}>
-                        {reply.handle ?? CURRENT_USER_HANDLE}
-                      </span>
-                      <span aria-hidden="true">·</span>
-                      <span className={styles.commentTime}>
-                        {reply.relativeTime ?? reply.time}
-                      </span>
-                    </div>
-                    <p className={styles.commentText}>{reply.text}</p>
-                    {renderReplyActions(selectedComment.id, reply, replyReaction)}
-                    {replyTarget?.replyId === reply.id ? (
-                      <div className={styles.commentReplyComposerContainer}>
-                        {renderThreadComposer(replyTarget)}
-                      </div>
-                    ) : null}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        ) : (
-          <p className={styles.commentThreadEmpty}>
-            Aún no hay respuestas. Sé el primero en participar.
-          </p>
-        )}
-      </div>
+      {comments.length ? (
+        <ul className="space-y-6">
+          {comments.map((comment) => (
+            <CommentItem key={comment.id} comment={comment} />
+          ))}
+        </ul>
+      ) : (
+        <p className="rounded-2xl border border-dashed border-slate-800/60 bg-slate-900/30 px-4 py-6 text-center text-sm text-slate-400">
+          Aún no hay comentarios. ¡Sé la primera persona en opinar!
+        </p>
+      )}
     </section>
   );
 }
