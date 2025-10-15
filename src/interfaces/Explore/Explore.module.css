@@ -222,36 +222,13 @@
 }
 
 .trendItemWithMedia {
-  grid-template-columns: minmax(0, 1fr) 152px;
+  grid-template-columns: minmax(0, 1fr) auto;
 }
 
 .trendItem:hover {
   transform: translateY(-2px);
   box-shadow: 0 28px 60px rgba(15, 23, 42, 0.12);
   border-color: rgba(37, 99, 235, 0.35);
-}
-
-.trendAvatars {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-}
-
-.trendAvatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: #ffffff;
-  background: var(--trend-avatar-accent);
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.15);
 }
 
 .trendAvatars {
@@ -290,16 +267,6 @@
   flex-wrap: wrap;
   width: 100%;
   margin-top: 8px;
-  gap: 6px;
-  column-gap: 8px;
-}
-
-.trendFooter {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  width: 100%;
-  margin-top: 6px;
   gap: 0;
   column-gap: 0;
   row-gap: 6px;
@@ -335,29 +302,11 @@
   text-align: right;
 }
 
-.trendActivityWithAvatars {
-  margin-left: 0;
-}
-
 .trendBullet {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin: 0 8px;
-  font-size: 1rem;
-  line-height: 1;
-  color: rgba(15, 23, 42, 0.38);
-}
-
-.trendActivityText {
-  line-height: 1.2;
-}
-
-.trendBullet {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 8px 0 6px;
+  margin: 0 4px;
   font-size: 1rem;
   line-height: 1;
   color: rgba(15, 23, 42, 0.38);
@@ -373,9 +322,9 @@
   justify-content: center;
   margin: 0;
   margin-left: auto;
-  width: 100%;
-  max-width: 152px;
-  border-radius: 20px;
+  width: 76px;
+  height: 76px;
+  border-radius: 16px;
   overflow: hidden;
   background: rgba(15, 23, 42, 0.05);
   box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.2);
@@ -390,7 +339,7 @@
 
 @media (max-width: 1024px) {
   .trendItemWithMedia {
-    grid-template-columns: minmax(0, 1fr) 136px;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 }
 
@@ -401,9 +350,10 @@
   }
 
   .trendMedia {
-    max-width: none;
     width: 100%;
-    min-height: 156px;
+    max-width: none;
+    height: auto;
+    min-height: 140px;
   }
 }
 

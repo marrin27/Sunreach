@@ -3,13 +3,6 @@ import { useMemo, useState } from "react";
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import styles from "./Explore.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
-import libraryReadingImg from "./media/library-reading.svg";
-import floodResponseImg from "./media/flood-response.svg";
-import textileCoopImg from "./media/textile-coop.svg";
-import futsalBroadcastImg from "./media/futsal-broadcast.svg";
-import theatreFactoryImg from "./media/theatre-factory.svg";
-import supportNetworkImg from "./media/support-network.svg";
-
 const exploreVoiceProfiles = {
   "marina-sola": {
     name: "Marina Solà",
@@ -131,7 +124,6 @@ const voiceGroups = {
   transporteBerlin: ["andres-gil", "ximena-cobos", "esteban-olvera"],
 };
 
-
 const exploreTabs = [
   { id: "para-ti", label: "Para ti" },
   { id: "actualidad", label: "Actualidad" },
@@ -151,10 +143,9 @@ const exploreTimelines = {
           "Más de 80 voluntarios del barrio de Santa Bárbara organizan turnos para mantener el espacio abierto y compartir libros donados.",
         activity: "28,4 mil publicaciones",
         voices: voiceGroups.bibliotecaAbierta,
-        media: {
-          src: libraryReadingImg,
-          alt: "Personas voluntarias ordenan libros en la biblioteca vecinal.",
-        },
+        media: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=400&q=80",
+        mediaAlt:
+          "Personas voluntarias ordenan libros y clasifican ejemplares en una biblioteca comunitaria.",
       },
       {
         id: "para-ti-1",
@@ -171,6 +162,9 @@ const exploreTimelines = {
           "Urbanistas amateurs y repartidores comentan el plan piloto de calles tranquilas.",
         activity: "19,7 mil publicaciones",
         voices: voiceGroups.movilidadTranquila,
+        media: "https://images.unsplash.com/photo-1529429617124-aee212917fde?auto=format&fit=crop&w=400&q=80",
+        mediaAlt:
+          "Personas caminando y usando la bicicleta en una calle peatonal con bancos y vegetación.",
       },
       {
         id: "para-ti-3",
@@ -187,6 +181,9 @@ const exploreTimelines = {
           "Autores autoeditados y librerías de barrio relatan ventas récord del fin de semana.",
         activity: "9,1 mil publicaciones",
         voices: voiceGroups.culturaBarrio,
+        media: "https://images.unsplash.com/photo-1502139214982-d0ad755818d8?auto=format&fit=crop&w=400&q=80",
+        mediaAlt:
+          "Autoras independientes acomodando libros y láminas en un mercadillo al aire libre.",
       },
       {
         id: "para-ti-5",
@@ -195,6 +192,9 @@ const exploreTimelines = {
           "Comunidades de vecinos comparten cosechas y tutoriales de riego eficiente.",
         activity: "7,4 mil publicaciones",
         voices: voiceGroups.huertosUrbanos,
+        media: "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=400&q=80",
+        mediaAlt:
+          "Hortalizas creciendo en bancales urbanos colocados sobre una azotea con vistas a la ciudad.",
       },
     ],
   },
@@ -207,10 +207,9 @@ const exploreTimelines = {
           "Equipos de protección civil y vecinas transmiten en directo la crecida del Ter y coordinan centros de ayuda.",
         activity: "Cobertura en directo",
         voices: voiceGroups.temporalAtlantico,
-        media: {
-          src: floodResponseImg,
-          alt: "Mapa colaborativo con actualizaciones del temporal en Girona.",
-        },
+        media: "https://images.unsplash.com/photo-1582719478173-2cf4e7c2ed4c?auto=format&fit=crop&w=400&q=80",
+        mediaAlt:
+          "Voluntarios coordinan suministros frente a pantallas con mapas meteorológicos.",
       },
       {
         id: "actualidad-1",
@@ -235,6 +234,9 @@ const exploreTimelines = {
           "Pequeñas empresas y autónomos relatan pruebas piloto en Valencia y Bilbao.",
         activity: "14,8 mil publicaciones",
         voices: voiceGroups.jornadaCuatroDias,
+        media: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=400&q=80",
+        mediaAlt:
+          "Personas conversando en una oficina luminosa durante una reunión informal.",
       },
       {
         id: "actualidad-4",
@@ -243,6 +245,9 @@ const exploreTimelines = {
           "Personal sanitario y asociaciones gitanas anuncian rutas médicas por pueblos.",
         activity: "10,6 mil publicaciones",
         voices: voiceGroups.consultoriosMoviles,
+        media: "https://images.unsplash.com/photo-1600959907703-125ba1374a12?auto=format&fit=crop&w=400&q=80",
+        mediaAlt:
+          "Personal médico revisa material dentro de una unidad móvil de salud.",
       },
       {
         id: "actualidad-5",
@@ -263,10 +268,9 @@ const exploreTimelines = {
           "Costureras de Terrassa ofrecen retornos en prendas personalizadas a cambio de inversión comunitaria.",
         activity: "8,5 mil publicaciones",
         voices: voiceGroups.beneficiosCooperativos,
-        media: {
-          src: textileCoopImg,
-          alt: "Telares comunitarios financiados por bonos vecinales.",
-        },
+        media: "https://images.unsplash.com/photo-1530023367847-a683933f4177?auto=format&fit=crop&w=400&q=80",
+        mediaAlt:
+          "Costureras trabajan juntas frente a máquinas de coser en un taller compartido.",
       },
       {
         id: "economia-1",
@@ -275,6 +279,9 @@ const exploreTimelines = {
           "Comerciantes de Sevilla celebran diez años de la moneda Giralda.",
         activity: "15,4 mil publicaciones",
         voices: voiceGroups.monedasBarrio,
+        media: "https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=400&q=80",
+        mediaAlt:
+          "Clientes interactúan en un mercado de barrio con puestos de productos frescos.",
       },
       {
         id: "economia-2",
@@ -291,6 +298,9 @@ const exploreTimelines = {
           "Agricultores, instaladores y vecinos muestran cómo reducen la factura eléctrica.",
         activity: "11,3 mil publicaciones",
         voices: voiceGroups.comunidadesEnergeticas,
+        media: "https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=400&q=80",
+        mediaAlt:
+          "Paneles solares instalados sobre tejados residenciales iluminados por el sol.",
       },
       {
         id: "economia-4",
@@ -319,10 +329,9 @@ const exploreTimelines = {
           "Once equipos autogestionados emiten desde sus móviles y comparten estadísticas en directo.",
         activity: "Cobertura colaborativa",
         voices: voiceGroups.finalLigaBarrial,
-        media: {
-          src: futsalBroadcastImg,
-          alt: "Jugadoras de fútbol sala celebran una retransmisión comunitaria.",
-        },
+        media: "https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?auto=format&fit=crop&w=400&q=80",
+        mediaAlt:
+          "Equipo de fútbol sala femenino celebrando un gol frente a la grada.",
       },
       {
         id: "deportes-1",
@@ -339,6 +348,9 @@ const exploreTimelines = {
           "Ciclistas aficionados transmiten su trayecto Zaragoza-Pirineos para recaudar fondos.",
         activity: "18,1 mil publicaciones",
         voices: voiceGroups.rutaCiclista,
+        media: "https://images.unsplash.com/photo-1525104885119-8806dd94ad58?auto=format&fit=crop&w=400&q=80",
+        mediaAlt:
+          "Pelotón de ciclistas avanzando por una carretera de montaña.",
       },
       {
         id: "deportes-3",
@@ -347,6 +359,9 @@ const exploreTimelines = {
           "Familias y entrenadoras celebran el ascenso del Club Miraflores.",
         activity: "14,6 mil publicaciones",
         voices: voiceGroups.canteraFemenina,
+        media: "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=400&q=80",
+        mediaAlt:
+          "Niñas futbolistas reunidas en círculo durante una charla técnica.",
       },
       {
         id: "deportes-4",
@@ -375,10 +390,9 @@ const exploreTimelines = {
           "Actrices amateurs y asociaciones de memoria histórica estrenan obra sobre el barrio obrero.",
         activity: "4,2 mil publicaciones",
         voices: voiceGroups.festivalCine,
-        media: {
-          src: theatreFactoryImg,
-          alt: "Escenario improvisado en la antigua fábrica de harinas.",
-        },
+        media: "https://images.unsplash.com/photo-1529158062015-cad636e69505?auto=format&fit=crop&w=400&q=80",
+        mediaAlt:
+          "Elenco teatral saluda desde un escenario improvisado en una nave industrial.",
       },
       {
         id: "cultura-1",
@@ -395,6 +409,9 @@ const exploreTimelines = {
           "Bibliotecarias y estudiantes analizan novelas latinoamericanas.",
         activity: "13,4 mil publicaciones",
         voices: voiceGroups.clubLectura,
+        media: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=400&q=80",
+        mediaAlt:
+          "Personas conectadas en videollamada mientras leen libros en casa.",
       },
       {
         id: "cultura-3",
@@ -419,6 +436,9 @@ const exploreTimelines = {
           "Vecinas cuentan anécdotas del edificio y recuperan su archivo familiar.",
         activity: "6,8 mil publicaciones",
         voices: voiceGroups.historiasPortal,
+        media: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=400&q=80",
+        mediaAlt:
+          "Vecinas compartiendo fotografías familiares en el portal de un edificio.",
       },
     ],
   },
@@ -431,10 +451,9 @@ const exploreTimelines = {
           "Personas cuidadoras organizan un mapa colaborativo con alojamiento temporal y asesoría legal.",
         activity: "3,6 mil publicaciones",
         voices: voiceGroups.mercadosSolidarios,
-        media: {
-          src: supportNetworkImg,
-          alt: "Mapa comunitario que conecta redes de apoyo para migrantes.",
-        },
+        media: "https://images.unsplash.com/photo-1509098681029-b45e9c845022?auto=format&fit=crop&w=400&q=80",
+        mediaAlt:
+          "Personas de distintas nacionalidades reunidas alrededor de una mesa organizando apoyo comunitario.",
       },
       {
         id: "internacional-1",
@@ -443,6 +462,9 @@ const exploreTimelines = {
           "Organizaciones vecinales en Montevideo organizan ferias de trueque con relatores locales.",
         activity: "21,2 mil publicaciones",
         voices: voiceGroups.mercadosSolidarios,
+        media: "https://images.unsplash.com/photo-1505965888643-34fa3e51d2dd?auto=format&fit=crop&w=400&q=80",
+        mediaAlt:
+          "Puestos de comida y cooperativistas atendiendo una feria solidaria al aire libre.",
       },
       {
         id: "internacional-2",
@@ -459,6 +481,9 @@ const exploreTimelines = {
           "Docentes y familias migrantes comparten recursos para nuevas aulas interculturales.",
         activity: "12,2 mil publicaciones",
         voices: voiceGroups.escuelasQuito,
+        media: "https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=400&q=80",
+        mediaAlt:
+          "Niñas y niños estudiando juntos en un aula bilingüe con murales coloridos.",
       },
       {
         id: "internacional-4",
@@ -467,6 +492,9 @@ const exploreTimelines = {
           "Voluntarias publican recetas y necesidades de sus centros de apoyo.",
         activity: "9,5 mil publicaciones",
         voices: voiceGroups.cocinasAtenas,
+        media: "https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=400&q=80",
+        mediaAlt:
+          "Voluntarias sirviendo comida en una cocina comunitaria.",
       },
       {
         id: "internacional-5",
@@ -475,6 +503,9 @@ const exploreTimelines = {
           "Pasajeras, conductores y makers analizan la ampliación de carriles bici.",
         activity: "8,3 mil publicaciones",
         voices: voiceGroups.transporteBerlin,
+        media: "https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=400&q=80",
+        mediaAlt:
+          "Pasajeros suben a un tranvía moderno en una parada urbana de Berlín.",
       },
     ],
   },
@@ -640,7 +671,7 @@ export default function ExplorePage({
 
                         const trendItemClasses = [styles.trendItem];
 
-                        if (trend.media?.src) {
+                        if (trend.media) {
                           trendItemClasses.push(styles.trendItemWithMedia);
                         }
 
@@ -694,11 +725,11 @@ export default function ExplorePage({
                                 </div>
                               )}
                             </div>
-                            {trend.media?.src && (
+                            {trend.media && (
                               <figure className={styles.trendMedia}>
                                 <img
-                                  src={trend.media.src}
-                                  alt={trend.media.alt ?? ""}
+                                  src={trend.media}
+                                  alt={trend.mediaAlt ?? ""}
                                   loading="lazy"
                                 />
                               </figure>
