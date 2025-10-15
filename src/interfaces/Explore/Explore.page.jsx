@@ -3,6 +3,133 @@ import { useMemo, useState } from "react";
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import styles from "./Explore.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
+import libraryReadingImg from "./media/library-reading.svg";
+import floodResponseImg from "./media/flood-response.svg";
+import textileCoopImg from "./media/textile-coop.svg";
+import futsalBroadcastImg from "./media/futsal-broadcast.svg";
+import theatreFactoryImg from "./media/theatre-factory.svg";
+import supportNetworkImg from "./media/support-network.svg";
+
+const exploreVoiceProfiles = {
+  "marina-sola": {
+    name: "Marina Solà",
+    role: "Reportera en Diario Horizonte",
+    accent: "linear-gradient(135deg, #2563eb, #38bdf8)",
+  },
+  "diego-marin": {
+    name: "Diego Marín",
+    role: "Vecino corresponsal en Radio Barrio",
+    accent: "linear-gradient(135deg, #f97316, #fb7185)",
+  },
+  "laura-ribas": {
+    name: "Laura Ribas",
+    role: "Bibliotecaria comunitaria",
+    accent: "linear-gradient(135deg, #9333ea, #6366f1)",
+  },
+  "andres-gil": {
+    name: "Andrés Gil",
+    role: "Analista de movilidad urbana",
+    accent: "linear-gradient(135deg, #0ea5e9, #22d3ee)",
+  },
+  "rita-hernandez": {
+    name: "Rita Hernández",
+    role: "Fotoperiodista en Revista Urbana",
+    accent: "linear-gradient(135deg, #ec4899, #f472b6)",
+  },
+  "santi-nomada": {
+    name: "Santi Nómada",
+    role: "Cronista móvil ciudadano",
+    accent: "linear-gradient(135deg, #facc15, #f97316)",
+  },
+  "gabriela-costa": {
+    name: "Gabriela Costa",
+    role: "Periodista en Agencia Territorio",
+    accent: "linear-gradient(135deg, #22c55e, #4ade80)",
+  },
+  "marco-villalba": {
+    name: "Marco Villalba",
+    role: "Productor en Canal Comunitario 5",
+    accent: "linear-gradient(135deg, #f59e0b, #facc15)",
+  },
+  "ines-fiscal": {
+    name: "Inés Fiscal",
+    role: "Editora en Periodismo Federal",
+    accent: "linear-gradient(135deg, #a855f7, #38bdf8)",
+  },
+  "joel-patino": {
+    name: "Joel Patiño",
+    role: "Divulgador en Nodo Científico",
+    accent: "linear-gradient(135deg, #14b8a6, #34d399)",
+  },
+  "ximena-cobos": {
+    name: "Ximena Cobos",
+    role: "Reportera en Mundo Global",
+    accent: "linear-gradient(135deg, #f43f5e, #fb7185)",
+  },
+  "ricardo-sierra": {
+    name: "Ricardo Sierra",
+    role: "Periodista en PressLatino",
+    accent: "linear-gradient(135deg, #2563eb, #6366f1)",
+  },
+  "paula-garrido": {
+    name: "Paula Garrido",
+    role: "Gestora de Red Solidaria",
+    accent: "linear-gradient(135deg, #6366f1, #a855f7)",
+  },
+  "sergio-ruiz": {
+    name: "Sergio Ruiz",
+    role: "Locutor en Voz Deportivo",
+    accent: "linear-gradient(135deg, #0ea5e9, #2563eb)",
+  },
+  "lina-acevedo": {
+    name: "Lina Acevedo",
+    role: "Redactora en Revista Artes Vivas",
+    accent: "linear-gradient(135deg, #f472b6, #f9a8d4)",
+  },
+  "esteban-olvera": {
+    name: "Esteban Olvera",
+    role: "Especialista en datos urbanos",
+    accent: "linear-gradient(135deg, #22c55e, #16a34a)",
+  },
+  "ana-beltran": {
+    name: "Ana Beltrán",
+    role: "Conductora en Voz Latina",
+    accent: "linear-gradient(135deg, #f97316, #facc15)",
+  },
+};
+
+const voiceGroups = {
+  bibliotecaAbierta: ["marina-sola", "diego-marin", "laura-ribas"],
+  movilidadTranquila: ["andres-gil", "gabriela-costa", "paula-garrido"],
+  cienciaVecinal: ["joel-patino", "laura-ribas", "gabriela-costa"],
+  culturaBarrio: ["rita-hernandez", "marco-villalba", "lina-acevedo"],
+  huertosUrbanos: ["santi-nomada", "paula-garrido", "esteban-olvera"],
+  viviendaJoven: ["marina-sola", "ines-fiscal", "paula-garrido"],
+  temporalAtlantico: ["gabriela-costa", "santi-nomada", "ricardo-sierra"],
+  jornadaCuatroDias: ["ines-fiscal", "andres-gil", "diego-marin"],
+  consultoriosMoviles: ["gabriela-costa", "paula-garrido", "marco-villalba"],
+  peajesUrbanos: ["andres-gil", "esteban-olvera", "paula-garrido"],
+  monedasBarrio: ["marina-sola", "ines-fiscal", "diego-marin"],
+  beneficiosCooperativos: ["ines-fiscal", "diego-marin", "paula-garrido"],
+  comunidadesEnergeticas: ["santi-nomada", "gabriela-costa", "esteban-olvera"],
+  cuotasFlexibles: ["ines-fiscal", "esteban-olvera", "joel-patino"],
+  bonosVerdes: ["santi-nomada", "gabriela-costa", "paula-garrido"],
+  finalLigaBarrial: ["sergio-ruiz", "andres-gil", "santi-nomada"],
+  rutaCiclista: ["sergio-ruiz", "andres-gil", "paula-garrido"],
+  canteraFemenina: ["sergio-ruiz", "rita-hernandez", "lina-acevedo"],
+  horariosPabellones: ["sergio-ruiz", "paula-garrido", "marco-villalba"],
+  ligaFantasy: ["sergio-ruiz", "joel-patino", "andres-gil"],
+  festivalCine: ["lina-acevedo", "rita-hernandez", "marina-sola"],
+  clubLectura: ["laura-ribas", "lina-acevedo", "rita-hernandez"],
+  jamTerrazas: ["rita-hernandez", "lina-acevedo", "santi-nomada"],
+  muralesMemoria: ["rita-hernandez", "paula-garrido", "marina-sola"],
+  historiasPortal: ["laura-ribas", "marco-villalba", "paula-garrido"],
+  mercadosSolidarios: ["ricardo-sierra", "paula-garrido", "santi-nomada"],
+  eleccionesLisboa: ["ximena-cobos", "gabriela-costa", "ricardo-sierra"],
+  escuelasQuito: ["joel-patino", "ximena-cobos", "paula-garrido"],
+  cocinasAtenas: ["paula-garrido", "ricardo-sierra", "santi-nomada"],
+  transporteBerlin: ["andres-gil", "ximena-cobos", "esteban-olvera"],
+};
 
 const exploreVoiceProfiles = {
   "marina-sola": {
@@ -136,27 +263,29 @@ const exploreTabs = [
 
 const exploreTimelines = {
   "para-ti": {
-    spotlight: {
-      id: "spotlight-para-ti",
-      title:
-        "Vecinos convierten una estación abandonada en biblioteca abierta",
-      description:
-        "Más de 80 voluntarios del barrio de Santa Bárbara organizan turnos para mantener el espacio abierto y compartir libros donados.",
-      accent: "linear-gradient(120deg, #2563eb, #60a5fa)",
-    },
-    trends: [
+    entries: [
+      {
+        id: "para-ti-spotlight",
+        topic: "Vecinos convierten una estación abandonada en biblioteca abierta",
+        description:
+          "Más de 80 voluntarios del barrio de Santa Bárbara organizan turnos para mantener el espacio abierto y compartir libros donados.",
+        activity: "28,4 mil publicaciones",
+        voices: voiceGroups.bibliotecaAbierta,
+        media: {
+          src: libraryReadingImg,
+          alt: "Personas voluntarias ordenan libros en la biblioteca vecinal.",
+        },
+      },
       {
         id: "para-ti-1",
-        rank: 1,
         topic: "#EstacionViva",
         description:
           "Residentes comparten fotos de la biblioteca comunitaria recién inaugurada.",
-        activity: "28,4 mil publicaciones",
+        activity: "21,9 mil publicaciones",
         voices: voiceGroups.bibliotecaAbierta,
       },
       {
         id: "para-ti-2",
-        rank: 2,
         topic: "Plazas sin coches",
         description:
           "Urbanistas amateurs y repartidores comentan el plan piloto de calles tranquilas.",
@@ -165,7 +294,6 @@ const exploreTimelines = {
       },
       {
         id: "para-ti-3",
-        rank: 3,
         topic: "Mapas de calor vecinales",
         description:
           "Estudiantes y bomberos colaboran para localizar zonas sin sombra durante el verano.",
@@ -174,7 +302,6 @@ const exploreTimelines = {
       },
       {
         id: "para-ti-4",
-        rank: 4,
         topic: "Mercadillo editorial independiente",
         description:
           "Autores autoeditados y librerías de barrio relatan ventas récord del fin de semana.",
@@ -183,7 +310,6 @@ const exploreTimelines = {
       },
       {
         id: "para-ti-5",
-        rank: 5,
         topic: "Huertos en azoteas",
         description:
           "Comunidades de vecinos comparten cosechas y tutoriales de riego eficiente.",
@@ -193,17 +319,21 @@ const exploreTimelines = {
     ],
   },
   actualidad: {
-    spotlight: {
-      id: "spotlight-actualidad",
-      title: "Reporteras locales narran la riada en Girona",
-      description:
-        "Equipos de protección civil y vecinas transmiten en directo la crecida del Ter y coordinan centros de ayuda.",
-      accent: "linear-gradient(120deg, #7c3aed, #38bdf8)",
-    },
-    trends: [
+    entries: [
+      {
+        id: "actualidad-spotlight",
+        topic: "Reporteras locales narran la riada en Girona",
+        description:
+          "Equipos de protección civil y vecinas transmiten en directo la crecida del Ter y coordinan centros de ayuda.",
+        activity: "Cobertura en directo",
+        voices: voiceGroups.temporalAtlantico,
+        media: {
+          src: floodResponseImg,
+          alt: "Mapa colaborativo con actualizaciones del temporal en Girona.",
+        },
+      },
       {
         id: "actualidad-1",
-        rank: 1,
         topic: "Plan de vivienda joven",
         description:
           "Inquilinos y propietarias debaten ayudas directas al alquiler en ciudades saturadas.",
@@ -212,7 +342,6 @@ const exploreTimelines = {
       },
       {
         id: "actualidad-2",
-        rank: 2,
         topic: "Temporal atlántico",
         description:
           "Marineros y meteorólogos ciudadanos comparten avisos desde la costa noroeste.",
@@ -221,7 +350,6 @@ const exploreTimelines = {
       },
       {
         id: "actualidad-3",
-        rank: 3,
         topic: "Semana laboral de cuatro días",
         description:
           "Pequeñas empresas y autónomos relatan pruebas piloto en Valencia y Bilbao.",
@@ -230,7 +358,6 @@ const exploreTimelines = {
       },
       {
         id: "actualidad-4",
-        rank: 4,
         topic: "Consultorios móviles",
         description:
           "Personal sanitario y asociaciones gitanas anuncian rutas médicas por pueblos.",
@@ -239,7 +366,6 @@ const exploreTimelines = {
       },
       {
         id: "actualidad-5",
-        rank: 5,
         topic: "Peajes urbanos",
         description:
           "Taxistas, ciclistas y comercios debaten la propuesta de Madrid centro.",
@@ -249,17 +375,21 @@ const exploreTimelines = {
     ],
   },
   economia: {
-    spotlight: {
-      id: "spotlight-economia",
-      title: "Cooperativa textil lanza bonos vecinales para financiar maquinaria",
-      description:
-        "Costureras de Terrassa ofrecen retornos en prendas personalizadas a cambio de inversión comunitaria.",
-      accent: "linear-gradient(120deg, #22c55e, #0ea5e9)",
-    },
-    trends: [
+    entries: [
+      {
+        id: "economia-spotlight",
+        topic: "Cooperativa textil lanza bonos vecinales",
+        description:
+          "Costureras de Terrassa ofrecen retornos en prendas personalizadas a cambio de inversión comunitaria.",
+        activity: "8,5 mil publicaciones",
+        voices: voiceGroups.beneficiosCooperativos,
+        media: {
+          src: textileCoopImg,
+          alt: "Telares comunitarios financiados por bonos vecinales.",
+        },
+      },
       {
         id: "economia-1",
-        rank: 1,
         topic: "Monedas de barrio",
         description:
           "Comerciantes de Sevilla celebran diez años de la moneda Giralda.",
@@ -268,7 +398,6 @@ const exploreTimelines = {
       },
       {
         id: "economia-2",
-        rank: 2,
         topic: "Reparto de beneficios",
         description:
           "Panaderías familiares explican cómo reparten dividendos entre empleados.",
@@ -277,7 +406,6 @@ const exploreTimelines = {
       },
       {
         id: "economia-3",
-        rank: 3,
         topic: "Comunidades energéticas",
         description:
           "Agricultores, instaladores y vecinos muestran cómo reducen la factura eléctrica.",
@@ -286,7 +414,6 @@ const exploreTimelines = {
       },
       {
         id: "economia-4",
-        rank: 4,
         topic: "Cuotas flexibles",
         description:
           "Diseñadoras y fontaneros comentan cambios en la base de cotización.",
@@ -295,7 +422,6 @@ const exploreTimelines = {
       },
       {
         id: "economia-5",
-        rank: 5,
         topic: "Bonos verdes comunitarios",
         description:
           "Plataformas cooperativas financian cubiertas solares en colegios públicos.",
@@ -305,17 +431,21 @@ const exploreTimelines = {
     ],
   },
   deportes: {
-    spotlight: {
-      id: "spotlight-deportes",
-      title: "Peñas femeninas de fútbol sala retransmiten su propio torneo",
-      description:
-        "Once equipos autogestionados emiten desde sus móviles y comparten estadísticas en directo.",
-      accent: "linear-gradient(120deg, #f97316, #ef4444)",
-    },
-    trends: [
+    entries: [
+      {
+        id: "deportes-spotlight",
+        topic: "Peñas femeninas retransmiten su torneo",
+        description:
+          "Once equipos autogestionados emiten desde sus móviles y comparten estadísticas en directo.",
+        activity: "Cobertura colaborativa",
+        voices: voiceGroups.finalLigaBarrial,
+        media: {
+          src: futsalBroadcastImg,
+          alt: "Jugadoras de fútbol sala celebran una retransmisión comunitaria.",
+        },
+      },
       {
         id: "deportes-1",
-        rank: 1,
         topic: "Final de liga vecinal",
         description:
           "Narradores amateurs narran el gol decisivo del Atlético La Latina.",
@@ -324,7 +454,6 @@ const exploreTimelines = {
       },
       {
         id: "deportes-2",
-        rank: 2,
         topic: "Ruta ciclista solidaria",
         description:
           "Ciclistas aficionados transmiten su trayecto Zaragoza-Pirineos para recaudar fondos.",
@@ -333,7 +462,6 @@ const exploreTimelines = {
       },
       {
         id: "deportes-3",
-        rank: 3,
         topic: "Cantera femenina",
         description:
           "Familias y entrenadoras celebran el ascenso del Club Miraflores.",
@@ -342,7 +470,6 @@ const exploreTimelines = {
       },
       {
         id: "deportes-4",
-        rank: 4,
         topic: "Horarios de pabellones",
         description:
           "Clubes escolares piden ampliar el acceso nocturno con testimonios de jugadoras.",
@@ -351,7 +478,6 @@ const exploreTimelines = {
       },
       {
         id: "deportes-5",
-        rank: 5,
         topic: "Liga de barrio fantasy",
         description:
           "Usuarios publican estadísticas colaborativas de su liga virtual semanal.",
@@ -361,17 +487,21 @@ const exploreTimelines = {
     ],
   },
   cultura: {
-    spotlight: {
-      id: "spotlight-cultura",
-      title: "Teatro comunitario ocupa la antigua fábrica de harinas",
-      description:
-        "Actrices amateurs y asociaciones de memoria histórica estrenan obra sobre el barrio obrero.",
-      accent: "linear-gradient(120deg, #ec4899, #8b5cf6)",
-    },
-    trends: [
+    entries: [
+      {
+        id: "cultura-spotlight",
+        topic: "Teatro comunitario ocupa la antigua fábrica",
+        description:
+          "Actrices amateurs y asociaciones de memoria histórica estrenan obra sobre el barrio obrero.",
+        activity: "4,2 mil publicaciones",
+        voices: voiceGroups.festivalCine,
+        media: {
+          src: theatreFactoryImg,
+          alt: "Escenario improvisado en la antigua fábrica de harinas.",
+        },
+      },
       {
         id: "cultura-1",
-        rank: 1,
         topic: "Festival de cine barrial",
         description:
           "Directorxs independientes proyectan cortos grabados con móviles.",
@@ -380,7 +510,6 @@ const exploreTimelines = {
       },
       {
         id: "cultura-2",
-        rank: 2,
         topic: "Club de lectura virtual",
         description:
           "Bibliotecarias y estudiantes analizan novelas latinoamericanas.",
@@ -389,7 +518,6 @@ const exploreTimelines = {
       },
       {
         id: "cultura-3",
-        rank: 3,
         topic: "Jam session en terrazas",
         description:
           "Músicos autodidactas retransmiten conciertos colaborativos al atardecer.",
@@ -398,7 +526,6 @@ const exploreTimelines = {
       },
       {
         id: "cultura-4",
-        rank: 4,
         topic: "Murales por la memoria",
         description:
           "Artistas barriales documentan murales participativos en Málaga.",
@@ -407,7 +534,6 @@ const exploreTimelines = {
       },
       {
         id: "cultura-5",
-        rank: 5,
         topic: "Historias de mi portal",
         description:
           "Vecinas cuentan anécdotas del edificio y recuperan su archivo familiar.",
@@ -417,17 +543,21 @@ const exploreTimelines = {
     ],
   },
   internacional: {
-    spotlight: {
-      id: "spotlight-internacional",
-      title: "Colectivos migrantes coordinan red de apoyo en Lisboa",
-      description:
-        "Personas cuidadoras organizan un mapa colaborativo con alojamiento temporal y asesoría legal.",
-      accent: "linear-gradient(120deg, #0ea5e9, #38bdf8)",
-    },
-    trends: [
+    entries: [
+      {
+        id: "internacional-spotlight",
+        topic: "Colectivos migrantes refuerzan red de apoyo en Lisboa",
+        description:
+          "Personas cuidadoras organizan un mapa colaborativo con alojamiento temporal y asesoría legal.",
+        activity: "3,6 mil publicaciones",
+        voices: voiceGroups.mercadosSolidarios,
+        media: {
+          src: supportNetworkImg,
+          alt: "Mapa comunitario que conecta redes de apoyo para migrantes.",
+        },
+      },
       {
         id: "internacional-1",
-        rank: 1,
         topic: "#MercadosSolidarios",
         description:
           "Organizaciones vecinales en Montevideo organizan ferias de trueque con relatores locales.",
@@ -436,7 +566,6 @@ const exploreTimelines = {
       },
       {
         id: "internacional-2",
-        rank: 2,
         topic: "Elecciones municipales en Lisboa",
         description:
           "Periodistas independientes y taxistas informan sobre participación de barrios periféricos.",
@@ -445,7 +574,6 @@ const exploreTimelines = {
       },
       {
         id: "internacional-3",
-        rank: 3,
         topic: "Escuelas bilingües en Quito",
         description:
           "Docentes y familias migrantes comparten recursos para nuevas aulas interculturales.",
@@ -454,7 +582,6 @@ const exploreTimelines = {
       },
       {
         id: "internacional-4",
-        rank: 4,
         topic: "Cocinas comunitarias en Atenas",
         description:
           "Voluntarias publican recetas y necesidades de sus centros de apoyo.",
@@ -463,7 +590,6 @@ const exploreTimelines = {
       },
       {
         id: "internacional-5",
-        rank: 5,
         topic: "Transporte público en Berlín",
         description:
           "Pasajeras, conductores y makers analizan la ampliación de carriles bici.",
@@ -545,6 +671,8 @@ export default function ExplorePage({
     [activeTab]
   );
 
+  const timelineEntries = activeTimeline.entries ?? [];
+
   const handleNavigate = (label) => {
     onNavigateSection?.(label);
   };
@@ -611,29 +739,12 @@ export default function ExplorePage({
 
               <div className={styles.timeline}>
                 <div className={styles.mainColumn}>
-                  <article className={styles.spotlight}>
-                    <header className={styles.spotlightHeader}>
-                      <span className={styles.spotlightBadge}>Destacado</span>
-                    </header>
-                    <h2 className={styles.spotlightTitle}>
-                      {activeTimeline.spotlight.title}
-                    </h2>
-                    <p className={styles.spotlightDescription}>
-                      {activeTimeline.spotlight.description}
-                    </p>
-                    <span
-                      className={styles.spotlightHalo}
-                      aria-hidden="true"
-                      style={{ "--spotlight-accent": activeTimeline.spotlight.accent }}
-                    ></span>
-                  </article>
-
                   <section
                     className={styles.trendSection}
                     aria-label="Temas destacados"
                   >
                     <ul className={styles.trendList}>
-                      {activeTimeline.trends.map((trend) => {
+                      {timelineEntries.map((trend) => {
                         const voiceProfiles = (trend.voices ?? [])
                           .map((id) => exploreVoiceProfiles[id])
                           .filter(Boolean);
@@ -646,19 +757,18 @@ export default function ExplorePage({
                               "aria-label": `Perfiles que difunden ${trend.topic}: ${voiceNames.join(", ")}`,
                             }
                           : { "aria-hidden": true };
-                        const trendActivityClasses = [styles.trendActivity];
 
-                        if (voiceProfiles.length > 0) {
-                          trendActivityClasses.push(
-                            styles.trendActivityWithAvatars
-                          );
+                        const trendItemClasses = [styles.trendItem];
+
+                        if (trend.media?.src) {
+                          trendItemClasses.push(styles.trendItemWithMedia);
                         }
 
                         return (
-                          <li key={trend.id} className={styles.trendItem}>
-                            <div className={styles.trendRank} aria-hidden="true">
-                              {trend.rank}
-                            </div>
+                          <li
+                            key={trend.id}
+                            className={trendItemClasses.join(" ")}
+                          >
                             <div className={styles.trendText}>
                               <span className={styles.trendTopic}>{trend.topic}</span>
                               <p className={styles.trendDescription}>{trend.description}</p>
@@ -687,7 +797,7 @@ export default function ExplorePage({
                                     </div>
                                   )}
                                   {trend.activity && (
-                                    <div className={trendActivityClasses.join(" ")}>
+                                    <div className={styles.trendActivity}>
                                       {voiceProfiles.length > 0 && (
                                         <span
                                           className={styles.trendBullet}
@@ -704,13 +814,15 @@ export default function ExplorePage({
                                 </div>
                               )}
                             </div>
-                            <button
-                              type="button"
-                              className={styles.trendAction}
-                              aria-label={`Ver opciones para ${trend.topic}`}
-                            >
-                              <i className="fa-solid fa-ellipsis" aria-hidden="true"></i>
-                            </button>
+                            {trend.media?.src && (
+                              <figure className={styles.trendMedia}>
+                                <img
+                                  src={trend.media.src}
+                                  alt={trend.media.alt ?? ""}
+                                  loading="lazy"
+                                />
+                              </figure>
+                            )}
                           </li>
                         );
                       })}
