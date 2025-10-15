@@ -254,6 +254,29 @@
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.15);
 }
 
+.trendAvatars {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.trendAvatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: var(--trend-avatar-accent);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.15);
+}
+
 .trendText {
   display: flex;
   flex-direction: column;
@@ -269,6 +292,17 @@
   margin-top: 8px;
   gap: 6px;
   column-gap: 8px;
+}
+
+.trendFooter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-top: 6px;
+  gap: 0;
+  column-gap: 0;
+  row-gap: 6px;
 }
 
 .trendContext {
@@ -297,6 +331,26 @@
   font-size: 0.85rem;
   font-weight: 600;
   color: rgba(15, 23, 42, 0.65);
+  margin-left: auto;
+  text-align: right;
+}
+
+.trendActivityWithAvatars {
+  margin-left: 0;
+}
+
+.trendBullet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 8px;
+  font-size: 1rem;
+  line-height: 1;
+  color: rgba(15, 23, 42, 0.38);
+}
+
+.trendActivityText {
+  line-height: 1.2;
 }
 
 .trendBullet {
