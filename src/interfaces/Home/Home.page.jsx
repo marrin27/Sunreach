@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useNavigate } from "../../shared/router";
 
 import styles from "./Home.module.css";
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
@@ -10,12 +11,10 @@ import {
   listPosts,
 } from "./home.api";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
-import {
-  CURRENT_USER,
-  HOME_BULLETINS,
-  HOME_SOURCES,
-  HOME_TRENDS,
-} from "./Home.data";
+import { CURRENT_USER, HOME_SOURCES, HOME_TRENDS } from "./Home.data";
+
+const normalizePostId = (value) =>
+  value === null || value === undefined ? null : String(value);
 
 
 function SubscriptionBar({
@@ -104,11 +103,11 @@ function decoratePost(post, currentNow) {
 
 export default function HomePage({
   onLogout,
-  activeSection = "Inicio",
-  onNavigateSection,
   shouldOpenComposer = false,
   onComposerIntentHandled,
+  activePostId = null,
 } = {}) {
+  const navigate = useNavigate();
   const [postCollection, setPostCollection] = useState([]);
   const [isLoadingPosts, setIsLoadingPosts] = useState(true);
   const [postsError, setPostsError] = useState(null);
@@ -124,7 +123,9 @@ export default function HomePage({
   const [isAddingLink, setIsAddingLink] = useState(false);
   const [linkValue, setLinkValue] = useState("");
   const [attachmentError, setAttachmentError] = useState(false);
-  const [selectedPostId, setSelectedPostId] = useState(null);
+  const [selectedPostId, setSelectedPostId] = useState(() =>
+    normalizePostId(activePostId)
+  );
   const [commentComposerPostId, setCommentComposerPostId] = useState(null);
   const [commentValue, setCommentValue] = useState("");
   const inlineComposerRef = useRef(null);
@@ -138,13 +139,28 @@ export default function HomePage({
     () => postCollection.map((post) => decoratePost(post, timeReference)),
     [postCollection, timeReference]
   );
-  const selectedPost = posts.find((post) => post.id === selectedPostId) ?? null;
+  const selectedPost =
+    selectedPostId == null
+      ? null
+      : posts.find((post) => normalizePostId(post.id) === selectedPostId) ?? null;
   const selectedPostRaw =
-    postCollection.find((post) => post.id === selectedPostId) ?? null;
+    selectedPostId == null
+      ? null
+      : postCollection.find(
+          (post) => normalizePostId(post.id) === selectedPostId
+        ) ?? null;
   const commentComposerPost =
-    posts.find((post) => post.id === commentComposerPostId) ?? null;
+    commentComposerPostId == null
+      ? null
+      : posts.find(
+          (post) => normalizePostId(post.id) === commentComposerPostId
+        ) ?? null;
   const commentComposerPostRaw =
-    postCollection.find((post) => post.id === commentComposerPostId) ?? null;
+    commentComposerPostId == null
+      ? null
+      : postCollection.find(
+          (post) => normalizePostId(post.id) === commentComposerPostId
+        ) ?? null;
 
   const subscriptions = useMemo(() => {
     const map = new Map();
@@ -186,7 +202,23 @@ export default function HomePage({
     });
   }, [posts, activeSubscriptionId]);
 
-  const isHomeActive = activeSection === "Inicio";
+  useEffect(() => {
+    setSelectedPostId(normalizePostId(activePostId));
+  }, [activePostId]);
+
+  useEffect(() => {
+    if (!activePostId || isLoadingPosts) {
+      return;
+    }
+
+    const normalizedActiveId = normalizePostId(activePostId);
+    const exists = postCollection.some(
+      (post) => normalizePostId(post.id) === normalizedActiveId
+    );
+    if (!exists) {
+      navigate("/home", { replace: true });
+    }
+  }, [activePostId, isLoadingPosts, postCollection, navigate]);
 
   useEffect(() => {
     let isActive = true;
@@ -229,12 +261,14 @@ export default function HomePage({
       return;
     }
 
-    if (post.id === selectedPostId && isInlineComposerVisible) {
+    const normalizedId = normalizePostId(post.id);
+
+    if (normalizedId === selectedPostId && isInlineComposerVisible) {
       inlineComposerRef.current?.focus();
       return;
     }
 
-    setCommentComposerPostId(post.id);
+    setCommentComposerPostId(normalizedId);
     setCommentValue("");
   };
 
@@ -244,9 +278,18 @@ export default function HomePage({
     setCommentValue("");
   };
 
-  const handleNavClick = (label) => {
-    if (label === "Inicio" || label === "Explorar") {
-      onNavigateSection?.(label);
+  const handleNavClick = (label, path) => {
+    if (path) {
+      return;
+    }
+
+    if (label === "Inicio") {
+      navigate("/home");
+      return;
+    }
+
+    if (label === "Explorar") {
+      navigate("/explore");
       return;
     }
 
@@ -336,7 +379,14 @@ export default function HomePage({
   };
 
   const handleSelectPost = (post) => {
-    setSelectedPostId(post?.id ?? null);
+    const targetId = normalizePostId(post?.id);
+    setSelectedPostId(targetId);
+
+    if (targetId) {
+      navigate(`/home/post/${targetId}`);
+    } else {
+      navigate("/home");
+    }
   };
 
   const handleClosePostDetail = () => {
@@ -344,6 +394,7 @@ export default function HomePage({
     handleCloseCommentComposer();
     setInlineCommentValue("");
     setInlineComposerVisible(true);
+    navigate("/home");
   };
 
   const handleAddMediaClick = () => {
@@ -426,13 +477,6 @@ export default function HomePage({
 
   const hasAttachments = mediaItems.length > 0 || linkItems.length > 0;
   const canPublish = Boolean(contentValue.trim()) && hasAttachments;
-
-  useEffect(() => {
-    if (!isHomeActive) {
-      setSelectedPostId(null);
-      handleCloseCommentComposer();
-    }
-  }, [isHomeActive]);
 
   useEffect(() => {
     setInlineCommentValue("");
@@ -532,17 +576,17 @@ export default function HomePage({
     <div className={`${layoutStyles.page} ${styles.homePage}`}>
       <div className={`${layoutStyles.layout} ${styles.homeLayout}`}>
         <NavigationSidebar
-          className={layoutStyles.sidebarRail}
-          activeSection={activeSection}
+          className={layoutStyles.navColumn}
           onNavigate={handleNavClick}
           onAddNews={handleOpenModal}
           onLogout={handleLogout}
         />
 
-        <div
-          className={`${layoutStyles.contentRegion} ${styles.contentArea}`.trim()}
-        >
-          <div className={styles.mainColumn}>
+        <div className={layoutStyles.columns}>
+          <main
+            className={`${layoutStyles.mainColumn} ${styles.mainColumn}`.trim()}
+            aria-label="Noticias principales"
+          >
             <section className={styles.feed}>
               {!selectedPost ? (
                 <div className={styles.feedTimeline}>
@@ -636,9 +680,12 @@ export default function HomePage({
                 </div>
               )}
             </section>
-          </div>
+          </main>
 
-          <aside className={styles.insightsColumn} aria-label="Panel de contexto">
+          <aside
+            className={`${layoutStyles.asideColumn} ${styles.insightsColumn}`.trim()}
+            aria-label="Panel de contexto"
+          >
             <section className={styles.insightCard} aria-labelledby="home-trends-title">
               <div className={styles.insightHeader}>
                 <h2 id="home-trends-title" className={styles.insightTitle}>
@@ -647,7 +694,7 @@ export default function HomePage({
                 <button
                   type="button"
                   className={styles.insightLink}
-                  onClick={() => handleNavClick("Explorar")}
+                  onClick={() => navigate("/explore")}
                 >
                   Ver más
                   <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
@@ -695,12 +742,11 @@ export default function HomePage({
                 ))}
               </div>
             </section>
-
           </aside>
         </div>
       </div>
 
-      {isHomeActive && commentComposerPost ? (
+      {commentComposerPost ? (
         <div
           className={styles.commentModalOverlay}
           role="presentation"
