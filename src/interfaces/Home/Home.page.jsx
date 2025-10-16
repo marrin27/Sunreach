@@ -13,6 +13,9 @@ import {
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import { CURRENT_USER, HOME_SOURCES, HOME_TRENDS } from "./Home.data";
 
+const normalizePostId = (value) =>
+  value === null || value === undefined ? null : String(value);
+
 
 function SubscriptionBar({
   items,
@@ -120,7 +123,9 @@ export default function HomePage({
   const [isAddingLink, setIsAddingLink] = useState(false);
   const [linkValue, setLinkValue] = useState("");
   const [attachmentError, setAttachmentError] = useState(false);
-  const [selectedPostId, setSelectedPostId] = useState(() => activePostId ?? null);
+  const [selectedPostId, setSelectedPostId] = useState(() =>
+    normalizePostId(activePostId)
+  );
   const [commentComposerPostId, setCommentComposerPostId] = useState(null);
   const [commentValue, setCommentValue] = useState("");
   const inlineComposerRef = useRef(null);
@@ -134,13 +139,28 @@ export default function HomePage({
     () => postCollection.map((post) => decoratePost(post, timeReference)),
     [postCollection, timeReference]
   );
-  const selectedPost = posts.find((post) => post.id === selectedPostId) ?? null;
+  const selectedPost =
+    selectedPostId == null
+      ? null
+      : posts.find((post) => normalizePostId(post.id) === selectedPostId) ?? null;
   const selectedPostRaw =
-    postCollection.find((post) => post.id === selectedPostId) ?? null;
+    selectedPostId == null
+      ? null
+      : postCollection.find(
+          (post) => normalizePostId(post.id) === selectedPostId
+        ) ?? null;
   const commentComposerPost =
-    posts.find((post) => post.id === commentComposerPostId) ?? null;
+    commentComposerPostId == null
+      ? null
+      : posts.find(
+          (post) => normalizePostId(post.id) === commentComposerPostId
+        ) ?? null;
   const commentComposerPostRaw =
-    postCollection.find((post) => post.id === commentComposerPostId) ?? null;
+    commentComposerPostId == null
+      ? null
+      : postCollection.find(
+          (post) => normalizePostId(post.id) === commentComposerPostId
+        ) ?? null;
 
   const subscriptions = useMemo(() => {
     const map = new Map();
@@ -183,7 +203,7 @@ export default function HomePage({
   }, [posts, activeSubscriptionId]);
 
   useEffect(() => {
-    setSelectedPostId(activePostId ?? null);
+    setSelectedPostId(normalizePostId(activePostId));
   }, [activePostId]);
 
   useEffect(() => {
@@ -191,7 +211,10 @@ export default function HomePage({
       return;
     }
 
-    const exists = postCollection.some((post) => post.id === activePostId);
+    const normalizedActiveId = normalizePostId(activePostId);
+    const exists = postCollection.some(
+      (post) => normalizePostId(post.id) === normalizedActiveId
+    );
     if (!exists) {
       navigate("/home", { replace: true });
     }
@@ -238,12 +261,14 @@ export default function HomePage({
       return;
     }
 
-    if (post.id === selectedPostId && isInlineComposerVisible) {
+    const normalizedId = normalizePostId(post.id);
+
+    if (normalizedId === selectedPostId && isInlineComposerVisible) {
       inlineComposerRef.current?.focus();
       return;
     }
 
-    setCommentComposerPostId(post.id);
+    setCommentComposerPostId(normalizedId);
     setCommentValue("");
   };
 
@@ -354,7 +379,7 @@ export default function HomePage({
   };
 
   const handleSelectPost = (post) => {
-    const targetId = post?.id ?? null;
+    const targetId = normalizePostId(post?.id);
     setSelectedPostId(targetId);
 
     if (targetId) {
@@ -557,13 +582,14 @@ export default function HomePage({
           onLogout={handleLogout}
         />
 
-        <main
-          className={`${layoutStyles.mainColumn} ${styles.mainColumn}`.trim()}
-          aria-label="Noticias principales"
-        >
-          <section className={styles.feed}>
-            {!selectedPost ? (
-              <div className={styles.feedTimeline}>
+        <div className={layoutStyles.columns}>
+          <main
+            className={`${layoutStyles.mainColumn} ${styles.mainColumn}`.trim()}
+            aria-label="Noticias principales"
+          >
+            <section className={styles.feed}>
+              {!selectedPost ? (
+                <div className={styles.feedTimeline}>
                   <div className={styles.feedHeader}>
                     <span className={styles.feedTitle}>Inicio</span>
                     <button
@@ -654,17 +680,17 @@ export default function HomePage({
                 </div>
               )}
             </section>
-        </main>
+          </main>
 
-        <aside
-          className={`${layoutStyles.asideColumn} ${styles.insightsColumn}`.trim()}
-          aria-label="Panel de contexto"
-        >
-          <section className={styles.insightCard} aria-labelledby="home-trends-title">
-            <div className={styles.insightHeader}>
-              <h2 id="home-trends-title" className={styles.insightTitle}>
-                Tendencias del vecindario
-              </h2>
+          <aside
+            className={`${layoutStyles.asideColumn} ${styles.insightsColumn}`.trim()}
+            aria-label="Panel de contexto"
+          >
+            <section className={styles.insightCard} aria-labelledby="home-trends-title">
+              <div className={styles.insightHeader}>
+                <h2 id="home-trends-title" className={styles.insightTitle}>
+                  Tendencias del vecindario
+                </h2>
                 <button
                   type="button"
                   className={styles.insightLink}
@@ -716,8 +742,8 @@ export default function HomePage({
                 ))}
               </div>
             </section>
-
-        </aside>
+          </aside>
+        </div>
       </div>
 
       {commentComposerPost ? (
