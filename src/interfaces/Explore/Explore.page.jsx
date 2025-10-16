@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import styles from "./Explore.module.css";
@@ -19,12 +20,8 @@ const getInitials = (name) =>
     .join("")
     .toUpperCase();
 
-export default function ExplorePage({
-  activeSection,
-  onNavigateSection,
-  onLogout,
-  onRequestAddNews,
-}) {
+export default function ExplorePage({ onLogout, onRequestAddNews } = {}) {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("para-ti");
 
   const activeTimeline = useMemo(
@@ -34,8 +31,22 @@ export default function ExplorePage({
 
   const timelineEntries = activeTimeline.entries ?? [];
 
-  const handleNavigate = (label) => {
-    onNavigateSection?.(label);
+  const handleNavigate = (label, path) => {
+    if (path) {
+      return;
+    }
+
+    if (label === "Inicio") {
+      navigate("/home");
+      return;
+    }
+
+    if (label === "Explorar") {
+      navigate("/explore");
+      return;
+    }
+
+    console.info(`La sección ${label} estará disponible próximamente.`);
   };
 
   const handleLogout = () => {
@@ -50,17 +61,17 @@ export default function ExplorePage({
     <div className={`${layoutStyles.page} ${styles.explorePage}`}>
       <div className={`${layoutStyles.layout} ${styles.exploreLayout}`}>
         <NavigationSidebar
-          className={layoutStyles.sidebarRail}
-          activeSection={activeSection}
+          className={layoutStyles.navColumn}
           onNavigate={handleNavigate}
           onAddNews={handleAddNews}
           onLogout={handleLogout}
         />
 
-        <div
-          className={`${layoutStyles.contentRegion} ${styles.contentArea}`.trim()}
+        <main
+          className={`${layoutStyles.mainColumn} ${styles.mainRegion}`.trim()}
+          aria-label="Descubrimiento"
         >
-          <section className={styles.exploreFeed} aria-label="Descubrimiento">
+          <section className={styles.exploreFeed}>
             <div className={styles.scrollArea}>
               <header className={styles.pageHeader}>
                 <h1 className={styles.pageTitle}>Explorar</h1>
@@ -196,52 +207,55 @@ export default function ExplorePage({
               </div>
             </div>
           </section>
+        </main>
 
-          <aside className={styles.rightRail} aria-label="Comunidad">
-            <section className={styles.panel}>
-              <h2 className={styles.panelTitle}>Creadoras destacadas</h2>
-              <ul className={styles.voiceList}>
-                {communityVoices.map((voice) => (
-                  <li key={voice.id} className={styles.voiceItem}>
-                    <div
-                      className={styles.voiceAvatar}
-                      aria-hidden="true"
-                      style={{ "--voice-accent": voice.accent }}
-                    >
-                      {getInitials(voice.name)}
-                    </div>
-                    <div className={styles.voiceInfo}>
-                      <span className={styles.voiceName}>{voice.name}</span>
-                      <span className={styles.voiceHandle}>{voice.handle}</span>
-                      <p className={styles.voiceBio}>{voice.bio}</p>
-                    </div>
-                    <button type="button" className={styles.voiceAction}>
-                      Seguir
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              <button type="button" className={styles.showMoreLink}>
-                Ver todas las recomendaciones
-              </button>
-            </section>
+        <aside
+          className={`${layoutStyles.asideColumn} ${styles.rightRail}`.trim()}
+          aria-label="Comunidad"
+        >
+          <section className={styles.panel}>
+            <h2 className={styles.panelTitle}>Creadoras destacadas</h2>
+            <ul className={styles.voiceList}>
+              {communityVoices.map((voice) => (
+                <li key={voice.id} className={styles.voiceItem}>
+                  <div
+                    className={styles.voiceAvatar}
+                    aria-hidden="true"
+                    style={{ "--voice-accent": voice.accent }}
+                  >
+                    {getInitials(voice.name)}
+                  </div>
+                  <div className={styles.voiceInfo}>
+                    <span className={styles.voiceName}>{voice.name}</span>
+                    <span className={styles.voiceHandle}>{voice.handle}</span>
+                    <p className={styles.voiceBio}>{voice.bio}</p>
+                  </div>
+                  <button type="button" className={styles.voiceAction}>
+                    Seguir
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <button type="button" className={styles.showMoreLink}>
+              Ver todas las recomendaciones
+            </button>
+          </section>
 
-            <section className={styles.panel}>
-              <h2 className={styles.panelTitle}>Eventos en vivo</h2>
-              <ul className={styles.liveList}>
-                {livePanels.map((panel) => (
-                  <li key={panel.id} className={styles.liveItem}>
-                    <span className={styles.liveTitle}>{panel.title}</span>
-                    <span className={styles.liveMeta}>{panel.meta}</span>
-                  </li>
-                ))}
-              </ul>
-              <button type="button" className={styles.showMoreLink}>
-                Explorar agenda completa
-              </button>
-            </section>
-          </aside>
-        </div>
+          <section className={styles.panel}>
+            <h2 className={styles.panelTitle}>Eventos en vivo</h2>
+            <ul className={styles.liveList}>
+              {livePanels.map((panel) => (
+                <li key={panel.id} className={styles.liveItem}>
+                  <span className={styles.liveTitle}>{panel.title}</span>
+                  <span className={styles.liveMeta}>{panel.meta}</span>
+                </li>
+              ))}
+            </ul>
+            <button type="button" className={styles.showMoreLink}>
+              Explorar agenda completa
+            </button>
+          </section>
+        </aside>
       </div>
     </div>
   );

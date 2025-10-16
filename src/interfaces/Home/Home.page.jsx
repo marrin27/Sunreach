@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import styles from "./Home.module.css";
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
@@ -104,11 +105,11 @@ function decoratePost(post, currentNow) {
 
 export default function HomePage({
   onLogout,
-  activeSection = "Inicio",
-  onNavigateSection,
   shouldOpenComposer = false,
   onComposerIntentHandled,
+  activePostId = null,
 } = {}) {
+  const navigate = useNavigate();
   const [postCollection, setPostCollection] = useState([]);
   const [isLoadingPosts, setIsLoadingPosts] = useState(true);
   const [postsError, setPostsError] = useState(null);
@@ -124,7 +125,7 @@ export default function HomePage({
   const [isAddingLink, setIsAddingLink] = useState(false);
   const [linkValue, setLinkValue] = useState("");
   const [attachmentError, setAttachmentError] = useState(false);
-  const [selectedPostId, setSelectedPostId] = useState(null);
+  const [selectedPostId, setSelectedPostId] = useState(() => activePostId ?? null);
   const [commentComposerPostId, setCommentComposerPostId] = useState(null);
   const [commentValue, setCommentValue] = useState("");
   const inlineComposerRef = useRef(null);
@@ -186,7 +187,20 @@ export default function HomePage({
     });
   }, [posts, activeSubscriptionId]);
 
-  const isHomeActive = activeSection === "Inicio";
+  useEffect(() => {
+    setSelectedPostId(activePostId ?? null);
+  }, [activePostId]);
+
+  useEffect(() => {
+    if (!activePostId || isLoadingPosts) {
+      return;
+    }
+
+    const exists = postCollection.some((post) => post.id === activePostId);
+    if (!exists) {
+      navigate("/home", { replace: true });
+    }
+  }, [activePostId, isLoadingPosts, postCollection, navigate]);
 
   useEffect(() => {
     let isActive = true;
@@ -244,9 +258,18 @@ export default function HomePage({
     setCommentValue("");
   };
 
-  const handleNavClick = (label) => {
-    if (label === "Inicio" || label === "Explorar") {
-      onNavigateSection?.(label);
+  const handleNavClick = (label, path) => {
+    if (path) {
+      return;
+    }
+
+    if (label === "Inicio") {
+      navigate("/home");
+      return;
+    }
+
+    if (label === "Explorar") {
+      navigate("/explore");
       return;
     }
 
@@ -336,7 +359,14 @@ export default function HomePage({
   };
 
   const handleSelectPost = (post) => {
-    setSelectedPostId(post?.id ?? null);
+    const targetId = post?.id ?? null;
+    setSelectedPostId(targetId);
+
+    if (targetId) {
+      navigate(`/home/post/${targetId}`);
+    } else {
+      navigate("/home");
+    }
   };
 
   const handleClosePostDetail = () => {
@@ -344,6 +374,7 @@ export default function HomePage({
     handleCloseCommentComposer();
     setInlineCommentValue("");
     setInlineComposerVisible(true);
+    navigate("/home");
   };
 
   const handleAddMediaClick = () => {
@@ -426,13 +457,6 @@ export default function HomePage({
 
   const hasAttachments = mediaItems.length > 0 || linkItems.length > 0;
   const canPublish = Boolean(contentValue.trim()) && hasAttachments;
-
-  useEffect(() => {
-    if (!isHomeActive) {
-      setSelectedPostId(null);
-      handleCloseCommentComposer();
-    }
-  }, [isHomeActive]);
 
   useEffect(() => {
     setInlineCommentValue("");
@@ -532,20 +556,19 @@ export default function HomePage({
     <div className={`${layoutStyles.page} ${styles.homePage}`}>
       <div className={`${layoutStyles.layout} ${styles.homeLayout}`}>
         <NavigationSidebar
-          className={layoutStyles.sidebarRail}
-          activeSection={activeSection}
+          className={layoutStyles.navColumn}
           onNavigate={handleNavClick}
           onAddNews={handleOpenModal}
           onLogout={handleLogout}
         />
 
-        <div
-          className={`${layoutStyles.contentRegion} ${styles.contentArea}`.trim()}
+        <main
+          className={`${layoutStyles.mainColumn} ${styles.mainColumn}`.trim()}
+          aria-label="Noticias principales"
         >
-          <div className={styles.mainColumn}>
-            <section className={styles.feed}>
-              {!selectedPost ? (
-                <div className={styles.feedTimeline}>
+          <section className={styles.feed}>
+            {!selectedPost ? (
+              <div className={styles.feedTimeline}>
                   <div className={styles.feedHeader}>
                     <span className={styles.feedTitle}>Inicio</span>
                     <button
@@ -636,18 +659,21 @@ export default function HomePage({
                 </div>
               )}
             </section>
-          </div>
+        </main>
 
-          <aside className={styles.insightsColumn} aria-label="Panel de contexto">
-            <section className={styles.insightCard} aria-labelledby="home-trends-title">
-              <div className={styles.insightHeader}>
-                <h2 id="home-trends-title" className={styles.insightTitle}>
-                  Tendencias del vecindario
-                </h2>
+        <aside
+          className={`${layoutStyles.asideColumn} ${styles.insightsColumn}`.trim()}
+          aria-label="Panel de contexto"
+        >
+          <section className={styles.insightCard} aria-labelledby="home-trends-title">
+            <div className={styles.insightHeader}>
+              <h2 id="home-trends-title" className={styles.insightTitle}>
+                Tendencias del vecindario
+              </h2>
                 <button
                   type="button"
                   className={styles.insightLink}
-                  onClick={() => handleNavClick("Explorar")}
+                  onClick={() => navigate("/explore")}
                 >
                   Ver más
                   <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
@@ -696,11 +722,10 @@ export default function HomePage({
               </div>
             </section>
 
-          </aside>
-        </div>
+        </aside>
       </div>
 
-      {isHomeActive && commentComposerPost ? (
+      {commentComposerPost ? (
         <div
           className={styles.commentModalOverlay}
           role="presentation"

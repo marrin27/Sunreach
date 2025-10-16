@@ -1,3 +1,5 @@
+import { NavLink } from "react-router-dom";
+
 import { NAV_ITEMS } from "../../shared/constants/navigation";
 import styles from "./NavigationSidebar.module.css";
 
@@ -23,16 +25,40 @@ export function NavigationSidebar({
       <nav aria-label="Secciones principales">
         <ul className={styles.navList}>
           {navItems.map((item) => {
-            const isActive = item.label === activeSection;
+            const isActiveFallback = item.label === activeSection;
+            if (item.path) {
+              return (
+                <li key={item.label}>
+                  <NavLink
+                    to={item.path}
+                    className={({ isActive }) =>
+                      [
+                        styles.navItem,
+                        (isActive || isActiveFallback) ? styles.navItemActive : "",
+                      ]
+                        .filter(Boolean)
+                        .join(" ")
+                    }
+                    onClick={() => onNavigate?.(item.label, item.path)}
+                    aria-label={item.label}
+                    title={item.label}
+                  >
+                    <i className={item.icon} aria-hidden="true"></i>
+                    <span>{item.label}</span>
+                  </NavLink>
+                </li>
+              );
+            }
+
             return (
               <li key={item.label}>
                 <button
                   type="button"
                   className={`${styles.navItem} ${
-                    isActive ? styles.navItemActive : ""
+                    isActiveFallback ? styles.navItemActive : ""
                   }`.trim()}
                   onClick={() => onNavigate?.(item.label)}
-                  aria-current={isActive ? "page" : undefined}
+                  aria-current={isActiveFallback ? "page" : undefined}
                   aria-label={item.label}
                   title={item.label}
                 >
