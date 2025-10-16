@@ -7,29 +7,9 @@
 }
 
 .contentArea {
-  display: grid;
-  grid-template-columns: minmax(0, 720px) minmax(280px, 360px);
-  gap: 32px;
-  align-items: flex-start;
-  height: 100%;
-  min-height: 0;
-}
-
-.mainColumn {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  height: 100%;
-  gap: 24px;
-}
-
-.insightsColumn {
-  position: sticky;
-  top: var(--layout-offset, 24px);
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  align-self: stretch;
+  --three-column-gap: 32px;
+  --three-column-main-gap: 24px;
+  --three-column-aside-gap: 24px;
 }
 
 .insightCard {
@@ -1206,23 +1186,13 @@
 /* ========================================
    Responsive adjustments
    ======================================== */
-@media (max-width: 1280px) {
-  .contentArea {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .insightsColumn {
-    display: none;
-  }
-}
-
 @media (max-width: 768px) {
   .homePage {
     padding: 16px;
   }
 
   .contentArea {
-    gap: 24px;
+    --three-column-gap-mobile: 24px;
   }
 
   .postCard {
