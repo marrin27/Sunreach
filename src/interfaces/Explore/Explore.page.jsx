@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import styles from "./Explore.module.css";
@@ -19,12 +20,8 @@ const getInitials = (name) =>
     .join("")
     .toUpperCase();
 
-export default function ExplorePage({
-  activeSection,
-  onNavigateSection,
-  onLogout,
-  onRequestAddNews,
-}) {
+export default function ExplorePage({ onLogout, onRequestAddNews } = {}) {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("para-ti");
 
   const activeTimeline = useMemo(
@@ -34,8 +31,22 @@ export default function ExplorePage({
 
   const timelineEntries = activeTimeline.entries ?? [];
 
-  const handleNavigate = (label) => {
-    onNavigateSection?.(label);
+  const handleNavigate = (label, path) => {
+    if (path) {
+      return;
+    }
+
+    if (label === "Inicio") {
+      navigate("/home");
+      return;
+    }
+
+    if (label === "Explorar") {
+      navigate("/explore");
+      return;
+    }
+
+    console.info(`La sección ${label} estará disponible próximamente.`);
   };
 
   const handleLogout = () => {
@@ -51,7 +62,6 @@ export default function ExplorePage({
       <div className={`${layoutStyles.layout} ${styles.exploreLayout}`}>
         <NavigationSidebar
           className={layoutStyles.navColumn}
-          activeSection={activeSection}
           onNavigate={handleNavigate}
           onAddNews={handleAddNews}
           onLogout={handleLogout}
