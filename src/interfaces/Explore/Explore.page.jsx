@@ -61,17 +61,20 @@ export default function ExplorePage({ onLogout, onRequestAddNews } = {}) {
     <div className={`${layoutStyles.page} ${styles.explorePage}`}>
       <div className={`${layoutStyles.layout} ${styles.exploreLayout}`}>
         <NavigationSidebar
-          className={layoutStyles.navColumn}
+          className={layoutStyles.sidebarRail}
           onNavigate={handleNavigate}
           onAddNews={handleAddNews}
           onLogout={handleLogout}
         />
 
-        <div className={layoutStyles.columns}>
-          <main
-            className={`${layoutStyles.mainColumn} ${styles.mainRegion}`.trim()}
-            aria-label="Descubrimiento"
-          >
+        <div
+          className={`${layoutStyles.contentRegion} ${styles.contentArea}`.trim()}
+        >
+          <div className={layoutStyles.columns}>
+            <main
+              className={`${layoutStyles.mainColumn} ${styles.mainRegion}`.trim()}
+              aria-label="Descubrimiento"
+            >
             <section className={styles.exploreFeed}>
               <div className={styles.scrollArea}>
                 <header className={styles.pageHeader}>
@@ -257,6 +260,7 @@ export default function ExplorePage({ onLogout, onRequestAddNews } = {}) {
               </button>
             </section>
           </aside>
+          </div>
         </div>
       </div>
     </div>

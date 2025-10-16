@@ -576,17 +576,20 @@ export default function HomePage({
     <div className={`${layoutStyles.page} ${styles.homePage}`}>
       <div className={`${layoutStyles.layout} ${styles.homeLayout}`}>
         <NavigationSidebar
-          className={layoutStyles.navColumn}
+          className={layoutStyles.sidebarRail}
           onNavigate={handleNavClick}
           onAddNews={handleOpenModal}
           onLogout={handleLogout}
         />
 
-        <div className={layoutStyles.columns}>
-          <main
-            className={`${layoutStyles.mainColumn} ${styles.mainColumn}`.trim()}
-            aria-label="Noticias principales"
-          >
+        <div
+          className={`${layoutStyles.contentRegion} ${styles.contentArea}`.trim()}
+        >
+          <div className={layoutStyles.columns}>
+            <main
+              className={`${layoutStyles.mainColumn} ${styles.mainColumn}`.trim()}
+              aria-label="Noticias principales"
+            >
             <section className={styles.feed}>
               {!selectedPost ? (
                 <div className={styles.feedTimeline}>
@@ -743,6 +746,7 @@ export default function HomePage({
               </div>
             </section>
           </aside>
+          </div>
         </div>
       </div>
 

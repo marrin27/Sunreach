@@ -4,10 +4,14 @@
 
 .homeLayout {
   --layout-gap: 36px;
-  --main-max-width: 720px;
-  --aside-min-width: 280px;
-  --aside-max-width: 360px;
-  --aside-gap: 24px;
+}
+
+.contentArea {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  height: 100%;
+  min-height: 0;
 }
 
 .mainColumn {
