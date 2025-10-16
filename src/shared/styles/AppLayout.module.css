@@ -25,7 +25,9 @@
   --layout-gap: 36px;
   --layout-offset: var(--page-padding-y);
   display: grid;
-  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  grid-template-columns: var(--sidebar-width)
+    minmax(0, var(--main-max-width))
+    minmax(var(--aside-min-width), var(--aside-max-width));
   gap: var(--layout-gap);
   width: min(1440px, 100%);
   align-items: flex-start;
@@ -64,9 +66,41 @@
   min-width: 0;
 }
 
+.asideColumn {
+  position: sticky;
+  top: var(--layout-offset, 24px);
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--aside-gap, 24px);
+  max-height: calc(100vh - (var(--layout-offset, 24px) * 2));
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.asideColumn::-webkit-scrollbar {
+  width: 8px;
+}
+
+.asideColumn::-webkit-scrollbar-thumb {
+  background-color: rgba(15, 23, 42, 0.16);
+  border-radius: 999px;
+}
+
+.asideColumn:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(15, 23, 42, 0.26);
+}
+
 @media (max-width: 1400px) {
   .layout {
     width: min(1320px, 100%);
+  }
+}
+
+@media (max-width: 1360px) {
+  .layout {
+    --main-max-width: 640px;
+    --aside-max-width: 340px;
   }
 }
 
@@ -78,6 +112,10 @@
 
   .columns {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .asideColumn {
+    display: none;
   }
 
   .asideColumn {
@@ -116,5 +154,12 @@
 
   .columns {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .asideColumn {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
   }
 }
