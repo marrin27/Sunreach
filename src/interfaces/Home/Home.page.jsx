@@ -532,20 +532,20 @@ export default function HomePage({
     <div className={`${layoutStyles.page} ${styles.homePage}`}>
       <div className={`${layoutStyles.layout} ${styles.homeLayout}`}>
         <NavigationSidebar
-          className={layoutStyles.sidebarRail}
+          className={layoutStyles.navColumn}
           activeSection={activeSection}
           onNavigate={handleNavClick}
           onAddNews={handleOpenModal}
           onLogout={handleLogout}
         />
 
-        <div
-          className={`${layoutStyles.contentRegion} ${styles.contentArea}`.trim()}
+        <main
+          className={`${layoutStyles.mainColumn} ${styles.mainColumn}`.trim()}
+          aria-label="Noticias principales"
         >
-          <div className={styles.mainColumn}>
-            <section className={styles.feed}>
-              {!selectedPost ? (
-                <div className={styles.feedTimeline}>
+          <section className={styles.feed}>
+            {!selectedPost ? (
+              <div className={styles.feedTimeline}>
                   <div className={styles.feedHeader}>
                     <span className={styles.feedTitle}>Inicio</span>
                     <button
@@ -636,14 +636,17 @@ export default function HomePage({
                 </div>
               )}
             </section>
-          </div>
+        </main>
 
-          <aside className={styles.insightsColumn} aria-label="Panel de contexto">
-            <section className={styles.insightCard} aria-labelledby="home-trends-title">
-              <div className={styles.insightHeader}>
-                <h2 id="home-trends-title" className={styles.insightTitle}>
-                  Tendencias del vecindario
-                </h2>
+        <aside
+          className={`${layoutStyles.asideColumn} ${styles.insightsColumn}`.trim()}
+          aria-label="Panel de contexto"
+        >
+          <section className={styles.insightCard} aria-labelledby="home-trends-title">
+            <div className={styles.insightHeader}>
+              <h2 id="home-trends-title" className={styles.insightTitle}>
+                Tendencias del vecindario
+              </h2>
                 <button
                   type="button"
                   className={styles.insightLink}
@@ -696,8 +699,7 @@ export default function HomePage({
               </div>
             </section>
 
-          </aside>
-        </div>
+        </aside>
       </div>
 
       {isHomeActive && commentComposerPost ? (
