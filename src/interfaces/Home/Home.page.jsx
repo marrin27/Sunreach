@@ -13,7 +13,6 @@ import {
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import {
   CURRENT_USER,
-  HOME_BULLETINS,
   HOME_SOURCES,
   HOME_TRENDS,
 } from "./Home.data";
