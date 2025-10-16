@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
+import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./Explore.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import {
@@ -58,12 +59,13 @@ export default function ExplorePage({
         />
 
         <div
-          className={`${layoutStyles.contentRegion} ${styles.contentArea}`.trim()}
+          className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
         >
-          <section className={styles.exploreFeed} aria-label="Descubrimiento">
-            <div className={styles.scrollArea}>
-              <header className={styles.pageHeader}>
-                <h1 className={styles.pageTitle}>Explorar</h1>
+          <div className={threeColumnStyles.threeColumnMain}>
+            <section className={styles.exploreFeed} aria-label="Descubrimiento">
+              <div className={styles.scrollArea}>
+                <header className={styles.pageHeader}>
+                  <h1 className={styles.pageTitle}>Explorar</h1>
                 <label className={styles.search}>
                   <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                   <input
@@ -195,9 +197,13 @@ export default function ExplorePage({
                 </div>
               </div>
             </div>
-          </section>
+            </section>
+          </div>
 
-          <aside className={styles.rightRail} aria-label="Comunidad">
+          <aside
+            className={`${threeColumnStyles.threeColumnAside} ${styles.rightRail}`.trim()}
+            aria-label="Comunidad"
+          >
             <section className={styles.panel}>
               <h2 className={styles.panelTitle}>Creadoras destacadas</h2>
               <ul className={styles.voiceList}>
