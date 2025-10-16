@@ -2,21 +2,19 @@
    Explore layout
    ======================================== */
 .exploreLayout {
-  width: min(1440px, 100%);
+  --layout-gap: 36px;
+}
+
+.contentArea {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  height: 100%;
+  min-height: 0;
 }
 
 .explorePage {
   overflow-x: hidden;
-}
-
-.contentArea {
-  display: grid;
-  grid-template-columns: minmax(0, 720px) minmax(320px, 360px);
-  gap: 40px;
-  align-items: flex-start;
-  height: 100%;
-  padding: 0 24px 64px;
-  min-height: 0;
 }
 
 .exploreFeed {
@@ -29,12 +27,23 @@
   box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
   overflow: hidden;
   min-height: 0;
+  width: 100%;
+  max-width: 720px;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 .scrollArea {
   display: flex;
   flex-direction: column;
   gap: 0;
+  flex: 1;
+  min-height: 0;
+}
+
+.mainRegion {
+  gap: 32px;
+  min-width: 0;
 }
 
 .pageHeader {
@@ -386,9 +395,8 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  position: sticky;
-  top: calc(var(--layout-offset, 24px) + 72px);
-  padding-right: 8px;
+  margin-top: 72px;
+  min-width: 0;
 }
 
 .panel {
@@ -557,19 +565,15 @@
    Responsive adjustments
    ======================================== */
 @media (max-width: 1360px) {
-  .contentArea {
-    grid-template-columns: minmax(0, 640px) minmax(280px, 340px);
-    gap: 32px;
+  .exploreLayout {
+    --main-max-width: 640px;
+    --aside-max-width: 340px;
   }
 }
 
 @media (max-width: 1280px) {
   .exploreLayout {
-    width: min(1180px, 100%);
-  }
-
-  .contentArea {
-    grid-template-columns: minmax(0, 1fr);
+    --main-max-width: 100%;
   }
 
   .rightRail {
@@ -578,11 +582,6 @@
 }
 
 @media (max-width: 900px) {
-  .contentArea {
-    padding: 0 16px 48px;
-    gap: 24px;
-  }
-
   .exploreFeed {
     border-radius: 28px;
   }
@@ -616,10 +615,6 @@
 }
 
 @media (max-width: 640px) {
-  .contentArea {
-    padding: 0 12px 40px;
-  }
-
   .tablist {
     gap: 16px;
   }
