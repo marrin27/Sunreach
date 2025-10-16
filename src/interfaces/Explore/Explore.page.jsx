@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "../../shared/router";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import styles from "./Explore.module.css";

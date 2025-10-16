@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink } from "../../shared/router";
 
 import { NAV_ITEMS } from "../../shared/constants/navigation";
 import styles from "./NavigationSidebar.module.css";

@@ -5,7 +5,7 @@ import {
   Routes,
   useNavigate,
   useParams,
-} from "react-router-dom";
+} from "../shared/router";
 
 const LoginPage = lazy(() => import("../interfaces/Login"));
 const HomePage = lazy(() => import("../interfaces/Home"));

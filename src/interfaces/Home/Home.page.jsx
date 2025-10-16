@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "../../shared/router";
 
 import styles from "./Home.module.css";
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
@@ -11,12 +11,7 @@ import {
   listPosts,
 } from "./home.api";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
-import {
-  CURRENT_USER,
-  HOME_BULLETINS,
-  HOME_SOURCES,
-  HOME_TRENDS,
-} from "./Home.data";
+import { CURRENT_USER, HOME_SOURCES, HOME_TRENDS } from "./Home.data";
 
 
 function SubscriptionBar({
