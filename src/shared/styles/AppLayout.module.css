@@ -38,10 +38,14 @@
 }
 
 .contentRegion {
+  min-height: 0;
+  padding-right: 8px;
+}
+
+.contentRegionScrollable {
   height: calc(100vh - (var(--layout-offset, 24px) * 2));
   min-height: 0;
   overflow-y: auto;
-  padding-right: 8px;
 }
 
 .contentRegion::-webkit-scrollbar {
@@ -109,5 +113,10 @@
     height: auto;
     overflow: visible;
     padding-right: 0;
+  }
+
+  .contentRegionScrollable {
+    height: auto;
+    overflow: visible;
   }
 }
