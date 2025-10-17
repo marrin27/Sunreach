@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import styles from "./Home.module.css";
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
+import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import { Post } from "../../components/Post";
 import { formatRelativeTime } from "../../shared/utils/date";
 import {
@@ -540,9 +541,9 @@ export default function HomePage({
         />
 
         <div
-          className={`${layoutStyles.contentRegion} ${styles.contentArea}`.trim()}
+          className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
         >
-          <div className={styles.mainColumn}>
+          <div className={threeColumnStyles.threeColumnMain}>
             <section className={styles.feed}>
               {!selectedPost ? (
                 <div className={styles.feedTimeline}>
@@ -608,15 +609,13 @@ export default function HomePage({
                       <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
                     </button>
                     <span className={styles.postDetailTitle}>Noticia</span>
-                    {!isInlineComposerVisible ? (
-                      <button
-                        type="button"
-                        className={styles.postDetailReplyButton}
-                        onClick={() => handleOpenCommentComposer(selectedPost)}
-                      >
-                        Comentar
-                      </button>
-                    ) : null}
+                    <button
+                      type="button"
+                      className={styles.postDetailReplyButton}
+                      onClick={() => handleOpenCommentComposer(selectedPost)}
+                    >
+                      Comentar
+                    </button>
                   </header>
                   <div className={styles.postDetailContent}>
                     <div className={styles.postDetailScroll}>
@@ -638,7 +637,10 @@ export default function HomePage({
             </section>
           </div>
 
-          <aside className={styles.insightsColumn} aria-label="Panel de contexto">
+          <aside
+            className={threeColumnStyles.threeColumnAside}
+            aria-label="Panel de contexto"
+          >
             <section className={styles.insightCard} aria-labelledby="home-trends-title">
               <div className={styles.insightHeader}>
                 <h2 id="home-trends-title" className={styles.insightTitle}>
