@@ -248,8 +248,8 @@
 .postDetail {
   display: flex;
   flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
+  height: 100%;
+  --post-detail-sticky-offset: calc(40px + 32px);
   overflow-x: hidden;
   overflow-y: auto;
   scroll-behavior: smooth;
