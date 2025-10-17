@@ -345,7 +345,8 @@
 }
 
 .feedTitle {
-  font-size: 1.45rem;
+  margin: 0;
+  font-size: 1.6rem;
   font-weight: 700;
   color: var(--secondary-color);
 }
