@@ -47,6 +47,15 @@ export default function ExplorePage({
     onRequestAddNews?.();
   };
 
+  const contentRegionClassName = [
+    layoutStyles.contentRegion,
+    layoutStyles.contentRegionScrollable,
+    threeColumnStyles.threeColumnLayout,
+    styles.contentArea,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
     <div className={`${layoutStyles.page} ${styles.explorePage}`}>
       <div className={`${layoutStyles.layout} ${styles.exploreLayout}`}>
@@ -58,9 +67,7 @@ export default function ExplorePage({
           onLogout={handleLogout}
         />
 
-        <div
-          className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
-        >
+        <div className={contentRegionClassName}>
           <div className={threeColumnStyles.threeColumnMain}>
             <section className={styles.exploreFeed} aria-label="Descubrimiento">
               <div className={styles.scrollArea}>

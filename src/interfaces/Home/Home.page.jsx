@@ -187,6 +187,17 @@ export default function HomePage({
   }, [posts, activeSubscriptionId]);
 
   const isHomeActive = activeSection === "Inicio";
+  const isDetailView = Boolean(selectedPost);
+  const contentRegionClassName = [
+    layoutStyles.contentRegion,
+    isDetailView
+      ? styles.contentRegionDetail
+      : layoutStyles.contentRegionScrollable,
+    threeColumnStyles.threeColumnLayout,
+    styles.contentArea,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   useEffect(() => {
     let isActive = true;
@@ -539,9 +550,7 @@ export default function HomePage({
           onLogout={handleLogout}
         />
 
-        <div
-          className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
-        >
+        <div className={contentRegionClassName}>
           <div className={threeColumnStyles.threeColumnMain}>
             <section className={styles.feed}>
               {!selectedPost ? (

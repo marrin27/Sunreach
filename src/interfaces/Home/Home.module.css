@@ -220,7 +220,8 @@
 .feedTimeline {
   display: flex;
   flex-direction: column;
-  height: 100%;
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
 }
 
@@ -247,23 +248,24 @@
 .postDetail {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  overflow-x: hidden;
-  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
 }
 
 .postDetailHeader {
   position: sticky;
-  top: 0;
+  top: var(--layout-offset, 24px);
   z-index: 12;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 16px 24px;
+  padding: 12px 24px 16px;
   border-bottom: 1px solid var(--border-color);
-  background-color: #fff;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
   flex-shrink: 0;
 }
 
@@ -331,7 +333,12 @@
   overflow-y: auto;
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
-  padding-bottom: 40px;
+  padding: 8px 24px 40px;
+}
+
+.contentRegionDetail {
+  height: calc(100vh - (var(--layout-offset, 24px) * 2));
+  min-height: 0;
 }
 
 /* ========================================
@@ -1234,6 +1241,19 @@
 }
 
 @media (max-width: 600px) {
+  .contentRegionDetail {
+    height: auto;
+  }
+
+  .postDetailHeader {
+    top: 0;
+    padding: 16px 20px;
+  }
+
+  .postDetailScroll {
+    padding: 8px 20px 32px;
+  }
+
   .feed {
     border-left: none;
     border-right: none;
