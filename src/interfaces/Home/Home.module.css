@@ -250,7 +250,8 @@
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
 }
@@ -329,10 +330,7 @@
 
 .postDetailScroll {
   flex: 1;
-  overflow-x: hidden;
-  overflow-y: auto;
-  scroll-behavior: smooth;
-  scrollbar-gutter: stable;
+  min-height: 0;
   padding: 8px 24px 40px;
 }
 
