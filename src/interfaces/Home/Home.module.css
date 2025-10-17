@@ -327,10 +327,6 @@
 
 .postDetailScroll {
   flex: 1;
-  overflow-x: hidden;
-  overflow-y: auto;
-  scroll-behavior: smooth;
-  scrollbar-gutter: stable;
   padding-bottom: 40px;
 }
 
