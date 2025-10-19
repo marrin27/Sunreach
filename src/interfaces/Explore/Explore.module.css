@@ -393,8 +393,13 @@
    ======================================== */
 .rightRail {
   --three-column-aside-gap: 24px;
-  --three-column-aside-offset: calc(var(--layout-offset, 24px) + 72px);
   padding-right: 8px;
+}
+
+.rightRailContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--three-column-aside-gap, 24px);
 }
 
 .panel {

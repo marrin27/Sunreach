@@ -639,7 +639,7 @@ export default function HomePage({
           </div>
 
           <aside
-            className={threeColumnStyles.threeColumnAside}
+            className={`${threeColumnStyles.threeColumnAside} ${threeColumnStyles.threeColumnAsideSticky}`.trim()}
             aria-label="Panel de contexto"
           >
             <section className={styles.insightCard} aria-labelledby="home-trends-title">
