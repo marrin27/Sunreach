@@ -30,7 +30,7 @@ export default function ExplorePage({
   const pageHeaderRef = useRef(null);
   const tablistRef = useRef(null);
   const asideContainerRef = useRef(null);
-  const [asideOffset, setAsideOffset] = useState(null);
+  const [isAsideStickyReady, setAsideStickyReady] = useState(false);
 
   useLayoutEffect(() => {
     if (typeof window === "undefined") {
@@ -39,18 +39,38 @@ export default function ExplorePage({
 
     const headerElement = pageHeaderRef.current;
     const tablistElement = tablistRef.current;
+    const stickyContainer = asideContainerRef.current;
 
-    if (!headerElement && !tablistElement) {
+    if (!stickyContainer) {
+      setAsideStickyReady(false);
       return undefined;
     }
 
     const observedElements = [headerElement, tablistElement].filter(Boolean);
 
     if (observedElements.length === 0) {
+      stickyContainer.style.removeProperty("--three-column-aside-offset");
+      setAsideStickyReady(false);
       return undefined;
     }
 
     let animationFrame = null;
+    let lastOffset = null;
+    let isEffectActive = true;
+
+    const updateStickyState = (shouldEnable) => {
+      if (!isEffectActive) {
+        return;
+      }
+
+      setAsideStickyReady((previous) => {
+        if (previous === shouldEnable) {
+          return previous;
+        }
+
+        return shouldEnable;
+      });
+    };
 
     const updateOffset = () => {
       if (animationFrame) {
@@ -62,23 +82,31 @@ export default function ExplorePage({
           return total + element.getBoundingClientRect().height;
         }, 0);
 
-        const nextOffset = totalHeight > 0 ? totalHeight : null;
+        if (!Number.isFinite(totalHeight)) {
+          stickyContainer.style.removeProperty("--three-column-aside-offset");
+          updateStickyState(false);
+          lastOffset = null;
+          return;
+        }
 
-        setAsideOffset((previous) => {
-          if (
-            typeof previous === "number" &&
-            typeof nextOffset === "number" &&
-            Math.abs(previous - nextOffset) < 0.5
-          ) {
-            return previous;
-          }
+        const nextOffset = Math.max(totalHeight, 0);
 
-          if (previous === null && nextOffset === null) {
-            return previous;
-          }
+        if (
+          typeof lastOffset === "number" &&
+          Math.abs(lastOffset - nextOffset) < 0.5
+        ) {
+          updateStickyState(true);
+          return;
+        }
 
-          return nextOffset;
-        });
+        lastOffset = nextOffset;
+
+        stickyContainer.style.setProperty(
+          "--three-column-aside-offset",
+          `${nextOffset}px`
+        );
+
+        updateStickyState(true);
       });
     };
 
@@ -106,37 +134,23 @@ export default function ExplorePage({
       } else {
         window.removeEventListener("resize", updateOffset);
       }
+
+      stickyContainer.style.removeProperty("--three-column-aside-offset");
+      lastOffset = null;
+      updateStickyState(false);
+      isEffectActive = false;
     };
-  }, []);
-
-  useLayoutEffect(() => {
-    const asideContainer = asideContainerRef.current;
-
-    if (!asideContainer || typeof asideOffset !== "number") {
-      return undefined;
-    }
-
-    const safeOffset = Math.max(asideOffset, 0);
-
-    asideContainer.style.setProperty(
-      "--three-column-aside-offset",
-      `${safeOffset}px`
-    );
-
-    return () => {
-      asideContainer.style.removeProperty("--three-column-aside-offset");
-    };
-  }, [asideOffset]);
+  }, [activeTab]);
 
   const asideContainerClassName = useMemo(() => {
     const classes = [styles.rightRailStickyContainer];
 
-    if (typeof asideOffset === "number") {
+    if (isAsideStickyReady) {
       classes.push(threeColumnStyles.threeColumnAsideSticky);
     }
 
     return classes.join(" ");
-  }, [asideOffset]);
+  }, [isAsideStickyReady]);
 
   const activeTimeline = useMemo(
     () => exploreTimelines[activeTab] ?? exploreTimelines["para-ti"],
