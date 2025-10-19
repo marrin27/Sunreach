@@ -29,7 +29,7 @@ export default function ExplorePage({
   const [activeTab, setActiveTab] = useState("para-ti");
   const pageHeaderRef = useRef(null);
   const tablistRef = useRef(null);
-  const asideContentRef = useRef(null);
+  const asideContainerRef = useRef(null);
   const [asideOffset, setAsideOffset] = useState(null);
 
   useLayoutEffect(() => {
@@ -110,26 +110,26 @@ export default function ExplorePage({
   }, []);
 
   useLayoutEffect(() => {
-    const asideContent = asideContentRef.current;
+    const asideContainer = asideContainerRef.current;
 
-    if (!asideContent || typeof asideOffset !== "number") {
+    if (!asideContainer || typeof asideOffset !== "number") {
       return undefined;
     }
 
     const safeOffset = Math.max(asideOffset, 0);
 
-    asideContent.style.setProperty(
+    asideContainer.style.setProperty(
       "--three-column-aside-offset",
       `${safeOffset}px`
     );
 
     return () => {
-      asideContent.style.removeProperty("--three-column-aside-offset");
+      asideContainer.style.removeProperty("--three-column-aside-offset");
     };
   }, [asideOffset]);
 
-  const asideContentClassName = useMemo(() => {
-    const classes = [styles.rightRailContent];
+  const asideContainerClassName = useMemo(() => {
+    const classes = [styles.rightRailStickyContainer];
 
     if (typeof asideOffset === "number") {
       classes.push(threeColumnStyles.threeColumnAsideSticky);
@@ -318,51 +318,53 @@ export default function ExplorePage({
             aria-label="Comunidad"
           >
             <div
-              className={asideContentClassName}
-              ref={asideContentRef}
+              className={asideContainerClassName}
+              ref={asideContainerRef}
             >
-              <section className={styles.panel}>
-                <h2 className={styles.panelTitle}>Creadoras destacadas</h2>
-                <ul className={styles.voiceList}>
-                  {communityVoices.map((voice) => (
-                    <li key={voice.id} className={styles.voiceItem}>
-                      <div
-                        className={styles.voiceAvatar}
-                        aria-hidden="true"
-                        style={{ "--voice-accent": voice.accent }}
-                      >
-                        {getInitials(voice.name)}
-                      </div>
-                      <div className={styles.voiceInfo}>
-                        <span className={styles.voiceName}>{voice.name}</span>
-                        <span className={styles.voiceHandle}>{voice.handle}</span>
-                        <p className={styles.voiceBio}>{voice.bio}</p>
-                      </div>
-                      <button type="button" className={styles.voiceAction}>
-                        Seguir
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-                <button type="button" className={styles.showMoreLink}>
-                  Ver todas las recomendaciones
-                </button>
-              </section>
+              <div className={styles.rightRailContent}>
+                <section className={styles.panel}>
+                  <h2 className={styles.panelTitle}>Creadoras destacadas</h2>
+                  <ul className={styles.voiceList}>
+                    {communityVoices.map((voice) => (
+                      <li key={voice.id} className={styles.voiceItem}>
+                        <div
+                          className={styles.voiceAvatar}
+                          aria-hidden="true"
+                          style={{ "--voice-accent": voice.accent }}
+                        >
+                          {getInitials(voice.name)}
+                        </div>
+                        <div className={styles.voiceInfo}>
+                          <span className={styles.voiceName}>{voice.name}</span>
+                          <span className={styles.voiceHandle}>{voice.handle}</span>
+                          <p className={styles.voiceBio}>{voice.bio}</p>
+                        </div>
+                        <button type="button" className={styles.voiceAction}>
+                          Seguir
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                  <button type="button" className={styles.showMoreLink}>
+                    Ver todas las recomendaciones
+                  </button>
+                </section>
 
-              <section className={styles.panel}>
-                <h2 className={styles.panelTitle}>Eventos en vivo</h2>
-                <ul className={styles.liveList}>
-                  {livePanels.map((panel) => (
-                    <li key={panel.id} className={styles.liveItem}>
-                      <span className={styles.liveTitle}>{panel.title}</span>
-                      <span className={styles.liveMeta}>{panel.meta}</span>
-                    </li>
-                  ))}
-                </ul>
-                <button type="button" className={styles.showMoreLink}>
-                  Explorar agenda completa
-                </button>
-              </section>
+                <section className={styles.panel}>
+                  <h2 className={styles.panelTitle}>Eventos en vivo</h2>
+                  <ul className={styles.liveList}>
+                    {livePanels.map((panel) => (
+                      <li key={panel.id} className={styles.liveItem}>
+                        <span className={styles.liveTitle}>{panel.title}</span>
+                        <span className={styles.liveMeta}>{panel.meta}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <button type="button" className={styles.showMoreLink}>
+                    Explorar agenda completa
+                  </button>
+                </section>
+              </div>
             </div>
           </aside>
         </div>
