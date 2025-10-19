@@ -25,7 +25,6 @@
   border-radius: 32px;
   background-color: #ffffff;
   box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
-  overflow: hidden;
   min-height: 0;
 }
 
@@ -35,6 +34,16 @@
   gap: 0;
   flex: 1;
   min-height: 0;
+}
+
+.timelineWrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  border-radius: 0 0 32px 32px;
+  overflow: hidden;
+  background-color: inherit;
 }
 
 .pageHeader {
