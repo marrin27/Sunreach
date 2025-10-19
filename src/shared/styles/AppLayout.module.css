@@ -6,7 +6,7 @@
 }
 
 .page {
-  --page-padding-y: 24px;
+  --page-padding-y: 16px;
   display: flex;
   justify-content: center;
   min-height: 100vh;
@@ -18,7 +18,7 @@
 
 .layout {
   --sidebar-width: 296px;
-  --layout-gap: 36px;
+  --layout-gap: 28px;
   --layout-offset: var(--page-padding-y);
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);

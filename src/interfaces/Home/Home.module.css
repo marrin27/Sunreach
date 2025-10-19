@@ -3,13 +3,13 @@
 }
 
 .homeLayout {
-  --layout-gap: 36px;
+  --layout-gap: 28px;
 }
 
 .contentArea {
-  --three-column-gap: 32px;
-  --three-column-main-gap: 24px;
-  --three-column-aside-gap: 24px;
+  --three-column-gap: 28px;
+  --three-column-main-gap: 22px;
+  --three-column-aside-gap: 22px;
 }
 
 .insightCard {
@@ -340,7 +340,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 22px 32px;
+  padding: 16px 26px;
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -379,7 +379,7 @@
   display: flex;
   align-items: center;
   gap: 18px;
-  padding: 16px 24px 16px 32px;
+  padding: 12px 20px 12px 26px;
   border-bottom: 1px solid var(--border-color);
   background: linear-gradient(135deg, rgba(15, 23, 42, 0.02), rgba(37, 99, 235, 0.06));
 }
