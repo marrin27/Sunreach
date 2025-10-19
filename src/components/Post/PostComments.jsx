@@ -189,6 +189,9 @@ export default function PostComments({
   const [activeReplyTarget, setActiveReplyTarget] = useState(null);
   const composerContainerRef = useRef(null);
   const threadComposerRef = useRef(null);
+  const threadComposerContainerRef = useRef(null);
+  const threadComposerObserverRef = useRef(null);
+  const [isThreadComposerVisible, setThreadComposerVisible] = useState(true);
 
   const commentValue = useMemo(
     () => (typeof value === "string" ? value : internalValue),
@@ -249,6 +252,8 @@ export default function PostComments({
     observer.observe(composerContainerRef.current);
     return () => observer.disconnect();
   }, [onVisibilityChange]);
+
+  useEffect(() => () => threadComposerObserverRef.current?.disconnect(), []);
 
   /* cerrar hilo si el comentario desaparece por cambios */
   useEffect(() => {
@@ -415,6 +420,40 @@ export default function PostComments({
   const handleThreadClose = () => {
     setSelectedCommentId(null);
     setActiveReplyTarget(null);
+  };
+
+  const handleThreadComposerFormRef = (node) => {
+    threadComposerObserverRef.current?.disconnect();
+    threadComposerContainerRef.current = node;
+
+    if (!node) {
+      setThreadComposerVisible(true);
+      threadComposerObserverRef.current = null;
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const [entry] = entries;
+        setThreadComposerVisible(entry?.isIntersecting ?? false);
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(node);
+    threadComposerObserverRef.current = observer;
+  };
+
+  const handleThreadReplyShortcut = () => {
+    if (!threadComposerContainerRef.current) {
+      return;
+    }
+
+    threadComposerContainerRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    requestAnimationFrame(() => {
+      threadComposerRef.current?.focus({ preventScroll: true });
+    });
   };
 
   const handleSubcommentChange = (commentId, nextValue) => {
@@ -686,6 +725,7 @@ export default function PostComments({
 
     return (
       <CommentComposerForm
+        formRef={handleThreadComposerFormRef}
         className={styles.commentThreadComposer}
         textareaRef={threadComposerRef}
         value={subcommentDraft}
@@ -715,6 +755,15 @@ export default function PostComments({
           <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
         </button>
         <h3 className={`${styles.commentsTitle} ${styles.commentThreadTitle}`}>Respuestas</h3>
+        {commentComposerTarget && !isThreadComposerVisible ? (
+          <button
+            type="button"
+            className={styles.commentThreadReplyButton}
+            onClick={handleThreadReplyShortcut}
+          >
+            Responder
+          </button>
+        ) : null}
       </header>
 
       <article className={styles.commentThreadFocus} aria-label="Comentario seleccionado">

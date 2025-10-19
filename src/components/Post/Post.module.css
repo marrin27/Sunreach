@@ -192,7 +192,7 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-  padding-top: 18px;
+  padding-top: 4px;
   border-top: 1px solid var(--border-color, #e5e7eb);
 }
 
@@ -224,7 +224,7 @@
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 14px 16px;
+  padding: 10px 16px 12px;
   border: 1px solid rgba(15, 23, 42, 0.08);
   border-radius: 16px;
   background-color: rgba(248, 250, 252, 0.85);
@@ -248,13 +248,13 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .commentInput {
   width: 100%;
   min-height: 74px;
-  padding: 10px 0;
+  padding: 6px 0 8px;
   border: none;
   border-bottom: 1px solid transparent;
   background-color: transparent;
@@ -475,8 +475,8 @@
 
 .commentThreadHeader {
   position: sticky;
-  top: 0;
-  z-index: 5;
+  top: var(--post-detail-sticky-offset, 0);
+  z-index: 11;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -488,6 +488,29 @@
   );
   backdrop-filter: blur(6px);
   border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.commentThreadReplyButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-left: auto;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 999px;
+  font-weight: 600;
+  background: var(--button-primary-gradient, #2563eb);
+  color: var(--button-primary-text-color, #ffffff);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.commentThreadReplyButton:hover,
+.commentThreadReplyButton:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.16);
+  background-color: #1d4ed8;
+  outline: none;
 }
 
 .commentThreadBackButton {
