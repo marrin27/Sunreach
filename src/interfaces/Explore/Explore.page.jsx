@@ -106,6 +106,16 @@ export default function ExplorePage({
     return { "--three-column-aside-offset": `${Math.max(asideOffset, 0)}px` };
   }, [asideOffset]);
 
+  const asideContentClassName = useMemo(() => {
+    const classes = [styles.rightRailContent];
+
+    if (typeof asideOffset === "number") {
+      classes.push(threeColumnStyles.threeColumnAsideSticky);
+    }
+
+    return classes.join(" ");
+  }, [asideOffset]);
+
   const activeTimeline = useMemo(
     () => exploreTimelines[activeTab] ?? exploreTimelines["para-ti"],
     [activeTab]
@@ -285,52 +295,49 @@ export default function ExplorePage({
             className={`${threeColumnStyles.threeColumnAside} ${styles.rightRail}`.trim()}
             aria-label="Comunidad"
           >
-            <div
-              className={threeColumnStyles.threeColumnAsideSticky}
-              style={asideStickyStyle}
-            >
-            <section className={styles.panel}>
-              <h2 className={styles.panelTitle}>Creadoras destacadas</h2>
-              <ul className={styles.voiceList}>
-                {communityVoices.map((voice) => (
-                  <li key={voice.id} className={styles.voiceItem}>
-                    <div
-                      className={styles.voiceAvatar}
-                      aria-hidden="true"
-                      style={{ "--voice-accent": voice.accent }}
-                    >
-                      {getInitials(voice.name)}
-                    </div>
-                    <div className={styles.voiceInfo}>
-                      <span className={styles.voiceName}>{voice.name}</span>
-                      <span className={styles.voiceHandle}>{voice.handle}</span>
-                      <p className={styles.voiceBio}>{voice.bio}</p>
-                    </div>
-                    <button type="button" className={styles.voiceAction}>
-                      Seguir
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              <button type="button" className={styles.showMoreLink}>
-                Ver todas las recomendaciones
-              </button>
-            </section>
+            <div className={asideContentClassName} style={asideStickyStyle}>
+              <section className={styles.panel}>
+                <h2 className={styles.panelTitle}>Creadoras destacadas</h2>
+                <ul className={styles.voiceList}>
+                  {communityVoices.map((voice) => (
+                    <li key={voice.id} className={styles.voiceItem}>
+                      <div
+                        className={styles.voiceAvatar}
+                        aria-hidden="true"
+                        style={{ "--voice-accent": voice.accent }}
+                      >
+                        {getInitials(voice.name)}
+                      </div>
+                      <div className={styles.voiceInfo}>
+                        <span className={styles.voiceName}>{voice.name}</span>
+                        <span className={styles.voiceHandle}>{voice.handle}</span>
+                        <p className={styles.voiceBio}>{voice.bio}</p>
+                      </div>
+                      <button type="button" className={styles.voiceAction}>
+                        Seguir
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <button type="button" className={styles.showMoreLink}>
+                  Ver todas las recomendaciones
+                </button>
+              </section>
 
-            <section className={styles.panel}>
-              <h2 className={styles.panelTitle}>Eventos en vivo</h2>
-              <ul className={styles.liveList}>
-                {livePanels.map((panel) => (
-                  <li key={panel.id} className={styles.liveItem}>
-                    <span className={styles.liveTitle}>{panel.title}</span>
-                    <span className={styles.liveMeta}>{panel.meta}</span>
-                  </li>
-                ))}
-              </ul>
-              <button type="button" className={styles.showMoreLink}>
-                Explorar agenda completa
-              </button>
-            </section>
+              <section className={styles.panel}>
+                <h2 className={styles.panelTitle}>Eventos en vivo</h2>
+                <ul className={styles.liveList}>
+                  {livePanels.map((panel) => (
+                    <li key={panel.id} className={styles.liveItem}>
+                      <span className={styles.liveTitle}>{panel.title}</span>
+                      <span className={styles.liveMeta}>{panel.meta}</span>
+                    </li>
+                  ))}
+                </ul>
+                <button type="button" className={styles.showMoreLink}>
+                  Explorar agenda completa
+                </button>
+              </section>
             </div>
           </aside>
         </div>
