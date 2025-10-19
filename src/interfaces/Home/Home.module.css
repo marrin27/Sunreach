@@ -206,6 +206,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
+  min-height: 0;
   border: 1px solid var(--border-color);
   border-radius: 32px;
   overflow: hidden;
@@ -344,7 +345,8 @@
 }
 
 .feedTitle {
-  font-size: 1.45rem;
+  margin: 0;
+  font-size: 1.6rem;
   font-weight: 700;
   color: var(--secondary-color);
 }
