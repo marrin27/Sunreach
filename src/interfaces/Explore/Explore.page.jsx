@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
@@ -27,116 +27,8 @@ export default function ExplorePage({
   onRequestAddNews,
 }) {
   const [activeTab, setActiveTab] = useState("para-ti");
-  const pageHeaderRef = useRef(null);
-  const tablistRef = useRef(null);
-  const asideContainerRef = useRef(null);
-  const [asideOffset, setAsideOffset] = useState(null);
-
-  useLayoutEffect(() => {
-    if (typeof window === "undefined") {
-      return undefined;
-    }
-
-    const headerElement = pageHeaderRef.current;
-    const tablistElement = tablistRef.current;
-
-    if (!headerElement && !tablistElement) {
-      return undefined;
-    }
-
-    const observedElements = [headerElement, tablistElement].filter(Boolean);
-
-    if (observedElements.length === 0) {
-      return undefined;
-    }
-
-    let animationFrame = null;
-
-    const updateOffset = () => {
-      if (animationFrame) {
-        cancelAnimationFrame(animationFrame);
-      }
-
-      animationFrame = requestAnimationFrame(() => {
-        const totalHeight = observedElements.reduce((total, element) => {
-          return total + element.getBoundingClientRect().height;
-        }, 0);
-
-        const nextOffset = totalHeight > 0 ? totalHeight : null;
-
-        setAsideOffset((previous) => {
-          if (
-            typeof previous === "number" &&
-            typeof nextOffset === "number" &&
-            Math.abs(previous - nextOffset) < 0.5
-          ) {
-            return previous;
-          }
-
-          if (previous === null && nextOffset === null) {
-            return previous;
-          }
-
-          return nextOffset;
-        });
-      });
-    };
-
-    updateOffset();
-
-    const observers = [];
-
-    if (typeof ResizeObserver !== "undefined") {
-      observedElements.forEach((element) => {
-        const observer = new ResizeObserver(updateOffset);
-        observer.observe(element);
-        observers.push(observer);
-      });
-    } else {
-      window.addEventListener("resize", updateOffset);
-    }
-
-    return () => {
-      if (animationFrame) {
-        cancelAnimationFrame(animationFrame);
-      }
-
-      if (observers.length > 0) {
-        observers.forEach((observer) => observer.disconnect());
-      } else {
-        window.removeEventListener("resize", updateOffset);
-      }
-    };
-  }, []);
-
-  useLayoutEffect(() => {
-    const asideContainer = asideContainerRef.current;
-
-    if (!asideContainer || typeof asideOffset !== "number") {
-      return undefined;
-    }
-
-    const safeOffset = Math.max(asideOffset, 0);
-
-    asideContainer.style.setProperty(
-      "--three-column-aside-offset",
-      `${safeOffset}px`
-    );
-
-    return () => {
-      asideContainer.style.removeProperty("--three-column-aside-offset");
-    };
-  }, [asideOffset]);
-
-  const asideContainerClassName = useMemo(() => {
-    const classes = [styles.rightRailStickyContainer];
-
-    if (typeof asideOffset === "number") {
-      classes.push(threeColumnStyles.threeColumnAsideSticky);
-    }
-
-    return classes.join(" ");
-  }, [asideOffset]);
+  const featuredVoices = useMemo(() => communityVoices.slice(0, 3), []);
+  const upcomingLivePanels = useMemo(() => livePanels.slice(0, 2), []);
 
   const activeTimeline = useMemo(
     () => exploreTimelines[activeTab] ?? exploreTimelines["para-ti"],
@@ -173,7 +65,7 @@ export default function ExplorePage({
         >
           <div className={threeColumnStyles.threeColumnMain}>
             <section className={styles.exploreFeed} aria-label="Descubrimiento">
-              <header className={styles.pageHeader} ref={pageHeaderRef}>
+              <header className={styles.pageHeader}>
                 <h1 className={styles.pageTitle}>Explorar</h1>
                 <label className={styles.search}>
                   <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
@@ -187,7 +79,6 @@ export default function ExplorePage({
 
               <div
                 className={styles.tablist}
-                ref={tablistRef}
                 role="tablist"
                 aria-label="Secciones de exploración"
               >
@@ -314,57 +205,52 @@ export default function ExplorePage({
           </div>
 
           <aside
-            className={`${threeColumnStyles.threeColumnAside} ${styles.rightRail}`.trim()}
+            className={`${threeColumnStyles.threeColumnAside} ${threeColumnStyles.threeColumnAsideSticky} ${styles.rightRail}`.trim()}
             aria-label="Comunidad"
           >
-            <div
-              className={asideContainerClassName}
-              ref={asideContainerRef}
-            >
-              <div className={styles.rightRailContent}>
-                <section className={styles.panel}>
-                  <h2 className={styles.panelTitle}>Creadoras destacadas</h2>
-                  <ul className={styles.voiceList}>
-                    {communityVoices.map((voice) => (
-                      <li key={voice.id} className={styles.voiceItem}>
-                        <div
-                          className={styles.voiceAvatar}
-                          aria-hidden="true"
-                          style={{ "--voice-accent": voice.accent }}
-                        >
-                          {getInitials(voice.name)}
-                        </div>
-                        <div className={styles.voiceInfo}>
-                          <span className={styles.voiceName}>{voice.name}</span>
-                          <span className={styles.voiceHandle}>{voice.handle}</span>
-                          <p className={styles.voiceBio}>{voice.bio}</p>
-                        </div>
-                        <button type="button" className={styles.voiceAction}>
-                          Seguir
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                  <button type="button" className={styles.showMoreLink}>
-                    Ver todas las recomendaciones
-                  </button>
-                </section>
+            <div className={styles.rightRailContent}>
+              <section className={styles.panel}>
+                <h2 className={styles.panelTitle}>Creadoras destacadas</h2>
+                <ul className={styles.voiceList}>
+                  {featuredVoices.map((voice) => (
+                    <li key={voice.id} className={styles.voiceItem}>
+                      <div
+                        className={styles.voiceAvatar}
+                        aria-hidden="true"
+                        style={{ "--voice-accent": voice.accent }}
+                      >
+                        {getInitials(voice.name)}
+                      </div>
+                      <div className={styles.voiceInfo}>
+                        <span className={styles.voiceName}>{voice.name}</span>
+                        <span className={styles.voiceHandle}>{voice.handle}</span>
+                        <p className={styles.voiceBio}>{voice.bio}</p>
+                      </div>
+                      <button type="button" className={styles.voiceAction}>
+                        Seguir
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <button type="button" className={styles.showMoreLink}>
+                  Ver todas las recomendaciones
+                </button>
+              </section>
 
-                <section className={styles.panel}>
-                  <h2 className={styles.panelTitle}>Eventos en vivo</h2>
-                  <ul className={styles.liveList}>
-                    {livePanels.map((panel) => (
-                      <li key={panel.id} className={styles.liveItem}>
-                        <span className={styles.liveTitle}>{panel.title}</span>
-                        <span className={styles.liveMeta}>{panel.meta}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <button type="button" className={styles.showMoreLink}>
-                    Explorar agenda completa
-                  </button>
-                </section>
-              </div>
+              <section className={styles.panel}>
+                <h2 className={styles.panelTitle}>Eventos en vivo</h2>
+                <ul className={styles.liveList}>
+                  {upcomingLivePanels.map((panel) => (
+                    <li key={panel.id} className={styles.liveItem}>
+                      <span className={styles.liveTitle}>{panel.title}</span>
+                      <span className={styles.liveMeta}>{panel.meta}</span>
+                    </li>
+                  ))}
+                </ul>
+                <button type="button" className={styles.showMoreLink}>
+                  Explorar agenda completa
+                </button>
+              </section>
             </div>
           </aside>
         </div>
