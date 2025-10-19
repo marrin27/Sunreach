@@ -15,6 +15,8 @@
   --three-column-aside-gap: 20px;
   padding-bottom: 48px;
   min-height: 0;
+  overflow: hidden;
+  padding-right: 0;
 }
 
 .exploreFeed {
@@ -396,7 +398,7 @@
    Right column
    ======================================== */
 .rightRail {
-  --three-column-aside-gap: 20px;
+  --three-column-aside-gap: 16px;
   padding-right: 0;
 }
 
@@ -409,8 +411,8 @@
 .panel {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 22px 20px;
+  gap: 12px;
+  padding: 18px 18px;
   border-radius: 24px;
   border: 1px solid rgba(148, 163, 184, 0.24);
   background: linear-gradient(135deg, rgba(248, 250, 252, 0.82), #ffffff);
@@ -435,7 +437,7 @@
 .listCollection {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -443,8 +445,8 @@
 
 .voiceItem {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr) auto;
-  gap: 14px;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  gap: 12px;
   align-items: start;
 }
 
@@ -452,8 +454,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   font-weight: 700;
   color: #ffffff;
@@ -479,14 +481,18 @@
 
 .voiceBio {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   color: #475569;
-  line-height: 1.4;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .voiceAction {
   align-self: center;
-  padding: 6px 14px;
+  padding: 6px 12px;
   border-radius: 999px;
   border: none;
   background: #2563eb;
