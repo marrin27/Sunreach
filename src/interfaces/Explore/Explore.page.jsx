@@ -29,6 +29,7 @@ export default function ExplorePage({
   const [activeTab, setActiveTab] = useState("para-ti");
   const pageHeaderRef = useRef(null);
   const tablistRef = useRef(null);
+  const asideContentRef = useRef(null);
   const [asideOffset, setAsideOffset] = useState(null);
 
   useLayoutEffect(() => {
@@ -61,12 +62,22 @@ export default function ExplorePage({
           return total + element.getBoundingClientRect().height;
         }, 0);
 
+        const nextOffset = totalHeight > 0 ? totalHeight : null;
+
         setAsideOffset((previous) => {
-          if (typeof previous === "number" && Math.abs(previous - totalHeight) < 0.5) {
+          if (
+            typeof previous === "number" &&
+            typeof nextOffset === "number" &&
+            Math.abs(previous - nextOffset) < 0.5
+          ) {
             return previous;
           }
 
-          return totalHeight;
+          if (previous === null && nextOffset === null) {
+            return previous;
+          }
+
+          return nextOffset;
         });
       });
     };
@@ -98,12 +109,23 @@ export default function ExplorePage({
     };
   }, []);
 
-  const asideStickyStyle = useMemo(() => {
-    if (typeof asideOffset !== "number") {
+  useLayoutEffect(() => {
+    const asideContent = asideContentRef.current;
+
+    if (!asideContent || typeof asideOffset !== "number") {
       return undefined;
     }
 
-    return { "--three-column-aside-offset": `${Math.max(asideOffset, 0)}px` };
+    const safeOffset = Math.max(asideOffset, 0);
+
+    asideContent.style.setProperty(
+      "--three-column-aside-offset",
+      `${safeOffset}px`
+    );
+
+    return () => {
+      asideContent.style.removeProperty("--three-column-aside-offset");
+    };
   }, [asideOffset]);
 
   const asideContentClassName = useMemo(() => {
@@ -295,7 +317,10 @@ export default function ExplorePage({
             className={`${threeColumnStyles.threeColumnAside} ${styles.rightRail}`.trim()}
             aria-label="Comunidad"
           >
-            <div className={asideContentClassName} style={asideStickyStyle}>
+            <div
+              className={asideContentClassName}
+              ref={asideContentRef}
+            >
               <section className={styles.panel}>
                 <h2 className={styles.panelTitle}>Creadoras destacadas</h2>
                 <ul className={styles.voiceList}>
