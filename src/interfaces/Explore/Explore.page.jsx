@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
@@ -27,6 +27,84 @@ export default function ExplorePage({
   onRequestAddNews,
 }) {
   const [activeTab, setActiveTab] = useState("para-ti");
+  const pageHeaderRef = useRef(null);
+  const tablistRef = useRef(null);
+  const [asideOffset, setAsideOffset] = useState(null);
+
+  useLayoutEffect(() => {
+    if (typeof window === "undefined") {
+      return undefined;
+    }
+
+    const headerElement = pageHeaderRef.current;
+    const tablistElement = tablistRef.current;
+
+    if (!headerElement && !tablistElement) {
+      return undefined;
+    }
+
+    const observedElements = [headerElement, tablistElement].filter(Boolean);
+
+    if (observedElements.length === 0) {
+      return undefined;
+    }
+
+    let animationFrame = null;
+
+    const updateOffset = () => {
+      if (animationFrame) {
+        cancelAnimationFrame(animationFrame);
+      }
+
+      animationFrame = requestAnimationFrame(() => {
+        const totalHeight = observedElements.reduce((total, element) => {
+          return total + element.getBoundingClientRect().height;
+        }, 0);
+
+        setAsideOffset((previous) => {
+          if (typeof previous === "number" && Math.abs(previous - totalHeight) < 0.5) {
+            return previous;
+          }
+
+          return totalHeight;
+        });
+      });
+    };
+
+    updateOffset();
+
+    const observers = [];
+
+    if (typeof ResizeObserver !== "undefined") {
+      observedElements.forEach((element) => {
+        const observer = new ResizeObserver(updateOffset);
+        observer.observe(element);
+        observers.push(observer);
+      });
+    } else {
+      window.addEventListener("resize", updateOffset);
+    }
+
+    return () => {
+      if (animationFrame) {
+        cancelAnimationFrame(animationFrame);
+      }
+
+      if (observers.length > 0) {
+        observers.forEach((observer) => observer.disconnect());
+      } else {
+        window.removeEventListener("resize", updateOffset);
+      }
+    };
+  }, []);
+
+  const asideStickyStyle = useMemo(() => {
+    if (typeof asideOffset !== "number") {
+      return undefined;
+    }
+
+    return { "--three-column-aside-offset": `${Math.max(asideOffset, 0)}px` };
+  }, [asideOffset]);
 
   const activeTimeline = useMemo(
     () => exploreTimelines[activeTab] ?? exploreTimelines["para-ti"],
@@ -64,7 +142,7 @@ export default function ExplorePage({
           <div className={threeColumnStyles.threeColumnMain}>
             <section className={styles.exploreFeed} aria-label="Descubrimiento">
               <div className={styles.scrollArea}>
-                <header className={styles.pageHeader}>
+                <header className={styles.pageHeader} ref={pageHeaderRef}>
                   <h1 className={styles.pageTitle}>Explorar</h1>
                 <label className={styles.search}>
                   <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
@@ -78,6 +156,7 @@ export default function ExplorePage({
 
               <div
                 className={styles.tablist}
+                ref={tablistRef}
                 role="tablist"
                 aria-label="Secciones de exploración"
               >
@@ -204,6 +283,10 @@ export default function ExplorePage({
             className={`${threeColumnStyles.threeColumnAside} ${styles.rightRail}`.trim()}
             aria-label="Comunidad"
           >
+            <div
+              className={threeColumnStyles.threeColumnAsideSticky}
+              style={asideStickyStyle}
+            >
             <section className={styles.panel}>
               <h2 className={styles.panelTitle}>Creadoras destacadas</h2>
               <ul className={styles.voiceList}>
@@ -246,6 +329,7 @@ export default function ExplorePage({
                 Explorar agenda completa
               </button>
             </section>
+            </div>
           </aside>
         </div>
       </div>
