@@ -141,9 +141,8 @@ export default function ExplorePage({
         >
           <div className={threeColumnStyles.threeColumnMain}>
             <section className={styles.exploreFeed} aria-label="Descubrimiento">
-              <div className={styles.scrollArea}>
-                <header className={styles.pageHeader} ref={pageHeaderRef}>
-                  <h1 className={styles.pageTitle}>Explorar</h1>
+              <header className={styles.pageHeader} ref={pageHeaderRef}>
+                <h1 className={styles.pageTitle}>Explorar</h1>
                 <label className={styles.search}>
                   <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                   <input
@@ -179,103 +178,106 @@ export default function ExplorePage({
                 })}
               </div>
 
-              <div className={styles.timeline}>
-                <div className={styles.mainColumn}>
-                  <section
-                    className={styles.trendSection}
-                    aria-label="Temas destacados"
-                  >
-                    <ul className={styles.trendList}>
-                      {timelineEntries.map((trend) => {
-                        const voiceProfiles = (trend.voices ?? [])
-                          .map((id) => exploreVoiceProfiles[id])
-                          .filter(Boolean);
-                        const voiceNames = voiceProfiles.map(
-                          (profile) => profile.name
-                        );
-                        const voiceGroupProps = voiceProfiles.length
-                          ? {
-                              role: "group",
-                              "aria-label": `Perfiles que difunden ${trend.topic}: ${voiceNames.join(", ")}`,
+              <div className={styles.scrollArea}>
+                <div className={styles.timelineWrapper}>
+                  <div className={styles.timeline}>
+                    <div className={styles.mainColumn}>
+                      <section
+                        className={styles.trendSection}
+                        aria-label="Temas destacados"
+                      >
+                        <ul className={styles.trendList}>
+                          {timelineEntries.map((trend) => {
+                            const voiceProfiles = (trend.voices ?? [])
+                              .map((id) => exploreVoiceProfiles[id])
+                              .filter(Boolean);
+                            const voiceNames = voiceProfiles.map(
+                              (profile) => profile.name
+                            );
+                            const voiceGroupProps = voiceProfiles.length
+                              ? {
+                                  role: "group",
+                                  "aria-label": `Perfiles que difunden ${trend.topic}: ${voiceNames.join(", ")}`,
+                                }
+                              : { "aria-hidden": true };
+
+                            const trendItemClasses = [styles.trendItem];
+
+                            if (trend.media) {
+                              trendItemClasses.push(styles.trendItemWithMedia);
                             }
-                          : { "aria-hidden": true };
 
-                        const trendItemClasses = [styles.trendItem];
-
-                        if (trend.media) {
-                          trendItemClasses.push(styles.trendItemWithMedia);
-                        }
-
-                        return (
-                          <li
-                            key={trend.id}
-                            className={trendItemClasses.join(" ")}
-                          >
-                            <div className={styles.trendText}>
-                              <span className={styles.trendTopic}>{trend.topic}</span>
-                              <p className={styles.trendDescription}>{trend.description}</p>
-                              {(voiceProfiles.length > 0 || trend.activity) && (
-                                <div className={styles.trendFooter}>
-                                  {voiceProfiles.length > 0 && (
-                                    <div
-                                      className={styles.trendAvatars}
-                                      {...voiceGroupProps}
-                                    >
-                                      {voiceProfiles.map((profile, index) => (
-                                        <span
-                                          key={`${trend.id}-${profile.name}-${index}`}
-                                          className={styles.trendAvatar}
-                                          style={{
-                                            "--trend-avatar-accent":
-                                              profile.accent ??
-                                              "linear-gradient(135deg, #2563eb, #38bdf8)",
-                                          }}
-                                          aria-hidden="true"
-                                          title={`${profile.name} · ${profile.role}`}
-                                        >
-                                          {getInitials(profile.name)}
-                                        </span>
-                                      ))}
-                                    </div>
-                                  )}
-                                  {trend.activity && (
-                                    <div className={styles.trendActivity}>
+                            return (
+                              <li
+                                key={trend.id}
+                                className={trendItemClasses.join(" ")}
+                              >
+                                <div className={styles.trendText}>
+                                  <span className={styles.trendTopic}>{trend.topic}</span>
+                                  <p className={styles.trendDescription}>{trend.description}</p>
+                                  {(voiceProfiles.length > 0 || trend.activity) && (
+                                    <div className={styles.trendFooter}>
                                       {voiceProfiles.length > 0 && (
-                                        <span
-                                          className={styles.trendBullet}
-                                          aria-hidden="true"
+                                        <div
+                                          className={styles.trendAvatars}
+                                          {...voiceGroupProps}
                                         >
-                                          &middot;
-                                        </span>
+                                          {voiceProfiles.map((profile, index) => (
+                                            <span
+                                              key={`${trend.id}-${profile.name}-${index}`}
+                                              className={styles.trendAvatar}
+                                              style={{
+                                                "--trend-avatar-accent":
+                                                  profile.accent ??
+                                                  "linear-gradient(135deg, #2563eb, #38bdf8)",
+                                              }}
+                                              aria-hidden="true"
+                                              title={`${profile.name} · ${profile.role}`}
+                                            >
+                                              {getInitials(profile.name)}
+                                            </span>
+                                          ))}
+                                        </div>
                                       )}
-                                      <span className={styles.trendActivityText}>
-                                        {trend.activity}
-                                      </span>
+                                      {trend.activity && (
+                                        <div className={styles.trendActivity}>
+                                          {voiceProfiles.length > 0 && (
+                                            <span
+                                              className={styles.trendBullet}
+                                              aria-hidden="true"
+                                            >
+                                              &middot;
+                                            </span>
+                                          )}
+                                          <span className={styles.trendActivityText}>
+                                            {trend.activity}
+                                          </span>
+                                        </div>
+                                      )}
                                     </div>
                                   )}
                                 </div>
-                              )}
-                            </div>
-                            {trend.media && (
-                              <figure className={styles.trendMedia}>
-                                <img
-                                  src={trend.media}
-                                  alt={trend.mediaAlt ?? ""}
-                                  loading="lazy"
-                                />
-                              </figure>
-                            )}
-                          </li>
-                        );
-                      })}
-                    </ul>
-                    <button type="button" className={styles.showMore}>
-                      Mostrar más
-                    </button>
-                  </section>
+                                {trend.media && (
+                                  <figure className={styles.trendMedia}>
+                                    <img
+                                      src={trend.media}
+                                      alt={trend.mediaAlt ?? ""}
+                                      loading="lazy"
+                                    />
+                                  </figure>
+                                )}
+                              </li>
+                            );
+                          })}
+                        </ul>
+                        <button type="button" className={styles.showMore}>
+                          Mostrar más
+                        </button>
+                      </section>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
             </section>
           </div>
 
