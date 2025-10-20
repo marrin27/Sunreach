@@ -13,9 +13,6 @@
   --three-column-gap: 28px;
   --three-column-main-gap: 24px;
   --three-column-aside-gap: 20px;
-  padding-bottom: 48px;
-  min-height: 0;
-  padding-right: 0;
 }
 
 .exploreFeed {
@@ -28,6 +25,7 @@
   box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
   min-height: 0;
   overflow: hidden;
+  height: 100%;
 }
 
 .scrollArea {
@@ -36,9 +34,6 @@
   gap: 0;
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
-  padding-right: 6px;
-  scrollbar-gutter: stable both-edges;
 }
 
 .timelineWrapper {

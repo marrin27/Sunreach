@@ -205,8 +205,9 @@
 .feed {
   display: flex;
   flex-direction: column;
-  height: 100%;
+  flex: 1;
   min-height: 0;
+  height: 100%;
   border: 1px solid var(--border-color);
   border-radius: 32px;
   overflow: hidden;
@@ -221,8 +222,8 @@
 .feedTimeline {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
 }
 
 .feedList {
@@ -248,10 +249,12 @@
 .postDetail {
   display: flex;
   flex-direction: column;
+  flex: 1;
+  min-height: 0;
   height: 100%;
-  --post-detail-sticky-offset: calc(40px + 32px);
+  --post-detail-header-height: 72px;
+  --post-detail-sticky-offset: calc(var(--post-detail-header-height, 72px) + 32px);
   overflow-x: hidden;
-  overflow-y: auto;
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
 }
