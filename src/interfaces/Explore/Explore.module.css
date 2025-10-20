@@ -25,6 +25,7 @@
   box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
   min-height: 0;
   overflow: hidden;
+  height: 100%;
 }
 
 .scrollArea {
@@ -32,6 +33,7 @@
   flex-direction: column;
   gap: 0;
   flex: 1;
+  min-height: 0;
 }
 
 .timelineWrapper {
