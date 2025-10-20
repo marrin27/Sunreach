@@ -24,9 +24,8 @@
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   gap: var(--layout-gap);
   width: min(1440px, 100%);
-  align-items: stretch;
-  height: calc(100vh - (var(--page-padding-y) * 2));
-  min-height: 0;
+  align-items: start;
+  min-height: calc(100vh - (var(--page-padding-y) * 2));
 }
 
 .sidebarRail {
@@ -38,10 +37,8 @@
 }
 
 .contentRegion {
-  height: calc(100vh - (var(--layout-offset, 24px) * 2));
   min-height: 0;
   padding-right: 0;
-  overflow: hidden;
   position: relative;
 }
 
@@ -71,10 +68,6 @@
     --page-padding-y: 16px;
     padding: var(--page-padding-y) 16px;
   }
-
-  .layout {
-    height: calc(100vh - (var(--page-padding-y) * 2));
-  }
 }
 
 @media (max-width: 700px) {
@@ -85,7 +78,7 @@
 
 @media (max-width: 600px) {
   .layout {
-    height: auto;
+    min-height: 0;
   }
 
   .sidebarRail {
@@ -94,8 +87,6 @@
   }
 
   .contentRegion {
-    height: auto;
-    overflow: visible;
     padding-right: 0;
   }
 }
