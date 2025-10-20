@@ -207,10 +207,8 @@
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  height: 100%;
   border: 1px solid var(--border-color);
   border-radius: 32px;
-  overflow: hidden;
   background-color: #fff;
   box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
   scroll-behavior: smooth;
@@ -224,6 +222,8 @@
   flex-direction: column;
   flex: 1;
   min-height: 0;
+  border-radius: inherit;
+  overflow: hidden;
 }
 
 .feedList {
