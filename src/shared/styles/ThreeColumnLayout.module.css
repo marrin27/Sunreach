@@ -23,12 +23,8 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding-inline-end: var(--three-column-scrollbar-width);
+  scrollbar-gutter: stable;
   scrollbar-width: thin;
-}
-
-.threeColumnMain > * {
-  margin-inline-end: calc(var(--three-column-scrollbar-width) * -1);
 }
 
 .threeColumnMain::-webkit-scrollbar {
@@ -86,10 +82,10 @@
 @media (max-width: 600px) {
   .threeColumnMain {
     overflow: visible;
-    padding-inline-end: 0;
+    scrollbar-gutter: auto;
   }
 
-  .threeColumnMain > * {
-    margin-inline-end: 0;
+  .threeColumnMain::-webkit-scrollbar {
+    width: 0;
   }
 }
