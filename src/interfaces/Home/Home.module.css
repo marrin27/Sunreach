@@ -250,7 +250,6 @@
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  height: 100%;
   --post-detail-header-height: 72px;
   --post-detail-sticky-offset: calc(var(--post-detail-header-height, 72px) + 32px);
   overflow-x: hidden;
