@@ -27,7 +27,7 @@ export default function ExplorePage({
   onRequestAddNews,
 }) {
   const [activeTab, setActiveTab] = useState("para-ti");
-  const featuredVoices = useMemo(() => communityVoices.slice(0, 3), []);
+  const featuredVoices = useMemo(() => communityVoices.slice(0, 2), []);
   const upcomingLivePanels = useMemo(() => livePanels.slice(0, 2), []);
 
   const activeTimeline = useMemo(
