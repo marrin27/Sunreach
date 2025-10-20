@@ -223,7 +223,6 @@
   flex: 1;
   min-height: 0;
   border-radius: inherit;
-  overflow: hidden;
 }
 
 .feedList {
