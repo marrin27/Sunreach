@@ -40,21 +40,9 @@
 .contentRegion {
   height: calc(100vh - (var(--layout-offset, 24px) * 2));
   min-height: 0;
-  overflow-y: auto;
-  padding-right: 8px;
-}
-
-.contentRegion::-webkit-scrollbar {
-  width: 10px;
-}
-
-.contentRegion::-webkit-scrollbar-thumb {
-  background-color: rgba(15, 23, 42, 0.18);
-  border-radius: 999px;
-}
-
-.contentRegion:hover::-webkit-scrollbar-thumb {
-  background-color: rgba(15, 23, 42, 0.28);
+  padding-right: 0;
+  overflow: hidden;
+  position: relative;
 }
 
 @media (max-width: 1400px) {
@@ -91,7 +79,7 @@
 
 @media (max-width: 700px) {
   .contentRegion {
-    padding-right: 4px;
+    padding-right: 0;
   }
 }
 
