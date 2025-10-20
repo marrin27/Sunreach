@@ -21,9 +21,7 @@
   height: 100%;
   min-height: 0;
   overflow-y: auto;
-  scrollbar-gutter: stable both-edges;
-  padding-right: var(--three-column-scrollbar-gutter, 8px);
-  margin-right: calc(-1 * var(--three-column-scrollbar-gutter, 8px));
+  scrollbar-gutter: stable;
   overscroll-behavior: contain;
 }
 
@@ -68,10 +66,6 @@
     display: none;
   }
 
-  .threeColumnMain {
-    padding-right: 0;
-    margin-right: 0;
-  }
 }
 
 @media (max-width: 900px) {
@@ -86,7 +80,5 @@
 @media (max-width: 600px) {
   .threeColumnMain {
     overflow: visible;
-    padding-right: 0;
-    margin-right: 0;
   }
 }
