@@ -205,8 +205,6 @@
 .feed {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  min-height: 0;
   border: 1px solid var(--border-color);
   border-radius: 32px;
   overflow: hidden;
@@ -221,8 +219,6 @@
 .feedTimeline {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  overflow-y: auto;
 }
 
 .feedList {
@@ -248,10 +244,8 @@
 .postDetail {
   display: flex;
   flex-direction: column;
-  height: 100%;
   --post-detail-sticky-offset: calc(40px + 32px);
   overflow-x: hidden;
-  overflow-y: auto;
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
 }
