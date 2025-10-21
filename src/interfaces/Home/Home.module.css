@@ -335,45 +335,6 @@
 /* ========================================
    Feed header & subscriptions
    ======================================== */
-.feedHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 22px 32px;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.feedTitle {
-  margin: 0;
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--secondary-color);
-}
-
-.feedActionButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 10px 22px;
-  border: none;
-  border-radius: 999px;
-  font-weight: 600;
-  background: var(--button-primary-gradient, #2563eb);
-  color: var(--button-primary-text-color, #ffffff);
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease,
-    background-color 0.2s ease;
-}
-
-.feedActionButton:hover,
-.feedActionButton:focus-visible {
-  transform: translateY(-1px);
-  box-shadow: 0 15px 30px rgba(37, 99, 235, 0.3);
-  background-color: #1d4ed8;
-  outline: none;
-}
 
 .subscriptionBar {
   display: flex;
@@ -1198,16 +1159,7 @@
     padding: 16px;
   }
 
-  .feedHeader {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-    padding: 20px;
-  }
 
-  .feedActionButton {
-    width: 100%;
-  }
 
   .subscriptionBar {
     align-items: flex-start;

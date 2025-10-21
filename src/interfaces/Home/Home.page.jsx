@@ -546,16 +546,6 @@ export default function HomePage({
             <section className={styles.feed}>
               {!selectedPost ? (
                 <div className={styles.feedTimeline}>
-                  <div className={styles.feedHeader}>
-                    <span className={styles.feedTitle}>Inicio</span>
-                    <button
-                      type="button"
-                      className={styles.feedActionButton}
-                      onClick={handleOpenModal}
-                    >
-                      Añadir noticia
-                    </button>
-                  </div>
                   <SubscriptionBar
                     items={subscriptions}
                     activeId={activeSubscriptionId}
