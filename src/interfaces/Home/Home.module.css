@@ -207,8 +207,11 @@
   flex-direction: column;
   height: 100%;
   min-height: 0;
-  border: 1px solid var(--border-color);
-  border-radius: 32px;
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-top: none;
+  border-bottom: none;
+  border-radius: 0;
   overflow: hidden;
   background-color: #fff;
   box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
@@ -339,7 +342,7 @@
 .subscriptionBar {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   padding: 16px 24px 16px 32px;
   border-bottom: 1px solid var(--border-color);
   background: linear-gradient(135deg, rgba(15, 23, 42, 0.02), rgba(37, 99, 235, 0.06));
@@ -348,12 +351,13 @@
 .subscriptionScroll {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(84px, 1fr);
-  gap: 20px;
+  grid-auto-columns: minmax(72px, 1fr);
+  gap: 14px;
   flex: 1;
   overflow-x: auto;
-  padding-bottom: 4px;
+  padding: 0 20px 4px 0;
   scrollbar-width: thin;
+  border-right: 1px solid rgba(15, 23, 42, 0.08);
 }
 
 .subscriptionScroll::-webkit-scrollbar {
@@ -374,7 +378,7 @@
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  padding: 8px 12px;
+  padding: 6px 10px;
   border: none;
   border-radius: 16px;
   background: transparent;
@@ -410,14 +414,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 60px;
-  height: 60px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   font-weight: 700;
   text-transform: uppercase;
   color: #fff;
   background-color: var(--avatar-color, #2563eb);
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.22);
 }
 
 .subscriptionItemActive .subscriptionAvatar {
@@ -513,7 +517,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 8px;
+  padding: 16px 24px;
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -541,223 +545,368 @@
 }
 
 /* ========================================
-   Modal form structure
+   Composer
    ======================================== */
-.modalForm {
+.composer {
+  --composer-horizontal-padding: 20px;
+  --composer-avatar-size: 42px;
+  --composer-stack-gap: 3px;
+  --composer-body-gap: 10px;
+  --composer-footer-offset: calc(
+    var(--composer-horizontal-padding) + var(--composer-avatar-size) + var(--composer-body-gap)
+  );
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding: 16px 20px 20px;
+  gap: var(--composer-stack-gap);
+  background-color: #ffffff;
 }
 
-.modalComposer {
+.composerInline {
+  --composer-horizontal-padding: 20px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.composerModal {
+  --composer-horizontal-padding: 20px;
+  padding: 10px 0 18px;
+}
+
+.composerBody {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
+  gap: var(--composer-body-gap);
+  padding: 0 var(--composer-horizontal-padding);
 }
 
-.modalComposerAvatar {
+.composerFooter {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 0 var(--composer-horizontal-padding) 0 var(--composer-footer-offset);
+}
+
+.composerInline .composerBody {
+  padding-top: 4px;
+  padding-bottom: 8px;
+}
+
+.composerModal .composerBody {
+  padding-top: 8px;
+  padding-bottom: 12px;
+}
+
+.composerInline .composerFooter {
+  padding-bottom: 8px;
+}
+
+.composerModal .composerFooter {
+  padding-bottom: 0;
+}
+
+.composerAvatar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: var(--composer-avatar-size);
+  height: var(--composer-avatar-size);
   flex-shrink: 0;
   border-radius: 50%;
   font-weight: 700;
   text-transform: uppercase;
-  color: #fff;
-  background-color: var(--avatar-color, #2563eb);
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb, #60a5fa);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.2);
 }
 
-.modalComposerFields {
+.composerFields {
   display: flex;
   flex: 1;
   flex-direction: column;
+  gap: 6px;
+  min-width: 0;
 }
 
-.modalContentField {
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--border-color);
+.composerField {
+  padding-bottom: 4px;
 }
 
-.modalContentFieldError {
-  border-bottom-color: #ef4444;
+.composerFieldError {
+  color: inherit;
 }
 
-.modalTextarea {
+.composerFieldError .composerTextarea {
+  box-shadow: inset 0 -2px 0 #ef4444;
+}
+
+.composerTextarea {
   width: 100%;
   border: none;
   background: transparent;
   color: var(--secondary-color);
   font-family: inherit;
-  line-height: 1.5;
+  font-size: 1.05rem;
+  line-height: 1.45;
   resize: none;
+  min-height: 58px;
+  padding: 4px 0 2px;
 }
 
-.modalTextarea:focus {
+.composerTextarea:focus {
   outline: none;
 }
 
-.modalFieldFeedback {
-  margin-top: 4px;
-  font-size: 0.85rem;
-}
-
-.modalHelper {
+.composerHelper {
   color: var(--muted-text);
 }
 
-.modalError {
+.composerError {
   color: #ef4444;
 }
 
-/* ========================================
-   Modal topic & inputs
-   ======================================== */
-.modalTopicRow {
+.composerFieldMessage {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.85rem;
+}
+
+.composerTopicEditor {
   display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 12px;
-  padding: 10px 14px;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 14px;
   border: 1px solid var(--border-color);
-  border-radius: 999px;
+  border-radius: 18px;
   background-color: #f8fafc;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.modalTopicRow:focus-within {
-  border-color: rgba(37, 99, 235, 0.6);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-}
-
-.modalTopicIcon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.9rem;
-  color: #1d4ed8;
-}
-
-.modalTopicText {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--secondary-color);
-}
-
-.modalTopicInput {
+.composerTopicEditor input {
   flex: 1;
+  min-width: 180px;
   border: none;
   background: transparent;
   color: var(--secondary-color);
-  font-family: inherit;
-  font-size: 0.9rem;
+  font: inherit;
 }
 
-.modalTopicInput:focus {
+.composerTopicEditor input:focus {
   outline: none;
 }
 
-/* ========================================
-   Attachments & link helpers
-   ======================================== */
-.attachmentToolbar {
+.composerTopicActions {
   display: flex;
-  align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
-.attachmentButton {
+.composerTopicActions button {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.composerTopicActions button:first-of-type {
+  border: 1px solid rgba(15, 23, 42, 0.15);
+  background: transparent;
+  color: var(--secondary-color);
+}
+
+.composerTopicActions button:first-of-type:hover,
+.composerTopicActions button:first-of-type:focus-visible {
+  background-color: rgba(15, 23, 42, 0.05);
+  outline: none;
+}
+
+.composerTopicActions button:last-of-type {
+  border: none;
+  background: var(--button-primary-gradient, #2563eb);
+  color: var(--button-primary-text-color, #ffffff);
+}
+
+.composerTopicActions button:last-of-type:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.composerTopicActions button:last-of-type:hover:not(:disabled),
+.composerTopicActions button:last-of-type:focus-visible:not(:disabled) {
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
+  background-color: #1d4ed8;
+  outline: none;
+}
+
+.composerTopicChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.composerTopicRemove {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 24px;
+  height: 24px;
   border: none;
-  border-radius: 999px;
-  background-color: rgba(37, 99, 235, 0.08);
-  color: #1d4ed8;
+  border-radius: 50%;
+  background: transparent;
+  color: currentColor;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.attachmentButton i {
-  font-size: 1.05rem;
-}
-
-.attachmentButton:hover,
-.attachmentButton:focus-visible {
-  color: #1e3a8a;
-  background-color: rgba(37, 99, 235, 0.18);
-  transform: translateY(-1px);
+.composerTopicRemove:hover,
+.composerTopicRemove:focus-visible {
+  background-color: rgba(37, 99, 235, 0.15);
   outline: none;
 }
 
-.hiddenInput {
-  display: none;
-}
-
-.linkForm {
+.composerLinkForm {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-top: 12px;
   padding: 14px;
   border: 1px solid var(--border-color);
   border-radius: 16px;
   background-color: #f8fafc;
 }
 
-.linkForm input {
+.composerLinkForm input {
   border: none;
   background: transparent;
   color: var(--secondary-color);
-  font-family: inherit;
-  font-size: 0.95rem;
+  font: inherit;
 }
 
-.linkForm input:focus {
+.composerLinkForm input:focus {
   outline: none;
 }
 
-.linkActions {
+.composerLinkActions {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
 }
 
-.linkActions button {
+.composerLinkActions button {
   padding: 8px 16px;
   border-radius: 999px;
   font-weight: 600;
+  font-size: 0.9rem;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease,
-    border-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.linkActions button:first-of-type {
+.composerLinkActions button:first-of-type {
   border: 1px solid rgba(15, 23, 42, 0.15);
   background: transparent;
   color: var(--secondary-color);
 }
 
-.linkActions button:first-of-type:hover {
+.composerLinkActions button:first-of-type:hover,
+.composerLinkActions button:first-of-type:focus-visible {
   background-color: rgba(15, 23, 42, 0.05);
+  outline: none;
 }
 
-.linkActions button:last-of-type {
+.composerLinkActions button:last-of-type {
   border: none;
   background: var(--button-primary-gradient, #2563eb);
   color: var(--button-primary-text-color, #ffffff);
 }
 
-.linkActions button:last-of-type:hover {
-  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
-  background-color: #1d4ed8;
+.composerLinkActions button:last-of-type:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
-.attachmentList {
+.composerLinkActions button:last-of-type:hover:not(:disabled),
+.composerLinkActions button:last-of-type:focus-visible:not(:disabled) {
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
+  background-color: #1d4ed8;
+  outline: none;
+}
+
+.composerMediaGrid {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: rgba(15, 23, 42, 0.06);
+}
+
+.composerMediaGrid[data-count="1"] {
+  grid-template-columns: 1fr;
+}
+
+.composerMediaGrid[data-count="2"] {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.composerMediaGrid[data-count="3"] {
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, minmax(140px, 1fr));
+}
+
+.composerMediaGrid[data-count="3"] .composerMediaItem:first-child {
+  grid-row: span 2;
+}
+
+.composerMediaGrid[data-count="4"] {
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: minmax(140px, 1fr);
+}
+
+.composerMediaItem {
+  position: relative;
+  overflow: hidden;
+  background-color: #0f172a;
+}
+
+.composerMedia {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.composerRemoveAttachment {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(15, 23, 42, 0.7);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.composerRemoveAttachment:hover,
+.composerRemoveAttachment:focus-visible {
+  background-color: rgba(220, 38, 38, 0.85);
+  transform: scale(1.05);
+  outline: none;
+}
+
+.composerLinkList {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -766,49 +915,17 @@
   list-style: none;
 }
 
-.attachmentItem {
+.composerLinkItem {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 12px 14px;
+  gap: 12px;
+  padding: 12px 16px;
   border: 1px solid rgba(148, 163, 184, 0.35);
   border-radius: 16px;
   background-color: #f8fafc;
 }
 
-.attachmentPreview {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 80px;
-  height: 80px;
-  flex-shrink: 0;
-  overflow: hidden;
-  border-radius: 14px;
-  background: #0f172a;
-}
-
-.attachmentImage,
-.attachmentVideo {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.attachmentVideo {
-  background-color: #000;
-}
-
-.attachmentInfo {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.attachmentIcon {
+.composerLinkIcon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -818,35 +935,27 @@
   background-color: rgba(37, 99, 235, 0.12);
   color: #1d4ed8;
   font-size: 1rem;
-  flex-shrink: 0;
 }
 
-.attachmentText {
-  color: var(--secondary-color);
-  font-weight: 600;
-  word-break: break-word;
-}
-
-.attachmentMeta {
-  color: var(--muted-text);
-  font-size: 0.8rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.attachmentLink {
+.composerLinkItem a {
   flex: 1;
   color: #2563eb;
   text-decoration: none;
   word-break: break-all;
 }
 
-.attachmentRemove {
+.composerLinkItem a:hover,
+.composerLinkItem a:focus-visible {
+  text-decoration: underline;
+  outline: none;
+}
+
+.composerRemoveLink {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border: none;
   border-radius: 50%;
   background: transparent;
@@ -855,92 +964,122 @@
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.attachmentRemove:hover,
-.attachmentRemove:focus-visible {
+.composerRemoveLink:hover,
+.composerRemoveLink:focus-visible {
   color: #b91c1c;
-  background-color: rgba(220, 38, 38, 0.1);
+  background-color: rgba(220, 38, 38, 0.12);
   outline: none;
 }
 
-/* ========================================
-   Modal footer & actions
-   ======================================== */
-.modalHints {
+.composerAttachmentFeedback {
   display: flex;
   flex-direction: column;
-  margin-top: 14px;
+  gap: 2px;
   font-size: 0.85rem;
+  flex: 1 1 220px;
+  max-width: 420px;
 }
 
-.modalFooter {
+.composerToolbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border-color);
+  gap: 4px;
 }
 
-.modalToolbar {
-  display: flex;
+.composerActionButton {
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background-color: rgba(148, 163, 184, 0.12);
+  color: #475569;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.modalActions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.composerActionButton i {
+  font-size: 1.05rem;
 }
 
-.modalAction {
-  padding: 10px 22px;
+.composerActionButton:hover,
+.composerActionButton:focus-visible {
+  color: #1e293b;
+  background-color: rgba(148, 163, 184, 0.2);
+  border-color: rgba(148, 163, 184, 0.6);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.composerActionButtonRequired {
+  border: none;
+  background: rgba(37, 99, 235, 0.16);
+  color: #1d4ed8;
+}
+
+.composerActionButtonRequired:hover,
+.composerActionButtonRequired:focus-visible {
+  color: #1e3a8a;
+  background: rgba(37, 99, 235, 0.28);
+}
+
+.composerActionButtonOptional {
+  background-color: rgba(148, 163, 184, 0.08);
+  color: #64748b;
+}
+
+.composerActionButtonOptional[aria-pressed="true"] {
+  background-color: rgba(148, 163, 184, 0.24);
+  border-color: rgba(148, 163, 184, 0.7);
+}
+
+.composerActionButtonRequired[aria-pressed="true"] {
+  background: rgba(37, 99, 235, 0.36);
+  color: #1e3a8a;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.composerSubmit {
+  padding: 8px 22px;
   border: none;
   border-radius: 999px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease,
-    transform 0.2s ease;
-}
-
-.modalAction:hover {
-  transform: translateY(-1px);
-}
-
-.modalCancel {
-  border: 1px solid rgba(15, 23, 42, 0.12);
-  background: transparent;
-  color: var(--secondary-color);
-}
-
-.modalCancel:hover,
-.modalCancel:focus-visible {
-  background-color: rgba(15, 23, 42, 0.05);
-  outline: none;
-}
-
-.modalPublish {
   background: var(--button-primary-gradient, #2563eb);
   color: var(--button-primary-text-color, #ffffff);
-  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.25);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.modalPublish:hover,
-.modalPublish:focus-visible {
-  box-shadow: 0 18px 32px rgba(37, 99, 235, 0.3);
+.composerSubmit:hover,
+.composerSubmit:focus-visible {
   background-color: #1d4ed8;
+  box-shadow: 0 18px 32px rgba(37, 99, 235, 0.35);
+  transform: translateY(-1px);
   outline: none;
 }
 
-.modalAction:disabled,
-.modalAction[aria-disabled="true"] {
-  opacity: 0.5;
+.composerSubmit:disabled,
+.composerSubmit[aria-disabled="true"] {
   cursor: not-allowed;
-  transform: none;
+  opacity: 0.6;
   box-shadow: none;
+  transform: none;
+  pointer-events: none;
 }
 
+.modalTitle {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
 /* ========================================
    Comment modal
    ======================================== */
@@ -1168,8 +1307,9 @@
   }
 
   .subscriptionScroll {
-    grid-auto-columns: minmax(72px, 1fr);
-    gap: 16px;
+    grid-auto-columns: minmax(68px, 1fr);
+    gap: 12px;
+    padding: 0 16px 4px 0;
   }
 
   .subscriptionAllButton {
