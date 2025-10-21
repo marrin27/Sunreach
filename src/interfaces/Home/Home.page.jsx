@@ -130,8 +130,14 @@ export default function HomePage({
   const inlineComposerRef = useRef(null);
   const [inlineCommentValue, setInlineCommentValue] = useState("");
   const [isInlineComposerVisible, setInlineComposerVisible] = useState(true);
-  const fileInputRef = useRef(null);
   const [topicValue, setTopicValue] = useState("");
+  const [topicDraft, setTopicDraft] = useState("");
+  const [isEditingTopic, setIsEditingTopic] = useState(false);
+  const [linkContext, setLinkContext] = useState("inline");
+  const [topicContext, setTopicContext] = useState("inline");
+  const fileInputRefs = useRef({ inline: null, modal: null });
+  const linkInputRefs = useRef({ inline: null, modal: null });
+  const topicInputRefs = useRef({ inline: null, modal: null });
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
 
   const posts = useMemo(
@@ -305,19 +311,13 @@ export default function HomePage({
     setIsModalOpen(true);
   };
 
-  useEffect(() => {
-    if (shouldOpenComposer) {
-      handleOpenModal();
-      onComposerIntentHandled?.();
-    }
-  }, [shouldOpenComposer, onComposerIntentHandled]);
-
-  const handleCloseModal = () => {
-    setIsPublishingPost(false);
-    setIsModalOpen(false);
+  const resetComposerState = () => {
     setContentValue("");
     setContentError(false);
     setTopicValue("");
+    setTopicDraft("");
+    setIsEditingTopic(false);
+    setTopicContext("inline");
     setMediaItems((previous) => {
       previous.forEach((item) => {
         if (item.previewUrl) {
@@ -330,10 +330,46 @@ export default function HomePage({
     setIsAddingLink(false);
     setLinkValue("");
     setAttachmentError(false);
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
-    }
+    setLinkContext("inline");
+    Object.values(fileInputRefs.current).forEach((input) => {
+      if (input) {
+        input.value = "";
+      }
+    });
   };
+
+  useEffect(() => {
+    if (shouldOpenComposer) {
+      handleOpenModal();
+      onComposerIntentHandled?.();
+    }
+  }, [shouldOpenComposer, onComposerIntentHandled]);
+
+  const handleCloseModal = () => {
+    setIsPublishingPost(false);
+    setIsModalOpen(false);
+    resetComposerState();
+  };
+
+  useEffect(() => {
+    if (isAddingLink) {
+      const target =
+        linkInputRefs.current[linkContext] ??
+        linkInputRefs.current.inline ??
+        linkInputRefs.current.modal;
+      target?.focus();
+    }
+  }, [isAddingLink, linkContext]);
+
+  useEffect(() => {
+    if (isEditingTopic) {
+      const target =
+        topicInputRefs.current[topicContext] ??
+        topicInputRefs.current.inline ??
+        topicInputRefs.current.modal;
+      target?.focus();
+    }
+  }, [isEditingTopic, topicContext]);
 
   const handleSelectPost = (post) => {
     setSelectedPostId(post?.id ?? null);
@@ -346,8 +382,9 @@ export default function HomePage({
     setInlineComposerVisible(true);
   };
 
-  const handleAddMediaClick = () => {
-    fileInputRef.current?.click();
+  const handleAddMediaClick = (context) => {
+    const target = fileInputRefs.current[context];
+    target?.click();
   };
 
   const handleFilesSelected = (event) => {
@@ -377,9 +414,35 @@ export default function HomePage({
     setAttachmentError(false);
   };
 
-  const handleToggleLinkInput = () => {
+  const handleToggleLinkInput = (context = "inline") => {
+    setLinkContext(context);
     setIsAddingLink((previous) => !previous);
     setLinkValue("");
+    setAttachmentError(false);
+  };
+
+  const handleStartTopicEditing = (context = "inline") => {
+    setTopicContext(context);
+    setTopicDraft(topicValue);
+    setIsEditingTopic(true);
+  };
+
+  const handleConfirmTopic = () => {
+    const trimmed = topicDraft.trim();
+    setTopicValue(trimmed);
+    setTopicDraft(trimmed);
+    setIsEditingTopic(false);
+  };
+
+  const handleCancelTopicEditing = () => {
+    setTopicDraft(topicValue);
+    setIsEditingTopic(false);
+  };
+
+  const handleRemoveTopic = () => {
+    setTopicValue("");
+    setTopicDraft("");
+    setIsEditingTopic(false);
   };
 
   const handleAddLink = () => {
@@ -480,26 +543,16 @@ export default function HomePage({
     }
   };
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-
+  const publishComposer = async () => {
     const contentIsEmpty = !contentValue.trim();
     const attachmentsAreEmpty = !hasAttachments;
 
-    if (contentIsEmpty) {
-      setContentError(true);
-    }
-
-    if (attachmentsAreEmpty) {
-      setAttachmentError(true);
-    }
+    setContentError(contentIsEmpty);
+    setAttachmentError(attachmentsAreEmpty);
 
     if (contentIsEmpty || attachmentsAreEmpty) {
-      return;
+      return false;
     }
-
-    setContentError(false);
-    setAttachmentError(false);
 
     setIsPublishingPost(true);
 
@@ -520,12 +573,298 @@ export default function HomePage({
       const newPost = await createPost(payload);
       setPostCollection((previous) => [newPost, ...previous]);
       setTimeReference(Date.now());
-      handleCloseModal();
+      return true;
     } catch (error) {
       console.error("Error al publicar la noticia", error);
+      return false;
     } finally {
       setIsPublishingPost(false);
     }
+  };
+
+  const handleInlineSubmit = async (event) => {
+    event.preventDefault();
+    const published = await publishComposer();
+    if (published) {
+      resetComposerState();
+    }
+  };
+
+  const handleModalSubmit = async (event) => {
+    event.preventDefault();
+    const published = await publishComposer();
+    if (published) {
+      handleCloseModal();
+    }
+  };
+
+  const renderComposer = (variant, onSubmit) => {
+    const isModal = variant === "modal";
+    const composerClassNames = [
+      styles.composer,
+      isModal ? styles.composerModal : styles.composerInline,
+    ];
+    const topicButtonTitle = topicValue
+      ? "Editar temática (opcional)"
+      : "Añadir temática (opcional)";
+
+    return (
+      <form className={composerClassNames.join(" ")} onSubmit={onSubmit}>
+        <div className={styles.composerBody}>
+          <span className={styles.composerAvatar} aria-hidden="true">
+            {CURRENT_USER.initials}
+          </span>
+          <div className={styles.composerFields}>
+            <label
+              className={`${styles.composerField} ${
+                contentError ? styles.composerFieldError : ""
+              }`.trim()}
+            >
+              <textarea
+                className={styles.composerTextarea}
+                placeholder="¿Qué está pasando?"
+                rows={3}
+                value={contentValue}
+                onChange={(event) => {
+                  const { value } = event.target;
+                  setContentValue(value);
+                  if (value.trim()) {
+                    setContentError(false);
+                  }
+                }}
+                aria-invalid={contentError || undefined}
+              ></textarea>
+            </label>
+            {contentError ? (
+              <span
+                className={`${styles.composerError} ${styles.composerFieldMessage}`.trim()}
+                role="alert"
+              >
+                Describe la noticia. Este campo no puede quedar vacío.
+              </span>
+            ) : null}
+
+            {isEditingTopic ? (
+              <div className={styles.composerTopicEditor}>
+                <input
+                  ref={(node) => {
+                    topicInputRefs.current[variant] = node ?? null;
+                  }}
+                  type="text"
+                  value={topicDraft}
+                  onChange={(event) => setTopicDraft(event.target.value)}
+                  placeholder="Escribe la temática..."
+                  maxLength={80}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") {
+                      event.preventDefault();
+                      handleConfirmTopic();
+                    } else if (event.key === "Escape") {
+                      event.preventDefault();
+                      handleCancelTopicEditing();
+                    }
+                  }}
+                />
+                <div className={styles.composerTopicActions}>
+                  <button type="button" onClick={handleCancelTopicEditing}>
+                    Cancelar
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleConfirmTopic}
+                    disabled={!topicDraft.trim()}
+                  >
+                    Guardar
+                  </button>
+                </div>
+              </div>
+            ) : topicValue ? (
+              <div className={styles.composerTopicChip}>
+                <span className={styles.composerTopicLabel}>{topicValue}</span>
+                <button
+                  type="button"
+                  className={styles.composerTopicRemove}
+                  onClick={handleRemoveTopic}
+                  aria-label="Quitar temática"
+                >
+                  <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+              </div>
+            ) : null}
+
+            {isAddingLink ? (
+              <div className={styles.composerLinkForm}>
+                <input
+                  ref={(node) => {
+                    linkInputRefs.current[variant] = node ?? null;
+                  }}
+                  type="url"
+                  value={linkValue}
+                  onChange={(event) => setLinkValue(event.target.value)}
+                  placeholder="Pega aquí el enlace..."
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") {
+                      event.preventDefault();
+                      handleAddLink();
+                    } else if (event.key === "Escape") {
+                      event.preventDefault();
+                      handleToggleLinkInput(variant);
+                    }
+                  }}
+                  required
+                />
+                <div className={styles.composerLinkActions}>
+                  <button type="button" onClick={() => handleToggleLinkInput(variant)}>
+                    Cancelar
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleAddLink}
+                    disabled={!linkValue.trim()}
+                  >
+                    Añadir
+                  </button>
+                </div>
+              </div>
+            ) : null}
+
+            {mediaItems.length > 0 ? (
+              <div
+                className={styles.composerMediaGrid}
+                data-count={mediaItems.length}
+              >
+                {mediaItems.map((item) => (
+                  <div key={item.id} className={styles.composerMediaItem}>
+                    {item.type === "video" ? (
+                      <video
+                        src={item.previewUrl}
+                        className={styles.composerMedia}
+                        muted
+                        loop
+                        playsInline
+                      ></video>
+                    ) : (
+                      <img
+                        src={item.previewUrl}
+                        alt={item.name}
+                        className={styles.composerMedia}
+                        loading="lazy"
+                      />
+                    )}
+                    <button
+                      type="button"
+                      className={styles.composerRemoveAttachment}
+                      onClick={() => handleRemoveAttachment("media", item.id)}
+                      aria-label="Quitar archivo"
+                    >
+                      <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+
+            {linkItems.length > 0 ? (
+              <ul className={styles.composerLinkList}>
+                {linkItems.map((item) => (
+                  <li key={item.id} className={styles.composerLinkItem}>
+                    <span className={styles.composerLinkIcon} aria-hidden="true">
+                      <i className="fa-solid fa-link"></i>
+                    </span>
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {item.url}
+                    </a>
+                    <button
+                      type="button"
+                      className={styles.composerRemoveLink}
+                      onClick={() => handleRemoveAttachment("links", item.id)}
+                      aria-label="Quitar enlace"
+                    >
+                      <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+
+          </div>
+        </div>
+
+        <div className={styles.composerFooter}>
+          <div className={styles.composerToolbar}>
+            <button
+              type="button"
+              className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
+              onClick={() => handleAddMediaClick(variant)}
+              title="Añadir imagen o vídeo"
+              aria-label="Añadir imagen o vídeo"
+            >
+              <i className="fa-regular fa-image" aria-hidden="true"></i>
+            </button>
+            <input
+              ref={(node) => {
+                fileInputRefs.current[variant] = node ?? null;
+              }}
+              type="file"
+              accept="image/*,video/*"
+              multiple
+              className={styles.hiddenInput}
+              onChange={handleFilesSelected}
+              tabIndex={-1}
+            />
+            <button
+              type="button"
+              className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
+              onClick={() => handleToggleLinkInput(variant)}
+              title="Añadir enlace"
+              aria-label="Añadir enlace"
+              aria-pressed={isAddingLink}
+            >
+              <i className="fa-solid fa-link" aria-hidden="true"></i>
+            </button>
+            <button
+              type="button"
+              className={`${styles.composerActionButton} ${styles.composerActionButtonOptional}`.trim()}
+              onClick={() => {
+                if (isEditingTopic) {
+                  topicInputRefs.current[variant]?.focus();
+                } else {
+                  handleStartTopicEditing(variant);
+                }
+              }}
+              title={topicButtonTitle}
+              aria-label={topicButtonTitle}
+              aria-pressed={isEditingTopic}
+            >
+              <i className="fa-solid fa-tag" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div className={styles.composerAttachmentFeedback}>
+            <span className={styles.composerHelper}>
+              Añade al menos un recurso multimedia o un enlace.
+            </span>
+            {attachmentError ? (
+              <span className={styles.composerError} role="alert">
+                Añade al menos un recurso multimedia o un enlace. Este campo no
+                puede quedar vacío.
+              </span>
+            ) : null}
+          </div>
+          <button
+            type="submit"
+            className={styles.composerSubmit}
+            disabled={!canPublish || isPublishingPost}
+            aria-disabled={!canPublish || isPublishingPost}
+          >
+            {isPublishingPost ? "Publicando..." : "Publicar"}
+          </button>
+        </div>
+      </form>
+    );
   };
 
   return (
@@ -546,6 +885,7 @@ export default function HomePage({
             <section className={styles.feed}>
               {!selectedPost ? (
                 <div className={styles.feedTimeline}>
+                  {renderComposer("inline", handleInlineSubmit)}
                   <SubscriptionBar
                     items={subscriptions}
                     activeId={activeSubscriptionId}
@@ -788,6 +1128,7 @@ export default function HomePage({
             }}
           >
             <header className={styles.modalHeader}>
+              <span className={styles.modalTitle}>Crear noticia</span>
               <button
                 type="button"
                 className={styles.modalClose}
@@ -797,198 +1138,7 @@ export default function HomePage({
                 <i className="fa-solid fa-xmark" aria-hidden="true"></i>
               </button>
             </header>
-            <form className={styles.modalForm} onSubmit={handleSubmit}>
-              <div className={styles.modalComposer}>
-                <span className={styles.modalComposerAvatar} aria-hidden="true">
-                  {CURRENT_USER.initials}
-                </span>
-                <div className={styles.modalComposerFields}>
-                  <div
-                    className={`${styles.modalContentField} ${
-                      contentError ? styles.modalContentFieldError : ""
-                    }`.trim()}
-                  >
-                    <textarea
-                      name="content"
-                      placeholder="Comparte los detalles principales..."
-                      rows={4}
-                      value={contentValue}
-                      onChange={(event) => {
-                        const { value } = event.target;
-                        setContentValue(value);
-                        if (value.trim()) {
-                          setContentError(false);
-                        }
-                      }}
-                      aria-invalid={contentError || undefined}
-                      className={styles.modalTextarea}
-                    ></textarea>
-                  </div>
-                  <div className={styles.modalFieldFeedback}>
-                    {contentError ? (
-                      <span className={styles.modalError} role="alert">
-                        Describe la noticia. Este campo no puede quedar vacío.
-                      </span>
-                    ) : (
-                      <span className={styles.modalHelper}>Este campo es obligatorio.</span>
-                    )}
-                  </div>
-                  <label className={styles.modalTopicRow}>
-                    <span className={styles.modalTopicIcon} aria-hidden="true">
-                      <i className="fa-solid fa-tag"></i>
-                    </span>
-                    <span className={styles.modalTopicText}>Temática</span>
-                    <input
-                      type="text"
-                      name="topic"
-                      value={topicValue}
-                      onChange={(event) => setTopicValue(event.target.value)}
-                      placeholder="Añade la temática (Ej. Política, Deportes, Tecnología)"
-                      className={styles.modalTopicInput}
-                    />
-                  </label>
-                  {isAddingLink ? (
-                    <div className={styles.linkForm}>
-                      <input
-                        type="url"
-                        value={linkValue}
-                        onChange={(event) => setLinkValue(event.target.value)}
-                        placeholder="Pega aquí el enlace..."
-                        required
-                      />
-                      <div className={styles.linkActions}>
-                        <button type="button" onClick={handleToggleLinkInput}>
-                          Cancelar
-                        </button>
-                        <button type="button" onClick={handleAddLink}>
-                          Añadir
-                        </button>
-                      </div>
-                    </div>
-                  ) : null}
-                  {mediaItems.length > 0 || linkItems.length > 0 ? (
-                    <ul className={styles.attachmentList}>
-                      {mediaItems.map((item) => (
-                        <li key={item.id} className={styles.attachmentItem}>
-                          <div className={styles.attachmentPreview}>
-                            {item.type === "video" ? (
-                              <video
-                                src={item.previewUrl}
-                                className={styles.attachmentVideo}
-                                controls
-                              />
-                            ) : (
-                              <img
-                                src={item.previewUrl}
-                                alt={item.name}
-                                className={styles.attachmentImage}
-                              />
-                            )}
-                          </div>
-                          <div className={styles.attachmentInfo}>
-                            <span className={styles.attachmentText}>{item.name}</span>
-                            <span className={styles.attachmentMeta}>
-                              {item.type === "video" ? "Vídeo" : "Imagen"}
-                            </span>
-                          </div>
-                          <button
-                            type="button"
-                            className={styles.attachmentRemove}
-                            onClick={() => handleRemoveAttachment("media", item.id)}
-                            aria-label="Quitar archivo"
-                          >
-                            <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                          </button>
-                        </li>
-                      ))}
-                      {linkItems.map((item) => (
-                        <li key={item.id} className={styles.attachmentItem}>
-                          <span className={styles.attachmentIcon}>
-                            <i className="fa-solid fa-link" aria-hidden="true"></i>
-                          </span>
-                          <a
-                            href={item.url}
-                            className={styles.attachmentLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            {item.url}
-                          </a>
-                          <button
-                            type="button"
-                            className={styles.attachmentRemove}
-                            onClick={() => handleRemoveAttachment("links", item.id)}
-                            aria-label="Quitar enlace"
-                          >
-                            <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
-              </div>
-              <div className={styles.modalHints}>
-                <span className={styles.modalHelper}>
-                  Añade al menos un recurso multimedia o un enlace.
-                </span>
-                {attachmentError ? (
-                  <span className={styles.modalError} role="alert">
-                    Añade al menos un recurso multimedia o un enlace. Este campo no puede quedar vacío.
-                  </span>
-                ) : null}
-              </div>
-              <div className={styles.modalFooter}>
-                <div className={styles.modalToolbar}>
-                  <button
-                    type="button"
-                    className={styles.attachmentButton}
-                    onClick={handleAddMediaClick}
-                    title="Añadir imagen o vídeo"
-                    aria-label="Añadir imagen o vídeo"
-                  >
-                    <i className="fa-regular fa-image" aria-hidden="true"></i>
-                  </button>
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept="image/*,video/*"
-                    multiple
-                    className={styles.hiddenInput}
-                    onChange={handleFilesSelected}
-                    tabIndex={-1}
-                  />
-                  <button
-                    type="button"
-                    className={styles.attachmentButton}
-                    onClick={handleToggleLinkInput}
-                    title="Añadir enlace"
-                    aria-label="Añadir enlace"
-                    aria-pressed={isAddingLink}
-                  >
-                    <i className="fa-solid fa-link" aria-hidden="true"></i>
-                  </button>
-                </div>
-                <div className={styles.modalActions}>
-                  <button
-                    type="button"
-                    className={`${styles.modalAction} ${styles.modalCancel}`}
-                    onClick={handleCloseModal}
-                    disabled={isPublishingPost}
-                  >
-                    Cancelar
-                  </button>
-                  <button
-                    type="submit"
-                    className={`${styles.modalAction} ${styles.modalPublish}`}
-                    disabled={!canPublish || isPublishingPost}
-                    aria-disabled={!canPublish || isPublishingPost}
-                  >
-                    {isPublishingPost ? "Publicando..." : "Publicar"}
-                  </button>
-                </div>
-              </div>
-            </form>
+            {renderComposer("modal", handleModalSubmit)}
           </div>
         </div>
       ) : null}
