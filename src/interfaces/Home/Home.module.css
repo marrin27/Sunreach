@@ -550,10 +550,14 @@
 .composer {
   --composer-horizontal-padding: 20px;
   --composer-avatar-size: 42px;
-  --composer-gap: 10px;
+  --composer-stack-gap: 3px;
+  --composer-body-gap: 10px;
+  --composer-footer-offset: calc(
+    var(--composer-horizontal-padding) + var(--composer-avatar-size) + var(--composer-body-gap)
+  );
   display: flex;
   flex-direction: column;
-  gap: var(--composer-gap);
+  gap: var(--composer-stack-gap);
   background-color: #ffffff;
 }
 
@@ -572,7 +576,7 @@
 .composerBody {
   display: flex;
   align-items: flex-start;
-  gap: var(--composer-gap);
+  gap: var(--composer-body-gap);
   padding: 0 var(--composer-horizontal-padding);
 }
 
@@ -582,11 +586,7 @@
   justify-content: flex-start;
   gap: 12px;
   flex-wrap: wrap;
-  padding: 0 var(--composer-horizontal-padding) 0
-    calc(
-      var(--composer-horizontal-padding) + var(--composer-avatar-size) +
-        var(--composer-gap)
-    );
+  padding: 0 var(--composer-horizontal-padding) 0 var(--composer-footer-offset);
 }
 
 .composerInline .composerBody {
@@ -983,7 +983,7 @@
 .composerToolbar {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 4px;
 }
 
 .composerActionButton {
