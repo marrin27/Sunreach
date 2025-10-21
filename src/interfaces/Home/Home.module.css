@@ -548,9 +548,9 @@
    Composer
    ======================================== */
 .composer {
-  --composer-horizontal-padding: 24px;
-  --composer-avatar-size: 46px;
-  --composer-gap: 12px;
+  --composer-horizontal-padding: 20px;
+  --composer-avatar-size: 42px;
+  --composer-gap: 10px;
   display: flex;
   flex-direction: column;
   gap: var(--composer-gap);
@@ -558,15 +558,15 @@
 }
 
 .composerInline {
-  --composer-horizontal-padding: 24px;
-  padding-top: 8px;
-  padding-bottom: 8px;
+  --composer-horizontal-padding: 20px;
+  padding-top: 12px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--border-color);
 }
 
 .composerModal {
-  --composer-horizontal-padding: 24px;
-  padding: 6px 0 16px;
+  --composer-horizontal-padding: 20px;
+  padding: 10px 0 18px;
 }
 
 .composerBody {
@@ -578,9 +578,10 @@
 
 .composerFooter {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: flex-start;
+  justify-content: flex-start;
   gap: 12px;
+  flex-wrap: wrap;
   padding: 0 var(--composer-horizontal-padding) 0
     calc(
       var(--composer-horizontal-padding) + var(--composer-avatar-size) +
@@ -589,12 +590,12 @@
 }
 
 .composerInline .composerBody {
-  padding-top: 0;
+  padding-top: 4px;
   padding-bottom: 8px;
 }
 
 .composerModal .composerBody {
-  padding-top: 6px;
+  padding-top: 8px;
   padding-bottom: 12px;
 }
 
@@ -625,12 +626,12 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
 }
 
 .composerField {
-  padding-bottom: 8px;
+  padding-bottom: 4px;
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -645,20 +646,14 @@
   color: var(--secondary-color);
   font-family: inherit;
   font-size: 1.05rem;
-  line-height: 1.5;
+  line-height: 1.45;
   resize: none;
-  min-height: 72px;
+  min-height: 58px;
+  padding: 4px 0 2px;
 }
 
 .composerTextarea:focus {
   outline: none;
-}
-
-.composerFieldFeedback {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 0.85rem;
 }
 
 .composerHelper {
@@ -667,6 +662,12 @@
 
 .composerError {
   color: #ef4444;
+}
+
+.composerFieldMessage {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.85rem;
 }
 
 .composerTopicEditor {
@@ -970,22 +971,24 @@
 .composerAttachmentFeedback {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
   font-size: 0.85rem;
+  flex: 1 1 220px;
+  max-width: 420px;
 }
 
 .composerToolbar {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .composerActionButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   border: none;
   border-radius: 999px;
   background-color: rgba(37, 99, 235, 0.08);
@@ -1011,7 +1014,7 @@
 }
 
 .composerSubmit {
-  padding: 10px 24px;
+  padding: 8px 22px;
   border: none;
   border-radius: 999px;
   background: var(--button-primary-gradient, #2563eb);

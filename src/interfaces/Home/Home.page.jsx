@@ -635,17 +635,14 @@ export default function HomePage({
                 aria-invalid={contentError || undefined}
               ></textarea>
             </label>
-            <div className={styles.composerFieldFeedback}>
-              {contentError ? (
-                <span className={styles.composerError} role="alert">
-                  Describe la noticia. Este campo no puede quedar vacío.
-                </span>
-              ) : (
-                <span className={styles.composerHelper}>
-                  Este campo es obligatorio.
-                </span>
-              )}
-            </div>
+            {contentError ? (
+              <span
+                className={`${styles.composerError} ${styles.composerFieldMessage}`.trim()}
+                role="alert"
+              >
+                Describe la noticia. Este campo no puede quedar vacío.
+              </span>
+            ) : null}
 
             {isEditingTopic ? (
               <div className={styles.composerTopicEditor}>
@@ -794,17 +791,6 @@ export default function HomePage({
               </ul>
             ) : null}
 
-            <div className={styles.composerAttachmentFeedback}>
-              <span className={styles.composerHelper}>
-                Añade al menos un recurso multimedia o un enlace.
-              </span>
-              {attachmentError ? (
-                <span className={styles.composerError} role="alert">
-                  Añade al menos un recurso multimedia o un enlace. Este campo no
-                  puede quedar vacío.
-                </span>
-              ) : null}
-            </div>
           </div>
         </div>
 
@@ -856,6 +842,17 @@ export default function HomePage({
             >
               <i className="fa-solid fa-tag" aria-hidden="true"></i>
             </button>
+          </div>
+          <div className={styles.composerAttachmentFeedback}>
+            <span className={styles.composerHelper}>
+              Añade al menos un recurso multimedia o un enlace.
+            </span>
+            {attachmentError ? (
+              <span className={styles.composerError} role="alert">
+                Añade al menos un recurso multimedia o un enlace. Este campo no
+                puede quedar vacío.
+              </span>
+            ) : null}
           </div>
           <button
             type="submit"
