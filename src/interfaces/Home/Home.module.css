@@ -207,8 +207,11 @@
   flex-direction: column;
   height: 100%;
   min-height: 0;
-  border: 1px solid var(--border-color);
-  border-radius: 32px;
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-top: none;
+  border-bottom: none;
+  border-radius: 0;
   overflow: hidden;
   background-color: #fff;
   box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
@@ -339,7 +342,7 @@
 .subscriptionBar {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   padding: 16px 24px 16px 32px;
   border-bottom: 1px solid var(--border-color);
   background: linear-gradient(135deg, rgba(15, 23, 42, 0.02), rgba(37, 99, 235, 0.06));
@@ -348,12 +351,13 @@
 .subscriptionScroll {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(84px, 1fr);
-  gap: 20px;
+  grid-auto-columns: minmax(72px, 1fr);
+  gap: 14px;
   flex: 1;
   overflow-x: auto;
-  padding-bottom: 4px;
+  padding: 0 20px 4px 0;
   scrollbar-width: thin;
+  border-right: 1px solid rgba(15, 23, 42, 0.08);
 }
 
 .subscriptionScroll::-webkit-scrollbar {
@@ -374,7 +378,7 @@
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  padding: 8px 12px;
+  padding: 6px 10px;
   border: none;
   border-radius: 16px;
   background: transparent;
@@ -410,14 +414,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 60px;
-  height: 60px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   font-weight: 700;
   text-transform: uppercase;
   color: #fff;
   background-color: var(--avatar-color, #2563eb);
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.22);
 }
 
 .subscriptionItemActive .subscriptionAvatar {
@@ -1168,8 +1172,9 @@
   }
 
   .subscriptionScroll {
-    grid-auto-columns: minmax(72px, 1fr);
-    gap: 16px;
+    grid-auto-columns: minmax(68px, 1fr);
+    gap: 12px;
+    padding: 0 16px 4px 0;
   }
 
   .subscriptionAllButton {
