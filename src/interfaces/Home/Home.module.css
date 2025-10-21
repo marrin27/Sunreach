@@ -632,11 +632,14 @@
 
 .composerField {
   padding-bottom: 4px;
-  border-bottom: 1px solid var(--border-color);
 }
 
 .composerFieldError {
-  border-bottom-color: #ef4444;
+  color: inherit;
+}
+
+.composerFieldError .composerTextarea {
+  box-shadow: inset 0 -2px 0 #ef4444;
 }
 
 .composerTextarea {
@@ -989,12 +992,13 @@
   justify-content: center;
   width: 34px;
   height: 34px;
-  border: none;
   border-radius: 999px;
-  background-color: rgba(37, 99, 235, 0.08);
-  color: #1d4ed8;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background-color: rgba(148, 163, 184, 0.12);
+  color: #475569;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .composerActionButton i {
@@ -1003,10 +1007,38 @@
 
 .composerActionButton:hover,
 .composerActionButton:focus-visible {
-  color: #1e3a8a;
-  background-color: rgba(37, 99, 235, 0.18);
+  color: #1e293b;
+  background-color: rgba(148, 163, 184, 0.2);
+  border-color: rgba(148, 163, 184, 0.6);
   transform: translateY(-1px);
   outline: none;
+}
+
+.composerActionButtonRequired {
+  border: none;
+  background: rgba(37, 99, 235, 0.16);
+  color: #1d4ed8;
+}
+
+.composerActionButtonRequired:hover,
+.composerActionButtonRequired:focus-visible {
+  color: #1e3a8a;
+  background: rgba(37, 99, 235, 0.28);
+}
+
+.composerActionButtonOptional {
+  background-color: rgba(148, 163, 184, 0.08);
+  color: #64748b;
+}
+
+.composerActionButtonOptional[aria-pressed="true"] {
+  background-color: rgba(148, 163, 184, 0.24);
+  border-color: rgba(148, 163, 184, 0.7);
+}
+
+.composerActionButtonRequired[aria-pressed="true"] {
+  background: rgba(37, 99, 235, 0.36);
+  color: #1e3a8a;
 }
 
 .hiddenInput {

@@ -605,8 +605,8 @@ export default function HomePage({
       isModal ? styles.composerModal : styles.composerInline,
     ];
     const topicButtonTitle = topicValue
-      ? "Editar temática"
-      : "Añadir temática";
+      ? "Editar temática (opcional)"
+      : "Añadir temática (opcional)";
 
     return (
       <form className={composerClassNames.join(" ")} onSubmit={onSubmit}>
@@ -798,7 +798,7 @@ export default function HomePage({
           <div className={styles.composerToolbar}>
             <button
               type="button"
-              className={styles.composerActionButton}
+              className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
               onClick={() => handleAddMediaClick(variant)}
               title="Añadir imagen o vídeo"
               aria-label="Añadir imagen o vídeo"
@@ -818,7 +818,7 @@ export default function HomePage({
             />
             <button
               type="button"
-              className={styles.composerActionButton}
+              className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
               onClick={() => handleToggleLinkInput(variant)}
               title="Añadir enlace"
               aria-label="Añadir enlace"
@@ -828,7 +828,7 @@ export default function HomePage({
             </button>
             <button
               type="button"
-              className={styles.composerActionButton}
+              className={`${styles.composerActionButton} ${styles.composerActionButtonOptional}`.trim()}
               onClick={() => {
                 if (isEditingTopic) {
                   topicInputRefs.current[variant]?.focus();
