@@ -549,24 +549,24 @@
    ======================================== */
 .composer {
   --composer-horizontal-padding: 24px;
-  --composer-avatar-size: 48px;
-  --composer-gap: 16px;
+  --composer-avatar-size: 46px;
+  --composer-gap: 12px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--composer-gap);
   background-color: #ffffff;
 }
 
 .composerInline {
-  --composer-horizontal-padding: 32px;
-  padding-top: 16px;
-  padding-bottom: 12px;
+  --composer-horizontal-padding: 24px;
+  padding-top: 8px;
+  padding-bottom: 8px;
   border-bottom: 1px solid var(--border-color);
 }
 
 .composerModal {
   --composer-horizontal-padding: 24px;
-  padding: 8px 0 20px;
+  padding: 6px 0 16px;
 }
 
 .composerBody {
@@ -580,7 +580,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   padding: 0 var(--composer-horizontal-padding) 0
     calc(
       var(--composer-horizontal-padding) + var(--composer-avatar-size) +
@@ -590,16 +590,16 @@
 
 .composerInline .composerBody {
   padding-top: 0;
-  padding-bottom: 12px;
+  padding-bottom: 8px;
 }
 
 .composerModal .composerBody {
-  padding-top: 8px;
-  padding-bottom: 16px;
+  padding-top: 6px;
+  padding-bottom: 12px;
 }
 
 .composerInline .composerFooter {
-  padding-bottom: 12px;
+  padding-bottom: 8px;
 }
 
 .composerModal .composerFooter {
@@ -625,12 +625,12 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   min-width: 0;
 }
 
 .composerField {
-  padding-bottom: 12px;
+  padding-bottom: 8px;
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -645,9 +645,9 @@
   color: var(--secondary-color);
   font-family: inherit;
   font-size: 1.05rem;
-  line-height: 1.6;
+  line-height: 1.5;
   resize: none;
-  min-height: 96px;
+  min-height: 72px;
 }
 
 .composerTextarea:focus {
