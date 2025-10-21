@@ -550,7 +550,7 @@
 .composer {
   --composer-horizontal-padding: 20px;
   --composer-avatar-size: 42px;
-  --composer-stack-gap: 3px;
+  --composer-stack-gap: 1px;
   --composer-body-gap: 10px;
   --composer-footer-offset: calc(
     var(--composer-horizontal-padding) + var(--composer-avatar-size) + var(--composer-body-gap)
@@ -631,7 +631,7 @@
 }
 
 .composerField {
-  padding-bottom: 4px;
+  padding-bottom: 2px;
 }
 
 .composerFieldError {
