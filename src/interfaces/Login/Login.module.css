@@ -12,7 +12,6 @@
   padding: 0.85rem 1.5rem;
   border: none;
   border-radius: 999px;
-  font-size: 1.05rem;
   font-weight: 600;
   background: var(--button-primary-gradient, #2563eb);
   color: var(--button-primary-text-color, #ffffff);
