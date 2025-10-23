@@ -34,8 +34,10 @@
   top: 0;
   align-self: flex-start;
   box-sizing: border-box;
+  /* Mantiene el margen interior sin alterar el alto del rail pegajoso. */
   padding-block-start: var(--layout-offset, 8px);
-  height: 100vh;
+  /* Ajusta el alto visible para compensar el relleno superior y ocupar todo el viewport. */
+  height: calc(100vh - var(--layout-offset, 8px));
   display: flex;
 }
 
