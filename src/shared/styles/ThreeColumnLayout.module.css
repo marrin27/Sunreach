@@ -19,7 +19,11 @@
 .threeColumnAside {
   position: sticky;
   top: var(--three-column-aside-offset, var(--layout-offset, 24px));
-  margin-top: var(--three-column-aside-offset, var(--layout-offset, 24px));
+  box-sizing: border-box;
+  padding-block-start: var(
+    --three-column-aside-offset,
+    var(--layout-offset, 24px)
+  );
   display: flex;
   flex-direction: column;
   gap: var(--three-column-aside-gap, 24px);
