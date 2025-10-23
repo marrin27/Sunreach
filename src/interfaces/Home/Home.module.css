@@ -580,13 +580,25 @@
 }
 
 .composerFooter {
+  position: relative;
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;
   gap: 12px;
   flex-wrap: wrap;
-  padding: 2px var(--composer-horizontal-padding) 0 var(--composer-footer-offset);
-  border-top: 1px solid var(--border-color);
+  padding: 6px var(--composer-horizontal-padding) 0 var(--composer-footer-offset);
+}
+
+.composerFooter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--composer-footer-offset);
+  right: var(--composer-horizontal-padding);
+  height: 1px;
+  background-color: var(--border-color);
+  border-radius: 1px;
+  pointer-events: none;
 }
 
 .composerInline .composerBody {
