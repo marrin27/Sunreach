@@ -341,8 +341,8 @@
 .subscriptionBar {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 16px 24px 16px 32px;
+  gap: 10px;
+  padding: 14px 18px 14px 20px;
   border-bottom: 1px solid var(--border-color);
   background: linear-gradient(135deg, rgba(15, 23, 42, 0.02), rgba(37, 99, 235, 0.06));
 }
@@ -350,11 +350,11 @@
 .subscriptionScroll {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(72px, 1fr);
-  gap: 14px;
+  grid-auto-columns: minmax(64px, 1fr);
+  gap: 8px;
   flex: 1;
   overflow-x: auto;
-  padding: 0 20px 4px 0;
+  padding: 0 12px 2px 0;
   scrollbar-width: thin;
   border-right: 1px solid rgba(15, 23, 42, 0.08);
 }
@@ -376,8 +376,8 @@
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
+  gap: 4px;
+  padding: 4px 8px;
   border: none;
   border-radius: 16px;
   background: transparent;
@@ -413,8 +413,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   font-weight: 700;
   text-transform: uppercase;
@@ -587,6 +587,7 @@
   gap: 12px;
   flex-wrap: wrap;
   padding: 6px var(--composer-horizontal-padding) 0 var(--composer-footer-offset);
+  transition: padding-top 0.2s ease;
 }
 
 .composerFooter::before {
@@ -599,6 +600,16 @@
   background-color: var(--border-color);
   border-radius: 1px;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.composerFocused .composerFooter {
+  padding-top: 12px;
+}
+
+.composerFocused .composerFooter::before {
+  opacity: 1;
 }
 
 .composerInline .composerBody {
@@ -1315,14 +1326,14 @@
 
   .subscriptionBar {
     align-items: flex-start;
-    gap: 12px;
-    padding: 16px 18px 16px 20px;
+    gap: 10px;
+    padding: 14px 16px 14px 18px;
   }
 
   .subscriptionScroll {
-    grid-auto-columns: minmax(68px, 1fr);
-    gap: 12px;
-    padding: 0 16px 4px 0;
+    grid-auto-columns: minmax(60px, 1fr);
+    gap: 6px;
+    padding: 0 10px 2px 0;
   }
 
   .subscriptionAllButton {

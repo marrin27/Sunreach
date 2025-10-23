@@ -136,6 +136,10 @@ export default function HomePage({
   const [isEditingTopic, setIsEditingTopic] = useState(false);
   const [linkContext, setLinkContext] = useState("inline");
   const [topicContext, setTopicContext] = useState("inline");
+  const [composerFocusState, setComposerFocusState] = useState({
+    inline: false,
+    modal: false,
+  });
   const fileInputRefs = useRef({ inline: null, modal: null });
   const linkInputRefs = useRef({ inline: null, modal: null });
   const topicInputRefs = useRef({ inline: null, modal: null });
@@ -329,6 +333,7 @@ export default function HomePage({
     setTopicDraft("");
     setIsEditingTopic(false);
     setTopicContext("inline");
+    setComposerFocusState({ inline: false, modal: false });
     setMediaItems((previous) => {
       previous.forEach((item) => {
         if (item.previewUrl) {
@@ -625,6 +630,10 @@ export default function HomePage({
       styles.composer,
       isModal ? styles.composerModal : styles.composerInline,
     ];
+    const isFocused = composerFocusState[variant];
+    if (isFocused) {
+      composerClassNames.push(styles.composerFocused);
+    }
     const topicButtonTitle = topicValue
       ? "Editar temática (opcional)"
       : "Añadir temática (opcional)";
@@ -659,6 +668,18 @@ export default function HomePage({
                     setContentError(false);
                   }
                   adjustTextareaHeight(variant);
+                }}
+                onFocus={() => {
+                  setComposerFocusState((previous) => ({
+                    ...previous,
+                    [variant]: true,
+                  }));
+                }}
+                onBlur={() => {
+                  setComposerFocusState((previous) => ({
+                    ...previous,
+                    [variant]: false,
+                  }));
                 }}
                 aria-invalid={contentError || undefined}
               ></textarea>
