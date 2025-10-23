@@ -20,4 +20,9 @@
 ## Cuando vayas a dar una respuesta o corregir codigo.
 
 - Explica de forma clara, extendida y sencilla de entender todos los cambios que has hecho.
-- Documenta todo el codigo que añadas/modifiques explicando que papel cumple.
+- Documenta todo el código que añadas/modifiques explicando que papel cumple.
+
+## Consistencia
+
+- Cada vez que añadas a una interfaz un elemento que ya se ha usado en otra, tienes que copiar su estilo tal cual estaba en la interfaz original sin importarlo.
+- Respecto al primer punto, este elemento puede ser un nuevo componente que añadir. Yo te avisaré si lo és realmente y tendrás que transformarlo en un nuevo componente que las interfaces tengan que importar y usar.
