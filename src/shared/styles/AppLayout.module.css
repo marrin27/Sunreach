@@ -19,7 +19,7 @@
 .layout {
   --sidebar-width: 296px;
   --layout-gap: 36px;
-  --layout-offset: 24px;
+  --layout-offset: 8px;
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   gap: var(--layout-gap);
@@ -34,7 +34,7 @@
   top: 0;
   align-self: flex-start;
   box-sizing: border-box;
-  padding-block-start: var(--layout-offset, 24px);
+  padding-block-start: var(--layout-offset, 8px);
   height: 100vh;
   display: flex;
 }
