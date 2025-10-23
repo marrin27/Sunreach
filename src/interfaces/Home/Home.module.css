@@ -339,10 +339,12 @@
    ======================================== */
 
 .subscriptionBar {
+  --subscription-bar-padding-y: 14px;
+  --subscription-item-padding-inline: 4px;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 14px 18px 14px 20px;
+  padding: var(--subscription-bar-padding-y) 18px var(--subscription-bar-padding-y) 20px;
   border-bottom: 1px solid var(--border-color);
   background: linear-gradient(135deg, rgba(15, 23, 42, 0.02), rgba(37, 99, 235, 0.06));
 }
@@ -351,7 +353,7 @@
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(64px, 1fr);
-  gap: 8px;
+  gap: 4px;
   flex: 1;
   overflow-x: auto;
   padding: 0 12px 2px 0;
@@ -377,7 +379,7 @@
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  padding: 4px 8px;
+  padding: 4px var(--subscription-item-padding-inline);
   border: none;
   border-radius: 16px;
   background: transparent;
@@ -388,6 +390,8 @@
   cursor: pointer;
   transition: transform 0.2s ease, background-color 0.2s ease,
     box-shadow 0.2s ease;
+  position: relative;
+  z-index: 0;
 }
 
 .subscriptionItem:hover,
@@ -405,8 +409,21 @@
 }
 
 .subscriptionItemActive {
+  background: transparent;
+  box-shadow: none;
+}
+
+.subscriptionItemActive::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--subscription-bar-padding-y) * -1);
+  bottom: calc(var(--subscription-bar-padding-y) * -1);
+  left: calc(var(--subscription-item-padding-inline) * -1);
+  right: calc(var(--subscription-item-padding-inline) * -1);
+  border-radius: 20px;
   background: rgba(37, 99, 235, 0.12);
   box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22);
+  z-index: -1;
 }
 
 .subscriptionAvatar {

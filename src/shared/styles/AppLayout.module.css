@@ -19,7 +19,7 @@
 .layout {
   --sidebar-width: 296px;
   --layout-gap: 36px;
-  --layout-offset: var(--page-padding-y);
+  --layout-offset: 24px;
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   gap: var(--layout-gap);
@@ -33,12 +33,13 @@
   position: sticky;
   top: var(--layout-offset, 24px);
   align-self: flex-start;
-  height: calc(100vh - (var(--layout-offset, 24px) * 2));
+  margin-top: var(--layout-offset, 24px);
+  height: calc(100vh - var(--layout-offset, 24px));
   display: flex;
 }
 
 .contentRegion {
-  height: calc(100vh - (var(--layout-offset, 24px) * 2));
+  height: calc(100vh - (var(--page-padding-y) * 2));
   min-height: 0;
   overflow-y: auto;
   padding-right: 8px;
