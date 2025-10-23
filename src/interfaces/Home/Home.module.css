@@ -549,6 +549,7 @@
 .composer {
   --composer-horizontal-padding: 20px;
   --composer-avatar-size: 42px;
+  --composer-stack-gap: 0px;
   --composer-body-gap: 10px;
   --composer-footer-offset: calc(
     var(--composer-horizontal-padding) + var(--composer-avatar-size) + var(--composer-body-gap)
@@ -561,8 +562,8 @@
 
 .composerInline {
   --composer-horizontal-padding: 20px;
-  padding-top: 8px;
-  padding-bottom: 8px;
+  padding-top: 12px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -584,11 +585,26 @@
   justify-content: flex-start;
   gap: 12px;
   flex-wrap: wrap;
-  padding: 0 var(--composer-horizontal-padding) 0 var(--composer-footer-offset);
+  padding: 2px var(--composer-horizontal-padding) 0 var(--composer-footer-offset);
+  border-top: 1px solid var(--border-color);
 }
 
 .composerInline .composerBody {
   padding-top: 4px;
+  padding-bottom: 2px;
+}
+
+.composerModal .composerBody {
+  padding-top: 8px;
+  padding-bottom: 4px;
+}
+
+.composerInline .composerFooter {
+  padding-bottom: 8px;
+}
+
+.composerModal .composerFooter {
+  padding-bottom: 0;
 }
 
 .composerAvatar {
@@ -635,8 +651,9 @@
   font-size: 1.05rem;
   line-height: 1.45;
   resize: none;
-  min-height: 58px;
+  min-height: 44px;
   padding: 4px 0 2px;
+  overflow-y: hidden;
 }
 
 .composerTextarea:focus {
@@ -1060,6 +1077,7 @@
 
 .modalTitle {
   margin: 0;
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--secondary-color);
 }

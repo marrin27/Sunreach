@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import styles from "./Home.module.css";
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
@@ -128,6 +128,7 @@ export default function HomePage({
   const [commentComposerPostId, setCommentComposerPostId] = useState(null);
   const [commentValue, setCommentValue] = useState("");
   const inlineComposerRef = useRef(null);
+  const composerTextareaRefs = useRef({ inline: null, modal: null });
   const [inlineCommentValue, setInlineCommentValue] = useState("");
   const [isInlineComposerVisible, setInlineComposerVisible] = useState(true);
   const [topicValue, setTopicValue] = useState("");
@@ -311,6 +312,16 @@ export default function HomePage({
     setIsModalOpen(true);
   };
 
+  const adjustTextareaHeight = useCallback((variant) => {
+    const textarea = composerTextareaRefs.current[variant];
+    if (!textarea) {
+      return;
+    }
+
+    textarea.style.height = "auto";
+    textarea.style.height = `${textarea.scrollHeight}px`;
+  }, []);
+
   const resetComposerState = () => {
     setContentValue("");
     setContentError(false);
@@ -334,6 +345,11 @@ export default function HomePage({
     Object.values(fileInputRefs.current).forEach((input) => {
       if (input) {
         input.value = "";
+      }
+    });
+    Object.values(composerTextareaRefs.current).forEach((textarea) => {
+      if (textarea) {
+        textarea.style.height = "";
       }
     });
   };
@@ -360,6 +376,11 @@ export default function HomePage({
       target?.focus();
     }
   }, [isAddingLink, linkContext]);
+
+  useEffect(() => {
+    adjustTextareaHeight("inline");
+    adjustTextareaHeight("modal");
+  }, [adjustTextareaHeight, contentValue, isModalOpen]);
 
   useEffect(() => {
     if (isEditingTopic) {
@@ -621,9 +642,15 @@ export default function HomePage({
               }`.trim()}
             >
               <textarea
+                ref={(node) => {
+                  composerTextareaRefs.current[variant] = node ?? null;
+                  if (node) {
+                    adjustTextareaHeight(variant);
+                  }
+                }}
                 className={styles.composerTextarea}
                 placeholder="¿Qué está pasando?"
-                rows={3}
+                rows={1}
                 value={contentValue}
                 onChange={(event) => {
                   const { value } = event.target;
@@ -631,6 +658,7 @@ export default function HomePage({
                   if (value.trim()) {
                     setContentError(false);
                   }
+                  adjustTextareaHeight(variant);
                 }}
                 aria-invalid={contentError || undefined}
               ></textarea>
