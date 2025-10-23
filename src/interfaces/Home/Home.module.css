@@ -80,7 +80,6 @@
 }
 
 .trendTopic {
-  font-size: 1.05rem;
   font-weight: 700;
   color: var(--secondary-color);
 }
@@ -591,20 +590,11 @@
 
 .composerInline .composerBody {
   padding-top: 4px;
-  padding-bottom: 2px;
 }
 
 .composerModal .composerBody {
   padding-top: 8px;
   padding-bottom: 12px;
-}
-
-.composerInline .composerFooter {
-  padding-bottom: 8px;
-}
-
-.composerModal .composerFooter {
-  padding-bottom: 0;
 }
 
 .composerAvatar {
