@@ -19,7 +19,7 @@
 .layout {
   --sidebar-width: 296px;
   --layout-gap: 36px;
-  --layout-offset: 24px;
+  --layout-offset: 8px;
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   gap: var(--layout-gap);
@@ -31,10 +31,11 @@
 
 .sidebarRail {
   position: sticky;
-  top: var(--layout-offset, 24px);
+  top: 0;
   align-self: flex-start;
-  margin-top: var(--layout-offset, 24px);
-  height: calc(100vh - var(--layout-offset, 24px));
+  box-sizing: border-box;
+  padding-block-start: var(--layout-offset, 8px);
+  height: 100vh;
   display: flex;
 }
 
@@ -104,6 +105,7 @@
   .sidebarRail {
     position: static;
     height: auto;
+    padding-block-start: 0;
   }
 
   .contentRegion {
