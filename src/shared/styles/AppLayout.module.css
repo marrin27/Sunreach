@@ -6,7 +6,7 @@
 }
 
 .page {
-  --page-padding-y: 24px;
+  --page-padding-y: 0px;
   display: flex;
   justify-content: center;
   min-height: 100vh;
@@ -74,13 +74,13 @@
 @media (max-width: 900px) {
   .layout {
     --layout-gap: 24px;
-    --layout-offset: 16px;
+    --layout-offset: 0px;
   }
 }
 
 @media (max-width: 768px) {
   .page {
-    --page-padding-y: 16px;
+    --page-padding-y: 0px;
     padding: var(--page-padding-y) 16px;
   }
 
