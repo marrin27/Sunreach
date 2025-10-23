@@ -350,13 +350,14 @@
 }
 
 .subscriptionScroll {
+  --subscription-item-padding-inline: 6px;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(64px, 1fr);
   gap: 4px;
   flex: 1;
   overflow-x: auto;
-  padding: 0 12px 2px 0;
+  padding: 0 12px 0 0;
   scrollbar-width: thin;
   border-right: 1px solid rgba(15, 23, 42, 0.08);
 }
