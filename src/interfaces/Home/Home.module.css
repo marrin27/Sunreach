@@ -340,12 +340,11 @@
 
 .subscriptionBar {
   --subscription-bar-padding-y: 14px;
+  --subscription-item-padding-inline: 4px;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: var(--subscription-bar-padding-y) 18px var(
-      --subscription-bar-padding-y
-    ) 20px;
+  padding: var(--subscription-bar-padding-y) 18px var(--subscription-bar-padding-y) 20px;
   border-bottom: 1px solid var(--border-color);
   background: linear-gradient(135deg, rgba(15, 23, 42, 0.02), rgba(37, 99, 235, 0.06));
 }
@@ -418,7 +417,10 @@
 .subscriptionItemActive::after {
   content: "";
   position: absolute;
-  inset: calc(var(--subscription-bar-padding-y) * -1) 0;
+  top: calc(var(--subscription-bar-padding-y) * -1);
+  bottom: calc(var(--subscription-bar-padding-y) * -1);
+  left: calc(var(--subscription-item-padding-inline) * -1);
+  right: calc(var(--subscription-item-padding-inline) * -1);
   border-radius: 20px;
   background: rgba(37, 99, 235, 0.12);
   box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22);
