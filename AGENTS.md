@@ -1,6 +1,6 @@
 ## Las interfaces
 
-- Cada interfaz tiene sus jsx para montar la estructura, sus css para estilos propios y sus js para llamadas a la API.
+- Cada interfaz tiene sus jsx para montar la estructura, sus css para estilos propios y sus js para llamadas a la API y para datos de prueba.
 - Debe seguir la estructura de tres columnas cuando te lo pida.
 - Debe importarse desde src\shared\styles\ThreeColumnLayout.module.css
 - Las interfaces deben respetar los limites y estilos que marca este estilo y nunca sobrepasarlos
