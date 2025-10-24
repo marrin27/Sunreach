@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import {useMemo, useState } from "react";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
@@ -21,6 +21,7 @@ export default function ExplorePage({
 }) {
   const [activeTab, setActiveTab] = useState("para-ti");
 
+  // Seleccionamos la línea temporal correspondiente a la pestaña activa.
   const activeTimeline = useMemo(
     () => exploreTimelines[activeTab] ?? exploreTimelines["para-ti"],
     [activeTab]
