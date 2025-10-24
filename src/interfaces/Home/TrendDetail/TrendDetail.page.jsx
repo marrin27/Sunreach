@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import layoutStyles from "../../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../../shared/styles/ThreeColumnLayout.module.css";
@@ -34,6 +34,11 @@ export default function TrendDetailPage({
   onRequestAddNews,
   onCloseTrend,
 }) {
+  // Estado interno para alternar entre las pestañas "Top" y "Recientes".
+  const [activeConversationTab, setActiveConversationTab] = useState("top");
+  // Identificador de la publicación seleccionada para mostrarla con comentarios.
+  const [selectedPostId, setSelectedPostId] = useState(null);
+
   const trendContext = useMemo(
     () => findTrendById(exploreTimelines, trendId),
     [trendId]
@@ -63,6 +68,27 @@ export default function TrendDetailPage({
     [resolvedTrend]
   );
 
+  // Reiniciamos el estado de pestañas y selección al cambiar de tendencia.
+  useEffect(() => {
+    setActiveConversationTab("top");
+    setSelectedPostId(null);
+  }, [trendId]);
+
+  // Ordenamos las publicaciones en función de la pestaña activa.
+  const orderedPosts = useMemo(() => {
+    if (activeConversationTab === "recientes") {
+      return [...trendPosts].reverse();
+    }
+
+    return trendPosts;
+  }, [trendPosts, activeConversationTab]);
+
+  // Recuperamos la publicación seleccionada para mostrarla con los comentarios expandidos.
+  const selectedPost = useMemo(
+    () => trendPosts.find((post) => post.id === selectedPostId) ?? null,
+    [trendPosts, selectedPostId]
+  );
+
   const handleNavigate = (label) => {
     onNavigateSection?.(label);
   };
@@ -77,6 +103,21 @@ export default function TrendDetailPage({
 
   const handleBack = () => {
     onCloseTrend?.();
+  };
+
+  // Abre la publicación seleccionada dentro del propio detalle de tendencia.
+  const handleSelectPost = (post) => {
+    setSelectedPostId(post.id);
+  };
+
+  // Vuelve al listado de publicaciones ocultando los comentarios.
+  const handleClosePostDetail = () => {
+    setSelectedPostId(null);
+  };
+
+  // Permite alternar entre la conversación principal y la vista por orden reciente.
+  const handleChangeConversationTab = (tabId) => {
+    setActiveConversationTab(tabId);
   };
 
   return (
@@ -103,23 +144,24 @@ export default function TrendDetailPage({
               }
             >
               <div className={styles.scrollArea}>
-                <div className={styles.detailHeader}>
+                <header className={styles.detailHeader}>
                   <button
                     type="button"
                     className={styles.backButton}
                     onClick={handleBack}
+                    aria-label="Volver a explorar"
                   >
                     <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                    Volver a explorar
                   </button>
-                  <span className={styles.detailLabel}>Tendencia</span>
-                  <h1 className={styles.detailTitle}>
-                    {resolvedTrend ? resolvedTrend.topic : "Tendencia no encontrada"}
-                  </h1>
-                  {resolvedTrend ? (
-                    <p className={styles.detailMeta}>{activityLabel}</p>
-                  ) : null}
-                </div>
+                  <div className={styles.headerContent}>
+                    <h1 className={styles.detailTitle}>
+                      {resolvedTrend ? resolvedTrend.topic : "Tendencia no encontrada"}
+                    </h1>
+                    {resolvedTrend ? (
+                      <p className={styles.detailMeta}>{activityLabel}</p>
+                    ) : null}
+                  </div>
+                </header>
 
                 {resolvedTrend ? (
                   <div className={styles.detailBody}>
@@ -138,11 +180,63 @@ export default function TrendDetailPage({
                     className={styles.detailPosts}
                     aria-label="Publicaciones vinculadas a la tendencia"
                   >
-                    <h2>Conversaciones destacadas</h2>
-                    <div className={styles.postsList}>
-                      {trendPosts.map((post) => (
-                        <Post key={post.id} post={post} showComments />
-                      ))}
+                    <header className={styles.postsHeader}>
+                      <h2 className={styles.postsTitle}>Conversación</h2>
+                      <nav
+                        className={styles.postsTabs}
+                        role="tablist"
+                        aria-label="Filtro de publicaciones de la tendencia"
+                      >
+                        <button
+                          type="button"
+                          role="tab"
+                          aria-selected={activeConversationTab === "top"}
+                          className={`${styles.postsTab} ${
+                            activeConversationTab === "top" ? styles.postsTabActive : ""
+                          }`.trim()}
+                          onClick={() => handleChangeConversationTab("top")}
+                        >
+                          Top
+                        </button>
+                        <button
+                          type="button"
+                          role="tab"
+                          aria-selected={activeConversationTab === "recientes"}
+                          className={`${styles.postsTab} ${
+                            activeConversationTab === "recientes" ? styles.postsTabActive : ""
+                          }`.trim()}
+                          onClick={() => handleChangeConversationTab("recientes")}
+                        >
+                          Recientes
+                        </button>
+                      </nav>
+                    </header>
+
+                    <div className={styles.postsBody}>
+                      {selectedPost ? (
+                        <div className={styles.postDetail}>
+                          <header className={styles.postDetailHeader}>
+                            <button
+                              type="button"
+                              className={styles.postDetailBack}
+                              onClick={handleClosePostDetail}
+                              aria-label="Cerrar la publicación seleccionada"
+                            >
+                              <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                            </button>
+                            <span className={styles.postDetailTitle}>Publicación</span>
+                          </header>
+                          <div className={styles.postDetailContent}>
+                            <Post post={selectedPost} showComments />
+                          </div>
+                        </div>
+                      ) : (
+                        <div className={styles.postsList}>
+                          {orderedPosts.map((post) => (
+                            <Post key={post.id} post={post} onSelect={handleSelectPost} />
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </section>
                 ) : null}
