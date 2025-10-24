@@ -115,6 +115,12 @@ export default function ExplorePage({
   const [activeTab, setActiveTab] = useState("para-ti");
   const [selectedTrendId, setSelectedTrendId] = useState(null);
 
+  // Seleccionamos la línea temporal correspondiente a la pestaña activa.
+  const activeTimeline = useMemo(
+    () => exploreTimelines[activeTab] ?? exploreTimelines["para-ti"],
+    [activeTab]
+  );
+
   // Preparamos cada tendencia con los datos necesarios para la lista y el detalle.
   const decoratedTimelineEntries = useMemo(
     () =>
@@ -136,32 +142,6 @@ export default function ExplorePage({
       }),
     [activeTimeline]
   );
-
-  // Al cambiar de pestaña volvemos a la vista original de exploración.
-  useEffect(() => {
-    setSelectedTrendId(null);
-  }, [activeTab]);
-
-  // Tendencia seleccionada para construir la vista de detalle.
-  const selectedTrend = useMemo(
-    () =>
-      decoratedTimelineEntries.find((trend) => trend.id === selectedTrendId) ?? null,
-    [decoratedTimelineEntries, selectedTrendId]
-  );
-
-  // Publicaciones que se mostrarán dentro de la vista de detalle.
-  const selectedTrendPosts = useMemo(
-    () => buildTrendPosts(selectedTrend),
-    [selectedTrend]
-  );
-
-  // Formateamos la marca temporal para la cabecera del detalle.
-  const selectedTrendFirstSeenRaw =
-    selectedTrend?.firstSeenDisplay || selectedTrend?.firstSeenRelative || "";
-  const selectedTrendFirstSeenText = selectedTrendFirstSeenRaw
-    ? selectedTrendFirstSeenRaw.charAt(0).toUpperCase() + selectedTrendFirstSeenRaw.slice(1)
-    : "";
-  
 
   // Al cambiar de pestaña volvemos a la vista original de exploración.
   useEffect(() => {
