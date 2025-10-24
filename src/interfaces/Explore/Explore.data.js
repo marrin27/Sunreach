@@ -1,86 +1,105 @@
+// Cada perfil de voz ahora incluye un identificador social para reutilizarlo en las publicaciones
+// generadas en la vista de detalle de tendencias.
 export const exploreVoiceProfiles = {
   "marina-sola": {
     name: "Marina Solà",
+    handle: "@marinasola",
     role: "Reportera en Diario Horizonte",
     accent: "linear-gradient(135deg, #2563eb, #38bdf8)",
   },
   "diego-marin": {
     name: "Diego Marín",
+    handle: "@diegomarin",
     role: "Vecino corresponsal en Radio Barrio",
     accent: "linear-gradient(135deg, #f97316, #fb7185)",
   },
   "laura-ribas": {
     name: "Laura Ribas",
+    handle: "@lauraribas",
     role: "Bibliotecaria comunitaria",
     accent: "linear-gradient(135deg, #9333ea, #6366f1)",
   },
   "andres-gil": {
     name: "Andrés Gil",
+    handle: "@andresgil",
     role: "Analista de movilidad urbana",
     accent: "linear-gradient(135deg, #0ea5e9, #22d3ee)",
   },
   "rita-hernandez": {
     name: "Rita Hernández",
+    handle: "@ritahernandez",
     role: "Fotoperiodista en Revista Urbana",
     accent: "linear-gradient(135deg, #ec4899, #f472b6)",
   },
   "santi-nomada": {
     name: "Santi Nómada",
+    handle: "@santinomada",
     role: "Cronista móvil ciudadano",
     accent: "linear-gradient(135deg, #facc15, #f97316)",
   },
   "gabriela-costa": {
     name: "Gabriela Costa",
+    handle: "@gabrielacosta",
     role: "Periodista en Agencia Territorio",
     accent: "linear-gradient(135deg, #22c55e, #4ade80)",
   },
   "marco-villalba": {
     name: "Marco Villalba",
+    handle: "@marcovillalba",
     role: "Productor en Canal Comunitario 5",
     accent: "linear-gradient(135deg, #f59e0b, #facc15)",
   },
   "ines-fiscal": {
     name: "Inés Fiscal",
+    handle: "@inesfiscal",
     role: "Editora en Periodismo Federal",
     accent: "linear-gradient(135deg, #a855f7, #38bdf8)",
   },
   "joel-patino": {
     name: "Joel Patiño",
+    handle: "@joelpatino",
     role: "Divulgador en Nodo Científico",
     accent: "linear-gradient(135deg, #14b8a6, #34d399)",
   },
   "ximena-cobos": {
     name: "Ximena Cobos",
+    handle: "@ximenacobos",
     role: "Reportera en Mundo Global",
     accent: "linear-gradient(135deg, #f43f5e, #fb7185)",
   },
   "ricardo-sierra": {
     name: "Ricardo Sierra",
+    handle: "@ricardosierra",
     role: "Periodista en PressLatino",
     accent: "linear-gradient(135deg, #2563eb, #6366f1)",
   },
   "paula-garrido": {
     name: "Paula Garrido",
+    handle: "@paulagarrido",
     role: "Gestora de Red Solidaria",
     accent: "linear-gradient(135deg, #6366f1, #a855f7)",
   },
   "sergio-ruiz": {
     name: "Sergio Ruiz",
+    handle: "@sergioruiz",
     role: "Locutor en Voz Deportivo",
     accent: "linear-gradient(135deg, #0ea5e9, #2563eb)",
   },
   "lina-acevedo": {
     name: "Lina Acevedo",
+    handle: "@linaacevedo",
     role: "Redactora en Revista Artes Vivas",
     accent: "linear-gradient(135deg, #f472b6, #f9a8d4)",
   },
   "esteban-olvera": {
     name: "Esteban Olvera",
+    handle: "@estebanolvera",
     role: "Especialista en datos urbanos",
     accent: "linear-gradient(135deg, #22c55e, #16a34a)",
   },
   "ana-beltran": {
     name: "Ana Beltrán",
+    handle: "@anabeltran",
     role: "Conductora en Voz Latina",
     accent: "linear-gradient(135deg, #f97316, #facc15)",
   },

@@ -200,10 +200,12 @@
 }
 
 .timeline {
-  display: flex;
-  flex-direction: column;
+  /* Distribuye la lista y el panel de detalle en dos columnas coordinadas */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
   gap: 24px;
   padding: 24px 32px 48px;
+  align-items: start;
 }
 
 .mainColumn {
@@ -241,6 +243,34 @@
   box-shadow: 0 18px 38px rgba(15, 23, 42, 0.06);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   align-items: stretch;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+}
+
+.trendItemButton {
+  /* Restablece el botón para que actúe como una tarjeta clicable */
+  padding: 0;
+  margin: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  width: 100%;
+}
+
+.trendItemActive {
+  border-color: rgba(37, 99, 235, 0.5);
+  box-shadow: 0 32px 64px rgba(37, 99, 235, 0.18);
+}
+
+.trendItemButton:focus-visible {
+  outline: none;
+}
+
+.trendItemButton:focus-visible .trendItem,
+.trendItem:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.45);
+  outline-offset: 4px;
 }
 
 .trendItemWithMedia {
@@ -289,9 +319,7 @@
   flex-wrap: wrap;
   width: 100%;
   margin-top: 8px;
-  gap: 0;
-  column-gap: 0;
-  row-gap: 6px;
+  gap: 8px;
 }
 
 .trendContext {
@@ -314,13 +342,26 @@
   color: #334155;
 }
 
+.trendMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(15, 23, 42, 0.65);
+}
+
+.trendFirstSeen {
+  color: rgba(15, 23, 42, 0.7);
+}
+
 .trendActivity {
   display: inline-flex;
   align-items: center;
   font-size: 0.85rem;
   font-weight: 600;
   color: rgba(15, 23, 42, 0.65);
-  margin-left: 10px;
   text-align: right;
 }
 
@@ -357,6 +398,145 @@
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+/* ========================================
+   Trend detail panel
+   ======================================== */
+.trendDetailPanel {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  border-radius: 24px;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  background: #ffffff;
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.08);
+}
+
+.trendDetailHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.trendDetailMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(15, 23, 42, 0.7);
+}
+
+.trendDetailLabel {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.trendDetailTopic {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.trendDetailDescription {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #334155;
+}
+
+.trendDetailVoices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trendDetailVoices li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.trendDetailAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--trend-avatar-accent);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.16);
+}
+
+.trendDetailPerson {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.trendDetailName {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.trendDetailHandle {
+  font-size: 0.85rem;
+  color: rgba(15, 23, 42, 0.6);
+}
+
+.trendDetailRole {
+  font-size: 0.8rem;
+  color: rgba(15, 23, 42, 0.55);
+}
+
+.trendDetailMedia {
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.12);
+}
+
+.trendDetailMedia img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.trendDetailPosts {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.trendDetailPosts h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.trendDetailPostList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 @media (max-width: 1024px) {
@@ -619,3 +799,13 @@
     justify-self: flex-start;
   }
 }
+@media (max-width: 1200px) {
+  .timeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .trendDetailPanel {
+    position: static;
+  }
+}
+
