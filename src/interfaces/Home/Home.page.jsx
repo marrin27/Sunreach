@@ -4,6 +4,7 @@ import styles from "./Home.module.css";
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import { Post } from "../../components/Post";
+import { PostDetailPanel } from "../../components/PostDetailPanel";
 import { formatRelativeTime } from "../../shared/utils/date";
 import {
   createPost,
@@ -976,43 +977,27 @@ export default function HomePage({
                   </div>
                 </div>
               ) : (
-                <div className={styles.postDetail}>
-                  <header className={styles.postDetailHeader}>
-                    <button
-                      type="button"
-                      className={styles.postDetailBack}
-                      onClick={handleClosePostDetail}
-                      aria-label="Volver al inicio"
-                    >
-                      <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                    </button>
-                    <span className={styles.postDetailTitle}>Noticia</span>
-                    {!isInlineComposerVisible ? (
-                      <button
-                        type="button"
-                        className={styles.postDetailReplyButton}
-                        onClick={() => handleOpenCommentComposer(selectedPost)}
-                      >
-                        Comentar
-                      </button>
-                    ) : null}
-                  </header>
-                  <div className={styles.postDetailContent}>
-                    <div className={styles.postDetailScroll}>
-                      <Post
-                        post={selectedPost}
-                        showComments
-                        onOpenReply={handleOpenCommentComposer}
-                        inlineComposerRef={inlineComposerRef}
-                        onComposerVisibilityChange={setInlineComposerVisible}
-                        inlineCommentValue={inlineCommentValue}
-                        onInlineCommentChange={setInlineCommentValue}
-                        onInlineCommentSubmit={handleInlineCommentSubmit}
-                        isInlineCommentSubmitting={isSubmittingInlineComment}
-                      />
-                    </div>
-                  </div>
-                </div>
+                <PostDetailPanel
+                  /*
+                   * Reutilizamos el panel de detalle compartido para mantener la
+                   * experiencia de lectura y conversación idéntica en todas las
+                   * vistas que abren una publicación concreta.
+                   */
+                  post={selectedPost}
+                  onBack={handleClosePostDetail}
+                  backButtonAriaLabel="Volver al inicio"
+                  showReplyButton={!isInlineComposerVisible}
+                  onReply={() => handleOpenCommentComposer(selectedPost)}
+                  postComponentProps={{
+                    onOpenReply: handleOpenCommentComposer,
+                    inlineComposerRef,
+                    onComposerVisibilityChange: setInlineComposerVisible,
+                    inlineCommentValue,
+                    onInlineCommentChange: setInlineCommentValue,
+                    onInlineCommentSubmit: handleInlineCommentSubmit,
+                    isInlineCommentSubmitting: isSubmittingInlineComment,
+                  }}
+                />
               )}
             </section>
           </div>

@@ -1,0 +1,92 @@
+/*
+ * Estilos compartidos para la vista de detalle de publicaciones.
+ * Replican el acabado visual existente en la interfaz de Inicio para
+ * garantizar consistencia cuando el panel se reutiliza en otras vistas.
+ */
+.postDetail {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  --post-detail-sticky-offset: calc(40px + 32px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  background-color: #ffffff;
+}
+
+.postDetailHeader {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: #ffffff;
+  flex-shrink: 0;
+}
+
+.postDetailBack {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  color: var(--secondary-color);
+  background-color: rgba(15, 23, 42, 0.08);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.postDetailBack:hover,
+.postDetailBack:focus-visible {
+  transform: translateX(-1px);
+  background-color: rgba(37, 99, 235, 0.16);
+  outline: none;
+}
+
+.postDetailTitle {
+  color: #0f172a;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.postDetailReplyButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-left: auto;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 999px;
+  font-weight: 600;
+  background: var(--button-primary-gradient, #2563eb);
+  color: var(--button-primary-text-color, #ffffff);
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.postDetailReplyButton:hover,
+.postDetailReplyButton:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.16);
+  background-color: #1d4ed8;
+  outline: none;
+}
+
+.postDetailContent {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.postDetailScroll {
+  flex: 1;
+  padding-bottom: 40px;
+}

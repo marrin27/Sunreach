@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import layoutStyles from "../../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./TrendDetail.module.css";
 import { NavigationSidebar } from "../../../components/NavigationSidebar";
 import { Post } from "../../../components/Post";
+import { PostDetailPanel } from "../../../components/PostDetailPanel";
 import {
   communityVoices,
   exploreTimelines,
@@ -38,6 +39,10 @@ export default function TrendDetailPage({
   const [activeConversationTab, setActiveConversationTab] = useState("top");
   // Identificador de la publicación seleccionada para mostrarla con comentarios.
   const [selectedPostId, setSelectedPostId] = useState(null);
+  // Referencia al compositor en línea del detalle para poder focalizarlo.
+  const inlineComposerRef = useRef(null);
+  // Seguimiento de la visibilidad del compositor para replicar el botón "Comentar".
+  const [isInlineComposerVisible, setInlineComposerVisible] = useState(true);
 
   const trendContext = useMemo(
     () => findTrendById(exploreTimelines, trendId),
@@ -72,6 +77,7 @@ export default function TrendDetailPage({
   useEffect(() => {
     setActiveConversationTab("top");
     setSelectedPostId(null);
+    setInlineComposerVisible(true);
   }, [trendId]);
 
   // Ordenamos las publicaciones en función de la pestaña activa.
@@ -107,17 +113,24 @@ export default function TrendDetailPage({
 
   // Abre la publicación seleccionada dentro del propio detalle de tendencia.
   const handleSelectPost = (post) => {
+    setInlineComposerVisible(true);
     setSelectedPostId(post.id);
   };
 
   // Vuelve al listado de publicaciones ocultando los comentarios.
   const handleClosePostDetail = () => {
+    setInlineComposerVisible(true);
     setSelectedPostId(null);
   };
 
   // Permite alternar entre la conversación principal y la vista por orden reciente.
   const handleChangeConversationTab = (tabId) => {
     setActiveConversationTab(tabId);
+  };
+
+  // Permite desplazar el foco hasta el compositor del detalle para responder.
+  const handleFocusInlineComposer = () => {
+    inlineComposerRef.current?.focus?.();
   };
 
   return (
@@ -214,22 +227,24 @@ export default function TrendDetailPage({
 
                     <div className={styles.postsBody}>
                       {selectedPost ? (
-                        <div className={styles.postDetail}>
-                          <header className={styles.postDetailHeader}>
-                            <button
-                              type="button"
-                              className={styles.postDetailBack}
-                              onClick={handleClosePostDetail}
-                              aria-label="Cerrar la publicación seleccionada"
-                            >
-                              <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                            </button>
-                            <span className={styles.postDetailTitle}>Publicación</span>
-                          </header>
-                          <div className={styles.postDetailContent}>
-                            <Post post={selectedPost} showComments />
-                          </div>
-                        </div>
+                        <PostDetailPanel
+                          /*
+                           * Aplicamos el panel compartido para garantizar que el
+                           * detalle de publicaciones en tendencias replica al de Inicio.
+                           */
+                          className={styles.postDetail}
+                          post={selectedPost}
+                          title="Noticia"
+                          onBack={handleClosePostDetail}
+                          backButtonAriaLabel="Volver a la conversación de la tendencia"
+                          showReplyButton={!isInlineComposerVisible}
+                          onReply={handleFocusInlineComposer}
+                          postComponentProps={{
+                            onOpenReply: handleFocusInlineComposer,
+                            inlineComposerRef,
+                            onComposerVisibilityChange: setInlineComposerVisible,
+                          }}
+                        />
                       ) : (
                         <div className={styles.postsList}>
                           {orderedPosts.map((post) => (
