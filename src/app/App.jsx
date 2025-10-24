@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import HomePage from "../interfaces/Home";
 import ExplorePage from "../interfaces/Explore";
+import TrendDetailPage from "../interfaces/Home/TrendDetail";
 import LoginPage from "../interfaces/Login";
 
 export default function App() {
@@ -9,6 +10,8 @@ export default function App() {
   );
   const [activeSection, setActiveSection] = useState("Inicio");
   const [pendingComposer, setPendingComposer] = useState(false);
+  // Identificador de la tendencia que se mostrará en la interfaz dedicada.
+  const [activeTrendId, setActiveTrendId] = useState(null);
 
   useEffect(() => {
     function handleStorage() {
@@ -23,13 +26,22 @@ export default function App() {
     if (!isAuthenticated) {
       setActiveSection("Inicio");
       setPendingComposer(false);
+      setActiveTrendId(null);
     }
   }, [isAuthenticated]);
+
+  // Si la persona usuaria abandona la sección de explorar limpiamos el detalle.
+  useEffect(() => {
+    if (activeSection !== "Explorar" && activeTrendId) {
+      setActiveTrendId(null);
+    }
+  }, [activeSection, activeTrendId]);
 
   const handleLogout = () => {
     setIsAuthenticated(false);
     setActiveSection("Inicio");
     setPendingComposer(false);
+    setActiveTrendId(null);
   };
 
   const handleNavigateSection = (section) => {
@@ -39,6 +51,16 @@ export default function App() {
   const handleRequestAddNews = () => {
     setActiveSection("Inicio");
     setPendingComposer(true);
+    setActiveTrendId(null);
+  };
+
+  const handleOpenTrend = (trendId) => {
+    setActiveSection("Explorar");
+    setActiveTrendId(trendId);
+  };
+
+  const handleCloseTrend = () => {
+    setActiveTrendId(null);
   };
 
   if (isAuthenticated) {
@@ -49,10 +71,22 @@ export default function App() {
     };
 
     if (activeSection === "Explorar") {
+      if (activeTrendId) {
+        return (
+          <TrendDetailPage
+            {...sharedProps}
+            trendId={activeTrendId}
+            onRequestAddNews={handleRequestAddNews}
+            onCloseTrend={handleCloseTrend}
+          />
+        );
+      }
+
       return (
         <ExplorePage
           {...sharedProps}
           onRequestAddNews={handleRequestAddNews}
+          onOpenTrend={handleOpenTrend}
         />
       );
     }

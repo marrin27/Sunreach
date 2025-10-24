@@ -11,19 +11,7 @@ import {
   exploreTimelines,
   exploreVoiceProfiles,
 } from "./Explore.data";
-import { formatRelativeTime } from "../../shared/utils/date";
-
-// Punto de referencia común para simular la primera aparición de las tendencias
-// sin depender de la hora real del sistema.
-const TREND_REFERENCE_TIME = new Date("2024-04-20T12:00:00Z").getTime();
-const getInitials = (name) =>
-  name
-    .split(" ")
-    .map((part) => part.charAt(0))
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
+import { getInitials, getTrendSinceLabel } from "../../shared/utils/trends";
 
 // Calcula una marca temporal determinista para cada tendencia.
 function computeTrendFirstSeenAt(trendId, position) {
@@ -111,6 +99,7 @@ export default function ExplorePage({
   onNavigateSection,
   onLogout,
   onRequestAddNews,
+  onOpenTrend,
 }) {
   const [activeTab, setActiveTab] = useState("para-ti");
   const [selectedTrendId, setSelectedTrendId] = useState(null);
@@ -121,52 +110,31 @@ export default function ExplorePage({
     [activeTab]
   );
 
-  // Preparamos cada tendencia con los datos necesarios para la lista y el detalle.
+  // Preparamos cada tendencia con los datos necesarios para la lista principal.
   const decoratedTimelineEntries = useMemo(
-    () =>
-      (activeTimeline?.entries ?? []).map((trend, index) => {
+    () => {
+      return (activeTimeline?.entries ?? []).map((trend, index) => {
         const voiceProfiles = (trend.voices ?? [])
           .map((id) => exploreVoiceProfiles[id])
           .filter(Boolean);
-        const firstSeenAt = trend.firstSeenAt ?? computeTrendFirstSeenAt(trend.id, index);
-
-        const firstSeenRelative = formatRelativeTime(firstSeenAt);
+        // Inventamos una etiqueta de tiempo relativa fija para cada tendencia,
+        // evitando cálculos con fechas reales tal y como solicita el encargo.
+        const firstSeenLabel = getTrendSinceLabel(trend, index);
+        // Combinamos el tiempo transcurrido con el total de publicaciones en un
+        // mismo texto para reutilizar el estilo del contador original.
+        const activityLabelParts = [firstSeenLabel, trend.activity].filter(Boolean);
+        const activityLabel = activityLabelParts.join(" · ");
 
         return {
           ...trend,
           voiceProfiles,
-          firstSeenAt,
-          firstSeenRelative,
-          firstSeenDisplay: firstSeenRelative ? `hace ${firstSeenRelative}` : "",
+          firstSeenLabel,
+          activityLabel,
         };
-      }),
+      });
+    },
     [activeTimeline]
   );
-
-  // Al cambiar de pestaña volvemos a la vista original de exploración.
-  useEffect(() => {
-    setSelectedTrendId(null);
-  }, [activeTab]);
-
-  // Tendencia seleccionada para construir la vista de detalle.
-  const selectedTrend = useMemo(
-    () =>
-      decoratedTimelineEntries.find((trend) => trend.id === selectedTrendId) ?? null,
-    [decoratedTimelineEntries, selectedTrendId]
-  );
-
-  // Publicaciones que se mostrarán dentro de la vista de detalle.
-  const selectedTrendPosts = useMemo(
-    () => buildTrendPosts(selectedTrend),
-    [selectedTrend]
-  );
-
-  // Formateamos la marca temporal para la cabecera del detalle.
-  const selectedTrendFirstSeenRaw =
-    selectedTrend?.firstSeenDisplay || selectedTrend?.firstSeenRelative || "";
-  const selectedTrendFirstSeenText = selectedTrendFirstSeenRaw
-    ? selectedTrendFirstSeenRaw.charAt(0).toUpperCase() + selectedTrendFirstSeenRaw.slice(1)
-    : "";
 
   const handleNavigate = (label) => {
     onNavigateSection?.(label);
@@ -246,83 +214,8 @@ export default function ExplorePage({
 
                 <div className={styles.timeline}>
                   <div className={styles.mainColumn}>
-                    {selectedTrend ? (
-                      <section
-                        className={styles.trendDetail}
-                        aria-label={`Detalle de ${selectedTrend.topic}`}
-                      >
-                        <header className={styles.trendDetailHeader}>
-                          <button
-                            type="button"
-                            className={styles.trendDetailBack}
-                            onClick={() => setSelectedTrendId(null)}
-                          >
-                            <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                            Volver a tendencias
-                          </button>
-                          <span className={styles.trendDetailLabel}>Tendencia</span>
-                          <h2 className={styles.trendDetailTitle}>{selectedTrend.topic}</h2>
-                          <p className={styles.trendDetailDescription}>
-                            {selectedTrend.description}
-                          </p>
-                          <div className={styles.trendDetailMeta}>
-                            <time dateTime={selectedTrend.firstSeenAt}>
-                              {selectedTrendFirstSeenText}
-                            </time>
-                            {selectedTrend.activity ? (
-                              <>
-                                <span className={styles.trendBullet} aria-hidden="true">
-                                  &middot;
-                                </span>
-                                <span>{selectedTrend.activity}</span>
-                              </>
-                            ) : null}
-                          </div>
-                          {selectedTrend.voiceProfiles.length > 0 ? (
-                            <ul
-                              className={styles.trendDetailVoices}
-                              aria-label={`Perfiles que participan en ${selectedTrend.topic}`}
-                            >
-                              {selectedTrend.voiceProfiles.map((profile) => (
-                                <li key={`${selectedTrend.id}-${profile.name}`}>
-                                  <span
-                                    className={styles.trendDetailAvatar}
-                                    style={{
-                                      "--trend-avatar-accent":
-                                        profile.accent ??
-                                        "linear-gradient(135deg, #2563eb, #38bdf8)",
-                                    }}
-                                    aria-hidden="true"
-                                  >
-                                    {getInitials(profile.name)}
-                                  </span>
-                                  <div>
-                                    <span className={styles.trendDetailName}>{profile.name}</span>
-                                    <span className={styles.trendDetailRole}>{profile.role}</span>
-                                  </div>
-                                </li>
-                              ))}
-                            </ul>
-                          ) : null}
-                        </header>
-                        <section
-                          className={styles.trendDetailPosts}
-                          aria-label="Publicaciones sobre la tendencia"
-                        >
-                          <h3>Conversaciones destacadas</h3>
-                          <div className={styles.trendDetailPostList}>
-                            {selectedTrendPosts.map((post) => (
-                              <Post key={post.id} post={post} showComments />
-                            ))}
-                          </div>
-                        </section>
-                      </section>
-                    ) : (
-                      <section
-                        className={styles.trendSection}
-                        aria-label="Temas destacados"
-                      >
-                        <ul className={styles.trendList}>
+                    <section className={styles.trendSection} aria-label="Temas destacados">
+                      <ul className={styles.trendList}>
                           {decoratedTimelineEntries.map((trend) => {
                             const voiceProfiles = trend.voiceProfiles;
                             const hasVoiceProfiles = voiceProfiles.length > 0;
@@ -350,12 +243,12 @@ export default function ExplorePage({
                                 <button
                                   type="button"
                                   className={`${trendItemClasses.join(" ")} ${styles.trendItemButton}`.trim()}
-                                  onClick={() => setSelectedTrendId(trend.id)}
+                                  onClick={() => onOpenTrend?.(trend.id)}
                                 >
                                   <div className={styles.trendText}>
                                     <span className={styles.trendTopic}>{trend.topic}</span>
                                     <p className={styles.trendDescription}>{trend.description}</p>
-                                    {(hasVoiceProfiles || trend.activity) && (
+                                    {(hasVoiceProfiles || trend.activityLabel) && (
                                       <div className={styles.trendFooter}>
                                         {hasVoiceProfiles && (
                                           <div className={styles.trendAvatars} {...voiceGroupProps}>
@@ -376,21 +269,18 @@ export default function ExplorePage({
                                             ))}
                                           </div>
                                         )}
-                                        <div className={activityClasses.join(" ")}>
-                                          <span className={styles.trendActivityText}>
-                                            {trend.firstSeenDisplay || trend.firstSeenRelative}
-                                          </span>
-                                          {trend.activity ? (
-                                            <>
+                                        {trend.activityLabel ? (
+                                          <div className={activityClasses.join(" ")}>
+                                            {hasVoiceProfiles ? (
                                               <span className={styles.trendBullet} aria-hidden="true">
                                                 &middot;
                                               </span>
-                                              <span className={styles.trendActivityText}>
-                                                {trend.activity}
-                                              </span>
-                                            </>
-                                          ) : null}
-                                        </div>
+                                            ) : null}
+                                            <span className={styles.trendActivityText}>
+                                              {trend.activityLabel}
+                                            </span>
+                                          </div>
+                                        ) : null}
                                       </div>
                                     )}
                                   </div>
@@ -411,8 +301,7 @@ export default function ExplorePage({
                         <button type="button" className={styles.showMore}>
                           Mostrar más
                         </button>
-                      </section>
-                    )}
+                    </section>
                   </div>
                 </div>
               </div>
