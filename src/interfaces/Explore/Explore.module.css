@@ -200,12 +200,10 @@
 }
 
 .timeline {
-  /* Distribuye la lista y el panel de detalle en dos columnas coordinadas */
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+  display: flex;
+  flex-direction: column;
   gap: 24px;
   padding: 24px 32px 48px;
-  align-items: start;
 }
 
 .mainColumn {
@@ -243,32 +241,19 @@
   box-shadow: 0 18px 38px rgba(15, 23, 42, 0.06);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   align-items: stretch;
-  cursor: pointer;
-  text-align: left;
-  color: inherit;
 }
 
 .trendItemButton {
-  /* Restablece el botón para que actúe como una tarjeta clicable */
-  padding: 0;
-  margin: 0;
+  border: none;
   background: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
   font: inherit;
   color: inherit;
-  width: 100%;
-}
-
-.trendItemActive {
-  border-color: rgba(37, 99, 235, 0.5);
-  box-shadow: 0 32px 64px rgba(37, 99, 235, 0.18);
 }
 
 .trendItemButton:focus-visible {
-  outline: none;
-}
-
-.trendItemButton:focus-visible .trendItem,
-.trendItem:focus-visible {
   outline: 3px solid rgba(37, 99, 235, 0.45);
   outline-offset: 4px;
 }
@@ -319,7 +304,9 @@
   flex-wrap: wrap;
   width: 100%;
   margin-top: 8px;
-  gap: 8px;
+  gap: 0;
+  column-gap: 0;
+  row-gap: 6px;
 }
 
 .trendContext {
@@ -342,27 +329,17 @@
   color: #334155;
 }
 
-.trendMeta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-left: auto;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: rgba(15, 23, 42, 0.65);
-}
-
-.trendFirstSeen {
-  color: rgba(15, 23, 42, 0.7);
-}
-
 .trendActivity {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   font-size: 0.85rem;
   font-weight: 600;
   color: rgba(15, 23, 42, 0.65);
-  text-align: right;
+}
+
+.trendActivityWithSpacing {
+  margin-left: 10px;
 }
 
 .trendBullet {
@@ -377,6 +354,142 @@
 
 .trendActivityText {
   line-height: 1.2;
+}
+
+/* Vista de detalle de tendencias */
+.trendDetail {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.trendDetailHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 24px;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  background: #ffffff;
+  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.08);
+}
+
+.trendDetailBack {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: rgba(15, 23, 42, 0.04);
+  color: var(--secondary-color);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.trendDetailBack:hover,
+.trendDetailBack:focus-visible {
+  background: rgba(37, 99, 235, 0.12);
+  border-color: rgba(37, 99, 235, 0.35);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.trendDetailLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--muted-text);
+  letter-spacing: 0.08em;
+}
+
+.trendDetailTitle {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+  margin: 0;
+}
+
+.trendDetailDescription {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #334155;
+}
+
+.trendDetailMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--muted-text);
+}
+
+.trendDetailVoices {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trendDetailVoices li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.trendDetailAvatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  background: var(--trend-avatar-accent);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+}
+
+.trendDetailName {
+  display: block;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.trendDetailRole {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted-text);
+}
+
+.trendDetailPosts {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 24px;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  background: #ffffff;
+  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.08);
+}
+
+.trendDetailPosts h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--secondary-color);
+}
+
+.trendDetailPostList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .trendMedia {
@@ -398,145 +511,6 @@
   height: 100%;
   object-fit: cover;
   display: block;
-}
-
-/* ========================================
-   Trend detail panel
-   ======================================== */
-.trendDetailPanel {
-  position: sticky;
-  top: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding: 24px;
-  border-radius: 24px;
-  border: 1px solid rgba(148, 163, 184, 0.26);
-  background: #ffffff;
-  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.08);
-}
-
-.trendDetailHeader {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.trendDetailMeta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: rgba(15, 23, 42, 0.7);
-}
-
-.trendDetailLabel {
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(37, 99, 235, 0.12);
-  color: #1d4ed8;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.trendDetailTopic {
-  margin: 0;
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--secondary-color);
-}
-
-.trendDetailDescription {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: #334155;
-}
-
-.trendDetailVoices {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.trendDetailVoices li {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-
-.trendDetailAvatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  font-weight: 700;
-  color: #ffffff;
-  background: var(--trend-avatar-accent);
-  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.16);
-}
-
-.trendDetailPerson {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.trendDetailName {
-  font-weight: 600;
-  color: #0f172a;
-}
-
-.trendDetailHandle {
-  font-size: 0.85rem;
-  color: rgba(15, 23, 42, 0.6);
-}
-
-.trendDetailRole {
-  font-size: 0.8rem;
-  color: rgba(15, 23, 42, 0.55);
-}
-
-.trendDetailMedia {
-  margin: 0;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.12);
-}
-
-.trendDetailMedia img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-}
-
-.trendDetailPosts {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.trendDetailPosts h3 {
-  margin: 0;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.trendDetailPostList {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
 }
 
 @media (max-width: 1024px) {
@@ -799,13 +773,3 @@
     justify-self: flex-start;
   }
 }
-@media (max-width: 1200px) {
-  .timeline {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .trendDetailPanel {
-    position: static;
-  }
-}
-
