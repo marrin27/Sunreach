@@ -115,9 +115,26 @@ export default function ExplorePage({
   const [activeTab, setActiveTab] = useState("para-ti");
   const [selectedTrendId, setSelectedTrendId] = useState(null);
 
-  const activeTimeline = useMemo(
-    () => exploreTimelines[activeTab] ?? exploreTimelines["para-ti"],
-    [activeTab]
+  // Preparamos cada tendencia con los datos necesarios para la lista y el detalle.
+  const decoratedTimelineEntries = useMemo(
+    () =>
+      (activeTimeline?.entries ?? []).map((trend, index) => {
+        const voiceProfiles = (trend.voices ?? [])
+          .map((id) => exploreVoiceProfiles[id])
+          .filter(Boolean);
+        const firstSeenAt = trend.firstSeenAt ?? computeTrendFirstSeenAt(trend.id, index);
+
+        const firstSeenRelative = formatRelativeTime(firstSeenAt);
+
+        return {
+          ...trend,
+          voiceProfiles,
+          firstSeenAt,
+          firstSeenRelative,
+          firstSeenDisplay: firstSeenRelative ? `hace ${firstSeenRelative}` : "",
+        };
+      }),
+    [activeTimeline]
   );
 
   // Preparamos cada tendencia con los datos necesarios para la lista y el detalle.
