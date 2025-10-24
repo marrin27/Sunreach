@@ -1,4 +1,4 @@
-import Post from "../Post";
+import { Post } from "../Post";
 import styles from "./PostDetailPanel.module.css";
 
 /**
