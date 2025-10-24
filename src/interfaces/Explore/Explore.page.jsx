@@ -1,10 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import {useMemo, useState } from "react";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./Explore.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
-import { Post } from "../../components/Post";
 import {
   communityVoices,
   exploreTabs,
@@ -21,7 +20,6 @@ export default function ExplorePage({
   onOpenTrend,
 }) {
   const [activeTab, setActiveTab] = useState("para-ti");
-  const [selectedTrendId, setSelectedTrendId] = useState(null);
 
   // Seleccionamos la línea temporal correspondiente a la pestaña activa.
   const activeTimeline = useMemo(
