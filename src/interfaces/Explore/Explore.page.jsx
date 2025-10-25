@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
@@ -12,6 +12,10 @@ import {
   exploreVoiceProfiles,
 } from "./Explore.data";
 import { getInitials, getTrendSinceLabel } from "../../shared/utils/trends";
+import {
+  searchSuggestionProfiles,
+  searchSuggestionQuickActions,
+} from "./SearchSuggestions.data";
 
 export default function ExplorePage({
   activeSection,
@@ -30,6 +34,27 @@ export default function ExplorePage({
   const [searchInputValue, setSearchInputValue] = useState("");
   // Texto normalizado que se muestra en la cabecera de resultados.
   const [submittedQuery, setSubmittedQuery] = useState("");
+  // Bandera que indica si el campo posee foco para decidir cuándo mostrar el
+  // menú contextual con sugerencias inspiradas en X/Twitter.
+  const [isSearchFocused, setSearchFocused] = useState(false);
+  // Índice resaltado en la lista de sugerencias para permitir navegación con
+  // teclado, replicando el comportamiento observado en la captura.
+  const [highlightedSuggestionIndex, setHighlightedSuggestionIndex] =
+    useState(0);
+  // Referencia a un temporizador empleado para retrasar el cierre del panel de
+  // sugerencias al perder el foco y permitir seleccionar elementos con clic.
+  const blurTimeoutRef = useRef(null);
+
+  // Liberamos el temporizador cuando el componente se desmonta para evitar
+  // que se intente actualizar el estado una vez destruido.
+  useEffect(() => {
+    return () => {
+      if (blurTimeoutRef.current) {
+        clearTimeout(blurTimeoutRef.current);
+        blurTimeoutRef.current = null;
+      }
+    };
+  }, []);
 
   // Seleccionamos la línea temporal correspondiente a la pestaña activa.
   const activeTimeline = useMemo(
@@ -106,12 +131,106 @@ export default function ExplorePage({
     onRequestAddNews?.();
   };
 
+  // Construimos las entradas del menú contextual combinando los atajos
+  // dinámicos con perfiles destacados. El término introducido se inserta en las
+  // plantillas para que cada opción parezca personalizada.
+  const suggestionEntries = useMemo(() => {
+    const normalizedQuery = searchInputValue.trim();
+    const fallbackLabel = normalizedQuery || "tu búsqueda";
+
+    const actionEntries = searchSuggestionQuickActions.map((action) => {
+      const displayLabel = action.labelTemplate.replace(
+        /\{query\}/g,
+        fallbackLabel
+      );
+      const queryValue = action.queryTemplate.replace(
+        /\{query\}/g,
+        normalizedQuery
+      );
+
+      return {
+        ...action,
+        type: "action",
+        displayLabel,
+        queryValue,
+      };
+    });
+
+    const profileEntries = searchSuggestionProfiles.map((profile) => ({
+      ...profile,
+      type: "profile",
+      queryValue: profile.handle,
+    }));
+
+    return [...actionEntries, ...profileEntries];
+  }, [searchInputValue]);
+
+  // Reseteamos la sugerencia resaltada cada vez que cambia el texto, evitando
+  // que quede anclada a una posición incoherente respecto a la nueva lista.
+  useEffect(() => {
+    setHighlightedSuggestionIndex(0);
+  }, [searchInputValue]);
+
+  // Encapsulamos la lógica de abrir la vista de resultados para reutilizarla
+  // desde el envío del formulario y la selección de cualquier sugerencia.
+  const openSearchWithQuery = (query) => {
+    const effectiveQuery = (query ?? searchInputValue).trim();
+    setSearchInputValue(query ?? searchInputValue);
+    setSubmittedQuery(effectiveQuery);
+    setSearchActive(true);
+  };
+
   // Activa la vista de resultados guardando el término introducido.
   const handleSearchSubmit = (event) => {
     event?.preventDefault?.();
-    const normalizedQuery = searchInputValue.trim();
-    setSubmittedQuery(normalizedQuery);
-    setSearchActive(true);
+    openSearchWithQuery(searchInputValue);
+  };
+
+  // Marca que el campo ha recibido foco y cancela cualquier temporizador que
+  // intentara ocultar el panel de sugerencias.
+  const handleSearchFocus = () => {
+    if (blurTimeoutRef.current) {
+      clearTimeout(blurTimeoutRef.current);
+      blurTimeoutRef.current = null;
+    }
+    setSearchFocused(true);
+  };
+
+  // Demora el cierre del menú contextual para que se puedan seleccionar
+  // elementos con el ratón sin que el blur lo oculte de inmediato.
+  const handleSearchBlur = () => {
+    blurTimeoutRef.current = setTimeout(() => {
+      setSearchFocused(false);
+    }, 120);
+  };
+
+  // Gestiona la navegación con teclado dentro del listado de sugerencias.
+  const handleSearchKeyDown = (event) => {
+    if (suggestionEntries.length === 0) {
+      return;
+    }
+
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setHighlightedSuggestionIndex((current) =>
+        current + 1 < suggestionEntries.length ? current + 1 : 0
+      );
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setHighlightedSuggestionIndex((current) =>
+        current - 1 >= 0 ? current - 1 : suggestionEntries.length - 1
+      );
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      const highlighted = suggestionEntries[highlightedSuggestionIndex];
+      openSearchWithQuery(highlighted?.queryValue ?? searchInputValue);
+    }
+  };
+
+  // Selecciona cualquier sugerencia elegida con clic, evitando que el blur
+  // cierre el panel antes de tiempo.
+  const handleSuggestionClick = (suggestion) => {
+    openSearchWithQuery(suggestion.queryValue ?? searchInputValue);
   };
 
   // Restaura la vista principal de explorar y limpia el campo de búsqueda.
@@ -119,6 +238,7 @@ export default function ExplorePage({
     setSearchActive(false);
     setSearchInputValue("");
     setSubmittedQuery("");
+    setSearchFocused(false);
   };
 
   if (isSearchActive) {
@@ -174,8 +294,72 @@ export default function ExplorePage({
                         aria-label="Buscar noticias"
                         value={searchInputValue}
                         onChange={(event) => setSearchInputValue(event.target.value)}
+                        onFocus={handleSearchFocus}
+                        onBlur={handleSearchBlur}
+                        onKeyDown={handleSearchKeyDown}
                       />
                     </label>
+                    {isSearchFocused && suggestionEntries.length > 0 ? (
+                      <div className={styles.searchSuggestions} role="listbox">
+                        <ul>
+                          {suggestionEntries.map((suggestion, index) => {
+                            const isHighlighted =
+                              index === highlightedSuggestionIndex;
+                            return (
+                              <li key={suggestion.id}>
+                                <button
+                                  type="button"
+                                  role="option"
+                                  className={`${styles.suggestionItem} ${
+                                    isHighlighted
+                                      ? styles.suggestionItemActive
+                                      : ""
+                                  }`.trim()}
+                                  aria-selected={isHighlighted}
+                                  onMouseDown={(event) => event.preventDefault()}
+                                  onClick={() => handleSuggestionClick(suggestion)}
+                                >
+                                  {suggestion.type === "profile" ? (
+                                    <span className={styles.suggestionAvatar}>
+                                      {getInitials(suggestion.name)}
+                                    </span>
+                                  ) : (
+                                    <i
+                                      className={`fa-solid ${suggestion.icon}`}
+                                      aria-hidden="true"
+                                    ></i>
+                                  )}
+                                  <span className={styles.suggestionContent}>
+                                    {suggestion.type === "profile" ? (
+                                      <>
+                                        <span className={styles.suggestionTitle}>
+                                          {suggestion.name}
+                                        </span>
+                                        <span className={styles.suggestionSubtitle}>
+                                          {suggestion.handle}
+                                        </span>
+                                        <span className={styles.suggestionMeta}>
+                                          {suggestion.role}
+                                        </span>
+                                      </>
+                                    ) : (
+                                      <>
+                                        <span className={styles.suggestionTitle}>
+                                          {suggestion.displayLabel}
+                                        </span>
+                                        <span className={styles.suggestionMeta}>
+                                          Explora resultados relacionados
+                                        </span>
+                                      </>
+                                    )}
+                                  </span>
+                                </button>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    ) : null}
                   </form>
 
                   <div
