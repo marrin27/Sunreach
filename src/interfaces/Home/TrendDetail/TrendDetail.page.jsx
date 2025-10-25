@@ -148,115 +148,118 @@ export default function TrendDetailPage({
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
         >
           <div className={threeColumnStyles.threeColumnMain}>
-            <section
-              className={styles.detailMain}
-              aria-label={
-                resolvedTrend
-                  ? `Detalle ampliado de ${resolvedTrend.topic}`
-                  : "Detalle de tendencia"
-              }
-            >
-              <div className={styles.scrollArea}>
-                <header className={styles.detailHeader}>
-                  <button
-                    type="button"
-                    className={styles.backButton}
-                    onClick={handleBack}
-                    aria-label="Volver a explorar"
-                  >
-                    <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                  </button>
-                  <div className={styles.headerContent}>
-                    <h1 className={styles.detailTitle}>
-                      {resolvedTrend ? resolvedTrend.topic : "Tendencia no encontrada"}
-                    </h1>
-                    {resolvedTrend ? (
-                      <p className={styles.detailMeta}>{activityLabel}</p>
-                    ) : null}
-                  </div>
-                </header>
+            {/*
+             * Si no hay ninguna publicación abierta mostramos el relato completo de la
+             * tendencia junto con el listado de aportes destacados.
+             */}
+            {!selectedPost ? (
+              <section
+                className={styles.detailMain}
+                aria-label={
+                  resolvedTrend
+                    ? `Detalle ampliado de ${resolvedTrend.topic}`
+                    : "Detalle de tendencia"
+                }
+              >
+                <div className={styles.scrollArea}>
+                  <header className={styles.detailHeader}>
+                    <button
+                      type="button"
+                      className={styles.backButton}
+                      onClick={handleBack}
+                      aria-label="Volver a explorar"
+                    >
+                      <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    </button>
+                    <div className={styles.headerContent}>
+                      <h1 className={styles.detailTitle}>
+                        {resolvedTrend ? resolvedTrend.topic : "Tendencia no encontrada"}
+                      </h1>
+                      {resolvedTrend ? (
+                        <p className={styles.detailMeta}>{activityLabel}</p>
+                      ) : null}
+                    </div>
+                  </header>
 
-                {resolvedTrend ? (
-                  <div className={styles.detailBody}>
-                    {detailNarrative.map((paragraph, index) => (
-                      <p key={`${resolvedTrend.id}-paragraph-${index}`}>{paragraph}</p>
-                    ))}
-                  </div>
-                ) : (
-                  <p className={styles.detailBodyFallback}>
-                    No hemos encontrado información sobre la tendencia seleccionada.
-                  </p>
-                )}
+                  {resolvedTrend ? (
+                    <div className={styles.detailBody}>
+                      {detailNarrative.map((paragraph, index) => (
+                        <p key={`${resolvedTrend.id}-paragraph-${index}`}>{paragraph}</p>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className={styles.detailBodyFallback}>
+                      No hemos encontrado información sobre la tendencia seleccionada.
+                    </p>
+                  )}
 
-                {trendPosts.length > 0 ? (
-                  <section
-                    className={styles.detailPosts}
-                    aria-label="Publicaciones vinculadas a la tendencia"
-                  >
-                    <header className={styles.postsHeader}>
-                      <h2 className={styles.postsTitle}>Conversación</h2>
-                      <nav
-                        className={styles.postsTabs}
-                        role="tablist"
-                        aria-label="Filtro de publicaciones de la tendencia"
-                      >
-                        <button
-                          type="button"
-                          role="tab"
-                          aria-selected={activeConversationTab === "top"}
-                          className={`${styles.postsTab} ${
-                            activeConversationTab === "top" ? styles.postsTabActive : ""
-                          }`.trim()}
-                          onClick={() => handleChangeConversationTab("top")}
+                  {trendPosts.length > 0 ? (
+                    <section
+                      className={styles.detailPosts}
+                      aria-label="Publicaciones vinculadas a la tendencia"
+                    >
+                      <header className={styles.postsHeader}>
+                        <h2 className={styles.postsTitle}>Conversación</h2>
+                        <nav
+                          className={styles.postsTabs}
+                          role="tablist"
+                          aria-label="Filtro de publicaciones de la tendencia"
                         >
-                          Top
-                        </button>
-                        <button
-                          type="button"
-                          role="tab"
-                          aria-selected={activeConversationTab === "recientes"}
-                          className={`${styles.postsTab} ${
-                            activeConversationTab === "recientes" ? styles.postsTabActive : ""
-                          }`.trim()}
-                          onClick={() => handleChangeConversationTab("recientes")}
-                        >
-                          Recientes
-                        </button>
-                      </nav>
-                    </header>
+                          <button
+                            type="button"
+                            role="tab"
+                            aria-selected={activeConversationTab === "top"}
+                            className={`${styles.postsTab} ${
+                              activeConversationTab === "top" ? styles.postsTabActive : ""
+                            }`.trim()}
+                            onClick={() => handleChangeConversationTab("top")}
+                          >
+                            Top
+                          </button>
+                          <button
+                            type="button"
+                            role="tab"
+                            aria-selected={activeConversationTab === "recientes"}
+                            className={`${styles.postsTab} ${
+                              activeConversationTab === "recientes" ? styles.postsTabActive : ""
+                            }`.trim()}
+                            onClick={() => handleChangeConversationTab("recientes")}
+                          >
+                            Recientes
+                          </button>
+                        </nav>
+                      </header>
 
-                    <div className={styles.postsBody}>
-                      {selectedPost ? (
-                        <PostDetailPanel
-                          /*
-                           * Aplicamos el panel compartido para garantizar que el
-                           * detalle de publicaciones en tendencias replica al de Inicio.
-                           */
-                          className={styles.postDetail}
-                          post={selectedPost}
-                          title="Noticia"
-                          onBack={handleClosePostDetail}
-                          backButtonAriaLabel="Volver a la conversación de la tendencia"
-                          showReplyButton={!isInlineComposerVisible}
-                          onReply={handleFocusInlineComposer}
-                          postComponentProps={{
-                            onOpenReply: handleFocusInlineComposer,
-                            inlineComposerRef,
-                            onComposerVisibilityChange: setInlineComposerVisible,
-                          }}
-                        />
-                      ) : (
+                      <div className={styles.postsBody}>
                         <div className={styles.postsList}>
                           {orderedPosts.map((post) => (
                             <Post key={post.id} post={post} onSelect={handleSelectPost} />
                           ))}
                         </div>
-                      )}
-                    </div>
-                  </section>
-                ) : null}
-              </div>
-            </section>
+                      </div>
+                    </section>
+                  ) : null}
+                </div>
+              </section>
+            ) : (
+              <PostDetailPanel
+                /*
+                 * Cuando se abre una publicación sustituimos completamente la columna
+                 * principal para replicar la experiencia de Inicio al leer un post.
+                 */
+                post={selectedPost}
+                title="Noticia"
+                onBack={handleClosePostDetail}
+                backButtonAriaLabel="Volver a la conversación de la tendencia"
+                showReplyButton={!isInlineComposerVisible}
+                onReply={handleFocusInlineComposer}
+                postComponentProps={{
+                  onOpenReply: handleFocusInlineComposer,
+                  inlineComposerRef,
+                  onComposerVisibilityChange: setInlineComposerVisible,
+                }}
+              />
+            )}
           </div>
 
           <aside
