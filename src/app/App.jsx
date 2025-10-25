@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import HomePage from "../interfaces/Home";
 import ExplorePage from "../interfaces/Explore";
-import TrendDetailPage from "../interfaces/Home/TrendDetail";
+// Importamos la vista de detalle perteneciente a Explorar para mantener la
+// navegación encapsulada dentro de la misma interfaz.
+import TrendDetailPage from "../interfaces/Explore/TrendDetail";
 import LoginPage from "../interfaces/Login";
 
 export default function App() {
@@ -30,7 +32,8 @@ export default function App() {
     }
   }, [isAuthenticated]);
 
-  // Si la persona usuaria abandona la sección de explorar limpiamos el detalle.
+  // Si la persona usuaria abandona la sección de explorar limpiamos el detalle
+  // para evitar que la vista específica permanezca fuera de contexto.
   useEffect(() => {
     if (activeSection !== "Explorar" && activeTrendId) {
       setActiveTrendId(null);

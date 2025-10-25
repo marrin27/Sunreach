@@ -64,8 +64,8 @@ export function buildTrendDetailNarrative(trend) {
   }
 
   const topic = trend.topic ?? "la tendencia";
-  const extended = `${base} Reportes vecinales y fuentes abiertas ayudan a comprender qué está ocurriendo con ${topic.toLowerCase()}.`;
-  const callToAction = `La comunidad sigue aportando contexto en tiempo real para que no te pierdas ninguna actualización relevante sobre ${topic.toLowerCase()}.`;
+  const extended = `${base} Redacciones especializadas y organismos consultados aportan detalles contrastados sobre ${topic.toLowerCase()}.`;
+  const callToAction = `Los equipos de verificación del medio siguen monitorizando fuentes oficiales para mantener al día cada novedad sobre ${topic.toLowerCase()}.`;
 
   return [extended, callToAction];
 }
@@ -113,6 +113,11 @@ export function buildTrendPosts(trend, { now = Date.now() } = {}) {
       .toLowerCase()
       .replace(/\s+/g, "") || "voz"}`;
 
+  // Uniformamos el texto que se mostrará en las publicaciones simuladas para
+  // evitar mensajes genéricos si faltara algún dato en la tendencia origen.
+  const topicLabel = (trend.topic ?? "esta cobertura").toLowerCase();
+  const description = trend.description ?? trend.topic ?? "";
+
   return participants.slice(0, 3).map((profile, index) => {
     const postedAtDate = new Date(now - (index * 45 + 20) * 60 * 1000);
     const postedAt = postedAtDate.toISOString();
@@ -127,7 +132,9 @@ export function buildTrendPosts(trend, { now = Date.now() } = {}) {
       tone: profile.role,
       postedAt,
       time: formatRelativeTime(postedAt, { now }),
-      text: `${profile.role} profundiza en ${trend.topic}. ${trend.description}`,
+      // Cada entrada simula una publicación periodística que cita el foco de la
+      // tendencia con lenguaje informativo y sin llamadas a la participación.
+      text: `${profile.role} informa: ${description}`,
       media: index === 0 ? trend.media ?? null : null,
       stats: {
         replies: 6 + index * 3,
@@ -143,7 +150,7 @@ export function buildTrendPosts(trend, { now = Date.now() } = {}) {
           handle: buildHandle(commentAuthor.name),
           initials: getInitials(commentAuthor.name),
           postedAt: new Date(postedAtDate.getTime() + 12 * 60 * 1000).toISOString(),
-          text: `Añado contexto ciudadano sobre ${trend.topic.toLowerCase()} y organizo aportes de la comunidad.`,
+          text: `Contrastamos el expediente oficial y citamos a las fuentes implicadas para sostener la cobertura sobre ${topicLabel}.`,
           likes: 12 + index * 2,
           dislikes: 0,
           replies: [
@@ -153,7 +160,7 @@ export function buildTrendPosts(trend, { now = Date.now() } = {}) {
               handle: buildHandle(replyAuthor.name),
               initials: getInitials(replyAuthor.name),
               postedAt: new Date(postedAtDate.getTime() + 22 * 60 * 1000).toISOString(),
-              text: `Comparto testimonios y datos verificados para seguir la conversación sobre ${trend.topic.toLowerCase()}.`,
+              text: `Sumamos los documentos enviados a la redacción y verificamos los datos clave para ${topicLabel}.`,
               likes: 5 + index * 2,
               dislikes: 0,
             },
