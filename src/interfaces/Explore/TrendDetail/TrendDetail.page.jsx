@@ -24,8 +24,8 @@ import {
  * diseño de la captura proporcionada. La columna principal cambia su estructura
  * mientras que las columnas laterales conservan el contenido original.
  *
- * Al residir dentro de la interfaz de inicio garantizamos que la navegación
- * desde "Explorar" conserve el mismo contexto global solicitado.
+ * Ahora que la vista vive dentro de la interfaz de explorar, la navegación
+ * mantiene todo el contexto editorial sin mezclarse con la portada de Inicio.
  */
 export default function TrendDetailPage({
   activeSection,

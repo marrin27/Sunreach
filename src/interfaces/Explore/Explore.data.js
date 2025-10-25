@@ -1,3 +1,3 @@
-// Reexportamos los datos compartidos de exploración para mantener la compatibilidad
-// con los imports existentes dentro de la interfaz.
+// Mantenemos la compatibilidad exportando la fuente de datos común que
+// ahora incluye las nuevas secciones y su orden editorial.
 export * from "../../shared/data/explore";

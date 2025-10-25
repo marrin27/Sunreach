@@ -19,6 +19,9 @@ export default function ExplorePage({
   onRequestAddNews,
   onOpenTrend,
 }) {
+  // La vista se abre en "Para ti" para respetar la nueva jerarquía
+  // editorial donde las recomendaciones personalizadas encabezan
+  // la navegación sin necesidad de desplazarse en el listado.
   const [activeTab, setActiveTab] = useState("para-ti");
 
   // Seleccionamos la línea temporal correspondiente a la pestaña activa.
@@ -27,10 +30,41 @@ export default function ExplorePage({
     [activeTab]
   );
 
+  // En "Para ti" garantizamos que siempre haya contenido. Si la cronología
+  // personalizada quedara vacía tomamos la historia principal de cada sección
+  // disponible para construir un carrusel informativo de respaldo.
+  const entriesToDisplay = useMemo(() => {
+    const baseEntries = activeTimeline?.entries ?? [];
+    if (baseEntries.length > 0) {
+      return baseEntries;
+    }
+
+    if (activeTab !== "para-ti") {
+      return [];
+    }
+
+    return exploreTabs
+      .filter((tab) => tab.id !== "para-ti")
+      .map((tab) => {
+        const [topEntry] = exploreTimelines[tab.id]?.entries ?? [];
+        if (!topEntry) {
+          return null;
+        }
+
+        return {
+          ...topEntry,
+          id: `para-ti-fallback-${tab.id}-${topEntry.id}`,
+          contextLabel:
+            topEntry.contextLabel ?? `Selección de ${tab.label}`,
+        };
+      })
+      .filter(Boolean);
+  }, [activeTab, activeTimeline]);
+
   // Preparamos cada tendencia con los datos necesarios para la lista principal.
   const decoratedTimelineEntries = useMemo(
     () => {
-      return (activeTimeline?.entries ?? []).map((trend, index) => {
+      return entriesToDisplay.map((trend, index) => {
         const voiceProfiles = (trend.voices ?? [])
           .map((id) => exploreVoiceProfiles[id])
           .filter(Boolean);
@@ -50,7 +84,7 @@ export default function ExplorePage({
         };
       });
     },
-    [activeTimeline]
+    [entriesToDisplay]
   );
 
   const handleNavigate = (label) => {
@@ -163,6 +197,11 @@ export default function ExplorePage({
                                   onClick={() => onOpenTrend?.(trend.id)}
                                 >
                                   <div className={styles.trendText}>
+                                    {trend.contextLabel ? (
+                                      <span className={styles.trendContext}>
+                                        {trend.contextLabel}
+                                      </span>
+                                    ) : null}
                                     <span className={styles.trendTopic}>{trend.topic}</span>
                                     <p className={styles.trendDescription}>{trend.description}</p>
                                     {(hasVoiceProfiles || trend.activityLabel) && (
