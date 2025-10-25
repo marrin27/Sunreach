@@ -162,6 +162,7 @@ export const exploreTimelines = {
     entries: [
       {
         id: "para-ti-spotlight",
+        contextLabel: "Resumen de tu edición",
         topic: "Resumen personalizado de la mañana",
         description:
           "Incluye la apertura del IBEX 35, la agenda institucional del día y la previsión meteorológica de la ciudad configurada.",
@@ -173,6 +174,7 @@ export const exploreTimelines = {
       },
       {
         id: "para-ti-1",
+        contextLabel: "Movilidad prioritaria",
         topic: "Alertas de movilidad prioritarias",
         description:
           "La DGT y los servicios municipales informan sobre cortes en la M-30, la A-2 y los accesos a Chamartín.",
@@ -181,6 +183,7 @@ export const exploreTimelines = {
       },
       {
         id: "para-ti-2",
+        contextLabel: "Seguimiento de vivienda",
         topic: "Seguimiento de vivienda",
         description:
           "El Ministerio de Transportes detalla el calendario de ayudas al alquiler para menores de 35 años y la ampliación del bono joven.",
@@ -189,6 +192,7 @@ export const exploreTimelines = {
       },
       {
         id: "para-ti-3",
+        contextLabel: "Formación profesional",
         topic: "Cursos de periodismo móvil",
         description:
           "La Universidad Pública de Madrid abre matrícula para talleres de verificación digital y producción multimedia.",
@@ -197,6 +201,7 @@ export const exploreTimelines = {
       },
       {
         id: "para-ti-4",
+        contextLabel: "Transición energética",
         topic: "Coberturas guardadas sobre energía",
         description:
           "Agencia Territorio y el Instituto Metropolitano publican análisis sobre autoconsumo y redes inteligentes.",
@@ -205,6 +210,7 @@ export const exploreTimelines = {
       },
       {
         id: "para-ti-5",
+        contextLabel: "Mercados e inversión",
         topic: "Panel financiero personalizado",
         description:
           "El Banco de España y la CNMV difunden previsiones actualizadas sobre inflación y tipos de interés.",
