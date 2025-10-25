@@ -1,0 +1,260 @@
+import { useEffect, useMemo, useState } from "react";
+
+import exploreStyles from "../Explore.module.css";
+import layoutStyles from "../../../shared/styles/AppLayout.module.css";
+import threeColumnStyles from "../../../shared/styles/ThreeColumnLayout.module.css";
+import styles from "./SearchResults.module.css";
+import { searchResultDataset, searchResultTabs } from "./SearchResults.data";
+import { Post } from "../../../components/Post";
+import { NavigationSidebar } from "../../../components/NavigationSidebar";
+import { communityVoices } from "../../../shared/data/explore";
+import { getInitials } from "../../../shared/utils/trends";
+
+/**
+ * Vista dedicada a mostrar resultados ficticios de búsqueda dentro de Explorar.
+ * Mantiene la misma estructura de tres columnas y reutiliza el aside editorial
+ * existente, simulando la disposición observada en la captura de referencia.
+ */
+export default function SearchResultsView({
+  activeSection,
+  searchValue,
+  submittedQuery,
+  onSearchValueChange,
+  onSubmitSearch,
+  onBack,
+  onNavigateSection,
+  onLogout,
+  onRequestAddNews,
+}) {
+  // Controla qué pestaña de resultados está activa (Top, Recientes o Personas).
+  const [activeTab, setActiveTab] = useState("top");
+
+  // Recupera el bloque de datos ficticios asociado a la pestaña actual.
+  const activeResultSet = useMemo(
+    () => searchResultDataset[activeTab] ?? searchResultDataset.top,
+    [activeTab]
+  );
+
+  // Siempre que cambie el texto confirmado volvemos a la pestaña principal.
+  useEffect(() => {
+    setActiveTab("top");
+  }, [submittedQuery]);
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    onSubmitSearch?.();
+  };
+
+  const handleTabChange = (tabId) => {
+    setActiveTab(tabId);
+  };
+
+  const handleNavigate = (label) => {
+    onNavigateSection?.(label);
+  };
+
+  const handleLogout = () => {
+    onLogout?.();
+  };
+
+  const handleAddNews = () => {
+    onRequestAddNews?.();
+  };
+
+  return (
+    <div className={`${layoutStyles.page} ${exploreStyles.explorePage}`}>
+      <div className={`${layoutStyles.layout} ${exploreStyles.exploreLayout}`}>
+        <NavigationSidebar
+          className={layoutStyles.sidebarRail}
+          activeSection={activeSection}
+          onNavigate={handleNavigate}
+          onAddNews={handleAddNews}
+          onLogout={handleLogout}
+        />
+
+        <div
+          className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${exploreStyles.contentArea}`.trim()}
+        >
+          <div className={threeColumnStyles.threeColumnMain}>
+            <section
+              className={`${exploreStyles.exploreFeed} ${styles.searchResults}`.trim()}
+              aria-label="Resultados de búsqueda"
+            >
+              <div className={styles.resultsScrollArea}>
+                <div className={styles.resultsSticky}>
+                  <form
+                    className={`${exploreStyles.searchRow} ${styles.searchHeader}`.trim()}
+                    onSubmit={handleSubmit}
+                  >
+                    <button
+                      type="button"
+                      className={styles.backButton}
+                      onClick={onBack}
+                      aria-label="Volver a explorar"
+                    >
+                      <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      className={exploreStyles.filterButton}
+                      aria-label="Abrir filtros de búsqueda"
+                    >
+                      <i className="fa-solid fa-sliders" aria-hidden="true"></i>
+                    </button>
+                    <label className={exploreStyles.search}>
+                      <i
+                        className="fa-solid fa-magnifying-glass"
+                        aria-hidden="true"
+                      ></i>
+                      <input
+                        type="search"
+                        placeholder="Buscar noticias"
+                        aria-label="Buscar noticias"
+                        value={searchValue}
+                        onChange={(event) =>
+                          onSearchValueChange?.(event.target.value)
+                        }
+                      />
+                    </label>
+                  </form>
+
+                  <nav className={styles.resultsNav} role="tablist" aria-label="Filtrar resultados">
+                    {searchResultTabs.map((tab) => {
+                      const isActive = tab.id === activeTab;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
+                          className={`${styles.navButton} ${
+                            isActive ? styles.navButtonActive : ""
+                          }`.trim()}
+                          onClick={() => handleTabChange(tab.id)}
+                        >
+                          {tab.label}
+                        </button>
+                      );
+                    })}
+                  </nav>
+                </div>
+
+                <div className={styles.resultsBody}>
+                  <div>
+                    <h1 className={styles.sectionTitle}>Resultados</h1>
+                    <p className={styles.queryLabel}>
+                      Mostrando coincidencias para <strong>{submittedQuery || "tu búsqueda"}</strong>
+                    </p>
+                  </div>
+
+                  {activeTab === "top" && activeResultSet.people.length > 0 ? (
+                    <section aria-label="Personas relacionadas">
+                      <h2 className={styles.sectionTitle}>Personas</h2>
+                      <ul className={styles.peopleList}>
+                        {activeResultSet.people.map((person) => (
+                          <li key={person.id}>
+                            <article className={styles.personCard}>
+                              <span className={styles.personAvatar} aria-hidden="true">
+                                {getInitials(person.name)}
+                              </span>
+                              <div className={styles.personInfo}>
+                                <span className={styles.personName}>{person.name}</span>
+                                <span className={styles.personHandle}>{person.handle}</span>
+                                <p className={styles.personBio}>{person.bio}</p>
+                              </div>
+                              <button type="button" className={styles.followButton}>
+                                Seguir
+                              </button>
+                            </article>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  ) : null}
+
+                  {activeResultSet.posts.length > 0 ? (
+                    <section aria-label="Publicaciones relacionadas">
+                      <h2 className={styles.sectionTitle}>Publicaciones</h2>
+                      <ul className={styles.postsList}>
+                        {activeResultSet.posts.map((post) => (
+                          <li key={post.id}>
+                            <Post post={post} />
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  ) : null}
+
+                  {activeTab === "personas" && activeResultSet.people.length > 0 ? (
+                    <section aria-label="Perfiles encontrados">
+                      <h2 className={styles.sectionTitle}>Personas</h2>
+                      <ul className={styles.peopleList}>
+                        {activeResultSet.people.map((person) => (
+                          <li key={person.id}>
+                            <article className={styles.personCard}>
+                              <span className={styles.personAvatar} aria-hidden="true">
+                                {getInitials(person.name)}
+                              </span>
+                              <div className={styles.personInfo}>
+                                <span className={styles.personName}>{person.name}</span>
+                                <span className={styles.personHandle}>{person.handle}</span>
+                                <p className={styles.personBio}>{person.bio}</p>
+                              </div>
+                              <button type="button" className={styles.followButton}>
+                                Seguir
+                              </button>
+                            </article>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  ) : null}
+
+                  {activeResultSet.posts.length === 0 &&
+                  activeResultSet.people.length === 0 ? (
+                    <p className={styles.emptyState}>
+                      No hay resultados disponibles en esta pestaña todavía.
+                    </p>
+                  ) : null}
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside
+            className={`${threeColumnStyles.threeColumnAside} ${exploreStyles.rightRail}`.trim()}
+            aria-label="Comunidad"
+          >
+            <section className={exploreStyles.panel}>
+              <h2 className={exploreStyles.panelTitle}>Creadoras destacadas</h2>
+              <ul className={exploreStyles.voiceList}>
+                {communityVoices.map((voice) => (
+                  <li key={voice.id} className={exploreStyles.voiceItem}>
+                    <div
+                      className={exploreStyles.voiceAvatar}
+                      aria-hidden="true"
+                      style={{ "--voice-accent": voice.accent }}
+                    >
+                      {getInitials(voice.name)}
+                    </div>
+                    <div className={exploreStyles.voiceInfo}>
+                      <span className={exploreStyles.voiceName}>{voice.name}</span>
+                      <span className={exploreStyles.voiceHandle}>{voice.handle}</span>
+                      <p className={exploreStyles.voiceBio}>{voice.bio}</p>
+                    </div>
+                    <button type="button" className={exploreStyles.voiceAction}>
+                      Seguir
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <button type="button" className={exploreStyles.showMoreLink}>
+                Ver todas las recomendaciones
+              </button>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </div>
+  );
+}
