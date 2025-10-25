@@ -1,9 +1,10 @@
-import {useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./Explore.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
+import SearchResultsView from "./SearchResults";
 import {
   communityVoices,
   exploreTabs,
@@ -23,6 +24,12 @@ export default function ExplorePage({
   // editorial donde las recomendaciones personalizadas encabezan
   // la navegación sin necesidad de desplazarse en el listado.
   const [activeTab, setActiveTab] = useState("para-ti");
+  // Controla si se está mostrando la nueva interfaz de resultados de búsqueda.
+  const [isSearchActive, setSearchActive] = useState(false);
+  // Valor actual del campo de búsqueda para permitir reenviar consultas.
+  const [searchInputValue, setSearchInputValue] = useState("");
+  // Texto normalizado que se muestra en la cabecera de resultados.
+  const [submittedQuery, setSubmittedQuery] = useState("");
 
   // Seleccionamos la línea temporal correspondiente a la pestaña activa.
   const activeTimeline = useMemo(
@@ -99,6 +106,37 @@ export default function ExplorePage({
     onRequestAddNews?.();
   };
 
+  // Activa la vista de resultados guardando el término introducido.
+  const handleSearchSubmit = (event) => {
+    event?.preventDefault?.();
+    const normalizedQuery = searchInputValue.trim();
+    setSubmittedQuery(normalizedQuery);
+    setSearchActive(true);
+  };
+
+  // Restaura la vista principal de explorar y limpia el campo de búsqueda.
+  const handleCloseSearch = () => {
+    setSearchActive(false);
+    setSearchInputValue("");
+    setSubmittedQuery("");
+  };
+
+  if (isSearchActive) {
+    return (
+      <SearchResultsView
+        activeSection={activeSection}
+        searchValue={searchInputValue}
+        submittedQuery={submittedQuery}
+        onSearchValueChange={setSearchInputValue}
+        onSubmitSearch={handleSearchSubmit}
+        onBack={handleCloseSearch}
+        onNavigateSection={handleNavigate}
+        onLogout={handleLogout}
+        onRequestAddNews={handleAddNews}
+      />
+    );
+  }
+
   return (
     <div className={`${layoutStyles.page} ${styles.explorePage}`}>
       <div className={`${layoutStyles.layout} ${styles.exploreLayout}`}>
@@ -117,7 +155,7 @@ export default function ExplorePage({
             <section className={styles.exploreFeed} aria-label="Descubrimiento">
               <div className={styles.scrollArea}>
                 <div className={styles.stickyRegion}>
-                  <div className={styles.searchRow}>
+                  <form className={styles.searchRow} onSubmit={handleSearchSubmit}>
                     <button
                       type="button"
                       className={styles.filterButton}
@@ -134,9 +172,11 @@ export default function ExplorePage({
                         type="search"
                         placeholder="Buscar noticias"
                         aria-label="Buscar noticias"
+                        value={searchInputValue}
+                        onChange={(event) => setSearchInputValue(event.target.value)}
                       />
                     </label>
-                  </div>
+                  </form>
 
                   <div
                     className={styles.tablist}
