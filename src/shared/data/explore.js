@@ -142,16 +142,14 @@ const voiceGroups = {
 // Reordenamos las pestañas para que "Para ti" encabece la lectura y
 // el resto de secciones sigan un criterio de amplitud informativa,
 // pasando de los ámbitos globales a los especializados sin depender
-// de desplazamientos horizontales.
+// de desplazamientos horizontales. Eliminamos las secciones de
+// Política, Economía, Local y Ciencia para quedarnos con el bloque
+// principal solicitado por la redacción.
 export const exploreTabs = [
   { id: "para-ti", label: "Para ti" },
   { id: "internacional", label: "Internacional" },
   { id: "nacional", label: "Nacional" },
-  { id: "politica", label: "Política" },
-  { id: "economia", label: "Economía" },
   { id: "sociedad", label: "Sociedad" },
-  { id: "local", label: "Local" },
-  { id: "ciencia", label: "Ciencia" },
   { id: "cultura", label: "Cultura" },
   { id: "deportes", label: "Deportes" },
 ];
@@ -340,117 +338,6 @@ export const exploreTimelines = {
       },
     ],
   },
-  politica: {
-    entries: [
-      {
-        id: "politica-spotlight",
-        topic: "Debate del pacto climático en el Congreso",
-        description:
-          "La comisión mixta de Transición Ecológica revisa los objetivos de reducción del 55% para 2030.",
-        activity: "Cobertura minuto a minuto",
-        voices: voiceGroups.pactoClimatico,
-        media: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=400&q=80",
-        mediaAlt:
-          "Representantes parlamentarios conversan en el hemiciclo.",
-      },
-      {
-        id: "politica-1",
-        topic: "Negociación de presupuestos",
-        description:
-          "Hacienda retoma las reuniones bilaterales con los grupos para cerrar el techo de gasto.",
-        activity: "18,4 mil menciones",
-        voices: voiceGroups.negociacionPresupuestos,
-      },
-      {
-        id: "politica-2",
-        topic: "Reforma de financiación autonómica",
-        description:
-          "Las comunidades presentan alegaciones al borrador del nuevo sistema de reparto tributario.",
-        activity: "15,1 mil menciones",
-        voices: voiceGroups.financiacionAutonomica,
-      },
-      {
-        id: "politica-3",
-        topic: "Agenda de movilidad sostenible",
-        description:
-          "Transportes y las patronales de movilidad eléctrica acuerdan un plan de inversión de 620 millones.",
-        activity: "12,7 mil menciones",
-        voices: voiceGroups.movilidadCongreso,
-        media: "https://images.unsplash.com/photo-1530533718754-001d2668365a?auto=format&fit=crop&w=400&q=80",
-        mediaAlt:
-          "Representantes gubernamentales muestran planos de movilidad frente a periodistas.",
-      },
-      {
-        id: "politica-4",
-        topic: "Pacto por la transparencia municipal",
-        description:
-          "La FEMP impulsa una ordenanza tipo que obliga a publicar agendas y contratos menores.",
-        activity: "9,6 mil menciones",
-        voices: voiceGroups.transparenciaMunicipal,
-      },
-    ],
-  },
-  economia: {
-    entries: [
-      {
-        id: "economia-spotlight",
-        topic: "Industria textil anuncia bonos sostenibles",
-        description:
-          "Un consorcio de empresas catalanas emite deuda verde para financiar plantas de reciclaje de fibras.",
-        activity: "8,5 mil menciones",
-        voices: voiceGroups.industriaTextil,
-        media: "https://images.unsplash.com/photo-1530023367847-a683933f4177?auto=format&fit=crop&w=400&q=80",
-        mediaAlt:
-          "Equipo de producción textil trabajando con maquinaria industrial.",
-      },
-      {
-        id: "economia-1",
-        topic: "Monedas locales cumplen diez años",
-        description:
-          "Sevilla celebra el aniversario de la moneda Giralda con un balance de uso en comercios adheridos.",
-        activity: "15,4 mil menciones",
-        voices: voiceGroups.monedasLocales,
-        media: "https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=400&q=80",
-        mediaAlt:
-          "Clientes comprando en un mercado municipal con puestos de productos frescos.",
-      },
-      {
-        id: "economia-2",
-        topic: "Reparto de beneficios en pymes",
-        description:
-          "Cámaras de comercio detallan los modelos de dividendos compartidos entre empleados.",
-        activity: "13,1 mil menciones",
-        voices: voiceGroups.repartoBeneficios,
-      },
-      {
-        id: "economia-3",
-        topic: "Comunidades energéticas",
-        description:
-          "Cooperativas agrarias presentan resultados de sus plantas fotovoltaicas de autoconsumo.",
-        activity: "11,3 mil menciones",
-        voices: voiceGroups.energiaCompartida,
-        media: "https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=400&q=80",
-        mediaAlt:
-          "Paneles solares instalados sobre tejados residenciales iluminados por el sol.",
-      },
-      {
-        id: "economia-4",
-        topic: "Cuotas flexibles para autónomos",
-        description:
-          "La Seguridad Social publica la tabla definitiva de cotizaciones por ingresos reales.",
-        activity: "8,7 mil menciones",
-        voices: voiceGroups.cuotasFlexibles,
-      },
-      {
-        id: "economia-5",
-        topic: "Bonos verdes educativos",
-        description:
-          "Comunidades autónomas financian cubiertas solares en colegios mediante bonos sostenibles.",
-        activity: "7,9 mil menciones",
-        voices: voiceGroups.bonosVerdes,
-      },
-    ],
-  },
   sociedad: {
     entries: [
       {
@@ -498,109 +385,6 @@ export const exploreTimelines = {
           "Sanidad lanza una campaña para reforzar la atención psicológica en atención primaria.",
         activity: "9,3 mil menciones",
         voices: voiceGroups.saludMental,
-      },
-    ],
-  },
-  local: {
-    entries: [
-      {
-        id: "local-spotlight",
-        topic: "La estación de Santa Bárbara reabre como biblioteca",
-        description:
-          "El Ayuntamiento inaugura el centro documental tras invertir 1,2 millones en rehabilitación.",
-        activity: "28,4 mil menciones",
-        voices: voiceGroups.bibliotecaEstacion,
-        media: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=400&q=80",
-        mediaAlt:
-          "Equipo bibliotecario colocando libros en una antigua estación ferroviaria restaurada.",
-      },
-      {
-        id: "local-1",
-        topic: "Plan de plazas sin coches",
-        description:
-          "Madrid anuncia 12 nuevas zonas peatonales con prioridad para transporte público y bicicletas.",
-        activity: "19,7 mil menciones",
-        voices: voiceGroups.movilidadLocal,
-        media: "https://images.unsplash.com/photo-1529429617124-aee212917fde?auto=format&fit=crop&w=400&q=80",
-        mediaAlt:
-          "Personas caminando y usando bicicleta en una calle peatonal con vegetación.",
-      },
-      {
-        id: "local-2",
-        topic: "Feria editorial independiente",
-        description:
-          "Barcelona registra récord de ventas en la feria de autoedición celebrada en el Born.",
-        activity: "9,1 mil menciones",
-        voices: voiceGroups.feriasEditoriales,
-        media: "https://images.unsplash.com/photo-1502139214982-d0ad755818d8?auto=format&fit=crop&w=400&q=80",
-        mediaAlt:
-          "Autores y editoriales exhiben publicaciones en una feria literaria.",
-      },
-      {
-        id: "local-3",
-        topic: "Huertos en azoteas",
-        description:
-          "Valencia habilita ayudas para instalaciones de agricultura urbana en edificios residenciales.",
-        activity: "7,4 mil menciones",
-        voices: voiceGroups.agriculturaUrbana,
-        media: "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=400&q=80",
-        mediaAlt:
-          "Hortalizas creciendo en bancales sobre la azotea de un edificio.",
-      },
-      {
-        id: "local-4",
-        topic: "Rutas escolares seguras",
-        description:
-          "Zaragoza amplía a 18 los itinerarios acompañados para alumnado de primaria.",
-        activity: "5,8 mil menciones",
-        voices: voiceGroups.rutasEscolares,
-      },
-    ],
-  },
-  ciencia: {
-    entries: [
-      {
-        id: "ciencia-spotlight",
-        topic: "Investigadores mapean islas de calor",
-        description:
-          "Universidades y el Ayuntamiento de Madrid publican un modelo 3D con sensores térmicos en 80 barrios.",
-        activity: "12,3 mil menciones",
-        voices: voiceGroups.calorUrbano,
-        media: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=80",
-        mediaAlt:
-          "Investigadores revisando mapas de calor en pantallas grandes.",
-      },
-      {
-        id: "ciencia-1",
-        topic: "Laboratorios móviles universitarios",
-        description:
-          "La Universidad de Granada estrena unidades itinerantes para divulgar energías renovables en institutos.",
-        activity: "10,2 mil menciones",
-        voices: voiceGroups.laboratoriosMoviles,
-      },
-      {
-        id: "ciencia-2",
-        topic: "Sensores de calidad del aire",
-        description:
-          "El CSIC despliega estaciones de medición en avenidas con alto tráfico para analizar óxidos de nitrógeno.",
-        activity: "8,6 mil menciones",
-        voices: voiceGroups.sensoresCiudadanos,
-      },
-      {
-        id: "ciencia-3",
-        topic: "Talleres de datos abiertos",
-        description:
-          "El Ministerio de Ciencia enseña a reutilizar datasets públicos para proyectos de investigación aplicada.",
-        activity: "7,9 mil menciones",
-        voices: voiceGroups.datosAbiertos,
-      },
-      {
-        id: "ciencia-4",
-        topic: "Clubes escolares de robótica",
-        description:
-          "Educación lanza kits de aprendizaje basados en placas programables y materiales reciclados.",
-        activity: "6,5 mil menciones",
-        voices: voiceGroups.roboticaEscolar,
       },
     ],
   },
