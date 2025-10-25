@@ -19,9 +19,10 @@ export default function ExplorePage({
   onRequestAddNews,
   onOpenTrend,
 }) {
-  // Abrimos la interfaz con la sección internacional para respetar
-  // el orden editorial priorizado en los datos de Explore.data.
-  const [activeTab, setActiveTab] = useState("internacional");
+  // La vista se abre en "Para ti" para respetar la nueva jerarquía
+  // editorial donde las recomendaciones personalizadas encabezan
+  // la navegación sin necesidad de desplazarse en el listado.
+  const [activeTab, setActiveTab] = useState("para-ti");
 
   // Seleccionamos la línea temporal correspondiente a la pestaña activa.
   const activeTimeline = useMemo(
