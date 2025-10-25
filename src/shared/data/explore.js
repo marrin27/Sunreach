@@ -158,7 +158,7 @@ export const exploreTabs = [
 // reemplaza los datos genéricos anteriores por relatos que encajan con
 // las nuevas categorías editoriales.
 export const exploreTimelines = {
-  "para-ti": {
+  internacional: {
     entries: [
       {
         id: "para-ti-spotlight",
