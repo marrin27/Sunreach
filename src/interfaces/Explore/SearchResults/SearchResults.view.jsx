@@ -118,34 +118,50 @@ export default function SearchResultsView({
                     </label>
                   </form>
 
-                  <nav className={styles.resultsNav} role="tablist" aria-label="Filtrar resultados">
-                    {searchResultTabs.map((tab) => {
-                      const isActive = tab.id === activeTab;
-                      return (
-                        <button
-                          key={tab.id}
-                          type="button"
-                          role="tab"
-                          aria-selected={isActive}
-                          className={`${styles.navButton} ${
-                            isActive ? styles.navButtonActive : ""
-                          }`.trim()}
-                          onClick={() => handleTabChange(tab.id)}
-                        >
-                          {tab.label}
-                        </button>
-                      );
-                    })}
-                  </nav>
                 </div>
 
                 <div className={styles.resultsBody}>
-                  <div>
-                    <h1 className={styles.sectionTitle}>Resultados</h1>
-                    <p className={styles.queryLabel}>
-                      Mostrando coincidencias para <strong>{submittedQuery || "tu búsqueda"}</strong>
-                    </p>
-                  </div>
+                  {/*
+                   * La cabecera combina los titulares con la navegación para replicar el
+                   * comportamiento original donde las pestañas quedaban alineadas a la
+                   * derecha del resumen de resultados.
+                   */}
+                  <header className={styles.resultsHeader}>
+                    <div className={styles.resultsHeadline}>
+                      <h1 className={styles.sectionTitle}>Resultados</h1>
+                      <p className={styles.queryLabel}>
+                        Mostrando coincidencias para <strong>{submittedQuery || "tu búsqueda"}</strong>
+                      </p>
+                    </div>
+
+                    <nav
+                      className={styles.resultsNav}
+                      role="tablist"
+                      aria-label="Filtrar resultados"
+                    >
+                      {searchResultTabs.map((tab) => {
+                        const isActive = tab.id === activeTab;
+                        const tabClassName = `${styles.navButton} ${
+                          isActive ? styles.navButtonActive : ""
+                        }`.trim();
+
+                        // Indicamos la pestaña activa con aria-current para aportar feedback visual y accesible.
+                        return (
+                          <button
+                            key={tab.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={isActive}
+                            aria-current={isActive ? "page" : undefined}
+                            className={tabClassName}
+                            onClick={() => handleTabChange(tab.id)}
+                          >
+                            {tab.label}
+                          </button>
+                        );
+                      })}
+                    </nav>
+                  </header>
 
                   {activeTab === "top" && activeResultSet.people.length > 0 ? (
                     <section aria-label="Personas relacionadas">

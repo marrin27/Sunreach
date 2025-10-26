@@ -19,6 +19,13 @@ import {
   getTrendSinceLabel,
 } from "../../../shared/utils/trends";
 
+// Tabs disponibles en la conversación del detalle de tendencia. Se mantienen en una
+// constante reutilizable para reflejar la misma estructura que los resultados de búsqueda.
+const conversationTabs = [
+  { id: "top", label: "Top" },
+  { id: "recientes", label: "Recientes" },
+];
+
 /**
  * Interfaz dedicada a mostrar el detalle de una tendencia concreta imitando el
  * diseño de la captura proporcionada. La columna principal cambia su estructura
@@ -200,33 +207,35 @@ export default function TrendDetailPage({
                     >
                       <header className={styles.postsHeader}>
                         <h2 className={styles.postsTitle}>Conversación</h2>
+                        {/*
+                         * Recuperamos el estilo de pestañas subrayadas usado en los
+                         * resultados de búsqueda para mantener una identidad común
+                         * dentro de la sección de explorar.
+                         */}
                         <nav
                           className={styles.postsTabs}
                           role="tablist"
                           aria-label="Filtro de publicaciones de la tendencia"
                         >
-                          <button
-                            type="button"
-                            role="tab"
-                            aria-selected={activeConversationTab === "top"}
-                            className={`${styles.postsTab} ${
-                              activeConversationTab === "top" ? styles.postsTabActive : ""
-                            }`.trim()}
-                            onClick={() => handleChangeConversationTab("top")}
-                          >
-                            Top
-                          </button>
-                          <button
-                            type="button"
-                            role="tab"
-                            aria-selected={activeConversationTab === "recientes"}
-                            className={`${styles.postsTab} ${
-                              activeConversationTab === "recientes" ? styles.postsTabActive : ""
-                            }`.trim()}
-                            onClick={() => handleChangeConversationTab("recientes")}
-                          >
-                            Recientes
-                          </button>
+                          {conversationTabs.map((tab) => {
+                            const isActive = activeConversationTab === tab.id;
+                            // Se replica el marcado accesible del listado de resultados para compartir el mismo feedback visual.
+                            return (
+                              <button
+                                key={tab.id}
+                                type="button"
+                                role="tab"
+                                aria-selected={isActive}
+                                aria-current={isActive ? "page" : undefined}
+                                className={`${styles.postsTab} ${
+                                  isActive ? styles.postsTabActive : ""
+                                }`.trim()}
+                                onClick={() => handleChangeConversationTab(tab.id)}
+                              >
+                                {tab.label}
+                              </button>
+                            );
+                          })}
                         </nav>
                       </header>
 
