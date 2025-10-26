@@ -124,6 +124,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
+  justify-content: space-between;
   gap: 16px;
   padding: 0 32px 12px;
   border-bottom: 1px solid rgba(15, 23, 42, 0.08);
@@ -138,20 +139,27 @@
 
 .postsTabs {
   display: flex;
-  gap: 20px;
+  gap: 24px;
   margin-left: auto;
 }
 
+/*
+ * Se clona el estilo de las pestañas de resultados de búsqueda para que las dos vistas
+ * compartan tamaño, grosor del subrayado y ritmo tipográfico.
+ */
 .postsTab {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 0 8px;
+  padding: 14px 0 10px;
   border: none;
   background: none;
-  font-size: 0.92rem;
+  font: inherit;
+  font-size: 1rem;
   font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
   color: var(--muted-text);
   cursor: pointer;
   transition: color 0.2s ease;

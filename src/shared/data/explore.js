@@ -158,7 +158,9 @@ export const exploreTabs = [
 // reemplaza los datos genéricos anteriores por relatos que encajan con
 // las nuevas categorías editoriales.
 export const exploreTimelines = {
-  internacional: {
+  // La portada "Para ti" vive en su propia cronología para que el detalle pueda
+  // localizar las tendencias originales al volver desde cualquier sección.
+  "para-ti": {
     entries: [
       {
         id: "para-ti-spotlight",

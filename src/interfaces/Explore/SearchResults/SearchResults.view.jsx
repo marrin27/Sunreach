@@ -145,12 +145,14 @@ export default function SearchResultsView({
                           isActive ? styles.navButtonActive : ""
                         }`.trim();
 
+                        // Indicamos la pestaña activa con aria-current para aportar feedback visual y accesible.
                         return (
                           <button
                             key={tab.id}
                             type="button"
                             role="tab"
                             aria-selected={isActive}
+                            aria-current={isActive ? "page" : undefined}
                             className={tabClassName}
                             onClick={() => handleTabChange(tab.id)}
                           >

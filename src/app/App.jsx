@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import HomePage from "../interfaces/Home";
 import ExplorePage from "../interfaces/Explore";
 // Importamos la vista de detalle perteneciente a Explorar para mantener la
@@ -14,11 +14,37 @@ export default function App() {
   const [pendingComposer, setPendingComposer] = useState(false);
   // Identificador de la tendencia que se mostrará en la interfaz dedicada.
   const [activeTrendId, setActiveTrendId] = useState(null);
-  // Estado recordado de la vista de explorar para restaurar pestaña y posición.
-  const [exploreReturnState, setExploreReturnState] = useState({
-    activeTab: "para-ti",
-    scrollTop: 0,
-  });
+  // Registro general de estados recordados por vista (scroll, pestañas, filtros…).
+  const [viewStateRegistry, setViewStateRegistry] = useState({});
+
+  // Estado inicial con el que se recupera la portada de explorar cuando todavía
+  // no se ha guardado ninguna sesión de lectura anterior.
+  const defaultExploreState = { activeTab: "para-ti", scrollTop: 0 };
+
+  // Permite que cualquier interfaz almacene su posición de scroll, pestañas u
+  // otros filtros antes de navegar a otra vista para que se restauren al volver.
+  const rememberViewState = useCallback((viewId, snapshot) => {
+    if (!viewId || !snapshot) {
+      return;
+    }
+
+    setViewStateRegistry((previous) => {
+      const previousState = previous[viewId] ?? {};
+      return {
+        ...previous,
+        [viewId]: { ...previousState, ...snapshot },
+      };
+    });
+  }, []);
+
+  // Recupera el estado guardado de la vista indicada o devuelve el valor por
+  // defecto cuando todavía no existe ningún registro.
+  const getViewState = useCallback(
+    (viewId, fallback = {}) => {
+      return viewStateRegistry[viewId] ?? fallback;
+    },
+    [viewStateRegistry]
+  );
 
   useEffect(() => {
     function handleStorage() {
@@ -50,7 +76,7 @@ export default function App() {
     setActiveSection("Inicio");
     setPendingComposer(false);
     setActiveTrendId(null);
-    setExploreReturnState({ activeTab: "para-ti", scrollTop: 0 });
+    setViewStateRegistry({});
   };
 
   const handleNavigateSection = (section) => {
@@ -63,25 +89,27 @@ export default function App() {
     setActiveTrendId(null);
   };
 
-  const handleOpenTrend = (trendId, stateSnapshot) => {
-    if (stateSnapshot) {
-      setExploreReturnState((previous) => ({ ...previous, ...stateSnapshot }));
-    }
-    setActiveSection("Explorar");
-    setActiveTrendId(trendId);
-  };
+  const handleOpenTrend = useCallback(
+    (trendId, stateSnapshot) => {
+      if (stateSnapshot) {
+        rememberViewState("explore", stateSnapshot);
+      }
+      setActiveSection("Explorar");
+      setActiveTrendId(trendId);
+    },
+    [rememberViewState]
+  );
 
   const handleCloseTrend = () => {
     setActiveTrendId(null);
   };
 
-  const handleRememberExploreState = (stateSnapshot) => {
-    if (!stateSnapshot) {
-      return;
-    }
-
-    setExploreReturnState((previous) => ({ ...previous, ...stateSnapshot }));
-  };
+  const handleRememberExploreState = useCallback(
+    (stateSnapshot) => {
+      rememberViewState("explore", stateSnapshot);
+    },
+    [rememberViewState]
+  );
 
   if (isAuthenticated) {
     const sharedProps = {
@@ -91,6 +119,7 @@ export default function App() {
     };
 
     if (activeSection === "Explorar") {
+      const exploreViewState = getViewState("explore", defaultExploreState);
       if (activeTrendId) {
         return (
           <TrendDetailPage
@@ -107,8 +136,8 @@ export default function App() {
           {...sharedProps}
           onRequestAddNews={handleRequestAddNews}
           onOpenTrend={handleOpenTrend}
-          initialActiveTab={exploreReturnState.activeTab}
-          initialScrollTop={exploreReturnState.scrollTop}
+          initialActiveTab={exploreViewState.activeTab}
+          initialScrollTop={exploreViewState.scrollTop}
           onRememberState={handleRememberExploreState}
         />
       );

@@ -46,6 +46,12 @@ export default function ExplorePage({
   // Referencia a un temporizador empleado para retrasar el cierre del panel de
   // sugerencias al perder el foco y permitir seleccionar elementos con clic.
   const blurTimeoutRef = useRef(null);
+  // Conserva la última pestaña y posición del scroll para informar a la aplicación
+  // principal incluso si el componente se desmonta por navegar a otra vista.
+  const latestStateRef = useRef({
+    activeTab: initialActiveTab,
+    scrollTop: initialScrollTop,
+  });
   // Referencia al contenedor con scroll para poder guardar y restaurar la
   // posición cuando se abandona la vista hacia un detalle y se regresa después.
   const scrollAreaRef = useRef(null);
@@ -53,7 +59,32 @@ export default function ExplorePage({
   // Sincronizamos la pestaña activa si la vista recibe un estado recordado.
   useEffect(() => {
     setActiveTab(initialActiveTab);
+    latestStateRef.current.activeTab = initialActiveTab;
   }, [initialActiveTab]);
+
+  // Alineamos el registro del scroll cada vez que cambia la pestaña en ejecución.
+  useEffect(() => {
+    latestStateRef.current.activeTab = activeTab;
+  }, [activeTab]);
+
+  // Escuchamos el desplazamiento del listado principal para almacenar la posición actual.
+  useEffect(() => {
+    const node = scrollAreaRef.current;
+    if (!node) {
+      return undefined;
+    }
+
+    const handleScroll = () => {
+      latestStateRef.current.scrollTop = node.scrollTop;
+    };
+
+    node.addEventListener("scroll", handleScroll, { passive: true });
+    latestStateRef.current.scrollTop = node.scrollTop;
+
+    return () => {
+      node.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   // Liberamos el temporizador cuando el componente se desmonta para evitar
   // que se intente actualizar el estado una vez destruido.
@@ -71,16 +102,18 @@ export default function ExplorePage({
   const rememberExploreState = useCallback(
     (overrides = {}) => {
       const node = scrollAreaRef.current;
+      const currentScrollTop = node?.scrollTop ?? latestStateRef.current.scrollTop ?? 0;
       const stateSnapshot = {
-        activeTab,
-        scrollTop: node?.scrollTop ?? 0,
+        ...latestStateRef.current,
+        scrollTop: currentScrollTop,
         ...overrides,
       };
 
+      latestStateRef.current = stateSnapshot;
       onRememberState?.(stateSnapshot);
       return stateSnapshot;
     },
-    [activeTab, onRememberState]
+    [onRememberState]
   );
 
   // Guardamos el último estado visible justo antes de desmontar la vista.
@@ -104,6 +137,7 @@ export default function ExplorePage({
 
     const frame = requestAnimationFrame(() => {
       node.scrollTo({ top: initialScrollTop, behavior: "auto" });
+      latestStateRef.current.scrollTop = initialScrollTop;
     });
 
     return () => cancelAnimationFrame(frame);
