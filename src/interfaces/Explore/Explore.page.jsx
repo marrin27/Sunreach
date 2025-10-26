@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
@@ -23,11 +23,13 @@ export default function ExplorePage({
   onLogout,
   onRequestAddNews,
   onOpenTrend,
+  initialActiveTab = "para-ti",
+  initialScrollTop = 0,
+  onRememberState,
 }) {
-  // La vista se abre en "Para ti" para respetar la nueva jerarquía
-  // editorial donde las recomendaciones personalizadas encabezan
-  // la navegación sin necesidad de desplazarse en el listado.
-  const [activeTab, setActiveTab] = useState("para-ti");
+  // La vista arranca en la pestaña indicada desde la navegación principal para
+  // recuperar el contexto previo cuando se regresa desde un detalle.
+  const [activeTab, setActiveTab] = useState(initialActiveTab);
   // Controla si se está mostrando la nueva interfaz de resultados de búsqueda.
   const [isSearchActive, setSearchActive] = useState(false);
   // Valor actual del campo de búsqueda para permitir reenviar consultas.
@@ -44,6 +46,14 @@ export default function ExplorePage({
   // Referencia a un temporizador empleado para retrasar el cierre del panel de
   // sugerencias al perder el foco y permitir seleccionar elementos con clic.
   const blurTimeoutRef = useRef(null);
+  // Referencia al contenedor con scroll para poder guardar y restaurar la
+  // posición cuando se abandona la vista hacia un detalle y se regresa después.
+  const scrollAreaRef = useRef(null);
+
+  // Sincronizamos la pestaña activa si la vista recibe un estado recordado.
+  useEffect(() => {
+    setActiveTab(initialActiveTab);
+  }, [initialActiveTab]);
 
   // Liberamos el temporizador cuando el componente se desmonta para evitar
   // que se intente actualizar el estado una vez destruido.
@@ -55,6 +65,49 @@ export default function ExplorePage({
       }
     };
   }, []);
+
+  // Permite compartir con la aplicación el punto exacto del listado para que
+  // pueda restaurarse al regresar desde un detalle o desde otra sección.
+  const rememberExploreState = useCallback(
+    (overrides = {}) => {
+      const node = scrollAreaRef.current;
+      const stateSnapshot = {
+        activeTab,
+        scrollTop: node?.scrollTop ?? 0,
+        ...overrides,
+      };
+
+      onRememberState?.(stateSnapshot);
+      return stateSnapshot;
+    },
+    [activeTab, onRememberState]
+  );
+
+  // Guardamos el último estado visible justo antes de desmontar la vista.
+  useEffect(() => {
+    return () => {
+      rememberExploreState();
+    };
+  }, [rememberExploreState]);
+
+  // Cuando la vista vuelve a mostrarse aseguramos que el scroll regrese a la
+  // posición recordada, evitando saltos al inicio de la cronología.
+  useEffect(() => {
+    if (isSearchActive) {
+      return;
+    }
+
+    const node = scrollAreaRef.current;
+    if (!node) {
+      return;
+    }
+
+    const frame = requestAnimationFrame(() => {
+      node.scrollTo({ top: initialScrollTop, behavior: "auto" });
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [initialScrollTop, isSearchActive]);
 
   // Seleccionamos la línea temporal correspondiente a la pestaña activa.
   const activeTimeline = useMemo(
@@ -86,6 +139,7 @@ export default function ExplorePage({
         return {
           ...topEntry,
           id: `para-ti-fallback-${tab.id}-${topEntry.id}`,
+          originalTrendId: topEntry.id,
           contextLabel:
             topEntry.contextLabel ?? `Selección de ${tab.label}`,
         };
@@ -113,6 +167,7 @@ export default function ExplorePage({
           voiceProfiles,
           firstSeenLabel,
           activityLabel,
+          detailTrendId: trend.originalTrendId ?? trend.id,
         };
       });
     },
@@ -174,6 +229,8 @@ export default function ExplorePage({
   // Encapsulamos la lógica de abrir la vista de resultados para reutilizarla
   // desde el envío del formulario y la selección de cualquier sugerencia.
   const openSearchWithQuery = (query) => {
+    // Guardamos la posición actual antes de ocultar el listado principal.
+    rememberExploreState();
     const effectiveQuery = (query ?? searchInputValue).trim();
     setSearchInputValue(query ?? searchInputValue);
     setSubmittedQuery(effectiveQuery);
@@ -233,6 +290,14 @@ export default function ExplorePage({
     openSearchWithQuery(suggestion.queryValue ?? searchInputValue);
   };
 
+  const handleSelectTab = useCallback(
+    (tabId) => {
+      setActiveTab(tabId);
+      rememberExploreState({ activeTab: tabId });
+    },
+    [rememberExploreState]
+  );
+
   // Restaura la vista principal de explorar y limpia el campo de búsqueda.
   const handleCloseSearch = () => {
     setSearchActive(false);
@@ -273,7 +338,7 @@ export default function ExplorePage({
         >
           <div className={threeColumnStyles.threeColumnMain}>
             <section className={styles.exploreFeed} aria-label="Descubrimiento">
-              <div className={styles.scrollArea}>
+              <div className={styles.scrollArea} ref={scrollAreaRef}>
                 <div className={styles.stickyRegion}>
                   <form className={styles.searchRow} onSubmit={handleSearchSubmit}>
                     <button
@@ -378,7 +443,7 @@ export default function ExplorePage({
                           className={`${styles.tabButton} ${
                             isActive ? styles.tabButtonActive : ""
                           }`.trim()}
-                          onClick={() => setActiveTab(tab.id)}
+                          onClick={() => handleSelectTab(tab.id)}
                         >
                           {tab.label}
                         </button>
@@ -418,7 +483,13 @@ export default function ExplorePage({
                                 <button
                                   type="button"
                                   className={`${trendItemClasses.join(" ")} ${styles.trendItemButton}`.trim()}
-                                  onClick={() => onOpenTrend?.(trend.id)}
+                                  onClick={() => {
+                                    // Guardamos la posición actual y usamos el identificador
+                                    // real de la tendencia antes de navegar al detalle.
+                                    const targetTrendId = trend.detailTrendId ?? trend.id;
+                                    const stateSnapshot = rememberExploreState();
+                                    onOpenTrend?.(targetTrendId, stateSnapshot);
+                                  }}
                                 >
                                   <div className={styles.trendText}>
                                     {trend.contextLabel ? (

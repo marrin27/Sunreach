@@ -14,6 +14,11 @@ export default function App() {
   const [pendingComposer, setPendingComposer] = useState(false);
   // Identificador de la tendencia que se mostrará en la interfaz dedicada.
   const [activeTrendId, setActiveTrendId] = useState(null);
+  // Estado recordado de la vista de explorar para restaurar pestaña y posición.
+  const [exploreReturnState, setExploreReturnState] = useState({
+    activeTab: "para-ti",
+    scrollTop: 0,
+  });
 
   useEffect(() => {
     function handleStorage() {
@@ -45,6 +50,7 @@ export default function App() {
     setActiveSection("Inicio");
     setPendingComposer(false);
     setActiveTrendId(null);
+    setExploreReturnState({ activeTab: "para-ti", scrollTop: 0 });
   };
 
   const handleNavigateSection = (section) => {
@@ -57,13 +63,24 @@ export default function App() {
     setActiveTrendId(null);
   };
 
-  const handleOpenTrend = (trendId) => {
+  const handleOpenTrend = (trendId, stateSnapshot) => {
+    if (stateSnapshot) {
+      setExploreReturnState((previous) => ({ ...previous, ...stateSnapshot }));
+    }
     setActiveSection("Explorar");
     setActiveTrendId(trendId);
   };
 
   const handleCloseTrend = () => {
     setActiveTrendId(null);
+  };
+
+  const handleRememberExploreState = (stateSnapshot) => {
+    if (!stateSnapshot) {
+      return;
+    }
+
+    setExploreReturnState((previous) => ({ ...previous, ...stateSnapshot }));
   };
 
   if (isAuthenticated) {
@@ -90,6 +107,9 @@ export default function App() {
           {...sharedProps}
           onRequestAddNews={handleRequestAddNews}
           onOpenTrend={handleOpenTrend}
+          initialActiveTab={exploreReturnState.activeTab}
+          initialScrollTop={exploreReturnState.scrollTop}
+          onRememberState={handleRememberExploreState}
         />
       );
     }
