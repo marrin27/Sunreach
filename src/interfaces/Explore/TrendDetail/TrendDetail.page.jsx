@@ -200,6 +200,11 @@ export default function TrendDetailPage({
                     >
                       <header className={styles.postsHeader}>
                         <h2 className={styles.postsTitle}>Conversación</h2>
+                        {/*
+                         * Recuperamos el estilo de pestañas subrayadas usado en los
+                         * resultados de búsqueda para mantener una identidad común
+                         * dentro de la sección de explorar.
+                         */}
                         <nav
                           className={styles.postsTabs}
                           role="tablist"
