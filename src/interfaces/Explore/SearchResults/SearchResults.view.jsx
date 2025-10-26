@@ -118,18 +118,28 @@ export default function SearchResultsView({
                     </label>
                   </form>
 
-                  <nav className={styles.resultsNav} role="tablist" aria-label="Filtrar resultados">
+                  {/*
+                   * Utilizamos la misma estructura de pestañas en cápsula que TrendDetail
+                   * para mantener la consistencia visual entre ambas vistas de Explore.
+                   */}
+                  <nav
+                    className={styles.resultsTabs}
+                    role="tablist"
+                    aria-label="Filtrar resultados"
+                  >
                     {searchResultTabs.map((tab) => {
                       const isActive = tab.id === activeTab;
+                      const tabClassName = `${styles.resultsTab} ${
+                        isActive ? styles.resultsTabActive : ""
+                      }`.trim();
+
                       return (
                         <button
                           key={tab.id}
                           type="button"
                           role="tab"
                           aria-selected={isActive}
-                          className={`${styles.navButton} ${
-                            isActive ? styles.navButtonActive : ""
-                          }`.trim()}
+                          className={tabClassName}
                           onClick={() => handleTabChange(tab.id)}
                         >
                           {tab.label}
