@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import exploreStyles from "../Explore.module.css";
 import layoutStyles from "../../../shared/styles/AppLayout.module.css";
@@ -6,6 +6,7 @@ import threeColumnStyles from "../../../shared/styles/ThreeColumnLayout.module.c
 import styles from "./SearchResults.module.css";
 import { searchResultDataset, searchResultTabs } from "./SearchResults.data";
 import { Post } from "../../../components/Post";
+import { PostDetailPanel } from "../../../components/PostDetailPanel";
 import { NavigationSidebar } from "../../../components/NavigationSidebar";
 import { TabsNav } from "../../../components/TabsNav";
 import { communityVoices } from "../../../shared/data/explore";
@@ -29,6 +30,11 @@ export default function SearchResultsView({
 }) {
   // Controla qué pestaña de resultados está activa (Top, Recientes o Personas).
   const [activeTab, setActiveTab] = useState("top");
+  // Referencia al contenedor compartido de scroll para recordar la posición actual del listado.
+  const resultsScrollRef = useRef(null);
+  const latestScrollTopRef = useRef(0);
+  // Identificador de la publicación que se está consultando en detalle.
+  const [selectedPostId, setSelectedPostId] = useState(null);
 
   // Recupera el bloque de datos ficticios asociado a la pestaña actual.
   const activeResultSet = useMemo(
@@ -36,10 +42,95 @@ export default function SearchResultsView({
     [activeTab]
   );
 
+  const selectedPost = useMemo(() => {
+    if (!selectedPostId) {
+      return null;
+    }
+
+    const activeMatch = (activeResultSet.posts ?? []).find(
+      (post) => post.id === selectedPostId
+    );
+    if (activeMatch) {
+      return activeMatch;
+    }
+
+    return (
+      Object.values(searchResultDataset)
+        .flatMap((set) => set.posts ?? [])
+        .find((post) => post.id === selectedPostId) ?? null
+    );
+  }, [activeResultSet, selectedPostId]);
+
   // Siempre que cambie el texto confirmado volvemos a la pestaña principal.
   useEffect(() => {
     setActiveTab("top");
+    setSelectedPostId(null);
   }, [submittedQuery]);
+
+  useEffect(() => {
+    if (!selectedPostId) {
+      return;
+    }
+
+    // Si la pestaña activa cambia a un conjunto sin la publicación abierta
+    // forzamos el cierre para evitar referencias inválidas.
+    const stillExists = Object.values(searchResultDataset).some((set) =>
+      (set.posts ?? []).some((post) => post.id === selectedPostId)
+    );
+
+    if (!stillExists) {
+      setSelectedPostId(null);
+    }
+  }, [selectedPostId, activeTab]);
+
+  useEffect(() => {
+    if (selectedPost) {
+      return undefined;
+    }
+
+    const node = resultsScrollRef.current;
+    if (!node) {
+      return undefined;
+    }
+
+    // Guardamos la posición de scroll visible para restaurarla tras cerrar el detalle.
+    const handleScroll = () => {
+      latestScrollTopRef.current = node.scrollTop;
+    };
+
+    node.addEventListener("scroll", handleScroll, { passive: true });
+    latestScrollTopRef.current = node.scrollTop;
+
+    return () => {
+      node.removeEventListener("scroll", handleScroll);
+    };
+  }, [selectedPost]);
+
+  useLayoutEffect(() => {
+    if (selectedPost) {
+      return undefined;
+    }
+
+    const node = resultsScrollRef.current;
+    if (!node) {
+      return undefined;
+    }
+
+    const targetScrollTop = latestScrollTopRef.current ?? 0;
+    const currentScrollTop = node.scrollTop ?? 0;
+
+    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
+      return undefined;
+    }
+
+    // Reaplicar el scroll en un efecto de layout evita saltos al volver del detalle.
+    const previousBehavior = node.style.scrollBehavior;
+    node.style.scrollBehavior = "auto";
+    node.scrollTop = targetScrollTop;
+    node.style.scrollBehavior = previousBehavior;
+
+    return undefined;
+  }, [selectedPost]);
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -62,6 +153,21 @@ export default function SearchResultsView({
     onRequestAddNews?.();
   };
 
+  const handleSelectPost = (post) => {
+    if (!post) {
+      return;
+    }
+
+    // Congelamos la posición actual antes de mostrar el panel de detalle.
+    latestScrollTopRef.current =
+      resultsScrollRef.current?.scrollTop ?? latestScrollTopRef.current;
+    setSelectedPostId(post.id);
+  };
+
+  const handleClosePostDetail = () => {
+    setSelectedPostId(null);
+  };
+
   return (
     <div className={`${layoutStyles.page} ${exploreStyles.explorePage}`}>
       <div className={`${layoutStyles.layout} ${exploreStyles.exploreLayout}`}>
@@ -75,6 +181,7 @@ export default function SearchResultsView({
 
         <div
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${exploreStyles.contentArea}`.trim()}
+          ref={resultsScrollRef}
         >
           <div className={threeColumnStyles.threeColumnMain}>
             <section
@@ -145,7 +252,16 @@ export default function SearchResultsView({
                     />
                   </header>
 
-                  {activeTab === "top" && activeResultSet.people.length > 0 ? (
+                  {selectedPost ? (
+                    <PostDetailPanel
+                      post={selectedPost}
+                      className={styles.resultsDetail}
+                      onBack={handleClosePostDetail}
+                      backButtonAriaLabel="Volver a los resultados"
+                    />
+                  ) : null}
+
+                  {!selectedPost && activeTab === "top" && activeResultSet.people.length > 0 ? (
                     <section aria-label="Personas relacionadas">
                       <h2 className={styles.sectionTitle}>Personas</h2>
                       <ul className={styles.peopleList}>
@@ -170,20 +286,20 @@ export default function SearchResultsView({
                     </section>
                   ) : null}
 
-                  {activeResultSet.posts.length > 0 ? (
+                  {!selectedPost && activeResultSet.posts.length > 0 ? (
                     <section aria-label="Publicaciones relacionadas">
                       <h2 className={styles.sectionTitle}>Publicaciones</h2>
                       <ul className={styles.postsList}>
                         {activeResultSet.posts.map((post) => (
                           <li key={post.id}>
-                            <Post post={post} />
+                            <Post post={post} onSelect={handleSelectPost} />
                           </li>
                         ))}
                       </ul>
                     </section>
                   ) : null}
 
-                  {activeTab === "personas" && activeResultSet.people.length > 0 ? (
+                  {!selectedPost && activeTab === "personas" && activeResultSet.people.length > 0 ? (
                     <section aria-label="Perfiles encontrados">
                       <h2 className={styles.sectionTitle}>Personas</h2>
                       <ul className={styles.peopleList}>
@@ -208,7 +324,8 @@ export default function SearchResultsView({
                     </section>
                   ) : null}
 
-                  {activeResultSet.posts.length === 0 &&
+                  {!selectedPost &&
+                  activeResultSet.posts.length === 0 &&
                   activeResultSet.people.length === 0 ? (
                     <p className={styles.emptyState}>
                       No hay resultados disponibles en esta pestaña todavía.

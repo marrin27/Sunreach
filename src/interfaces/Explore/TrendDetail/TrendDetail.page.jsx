@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 import layoutStyles from "../../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../../shared/styles/ThreeColumnLayout.module.css";
@@ -54,7 +61,8 @@ export default function TrendDetailPage({
   // Seguimiento de la visibilidad del compositor para replicar el botón "Comentar".
   const [isInlineComposerVisible, setInlineComposerVisible] = useState(true);
   // Contenedor desplazable cuya posición debemos recordar al abandonar el detalle.
-  const scrollAreaRef = useRef(null);
+  // Contenedor principal con scroll compartido para recordar la posición al volver.
+  const scrollContainerRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop);
 
   const trendContext = useMemo(
@@ -116,7 +124,7 @@ export default function TrendDetailPage({
   // Construye un snapshot reutilizable con la posición actual del listado.
   const rememberTrendState = useCallback(
     (overrides = {}) => {
-      const node = scrollAreaRef.current;
+      const node = scrollContainerRef.current;
       const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
       const snapshot = {
         scrollTop: currentScrollTop,
@@ -143,7 +151,7 @@ export default function TrendDetailPage({
       return undefined;
     }
 
-    const node = scrollAreaRef.current;
+    const node = scrollContainerRef.current;
     if (!node) {
       return undefined;
     }
@@ -161,25 +169,32 @@ export default function TrendDetailPage({
   }, [selectedPost]);
 
   // Restaura la posición recordada al volver a mostrar la cronología.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (selectedPost) {
       return undefined;
     }
 
-    const node = scrollAreaRef.current;
+    const node = scrollContainerRef.current;
     if (!node) {
       return undefined;
     }
 
-    const frame = requestAnimationFrame(() => {
-      const previousBehavior = node.style.scrollBehavior;
-      node.style.scrollBehavior = "auto";
-      node.scrollTop = initialScrollTop;
-      node.style.scrollBehavior = previousBehavior;
-      latestScrollTopRef.current = initialScrollTop;
-    });
+    const targetScrollTop = initialScrollTop ?? 0;
+    const currentScrollTop = node.scrollTop ?? 0;
 
-    return () => cancelAnimationFrame(frame);
+    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
+      latestScrollTopRef.current = currentScrollTop;
+      return undefined;
+    }
+
+    // Forzar la posición antes del repintado evita que el listado rebote al cerrar el detalle.
+    const previousBehavior = node.style.scrollBehavior;
+    node.style.scrollBehavior = "auto";
+    node.scrollTop = targetScrollTop;
+    node.style.scrollBehavior = previousBehavior;
+    latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
+
+    return undefined;
   }, [initialScrollTop, selectedPost]);
 
   const handleNavigate = (label) => {
@@ -237,6 +252,7 @@ export default function TrendDetailPage({
 
         <div
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
+          ref={scrollContainerRef}
         >
           <div className={threeColumnStyles.threeColumnMain}>
             {/*
@@ -252,7 +268,7 @@ export default function TrendDetailPage({
                     : "Detalle de tendencia"
                 }
               >
-                <div className={styles.scrollArea} ref={scrollAreaRef}>
+            <div className={styles.scrollArea}>
                   <header className={styles.detailHeader}>
                     <button
                       type="button"
