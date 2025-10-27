@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 import layoutStyles from "../../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../../shared/styles/ThreeColumnLayout.module.css";
@@ -161,7 +168,7 @@ export default function TrendDetailPage({
   }, [selectedPost]);
 
   // Restaura la posición recordada al volver a mostrar la cronología.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (selectedPost) {
       return undefined;
     }
@@ -171,15 +178,22 @@ export default function TrendDetailPage({
       return undefined;
     }
 
-    const frame = requestAnimationFrame(() => {
-      const previousBehavior = node.style.scrollBehavior;
-      node.style.scrollBehavior = "auto";
-      node.scrollTop = initialScrollTop;
-      node.style.scrollBehavior = previousBehavior;
-      latestScrollTopRef.current = initialScrollTop;
-    });
+    const targetScrollTop = initialScrollTop ?? 0;
+    const currentScrollTop = node.scrollTop ?? 0;
 
-    return () => cancelAnimationFrame(frame);
+    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
+      latestScrollTopRef.current = currentScrollTop;
+      return undefined;
+    }
+
+    // Forzar la posición antes del repintado evita que el listado rebote al cerrar el detalle.
+    const previousBehavior = node.style.scrollBehavior;
+    node.style.scrollBehavior = "auto";
+    node.scrollTop = targetScrollTop;
+    node.style.scrollBehavior = previousBehavior;
+    latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
+
+    return undefined;
   }, [initialScrollTop, selectedPost]);
 
   const handleNavigate = (label) => {
