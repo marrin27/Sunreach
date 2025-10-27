@@ -188,7 +188,7 @@ export default function SearchResultsView({
               className={`${exploreStyles.exploreFeed} ${styles.searchResults}`.trim()}
               aria-label="Resultados de búsqueda"
             >
-              <div className={styles.resultsScrollArea}>
+              <div className={styles.resultsScrollArea} ref={resultsScrollRef}>
                 <div className={styles.resultsSticky}>
                   <form
                     className={`${exploreStyles.searchRow} ${styles.searchHeader}`.trim()}
