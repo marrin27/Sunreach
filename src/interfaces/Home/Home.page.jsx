@@ -150,6 +150,9 @@ export default function HomePage({
   // Referencia al contenedor desplazable principal para recordar la posición de lectura.
   const feedScrollRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop);
+  // Mantiene una referencia estable al callback del contenedor para evitar
+  // recrearlo en cada render y poder usarlo desde efectos de limpieza.
+  const rememberStateHandlerRef = useRef(onRememberState);
 
   const posts = useMemo(
     () => postCollection.map((post) => decoratePost(post, timeReference)),
@@ -219,11 +222,17 @@ export default function HomePage({
       };
 
       latestScrollTopRef.current = currentScrollTop;
-      onRememberState?.(snapshot);
+      rememberStateHandlerRef.current?.(snapshot);
       return snapshot;
     },
-    [onRememberState]
+    []
   );
+
+  // Sincroniza la referencia con la prop para mantenerla actualizada sin
+  // cambiar la identidad de los efectos que dependen del snapshot.
+  useEffect(() => {
+    rememberStateHandlerRef.current = onRememberState;
+  }, [onRememberState]);
 
   // Guarda la última posición conocida al desmontar la portada.
   useEffect(() => {

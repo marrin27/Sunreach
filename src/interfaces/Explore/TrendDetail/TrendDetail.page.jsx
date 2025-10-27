@@ -56,6 +56,9 @@ export default function TrendDetailPage({
   // Contenedor desplazable cuya posición debemos recordar al abandonar el detalle.
   const scrollAreaRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop);
+  // Conserva un puntero estable al callback del contenedor para reutilizarlo
+  // durante los desmontajes sin provocar renders adicionales en la app raíz.
+  const rememberStateHandlerRef = useRef(onRememberState);
 
   const trendContext = useMemo(
     () => findTrendById(exploreTimelines, trendId),
@@ -124,11 +127,17 @@ export default function TrendDetailPage({
       };
 
       latestScrollTopRef.current = currentScrollTop;
-      onRememberState?.(snapshot);
+      rememberStateHandlerRef.current?.(snapshot);
       return snapshot;
     },
-    [onRememberState]
+    []
   );
+
+  // Mantiene actualizada la referencia interna sin recrear efectos que dependen
+  // del snapshot recordado.
+  useEffect(() => {
+    rememberStateHandlerRef.current = onRememberState;
+  }, [onRememberState]);
 
   // Guarda la posición actual cuando el detalle se desmonta.
   useEffect(() => {
