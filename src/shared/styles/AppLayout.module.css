@@ -9,9 +9,9 @@
   --page-padding-y: 24px;
   display: flex;
   justify-content: center;
-  box-sizing: border-box;
+  /* Al fijar el alto al viewport y ocultar el desbordamiento externo evitamos que el body genere un scroll adicional. */
   height: 100vh;
-  min-height: 0;
+  overflow: hidden;
   padding: var(--page-padding-y) 32px;
   color: #0f172a;
   font-family: "Inter", "Segoe UI", sans-serif;
@@ -63,9 +63,9 @@
   scrollbar-gutter: stable both-edges;
   /* Mantiene la respiración lateral original compensando el ancho del scroll. */
   padding-right: 8px;
-  /* Evita el rebote del scroll al alcanzar los extremos en navegadores modernos. */
-  overscroll-behavior: contain;
-  /* Habilita el desplazamiento con inercia en dispositivos iOS. */
+  /* Mantiene el ancho del contenido estable para evitar tirones cuando aparece la barra de scroll. */
+  scrollbar-gutter: stable both-edges;
+  /* Activa la inercia nativa en dispositivos táctiles para un desplazamiento más suave. */
   -webkit-overflow-scrolling: touch;
 }
 
@@ -121,6 +121,13 @@
 }
 
 @media (max-width: 600px) {
+  .page {
+    /* En móviles volvemos a permitir el scroll del contenedor para acomodar el flujo vertical completo. */
+    height: auto;
+    min-height: 100vh;
+    overflow: auto;
+  }
+
   .layout {
     height: auto;
   }
