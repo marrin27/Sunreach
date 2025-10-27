@@ -133,6 +133,15 @@ export default function TrendDetailPage({
     []
   );
 
+  // Conservamos la versión actual del recordatorio en una referencia para utilizarla
+  // desde el desmontaje sin generar nuevos efectos en cada render.
+  const rememberTrendStateRef = useRef(rememberTrendState);
+
+  // Mantenemos sincronizada la referencia con el callback más reciente.
+  useEffect(() => {
+    rememberTrendStateRef.current = rememberTrendState;
+  }, [rememberTrendState]);
+
   // Mantiene actualizada la referencia interna sin recrear efectos que dependen
   // del snapshot recordado.
   useEffect(() => {
@@ -142,9 +151,11 @@ export default function TrendDetailPage({
   // Guarda la posición actual cuando el detalle se desmonta.
   useEffect(() => {
     return () => {
-      rememberTrendState();
+      // Solo recordamos la posición al desmontar para evitar ciclos infinitos tras
+      // que la app actualiza el estado global con el snapshot almacenado.
+      rememberTrendStateRef.current?.();
     };
-  }, [rememberTrendState]);
+  }, []);
 
   // Sincroniza el listener de scroll únicamente cuando la cronología está visible.
   useEffect(() => {

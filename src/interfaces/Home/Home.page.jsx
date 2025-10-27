@@ -228,6 +228,16 @@ export default function HomePage({
     []
   );
 
+  // Conservamos la referencia al recordatorio para poder usarla en el desmontaje sin
+  // provocar que React recree el efecto en cada render.
+  const rememberHomeStateRef = useRef(rememberHomeState);
+
+  // La referencia se mantiene sincronizada con la última versión disponible, evitando
+  // cambiar la identidad del efecto que dispara el guardado al desmontar.
+  useEffect(() => {
+    rememberHomeStateRef.current = rememberHomeState;
+  }, [rememberHomeState]);
+
   // Sincroniza la referencia con la prop para mantenerla actualizada sin
   // cambiar la identidad de los efectos que dependen del snapshot.
   useEffect(() => {
@@ -237,9 +247,11 @@ export default function HomePage({
   // Guarda la última posición conocida al desmontar la portada.
   useEffect(() => {
     return () => {
-      rememberHomeState();
+      // Ejecutamos el guardado únicamente en el desmontaje para evitar bucles de
+      // re-render cuando la app actualiza el estado global con el snapshot.
+      rememberHomeStateRef.current?.();
     };
-  }, [rememberHomeState]);
+  }, []);
 
   // Observa el desplazamiento para mantener el registro siempre actualizado.
   useEffect(() => {
