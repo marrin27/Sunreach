@@ -109,6 +109,8 @@ export default function HomePage({
   onNavigateSection,
   shouldOpenComposer = false,
   onComposerIntentHandled,
+  initialScrollTop = 0,
+  onRememberState,
 } = {}) {
   const [postCollection, setPostCollection] = useState([]);
   const [isLoadingPosts, setIsLoadingPosts] = useState(true);
@@ -145,6 +147,9 @@ export default function HomePage({
   const linkInputRefs = useRef({ inline: null, modal: null });
   const topicInputRefs = useRef({ inline: null, modal: null });
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
+  // Referencia al contenedor desplazable principal para recordar la posición de lectura.
+  const feedScrollRef = useRef(null);
+  const latestScrollTopRef = useRef(initialScrollTop);
 
   const posts = useMemo(
     () => postCollection.map((post) => decoratePost(post, timeReference)),
@@ -197,6 +202,80 @@ export default function HomePage({
       return key === activeSubscriptionId;
     });
   }, [posts, activeSubscriptionId]);
+
+  // Mantiene la posición conocida alineada con la prop inicial cada vez que se actualiza.
+  useEffect(() => {
+    latestScrollTopRef.current = initialScrollTop;
+  }, [initialScrollTop]);
+
+  // Construye un snapshot reutilizable de la posición y permite almacenarlo en la app.
+  const rememberHomeState = useCallback(
+    (overrides = {}) => {
+      const node = feedScrollRef.current;
+      const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
+      const snapshot = {
+        scrollTop: currentScrollTop,
+        ...overrides,
+      };
+
+      latestScrollTopRef.current = currentScrollTop;
+      onRememberState?.(snapshot);
+      return snapshot;
+    },
+    [onRememberState]
+  );
+
+  // Guarda la última posición conocida al desmontar la portada.
+  useEffect(() => {
+    return () => {
+      rememberHomeState();
+    };
+  }, [rememberHomeState]);
+
+  // Observa el desplazamiento para mantener el registro siempre actualizado.
+  useEffect(() => {
+    if (selectedPost) {
+      return undefined;
+    }
+
+    const node = feedScrollRef.current;
+    if (!node) {
+      return undefined;
+    }
+
+    const handleScroll = () => {
+      latestScrollTopRef.current = node.scrollTop;
+    };
+
+    node.addEventListener("scroll", handleScroll, { passive: true });
+    latestScrollTopRef.current = node.scrollTop ?? latestScrollTopRef.current ?? 0;
+
+    return () => {
+      node.removeEventListener("scroll", handleScroll);
+    };
+  }, [selectedPost]);
+
+  // Restaura la posición almacenada cada vez que la cronología vuelve a estar visible.
+  useEffect(() => {
+    if (selectedPost) {
+      return undefined;
+    }
+
+    const node = feedScrollRef.current;
+    if (!node) {
+      return undefined;
+    }
+
+    const frame = requestAnimationFrame(() => {
+      const previousBehavior = node.style.scrollBehavior;
+      node.style.scrollBehavior = "auto";
+      node.scrollTop = initialScrollTop;
+      node.style.scrollBehavior = previousBehavior;
+      latestScrollTopRef.current = initialScrollTop;
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [initialScrollTop, selectedPost]);
 
   const isHomeActive = activeSection === "Inicio";
 
@@ -258,6 +337,7 @@ export default function HomePage({
 
   const handleNavClick = (label) => {
     if (label === "Inicio" || label === "Explorar") {
+      rememberHomeState();
       onNavigateSection?.(label);
       return;
     }
@@ -399,6 +479,7 @@ export default function HomePage({
   }, [isEditingTopic, topicContext]);
 
   const handleSelectPost = (post) => {
+    rememberHomeState();
     setSelectedPostId(post?.id ?? null);
   };
 
@@ -934,7 +1015,7 @@ export default function HomePage({
           <div className={threeColumnStyles.threeColumnMain}>
             <section className={styles.feed}>
               {!selectedPost ? (
-                <div className={styles.feedTimeline}>
+                <div className={styles.feedTimeline} ref={feedScrollRef}>
                   {renderComposer("inline", handleInlineSubmit)}
                   <SubscriptionBar
                     items={subscriptions}

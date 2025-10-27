@@ -1,0 +1,62 @@
+.tabsNav {
+  display: flex;
+  gap: 24px;
+}
+
+.tabButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 0 10px;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  color: var(--muted-text);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.tabButton::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  border-radius: 999px 999px 0 0;
+  background: transparent;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease, background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.tabButton:hover {
+  color: var(--secondary-color);
+}
+
+.tabButton:hover::after {
+  transform: scaleX(1);
+  background-color: rgba(37, 99, 235, 0.12);
+}
+
+.tabButton:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 3px;
+}
+
+.tabButtonActive {
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.tabButtonActive::after {
+  transform: scaleX(1);
+  background: linear-gradient(90deg, #2563eb, #1d4ed8);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
+}

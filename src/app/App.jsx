@@ -17,9 +17,10 @@ export default function App() {
   // Registro general de estados recordados por vista (scroll, pestañas, filtros…).
   const [viewStateRegistry, setViewStateRegistry] = useState({});
 
-  // Estado inicial con el que se recupera la portada de explorar cuando todavía
-  // no se ha guardado ninguna sesión de lectura anterior.
+  // Estados iniciales con los que se recuperan las vistas cuando aún no tienen historial.
+  const defaultHomeState = { scrollTop: 0 };
   const defaultExploreState = { activeTab: "para-ti", scrollTop: 0 };
+  const defaultTrendState = { scrollTop: 0 };
 
   // Permite que cualquier interfaz almacene su posición de scroll, pestañas u
   // otros filtros antes de navegar a otra vista para que se restauren al volver.
@@ -121,12 +122,18 @@ export default function App() {
     if (activeSection === "Explorar") {
       const exploreViewState = getViewState("explore", defaultExploreState);
       if (activeTrendId) {
+        const trendStateId = `trend-${activeTrendId}`;
+        const trendViewState = getViewState(trendStateId, defaultTrendState);
         return (
           <TrendDetailPage
             {...sharedProps}
             trendId={activeTrendId}
             onRequestAddNews={handleRequestAddNews}
             onCloseTrend={handleCloseTrend}
+            initialScrollTop={trendViewState.scrollTop ?? 0}
+            onRememberState={(snapshot) =>
+              rememberViewState(trendStateId, snapshot)
+            }
           />
         );
       }
@@ -143,11 +150,14 @@ export default function App() {
       );
     }
 
+    const homeViewState = getViewState("home", defaultHomeState);
     return (
       <HomePage
         {...sharedProps}
         shouldOpenComposer={pendingComposer}
         onComposerIntentHandled={() => setPendingComposer(false)}
+        initialScrollTop={homeViewState.scrollTop ?? 0}
+        onRememberState={(snapshot) => rememberViewState("home", snapshot)}
       />
     );
   }
