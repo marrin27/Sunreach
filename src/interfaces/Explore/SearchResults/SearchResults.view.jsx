@@ -30,7 +30,7 @@ export default function SearchResultsView({
 }) {
   // Controla qué pestaña de resultados está activa (Top, Recientes o Personas).
   const [activeTab, setActiveTab] = useState("top");
-  // Referencia al contenedor desplazable para recordar la posición actual del listado.
+  // Referencia al contenedor compartido de scroll para recordar la posición actual del listado.
   const resultsScrollRef = useRef(null);
   const latestScrollTopRef = useRef(0);
   // Identificador de la publicación que se está consultando en detalle.
@@ -181,6 +181,7 @@ export default function SearchResultsView({
 
         <div
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${exploreStyles.contentArea}`.trim()}
+          ref={resultsScrollRef}
         >
           <div className={threeColumnStyles.threeColumnMain}>
             <section

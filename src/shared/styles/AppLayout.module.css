@@ -9,11 +9,15 @@
   --page-padding-y: 24px;
   display: flex;
   justify-content: center;
-  min-height: 100vh;
+  box-sizing: border-box;
+  height: 100vh;
+  min-height: 0;
   padding: var(--page-padding-y) 32px;
   color: #0f172a;
   font-family: "Inter", "Segoe UI", sans-serif;
   background-color: var(--background-muted);
+  /* Bloquea el scroll externo para que toda la navegación dependa del contenedor compartido. */
+  overflow: hidden;
 }
 
 .layout {
@@ -48,8 +52,10 @@
    * Restablecemos el desplazamiento en el contenedor compartido para que el
    * documento no genere una segunda barra externa y evitar el salto visual
    * que el usuario describía.
-   */
+  */
   overflow-y: auto;
+  /* Mantiene una transición suave cuando se ajusta el scroll desde React. */
+  scroll-behavior: smooth;
   /*
    * Reservar el canal del scrollbar estabiliza el ancho y reduce micro saltos
    * cuando aparece o desaparece la barra.
