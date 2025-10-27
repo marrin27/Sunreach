@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
@@ -125,25 +132,32 @@ export default function ExplorePage({
 
   // Cuando la vista vuelve a mostrarse aseguramos que el scroll regrese a la
   // posición recordada sin animaciones, evitando saltos perceptibles.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (isSearchActive) {
-      return;
+      return undefined;
     }
 
     const node = scrollAreaRef.current;
     if (!node) {
-      return;
+      return undefined;
     }
 
-    const frame = requestAnimationFrame(() => {
-      const previousBehavior = node.style.scrollBehavior;
-      node.style.scrollBehavior = "auto";
-      node.scrollTop = initialScrollTop;
-      node.style.scrollBehavior = previousBehavior;
-      latestStateRef.current.scrollTop = initialScrollTop;
-    });
+    const targetScrollTop = initialScrollTop ?? 0;
+    const currentScrollTop = node.scrollTop ?? 0;
 
-    return () => cancelAnimationFrame(frame);
+    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
+      latestStateRef.current.scrollTop = currentScrollTop;
+      return undefined;
+    }
+
+    // Aplicar el scroll de forma síncrona evita el efecto rebote al reabrir la vista.
+    const previousBehavior = node.style.scrollBehavior;
+    node.style.scrollBehavior = "auto";
+    node.scrollTop = targetScrollTop;
+    node.style.scrollBehavior = previousBehavior;
+    latestStateRef.current.scrollTop = node.scrollTop ?? targetScrollTop;
+
+    return undefined;
   }, [initialScrollTop, isSearchActive]);
 
   // Seleccionamos la línea temporal correspondiente a la pestaña activa.
