@@ -44,8 +44,13 @@
 .contentRegion {
   height: calc(100vh - (var(--page-padding-y) * 2));
   min-height: 0;
-  overflow-y: auto;
-  padding-right: 8px;
+  /*
+   * Delegamos el scroll vertical al contenido principal de cada vista para
+   * evitar barras anidadas que producían tirones perceptibles al desplazarse.
+   */
+  overflow-y: visible;
+  /* Al desactivar el scroll del contenedor no necesitamos compensar la barra. */
+  padding-right: 0;
 }
 
 .contentRegion::-webkit-scrollbar {
