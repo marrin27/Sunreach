@@ -16,6 +16,8 @@
   color: #0f172a;
   font-family: "Inter", "Segoe UI", sans-serif;
   background-color: var(--background-muted);
+  /* Bloquea el scroll externo para que toda la navegación dependa del contenedor compartido. */
+  overflow: hidden;
 }
 
 .layout {
@@ -46,7 +48,20 @@
 .contentRegion {
   height: calc(100vh - (var(--page-padding-y) * 2));
   min-height: 0;
+  /*
+   * Restablecemos el desplazamiento en el contenedor compartido para que el
+   * documento no genere una segunda barra externa y evitar el salto visual
+   * que el usuario describía.
+  */
   overflow-y: auto;
+  /* Mantiene una transición suave cuando se ajusta el scroll desde React. */
+  scroll-behavior: smooth;
+  /*
+   * Reservar el canal del scrollbar estabiliza el ancho y reduce micro saltos
+   * cuando aparece o desaparece la barra.
+   */
+  scrollbar-gutter: stable both-edges;
+  /* Mantiene la respiración lateral original compensando el ancho del scroll. */
   padding-right: 8px;
   /* Mantiene el ancho del contenido estable para evitar tirones cuando aparece la barra de scroll. */
   scrollbar-gutter: stable both-edges;
@@ -127,5 +142,7 @@
     height: auto;
     overflow: visible;
     padding-right: 0;
+    scrollbar-gutter: auto;
+    overscroll-behavior: auto;
   }
 }

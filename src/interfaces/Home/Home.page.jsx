@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 import styles from "./Home.module.css";
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
@@ -147,8 +154,8 @@ export default function HomePage({
   const linkInputRefs = useRef({ inline: null, modal: null });
   const topicInputRefs = useRef({ inline: null, modal: null });
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
-  // Referencia al contenedor desplazable principal para recordar la posición de lectura.
-  const feedScrollRef = useRef(null);
+  // Referencia al contenedor compartido de scroll para recordar la posición de lectura.
+  const scrollContainerRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop);
 
   const posts = useMemo(
@@ -211,7 +218,7 @@ export default function HomePage({
   // Construye un snapshot reutilizable de la posición y permite almacenarlo en la app.
   const rememberHomeState = useCallback(
     (overrides = {}) => {
-      const node = feedScrollRef.current;
+      const node = scrollContainerRef.current;
       const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
       const snapshot = {
         scrollTop: currentScrollTop,
@@ -238,7 +245,7 @@ export default function HomePage({
       return undefined;
     }
 
-    const node = feedScrollRef.current;
+    const node = scrollContainerRef.current;
     if (!node) {
       return undefined;
     }
@@ -256,25 +263,33 @@ export default function HomePage({
   }, [selectedPost]);
 
   // Restaura la posición almacenada cada vez que la cronología vuelve a estar visible.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (selectedPost) {
       return undefined;
     }
 
-    const node = feedScrollRef.current;
+    const node = scrollContainerRef.current;
     if (!node) {
       return undefined;
     }
 
-    const frame = requestAnimationFrame(() => {
-      const previousBehavior = node.style.scrollBehavior;
-      node.style.scrollBehavior = "auto";
-      node.scrollTop = initialScrollTop;
-      node.style.scrollBehavior = previousBehavior;
-      latestScrollTopRef.current = initialScrollTop;
-    });
+    const targetScrollTop = initialScrollTop ?? 0;
+    const currentScrollTop = node.scrollTop ?? 0;
 
-    return () => cancelAnimationFrame(frame);
+    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
+      latestScrollTopRef.current = currentScrollTop;
+      return undefined;
+    }
+
+    // Restaurar el desplazamiento antes del repintado evita parpadeos perceptibles
+    // cuando se vuelve desde el detalle de una publicación.
+    const previousBehavior = node.style.scrollBehavior;
+    node.style.scrollBehavior = "auto";
+    node.scrollTop = targetScrollTop;
+    node.style.scrollBehavior = previousBehavior;
+    latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
+
+    return undefined;
   }, [initialScrollTop, selectedPost]);
 
   const isHomeActive = activeSection === "Inicio";
@@ -1011,11 +1026,12 @@ export default function HomePage({
 
         <div
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
+          ref={scrollContainerRef}
         >
           <div className={threeColumnStyles.threeColumnMain}>
             <section className={styles.feed}>
               {!selectedPost ? (
-                <div className={styles.feedTimeline} ref={feedScrollRef}>
+                <div className={styles.feedTimeline}>
                   {renderComposer("inline", handleInlineSubmit)}
                   <SubscriptionBar
                     items={subscriptions}
