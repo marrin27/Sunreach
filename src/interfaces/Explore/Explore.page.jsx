@@ -124,7 +124,7 @@ export default function ExplorePage({
   }, [rememberExploreState]);
 
   // Cuando la vista vuelve a mostrarse aseguramos que el scroll regrese a la
-  // posición recordada, evitando saltos al inicio de la cronología.
+  // posición recordada sin animaciones, evitando saltos perceptibles.
   useEffect(() => {
     if (isSearchActive) {
       return;
@@ -136,7 +136,10 @@ export default function ExplorePage({
     }
 
     const frame = requestAnimationFrame(() => {
-      node.scrollTo({ top: initialScrollTop, behavior: "auto" });
+      const previousBehavior = node.style.scrollBehavior;
+      node.style.scrollBehavior = "auto";
+      node.scrollTop = initialScrollTop;
+      node.style.scrollBehavior = previousBehavior;
       latestStateRef.current.scrollTop = initialScrollTop;
     });
 

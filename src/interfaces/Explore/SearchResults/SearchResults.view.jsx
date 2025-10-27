@@ -7,6 +7,7 @@ import styles from "./SearchResults.module.css";
 import { searchResultDataset, searchResultTabs } from "./SearchResults.data";
 import { Post } from "../../../components/Post";
 import { NavigationSidebar } from "../../../components/NavigationSidebar";
+import { TabsNav } from "../../../components/TabsNav";
 import { communityVoices } from "../../../shared/data/explore";
 import { getInitials } from "../../../shared/utils/trends";
 
@@ -134,33 +135,14 @@ export default function SearchResultsView({
                       </p>
                     </div>
 
-                    <nav
+                    {/* Se reutiliza TabsNav para asegurar el mismo estilo de pestañas que en el detalle de tendencia. */}
+                    <TabsNav
+                      ariaLabel="Filtrar resultados"
                       className={styles.resultsNav}
-                      role="tablist"
-                      aria-label="Filtrar resultados"
-                    >
-                      {searchResultTabs.map((tab) => {
-                        const isActive = tab.id === activeTab;
-                        const tabClassName = `${styles.navButton} ${
-                          isActive ? styles.navButtonActive : ""
-                        }`.trim();
-
-                        // Indicamos la pestaña activa con aria-current para aportar feedback visual y accesible.
-                        return (
-                          <button
-                            key={tab.id}
-                            type="button"
-                            role="tab"
-                            aria-selected={isActive}
-                            aria-current={isActive ? "page" : undefined}
-                            className={tabClassName}
-                            onClick={() => handleTabChange(tab.id)}
-                          >
-                            {tab.label}
-                          </button>
-                        );
-                      })}
-                    </nav>
+                      tabs={searchResultTabs}
+                      activeTab={activeTab}
+                      onTabChange={(tabId) => handleTabChange(tabId)}
+                    />
                   </header>
 
                   {activeTab === "top" && activeResultSet.people.length > 0 ? (

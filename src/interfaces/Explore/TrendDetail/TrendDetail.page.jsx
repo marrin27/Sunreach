@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import layoutStyles from "../../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./TrendDetail.module.css";
 import { NavigationSidebar } from "../../../components/NavigationSidebar";
+import { TabsNav } from "../../../components/TabsNav";
 import { Post } from "../../../components/Post";
 import { PostDetailPanel } from "../../../components/PostDetailPanel";
 import {
@@ -41,6 +42,8 @@ export default function TrendDetailPage({
   onLogout,
   onRequestAddNews,
   onCloseTrend,
+  initialScrollTop = 0,
+  onRememberState,
 }) {
   // Estado interno para alternar entre las pestañas "Top" y "Recientes".
   const [activeConversationTab, setActiveConversationTab] = useState("top");
@@ -50,6 +53,9 @@ export default function TrendDetailPage({
   const inlineComposerRef = useRef(null);
   // Seguimiento de la visibilidad del compositor para replicar el botón "Comentar".
   const [isInlineComposerVisible, setInlineComposerVisible] = useState(true);
+  // Contenedor desplazable cuya posición debemos recordar al abandonar el detalle.
+  const scrollAreaRef = useRef(null);
+  const latestScrollTopRef = useRef(initialScrollTop);
 
   const trendContext = useMemo(
     () => findTrendById(exploreTimelines, trendId),
@@ -102,7 +108,82 @@ export default function TrendDetailPage({
     [trendPosts, selectedPostId]
   );
 
+  // Mantiene sincronizada la última posición de scroll conocida con la prop inicial.
+  useEffect(() => {
+    latestScrollTopRef.current = initialScrollTop;
+  }, [initialScrollTop]);
+
+  // Construye un snapshot reutilizable con la posición actual del listado.
+  const rememberTrendState = useCallback(
+    (overrides = {}) => {
+      const node = scrollAreaRef.current;
+      const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
+      const snapshot = {
+        scrollTop: currentScrollTop,
+        ...overrides,
+      };
+
+      latestScrollTopRef.current = currentScrollTop;
+      onRememberState?.(snapshot);
+      return snapshot;
+    },
+    [onRememberState]
+  );
+
+  // Guarda la posición actual cuando el detalle se desmonta.
+  useEffect(() => {
+    return () => {
+      rememberTrendState();
+    };
+  }, [rememberTrendState]);
+
+  // Sincroniza el listener de scroll únicamente cuando la cronología está visible.
+  useEffect(() => {
+    if (selectedPost) {
+      return undefined;
+    }
+
+    const node = scrollAreaRef.current;
+    if (!node) {
+      return undefined;
+    }
+
+    const handleScroll = () => {
+      latestScrollTopRef.current = node.scrollTop;
+    };
+
+    node.addEventListener("scroll", handleScroll, { passive: true });
+    latestScrollTopRef.current = node.scrollTop ?? latestScrollTopRef.current ?? 0;
+
+    return () => {
+      node.removeEventListener("scroll", handleScroll);
+    };
+  }, [selectedPost]);
+
+  // Restaura la posición recordada al volver a mostrar la cronología.
+  useEffect(() => {
+    if (selectedPost) {
+      return undefined;
+    }
+
+    const node = scrollAreaRef.current;
+    if (!node) {
+      return undefined;
+    }
+
+    const frame = requestAnimationFrame(() => {
+      const previousBehavior = node.style.scrollBehavior;
+      node.style.scrollBehavior = "auto";
+      node.scrollTop = initialScrollTop;
+      node.style.scrollBehavior = previousBehavior;
+      latestScrollTopRef.current = initialScrollTop;
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [initialScrollTop, selectedPost]);
+
   const handleNavigate = (label) => {
+    rememberTrendState();
     onNavigateSection?.(label);
   };
 
@@ -111,15 +192,18 @@ export default function TrendDetailPage({
   };
 
   const handleAddNews = () => {
+    rememberTrendState();
     onRequestAddNews?.();
   };
 
   const handleBack = () => {
+    rememberTrendState();
     onCloseTrend?.();
   };
 
   // Abre la publicación seleccionada dentro del propio detalle de tendencia.
   const handleSelectPost = (post) => {
+    rememberTrendState();
     setInlineComposerVisible(true);
     setSelectedPostId(post.id);
   };
@@ -168,7 +252,7 @@ export default function TrendDetailPage({
                     : "Detalle de tendencia"
                 }
               >
-                <div className={styles.scrollArea}>
+                <div className={styles.scrollArea} ref={scrollAreaRef}>
                   <header className={styles.detailHeader}>
                     <button
                       type="button"
@@ -207,36 +291,14 @@ export default function TrendDetailPage({
                     >
                       <header className={styles.postsHeader}>
                         <h2 className={styles.postsTitle}>Conversación</h2>
-                        {/*
-                         * Recuperamos el estilo de pestañas subrayadas usado en los
-                         * resultados de búsqueda para mantener una identidad común
-                         * dentro de la sección de explorar.
-                         */}
-                        <nav
+                        {/* TabsNav replica el estilo de resultados para mantener la experiencia consistente. */}
+                        <TabsNav
+                          ariaLabel="Filtro de publicaciones de la tendencia"
                           className={styles.postsTabs}
-                          role="tablist"
-                          aria-label="Filtro de publicaciones de la tendencia"
-                        >
-                          {conversationTabs.map((tab) => {
-                            const isActive = activeConversationTab === tab.id;
-                            // Se replica el marcado accesible del listado de resultados para compartir el mismo feedback visual.
-                            return (
-                              <button
-                                key={tab.id}
-                                type="button"
-                                role="tab"
-                                aria-selected={isActive}
-                                aria-current={isActive ? "page" : undefined}
-                                className={`${styles.postsTab} ${
-                                  isActive ? styles.postsTabActive : ""
-                                }`.trim()}
-                                onClick={() => handleChangeConversationTab(tab.id)}
-                              >
-                                {tab.label}
-                              </button>
-                            );
-                          })}
-                        </nav>
+                          tabs={conversationTabs}
+                          activeTab={activeConversationTab}
+                          onTabChange={(tabId) => handleChangeConversationTab(tabId)}
+                        />
                       </header>
 
                       <div className={styles.postsBody}>

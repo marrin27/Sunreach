@@ -72,50 +72,11 @@
   min-width: 0;
 }
 
-/* Navegación con subrayado inspirada en la versión original de resultados. */
+/* Ajuste específico para alinear la navegación reutilizable en el encabezado. */
 .resultsNav {
   display: flex;
   gap: 24px;
   margin-left: auto;
-}
-
-/*
- * Pestañas subrayadas con el mismo peso visual que la conversación de TrendDetail.
- * Se replica tamaño y espaciado para que ambas interfaces transmitan la misma jerarquía.
- */
-.navButton {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 14px 0 10px;
-  border: none;
-  border-radius: 999px;
-  background: none;
-  font: inherit;
-  font-size: 0.95rem;
-  font-weight: 600;
-  font-size: 1rem;
-  letter-spacing: 0.01em;
-  line-height: 1.1;
-  color: var(--muted-text);
-  cursor: pointer;
-  transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.resultsTab:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
-}
-
-.resultsTab:hover {
-  color: var(--secondary-color);
-}
-
-.resultsTabActive {
-  background: var(--button-primary-gradient, linear-gradient(135deg, #2563eb, #38bdf8));
-  color: var(--button-primary-text-color, #ffffff);
-  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.22);
 }
 
 .resultsBody {
