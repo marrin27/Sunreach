@@ -8,10 +8,6 @@
   flex-direction: column;
   height: 100%;
   --post-detail-sticky-offset: calc(40px + 32px);
-  overflow-x: hidden;
-  overflow-y: auto;
-  scroll-behavior: smooth;
-  scrollbar-gutter: stable;
   background-color: #ffffff;
 }
 
