@@ -13,13 +13,24 @@
   min-height: 0;
 }
 
+/* Mantiene el contenedor principal centrado y separado del fondo gris del layout. */
 .detailMain {
+  display: flex;
+  justify-content: center;
+  padding: 32px 12px 48px;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+
+.detailCard {
+  /* Replica la tarjeta protagonista de Explore para que el detalle no parezca flotar. */
   display: flex;
   flex-direction: column;
   flex: 1;
-  height: 100%;
-  max-width: 720px;
+  max-width: 700px;
   width: 100%;
+  min-height: 0;
   border: 1px solid var(--border-color);
   border-radius: 32px;
   overflow: hidden;
@@ -161,11 +172,12 @@
 }
 
 /* Contenedor para la publicación expandida con comentarios visibles. */
-/* Ajustes para enmarcar el panel reutilizable dentro de la conversación de tendencias. */
+/* El panel reutilizable ocupa todo el marco sin proyectar una segunda sombra. */
 .postDetail {
+  flex: 1;
+  min-height: 0;
   width: 100%;
-  padding-bottom: 32px;
-  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.12);
+  box-shadow: none;
 }
 
 /*
@@ -291,6 +303,10 @@
 
 @media (max-width: 1280px) {
   .detailMain {
+    padding: 24px 8px 40px;
+  }
+
+  .detailCard {
     max-width: 640px;
   }
 

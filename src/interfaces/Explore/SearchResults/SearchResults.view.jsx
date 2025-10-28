@@ -11,6 +11,7 @@ import { NavigationSidebar } from "../../../components/NavigationSidebar";
 import { TabsNav } from "../../../components/TabsNav";
 import { communityVoices } from "../../../shared/data/explore";
 import { getInitials } from "../../../shared/utils/trends";
+import { restoreScrollPosition } from "../../../shared/utils/scroll";
 
 /**
  * Vista dedicada a mostrar resultados ficticios de búsqueda dentro de Explorar.
@@ -116,20 +117,12 @@ export default function SearchResultsView({
       return undefined;
     }
 
-    const targetScrollTop = latestScrollTopRef.current ?? 0;
-    const currentScrollTop = node.scrollTop ?? 0;
-
-    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
-      return undefined;
-    }
-
-    // Reaplicar el scroll en un efecto de layout evita saltos al volver del detalle.
-    const previousBehavior = node.style.scrollBehavior;
-    node.style.scrollBehavior = "auto";
-    node.scrollTop = targetScrollTop;
-    node.style.scrollBehavior = previousBehavior;
-
-    return undefined;
+    // Recupera el punto de lectura anterior sin alterar el comportamiento suave del contenedor.
+    return restoreScrollPosition(node, latestScrollTopRef.current ?? 0, {
+      onRestored: (appliedTop) => {
+        latestScrollTopRef.current = appliedTop;
+      },
+    });
   }, [selectedPost]);
 
   const handleSubmit = (event) => {

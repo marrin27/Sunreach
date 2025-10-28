@@ -26,6 +26,7 @@ import {
   getInitials,
   getTrendSinceLabel,
 } from "../../../shared/utils/trends";
+import { restoreScrollPosition } from "../../../shared/utils/scroll";
 
 // Tabs disponibles en la conversación del detalle de tendencia. Se mantienen en una
 // constante reutilizable para reflejar la misma estructura que los resultados de búsqueda.
@@ -179,22 +180,11 @@ export default function TrendDetailPage({
       return undefined;
     }
 
-    const targetScrollTop = initialScrollTop ?? 0;
-    const currentScrollTop = node.scrollTop ?? 0;
-
-    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
-      latestScrollTopRef.current = currentScrollTop;
-      return undefined;
-    }
-
-    // Forzar la posición antes del repintado evita que el listado rebote al cerrar el detalle.
-    const previousBehavior = node.style.scrollBehavior;
-    node.style.scrollBehavior = "auto";
-    node.scrollTop = targetScrollTop;
-    node.style.scrollBehavior = previousBehavior;
-    latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
-
-    return undefined;
+    return restoreScrollPosition(node, initialScrollTop ?? 0, {
+      onRestored: (appliedTop) => {
+        latestScrollTopRef.current = appliedTop;
+      },
+    });
   }, [initialScrollTop, selectedPost]);
 
   const handleNavigate = (label) => {
@@ -263,12 +253,18 @@ export default function TrendDetailPage({
                   : "Detalle de tendencia"
               }
             >
-              <div className={styles.scrollArea}>
-                {/*
-                 * Si no hay ninguna publicación abierta mostramos el relato completo de la
-                 * tendencia junto con el listado de aportes destacados.
-                 */}
-                {!selectedPost ? (
+              {/*
+               * La tarjeta principal envuelve tanto la cronología como el panel de detalle
+               * para que el contenido conserve los márgenes y la sombra que se observan en
+               * la referencia visual.
+               */}
+              <div className={styles.detailCard}>
+                <div className={styles.scrollArea}>
+                  {/*
+                   * Si no hay ninguna publicación abierta mostramos el relato completo de la
+                   * tendencia junto con el listado de aportes destacados.
+                   */}
+                  {!selectedPost ? (
                   <>
                     <header className={styles.detailHeader}>
                       <button
@@ -334,7 +330,7 @@ export default function TrendDetailPage({
                      * Cuando se abre una publicación sustituimos completamente la columna
                      * principal para replicar la experiencia de Inicio al leer un post.
                      */
-                    className={styles.postDetail} // Aplica ajustes específicos para mantener el panel dentro de la columna principal.
+                    className={styles.postDetail}
                     post={selectedPost}
                     title="Noticia"
                     onBack={handleClosePostDetail}
@@ -348,6 +344,7 @@ export default function TrendDetailPage({
                     }}
                   />
                 )}
+                </div>
               </div>
             </section>
           </div>

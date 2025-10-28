@@ -24,6 +24,7 @@ import {
   HOME_SOURCES,
   HOME_TRENDS,
 } from "./Home.data";
+import { restoreScrollPosition } from "../../shared/utils/scroll";
 
 
 function SubscriptionBar({
@@ -273,23 +274,11 @@ export default function HomePage({
       return undefined;
     }
 
-    const targetScrollTop = initialScrollTop ?? 0;
-    const currentScrollTop = node.scrollTop ?? 0;
-
-    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
-      latestScrollTopRef.current = currentScrollTop;
-      return undefined;
-    }
-
-    // Restaurar el desplazamiento antes del repintado evita parpadeos perceptibles
-    // cuando se vuelve desde el detalle de una publicación.
-    const previousBehavior = node.style.scrollBehavior;
-    node.style.scrollBehavior = "auto";
-    node.scrollTop = targetScrollTop;
-    node.style.scrollBehavior = previousBehavior;
-    latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
-
-    return undefined;
+    return restoreScrollPosition(node, initialScrollTop ?? 0, {
+      onRestored: (appliedTop) => {
+        latestScrollTopRef.current = appliedTop;
+      },
+    });
   }, [initialScrollTop, selectedPost]);
 
   const isHomeActive = activeSection === "Inicio";

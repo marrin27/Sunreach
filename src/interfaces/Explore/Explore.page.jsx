@@ -23,6 +23,7 @@ import {
   searchSuggestionProfiles,
   searchSuggestionQuickActions,
 } from "./SearchSuggestions.data";
+import { restoreScrollPosition } from "../../shared/utils/scroll";
 
 export default function ExplorePage({
   activeSection,
@@ -142,22 +143,11 @@ export default function ExplorePage({
       return undefined;
     }
 
-    const targetScrollTop = initialScrollTop ?? 0;
-    const currentScrollTop = node.scrollTop ?? 0;
-
-    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
-      latestStateRef.current.scrollTop = currentScrollTop;
-      return undefined;
-    }
-
-    // Aplicar el scroll de forma síncrona evita el efecto rebote al reabrir la vista.
-    const previousBehavior = node.style.scrollBehavior;
-    node.style.scrollBehavior = "auto";
-    node.scrollTop = targetScrollTop;
-    node.style.scrollBehavior = previousBehavior;
-    latestStateRef.current.scrollTop = node.scrollTop ?? targetScrollTop;
-
-    return undefined;
+    return restoreScrollPosition(node, initialScrollTop ?? 0, {
+      onRestored: (appliedTop) => {
+        latestStateRef.current.scrollTop = appliedTop;
+      },
+    });
   }, [initialScrollTop, isSearchActive]);
 
   // Seleccionamos la línea temporal correspondiente a la pestaña activa.
