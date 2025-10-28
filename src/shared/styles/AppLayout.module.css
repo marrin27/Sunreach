@@ -9,9 +9,8 @@
   --page-padding-y: 24px;
   display: flex;
   justify-content: center;
-  /* Al fijar el alto al viewport y ocultar el desbordamiento externo evitamos que el body genere un scroll adicional. */
-  height: 100vh;
-  overflow: hidden;
+  /* Mantiene la envoltura a pantalla completa sin alterar el scroll interno del main. */
+  min-height: 100vh;
   padding: var(--page-padding-y) 32px;
   color: #0f172a;
   font-family: "Inter", "Segoe UI", sans-serif;
@@ -139,8 +138,9 @@
   }
 
   .contentRegion {
-    height: auto;
-    overflow: visible;
+    /* Mantiene el timeline desplazable en pantallas pequeñas aun cuando el body oculta su propio scroll. */
+    height: calc(100vh - (var(--page-padding-y) * 2));
+    overflow-y: auto;
     padding-right: 0;
     scrollbar-gutter: auto;
     overscroll-behavior: auto;
