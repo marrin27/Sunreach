@@ -62,9 +62,7 @@
   scrollbar-gutter: stable both-edges;
   /* Mantiene la respiración lateral original compensando el ancho del scroll. */
   padding-right: 8px;
-  /* Mantiene el ancho del contenido estable para evitar tirones cuando aparece la barra de scroll. */
-  scrollbar-gutter: stable both-edges;
-  /* Activa la inercia nativa en dispositivos táctiles para un desplazamiento más suave. */
+  /* Activa la inercia nativa en dispositivos táctiles para suavizar el desplazamiento manual. */
   -webkit-overflow-scrolling: touch;
 }
 
@@ -138,7 +136,7 @@
   }
 
   .contentRegion {
-    /* Mantiene el timeline desplazable en pantallas pequeñas aun cuando el body oculta su propio scroll. */
+    /* Mantiene el timeline desplazable en pantallas pequeñas aun cuando el body oculta el scroll global. */
     height: calc(100vh - (var(--page-padding-y) * 2));
     overflow-y: auto;
     padding-right: 0;
