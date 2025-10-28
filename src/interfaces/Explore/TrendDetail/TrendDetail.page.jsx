@@ -334,6 +334,7 @@ export default function TrendDetailPage({
                  * Cuando se abre una publicación sustituimos completamente la columna
                  * principal para replicar la experiencia de Inicio al leer un post.
                  */
+                className={styles.postDetail} // Aplica el marco del detalle para mantener el panel dentro de la columna principal.
                 post={selectedPost}
                 title="Noticia"
                 onBack={handleClosePostDetail}
