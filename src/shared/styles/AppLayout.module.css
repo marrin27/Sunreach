@@ -7,11 +7,13 @@
 
 .page {
   --page-padding-y: 24px;
+  /* Ajusta el relleno horizontal para recolocar el scroll interno en su sitio original. */
+  --page-padding-x: calc(32px + (var(--scrollbar-compensation, 0px) * 0.5));
   display: flex;
   justify-content: center;
   /* Mantiene la envoltura a pantalla completa sin alterar el scroll interno del main. */
   min-height: 100vh;
-  padding: var(--page-padding-y) 32px;
+  padding: var(--page-padding-y) var(--page-padding-x);
   color: #0f172a;
   font-family: "Inter", "Segoe UI", sans-serif;
   background-color: var(--background-muted);
@@ -26,7 +28,8 @@
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   gap: var(--layout-gap);
-  width: min(1440px, 100%);
+  /* Resta la compensación horizontal para conservar el ancho útil previo al ocultar el scroll externo. */
+  width: min(1440px, calc(100% - var(--scrollbar-compensation, 0px)));
   align-items: stretch;
   height: calc(100vh - (var(--page-padding-y) * 2));
   min-height: 0;
@@ -81,7 +84,8 @@
 
 @media (max-width: 1400px) {
   .layout {
-    width: min(1320px, 100%);
+    /* Mantiene la compensación horizontal también en anchos medios. */
+    width: min(1320px, calc(100% - var(--scrollbar-compensation, 0px)));
   }
 }
 
@@ -89,7 +93,7 @@
   .layout {
     --sidebar-width: clamp(72px, 16vw, 96px);
     --layout-gap: 28px;
-    width: min(1180px, 100%);
+    width: min(1180px, calc(100% - var(--scrollbar-compensation, 0px)));
   }
 }
 
@@ -103,7 +107,9 @@
 @media (max-width: 768px) {
   .page {
     --page-padding-y: 0px;
-    padding: var(--page-padding-y) 16px;
+    /* Ajusta el padding horizontal con la mitad de la compensación calculada. */
+    --page-padding-x: calc(16px + (var(--scrollbar-compensation, 0px) * 0.5));
+    padding: var(--page-padding-y) var(--page-padding-x);
   }
 
   .layout {
