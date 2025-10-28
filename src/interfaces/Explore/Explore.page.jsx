@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
@@ -54,7 +61,7 @@ export default function ExplorePage({
   });
   // Referencia al contenedor con scroll para poder guardar y restaurar la
   // posición cuando se abandona la vista hacia un detalle y se regresa después.
-  const scrollAreaRef = useRef(null);
+  const scrollContainerRef = useRef(null);
 
   // Sincronizamos la pestaña activa si la vista recibe un estado recordado.
   useEffect(() => {
@@ -69,7 +76,7 @@ export default function ExplorePage({
 
   // Escuchamos el desplazamiento del listado principal para almacenar la posición actual.
   useEffect(() => {
-    const node = scrollAreaRef.current;
+    const node = scrollContainerRef.current;
     if (!node) {
       return undefined;
     }
@@ -101,7 +108,7 @@ export default function ExplorePage({
   // pueda restaurarse al regresar desde un detalle o desde otra sección.
   const rememberExploreState = useCallback(
     (overrides = {}) => {
-      const node = scrollAreaRef.current;
+      const node = scrollContainerRef.current;
       const currentScrollTop = node?.scrollTop ?? latestStateRef.current.scrollTop ?? 0;
       const stateSnapshot = {
         ...latestStateRef.current,
@@ -125,25 +132,32 @@ export default function ExplorePage({
 
   // Cuando la vista vuelve a mostrarse aseguramos que el scroll regrese a la
   // posición recordada sin animaciones, evitando saltos perceptibles.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (isSearchActive) {
-      return;
+      return undefined;
     }
 
-    const node = scrollAreaRef.current;
+    const node = scrollContainerRef.current;
     if (!node) {
-      return;
+      return undefined;
     }
 
-    const frame = requestAnimationFrame(() => {
-      const previousBehavior = node.style.scrollBehavior;
-      node.style.scrollBehavior = "auto";
-      node.scrollTop = initialScrollTop;
-      node.style.scrollBehavior = previousBehavior;
-      latestStateRef.current.scrollTop = initialScrollTop;
-    });
+    const targetScrollTop = initialScrollTop ?? 0;
+    const currentScrollTop = node.scrollTop ?? 0;
 
-    return () => cancelAnimationFrame(frame);
+    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
+      latestStateRef.current.scrollTop = currentScrollTop;
+      return undefined;
+    }
+
+    // Aplicar el scroll de forma síncrona evita el efecto rebote al reabrir la vista.
+    const previousBehavior = node.style.scrollBehavior;
+    node.style.scrollBehavior = "auto";
+    node.scrollTop = targetScrollTop;
+    node.style.scrollBehavior = previousBehavior;
+    latestStateRef.current.scrollTop = node.scrollTop ?? targetScrollTop;
+
+    return undefined;
   }, [initialScrollTop, isSearchActive]);
 
   // Seleccionamos la línea temporal correspondiente a la pestaña activa.
@@ -372,10 +386,11 @@ export default function ExplorePage({
 
         <div
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
+          ref={scrollContainerRef}
         >
           <div className={threeColumnStyles.threeColumnMain}>
             <section className={styles.exploreFeed} aria-label="Descubrimiento">
-              <div className={styles.scrollArea} ref={scrollAreaRef}>
+              <div className={styles.scrollArea}>
                 <div className={styles.stickyRegion}>
                   <form className={styles.searchRow} onSubmit={handleSearchSubmit}>
                     <button
