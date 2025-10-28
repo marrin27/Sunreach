@@ -37,7 +37,8 @@
   }
 }
 
-@media (max-width: 1280px) {
+/* Mantiene la columna lateral visible en escritorios al retrasar la ruptura */
+@media (max-width: 1080px) {
   .threeColumnLayout {
     grid-template-columns: minmax(0, 1fr);
   }
