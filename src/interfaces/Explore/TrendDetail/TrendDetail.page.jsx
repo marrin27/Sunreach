@@ -255,99 +255,101 @@ export default function TrendDetailPage({
           ref={scrollContainerRef}
         >
           <div className={threeColumnStyles.threeColumnMain}>
-            {/*
-             * Si no hay ninguna publicación abierta mostramos el relato completo de la
-             * tendencia junto con el listado de aportes destacados.
-             */}
-            {!selectedPost ? (
-              <section
-                className={styles.detailMain}
-                aria-label={
-                  resolvedTrend
-                    ? `Detalle ampliado de ${resolvedTrend.topic}`
-                    : "Detalle de tendencia"
-                }
-              >
-            <div className={styles.scrollArea}>
-                  <header className={styles.detailHeader}>
-                    <button
-                      type="button"
-                      className={styles.backButton}
-                      onClick={handleBack}
-                      aria-label="Volver a explorar"
-                    >
-                      <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                    </button>
-                    <div className={styles.headerContent}>
-                      <h1 className={styles.detailTitle}>
-                        {resolvedTrend ? resolvedTrend.topic : "Tendencia no encontrada"}
-                      </h1>
-                      {resolvedTrend ? (
-                        <p className={styles.detailMeta}>{activityLabel}</p>
-                      ) : null}
-                    </div>
-                  </header>
-
-                  {resolvedTrend ? (
-                    <div className={styles.detailBody}>
-                      {detailNarrative.map((paragraph, index) => (
-                        <p key={`${resolvedTrend.id}-paragraph-${index}`}>{paragraph}</p>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className={styles.detailBodyFallback}>
-                      No hemos encontrado información sobre la tendencia seleccionada.
-                    </p>
-                  )}
-
-                  {trendPosts.length > 0 ? (
-                    <section
-                      className={styles.detailPosts}
-                      aria-label="Publicaciones vinculadas a la tendencia"
-                    >
-                      <header className={styles.postsHeader}>
-                        <h2 className={styles.postsTitle}>Conversación</h2>
-                        {/* TabsNav replica el estilo de resultados para mantener la experiencia consistente. */}
-                        <TabsNav
-                          ariaLabel="Filtro de publicaciones de la tendencia"
-                          className={styles.postsTabs}
-                          tabs={conversationTabs}
-                          activeTab={activeConversationTab}
-                          onTabChange={(tabId) => handleChangeConversationTab(tabId)}
-                        />
-                      </header>
-
-                      <div className={styles.postsBody}>
-                        <div className={styles.postsList}>
-                          {orderedPosts.map((post) => (
-                            <Post key={post.id} post={post} onSelect={handleSelectPost} />
-                          ))}
-                        </div>
+            <section
+              className={styles.detailMain}
+              aria-label={
+                resolvedTrend
+                  ? `Detalle ampliado de ${resolvedTrend.topic}`
+                  : "Detalle de tendencia"
+              }
+            >
+              <div className={styles.scrollArea}>
+                {/*
+                 * Si no hay ninguna publicación abierta mostramos el relato completo de la
+                 * tendencia junto con el listado de aportes destacados.
+                 */}
+                {!selectedPost ? (
+                  <>
+                    <header className={styles.detailHeader}>
+                      <button
+                        type="button"
+                        className={styles.backButton}
+                        onClick={handleBack}
+                        aria-label="Volver a explorar"
+                      >
+                        <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                      </button>
+                      <div className={styles.headerContent}>
+                        <h1 className={styles.detailTitle}>
+                          {resolvedTrend ? resolvedTrend.topic : "Tendencia no encontrada"}
+                        </h1>
+                        {resolvedTrend ? (
+                          <p className={styles.detailMeta}>{activityLabel}</p>
+                        ) : null}
                       </div>
-                    </section>
-                  ) : null}
-                </div>
-              </section>
-            ) : (
-              <PostDetailPanel
-                /*
-                 * Cuando se abre una publicación sustituimos completamente la columna
-                 * principal para replicar la experiencia de Inicio al leer un post.
-                 */
-                className={styles.postDetail} // Aplica el marco del detalle para mantener el panel dentro de la columna principal.
-                post={selectedPost}
-                title="Noticia"
-                onBack={handleClosePostDetail}
-                backButtonAriaLabel="Volver a la conversación de la tendencia"
-                showReplyButton={!isInlineComposerVisible}
-                onReply={handleFocusInlineComposer}
-                postComponentProps={{
-                  onOpenReply: handleFocusInlineComposer,
-                  inlineComposerRef,
-                  onComposerVisibilityChange: setInlineComposerVisible,
-                }}
-              />
-            )}
+                    </header>
+
+                    {resolvedTrend ? (
+                      <div className={styles.detailBody}>
+                        {detailNarrative.map((paragraph, index) => (
+                          <p key={`${resolvedTrend.id}-paragraph-${index}`}>{paragraph}</p>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className={styles.detailBodyFallback}>
+                        No hemos encontrado información sobre la tendencia seleccionada.
+                      </p>
+                    )}
+
+                    {trendPosts.length > 0 ? (
+                      <section
+                        className={styles.detailPosts}
+                        aria-label="Publicaciones vinculadas a la tendencia"
+                      >
+                        <header className={styles.postsHeader}>
+                          <h2 className={styles.postsTitle}>Conversación</h2>
+                          {/* TabsNav replica el estilo de resultados para mantener la experiencia consistente. */}
+                          <TabsNav
+                            ariaLabel="Filtro de publicaciones de la tendencia"
+                            className={styles.postsTabs}
+                            tabs={conversationTabs}
+                            activeTab={activeConversationTab}
+                            onTabChange={(tabId) => handleChangeConversationTab(tabId)}
+                          />
+                        </header>
+
+                        <div className={styles.postsBody}>
+                          <div className={styles.postsList}>
+                            {orderedPosts.map((post) => (
+                              <Post key={post.id} post={post} onSelect={handleSelectPost} />
+                            ))}
+                          </div>
+                        </div>
+                      </section>
+                    ) : null}
+                  </>
+                ) : (
+                  <PostDetailPanel
+                    /*
+                     * Cuando se abre una publicación sustituimos completamente la columna
+                     * principal para replicar la experiencia de Inicio al leer un post.
+                     */
+                    className={styles.postDetail} // Aplica ajustes específicos para mantener el panel dentro de la columna principal.
+                    post={selectedPost}
+                    title="Noticia"
+                    onBack={handleClosePostDetail}
+                    backButtonAriaLabel="Volver a la conversación de la tendencia"
+                    showReplyButton={!isInlineComposerVisible}
+                    onReply={handleFocusInlineComposer}
+                    postComponentProps={{
+                      onOpenReply: handleFocusInlineComposer,
+                      inlineComposerRef,
+                      onComposerVisibilityChange: setInlineComposerVisible,
+                    }}
+                  />
+                )}
+              </div>
+            </section>
           </div>
 
           <aside
