@@ -119,6 +119,7 @@ export default function HomePage({
   initialScrollTop = 0,
   onRememberState,
   onOpenProfile,
+  isProfileNavActive = false,
 } = {}) {
   const [postCollection, setPostCollection] = useState([]);
   const [isLoadingPosts, setIsLoadingPosts] = useState(true);
@@ -250,6 +251,7 @@ export default function HomePage({
       const snapshot = rememberHomeState();
       onOpenProfile(profileData, {
         originView: "home",
+        originSection: "Inicio",
         stateSnapshot: snapshot,
       });
     },
@@ -1041,6 +1043,9 @@ export default function HomePage({
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
           activeSection={activeSection}
+          // Indicamos si el botón de perfil debe mostrarse activo. Solo ocurre
+          // cuando la vista abierta corresponde al perfil de la redacción actual.
+          isProfileNavActive={isProfileNavActive}
           onNavigate={handleNavClick}
           onAddNews={handleOpenModal}
           onLogout={handleLogout}

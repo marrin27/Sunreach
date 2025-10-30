@@ -52,6 +52,7 @@ export default function TrendDetailPage({
   initialScrollTop = 0,
   onRememberState,
   onOpenProfile,
+  isProfileNavActive = false,
 }) {
   // Estado interno para alternar entre las pestañas "Top" y "Recientes".
   const [activeConversationTab, setActiveConversationTab] = useState("top");
@@ -206,6 +207,7 @@ export default function TrendDetailPage({
       const snapshot = rememberTrendState();
       onOpenProfile(profileData, {
         originView: `trend-${trendId}`,
+        originSection: "Explorar",
         stateSnapshot: snapshot,
       });
     },
@@ -269,6 +271,8 @@ export default function TrendDetailPage({
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
           activeSection={activeSection}
+          // Solo se resalta el botón de perfil cuando se consulta el perfil propio.
+          isProfileNavActive={isProfileNavActive}
           onNavigate={handleNavigate}
           onAddNews={handleAddNews}
           onLogout={handleLogout}

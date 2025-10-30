@@ -30,7 +30,9 @@ export default function App() {
   const defaultHomeState = { scrollTop: 0 };
   const defaultExploreState = { activeTab: "para-ti", scrollTop: 0 };
   const defaultTrendState = { scrollTop: 0 };
-  const defaultProfileState = { scrollTop: 0, filter: "tweets" };
+  // La vista de perfil únicamente necesita recordar la posición del scroll
+  // central para restaurarla cuando se navega desde/hacia otras secciones.
+  const defaultProfileState = { scrollTop: 0 };
 
   // Permite que cualquier interfaz almacene su posición de scroll, pestañas u
   // otros filtros antes de navegar a otra vista para que se restauren al volver.
@@ -97,6 +99,7 @@ export default function App() {
     if (section !== "Perfil") {
       setActiveProfileHandle(null);
       setProfileFallbackData(null);
+      setProfileReturnInfo(null);
     }
   };
 
@@ -130,6 +133,11 @@ export default function App() {
     [rememberViewState]
   );
 
+  // Mantiene el destino al que debe regresar la navegación cuando la persona
+  // usuaria cierra un perfil. Se almacena la sección de procedencia para
+  // restaurar correctamente el estado recordado.
+  const [profileReturnInfo, setProfileReturnInfo] = useState(null);
+
   const handleOpenProfile = useCallback(
     (profileInput, options = {}) => {
       if (!profileInput) {
@@ -144,25 +152,56 @@ export default function App() {
         return;
       }
 
-      const { originView, stateSnapshot } = options;
+      const { originView, originSection, stateSnapshot } = options;
       if (originView && stateSnapshot) {
         rememberViewState(originView, stateSnapshot);
       }
+
+      const resolvedOriginSection =
+        typeof originSection === "string" && originSection.trim()
+          ? originSection
+          : activeSection;
+      setProfileReturnInfo({
+        section: resolvedOriginSection,
+      });
 
       setActiveSection("Perfil");
       setActiveTrendId(null);
       setActiveProfileHandle(normalized);
       setProfileFallbackData(profileInput);
     },
-    [rememberViewState]
+    [rememberViewState, activeSection]
   );
 
+  const handleCloseProfile = useCallback(() => {
+    setActiveProfileHandle(null);
+    setProfileFallbackData(null);
+
+    if (profileReturnInfo?.section) {
+      setActiveSection(profileReturnInfo.section);
+    } else {
+      setActiveSection("Inicio");
+    }
+
+    setProfileReturnInfo(null);
+  }, [profileReturnInfo]);
+
   if (isAuthenticated) {
+    const isViewingCurrentProfile =
+      activeSection === "Perfil" &&
+      normalizeProfileHandle(activeProfileHandle, CURRENT_PROFILE_HANDLE) ===
+        normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
+
     const sharedProps = {
       activeSection,
       onNavigateSection: handleNavigateSection,
       onLogout: handleLogout,
       onOpenProfile: handleOpenProfile,
+      onCloseProfile: handleCloseProfile,
+      isProfileNavActive: isViewingCurrentProfile,
+      // Permite que el botón "Añadir noticia" del sidebar siga disponible en todas
+      // las vistas reutilizando el mismo manejador.
+      onRequestAddNews: handleRequestAddNews,
     };
 
     if (activeSection === "Explorar") {
@@ -206,8 +245,8 @@ export default function App() {
           profileHandle={activeProfileHandle}
           fallbackProfile={profileFallbackData}
           initialScrollTop={profileViewState.scrollTop ?? 0}
-          initialFilter={profileViewState.filter ?? "tweets"}
           onRememberState={(snapshot) => rememberViewState(profileStateId, snapshot)}
+          onCloseProfile={handleCloseProfile}
         />
       );
     }

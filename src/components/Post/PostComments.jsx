@@ -6,6 +6,9 @@ import { formatNumber, formatRelativeTime } from "../../shared/utils/date";
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_DISPLAY_NAME = "Redacción 24/7";
 const CURRENT_USER_HANDLE = "@tu_redaccion";
+// Imagen de referencia para la redacción actualmente autenticada.
+const CURRENT_USER_AVATAR_URL =
+  "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80";
 
 /* ---------- utilidades ---------- */
 function assignRef(node, forwardedRef) {
@@ -16,6 +19,73 @@ function assignRef(node, forwardedRef) {
 
 function combineClassNames(...classes) {
   return classes.filter(Boolean).join(" ");
+}
+
+function resolveAvatarInitials(initials, displayName, handle) {
+  if (typeof initials === "string" && initials.trim()) {
+    return initials.trim().slice(0, 2).toUpperCase();
+  }
+
+  const baseLabel = displayName?.trim() || handle?.replace(/^@/, "")?.trim();
+  if (!baseLabel) {
+    return "??";
+  }
+
+  return baseLabel
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+}
+
+function CommentAvatar({
+  avatarUrl,
+  initials,
+  displayName,
+  handle,
+  className = "",
+}) {
+  const resolvedInitials = resolveAvatarInitials(initials, displayName, handle);
+  const effectiveAvatarUrl =
+    avatarUrl || buildAvatarPlaceholder(handle, resolvedInitials);
+
+  if (effectiveAvatarUrl) {
+    return (
+      <img
+        src={effectiveAvatarUrl}
+        alt={`Avatar de ${displayName ?? handle ?? "la cuenta"}`}
+        className={combineClassNames(styles.commentAvatarImage, className)}
+        loading="lazy"
+      />
+    );
+  }
+
+  return (
+    <span
+      className={combineClassNames(styles.commentAvatarInitials, className)}
+      aria-hidden="true"
+    >
+      {resolvedInitials}
+    </span>
+  );
+}
+
+// Genera un avatar determinista para los comentarios cuando no hay imagen real.
+function buildAvatarPlaceholder(handle, initials) {
+  if (!handle && !initials) {
+    return null;
+  }
+
+  const baseHandle =
+    typeof handle === "string" && handle.trim()
+      ? handle.replace(/^@/, "").trim().toLowerCase()
+      : "perfil";
+  const safeInitials = initials ? initials.slice(0, 2).toUpperCase() : "";
+  return `https://avatar.vercel.sh/${encodeURIComponent(baseHandle)}.svg?text=${encodeURIComponent(
+    safeInitials
+  )}`;
 }
 
 function buildReactionState(comments = []) {
@@ -133,8 +203,13 @@ function CommentComposerForm({
       className={combineClassNames(styles.commentComposer, className)}
       onSubmit={onSubmit}
     >
-      <span className={`${styles.commentAvatar} rounded-circle`} aria-hidden="true">
-        {CURRENT_USER_INITIALS}
+      <span className={`${styles.commentAvatar} rounded-circle`}>
+        <CommentAvatar
+          avatarUrl={CURRENT_USER_AVATAR_URL}
+          initials={CURRENT_USER_INITIALS}
+          displayName={CURRENT_USER_DISPLAY_NAME}
+          handle={CURRENT_USER_HANDLE}
+        />
       </span>
       <div className={styles.commentField}>
         <textarea
@@ -658,7 +733,12 @@ export default function PostComments({
                     }}
                     aria-label={`Abrir perfil de ${comment.displayName}`}
                   >
-                    {comment.initials}
+                    <CommentAvatar
+                      avatarUrl={comment.avatarUrl}
+                      initials={comment.initials}
+                      displayName={comment.displayName}
+                      handle={comment.handle}
+                    />
                   </button>
                   <div className={styles.commentBody}>
                     <div
@@ -814,7 +894,12 @@ export default function PostComments({
           }}
           aria-label={`Abrir perfil de ${selectedComment.displayName}`}
         >
-          {selectedComment.initials}
+          <CommentAvatar
+            avatarUrl={selectedComment.avatarUrl}
+            initials={selectedComment.initials}
+            displayName={selectedComment.displayName}
+            handle={selectedComment.handle}
+          />
         </button>
         <div className={`${styles.commentBody} ${styles.commentThreadFocusBody}`}>
           <div className={styles.commentMeta}>
@@ -883,7 +968,12 @@ export default function PostComments({
                     }}
                     aria-label={`Abrir perfil de ${reply.displayName}`}
                   >
-                    {reply.initials ?? CURRENT_USER_INITIALS}
+                    <CommentAvatar
+                      avatarUrl={reply.avatarUrl}
+                      initials={reply.initials ?? CURRENT_USER_INITIALS}
+                      displayName={reply.displayName}
+                      handle={reply.handle}
+                    />
                   </button>
                   <div className={styles.commentBody}>
                     <div className={styles.commentMeta}>

@@ -40,6 +40,61 @@
   scrollbar-gutter: stable;
 }
 
+/* Cabecera pegajosa que replica el comportamiento del detalle de tendencias. */
+.profileHeaderBar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+}
+
+/* Botón circular reutilizado para volver al origen manteniendo el scroll. */
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(15, 23, 42, 0.08);
+  color: var(--secondary-color);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.backButton:hover,
+.backButton:focus-visible {
+  transform: translateX(-1px);
+  background-color: rgba(37, 99, 235, 0.18);
+  outline: none;
+}
+
+.headerMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.headerTitle {
+  font-weight: 700;
+  color: var(--primary-color);
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.headerHandle {
+  color: var(--muted-text);
+  font-size: 0.9rem;
+}
+
 .scrollArea::-webkit-scrollbar {
   width: 8px;
 }
@@ -158,17 +213,19 @@
   font-size: 0.98rem;
   border: none;
   cursor: pointer;
-  background: linear-gradient(135deg, #0f172a, #2563eb);
+  background-color: #2563eb;
   color: #ffffff;
-  box-shadow: 0 14px 36px rgba(37, 99, 235, 0.35);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .followButton:hover,
 .followButton:focus-visible {
   transform: translateY(-1px);
   outline: none;
-  box-shadow: 0 20px 46px rgba(15, 23, 42, 0.28);
+  background-color: #1d4ed8;
+  box-shadow: 0 18px 34px rgba(37, 99, 235, 0.3);
 }
 
 .summaryInfo {
@@ -291,9 +348,10 @@
   box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
 }
 
+/* Herramientas adheridas justo debajo de la cabecera resumida. */
 .profileTools {
   position: sticky;
-  top: 0;
+  top: 76px;
   z-index: 5;
   display: flex;
   flex-direction: column;
@@ -368,84 +426,6 @@
   border-color: rgba(37, 99, 235, 0.35);
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.18);
   outline: none;
-}
-
-.filterTabs {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: flex-end;
-  column-gap: 16px;
-  row-gap: 0;
-  padding: 0 24px 12px;
-  min-height: 56px;
-  border-bottom: 1px solid var(--border-color);
-  width: 100%;
-  overflow-x: hidden;
-}
-
-.filterTabButton {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 8px 10px;
-  border: none;
-  background: none;
-  color: var(--muted-text);
-  font: inherit;
-  font-weight: 600;
-  font-size: 0.98rem;
-  cursor: pointer;
-  flex: 1 1 0;
-  min-width: 0;
-  white-space: nowrap;
-  transition: color 0.2s ease;
-}
-
-.filterTabButton::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 4px;
-  border-radius: 999px 999px 0 0;
-  background: transparent;
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 0.25s ease, background-color 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.filterTabButton:hover {
-  color: var(--secondary-color);
-}
-
-.filterTabButton:hover:not(.filterTabButtonActive)::after {
-  transform: scaleX(1);
-  background-color: rgba(37, 99, 235, 0.15);
-}
-
-.filterTabButton:focus-visible {
-  outline: 2px solid rgba(37, 99, 235, 0.35);
-  outline-offset: 3px;
-}
-
-.filterTabButton:focus-visible:not(.filterTabButtonActive)::after {
-  transform: scaleX(1);
-  background-color: rgba(37, 99, 235, 0.2);
-}
-
-.filterTabButtonActive {
-  color: #1d4ed8;
-  font-weight: 700;
-}
-
-.filterTabButtonActive::after {
-  transform: scaleX(1);
-  background: linear-gradient(90deg, #2563eb, #1d4ed8);
-  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
 }
 
 .timelineSection {
@@ -558,6 +538,13 @@
   background-color: rgba(37, 99, 235, 0.24);
   transform: translateY(-1px);
   outline: none;
+}
+
+.emptyAsideMessage {
+  margin: 0;
+  color: var(--muted-text, #657786);
+  font-size: 0.92rem;
+  line-height: 1.5;
 }
 
 .recommendedAvatarButton {

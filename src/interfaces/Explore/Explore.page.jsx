@@ -34,6 +34,7 @@ export default function ExplorePage({
   initialActiveTab = "para-ti",
   initialScrollTop = 0,
   onRememberState,
+  isProfileNavActive = false,
 }) {
   // La vista arranca en la pestaña indicada desde la navegación principal para
   // recuperar el contexto previo cuando se regresa desde un detalle.
@@ -235,6 +236,7 @@ export default function ExplorePage({
       const snapshot = rememberExploreState();
       onOpenProfile(profileData, {
         originView: "explore",
+        originSection: "Explorar",
         stateSnapshot: snapshot,
       });
     },
@@ -405,6 +407,9 @@ export default function ExplorePage({
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
           activeSection={activeSection}
+          // Evitamos marcar el botón de perfil salvo que la vista corresponda
+          // al perfil propio abierto desde esta interfaz.
+          isProfileNavActive={isProfileNavActive}
           onNavigate={handleNavigate}
           onAddNews={handleAddNews}
           onLogout={handleLogout}

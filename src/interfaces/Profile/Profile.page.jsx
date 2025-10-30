@@ -19,30 +19,24 @@ import {
   normalizeProfileHandle,
 } from "../../shared/data/profiles";
 
-const PROFILE_FILTERS = [
-  { id: "tweets", label: "Publicaciones" },
-  { id: "responses", label: "Respuestas" },
-  { id: "media", label: "Multimedia" },
-  { id: "likes", label: "Favoritos" },
-];
-
 export default function ProfilePage({
   activeSection,
   onNavigateSection,
   onLogout,
   onOpenProfile,
+  onCloseProfile,
   profileHandle,
   fallbackProfile,
   initialScrollTop = 0,
-  initialFilter = "tweets",
   onRememberState,
+  isProfileNavActive = false,
+  onRequestAddNews,
 }) {
   // Referencia al panel desplazable donde viven las publicaciones para poder
   // restaurar la posición cuando se regresa desde otra vista.
   const scrollAreaRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop);
   const [searchValue, setSearchValue] = useState("");
-  const [activeFilter, setActiveFilter] = useState(initialFilter);
 
   // Normalizamos el identificador para garantizar que todas las rutas internas
   // utilizan el mismo formato de manejos (con @ y en minúsculas).
@@ -59,21 +53,16 @@ export default function ProfilePage({
   );
 
   useEffect(() => {
-    setActiveFilter(initialFilter);
-  }, [initialFilter]);
-
-  useEffect(() => {
     latestScrollTopRef.current = initialScrollTop;
   }, [initialScrollTop]);
 
-  // Guarda la posición actual y el filtro elegido para que la app pueda
-  // restaurarlos al volver desde otra sección o desde un perfil distinto.
+  // Guarda la posición actual para que la app pueda restaurarla al volver desde
+  // otra sección o desde un perfil distinto.
   const rememberProfileState = useCallback(
     (overrides = {}) => {
       const node = scrollAreaRef.current;
       const snapshot = {
         scrollTop: node?.scrollTop ?? latestScrollTopRef.current ?? 0,
-        filter: activeFilter,
         ...overrides,
       };
 
@@ -81,7 +70,7 @@ export default function ProfilePage({
       onRememberState?.(snapshot);
       return snapshot;
     },
-    [activeFilter, onRememberState]
+    [onRememberState]
   );
 
   // Al desmontar la vista notificamos a la aplicación el último estado visible.
@@ -135,17 +124,6 @@ export default function ProfilePage({
     return undefined;
   }, [initialScrollTop, normalizedHandle]);
 
-  const handleNavigate = useCallback(
-    (label) => {
-      if (label === "Perfil") {
-        return;
-      }
-
-      onNavigateSection?.(label);
-    },
-    [onNavigateSection]
-  );
-
   const handleProfileOpen = useCallback(
     (profileData) => {
       if (typeof onOpenProfile !== "function" || !profileData) {
@@ -156,10 +134,44 @@ export default function ProfilePage({
       onOpenProfile(profileData, {
         originView: `profile:${normalizedHandle}`,
         stateSnapshot: snapshot,
+        originSection: "Perfil",
       });
     },
     [onOpenProfile, rememberProfileState, normalizedHandle]
   );
+
+  // Replica la navegación lateral respetando la restauración del estado actual y
+  // permitiendo saltar directamente al perfil autenticado desde esta vista.
+  const handleNavigate = useCallback(
+    (label) => {
+      if (label === "Perfil") {
+        const currentProfileData = getProfileByHandle(CURRENT_PROFILE_HANDLE, profile);
+        handleProfileOpen({
+          handle: CURRENT_PROFILE_HANDLE,
+          displayName: currentProfileData?.displayName ?? "Agencia Global",
+          initials: currentProfileData?.initials ?? "AG",
+          avatarUrl: currentProfileData?.avatarUrl ?? null,
+        });
+        return;
+      }
+
+      rememberProfileState();
+      onNavigateSection?.(label);
+    },
+    [handleProfileOpen, rememberProfileState, onNavigateSection, profile]
+  );
+
+  // Facilita reutilizar el botón global de publicación dentro del sidebar
+  // disparando el mismo callback que el resto de vistas.
+  const handleAddNews = useCallback(() => {
+    onRequestAddNews?.();
+  }, [onRequestAddNews]);
+
+  // Botón de regreso que devuelve a la sección origen restaurando la posición.
+  const handleBackClick = useCallback(() => {
+    rememberProfileState();
+    onCloseProfile?.();
+  }, [rememberProfileState, onCloseProfile]);
 
   const timelineEntries = useMemo(
     () => profile?.timeline ?? [],
@@ -187,8 +199,10 @@ export default function ProfilePage({
           <NavigationSidebar
             className={layoutStyles.sidebarRail}
             activeSection={activeSection}
+            // Se marca como activo únicamente cuando se consulta el perfil propio.
+            isProfileNavActive={isProfileNavActive}
             onNavigate={handleNavigate}
-            onAddNews={undefined}
+            onAddNews={handleAddNews}
             onLogout={onLogout}
           />
           <div
@@ -215,8 +229,10 @@ export default function ProfilePage({
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
           activeSection={activeSection}
+          // Se marca como activo únicamente cuando se consulta el perfil propio.
+          isProfileNavActive={isProfileNavActive}
           onNavigate={handleNavigate}
-          onAddNews={undefined}
+          onAddNews={handleAddNews}
           onLogout={onLogout}
         />
 
@@ -231,6 +247,21 @@ export default function ProfilePage({
              */}
             <section className={styles.profileFeed} aria-label={`Perfil de ${profile.displayName}`}>
               <div ref={scrollAreaRef} className={styles.scrollArea}>
+                <header className={styles.profileHeaderBar}>
+                  <button
+                    type="button"
+                    className={styles.backButton}
+                    onClick={handleBackClick}
+                    aria-label="Volver a la vista anterior"
+                  >
+                    <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                  </button>
+                  <div className={styles.headerMeta}>
+                    <span className={styles.headerTitle}>{profile.displayName}</span>
+                    <span className={styles.headerHandle}>{profile.handle}</span>
+                  </div>
+                </header>
+
                 <header className={styles.profileHero}>
                   <div className={styles.coverWrapper}>
                     <img
@@ -377,30 +408,6 @@ export default function ProfilePage({
                       />
                     </label>
                   </form>
-
-                  <div
-                    className={styles.filterTabs}
-                    role="tablist"
-                    aria-label="Filtrar publicaciones del perfil"
-                  >
-                    {PROFILE_FILTERS.map((filter) => {
-                      const isActive = filter.id === activeFilter;
-                      return (
-                        <button
-                          key={filter.id}
-                          type="button"
-                          role="tab"
-                          aria-selected={isActive}
-                          className={`${styles.filterTabButton} ${
-                            isActive ? styles.filterTabButtonActive : ""
-                          }`.trim()}
-                          onClick={() => setActiveFilter(filter.id)}
-                        >
-                          {filter.label}
-                        </button>
-                      );
-                    })}
-                  </div>
                 </div>
 
                 <div className={styles.timelineSection}>
@@ -441,7 +448,14 @@ export default function ProfilePage({
                   ))}
                 </ul>
               </section>
-            ) : null}
+            ) : (
+              <section className={styles.recommendationCard}>
+                <h2 className={styles.cardTitle}>Reconocimientos</h2>
+                <p className={styles.emptyAsideMessage}>
+                  Este perfil aún no ha compartido logros destacados.
+                </p>
+              </section>
+            )}
 
             {profile.recommendedProfiles?.length ? (
               <section className={styles.recommendationCard}>
@@ -473,7 +487,14 @@ export default function ProfilePage({
                   ))}
                 </ul>
               </section>
-            ) : null}
+            ) : (
+              <section className={styles.recommendationCard}>
+                <h2 className={styles.cardTitle}>Perfiles relacionados</h2>
+                <p className={styles.emptyAsideMessage}>
+                  Todavía no hay sugerencias relacionadas con esta cuenta.
+                </p>
+              </section>
+            )}
           </aside>
         </div>
       </div>

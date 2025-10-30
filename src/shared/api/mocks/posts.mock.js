@@ -11,6 +11,8 @@ export function buildMockPosts(referenceDate = Date.now()) {
     displayName: "Agencia Global",
     handle: "@agenciaglobal",
     initials: "AG",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
     tone: "Última hora",
     postedAt: minutesAgo(95),
     text:
@@ -24,6 +26,8 @@ export function buildMockPosts(referenceDate = Date.now()) {
         displayName: "Lara Campos",
         handle: "@laracampos",
         initials: "LC",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=200&q=80",
         postedAt: minutesAgo(82),
         text: "Ojo al dato: el borrador incluye objetivos vinculantes de eficiencia. Esto puede cambiar el plan de inversiones de las eléctricas en 2024.",
         likes: 214,
@@ -35,6 +39,8 @@ export function buildMockPosts(referenceDate = Date.now()) {
             displayName: "DataHub Energy",
             handle: "@datahub_energy",
             initials: "DE",
+            avatarUrl:
+              "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?auto=format&fit=crop&w=200&q=80",
             postedAt: minutesAgo(74),
             text: "Estamos actualizando la hoja de cálculo en vivo con el detalle de consumo previsto por país.",
             likes: 61,
@@ -45,6 +51,8 @@ export function buildMockPosts(referenceDate = Date.now()) {
             displayName: "María Grid",
             handle: "@maria_grid",
             initials: "MG",
+            avatarUrl:
+              "https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=200&q=80",
             postedAt: minutesAgo(71),
             text: "Las comercializadoras ya piden webinar urgente con la CNMC para saber cómo reportar el nuevo tope.",
             likes: 43,
@@ -55,6 +63,8 @@ export function buildMockPosts(referenceDate = Date.now()) {
             displayName: "Economía Pública",
             handle: "@ec_publica",
             initials: "EP",
+            avatarUrl:
+              "https://images.unsplash.com/photo-1544723795-432537f65f03?auto=format&fit=crop&w=200&q=80",
             postedAt: minutesAgo(69),
             text: "Si fijan revisión trimestral habrá que reescribir todos los presupuestos autonómicos de energía.",
             likes: 52,
@@ -67,6 +77,8 @@ export function buildMockPosts(referenceDate = Date.now()) {
         displayName: "Gabriel S.",
         handle: "@gabrielstream",
         initials: "GS",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=200&q=80",
         postedAt: minutesAgo(68),
         text: "¿Algún país se opuso? Porque si Alemania duda, esto no pasa del titular.",
         likes: 131,
@@ -77,6 +89,8 @@ export function buildMockPosts(referenceDate = Date.now()) {
             displayName: "Analítica Bruselas",
             handle: "@an_brussels",
             initials: "AB",
+            avatarUrl:
+              "https://images.unsplash.com/photo-1521119989659-a83eee488004?auto=format&fit=crop&w=200&q=80",
             postedAt: minutesAgo(66),
             text: "Polonia pidió salvaguarda para industrias intensivas. Alemania se sumó si hay auditoría semestral.",
             likes: 38,
@@ -87,6 +101,8 @@ export function buildMockPosts(referenceDate = Date.now()) {
             displayName: "Foro Energético",
             handle: "@foro_ener",
             initials: "FE",
+            avatarUrl:
+              "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=200&q=80",
             postedAt: minutesAgo(63),
             text: "Atentos al anexo tercero: fija cupo de importaciones LNG con prima especial hasta marzo.",
             likes: 29,
@@ -99,6 +115,8 @@ export function buildMockPosts(referenceDate = Date.now()) {
         displayName: "Periodismo Sin Filtro",
         handle: "@psinfiltro",
         initials: "PF",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
         postedAt: minutesAgo(59),
         text: "El compromiso real será cuánto inviertan en infraestructura para almacenamiento. Seguimos el minuto a minuto.",
         likes: 87,
@@ -109,6 +127,8 @@ export function buildMockPosts(referenceDate = Date.now()) {
             displayName: "Almacena Datos",
             handle: "@almacena_datos",
             initials: "AD",
+            avatarUrl:
+              "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=200&q=80",
             postedAt: minutesAgo(55),
             text: "El borrador fija 2.400 millones para depósitos subterráneos. Falta ver cómo lo financian.",
             likes: 41,
@@ -123,6 +143,8 @@ export function buildMockPosts(referenceDate = Date.now()) {
     displayName: "Radar Deportivo",
     handle: "@radardeportivo",
     initials: "RD",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80",
     tone: "Deportes",
     postedAt: hoursAgo(4),
     text:
@@ -136,6 +158,8 @@ export function buildMockPosts(referenceDate = Date.now()) {
         displayName: "Helena PitLane",
         handle: "@helenapitlane",
         initials: "HP",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1521119989659-a83eee488004?auto=format&fit=crop&w=200&q=80",
         postedAt: hoursAgo(3.4),
         text: "El nuevo piso reduce 0.18s por vuelta según telemetría interna. Van con todo para cerrar subcampeonato.",
         likes: 256,
@@ -146,6 +170,8 @@ export function buildMockPosts(referenceDate = Date.now()) {
             displayName: "Tobias Analytics",
             handle: "@tobiracing",
             initials: "TA",
+            avatarUrl:
+              "https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=200&q=80",
             postedAt: hoursAgo(3.2),
             text: "Confirmado en la planilla FIA: sensor en eje trasero para estudiar degradación en stint largo.",
             likes: 48,
@@ -156,6 +182,8 @@ export function buildMockPosts(referenceDate = Date.now()) {
             displayName: "Boxes Latam",
             handle: "@boxeslatam",
             initials: "BL",
+            avatarUrl:
+              "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=200&q=80",
             postedAt: hoursAgo(3.1),
             text: "La telemetría filtrada muestra mejora de tracción en curva 11. McLaren lo probará en simulador nocturno.",
             likes: 32,
@@ -166,6 +194,8 @@ export function buildMockPosts(referenceDate = Date.now()) {
             displayName: "Ingeniera PitWall",
             handle: "@pitwall_ing",
             initials: "PI",
+            avatarUrl:
+              "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=200&q=80",
             postedAt: hoursAgo(3),
             text: "Atentos a los sensores de presión: si llueve en Austin tocará recalibrar el ala trasera.",
             likes: 27,
@@ -178,6 +208,8 @@ export function buildMockPosts(referenceDate = Date.now()) {
         displayName: "Marcos L.",
         handle: "@mlaposta",
         initials: "ML",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=200&q=80",
         postedAt: hoursAgo(3),
         text: "Ferrari probó algo similar en Monza y terminaron desmontándolo. O se adaptan rápido o pierden viernes entero.",
         likes: 142,
@@ -188,6 +220,8 @@ export function buildMockPosts(referenceDate = Date.now()) {
             displayName: "Racing Data",
             handle: "@racingdata",
             initials: "RD",
+            avatarUrl:
+              "https://images.unsplash.com/photo-1544723795-432537f65f03?auto=format&fit=crop&w=200&q=80",
             postedAt: hoursAgo(2.9),
             text: "La correlación túnel-pista fue 0.78 en Monza. Si McLaren clava Austin, Ferrari tendrá que copiar mapa.",
             likes: 24,

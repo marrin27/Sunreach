@@ -8,6 +8,8 @@ export const PROFILE_DATASET = {
     displayName: "Agencia Global",
     handle: "@agenciaglobal",
     initials: "AG",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
     isVerified: true,
     avatarColor: "#1d4ed8",
     coverImage:
@@ -79,6 +81,8 @@ export const PROFILE_DATASET = {
         displayName: "Agencia Global",
         handle: "@agenciaglobal",
         initials: "AG",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
         time: "Pinned",
         tone: "Última hora",
         postedAt: "2024-10-18T07:40:00.000Z",
@@ -87,25 +91,115 @@ export const PROFILE_DATASET = {
         media:
           "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
         stats: { replies: 328, retweets: 712, likes: 2480, dislikes: 31, views: 210400 },
-        comments: [],
+        comments: [
+          {
+            id: "ag-001-c1",
+            displayName: "Lara Campos",
+            handle: "@laracampos",
+            initials: "LC",
+            avatarUrl:
+              "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=200&q=80",
+            postedAt: "2024-10-18T08:05:00.000Z",
+            time: "35 m",
+            text:
+              "Ojo al impacto regional del mecanismo. Están revisando contratos marco con comercializadoras locales en menos de 48 h.",
+            likes: 214,
+            dislikes: 4,
+            isVerified: true,
+            replies: [
+              {
+                id: "ag-001-c1-r1",
+                displayName: "DataHub Energy",
+                handle: "@datahub_energy",
+                initials: "DE",
+                avatarUrl:
+                  "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?auto=format&fit=crop&w=200&q=80",
+                postedAt: "2024-10-18T08:12:00.000Z",
+                text: "Tablero actualizado con las series horarias, añadimos comparativa con el trimestre anterior.",
+                likes: 61,
+                dislikes: 1,
+              },
+              {
+                id: "ag-001-c1-r2",
+                displayName: "María Grid",
+                handle: "@maria_grid",
+                initials: "MG",
+                avatarUrl:
+                  "https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=200&q=80",
+                postedAt: "2024-10-18T08:18:00.000Z",
+                text: "Las comunidades energéticas piden sesión técnica esta tarde. Abrimos hilo colaborativo para preguntas.",
+                likes: 43,
+                dislikes: 0,
+              },
+            ],
+          },
+          {
+            id: "ag-001-c2",
+            displayName: "Periodismo Sin Filtro",
+            handle: "@psinfiltro",
+            initials: "PF",
+            avatarUrl:
+              "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
+            postedAt: "2024-10-18T08:02:00.000Z",
+            time: "38 m",
+            text:
+              "Confirmado: la cláusula de emergencia contempla revisar los cupos de importación LNG cada 90 días.",
+            likes: 87,
+            dislikes: 3,
+            replies: [
+              {
+                id: "ag-001-c2-r1",
+                displayName: "Analítica Bruselas",
+                handle: "@an_brussels",
+                initials: "AB",
+                avatarUrl:
+                  "https://images.unsplash.com/photo-1511367461989-f85a21fda167?auto=format&fit=crop&w=200&q=80",
+                postedAt: "2024-10-18T08:10:00.000Z",
+                text: "Ese anexo detalla qué industrias tendrán acceso prioritario. Subimos extracto al drive comunitario.",
+                likes: 38,
+                dislikes: 2,
+              },
+            ],
+          },
+        ],
       },
       {
         id: "ag-002",
         displayName: "Agencia Global",
         handle: "@agenciaglobal",
         initials: "AG",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
         time: "1 h",
         postedAt: "2024-10-18T09:20:00.000Z",
         text:
           "Nueva alerta de movilidad: la línea 6 de metro reduce frecuencia por mantenimiento. Compartimos alternativas y mapa actualizado.",
         stats: { replies: 91, retweets: 203, likes: 980, dislikes: 6, views: 54300 },
-        comments: [],
+        comments: [
+          {
+            id: "ag-002-c1",
+            displayName: "Movilidad Bilbao",
+            handle: "@BilbaoMov",
+            initials: "MB",
+            avatarUrl:
+              "https://images.unsplash.com/photo-1528892952291-009c663ce843?auto=format&fit=crop&w=200&q=80",
+            postedAt: "2024-10-18T09:05:00.000Z",
+            time: "15 m",
+            text:
+              "Añadimos mapa colaborativo con las paradas en servicio y los refuerzos de autobús lanzadera.",
+            likes: 54,
+            dislikes: 1,
+            replies: [],
+          },
+        ],
       },
       {
         id: "ag-003",
         displayName: "Agencia Global",
         handle: "@agenciaglobal",
         initials: "AG",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
         time: "3 h",
         postedAt: "2024-10-18T07:00:00.000Z",
         media:
@@ -120,6 +214,8 @@ export const PROFILE_DATASET = {
         displayName: "Agencia Global",
         handle: "@agenciaglobal",
         initials: "AG",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
         time: "Ayer",
         postedAt: "2024-10-17T19:10:00.000Z",
         text:
@@ -135,6 +231,8 @@ export const PROFILE_DATASET = {
     displayName: "Radar Deportivo",
     handle: "@radardeportivo",
     initials: "RD",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80",
     isVerified: true,
     avatarColor: "#ea580c",
     coverImage:
@@ -191,6 +289,8 @@ export const PROFILE_DATASET = {
         displayName: "Radar Deportivo",
         handle: "@radardeportivo",
         initials: "RD",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80",
         time: "Pinned",
         postedAt: "2024-10-17T22:15:00.000Z",
         text:
@@ -203,6 +303,8 @@ export const PROFILE_DATASET = {
         displayName: "Radar Deportivo",
         handle: "@radardeportivo",
         initials: "RD",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80",
         time: "2 h",
         postedAt: "2024-10-18T08:10:00.000Z",
         text:
@@ -215,6 +317,8 @@ export const PROFILE_DATASET = {
         displayName: "Radar Deportivo",
         handle: "@radardeportivo",
         initials: "RD",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80",
         time: "5 h",
         postedAt: "2024-10-18T05:20:00.000Z",
         media:
@@ -283,6 +387,7 @@ export function getProfileByHandle(handle, fallbackProfile = {}) {
     displayName,
     handle: normalizedHandle,
     initials,
+    avatarUrl: fallbackProfile.avatarUrl || null,
     avatarColor: fallbackProfile.avatarColor || "#2563eb",
     coverImage:
       fallbackProfile.coverImage ||
