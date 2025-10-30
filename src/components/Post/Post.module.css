@@ -68,6 +68,18 @@
   text-transform: uppercase;
 }
 
+.avatarButton {
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.avatarButton:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.32);
+  outline-offset: 4px;
+}
+
 /* ========================================
    Post content structure
    ======================================== */
