@@ -118,6 +118,7 @@ export default function HomePage({
   onComposerIntentHandled,
   initialScrollTop = 0,
   onRememberState,
+  onOpenProfile,
 } = {}) {
   const [postCollection, setPostCollection] = useState([]);
   const [isLoadingPosts, setIsLoadingPosts] = useState(true);
@@ -239,6 +240,22 @@ export default function HomePage({
     };
   }, [rememberHomeState]);
 
+  // Centraliza la navegación hacia la vista de perfil conservando la posición actual.
+  const handleProfileOpen = useCallback(
+    (profileData) => {
+      if (typeof onOpenProfile !== "function" || !profileData) {
+        return;
+      }
+
+      const snapshot = rememberHomeState();
+      onOpenProfile(profileData, {
+        originView: "home",
+        stateSnapshot: snapshot,
+      });
+    },
+    [onOpenProfile, rememberHomeState]
+  );
+
   // Observa el desplazamiento para mantener el registro siempre actualizado.
   useEffect(() => {
     if (selectedPost) {
@@ -354,6 +371,11 @@ export default function HomePage({
     if (label === "Inicio" || label === "Explorar") {
       rememberHomeState();
       onNavigateSection?.(label);
+      return;
+    }
+
+    if (label === "Perfil") {
+      handleProfileOpen(CURRENT_USER);
       return;
     }
 
@@ -1061,6 +1083,7 @@ export default function HomePage({
                           post={post}
                           onSelect={handleSelectPost}
                           onOpenReply={handleOpenCommentComposer}
+                          onOpenProfile={handleProfileOpen}
                         />
                       ))
                     ) : (
@@ -1092,6 +1115,7 @@ export default function HomePage({
                     onInlineCommentChange: setInlineCommentValue,
                     onInlineCommentSubmit: handleInlineCommentSubmit,
                     isInlineCommentSubmitting: isSubmittingInlineComment,
+                    onOpenProfile: handleProfileOpen,
                   }}
                 />
               )}
@@ -1143,7 +1167,13 @@ export default function HomePage({
               </div>
               <div className={styles.sourceList}>
                 {HOME_SOURCES.map((source) => (
-                  <div key={source.id} className={styles.sourceItem}>
+                  <button
+                    key={source.id}
+                    type="button"
+                    className={styles.sourceItem}
+                    onClick={() => handleProfileOpen(source)}
+                    aria-label={`Abrir perfil de ${source.displayName}`}
+                  >
                     <span className={styles.sourceAvatar} aria-hidden="true">
                       {source.initials}
                     </span>
@@ -1151,10 +1181,8 @@ export default function HomePage({
                       <span className={styles.sourceName}>{source.displayName}</span>
                       <span className={styles.sourceHandle}>{source.handle}</span>
                     </div>
-                    <button type="button" className={styles.sourceAction}>
-                      Seguir
-                    </button>
-                  </div>
+                    <span className={styles.sourceAction}>Ver perfil</span>
+                  </button>
                 ))}
               </div>
             </section>
@@ -1189,11 +1217,16 @@ export default function HomePage({
                 <i className="fa-solid fa-xmark" aria-hidden="true"></i>
               </button>
             </header>
-            <div className={styles.commentModalBody}>
+              <div className={styles.commentModalBody}>
               <div className={styles.commentModalContext}>
-                <span className={styles.commentModalAvatar} aria-hidden="true">
+                <button
+                  type="button"
+                  className={styles.commentModalAvatar}
+                  onClick={() => handleProfileOpen(commentComposerPost)}
+                  aria-label={`Abrir perfil de ${commentComposerPost.displayName}`}
+                >
                   {commentComposerPost.initials}
-                </span>
+                </button>
                 <div className={styles.commentModalPost}>
                   <div className={styles.commentModalMeta}>
                     <span className={styles.commentModalName}>
