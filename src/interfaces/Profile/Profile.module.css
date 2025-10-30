@@ -435,6 +435,11 @@
   padding: 24px 0 48px;
 }
 
+/* Panel de detalle reutilizado para mantener la separación del timeline original. */
+.timelineDetail {
+  margin-top: 8px;
+}
+
 .pinnedPost {
   display: flex;
   flex-direction: column;

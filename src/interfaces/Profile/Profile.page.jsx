@@ -12,6 +12,7 @@ import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css"
 import styles from "./Profile.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import { Post } from "../../components/Post";
+import { PostDetailPanel } from "../../components/PostDetailPanel";
 import { formatNumber } from "../../shared/utils/date";
 import {
   CURRENT_PROFILE_HANDLE,
@@ -37,6 +38,8 @@ export default function ProfilePage({
   const scrollAreaRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop);
   const [searchValue, setSearchValue] = useState("");
+  // Identificador de la publicación cuyo detalle se está consultando dentro del perfil.
+  const [selectedPostId, setSelectedPostId] = useState(null);
 
   // Normalizamos el identificador para garantizar que todas las rutas internas
   // utilizan el mismo formato de manejos (con @ y en minúsculas).
@@ -173,6 +176,35 @@ export default function ProfilePage({
     onCloseProfile?.();
   }, [rememberProfileState, onCloseProfile]);
 
+  // Abre el panel de detalle reutilizando la experiencia compartida de publicaciones.
+  const handleSelectPost = useCallback(
+    (post) => {
+      if (!post) {
+        return;
+      }
+
+      const node = scrollAreaRef.current;
+      const currentScroll = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
+      rememberProfileState({ scrollTop: currentScroll });
+      setSelectedPostId(post.id ?? null);
+    },
+    [rememberProfileState]
+  );
+
+  // Cierra el panel de detalle y devuelve la vista al timeline original.
+  const handleClosePostDetail = useCallback(() => {
+    setSelectedPostId(null);
+
+    const node = scrollAreaRef.current;
+    if (!node) {
+      return;
+    }
+
+    const targetScrollTop = latestScrollTopRef.current ?? node.scrollTop ?? 0;
+    node.scrollTo({ top: targetScrollTop, behavior: "auto" });
+    latestScrollTopRef.current = targetScrollTop;
+  }, []);
+
   const timelineEntries = useMemo(
     () => profile?.timeline ?? [],
     [profile?.timeline]
@@ -187,6 +219,27 @@ export default function ProfilePage({
     const targetId = profile?.pinnedPostId;
     return timelineEntries.filter((entry) => entry.id !== targetId);
   }, [timelineEntries, profile?.pinnedPostId]);
+
+  // Resolvemos la publicación abierta comparando contra toda la cronología disponible.
+  const selectedPost = useMemo(() => {
+    if (!selectedPostId) {
+      return null;
+    }
+
+    return timelineEntries.find((entry) => entry.id === selectedPostId) ?? null;
+  }, [timelineEntries, selectedPostId]);
+
+  // Si se elimina una publicación del timeline mientras está abierta, cerramos el panel.
+  useEffect(() => {
+    if (!selectedPostId) {
+      return;
+    }
+
+    const stillExists = timelineEntries.some((entry) => entry.id === selectedPostId);
+    if (!stillExists) {
+      setSelectedPostId(null);
+    }
+  }, [timelineEntries, selectedPostId]);
 
   const mutualConnections = profile?.mutualConnections ?? [];
   const mutualNames = mutualConnections.map((connection) => connection.displayName);
@@ -411,24 +464,45 @@ export default function ProfilePage({
                 </div>
 
                 <div className={styles.timelineSection}>
-                  {pinnedPost ? (
-                    <div className={styles.pinnedPost}>
-                      <span className={styles.pinnedBadge}>
-                        <i className="fa-solid fa-thumbtack" aria-hidden="true"></i>
-                        Fijado en la parte superior
-                      </span>
-                      <Post post={pinnedPost} onOpenProfile={handleProfileOpen} />
-                    </div>
-                  ) : null}
-
-                  {timelinePosts.length > 0 ? (
-                    timelinePosts.map((entry) => (
-                      <Post key={entry.id} post={entry} onOpenProfile={handleProfileOpen} />
-                    ))
+                  {selectedPost ? (
+                    <PostDetailPanel
+                      className={styles.timelineDetail}
+                      post={selectedPost}
+                      onBack={handleClosePostDetail}
+                      backButtonAriaLabel="Volver al perfil"
+                      postComponentProps={{ onOpenProfile: handleProfileOpen }}
+                    />
                   ) : (
-                    <div className={styles.emptyMessage}>
-                      Aún no hay actividad pública para mostrar.
-                    </div>
+                    <>
+                      {pinnedPost ? (
+                        <div className={styles.pinnedPost}>
+                          <span className={styles.pinnedBadge}>
+                            <i className="fa-solid fa-thumbtack" aria-hidden="true"></i>
+                            Fijado en la parte superior
+                          </span>
+                          <Post
+                            post={pinnedPost}
+                            onSelect={handleSelectPost}
+                            onOpenProfile={handleProfileOpen}
+                          />
+                        </div>
+                      ) : null}
+
+                      {timelinePosts.length > 0 ? (
+                        timelinePosts.map((entry) => (
+                          <Post
+                            key={entry.id}
+                            post={entry}
+                            onSelect={handleSelectPost}
+                            onOpenProfile={handleProfileOpen}
+                          />
+                        ))
+                      ) : (
+                        <div className={styles.emptyMessage}>
+                          Aún no hay actividad pública para mostrar.
+                        </div>
+                      )}
+                    </>
                   )}
                 </div>
               </div>
