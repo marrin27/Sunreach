@@ -14,12 +14,20 @@ export default function Post({
   onInlineCommentChange,
   onInlineCommentSubmit,
   isInlineCommentSubmitting = false,
+  onOpenProfile,
 }) {
   const isInteractive = typeof onSelect === "function";
 
   const handleOpenReply = () => {
     if (typeof onOpenReply === "function") {
       onOpenReply(post);
+    }
+  };
+
+  const handleOpenProfile = (event, profile = post) => {
+    event?.stopPropagation();
+    if (typeof onOpenProfile === "function" && profile) {
+      onOpenProfile(profile);
     }
   };
 
@@ -48,13 +56,25 @@ export default function Post({
       role={isInteractive ? "button" : undefined}
       tabIndex={isInteractive ? 0 : undefined}
     >
-      <span className={styles.avatar} aria-hidden="true">
+      <button
+        type="button"
+        className={`${styles.avatar} ${styles.avatarButton}`.trim()}
+        onClick={(event) => handleOpenProfile(event, post)}
+        aria-label={`Abrir perfil de ${post.displayName ?? "la cuenta"}`}
+      >
         {post.initials}
-      </span>
+      </button>
       <div className={styles.postContent}>
         <header className={styles.postHeader}>
-          <span className={styles.displayName}>{post.displayName}</span>
-          <span className={styles.handle}>{post.handle}</span>
+          <button
+            type="button"
+            className={styles.authorButton}
+            onClick={(event) => handleOpenProfile(event, post)}
+            aria-label={`Abrir perfil de ${post.displayName ?? post.handle ?? "la cuenta"}`}
+          >
+            <span className={styles.displayName}>{post.displayName}</span>
+            <span className={styles.handle}>{post.handle}</span>
+          </button>
           <span className={styles.time}>· {post.time}</span>
           {post.tone ? (
             <span className={styles.postTone} aria-label={`Categoría ${post.tone}`}>
@@ -84,6 +104,7 @@ export default function Post({
             onValueChange={onInlineCommentChange}
             onSubmit={onInlineCommentSubmit}
             isSubmitting={isInlineCommentSubmitting}
+            onOpenProfile={onOpenProfile}
           />
         ) : null}
       </div>

@@ -40,6 +40,18 @@
   background-color: var(--avatar-color, #2563eb);
 }
 
+.avatarButton {
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.avatarButton:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.32);
+  outline-offset: 4px;
+}
+
 /* ========================================
    Post content structure
    ======================================== */
@@ -56,6 +68,22 @@
   flex-wrap: wrap;
   gap: 8px;
   font-size: 0.95rem;
+}
+
+.authorButton {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.authorButton:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.28);
+  border-radius: 999px;
+  outline-offset: 4px;
 }
 
 .displayName {
@@ -355,6 +383,18 @@
   gap: 16px;
 }
 
+.commentAvatarButton {
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.commentAvatarButton:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.32);
+  outline-offset: 4px;
+}
+
 .commentBody {
   display: flex;
   flex: 1;
@@ -373,6 +413,25 @@
 .commentDisplayName {
   color: #0f172a;
   font-weight: 600;
+}
+
+.commentDisplayNameButton,
+.commentHandleButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+.commentDisplayNameButton:focus-visible,
+.commentHandleButton:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.28);
+  border-radius: 999px;
+  outline-offset: 3px;
 }
 
 .commentVerifiedIcon {

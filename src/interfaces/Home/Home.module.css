@@ -99,6 +99,17 @@
   grid-template-columns: auto 1fr auto;
   gap: 14px;
   align-items: center;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sourceItem:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.32);
+  border-radius: 999px;
+  outline-offset: 4px;
 }
 
 .sourceAvatar {
@@ -136,6 +147,9 @@
 }
 
 .sourceAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 8px 16px;
   border: 1px solid rgba(37, 99, 235, 0.4);
   border-radius: 999px;
@@ -143,12 +157,11 @@
   font-weight: 600;
   color: #1d4ed8;
   background-color: rgba(37, 99, 235, 0.08);
-  cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.sourceAction:hover,
-.sourceAction:focus-visible {
+.sourceItem:hover .sourceAction,
+.sourceItem:focus-visible .sourceAction {
   transform: translateY(-1px);
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.16);
   border-color: rgba(37, 99, 235, 0.6);
@@ -1111,6 +1124,14 @@
   font-weight: 700;
   color: #fff;
   background-color: var(--avatar-color, #2563eb);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.commentModalAvatar:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.28);
+  outline-offset: 4px;
 }
 
 .commentModalPost {

@@ -1,10 +1,15 @@
 import { useCallback, useEffect, useState } from "react";
 import HomePage from "../interfaces/Home";
 import ExplorePage from "../interfaces/Explore";
+import ProfilePage from "../interfaces/Profile";
 // Importamos la vista de detalle perteneciente a Explorar para mantener la
 // navegación encapsulada dentro de la misma interfaz.
 import TrendDetailPage from "../interfaces/Explore/TrendDetail";
 import LoginPage from "../interfaces/Login";
+import {
+  CURRENT_PROFILE_HANDLE,
+  normalizeProfileHandle,
+} from "../shared/data/profiles";
 
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(() =>
@@ -14,6 +19,10 @@ export default function App() {
   const [pendingComposer, setPendingComposer] = useState(false);
   // Identificador de la tendencia que se mostrará en la interfaz dedicada.
   const [activeTrendId, setActiveTrendId] = useState(null);
+  // Manejador del perfil actualmente abierto en la vista dedicada.
+  const [activeProfileHandle, setActiveProfileHandle] = useState(null);
+  // Información mínima que llega desde la vista origen para reconstruir el perfil.
+  const [profileFallbackData, setProfileFallbackData] = useState(null);
   // Registro general de estados recordados por vista (scroll, pestañas, filtros…).
   const [viewStateRegistry, setViewStateRegistry] = useState({});
 
@@ -21,6 +30,7 @@ export default function App() {
   const defaultHomeState = { scrollTop: 0 };
   const defaultExploreState = { activeTab: "para-ti", scrollTop: 0 };
   const defaultTrendState = { scrollTop: 0 };
+  const defaultProfileState = { scrollTop: 0, filter: "tweets" };
 
   // Permite que cualquier interfaz almacene su posición de scroll, pestañas u
   // otros filtros antes de navegar a otra vista para que se restauren al volver.
@@ -61,6 +71,8 @@ export default function App() {
       setActiveSection("Inicio");
       setPendingComposer(false);
       setActiveTrendId(null);
+      setActiveProfileHandle(null);
+      setProfileFallbackData(null);
     }
   }, [isAuthenticated]);
 
@@ -82,6 +94,10 @@ export default function App() {
 
   const handleNavigateSection = (section) => {
     setActiveSection(section);
+    if (section !== "Perfil") {
+      setActiveProfileHandle(null);
+      setProfileFallbackData(null);
+    }
   };
 
   const handleRequestAddNews = () => {
@@ -97,6 +113,8 @@ export default function App() {
       }
       setActiveSection("Explorar");
       setActiveTrendId(trendId);
+      setActiveProfileHandle(null);
+      setProfileFallbackData(null);
     },
     [rememberViewState]
   );
@@ -112,11 +130,39 @@ export default function App() {
     [rememberViewState]
   );
 
+  const handleOpenProfile = useCallback(
+    (profileInput, options = {}) => {
+      if (!profileInput) {
+        return;
+      }
+
+      const normalized = normalizeProfileHandle(
+        profileInput.handle,
+        profileInput.id ?? CURRENT_PROFILE_HANDLE
+      );
+      if (!normalized) {
+        return;
+      }
+
+      const { originView, stateSnapshot } = options;
+      if (originView && stateSnapshot) {
+        rememberViewState(originView, stateSnapshot);
+      }
+
+      setActiveSection("Perfil");
+      setActiveTrendId(null);
+      setActiveProfileHandle(normalized);
+      setProfileFallbackData(profileInput);
+    },
+    [rememberViewState]
+  );
+
   if (isAuthenticated) {
     const sharedProps = {
       activeSection,
       onNavigateSection: handleNavigateSection,
       onLogout: handleLogout,
+      onOpenProfile: handleOpenProfile,
     };
 
     if (activeSection === "Explorar") {
@@ -146,6 +192,22 @@ export default function App() {
           initialActiveTab={exploreViewState.activeTab}
           initialScrollTop={exploreViewState.scrollTop}
           onRememberState={handleRememberExploreState}
+        />
+      );
+    }
+
+    if (activeSection === "Perfil" && activeProfileHandle) {
+      const profileStateId = `profile:${activeProfileHandle}`;
+      const profileViewState = getViewState(profileStateId, defaultProfileState);
+
+      return (
+        <ProfilePage
+          {...sharedProps}
+          profileHandle={activeProfileHandle}
+          fallbackProfile={profileFallbackData}
+          initialScrollTop={profileViewState.scrollTop ?? 0}
+          initialFilter={profileViewState.filter ?? "tweets"}
+          onRememberState={(snapshot) => rememberViewState(profileStateId, snapshot)}
         />
       );
     }
