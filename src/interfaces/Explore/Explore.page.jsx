@@ -30,9 +30,11 @@ export default function ExplorePage({
   onLogout,
   onRequestAddNews,
   onOpenTrend,
+  onOpenProfile,
   initialActiveTab = "para-ti",
   initialScrollTop = 0,
   onRememberState,
+  isProfileNavActive = false,
 }) {
   // La vista arranca en la pestaña indicada desde la navegación principal para
   // recuperar el contexto previo cuando se regresa desde un detalle.
@@ -225,7 +227,32 @@ export default function ExplorePage({
     [entriesToDisplay]
   );
 
+  const handleProfileOpen = useCallback(
+    (profileData) => {
+      if (typeof onOpenProfile !== "function" || !profileData) {
+        return;
+      }
+
+      const snapshot = rememberExploreState();
+      onOpenProfile(profileData, {
+        originView: "explore",
+        originSection: "Explorar",
+        stateSnapshot: snapshot,
+      });
+    },
+    [onOpenProfile, rememberExploreState]
+  );
+
   const handleNavigate = (label) => {
+    if (label === "Perfil") {
+      handleProfileOpen({
+        displayName: "Agencia Global",
+        handle: "@agenciaglobal",
+        initials: "AG",
+      });
+      return;
+    }
+
     onNavigateSection?.(label);
   };
 
@@ -369,6 +396,7 @@ export default function ExplorePage({
         onNavigateSection={handleNavigate}
         onLogout={handleLogout}
         onRequestAddNews={handleAddNews}
+        onOpenProfile={handleProfileOpen}
       />
     );
   }
@@ -379,6 +407,9 @@ export default function ExplorePage({
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
           activeSection={activeSection}
+          // Evitamos marcar el botón de perfil salvo que la vista corresponda
+          // al perfil propio abierto desde esta interfaz.
+          isProfileNavActive={isProfileNavActive}
           onNavigate={handleNavigate}
           onAddNews={handleAddNews}
           onLogout={handleLogout}
@@ -619,18 +650,31 @@ export default function ExplorePage({
               <ul className={styles.voiceList}>
                 {communityVoices.map((voice) => (
                   <li key={voice.id} className={styles.voiceItem}>
-                    <div
-                      className={styles.voiceAvatar}
-                      aria-hidden="true"
-                      style={{ "--voice-accent": voice.accent }}
+                    <button
+                      type="button"
+                      className={styles.voiceProfileButton}
+                      onClick={() =>
+                        handleProfileOpen({
+                          displayName: voice.name,
+                          handle: voice.handle,
+                          initials: getInitials(voice.name),
+                        })
+                      }
+                      aria-label={`Abrir perfil de ${voice.name}`}
                     >
-                      {getInitials(voice.name)}
-                    </div>
-                    <div className={styles.voiceInfo}>
-                      <span className={styles.voiceName}>{voice.name}</span>
-                      <span className={styles.voiceHandle}>{voice.handle}</span>
-                      <p className={styles.voiceBio}>{voice.bio}</p>
-                    </div>
+                      <span
+                        className={styles.voiceAvatar}
+                        aria-hidden="true"
+                        style={{ "--voice-accent": voice.accent }}
+                      >
+                        {getInitials(voice.name)}
+                      </span>
+                      <div className={styles.voiceInfo}>
+                        <span className={styles.voiceName}>{voice.name}</span>
+                        <span className={styles.voiceHandle}>{voice.handle}</span>
+                        <p className={styles.voiceBio}>{voice.bio}</p>
+                      </div>
+                    </button>
                     <button type="button" className={styles.voiceAction}>
                       Seguir
                     </button>

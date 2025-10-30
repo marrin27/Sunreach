@@ -1,10 +1,15 @@
 import { useCallback, useEffect, useState } from "react";
 import HomePage from "../interfaces/Home";
 import ExplorePage from "../interfaces/Explore";
+import ProfilePage from "../interfaces/Profile";
 // Importamos la vista de detalle perteneciente a Explorar para mantener la
 // navegación encapsulada dentro de la misma interfaz.
 import TrendDetailPage from "../interfaces/Explore/TrendDetail";
 import LoginPage from "../interfaces/Login";
+import {
+  CURRENT_PROFILE_HANDLE,
+  normalizeProfileHandle,
+} from "../shared/data/profiles";
 
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(() =>
@@ -14,6 +19,10 @@ export default function App() {
   const [pendingComposer, setPendingComposer] = useState(false);
   // Identificador de la tendencia que se mostrará en la interfaz dedicada.
   const [activeTrendId, setActiveTrendId] = useState(null);
+  // Manejador del perfil actualmente abierto en la vista dedicada.
+  const [activeProfileHandle, setActiveProfileHandle] = useState(null);
+  // Información mínima que llega desde la vista origen para reconstruir el perfil.
+  const [profileFallbackData, setProfileFallbackData] = useState(null);
   // Registro general de estados recordados por vista (scroll, pestañas, filtros…).
   const [viewStateRegistry, setViewStateRegistry] = useState({});
 
@@ -21,6 +30,9 @@ export default function App() {
   const defaultHomeState = { scrollTop: 0 };
   const defaultExploreState = { activeTab: "para-ti", scrollTop: 0 };
   const defaultTrendState = { scrollTop: 0 };
+  // La vista de perfil únicamente necesita recordar la posición del scroll
+  // central para restaurarla cuando se navega desde/hacia otras secciones.
+  const defaultProfileState = { scrollTop: 0 };
 
   // Permite que cualquier interfaz almacene su posición de scroll, pestañas u
   // otros filtros antes de navegar a otra vista para que se restauren al volver.
@@ -61,6 +73,8 @@ export default function App() {
       setActiveSection("Inicio");
       setPendingComposer(false);
       setActiveTrendId(null);
+      setActiveProfileHandle(null);
+      setProfileFallbackData(null);
     }
   }, [isAuthenticated]);
 
@@ -82,6 +96,11 @@ export default function App() {
 
   const handleNavigateSection = (section) => {
     setActiveSection(section);
+    if (section !== "Perfil") {
+      setActiveProfileHandle(null);
+      setProfileFallbackData(null);
+      setProfileReturnInfo(null);
+    }
   };
 
   const handleRequestAddNews = () => {
@@ -97,6 +116,8 @@ export default function App() {
       }
       setActiveSection("Explorar");
       setActiveTrendId(trendId);
+      setActiveProfileHandle(null);
+      setProfileFallbackData(null);
     },
     [rememberViewState]
   );
@@ -112,11 +133,75 @@ export default function App() {
     [rememberViewState]
   );
 
+  // Mantiene el destino al que debe regresar la navegación cuando la persona
+  // usuaria cierra un perfil. Se almacena la sección de procedencia para
+  // restaurar correctamente el estado recordado.
+  const [profileReturnInfo, setProfileReturnInfo] = useState(null);
+
+  const handleOpenProfile = useCallback(
+    (profileInput, options = {}) => {
+      if (!profileInput) {
+        return;
+      }
+
+      const normalized = normalizeProfileHandle(
+        profileInput.handle,
+        profileInput.id ?? CURRENT_PROFILE_HANDLE
+      );
+      if (!normalized) {
+        return;
+      }
+
+      const { originView, originSection, stateSnapshot } = options;
+      if (originView && stateSnapshot) {
+        rememberViewState(originView, stateSnapshot);
+      }
+
+      const resolvedOriginSection =
+        typeof originSection === "string" && originSection.trim()
+          ? originSection
+          : activeSection;
+      setProfileReturnInfo({
+        section: resolvedOriginSection,
+      });
+
+      setActiveSection("Perfil");
+      setActiveTrendId(null);
+      setActiveProfileHandle(normalized);
+      setProfileFallbackData(profileInput);
+    },
+    [rememberViewState, activeSection]
+  );
+
+  const handleCloseProfile = useCallback(() => {
+    setActiveProfileHandle(null);
+    setProfileFallbackData(null);
+
+    if (profileReturnInfo?.section) {
+      setActiveSection(profileReturnInfo.section);
+    } else {
+      setActiveSection("Inicio");
+    }
+
+    setProfileReturnInfo(null);
+  }, [profileReturnInfo]);
+
   if (isAuthenticated) {
+    const isViewingCurrentProfile =
+      activeSection === "Perfil" &&
+      normalizeProfileHandle(activeProfileHandle, CURRENT_PROFILE_HANDLE) ===
+        normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
+
     const sharedProps = {
       activeSection,
       onNavigateSection: handleNavigateSection,
       onLogout: handleLogout,
+      onOpenProfile: handleOpenProfile,
+      onCloseProfile: handleCloseProfile,
+      isProfileNavActive: isViewingCurrentProfile,
+      // Permite que el botón "Añadir noticia" del sidebar siga disponible en todas
+      // las vistas reutilizando el mismo manejador.
+      onRequestAddNews: handleRequestAddNews,
     };
 
     if (activeSection === "Explorar") {
@@ -146,6 +231,22 @@ export default function App() {
           initialActiveTab={exploreViewState.activeTab}
           initialScrollTop={exploreViewState.scrollTop}
           onRememberState={handleRememberExploreState}
+        />
+      );
+    }
+
+    if (activeSection === "Perfil" && activeProfileHandle) {
+      const profileStateId = `profile:${activeProfileHandle}`;
+      const profileViewState = getViewState(profileStateId, defaultProfileState);
+
+      return (
+        <ProfilePage
+          {...sharedProps}
+          profileHandle={activeProfileHandle}
+          fallbackProfile={profileFallbackData}
+          initialScrollTop={profileViewState.scrollTop ?? 0}
+          onRememberState={(snapshot) => rememberViewState(profileStateId, snapshot)}
+          onCloseProfile={handleCloseProfile}
         />
       );
     }

@@ -3,6 +3,7 @@ import styles from "./NavigationSidebar.module.css";
 
 export function NavigationSidebar({
   activeSection,
+  isProfileNavActive = false,
   onNavigate,
   onAddNews,
   onLogout,
@@ -23,7 +24,12 @@ export function NavigationSidebar({
       <nav aria-label="Secciones principales">
         <ul className={styles.navList}>
           {navItems.map((item) => {
-            const isActive = item.label === activeSection;
+            // El botón de perfil solo debe aparecer activo cuando se está
+            // visualizando el perfil asociado a la cuenta autenticada.
+            const isActive =
+              item.label === "Perfil"
+                ? isProfileNavActive
+                : item.label === activeSection;
             return (
               <li key={item.label}>
                 <button
