@@ -24,6 +24,10 @@ import {
   HOME_SOURCES,
   HOME_TRENDS,
 } from "./Home.data";
+import {
+  CURRENT_PROFILE_HANDLE,
+  getProfileByHandle,
+} from "../../shared/data/profiles";
 
 
 function SubscriptionBar({
@@ -377,7 +381,11 @@ export default function HomePage({
     }
 
     if (label === "Perfil") {
-      handleProfileOpen(CURRENT_USER);
+      // Aseguramos que el botón del sidebar siempre carga el perfil autenticado
+      // incluyendo la ficha ampliada del registro compartido.
+      const currentProfile =
+        getProfileByHandle(CURRENT_PROFILE_HANDLE) ?? CURRENT_USER;
+      handleProfileOpen(currentProfile);
       return;
     }
 

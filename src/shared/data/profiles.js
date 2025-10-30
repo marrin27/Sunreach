@@ -3,6 +3,122 @@
 // interfaces. Cada entrada describe la información pública del perfil y su
 // actividad reciente en un formato compatible con el componente Post.
 export const PROFILE_DATASET = {
+  // Perfil completo de la cuenta autenticada. Alimenta el botón "Perfil" del
+  // sidebar y la experiencia dedicada cuando la persona usuaria consulta su
+  // propia ficha.
+  "@tu_redaccion": {
+    id: "tu_redaccion",
+    displayName: "Redacción 24/7",
+    handle: "@tu_redaccion",
+    initials: "TU",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
+    isVerified: false,
+    avatarColor: "#2563eb",
+    coverImage:
+      "https://images.unsplash.com/photo-1521737604893-ef8e8f0a6c1a?auto=format&fit=crop&w=1200&q=80",
+    coverAlt:
+      "Sala de redacción nocturna con monitores encendidos y periodistas coordinando la escaleta.",
+    bio:
+      "Redacción colaborativa enfocada en coordinar coberturas ciudadanas y verificación de última hora en el área metropolitana.",
+    location: "Madrid · Centro",
+    website: "noticias247.local/directos",
+    joined: "Se unió en mayo de 2012",
+    stats: {
+      following: 402,
+      followers: 78200,
+      posts: 2154,
+      highlights: 33,
+    },
+    highlights: [
+      "Coordinación de voluntariado para las elecciones municipales 2023",
+      "Premio Laboratorio de Periodismo Ciudadano",
+    ],
+    mutualConnections: [
+      {
+        id: "agenciaglobal",
+        displayName: "Agencia Global",
+        handle: "@agenciaglobal",
+        initials: "AG",
+      },
+      {
+        id: "bilbao-vigilante",
+        displayName: "Alerta Ciudadana Bilbao",
+        handle: "@BilbaoVigilante",
+        initials: "AB",
+      },
+    ],
+    recommendedProfiles: [
+      {
+        id: "bilbao-vigilante",
+        displayName: "Alerta Ciudadana Bilbao",
+        handle: "@BilbaoVigilante",
+        initials: "AB",
+        description: "Red vecinal que monitoriza incidencias urbanas en tiempo real.",
+      },
+      {
+        id: "sevilla-mueve",
+        displayName: "Movilidad Sevilla",
+        handle: "@SevillaMueve",
+        initials: "MS",
+        description: "Equipo que coordina alertas de transporte público en Andalucía.",
+      },
+      {
+        id: "radio-costa",
+        displayName: "Radio Costa Comunitaria",
+        handle: "@RadioCosta",
+        initials: "RC",
+        description: "Emisora costera que organiza cadenas solidarias y coberturas locales.",
+      },
+    ],
+    timeline: [
+      {
+        id: "tu-001",
+        displayName: "Redacción 24/7",
+        handle: "@tu_redaccion",
+        initials: "TU",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
+        time: "Pinned",
+        postedAt: "2024-10-18T06:40:00.000Z",
+        text:
+          "Anclamos la guía colaborativa para nuevas alertas. Incluye protocolos, formularios de verificación y calendario de guardias.",
+        media:
+          "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
+        stats: { replies: 94, retweets: 210, likes: 1650, dislikes: 9, views: 90500 },
+        comments: [],
+      },
+      {
+        id: "tu-002",
+        displayName: "Redacción 24/7",
+        handle: "@tu_redaccion",
+        initials: "TU",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
+        time: "1 h",
+        postedAt: "2024-10-18T09:10:00.000Z",
+        text:
+          "Agenda de la tarde: verificaciones climáticas con vecindarios costeros y cobertura de transporte alternativo.",
+        stats: { replies: 58, retweets: 132, likes: 980, dislikes: 6, views: 48200 },
+        comments: [],
+      },
+      {
+        id: "tu-003",
+        displayName: "Redacción 24/7",
+        handle: "@tu_redaccion",
+        initials: "TU",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
+        time: "3 h",
+        postedAt: "2024-10-18T07:20:00.000Z",
+        text:
+          "Enlace abierto al panel de incidencias. Añadimos capa colaborativa con responsables de cada barrio para agilizar respuesta.",
+        stats: { replies: 41, retweets: 98, likes: 712, dislikes: 4, views: 35800 },
+        comments: [],
+      },
+    ],
+    pinnedPostId: "tu-001",
+  },
   "@agenciaglobal": {
     id: "agenciaglobal",
     displayName: "Agencia Global",
@@ -54,25 +170,25 @@ export const PROFILE_DATASET = {
     ],
     recommendedProfiles: [
       {
-        id: "gabriela-costa",
-        displayName: "Gabriela Costa",
-        handle: "@gabriela_costa",
-        initials: "GC",
-        description: "Periodista de datos urbanos en Agencia Territorio.",
+        id: "bilbao-vigilante",
+        displayName: "Alerta Ciudadana Bilbao",
+        handle: "@BilbaoVigilante",
+        initials: "AB",
+        description: "Red vecinal que monitoriza incidencias urbanas en tiempo real.",
       },
       {
-        id: "ines-fiscal",
-        displayName: "Inés Fiscal",
-        handle: "@inesfiscal",
-        initials: "IF",
-        description: "Editora de investigación en Periodismo Federal.",
-      },
-      {
-        id: "marina-sola",
-        displayName: "Marina Solà",
-        handle: "@marinasola",
+        id: "sevilla-mueve",
+        displayName: "Movilidad Sevilla",
+        handle: "@SevillaMueve",
         initials: "MS",
-        description: "Corresponsal europea en Diario Horizonte.",
+        description: "Alertas de transporte colaborativas en Andalucía.",
+      },
+      {
+        id: "radio-costa",
+        displayName: "Radio Costa Comunitaria",
+        handle: "@RadioCosta",
+        initials: "RC",
+        description: "Emisora costera que organiza cadenas solidarias y coberturas locales.",
       },
     ],
     timeline: [
@@ -269,18 +385,25 @@ export const PROFILE_DATASET = {
     ],
     recommendedProfiles: [
       {
-        id: "boxes-latam",
-        displayName: "Boxes Latam",
-        handle: "@boxeslatam",
-        initials: "BL",
-        description: "Cubrimos paddocks latinoamericanos con foco técnico.",
+        id: "tu_redaccion",
+        displayName: "Redacción 24/7",
+        handle: "@tu_redaccion",
+        initials: "TU",
+        description: "Cobertura transversal con foco en coordinación ciudadana.",
       },
       {
-        id: "ingeniera-pitwall",
-        displayName: "Ingeniera PitWall",
-        handle: "@pitwall_ing",
-        initials: "PI",
-        description: "Análisis de simulaciones y setups con datos abiertos.",
+        id: "sevilla-mueve",
+        displayName: "Movilidad Sevilla",
+        handle: "@SevillaMueve",
+        initials: "MS",
+        description: "Alertas de transporte colaborativas en Andalucía.",
+      },
+      {
+        id: "radio-costa",
+        displayName: "Radio Costa Comunitaria",
+        handle: "@RadioCosta",
+        initials: "RC",
+        description: "Narrativas locales con seguimiento de eventos deportivos costeros.",
       },
     ],
     timeline: [
@@ -331,11 +454,283 @@ export const PROFILE_DATASET = {
     ],
     pinnedPostId: "rd-001",
   },
+  // Fuentes destacadas que aparecen en el aside de Inicio. Cada ficha replica
+  // el nivel de detalle del perfil principal para comprobar la interfaz.
+  "@bilbaovigilante": {
+    id: "bilbao-vigilante",
+    displayName: "Alerta Ciudadana Bilbao",
+    handle: "@BilbaoVigilante",
+    initials: "AB",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=200&q=80",
+    isVerified: false,
+    avatarColor: "#0ea5e9",
+    coverImage:
+      "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80",
+    coverAlt:
+      "Vista panorámica de Bilbao con cielo nublado y alertas en panel comunitario.",
+    bio:
+      "Red vecinal que coordina reportes de seguridad, clima y movilidad para barrios del Gran Bilbao.",
+    location: "Bilbao · Deusto",
+    website: "alertabilbao.org",
+    joined: "Se unió en febrero de 2018",
+    stats: {
+      following: 188,
+      followers: 21400,
+      posts: 1234,
+      highlights: 12,
+    },
+    highlights: [
+      "Sistema comunitario de alertas cruzadas con Metro Bilbao",
+      "Canal de emergencias vecinales con respuesta media de 6 minutos",
+    ],
+    mutualConnections: [
+      {
+        id: "tu_redaccion",
+        displayName: "Redacción 24/7",
+        handle: "@tu_redaccion",
+        initials: "TU",
+      },
+      {
+        id: "radio-costa",
+        displayName: "Radio Costa Comunitaria",
+        handle: "@RadioCosta",
+        initials: "RC",
+      },
+    ],
+    recommendedProfiles: [
+      {
+        id: "tu_redaccion",
+        displayName: "Redacción 24/7",
+        handle: "@tu_redaccion",
+        initials: "TU",
+        description: "Equipo coordinador de coberturas ciudadanas a nivel estatal.",
+      },
+      {
+        id: "sevilla-mueve",
+        displayName: "Movilidad Sevilla",
+        handle: "@SevillaMueve",
+        initials: "MS",
+        description: "Alertas de transporte colaborativas en Andalucía.",
+      },
+    ],
+    timeline: [
+      {
+        id: "ab-001",
+        displayName: "Alerta Ciudadana Bilbao",
+        handle: "@BilbaoVigilante",
+        initials: "AB",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=200&q=80",
+        time: "Pinned",
+        postedAt: "2024-10-17T21:30:00.000Z",
+        text:
+          "Actualizamos el mapa de incidencias con cortes previstos por el temporal. Envía fotos geolocalizadas desde la app comunitaria.",
+        stats: { replies: 36, retweets: 84, likes: 402, dislikes: 1, views: 18400 },
+        comments: [],
+      },
+      {
+        id: "ab-002",
+        displayName: "Alerta Ciudadana Bilbao",
+        handle: "@BilbaoVigilante",
+        initials: "AB",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=200&q=80",
+        time: "35 m",
+        postedAt: "2024-10-18T09:45:00.000Z",
+        text:
+          "Voluntariado confirma retirada de ramas en Avenida Universidades. Mantén precaución por charcos profundos.",
+        stats: { replies: 12, retweets: 29, likes: 210, dislikes: 0, views: 5200 },
+        comments: [],
+      },
+    ],
+    pinnedPostId: "ab-001",
+  },
+  "@sevillamueve": {
+    id: "sevilla-mueve",
+    displayName: "Movilidad Sevilla",
+    handle: "@SevillaMueve",
+    initials: "MS",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1536148935331-408321065b18?auto=format&fit=crop&w=200&q=80",
+    isVerified: false,
+    avatarColor: "#f97316",
+    coverImage:
+      "https://images.unsplash.com/photo-1449157291145-7efd050a4d0e?auto=format&fit=crop&w=1200&q=80",
+    coverAlt:
+      "Tranvía de Sevilla al atardecer pasando por una avenida arbolada.",
+    bio:
+      "Equipo ciudadano que cruza datos de transporte, bici y peatón para anticipar incidencias y rutas inclusivas.",
+    location: "Sevilla · Nervión",
+    website: "sevillamueve.coop",
+    joined: "Se unió en septiembre de 2019",
+    stats: {
+      following: 164,
+      followers: 15600,
+      posts: 842,
+      highlights: 18,
+    },
+    highlights: [
+      "Mapa accesible premiado por la Junta de Andalucía",
+      "Red de informantes ciudadanos en 11 distritos",
+    ],
+    mutualConnections: [
+      {
+        id: "tu_redaccion",
+        displayName: "Redacción 24/7",
+        handle: "@tu_redaccion",
+        initials: "TU",
+      },
+      {
+        id: "bilbao-vigilante",
+        displayName: "Alerta Ciudadana Bilbao",
+        handle: "@BilbaoVigilante",
+        initials: "AB",
+      },
+    ],
+    recommendedProfiles: [
+      {
+        id: "radio-costa",
+        displayName: "Radio Costa Comunitaria",
+        handle: "@RadioCosta",
+        initials: "RC",
+        description: "Emisora vecinal con cobertura especial de emergencias costeras.",
+      },
+      {
+        id: "tu_redaccion",
+        displayName: "Redacción 24/7",
+        handle: "@tu_redaccion",
+        initials: "TU",
+        description: "Redacción que coordina la red nacional de alertas.",
+      },
+    ],
+    timeline: [
+      {
+        id: "ms-001",
+        displayName: "Movilidad Sevilla",
+        handle: "@SevillaMueve",
+        initials: "MS",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1536148935331-408321065b18?auto=format&fit=crop&w=200&q=80",
+        time: "Pinned",
+        postedAt: "2024-10-16T18:25:00.000Z",
+        text:
+          "Guía colaborativa con rutas seguras en bici durante las obras del tranvía. Incluye accesibilidad y fuentes de agua.",
+        stats: { replies: 21, retweets: 48, likes: 312, dislikes: 1, views: 9800 },
+        comments: [],
+      },
+      {
+        id: "ms-002",
+        displayName: "Movilidad Sevilla",
+        handle: "@SevillaMueve",
+        initials: "MS",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1536148935331-408321065b18?auto=format&fit=crop&w=200&q=80",
+        time: "1 h",
+        postedAt: "2024-10-18T09:20:00.000Z",
+        text:
+          "Refuerzo de Tussam en líneas C1 y C2 por partido en el estadio. Sumamos voluntariado para señalizar paradas temporales.",
+        stats: { replies: 9, retweets: 23, likes: 198, dislikes: 0, views: 4100 },
+        comments: [],
+      },
+    ],
+    pinnedPostId: "ms-001",
+  },
+  "@radiocosta": {
+    id: "radio-costa",
+    displayName: "Radio Costa Comunitaria",
+    handle: "@RadioCosta",
+    initials: "RC",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=200&q=80",
+    isVerified: false,
+    avatarColor: "#10b981",
+    coverImage:
+      "https://images.unsplash.com/photo-1526481280695-3c46973b56c6?auto=format&fit=crop&w=1200&q=80",
+    coverAlt:
+      "Estudio de radio comunitaria con micrófonos encendidos frente a una ventana con vistas al mar.",
+    bio:
+      "Emisora cooperativa que enlaza a vecindarios costeros con alertas climáticas, culturales y solidarias.",
+    location: "A Coruña · Orzán",
+    website: "radiocosta.cc",
+    joined: "Se unió en noviembre de 2015",
+    stats: {
+      following: 238,
+      followers: 36500,
+      posts: 1680,
+      highlights: 27,
+    },
+    highlights: [
+      "Cadena solidaria frente al temporal Hortensia",
+      "Mapa interactivo de refugios climáticos comunitarios",
+    ],
+    mutualConnections: [
+      {
+        id: "tu_redaccion",
+        displayName: "Redacción 24/7",
+        handle: "@tu_redaccion",
+        initials: "TU",
+      },
+      {
+        id: "bilbao-vigilante",
+        displayName: "Alerta Ciudadana Bilbao",
+        handle: "@BilbaoVigilante",
+        initials: "AB",
+      },
+    ],
+    recommendedProfiles: [
+      {
+        id: "agenciaglobal",
+        displayName: "Agencia Global",
+        handle: "@agenciaglobal",
+        initials: "AG",
+        description: "Cobertura internacional con verificaciones colaborativas.",
+      },
+      {
+        id: "sevilla-mueve",
+        displayName: "Movilidad Sevilla",
+        handle: "@SevillaMueve",
+        initials: "MS",
+        description: "Alertas urbanas con foco en accesibilidad e inclusión.",
+      },
+    ],
+    timeline: [
+      {
+        id: "rc-001",
+        displayName: "Radio Costa Comunitaria",
+        handle: "@RadioCosta",
+        initials: "RC",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=200&q=80",
+        time: "Pinned",
+        postedAt: "2024-10-12T16:00:00.000Z",
+        text:
+          "Podcast especial sobre resiliencia costera. Invitamos a científicas y vecindarios para mapear refugios climáticos.",
+        stats: { replies: 42, retweets: 96, likes: 540, dislikes: 2, views: 22800 },
+        comments: [],
+      },
+      {
+        id: "rc-002",
+        displayName: "Radio Costa Comunitaria",
+        handle: "@RadioCosta",
+        initials: "RC",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=200&q=80",
+        time: "50 m",
+        postedAt: "2024-10-18T09:30:00.000Z",
+        text:
+          "Abrimos micro abierto para coordinar transporte solidario hacia el festival comunitario. Envía tu disponibilidad.",
+        stats: { replies: 18, retweets: 41, likes: 286, dislikes: 1, views: 6200 },
+        comments: [],
+      },
+    ],
+    pinnedPostId: "rc-001",
+  },
 };
 
 // Perfil que utiliza la navegación lateral cuando la persona usuaria pulsa el
 // botón "Perfil" sin haber seleccionado antes una cuenta concreta.
-export const CURRENT_PROFILE_HANDLE = "@agenciaglobal";
+export const CURRENT_PROFILE_HANDLE = "@tu_redaccion";
 
 // Normaliza un identificador de perfil para que coincida con las claves del
 // registro anterior. Se aceptan manejos con o sin @ e incluso nombres sueltos.

@@ -23,6 +23,10 @@ import {
   searchSuggestionProfiles,
   searchSuggestionQuickActions,
 } from "./SearchSuggestions.data";
+import {
+  CURRENT_PROFILE_HANDLE,
+  getProfileByHandle,
+} from "../../shared/data/profiles";
 
 export default function ExplorePage({
   activeSection,
@@ -245,10 +249,13 @@ export default function ExplorePage({
 
   const handleNavigate = (label) => {
     if (label === "Perfil") {
-      handleProfileOpen({
-        displayName: "Agencia Global",
-        handle: "@agenciaglobal",
-        initials: "AG",
+      // Forzamos siempre el perfil autenticado para que la barra lateral no
+      // abra cuentas ajenas cuando se usa desde Explorar.
+      const currentProfile = getProfileByHandle(CURRENT_PROFILE_HANDLE);
+      handleProfileOpen(currentProfile ?? {
+        handle: CURRENT_PROFILE_HANDLE,
+        displayName: "Redacción 24/7",
+        initials: "TU",
       });
       return;
     }

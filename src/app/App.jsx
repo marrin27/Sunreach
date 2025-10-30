@@ -8,6 +8,7 @@ import TrendDetailPage from "../interfaces/Explore/TrendDetail";
 import LoginPage from "../interfaces/Login";
 import {
   CURRENT_PROFILE_HANDLE,
+  getProfileByHandle,
   normalizeProfileHandle,
 } from "../shared/data/profiles";
 
@@ -95,12 +96,23 @@ export default function App() {
   };
 
   const handleNavigateSection = (section) => {
-    setActiveSection(section);
-    if (section !== "Perfil") {
-      setActiveProfileHandle(null);
-      setProfileFallbackData(null);
+    if (section === "Perfil") {
+      // Al acceder desde la barra lateral recuperamos siempre el perfil propio
+      // para impedir que se conserve otra cuenta abierta de visitas previas.
+      const normalizedCurrent = normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
+      setActiveSection("Perfil");
+      setActiveTrendId(null);
+      setActiveProfileHandle(normalizedCurrent);
+      setProfileFallbackData(getProfileByHandle(normalizedCurrent));
       setProfileReturnInfo(null);
+      return;
     }
+
+    setActiveSection(section);
+    setActiveTrendId(null);
+    setActiveProfileHandle(null);
+    setProfileFallbackData(null);
+    setProfileReturnInfo(null);
   };
 
   const handleRequestAddNews = () => {
