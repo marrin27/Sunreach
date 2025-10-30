@@ -1,4 +1,11 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 import exploreStyles from "../Explore.module.css";
 import layoutStyles from "../../../shared/styles/AppLayout.module.css";
@@ -27,6 +34,7 @@ export default function SearchResultsView({
   onNavigateSection,
   onLogout,
   onRequestAddNews,
+  onOpenProfile,
 }) {
   // Controla qué pestaña de resultados está activa (Top, Recientes o Personas).
   const [activeTab, setActiveTab] = useState("top");
@@ -141,7 +149,27 @@ export default function SearchResultsView({
     setActiveTab(tabId);
   };
 
+  const handleProfileOpen = useCallback(
+    (profileData) => {
+      if (typeof onOpenProfile !== "function" || !profileData) {
+        return;
+      }
+
+      onOpenProfile(profileData);
+    },
+    [onOpenProfile]
+  );
+
   const handleNavigate = (label) => {
+    if (label === "Perfil") {
+      handleProfileOpen({
+        displayName: "Agencia Global",
+        handle: "@agenciaglobal",
+        initials: "AG",
+      });
+      return;
+    }
+
     onNavigateSection?.(label);
   };
 
@@ -257,6 +285,7 @@ export default function SearchResultsView({
                       className={styles.resultsDetail}
                       onBack={handleClosePostDetail}
                       backButtonAriaLabel="Volver a los resultados"
+                      postComponentProps={{ onOpenProfile: handleProfileOpen }}
                     />
                   ) : null}
 
@@ -267,14 +296,27 @@ export default function SearchResultsView({
                         {activeResultSet.people.map((person) => (
                           <li key={person.id}>
                             <article className={styles.personCard}>
-                              <span className={styles.personAvatar} aria-hidden="true">
-                                {getInitials(person.name)}
-                              </span>
-                              <div className={styles.personInfo}>
-                                <span className={styles.personName}>{person.name}</span>
-                                <span className={styles.personHandle}>{person.handle}</span>
-                                <p className={styles.personBio}>{person.bio}</p>
-                              </div>
+                              <button
+                                type="button"
+                                className={styles.personProfileButton}
+                                onClick={() =>
+                                  handleProfileOpen({
+                                    displayName: person.name,
+                                    handle: person.handle,
+                                    initials: getInitials(person.name),
+                                  })
+                                }
+                                aria-label={`Abrir perfil de ${person.name}`}
+                              >
+                                <span className={styles.personAvatar} aria-hidden="true">
+                                  {getInitials(person.name)}
+                                </span>
+                                <div className={styles.personInfo}>
+                                  <span className={styles.personName}>{person.name}</span>
+                                  <span className={styles.personHandle}>{person.handle}</span>
+                                  <p className={styles.personBio}>{person.bio}</p>
+                                </div>
+                              </button>
                               <button type="button" className={styles.followButton}>
                                 Seguir
                               </button>
@@ -291,7 +333,11 @@ export default function SearchResultsView({
                       <ul className={styles.postsList}>
                         {activeResultSet.posts.map((post) => (
                           <li key={post.id}>
-                            <Post post={post} onSelect={handleSelectPost} />
+                            <Post
+                              post={post}
+                              onSelect={handleSelectPost}
+                              onOpenProfile={handleProfileOpen}
+                            />
                           </li>
                         ))}
                       </ul>
@@ -305,14 +351,27 @@ export default function SearchResultsView({
                         {activeResultSet.people.map((person) => (
                           <li key={person.id}>
                             <article className={styles.personCard}>
-                              <span className={styles.personAvatar} aria-hidden="true">
-                                {getInitials(person.name)}
-                              </span>
-                              <div className={styles.personInfo}>
-                                <span className={styles.personName}>{person.name}</span>
-                                <span className={styles.personHandle}>{person.handle}</span>
-                                <p className={styles.personBio}>{person.bio}</p>
-                              </div>
+                              <button
+                                type="button"
+                                className={styles.personProfileButton}
+                                onClick={() =>
+                                  handleProfileOpen({
+                                    displayName: person.name,
+                                    handle: person.handle,
+                                    initials: getInitials(person.name),
+                                  })
+                                }
+                                aria-label={`Abrir perfil de ${person.name}`}
+                              >
+                                <span className={styles.personAvatar} aria-hidden="true">
+                                  {getInitials(person.name)}
+                                </span>
+                                <div className={styles.personInfo}>
+                                  <span className={styles.personName}>{person.name}</span>
+                                  <span className={styles.personHandle}>{person.handle}</span>
+                                  <p className={styles.personBio}>{person.bio}</p>
+                                </div>
+                              </button>
                               <button type="button" className={styles.followButton}>
                                 Seguir
                               </button>
@@ -344,18 +403,31 @@ export default function SearchResultsView({
               <ul className={exploreStyles.voiceList}>
                 {communityVoices.map((voice) => (
                   <li key={voice.id} className={exploreStyles.voiceItem}>
-                    <div
-                      className={exploreStyles.voiceAvatar}
-                      aria-hidden="true"
-                      style={{ "--voice-accent": voice.accent }}
+                    <button
+                      type="button"
+                      className={exploreStyles.voiceProfileButton}
+                      onClick={() =>
+                        handleProfileOpen({
+                          displayName: voice.name,
+                          handle: voice.handle,
+                          initials: getInitials(voice.name),
+                        })
+                      }
+                      aria-label={`Abrir perfil de ${voice.name}`}
                     >
-                      {getInitials(voice.name)}
-                    </div>
-                    <div className={exploreStyles.voiceInfo}>
-                      <span className={exploreStyles.voiceName}>{voice.name}</span>
-                      <span className={exploreStyles.voiceHandle}>{voice.handle}</span>
-                      <p className={exploreStyles.voiceBio}>{voice.bio}</p>
-                    </div>
+                      <span
+                        className={exploreStyles.voiceAvatar}
+                        aria-hidden="true"
+                        style={{ "--voice-accent": voice.accent }}
+                      >
+                        {getInitials(voice.name)}
+                      </span>
+                      <div className={exploreStyles.voiceInfo}>
+                        <span className={exploreStyles.voiceName}>{voice.name}</span>
+                        <span className={exploreStyles.voiceHandle}>{voice.handle}</span>
+                        <p className={exploreStyles.voiceBio}>{voice.bio}</p>
+                      </div>
+                    </button>
                     <button type="button" className={exploreStyles.voiceAction}>
                       Seguir
                     </button>

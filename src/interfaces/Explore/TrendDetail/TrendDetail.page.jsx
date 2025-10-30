@@ -51,6 +51,8 @@ export default function TrendDetailPage({
   onCloseTrend,
   initialScrollTop = 0,
   onRememberState,
+  onOpenProfile,
+  isProfileNavActive = false,
 }) {
   // Estado interno para alternar entre las pestañas "Top" y "Recientes".
   const [activeConversationTab, setActiveConversationTab] = useState("top");
@@ -196,7 +198,32 @@ export default function TrendDetailPage({
     return undefined;
   }, [initialScrollTop, selectedPost]);
 
+  const handleProfileOpen = useCallback(
+    (profileData) => {
+      if (typeof onOpenProfile !== "function" || !profileData) {
+        return;
+      }
+
+      const snapshot = rememberTrendState();
+      onOpenProfile(profileData, {
+        originView: `trend-${trendId}`,
+        originSection: "Explorar",
+        stateSnapshot: snapshot,
+      });
+    },
+    [onOpenProfile, rememberTrendState, trendId]
+  );
+
   const handleNavigate = (label) => {
+    if (label === "Perfil") {
+      handleProfileOpen({
+        displayName: "Agencia Global",
+        handle: "@agenciaglobal",
+        initials: "AG",
+      });
+      return;
+    }
+
     rememberTrendState();
     onNavigateSection?.(label);
   };
@@ -244,6 +271,8 @@ export default function TrendDetailPage({
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
           activeSection={activeSection}
+          // Solo se resalta el botón de perfil cuando se consulta el perfil propio.
+          isProfileNavActive={isProfileNavActive}
           onNavigate={handleNavigate}
           onAddNews={handleAddNews}
           onLogout={handleLogout}
@@ -318,7 +347,12 @@ export default function TrendDetailPage({
                       <div className={styles.postsBody}>
                         <div className={styles.postsList}>
                           {orderedPosts.map((post) => (
-                            <Post key={post.id} post={post} onSelect={handleSelectPost} />
+                            <Post
+                              key={post.id}
+                              post={post}
+                              onSelect={handleSelectPost}
+                              onOpenProfile={handleProfileOpen}
+                            />
                           ))}
                         </div>
                       </div>
@@ -342,6 +376,7 @@ export default function TrendDetailPage({
                   onOpenReply: handleFocusInlineComposer,
                   inlineComposerRef,
                   onComposerVisibilityChange: setInlineComposerVisible,
+                  onOpenProfile: handleProfileOpen,
                 }}
               />
             )}
@@ -356,18 +391,31 @@ export default function TrendDetailPage({
               <ul className={styles.voiceList}>
                 {communityVoices.map((voice) => (
                   <li key={voice.id} className={styles.voiceItem}>
-                    <div
-                      className={styles.voiceAvatar}
-                      aria-hidden="true"
-                      style={{ "--voice-accent": voice.accent }}
+                    <button
+                      type="button"
+                      className={styles.voiceProfileButton}
+                      onClick={() =>
+                        handleProfileOpen({
+                          displayName: voice.name,
+                          handle: voice.handle,
+                          initials: getInitials(voice.name),
+                        })
+                      }
+                      aria-label={`Abrir perfil de ${voice.name}`}
                     >
-                      {getInitials(voice.name)}
-                    </div>
-                    <div className={styles.voiceInfo}>
-                      <span className={styles.voiceName}>{voice.name}</span>
-                      <span className={styles.voiceHandle}>{voice.handle}</span>
-                      <p className={styles.voiceBio}>{voice.bio}</p>
-                    </div>
+                      <span
+                        className={styles.voiceAvatar}
+                        aria-hidden="true"
+                        style={{ "--voice-accent": voice.accent }}
+                      >
+                        {getInitials(voice.name)}
+                      </span>
+                      <div className={styles.voiceInfo}>
+                        <span className={styles.voiceName}>{voice.name}</span>
+                        <span className={styles.voiceHandle}>{voice.handle}</span>
+                        <p className={styles.voiceBio}>{voice.bio}</p>
+                      </div>
+                    </button>
                     <button type="button" className={styles.voiceAction}>
                       Seguir
                     </button>
