@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import styles from "./Post.module.css";
 import { formatNumber, formatRelativeTime } from "../../shared/utils/date";
@@ -6,6 +6,9 @@ import { formatNumber, formatRelativeTime } from "../../shared/utils/date";
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_DISPLAY_NAME = "Redacción 24/7";
 const CURRENT_USER_HANDLE = "@tu_redaccion";
+// Imagen de referencia para la redacción actualmente autenticada.
+const CURRENT_USER_AVATAR_URL =
+  "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80";
 
 /* ---------- utilidades ---------- */
 function assignRef(node, forwardedRef) {
@@ -16,6 +19,73 @@ function assignRef(node, forwardedRef) {
 
 function combineClassNames(...classes) {
   return classes.filter(Boolean).join(" ");
+}
+
+function resolveAvatarInitials(initials, displayName, handle) {
+  if (typeof initials === "string" && initials.trim()) {
+    return initials.trim().slice(0, 2).toUpperCase();
+  }
+
+  const baseLabel = displayName?.trim() || handle?.replace(/^@/, "")?.trim();
+  if (!baseLabel) {
+    return "??";
+  }
+
+  return baseLabel
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+}
+
+function CommentAvatar({
+  avatarUrl,
+  initials,
+  displayName,
+  handle,
+  className = "",
+}) {
+  const resolvedInitials = resolveAvatarInitials(initials, displayName, handle);
+  const effectiveAvatarUrl =
+    avatarUrl || buildAvatarPlaceholder(handle, resolvedInitials);
+
+  if (effectiveAvatarUrl) {
+    return (
+      <img
+        src={effectiveAvatarUrl}
+        alt={`Avatar de ${displayName ?? handle ?? "la cuenta"}`}
+        className={combineClassNames(styles.commentAvatarImage, className)}
+        loading="lazy"
+      />
+    );
+  }
+
+  return (
+    <span
+      className={combineClassNames(styles.commentAvatarInitials, className)}
+      aria-hidden="true"
+    >
+      {resolvedInitials}
+    </span>
+  );
+}
+
+// Genera un avatar determinista para los comentarios cuando no hay imagen real.
+function buildAvatarPlaceholder(handle, initials) {
+  if (!handle && !initials) {
+    return null;
+  }
+
+  const baseHandle =
+    typeof handle === "string" && handle.trim()
+      ? handle.replace(/^@/, "").trim().toLowerCase()
+      : "perfil";
+  const safeInitials = initials ? initials.slice(0, 2).toUpperCase() : "";
+  return `https://avatar.vercel.sh/${encodeURIComponent(baseHandle)}.svg?text=${encodeURIComponent(
+    safeInitials
+  )}`;
 }
 
 function buildReactionState(comments = []) {
@@ -133,8 +203,13 @@ function CommentComposerForm({
       className={combineClassNames(styles.commentComposer, className)}
       onSubmit={onSubmit}
     >
-      <span className={`${styles.commentAvatar} rounded-circle`} aria-hidden="true">
-        {CURRENT_USER_INITIALS}
+      <span className={`${styles.commentAvatar} rounded-circle`}>
+        <CommentAvatar
+          avatarUrl={CURRENT_USER_AVATAR_URL}
+          initials={CURRENT_USER_INITIALS}
+          displayName={CURRENT_USER_DISPLAY_NAME}
+          handle={CURRENT_USER_HANDLE}
+        />
       </span>
       <div className={styles.commentField}>
         <textarea
@@ -177,6 +252,7 @@ export default function PostComments({
   onValueChange,
   onSubmit,
   isSubmitting: isComposerSubmitting = false,
+  onOpenProfile,
 }) {
   const [internalValue, setInternalValue] = useState("");
   const [commentReactions, setCommentReactions] = useState(() =>
@@ -192,6 +268,15 @@ export default function PostComments({
   const threadComposerContainerRef = useRef(null);
   const threadComposerObserverRef = useRef(null);
   const [isThreadComposerVisible, setThreadComposerVisible] = useState(true);
+
+  const emitProfileOpen = useCallback(
+    (profile) => {
+      if (typeof onOpenProfile === "function" && profile) {
+        onOpenProfile(profile);
+      }
+    },
+    [onOpenProfile]
+  );
 
   const commentValue = useMemo(
     () => (typeof value === "string" ? value : internalValue),
@@ -639,9 +724,22 @@ export default function PostComments({
 
               return (
                 <li key={comment.id} className={styles.commentItem}>
-                  <span className={`${styles.commentAvatar} rounded-circle`} aria-hidden="true">
-                    {comment.initials}
-                  </span>
+                  <button
+                    type="button"
+                    className={`${styles.commentAvatar} ${styles.commentAvatarButton} rounded-circle`}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      emitProfileOpen(comment);
+                    }}
+                    aria-label={`Abrir perfil de ${comment.displayName}`}
+                  >
+                    <CommentAvatar
+                      avatarUrl={comment.avatarUrl}
+                      initials={comment.initials}
+                      displayName={comment.displayName}
+                      handle={comment.handle}
+                    />
+                  </button>
                   <div className={styles.commentBody}>
                     <div
                       className={styles.commentInteractiveArea}
@@ -651,14 +749,34 @@ export default function PostComments({
                       onKeyDown={(e) => handleCommentKeyDown(e, comment.id)}
                     >
                       <div className={styles.commentMeta}>
-                        <span className={styles.commentDisplayName}>{comment.displayName}</span>
+                        <button
+                          type="button"
+                          className={styles.commentDisplayNameButton}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            emitProfileOpen(comment);
+                          }}
+                          aria-label={`Abrir perfil de ${comment.displayName}`}
+                        >
+                          <span className={styles.commentDisplayName}>{comment.displayName}</span>
+                        </button>
                         {comment.isVerified ? (
                           <i
                             className={`fa-solid fa-circle-check ${styles.commentVerifiedIcon}`}
                             aria-label="Cuenta verificada"
                           ></i>
                         ) : null}
-                        <span className={styles.commentHandle}>{comment.handle}</span>
+                        <button
+                          type="button"
+                          className={styles.commentHandleButton}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            emitProfileOpen(comment);
+                          }}
+                          aria-label={`Abrir perfil de ${comment.displayName}`}
+                        >
+                          <span className={styles.commentHandle}>{comment.handle}</span>
+                        </button>
                         <span aria-hidden="true">·</span>
                         <span className={styles.commentTime}>{comment.time}</span>
                       </div>
@@ -767,19 +885,52 @@ export default function PostComments({
       </header>
 
       <article className={styles.commentThreadFocus} aria-label="Comentario seleccionado">
-        <span className={`${styles.commentAvatar} rounded-circle`} aria-hidden="true">
-          {selectedComment.initials}
-        </span>
+        <button
+          type="button"
+          className={`${styles.commentAvatar} ${styles.commentAvatarButton} rounded-circle`}
+          onClick={(event) => {
+            event.stopPropagation();
+            emitProfileOpen(selectedComment);
+          }}
+          aria-label={`Abrir perfil de ${selectedComment.displayName}`}
+        >
+          <CommentAvatar
+            avatarUrl={selectedComment.avatarUrl}
+            initials={selectedComment.initials}
+            displayName={selectedComment.displayName}
+            handle={selectedComment.handle}
+          />
+        </button>
         <div className={`${styles.commentBody} ${styles.commentThreadFocusBody}`}>
           <div className={styles.commentMeta}>
-            <span className={styles.commentDisplayName}>{selectedComment.displayName}</span>
+            <button
+              type="button"
+              className={styles.commentDisplayNameButton}
+              onClick={(event) => {
+                event.stopPropagation();
+                emitProfileOpen(selectedComment);
+              }}
+              aria-label={`Abrir perfil de ${selectedComment.displayName}`}
+            >
+              <span className={styles.commentDisplayName}>{selectedComment.displayName}</span>
+            </button>
             {selectedComment.isVerified ? (
               <i
                 className={`fa-solid fa-circle-check ${styles.commentVerifiedIcon}`}
                 aria-label="Cuenta verificada"
               ></i>
             ) : null}
-            <span className={styles.commentHandle}>{selectedComment.handle}</span>
+            <button
+              type="button"
+              className={styles.commentHandleButton}
+              onClick={(event) => {
+                event.stopPropagation();
+                emitProfileOpen(selectedComment);
+              }}
+              aria-label={`Abrir perfil de ${selectedComment.displayName}`}
+            >
+              <span className={styles.commentHandle}>{selectedComment.handle}</span>
+            </button>
             <span aria-hidden="true">·</span>
             <span className={styles.commentTime}>{selectedComment.time}</span>
           </div>
@@ -808,21 +959,54 @@ export default function PostComments({
 
               return (
                 <li key={reply.id} className={styles.commentItem}>
-                  <span className={`${styles.commentAvatar} rounded-circle`} aria-hidden="true">
-                    {reply.initials ?? CURRENT_USER_INITIALS}
-                  </span>
+                  <button
+                    type="button"
+                    className={`${styles.commentAvatar} ${styles.commentAvatarButton} rounded-circle`}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      emitProfileOpen(reply);
+                    }}
+                    aria-label={`Abrir perfil de ${reply.displayName}`}
+                  >
+                    <CommentAvatar
+                      avatarUrl={reply.avatarUrl}
+                      initials={reply.initials ?? CURRENT_USER_INITIALS}
+                      displayName={reply.displayName}
+                      handle={reply.handle}
+                    />
+                  </button>
                   <div className={styles.commentBody}>
                     <div className={styles.commentMeta}>
-                      <span className={styles.commentDisplayName}>{reply.displayName}</span>
+                      <button
+                        type="button"
+                        className={styles.commentDisplayNameButton}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          emitProfileOpen(reply);
+                        }}
+                        aria-label={`Abrir perfil de ${reply.displayName}`}
+                      >
+                        <span className={styles.commentDisplayName}>{reply.displayName}</span>
+                      </button>
                       {reply.isVerified ? (
                         <i
                           className={`fa-solid fa-circle-check ${styles.commentVerifiedIcon}`}
                           aria-label="Cuenta verificada"
                         ></i>
                       ) : null}
-                      <span className={styles.commentHandle}>
-                        {reply.handle ?? CURRENT_USER_HANDLE}
-                      </span>
+                      <button
+                        type="button"
+                        className={styles.commentHandleButton}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          emitProfileOpen(reply);
+                        }}
+                        aria-label={`Abrir perfil de ${reply.displayName}`}
+                      >
+                        <span className={styles.commentHandle}>
+                          {reply.handle || formatMention(reply.handle, reply.displayName)}
+                        </span>
+                      </button>
                       <span aria-hidden="true">·</span>
                       <span className={styles.commentTime}>
                         {reply.relativeTime ?? reply.time}

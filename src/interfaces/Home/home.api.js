@@ -9,6 +9,8 @@ const MOCK_USER = {
   displayName: "Redacción 24/7",
   handle: "@tu_redaccion",
   initials: "TU",
+  avatarUrl:
+    "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
 };
 
 function simulateLatency(result, delay = 400) {
@@ -53,6 +55,7 @@ export async function createPost(payload) {
       displayName: MOCK_USER.displayName,
       handle: MOCK_USER.handle,
       initials: MOCK_USER.initials,
+      avatarUrl: MOCK_USER.avatarUrl,
       tone: payload?.topic ?? null,
       text: payload?.text ?? "",
       postedAt: createdAt,
@@ -95,6 +98,7 @@ export async function createPostComment(postId, payload) {
       displayName: MOCK_USER.displayName,
       handle: MOCK_USER.handle,
       initials: MOCK_USER.initials,
+      avatarUrl: MOCK_USER.avatarUrl,
       text: payload?.text ?? "",
       postedAt: createdAt,
       likes: 0,

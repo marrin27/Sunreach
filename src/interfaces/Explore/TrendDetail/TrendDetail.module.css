@@ -210,9 +210,27 @@
 
 .voiceItem {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 14px;
   align-items: start;
+}
+
+.voiceProfileButton {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.voiceProfileButton:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.3);
+  border-radius: 18px;
+  outline-offset: 4px;
 }
 
 .voiceAvatar {
