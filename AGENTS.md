@@ -1,3 +1,9 @@
+## Se consistente
+
+-Siempre tienes que ser consistente. Si hay un elemento que vayas a reutilizar, su estilo y funcionalidad debe ser el mismo tio. 
+-No puedes hacer que cuando te pida crear un componente una interfaz o componente nuevo y pongas un elemento que ya estaba en otra interfaz y haga su misma funcionalidad lo ignores y pases olimpicamente de como estaba implementado originalmente.
+
+
 ## Las interfaces
 
 - Cada interfaz tiene sus jsx para montar la estructura, sus css para estilos propios y sus js para llamadas a la API y para datos de prueba.
