@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
+import tagStyles from "../../shared/styles/ProfileTags.module.css";
 import styles from "./Siguiendo.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import {
@@ -10,7 +11,6 @@ import {
   FOLLOWING_TRENDS,
   FOLLOWING_SUGGESTIONS,
 } from "./Siguiendo.data";
-import { formatNumber } from "../../shared/utils/date";
 
 export default function SiguiendoPage({
   activeSection,
@@ -24,6 +24,9 @@ export default function SiguiendoPage({
 }) {
   const scrollContainerRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop ?? 0);
+  // Temporizadores dedicados a los efectos visuales de los controles de cada
+  // perfil. Se limpian manualmente para evitar fugas al desmontar la vista.
+  const effectTimeoutsRef = useRef(new Map());
 
   useLayoutEffect(() => {
     const node = scrollContainerRef.current;
@@ -82,6 +85,9 @@ export default function SiguiendoPage({
     });
     return initial;
   });
+  // Registro en memoria de qué perfiles deben animar su fila o controles tras
+  // un cambio de estado reciente (seguir/notificaciones).
+  const [visualFeedback, setVisualFeedback] = useState({});
 
   const profileDefaults = useMemo(() => {
     const defaults = new Map();
@@ -103,9 +109,11 @@ export default function SiguiendoPage({
 
         return {
           ...profile,
-          followerLabel: `${formatNumber(profile.followerCount)} seguidores`,
+          // Se replica el estado derivado para conservar la consistencia al
+          // reutilizar los datos compartidos entre Home, Siguiendo y Profile.
           isFollowing,
           notificationsEnabled,
+          tags: Array.isArray(profile.tags) ? profile.tags : [],
         };
       }),
     [profilePreferences]
@@ -139,16 +147,30 @@ export default function SiguiendoPage({
         },
       };
     });
+    triggerVisualFeedback(profileId, "notifications");
   };
 
   const handleToggleFollowing = (profileId) => {
+    const currentPreferences = profilePreferences[profileId] ?? {};
+    const isCurrentlyFollowing = currentPreferences.isFollowing !== false;
+
+    if (isCurrentlyFollowing) {
+      const shouldUnfollow = window.confirm(
+        "¿Seguro que quieres dejar de seguir este perfil?"
+      );
+
+      if (!shouldUnfollow) {
+        return;
+      }
+    }
+
     setProfilePreferences((previous) => {
       const current = previous[profileId] ?? {};
       const defaults = profileDefaults.get(profileId) ?? {
         notificationsEnabled: true,
       };
-      const isCurrentlyFollowing = current.isFollowing !== false;
-      const nextIsFollowing = !isCurrentlyFollowing;
+      const isFollowingBefore = current.isFollowing !== false;
+      const nextIsFollowing = !isFollowingBefore;
       const nextNotificationsEnabled = nextIsFollowing
         ? current.notificationsEnabled ?? defaults.notificationsEnabled
         : false;
@@ -162,6 +184,7 @@ export default function SiguiendoPage({
         },
       };
     });
+    triggerVisualFeedback(profileId, "following");
   };
 
   const handleOpenProfile = (profile) => {
@@ -183,6 +206,69 @@ export default function SiguiendoPage({
     );
   };
 
+  // Permite abrir la ficha del perfil pulsando cualquier punto de la fila
+  // excepto los controles laterales que gestionan avisos y seguimiento.
+  const handleRowClick = (event, profile) => {
+    if (!profile) {
+      return;
+    }
+
+    if (event?.target?.closest?.('[data-following-control="true"]')) {
+      return;
+    }
+
+    handleOpenProfile(profile);
+  };
+
+  // Marca el perfil indicado para animar la fila o el control solicitado y
+  // programa la limpieza automática del estado transitorio.
+  const triggerVisualFeedback = (profileId, key) => {
+    if (!profileId || !key) {
+      return;
+    }
+
+    setVisualFeedback((previous) => {
+      const next = { ...previous };
+      const entry = { ...(next[profileId] ?? {}) };
+      entry[key] = true;
+      next[profileId] = entry;
+      return next;
+    });
+
+    const mapKey = `${profileId}:${key}`;
+    const existingTimeout = effectTimeoutsRef.current.get(mapKey);
+    if (existingTimeout) {
+      clearTimeout(existingTimeout);
+    }
+
+    const timeoutId = setTimeout(() => {
+      setVisualFeedback((previous) => {
+        const next = { ...previous };
+        const entry = { ...(next[profileId] ?? {}) };
+        delete entry[key];
+        if (Object.keys(entry).length === 0) {
+          delete next[profileId];
+        } else {
+          next[profileId] = entry;
+        }
+        return next;
+      });
+      effectTimeoutsRef.current.delete(mapKey);
+    }, 700);
+
+    effectTimeoutsRef.current.set(mapKey, timeoutId);
+  };
+
+  useEffect(() => {
+    const timeouts = effectTimeoutsRef.current;
+    return () => {
+      timeouts.forEach((timeoutId) => {
+        clearTimeout(timeoutId);
+      });
+      timeouts.clear();
+    };
+  }, []);
+
   return (
     <div className={`${layoutStyles.page} ${styles.followingPage}`}>
       <div className={`${layoutStyles.layout} ${styles.followingLayout}`}>
@@ -203,7 +289,14 @@ export default function SiguiendoPage({
             <section className={styles.mainPanel} aria-label="Perfiles que sigues">
               <ul className={styles.profileList}>
                 {profiles.map((profile) => (
-                  <li key={profile.id} className={styles.profileItem}>
+                  <li
+                    key={profile.id}
+                    className={styles.profileItem}
+                    data-row-flash={
+                      visualFeedback[profile.id]?.following ? "true" : "false"
+                    }
+                    onClick={(event) => handleRowClick(event, profile)}
+                  >
                     <button
                       type="button"
                       className={styles.profileIdentityButton}
@@ -212,13 +305,22 @@ export default function SiguiendoPage({
                       <span
                         className={`${avatarIndicatorStyles.wrapper} ${styles.profileAvatarWrapper}`.trim()}
                       >
-                        <span
-                          className={styles.profileAvatar}
-                          style={{ "--avatar-color": profile.avatarColor }}
-                          aria-hidden="true"
-                        >
-                          {profile.initials}
-                        </span>
+                        {profile.avatarUrl ? (
+                          <img
+                            className={styles.profileAvatarImage}
+                            src={profile.avatarUrl}
+                            alt={`Avatar de ${profile.displayName}`}
+                            loading="lazy"
+                          />
+                        ) : (
+                          <span
+                            className={styles.profileAvatarInitials}
+                            style={{ "--avatar-color": profile.avatarColor }}
+                            aria-hidden="true"
+                          >
+                            {profile.initials}
+                          </span>
+                        )}
                         {profile.hasUnseenContent && profile.isFollowing ? (
                           <>
                             <span
@@ -235,11 +337,17 @@ export default function SiguiendoPage({
                       <span className={styles.profileText}>
                         <span className={styles.profileName}>{profile.displayName}</span>
                         <span className={styles.profileHandle}>{profile.handle}</span>
-                        <span className={styles.profileMeta}>
-                          {profile.followerLabel}
-                        </span>
                         {profile.summary ? (
                           <span className={styles.profileSummary}>{profile.summary}</span>
+                        ) : null}
+                        {profile.tags.length > 0 ? (
+                          <ul className={tagStyles.tagList}>
+                            {profile.tags.map((tag) => (
+                              <li key={tag} className={tagStyles.tagItem}>
+                                {tag}
+                              </li>
+                            ))}
+                          </ul>
                         ) : null}
                       </span>
                     </button>
@@ -252,6 +360,12 @@ export default function SiguiendoPage({
                         aria-pressed={profile.notificationsEnabled}
                         disabled={!profile.isFollowing}
                         data-active={profile.notificationsEnabled}
+                        data-flash={
+                          visualFeedback[profile.id]?.notifications
+                            ? "true"
+                            : "false"
+                        }
+                        data-following-control="true"
                       >
                         <i
                           className={`fa-solid ${
@@ -270,8 +384,12 @@ export default function SiguiendoPage({
                         className={styles.profileFollowButton}
                         onClick={() => handleToggleFollowing(profile.id)}
                         data-following={profile.isFollowing}
+                        data-flash={
+                          visualFeedback[profile.id]?.following ? "true" : "false"
+                        }
+                        data-following-control="true"
                       >
-                        {profile.isFollowing ? "Dejar de seguir" : "Volver a seguir"}
+                        {profile.isFollowing ? "Dejar de seguir" : "Seguir"}
                       </button>
                     </div>
                   </li>
