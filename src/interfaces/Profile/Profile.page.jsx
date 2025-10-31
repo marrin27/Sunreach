@@ -40,6 +40,9 @@ export default function ProfilePage({
   const [searchValue, setSearchValue] = useState("");
   // Identificador de la publicación cuyo detalle se está consultando dentro del perfil.
   const [selectedPostId, setSelectedPostId] = useState(null);
+  // Determina si se ha abierto el panel de detalle para condicionar los efectos
+  // del scroll y ocultar el timeline cuando la conversación toma el control.
+  const isDetailOpen = selectedPostId != null;
 
   // Normalizamos el identificador para garantizar que todas las rutas internas
   // utilizan el mismo formato de manejos (con @ y en minúsculas).
@@ -85,6 +88,10 @@ export default function ProfilePage({
 
   // Seguimos el desplazamiento interno para mantener el valor actualizado.
   useEffect(() => {
+    if (isDetailOpen) {
+      return undefined;
+    }
+
     const node = scrollAreaRef.current;
     if (!node) {
       return undefined;
@@ -100,11 +107,15 @@ export default function ProfilePage({
     return () => {
       node.removeEventListener("scroll", handleScroll);
     };
-  }, []);
+  }, [isDetailOpen]);
 
   // Restauramos la posición almacenada cada vez que el identificador cambia o
   // la vista vuelve a ser visible.
   useLayoutEffect(() => {
+    if (isDetailOpen) {
+      return undefined;
+    }
+
     const node = scrollAreaRef.current;
     if (!node) {
       return undefined;
@@ -125,7 +136,7 @@ export default function ProfilePage({
     latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
 
     return undefined;
-  }, [initialScrollTop, normalizedHandle]);
+  }, [initialScrollTop, normalizedHandle, isDetailOpen]);
 
   const handleProfileOpen = useCallback(
     (profileData) => {
@@ -138,6 +149,9 @@ export default function ProfilePage({
         originView: `profile:${normalizedHandle}`,
         stateSnapshot: snapshot,
         originSection: "Perfil",
+        // Enviamos el manejador original para que la app pueda restaurar este
+        // mismo perfil cuando se cierre la navegación del perfil relacionado.
+        originProfileHandle: normalizedHandle,
       });
     },
     [onOpenProfile, rememberProfileState, normalizedHandle]
@@ -191,18 +205,11 @@ export default function ProfilePage({
     [rememberProfileState]
   );
 
-  // Cierra el panel de detalle y devuelve la vista al timeline original.
+  // Cierra el panel de detalle y devuelve la vista al timeline original. El
+  // reposicionamiento del scroll se delega en los efectos que vigilan el estado
+  // recordado para evitar saltos mientras el detalle está montado.
   const handleClosePostDetail = useCallback(() => {
     setSelectedPostId(null);
-
-    const node = scrollAreaRef.current;
-    if (!node) {
-      return;
-    }
-
-    const targetScrollTop = latestScrollTopRef.current ?? node.scrollTop ?? 0;
-    node.scrollTo({ top: targetScrollTop, behavior: "auto" });
-    latestScrollTopRef.current = targetScrollTop;
   }, []);
 
   const timelineEntries = useMemo(
@@ -222,7 +229,7 @@ export default function ProfilePage({
 
   // Resolvemos la publicación abierta comparando contra toda la cronología disponible.
   const selectedPost = useMemo(() => {
-    if (!selectedPostId) {
+    if (selectedPostId == null) {
       return null;
     }
 
@@ -299,213 +306,216 @@ export default function ProfilePage({
              * ligera y scroll interno para respetar el layout de tres columnas.
              */}
             <section className={styles.profileFeed} aria-label={`Perfil de ${profile.displayName}`}>
-              <div ref={scrollAreaRef} className={styles.scrollArea}>
-                <header className={styles.profileHeaderBar}>
-                  <button
-                    type="button"
-                    className={styles.backButton}
-                    onClick={handleBackClick}
-                    aria-label="Volver a la vista anterior"
-                  >
-                    <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                  </button>
-                  <div className={styles.headerMeta}>
-                    <span className={styles.headerTitle}>{profile.displayName}</span>
-                    <span className={styles.headerHandle}>{profile.handle}</span>
-                  </div>
-                </header>
-
-                <header className={styles.profileHero}>
-                  <div className={styles.coverWrapper}>
-                    <img
-                      className={styles.coverImage}
-                      src={profile.coverImage}
-                      alt={profile.coverAlt ?? "Imagen de cabecera del perfil"}
-                      loading="lazy"
-                    />
-                  </div>
-
-                  <div className={styles.profileSummary}>
-                    <div className={styles.summaryHeader}>
-                      <div className={styles.avatarContainer}>
-                        {profile.avatarUrl ? (
-                          <img
-                            className={styles.avatarImage}
-                            src={profile.avatarUrl}
-                            alt={`Avatar de ${profile.displayName}`}
-                            loading="lazy"
-                          />
-                        ) : (
-                          <div
-                            className={styles.avatarInitials}
-                            style={{ "--profile-accent": profile.avatarColor ?? undefined }}
-                            aria-hidden="true"
-                          >
-                            {profile.initials}
-                          </div>
-                        )}
-                      </div>
-
-                      <div className={styles.summaryActions}>
-                        <button
-                          type="button"
-                          className={styles.iconButton}
-                          aria-label="Activar notificaciones del perfil"
-                          title="Notificar nuevas publicaciones"
-                        >
-                          <i className="fa-regular fa-bell" aria-hidden="true"></i>
-                        </button>
-                        <button type="button" className={styles.followButton}>
-                          Seguir
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className={styles.summaryInfo}>
-                      <div className={styles.displayRow}>
-                        <h1 className={styles.profileName}>{profile.displayName}</h1>
-                        {profile.isVerified ? (
-                          <i
-                            className={`fa-solid fa-circle-check ${styles.verifiedIcon}`.trim()}
-                            aria-label="Cuenta verificada"
-                          ></i>
-                        ) : null}
-                      </div>
-                      <span className={styles.profileHandle}>{profile.handle}</span>
-                      <p className={styles.profileBio}>{profile.bio}</p>
-                      <ul className={styles.metaList}>
-                        <li className={styles.metaItem}>
-                          <i className="fa-solid fa-location-dot" aria-hidden="true"></i>
-                          <span>{profile.location}</span>
-                        </li>
-                        {profile.website ? (
-                          <li className={styles.metaItem}>
-                            <i className="fa-solid fa-link" aria-hidden="true"></i>
-                            <a
-                              className={styles.metaLink}
-                              href={`https://${profile.website.replace(/^https?:\/\//i, "")}`}
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              {profile.website}
-                            </a>
-                          </li>
-                        ) : null}
-                        <li className={styles.metaItem}>
-                          <i className="fa-regular fa-calendar" aria-hidden="true"></i>
-                          <span>{profile.joined}</span>
-                        </li>
-                      </ul>
-
-                      <div className={styles.statRow}>
-                        <button type="button" className={styles.statButton}>
-                          <strong>{formatNumber(profile.stats?.posts ?? 0)}</strong>
-                          <span>Publicaciones</span>
-                        </button>
-                        <button type="button" className={styles.statButton}>
-                          <strong>{formatNumber(profile.stats?.following ?? 0)}</strong>
-                          <span>Siguiendo</span>
-                        </button>
-                        <button type="button" className={styles.statButton}>
-                          <strong>{formatNumber(profile.stats?.followers ?? 0)}</strong>
-                          <span>Seguidores</span>
-                        </button>
-                        <button type="button" className={styles.statButton}>
-                          <strong>{formatNumber(profile.stats?.highlights ?? 0)}</strong>
-                          <span>Momentos</span>
-                        </button>
-                      </div>
-
-                      {hasMutualConnections ? (
-                        <div className={styles.mutualConnections}>
-                          <span>Conexiones en común:</span>
-                          {profile.mutualConnections.map((connection) => (
-                            <span key={connection.id} className={styles.mutualAvatar} aria-hidden="true">
-                              {connection.initials}
-                            </span>
-                          ))}
-                          <span>{mutualNames.join(", ")}</span>
-                        </div>
-                      ) : null}
-                    </div>
-                  </div>
-                </header>
-
-                {/*
-                 * Bloque fijo que replica la fila de búsqueda y filtros de Explorar.
-                 * Se mantiene adherido al borde superior para conservar el contexto
-                 * cuando la cronología es extensa.
-                 */}
-                <div className={styles.profileTools} aria-label="Herramientas del perfil">
-                  <form
-                    className={styles.searchRow}
-                    role="search"
-                    onSubmit={(event) => event.preventDefault()}
-                  >
+              {/*
+               * Cuando se abre una publicación sustituimos todo el panel por el
+               * detalle para replicar la experiencia existente en Inicio y otras
+               * vistas, manteniendo la consistencia en la lectura de comentarios.
+               */}
+              {selectedPost ? (
+                <PostDetailPanel
+                  className={styles.timelineDetail}
+                  post={selectedPost}
+                  onBack={handleClosePostDetail}
+                  backButtonAriaLabel="Volver al perfil"
+                  postComponentProps={{ onOpenProfile: handleProfileOpen }}
+                />
+              ) : (
+                <div ref={scrollAreaRef} className={styles.scrollArea}>
+                  <header className={styles.profileHeaderBar}>
                     <button
                       type="button"
-                      className={styles.filterButton}
-                      aria-label="Abrir filtros avanzados"
-                      title="Filtros (próximamente)"
+                      className={styles.backButton}
+                      onClick={handleBackClick}
+                      aria-label="Volver a la vista anterior"
                     >
-                      <i className="fa-solid fa-sliders" aria-hidden="true"></i>
+                      <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
                     </button>
-                    <label className={styles.searchField}>
-                      <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                      <input
-                        type="search"
-                        value={searchValue}
-                        onChange={(event) => setSearchValue(event.target.value)}
-                        placeholder="Buscar en las publicaciones"
-                        aria-label="Buscar en las publicaciones de este perfil"
+                    <div className={styles.headerMeta}>
+                      <span className={styles.headerTitle}>{profile.displayName}</span>
+                      <span className={styles.headerHandle}>{profile.handle}</span>
+                    </div>
+                  </header>
+
+                  <header className={styles.profileHero}>
+                    <div className={styles.coverWrapper}>
+                      <img
+                        className={styles.coverImage}
+                        src={profile.coverImage}
+                        alt={profile.coverAlt ?? "Imagen de cabecera del perfil"}
+                        loading="lazy"
                       />
-                    </label>
-                  </form>
-                </div>
+                    </div>
 
-                <div className={styles.timelineSection}>
-                  {selectedPost ? (
-                    <PostDetailPanel
-                      className={styles.timelineDetail}
-                      post={selectedPost}
-                      onBack={handleClosePostDetail}
-                      backButtonAriaLabel="Volver al perfil"
-                      postComponentProps={{ onOpenProfile: handleProfileOpen }}
-                    />
-                  ) : (
-                    <>
-                      {pinnedPost ? (
-                        <div className={styles.pinnedPost}>
-                          <span className={styles.pinnedBadge}>
-                            <i className="fa-solid fa-thumbtack" aria-hidden="true"></i>
-                            Fijado en la parte superior
-                          </span>
-                          <Post
-                            post={pinnedPost}
-                            onSelect={handleSelectPost}
-                            onOpenProfile={handleProfileOpen}
-                          />
+                    <div className={styles.profileSummary}>
+                      <div className={styles.summaryHeader}>
+                        <div className={styles.avatarContainer}>
+                          {profile.avatarUrl ? (
+                            <img
+                              className={styles.avatarImage}
+                              src={profile.avatarUrl}
+                              alt={`Avatar de ${profile.displayName}`}
+                              loading="lazy"
+                            />
+                          ) : (
+                            <div
+                              className={styles.avatarInitials}
+                              style={{ "--profile-accent": profile.avatarColor ?? undefined }}
+                              aria-hidden="true"
+                            >
+                              {profile.initials}
+                            </div>
+                          )}
                         </div>
-                      ) : null}
 
-                      {timelinePosts.length > 0 ? (
-                        timelinePosts.map((entry) => (
-                          <Post
-                            key={entry.id}
-                            post={entry}
-                            onSelect={handleSelectPost}
-                            onOpenProfile={handleProfileOpen}
-                          />
-                        ))
-                      ) : (
-                        <div className={styles.emptyMessage}>
-                          Aún no hay actividad pública para mostrar.
+                        <div className={styles.summaryActions}>
+                          <button
+                            type="button"
+                            className={styles.iconButton}
+                            aria-label="Activar notificaciones del perfil"
+                            title="Notificar nuevas publicaciones"
+                          >
+                            <i className="fa-regular fa-bell" aria-hidden="true"></i>
+                          </button>
+                          <button type="button" className={styles.followButton}>
+                            Seguir
+                          </button>
                         </div>
-                      )}
-                    </>
-                  )}
+                      </div>
+
+                      <div className={styles.summaryInfo}>
+                        <div className={styles.displayRow}>
+                          <h1 className={styles.profileName}>{profile.displayName}</h1>
+                          {profile.isVerified ? (
+                            <i
+                              className={`fa-solid fa-circle-check ${styles.verifiedIcon}`.trim()}
+                              aria-label="Cuenta verificada"
+                            ></i>
+                          ) : null}
+                        </div>
+                        <span className={styles.profileHandle}>{profile.handle}</span>
+                        <p className={styles.profileBio}>{profile.bio}</p>
+                        <ul className={styles.metaList}>
+                          <li className={styles.metaItem}>
+                            <i className="fa-solid fa-location-dot" aria-hidden="true"></i>
+                            <span>{profile.location}</span>
+                          </li>
+                          {profile.website ? (
+                            <li className={styles.metaItem}>
+                              <i className="fa-solid fa-link" aria-hidden="true"></i>
+                              <a
+                                className={styles.metaLink}
+                                href={`https://${profile.website.replace(/^https?:\/\//i, "")}`}
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                {profile.website}
+                              </a>
+                            </li>
+                          ) : null}
+                          <li className={styles.metaItem}>
+                            <i className="fa-regular fa-calendar" aria-hidden="true"></i>
+                            <span>{profile.joined}</span>
+                          </li>
+                        </ul>
+
+                        <div className={styles.statRow}>
+                          <button type="button" className={styles.statButton}>
+                            <strong>{formatNumber(profile.stats?.posts ?? 0)}</strong>
+                            <span>Publicaciones</span>
+                          </button>
+                          <button type="button" className={styles.statButton}>
+                            <strong>{formatNumber(profile.stats?.following ?? 0)}</strong>
+                            <span>Siguiendo</span>
+                          </button>
+                          <button type="button" className={styles.statButton}>
+                            <strong>{formatNumber(profile.stats?.followers ?? 0)}</strong>
+                            <span>Seguidores</span>
+                          </button>
+                          <button type="button" className={styles.statButton}>
+                            <strong>{formatNumber(profile.stats?.highlights ?? 0)}</strong>
+                            <span>Momentos</span>
+                          </button>
+                        </div>
+
+                        {hasMutualConnections ? (
+                          <div className={styles.mutualConnections}>
+                            <span>Conexiones en común:</span>
+                            {profile.mutualConnections.map((connection) => (
+                              <span key={connection.id} className={styles.mutualAvatar} aria-hidden="true">
+                                {connection.initials}
+                              </span>
+                            ))}
+                            <span>{mutualNames.join(", ")}</span>
+                          </div>
+                        ) : null}
+                      </div>
+                    </div>
+                  </header>
+
+                  {/*
+                   * Bloque fijo que replica la fila de búsqueda y filtros de Explorar.
+                   * Se mantiene adherido al borde superior para conservar el contexto
+                   * cuando la cronología es extensa.
+                   */}
+                  <div className={styles.profileTools} aria-label="Herramientas del perfil">
+                    <form
+                      className={styles.searchRow}
+                      role="search"
+                      onSubmit={(event) => event.preventDefault()}
+                    >
+                      <button
+                        type="button"
+                        className={styles.filterButton}
+                        aria-label="Abrir filtros avanzados"
+                        title="Filtros (próximamente)"
+                      >
+                        <i className="fa-solid fa-sliders" aria-hidden="true"></i>
+                      </button>
+                      <label className={styles.searchField}>
+                        <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <input
+                          type="search"
+                          value={searchValue}
+                          onChange={(event) => setSearchValue(event.target.value)}
+                          placeholder="Buscar en las publicaciones"
+                          aria-label="Buscar en las publicaciones de este perfil"
+                        />
+                      </label>
+                    </form>
+                  </div>
+
+                  <div className={styles.timelineSection}>
+                    {pinnedPost ? (
+                      <div className={styles.pinnedPost}>
+                        <span className={styles.pinnedBadge}>
+                          <i className="fa-solid fa-thumbtack" aria-hidden="true"></i>
+                          Fijado en la parte superior
+                        </span>
+                        <Post
+                          post={pinnedPost}
+                          onSelect={handleSelectPost}
+                          onOpenProfile={handleProfileOpen}
+                        />
+                      </div>
+                    ) : null}
+
+                    {timelinePosts.length > 0 ? (
+                      timelinePosts.map((entry) => (
+                        <Post
+                          key={entry.id}
+                          post={entry}
+                          onSelect={handleSelectPost}
+                          onOpenProfile={handleProfileOpen}
+                        />
+                      ))
+                    ) : (
+                      <div className={styles.emptyMessage}>
+                        Aún no hay actividad pública para mostrar.
+                      </div>
+                    )}
+                  </div>
                 </div>
-              </div>
+              )}
             </section>
           </div>
 

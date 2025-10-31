@@ -164,7 +164,7 @@ export default function App() {
         return;
       }
 
-      const { originView, originSection, stateSnapshot } = options;
+      const { originView, originSection, stateSnapshot, originProfileHandle } = options;
       if (originView && stateSnapshot) {
         rememberViewState(originView, stateSnapshot);
       }
@@ -173,8 +173,18 @@ export default function App() {
         typeof originSection === "string" && originSection.trim()
           ? originSection
           : activeSection;
+      // Cuando un perfil abre a otro perfil relacionado guardamos el identificador
+      // original para poder volver exactamente al mismo usuario y restaurar su
+      // desplazamiento anterior en lugar de regresar a la vista de inicio.
+      const resolvedOriginProfileHandle =
+        resolvedOriginSection === "Perfil"
+          ? normalizeProfileHandle(
+              originProfileHandle ?? activeProfileHandle ?? CURRENT_PROFILE_HANDLE
+            )
+          : null;
       setProfileReturnInfo({
         section: resolvedOriginSection,
+        profileHandle: resolvedOriginProfileHandle,
       });
 
       setActiveSection("Perfil");
@@ -182,15 +192,27 @@ export default function App() {
       setActiveProfileHandle(normalized);
       setProfileFallbackData(profileInput);
     },
-    [rememberViewState, activeSection]
+    [rememberViewState, activeSection, activeProfileHandle]
   );
 
   const handleCloseProfile = useCallback(() => {
+    const returnSection = profileReturnInfo?.section;
+    const returnHandle = profileReturnInfo?.profileHandle;
+
+    if (returnSection === "Perfil" && returnHandle) {
+      // Al regresar desde un perfil relacionado reabrimos el perfil de origen para
+      // mantener el historial y el estado de scroll exactamente como se dejó.
+      setActiveProfileHandle(returnHandle);
+      setProfileFallbackData(getProfileByHandle(returnHandle));
+      setProfileReturnInfo(null);
+      return;
+    }
+
     setActiveProfileHandle(null);
     setProfileFallbackData(null);
 
-    if (profileReturnInfo?.section) {
-      setActiveSection(profileReturnInfo.section);
+    if (returnSection) {
+      setActiveSection(returnSection);
     } else {
       setActiveSection("Inicio");
     }
