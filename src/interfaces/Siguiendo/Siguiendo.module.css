@@ -16,7 +16,7 @@
 .mainPanel {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 28px;
   padding: 32px;
   border: 1px solid var(--border-color);
   border-radius: 32px;
@@ -27,52 +27,23 @@
 .mainHeader {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 6px;
 }
 
-.titleRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.titleRow h1 {
+.mainKicker {
   margin: 0;
-  font-size: 1.6rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+}
+
+.mainTitle {
+  margin: 0;
+  font-size: 1.55rem;
   font-weight: 800;
   color: var(--secondary-color);
-}
-
-.manageButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  border: 1px solid rgba(37, 99, 235, 0.38);
-  background: rgba(37, 99, 235, 0.12);
-  color: #1d4ed8;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.manageButton:hover,
-.manageButton:focus-visible {
-  transform: translateY(-1px);
-  box-shadow: 0 18px 36px rgba(37, 99, 235, 0.22);
-}
-
-.manageButton i {
-  font-size: 0.95rem;
-}
-
-.mainDescription {
-  margin: 0;
-  font-size: 1rem;
-  color: var(--muted-text);
 }
 
 .channelList {
@@ -86,141 +57,134 @@
 
 .channelCard {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto 1px minmax(0, 1fr);
+  align-items: stretch;
   gap: 20px;
-  padding: 22px 24px;
-  border-radius: 28px;
+  width: 100%;
+  padding: 20px 24px;
   border: 1px solid rgba(15, 23, 42, 0.08);
-  background-color: rgba(248, 250, 252, 0.72);
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  border-radius: 28px;
+  background-color: #ffffff;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.channelCard:hover,
-.channelCard:focus-within {
+.channelCard:hover {
   transform: translateY(-2px);
-  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.12);
+}
+
+.channelCard:focus-visible {
+  outline: none;
+  border-color: rgba(37, 99, 235, 0.45);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18);
 }
 
 .channelAvatar {
-  width: 64px;
-  height: 64px;
-  border-radius: 22px;
-  display: flex;
+  width: 56px;
+  height: 56px;
+  border-radius: 20px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.4rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: #ffffff;
   background-color: var(--avatar-color, #2563eb);
-  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.2);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.18);
+}
+
+.channelDivider {
+  width: 1px;
+  border-radius: 999px;
+  background-color: rgba(15, 23, 42, 0.1);
+  margin-block: -10px;
 }
 
 .channelBody {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
+  min-width: 0;
 }
 
 .channelHeader {
   display: flex;
   justify-content: space-between;
-  gap: 18px;
+  align-items: flex-start;
   flex-wrap: wrap;
+  gap: 16px;
 }
 
-.channelMeta {
+.channelIdentity {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
+  min-width: 0;
 }
 
 .channelName {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: 1.12rem;
   font-weight: 700;
   color: var(--secondary-color);
 }
 
 .channelHandle {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   color: var(--muted-text);
 }
 
-.channelStats {
-  font-size: 0.9rem;
-  color: var(--muted-text);
+.channelActivity {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #2563eb;
+  background-color: rgba(37, 99, 235, 0.12);
+  white-space: nowrap;
 }
 
 .channelDescription {
   margin: 0;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   line-height: 1.5;
   color: var(--secondary-color);
 }
 
-.channelFooter {
+.channelMeta {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.channelUpdate {
-  font-size: 0.9rem;
+.channelStats {
+  font-size: 0.86rem;
   color: var(--muted-text);
 }
 
-.profileButton {
-  display: inline-flex;
-  align-items: center;
+.channelTags {
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  padding: 8px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.channelTags li {
+  padding: 6px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(37, 99, 235, 0.4);
-  background-color: rgba(37, 99, 235, 0.08);
-  color: #1d4ed8;
+  font-size: 0.82rem;
   font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  color: #0f172a;
+  background-color: rgba(15, 23, 42, 0.08);
 }
 
-.profileButton i {
-  font-size: 0.9rem;
-}
-
-.profileButton:hover,
-.profileButton:focus-visible {
-  transform: translateY(-1px);
-  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.2);
-  border-color: rgba(37, 99, 235, 0.6);
-}
-
-.subscriptionButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 18px;
-  border-radius: 999px;
-  border: 1px solid rgba(22, 163, 74, 0.5);
-  background-color: rgba(22, 163, 74, 0.16);
-  color: #15803d;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.subscriptionButton i {
-  font-size: 0.9rem;
-}
-
-.subscriptionButton:hover,
-.subscriptionButton:focus-visible {
-  transform: translateY(-1px);
-  box-shadow: 0 14px 30px rgba(22, 163, 74, 0.22);
-}
-
-/* Panel lateral inspirado en el home. */
 .insightCard {
   display: flex;
   flex-direction: column;
@@ -253,11 +217,11 @@
   font-size: 0.9rem;
   font-weight: 600;
   color: #2563eb;
+  text-decoration: none;
   background: none;
   border: none;
   padding: 0;
   cursor: pointer;
-  text-decoration: none;
 }
 
 .insightLink:hover,
@@ -273,6 +237,9 @@
   display: flex;
   flex-direction: column;
   gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .trendItem {
@@ -300,12 +267,12 @@
 .suggestionList {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .suggestionItem {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto 1fr auto;
   gap: 14px;
   align-items: center;
   padding: 0;
@@ -374,35 +341,30 @@
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.suggestionItem:hover .suggestionAction,
-.suggestionItem:focus-visible .suggestionAction {
+.suggestionAction:hover,
+.suggestionAction:focus-visible {
   transform: translateY(-1px);
-  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.16);
+  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.2);
   border-color: rgba(37, 99, 235, 0.6);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
+  .channelCard {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .channelDivider {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
   .mainPanel {
     padding: 24px;
   }
 
   .channelCard {
-    grid-template-columns: 1fr;
-  }
-
-  .channelAvatar {
-    width: 56px;
-    height: 56px;
-    border-radius: 20px;
-  }
-}
-
-@media (max-width: 600px) {
-  .titleRow h1 {
-    font-size: 1.4rem;
-  }
-
-  .manageButton {
-    padding: 8px 16px;
+    padding: 18px 20px;
   }
 }

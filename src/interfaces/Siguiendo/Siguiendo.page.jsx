@@ -90,11 +90,6 @@ export default function SiguiendoPage({
     onLogout?.();
   };
 
-  // Simula la apertura de un gestor de suscripciones hasta contar con la integración real.
-  const handleManageSubscriptions = () => {
-    console.info("Abrir gestor de siguiendo");
-  };
-
   // Permite abrir el perfil de cualquiera de los medios listados reutilizando la navegación global.
   const handleOpenProfile = (channel) => {
     if (!channel) {
@@ -132,28 +127,23 @@ export default function SiguiendoPage({
         >
           <div className={threeColumnStyles.threeColumnMain}>
             <section className={styles.mainPanel} aria-labelledby="following-heading">
-              <header className={styles.mainHeader}>
-                <div className={styles.titleRow}>
-                  <h1 id="following-heading">Siguiendo</h1>
-                  <button
-                    type="button"
-                    className={styles.manageButton}
-                    onClick={handleManageSubscriptions}
-                  >
-                    <i className="fa-solid fa-gear" aria-hidden="true"></i>
-                    <span>Gestionar suscripciones</span>
-                  </button>
-                </div>
-                <p className={styles.mainDescription}>
-                  Descubre lo más reciente de los canales a los que te has suscrito
-                  y mantén tu feed de noticias centrado en lo que te interesa.
-                </p>
-              </header>
+              <div className={styles.mainHeader}>
+                <p className={styles.mainKicker}>Resumen de fuentes activas</p>
+                <h1 id="following-heading" className={styles.mainTitle}>
+                  Siguiendo
+                </h1>
+              </div>
 
               <ul className={styles.channelList}>
                 {FOLLOWING_CHANNELS.map((channel) => (
                   <li key={channel.id}>
-                    <article className={styles.channelCard} aria-labelledby={`channel-${channel.id}`}>
+                    {/* Cada tarjeta se comporta como un botón para abrir directamente la ficha del medio. */}
+                    <button
+                      type="button"
+                      className={styles.channelCard}
+                      onClick={() => handleOpenProfile(channel)}
+                      aria-labelledby={`channel-${channel.id}`}
+                    >
                       <span
                         className={styles.channelAvatar}
                         style={{ "--avatar-color": channel.avatarColor }}
@@ -161,36 +151,28 @@ export default function SiguiendoPage({
                       >
                         {channel.initials}
                       </span>
+                      <span className={styles.channelDivider} aria-hidden="true"></span>
                       <div className={styles.channelBody}>
                         <div className={styles.channelHeader}>
-                          <div className={styles.channelMeta}>
+                          <div className={styles.channelIdentity}>
                             <h2 id={`channel-${channel.id}`} className={styles.channelName}>
                               {channel.displayName}
                             </h2>
                             <span className={styles.channelHandle}>{channel.handle}</span>
-                            <span className={styles.channelStats}>
-                              {channel.subscriberCountLabel}
-                            </span>
                           </div>
-                          <button type="button" className={styles.subscriptionButton}>
-                            <i className="fa-solid fa-check" aria-hidden="true"></i>
-                            <span>Suscrito</span>
-                          </button>
+                          <span className={styles.channelActivity}>{channel.activityLabel}</span>
                         </div>
                         <p className={styles.channelDescription}>{channel.description}</p>
-                        <div className={styles.channelFooter}>
-                          <span className={styles.channelUpdate}>{channel.updateSummary}</span>
-                          <button
-                            type="button"
-                            className={styles.profileButton}
-                            onClick={() => handleOpenProfile(channel)}
-                          >
-                            <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                            <span>Ver perfil</span>
-                          </button>
+                        <div className={styles.channelMeta}>
+                          <span className={styles.channelStats}>{channel.subscriberCountLabel}</span>
+                          <ul className={styles.channelTags} aria-label="Ámbitos habituales">
+                            {channel.focusAreas.map((area) => (
+                              <li key={`${channel.id}-${area}`}>{area}</li>
+                            ))}
+                          </ul>
                         </div>
                       </div>
-                    </article>
+                    </button>
                   </li>
                 ))}
               </ul>
@@ -224,8 +206,12 @@ export default function SiguiendoPage({
                 <h2 id="following-suggestions-title" className={styles.insightTitle}>
                   Sugerencias para seguir
                 </h2>
-                <button type="button" className={styles.insightLink} onClick={handleManageSubscriptions}>
-                  Ver todas
+                <button
+                  type="button"
+                  className={styles.insightLink}
+                  onClick={() => handleNavigate("Explorar")}
+                >
+                  Explorar fuentes
                   <i className="fa-solid fa-users" aria-hidden="true"></i>
                 </button>
               </div>
@@ -247,7 +233,7 @@ export default function SiguiendoPage({
                       <span className={styles.suggestionHandle}>{suggestion.handle}</span>
                       <span className={styles.suggestionReason}>{suggestion.reason}</span>
                     </div>
-                    <span className={styles.suggestionAction}>Ver perfil</span>
+                    <span className={styles.suggestionAction}>Abrir ficha</span>
                   </button>
                 ))}
               </div>
