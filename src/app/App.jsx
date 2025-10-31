@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import HomePage from "../interfaces/Home";
 import ExplorePage from "../interfaces/Explore";
+import SiguiendoPage from "../interfaces/Siguiendo";
 import ProfilePage from "../interfaces/Profile";
 // Importamos la vista de detalle perteneciente a Explorar para mantener la
 // navegación encapsulada dentro de la misma interfaz.
@@ -30,6 +31,7 @@ export default function App() {
   // Estados iniciales con los que se recuperan las vistas cuando aún no tienen historial.
   const defaultHomeState = { scrollTop: 0 };
   const defaultExploreState = { activeTab: "para-ti", scrollTop: 0 };
+  const defaultFollowingState = { scrollTop: 0 };
   const defaultTrendState = { scrollTop: 0 };
   // La vista de perfil únicamente necesita recordar la posición del scroll
   // central para restaurarla cuando se navega desde/hacia otras secciones.
@@ -265,6 +267,20 @@ export default function App() {
           initialActiveTab={exploreViewState.activeTab}
           initialScrollTop={exploreViewState.scrollTop}
           onRememberState={handleRememberExploreState}
+        />
+      );
+    }
+
+    if (activeSection === "Siguiendo") {
+      const followingViewState = getViewState("following", defaultFollowingState);
+
+      return (
+        <SiguiendoPage
+          {...sharedProps}
+          initialScrollTop={followingViewState.scrollTop ?? 0}
+          onRememberState={(snapshot) =>
+            rememberViewState("following", snapshot)
+          }
         />
       );
     }
