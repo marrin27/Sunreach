@@ -50,7 +50,7 @@ function SubscriptionBar({
           onClick={onOpenAll}
         >
           <i className="fa-solid fa-rectangle-list" aria-hidden="true"></i>
-          <span>Seguidos</span>
+          <span>Siguiendo</span>
         </button>
       </div>
     );
@@ -87,7 +87,7 @@ function SubscriptionBar({
         onClick={onOpenAll}
       >
         <i className="fa-solid fa-rectangle-list" aria-hidden="true"></i>
-        <span>Seguidos</span>
+        <span>Siguiendo</span>
       </button>
     </div>
   );
@@ -374,7 +374,7 @@ export default function HomePage({
   };
 
   const handleNavClick = (label) => {
-    if (label === "Inicio" || label === "Explorar") {
+    if (label === "Inicio" || label === "Explorar" || label === "Siguiendo") {
       rememberHomeState();
       onNavigateSection?.(label);
       return;
@@ -639,7 +639,10 @@ export default function HomePage({
   };
 
   const handleOpenSubscriptionsPanel = () => {
-    console.info("Abrir listado completo de seguidos");
+    // Conservamos la posición actual antes de navegar para garantizar que al
+    // regresar desde "Siguiendo" la portada recupere el mismo punto de lectura.
+    rememberHomeState();
+    onNavigateSection?.("Siguiendo");
   };
 
   const hasAttachments = mediaItems.length > 0 || linkItems.length > 0;
