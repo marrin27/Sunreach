@@ -13,6 +13,7 @@ import styles from "./Profile.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
+import tagStyles from "../../shared/styles/ProfileTags.module.css";
 import { formatNumber } from "../../shared/utils/date";
 import {
   CURRENT_PROFILE_HANDLE,
@@ -248,9 +249,10 @@ export default function ProfilePage({
     }
   }, [timelineEntries, selectedPostId]);
 
-  const mutualConnections = profile?.mutualConnections ?? [];
-  const mutualNames = mutualConnections.map((connection) => connection.displayName);
-  const hasMutualConnections = mutualNames.length > 0;
+  // Etiquetas temáticas asociadas al perfil. Se utilizan para conectar Siguiendo
+  // con la ficha detallada sin perder consistencia narrativa.
+  const profileTags = Array.isArray(profile?.tags) ? profile.tags : [];
+  const hasProfileTags = profileTags.length > 0;
 
   if (!profile) {
     return (
@@ -437,15 +439,16 @@ export default function ProfilePage({
                           </button>
                         </div>
 
-                        {hasMutualConnections ? (
-                          <div className={styles.mutualConnections}>
-                            <span>Conexiones en común:</span>
-                            {profile.mutualConnections.map((connection) => (
-                              <span key={connection.id} className={styles.mutualAvatar} aria-hidden="true">
-                                {connection.initials}
-                              </span>
-                            ))}
-                            <span>{mutualNames.join(", ")}</span>
+                        {hasProfileTags ? (
+                          <div className={styles.tagSection}>
+                            <span className={styles.tagSectionLabel}>Coberturas destacadas</span>
+                            <ul className={tagStyles.tagList}>
+                              {profileTags.map((tag) => (
+                                <li key={`${profile.id}-${tag}`} className={tagStyles.tagItem}>
+                                  {tag}
+                                </li>
+                              ))}
+                            </ul>
                           </div>
                         ) : null}
                       </div>
