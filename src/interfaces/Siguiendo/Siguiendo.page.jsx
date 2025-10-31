@@ -3,7 +3,6 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
-import tagStyles from "../../shared/styles/ProfileTags.module.css";
 import styles from "./Siguiendo.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import {
@@ -88,6 +87,10 @@ export default function SiguiendoPage({
   // Registro en memoria de qué perfiles deben animar su fila o controles tras
   // un cambio de estado reciente (seguir/notificaciones).
   const [visualFeedback, setVisualFeedback] = useState({});
+  // Identificador del perfil para el que se está solicitando confirmación al
+  // dejar de seguirlo. Mantener solo el id evita desincronizaciones si cambian
+  // otros datos del perfil mientras el modal está abierto.
+  const [pendingUnfollowId, setPendingUnfollowId] = useState(null);
 
   const profileDefaults = useMemo(() => {
     const defaults = new Map();
@@ -113,10 +116,16 @@ export default function SiguiendoPage({
           // reutilizar los datos compartidos entre Home, Siguiendo y Profile.
           isFollowing,
           notificationsEnabled,
-          tags: Array.isArray(profile.tags) ? profile.tags : [],
         };
       }),
     [profilePreferences]
+  );
+
+  // Perfil completo asociado al id pendiente de confirmación. Se recalcula al
+  // cambiar la lista para que el modal muestre datos actualizados.
+  const pendingUnfollowProfile = useMemo(
+    () => profiles.find((profile) => profile.id === pendingUnfollowId) ?? null,
+    [pendingUnfollowId, profiles]
   );
 
   const handleNavigate = (section) => {
@@ -150,27 +159,15 @@ export default function SiguiendoPage({
     triggerVisualFeedback(profileId, "notifications");
   };
 
-  const handleToggleFollowing = (profileId) => {
-    const currentPreferences = profilePreferences[profileId] ?? {};
-    const isCurrentlyFollowing = currentPreferences.isFollowing !== false;
-
-    if (isCurrentlyFollowing) {
-      const shouldUnfollow = window.confirm(
-        "¿Seguro que quieres dejar de seguir este perfil?"
-      );
-
-      if (!shouldUnfollow) {
-        return;
-      }
-    }
-
+  // Aplica el estado de seguimiento indicado conservando las preferencias de
+  // avisos cuando se vuelve a seguir a alguien.
+  const updateFollowingState = (profileId, nextIsFollowing) => {
     setProfilePreferences((previous) => {
       const current = previous[profileId] ?? {};
       const defaults = profileDefaults.get(profileId) ?? {
         notificationsEnabled: true,
       };
-      const isFollowingBefore = current.isFollowing !== false;
-      const nextIsFollowing = !isFollowingBefore;
+
       const nextNotificationsEnabled = nextIsFollowing
         ? current.notificationsEnabled ?? defaults.notificationsEnabled
         : false;
@@ -185,6 +182,35 @@ export default function SiguiendoPage({
       };
     });
     triggerVisualFeedback(profileId, "following");
+  };
+
+  // Solicita confirmación si ya se seguía el perfil; en caso contrario activa
+  // el seguimiento directamente para mantener la interacción fluida.
+  const handleToggleFollowing = (profileId) => {
+    const currentPreferences = profilePreferences[profileId] ?? {};
+    const isCurrentlyFollowing = currentPreferences.isFollowing !== false;
+
+    if (isCurrentlyFollowing) {
+      setPendingUnfollowId(profileId);
+      return;
+    }
+
+    updateFollowingState(profileId, true);
+  };
+
+  // Cancela el cuadro de confirmación y mantiene el estado original.
+  const handleCancelUnfollow = () => {
+    setPendingUnfollowId(null);
+  };
+
+  // Confirma la acción pendiente y aplica el cambio de estado solicitado.
+  const handleConfirmUnfollow = () => {
+    if (!pendingUnfollowId) {
+      return;
+    }
+
+    updateFollowingState(pendingUnfollowId, false);
+    setPendingUnfollowId(null);
   };
 
   const handleOpenProfile = (profile) => {
@@ -269,6 +295,24 @@ export default function SiguiendoPage({
     };
   }, []);
 
+  // Permite cerrar el modal pulsando Escape para mantener la accesibilidad.
+  useEffect(() => {
+    if (!pendingUnfollowId) {
+      return undefined;
+    }
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setPendingUnfollowId(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [pendingUnfollowId]);
+
   return (
     <div className={`${layoutStyles.page} ${styles.followingPage}`}>
       <div className={`${layoutStyles.layout} ${styles.followingLayout}`}>
@@ -340,19 +384,10 @@ export default function SiguiendoPage({
                         {profile.summary ? (
                           <span className={styles.profileSummary}>{profile.summary}</span>
                         ) : null}
-                        {profile.tags.length > 0 ? (
-                          <ul className={tagStyles.tagList}>
-                            {profile.tags.map((tag) => (
-                              <li key={tag} className={tagStyles.tagItem}>
-                                {tag}
-                              </li>
-                            ))}
-                          </ul>
-                        ) : null}
                       </span>
                     </button>
 
-                    <div className={styles.profileControls}>
+                    <div className={styles.profileControls} data-following-control="true">
                       <button
                         type="button"
                         className={styles.profileToggle}
@@ -464,6 +499,44 @@ export default function SiguiendoPage({
           </aside>
         </div>
       </div>
+      {/* Modal de confirmación específico de Siguiendo para replicar el estilo */}
+      {pendingUnfollowProfile ? (
+        <div className={styles.confirmOverlay} role="presentation">
+          <div
+            className={styles.confirmModal}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="unfollow-confirm-title"
+            aria-describedby="unfollow-confirm-description"
+          >
+            <header className={styles.confirmHeader}>
+              <h2 id="unfollow-confirm-title" className={styles.confirmTitle}>
+                Dejar de seguir a {pendingUnfollowProfile.displayName}
+              </h2>
+            </header>
+            <p id="unfollow-confirm-description" className={styles.confirmMessage}>
+              Esta acción detendrá los avisos y la actividad destacada de este perfil en tu inicio.
+              Podrás volver a seguirlo en cualquier momento desde su ficha.
+            </p>
+            <div className={styles.confirmActions}>
+              <button
+                type="button"
+                className={styles.confirmSecondaryButton}
+                onClick={handleCancelUnfollow}
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                className={styles.confirmPrimaryButton}
+                onClick={handleConfirmUnfollow}
+              >
+                Dejar de seguir
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
