@@ -1,7 +1,8 @@
 export const NAV_ITEMS = [
   { icon: "fa-solid fa-house", label: "Inicio" },
   { icon: "fa-solid fa-hashtag", label: "Explorar" },
-  { icon: "fa-regular fa-bell", label: "Notificaciones" },
+  // El icono representa la nueva vista con el resumen de medios que se están siguiendo.
+  { icon: "fa-solid fa-user-check", label: "Siguiendo" },
   { icon: "fa-regular fa-envelope", label: "Mensajes" },
   { icon: "fa-regular fa-bookmark", label: "Guardados" },
   { icon: "fa-solid fa-rectangle-list", label: "Listas" },

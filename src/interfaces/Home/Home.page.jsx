@@ -50,7 +50,7 @@ function SubscriptionBar({
           onClick={onOpenAll}
         >
           <i className="fa-solid fa-rectangle-list" aria-hidden="true"></i>
-          <span>Seguidos</span>
+          <span>Siguiendo</span>
         </button>
       </div>
     );
@@ -87,7 +87,7 @@ function SubscriptionBar({
         onClick={onOpenAll}
       >
         <i className="fa-solid fa-rectangle-list" aria-hidden="true"></i>
-        <span>Seguidos</span>
+        <span>Siguiendo</span>
       </button>
     </div>
   );
@@ -639,7 +639,7 @@ export default function HomePage({
   };
 
   const handleOpenSubscriptionsPanel = () => {
-    console.info("Abrir listado completo de seguidos");
+    console.info("Abrir listado completo de siguiendo");
   };
 
   const hasAttachments = mediaItems.length > 0 || linkItems.length > 0;
