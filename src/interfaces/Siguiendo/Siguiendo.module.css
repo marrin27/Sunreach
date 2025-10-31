@@ -1,0 +1,355 @@
+.followingPage {
+  overflow-x: hidden;
+}
+
+.followingLayout {
+  --layout-gap: 36px;
+}
+
+.contentArea {
+  --three-column-gap: 32px;
+  --three-column-main-gap: 24px;
+  --three-column-aside-gap: 24px;
+  min-height: 0;
+}
+
+.mainPanel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-top: 1px solid var(--border-color);
+}
+
+.profileList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.profileItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 32px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.profileAvatarWrapper {
+  width: 52px;
+  height: 52px;
+}
+
+.profileAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #ffffff;
+  background-color: var(--avatar-color, #2563eb);
+}
+
+.profileIdentityButton {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  width: 100%;
+  border: none;
+  background: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+
+.profileIdentityButton:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 4px;
+}
+
+.profileText {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.profileName {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.profileIdentityButton:hover .profileName,
+.profileIdentityButton:focus-visible .profileName {
+  text-decoration: underline;
+}
+
+.profileHandle {
+  font-size: 0.9rem;
+  color: var(--muted-text);
+}
+
+.profileMeta {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted-text);
+}
+
+.profileSummary {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--secondary-color);
+  display: block;
+}
+
+.profileControls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.profileToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: var(--muted-text);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.profileToggle[data-active="true"] {
+  border-color: rgba(37, 99, 235, 0.45);
+  background-color: rgba(37, 99, 235, 0.08);
+  color: #1d4ed8;
+}
+
+.profileToggle:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 2px;
+}
+
+.profileToggle[disabled] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.profileFollowButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--secondary-color);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.profileFollowButton:hover,
+.profileFollowButton:focus-visible {
+  border-color: rgba(37, 99, 235, 0.45);
+  background-color: rgba(37, 99, 235, 0.08);
+  color: #1d4ed8;
+}
+
+.profileFollowButton:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 2px;
+}
+
+.profileFollowButton[data-following="false"] {
+  color: var(--muted-text);
+}
+
+.insightCard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  background-color: #ffffff;
+  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.08);
+}
+
+.insightHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.insightTitle {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.insightLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #2563eb;
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.insightLink:hover,
+.insightLink:focus-visible {
+  text-decoration: underline;
+}
+
+.trendList {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trendItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted-text);
+}
+
+.trendContext {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.trendTopic {
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.trendMeta {
+  font-size: 0.9rem;
+}
+
+.suggestionList {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.suggestionItem {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.suggestionItem:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.32);
+  border-radius: 999px;
+  outline-offset: 4px;
+}
+
+.suggestionAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--avatar-color, #2563eb);
+}
+
+.suggestionMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.suggestionName {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--secondary-color);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.suggestionHandle {
+  font-size: 0.85rem;
+  color: var(--muted-text);
+}
+
+.suggestionReason {
+  font-size: 0.85rem;
+  color: var(--muted-text);
+}
+
+.suggestionAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border: 1px solid rgba(37, 99, 235, 0.4);
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1d4ed8;
+  background-color: rgba(37, 99, 235, 0.08);
+}
+
+@media (max-width: 1100px) {
+  .profileItem {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .profileControls {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+  }
+
+  .profileControls .profileFollowButton {
+    flex: 1 1 220px;
+  }
+}
+
+@media (max-width: 768px) {
+  .profileItem {
+    padding: 16px 24px;
+  }
+}
