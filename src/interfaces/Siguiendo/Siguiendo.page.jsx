@@ -200,99 +200,76 @@ export default function SiguiendoPage({
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
         >
           <div className={threeColumnStyles.threeColumnMain}>
-            <section className={styles.mainPanel} aria-labelledby="following-heading">
-              <header className={styles.mainHeader}>
-                <h1 id="following-heading" className={styles.mainTitle}>
-                  Siguiendo
-                </h1>
-                <p className={styles.mainSubtitle}>
-                  Gestiona avisos y accesos directos a tus medios verificados.
-                </p>
-              </header>
-
+            <section className={styles.mainPanel} aria-label="Perfiles que sigues">
               <ul className={styles.profileList}>
                 {profiles.map((profile) => (
                   <li key={profile.id} className={styles.profileItem}>
-                    <div className={styles.profileIdentity}>
-                      <button
-                        type="button"
-                        className={styles.profileAvatarButton}
-                        onClick={() => handleOpenProfile(profile)}
-                        aria-label={`Abrir perfil de ${profile.displayName}`}
+                    <button
+                      type="button"
+                      className={styles.profileIdentityButton}
+                      onClick={() => handleOpenProfile(profile)}
+                    >
+                      <span
+                        className={`${avatarIndicatorStyles.wrapper} ${styles.profileAvatarWrapper}`.trim()}
                       >
                         <span
-                          className={`${avatarIndicatorStyles.wrapper} ${styles.profileAvatarWrapper}`.trim()}
+                          className={styles.profileAvatar}
+                          style={{ "--avatar-color": profile.avatarColor }}
+                          aria-hidden="true"
                         >
-                          <span
-                            className={styles.profileAvatar}
-                            style={{ "--avatar-color": profile.avatarColor }}
-                            aria-hidden="true"
-                          >
-                            {profile.initials}
-                          </span>
-                          {profile.hasUnseenContent && profile.isFollowing ? (
-                            <>
-                              <span
-                                className={avatarIndicatorStyles.indicator}
-                                aria-hidden="true"
-                              ></span>
-                              <span className={avatarIndicatorStyles.visuallyHidden}>
-                                {`${profile.displayName} tiene publicaciones nuevas`}
-                              </span>
-                            </>
-                          ) : null}
+                          {profile.initials}
                         </span>
-                      </button>
-
-                      <div className={styles.profileText}>
-                        <div className={styles.profileNameRow}>
-                          <button
-                            type="button"
-                            className={styles.profileNameButton}
-                            onClick={() => handleOpenProfile(profile)}
-                            aria-label={`Abrir perfil de ${profile.displayName}`}
-                          >
-                            {profile.displayName}
-                          </button>
-                          <span className={styles.profileHandle}>{profile.handle}</span>
-                        </div>
-                        <div className={styles.profileMeta}>
-                          <span>{profile.followerLabel}</span>
-                          <span
-                            className={styles.profileStatus}
-                            data-active={profile.isFollowing}
-                          >
-                            {profile.isFollowing
-                              ? "Siguiendo"
-                              : "Ya no sigues a este medio"}
-                          </span>
-                        </div>
-                        {profile.summary ? (
-                          <p className={styles.profileSummary}>{profile.summary}</p>
+                        {profile.hasUnseenContent && profile.isFollowing ? (
+                          <>
+                            <span
+                              className={avatarIndicatorStyles.indicator}
+                              aria-hidden="true"
+                            ></span>
+                            <span className={avatarIndicatorStyles.visuallyHidden}>
+                              {`${profile.displayName} tiene publicaciones nuevas`}
+                            </span>
+                          </>
                         ) : null}
-                      </div>
-                    </div>
+                      </span>
+
+                      <span className={styles.profileText}>
+                        <span className={styles.profileName}>{profile.displayName}</span>
+                        <span className={styles.profileHandle}>{profile.handle}</span>
+                        <span className={styles.profileMeta}>
+                          {profile.followerLabel}
+                        </span>
+                        {profile.summary ? (
+                          <span className={styles.profileSummary}>{profile.summary}</span>
+                        ) : null}
+                      </span>
+                    </button>
 
                     <div className={styles.profileControls}>
                       <button
                         type="button"
-                        className={`${styles.controlButton} ${
-                          profile.notificationsEnabled
-                            ? styles.controlButtonActive
-                            : styles.controlButtonMuted
-                        }`.trim()}
+                        className={styles.profileToggle}
                         onClick={() => handleToggleNotifications(profile.id)}
                         aria-pressed={profile.notificationsEnabled}
                         disabled={!profile.isFollowing}
+                        data-active={profile.notificationsEnabled}
                       >
-                        {profile.notificationsEnabled
-                          ? "Avisos activados"
-                          : "Avisos desactivados"}
+                        <i
+                          className={`fa-solid ${
+                            profile.notificationsEnabled ? "fa-bell" : "fa-bell-slash"
+                          }`}
+                          aria-hidden="true"
+                        ></i>
+                        <span className={avatarIndicatorStyles.visuallyHidden}>
+                          {profile.notificationsEnabled
+                            ? `Desactivar avisos de ${profile.displayName}`
+                            : `Activar avisos de ${profile.displayName}`}
+                        </span>
                       </button>
                       <button
                         type="button"
-                        className={`${styles.controlButton} ${styles.controlButtonDanger}`.trim()}
+                        className={styles.profileFollowButton}
                         onClick={() => handleToggleFollowing(profile.id)}
+                        data-following={profile.isFollowing}
                       >
                         {profile.isFollowing ? "Dejar de seguir" : "Volver a seguir"}
                       </button>

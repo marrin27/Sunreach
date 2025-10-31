@@ -41,7 +41,7 @@ export const FOLLOWING_SUGGESTIONS = [
     handle: "@datosmovilidad",
     reason: "Publica tableros abiertos de transporte y tráfico en grandes ciudades",
     initials: "DM",
-    avatarColor: "#db2777",
+    avatarColor: "#0f766e",
   },
   {
     id: "rescate-costero",

@@ -30,7 +30,7 @@ export const FOLLOWING_PROFILES = [
     displayName: "Radio Costa Comunitaria",
     handle: "@RadioCosta",
     initials: "RC",
-    avatarColor: "#ea580c",
+    avatarColor: "#0f766e",
     followerCount: 31000,
     summary:
       "Emisora colaborativa que produce boletines ciudadanos sobre litoral, mareas y redes de apoyo costeras.",
