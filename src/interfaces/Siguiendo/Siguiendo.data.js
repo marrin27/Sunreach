@@ -1,103 +1,54 @@
-// Colección estática empleada por la vista de "Siguiendo" para simular los
-// medios a los que la persona usuaria está suscrita actualmente y mantener la
-// coherencia con el resto de la aplicación.
-export const FOLLOWING_CHANNELS = [
-  {
-    id: "agenciaglobal",
-    displayName: "Agencia Global",
-    handle: "@agenciaglobal",
-    subscriberCountLabel: "125 k redactoras conectadas",
-    description:
-      "Cobertura en tiempo real de alertas internacionales con énfasis en verificación ciudadana y coordinación con corresponsales comunitarios.",
-    activityLabel: "Cobertura abierta · actualizado hace 15 min",
-    focusAreas: ["Alertas urbanas", "Verificación en vivo", "Cumbres ciudadanas"],
-    initials: "AG",
-    avatarColor: "#1d4ed8",
-  },
-  {
-    id: "alerta-bilbao",
-    displayName: "Alerta Ciudadana Bilbao",
-    handle: "@BilbaoVigilante",
-    subscriberCountLabel: "58 k vecinas coordinadas",
-    description:
-      "Red vecinal que coordina avisos de movilidad, incidencias climáticas y acciones solidarias en la ría y los barrios del Gran Bilbao.",
-    activityLabel: "Reportes vecinales · última actualización hace 12 min",
-    focusAreas: ["Movilidad urbana", "Alertas climáticas", "Redes de apoyo"],
-    initials: "AB",
-    avatarColor: "#16a34a",
-  },
-  {
-    id: "radio-costa",
-    displayName: "Radio Costa Comunitaria",
-    handle: "@RadioCosta",
-    subscriberCountLabel: "31 k oyentes registrados",
-    description:
-      "Emisora colaborativa que coordina cadenas solidarias, monitorea mareas y amplifica historias de comunidades costeras.",
-    activityLabel: "Magazine local · directo cada tarde",
-    focusAreas: ["Cadenas solidarias", "Monitor de mareas", "Cultura comunitaria"],
-    initials: "RC",
-    avatarColor: "#f97316",
-  },
-  {
-    id: "movilidad-sevilla",
-    displayName: "Movilidad Sevilla",
-    handle: "@SevillaMueve",
-    subscriberCountLabel: "44 k aportes diarios",
-    description:
-      "Centro de control ciudadano para transporte público, alternativas de movilidad y avisos de eventos masivos en Andalucía.",
-    activityLabel: "Panel de incidencias · revisado hace 5 min",
-    focusAreas: ["Transporte público", "Cierres programados", "Eventos masivos"],
-    initials: "MS",
-    avatarColor: "#0ea5e9",
-  },
-];
+import { FOLLOWING_PROFILES } from "../../shared/data/following";
 
-// Tendencias informativas relacionadas con los intereses de los medios que se están siguiendo.
+export { FOLLOWING_PROFILES };
+
+// Tendencias vinculadas a la actividad de los medios seguidos. Complementan la
+// navegación hacia "Explorar" sin duplicar el panel lateral de Inicio.
 export const FOLLOWING_TRENDS = [
   {
-    id: "protocolos-lluvia",
-    context: "Coordinación",
-    topic: "Protocolos de lluvia intensa",
-    meta: "Equipos de 12 ciudades conectados",
+    id: "seguimiento-planes-inviern",
+    context: "Coberturas activas",
+    topic: "Planes de contingencia invernal",
+    meta: "4 equipos coordinando protocolos de frío",
   },
   {
-    id: "corresponsales-barrio",
-    context: "Reportes locales",
-    topic: "Corresponsales de barrio",
-    meta: "Agenda compartida para esta semana",
+    id: "radares-colaborativos",
+    context: "Verificación",
+    topic: "Paneles de radares comunitarios",
+    meta: "Actualizados por redacciones vecinales",
   },
   {
-    id: "transporte-solidario",
+    id: "movilidad-compartida",
     context: "Movilidad",
-    topic: "Transporte solidario nocturno",
-    meta: "Mapa actualizado hace 20 min",
+    topic: "Redes de movilidad compartida",
+    meta: "Nuevo mapa colaborativo disponible",
   },
 ];
 
-// Fuentes sugeridas que complementan los medios que ya se siguen.
+// Fuentes adicionales afines a las que ya se siguen desde la redacción.
 export const FOLLOWING_SUGGESTIONS = [
   {
-    id: "laracampos",
-    displayName: "Lara Campos",
-    handle: "@laracampos",
-    reason: "Coordina análisis de datos climáticos para coberturas ciudadanas",
+    id: "laboratorio-clima",
+    displayName: "Laboratorio Clima Urbano",
+    handle: "@climaurbano",
+    reason: "Comparte alertas hiperlocales sobre eventos meteorológicos extremos",
     initials: "LC",
-    avatarColor: "#8b5cf6",
+    avatarColor: "#7c3aed",
   },
   {
-    id: "datosmarcos",
-    displayName: "Marcos Datos",
-    handle: "@datosmarcos",
-    reason: "Comparte tableros abiertos con métricas de movilidad",
-    initials: "MD",
-    avatarColor: "#ec4899",
+    id: "datosmovilidad",
+    displayName: "Datos de Movilidad",
+    handle: "@datosmovilidad",
+    reason: "Publica tableros abiertos de transporte y tráfico en grandes ciudades",
+    initials: "DM",
+    avatarColor: "#db2777",
   },
   {
-    id: "an_brussels",
-    displayName: "Analítica Bruselas",
-    handle: "@an_brussels",
-    reason: "Publica alertas verificadas de instituciones europeas",
-    initials: "AB",
-    avatarColor: "#22d3ee",
+    id: "rescate-costero",
+    displayName: "Rescate Costero",
+    handle: "@rescatecostero",
+    reason: "Organiza cadenas de voluntariado para litoral y comunidades pesqueras",
+    initials: "RC",
+    avatarColor: "#0ea5e9",
   },
 ];

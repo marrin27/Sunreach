@@ -10,6 +10,7 @@ import {
 import styles from "./Home.module.css";
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
+import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
 import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
 import { formatRelativeTime } from "../../shared/utils/date";
@@ -24,9 +25,11 @@ import {
   HOME_SOURCES,
   HOME_TRENDS,
 } from "./Home.data";
+import { FOLLOWING_PROFILES } from "../../shared/data/following";
 import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
+  normalizeProfileHandle,
 } from "../../shared/data/profiles";
 
 
@@ -61,6 +64,9 @@ function SubscriptionBar({
       <div className={styles.subscriptionScroll}>
         {items.map((item) => {
           const isActive = item.id === activeId;
+          const avatarStyle = item.avatarColor
+            ? { "--avatar-color": item.avatarColor }
+            : undefined;
           return (
             <button
               key={item.id}
@@ -71,8 +77,24 @@ function SubscriptionBar({
               aria-pressed={isActive}
               onClick={() => onToggle?.(item.id)}
             >
-              <span className={styles.subscriptionAvatar} aria-hidden="true">
-                {item.initials}
+              <span
+                className={`${avatarIndicatorStyles.wrapper} ${styles.subscriptionAvatarWrapper}`.trim()}
+                style={avatarStyle}
+              >
+                <span className={styles.subscriptionAvatar} aria-hidden="true">
+                  {item.initials}
+                </span>
+                {item.hasUnseenContent ? (
+                  <>
+                    <span
+                      className={avatarIndicatorStyles.indicator}
+                      aria-hidden="true"
+                    ></span>
+                    <span className={avatarIndicatorStyles.visuallyHidden}>
+                      {`${item.displayName} tiene publicaciones nuevas`}
+                    </span>
+                  </>
+                ) : null}
               </span>
               <span className={styles.subscriptionLabel} title={item.displayName}>
                 {item.displayName}
@@ -176,6 +198,23 @@ export default function HomePage({
   const commentComposerPostRaw =
     postCollection.find((post) => post.id === commentComposerPostId) ?? null;
 
+  const followingProfileIndex = useMemo(() => {
+    const index = new Map();
+    FOLLOWING_PROFILES.forEach((profile) => {
+      if (profile.handle) {
+        index.set(
+          normalizeProfileHandle(profile.handle, profile.id),
+          profile
+        );
+      }
+      index.set(profile.id, profile);
+      if (profile.displayName) {
+        index.set(profile.displayName.toLowerCase(), profile);
+      }
+    });
+    return index;
+  }, []);
+
   const subscriptions = useMemo(() => {
     const map = new Map();
 
@@ -187,18 +226,33 @@ export default function HomePage({
 
       const initials = entry.initials
         ? entry.initials
-        : (entry.displayName ?? "?").slice(0, 2).toUpperCase();
+        : (entry.displayName ?? entry.handle ?? "Cuenta")
+            .replace('@', '')
+            .slice(0, 2)
+            .toUpperCase();
+
+      const normalizedHandle = entry.handle
+        ? normalizeProfileHandle(entry.handle, entry.id)
+        : null;
+      const datasetProfile =
+        (normalizedHandle && followingProfileIndex.get(normalizedHandle)) ||
+        followingProfileIndex.get(entry.id) ||
+        (entry.displayName
+          ? followingProfileIndex.get(entry.displayName.toLowerCase())
+          : null);
 
       map.set(key, {
         id: key,
         displayName: entry.displayName ?? entry.handle ?? "Cuenta",
         handle: entry.handle ?? null,
         initials,
+        hasUnseenContent: datasetProfile?.hasUnseenContent ?? false,
+        avatarColor: datasetProfile?.avatarColor ?? undefined,
       });
     });
 
     return Array.from(map.values());
-  }, [postCollection]);
+  }, [postCollection, followingProfileIndex]);
 
   const activeSubscription = useMemo(
     () => subscriptions.find((item) => item.id === activeSubscriptionId) ?? null,

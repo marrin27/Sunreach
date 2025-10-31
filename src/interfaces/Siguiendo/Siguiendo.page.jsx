@@ -1,14 +1,16 @@
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
+import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
 import styles from "./Siguiendo.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import {
-  FOLLOWING_CHANNELS,
+  FOLLOWING_PROFILES,
   FOLLOWING_TRENDS,
   FOLLOWING_SUGGESTIONS,
 } from "./Siguiendo.data";
+import { formatNumber } from "../../shared/utils/date";
 
 export default function SiguiendoPage({
   activeSection,
@@ -20,12 +22,9 @@ export default function SiguiendoPage({
   isProfileNavActive = false,
   initialScrollTop = 0,
 }) {
-  // El contenedor de scroll nos permite sincronizar la posición cuando la vista se abandona.
   const scrollContainerRef = useRef(null);
-  // Conservamos la última posición registrada para notificarla al desmontar el componente.
   const latestScrollTopRef = useRef(initialScrollTop ?? 0);
 
-  // Restablecemos la posición del scroll cada vez que la aplicación recuerda un punto específico.
   useLayoutEffect(() => {
     const node = scrollContainerRef.current;
     if (!node) {
@@ -49,7 +48,6 @@ export default function SiguiendoPage({
     return undefined;
   }, [initialScrollTop]);
 
-  // Escuchamos el desplazamiento para actualizar el registro local sin forzar re-renderizados.
   useEffect(() => {
     const node = scrollContainerRef.current;
     if (!node) {
@@ -68,43 +66,119 @@ export default function SiguiendoPage({
     };
   }, [initialScrollTop]);
 
-  // Al desmontar la vista compartimos la posición para que el estado se conserve en la navegación.
   useEffect(() => {
     return () => {
       onRememberState?.({ scrollTop: latestScrollTopRef.current ?? 0 });
     };
   }, [onRememberState]);
 
-  // Propaga la navegación hacia la aplicación raíz manteniendo la firma utilizada en otras vistas.
+  const [profilePreferences, setProfilePreferences] = useState(() => {
+    const initial = {};
+    FOLLOWING_PROFILES.forEach((profile) => {
+      initial[profile.id] = {
+        notificationsEnabled: profile.notificationsEnabled !== false,
+        isFollowing: true,
+      };
+    });
+    return initial;
+  });
+
+  const profileDefaults = useMemo(() => {
+    const defaults = new Map();
+    FOLLOWING_PROFILES.forEach((profile) => {
+      defaults.set(profile.id, {
+        notificationsEnabled: profile.notificationsEnabled !== false,
+      });
+    });
+    return defaults;
+  }, []);
+
+  const profiles = useMemo(
+    () =>
+      FOLLOWING_PROFILES.map((profile) => {
+        const preferences = profilePreferences[profile.id] ?? {};
+        const isFollowing = preferences.isFollowing !== false;
+        const notificationsEnabled =
+          preferences.notificationsEnabled !== false && isFollowing;
+
+        return {
+          ...profile,
+          followerLabel: `${formatNumber(profile.followerCount)} seguidores`,
+          isFollowing,
+          notificationsEnabled,
+        };
+      }),
+    [profilePreferences]
+  );
+
   const handleNavigate = (section) => {
     onNavigateSection?.(section);
   };
 
-  // Reenvía la acción del botón de "Añadir noticia" para mantener la experiencia consistente.
   const handleAddNews = () => {
     onRequestAddNews?.();
   };
 
-  // Ejecuta el cierre de sesión desde el contexto principal.
   const handleLogout = () => {
     onLogout?.();
   };
 
-  // Permite abrir el perfil de cualquiera de los medios listados reutilizando la navegación global.
-  const handleOpenProfile = (channel) => {
-    if (!channel) {
+  const handleToggleNotifications = (profileId) => {
+    setProfilePreferences((previous) => {
+      const current = previous[profileId] ?? {};
+      if (current.isFollowing === false) {
+        return previous;
+      }
+
+      const nextNotificationsEnabled = !(current.notificationsEnabled !== false);
+      return {
+        ...previous,
+        [profileId]: {
+          ...current,
+          notificationsEnabled: nextNotificationsEnabled,
+        },
+      };
+    });
+  };
+
+  const handleToggleFollowing = (profileId) => {
+    setProfilePreferences((previous) => {
+      const current = previous[profileId] ?? {};
+      const defaults = profileDefaults.get(profileId) ?? {
+        notificationsEnabled: true,
+      };
+      const isCurrentlyFollowing = current.isFollowing !== false;
+      const nextIsFollowing = !isCurrentlyFollowing;
+      const nextNotificationsEnabled = nextIsFollowing
+        ? current.notificationsEnabled ?? defaults.notificationsEnabled
+        : false;
+
+      return {
+        ...previous,
+        [profileId]: {
+          ...current,
+          isFollowing: nextIsFollowing,
+          notificationsEnabled: nextNotificationsEnabled,
+        },
+      };
+    });
+  };
+
+  const handleOpenProfile = (profile) => {
+    if (!profile) {
       return;
     }
 
     onOpenProfile?.(
       {
-        id: channel.id,
-        displayName: channel.displayName,
-        handle: channel.handle,
+        id: profile.id,
+        displayName: profile.displayName,
+        handle: profile.handle,
       },
       {
         originSection: "Siguiendo",
         originView: "following",
+        stateSnapshot: { scrollTop: latestScrollTopRef.current ?? 0 },
       }
     );
   };
@@ -127,52 +201,102 @@ export default function SiguiendoPage({
         >
           <div className={threeColumnStyles.threeColumnMain}>
             <section className={styles.mainPanel} aria-labelledby="following-heading">
-              <div className={styles.mainHeader}>
-                <p className={styles.mainKicker}>Resumen de fuentes activas</p>
+              <header className={styles.mainHeader}>
                 <h1 id="following-heading" className={styles.mainTitle}>
                   Siguiendo
                 </h1>
-              </div>
+                <p className={styles.mainSubtitle}>
+                  Gestiona avisos y accesos directos a tus medios verificados.
+                </p>
+              </header>
 
-              <ul className={styles.channelList}>
-                {FOLLOWING_CHANNELS.map((channel) => (
-                  <li key={channel.id}>
-                    {/* Cada tarjeta se comporta como un botón para abrir directamente la ficha del medio. */}
-                    <button
-                      type="button"
-                      className={styles.channelCard}
-                      onClick={() => handleOpenProfile(channel)}
-                      aria-labelledby={`channel-${channel.id}`}
-                    >
-                      <span
-                        className={styles.channelAvatar}
-                        style={{ "--avatar-color": channel.avatarColor }}
-                        aria-hidden="true"
+              <ul className={styles.profileList}>
+                {profiles.map((profile) => (
+                  <li key={profile.id} className={styles.profileItem}>
+                    <div className={styles.profileIdentity}>
+                      <button
+                        type="button"
+                        className={styles.profileAvatarButton}
+                        onClick={() => handleOpenProfile(profile)}
+                        aria-label={`Abrir perfil de ${profile.displayName}`}
                       >
-                        {channel.initials}
-                      </span>
-                      <span className={styles.channelDivider} aria-hidden="true"></span>
-                      <div className={styles.channelBody}>
-                        <div className={styles.channelHeader}>
-                          <div className={styles.channelIdentity}>
-                            <h2 id={`channel-${channel.id}`} className={styles.channelName}>
-                              {channel.displayName}
-                            </h2>
-                            <span className={styles.channelHandle}>{channel.handle}</span>
-                          </div>
-                          <span className={styles.channelActivity}>{channel.activityLabel}</span>
+                        <span
+                          className={`${avatarIndicatorStyles.wrapper} ${styles.profileAvatarWrapper}`.trim()}
+                        >
+                          <span
+                            className={styles.profileAvatar}
+                            style={{ "--avatar-color": profile.avatarColor }}
+                            aria-hidden="true"
+                          >
+                            {profile.initials}
+                          </span>
+                          {profile.hasUnseenContent && profile.isFollowing ? (
+                            <>
+                              <span
+                                className={avatarIndicatorStyles.indicator}
+                                aria-hidden="true"
+                              ></span>
+                              <span className={avatarIndicatorStyles.visuallyHidden}>
+                                {`${profile.displayName} tiene publicaciones nuevas`}
+                              </span>
+                            </>
+                          ) : null}
+                        </span>
+                      </button>
+
+                      <div className={styles.profileText}>
+                        <div className={styles.profileNameRow}>
+                          <button
+                            type="button"
+                            className={styles.profileNameButton}
+                            onClick={() => handleOpenProfile(profile)}
+                            aria-label={`Abrir perfil de ${profile.displayName}`}
+                          >
+                            {profile.displayName}
+                          </button>
+                          <span className={styles.profileHandle}>{profile.handle}</span>
                         </div>
-                        <p className={styles.channelDescription}>{channel.description}</p>
-                        <div className={styles.channelMeta}>
-                          <span className={styles.channelStats}>{channel.subscriberCountLabel}</span>
-                          <ul className={styles.channelTags} aria-label="Ámbitos habituales">
-                            {channel.focusAreas.map((area) => (
-                              <li key={`${channel.id}-${area}`}>{area}</li>
-                            ))}
-                          </ul>
+                        <div className={styles.profileMeta}>
+                          <span>{profile.followerLabel}</span>
+                          <span
+                            className={styles.profileStatus}
+                            data-active={profile.isFollowing}
+                          >
+                            {profile.isFollowing
+                              ? "Siguiendo"
+                              : "Ya no sigues a este medio"}
+                          </span>
                         </div>
+                        {profile.summary ? (
+                          <p className={styles.profileSummary}>{profile.summary}</p>
+                        ) : null}
                       </div>
-                    </button>
+                    </div>
+
+                    <div className={styles.profileControls}>
+                      <button
+                        type="button"
+                        className={`${styles.controlButton} ${
+                          profile.notificationsEnabled
+                            ? styles.controlButtonActive
+                            : styles.controlButtonMuted
+                        }`.trim()}
+                        onClick={() => handleToggleNotifications(profile.id)}
+                        aria-pressed={profile.notificationsEnabled}
+                        disabled={!profile.isFollowing}
+                      >
+                        {profile.notificationsEnabled
+                          ? "Avisos activados"
+                          : "Avisos desactivados"}
+                      </button>
+                      <button
+                        type="button"
+                        className={`${styles.controlButton} ${styles.controlButtonDanger}`.trim()}
+                        onClick={() => handleToggleFollowing(profile.id)}
+                      >
+                        {profile.isFollowing ? "Dejar de seguir" : "Volver a seguir"}
+                      </button>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -185,7 +309,11 @@ export default function SiguiendoPage({
                 <h2 id="following-trends-title" className={styles.insightTitle}>
                   Tendencias relacionadas
                 </h2>
-                <button type="button" className={styles.insightLink} onClick={() => handleNavigate("Explorar")}>
+                <button
+                  type="button"
+                  className={styles.insightLink}
+                  onClick={() => handleNavigate("Explorar")}
+                >
                   Ver más
                   <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                 </button>

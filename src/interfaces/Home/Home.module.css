@@ -350,6 +350,13 @@
   z-index: -1;
 }
 
+.subscriptionAvatarWrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .subscriptionAvatar {
   display: inline-flex;
   align-items: center;

@@ -1,4 +1,3 @@
-/* Estilos específicos de la página de "Siguiendo" manteniendo la identidad visual general. */
 .followingPage {
   overflow-x: hidden;
 }
@@ -11,178 +10,211 @@
   --three-column-gap: 32px;
   --three-column-main-gap: 24px;
   --three-column-aside-gap: 24px;
+  min-height: 0;
 }
 
 .mainPanel {
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  padding: 32px;
-  border: 1px solid var(--border-color);
-  border-radius: 32px;
+  min-height: 0;
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
   background-color: #ffffff;
-  box-shadow: 0 24px 54px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
 }
 
 .mainHeader {
   display: flex;
   flex-direction: column;
   gap: 6px;
-}
-
-.mainKicker {
-  margin: 0;
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted-text);
+  padding: 24px 32px;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .mainTitle {
   margin: 0;
-  font-size: 1.55rem;
+  font-size: 1.5rem;
   font-weight: 800;
   color: var(--secondary-color);
 }
 
-.channelList {
+.mainSubtitle {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--muted-text);
+}
+
+.profileList {
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
   margin: 0;
   padding: 0;
 }
 
-.channelCard {
+.profileItem {
   display: grid;
-  grid-template-columns: auto 1px minmax(0, 1fr);
-  align-items: stretch;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: flex-start;
   gap: 20px;
-  width: 100%;
-  padding: 20px 24px;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  border-radius: 28px;
-  background-color: #ffffff;
-  color: inherit;
-  text-align: left;
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.profileIdentity {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.profileAvatarButton {
+  display: inline-flex;
+  border: none;
+  background: none;
+  padding: 0;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  color: inherit;
 }
 
-.channelCard:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.12);
+.profileAvatarWrapper {
+  width: 52px;
+  height: 52px;
 }
 
-.channelCard:focus-visible {
-  outline: none;
-  border-color: rgba(37, 99, 235, 0.45);
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18);
-}
-
-.channelAvatar {
-  width: 56px;
-  height: 56px;
-  border-radius: 20px;
+.profileAvatar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.1rem;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
   font-weight: 700;
+  font-size: 1.05rem;
   color: #ffffff;
   background-color: var(--avatar-color, #2563eb);
-  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.18);
 }
 
-.channelDivider {
-  width: 1px;
-  border-radius: 999px;
-  background-color: rgba(15, 23, 42, 0.1);
-  margin-block: -10px;
-}
-
-.channelBody {
+.profileText {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   min-width: 0;
 }
 
-.channelHeader {
+.profileNameRow {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 8px;
+  align-items: center;
 }
 
-.channelIdentity {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.channelName {
-  margin: 0;
-  font-size: 1.12rem;
+.profileNameButton {
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--secondary-color);
+  cursor: pointer;
+  text-align: left;
 }
 
-.channelHandle {
+.profileNameButton:hover,
+.profileNameButton:focus-visible {
+  text-decoration: underline;
+}
+
+.profileHandle {
   font-size: 0.9rem;
   color: var(--muted-text);
 }
 
-.channelActivity {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: #2563eb;
-  background-color: rgba(37, 99, 235, 0.12);
-  white-space: nowrap;
-}
-
-.channelDescription {
-  margin: 0;
-  font-size: 0.96rem;
-  line-height: 1.5;
-  color: var(--secondary-color);
-}
-
-.channelMeta {
+.profileMeta {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.channelStats {
-  font-size: 0.86rem;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.9rem;
   color: var(--muted-text);
 }
 
-.channelTags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.profileStatus[data-active="true"] {
+  font-weight: 600;
+  color: #2563eb;
 }
 
-.channelTags li {
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 0.82rem;
+.profileStatus[data-active="false"] {
   font-weight: 600;
-  color: #0f172a;
-  background-color: rgba(15, 23, 42, 0.08);
+  color: #b91c1c;
+}
+
+.profileSummary {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--secondary-color);
+}
+
+.profileControls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.controlButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background-color: rgba(15, 23, 42, 0.02);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--secondary-color);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.controlButton:hover,
+.controlButton:focus-visible {
+  border-color: rgba(37, 99, 235, 0.45);
+  background-color: rgba(37, 99, 235, 0.1);
+  color: #1d4ed8;
+}
+
+.controlButton:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 2px;
+}
+
+.controlButton[disabled] {
+  cursor: not-allowed;
+  opacity: 0.6;
+  border-color: var(--border-color);
+  background-color: rgba(15, 23, 42, 0.04);
+  color: var(--muted-text);
+}
+
+.controlButtonActive {
+  border-color: rgba(37, 99, 235, 0.45);
+  background-color: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+}
+
+.controlButtonMuted {
+  color: var(--muted-text);
+}
+
+.controlButtonDanger {
+  border-color: rgba(185, 28, 28, 0.45);
+  background-color: rgba(185, 28, 28, 0.12);
+  color: #b91c1c;
+}
+
+.controlButtonDanger:hover,
+.controlButtonDanger:focus-visible {
+  border-color: rgba(185, 28, 28, 0.6);
+  background-color: rgba(185, 28, 28, 0.16);
+  color: #991b1b;
 }
 
 .insightCard {
@@ -191,7 +223,7 @@
   gap: 20px;
   padding: 24px;
   border: 1px solid var(--border-color);
-  border-radius: 28px;
+  border-radius: 24px;
   background-color: #ffffff;
   box-shadow: 0 22px 48px rgba(15, 23, 42, 0.08);
 }
@@ -227,10 +259,6 @@
 .insightLink:hover,
 .insightLink:focus-visible {
   text-decoration: underline;
-}
-
-.insightLink i {
-  font-size: 0.85rem;
 }
 
 .trendList {
@@ -298,7 +326,6 @@
   font-weight: 700;
   color: #ffffff;
   background-color: var(--avatar-color, #2563eb);
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
 }
 
 .suggestionMeta {
@@ -338,33 +365,29 @@
   font-weight: 600;
   color: #1d4ed8;
   background-color: rgba(37, 99, 235, 0.08);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.suggestionAction:hover,
-.suggestionAction:focus-visible {
-  transform: translateY(-1px);
-  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.2);
-  border-color: rgba(37, 99, 235, 0.6);
 }
 
 @media (max-width: 1100px) {
-  .channelCard {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 16px;
+  .profileItem {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .channelDivider {
-    display: none;
+  .profileControls {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .profileControls .controlButton {
+    flex: 1 1 220px;
   }
 }
 
 @media (max-width: 768px) {
-  .mainPanel {
-    padding: 24px;
+  .mainHeader {
+    padding: 20px 24px;
   }
 
-  .channelCard {
-    padding: 18px 20px;
+  .profileItem {
+    padding: 16px 24px;
   }
 }
