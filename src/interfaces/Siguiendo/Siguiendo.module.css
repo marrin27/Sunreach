@@ -28,29 +28,41 @@
   padding: 0;
 }
 
+/* Las filas usan rejilla para alinear contenido y controles sin desplazar el avatar */
 .profileItem {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 28px;
   padding: 24px 32px;
   border-bottom: 1px solid var(--border-color);
   cursor: pointer;
+  transition: background-color 0.18s ease;
 }
 
+.profileItem:hover,
+.profileItem:focus-within {
+  background-color: rgba(15, 23, 42, 0.04);
+}
+
+/* Contenedor del avatar con tamaño fijo para evitar deformaciones */
 .profileAvatarWrapper {
   width: 52px;
   height: 52px;
+  flex-shrink: 0;
 }
 
+/* Imagen circular alineada con el estilo de las suscripciones de Inicio */
 .profileAvatarImage {
+  display: block;
   width: 52px;
   height: 52px;
   border-radius: 50%;
   object-fit: cover;
-  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.22);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
 }
 
+/* Iniciales de respaldo con la misma sombra que el resto de avatares */
 .profileAvatarInitials {
   display: inline-flex;
   align-items: center;
@@ -62,14 +74,16 @@
   font-size: 1.05rem;
   color: #ffffff;
   background-color: var(--avatar-color, #2563eb);
-  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.22);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+  flex-shrink: 0;
 }
 
+/* Botón principal del perfil con rejilla interna para avatar + texto */
 .profileIdentityButton {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 18px;
   width: 100%;
   border: none;
   background: none;
@@ -115,11 +129,14 @@
   display: block;
 }
 
+/* Controles de avisos y seguimiento alineados a la derecha */
 .profileControls {
   display: inline-flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 12px;
   flex-shrink: 0;
+  min-width: 220px;
 }
 
 .profileToggle {
@@ -160,11 +177,13 @@
   background-color: rgba(15, 23, 42, 0.05);
 }
 
+/* Botón de seguir/dejar de seguir replicando el estilo de Profile */
 .profileFollowButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 0 24px;
+  min-width: 156px;
   height: 44px;
   border-radius: 999px;
   border: none;
@@ -372,9 +391,10 @@
   background-color: rgba(37, 99, 235, 0.08);
 }
 
+/* Ajustes para pantallas medianas, manteniendo controles debajo del perfil */
 @media (max-width: 1100px) {
   .profileItem {
-    flex-direction: column;
+    grid-template-columns: 1fr;
     align-items: stretch;
   }
 
@@ -383,6 +403,7 @@
     justify-content: flex-start;
     padding-top: 12px;
     border-top: 1px solid var(--border-color);
+    min-width: 0;
   }
 }
 
