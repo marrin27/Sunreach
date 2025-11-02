@@ -306,6 +306,20 @@ export default function App() {
       );
     }
 
+    if (activeSection === "Siguiendo") {
+      const followingViewState = getViewState("following", defaultFollowingState);
+
+      return (
+        <SiguiendoPage
+          {...sharedProps}
+          initialScrollTop={followingViewState.scrollTop ?? 0}
+          onRememberState={(snapshot) =>
+            rememberViewState("following", snapshot)
+          }
+        />
+      );
+    }
+
     if (activeSection === "Perfil" && activeProfileHandle) {
       const profileStateId = `profile:${activeProfileHandle}`;
       const profileViewState = getViewState(profileStateId, defaultProfileState);
