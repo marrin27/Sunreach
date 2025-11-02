@@ -18,6 +18,7 @@ export function AsideSearch({
   const handleSubmit = (event) => {
     event.preventDefault();
     const normalized = value.trim();
+    setValue(normalized);
     if (typeof onSubmit === "function") {
       onSubmit(normalized);
     }

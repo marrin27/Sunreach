@@ -34,10 +34,11 @@ export default function ProfilePage({
   onRememberState,
   isProfileNavActive = false,
   onRequestAddNews,
+  onOpenExploreSearch,
 }) {
   // Referencia al panel desplazable donde viven las publicaciones para poder
   // restaurar la posición cuando se regresa desde otra vista.
-  const scrollAreaRef = useRef(null);
+  const scrollContainerRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop);
   const [searchValue, setSearchValue] = useState("");
   // Identificador de la publicación cuyo detalle se está consultando dentro del perfil.
@@ -68,7 +69,7 @@ export default function ProfilePage({
   // otra sección o desde un perfil distinto.
   const rememberProfileState = useCallback(
     (overrides = {}) => {
-      const node = scrollAreaRef.current;
+      const node = scrollContainerRef.current;
       const snapshot = {
         scrollTop: node?.scrollTop ?? latestScrollTopRef.current ?? 0,
         ...overrides,
@@ -79,6 +80,14 @@ export default function ProfilePage({
       return snapshot;
     },
     [onRememberState]
+  );
+
+  const handleAsideSearchSubmit = useCallback(
+    (query) => {
+      rememberProfileState();
+      onOpenExploreSearch?.(query);
+    },
+    [rememberProfileState, onOpenExploreSearch]
   );
 
   // Al desmontar la vista notificamos a la aplicación el último estado visible.
@@ -94,7 +103,7 @@ export default function ProfilePage({
       return undefined;
     }
 
-    const node = scrollAreaRef.current;
+    const node = scrollContainerRef.current;
     if (!node) {
       return undefined;
     }
@@ -118,7 +127,7 @@ export default function ProfilePage({
       return undefined;
     }
 
-    const node = scrollAreaRef.current;
+    const node = scrollContainerRef.current;
     if (!node) {
       return undefined;
     }
@@ -199,7 +208,7 @@ export default function ProfilePage({
         return;
       }
 
-      const node = scrollAreaRef.current;
+      const node = scrollContainerRef.current;
       const currentScroll = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
       rememberProfileState({ scrollTop: currentScroll });
       setSelectedPostId(post.id ?? null);
@@ -269,6 +278,7 @@ export default function ProfilePage({
             onLogout={onLogout}
           />
           <div
+            ref={scrollContainerRef}
             className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
           >
             <div className={threeColumnStyles.threeColumnMain}>
@@ -300,6 +310,7 @@ export default function ProfilePage({
         />
 
         <div
+          ref={scrollContainerRef}
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
         >
           <div className={threeColumnStyles.threeColumnMain}>
@@ -323,7 +334,7 @@ export default function ProfilePage({
                   postComponentProps={{ onOpenProfile: handleProfileOpen }}
                 />
               ) : (
-                <div ref={scrollAreaRef} className={styles.scrollArea}>
+                <div className={styles.scrollArea}>
                   <header className={styles.profileHeaderBar}>
                     <button
                       type="button"
@@ -531,6 +542,7 @@ export default function ProfilePage({
               className={styles.asideSearch}
               placeholder="Buscar en perfiles verificados"
               ariaLabel="Buscar en perfiles verificados"
+              onSubmit={handleAsideSearchSubmit}
             />
             {profile.highlights?.length ? (
               <section className={styles.recommendationCard}>

@@ -7,26 +7,6 @@
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
-  scroll-behavior: smooth;
-  overscroll-behavior: contain;
-  scrollbar-gutter: stable both-edges;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  padding-right: 8px;
-}
-
-.resultsScrollArea::-webkit-scrollbar {
-  width: 8px;
-}
-
-.resultsScrollArea::-webkit-scrollbar-thumb {
-  background-color: rgba(15, 23, 42, 0.16);
-  border-radius: 999px;
-}
-
-.resultsScrollArea:hover::-webkit-scrollbar-thumb {
-  background-color: rgba(15, 23, 42, 0.28);
 }
 
 .resultsSticky {

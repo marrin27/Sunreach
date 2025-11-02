@@ -1,4 +1,11 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
@@ -19,6 +26,7 @@ export default function SiguiendoPage({
   onRequestAddNews,
   onOpenProfile,
   onRememberState,
+  onOpenExploreSearch,
   isProfileNavActive = false,
   initialScrollTop = 0,
 }) {
@@ -69,11 +77,26 @@ export default function SiguiendoPage({
     };
   }, [initialScrollTop]);
 
+  const rememberFollowingState = useCallback(
+    (overrides = {}) => {
+      const snapshot = {
+        scrollTop:
+          scrollContainerRef.current?.scrollTop ?? latestScrollTopRef.current ?? 0,
+        ...overrides,
+      };
+
+      latestScrollTopRef.current = snapshot.scrollTop;
+      onRememberState?.(snapshot);
+      return snapshot;
+    },
+    [onRememberState]
+  );
+
   useEffect(() => {
     return () => {
-      onRememberState?.({ scrollTop: latestScrollTopRef.current ?? 0 });
+      rememberFollowingState();
     };
-  }, [onRememberState]);
+  }, [rememberFollowingState]);
 
   const [profilePreferences, setProfilePreferences] = useState(() => {
     const initial = {};
@@ -140,6 +163,14 @@ export default function SiguiendoPage({
   const handleLogout = () => {
     onLogout?.();
   };
+
+  const handleAsideSearchSubmit = useCallback(
+    (query) => {
+      rememberFollowingState();
+      onOpenExploreSearch?.(query);
+    },
+    [rememberFollowingState, onOpenExploreSearch]
+  );
 
   const handleToggleNotifications = (profileId) => {
     setProfilePreferences((previous) => {
@@ -219,6 +250,7 @@ export default function SiguiendoPage({
       return;
     }
 
+    const snapshot = rememberFollowingState();
     onOpenProfile?.(
       {
         id: profile.id,
@@ -228,7 +260,7 @@ export default function SiguiendoPage({
       {
         originSection: "Siguiendo",
         originView: "following",
-        stateSnapshot: { scrollTop: latestScrollTopRef.current ?? 0 },
+        stateSnapshot: snapshot,
       }
     );
   };
@@ -435,11 +467,12 @@ export default function SiguiendoPage({
           </div>
 
           <aside className={threeColumnStyles.threeColumnAside} aria-label="Contexto de tus suscripciones">
-            <AsideSearch
-              className={styles.asideSearch}
-              placeholder="Buscar perfiles verificados"
-              ariaLabel="Buscar perfiles verificados"
-            />
+          <AsideSearch
+            className={styles.asideSearch}
+            placeholder="Buscar perfiles verificados"
+            ariaLabel="Buscar perfiles verificados"
+            onSubmit={handleAsideSearchSubmit}
+          />
             <section className={styles.insightCard} aria-labelledby="following-trends-title">
               <div className={styles.insightHeader}>
                 <h2 id="following-trends-title" className={styles.insightTitle}>
