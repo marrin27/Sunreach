@@ -1,0 +1,193 @@
+.searchForm {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-color);
+  position: relative;
+}
+
+.searchField {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background-color: rgba(15, 23, 42, 0.06);
+  color: var(--muted-text);
+  min-width: 0;
+  flex: 1;
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.searchField i {
+  color: inherit;
+}
+
+.searchField input {
+  border: none;
+  background: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  width: 100%;
+}
+
+.searchField input:focus {
+  outline: none;
+}
+
+.searchField:focus-within {
+  background-color: #ffffff;
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.suggestions {
+  position: absolute;
+  top: calc(100% - 8px);
+  left: 24px;
+  right: 24px;
+  z-index: 10;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background-color: #ffffff;
+  box-shadow: 0 20px 46px rgba(15, 23, 42, 0.22);
+  overflow: hidden;
+  animation: suggestionFadeIn 0.2s ease;
+}
+
+.suggestions ul {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+}
+
+.suggestionItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 18px;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--secondary-color);
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.suggestionItem i {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: rgba(15, 23, 42, 0.06);
+  color: var(--secondary-color);
+  font-size: 0.95rem;
+}
+
+.suggestionItem:hover,
+.suggestionItem:focus-visible {
+  background-color: rgba(37, 99, 235, 0.06);
+  outline: none;
+}
+
+.suggestionItemActive {
+  background-color: rgba(37, 99, 235, 0.12);
+}
+
+.suggestionAvatar {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.suggestionContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.suggestionTitle {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--primary-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.suggestionSubtitle {
+  font-size: 0.85rem;
+  color: #475569;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.suggestionMeta {
+  font-size: 0.8rem;
+  color: rgba(15, 23, 42, 0.65);
+}
+
+.showMore {
+  align-self: flex-start;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 99, 235, 0.35);
+  background: rgba(37, 99, 235, 0.08);
+  color: #1d4ed8;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.showMore:hover {
+  background: rgba(37, 99, 235, 0.12);
+  box-shadow: 0 18px 32px rgba(37, 99, 235, 0.18);
+}
+
+.showMore:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.compact {
+  padding: 12px 16px;
+  border-bottom: none;
+}
+
+.compact .searchField {
+  padding: 8px 16px;
+  background-color: rgba(15, 23, 42, 0.05);
+}
+
+.compact .suggestions {
+  left: 16px;
+  right: 16px;
+}
+
+@keyframes suggestionFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
