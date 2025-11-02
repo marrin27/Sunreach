@@ -13,6 +13,10 @@
   min-height: 0;
 }
 
+.asideSearch {
+  padding: 0 4px;
+}
+
 .profileFeed {
   display: flex;
   flex-direction: column;
@@ -37,7 +41,11 @@
   min-height: 0;
   overflow-y: auto;
   scroll-behavior: smooth;
-  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable both-edges;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  padding-right: 8px;
 }
 
 /* Cabecera pegajosa que replica el comportamiento del detalle de tendencias. */
@@ -325,27 +333,19 @@
   color: #2563eb;
 }
 
-.mutualConnections {
+/* Contenedor para las etiquetas compartidas con la vista Siguiendo. */
+.tagSection {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  color: var(--muted-text, #657786);
-  font-size: 0.92rem;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.mutualAvatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  font-size: 0.78rem;
+.tagSectionLabel {
+  font-size: 0.8rem;
   font-weight: 600;
-  color: #ffffff;
-  background-color: rgba(37, 99, 235, 0.8);
-  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-text, #657786);
 }
 
 /* Herramientas adheridas justo debajo de la cabecera resumida. */
