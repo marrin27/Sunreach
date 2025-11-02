@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import HomePage from "../interfaces/Home";
 import ExplorePage from "../interfaces/Explore";
+import SiguiendoPage from "../interfaces/Siguiendo";
 import ProfilePage from "../interfaces/Profile";
 // Importamos la vista de detalle perteneciente a Explorar para mantener la
 // navegación encapsulada dentro de la misma interfaz.
@@ -26,10 +27,14 @@ export default function App() {
   const [profileFallbackData, setProfileFallbackData] = useState(null);
   // Registro general de estados recordados por vista (scroll, pestañas, filtros…).
   const [viewStateRegistry, setViewStateRegistry] = useState({});
+  // Permite que cualquier interfaz active la búsqueda de Explorar replicando la
+  // experiencia completa sin importar el punto de origen.
+  const [pendingExploreSearch, setPendingExploreSearch] = useState(null);
 
   // Estados iniciales con los que se recuperan las vistas cuando aún no tienen historial.
   const defaultHomeState = { scrollTop: 0 };
   const defaultExploreState = { activeTab: "para-ti", scrollTop: 0 };
+  const defaultFollowingState = { scrollTop: 0 };
   const defaultTrendState = { scrollTop: 0 };
   // La vista de perfil únicamente necesita recordar la posición del scroll
   // central para restaurarla cuando se navega desde/hacia otras secciones.
@@ -76,6 +81,7 @@ export default function App() {
       setActiveTrendId(null);
       setActiveProfileHandle(null);
       setProfileFallbackData(null);
+      setPendingExploreSearch(null);
     }
   }, [isAuthenticated]);
 
@@ -92,6 +98,7 @@ export default function App() {
     setActiveSection("Inicio");
     setPendingComposer(false);
     setActiveTrendId(null);
+    setPendingExploreSearch(null);
     setViewStateRegistry({});
   };
 
@@ -120,6 +127,19 @@ export default function App() {
     setPendingComposer(true);
     setActiveTrendId(null);
   };
+
+  const handleOpenExploreSearch = useCallback((query = "") => {
+    const normalizedQuery = query.trim();
+
+    setPendingExploreSearch({
+      query: normalizedQuery,
+      timestamp: Date.now(),
+    });
+    setActiveSection("Explorar");
+    setActiveTrendId(null);
+    setActiveProfileHandle(null);
+    setProfileFallbackData(null);
+  }, []);
 
   const handleOpenTrend = useCallback(
     (trendId, stateSnapshot) => {
@@ -236,6 +256,7 @@ export default function App() {
       // Permite que el botón "Añadir noticia" del sidebar siga disponible en todas
       // las vistas reutilizando el mismo manejador.
       onRequestAddNews: handleRequestAddNews,
+      onOpenExploreSearch: handleOpenExploreSearch,
     };
 
     if (activeSection === "Explorar") {
@@ -265,6 +286,22 @@ export default function App() {
           initialActiveTab={exploreViewState.activeTab}
           initialScrollTop={exploreViewState.scrollTop}
           onRememberState={handleRememberExploreState}
+          pendingSearchRequest={pendingExploreSearch}
+          onConsumeSearchRequest={() => setPendingExploreSearch(null)}
+        />
+      );
+    }
+
+    if (activeSection === "Siguiendo") {
+      const followingViewState = getViewState("following", defaultFollowingState);
+
+      return (
+        <SiguiendoPage
+          {...sharedProps}
+          initialScrollTop={followingViewState.scrollTop ?? 0}
+          onRememberState={(snapshot) =>
+            rememberViewState("following", snapshot)
+          }
         />
       );
     }

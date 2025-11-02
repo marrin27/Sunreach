@@ -39,7 +39,7 @@ export default function SearchResultsView({
   // Controla qué pestaña de resultados está activa (Top, Recientes o Personas).
   const [activeTab, setActiveTab] = useState("top");
   // Referencia al contenedor desplazable para recordar la posición actual del listado.
-  const resultsScrollRef = useRef(null);
+  const scrollContainerRef = useRef(null);
   const latestScrollTopRef = useRef(0);
   // Identificador de la publicación que se está consultando en detalle.
   const [selectedPostId, setSelectedPostId] = useState(null);
@@ -96,7 +96,7 @@ export default function SearchResultsView({
       return undefined;
     }
 
-    const node = resultsScrollRef.current;
+    const node = scrollContainerRef.current;
     if (!node) {
       return undefined;
     }
@@ -119,7 +119,7 @@ export default function SearchResultsView({
       return undefined;
     }
 
-    const node = resultsScrollRef.current;
+    const node = scrollContainerRef.current;
     if (!node) {
       return undefined;
     }
@@ -188,7 +188,7 @@ export default function SearchResultsView({
 
     // Congelamos la posición actual antes de mostrar el panel de detalle.
     latestScrollTopRef.current =
-      resultsScrollRef.current?.scrollTop ?? latestScrollTopRef.current;
+      scrollContainerRef.current?.scrollTop ?? latestScrollTopRef.current;
     setSelectedPostId(post.id);
   };
 
@@ -208,6 +208,7 @@ export default function SearchResultsView({
         />
 
         <div
+          ref={scrollContainerRef}
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${exploreStyles.contentArea}`.trim()}
         >
           <div className={threeColumnStyles.threeColumnMain}>
@@ -215,7 +216,7 @@ export default function SearchResultsView({
               className={`${exploreStyles.exploreFeed} ${styles.searchResults}`.trim()}
               aria-label="Resultados de búsqueda"
             >
-              <div className={styles.resultsScrollArea} ref={resultsScrollRef}>
+              <div className={styles.resultsScrollArea}>
                 <div className={styles.resultsSticky}>
                   <form
                     className={`${exploreStyles.searchRow} ${styles.searchHeader}`.trim()}

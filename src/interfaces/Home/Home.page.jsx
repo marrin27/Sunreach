@@ -10,6 +10,7 @@ import {
 import styles from "./Home.module.css";
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
+import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
 import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
 import { formatRelativeTime } from "../../shared/utils/date";
@@ -19,14 +20,17 @@ import {
   listPosts,
 } from "./home.api";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
+import { AsideSearch } from "../../components/AsideSearch";
 import {
   CURRENT_USER,
   HOME_SOURCES,
   HOME_TRENDS,
 } from "./Home.data";
+import { FOLLOWING_PROFILES } from "../../shared/data/following";
 import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
+  normalizeProfileHandle,
 } from "../../shared/data/profiles";
 
 
@@ -50,7 +54,7 @@ function SubscriptionBar({
           onClick={onOpenAll}
         >
           <i className="fa-solid fa-rectangle-list" aria-hidden="true"></i>
-          <span>Seguidos</span>
+          <span>Siguiendo</span>
         </button>
       </div>
     );
@@ -61,6 +65,9 @@ function SubscriptionBar({
       <div className={styles.subscriptionScroll}>
         {items.map((item) => {
           const isActive = item.id === activeId;
+          const avatarStyle = item.avatarColor
+            ? { "--avatar-color": item.avatarColor }
+            : undefined;
           return (
             <button
               key={item.id}
@@ -71,8 +78,24 @@ function SubscriptionBar({
               aria-pressed={isActive}
               onClick={() => onToggle?.(item.id)}
             >
-              <span className={styles.subscriptionAvatar} aria-hidden="true">
-                {item.initials}
+              <span
+                className={`${avatarIndicatorStyles.wrapper} ${styles.subscriptionAvatarWrapper}`.trim()}
+                style={avatarStyle}
+              >
+                <span className={styles.subscriptionAvatar} aria-hidden="true">
+                  {item.initials}
+                </span>
+                {item.hasUnseenContent ? (
+                  <>
+                    <span
+                      className={avatarIndicatorStyles.indicator}
+                      aria-hidden="true"
+                    ></span>
+                    <span className={avatarIndicatorStyles.visuallyHidden}>
+                      {`${item.displayName} tiene publicaciones nuevas`}
+                    </span>
+                  </>
+                ) : null}
               </span>
               <span className={styles.subscriptionLabel} title={item.displayName}>
                 {item.displayName}
@@ -87,7 +110,7 @@ function SubscriptionBar({
         onClick={onOpenAll}
       >
         <i className="fa-solid fa-rectangle-list" aria-hidden="true"></i>
-        <span>Seguidos</span>
+        <span>Siguiendo</span>
       </button>
     </div>
   );
@@ -123,6 +146,7 @@ export default function HomePage({
   initialScrollTop = 0,
   onRememberState,
   onOpenProfile,
+  onOpenExploreSearch,
   isProfileNavActive = false,
 } = {}) {
   const [postCollection, setPostCollection] = useState([]);
@@ -161,7 +185,7 @@ export default function HomePage({
   const topicInputRefs = useRef({ inline: null, modal: null });
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
   // Referencia al contenedor desplazable principal para recordar la posición de lectura.
-  const feedScrollRef = useRef(null);
+  const scrollContainerRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop);
 
   const posts = useMemo(
@@ -176,6 +200,23 @@ export default function HomePage({
   const commentComposerPostRaw =
     postCollection.find((post) => post.id === commentComposerPostId) ?? null;
 
+  const followingProfileIndex = useMemo(() => {
+    const index = new Map();
+    FOLLOWING_PROFILES.forEach((profile) => {
+      if (profile.handle) {
+        index.set(
+          normalizeProfileHandle(profile.handle, profile.id),
+          profile
+        );
+      }
+      index.set(profile.id, profile);
+      if (profile.displayName) {
+        index.set(profile.displayName.toLowerCase(), profile);
+      }
+    });
+    return index;
+  }, []);
+
   const subscriptions = useMemo(() => {
     const map = new Map();
 
@@ -187,18 +228,33 @@ export default function HomePage({
 
       const initials = entry.initials
         ? entry.initials
-        : (entry.displayName ?? "?").slice(0, 2).toUpperCase();
+        : (entry.displayName ?? entry.handle ?? "Cuenta")
+            .replace('@', '')
+            .slice(0, 2)
+            .toUpperCase();
+
+      const normalizedHandle = entry.handle
+        ? normalizeProfileHandle(entry.handle, entry.id)
+        : null;
+      const datasetProfile =
+        (normalizedHandle && followingProfileIndex.get(normalizedHandle)) ||
+        followingProfileIndex.get(entry.id) ||
+        (entry.displayName
+          ? followingProfileIndex.get(entry.displayName.toLowerCase())
+          : null);
 
       map.set(key, {
         id: key,
         displayName: entry.displayName ?? entry.handle ?? "Cuenta",
         handle: entry.handle ?? null,
         initials,
+        hasUnseenContent: datasetProfile?.hasUnseenContent ?? false,
+        avatarColor: datasetProfile?.avatarColor ?? undefined,
       });
     });
 
     return Array.from(map.values());
-  }, [postCollection]);
+  }, [postCollection, followingProfileIndex]);
 
   const activeSubscription = useMemo(
     () => subscriptions.find((item) => item.id === activeSubscriptionId) ?? null,
@@ -224,7 +280,7 @@ export default function HomePage({
   // Construye un snapshot reutilizable de la posición y permite almacenarlo en la app.
   const rememberHomeState = useCallback(
     (overrides = {}) => {
-      const node = feedScrollRef.current;
+      const node = scrollContainerRef.current;
       const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
       const snapshot = {
         scrollTop: currentScrollTop,
@@ -236,6 +292,14 @@ export default function HomePage({
       return snapshot;
     },
     [onRememberState]
+  );
+
+  const handleAsideSearchSubmit = useCallback(
+    (query) => {
+      rememberHomeState();
+      onOpenExploreSearch?.(query);
+    },
+    [rememberHomeState, onOpenExploreSearch]
   );
 
   // Guarda la última posición conocida al desmontar la portada.
@@ -268,7 +332,7 @@ export default function HomePage({
       return undefined;
     }
 
-    const node = feedScrollRef.current;
+    const node = scrollContainerRef.current;
     if (!node) {
       return undefined;
     }
@@ -291,7 +355,7 @@ export default function HomePage({
       return undefined;
     }
 
-    const node = feedScrollRef.current;
+    const node = scrollContainerRef.current;
     if (!node) {
       return undefined;
     }
@@ -374,7 +438,7 @@ export default function HomePage({
   };
 
   const handleNavClick = (label) => {
-    if (label === "Inicio" || label === "Explorar") {
+    if (label === "Inicio" || label === "Explorar" || label === "Siguiendo") {
       rememberHomeState();
       onNavigateSection?.(label);
       return;
@@ -639,7 +703,10 @@ export default function HomePage({
   };
 
   const handleOpenSubscriptionsPanel = () => {
-    console.info("Abrir listado completo de seguidos");
+    // Conservamos la posición actual antes de navegar para garantizar que al
+    // regresar desde "Siguiendo" la portada recupere el mismo punto de lectura.
+    rememberHomeState();
+    onNavigateSection?.("Siguiendo");
   };
 
   const hasAttachments = mediaItems.length > 0 || linkItems.length > 0;
@@ -1060,12 +1127,13 @@ export default function HomePage({
         />
 
         <div
+          ref={scrollContainerRef}
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
         >
           <div className={threeColumnStyles.threeColumnMain}>
             <section className={styles.feed}>
               {!selectedPost ? (
-                <div className={styles.feedTimeline} ref={feedScrollRef}>
+                <div className={styles.feedTimeline}>
                   {renderComposer("inline", handleInlineSubmit)}
                   <SubscriptionBar
                     items={subscriptions}
@@ -1139,6 +1207,12 @@ export default function HomePage({
             className={threeColumnStyles.threeColumnAside}
             aria-label="Panel de contexto"
           >
+            <AsideSearch
+              className={styles.asideSearch}
+              placeholder="Buscar entre tus fuentes"
+              ariaLabel="Buscar entre tus fuentes"
+              onSubmit={handleAsideSearchSubmit}
+            />
             <section className={styles.insightCard} aria-labelledby="home-trends-title">
               <div className={styles.insightHeader}>
                 <h2 id="home-trends-title" className={styles.insightTitle}>

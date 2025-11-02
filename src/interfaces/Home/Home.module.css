@@ -12,6 +12,10 @@
   --three-column-aside-gap: 24px;
 }
 
+.asideSearch {
+  padding: 0 4px;
+}
+
 .insightCard {
   display: flex;
   flex-direction: column;
@@ -217,18 +221,14 @@
 .feed {
   display: flex;
   flex-direction: column;
-  height: 100%;
   min-height: 0;
   border-left: 1px solid var(--border-color);
   border-right: 1px solid var(--border-color);
   border-top: none;
   border-bottom: none;
   border-radius: 0;
-  overflow: hidden;
   background-color: #fff;
   box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
-  scroll-behavior: smooth;
-  scrollbar-gutter: stable;
   max-width: 720px;
   width: 100%;
 }
@@ -236,8 +236,7 @@
 .feedTimeline {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  overflow-y: auto;
+  gap: 0;
 }
 
 .feedList {
@@ -348,6 +347,13 @@
   background: rgba(37, 99, 235, 0.12);
   box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22);
   z-index: -1;
+}
+
+.subscriptionAvatarWrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .subscriptionAvatar {

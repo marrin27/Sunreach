@@ -39,6 +39,8 @@ export default function ExplorePage({
   initialScrollTop = 0,
   onRememberState,
   isProfileNavActive = false,
+  pendingSearchRequest = null,
+  onConsumeSearchRequest,
 }) {
   // La vista arranca en la pestaña indicada desde la navegación principal para
   // recuperar el contexto previo cuando se regresa desde un detalle.
@@ -67,7 +69,7 @@ export default function ExplorePage({
   });
   // Referencia al contenedor con scroll para poder guardar y restaurar la
   // posición cuando se abandona la vista hacia un detalle y se regresa después.
-  const scrollAreaRef = useRef(null);
+  const scrollContainerRef = useRef(null);
 
   // Sincronizamos la pestaña activa si la vista recibe un estado recordado.
   useEffect(() => {
@@ -82,7 +84,7 @@ export default function ExplorePage({
 
   // Escuchamos el desplazamiento del listado principal para almacenar la posición actual.
   useEffect(() => {
-    const node = scrollAreaRef.current;
+    const node = scrollContainerRef.current;
     if (!node) {
       return undefined;
     }
@@ -114,7 +116,7 @@ export default function ExplorePage({
   // pueda restaurarse al regresar desde un detalle o desde otra sección.
   const rememberExploreState = useCallback(
     (overrides = {}) => {
-      const node = scrollAreaRef.current;
+      const node = scrollContainerRef.current;
       const currentScrollTop = node?.scrollTop ?? latestStateRef.current.scrollTop ?? 0;
       const stateSnapshot = {
         ...latestStateRef.current,
@@ -143,7 +145,7 @@ export default function ExplorePage({
       return undefined;
     }
 
-    const node = scrollAreaRef.current;
+    const node = scrollContainerRef.current;
     if (!node) {
       return undefined;
     }
@@ -313,14 +315,17 @@ export default function ExplorePage({
 
   // Encapsulamos la lógica de abrir la vista de resultados para reutilizarla
   // desde el envío del formulario y la selección de cualquier sugerencia.
-  const openSearchWithQuery = (query) => {
-    // Guardamos la posición actual antes de ocultar el listado principal.
-    rememberExploreState();
-    const effectiveQuery = (query ?? searchInputValue).trim();
-    setSearchInputValue(query ?? searchInputValue);
-    setSubmittedQuery(effectiveQuery);
-    setSearchActive(true);
-  };
+  const openSearchWithQuery = useCallback(
+    (query) => {
+      // Guardamos la posición actual antes de ocultar el listado principal.
+      rememberExploreState();
+      const effectiveQuery = (query ?? searchInputValue).trim();
+      setSearchInputValue(query ?? searchInputValue);
+      setSubmittedQuery(effectiveQuery);
+      setSearchActive(true);
+    },
+    [rememberExploreState, searchInputValue]
+  );
 
   // Activa la vista de resultados guardando el término introducido.
   const handleSearchSubmit = (event) => {
@@ -391,6 +396,15 @@ export default function ExplorePage({
     setSearchFocused(false);
   };
 
+  useEffect(() => {
+    if (!pendingSearchRequest) {
+      return;
+    }
+
+    openSearchWithQuery(pendingSearchRequest.query ?? "");
+    onConsumeSearchRequest?.();
+  }, [pendingSearchRequest, onConsumeSearchRequest, openSearchWithQuery]);
+
   if (isSearchActive) {
     return (
       <SearchResultsView
@@ -423,11 +437,12 @@ export default function ExplorePage({
         />
 
         <div
+          ref={scrollContainerRef}
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
         >
           <div className={threeColumnStyles.threeColumnMain}>
             <section className={styles.exploreFeed} aria-label="Descubrimiento">
-              <div className={styles.scrollArea} ref={scrollAreaRef}>
+              <div className={styles.scrollArea}>
                 <div className={styles.stickyRegion}>
                   <form className={styles.searchRow} onSubmit={handleSearchSubmit}>
                     <button

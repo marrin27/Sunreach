@@ -63,7 +63,7 @@ export default function TrendDetailPage({
   // Seguimiento de la visibilidad del compositor para replicar el botón "Comentar".
   const [isInlineComposerVisible, setInlineComposerVisible] = useState(true);
   // Contenedor desplazable cuya posición debemos recordar al abandonar el detalle.
-  const scrollAreaRef = useRef(null);
+  const scrollContainerRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop);
 
   const trendContext = useMemo(
@@ -125,7 +125,7 @@ export default function TrendDetailPage({
   // Construye un snapshot reutilizable con la posición actual del listado.
   const rememberTrendState = useCallback(
     (overrides = {}) => {
-      const node = scrollAreaRef.current;
+      const node = scrollContainerRef.current;
       const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
       const snapshot = {
         scrollTop: currentScrollTop,
@@ -152,7 +152,7 @@ export default function TrendDetailPage({
       return undefined;
     }
 
-    const node = scrollAreaRef.current;
+    const node = scrollContainerRef.current;
     if (!node) {
       return undefined;
     }
@@ -175,7 +175,7 @@ export default function TrendDetailPage({
       return undefined;
     }
 
-    const node = scrollAreaRef.current;
+    const node = scrollContainerRef.current;
     if (!node) {
       return undefined;
     }
@@ -279,6 +279,7 @@ export default function TrendDetailPage({
         />
 
         <div
+          ref={scrollContainerRef}
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
         >
           <div className={threeColumnStyles.threeColumnMain}>
@@ -295,7 +296,7 @@ export default function TrendDetailPage({
                     : "Detalle de tendencia"
                 }
               >
-                <div className={styles.scrollArea} ref={scrollAreaRef}>
+                <div className={styles.scrollArea}>
                   <header className={styles.detailHeader}>
                     <button
                       type="button"

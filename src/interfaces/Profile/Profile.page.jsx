@@ -11,8 +11,10 @@ import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./Profile.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
+import { AsideSearch } from "../../components/AsideSearch";
 import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
+import tagStyles from "../../shared/styles/ProfileTags.module.css";
 import { formatNumber } from "../../shared/utils/date";
 import {
   CURRENT_PROFILE_HANDLE,
@@ -32,10 +34,11 @@ export default function ProfilePage({
   onRememberState,
   isProfileNavActive = false,
   onRequestAddNews,
+  onOpenExploreSearch,
 }) {
   // Referencia al panel desplazable donde viven las publicaciones para poder
   // restaurar la posición cuando se regresa desde otra vista.
-  const scrollAreaRef = useRef(null);
+  const scrollContainerRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop);
   const [searchValue, setSearchValue] = useState("");
   // Identificador de la publicación cuyo detalle se está consultando dentro del perfil.
@@ -66,7 +69,7 @@ export default function ProfilePage({
   // otra sección o desde un perfil distinto.
   const rememberProfileState = useCallback(
     (overrides = {}) => {
-      const node = scrollAreaRef.current;
+      const node = scrollContainerRef.current;
       const snapshot = {
         scrollTop: node?.scrollTop ?? latestScrollTopRef.current ?? 0,
         ...overrides,
@@ -77,6 +80,14 @@ export default function ProfilePage({
       return snapshot;
     },
     [onRememberState]
+  );
+
+  const handleAsideSearchSubmit = useCallback(
+    (query) => {
+      rememberProfileState();
+      onOpenExploreSearch?.(query);
+    },
+    [rememberProfileState, onOpenExploreSearch]
   );
 
   // Al desmontar la vista notificamos a la aplicación el último estado visible.
@@ -92,7 +103,7 @@ export default function ProfilePage({
       return undefined;
     }
 
-    const node = scrollAreaRef.current;
+    const node = scrollContainerRef.current;
     if (!node) {
       return undefined;
     }
@@ -116,7 +127,7 @@ export default function ProfilePage({
       return undefined;
     }
 
-    const node = scrollAreaRef.current;
+    const node = scrollContainerRef.current;
     if (!node) {
       return undefined;
     }
@@ -197,7 +208,7 @@ export default function ProfilePage({
         return;
       }
 
-      const node = scrollAreaRef.current;
+      const node = scrollContainerRef.current;
       const currentScroll = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
       rememberProfileState({ scrollTop: currentScroll });
       setSelectedPostId(post.id ?? null);
@@ -248,9 +259,10 @@ export default function ProfilePage({
     }
   }, [timelineEntries, selectedPostId]);
 
-  const mutualConnections = profile?.mutualConnections ?? [];
-  const mutualNames = mutualConnections.map((connection) => connection.displayName);
-  const hasMutualConnections = mutualNames.length > 0;
+  // Etiquetas temáticas asociadas al perfil. Se utilizan para conectar Siguiendo
+  // con la ficha detallada sin perder consistencia narrativa.
+  const profileTags = Array.isArray(profile?.tags) ? profile.tags : [];
+  const hasProfileTags = profileTags.length > 0;
 
   if (!profile) {
     return (
@@ -266,6 +278,7 @@ export default function ProfilePage({
             onLogout={onLogout}
           />
           <div
+            ref={scrollContainerRef}
             className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
           >
             <div className={threeColumnStyles.threeColumnMain}>
@@ -297,6 +310,7 @@ export default function ProfilePage({
         />
 
         <div
+          ref={scrollContainerRef}
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
         >
           <div className={threeColumnStyles.threeColumnMain}>
@@ -320,7 +334,7 @@ export default function ProfilePage({
                   postComponentProps={{ onOpenProfile: handleProfileOpen }}
                 />
               ) : (
-                <div ref={scrollAreaRef} className={styles.scrollArea}>
+                <div className={styles.scrollArea}>
                   <header className={styles.profileHeaderBar}>
                     <button
                       type="button"
@@ -437,15 +451,16 @@ export default function ProfilePage({
                           </button>
                         </div>
 
-                        {hasMutualConnections ? (
-                          <div className={styles.mutualConnections}>
-                            <span>Conexiones en común:</span>
-                            {profile.mutualConnections.map((connection) => (
-                              <span key={connection.id} className={styles.mutualAvatar} aria-hidden="true">
-                                {connection.initials}
-                              </span>
-                            ))}
-                            <span>{mutualNames.join(", ")}</span>
+                        {hasProfileTags ? (
+                          <div className={styles.tagSection}>
+                            <span className={styles.tagSectionLabel}>Coberturas destacadas</span>
+                            <ul className={tagStyles.tagList}>
+                              {profileTags.map((tag) => (
+                                <li key={`${profile.id}-${tag}`} className={tagStyles.tagItem}>
+                                  {tag}
+                                </li>
+                              ))}
+                            </ul>
                           </div>
                         ) : null}
                       </div>
@@ -523,6 +538,12 @@ export default function ProfilePage({
             className={`${threeColumnStyles.threeColumnAside} ${styles.profileAside}`.trim()}
             aria-label="Contexto del perfil"
           >
+            <AsideSearch
+              className={styles.asideSearch}
+              placeholder="Buscar en perfiles verificados"
+              ariaLabel="Buscar en perfiles verificados"
+              onSubmit={handleAsideSearchSubmit}
+            />
             {profile.highlights?.length ? (
               <section className={styles.recommendationCard}>
                 <h2 className={styles.cardTitle}>Reconocimientos</h2>
