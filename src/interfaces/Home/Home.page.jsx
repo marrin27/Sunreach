@@ -20,6 +20,7 @@ import {
   listPosts,
 } from "./home.api";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
+import { AsideSearch } from "../../components/AsideSearch";
 import {
   CURRENT_USER,
   HOME_SOURCES,
@@ -1196,6 +1197,11 @@ export default function HomePage({
             className={threeColumnStyles.threeColumnAside}
             aria-label="Panel de contexto"
           >
+            <AsideSearch
+              className={styles.asideSearch}
+              placeholder="Buscar entre tus fuentes"
+              ariaLabel="Buscar entre tus fuentes"
+            />
             <section className={styles.insightCard} aria-labelledby="home-trends-title">
               <div className={styles.insightHeader}>
                 <h2 id="home-trends-title" className={styles.insightTitle}>

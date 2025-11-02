@@ -5,6 +5,7 @@ import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css"
 import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
 import styles from "./Siguiendo.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
+import { AsideSearch } from "../../components/AsideSearch";
 import {
   FOLLOWING_PROFILES,
   FOLLOWING_TRENDS,
@@ -434,6 +435,11 @@ export default function SiguiendoPage({
           </div>
 
           <aside className={threeColumnStyles.threeColumnAside} aria-label="Contexto de tus suscripciones">
+            <AsideSearch
+              className={styles.asideSearch}
+              placeholder="Buscar perfiles verificados"
+              ariaLabel="Buscar perfiles verificados"
+            />
             <section className={styles.insightCard} aria-labelledby="following-trends-title">
               <div className={styles.insightHeader}>
                 <h2 id="following-trends-title" className={styles.insightTitle}>

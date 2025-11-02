@@ -11,6 +11,7 @@ import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./Profile.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
+import { AsideSearch } from "../../components/AsideSearch";
 import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
 import tagStyles from "../../shared/styles/ProfileTags.module.css";
@@ -526,6 +527,11 @@ export default function ProfilePage({
             className={`${threeColumnStyles.threeColumnAside} ${styles.profileAside}`.trim()}
             aria-label="Contexto del perfil"
           >
+            <AsideSearch
+              className={styles.asideSearch}
+              placeholder="Buscar en perfiles verificados"
+              ariaLabel="Buscar en perfiles verificados"
+            />
             {profile.highlights?.length ? (
               <section className={styles.recommendationCard}>
                 <h2 className={styles.cardTitle}>Reconocimientos</h2>

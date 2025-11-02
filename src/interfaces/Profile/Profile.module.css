@@ -13,6 +13,10 @@
   min-height: 0;
 }
 
+.asideSearch {
+  padding: 0 4px;
+}
+
 .profileFeed {
   display: flex;
   flex-direction: column;
@@ -37,7 +41,11 @@
   min-height: 0;
   overflow-y: auto;
   scroll-behavior: smooth;
-  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable both-edges;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  padding-right: 8px;
 }
 
 /* Cabecera pegajosa que replica el comportamiento del detalle de tendencias. */

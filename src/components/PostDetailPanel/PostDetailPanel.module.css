@@ -11,8 +11,25 @@
   overflow-x: hidden;
   overflow-y: auto;
   scroll-behavior: smooth;
-  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable both-edges;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  padding-right: 8px;
   background-color: #ffffff;
+}
+
+.postDetail::-webkit-scrollbar {
+  width: 8px;
+}
+
+.postDetail::-webkit-scrollbar-thumb {
+  background-color: rgba(15, 23, 42, 0.16);
+  border-radius: 999px;
+}
+
+.postDetail:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(15, 23, 42, 0.28);
 }
 
 .postDetailHeader {
