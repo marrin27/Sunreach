@@ -13,6 +13,11 @@
   min-height: 0;
 }
 
+/* Separa el buscador lateral del resto de tarjetas contextuales. */
+.asideSearch {
+  margin-bottom: 24px;
+}
+
 .profileFeed {
   display: flex;
   flex-direction: column;

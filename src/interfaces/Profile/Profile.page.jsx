@@ -13,6 +13,7 @@ import styles from "./Profile.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
+import AsideSearch from "../../components/AsideSearch";
 import tagStyles from "../../shared/styles/ProfileTags.module.css";
 import { formatNumber } from "../../shared/utils/date";
 import {
@@ -33,6 +34,7 @@ export default function ProfilePage({
   onRememberState,
   isProfileNavActive = false,
   onRequestAddNews,
+  onSubmitGlobalSearch,
 }) {
   // Referencia al panel desplazable donde viven las publicaciones para poder
   // restaurar la posición cuando se regresa desde otra vista.
@@ -184,6 +186,14 @@ export default function ProfilePage({
   const handleAddNews = useCallback(() => {
     onRequestAddNews?.();
   }, [onRequestAddNews]);
+
+  // Enlaza el buscador del aside con la navegación global de resultados.
+  const handleAsideSearchSubmit = useCallback(
+    (query) => {
+      onSubmitGlobalSearch?.(query);
+    },
+    [onSubmitGlobalSearch]
+  );
 
   // Botón de regreso que devuelve a la sección origen restaurando la posición.
   const handleBackClick = useCallback(() => {
@@ -526,6 +536,10 @@ export default function ProfilePage({
             className={`${threeColumnStyles.threeColumnAside} ${styles.profileAside}`.trim()}
             aria-label="Contexto del perfil"
           >
+            <AsideSearch
+              className={styles.asideSearch}
+              onSubmit={handleAsideSearchSubmit}
+            />
             {profile.highlights?.length ? (
               <section className={styles.recommendationCard}>
                 <h2 className={styles.cardTitle}>Reconocimientos</h2>
