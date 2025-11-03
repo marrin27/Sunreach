@@ -44,23 +44,10 @@
 .contentRegion {
   height: calc(100vh - (var(--page-padding-y) * 2));
   min-height: 0;
-  /*
-   * Restablecemos el desplazamiento en el contenedor compartido para que el
-   * documento no genere una segunda barra externa y evitar el salto visual
-   * que el usuario describía.
-   */
+  /* Mantiene el scroll tradicional del layout para que cada vista gestione su propia barra interna. */
   overflow-y: auto;
-  /*
-   * Reservar el canal del scrollbar estabiliza el ancho y reduce micro saltos
-   * cuando aparece o desaparece la barra.
-   */
-  scrollbar-gutter: stable both-edges;
-  /* Mantiene la respiración lateral original compensando el ancho del scroll. */
+  /* Conserva el margen lateral original evitando que la barra externa se solape con el contenido. */
   padding-right: 8px;
-  /* Evita el rebote del scroll al alcanzar los extremos en navegadores modernos. */
-  overscroll-behavior: contain;
-  /* Habilita el desplazamiento con inercia en dispositivos iOS. */
-  -webkit-overflow-scrolling: touch;
 }
 
 .contentRegion::-webkit-scrollbar {

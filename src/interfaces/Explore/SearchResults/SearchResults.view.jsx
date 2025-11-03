@@ -1,7 +1,6 @@
 import {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -18,6 +17,11 @@ import { NavigationSidebar } from "../../../components/NavigationSidebar";
 import { TabsNav } from "../../../components/TabsNav";
 import { communityVoices } from "../../../shared/data/explore";
 import { getInitials } from "../../../shared/utils/trends";
+import { SearchWithSuggestions } from "../../../components/SearchWithSuggestions";
+import {
+  searchSuggestionProfiles,
+  searchSuggestionQuickActions,
+} from "../../../shared/data/searchSuggestions";
 
 /**
  * Vista dedicada a mostrar resultados ficticios de búsqueda dentro de Explorar.
@@ -114,7 +118,7 @@ export default function SearchResultsView({
     };
   }, [selectedPost]);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (selectedPost) {
       return undefined;
     }
@@ -124,26 +128,18 @@ export default function SearchResultsView({
       return undefined;
     }
 
-    const targetScrollTop = latestScrollTopRef.current ?? 0;
-    const currentScrollTop = node.scrollTop ?? 0;
+    // Forzamos la restauración en un cuadro posterior para recuperar el scroll original sin saltos.
+    const frame = requestAnimationFrame(() => {
+      const previousBehavior = node.style.scrollBehavior;
+      const targetScrollTop = latestScrollTopRef.current ?? 0;
+      node.style.scrollBehavior = "auto";
+      node.scrollTop = targetScrollTop;
+      node.style.scrollBehavior = previousBehavior;
+      latestScrollTopRef.current = targetScrollTop;
+    });
 
-    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
-      return undefined;
-    }
-
-    // Reaplicar el scroll en un efecto de layout evita saltos al volver del detalle.
-    const previousBehavior = node.style.scrollBehavior;
-    node.style.scrollBehavior = "auto";
-    node.scrollTop = targetScrollTop;
-    node.style.scrollBehavior = previousBehavior;
-
-    return undefined;
+    return () => cancelAnimationFrame(frame);
   }, [selectedPost]);
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    onSubmitSearch?.();
-  };
 
   const handleTabChange = (tabId) => {
     setActiveTab(tabId);
@@ -217,9 +213,8 @@ export default function SearchResultsView({
             >
               <div className={styles.resultsScrollArea} ref={resultsScrollRef}>
                 <div className={styles.resultsSticky}>
-                  <form
+                  <div
                     className={`${exploreStyles.searchRow} ${styles.searchHeader}`.trim()}
-                    onSubmit={handleSubmit}
                   >
                     <button
                       type="button"
@@ -229,29 +224,23 @@ export default function SearchResultsView({
                     >
                       <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
                     </button>
-                    <button
-                      type="button"
-                      className={exploreStyles.filterButton}
-                      aria-label="Abrir filtros de búsqueda"
-                    >
-                      <i className="fa-solid fa-sliders" aria-hidden="true"></i>
-                    </button>
-                    <label className={exploreStyles.search}>
-                      <i
-                        className="fa-solid fa-magnifying-glass"
-                        aria-hidden="true"
-                      ></i>
-                      <input
-                        type="search"
-                        placeholder="Buscar noticias"
-                        aria-label="Buscar noticias"
-                        value={searchValue}
-                        onChange={(event) =>
-                          onSearchValueChange?.(event.target.value)
-                        }
-                      />
-                    </label>
-                  </form>
+                    {/*
+                     * Reutilizamos el buscador enriquecido de Explorar para que la vista
+                     * de resultados mantenga las mismas sugerencias y controles (incluido
+                     * el botón de filtros) que el resto de la experiencia.
+                     */}
+                    <SearchWithSuggestions
+                      className={styles.resultsSearch}
+                      value={searchValue}
+                      onValueChange={onSearchValueChange}
+                      onSubmit={onSubmitSearch}
+                      quickActions={searchSuggestionQuickActions}
+                      profileSuggestions={searchSuggestionProfiles}
+                      placeholder="Buscar noticias"
+                      ariaLabel="Buscar noticias"
+                      filterButtonAriaLabel="Abrir filtros de búsqueda"
+                    />
+                  </div>
 
                 </div>
 

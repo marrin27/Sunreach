@@ -1,7 +1,6 @@
 import {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -170,7 +169,7 @@ export default function TrendDetailPage({
   }, [selectedPost]);
 
   // Restaura la posición recordada al volver a mostrar la cronología.
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (selectedPost) {
       return undefined;
     }
@@ -180,22 +179,17 @@ export default function TrendDetailPage({
       return undefined;
     }
 
-    const targetScrollTop = initialScrollTop ?? 0;
-    const currentScrollTop = node.scrollTop ?? 0;
+    // Se agenda la restauración para mantener el comportamiento original del scroll doble.
+    const frame = requestAnimationFrame(() => {
+      const previousBehavior = node.style.scrollBehavior;
+      const targetScrollTop = initialScrollTop ?? 0;
+      node.style.scrollBehavior = "auto";
+      node.scrollTop = targetScrollTop;
+      node.style.scrollBehavior = previousBehavior;
+      latestScrollTopRef.current = targetScrollTop;
+    });
 
-    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
-      latestScrollTopRef.current = currentScrollTop;
-      return undefined;
-    }
-
-    // Forzar la posición antes del repintado evita que el listado rebote al cerrar el detalle.
-    const previousBehavior = node.style.scrollBehavior;
-    node.style.scrollBehavior = "auto";
-    node.scrollTop = targetScrollTop;
-    node.style.scrollBehavior = previousBehavior;
-    latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
-
-    return undefined;
+    return () => cancelAnimationFrame(frame);
   }, [initialScrollTop, selectedPost]);
 
   const handleProfileOpen = useCallback(

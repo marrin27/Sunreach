@@ -1,0 +1,520 @@
+.followingPage {
+  overflow-x: hidden;
+}
+
+.followingLayout {
+  --layout-gap: 36px;
+}
+
+.contentArea {
+  --three-column-gap: 32px;
+  --three-column-main-gap: 24px;
+  --three-column-aside-gap: 24px;
+  min-height: 0;
+}
+
+.asideSearch {
+  padding: 0 4px;
+}
+
+.mainPanel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-top: 1px solid var(--border-color);
+}
+
+.profileList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Las filas usan rejilla para alinear contenido y controles sin desplazar el avatar */
+.profileItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: flex-start;
+  gap: 28px;
+  padding: 24px 32px;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.profileItem:hover,
+.profileItem:focus-within {
+  background-color: rgba(15, 23, 42, 0.04);
+}
+
+/* Contenedor del avatar con tamaño fijo para evitar deformaciones */
+.profileAvatarWrapper {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+}
+
+/* Imagen circular alineada con el estilo de las suscripciones de Inicio */
+.profileAvatarImage {
+  display: block;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+}
+
+/* Iniciales de respaldo con la misma sombra que el resto de avatares */
+.profileAvatarInitials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #ffffff;
+  background-color: var(--avatar-color, #2563eb);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+  flex-shrink: 0;
+}
+
+/* Botón principal del perfil con rejilla interna para avatar + texto */
+.profileIdentityButton {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  border: none;
+  background: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+
+.profileIdentityButton:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 4px;
+}
+
+.profileText {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.profileName {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.profileIdentityButton:hover .profileName,
+.profileIdentityButton:focus-visible .profileName {
+  text-decoration: underline;
+}
+
+.profileHandle {
+  font-size: 0.9rem;
+  color: var(--muted-text);
+}
+
+.profileSummary {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--secondary-color);
+  display: block;
+}
+
+/* Controles de avisos y seguimiento alineados a la derecha */
+.profileControls {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
+  min-width: 220px;
+  align-self: flex-start;
+  margin-top: 6px;
+}
+
+.profileToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background-color: rgba(15, 23, 42, 0.08);
+  color: var(--secondary-color);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, color 0.2s ease;
+}
+
+.profileToggle[data-active="true"] {
+  background-color: rgba(37, 99, 235, 0.16);
+  color: #1d4ed8;
+  border-color: rgba(37, 99, 235, 0.32);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.18);
+}
+
+.profileToggle:hover,
+.profileToggle:focus-visible {
+  transform: translateY(-1px);
+  outline: none;
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 14px 34px rgba(37, 99, 235, 0.22);
+}
+
+.profileToggle[disabled] {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+  box-shadow: none;
+  background-color: rgba(15, 23, 42, 0.05);
+}
+
+/* Botón de seguir/dejar de seguir replicando el estilo de Profile */
+.profileFollowButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  min-width: 156px;
+  height: 44px;
+  border-radius: 999px;
+  border: none;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.profileFollowButton:hover,
+.profileFollowButton:focus-visible {
+  transform: translateY(-1px);
+  outline: none;
+  background-color: #1d4ed8;
+  box-shadow: 0 18px 34px rgba(37, 99, 235, 0.3);
+}
+
+.profileFollowButton[disabled] {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+  box-shadow: none;
+}
+
+.profileItem[data-row-flash="true"] {
+  animation: rowFlash 0.7s ease;
+}
+
+.profileToggle[data-flash="true"],
+.profileFollowButton[data-flash="true"] {
+  animation: controlFlash 0.7s ease;
+}
+
+@keyframes controlFlash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45);
+  }
+
+  100% {
+    box-shadow: 0 0 0 18px rgba(37, 99, 235, 0);
+  }
+}
+
+@keyframes rowFlash {
+  0% {
+    background-color: rgba(37, 99, 235, 0.12);
+  }
+
+  100% {
+    background-color: transparent;
+  }
+}
+
+.insightCard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  background-color: #ffffff;
+  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.08);
+}
+
+.insightHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.insightTitle {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.insightLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #2563eb;
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.insightLink:hover,
+.insightLink:focus-visible {
+  text-decoration: underline;
+}
+
+.trendList {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trendItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted-text);
+}
+
+.trendContext {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.trendTopic {
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.trendMeta {
+  font-size: 0.9rem;
+}
+
+.suggestionList {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.suggestionItem {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.suggestionItem:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.32);
+  border-radius: 999px;
+  outline-offset: 4px;
+}
+
+.suggestionAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--avatar-color, #2563eb);
+}
+
+.suggestionMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.suggestionName {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--secondary-color);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.suggestionHandle {
+  font-size: 0.85rem;
+  color: var(--muted-text);
+}
+
+.suggestionReason {
+  font-size: 0.85rem;
+  color: var(--muted-text);
+}
+
+.suggestionAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border: 1px solid rgba(37, 99, 235, 0.4);
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1d4ed8;
+  background-color: rgba(37, 99, 235, 0.08);
+}
+
+/* Ajustes para pantallas medianas, manteniendo controles debajo del perfil */
+@media (max-width: 1100px) {
+  .profileItem {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .profileControls {
+    width: 100%;
+    justify-content: flex-start;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+    min-width: 0;
+    margin-top: 0;
+    align-self: stretch;
+  }
+}
+
+@media (max-width: 768px) {
+  .profileItem {
+    padding: 16px 24px;
+  }
+}
+
+.confirmOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+  background-color: rgba(15, 23, 42, 0.55);
+}
+
+.confirmModal {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: min(440px, 100%);
+  border-radius: 20px;
+  padding: 28px 32px;
+  background-color: #ffffff;
+  box-shadow: 0 30px 60px rgba(15, 23, 42, 0.18);
+}
+
+.confirmHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.confirmTitle {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.confirmMessage {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--secondary-color);
+}
+
+.confirmActions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+.confirmSecondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  background-color: transparent;
+  color: var(--secondary-color);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.confirmSecondaryButton:hover,
+.confirmSecondaryButton:focus-visible {
+  background-color: rgba(15, 23, 42, 0.06);
+  border-color: rgba(37, 99, 235, 0.35);
+  color: #1d4ed8;
+  outline: none;
+}
+
+.confirmPrimaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: none;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.98rem;
+  cursor: pointer;
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.confirmPrimaryButton:hover,
+.confirmPrimaryButton:focus-visible {
+  transform: translateY(-1px);
+  background-color: #1d4ed8;
+  box-shadow: 0 18px 34px rgba(37, 99, 235, 0.3);
+  outline: none;
+}

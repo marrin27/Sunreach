@@ -25,9 +25,13 @@
 
 .searchHeader {
   display: grid;
-  grid-template-columns: auto auto 1fr;
+  grid-template-columns: auto 1fr;
   align-items: center;
   gap: 12px;
+}
+
+.resultsSearch {
+  width: 100%;
 }
 
 .backButton {

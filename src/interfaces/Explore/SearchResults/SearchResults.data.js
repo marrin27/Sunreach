@@ -1,49 +1,11 @@
+import { searchPeopleResults } from "../../../shared/data/searchPeople";
+
 // Colección de pestañas disponibles en la interfaz de resultados de búsqueda.
 // Se mantienen en castellano para acompañar la captura de referencia.
 export const searchResultTabs = [
   { id: "top", label: "Top" },
   { id: "recientes", label: "Recientes" },
   { id: "personas", label: "Personas" },
-];
-
-// Listado completo de perfiles ficticios que aparecerán cuando se filtra por
-// "Personas" o dentro de la sección superior de la pestaña "Top".
-export const searchPeopleResults = [
-  {
-    id: "alba-novoa",
-    name: "Alba Novoa",
-    handle: "@AlbaNovoa",
-    role: "Editora en Horizonte Diario",
-    bio: "Curadora de historias emergentes y responsable del boletín matutino.",
-  },
-  {
-    id: "raul-escarza",
-    name: "Raúl Escarza",
-    handle: "@RescarzaTV",
-    role: "Corresponsal en Ruta Internacional",
-    bio: "Cubre cumbres globales con foco en verificación y contexto regional.",
-  },
-  {
-    id: "ines-oviedo",
-    name: "Inés Oviedo",
-    handle: "@InesOviedo_",
-    role: "Reportera de campo en Red Andina",
-    bio: "Relata transformaciones urbanas con enfoque en derechos ciudadanos.",
-  },
-  {
-    id: "tomas-llarena",
-    name: "Tomás Llarena",
-    handle: "@tllarena",
-    role: "Productor ejecutivo en Señal Local",
-    bio: "Coordina enlaces en directo y la verificación audiovisual en redacciones.",
-  },
-  {
-    id: "laura-santiso",
-    name: "Laura Santiso",
-    handle: "@LauraSantiso",
-    role: "Analista de datos en Radar Público",
-    bio: "Traduciendo datasets gubernamentales en historias aptas para el público.",
-  },
 ];
 
 // Publicaciones simuladas para acompañar los resultados de la búsqueda.
