@@ -217,8 +217,16 @@ export default function ExplorePage({
         // evitando cálculos con fechas reales tal y como solicita el encargo.
         const firstSeenLabel = getTrendSinceLabel(trend, index);
         // Combinamos el tiempo transcurrido con el total de publicaciones en un
-        // mismo texto para reutilizar el estilo del contador original.
-        const activityLabelParts = [firstSeenLabel, trend.activity].filter(Boolean);
+        // mismo texto para reutilizar el estilo del contador original, salvo en
+        // "Para ti" donde solo debe mostrarse el conteo de menciones.
+        const shouldIncludeSinceLabel = activeTab !== "para-ti";
+        const activityLabelParts = [];
+        if (shouldIncludeSinceLabel && firstSeenLabel) {
+          activityLabelParts.push(firstSeenLabel);
+        }
+        if (trend.activity) {
+          activityLabelParts.push(trend.activity);
+        }
         const activityLabel = activityLabelParts.join(" · ");
 
         return {
@@ -230,7 +238,7 @@ export default function ExplorePage({
         };
       });
     },
-    [entriesToDisplay]
+    [entriesToDisplay, activeTab]
   );
 
   const handleProfileOpen = useCallback(

@@ -440,13 +440,16 @@ export default function SiguiendoPage({
             </section>
           </div>
 
-          <aside className={threeColumnStyles.threeColumnAside} aria-label="Contexto de tus suscripciones">
+          <aside
+            className={`${threeColumnStyles.threeColumnAside} ${styles.asideRail}`.trim()}
+            aria-label="Contexto de tus suscripciones"
+          >
             <AsideSearch
               className={styles.asideSearch}
               onSubmit={handleAsideSearchSubmit}
             />
-            <section className={styles.trendPanel} aria-labelledby="following-trends-title">
-              <div className={styles.trendPanelHeader}>
+            <section className={styles.insightCard} aria-labelledby="following-trends-title">
+              <div className={styles.insightHeader}>
                 <h2 id="following-trends-title" className={styles.insightTitle}>
                   Tendencias relacionadas
                 </h2>

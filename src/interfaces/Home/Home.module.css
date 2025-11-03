@@ -17,14 +17,14 @@
   -webkit-overflow-scrolling: auto;
 }
 
-/* Espaciado inferior para que el buscador lateral no se adhiera a las tarjetas. */
+/* El buscador queda pegado a las tarjetas para replicar el lateral original. */
 .asideSearch {
-  margin-bottom: 4px;
+  margin-bottom: 0;
 }
 
-/* Espaciado inferior para que el buscador lateral no se adhiera a las tarjetas. */
-.asideSearch {
-  margin-bottom: 24px;
+/* Ajusta el gap del aside para que el buscador quede pegado al siguiente bloque. */
+.asideRail {
+  --three-column-aside-gap: 8px;
 }
 
 .insightCard {
@@ -94,10 +94,12 @@
 }
 
 .trendList {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--border-color);
 }
 
 .trendItem {

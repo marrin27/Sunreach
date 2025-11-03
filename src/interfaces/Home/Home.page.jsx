@@ -1201,15 +1201,15 @@ export default function HomePage({
           </div>
 
           <aside
-            className={threeColumnStyles.threeColumnAside}
+            className={`${threeColumnStyles.threeColumnAside} ${styles.asideRail}`.trim()}
             aria-label="Panel de contexto"
           >
             <AsideSearch
               className={styles.asideSearch}
               onSubmit={handleAsideSearchSubmit}
             />
-            <section className={styles.trendPanel} aria-labelledby="home-trends-title">
-              <div className={styles.trendPanelHeader}>
+            <section className={styles.insightCard} aria-labelledby="home-trends-title">
+              <div className={styles.insightHeader}>
                 <h2 id="home-trends-title" className={styles.insightTitle}>
                   Tendencias del vecindario
                 </h2>

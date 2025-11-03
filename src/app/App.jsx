@@ -247,6 +247,12 @@ export default function App() {
     [rememberViewState]
   );
 
+  // Handler estable que marca como atendida la consulta reenviada desde otros
+  // paneles de búsqueda sin provocar reejecuciones del efecto en Explorar.
+  const handlePendingSearchHandled = useCallback(() => {
+    setPendingSearchQuery(null);
+  }, []);
+
   if (isAuthenticated) {
     const isViewingCurrentProfile =
       activeSection === "Perfil" &&
@@ -294,7 +300,7 @@ export default function App() {
           initialScrollTop={exploreViewState.scrollTop}
           onRememberState={handleRememberExploreState}
           pendingSearchQuery={pendingSearchQuery}
-          onPendingSearchHandled={() => setPendingSearchQuery(null)}
+          onPendingSearchHandled={handlePendingSearchHandled}
         />
       );
     }

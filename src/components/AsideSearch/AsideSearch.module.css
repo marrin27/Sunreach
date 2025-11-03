@@ -8,8 +8,8 @@
 .searchField {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
+  gap: 10px;
+  padding: 6px 12px;
   border-radius: 999px;
   border: 1px solid transparent;
   background-color: rgba(15, 23, 42, 0.06);
@@ -40,7 +40,7 @@
 /* Panel flotante con las sugerencias contextualizadas. */
 .searchSuggestions {
   position: absolute;
-  top: calc(100% + 10px);
+  top: calc(100% + 6px);
   left: 0;
   right: 0;
   z-index: 10;

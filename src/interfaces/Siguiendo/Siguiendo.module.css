@@ -13,9 +13,14 @@
   min-height: 0;
 }
 
-/* Margen inferior para que el buscador lateral respire respecto al resto del panel. */
+/* El buscador queda alineado con el resto del panel lateral. */
 .asideSearch {
-  margin-bottom: 4px;
+  margin-bottom: 0;
+}
+
+/* Ajusta el espacio entre bloques del aside para alinear el buscador. */
+.asideRail {
+  --three-column-aside-gap: 8px;
 }
 
 .mainPanel {
@@ -311,10 +316,12 @@
 }
 
 .trendList {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--border-color);
 }
 
 .trendItem {
