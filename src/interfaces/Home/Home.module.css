@@ -12,6 +12,10 @@
   --three-column-aside-gap: 24px;
 }
 
+.asideSearch {
+  padding: 0 4px;
+}
+
 .insightCard {
   display: flex;
   flex-direction: column;
@@ -348,6 +352,13 @@
   background: rgba(37, 99, 235, 0.12);
   box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22);
   z-index: -1;
+}
+
+.subscriptionAvatarWrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .subscriptionAvatar {

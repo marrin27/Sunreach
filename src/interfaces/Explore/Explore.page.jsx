@@ -39,6 +39,8 @@ export default function ExplorePage({
   initialScrollTop = 0,
   onRememberState,
   isProfileNavActive = false,
+  pendingSearchRequest = null,
+  onConsumeSearchRequest,
 }) {
   // La vista arranca en la pestaña indicada desde la navegación principal para
   // recuperar el contexto previo cuando se regresa desde un detalle.
@@ -313,14 +315,17 @@ export default function ExplorePage({
 
   // Encapsulamos la lógica de abrir la vista de resultados para reutilizarla
   // desde el envío del formulario y la selección de cualquier sugerencia.
-  const openSearchWithQuery = (query) => {
-    // Guardamos la posición actual antes de ocultar el listado principal.
-    rememberExploreState();
-    const effectiveQuery = (query ?? searchInputValue).trim();
-    setSearchInputValue(query ?? searchInputValue);
-    setSubmittedQuery(effectiveQuery);
-    setSearchActive(true);
-  };
+  const openSearchWithQuery = useCallback(
+    (query) => {
+      // Guardamos la posición actual antes de ocultar el listado principal.
+      rememberExploreState();
+      const effectiveQuery = (query ?? searchInputValue).trim();
+      setSearchInputValue(query ?? searchInputValue);
+      setSubmittedQuery(effectiveQuery);
+      setSearchActive(true);
+    },
+    [rememberExploreState, searchInputValue]
+  );
 
   // Activa la vista de resultados guardando el término introducido.
   const handleSearchSubmit = (event) => {
@@ -390,6 +395,15 @@ export default function ExplorePage({
     setSubmittedQuery("");
     setSearchFocused(false);
   };
+
+  useEffect(() => {
+    if (!pendingSearchRequest) {
+      return;
+    }
+
+    openSearchWithQuery(pendingSearchRequest.query ?? "");
+    onConsumeSearchRequest?.();
+  }, [pendingSearchRequest, onConsumeSearchRequest, openSearchWithQuery]);
 
   if (isSearchActive) {
     return (
