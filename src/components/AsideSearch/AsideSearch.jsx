@@ -1,15 +1,10 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import styles from "./AsideSearch.module.css";
-import { SearchSuggestionsForm } from "../SearchSuggestionsForm";
-import {
-  searchSuggestionProfiles,
-  searchSuggestionQuickActions,
-} from "../../interfaces/Explore/SearchSuggestions.data";
 
 /**
  * Barra de búsqueda compacta pensada para las columnas laterales de las vistas.
- * Reutiliza el formulario avanzado de Explorar para mantener atajos y perfiles
- * sugeridos, ajustando el espaciado para el panel derecho.
+ * Replica el estilo del buscador de Explorar pero ajusta el ancho y elimina el
+ * botón de filtros para integrarse en los paneles secundarios.
  */
 export function AsideSearch({
   placeholder = "Buscar en tus fuentes",
@@ -20,32 +15,35 @@ export function AsideSearch({
 }) {
   const [value, setValue] = useState(initialValue);
 
-  // Normaliza el término recibido y delega en la navegación hacia Explorar.
-  const dispatchQuery = useCallback(
-    (rawQuery) => {
-      const normalized = (rawQuery ?? value).trim();
-      setValue(normalized);
-
-      if (typeof onSubmit === "function") {
-        onSubmit(normalized);
-      }
-    },
-    [onSubmit, value]
-  );
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const normalized = value.trim();
+    setValue(normalized);
+    if (typeof onSubmit === "function") {
+      onSubmit(normalized);
+    }
+  };
 
   return (
-    <SearchSuggestionsForm
+    <form
       className={`${styles.asideSearch} ${className}`.trim()}
-      value={value}
-      onValueChange={setValue}
-      onSubmit={dispatchQuery}
-      onSelectSuggestion={(query) => dispatchQuery(query)}
-      suggestionActions={searchSuggestionQuickActions}
-      suggestionProfiles={searchSuggestionProfiles}
-      placeholder={placeholder}
-      ariaLabel={ariaLabel}
-      variant="compact"
-    />
+      role="search"
+      onSubmit={handleSubmit}
+    >
+      <label className={styles.searchField}>
+        <span className={styles.icon} aria-hidden="true">
+          <i className="fa-solid fa-magnifying-glass"></i>
+        </span>
+        <span className={styles.visuallyHidden}>{ariaLabel}</span>
+        <input
+          type="search"
+          value={value}
+          onChange={(event) => setValue(event.target.value)}
+          placeholder={placeholder}
+          aria-label={ariaLabel}
+        />
+      </label>
+    </form>
   );
 }
 
