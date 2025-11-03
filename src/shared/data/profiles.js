@@ -148,6 +148,7 @@ export const PROFILE_DATASET = {
       "Enlace permanente con 28 corresponsales ciudadanos",
       "Alertas verificadas en menos de 8 minutos",
     ],
+    tags: ["Coberturas globales", "Verificación", "Redes colaborativas"],
     mutualConnections: [
       {
         id: "laracampos",
@@ -484,6 +485,7 @@ export const PROFILE_DATASET = {
       "Sistema comunitario de alertas cruzadas con Metro Bilbao",
       "Canal de emergencias vecinales con respuesta media de 6 minutos",
     ],
+    tags: ["Movilidad urbana", "Alertas climáticas", "Redes de apoyo"],
     mutualConnections: [
       {
         id: "tu_redaccion",
@@ -574,6 +576,7 @@ export const PROFILE_DATASET = {
       "Mapa accesible premiado por la Junta de Andalucía",
       "Red de informantes ciudadanos en 11 distritos",
     ],
+    tags: ["Movilidad urbana", "Datos abiertos", "Accesibilidad"],
     mutualConnections: [
       {
         id: "tu_redaccion",
@@ -664,6 +667,7 @@ export const PROFILE_DATASET = {
       "Cadena solidaria frente al temporal Hortensia",
       "Mapa interactivo de refugios climáticos comunitarios",
     ],
+    tags: ["Alertas marítimas", "Redes de apoyo", "Voluntariado costero"],
     mutualConnections: [
       {
         id: "tu_redaccion",
