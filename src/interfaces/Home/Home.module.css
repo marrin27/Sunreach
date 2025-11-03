@@ -10,6 +10,21 @@
   --three-column-gap: 32px;
   --three-column-main-gap: 24px;
   --three-column-aside-gap: 24px;
+  overflow: visible;
+  padding-right: 0;
+  scrollbar-gutter: auto;
+  overscroll-behavior: auto;
+  -webkit-overflow-scrolling: auto;
+}
+
+/* El buscador queda pegado a las tarjetas para replicar el lateral original. */
+.asideSearch {
+  margin-bottom: 0;
+}
+
+/* Ajusta el gap del aside para que el buscador quede pegado al siguiente bloque. */
+.asideRail {
+  --three-column-aside-gap: 8px;
 }
 
 .insightCard {
@@ -64,6 +79,9 @@
   display: flex;
   flex-direction: column;
   gap: 18px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .trendItem {

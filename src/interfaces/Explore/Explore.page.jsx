@@ -39,6 +39,8 @@ export default function ExplorePage({
   initialScrollTop = 0,
   onRememberState,
   isProfileNavActive = false,
+  pendingSearchQuery = null,
+  onPendingSearchHandled,
 }) {
   // La vista arranca en la pestaña indicada desde la navegación principal para
   // recuperar el contexto previo cuando se regresa desde un detalle.
@@ -215,8 +217,16 @@ export default function ExplorePage({
         // evitando cálculos con fechas reales tal y como solicita el encargo.
         const firstSeenLabel = getTrendSinceLabel(trend, index);
         // Combinamos el tiempo transcurrido con el total de publicaciones en un
-        // mismo texto para reutilizar el estilo del contador original.
-        const activityLabelParts = [firstSeenLabel, trend.activity].filter(Boolean);
+        // mismo texto para reutilizar el estilo del contador original, salvo en
+        // "Para ti" donde solo debe mostrarse el conteo de menciones.
+        const shouldIncludeSinceLabel = activeTab !== "para-ti";
+        const activityLabelParts = [];
+        if (shouldIncludeSinceLabel && firstSeenLabel) {
+          activityLabelParts.push(firstSeenLabel);
+        }
+        if (trend.activity) {
+          activityLabelParts.push(trend.activity);
+        }
         const activityLabel = activityLabelParts.join(" · ");
 
         return {
@@ -228,7 +238,7 @@ export default function ExplorePage({
         };
       });
     },
-    [entriesToDisplay]
+    [entriesToDisplay, activeTab]
   );
 
   const handleProfileOpen = useCallback(
@@ -327,6 +337,24 @@ export default function ExplorePage({
     event?.preventDefault?.();
     openSearchWithQuery(searchInputValue);
   };
+
+  // Abre los resultados cuando otra vista envía una búsqueda hacia Explorar.
+  useEffect(() => {
+    if (pendingSearchQuery == null) {
+      return;
+    }
+
+    rememberExploreState();
+    const normalizedQuery = pendingSearchQuery.trim();
+    setSearchInputValue(pendingSearchQuery);
+    setSubmittedQuery(normalizedQuery);
+    setSearchActive(true);
+    onPendingSearchHandled?.();
+  }, [
+    pendingSearchQuery,
+    rememberExploreState,
+    onPendingSearchHandled,
+  ]);
 
   // Marca que el campo ha recibido foco y cancela cualquier temporizador que
   // intentara ocultar el panel de sugerencias.

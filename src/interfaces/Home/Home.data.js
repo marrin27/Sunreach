@@ -11,19 +11,19 @@ export const HOME_TRENDS = [
     id: "trend-1",
     context: "En tu redacción",
     topic: "#EstacionViva",
-    meta: "12,4 mil conversaciones hoy",
+    meta: "12,4 mil menciones",
   },
   {
     id: "trend-2",
     context: "Reportajes colaborativos",
     topic: "Mercadillos solidarios",
-    meta: "Vecindarios de 18 ciudades participando",
+    meta: "8,7 mil menciones",
   },
   {
     id: "trend-3",
     context: "Última hora",
     topic: "Tormenta atlántica",
-    meta: "Cobertura abierta en directo",
+    meta: "6,2 mil menciones",
   },
 ];
 
