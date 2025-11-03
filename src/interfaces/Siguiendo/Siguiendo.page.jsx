@@ -5,6 +5,7 @@ import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css"
 import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
 import styles from "./Siguiendo.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
+import AsideSearch from "../../components/AsideSearch";
 import {
   FOLLOWING_PROFILES,
   FOLLOWING_TRENDS,
@@ -20,6 +21,7 @@ export default function SiguiendoPage({
   onRememberState,
   isProfileNavActive = false,
   initialScrollTop = 0,
+  onSubmitGlobalSearch,
 }) {
   const scrollContainerRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop ?? 0);
@@ -138,6 +140,11 @@ export default function SiguiendoPage({
 
   const handleLogout = () => {
     onLogout?.();
+  };
+
+  // Propaga el término buscado hacia la navegación central para abrir Explorar.
+  const handleAsideSearchSubmit = (query) => {
+    onSubmitGlobalSearch?.(query);
   };
 
   const handleToggleNotifications = (profileId) => {
@@ -434,8 +441,12 @@ export default function SiguiendoPage({
           </div>
 
           <aside className={threeColumnStyles.threeColumnAside} aria-label="Contexto de tus suscripciones">
-            <section className={styles.insightCard} aria-labelledby="following-trends-title">
-              <div className={styles.insightHeader}>
+            <AsideSearch
+              className={styles.asideSearch}
+              onSubmit={handleAsideSearchSubmit}
+            />
+            <section className={styles.trendPanel} aria-labelledby="following-trends-title">
+              <div className={styles.trendPanelHeader}>
                 <h2 id="following-trends-title" className={styles.insightTitle}>
                   Tendencias relacionadas
                 </h2>
