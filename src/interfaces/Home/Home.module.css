@@ -22,6 +22,11 @@
   margin-bottom: 4px;
 }
 
+/* Espaciado inferior para que el buscador lateral no se adhiera a las tarjetas. */
+.asideSearch {
+  margin-bottom: 24px;
+}
+
 .insightCard {
   display: flex;
   flex-direction: column;
