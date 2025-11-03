@@ -185,7 +185,7 @@ export default function HomePage({
   const topicInputRefs = useRef({ inline: null, modal: null });
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
   // Referencia al contenedor desplazable principal para recordar la posición de lectura.
-  const feedScrollRef = useRef(null);
+  const scrollContainerRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop);
 
   const posts = useMemo(
@@ -280,7 +280,7 @@ export default function HomePage({
   // Construye un snapshot reutilizable de la posición y permite almacenarlo en la app.
   const rememberHomeState = useCallback(
     (overrides = {}) => {
-      const node = feedScrollRef.current;
+      const node = scrollContainerRef.current;
       const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
       const snapshot = {
         scrollTop: currentScrollTop,
@@ -332,7 +332,7 @@ export default function HomePage({
       return undefined;
     }
 
-    const node = feedScrollRef.current;
+    const node = scrollContainerRef.current;
     if (!node) {
       return undefined;
     }
@@ -355,7 +355,7 @@ export default function HomePage({
       return undefined;
     }
 
-    const node = feedScrollRef.current;
+    const node = scrollContainerRef.current;
     if (!node) {
       return undefined;
     }
@@ -1127,12 +1127,13 @@ export default function HomePage({
         />
 
         <div
+          ref={scrollContainerRef}
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
         >
           <div className={threeColumnStyles.threeColumnMain}>
             <section className={styles.feed}>
               {!selectedPost ? (
-                <div className={styles.feedTimeline} ref={feedScrollRef}>
+                <div className={styles.feedTimeline}>
                   {renderComposer("inline", handleInlineSubmit)}
                   <SubscriptionBar
                     items={subscriptions}
