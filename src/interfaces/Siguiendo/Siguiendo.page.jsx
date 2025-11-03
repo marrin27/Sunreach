@@ -445,8 +445,8 @@ export default function SiguiendoPage({
               className={styles.asideSearch}
               onSubmit={handleAsideSearchSubmit}
             />
-            <section className={styles.insightCard} aria-labelledby="following-trends-title">
-              <div className={styles.insightHeader}>
+            <section className={styles.trendPanel} aria-labelledby="following-trends-title">
+              <div className={styles.trendPanelHeader}>
                 <h2 id="following-trends-title" className={styles.insightTitle}>
                   Tendencias relacionadas
                 </h2>

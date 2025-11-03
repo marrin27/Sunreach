@@ -1208,8 +1208,8 @@ export default function HomePage({
               className={styles.asideSearch}
               onSubmit={handleAsideSearchSubmit}
             />
-            <section className={styles.insightCard} aria-labelledby="home-trends-title">
-              <div className={styles.insightHeader}>
+            <section className={styles.trendPanel} aria-labelledby="home-trends-title">
+              <div className={styles.trendPanelHeader}>
                 <h2 id="home-trends-title" className={styles.insightTitle}>
                   Tendencias del vecindario
                 </h2>

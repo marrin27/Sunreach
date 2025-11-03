@@ -168,7 +168,7 @@ export const exploreTimelines = {
         topic: "Resumen personalizado de la mañana",
         description:
           "Incluye la apertura del IBEX 35, la agenda institucional del día y la previsión meteorológica de la ciudad configurada.",
-        activity: "Actualizado hace 5 minutos",
+        activity: "18,3 mil menciones",
         voices: voiceGroups.cuotasFlexibles,
         media: "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=400&q=80",
         mediaAlt:
@@ -180,7 +180,7 @@ export const exploreTimelines = {
         topic: "Alertas de movilidad prioritarias",
         description:
           "La DGT y los servicios municipales informan sobre cortes en la M-30, la A-2 y los accesos a Chamartín.",
-        activity: "4 avisos activos",
+        activity: "9,4 mil menciones",
         voices: voiceGroups.movilidadLocal,
       },
       {
@@ -189,7 +189,7 @@ export const exploreTimelines = {
         topic: "Seguimiento de vivienda",
         description:
           "El Ministerio de Transportes detalla el calendario de ayudas al alquiler para menores de 35 años y la ampliación del bono joven.",
-        activity: "Dos boletines recientes",
+        activity: "7,1 mil menciones",
         voices: voiceGroups.viviendaPlan,
       },
       {
@@ -198,7 +198,7 @@ export const exploreTimelines = {
         topic: "Cursos de periodismo móvil",
         description:
           "La Universidad Pública de Madrid abre matrícula para talleres de verificación digital y producción multimedia.",
-        activity: "Inscripción abierta",
+        activity: "5,6 mil menciones",
         voices: voiceGroups.feriasEditoriales,
       },
       {
@@ -207,7 +207,7 @@ export const exploreTimelines = {
         topic: "Coberturas guardadas sobre energía",
         description:
           "Agencia Territorio y el Instituto Metropolitano publican análisis sobre autoconsumo y redes inteligentes.",
-        activity: "6 artículos nuevos",
+        activity: "8,2 mil menciones",
         voices: voiceGroups.energiaCompartida,
       },
       {
@@ -216,7 +216,7 @@ export const exploreTimelines = {
         topic: "Panel financiero personalizado",
         description:
           "El Banco de España y la CNMV difunden previsiones actualizadas sobre inflación y tipos de interés.",
-        activity: "Informe semanal disponible",
+        activity: "6,8 mil menciones",
         voices: voiceGroups.repartoBeneficios,
       },
     ],
