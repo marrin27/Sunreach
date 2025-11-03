@@ -13,6 +13,11 @@
   min-height: 0;
 }
 
+/* Margen inferior para que el buscador lateral respire respecto al resto del panel. */
+.asideSearch {
+  margin-bottom: 24px;
+}
+
 .mainPanel {
   display: flex;
   flex-direction: column;
@@ -137,6 +142,8 @@
   gap: 12px;
   flex-shrink: 0;
   min-width: 220px;
+  align-self: flex-start;
+  margin-top: 6px;
 }
 
 .profileToggle {
@@ -404,6 +411,8 @@
     padding-top: 12px;
     border-top: 1px solid var(--border-color);
     min-width: 0;
+    align-self: stretch;
+    margin-top: 16px;
   }
 }
 

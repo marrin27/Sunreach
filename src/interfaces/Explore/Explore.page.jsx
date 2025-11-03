@@ -39,6 +39,8 @@ export default function ExplorePage({
   initialScrollTop = 0,
   onRememberState,
   isProfileNavActive = false,
+  pendingSearchQuery = null,
+  onPendingSearchHandled,
 }) {
   // La vista arranca en la pestaña indicada desde la navegación principal para
   // recuperar el contexto previo cuando se regresa desde un detalle.
@@ -327,6 +329,24 @@ export default function ExplorePage({
     event?.preventDefault?.();
     openSearchWithQuery(searchInputValue);
   };
+
+  // Abre los resultados cuando otra vista envía una búsqueda hacia Explorar.
+  useEffect(() => {
+    if (pendingSearchQuery == null) {
+      return;
+    }
+
+    rememberExploreState();
+    const normalizedQuery = pendingSearchQuery.trim();
+    setSearchInputValue(pendingSearchQuery);
+    setSubmittedQuery(normalizedQuery);
+    setSearchActive(true);
+    onPendingSearchHandled?.();
+  }, [
+    pendingSearchQuery,
+    rememberExploreState,
+    onPendingSearchHandled,
+  ]);
 
   // Marca que el campo ha recibido foco y cancela cualquier temporizador que
   // intentara ocultar el panel de sugerencias.
