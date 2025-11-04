@@ -45,6 +45,24 @@
   gap: 16px;
 }
 
+.trendPanel {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-color);
+  border-radius: 28px;
+  background-color: #ffffff;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.trendPanelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+}
+
 .insightTitle {
   margin: 0;
   font-size: 1.1rem;
@@ -80,13 +98,21 @@
   display: flex;
   flex-direction: column;
   gap: 18px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .trendItem {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  padding: 18px 24px;
   color: var(--muted-text);
+}
+
+.trendItem + .trendItem {
+  border-top: 1px solid var(--border-color);
 }
 
 .trendContext {
