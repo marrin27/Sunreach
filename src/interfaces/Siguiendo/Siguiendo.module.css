@@ -315,13 +315,11 @@
   text-decoration: underline;
 }
 
+/* Conserva el formato original de la lista numerada en el panel lateral. */
 .trendList {
   display: flex;
   flex-direction: column;
   gap: 18px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
 }
 
 .trendItem {

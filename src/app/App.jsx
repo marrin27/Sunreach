@@ -30,6 +30,10 @@ export default function App() {
   // Información necesaria para regresar a la vista de origen tras consultar
   // los resultados globales desde cualquier sidebar.
   const [searchReturnInfo, setSearchReturnInfo] = useState(null);
+  // Mantiene el destino al que debe regresar la navegación cuando la persona
+  // usuaria cierra un perfil. Se almacena la sección de procedencia para
+  // restaurar correctamente el estado recordado.
+  const [profileReturnInfo, setProfileReturnInfo] = useState(null);
   // Registro general de estados recordados por vista (scroll, pestañas, filtros…).
   const [viewStateRegistry, setViewStateRegistry] = useState({});
 
@@ -153,11 +157,6 @@ export default function App() {
     },
     [rememberViewState]
   );
-
-  // Mantiene el destino al que debe regresar la navegación cuando la persona
-  // usuaria cierra un perfil. Se almacena la sección de procedencia para
-  // restaurar correctamente el estado recordado.
-  const [profileReturnInfo, setProfileReturnInfo] = useState(null);
 
   const handleOpenProfile = useCallback(
     (profileInput, options = {}) => {

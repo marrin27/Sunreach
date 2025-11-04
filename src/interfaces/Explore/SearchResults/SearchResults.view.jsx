@@ -233,7 +233,7 @@ export default function SearchResultsView({
                       type="button"
                       className={styles.backButton}
                       onClick={onBack}
-                      aria-label="Volver a explorar"
+                      aria-label="Volver a la vista anterior"
                     >
                       <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
                     </button>

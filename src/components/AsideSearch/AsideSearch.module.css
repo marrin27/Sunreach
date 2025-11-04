@@ -4,12 +4,13 @@
   position: relative;
 }
 
-/* Campo de búsqueda circular replicando el estilo de la vista de Explorar. */
+/* Campo de búsqueda circular replicando el estilo y el alto de la vista de Explorar. */
 .searchField {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 10px;
+  gap: 12px;
+  padding: 10px 16px;
+  min-height: 44px;
   border-radius: 999px;
   border: 1px solid transparent;
   background-color: rgba(15, 23, 42, 0.06);

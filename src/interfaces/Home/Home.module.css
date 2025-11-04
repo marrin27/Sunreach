@@ -93,6 +93,7 @@
   font-size: 0.85rem;
 }
 
+/* Conserva la numeración y sangría originales del ranking de tendencias. */
 .trendList {
   display: flex;
   flex-direction: column;

@@ -367,11 +367,12 @@
   cursor: pointer;
 }
 
+/* Reducimos el relleno lateral para aprovechar mejor el ancho disponible en la columna principal. */
 .trendItem {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 18px;
-  padding: 24px 28px;
+  padding: 24px 20px;
   align-items: start;
   transition: background-color 0.18s ease;
 }
@@ -647,8 +648,9 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* En pantallas medianas mantenemos el ajuste de relleno para conservar el ancho extra disponible. */
   .trendItem {
-    padding: 20px 22px;
+    padding: 20px 18px;
   }
 
   .trendMedia {
