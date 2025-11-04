@@ -10,7 +10,15 @@
   --three-column-gap: 32px;
   --three-column-main-gap: 24px;
   --three-column-aside-gap: 24px;
+  /*
+   * Desactivamos el scroll interno del layout para que el documento recupere el
+   * desplazamiento global, replicando el comportamiento de la vista Explorar y
+   * evitando la barra lateral adicional que el usuario señalaba.
+   */
+  height: auto;
+  min-height: 0;
   overflow: visible;
+  overflow-y: visible;
   padding-right: 0;
   scrollbar-gutter: auto;
   overscroll-behavior: auto;
@@ -103,16 +111,13 @@
   padding: 0;
 }
 
+/* Ajustamos relleno y separación para recuperar el bloque compacto anterior. */
 .trendItem {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 18px 24px;
+  gap: 4px;
+  padding: 14px 20px;
   color: var(--muted-text);
-}
-
-.trendItem + .trendItem {
-  border-top: 1px solid var(--border-color);
 }
 
 .trendContext {
