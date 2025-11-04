@@ -1,0 +1,128 @@
+/* Contenedor principal del formulario. Mantiene el buscador pegado al resto */
+/* del panel para replicar la integración solicitada en los asides. */
+.searchForm {
+  position: relative;
+}
+
+/* Campo de búsqueda circular replicando el estilo de la vista de Explorar. */
+.searchField {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background-color: rgba(15, 23, 42, 0.06);
+  color: var(--muted-text);
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.searchField input {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  width: 100%;
+}
+
+.searchField input:focus {
+  outline: none;
+}
+
+.searchField:focus-within {
+  background-color: #ffffff;
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Panel flotante con las sugerencias contextualizadas. */
+.searchSuggestions {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background-color: #ffffff;
+  box-shadow: 0 20px 46px rgba(15, 23, 42, 0.22);
+  overflow: hidden;
+  animation: suggestionFadeIn 0.2s ease;
+}
+
+.searchSuggestions ul {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+}
+
+/* Botón que actúa como cada fila de sugerencia. */
+.suggestionItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 18px;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--secondary-color);
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.suggestionItem:hover,
+.suggestionItem:focus-visible,
+.suggestionItemActive {
+  background-color: rgba(37, 99, 235, 0.12);
+  outline: none;
+}
+
+/* Avatar circular mostrado cuando la sugerencia corresponde a un perfil. */
+.suggestionAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(15, 23, 42, 0.08);
+  font-weight: 700;
+}
+
+/* Contenedor de los textos secundarios de cada sugerencia. */
+.suggestionContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.suggestionTitle {
+  font-weight: 600;
+  color: var(--secondary-color);
+}
+
+.suggestionSubtitle {
+  font-size: 0.9rem;
+  color: var(--muted-text);
+}
+
+.suggestionMeta {
+  font-size: 0.85rem;
+  color: var(--muted-text);
+}
+
+@keyframes suggestionFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

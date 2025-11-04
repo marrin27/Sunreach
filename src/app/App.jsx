@@ -25,6 +25,11 @@ export default function App() {
   const [activeProfileHandle, setActiveProfileHandle] = useState(null);
   // Información mínima que llega desde la vista origen para reconstruir el perfil.
   const [profileFallbackData, setProfileFallbackData] = useState(null);
+  // Consulta pendiente que debe abrir la interfaz de resultados al navegar a Explorar.
+  const [pendingSearchQuery, setPendingSearchQuery] = useState(null);
+  // Información necesaria para regresar a la vista de origen tras consultar
+  // los resultados globales desde cualquier sidebar.
+  const [searchReturnInfo, setSearchReturnInfo] = useState(null);
   // Registro general de estados recordados por vista (scroll, pestañas, filtros…).
   const [viewStateRegistry, setViewStateRegistry] = useState({});
 
@@ -78,6 +83,7 @@ export default function App() {
       setActiveTrendId(null);
       setActiveProfileHandle(null);
       setProfileFallbackData(null);
+      setPendingSearchQuery(null);
     }
   }, [isAuthenticated]);
 
@@ -94,6 +100,7 @@ export default function App() {
     setActiveSection("Inicio");
     setPendingComposer(false);
     setActiveTrendId(null);
+    setPendingSearchQuery(null);
     setViewStateRegistry({});
   };
 
@@ -222,6 +229,102 @@ export default function App() {
     setProfileReturnInfo(null);
   }, [profileReturnInfo]);
 
+  // Permite que cualquier buscador lateral abra directamente la vista de resultados.
+  const handleSubmitGlobalSearch = useCallback(
+    (query, options = {}) => {
+      const rawQuery = typeof query === "string" ? query : "";
+      const normalizedQuery = rawQuery.trim();
+
+      const {
+        originView,
+        originSection,
+        stateSnapshot,
+        originProfileHandle,
+        originProfileFallback,
+      } = options;
+
+      if (originView && stateSnapshot) {
+        rememberViewState(originView, stateSnapshot);
+      }
+
+      const resolvedSection =
+        typeof originSection === "string" && originSection.trim()
+          ? originSection
+          : activeSection;
+
+      if (originView) {
+        const normalizedOriginProfile =
+          resolvedSection === "Perfil"
+            ? normalizeProfileHandle(
+                originProfileHandle ?? activeProfileHandle ?? CURRENT_PROFILE_HANDLE,
+                CURRENT_PROFILE_HANDLE
+              )
+            : null;
+
+        setSearchReturnInfo({
+          section: resolvedSection,
+          viewId: originView,
+          profileHandle: normalizedOriginProfile,
+          profileFallback:
+            resolvedSection === "Perfil"
+              ? originProfileFallback ?? null
+              : null,
+        });
+      } else {
+        setSearchReturnInfo(null);
+      }
+
+      setPendingSearchQuery(normalizedQuery);
+      setActiveSection("Explorar");
+      setPendingComposer(false);
+      setActiveTrendId(null);
+      setActiveProfileHandle(null);
+      setProfileFallbackData(null);
+      setProfileReturnInfo(null);
+    },
+    [
+      rememberViewState,
+      activeSection,
+      activeProfileHandle,
+    ]
+  );
+
+  // Handler estable que marca como atendida la consulta reenviada desde otros
+  // paneles de búsqueda sin provocar reejecuciones del efecto en Explorar.
+  const handlePendingSearchHandled = useCallback(() => {
+    setPendingSearchQuery(null);
+  }, []);
+
+  const handleExploreSearchExit = useCallback(() => {
+    if (!searchReturnInfo) {
+      return;
+    }
+
+    const { section, profileHandle, profileFallback } = searchReturnInfo;
+    setSearchReturnInfo(null);
+
+    if (section === "Perfil" && profileHandle) {
+      setActiveProfileHandle(profileHandle);
+      setProfileFallbackData(
+        profileFallback ?? getProfileByHandle(profileHandle)
+      );
+      setActiveSection("Perfil");
+      return;
+    }
+
+    if (section) {
+      setActiveSection(section);
+    } else {
+      setActiveSection("Inicio");
+    }
+  }, [searchReturnInfo]);
+
+  useEffect(() => {
+    if (activeSection !== "Explorar" && searchReturnInfo) {
+      setSearchReturnInfo(null);
+    }
+  }, [activeSection, searchReturnInfo]);
+
   if (isAuthenticated) {
     const isViewingCurrentProfile =
       activeSection === "Perfil" &&
@@ -238,6 +341,7 @@ export default function App() {
       // Permite que el botón "Añadir noticia" del sidebar siga disponible en todas
       // las vistas reutilizando el mismo manejador.
       onRequestAddNews: handleRequestAddNews,
+      onSubmitGlobalSearch: handleSubmitGlobalSearch,
     };
 
     if (activeSection === "Explorar") {
@@ -267,6 +371,9 @@ export default function App() {
           initialActiveTab={exploreViewState.activeTab}
           initialScrollTop={exploreViewState.scrollTop}
           onRememberState={handleRememberExploreState}
+          pendingSearchQuery={pendingSearchQuery}
+          onPendingSearchHandled={handlePendingSearchHandled}
+          onExitSearch={handleExploreSearchExit}
         />
       );
     }

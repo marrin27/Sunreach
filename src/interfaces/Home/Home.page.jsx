@@ -13,6 +13,7 @@ import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css"
 import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
 import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
+import AsideSearch from "../../components/AsideSearch";
 import { formatRelativeTime } from "../../shared/utils/date";
 import {
   createPost,
@@ -146,6 +147,7 @@ export default function HomePage({
   onRememberState,
   onOpenProfile,
   isProfileNavActive = false,
+  onSubmitGlobalSearch,
 } = {}) {
   const [postCollection, setPostCollection] = useState([]);
   const [isLoadingPosts, setIsLoadingPosts] = useState(true);
@@ -492,6 +494,17 @@ export default function HomePage({
     if (typeof onLogout === "function") {
       onLogout();
     }
+  };
+
+  // Reenvía el término introducido en el buscador lateral hacia la navegación
+  // global para abrir directamente los resultados en Explorar.
+  const handleAsideSearchSubmit = (query) => {
+    const snapshot = rememberHomeState();
+    onSubmitGlobalSearch?.(query, {
+      originView: "home",
+      originSection: "Inicio",
+      stateSnapshot: snapshot,
+    });
   };
 
   const handleOpenModal = () => {
@@ -1193,9 +1206,13 @@ export default function HomePage({
           </div>
 
           <aside
-            className={threeColumnStyles.threeColumnAside}
+            className={`${threeColumnStyles.threeColumnAside} ${styles.asideRail}`.trim()}
             aria-label="Panel de contexto"
           >
+            <AsideSearch
+              className={styles.asideSearch}
+              onSubmit={handleAsideSearchSubmit}
+            />
             <section className={styles.insightCard} aria-labelledby="home-trends-title">
               <div className={styles.insightHeader}>
                 <h2 id="home-trends-title" className={styles.insightTitle}>
