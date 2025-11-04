@@ -845,12 +845,8 @@ export default function PostComments({
         aria-label="Comentarios de la noticia"
       >
         <header className={styles.commentsHeader}>
-          <div className={styles.commentsHeadline}>
-            <h3 className={styles.commentsTitle}>Conversación</h3>
-            <span className={styles.commentsCount}>
-              {comments.length === 1 ? "1 comentario" : `${comments.length} comentarios`}
-            </span>
-          </div>
+          {/* El encabezado calcado de TrendDetail conserva la jerarquía visual de la conversación. */}
+          <h2 className={styles.commentsTitle}>Conversación</h2>
           {/* TabsNav replica la navegación de conversación vista en Explorar para mantener consistencia visual. */}
           <TabsNav
             ariaLabel="Ordenar comentarios"
