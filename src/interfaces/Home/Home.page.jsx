@@ -499,7 +499,12 @@ export default function HomePage({
   // Reenvía el término introducido en el buscador lateral hacia la navegación
   // global para abrir directamente los resultados en Explorar.
   const handleAsideSearchSubmit = (query) => {
-    onSubmitGlobalSearch?.(query);
+    const snapshot = rememberHomeState();
+    onSubmitGlobalSearch?.(query, {
+      originView: "home",
+      originSection: "Inicio",
+      stateSnapshot: snapshot,
+    });
   };
 
   const handleOpenModal = () => {

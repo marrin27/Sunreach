@@ -20,7 +20,7 @@
 
 /* Ajusta el espacio entre bloques del aside para alinear el buscador. */
 .asideRail {
-  --three-column-aside-gap: 8px;
+  --three-column-aside-gap: 4px;
 }
 
 .mainPanel {

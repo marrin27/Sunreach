@@ -24,7 +24,7 @@
 
 /* Ajusta el gap del aside para que el buscador quede pegado al siguiente bloque. */
 .asideRail {
-  --three-column-aside-gap: 8px;
+  --three-column-aside-gap: 4px;
 }
 
 .insightCard {

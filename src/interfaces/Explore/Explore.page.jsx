@@ -41,6 +41,7 @@ export default function ExplorePage({
   isProfileNavActive = false,
   pendingSearchQuery = null,
   onPendingSearchHandled,
+  onExitSearch,
 }) {
   // La vista arranca en la pestaña indicada desde la navegación principal para
   // recuperar el contexto previo cuando se regresa desde un detalle.
@@ -417,6 +418,7 @@ export default function ExplorePage({
     setSearchInputValue("");
     setSubmittedQuery("");
     setSearchFocused(false);
+    onExitSearch?.();
   };
 
   if (isSearchActive) {

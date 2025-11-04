@@ -334,13 +334,12 @@
 /* ========================================
    Trends list
    ======================================== */
+
 .trendSection {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--border-color);
-  border-radius: 28px;
-  background-color: #ffffff;
-  overflow: hidden;
+  background: none;
+  border: none;
 }
 
 .trendList {
@@ -349,10 +348,11 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--border-color);
 }
 
-.trendList > li + li {
-  border-top: 1px solid var(--border-color);
+.trendList > li {
+  border-bottom: 1px solid var(--border-color);
 }
 
 .trendItemButton {
@@ -371,7 +371,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 18px;
-  padding: 22px 30px;
+  padding: 24px 28px;
   align-items: start;
   transition: background-color 0.18s ease;
 }

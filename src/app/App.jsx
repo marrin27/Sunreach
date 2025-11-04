@@ -27,6 +27,9 @@ export default function App() {
   const [profileFallbackData, setProfileFallbackData] = useState(null);
   // Consulta pendiente que debe abrir la interfaz de resultados al navegar a Explorar.
   const [pendingSearchQuery, setPendingSearchQuery] = useState(null);
+  // Información necesaria para regresar a la vista de origen tras consultar
+  // los resultados globales desde cualquier sidebar.
+  const [searchReturnInfo, setSearchReturnInfo] = useState(null);
   // Registro general de estados recordados por vista (scroll, pestañas, filtros…).
   const [viewStateRegistry, setViewStateRegistry] = useState({});
 
@@ -232,8 +235,43 @@ export default function App() {
       const rawQuery = typeof query === "string" ? query : "";
       const normalizedQuery = rawQuery.trim();
 
-      if (options.originView && options.stateSnapshot) {
-        rememberViewState(options.originView, options.stateSnapshot);
+      const {
+        originView,
+        originSection,
+        stateSnapshot,
+        originProfileHandle,
+        originProfileFallback,
+      } = options;
+
+      if (originView && stateSnapshot) {
+        rememberViewState(originView, stateSnapshot);
+      }
+
+      const resolvedSection =
+        typeof originSection === "string" && originSection.trim()
+          ? originSection
+          : activeSection;
+
+      if (originView) {
+        const normalizedOriginProfile =
+          resolvedSection === "Perfil"
+            ? normalizeProfileHandle(
+                originProfileHandle ?? activeProfileHandle ?? CURRENT_PROFILE_HANDLE,
+                CURRENT_PROFILE_HANDLE
+              )
+            : null;
+
+        setSearchReturnInfo({
+          section: resolvedSection,
+          viewId: originView,
+          profileHandle: normalizedOriginProfile,
+          profileFallback:
+            resolvedSection === "Perfil"
+              ? originProfileFallback ?? null
+              : null,
+        });
+      } else {
+        setSearchReturnInfo(null);
       }
 
       setPendingSearchQuery(normalizedQuery);
@@ -244,7 +282,11 @@ export default function App() {
       setProfileFallbackData(null);
       setProfileReturnInfo(null);
     },
-    [rememberViewState]
+    [
+      rememberViewState,
+      activeSection,
+      activeProfileHandle,
+    ]
   );
 
   // Handler estable que marca como atendida la consulta reenviada desde otros
@@ -252,6 +294,36 @@ export default function App() {
   const handlePendingSearchHandled = useCallback(() => {
     setPendingSearchQuery(null);
   }, []);
+
+  const handleExploreSearchExit = useCallback(() => {
+    if (!searchReturnInfo) {
+      return;
+    }
+
+    const { section, profileHandle, profileFallback } = searchReturnInfo;
+    setSearchReturnInfo(null);
+
+    if (section === "Perfil" && profileHandle) {
+      setActiveProfileHandle(profileHandle);
+      setProfileFallbackData(
+        profileFallback ?? getProfileByHandle(profileHandle)
+      );
+      setActiveSection("Perfil");
+      return;
+    }
+
+    if (section) {
+      setActiveSection(section);
+    } else {
+      setActiveSection("Inicio");
+    }
+  }, [searchReturnInfo]);
+
+  useEffect(() => {
+    if (activeSection !== "Explorar" && searchReturnInfo) {
+      setSearchReturnInfo(null);
+    }
+  }, [activeSection, searchReturnInfo]);
 
   if (isAuthenticated) {
     const isViewingCurrentProfile =
@@ -301,6 +373,7 @@ export default function App() {
           onRememberState={handleRememberExploreState}
           pendingSearchQuery={pendingSearchQuery}
           onPendingSearchHandled={handlePendingSearchHandled}
+          onExitSearch={handleExploreSearchExit}
         />
       );
     }

@@ -1,4 +1,11 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
@@ -70,11 +77,27 @@ export default function SiguiendoPage({
     };
   }, [initialScrollTop]);
 
+  const rememberFollowingState = useCallback(
+    (overrides = {}) => {
+      const node = scrollContainerRef.current;
+      const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
+      const snapshot = {
+        scrollTop: currentScrollTop,
+        ...overrides,
+      };
+
+      latestScrollTopRef.current = currentScrollTop;
+      onRememberState?.(snapshot);
+      return snapshot;
+    },
+    [onRememberState]
+  );
+
   useEffect(() => {
     return () => {
-      onRememberState?.({ scrollTop: latestScrollTopRef.current ?? 0 });
+      rememberFollowingState();
     };
-  }, [onRememberState]);
+  }, [rememberFollowingState]);
 
   const [profilePreferences, setProfilePreferences] = useState(() => {
     const initial = {};
@@ -131,6 +154,7 @@ export default function SiguiendoPage({
   );
 
   const handleNavigate = (section) => {
+    rememberFollowingState();
     onNavigateSection?.(section);
   };
 
@@ -144,7 +168,12 @@ export default function SiguiendoPage({
 
   // Propaga el término buscado hacia la navegación central para abrir Explorar.
   const handleAsideSearchSubmit = (query) => {
-    onSubmitGlobalSearch?.(query);
+    const snapshot = rememberFollowingState();
+    onSubmitGlobalSearch?.(query, {
+      originView: "following",
+      originSection: "Siguiendo",
+      stateSnapshot: snapshot,
+    });
   };
 
   const handleToggleNotifications = (profileId) => {

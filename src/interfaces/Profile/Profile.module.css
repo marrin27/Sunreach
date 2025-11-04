@@ -9,7 +9,7 @@
 .contentArea {
   --three-column-gap: 32px;
   --three-column-main-gap: 24px;
-  --three-column-aside-gap: 24px;
+  --three-column-aside-gap: 4px;
   min-height: 0;
 }
 

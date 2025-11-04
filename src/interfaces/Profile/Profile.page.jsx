@@ -190,9 +190,22 @@ export default function ProfilePage({
   // Enlaza el buscador del aside con la navegación global de resultados.
   const handleAsideSearchSubmit = useCallback(
     (query) => {
-      onSubmitGlobalSearch?.(query);
+      const snapshot = rememberProfileState();
+      onSubmitGlobalSearch?.(query, {
+        originView: `profile:${normalizedHandle}`,
+        originSection: "Perfil",
+        stateSnapshot: snapshot,
+        originProfileHandle: normalizedHandle,
+        originProfileFallback: profile ?? fallbackProfile ?? null,
+      });
     },
-    [onSubmitGlobalSearch]
+    [
+      onSubmitGlobalSearch,
+      rememberProfileState,
+      normalizedHandle,
+      profile,
+      fallbackProfile,
+    ]
   );
 
   // Botón de regreso que devuelve a la sección origen restaurando la posición.
