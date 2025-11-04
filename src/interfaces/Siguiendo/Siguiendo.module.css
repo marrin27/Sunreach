@@ -96,11 +96,15 @@
   flex-shrink: 0;
 }
 
-/* Botón principal del perfil con rejilla interna para avatar + texto */
+/*
+ * Botón principal del perfil con rejilla interna para avatar + texto.
+ * Forzamos la alineación superior para que el avatar se mantenga a la altura
+ * del nombre y el identificador, replicando la jerarquía visual original.
+ */
 .profileIdentityButton {
   display: grid;
   grid-template-columns: auto 1fr;
-  align-items: center;
+  align-items: flex-start;
   gap: 18px;
   width: 100%;
   border: none;
