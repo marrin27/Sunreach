@@ -246,19 +246,33 @@
 
 .commentsHeader {
   display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.commentsHeadline {
+  display: flex;
   align-items: baseline;
   gap: 8px;
 }
 
 .commentsTitle {
   color: #0f172a;
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 700;
 }
 
 .commentsCount {
   color: var(--muted-text, #657786);
   font-size: 0.85rem;
+}
+
+/* Navegación superior que replica el estilo de pestañas observado en Explorar. */
+.commentsTabs {
+  margin-left: auto;
+  flex-shrink: 0;
 }
 
 /* ========================================
