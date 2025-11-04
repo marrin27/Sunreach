@@ -315,11 +315,14 @@
   text-decoration: underline;
 }
 
-/* Conserva el formato original de la lista numerada en el panel lateral. */
+/* Lista compacta sin espacios para mantener el aspecto original del aside. */
 .trendList {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .trendItem {
