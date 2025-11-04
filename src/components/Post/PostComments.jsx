@@ -845,8 +845,8 @@ export default function PostComments({
         aria-label="Comentarios de la noticia"
       >
         <header className={styles.commentsHeader}>
-          {/* El encabezado calcado de TrendDetail conserva la jerarquía visual de la conversación. */}
-          <h2 className={styles.commentsTitle}>Conversación</h2>
+          {/* El encabezado replica la jerarquía de TrendDetail y mantiene el título contextualizado. */}
+          <h2 className={styles.commentsTitle}>Comentarios</h2>
           {/* TabsNav replica la navegación de conversación vista en Explorar para mantener consistencia visual. */}
           <TabsNav
             ariaLabel="Ordenar comentarios"

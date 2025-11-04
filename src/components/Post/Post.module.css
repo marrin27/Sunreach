@@ -244,13 +244,14 @@
   animation: commentViewFade 0.24s ease;
 }
 
+/* Ajuste del padding lateral para alinear el encabezado con el cuerpo de comentarios. */
 .commentsHeader {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  padding: 0 32px 12px;
+  padding: 0 16px 12px;
   border-bottom: 1px solid rgba(15, 23, 42, 0.08);
 }
 
@@ -265,12 +266,6 @@
 .commentsTabs {
   display: flex;
   gap: 24px;
-  margin-left: auto;
-  flex-shrink: 0;
-}
-
-/* Navegación superior que replica el estilo de pestañas observado en Explorar. */
-.commentsTabs {
   margin-left: auto;
   flex-shrink: 0;
 }
