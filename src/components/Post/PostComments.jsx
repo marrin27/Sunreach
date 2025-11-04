@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { TabsNav } from "../TabsNav";
+
 import styles from "./Post.module.css";
 import { formatNumber, formatRelativeTime } from "../../shared/utils/date";
 
@@ -9,6 +11,13 @@ const CURRENT_USER_HANDLE = "@tu_redaccion";
 // Imagen de referencia para la redacción actualmente autenticada.
 const CURRENT_USER_AVATAR_URL =
   "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80";
+
+// Juego de pestañas utilizado para alternar rápidamente entre los comentarios
+// más recientes y los destacados sin acoplar la lógica a un componente externo.
+const COMMENT_ORDER_TABS = [
+  { id: "top", label: "Top" },
+  { id: "recientes", label: "Recientes" },
+];
 
 /* ---------- utilidades ---------- */
 function assignRef(node, forwardedRef) {
@@ -263,6 +272,9 @@ export default function PostComments({
   const [subcommentDrafts, setSubcommentDrafts] = useState({});
   const [selectedCommentId, setSelectedCommentId] = useState(null);
   const [activeReplyTarget, setActiveReplyTarget] = useState(null);
+  // Controla la pestaña activa para reordenar la conversación sin mutar el
+  // array original que llega desde el feed.
+  const [activeCommentOrder, setActiveCommentOrder] = useState("recientes");
   const composerContainerRef = useRef(null);
   const threadComposerRef = useRef(null);
   const threadComposerContainerRef = useRef(null);
@@ -282,6 +294,34 @@ export default function PostComments({
     () => (typeof value === "string" ? value : internalValue),
     [value, internalValue]
   );
+
+  // Genera una copia ordenada de los comentarios respetando la pestaña elegida
+  // para evitar mutar el array que reciben otros componentes.
+  const orderedComments = useMemo(() => {
+    const base = [...comments];
+
+    if (activeCommentOrder === "top") {
+      return base.sort((a, b) => {
+        const aScore = (a.likes ?? 0) - (a.dislikes ?? 0);
+        const bScore = (b.likes ?? 0) - (b.dislikes ?? 0);
+        if (bScore !== aScore) return bScore - aScore;
+
+        const aReplies = a.replies?.length ?? 0;
+        const bReplies = b.replies?.length ?? 0;
+        if (bReplies !== aReplies) return bReplies - aReplies;
+
+        const aDate = new Date(a.postedAt ?? 0).getTime();
+        const bDate = new Date(b.postedAt ?? 0).getTime();
+        return bDate - aDate;
+      });
+    }
+
+    return base.sort((a, b) => {
+      const aDate = new Date(a.postedAt ?? 0).getTime();
+      const bDate = new Date(b.postedAt ?? 0).getTime();
+      return bDate - aDate;
+    });
+  }, [comments, activeCommentOrder]);
 
   const selectedComment = useMemo(
     () => comments.find((c) => c.id === selectedCommentId) ?? null,
@@ -507,27 +547,30 @@ export default function PostComments({
     setActiveReplyTarget(null);
   };
 
-  const handleThreadComposerFormRef = (node) => {
+  // Mantiene una referencia estable al nodo del compositor de respuestas para
+  // reconectar el observador sin provocar ciclos de renderizado infinitos.
+  const handleThreadComposerFormRef = useCallback((node) => {
+    if (threadComposerContainerRef.current === node) {
+      return;
+    }
+
     threadComposerObserverRef.current?.disconnect();
     threadComposerContainerRef.current = node;
 
     if (!node) {
-      setThreadComposerVisible(true);
       threadComposerObserverRef.current = null;
+      setThreadComposerVisible(true);
       return;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const [entry] = entries;
-        setThreadComposerVisible(entry?.isIntersecting ?? false);
-      },
-      { threshold: 0.35 }
-    );
+    const observer = new IntersectionObserver((entries) => {
+      const [entry] = entries;
+      setThreadComposerVisible(entry?.isIntersecting ?? false);
+    }, { threshold: 0.35 });
 
     observer.observe(node);
     threadComposerObserverRef.current = observer;
-  };
+  }, []);
 
   const handleThreadReplyShortcut = () => {
     if (!threadComposerContainerRef.current) {
@@ -710,9 +753,9 @@ export default function PostComments({
       />
 
       <div className={styles.commentListWrapper}>
-        {comments.length > 0 ? (
+        {orderedComments.length > 0 ? (
           <ul className={styles.commentList}>
-            {comments.map((comment) => {
+            {orderedComments.map((comment) => {
               const reaction =
                 commentReactions[comment.id] ?? {
                   likes: comment.likes ?? 0,
@@ -802,10 +845,22 @@ export default function PostComments({
         aria-label="Comentarios de la noticia"
       >
         <header className={styles.commentsHeader}>
-          <h3 className={styles.commentsTitle}>Comentarios</h3>
-          <span className={styles.commentsCount}>
-            {comments.length === 1 ? "1 comentario" : `${comments.length} comentarios`}
-          </span>
+          <div className={styles.commentsHeadline}>
+            <h3 className={styles.commentsTitle}>Conversación</h3>
+            <span className={styles.commentsCount}>
+              {comments.length === 1 ? "1 comentario" : `${comments.length} comentarios`}
+            </span>
+          </div>
+          {/* TabsNav replica la navegación de conversación vista en Explorar para mantener consistencia visual. */}
+          <TabsNav
+            ariaLabel="Ordenar comentarios"
+            className={styles.commentsTabs}
+            tabs={COMMENT_ORDER_TABS}
+            activeTab={activeCommentOrder}
+            onTabChange={(tabId) =>
+              setActiveCommentOrder(tabId === "top" ? "top" : "recientes")
+            }
+          />
         </header>
 
         {renderCommentList()}
