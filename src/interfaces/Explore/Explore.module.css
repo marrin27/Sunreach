@@ -318,11 +318,12 @@
   box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
 }
 
+/* Eliminamos el relleno lateral para que los trends aprovechen todo el ancho. */
 .timeline {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  padding: 24px 32px 48px;
+  padding: 24px 0 48px;
 }
 
 .mainColumn {

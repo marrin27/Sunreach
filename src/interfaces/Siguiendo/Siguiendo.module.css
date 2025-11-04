@@ -10,7 +10,15 @@
   --three-column-gap: 32px;
   --three-column-main-gap: 24px;
   --three-column-aside-gap: 24px;
+  /*
+   * Recupera el scroll del documento principal para eliminar la barra interna
+   * que aparecía en la vista y alinear el comportamiento con el resto de
+   * pantallas sin scroll secundario.
+   */
+  height: auto;
   min-height: 0;
+  overflow: visible;
+  overflow-y: visible;
 }
 
 /* El buscador queda alineado con el resto del panel lateral. */
@@ -88,11 +96,15 @@
   flex-shrink: 0;
 }
 
-/* Botón principal del perfil con rejilla interna para avatar + texto */
+/*
+ * Botón principal del perfil con rejilla interna para avatar + texto.
+ * Forzamos la alineación superior para que el avatar se mantenga a la altura
+ * del nombre y el identificador, replicando la jerarquía visual original.
+ */
 .profileIdentityButton {
   display: grid;
   grid-template-columns: auto 1fr;
-  align-items: center;
+  align-items: flex-start;
   gap: 18px;
   width: 100%;
   border: none;
@@ -315,23 +327,23 @@
   text-decoration: underline;
 }
 
-/* Conserva el formato original de la lista numerada en el panel lateral. */
+/* Lista compacta sin espacios para mantener el aspecto original del aside. */
 .trendList {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
+/* Compactamos el bloque para replicar la presentación original del aside. */
 .trendItem {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 18px 24px;
+  gap: 4px;
+  padding: 14px 20px;
   color: var(--muted-text);
-}
-
-.trendItem + .trendItem {
-  border-top: 1px solid var(--border-color);
 }
 
 .trendContext {

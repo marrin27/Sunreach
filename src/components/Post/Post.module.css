@@ -244,21 +244,30 @@
   animation: commentViewFade 0.24s ease;
 }
 
+/* Ajuste del padding lateral para alinear el encabezado con el cuerpo de comentarios. */
 .commentsHeader {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 16px 12px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
 }
 
 .commentsTitle {
-  color: #0f172a;
-  font-size: 1rem;
+  margin: 0;
+  font-size: 1.2rem;
   font-weight: 700;
+  color: var(--primary-color, #0f172a);
 }
 
-.commentsCount {
-  color: var(--muted-text, #657786);
-  font-size: 0.85rem;
+/* Navegación superior que replica el estilo de pestañas observado en Explorar. */
+.commentsTabs {
+  display: flex;
+  gap: 24px;
+  margin-left: auto;
+  flex-shrink: 0;
 }
 
 /* ========================================
