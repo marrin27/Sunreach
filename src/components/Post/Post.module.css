@@ -269,6 +269,12 @@
   flex-shrink: 0;
 }
 
+/* Navegación superior que replica el estilo de pestañas observado en Explorar. */
+.commentsTabs {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
 /* ========================================
    Comment composer
    ======================================== */
