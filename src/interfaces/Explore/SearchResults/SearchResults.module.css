@@ -11,6 +11,10 @@
   scroll-behavior: smooth;
 }
 
+.resultsScrollLocked {
+  overflow: visible;
+}
+
 .resultsSticky {
   position: sticky;
   top: 0;

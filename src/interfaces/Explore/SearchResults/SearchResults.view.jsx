@@ -196,6 +196,11 @@ export default function SearchResultsView({
     setSelectedPostId(null);
   };
 
+  const resultsScrollClassName = [styles.resultsScrollArea];
+  if (selectedPost) {
+    resultsScrollClassName.push(styles.resultsScrollLocked);
+  }
+
   return (
     <div className={`${layoutStyles.page} ${exploreStyles.explorePage}`}>
       <div className={`${layoutStyles.layout} ${exploreStyles.exploreLayout}`}>
@@ -215,7 +220,10 @@ export default function SearchResultsView({
               className={`${exploreStyles.exploreFeed} ${styles.searchResults}`.trim()}
               aria-label="Resultados de búsqueda"
             >
-              <div className={styles.resultsScrollArea} ref={resultsScrollRef}>
+              <div
+                className={resultsScrollClassName.join(" ")}
+                ref={resultsScrollRef}
+              >
                 <div className={styles.resultsSticky}>
                   <form
                     className={`${exploreStyles.searchRow} ${styles.searchHeader}`.trim()}
@@ -225,7 +233,7 @@ export default function SearchResultsView({
                       type="button"
                       className={styles.backButton}
                       onClick={onBack}
-                      aria-label="Volver a explorar"
+                      aria-label="Volver a la vista anterior"
                     >
                       <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
                     </button>

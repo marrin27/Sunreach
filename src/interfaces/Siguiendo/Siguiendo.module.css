@@ -13,6 +13,16 @@
   min-height: 0;
 }
 
+/* El buscador queda alineado con el resto del panel lateral. */
+.asideSearch {
+  margin-bottom: 0;
+}
+
+/* Ajusta el espacio entre bloques del aside para alinear el buscador. */
+.asideRail {
+  --three-column-aside-gap: 4px;
+}
+
 .mainPanel {
   display: flex;
   flex-direction: column;
@@ -137,6 +147,8 @@
   gap: 12px;
   flex-shrink: 0;
   min-width: 220px;
+  align-self: flex-start;
+  margin-top: 6px;
 }
 
 .profileToggle {
@@ -285,13 +297,11 @@
   text-decoration: underline;
 }
 
+/* Conserva el formato original de la lista numerada en el panel lateral. */
 .trendList {
   display: flex;
   flex-direction: column;
   gap: 18px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 .trendItem {
@@ -404,6 +414,8 @@
     padding-top: 12px;
     border-top: 1px solid var(--border-color);
     min-width: 0;
+    align-self: stretch;
+    margin-top: 16px;
   }
 }
 

@@ -9,8 +9,13 @@
 .contentArea {
   --three-column-gap: 32px;
   --three-column-main-gap: 24px;
-  --three-column-aside-gap: 24px;
+  --three-column-aside-gap: 4px;
   min-height: 0;
+}
+
+/* El buscador queda pegado a las tarjetas del panel lateral. */
+.asideSearch {
+  margin-bottom: 0;
 }
 
 .profileFeed {
@@ -453,8 +458,9 @@
   color: rgba(15, 23, 42, 0.55);
 }
 
+/* Reduce el gap del aside para alinear el buscador con las tarjetas. */
 .profileAside {
-  --three-column-aside-gap: 24px;
+  --three-column-aside-gap: 8px;
 }
 
 .recommendationCard {
