@@ -22,7 +22,6 @@
   display: flex;
   flex-direction: column;
   flex: 1;
-  height: 100%;
   max-width: 720px;
   width: 100%;
   border-left: 1px solid var(--border-color);
@@ -32,7 +31,8 @@
   border-radius: 0;
   background-color: #ffffff;
   box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
-  overflow: hidden;
+  /* El scroll lo maneja el contenedor principal para evitar barras anidadas. */
+  min-height: 0;
 }
 
 .scrollArea {
@@ -40,9 +40,6 @@
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
-  scroll-behavior: smooth;
-  scrollbar-gutter: stable;
 }
 
 /* Cabecera pegajosa que replica el comportamiento del detalle de tendencias. */
@@ -98,19 +95,6 @@
 .headerHandle {
   color: var(--muted-text);
   font-size: 0.9rem;
-}
-
-.scrollArea::-webkit-scrollbar {
-  width: 8px;
-}
-
-.scrollArea::-webkit-scrollbar-thumb {
-  background-color: rgba(15, 23, 42, 0.16);
-  border-radius: 999px;
-}
-
-.scrollArea:hover::-webkit-scrollbar-thumb {
-  background-color: rgba(15, 23, 42, 0.28);
 }
 
 .profileHero {

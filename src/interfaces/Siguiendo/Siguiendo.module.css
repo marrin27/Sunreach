@@ -11,11 +11,9 @@
   --three-column-main-gap: 24px;
   --three-column-aside-gap: 24px;
   /*
-   * Recupera el scroll del documento principal para eliminar la barra interna
-   * que aparecía en la vista y alinear el comportamiento con el resto de
-   * pantallas sin scroll secundario.
+   * Confiamos en el contenedor compartido para gestionar el scroll y mantener
+   * el sidebar pegado como en el resto de vistas.
    */
-  height: auto;
   min-height: 0;
   overflow: visible;
   overflow-y: visible;
