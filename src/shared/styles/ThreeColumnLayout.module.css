@@ -14,7 +14,8 @@
   min-width: 0;
   height: 100%;
   min-height: 0;
-  
+  margin-top: calc(-1 * var(--layout-offset, 8px));
+  padding-top: 0;
 }
 
 .threeColumnAside {

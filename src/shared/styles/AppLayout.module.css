@@ -12,6 +12,8 @@
   color: #0f172a;
   font-family: "Inter", "Segoe UI", sans-serif;
   background-color: var(--background-muted);
+  --page-padding-y: 24px; /* mantenla */
+
 }
 
 .layout {

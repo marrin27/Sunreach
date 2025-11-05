@@ -47,6 +47,7 @@ export default function ProfilePage({
   // del scroll y ocultar el timeline cuando la conversación toma el control.
   const isDetailOpen = selectedPostId != null;
 
+  
   // Normalizamos el identificador para garantizar que todas las rutas internas
   // utilizan el mismo formato de manejos (con @ y en minúsculas).
   const normalizedHandle = useMemo(
@@ -60,6 +61,28 @@ export default function ProfilePage({
     () => getProfileByHandle(normalizedHandle, fallbackProfile),
     [normalizedHandle, fallbackProfile]
   );
+
+  // Control del modal de edición
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [editableProfile, setEditableProfile] = useState({ ...profile });
+
+  // Abre el modal con la info actual
+  const handleOpenEditModal = useCallback(() => {
+    setEditableProfile({ ...profile });
+    setIsEditModalOpen(true);
+  }, [profile]);
+
+  // Cierra el modal
+  const handleCloseEditModal = useCallback(() => {
+    setIsEditModalOpen(false);
+  }, []);
+
+  // Guarda los cambios (de momento solo localmente)
+  const handleSaveProfileChanges = useCallback(() => {
+    // Aquí podrías enviar datos al backend en el futuro
+    Object.assign(profile, editableProfile);
+    setIsEditModalOpen(false);
+  }, [editableProfile, profile]);
 
   useEffect(() => {
     latestScrollTopRef.current = initialScrollTop;
@@ -297,7 +320,7 @@ export default function ProfilePage({
       </div>
     );
   }
-
+  
   return (
     <div className={`${layoutStyles.page} ${styles.profilePage}`.trim()}>
       <div className={`${layoutStyles.layout} ${styles.profileLayout}`.trim()}>
@@ -387,7 +410,7 @@ export default function ProfilePage({
 
                         <div className={styles.summaryActions}>
                         {isProfileNavActive ? (
-                          <button type="button" className={styles.editProfileButton}>
+                          <button type="button" className={styles.editProfileButton}   onClick={handleOpenEditModal} >
                             <i className="fa-solid fa-pen" aria-hidden="true"></i> Editar perfil
                           </button>
                         ) : (
@@ -592,6 +615,98 @@ export default function ProfilePage({
               </section>
             )}
           </aside>
+          {isEditModalOpen && (
+            <div className={styles.modalBackdrop}>
+              <div className={styles.modalContent}>
+                <header className={styles.modalHeader}>
+                  <h2>Editar perfil</h2>
+                  <button
+                    type="button"
+                    className={styles.modalCloseButton}
+                    onClick={handleCloseEditModal}
+                    aria-label="Cerrar ventana"
+                  >
+                    <i className="fa-solid fa-xmark"></i>
+                  </button>
+                </header>
+
+                <div className={styles.modalBody}>
+                  <label className={styles.modalField}>
+                    <span>Nombre</span>
+                    <input
+                      type="text"
+                      value={editableProfile.displayName}
+                      onChange={(e) =>
+                        setEditableProfile({ ...editableProfile, displayName: e.target.value })
+                      }
+                    />
+                  </label>
+
+                  <label className={styles.modalField}>
+                    <span>Biografía</span>
+                    <textarea
+                      value={editableProfile.bio}
+                      onChange={(e) =>
+                        setEditableProfile({ ...editableProfile, bio: e.target.value })
+                      }
+                    />
+                  </label>
+
+                  <label className={styles.modalField}>
+                    <span>Ubicación</span>
+                    <input
+                      type="text"
+                      value={editableProfile.location}
+                      onChange={(e) =>
+                        setEditableProfile({ ...editableProfile, location: e.target.value })
+                      }
+                    />
+                  </label>
+
+                  <label className={styles.modalField}>
+                    <span>Sitio web</span>
+                    <input
+                      type="text"
+                      value={editableProfile.website}
+                      onChange={(e) =>
+                        setEditableProfile({ ...editableProfile, website: e.target.value })
+                      }
+                    />
+                  </label>
+
+                  <label className={styles.modalField}>
+                    <span>Reconocimientos</span>
+                    <textarea
+                      value={editableProfile.highlights?.join("\n") ?? ""}
+                      onChange={(e) =>
+                        setEditableProfile({
+                          ...editableProfile,
+                          highlights: e.target.value.split("\n"),
+                        })
+                      }
+                    />
+                  </label>
+                </div>
+
+                <footer className={styles.modalFooter}>
+                  <button
+                    type="button"
+                    className={styles.modalCancelButton}
+                    onClick={handleCloseEditModal}
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.modalSaveButton}
+                    onClick={handleSaveProfileChanges}
+                  >
+                    Guardar cambios
+                  </button>
+                </footer>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
