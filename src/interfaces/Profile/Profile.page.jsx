@@ -240,17 +240,6 @@ export default function ProfilePage({
     () => profile?.timeline ?? [],
     [profile?.timeline]
   );
-
-  const pinnedPost = useMemo(() => {
-    const targetId = profile?.pinnedPostId;
-    return timelineEntries.find((entry) => entry.id === targetId) ?? null;
-  }, [timelineEntries, profile?.pinnedPostId]);
-
-  const timelinePosts = useMemo(() => {
-    const targetId = profile?.pinnedPostId;
-    return timelineEntries.filter((entry) => entry.id !== targetId);
-  }, [timelineEntries, profile?.pinnedPostId]);
-
   // Resolvemos la publicación abierta comparando contra toda la cronología disponible.
   const selectedPost = useMemo(() => {
     if (selectedPostId == null) {
@@ -517,10 +506,9 @@ export default function ProfilePage({
                       </label>
                     </form>
                   </div>
-
                   <div className={styles.timelineSection}>
-                    {timelinePosts.length > 0 ? (
-                      timelinePosts.map((entry) => (
+                    {timelineEntries.length > 0 ? (
+                      timelineEntries.map((entry) => (
                         <Post
                           key={entry.id}
                           post={entry}

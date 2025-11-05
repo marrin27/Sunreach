@@ -26,13 +26,8 @@
   width: 100%;
   border-left: 1px solid var(--border-color);
   border-right: 1px solid var(--border-color);
-  border-top: none;
-  border-bottom: none;
-  border-radius: 0;
-  background-color:transparent;
-  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
-  /* El scroll lo maneja el contenedor principal para evitar barras anidadas. */
-  min-height: 0;
+  background-color: transparent;
+  box-shadow: none;
 }
 
 .scrollArea {
@@ -415,28 +410,13 @@
   gap: 0;
   padding: 0;
   border-top: 1px solid var(--border-color);
+  background-color: transparent;
 }
 
 /* Panel de detalle reutilizado para mantener la separación del timeline original. */
 .timelineDetail {
   margin-top: 8px;
 }
-
-.pinnedBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--muted-text, #657786);
-  padding-inline: 8px;
-  margin-left: 28px;
-}
-
-.pinnedBadge i {
-  color: rgba(15, 23, 42, 0.55);
-}
-
 /* Reduce el gap del aside para alinear el buscador con las tarjetas. */
 .profileAside {
   --three-column-aside-gap: 8px;
@@ -608,20 +588,23 @@
   padding: 0 24px;
   height: 44px;
   border-radius: 999px;
-  border: 1px solid rgba(37, 99, 235, 0.4);
-  background-color: transparent;
-  color: #2563eb;
   font-weight: 600;
-  font-size: 0.96rem;
+  font-size: 0.98rem;
+  border: none;
   cursor: pointer;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  background-color: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .editProfileButton:hover,
 .editProfileButton:focus-visible {
-  background-color: rgba(37, 99, 235, 0.1);
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
-  outline: none;
   transform: translateY(-1px);
+  outline: none;
+  background-color: #1d4ed8;
+  box-shadow: 0 18px 34px rgba(37, 99, 235, 0.3);
 }
+
 

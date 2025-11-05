@@ -79,7 +79,7 @@ export const PROFILE_DATASET = {
         initials: "TU",
         avatarUrl:
           "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
-        time: "Pinned",
+       
         postedAt: "2024-10-18T06:40:00.000Z",
         text:
           "Anclamos la guía colaborativa para nuevas alertas. Incluye protocolos, formularios de verificación y calendario de guardias.",
@@ -117,7 +117,6 @@ export const PROFILE_DATASET = {
         comments: [],
       },
     ],
-    pinnedPostId: "tu-001",
   },
   "@agenciaglobal": {
     id: "agenciaglobal",
@@ -200,7 +199,7 @@ export const PROFILE_DATASET = {
         initials: "AG",
         avatarUrl:
           "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
-        time: "Pinned",
+       
         tone: "Última hora",
         postedAt: "2024-10-18T07:40:00.000Z",
         text:
@@ -341,7 +340,6 @@ export const PROFILE_DATASET = {
         comments: [],
       },
     ],
-    pinnedPostId: "ag-001",
   },
   "@radardeportivo": {
     id: "radardeportivo",
@@ -415,7 +413,7 @@ export const PROFILE_DATASET = {
         initials: "RD",
         avatarUrl:
           "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80",
-        time: "Pinned",
+       
         postedAt: "2024-10-17T22:15:00.000Z",
         text:
           "Mapa interactivo | Así ajustó McLaren la carga aerodinámica en la curva 11. Comparamos telemetría de Singapur vs Austin.",
@@ -453,7 +451,6 @@ export const PROFILE_DATASET = {
         comments: [],
       },
     ],
-    pinnedPostId: "rd-001",
   },
   // Fuentes destacadas que aparecen en el aside de Inicio. Cada ficha replica
   // el nivel de detalle del perfil principal para comprobar la interfaz.
@@ -524,7 +521,7 @@ export const PROFILE_DATASET = {
         initials: "AB",
         avatarUrl:
           "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=200&q=80",
-        time: "Pinned",
+       
         postedAt: "2024-10-17T21:30:00.000Z",
         text:
           "Actualizamos el mapa de incidencias con cortes previstos por el temporal. Envía fotos geolocalizadas desde la app comunitaria.",
@@ -546,7 +543,6 @@ export const PROFILE_DATASET = {
         comments: [],
       },
     ],
-    pinnedPostId: "ab-001",
   },
   "@sevillamueve": {
     id: "sevilla-mueve",
@@ -615,7 +611,7 @@ export const PROFILE_DATASET = {
         initials: "MS",
         avatarUrl:
           "https://images.unsplash.com/photo-1536148935331-408321065b18?auto=format&fit=crop&w=200&q=80",
-        time: "Pinned",
+       
         postedAt: "2024-10-16T18:25:00.000Z",
         text:
           "Guía colaborativa con rutas seguras en bici durante las obras del tranvía. Incluye accesibilidad y fuentes de agua.",
@@ -637,7 +633,6 @@ export const PROFILE_DATASET = {
         comments: [],
       },
     ],
-    pinnedPostId: "ms-001",
   },
   "@radiocosta": {
     id: "radio-costa",
@@ -706,7 +701,7 @@ export const PROFILE_DATASET = {
         initials: "RC",
         avatarUrl:
           "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=200&q=80",
-        time: "Pinned",
+       
         postedAt: "2024-10-12T16:00:00.000Z",
         text:
           "Podcast especial sobre resiliencia costera. Invitamos a científicas y vecindarios para mapear refugios climáticos.",
@@ -728,7 +723,6 @@ export const PROFILE_DATASET = {
         comments: [],
       },
     ],
-    pinnedPostId: "rc-001",
   },
 };
 
@@ -808,6 +802,5 @@ export function getProfileByHandle(handle, fallbackProfile = {}) {
     mutualConnections: fallbackProfile.mutualConnections || [],
     recommendedProfiles: fallbackProfile.recommendedProfiles || [],
     timeline: fallbackProfile.timeline || [],
-    pinnedPostId: fallbackProfile.pinnedPostId || null,
   };
 }
