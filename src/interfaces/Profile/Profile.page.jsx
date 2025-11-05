@@ -64,11 +64,16 @@ export default function ProfilePage({
 
   // Control del modal de edición
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  // Estado local que mantiene una copia editable del perfil para el formulario.
   const [editableProfile, setEditableProfile] = useState({ ...profile });
 
   // Abre el modal con la info actual
   const handleOpenEditModal = useCallback(() => {
-    setEditableProfile({ ...profile });
+    // Inicializamos la edición con los datos actuales y garantizamos que los arreglos existan.
+    setEditableProfile({
+      ...profile,
+      highlights: Array.isArray(profile?.highlights) ? [...profile.highlights] : [],
+    });
     setIsEditModalOpen(true);
   }, [profile]);
 
@@ -79,10 +84,51 @@ export default function ProfilePage({
 
   // Guarda los cambios (de momento solo localmente)
   const handleSaveProfileChanges = useCallback(() => {
-    // Aquí podrías enviar datos al backend en el futuro
-    Object.assign(profile, editableProfile);
+    // Normalizamos los datos del formulario eliminando espacios y registros vacíos.
+    const sanitizedHighlights = Array.isArray(editableProfile.highlights)
+      ? editableProfile.highlights.map((highlight) => highlight.trim()).filter(Boolean)
+      : [];
+    const updatedProfile = {
+      ...editableProfile,
+      avatarUrl: editableProfile.avatarUrl?.trim() || null,
+      coverImage: editableProfile.coverImage?.trim() || profile.coverImage,
+      highlights: sanitizedHighlights,
+    };
+
+    // Aquí podrías enviar datos al backend en el futuro.
+    Object.assign(profile, updatedProfile);
+    setEditableProfile(updatedProfile);
     setIsEditModalOpen(false);
   }, [editableProfile, profile]);
+
+  // Permite modificar un reconocimiento concreto manteniendo la inmutabilidad del estado.
+  const handleHighlightChange = useCallback((index, value) => {
+    setEditableProfile((currentProfile) => {
+      const nextHighlights = Array.isArray(currentProfile.highlights)
+        ? [...currentProfile.highlights]
+        : [];
+      nextHighlights[index] = value;
+      return { ...currentProfile, highlights: nextHighlights };
+    });
+  }, []);
+
+  // Agrega un nuevo reconocimiento vacío para que el usuario pueda completarlo.
+  const handleAddHighlight = useCallback(() => {
+    setEditableProfile((currentProfile) => ({
+      ...currentProfile,
+      highlights: [...(currentProfile.highlights ?? []), ""],
+    }));
+  }, []);
+
+  // Elimina un reconocimiento específico según su posición en la lista.
+  const handleRemoveHighlight = useCallback((index) => {
+    setEditableProfile((currentProfile) => {
+      const nextHighlights = (currentProfile.highlights ?? []).filter(
+        (_, highlightIndex) => highlightIndex !== index
+      );
+      return { ...currentProfile, highlights: nextHighlights };
+    });
+  }, []);
 
   useEffect(() => {
     latestScrollTopRef.current = initialScrollTop;
@@ -558,12 +604,16 @@ export default function ProfilePage({
               className={styles.asideSearch}
               onSubmit={handleAsideSearchSubmit}
             />
+            {/* Panel lateral que lista los reconocimientos destacados del perfil. */}
             {profile.highlights?.length ? (
               <section className={styles.recommendationCard}>
                 <h2 className={styles.cardTitle}>Reconocimientos</h2>
-                <ul className={styles.mutualList}>
+                <ul className={styles.highlightList}>
                   {profile.highlights.map((item, index) => (
-                    <li key={`${profile.id}-highlight-${index}`}>{item}</li>
+                    <li key={`${profile.id}-highlight-${index}`} className={styles.highlightListItem}>
+                      <i className="fa-solid fa-medal" aria-hidden="true"></i>
+                      <span>{item}</span>
+                    </li>
                   ))}
                 </ul>
               </section>
@@ -674,18 +724,71 @@ export default function ProfilePage({
                     />
                   </label>
 
+                  {/* Campos que permiten personalizar los recursos gráficos del perfil. */}
                   <label className={styles.modalField}>
-                    <span>Reconocimientos</span>
-                    <textarea
-                      value={editableProfile.highlights?.join("\n") ?? ""}
+                    <span>URL del avatar</span>
+                    <input
+                      type="url"
+                      value={editableProfile.avatarUrl ?? ""}
                       onChange={(e) =>
-                        setEditableProfile({
-                          ...editableProfile,
-                          highlights: e.target.value.split("\n"),
-                        })
+                        setEditableProfile({ ...editableProfile, avatarUrl: e.target.value })
                       }
+                      placeholder="https://..."
                     />
                   </label>
+
+                  <label className={styles.modalField}>
+                    <span>URL del banner</span>
+                    <input
+                      type="url"
+                      value={editableProfile.coverImage ?? ""}
+                      onChange={(e) =>
+                        setEditableProfile({ ...editableProfile, coverImage: e.target.value })
+                      }
+                      placeholder="https://..."
+                    />
+                  </label>
+
+                  {/* Gestión individual de los reconocimientos con controles específicos. */}
+                  <div className={styles.modalField}>
+                    <div className={styles.fieldLabelRow}>
+                      <span>Reconocimientos</span>
+                      <button
+                        type="button"
+                        className={styles.addHighlightButton}
+                        onClick={handleAddHighlight}
+                      >
+                        <i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir
+                      </button>
+                    </div>
+                    <ul className={styles.highlightEditorList}>
+                      {(editableProfile.highlights ?? []).length === 0 ? (
+                        <li className={styles.highlightEditorEmpty}>Añade tu primer reconocimiento.</li>
+                      ) : (
+                        editableProfile.highlights.map((highlight, index) => (
+                          <li key={`editable-highlight-${index}`} className={styles.highlightEditorItem}>
+                            <input
+                              type="text"
+                              value={highlight}
+                              onChange={(event) => handleHighlightChange(index, event.target.value)}
+                              placeholder="Reconocimiento obtenido"
+                              className={styles.highlightEditorInput}
+                            />
+                            <div className={styles.highlightEditorActions}>
+                              <button
+                                type="button"
+                                className={styles.removeHighlightButton}
+                                onClick={() => handleRemoveHighlight(index)}
+                                aria-label="Eliminar reconocimiento"
+                              >
+                                <i className="fa-solid fa-trash" aria-hidden="true"></i>
+                              </button>
+                            </div>
+                          </li>
+                        ))
+                      )}
+                    </ul>
+                  </div>
                 </div>
 
                 <footer className={styles.modalFooter}>
