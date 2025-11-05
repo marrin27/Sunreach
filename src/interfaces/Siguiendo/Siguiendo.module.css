@@ -10,14 +10,12 @@
   --three-column-gap: 32px;
   --three-column-main-gap: 24px;
   --three-column-aside-gap: 24px;
-  /*
-   * Confiamos en el contenedor compartido para gestionar el scroll y mantener
-   * el sidebar pegado como en el resto de vistas.
-   */
   min-height: 0;
-  overflow: visible;
-  overflow-y: visible;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
+
 
 /* El buscador queda alineado con el resto del panel lateral. */
 .asideSearch {

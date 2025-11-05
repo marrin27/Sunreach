@@ -362,10 +362,9 @@ export default function SiguiendoPage({
         />
 
         <div
-          ref={scrollContainerRef}
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
         >
-          <div className={threeColumnStyles.threeColumnMain}>
+          <div className={threeColumnStyles.threeColumnMain} ref={scrollContainerRef}>
             <section className={styles.mainPanel} aria-label="Perfiles que sigues">
               <ul className={styles.profileList}>
                 {profiles.map((profile) => (
