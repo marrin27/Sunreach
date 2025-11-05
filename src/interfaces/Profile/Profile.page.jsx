@@ -458,10 +458,6 @@ export default function ProfilePage({
                             <strong>{formatNumber(profile.stats?.followers ?? 0)}</strong>
                             <span>Seguidores</span>
                           </button>
-                          <button type="button" className={styles.statButton}>
-                            <strong>{formatNumber(profile.stats?.highlights ?? 0)}</strong>
-                            <span>Momentos</span>
-                          </button>
                         </div>
 
                         {hasProfileTags ? (
@@ -513,20 +509,6 @@ export default function ProfilePage({
                   </div>
 
                   <div className={styles.timelineSection}>
-                    {pinnedPost ? (
-                      <div className={styles.pinnedPost}>
-                        <span className={styles.pinnedBadge}>
-                          <i className="fa-solid fa-thumbtack" aria-hidden="true"></i>
-                          Fijado en la parte superior
-                        </span>
-                        <Post
-                          post={pinnedPost}
-                          onSelect={handleSelectPost}
-                          onOpenProfile={handleProfileOpen}
-                        />
-                      </div>
-                    ) : null}
-
                     {timelinePosts.length > 0 ? (
                       timelinePosts.map((entry) => (
                         <Post
