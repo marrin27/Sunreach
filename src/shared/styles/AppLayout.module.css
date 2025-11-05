@@ -6,11 +6,9 @@
 }
 
 .page {
-  --page-padding-y: 24px;
   display: flex;
   justify-content: center;
   min-height: 100vh;
-  padding: var(--page-padding-y) 32px;
   color: #0f172a;
   font-family: "Inter", "Segoe UI", sans-serif;
   background-color: var(--background-muted);
