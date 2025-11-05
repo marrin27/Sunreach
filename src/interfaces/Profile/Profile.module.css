@@ -29,7 +29,7 @@
   border-top: none;
   border-bottom: none;
   border-radius: 0;
-  background-color: #ffffff;
+  background-color:transparent;
   box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
   /* El scroll lo maneja el contenedor principal para evitar barras anidadas. */
   min-height: 0;
@@ -599,3 +599,29 @@
     padding-inline: 0;
   }
 }
+
+.editProfileButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 24px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 99, 235, 0.4);
+  background-color: transparent;
+  color: #2563eb;
+  font-weight: 600;
+  font-size: 0.96rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.editProfileButton:hover,
+.editProfileButton:focus-visible {
+  background-color: rgba(37, 99, 235, 0.1);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+  outline: none;
+  transform: translateY(-1px);
+}
+

@@ -349,14 +349,16 @@ export default function ProfilePage({
               ) : (
                 <div className={styles.scrollArea}>
                   <header className={styles.profileHeaderBar}>
-                    <button
-                      type="button"
-                      className={styles.backButton}
-                      onClick={handleBackClick}
-                      aria-label="Volver a la vista anterior"
-                    >
-                      <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                    </button>
+                    {!isProfileNavActive && (
+                      <button
+                        type="button"
+                        className={styles.backButton}
+                        onClick={handleBackClick}
+                        aria-label="Volver a la vista anterior"
+                      >
+                        <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                      </button>
+                    )}
                     <div className={styles.headerMeta}>
                       <span className={styles.headerTitle}>{profile.displayName}</span>
                       <span className={styles.headerHandle}>{profile.handle}</span>
@@ -395,18 +397,26 @@ export default function ProfilePage({
                         </div>
 
                         <div className={styles.summaryActions}>
-                          <button
-                            type="button"
-                            className={styles.iconButton}
-                            aria-label="Activar notificaciones del perfil"
-                            title="Notificar nuevas publicaciones"
-                          >
-                            <i className="fa-regular fa-bell" aria-hidden="true"></i>
+                        {isProfileNavActive ? (
+                          <button type="button" className={styles.editProfileButton}>
+                            <i className="fa-solid fa-pen" aria-hidden="true"></i> Editar perfil
                           </button>
-                          <button type="button" className={styles.followButton}>
-                            Seguir
-                          </button>
-                        </div>
+                        ) : (
+                          <>
+                            <button
+                              type="button"
+                              className={styles.iconButton}
+                              aria-label="Activar notificaciones del perfil"
+                              title="Notificar nuevas publicaciones"
+                            >
+                              <i className="fa-regular fa-bell" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" className={styles.followButton}>
+                              Seguir
+                            </button>
+                          </>
+                        )}
+                      </div>
                       </div>
 
                       <div className={styles.summaryInfo}>
