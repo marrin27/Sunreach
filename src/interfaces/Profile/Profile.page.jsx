@@ -248,6 +248,20 @@ export default function ProfilePage({
     }
   }, [profile, isEditModalOpen]);
 
+  // Asegura que al abrir el modal siempre se precarguen las imágenes actuales
+  // del perfil aunque la instantánea editable todavía no tenga previsualización.
+  useEffect(() => {
+    if (!isEditModalOpen) {
+      return;
+    }
+
+    setEditableProfile((currentProfile) => ({
+      ...currentProfile,
+      coverPreview: currentProfile.coverPreview ?? profile?.coverImage ?? null,
+      avatarPreview: currentProfile.avatarPreview ?? profile?.avatarUrl ?? null,
+    }));
+  }, [isEditModalOpen, profile]);
+
   useEffect(() => {
     latestScrollTopRef.current = initialScrollTop;
   }, [initialScrollTop]);
@@ -786,10 +800,7 @@ export default function ProfilePage({
           {isEditModalOpen && (
             <div className={styles.modalBackdrop}>
               <div className={styles.modalContent}>
-                {/*
-                 * Barra de cabecera alineada con el diseño de Twitter/X donde se muestra
-                 * un botón de cierre a la izquierda y la acción principal "Guardar" a la derecha.
-                 */}
+                {/* Cabecera coherente con el resto de modales de la app (título y cierre a la derecha). */}
                 <header className={styles.modalHeader}>
                   <button
                     type="button"
@@ -985,6 +996,27 @@ export default function ProfilePage({
                     </ul>
                   </div>
                 </div>
+
+                {/*
+                 * Pie del modal que replica las acciones primarias/secundarias del resto de ventanas
+                 * (Cancelar y Guardar cambios) manteniendo la consistencia visual.
+                 */}
+                <footer className={styles.modalFooter}>
+                  <button
+                    type="button"
+                    className={styles.modalCancelButton}
+                    onClick={handleCloseEditModal}
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.modalSaveButton}
+                    onClick={handleSaveProfileChanges}
+                  >
+                    Guardar cambios
+                  </button>
+                </footer>
 
               </div>
             </div>
