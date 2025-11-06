@@ -802,7 +802,6 @@ export default function ProfilePage({
               <div className={styles.modalContent}>
                 {/* Cabecera coherente con el resto de modales de la app (título y cierre a la derecha). */}
                 <header className={styles.modalHeader}>
-                  <h2>Editar perfil</h2>
                   <button
                     type="button"
                     className={styles.modalCloseButton}
@@ -810,6 +809,15 @@ export default function ProfilePage({
                     aria-label="Cerrar editor"
                   >
                     <i className="fa-solid fa-xmark"></i>
+                  </button>
+                  <h2>Editar perfil</h2>
+                  {/* Acción primaria en la cabecera para replicar el flujo original de Twitter/X. */}
+                  <button
+                    type="button"
+                    className={styles.modalHeaderSaveButton}
+                    onClick={handleSaveProfileChanges}
+                  >
+                    Guardar
                   </button>
                 </header>
 
