@@ -94,6 +94,10 @@ export default function ProfilePage({
   // Twitter/X al pulsar sobre la cámara.
   const avatarFileInputRef = useRef(null);
   const coverFileInputRef = useRef(null);
+  // Derivamos las previsualizaciones actuales para que el modal siempre
+  // refleje la misma imagen que se muestra en la cabecera pública del perfil.
+  const currentCoverPreview = editableProfile.coverPreview ?? profile.coverImage ?? null;
+  const currentAvatarPreview = editableProfile.avatarPreview ?? profile.avatarUrl ?? null;
 
   // Abre el modal con la info actual
   const handleOpenEditModal = useCallback(() => {
@@ -815,8 +819,6 @@ export default function ProfilePage({
                     className={styles.mediaEditor}
                     aria-label="Personaliza las imágenes principales de tu perfil"
                   >
-                    {/* Etiqueta superior que replica el texto auxiliar mostrado en la captura. */}
-                    <p className={styles.mediaEditorLabel}>Previsualización del banner</p>
                     <div className={styles.mediaPreviewStage}>
                       {/*
                        * Contenedor del banner que reutiliza la estructura del hero principal
@@ -824,20 +826,16 @@ export default function ProfilePage({
                        */}
                       <div
                         className={styles.mediaCoverContainer}
-                        data-has-image={editableProfile.coverPreview ? "true" : "false"}
+                        data-has-image={currentCoverPreview ? "true" : "false"}
                       >
                         <div className={styles.modalCoverWrapper}>
-                          {editableProfile.coverPreview ? (
+                          {currentCoverPreview ? (
                             <img
-                              src={editableProfile.coverPreview}
+                              src={currentCoverPreview}
                               alt="Previsualización del banner"
                               className={styles.modalCoverImage}
                             />
-                          ) : (
-                            <span className={styles.coverPlaceholderLabel}>
-                              Previsualización del banner
-                            </span>
-                          )}
+                          ) : null}
                           <button
                             type="button"
                             className={styles.coverActionButton}
@@ -864,12 +862,14 @@ export default function ProfilePage({
                        */}
                       <div
                         className={styles.avatarEditorWrapper}
-                        data-has-image={editableProfile.avatarPreview ? "true" : "false"}
+                        data-has-image={currentAvatarPreview ? "true" : "false"}
                       >
-                        <div className={styles.avatarContainer}>
-                          {editableProfile.avatarPreview ? (
+                        <div
+                          className={`${styles.avatarContainer} ${styles.modalAvatarContainer}`.trim()}
+                        >
+                          {currentAvatarPreview ? (
                             <img
-                              src={editableProfile.avatarPreview}
+                              src={currentAvatarPreview}
                               alt="Previsualización del avatar"
                               className={styles.avatarImage}
                             />
