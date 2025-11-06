@@ -782,15 +782,27 @@ export default function ProfilePage({
           {isEditModalOpen && (
             <div className={styles.modalBackdrop}>
               <div className={styles.modalContent}>
+                {/*
+                 * Barra de cabecera alineada con el diseño de Twitter/X donde se muestra
+                 * un botón de cierre a la izquierda y la acción principal "Guardar" a la derecha.
+                 */}
                 <header className={styles.modalHeader}>
-                  <h2>Editar perfil</h2>
                   <button
                     type="button"
                     className={styles.modalCloseButton}
                     onClick={handleCloseEditModal}
-                    aria-label="Cerrar ventana"
+                    aria-label="Cerrar editor"
                   >
                     <i className="fa-solid fa-xmark"></i>
+                  </button>
+                  <h2>Editar perfil</h2>
+                  {/* Acción primaria en la cabecera para replicar el flujo original de Twitter/X. */}
+                  <button
+                    type="button"
+                    className={styles.modalHeaderSaveButton}
+                    onClick={handleSaveProfileChanges}
+                  >
+                    Guardar
                   </button>
                 </header>
 
@@ -956,22 +968,6 @@ export default function ProfilePage({
                   </div>
                 </div>
 
-                <footer className={styles.modalFooter}>
-                  <button
-                    type="button"
-                    className={styles.modalCancelButton}
-                    onClick={handleCloseEditModal}
-                  >
-                    Cancelar
-                  </button>
-                  <button
-                    type="button"
-                    className={styles.modalSaveButton}
-                    onClick={handleSaveProfileChanges}
-                  >
-                    Guardar cambios
-                  </button>
-                </footer>
               </div>
             </div>
           )}
