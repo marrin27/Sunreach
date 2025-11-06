@@ -815,52 +815,70 @@ export default function ProfilePage({
                     className={styles.mediaEditor}
                     aria-label="Personaliza las imágenes principales de tu perfil"
                   >
-                    <div
-                      className={styles.coverEditor}
-                      data-has-image={editableProfile.coverPreview ? "true" : "false"}
-                    >
-                      {editableProfile.coverPreview ? (
-                        <img
-                          src={editableProfile.coverPreview}
-                          alt="Previsualización del banner"
-                          className={styles.coverPreviewImage}
-                        />
-                      ) : null}
-
-                      <button
-                        type="button"
-                        className={styles.coverActionButton}
-                        onClick={handleRequestCoverFile}
-                        aria-label="Cambiar banner"
-                      >
-                        <span className={styles.coverCameraBadge} aria-hidden="true">
-                          <i className="fa-solid fa-camera"></i>
-                        </span>
-                      </button>
-                      <input
-                        ref={coverFileInputRef}
-                        type="file"
-                        accept="image/*"
-                        className={styles.hiddenFileInput}
-                        onChange={handleCoverFileChange}
-                      />
-
+                    {/* Etiqueta superior que replica el texto auxiliar mostrado en la captura. */}
+                    <p className={styles.mediaEditorLabel}>Previsualización del banner</p>
+                    <div className={styles.mediaPreviewStage}>
+                      {/*
+                       * Contenedor del banner que reutiliza la estructura del hero principal
+                       * para mantener la misma proporción y solapado del avatar.
+                       */}
                       <div
-                        className={styles.avatarEditor}
+                        className={styles.mediaCoverContainer}
+                        data-has-image={editableProfile.coverPreview ? "true" : "false"}
+                      >
+                        <div className={styles.modalCoverWrapper}>
+                          {editableProfile.coverPreview ? (
+                            <img
+                              src={editableProfile.coverPreview}
+                              alt="Previsualización del banner"
+                              className={styles.modalCoverImage}
+                            />
+                          ) : (
+                            <span className={styles.coverPlaceholderLabel}>
+                              Previsualización del banner
+                            </span>
+                          )}
+                          <button
+                            type="button"
+                            className={styles.coverActionButton}
+                            onClick={handleRequestCoverFile}
+                            aria-label="Cambiar banner"
+                          >
+                            <span className={styles.coverCameraBadge} aria-hidden="true">
+                              <i className="fa-solid fa-camera"></i>
+                            </span>
+                          </button>
+                        </div>
+                        <input
+                          ref={coverFileInputRef}
+                          type="file"
+                          accept="image/*"
+                          className={styles.hiddenFileInput}
+                          onChange={handleCoverFileChange}
+                        />
+                      </div>
+
+                      {/*
+                       * Zona del avatar situada sobre el banner, utilizando el mismo estilo del
+                       * perfil público y añadiendo la acción de cámara para sustituir la imagen.
+                       */}
+                      <div
+                        className={styles.avatarEditorWrapper}
                         data-has-image={editableProfile.avatarPreview ? "true" : "false"}
                       >
-                        {editableProfile.avatarPreview ? (
-                          <img
-                            src={editableProfile.avatarPreview}
-                            alt="Previsualización del avatar"
-                            className={styles.avatarPreviewImage}
-                          />
-                        ) : (
-                          <div className={styles.avatarPlaceholder} aria-hidden="true">
-                            <i className="fa-solid fa-camera"></i>
-                          </div>
-                        )}
-
+                        <div className={styles.avatarContainer}>
+                          {editableProfile.avatarPreview ? (
+                            <img
+                              src={editableProfile.avatarPreview}
+                              alt="Previsualización del avatar"
+                              className={styles.avatarImage}
+                            />
+                          ) : (
+                            <div className={styles.avatarInitials} aria-hidden="true">
+                              <i className="fa-solid fa-camera"></i>
+                            </div>
+                          )}
+                        </div>
                         <button
                           type="button"
                           className={styles.avatarActionButton}
