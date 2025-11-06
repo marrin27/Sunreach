@@ -690,6 +690,143 @@
   padding: 24px 28px;
 }
 
+/* Editor visual para avatar y banner replicando la experiencia de Twitter/X. */
+.mediaEditor {
+  position: relative;
+  border-radius: 20px;
+  padding-bottom: 80px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.08), rgba(15, 23, 42, 0.18));
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+}
+
+.coverEditor {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.65), rgba(30, 64, 175, 0.82));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e2e8f0;
+}
+
+.coverPreviewImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.coverPlaceholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.coverPlaceholder i {
+  font-size: 1.8rem;
+}
+
+.coverActionButton {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: rgba(15, 23, 42, 0);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  z-index: 1;
+}
+
+.coverActionButton i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.6);
+  font-size: 1.4rem;
+}
+
+.coverActionButton:hover,
+.coverActionButton:focus-visible {
+  background: rgba(15, 23, 42, 0.25);
+  outline: none;
+}
+
+.hiddenFileInput {
+  display: none;
+}
+
+.avatarEditor {
+  position: absolute;
+  left: 28px;
+  bottom: 16px;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  border: 6px solid #ffffff;
+  overflow: hidden;
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.28);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.86), rgba(30, 64, 175, 0.68));
+  z-index: 2;
+}
+
+.avatarPreviewImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatarPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #ffffff;
+  font-size: 1.6rem;
+}
+
+.avatarActionButton {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: rgba(15, 23, 42, 0);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  z-index: 2;
+}
+
+.avatarActionButton i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.7);
+}
+
+.avatarActionButton:hover,
+.avatarActionButton:focus-visible {
+  background: rgba(15, 23, 42, 0.18);
+  outline: none;
+}
+
 .modalField {
   display: flex;
   flex-direction: column;

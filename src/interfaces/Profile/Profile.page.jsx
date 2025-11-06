@@ -22,6 +22,27 @@ import {
   normalizeProfileHandle,
 } from "../../shared/data/profiles";
 
+// Genera una fotografía editable del perfil incluyendo campos derivados para
+// previsualizar y subir imágenes desde el selector de archivos.
+const buildEditableProfileSnapshot = (sourceProfile) => {
+  const baseProfile = sourceProfile ?? {};
+
+  return {
+    ...baseProfile,
+    displayName: baseProfile.displayName ?? "",
+    bio: baseProfile.bio ?? "",
+    location: baseProfile.location ?? "",
+    website: baseProfile.website ?? "",
+    highlights: Array.isArray(baseProfile.highlights) ? [...baseProfile.highlights] : [],
+    avatarUrl: baseProfile.avatarUrl ?? null,
+    coverImage: baseProfile.coverImage ?? null,
+    avatarPreview: baseProfile.avatarUrl ?? null,
+    coverPreview: baseProfile.coverImage ?? null,
+    avatarFile: null,
+    coverFile: null,
+  };
+};
+
 export default function ProfilePage({
   activeSection,
   onNavigateSection,
@@ -62,18 +83,23 @@ export default function ProfilePage({
     [normalizedHandle, fallbackProfile]
   );
 
-  // Control del modal de edición
+  // Control del modal de edición.
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-  // Estado local que mantiene una copia editable del perfil para el formulario.
-  const [editableProfile, setEditableProfile] = useState({ ...profile });
+  // Estado local que mantiene una copia editable del perfil incluyendo las
+  // previsualizaciones de las imágenes seleccionadas desde disco.
+  const [editableProfile, setEditableProfile] = useState(() =>
+    buildEditableProfileSnapshot(profile)
+  );
+  // Referencias ocultas a los inputs file para emular el comportamiento de
+  // Twitter/X al pulsar sobre la cámara.
+  const avatarFileInputRef = useRef(null);
+  const coverFileInputRef = useRef(null);
 
   // Abre el modal con la info actual
   const handleOpenEditModal = useCallback(() => {
-    // Inicializamos la edición con los datos actuales y garantizamos que los arreglos existan.
-    setEditableProfile({
-      ...profile,
-      highlights: Array.isArray(profile?.highlights) ? [...profile.highlights] : [],
-    });
+    // Inicializamos la edición con los datos actuales incluyendo las
+    // previsualizaciones de avatar y banner.
+    setEditableProfile(buildEditableProfileSnapshot(profile));
     setIsEditModalOpen(true);
   }, [profile]);
 
@@ -88,16 +114,24 @@ export default function ProfilePage({
     const sanitizedHighlights = Array.isArray(editableProfile.highlights)
       ? editableProfile.highlights.map((highlight) => highlight.trim()).filter(Boolean)
       : [];
+    const { avatarPreview, coverPreview, avatarFile, coverFile, ...profileFields } = editableProfile;
     const updatedProfile = {
-      ...editableProfile,
-      avatarUrl: editableProfile.avatarUrl?.trim() || null,
-      coverImage: editableProfile.coverImage?.trim() || profile.coverImage,
+      ...profile,
+      ...profileFields,
+      avatarUrl: avatarPreview ?? null,
+      coverImage: coverPreview ?? profile.coverImage ?? null,
       highlights: sanitizedHighlights,
     };
 
     // Aquí podrías enviar datos al backend en el futuro.
     Object.assign(profile, updatedProfile);
-    setEditableProfile(updatedProfile);
+    // Actualizamos la instantánea editable con los datos consolidados.
+    setEditableProfile(
+      buildEditableProfileSnapshot({
+        ...updatedProfile,
+        highlights: sanitizedHighlights,
+      })
+    );
     setIsEditModalOpen(false);
   }, [editableProfile, profile]);
 
@@ -129,6 +163,86 @@ export default function ProfilePage({
       return { ...currentProfile, highlights: nextHighlights };
     });
   }, []);
+
+  // Dispara el selector nativo para actualizar el avatar.
+  const handleRequestAvatarFile = useCallback(() => {
+    avatarFileInputRef.current?.click();
+  }, []);
+
+  // Dispara el selector nativo para actualizar el banner.
+  const handleRequestCoverFile = useCallback(() => {
+    coverFileInputRef.current?.click();
+  }, []);
+
+  // Procesa la imagen seleccionada para el avatar generando una vista previa inmediata.
+  const handleAvatarFileChange = useCallback((event) => {
+    const inputNode = event.target;
+    const file = inputNode?.files?.[0] ?? null;
+
+    if (!file) {
+      return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+      inputNode.value = "";
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result !== "string") {
+        return;
+      }
+
+      setEditableProfile((currentProfile) => ({
+        ...currentProfile,
+        avatarPreview: reader.result,
+        avatarFile: file,
+      }));
+    };
+    reader.readAsDataURL(file);
+    // Reseteamos el input para permitir volver a elegir el mismo archivo más adelante.
+    inputNode.value = "";
+  }, []);
+
+  // Procesa la imagen seleccionada para el banner y sincroniza la previsualización.
+  const handleCoverFileChange = useCallback((event) => {
+    const inputNode = event.target;
+    const file = inputNode?.files?.[0] ?? null;
+
+    if (!file) {
+      return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+      inputNode.value = "";
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result !== "string") {
+        return;
+      }
+
+      setEditableProfile((currentProfile) => ({
+        ...currentProfile,
+        coverPreview: reader.result,
+        coverFile: file,
+      }));
+    };
+    reader.readAsDataURL(file);
+    // Reseteamos el input para permitir volver a elegir el mismo archivo más adelante.
+    inputNode.value = "";
+  }, []);
+
+  // Cuando el perfil base cambia y el modal está cerrado sincronizamos la
+  // instantánea editable para evitar datos obsoletos.
+  useEffect(() => {
+    if (!isEditModalOpen) {
+      setEditableProfile(buildEditableProfileSnapshot(profile));
+    }
+  }, [profile, isEditModalOpen]);
 
   useEffect(() => {
     latestScrollTopRef.current = initialScrollTop;
@@ -724,30 +838,72 @@ export default function ProfilePage({
                     />
                   </label>
 
-                  {/* Campos que permiten personalizar los recursos gráficos del perfil. */}
-                  <label className={styles.modalField}>
-                    <span>URL del avatar</span>
-                    <input
-                      type="url"
-                      value={editableProfile.avatarUrl ?? ""}
-                      onChange={(e) =>
-                        setEditableProfile({ ...editableProfile, avatarUrl: e.target.value })
-                      }
-                      placeholder="https://..."
-                    />
-                  </label>
+                  {/* Editor visual inspirado en Twitter/X para gestionar avatar y banner. */}
+                  <div
+                    className={styles.mediaEditor}
+                    aria-label="Personaliza las imágenes de tu perfil"
+                  >
+                    <div className={styles.coverEditor}>
+                      {editableProfile.coverPreview ? (
+                        <img
+                          src={editableProfile.coverPreview}
+                          alt="Previsualización del banner"
+                          className={styles.coverPreviewImage}
+                        />
+                      ) : (
+                        <div className={styles.coverPlaceholder}>
+                          <i className="fa-regular fa-image" aria-hidden="true"></i>
+                          <span>Selecciona un banner</span>
+                        </div>
+                      )}
 
-                  <label className={styles.modalField}>
-                    <span>URL del banner</span>
-                    <input
-                      type="url"
-                      value={editableProfile.coverImage ?? ""}
-                      onChange={(e) =>
-                        setEditableProfile({ ...editableProfile, coverImage: e.target.value })
-                      }
-                      placeholder="https://..."
-                    />
-                  </label>
+                      <button
+                        type="button"
+                        className={styles.coverActionButton}
+                        onClick={handleRequestCoverFile}
+                        aria-label="Cambiar banner"
+                      >
+                        <i className="fa-solid fa-camera" aria-hidden="true"></i>
+                      </button>
+                      <input
+                        ref={coverFileInputRef}
+                        type="file"
+                        accept="image/*"
+                        className={styles.hiddenFileInput}
+                        onChange={handleCoverFileChange}
+                      />
+
+                      <div className={styles.avatarEditor}>
+                        {editableProfile.avatarPreview ? (
+                          <img
+                            src={editableProfile.avatarPreview}
+                            alt="Previsualización del avatar"
+                            className={styles.avatarPreviewImage}
+                          />
+                        ) : (
+                          <div className={styles.avatarPlaceholder}>
+                            <i className="fa-solid fa-user" aria-hidden="true"></i>
+                          </div>
+                        )}
+
+                        <button
+                          type="button"
+                          className={styles.avatarActionButton}
+                          onClick={handleRequestAvatarFile}
+                          aria-label="Cambiar avatar"
+                        >
+                          <i className="fa-solid fa-camera" aria-hidden="true"></i>
+                        </button>
+                        <input
+                          ref={avatarFileInputRef}
+                          type="file"
+                          accept="image/*"
+                          className={styles.hiddenFileInput}
+                          onChange={handleAvatarFileChange}
+                        />
+                      </div>
+                    </div>
+                  </div>
 
                   {/* Gestión individual de los reconocimientos con controles específicos. */}
                   <div className={styles.modalField}>
