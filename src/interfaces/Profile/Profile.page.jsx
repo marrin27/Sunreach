@@ -795,6 +795,82 @@ export default function ProfilePage({
                 </header>
 
                 <div className={styles.modalBody}>
+                  {/*
+                   * Editor de medios situado al inicio para replicar la jerarquía de Twitter/X
+                   * donde la personalización del banner y el avatar es la primera acción visible.
+                   */}
+                  <section
+                    className={styles.mediaEditor}
+                    aria-label="Personaliza las imágenes principales de tu perfil"
+                  >
+                    <div
+                      className={styles.coverEditor}
+                      data-has-image={editableProfile.coverPreview ? "true" : "false"}
+                    >
+                      {editableProfile.coverPreview ? (
+                        <img
+                          src={editableProfile.coverPreview}
+                          alt="Previsualización del banner"
+                          className={styles.coverPreviewImage}
+                        />
+                      ) : null}
+
+                      <button
+                        type="button"
+                        className={styles.coverActionButton}
+                        onClick={handleRequestCoverFile}
+                        aria-label="Cambiar banner"
+                      >
+                        <span className={styles.coverCameraBadge} aria-hidden="true">
+                          <i className="fa-solid fa-camera"></i>
+                        </span>
+                      </button>
+                      <input
+                        ref={coverFileInputRef}
+                        type="file"
+                        accept="image/*"
+                        className={styles.hiddenFileInput}
+                        onChange={handleCoverFileChange}
+                      />
+
+                      <div
+                        className={styles.avatarEditor}
+                        data-has-image={editableProfile.avatarPreview ? "true" : "false"}
+                      >
+                        {editableProfile.avatarPreview ? (
+                          <img
+                            src={editableProfile.avatarPreview}
+                            alt="Previsualización del avatar"
+                            className={styles.avatarPreviewImage}
+                          />
+                        ) : (
+                          <div className={styles.avatarPlaceholder} aria-hidden="true">
+                            <i className="fa-solid fa-camera"></i>
+                          </div>
+                        )}
+
+                        <button
+                          type="button"
+                          className={styles.avatarActionButton}
+                          onClick={handleRequestAvatarFile}
+                          aria-label="Cambiar avatar"
+                        >
+                          <span className={styles.avatarCameraBadge} aria-hidden="true">
+                            <i className="fa-solid fa-camera"></i>
+                          </span>
+                        </button>
+                        <input
+                          ref={avatarFileInputRef}
+                          type="file"
+                          accept="image/*"
+                          className={styles.hiddenFileInput}
+                          onChange={handleAvatarFileChange}
+                        />
+                      </div>
+                    </div>
+                  </section>
+
+                  {/* Campos de texto que completan la ficha editable del perfil. */}
                   <label className={styles.modalField}>
                     <span>Nombre</span>
                     <input
@@ -837,73 +913,6 @@ export default function ProfilePage({
                       }
                     />
                   </label>
-
-                  {/* Editor visual inspirado en Twitter/X para gestionar avatar y banner. */}
-                  <div
-                    className={styles.mediaEditor}
-                    aria-label="Personaliza las imágenes de tu perfil"
-                  >
-                    <div className={styles.coverEditor}>
-                      {editableProfile.coverPreview ? (
-                        <img
-                          src={editableProfile.coverPreview}
-                          alt="Previsualización del banner"
-                          className={styles.coverPreviewImage}
-                        />
-                      ) : (
-                        <div className={styles.coverPlaceholder}>
-                          <i className="fa-regular fa-image" aria-hidden="true"></i>
-                          <span>Selecciona un banner</span>
-                        </div>
-                      )}
-
-                      <button
-                        type="button"
-                        className={styles.coverActionButton}
-                        onClick={handleRequestCoverFile}
-                        aria-label="Cambiar banner"
-                      >
-                        <i className="fa-solid fa-camera" aria-hidden="true"></i>
-                      </button>
-                      <input
-                        ref={coverFileInputRef}
-                        type="file"
-                        accept="image/*"
-                        className={styles.hiddenFileInput}
-                        onChange={handleCoverFileChange}
-                      />
-
-                      <div className={styles.avatarEditor}>
-                        {editableProfile.avatarPreview ? (
-                          <img
-                            src={editableProfile.avatarPreview}
-                            alt="Previsualización del avatar"
-                            className={styles.avatarPreviewImage}
-                          />
-                        ) : (
-                          <div className={styles.avatarPlaceholder}>
-                            <i className="fa-solid fa-user" aria-hidden="true"></i>
-                          </div>
-                        )}
-
-                        <button
-                          type="button"
-                          className={styles.avatarActionButton}
-                          onClick={handleRequestAvatarFile}
-                          aria-label="Cambiar avatar"
-                        >
-                          <i className="fa-solid fa-camera" aria-hidden="true"></i>
-                        </button>
-                        <input
-                          ref={avatarFileInputRef}
-                          type="file"
-                          accept="image/*"
-                          className={styles.hiddenFileInput}
-                          onChange={handleAvatarFileChange}
-                        />
-                      </div>
-                    </div>
-                  </div>
 
                   {/* Gestión individual de los reconocimientos con controles específicos. */}
                   <div className={styles.modalField}>
