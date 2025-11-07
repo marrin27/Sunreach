@@ -58,7 +58,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: none;
+  border: 1px solid transparent; /* Borde invisible para estabilizar el control antes del borde azul */
   background-color: rgba(15, 23, 42, 0.08);
   color: var(--secondary-color);
   cursor: pointer;
@@ -68,7 +68,8 @@
 .backButton:hover,
 .backButton:focus-visible {
   transform: translateX(-1px);
-  background-color: rgba(37, 99, 235, 0.18);
+  background-color: #ffffff; /* Fondo blanco solicitado para el botón de retroceso */
+  border: 1px solid #2563eb; /* Borde azul corporativo visible en hover/focus */
   outline: none;
 }
 

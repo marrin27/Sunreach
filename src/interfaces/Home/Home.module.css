@@ -198,12 +198,12 @@
   align-items: center;
   justify-content: center;
   padding: 8px 16px;
-  border: 1px solid rgba(37, 99, 235, 0.4);
+  border: 1.5px solid #2563eb; /* Borde azul corporativo constante en las acciones de fuente */
   border-radius: 999px;
   font-size: 0.88rem;
   font-weight: 600;
   color: #2563eb; /* Azul corporativo unificado */
-  background-color: rgba(37, 99, 235, 0.08);
+  background-color: #ffffff; /* Fondo blanco solicitado para los botones de fuente */
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
@@ -211,7 +211,7 @@
 .sourceItem:focus-visible .sourceAction {
   transform: translateY(-1px);
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.16);
-  border-color: rgba(37, 99, 235, 0.6);
+  border-color: #2563eb; /* Refuerza el borde azul durante hover/focus */
 }
 
 .bulletinList {
@@ -438,9 +438,9 @@
   gap: 8px;
   padding: 10px 12px;
   min-width: 72px;
-  border: none;
+  border: 1.5px solid #2563eb; /* Borde azul corporativo permanente para el botón "Ver todo" */
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.7);
+  background: #ffffff; /* Fondo blanco solicitado para realzar el contorno azul */
   color: #2563eb;
   font-size: 0.85rem;
   font-weight: 700;
@@ -456,7 +456,8 @@
 .subscriptionAllButton:hover,
 .subscriptionAllButton:focus-visible {
   transform: translateY(-1px);
-  background: rgba(37, 99, 235, 0.15);
+  background: #ffffff; /* Mantiene el fondo blanco durante la interacción */
+  border-color: #2563eb; /* Reafirma el borde azul al pasar el cursor o enfocar */
   color: #0f172a;
   box-shadow: 0 12px 20px rgba(37, 99, 235, 0.25);
   outline: none;
@@ -521,7 +522,7 @@
   justify-content: center;
   width: 36px;
   height: 36px;
-  border: none;
+  border: 1px solid transparent; /* Borde invisible para estabilizar el botón antes del contorno azul */
   border-radius: 999px;
   font-size: 1.2rem;
   color: var(--secondary-color);
@@ -533,7 +534,8 @@
 .modalClose:hover,
 .modalClose:focus-visible {
   color: #2563eb; /* Azul corporativo unificado */
-  background-color: rgba(37, 99, 235, 0.1);
+  background-color: #ffffff; /* Fondo blanco solicitado para el cierre del modal */
+  border: 1px solid #2563eb; /* Borde azul corporativo visible al interactuar */
   transform: rotate(90deg);
   outline: none;
 }
@@ -784,7 +786,7 @@
   justify-content: center;
   width: 24px;
   height: 24px;
-  border: none;
+  border: 1px solid transparent; /* Borde invisible para estabilizar el icono antes del contorno azul */
   border-radius: 50%;
   background: transparent;
   color: currentColor;
@@ -794,7 +796,8 @@
 
 .composerTopicRemove:hover,
 .composerTopicRemove:focus-visible {
-  background-color: rgba(37, 99, 235, 0.15);
+  background-color: #ffffff; /* Fondo blanco solicitado para la acción de eliminar tema */
+  border: 1px solid #2563eb; /* Borde azul corporativo al interactuar */
   outline: none;
 }
 
@@ -1041,15 +1044,16 @@
 }
 
 .composerActionButtonRequired {
-  border: none;
-  background: rgba(37, 99, 235, 0.16);
+  border: 1.5px solid #2563eb; /* Borde azul corporativo para destacar las acciones obligatorias */
+  background: #ffffff; /* Fondo blanco solicitado para las acciones obligatorias */
   color: #2563eb; /* Azul corporativo unificado */
 }
 
 .composerActionButtonRequired:hover,
 .composerActionButtonRequired:focus-visible {
   color: #2563eb; /* Azul corporativo unificado */
-  background: rgba(37, 99, 235, 0.28);
+  background: #ffffff; /* Mantiene el fondo blanco en estados interactivos */
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18); /* Halo azul suave que sustituye al fondo translúcido */
 }
 
 .composerActionButtonOptional {
@@ -1063,7 +1067,9 @@
 }
 
 .composerActionButtonRequired[aria-pressed="true"] {
-  background: rgba(37, 99, 235, 0.36);
+  background: #ffffff; /* Fondo blanco constante incluso cuando la acción está activa */
+  border-color: #2563eb; /* Mantiene el borde azul corporativo en el estado presionado */
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22); /* Resalta el estado activo sin teñir el fondo */
   color: #2563eb; /* Azul corporativo unificado */
 }
 
@@ -1282,8 +1288,8 @@
 .commentModalSecondary:hover,
 .commentModalSecondary:focus-visible {
   color: #2563eb; /* Azul corporativo unificado */
-  border-color: rgba(37, 99, 235, 0.45);
-  background-color: rgba(37, 99, 235, 0.08); /* Azul corporativo unificado */
+  border: 1px solid #2563eb; /* Borde azul corporativo durante hover/focus */
+  background-color: #ffffff; /* Fondo blanco solicitado para el botón secundario del modal */
   transform: translateY(-1px);
   outline: none;
 }

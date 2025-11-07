@@ -189,7 +189,7 @@
   align-items: center;
   gap: 5px;
   padding: 8px 12px;
-  border: none;
+  border: 1px solid transparent; /* Borde transparente para estabilizar el botón antes del borde azul */
   border-radius: 999px;
   background: transparent;
   color: var(--muted-text, #657786);
@@ -203,7 +203,8 @@
 .postActionButton:hover,
 .postActionButton:focus-visible {
   color: #2563eb; /* Azul corporativo unificado */
-  background-color: rgba(37, 99, 235, 0.12);
+  background-color: #ffffff; /* Fondo blanco solicitado para las acciones del post */
+  border: 1px solid #2563eb; /* Borde azul corporativo durante la interacción */
   transform: translateY(-1px);
 }
 
@@ -390,8 +391,8 @@
 .commentCancel:hover,
 .commentCancel:focus-visible {
   color: #2563eb; /* Azul corporativo unificado */
-  border-color: rgba(37, 99, 235, 0.45);
-  background-color: rgba(37, 99, 235, 0.08); /* Azul corporativo unificado */
+  border: 1px solid #2563eb; /* Borde azul corporativo visible en hover/focus */
+  background-color: #ffffff; /* Fondo blanco solicitado para el botón cancelar */
   outline: none;
 }
 
@@ -526,7 +527,7 @@
   align-items: center;
   gap: 6px;
   padding: 6px 14px;
-  border: none;
+  border: 1px solid transparent; /* Borde transparente para evitar saltos al mostrar el borde azul */
   border-radius: 999px;
   background: transparent;
   color: var(--muted-text, #657786);
@@ -539,7 +540,8 @@
 
 .commentActionButton:hover,
 .commentActionButton:focus-visible {
-  background-color: rgba(37, 99, 235, 0.12);
+  background-color: #ffffff; /* Fondo blanco solicitado para las acciones de comentarios */
+  border: 1px solid #2563eb; /* Borde azul corporativo visible en hover/focus */
   color: #2563eb; /* Azul corporativo unificado */
   transform: translateY(-1px);
   outline: none;
@@ -620,7 +622,7 @@
   flex-shrink: 0;
   width: 40px;
   height: 40px;
-  border: none;
+  border: 1px solid transparent; /* Borde invisible para que el contorno azul no altere el layout */
   border-radius: 50%;
   background-color: rgba(15, 23, 42, 0.08);
   color: var(--secondary-color, #0f172a);
@@ -631,7 +633,8 @@
 
 .commentThreadBackButton:hover,
 .commentThreadBackButton:focus-visible {
-  background-color: rgba(37, 99, 235, 0.16);
+  background-color: #ffffff; /* Fondo blanco solicitado para el botón de volver en hilos */
+  border: 1px solid #2563eb; /* Borde azul corporativo visible al interactuar */
   transform: translateX(-1px);
   outline: none;
 }
