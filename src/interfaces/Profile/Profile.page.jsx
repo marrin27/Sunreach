@@ -9,6 +9,7 @@ import {
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
+import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
 import styles from "./Profile.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import { Post } from "../../components/Post";
@@ -86,6 +87,12 @@ export default function ProfilePage({
     [normalizedHandle, fallbackProfile]
   );
 
+  // Valores derivados que se reutilizan en etiquetas accesibles y para
+  // restaurar preferencias originales del perfil cuando cambia la vista.
+  const profileDisplayName = profile?.displayName ?? "este perfil";
+  const profileInitialFollowing = profile?.isFollowing ?? false;
+  const profileNotificationsEnabled = profile?.notificationsEnabled ?? false;
+
   // Control del modal de edición.
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   // Estado local que mantiene una copia editable del perfil incluyendo las
@@ -100,21 +107,36 @@ export default function ProfilePage({
   const [tagInitialValue, setTagInitialValue] = useState("");
 
   // Estado local de seguimiento y notificaciones (mismo patrón que Siguiendo)
-  const [isFollowing, setIsFollowing] = useState(profile.isFollowing ?? false);
+  // Estado local de seguimiento/notificaciones y referencia que memoriza la
+  // última preferencia de avisos para recuperarla al volver a seguir el perfil.
+  const [isFollowing, setIsFollowing] = useState(profileInitialFollowing);
   const [notificationsEnabled, setNotificationsEnabled] = useState(
-    profile.notificationsEnabled ?? false
+    profileNotificationsEnabled
   );
+  const notificationsPreferenceRef = useRef(profileNotificationsEnabled);
+  const [isUnfollowConfirmOpen, setIsUnfollowConfirmOpen] = useState(false);
 
   // Alterna el estado de seguir/dejar de seguir con confirmación opcional
   const handleToggleFollow = useCallback(() => {
     if (isFollowing) {
-      const confirmUnfollow = window.confirm(
-        `¿Seguro que quieres dejar de seguir a ${profile.displayName}?`
-      );
-      if (!confirmUnfollow) return;
+      setIsUnfollowConfirmOpen(true);
+      return;
     }
-    setIsFollowing(!isFollowing);
-  }, [isFollowing, profile.displayName]);
+
+    setIsFollowing(true);
+    setNotificationsEnabled(notificationsPreferenceRef.current ?? true);
+  }, [isFollowing]);
+
+  const handleCancelUnfollow = useCallback(() => {
+    setIsUnfollowConfirmOpen(false);
+  }, []);
+
+  const handleConfirmUnfollow = useCallback(() => {
+    notificationsPreferenceRef.current = notificationsEnabled;
+    setIsFollowing(false);
+    setNotificationsEnabled(false);
+    setIsUnfollowConfirmOpen(false);
+  }, [notificationsEnabled]);
 
   // Alterna las notificaciones (solo si sigues al perfil)
   const handleToggleNotifications = useCallback(() => {
@@ -401,6 +423,30 @@ export default function ProfilePage({
     }));
   }, [isEditModalOpen, profile]);
 
+  // Memoriza la última preferencia de avisos mientras se sigue al perfil para
+  // poder restaurarla al volver a activar el seguimiento.
+  useEffect(() => {
+    if (isFollowing) {
+      notificationsPreferenceRef.current = notificationsEnabled;
+    }
+  }, [isFollowing, notificationsEnabled, notificationsPreferenceRef]);
+
+  // Sincroniza la preferencia base cuando navegamos a otro perfil.
+  useEffect(() => {
+    notificationsPreferenceRef.current = profileNotificationsEnabled;
+  }, [profileNotificationsEnabled]);
+
+  // Evita estados obsoletos al abrir otro perfil restableciendo los valores
+  // iniciales provenientes de la ficha seleccionada.
+  useEffect(() => {
+    setIsFollowing(profileInitialFollowing);
+  }, [profileInitialFollowing]);
+
+  // Mantiene sincronizada la preferencia de avisos con la ficha abierta.
+  useEffect(() => {
+    setNotificationsEnabled(profileNotificationsEnabled);
+  }, [profileNotificationsEnabled]);
+
   // Focaliza automáticamente el input de la cobertura en edición y limpia el
   // estado si la etiqueta desaparece (por ejemplo, al cancelarla).
   useEffect(() => {
@@ -417,6 +463,25 @@ export default function ProfilePage({
       setTagInitialValue("");
     }
   }, [editableProfile.tags, editingTagIndex]);
+
+  // Permite cerrar el cuadro de confirmación con Escape para mantener la
+  // accesibilidad del flujo de teclado.
+  useEffect(() => {
+    if (!isUnfollowConfirmOpen) {
+      return undefined;
+    }
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsUnfollowConfirmOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isUnfollowConfirmOpen]);
 
   useEffect(() => {
     latestScrollTopRef.current = initialScrollTop;
@@ -773,8 +838,32 @@ export default function ProfilePage({
                                 className={styles.followButton}
                                 onClick={handleToggleFollow}
                                 data-following={isFollowing}
+                                aria-label={
+                                  isFollowing
+                                    ? `Dejar de seguir a ${profileDisplayName}`
+                                    : `Seguir a ${profileDisplayName}`
+                                }
                               >
-                                {isFollowing ? "Dejar de seguir" : "Seguir"}
+                                {/* Etiqueta dinámica que muestra "Siguiendo" por defecto y "Dejar de seguir" al interactuar. */}
+                                <span
+                                  className={styles.followButtonLabelDefault}
+                                  aria-hidden="true"
+                                >
+                                  {isFollowing ? "Siguiendo" : "Seguir"}
+                                </span>
+                                {isFollowing ? (
+                                  <span
+                                    className={styles.followButtonLabelHover}
+                                    aria-hidden="true"
+                                  >
+                                    Dejar de seguir
+                                  </span>
+                                ) : null}
+                                <span className={avatarIndicatorStyles.visuallyHidden}>
+                                  {isFollowing
+                                    ? `Dejar de seguir a ${profileDisplayName}`
+                                    : `Seguir a ${profileDisplayName}`}
+                                </span>
                               </button>
                             </>
                           )}
@@ -1293,6 +1382,47 @@ export default function ProfilePage({
           )}
         </div>
       </div>
+      {/* Modal de confirmación coherente con la vista "Siguiendo" para dejar de seguir. */}
+      {isUnfollowConfirmOpen ? (
+        <div className={styles.confirmOverlay} role="presentation">
+          <div
+            className={styles.confirmModal}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="profile-unfollow-title"
+            aria-describedby="profile-unfollow-description"
+          >
+            <header className={styles.confirmHeader}>
+              <h2 id="profile-unfollow-title" className={styles.confirmTitle}>
+                Dejar de seguir a {profileDisplayName}
+              </h2>
+            </header>
+            <p
+              id="profile-unfollow-description"
+              className={styles.confirmMessage}
+            >
+              Esta acción detendrá los avisos y la actividad destacada de este perfil en tu inicio.
+              Podrás volver a seguirlo en cualquier momento desde aquí.
+            </p>
+            <div className={styles.confirmActions}>
+              <button
+                type="button"
+                className={styles.confirmSecondaryButton}
+                onClick={handleCancelUnfollow}
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                className={styles.confirmPrimaryButton}
+                onClick={handleConfirmUnfollow}
+              >
+                Dejar de seguir
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
