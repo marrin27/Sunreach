@@ -448,7 +448,7 @@
   list-style: none;
 }
 
-/* Lista estilizada para los reconocimientos del perfil en el panel lateral. */
+/* Lista de reconocimientos con estilo limpio y tipografía natural */
 .highlightList {
   display: flex;
   flex-direction: column;
@@ -459,15 +459,11 @@
 }
 
 .highlightListItem {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: 16px;
-  background-color: rgba(37, 99, 235, 0.08);
+  display: block;
   color: #0f172a;
-  font-weight: 500;
   font-size: 0.95rem;
+  line-height: 1.6;
+  padding-left: 2px;
 }
 
 .highlightListItem i {

@@ -745,7 +745,6 @@ export default function ProfilePage({
                 <ul className={styles.highlightList}>
                   {profile.highlights.map((item, index) => (
                     <li key={`${profile.id}-highlight-${index}`} className={styles.highlightListItem}>
-                      <i className="fa-solid fa-medal" aria-hidden="true"></i>
                       <span>{item}</span>
                     </li>
                   ))}
