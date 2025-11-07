@@ -1120,7 +1120,115 @@
   display: flex;
 }
 
-/* Las etiquetas reutilizan TagChip, por lo que solo mantenemos contenedores propios. */
+.coverTagInlineEditor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 18px;
+  background-color: #f8fafc;
+}
+
+.coverTagInlineInput {
+  flex: 1;
+  min-width: 180px;
+  border: none;
+  background: transparent;
+  color: var(--secondary-color, #0f172a);
+  font: inherit;
+}
+
+.coverTagInlineInput:focus {
+  outline: none;
+}
+
+.coverTagInlineActions {
+  display: flex;
+  gap: 8px;
+}
+
+.coverTagInlineActions button {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.coverTagInlineActions button:first-of-type {
+  border: 1px solid rgba(15, 23, 42, 0.15);
+  background: transparent;
+  color: var(--secondary-color, #0f172a);
+}
+
+.coverTagInlineActions button:first-of-type:hover,
+.coverTagInlineActions button:first-of-type:focus-visible {
+  background-color: rgba(15, 23, 42, 0.05);
+  outline: none;
+}
+
+.coverTagInlineActions button:last-of-type {
+  border: none;
+  background: var(--button-primary-gradient, #2563eb);
+  color: var(--button-primary-text-color, #ffffff);
+}
+
+.coverTagInlineActions button:last-of-type:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.coverTagInlineActions button:last-of-type:hover:not(:disabled),
+.coverTagInlineActions button:last-of-type:focus-visible:not(:disabled) {
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
+  background-color: #1d4ed8;
+  outline: none;
+}
+
+.coverTagChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.coverTagChip:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.4);
+}
+
+.coverTagLabel {
+  pointer-events: none;
+}
+
+.coverTagRemove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: currentColor;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.coverTagRemove:hover,
+.coverTagRemove:focus-visible {
+  background-color: rgba(37, 99, 235, 0.15);
+  outline: none;
+}
 
 /* Modal de confirmación reutilizado para dejar de seguir dentro del perfil. */
 .confirmOverlay {
