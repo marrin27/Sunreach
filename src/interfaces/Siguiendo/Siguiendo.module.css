@@ -217,6 +217,31 @@
     color 0.2s ease;
 }
 
+/* Etiquetas visibles que cambian entre "Siguiendo" y "Dejar de seguir" sin parpadear el botón. */
+.profileFollowLabelDefault,
+.profileFollowLabelHover {
+  display: inline;
+  white-space: nowrap;
+}
+
+.profileFollowLabelHover {
+  display: none;
+}
+
+.profileFollowButton[data-following="true"] .profileFollowLabelHover {
+  display: none;
+}
+
+.profileFollowButton[data-following="true"]:hover .profileFollowLabelDefault,
+.profileFollowButton[data-following="true"]:focus-visible .profileFollowLabelDefault {
+  display: none;
+}
+
+.profileFollowButton[data-following="true"]:hover .profileFollowLabelHover,
+.profileFollowButton[data-following="true"]:focus-visible .profileFollowLabelHover {
+  display: inline;
+}
+
 .profileFollowButton:hover,
 .profileFollowButton:focus-visible {
   transform: translateY(-1px);

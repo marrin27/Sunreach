@@ -9,6 +9,7 @@ import {
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
+import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
 import styles from "./Profile.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import { Post } from "../../components/Post";
@@ -34,6 +35,9 @@ const buildEditableProfileSnapshot = (sourceProfile) => {
     location: baseProfile.location ?? "",
     website: baseProfile.website ?? "",
     highlights: Array.isArray(baseProfile.highlights) ? [...baseProfile.highlights] : [],
+    // Las coberturas destacadas se copian para evitar mutar el perfil original
+    // cuando el usuario interactúa con el modal de edición.
+    tags: Array.isArray(baseProfile.tags) ? [...baseProfile.tags] : [],
     avatarUrl: baseProfile.avatarUrl ?? null,
     coverImage: baseProfile.coverImage ?? null,
     avatarPreview: baseProfile.avatarUrl ?? null,
@@ -83,6 +87,12 @@ export default function ProfilePage({
     [normalizedHandle, fallbackProfile]
   );
 
+  // Valores derivados que se reutilizan en etiquetas accesibles y para
+  // restaurar preferencias originales del perfil cuando cambia la vista.
+  const profileDisplayName = profile?.displayName ?? "este perfil";
+  const profileInitialFollowing = profile?.isFollowing ?? false;
+  const profileNotificationsEnabled = profile?.notificationsEnabled ?? false;
+
   // Control del modal de edición.
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   // Estado local que mantiene una copia editable del perfil incluyendo las
@@ -90,23 +100,43 @@ export default function ProfilePage({
   const [editableProfile, setEditableProfile] = useState(() =>
     buildEditableProfileSnapshot(profile)
   );
+  // Gestiona qué cobertura se está editando y su valor provisional para
+  // replicar la experiencia del compositor de noticias.
+  const [editingTagIndex, setEditingTagIndex] = useState(null);
+  const [tagDraft, setTagDraft] = useState("");
+  const [tagInitialValue, setTagInitialValue] = useState("");
 
   // Estado local de seguimiento y notificaciones (mismo patrón que Siguiendo)
-  const [isFollowing, setIsFollowing] = useState(profile.isFollowing ?? false);
+  // Estado local de seguimiento/notificaciones y referencia que memoriza la
+  // última preferencia de avisos para recuperarla al volver a seguir el perfil.
+  const [isFollowing, setIsFollowing] = useState(profileInitialFollowing);
   const [notificationsEnabled, setNotificationsEnabled] = useState(
-    profile.notificationsEnabled ?? false
+    profileNotificationsEnabled
   );
+  const notificationsPreferenceRef = useRef(profileNotificationsEnabled);
+  const [isUnfollowConfirmOpen, setIsUnfollowConfirmOpen] = useState(false);
 
   // Alterna el estado de seguir/dejar de seguir con confirmación opcional
   const handleToggleFollow = useCallback(() => {
     if (isFollowing) {
-      const confirmUnfollow = window.confirm(
-        `¿Seguro que quieres dejar de seguir a ${profile.displayName}?`
-      );
-      if (!confirmUnfollow) return;
+      setIsUnfollowConfirmOpen(true);
+      return;
     }
-    setIsFollowing(!isFollowing);
-  }, [isFollowing, profile.displayName]);
+
+    setIsFollowing(true);
+    setNotificationsEnabled(notificationsPreferenceRef.current ?? true);
+  }, [isFollowing]);
+
+  const handleCancelUnfollow = useCallback(() => {
+    setIsUnfollowConfirmOpen(false);
+  }, []);
+
+  const handleConfirmUnfollow = useCallback(() => {
+    notificationsPreferenceRef.current = notificationsEnabled;
+    setIsFollowing(false);
+    setNotificationsEnabled(false);
+    setIsUnfollowConfirmOpen(false);
+  }, [notificationsEnabled]);
 
   // Alterna las notificaciones (solo si sigues al perfil)
   const handleToggleNotifications = useCallback(() => {
@@ -119,6 +149,7 @@ export default function ProfilePage({
   // Twitter/X al pulsar sobre la cámara.
   const avatarFileInputRef = useRef(null);
   const coverFileInputRef = useRef(null);
+  const coverTagInputRef = useRef(null);
   // Derivamos las previsualizaciones actuales para que el modal siempre
   // refleje la misma imagen que se muestra en la cabecera pública del perfil.
   const currentCoverPreview = editableProfile.coverPreview ?? profile.coverImage ?? null;
@@ -126,17 +157,23 @@ export default function ProfilePage({
 
   // Abre el modal con la info actual
   const handleOpenEditModal = useCallback(() => {
-  const snapshot = buildEditableProfileSnapshot(profile);
-  snapshot.coverPreview = profile?.coverImage ?? null;
-  snapshot.avatarPreview = profile?.avatarUrl ?? null;
-  setEditableProfile(snapshot);
-  setIsEditModalOpen(true);
-}, [profile]);
+    const snapshot = buildEditableProfileSnapshot(profile);
+    snapshot.coverPreview = profile?.coverImage ?? null;
+    snapshot.avatarPreview = profile?.avatarUrl ?? null;
+    setEditableProfile(snapshot);
+    setEditingTagIndex(null);
+    setTagDraft("");
+    setTagInitialValue("");
+    setIsEditModalOpen(true);
+  }, [profile]);
 
 
   // Cierra el modal
   const handleCloseEditModal = useCallback(() => {
     setIsEditModalOpen(false);
+    setEditingTagIndex(null);
+    setTagDraft("");
+    setTagInitialValue("");
   }, []);
 
   // Guarda los cambios (de momento solo localmente)
@@ -145,6 +182,9 @@ export default function ProfilePage({
     const sanitizedHighlights = Array.isArray(editableProfile.highlights)
       ? editableProfile.highlights.map((highlight) => highlight.trim()).filter(Boolean)
       : [];
+    const sanitizedTags = Array.isArray(editableProfile.tags)
+      ? editableProfile.tags.map((tag) => tag.trim()).filter(Boolean)
+      : [];
     const { avatarPreview, coverPreview, avatarFile, coverFile, ...profileFields } = editableProfile;
     const updatedProfile = {
       ...profile,
@@ -152,6 +192,7 @@ export default function ProfilePage({
       avatarUrl: avatarPreview ?? null,
       coverImage: coverPreview ?? profile.coverImage ?? null,
       highlights: sanitizedHighlights,
+      tags: sanitizedTags,
     };
 
     // Aquí podrías enviar datos al backend en el futuro.
@@ -161,6 +202,7 @@ export default function ProfilePage({
       buildEditableProfileSnapshot({
         ...updatedProfile,
         highlights: sanitizedHighlights,
+        tags: sanitizedTags,
       })
     );
     setIsEditModalOpen(false);
@@ -192,6 +234,98 @@ export default function ProfilePage({
         (_, highlightIndex) => highlightIndex !== index
       );
       return { ...currentProfile, highlights: nextHighlights };
+    });
+  }, []);
+
+  // Alta, edición y eliminación de coberturas destacadas replicando el patrón
+  // del compositor de la portada.
+  const handleAddCoverTag = useCallback(() => {
+    const nextIndex = editableProfile.tags?.length ?? 0;
+    setEditableProfile((currentProfile) => ({
+      ...currentProfile,
+      tags: [...(currentProfile.tags ?? []), ""],
+    }));
+    setEditingTagIndex(nextIndex);
+    setTagDraft("");
+    setTagInitialValue("");
+  }, [editableProfile.tags]);
+
+  const handleStartEditingCoverTag = useCallback(
+    (index) => {
+      const currentTags = editableProfile.tags ?? [];
+      if (index < 0 || index >= currentTags.length) {
+        return;
+      }
+      setEditingTagIndex(index);
+      setTagDraft(currentTags[index] ?? "");
+      setTagInitialValue(currentTags[index] ?? "");
+    },
+    [editableProfile.tags]
+  );
+
+  const handleConfirmCoverTag = useCallback(() => {
+    if (editingTagIndex == null) {
+      return;
+    }
+    const trimmed = tagDraft.trim();
+    if (!trimmed) {
+      return;
+    }
+    setEditableProfile((currentProfile) => {
+      const nextTags = [...(currentProfile.tags ?? [])];
+      if (editingTagIndex < 0 || editingTagIndex >= nextTags.length) {
+        return currentProfile;
+      }
+      nextTags[editingTagIndex] = trimmed;
+      return { ...currentProfile, tags: nextTags };
+    });
+    setEditingTagIndex(null);
+    setTagDraft("");
+    setTagInitialValue("");
+  }, [editingTagIndex, tagDraft]);
+
+  const handleCancelCoverTagEditing = useCallback(() => {
+    if (editingTagIndex == null) {
+      return;
+    }
+    const originalValue = tagInitialValue ?? "";
+    if (!originalValue.trim()) {
+      setEditableProfile((currentProfile) => ({
+        ...currentProfile,
+        tags: (currentProfile.tags ?? []).filter(
+          (_, tagIndex) => tagIndex !== editingTagIndex
+        ),
+      }));
+    } else {
+      setEditableProfile((currentProfile) => {
+        const nextTags = [...(currentProfile.tags ?? [])];
+        if (editingTagIndex < 0 || editingTagIndex >= nextTags.length) {
+          return currentProfile;
+        }
+        nextTags[editingTagIndex] = originalValue;
+        return { ...currentProfile, tags: nextTags };
+      });
+    }
+    setEditingTagIndex(null);
+    setTagDraft("");
+    setTagInitialValue("");
+  }, [editingTagIndex, tagInitialValue]);
+
+  const handleRemoveCoverTag = useCallback((index) => {
+    setEditableProfile((currentProfile) => ({
+      ...currentProfile,
+      tags: (currentProfile.tags ?? []).filter((_, tagIndex) => tagIndex !== index),
+    }));
+    setEditingTagIndex((currentIndex) => {
+      if (currentIndex == null) {
+        return null;
+      }
+      if (currentIndex === index) {
+        setTagDraft("");
+        setTagInitialValue("");
+        return null;
+      }
+      return currentIndex > index ? currentIndex - 1 : currentIndex;
     });
   }, []);
 
@@ -288,6 +422,66 @@ export default function ProfilePage({
       avatarPreview: currentProfile.avatarPreview ?? profile?.avatarUrl ?? null,
     }));
   }, [isEditModalOpen, profile]);
+
+  // Memoriza la última preferencia de avisos mientras se sigue al perfil para
+  // poder restaurarla al volver a activar el seguimiento.
+  useEffect(() => {
+    if (isFollowing) {
+      notificationsPreferenceRef.current = notificationsEnabled;
+    }
+  }, [isFollowing, notificationsEnabled, notificationsPreferenceRef]);
+
+  // Sincroniza la preferencia base cuando navegamos a otro perfil.
+  useEffect(() => {
+    notificationsPreferenceRef.current = profileNotificationsEnabled;
+  }, [profileNotificationsEnabled]);
+
+  // Evita estados obsoletos al abrir otro perfil restableciendo los valores
+  // iniciales provenientes de la ficha seleccionada.
+  useEffect(() => {
+    setIsFollowing(profileInitialFollowing);
+  }, [profileInitialFollowing]);
+
+  // Mantiene sincronizada la preferencia de avisos con la ficha abierta.
+  useEffect(() => {
+    setNotificationsEnabled(profileNotificationsEnabled);
+  }, [profileNotificationsEnabled]);
+
+  // Focaliza automáticamente el input de la cobertura en edición y limpia el
+  // estado si la etiqueta desaparece (por ejemplo, al cancelarla).
+  useEffect(() => {
+    if (editingTagIndex != null) {
+      coverTagInputRef.current?.focus();
+    }
+  }, [editingTagIndex]);
+
+  useEffect(() => {
+    const totalTags = editableProfile.tags?.length ?? 0;
+    if (editingTagIndex != null && editingTagIndex >= totalTags) {
+      setEditingTagIndex(null);
+      setTagDraft("");
+      setTagInitialValue("");
+    }
+  }, [editableProfile.tags, editingTagIndex]);
+
+  // Permite cerrar el cuadro de confirmación con Escape para mantener la
+  // accesibilidad del flujo de teclado.
+  useEffect(() => {
+    if (!isUnfollowConfirmOpen) {
+      return undefined;
+    }
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsUnfollowConfirmOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isUnfollowConfirmOpen]);
 
   useEffect(() => {
     latestScrollTopRef.current = initialScrollTop;
@@ -644,8 +838,32 @@ export default function ProfilePage({
                                 className={styles.followButton}
                                 onClick={handleToggleFollow}
                                 data-following={isFollowing}
+                                aria-label={
+                                  isFollowing
+                                    ? `Dejar de seguir a ${profileDisplayName}`
+                                    : `Seguir a ${profileDisplayName}`
+                                }
                               >
-                                {isFollowing ? "Dejar de seguir" : "Seguir"}
+                                {/* Etiqueta dinámica que muestra "Siguiendo" por defecto y "Dejar de seguir" al interactuar. */}
+                                <span
+                                  className={styles.followButtonLabelDefault}
+                                  aria-hidden="true"
+                                >
+                                  {isFollowing ? "Siguiendo" : "Seguir"}
+                                </span>
+                                {isFollowing ? (
+                                  <span
+                                    className={styles.followButtonLabelHover}
+                                    aria-hidden="true"
+                                  >
+                                    Dejar de seguir
+                                  </span>
+                                ) : null}
+                                <span className={avatarIndicatorStyles.visuallyHidden}>
+                                  {isFollowing
+                                    ? `Dejar de seguir a ${profileDisplayName}`
+                                    : `Seguir a ${profileDisplayName}`}
+                                </span>
                               </button>
                             </>
                           )}
@@ -1042,12 +1260,7 @@ export default function ProfilePage({
                       <button
                         type="button"
                         className={styles.addHighlightButton}
-                        onClick={() =>
-                          setEditableProfile((current) => ({
-                            ...current,
-                            tags: [...(current.tags ?? []), ""],
-                          }))
-                        }
+                        onClick={handleAddCoverTag}
                       >
                         <i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir
                       </button>
@@ -1060,36 +1273,82 @@ export default function ProfilePage({
                         </p>
                       ) : (
                         <div className={styles.coverTagList}>
-                          {editableProfile.tags.map((tag, index) => (
-                            <div key={`editable-tag-${index}`} className={styles.coverTagChip}>
-                              <input
-                                type="text"
-                                value={tag}
-                                onChange={(event) =>
-                                  setEditableProfile((current) => {
-                                    const nextTags = [...(current.tags ?? [])];
-                                    nextTags[index] = event.target.value;
-                                    return { ...current, tags: nextTags };
-                                  })
-                                }
-                                placeholder="Cobertura..."
-                                className={styles.coverTagInput}
-                              />
-                              <button
-                                type="button"
-                                className={styles.coverTagRemove}
-                                onClick={() =>
-                                  setEditableProfile((current) => ({
-                                    ...current,
-                                    tags: (current.tags ?? []).filter((_, i) => i !== index),
-                                  }))
-                                }
-                                aria-label="Eliminar cobertura"
+                          {editableProfile.tags.map((tag, index) => {
+                            const isEditingTag = editingTagIndex === index;
+                            const label = tag?.trim() ?? "";
+                            return (
+                              <div
+                                key={`editable-tag-${index}`}
+                                className={styles.coverTagItem}
                               >
-                                <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                              </button>
-                            </div>
-                          ))}
+                                {isEditingTag ? (
+                                  <div className={styles.coverTagInlineEditor}>
+                                    <input
+                                      ref={coverTagInputRef}
+                                      type="text"
+                                      value={tagDraft}
+                                      onChange={(event) => setTagDraft(event.target.value)}
+                                      placeholder="Cobertura..."
+                                      className={styles.coverTagInlineInput}
+                                      maxLength={80}
+                                      onKeyDown={(event) => {
+                                        if (event.key === "Enter") {
+                                          event.preventDefault();
+                                          handleConfirmCoverTag();
+                                        } else if (event.key === "Escape") {
+                                          event.preventDefault();
+                                          handleCancelCoverTagEditing();
+                                        }
+                                      }}
+                                    />
+                                    <div className={styles.coverTagInlineActions}>
+                                      <button
+                                        type="button"
+                                        onClick={handleCancelCoverTagEditing}
+                                      >
+                                        Cancelar
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={handleConfirmCoverTag}
+                                        disabled={!tagDraft.trim()}
+                                      >
+                                        Guardar
+                                      </button>
+                                    </div>
+                                  </div>
+                                ) : (
+                                  <div
+                                    className={styles.coverTagChip}
+                                    role="button"
+                                    tabIndex={0}
+                                    onClick={() => handleStartEditingCoverTag(index)}
+                                    onKeyDown={(event) => {
+                                      if (event.key === "Enter" || event.key === " ") {
+                                        event.preventDefault();
+                                        handleStartEditingCoverTag(index);
+                                      }
+                                    }}
+                                    aria-label={`Editar cobertura ${label || index + 1}`}
+                                    title="Haz clic para editar esta cobertura"
+                                  >
+                                    <span className={styles.coverTagLabel}>{label || "Cobertura"}</span>
+                                    <button
+                                      type="button"
+                                      className={styles.coverTagRemove}
+                                      onClick={(event) => {
+                                        event.stopPropagation();
+                                        handleRemoveCoverTag(index);
+                                      }}
+                                      aria-label={`Eliminar cobertura ${label || index + 1}`}
+                                    >
+                                      <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                                    </button>
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
                         </div>
                       )}
                     </div>
@@ -1123,6 +1382,47 @@ export default function ProfilePage({
           )}
         </div>
       </div>
+      {/* Modal de confirmación coherente con la vista "Siguiendo" para dejar de seguir. */}
+      {isUnfollowConfirmOpen ? (
+        <div className={styles.confirmOverlay} role="presentation">
+          <div
+            className={styles.confirmModal}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="profile-unfollow-title"
+            aria-describedby="profile-unfollow-description"
+          >
+            <header className={styles.confirmHeader}>
+              <h2 id="profile-unfollow-title" className={styles.confirmTitle}>
+                Dejar de seguir a {profileDisplayName}
+              </h2>
+            </header>
+            <p
+              id="profile-unfollow-description"
+              className={styles.confirmMessage}
+            >
+              Esta acción detendrá los avisos y la actividad destacada de este perfil en tu inicio.
+              Podrás volver a seguirlo en cualquier momento desde aquí.
+            </p>
+            <div className={styles.confirmActions}>
+              <button
+                type="button"
+                className={styles.confirmSecondaryButton}
+                onClick={handleCancelUnfollow}
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                className={styles.confirmPrimaryButton}
+                onClick={handleConfirmUnfollow}
+              >
+                Dejar de seguir
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

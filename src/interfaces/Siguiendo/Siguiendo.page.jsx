@@ -458,8 +458,32 @@ export default function SiguiendoPage({
                           visualFeedback[profile.id]?.following ? "true" : "false"
                         }
                         data-following-control="true"
+                        aria-label={
+                          profile.isFollowing
+                            ? `Dejar de seguir a ${profile.displayName}`
+                            : `Seguir a ${profile.displayName}`
+                        }
                       >
-                        {profile.isFollowing ? "Dejar de seguir" : "Seguir"}
+                        {/* Etiqueta visible que muestra "Siguiendo" y alterna a "Dejar de seguir" al pasar el cursor. */}
+                        <span
+                          className={styles.profileFollowLabelDefault}
+                          aria-hidden="true"
+                        >
+                          {profile.isFollowing ? "Siguiendo" : "Seguir"}
+                        </span>
+                        {profile.isFollowing ? (
+                          <span
+                            className={styles.profileFollowLabelHover}
+                            aria-hidden="true"
+                          >
+                            Dejar de seguir
+                          </span>
+                        ) : null}
+                        <span className={avatarIndicatorStyles.visuallyHidden}>
+                          {profile.isFollowing
+                            ? `Dejar de seguir a ${profile.displayName}`
+                            : `Seguir a ${profile.displayName}`}
+                        </span>
                       </button>
                     </div>
                   </li>
