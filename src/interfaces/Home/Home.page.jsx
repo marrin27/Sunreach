@@ -14,6 +14,7 @@ import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.m
 import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
 import AsideSearch from "../../components/AsideSearch";
+import TagChip from "../../components/TagChip";
 import { formatRelativeTime } from "../../shared/utils/date";
 import {
   createPost,
@@ -171,6 +172,7 @@ export default function HomePage({
   const composerTextareaRefs = useRef({ inline: null, modal: null });
   const [inlineCommentValue, setInlineCommentValue] = useState("");
   const [isInlineComposerVisible, setInlineComposerVisible] = useState(true);
+  // Solo gestionamos una temática por publicación para respetar el nuevo límite global.
   const [topicValue, setTopicValue] = useState("");
   const [topicDraft, setTopicDraft] = useState("");
   const [isEditingTopic, setIsEditingTopic] = useState(false);
@@ -892,69 +894,27 @@ export default function HomePage({
               </span>
             ) : null}
 
-            {isEditingTopic ? (
-              <div className={styles.composerTopicEditor}>
-                <input
-                  ref={(node) => {
-                    topicInputRefs.current[variant] = node ?? null;
-                  }}
-                  type="text"
-                  value={topicDraft}
-                  onChange={(event) => setTopicDraft(event.target.value)}
-                  placeholder="Escribe la temática..."
-                  maxLength={80}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter") {
-                      event.preventDefault();
-                      handleConfirmTopic();
-                    } else if (event.key === "Escape") {
-                      event.preventDefault();
-                      handleCancelTopicEditing();
-                    }
-                  }}
-                />
-                <div className={styles.composerTopicActions}>
-                  <button type="button" onClick={handleCancelTopicEditing}>
-                    Cancelar
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleConfirmTopic}
-                    disabled={!topicDraft.trim()}
-                  >
-                    Guardar
-                  </button>
-                </div>
-              </div>
-            ) : topicValue ? (
-              <div
-                className={styles.composerTopicChip}
-                role="button"
-                tabIndex={0}
-                onClick={() => handleStartTopicEditing(variant)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    handleStartTopicEditing(variant);
-                  }
-                }}
-                aria-label="Editar temática"
-                title="Haz clic para editar la temática"
-              >
-                <span className={styles.composerTopicLabel}>{topicValue}</span>
-                <button
-                  type="button"
-                  className={styles.composerTopicRemove}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    handleRemoveTopic();
-                  }}
-                  aria-label="Quitar temática"
-                >
-                  <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                </button>
-              </div>
-            ) : null}
+            {/* Centralizamos la visualización/edición de la temática en un único componente reutilizable. */}
+            <TagChip
+              className={styles.composerTopicContainer}
+              label={topicValue}
+              isEditing={isEditingTopic}
+              draftValue={topicDraft}
+              onDraftChange={setTopicDraft}
+              onConfirm={handleConfirmTopic}
+              onCancel={handleCancelTopicEditing}
+              onRemove={handleRemoveTopic}
+              onEditRequest={() => handleStartTopicEditing(variant)}
+              placeholder="Escribe la temática..."
+              maxLength={80}
+              confirmLabel="Guardar"
+              cancelLabel="Cancelar"
+              removeAriaLabel="Quitar temática"
+              chipAriaLabel="Haz clic para editar la temática"
+              inputRef={(node) => {
+                topicInputRefs.current[variant] = node ?? null;
+              }}
+            />
 
             {isAddingLink ? (
               <div className={styles.composerLinkForm}>
