@@ -629,7 +629,7 @@ export default function ExplorePage({
                                                 style={{
                                                   "--trend-avatar-accent":
                                                     profile.accent ??
-                                                    "linear-gradient(135deg, #2563eb, #38bdf8)",
+                                                    "linear-gradient(135deg, #2563eb, #2563eb)", // Azul corporativo unificado
                                                 }}
                                                 aria-hidden="true"
                                                 title={`${profile.name} · ${profile.role}`}
