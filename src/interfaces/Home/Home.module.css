@@ -202,7 +202,7 @@
   border-radius: 999px;
   font-size: 0.88rem;
   font-weight: 600;
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   background-color: rgba(37, 99, 235, 0.08);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
@@ -245,7 +245,7 @@
   margin-top: 4px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   text-decoration: none;
   background: none;
   border: none;
@@ -368,7 +368,7 @@
 .subscriptionItem:hover,
 .subscriptionItem:focus-visible {
   transform: translateY(-1px);
-  background: rgba(59, 130, 246, 0.18);
+  background: rgba(37, 99, 235, 0.18); /* Azul corporativo unificado */
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.2);
   outline: none;
 }
@@ -474,7 +474,7 @@
   padding: 12px 32px;
   border-bottom: 1px solid rgba(37, 99, 235, 0.15);
   background: rgba(37, 99, 235, 0.08);
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   font-size: 0.9rem;
 }
 
@@ -532,7 +532,7 @@
 
 .modalClose:hover,
 .modalClose:focus-visible {
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   background-color: rgba(37, 99, 235, 0.1);
   transform: rotate(90deg);
   outline: none;
@@ -636,7 +636,7 @@
   font-weight: 700;
   text-transform: uppercase;
   color: #ffffff;
-  background: linear-gradient(135deg, #2563eb, #60a5fa);
+  background: linear-gradient(135deg, #2563eb, #2563eb); /* Azul corporativo unificado */
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.2);
 }
 
@@ -755,7 +755,7 @@
 .composerTopicActions button:last-of-type:hover:not(:disabled),
 .composerTopicActions button:last-of-type:focus-visible:not(:disabled) {
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
-  background-color: #1d4ed8;
+  background-color: #2563eb; /* Azul corporativo unificado */
   outline: none;
 }
 
@@ -767,7 +767,7 @@
   padding: 8px 14px;
   border-radius: 999px;
   background: rgba(37, 99, 235, 0.12);
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease, box-shadow 0.2s ease;
@@ -860,7 +860,7 @@
 .composerLinkActions button:last-of-type:hover:not(:disabled),
 .composerLinkActions button:last-of-type:focus-visible:not(:disabled) {
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
-  background-color: #1d4ed8;
+  background-color: #2563eb; /* Azul corporativo unificado */
   outline: none;
 }
 
@@ -959,7 +959,7 @@
   height: 32px;
   border-radius: 10px;
   background-color: rgba(37, 99, 235, 0.12);
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   font-size: 1rem;
 }
 
@@ -1033,7 +1033,7 @@
 
 .composerActionButton:hover,
 .composerActionButton:focus-visible {
-  color: #1e293b;
+  color: #2563eb; /* Azul corporativo unificado */
   background-color: rgba(148, 163, 184, 0.2);
   border-color: rgba(148, 163, 184, 0.6);
   transform: translateY(-1px);
@@ -1043,12 +1043,12 @@
 .composerActionButtonRequired {
   border: none;
   background: rgba(37, 99, 235, 0.16);
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
 }
 
 .composerActionButtonRequired:hover,
 .composerActionButtonRequired:focus-visible {
-  color: #1e3a8a;
+  color: #2563eb; /* Azul corporativo unificado */
   background: rgba(37, 99, 235, 0.28);
 }
 
@@ -1064,7 +1064,7 @@
 
 .composerActionButtonRequired[aria-pressed="true"] {
   background: rgba(37, 99, 235, 0.36);
-  color: #1e3a8a;
+  color: #2563eb; /* Azul corporativo unificado */
 }
 
 .hiddenInput {
@@ -1085,7 +1085,7 @@
 
 .composerSubmit:hover,
 .composerSubmit:focus-visible {
-  background-color: #1d4ed8;
+  background-color: #2563eb; /* Azul corporativo unificado */
   box-shadow: 0 18px 32px rgba(37, 99, 235, 0.35);
   transform: translateY(-1px);
   outline: none;
@@ -1157,7 +1157,7 @@
 
 .commentModalClose:hover,
 .commentModalClose:focus-visible {
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   transform: scale(1.08);
   outline: none;
 }
@@ -1281,9 +1281,9 @@
 
 .commentModalSecondary:hover,
 .commentModalSecondary:focus-visible {
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   border-color: rgba(37, 99, 235, 0.45);
-  background-color: rgba(59, 130, 246, 0.08);
+  background-color: rgba(37, 99, 235, 0.08); /* Azul corporativo unificado */
   transform: translateY(-1px);
   outline: none;
 }
@@ -1305,7 +1305,7 @@
 .commentModalPrimary:focus-visible {
   transform: translateY(-1px);
   box-shadow: 0 20px 42px rgba(37, 99, 235, 0.32);
-  background-color: #1d4ed8;
+  background-color: #2563eb; /* Azul corporativo unificado */
   outline: none;
 }
 

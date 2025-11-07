@@ -126,7 +126,7 @@ export const PROFILE_DATASET = {
     avatarUrl:
       "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
     isVerified: true,
-    avatarColor: "#1d4ed8",
+    avatarColor: "#2563eb", // Azul corporativo unificado
     coverImage:
       "https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=1200&q=80",
     coverAlt:
@@ -462,7 +462,7 @@ export const PROFILE_DATASET = {
     avatarUrl:
       "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=200&q=80",
     isVerified: false,
-    avatarColor: "#0ea5e9",
+    avatarColor: "#2563eb", // Azul corporativo unificado
     coverImage:
       "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80",
     coverAlt:

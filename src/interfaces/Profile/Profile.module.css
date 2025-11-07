@@ -135,7 +135,7 @@
   border: 6px solid #ffffff;
   box-shadow: 0 18px 42px rgba(15, 23, 42, 0.28);
   overflow: hidden;
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.85), rgba(59, 130, 246, 0.72));
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.85), rgba(37, 99, 235, 0.72)); /* Azul corporativo unificado */
 }
 
 .avatarImage {
@@ -153,7 +153,7 @@
   font-size: 2.4rem;
   font-weight: 700;
   color: #ffffff;
-  background: var(--profile-accent, linear-gradient(135deg, #2563eb, #38bdf8));
+  background: var(--profile-accent, linear-gradient(135deg, #2563eb, #2563eb)); /* Azul corporativo unificado */
 }
 
 .summaryActions {
@@ -188,7 +188,7 @@
 
 .iconButton[data-active="true"] {
   background-color: rgba(37, 99, 235, 0.16);
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   border-color: rgba(37, 99, 235, 0.32);
   box-shadow: 0 12px 28px rgba(37, 99, 235, 0.18);
 }
@@ -215,7 +215,7 @@
 /* === Estado cuando se está siguiendo === */
 .followButton[data-following="true"] {
   background-color: rgba(37, 99, 235, 0.08);
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   border: 1.5px solid rgba(37, 99, 235, 0.35);
   box-shadow: none;
 }
@@ -254,7 +254,7 @@
 .followButton:hover:not([data-following="true"]),
 .followButton:focus-visible:not([data-following="true"]) {
   transform: translateY(-1px);
-  background-color: #1d4ed8;
+  background-color: #2563eb; /* Azul corporativo unificado */
   box-shadow: 0 18px 34px rgba(37, 99, 235, 0.3);
   outline: none;
 }
@@ -514,7 +514,7 @@
 }
 
 .highlightListItem i {
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
 }
 
 .recommendedItem {
@@ -558,7 +558,7 @@
   font-size: 0.9rem;
   font-weight: 600;
   background-color: rgba(37, 99, 235, 0.12);
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
@@ -598,7 +598,7 @@
   border-radius: 50%;
   font-weight: 700;
   color: #ffffff;
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.9), rgba(14, 165, 233, 0.9));
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.9), rgba(37, 99, 235, 0.9)); /* Azul corporativo unificado */
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
 }
 
@@ -671,7 +671,7 @@
 .editProfileButton:focus-visible {
   transform: translateY(-1px);
   outline: none;
-  background-color: #1d4ed8;
+  background-color: #2563eb; /* Azul corporativo unificado */
   box-shadow: 0 18px 34px rgba(37, 99, 235, 0.3);
 }
 
@@ -735,7 +735,7 @@
 
 .modalCloseButton:hover,
 .modalCloseButton:focus-visible {
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   background-color: rgba(37, 99, 235, 0.1);
   transform: rotate(90deg);
   outline: none;
@@ -799,7 +799,7 @@
 }
 
 .coverActionButton:focus-visible {
-  outline: 2px solid #1d9bf0;
+  outline: 2px solid #2563eb; /* Azul corporativo unificado */
   outline-offset: -2px;
 }
 
@@ -878,7 +878,7 @@
 }
 
 .avatarActionButton:focus-visible {
-  outline: 2px solid #1d9bf0;
+  outline: 2px solid #2563eb; /* Azul corporativo unificado */
   outline-offset: -4px;
   border-radius: 50%;
 }
@@ -933,8 +933,8 @@
 
 .modalField input:focus-visible,
 .modalField textarea:focus-visible {
-  border-color: #1d9bf0;
-  box-shadow: 0 0 0 3px rgba(29, 155, 240, 0.15);
+  border-color: #2563eb; /* Azul corporativo unificado */
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); /* Azul corporativo unificado */
   outline: none;
 }
 
@@ -999,7 +999,7 @@
 
 .modalSaveButton:hover,
 .modalSaveButton:focus-visible {
-  background-color: #1d4ed8;
+  background-color: #2563eb; /* Azul corporativo unificado */
   box-shadow: 0 16px 32px rgba(37, 99, 235, 0.24);
   outline: none;
 }
@@ -1012,7 +1012,7 @@
   border-radius: 999px;
   padding: 6px 14px;
   background-color: rgba(37, 99, 235, 0.12);
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.2s ease;
@@ -1053,8 +1053,8 @@
 }
 
 .highlightEditorInput:focus-visible {
-  border-color: #1d9bf0;
-  box-shadow: 0 0 0 3px rgba(29, 155, 240, 0.15);
+  border-color: #2563eb; /* Azul corporativo unificado */
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); /* Azul corporativo unificado */
   outline: none;
 }
 
@@ -1073,7 +1073,7 @@
   border: none;
   border-radius: 999px;
   background-color: rgba(37, 99, 235, 0.12); /* mismo fondo que "Añadir" */
-  color: #1d4ed8; /* mismo azul de texto/icono */
+  color: #2563eb; /* Azul corporativo unificado */
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
@@ -1176,7 +1176,7 @@
 .coverTagInlineActions button:last-of-type:hover:not(:disabled),
 .coverTagInlineActions button:last-of-type:focus-visible:not(:disabled) {
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
-  background-color: #1d4ed8;
+  background-color: #2563eb; /* Azul corporativo unificado */
   outline: none;
 }
 
@@ -1187,7 +1187,7 @@
   padding: 8px 14px;
   border-radius: 999px;
   background: rgba(37, 99, 235, 0.12);
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease, box-shadow 0.2s ease;
@@ -1292,7 +1292,7 @@
 .confirmSecondaryButton:focus-visible {
   background-color: rgba(15, 23, 42, 0.06);
   border-color: rgba(37, 99, 235, 0.35);
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   outline: none;
 }
 
@@ -1316,7 +1316,7 @@
 .confirmPrimaryButton:hover,
 .confirmPrimaryButton:focus-visible {
   transform: translateY(-1px);
-  background-color: #1d4ed8;
+  background-color: #2563eb; /* Azul corporativo unificado */
   box-shadow: 0 18px 34px rgba(37, 99, 235, 0.3);
   outline: none;
 }
