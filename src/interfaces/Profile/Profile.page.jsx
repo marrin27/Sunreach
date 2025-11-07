@@ -1293,8 +1293,8 @@ export default function ProfilePage({
                           {currentCoverTags.map((tag, index) => {
                             const isEditingTag = editingTagIndex === index;
                             const label = tag?.trim() ?? "";
+                            // Cada cobertura utiliza el mismo TagChip reutilizable para conservar las interacciones consistentes.
                             return (
-                              {/* Cada cobertura utiliza el mismo chip reutilizable para mantener las interacciones consistentes. */}
                               <TagChip
                                 key={`editable-tag-${index}`}
                                 className={styles.coverTagItem}
