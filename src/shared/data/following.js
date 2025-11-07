@@ -6,7 +6,7 @@ export const FOLLOWING_PROFILES = [
     displayName: "Agencia Global",
     handle: "@agenciaglobal",
     initials: "AG",
-    avatarColor: "#1d4ed8",
+    avatarColor: "#2563eb", // Azul corporativo unificado
     avatarUrl:
       "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
     followerCount: 125000,
@@ -51,7 +51,7 @@ export const FOLLOWING_PROFILES = [
     displayName: "Movilidad Sevilla",
     handle: "@SevillaMueve",
     initials: "MS",
-    avatarColor: "#0ea5e9",
+    avatarColor: "#2563eb", // Azul corporativo unificado
     avatarUrl:
       "https://images.unsplash.com/photo-1536148935331-408321065b18?auto=format&fit=crop&w=200&q=80",
     followerCount: 44000,

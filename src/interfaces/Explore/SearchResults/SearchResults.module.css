@@ -52,8 +52,8 @@
 .backButton:hover,
 .backButton:focus-visible {
   transform: translateY(-1px);
-  background-color: rgba(37, 99, 235, 0.18);
-  border-color: rgba(37, 99, 235, 0.35);
+  background-color: #ffffff; /* Fondo blanco solicitado para el control de retroceso */
+  border: 1px solid #2563eb; /* Borde azul corporativo durante hover/focus */
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.18);
   outline: none;
 }
@@ -149,7 +149,7 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #1d4ed8, #60a5fa);
+  background: linear-gradient(135deg, #2563eb, #2563eb); /* Azul corporativo unificado */
   color: #ffffff;
   font-weight: 700;
   display: flex;
@@ -183,7 +183,7 @@
   padding: 8px 18px;
   border-radius: 999px;
   border: 1px solid transparent;
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  background: linear-gradient(135deg, #2563eb, #2563eb); /* Azul corporativo unificado */
   color: #ffffff;
   font-weight: 700;
   cursor: pointer;

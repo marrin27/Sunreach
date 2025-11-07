@@ -15,6 +15,7 @@ import { NavigationSidebar } from "../../components/NavigationSidebar";
 import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
 import AsideSearch from "../../components/AsideSearch";
+import TagChip from "../../components/TagChip";
 import tagStyles from "../../shared/styles/ProfileTags.module.css";
 import { formatNumber } from "../../shared/utils/date";
 import {
@@ -22,6 +23,8 @@ import {
   getProfileByHandle,
   normalizeProfileHandle,
 } from "../../shared/data/profiles";
+
+const MAX_PROFILE_TAGS = 3; // Número máximo de coberturas destacadas permitidas.
 
 // Genera una fotografía editable del perfil incluyendo campos derivados para
 // previsualizar y subir imágenes desde el selector de archivos.
@@ -105,6 +108,10 @@ export default function ProfilePage({
   const [editingTagIndex, setEditingTagIndex] = useState(null);
   const [tagDraft, setTagDraft] = useState("");
   const [tagInitialValue, setTagInitialValue] = useState("");
+
+  // Calculamos el número de coberturas para controlar el límite en la interfaz.
+  const currentCoverTags = editableProfile.tags ?? [];
+  const canAddMoreCoverTags = currentCoverTags.length < MAX_PROFILE_TAGS;
 
   // Estado local de seguimiento y notificaciones (mismo patrón que Siguiendo)
   // Estado local de seguimiento/notificaciones y referencia que memoriza la
@@ -238,9 +245,12 @@ export default function ProfilePage({
   }, []);
 
   // Alta, edición y eliminación de coberturas destacadas replicando el patrón
-  // del compositor de la portada.
+  // del compositor de la portada y respetando el máximo permitido.
   const handleAddCoverTag = useCallback(() => {
     const nextIndex = editableProfile.tags?.length ?? 0;
+    if (nextIndex >= MAX_PROFILE_TAGS) {
+      return;
+    }
     setEditableProfile((currentProfile) => ({
       ...currentProfile,
       tags: [...(currentProfile.tags ?? []), ""],
@@ -1261,92 +1271,49 @@ export default function ProfilePage({
                         type="button"
                         className={styles.addHighlightButton}
                         onClick={handleAddCoverTag}
+                        disabled={!canAddMoreCoverTags}
+                        aria-disabled={!canAddMoreCoverTags || undefined}
+                        title={
+                          canAddMoreCoverTags
+                            ? "Añade una cobertura destacada"
+                            : "Has alcanzado el máximo de tres coberturas"
+                        }
                       >
                         <i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir
                       </button>
                     </div>
 
                     <div className={styles.coverTagEditor}>
-                      {(editableProfile.tags ?? []).length === 0 ? (
+                      {currentCoverTags.length === 0 ? (
                         <p className={styles.highlightEditorEmpty}>
                           Añade tus coberturas más relevantes.
                         </p>
                       ) : (
                         <div className={styles.coverTagList}>
-                          {editableProfile.tags.map((tag, index) => {
+                          {currentCoverTags.map((tag, index) => {
                             const isEditingTag = editingTagIndex === index;
                             const label = tag?.trim() ?? "";
+                            // Cada cobertura utiliza el mismo TagChip reutilizable para conservar las interacciones consistentes.
                             return (
-                              <div
+                              <TagChip
                                 key={`editable-tag-${index}`}
                                 className={styles.coverTagItem}
-                              >
-                                {isEditingTag ? (
-                                  <div className={styles.coverTagInlineEditor}>
-                                    <input
-                                      ref={coverTagInputRef}
-                                      type="text"
-                                      value={tagDraft}
-                                      onChange={(event) => setTagDraft(event.target.value)}
-                                      placeholder="Cobertura..."
-                                      className={styles.coverTagInlineInput}
-                                      maxLength={80}
-                                      onKeyDown={(event) => {
-                                        if (event.key === "Enter") {
-                                          event.preventDefault();
-                                          handleConfirmCoverTag();
-                                        } else if (event.key === "Escape") {
-                                          event.preventDefault();
-                                          handleCancelCoverTagEditing();
-                                        }
-                                      }}
-                                    />
-                                    <div className={styles.coverTagInlineActions}>
-                                      <button
-                                        type="button"
-                                        onClick={handleCancelCoverTagEditing}
-                                      >
-                                        Cancelar
-                                      </button>
-                                      <button
-                                        type="button"
-                                        onClick={handleConfirmCoverTag}
-                                        disabled={!tagDraft.trim()}
-                                      >
-                                        Guardar
-                                      </button>
-                                    </div>
-                                  </div>
-                                ) : (
-                                  <div
-                                    className={styles.coverTagChip}
-                                    role="button"
-                                    tabIndex={0}
-                                    onClick={() => handleStartEditingCoverTag(index)}
-                                    onKeyDown={(event) => {
-                                      if (event.key === "Enter" || event.key === " ") {
-                                        event.preventDefault();
-                                        handleStartEditingCoverTag(index);
-                                      }
-                                    }}
-                                    aria-label={`Editar cobertura ${label || index + 1}`}
-                                    title="Haz clic para editar esta cobertura"
-                                  >
-                                    <span className={styles.coverTagLabel}>{label || "Cobertura"}</span>
-                                    <button
-                                      type="button"
-                                      className={styles.coverTagRemove}
-                                      onClick={(event) => {
-                                        event.stopPropagation();
-                                        handleRemoveCoverTag(index);
-                                      }}
-                                      aria-label={`Eliminar cobertura ${label || index + 1}`}
-                                    >
-                                      <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                                    </button>
-                                  </div>
-                                )}
-                              </div>
+                                label={label || "Cobertura"}
+                                isEditing={isEditingTag}
+                                draftValue={tagDraft}
+                                onDraftChange={setTagDraft}
+                                onConfirm={handleConfirmCoverTag}
+                                onCancel={handleCancelCoverTagEditing}
+                                onRemove={() => handleRemoveCoverTag(index)}
+                                onEditRequest={() => handleStartEditingCoverTag(index)}
+                                placeholder="Cobertura..."
+                                maxLength={80}
+                                confirmLabel="Guardar"
+                                cancelLabel="Cancelar"
+                                removeAriaLabel={`Eliminar cobertura ${label || index + 1}`}
+                                chipAriaLabel={`Haz clic para editar la cobertura ${label || index + 1}`}
+                                inputRef={isEditingTag ? coverTagInputRef : undefined}
+                              />
                             );
                           })}
                         </div>

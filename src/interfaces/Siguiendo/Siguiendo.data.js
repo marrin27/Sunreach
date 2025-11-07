@@ -49,6 +49,6 @@ export const FOLLOWING_SUGGESTIONS = [
     handle: "@rescatecostero",
     reason: "Organiza cadenas de voluntariado para litoral y comunidades pesqueras",
     initials: "RC",
-    avatarColor: "#0ea5e9",
+    avatarColor: "#2563eb", // Azul corporativo unificado
   },
 ];

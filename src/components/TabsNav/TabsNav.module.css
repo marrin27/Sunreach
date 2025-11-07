@@ -51,12 +51,12 @@
 }
 
 .tabButtonActive {
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   font-weight: 700;
 }
 
 .tabButtonActive::after {
   transform: scaleX(1);
-  background: linear-gradient(90deg, #2563eb, #1d4ed8);
+  background: linear-gradient(90deg, #2563eb, #2563eb); /* Azul corporativo unificado */
   box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
 }

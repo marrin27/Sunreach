@@ -32,7 +32,7 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  border: none;
+  border: 1px solid transparent; /* Borde invisible para preparar el contorno azul */
   border-radius: 50%;
   font-size: 1.1rem;
   color: var(--secondary-color);
@@ -44,7 +44,8 @@
 .postDetailBack:hover,
 .postDetailBack:focus-visible {
   transform: translateX(-1px);
-  background-color: rgba(37, 99, 235, 0.16);
+  background-color: #ffffff; /* Fondo blanco solicitado para el botón de volver */
+  border: 1px solid #2563eb; /* Borde azul corporativo visible en hover/focus */
   outline: none;
 }
 
@@ -74,7 +75,7 @@
 .postDetailReplyButton:focus-visible {
   transform: translateY(-1px);
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.16);
-  background-color: #1d4ed8;
+  background-color: #2563eb; /* Azul corporativo unificado */
   outline: none;
 }
 
