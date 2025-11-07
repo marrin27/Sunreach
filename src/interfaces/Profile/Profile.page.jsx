@@ -101,11 +101,13 @@ export default function ProfilePage({
 
   // Abre el modal con la info actual
   const handleOpenEditModal = useCallback(() => {
-    // Inicializamos la edición con los datos actuales incluyendo las
-    // previsualizaciones de avatar y banner.
-    setEditableProfile(buildEditableProfileSnapshot(profile));
-    setIsEditModalOpen(true);
-  }, [profile]);
+  const snapshot = buildEditableProfileSnapshot(profile);
+  snapshot.coverPreview = profile?.coverImage ?? null;
+  snapshot.avatarPreview = profile?.avatarUrl ?? null;
+  setEditableProfile(snapshot);
+  setIsEditModalOpen(true);
+}, [profile]);
+
 
   // Cierra el modal
   const handleCloseEditModal = useCallback(() => {

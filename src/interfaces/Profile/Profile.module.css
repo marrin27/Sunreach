@@ -713,6 +713,11 @@
   margin: 0 -24px 32px;
 }
 
+/* Ajuste para evitar solapamiento del avatar sobre el primer campo */
+.mediaEditor + .modalField {
+  margin-top: 40px; /* separa los campos del bloque de banner/avatar */
+}
+
 /* Escenario que agrupa el banner y el avatar replicando el hero público. */
 .mediaPreviewStage {
   position: relative;
