@@ -758,10 +758,13 @@
   color: #2563eb; /* Azul corporativo unificado */
 <<<<<<< HEAD
   background-color: #ffffff; /* Fondo blanco solicitado para los botones de cierre */
+<<<<<<< HEAD
   border: 1px solid #2563eb; /* Borde azul corporativo visible al interactuar */
 =======
   background-color: rgba(37, 99, 235, 0.1);
 >>>>>>> 7566095 (Align project blues with brand color)
+=======
+>>>>>>> 7e24381 (removed border on x buttons)
   transform: rotate(90deg);
   outline: none;
 }
