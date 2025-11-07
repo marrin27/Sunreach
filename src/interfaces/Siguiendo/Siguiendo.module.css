@@ -175,10 +175,17 @@
 }
 
 .profileToggle[data-active="true"] {
+<<<<<<< HEAD
   background-color: #ffffff; /* Fondo blanco solicitado para el control activo */
   color: #2563eb; /* Azul corporativo unificado */
   border: 1.5px solid #2563eb; /* Borde azul corporativo visible mientras el control está activo */
   box-shadow: none; /* Sin sombra en reposo para cumplir la guía de botones */
+=======
+  background-color: rgba(37, 99, 235, 0.16);
+  color: #2563eb; /* Azul corporativo unificado */
+  border-color: rgba(37, 99, 235, 0.32);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.18);
+>>>>>>> 7566095 (Align project blues with brand color)
 }
 
 .profileToggle:hover,
@@ -219,9 +226,15 @@
 
 /* === Estado: siguiendo === */
 .profileFollowButton[data-following="true"] {
+<<<<<<< HEAD
   background-color: #ffffff; /* Fondo blanco solicitado cuando ya se sigue al usuario */
   color: #2563eb; /* Azul corporativo unificado */
   border: 1.5px solid #2563eb; /* Borde azul corporativo constante en modo siguiendo */
+=======
+  background-color: rgba(37, 99, 235, 0.08);;
+  color: #2563eb; /* Azul corporativo unificado */
+  border: 1.5px solid rgba(37, 99, 235, 0.35);
+>>>>>>> 7566095 (Align project blues with brand color)
   box-shadow: none;
 }
 
@@ -461,7 +474,11 @@
   font-size: 0.88rem;
   font-weight: 600;
   color: #2563eb; /* Azul corporativo unificado */
+<<<<<<< HEAD
   background-color: #ffffff; /* Fondo blanco solicitado para los botones de sugerencias */
+=======
+  background-color: rgba(37, 99, 235, 0.08);
+>>>>>>> 7566095 (Align project blues with brand color)
 }
 
 /* Ajustes para pantallas medianas, manteniendo controles debajo del perfil */
