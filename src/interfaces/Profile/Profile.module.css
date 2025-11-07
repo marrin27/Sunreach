@@ -193,6 +193,7 @@
   box-shadow: 0 12px 28px rgba(37, 99, 235, 0.18);
 }
 
+/* === Botón de seguir/dejar de seguir === */
 .followButton {
   display: inline-flex;
   align-items: center;
@@ -208,10 +209,27 @@
   color: #ffffff;
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.28);
   transition: transform 0.2s ease, box-shadow 0.2s ease,
-    background-color 0.2s ease;
+    background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-/* Etiquetas alternas que permiten mostrar "Siguiendo" por defecto y "Dejar de seguir" al interactuar. */
+/* === Estado cuando se está siguiendo === */
+.followButton[data-following="true"] {
+  background-color: rgba(37, 99, 235, 0.08);
+  color: #1d4ed8;
+  border: 1.5px solid rgba(37, 99, 235, 0.35);
+  box-shadow: none;
+}
+
+/* === Hover en modo siguiendo → cambia color y texto a "Dejar de seguir" === */
+.followButton[data-following="true"]:hover,
+.followButton[data-following="true"]:focus-visible {
+  background-color: #ef4444;
+  color: #ffffff;
+  border-color: #ef4444;
+  box-shadow: 0 14px 30px rgba(239, 68, 68, 0.35);
+}
+
+/* === Texto por defecto / hover === */
 .followButtonLabelDefault,
 .followButtonLabelHover {
   display: inline;
@@ -219,10 +237,6 @@
 }
 
 .followButtonLabelHover {
-  display: none;
-}
-
-.followButton[data-following="true"] .followButtonLabelHover {
   display: none;
 }
 
@@ -236,16 +250,13 @@
   display: inline;
 }
 
-.followButton:hover,
-.followButton:focus-visible {
+/* === Hover cuando NO se sigue === */
+.followButton:hover:not([data-following="true"]),
+.followButton:focus-visible:not([data-following="true"]) {
   transform: translateY(-1px);
-  outline: none;
   background-color: #1d4ed8;
   box-shadow: 0 18px 34px rgba(37, 99, 235, 0.3);
-}
-
-.followButton[data-following="true"] {
-  background-color: #1d4ed8;
+  outline: none;
 }
 
 .summaryInfo {
