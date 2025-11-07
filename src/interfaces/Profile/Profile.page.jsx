@@ -90,6 +90,31 @@ export default function ProfilePage({
   const [editableProfile, setEditableProfile] = useState(() =>
     buildEditableProfileSnapshot(profile)
   );
+
+  // Estado local de seguimiento y notificaciones (mismo patrón que Siguiendo)
+  const [isFollowing, setIsFollowing] = useState(profile.isFollowing ?? false);
+  const [notificationsEnabled, setNotificationsEnabled] = useState(
+    profile.notificationsEnabled ?? false
+  );
+
+  // Alterna el estado de seguir/dejar de seguir con confirmación opcional
+  const handleToggleFollow = useCallback(() => {
+    if (isFollowing) {
+      const confirmUnfollow = window.confirm(
+        `¿Seguro que quieres dejar de seguir a ${profile.displayName}?`
+      );
+      if (!confirmUnfollow) return;
+    }
+    setIsFollowing(!isFollowing);
+  }, [isFollowing, profile.displayName]);
+
+  // Alterna las notificaciones (solo si sigues al perfil)
+  const handleToggleNotifications = useCallback(() => {
+    if (!isFollowing) return;
+    setNotificationsEnabled((prev) => !prev);
+  }, [isFollowing]);
+
+
   // Referencias ocultas a los inputs file para emular el comportamiento de
   // Twitter/X al pulsar sobre la cámara.
   const avatarFileInputRef = useRef(null);
@@ -587,28 +612,44 @@ export default function ProfilePage({
                             </div>
                           )}
                         </div>
-
                         <div className={styles.summaryActions}>
-                        {isProfileNavActive ? (
-                          <button type="button" className={styles.editProfileButton}   onClick={handleOpenEditModal} >
-                            <i className="fa-solid fa-pen" aria-hidden="true"></i> Editar perfil
-                          </button>
-                        ) : (
-                          <>
+                          {isProfileNavActive ? (
                             <button
                               type="button"
-                              className={styles.iconButton}
-                              aria-label="Activar notificaciones del perfil"
-                              title="Notificar nuevas publicaciones"
+                              className={styles.editProfileButton}
+                              onClick={handleOpenEditModal}
                             >
-                              <i className="fa-regular fa-bell" aria-hidden="true"></i>
+                              <i className="fa-solid fa-pen" aria-hidden="true"></i> Editar perfil
                             </button>
-                            <button type="button" className={styles.followButton}>
-                              Seguir
-                            </button>
-                          </>
-                        )}
-                      </div>
+                          ) : (
+                            <>
+                              <button
+                                type="button"
+                                className={styles.iconButton}
+                                aria-label="Activar notificaciones del perfil"
+                                title="Notificar nuevas publicaciones"
+                                onClick={handleToggleNotifications}
+                                data-active={notificationsEnabled}
+                              >
+                                <i
+                                  className={`fa-solid ${
+                                    notificationsEnabled ? "fa-bell" : "fa-bell-slash"
+                                  }`}
+                                  aria-hidden="true"
+                                ></i>
+                              </button>
+
+                              <button
+                                type="button"
+                                className={styles.followButton}
+                                onClick={handleToggleFollow}
+                                data-following={isFollowing}
+                              >
+                                {isFollowing ? "Dejar de seguir" : "Seguir"}
+                              </button>
+                            </>
+                          )}
+                        </div>
                       </div>
 
                       <div className={styles.summaryInfo}>
@@ -993,6 +1034,67 @@ export default function ProfilePage({
                       )}
                     </ul>
                   </div>
+
+                  {/* Gestión de coberturas destacadas */}
+                  <div className={styles.modalField}>
+                    <div className={styles.fieldLabelRow}>
+                      <span>Coberturas destacadas</span>
+                      <button
+                        type="button"
+                        className={styles.addHighlightButton}
+                        onClick={() =>
+                          setEditableProfile((current) => ({
+                            ...current,
+                            tags: [...(current.tags ?? []), ""],
+                          }))
+                        }
+                      >
+                        <i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir
+                      </button>
+                    </div>
+
+                    <div className={styles.coverTagEditor}>
+                      {(editableProfile.tags ?? []).length === 0 ? (
+                        <p className={styles.highlightEditorEmpty}>
+                          Añade tus coberturas más relevantes.
+                        </p>
+                      ) : (
+                        <div className={styles.coverTagList}>
+                          {editableProfile.tags.map((tag, index) => (
+                            <div key={`editable-tag-${index}`} className={styles.coverTagChip}>
+                              <input
+                                type="text"
+                                value={tag}
+                                onChange={(event) =>
+                                  setEditableProfile((current) => {
+                                    const nextTags = [...(current.tags ?? [])];
+                                    nextTags[index] = event.target.value;
+                                    return { ...current, tags: nextTags };
+                                  })
+                                }
+                                placeholder="Cobertura..."
+                                className={styles.coverTagInput}
+                              />
+                              <button
+                                type="button"
+                                className={styles.coverTagRemove}
+                                onClick={() =>
+                                  setEditableProfile((current) => ({
+                                    ...current,
+                                    tags: (current.tags ?? []).filter((_, i) => i !== index),
+                                  }))
+                                }
+                                aria-label="Eliminar cobertura"
+                              >
+                                <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
                 </div>
 
                 {/*

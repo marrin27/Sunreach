@@ -186,6 +186,13 @@
   box-shadow: 0 14px 34px rgba(37, 99, 235, 0.22);
 }
 
+.iconButton[data-active="true"] {
+  background-color: rgba(37, 99, 235, 0.16);
+  color: #1d4ed8;
+  border-color: rgba(37, 99, 235, 0.32);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.18);
+}
+
 .followButton {
   display: inline-flex;
   align-items: center;
@@ -210,6 +217,10 @@
   outline: none;
   background-color: #1d4ed8;
   box-shadow: 0 18px 34px rgba(37, 99, 235, 0.3);
+}
+
+.followButton[data-following="true"] {
+  background-color: #1d4ed8;
 }
 
 .summaryInfo {
@@ -1046,6 +1057,64 @@
   color: var(--muted-text, #657786);
   font-size: 0.92rem;
 }
+
+/* === Estilo de coberturas destacadas (similar a Home composerTopicChip) === */
+
+.coverTagEditor {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.coverTagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.coverTagChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.coverTagInput {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  min-width: 80px;
+}
+
+.coverTagInput:focus {
+  outline: none;
+}
+
+.coverTagRemove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: currentColor;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.coverTagRemove:hover,
+.coverTagRemove:focus-visible {
+  background-color: rgba(37, 99, 235, 0.15);
+  outline: none;
+}
+
 
 @media (max-width: 640px) {
   .modalBackdrop {
