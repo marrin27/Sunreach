@@ -458,7 +458,7 @@
   transform: translateY(-1px);
   background: #ffffff; /* Mantiene el fondo blanco durante la interacción */
   border-color: #2563eb; /* Reafirma el borde azul al pasar el cursor o enfocar */
-  color: #0f172a;
+  color: #2563eb; /* Conserva el texto azul incluso en hover */
   box-shadow: 0 12px 20px rgba(37, 99, 235, 0.25);
   outline: none;
 }
@@ -535,7 +535,7 @@
 .modalClose:focus-visible {
   color: #2563eb; /* Azul corporativo unificado */
   background-color: #ffffff; /* Fondo blanco solicitado para el cierre del modal */
-  border: 1px solid #2563eb; /* Borde azul corporativo visible al interactuar */
+  border-color: transparent; /* Se elimina el borde visible al interactuar con la "x" */
   transform: rotate(90deg);
   outline: none;
 }
