@@ -799,25 +799,22 @@ export default function ProfilePage({
           </aside>
           {isEditModalOpen && (
             <div className={styles.modalBackdrop}>
-              <div className={styles.modalContent}>
-                {/* Cabecera coherente con el resto de modales de la app (título y cierre a la derecha). */}
+              <div
+                className={styles.modalContent}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="edit-profile-title"
+              >
+                {/* Cabecera con jerarquía consistente con el resto de modales: título a la izquierda y cierre a la derecha. */}
                 <header className={styles.modalHeader}>
+                  <h2 id="edit-profile-title">Editar perfil</h2>
                   <button
                     type="button"
                     className={styles.modalCloseButton}
                     onClick={handleCloseEditModal}
                     aria-label="Cerrar editor"
                   >
-                    <i className="fa-solid fa-xmark"></i>
-                  </button>
-                  <h2>Editar perfil</h2>
-                  {/* Acción primaria en la cabecera para replicar el flujo original de Twitter/X. */}
-                  <button
-                    type="button"
-                    className={styles.modalHeaderSaveButton}
-                    onClick={handleSaveProfileChanges}
-                  >
-                    Guardar
+                    <i className="fa-solid fa-xmark" aria-hidden="true"></i>
                   </button>
                 </header>
 
