@@ -740,7 +740,6 @@
 .modalCloseButton:focus-visible {
   color: #2563eb; /* Azul corporativo unificado */
   background-color: #ffffff; /* Fondo blanco solicitado para los botones de cierre */
-  border: 1px solid #2563eb; /* Borde azul corporativo visible al interactuar */
   transform: rotate(90deg);
   outline: none;
 }
