@@ -26,6 +26,7 @@ import {
 
 const MAX_PROFILE_TAGS = 3; // Número máximo de coberturas destacadas permitidas.
 
+
 // Genera una fotografía editable del perfil incluyendo campos derivados para
 // previsualizar y subir imágenes desde el selector de archivos.
 const buildEditableProfileSnapshot = (sourceProfile) => {
@@ -108,6 +109,10 @@ export default function ProfilePage({
   const [editingTagIndex, setEditingTagIndex] = useState(null);
   const [tagDraft, setTagDraft] = useState("");
   const [tagInitialValue, setTagInitialValue] = useState("");
+
+  // Calculamos el número de coberturas para controlar el límite en la interfaz.
+  const currentCoverTags = editableProfile.tags ?? [];
+  const canAddMoreCoverTags = currentCoverTags.length < MAX_PROFILE_TAGS;
 
   // Calculamos el número de coberturas para controlar el límite en la interfaz.
   const currentCoverTags = editableProfile.tags ?? [];
@@ -246,8 +251,12 @@ export default function ProfilePage({
 
   // Alta, edición y eliminación de coberturas destacadas replicando el patrón
   // del compositor de la portada y respetando el máximo permitido.
+  // del compositor de la portada y respetando el máximo permitido.
   const handleAddCoverTag = useCallback(() => {
     const nextIndex = editableProfile.tags?.length ?? 0;
+    if (nextIndex >= MAX_PROFILE_TAGS) {
+      return;
+    }
     if (nextIndex >= MAX_PROFILE_TAGS) {
       return;
     }
@@ -1278,6 +1287,13 @@ export default function ProfilePage({
                             ? "Añade una cobertura destacada"
                             : "Has alcanzado el máximo de tres coberturas"
                         }
+                        disabled={!canAddMoreCoverTags}
+                        aria-disabled={!canAddMoreCoverTags || undefined}
+                        title={
+                          canAddMoreCoverTags
+                            ? "Añade una cobertura destacada"
+                            : "Has alcanzado el máximo de tres coberturas"
+                        }
                       >
                         <i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir
                       </button>
@@ -1285,19 +1301,38 @@ export default function ProfilePage({
 
                     <div className={styles.coverTagEditor}>
                       {currentCoverTags.length === 0 ? (
+                      {currentCoverTags.length === 0 ? (
                         <p className={styles.highlightEditorEmpty}>
                           Añade tus coberturas más relevantes.
                         </p>
                       ) : (
                         <div className={styles.coverTagList}>
                           {currentCoverTags.map((tag, index) => {
+                          {currentCoverTags.map((tag, index) => {
                             const isEditingTag = editingTagIndex === index;
                             const label = tag?.trim() ?? "";
                             // Cada cobertura utiliza el mismo TagChip reutilizable para conservar las interacciones consistentes.
                             return (
+                              {/* Cada cobertura utiliza el mismo chip reutilizable para mantener las interacciones consistentes. */}
                               <TagChip
                                 key={`editable-tag-${index}`}
                                 className={styles.coverTagItem}
+                                label={label || "Cobertura"}
+                                isEditing={isEditingTag}
+                                draftValue={tagDraft}
+                                onDraftChange={setTagDraft}
+                                onConfirm={handleConfirmCoverTag}
+                                onCancel={handleCancelCoverTagEditing}
+                                onRemove={() => handleRemoveCoverTag(index)}
+                                onEditRequest={() => handleStartEditingCoverTag(index)}
+                                placeholder="Cobertura..."
+                                maxLength={80}
+                                confirmLabel="Guardar"
+                                cancelLabel="Cancelar"
+                                removeAriaLabel={`Eliminar cobertura ${label || index + 1}`}
+                                chipAriaLabel={`Haz clic para editar la cobertura ${label || index + 1}`}
+                                inputRef={isEditingTag ? coverTagInputRef : undefined}
+                              />
                                 label={label || "Cobertura"}
                                 isEditing={isEditingTag}
                                 draftValue={tagDraft}
