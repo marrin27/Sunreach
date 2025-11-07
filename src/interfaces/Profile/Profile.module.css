@@ -1022,25 +1022,26 @@
 }
 
 .removeHighlightButton {
-  border: none;
-  background: rgba(239, 68, 68, 0.12);
-  color: #b91c1c;
-  border-radius: 999px;
-  width: 40px;
-  height: 40px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 999px;
+  background-color: rgba(37, 99, 235, 0.12); /* mismo fondo que "Añadir" */
+  color: #1d4ed8; /* mismo azul de texto/icono */
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .removeHighlightButton:hover,
 .removeHighlightButton:focus-visible {
-  background: rgba(239, 68, 68, 0.22);
+  background-color: rgba(37, 99, 235, 0.22); /* hover ligeramente más oscuro */
   transform: translateY(-1px);
   outline: none;
 }
+
 
 .highlightEditorEmpty {
   padding: 12px 14px;
