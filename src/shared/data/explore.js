@@ -2,7 +2,7 @@ export const exploreVoiceProfiles = {
   "marina-sola": {
     name: "Marina Solà",
     role: "Corresponsal en Diario Horizonte",
-    accent: "linear-gradient(135deg, #2563eb, #38bdf8)",
+    accent: "linear-gradient(135deg, #2563eb, #2563eb)", // Azul corporativo unificado
   },
   "diego-marin": {
     name: "Diego Marín",
@@ -12,12 +12,12 @@ export const exploreVoiceProfiles = {
   "laura-ribas": {
     name: "Laura Ribas",
     role: "Coordinadora cultural en Cadena Mediterránea",
-    accent: "linear-gradient(135deg, #9333ea, #6366f1)",
+    accent: "linear-gradient(135deg, #9333ea, #2563eb)", // Azul corporativo unificado
   },
   "andres-gil": {
     name: "Andrés Gil",
     role: "Analista de movilidad en el Instituto Metropolitano",
-    accent: "linear-gradient(135deg, #0ea5e9, #22d3ee)",
+    accent: "linear-gradient(135deg, #2563eb, #2563eb)", // Azul corporativo unificado
   },
   "rita-hernandez": {
     name: "Rita Hernández",
@@ -42,7 +42,7 @@ export const exploreVoiceProfiles = {
   "ines-fiscal": {
     name: "Inés Fiscal",
     role: "Editora en Periodismo Federal",
-    accent: "linear-gradient(135deg, #a855f7, #38bdf8)",
+    accent: "linear-gradient(135deg, #a855f7, #2563eb)", // Azul corporativo unificado
   },
   "joel-patino": {
     name: "Joel Patiño",
@@ -57,17 +57,17 @@ export const exploreVoiceProfiles = {
   "ricardo-sierra": {
     name: "Ricardo Sierra",
     role: "Analista internacional en PressLatino",
-    accent: "linear-gradient(135deg, #2563eb, #6366f1)",
+    accent: "linear-gradient(135deg, #2563eb, #2563eb)", // Azul corporativo unificado
   },
   "paula-garrido": {
     name: "Paula Garrido",
     role: "Directora de proyectos en Fundación Horizonte",
-    accent: "linear-gradient(135deg, #6366f1, #a855f7)",
+    accent: "linear-gradient(135deg, #2563eb, #a855f7)", // Azul corporativo unificado
   },
   "sergio-ruiz": {
     name: "Sergio Ruiz",
     role: "Locutor en Voz Deportivo",
-    accent: "linear-gradient(135deg, #0ea5e9, #2563eb)",
+    accent: "linear-gradient(135deg, #2563eb, #2563eb)", // Azul corporativo unificado
   },
   "lina-acevedo": {
     name: "Lina Acevedo",
@@ -526,7 +526,7 @@ export const communityVoices = [
     name: "María Ruiz",
     handle: "@MariaCuenta",
     bio: "Periodista especializada en mercados municipales de Sevilla.",
-    accent: "linear-gradient(135deg, #2563eb, #60a5fa)",
+    accent: "linear-gradient(135deg, #2563eb, #2563eb)", // Azul corporativo unificado
   },
   {
     id: "voice-2",
@@ -540,7 +540,7 @@ export const communityVoices = [
     name: "Sandra Delgado",
     handle: "@NotasDeTeatro",
     bio: "Crítica de artes escénicas y programadora independiente.",
-    accent: "linear-gradient(135deg, #a855f7, #6366f1)",
+    accent: "linear-gradient(135deg, #a855f7, #2563eb)", // Azul corporativo unificado
   },
   {
     id: "voice-4",

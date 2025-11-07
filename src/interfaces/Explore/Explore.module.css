@@ -115,8 +115,8 @@
 .filterButton:hover,
 .filterButton:focus-visible {
   transform: translateY(-1px);
-  background-color: rgba(37, 99, 235, 0.18);
-  border-color: rgba(37, 99, 235, 0.35);
+  background-color: #ffffff; /* Fondo blanco solicitado para los filtros de Explore */
+  border: 1px solid #2563eb; /* Borde azul corporativo durante hover/focus */
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.18);
   outline: none;
 }
@@ -150,7 +150,7 @@
   gap: 12px;
   width: 100%;
   padding: 12px 18px;
-  border: none;
+  border: 1px solid transparent; /* Borde invisible para evitar saltos al aplicar el contorno azul */
   background: none;
   font: inherit;
   text-align: left;
@@ -178,7 +178,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  background: linear-gradient(135deg, #2563eb, #2563eb); /* Azul corporativo unificado */
   color: #ffffff;
   font-weight: 600;
   font-size: 0.9rem;
@@ -219,7 +219,8 @@
 .suggestionItem:hover,
 .suggestionItem:focus-visible,
 .suggestionItemActive {
-  background-color: rgba(37, 99, 235, 0.12);
+  background-color: #ffffff; /* Fondo blanco solicitado para las sugerencias activas */
+  border: 1px solid #2563eb; /* Borde azul corporativo visible en hover/focus */
   outline: none;
 }
 
@@ -308,13 +309,13 @@
 }
 
 .tabButtonActive {
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   font-weight: 700;
 }
 
 .tabButtonActive::after {
   transform: scaleX(1);
-  background: linear-gradient(90deg, #2563eb, #1d4ed8);
+  background: linear-gradient(90deg, #2563eb, #2563eb); /* Azul corporativo unificado */
   box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
 }
 
@@ -505,8 +506,8 @@
   align-self: flex-start;
   padding: 8px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(148, 163, 184, 0.4);
-  background: rgba(15, 23, 42, 0.04);
+  border: 1.5px solid #2563eb; /* Borde azul corporativo permanente en el regreso a tendencias */
+  background: #ffffff; /* Fondo blanco solicitado para el botón de regreso */
   color: var(--secondary-color);
   font-weight: 600;
   cursor: pointer;
@@ -515,8 +516,8 @@
 
 .trendDetailBack:hover,
 .trendDetailBack:focus-visible {
-  background: rgba(37, 99, 235, 0.12);
-  border-color: rgba(37, 99, 235, 0.35);
+  background: #ffffff; /* Mantiene el fondo blanco en hover/focus */
+  border-color: #2563eb; /* Refuerza el contorno azul durante la interacción */
   transform: translateY(-1px);
   outline: none;
 }
@@ -671,7 +672,7 @@
   border: none;
   border-top: 1px solid var(--border-color);
   background: rgba(37, 99, 235, 0.06);
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -680,7 +681,7 @@
 .showMore:hover,
 .showMore:focus-visible {
   background: rgba(37, 99, 235, 0.12);
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   outline: none;
 }
 
@@ -803,7 +804,7 @@
 .voiceAction:hover {
   transform: translateY(-1px);
   box-shadow: 0 18px 32px rgba(37, 99, 235, 0.28);
-  background-color: #1d4ed8;
+  background-color: #2563eb; /* Azul corporativo unificado */
 }
 
 .voiceAction:focus-visible {
