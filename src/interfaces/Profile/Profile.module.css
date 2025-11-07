@@ -1184,7 +1184,7 @@
 .coverTagInlineActions button:last-of-type:hover:not(:disabled),
 .coverTagInlineActions button:last-of-type:focus-visible:not(:disabled) {
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
-  background-color: #1d4ed8;
+  background-color: #2563eb; /* Azul corporativo unificado */
   outline: none;
 }
 
@@ -1194,8 +1194,9 @@
   gap: 8px;
   padding: 8px 14px;
   border-radius: 999px;
-  background: rgba(37, 99, 235, 0.12);
-  color: #1d4ed8;
+  background: #ffffff; /* Fondo blanco solicitado para las etiquetas interactivas */
+  border: 1.5px solid #2563eb; /* Borde azul corporativo que reemplaza al relleno translúcido */
+  color: #2563eb; /* Azul corporativo unificado */
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease, box-shadow 0.2s ease;
@@ -1216,7 +1217,7 @@
   justify-content: center;
   width: 22px;
   height: 22px;
-  border: none;
+  border: 1px solid transparent; /* Borde invisible para evitar saltos al mostrar el contorno azul */
   border-radius: 50%;
   background: transparent;
   color: currentColor;
@@ -1226,7 +1227,8 @@
 
 .coverTagRemove:hover,
 .coverTagRemove:focus-visible {
-  background-color: rgba(37, 99, 235, 0.15);
+  background-color: #ffffff; /* Fondo blanco solicitado para la acción de eliminar etiqueta */
+  border: 1px solid #2563eb; /* Borde azul corporativo que sustituye al resaltado translúcido */
   outline: none;
 }
 
