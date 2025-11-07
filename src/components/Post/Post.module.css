@@ -202,7 +202,7 @@
 
 .postActionButton:hover,
 .postActionButton:focus-visible {
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   background-color: rgba(37, 99, 235, 0.12);
   transform: translateY(-1px);
 }
@@ -213,7 +213,7 @@
 }
 
 .postActionButtonActive {
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   transform: translateY(-1px);
 }
 
@@ -366,7 +366,7 @@
 .commentSubmit:focus-visible {
   transform: translateY(-1px);
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.25);
-  background-color: #1d4ed8;
+  background-color: #2563eb; /* Azul corporativo unificado */
   outline: none;
 }
 
@@ -389,9 +389,9 @@
 
 .commentCancel:hover,
 .commentCancel:focus-visible {
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   border-color: rgba(37, 99, 235, 0.45);
-  background-color: rgba(59, 130, 246, 0.08);
+  background-color: rgba(37, 99, 235, 0.08); /* Azul corporativo unificado */
   outline: none;
 }
 
@@ -476,7 +476,7 @@
 }
 
 .commentVerifiedIcon {
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   font-size: 0.72rem;
 }
 
@@ -540,13 +540,13 @@
 .commentActionButton:hover,
 .commentActionButton:focus-visible {
   background-color: rgba(37, 99, 235, 0.12);
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   transform: translateY(-1px);
   outline: none;
 }
 
 .commentActionButtonActive {
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   transform: translateY(-1px);
 }
 
@@ -609,7 +609,7 @@
 .commentThreadReplyButton:focus-visible {
   transform: translateY(-1px);
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.16);
-  background-color: #1d4ed8;
+  background-color: #2563eb; /* Azul corporativo unificado */
   outline: none;
 }
 

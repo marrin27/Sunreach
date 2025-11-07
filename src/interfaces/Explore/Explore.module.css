@@ -178,7 +178,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  background: linear-gradient(135deg, #2563eb, #2563eb); /* Azul corporativo unificado */
   color: #ffffff;
   font-weight: 600;
   font-size: 0.9rem;
@@ -308,13 +308,13 @@
 }
 
 .tabButtonActive {
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   font-weight: 700;
 }
 
 .tabButtonActive::after {
   transform: scaleX(1);
-  background: linear-gradient(90deg, #2563eb, #1d4ed8);
+  background: linear-gradient(90deg, #2563eb, #2563eb); /* Azul corporativo unificado */
   box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
 }
 
@@ -671,7 +671,7 @@
   border: none;
   border-top: 1px solid var(--border-color);
   background: rgba(37, 99, 235, 0.06);
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -680,7 +680,7 @@
 .showMore:hover,
 .showMore:focus-visible {
   background: rgba(37, 99, 235, 0.12);
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
   outline: none;
 }
 
@@ -803,7 +803,7 @@
 .voiceAction:hover {
   transform: translateY(-1px);
   box-shadow: 0 18px 32px rgba(37, 99, 235, 0.28);
-  background-color: #1d4ed8;
+  background-color: #2563eb; /* Azul corporativo unificado */
 }
 
 .voiceAction:focus-visible {

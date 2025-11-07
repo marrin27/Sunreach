@@ -149,7 +149,7 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #1d4ed8, #60a5fa);
+  background: linear-gradient(135deg, #2563eb, #2563eb); /* Azul corporativo unificado */
   color: #ffffff;
   font-weight: 700;
   display: flex;
@@ -183,7 +183,7 @@
   padding: 8px 18px;
   border-radius: 999px;
   border: 1px solid transparent;
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  background: linear-gradient(135deg, #2563eb, #2563eb); /* Azul corporativo unificado */
   color: #ffffff;
   font-weight: 700;
   cursor: pointer;
