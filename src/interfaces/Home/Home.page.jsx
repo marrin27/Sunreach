@@ -927,12 +927,28 @@ export default function HomePage({
                 </div>
               </div>
             ) : topicValue ? (
-              <div className={styles.composerTopicChip}>
+              <div
+                className={styles.composerTopicChip}
+                role="button"
+                tabIndex={0}
+                onClick={() => handleStartTopicEditing(variant)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    handleStartTopicEditing(variant);
+                  }
+                }}
+                aria-label="Editar temática"
+                title="Haz clic para editar la temática"
+              >
                 <span className={styles.composerTopicLabel}>{topicValue}</span>
                 <button
                   type="button"
                   className={styles.composerTopicRemove}
-                  onClick={handleRemoveTopic}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    handleRemoveTopic();
+                  }}
                   aria-label="Quitar temática"
                 >
                   <i className="fa-solid fa-xmark" aria-hidden="true"></i>

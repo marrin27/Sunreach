@@ -34,6 +34,9 @@ const buildEditableProfileSnapshot = (sourceProfile) => {
     location: baseProfile.location ?? "",
     website: baseProfile.website ?? "",
     highlights: Array.isArray(baseProfile.highlights) ? [...baseProfile.highlights] : [],
+    // Las coberturas destacadas se copian para evitar mutar el perfil original
+    // cuando el usuario interactúa con el modal de edición.
+    tags: Array.isArray(baseProfile.tags) ? [...baseProfile.tags] : [],
     avatarUrl: baseProfile.avatarUrl ?? null,
     coverImage: baseProfile.coverImage ?? null,
     avatarPreview: baseProfile.avatarUrl ?? null,
@@ -90,6 +93,11 @@ export default function ProfilePage({
   const [editableProfile, setEditableProfile] = useState(() =>
     buildEditableProfileSnapshot(profile)
   );
+  // Gestiona qué cobertura se está editando y su valor provisional para
+  // replicar la experiencia del compositor de noticias.
+  const [editingTagIndex, setEditingTagIndex] = useState(null);
+  const [tagDraft, setTagDraft] = useState("");
+  const [tagInitialValue, setTagInitialValue] = useState("");
 
   // Estado local de seguimiento y notificaciones (mismo patrón que Siguiendo)
   const [isFollowing, setIsFollowing] = useState(profile.isFollowing ?? false);
@@ -119,6 +127,7 @@ export default function ProfilePage({
   // Twitter/X al pulsar sobre la cámara.
   const avatarFileInputRef = useRef(null);
   const coverFileInputRef = useRef(null);
+  const coverTagInputRef = useRef(null);
   // Derivamos las previsualizaciones actuales para que el modal siempre
   // refleje la misma imagen que se muestra en la cabecera pública del perfil.
   const currentCoverPreview = editableProfile.coverPreview ?? profile.coverImage ?? null;
@@ -126,17 +135,23 @@ export default function ProfilePage({
 
   // Abre el modal con la info actual
   const handleOpenEditModal = useCallback(() => {
-  const snapshot = buildEditableProfileSnapshot(profile);
-  snapshot.coverPreview = profile?.coverImage ?? null;
-  snapshot.avatarPreview = profile?.avatarUrl ?? null;
-  setEditableProfile(snapshot);
-  setIsEditModalOpen(true);
-}, [profile]);
+    const snapshot = buildEditableProfileSnapshot(profile);
+    snapshot.coverPreview = profile?.coverImage ?? null;
+    snapshot.avatarPreview = profile?.avatarUrl ?? null;
+    setEditableProfile(snapshot);
+    setEditingTagIndex(null);
+    setTagDraft("");
+    setTagInitialValue("");
+    setIsEditModalOpen(true);
+  }, [profile]);
 
 
   // Cierra el modal
   const handleCloseEditModal = useCallback(() => {
     setIsEditModalOpen(false);
+    setEditingTagIndex(null);
+    setTagDraft("");
+    setTagInitialValue("");
   }, []);
 
   // Guarda los cambios (de momento solo localmente)
@@ -145,6 +160,9 @@ export default function ProfilePage({
     const sanitizedHighlights = Array.isArray(editableProfile.highlights)
       ? editableProfile.highlights.map((highlight) => highlight.trim()).filter(Boolean)
       : [];
+    const sanitizedTags = Array.isArray(editableProfile.tags)
+      ? editableProfile.tags.map((tag) => tag.trim()).filter(Boolean)
+      : [];
     const { avatarPreview, coverPreview, avatarFile, coverFile, ...profileFields } = editableProfile;
     const updatedProfile = {
       ...profile,
@@ -152,6 +170,7 @@ export default function ProfilePage({
       avatarUrl: avatarPreview ?? null,
       coverImage: coverPreview ?? profile.coverImage ?? null,
       highlights: sanitizedHighlights,
+      tags: sanitizedTags,
     };
 
     // Aquí podrías enviar datos al backend en el futuro.
@@ -161,6 +180,7 @@ export default function ProfilePage({
       buildEditableProfileSnapshot({
         ...updatedProfile,
         highlights: sanitizedHighlights,
+        tags: sanitizedTags,
       })
     );
     setIsEditModalOpen(false);
@@ -192,6 +212,98 @@ export default function ProfilePage({
         (_, highlightIndex) => highlightIndex !== index
       );
       return { ...currentProfile, highlights: nextHighlights };
+    });
+  }, []);
+
+  // Alta, edición y eliminación de coberturas destacadas replicando el patrón
+  // del compositor de la portada.
+  const handleAddCoverTag = useCallback(() => {
+    const nextIndex = editableProfile.tags?.length ?? 0;
+    setEditableProfile((currentProfile) => ({
+      ...currentProfile,
+      tags: [...(currentProfile.tags ?? []), ""],
+    }));
+    setEditingTagIndex(nextIndex);
+    setTagDraft("");
+    setTagInitialValue("");
+  }, [editableProfile.tags]);
+
+  const handleStartEditingCoverTag = useCallback(
+    (index) => {
+      const currentTags = editableProfile.tags ?? [];
+      if (index < 0 || index >= currentTags.length) {
+        return;
+      }
+      setEditingTagIndex(index);
+      setTagDraft(currentTags[index] ?? "");
+      setTagInitialValue(currentTags[index] ?? "");
+    },
+    [editableProfile.tags]
+  );
+
+  const handleConfirmCoverTag = useCallback(() => {
+    if (editingTagIndex == null) {
+      return;
+    }
+    const trimmed = tagDraft.trim();
+    if (!trimmed) {
+      return;
+    }
+    setEditableProfile((currentProfile) => {
+      const nextTags = [...(currentProfile.tags ?? [])];
+      if (editingTagIndex < 0 || editingTagIndex >= nextTags.length) {
+        return currentProfile;
+      }
+      nextTags[editingTagIndex] = trimmed;
+      return { ...currentProfile, tags: nextTags };
+    });
+    setEditingTagIndex(null);
+    setTagDraft("");
+    setTagInitialValue("");
+  }, [editingTagIndex, tagDraft]);
+
+  const handleCancelCoverTagEditing = useCallback(() => {
+    if (editingTagIndex == null) {
+      return;
+    }
+    const originalValue = tagInitialValue ?? "";
+    if (!originalValue.trim()) {
+      setEditableProfile((currentProfile) => ({
+        ...currentProfile,
+        tags: (currentProfile.tags ?? []).filter(
+          (_, tagIndex) => tagIndex !== editingTagIndex
+        ),
+      }));
+    } else {
+      setEditableProfile((currentProfile) => {
+        const nextTags = [...(currentProfile.tags ?? [])];
+        if (editingTagIndex < 0 || editingTagIndex >= nextTags.length) {
+          return currentProfile;
+        }
+        nextTags[editingTagIndex] = originalValue;
+        return { ...currentProfile, tags: nextTags };
+      });
+    }
+    setEditingTagIndex(null);
+    setTagDraft("");
+    setTagInitialValue("");
+  }, [editingTagIndex, tagInitialValue]);
+
+  const handleRemoveCoverTag = useCallback((index) => {
+    setEditableProfile((currentProfile) => ({
+      ...currentProfile,
+      tags: (currentProfile.tags ?? []).filter((_, tagIndex) => tagIndex !== index),
+    }));
+    setEditingTagIndex((currentIndex) => {
+      if (currentIndex == null) {
+        return null;
+      }
+      if (currentIndex === index) {
+        setTagDraft("");
+        setTagInitialValue("");
+        return null;
+      }
+      return currentIndex > index ? currentIndex - 1 : currentIndex;
     });
   }, []);
 
@@ -288,6 +400,23 @@ export default function ProfilePage({
       avatarPreview: currentProfile.avatarPreview ?? profile?.avatarUrl ?? null,
     }));
   }, [isEditModalOpen, profile]);
+
+  // Focaliza automáticamente el input de la cobertura en edición y limpia el
+  // estado si la etiqueta desaparece (por ejemplo, al cancelarla).
+  useEffect(() => {
+    if (editingTagIndex != null) {
+      coverTagInputRef.current?.focus();
+    }
+  }, [editingTagIndex]);
+
+  useEffect(() => {
+    const totalTags = editableProfile.tags?.length ?? 0;
+    if (editingTagIndex != null && editingTagIndex >= totalTags) {
+      setEditingTagIndex(null);
+      setTagDraft("");
+      setTagInitialValue("");
+    }
+  }, [editableProfile.tags, editingTagIndex]);
 
   useEffect(() => {
     latestScrollTopRef.current = initialScrollTop;
@@ -1042,12 +1171,7 @@ export default function ProfilePage({
                       <button
                         type="button"
                         className={styles.addHighlightButton}
-                        onClick={() =>
-                          setEditableProfile((current) => ({
-                            ...current,
-                            tags: [...(current.tags ?? []), ""],
-                          }))
-                        }
+                        onClick={handleAddCoverTag}
                       >
                         <i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir
                       </button>
@@ -1060,36 +1184,82 @@ export default function ProfilePage({
                         </p>
                       ) : (
                         <div className={styles.coverTagList}>
-                          {editableProfile.tags.map((tag, index) => (
-                            <div key={`editable-tag-${index}`} className={styles.coverTagChip}>
-                              <input
-                                type="text"
-                                value={tag}
-                                onChange={(event) =>
-                                  setEditableProfile((current) => {
-                                    const nextTags = [...(current.tags ?? [])];
-                                    nextTags[index] = event.target.value;
-                                    return { ...current, tags: nextTags };
-                                  })
-                                }
-                                placeholder="Cobertura..."
-                                className={styles.coverTagInput}
-                              />
-                              <button
-                                type="button"
-                                className={styles.coverTagRemove}
-                                onClick={() =>
-                                  setEditableProfile((current) => ({
-                                    ...current,
-                                    tags: (current.tags ?? []).filter((_, i) => i !== index),
-                                  }))
-                                }
-                                aria-label="Eliminar cobertura"
+                          {editableProfile.tags.map((tag, index) => {
+                            const isEditingTag = editingTagIndex === index;
+                            const label = tag?.trim() ?? "";
+                            return (
+                              <div
+                                key={`editable-tag-${index}`}
+                                className={styles.coverTagItem}
                               >
-                                <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                              </button>
-                            </div>
-                          ))}
+                                {isEditingTag ? (
+                                  <div className={styles.coverTagInlineEditor}>
+                                    <input
+                                      ref={coverTagInputRef}
+                                      type="text"
+                                      value={tagDraft}
+                                      onChange={(event) => setTagDraft(event.target.value)}
+                                      placeholder="Cobertura..."
+                                      className={styles.coverTagInlineInput}
+                                      maxLength={80}
+                                      onKeyDown={(event) => {
+                                        if (event.key === "Enter") {
+                                          event.preventDefault();
+                                          handleConfirmCoverTag();
+                                        } else if (event.key === "Escape") {
+                                          event.preventDefault();
+                                          handleCancelCoverTagEditing();
+                                        }
+                                      }}
+                                    />
+                                    <div className={styles.coverTagInlineActions}>
+                                      <button
+                                        type="button"
+                                        onClick={handleCancelCoverTagEditing}
+                                      >
+                                        Cancelar
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={handleConfirmCoverTag}
+                                        disabled={!tagDraft.trim()}
+                                      >
+                                        Guardar
+                                      </button>
+                                    </div>
+                                  </div>
+                                ) : (
+                                  <div
+                                    className={styles.coverTagChip}
+                                    role="button"
+                                    tabIndex={0}
+                                    onClick={() => handleStartEditingCoverTag(index)}
+                                    onKeyDown={(event) => {
+                                      if (event.key === "Enter" || event.key === " ") {
+                                        event.preventDefault();
+                                        handleStartEditingCoverTag(index);
+                                      }
+                                    }}
+                                    aria-label={`Editar cobertura ${label || index + 1}`}
+                                    title="Haz clic para editar esta cobertura"
+                                  >
+                                    <span className={styles.coverTagLabel}>{label || "Cobertura"}</span>
+                                    <button
+                                      type="button"
+                                      className={styles.coverTagRemove}
+                                      onClick={(event) => {
+                                        event.stopPropagation();
+                                        handleRemoveCoverTag(index);
+                                      }}
+                                      aria-label={`Eliminar cobertura ${label || index + 1}`}
+                                    >
+                                      <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                                    </button>
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
                         </div>
                       )}
                     </div>
