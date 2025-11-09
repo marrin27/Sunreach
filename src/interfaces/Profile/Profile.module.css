@@ -188,17 +188,10 @@
 }
 
 .iconButton[data-active="true"] {
-<<<<<<< HEAD
   background-color: #ffffff; /* Fondo blanco permanente para el estado activo del icono */
   color: #2563eb; /* Azul corporativo unificado */
   border: 1.5px solid #2563eb; /* Borde azul corporativo visible en el estado activo */
   box-shadow: none; /* Sin sombra en estado activo para respetar la guía de botones */
-=======
-  background-color: rgba(37, 99, 235, 0.16);
-  color: #2563eb; /* Azul corporativo unificado */
-  border-color: rgba(37, 99, 235, 0.32);
-  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.18);
->>>>>>> 7566095 (Align project blues with brand color)
 }
 
 /* === Botón de seguir/dejar de seguir === */
@@ -222,15 +215,9 @@
 
 /* === Estado cuando se está siguiendo === */
 .followButton[data-following="true"] {
-<<<<<<< HEAD
   background-color: #ffffff; /* Fondo blanco solicitado cuando el usuario ya sigue el perfil */
   color: #2563eb; /* Azul corporativo unificado */
   border: 1.5px solid #2563eb; /* Borde azul corporativo permanente en el estado de seguimiento */
-=======
-  background-color: rgba(37, 99, 235, 0.08);
-  color: #2563eb; /* Azul corporativo unificado */
-  border: 1.5px solid rgba(37, 99, 235, 0.35);
->>>>>>> 7566095 (Align project blues with brand color)
   box-shadow: none;
 }
 
@@ -571,11 +558,7 @@
   height: 36px;
   font-size: 0.9rem;
   font-weight: 600;
-<<<<<<< HEAD
   background-color: #ffffff; /* Fondo blanco solicitado para destacar el nuevo borde azul */
-=======
-  background-color: rgba(37, 99, 235, 0.12);
->>>>>>> 7566095 (Align project blues with brand color)
   color: #2563eb; /* Azul corporativo unificado */
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.2s ease;
@@ -756,17 +739,8 @@
 .modalCloseButton:hover,
 .modalCloseButton:focus-visible {
   color: #2563eb; /* Azul corporativo unificado */
-<<<<<<< HEAD
   background-color: #ffffff; /* Fondo blanco solicitado para los botones de cierre */
-<<<<<<< HEAD
   border: 1px solid #2563eb; /* Borde azul corporativo visible al interactuar */
-=======
-  background-color: rgba(37, 99, 235, 0.1);
->>>>>>> 7566095 (Align project blues with brand color)
-=======
->>>>>>> 7e24381 (removed border on x buttons)
-  transform: rotate(90deg);
-  outline: none;
 }
 
 .modalBody {
@@ -1039,11 +1013,7 @@
   border: 1.5px solid #2563eb; /* Borde azul corporativo constante en la acción de añadir */
   border-radius: 999px;
   padding: 6px 14px;
-<<<<<<< HEAD
   background-color: #ffffff; /* Fondo blanco solicitado para los botones secundarios del modal */
-=======
-  background-color: rgba(37, 99, 235, 0.12);
->>>>>>> 7566095 (Align project blues with brand color)
   color: #2563eb; /* Azul corporativo unificado */
   font-weight: 600;
   cursor: pointer;
@@ -1106,11 +1076,7 @@
   height: 40px;
   border: 1.5px solid #2563eb; /* Borde azul corporativo alineado con el botón de añadir */
   border-radius: 999px;
-<<<<<<< HEAD
   background-color: #ffffff; /* Fondo blanco solicitado para igualar el comportamiento del botón de añadir */
-=======
-  background-color: rgba(37, 99, 235, 0.12); /* mismo fondo que "Añadir" */
->>>>>>> 7566095 (Align project blues with brand color)
   color: #2563eb; /* Azul corporativo unificado */
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.2s ease;
@@ -1226,12 +1192,8 @@
   gap: 8px;
   padding: 8px 14px;
   border-radius: 999px;
-<<<<<<< HEAD
   background: #ffffff; /* Fondo blanco solicitado para las etiquetas interactivas */
   border: 1.5px solid #2563eb; /* Borde azul corporativo que reemplaza al relleno translúcido */
-=======
-  background: rgba(37, 99, 235, 0.12);
->>>>>>> 7566095 (Align project blues with brand color)
   color: #2563eb; /* Azul corporativo unificado */
   font-weight: 600;
   cursor: pointer;
