@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import NewsComposerModal from "../components/NewsComposerModal";
 import HomePage from "../interfaces/Home";
 import ExplorePage from "../interfaces/Explore";
 import SiguiendoPage from "../interfaces/Siguiendo";
@@ -12,13 +13,16 @@ import {
   getProfileByHandle,
   normalizeProfileHandle,
 } from "../shared/data/profiles";
+import { CURRENT_USER } from "../shared/data/currentUser";
+import { createPost } from "../shared/api/posts";
 
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(() =>
     Boolean(typeof window !== "undefined" && localStorage.getItem("token"))
   );
   const [activeSection, setActiveSection] = useState("Inicio");
-  const [pendingComposer, setPendingComposer] = useState(false);
+  const [isComposerOpen, setIsComposerOpen] = useState(false);
+  const [pendingHomePost, setPendingHomePost] = useState(null);
   // Identificador de la tendencia que se mostrará en la interfaz dedicada.
   const [activeTrendId, setActiveTrendId] = useState(null);
   // Manejador del perfil actualmente abierto en la vista dedicada.
@@ -83,7 +87,8 @@ export default function App() {
   useEffect(() => {
     if (!isAuthenticated) {
       setActiveSection("Inicio");
-      setPendingComposer(false);
+      setIsComposerOpen(false);
+      setPendingHomePost(null);
       setActiveTrendId(null);
       setActiveProfileHandle(null);
       setProfileFallbackData(null);
@@ -102,7 +107,8 @@ export default function App() {
   const handleLogout = () => {
     setIsAuthenticated(false);
     setActiveSection("Inicio");
-    setPendingComposer(false);
+    setIsComposerOpen(false);
+    setPendingHomePost(null);
     setActiveTrendId(null);
     setPendingSearchQuery(null);
     setViewStateRegistry({});
@@ -129,10 +135,20 @@ export default function App() {
   };
 
   const handleRequestAddNews = () => {
-    setActiveSection("Inicio");
-    setPendingComposer(true);
-    setActiveTrendId(null);
+    setIsComposerOpen(true);
   };
+
+  const handlePublishNews = useCallback(async (payload) => {
+    const result = await createPost(payload);
+    if (result) {
+      setPendingHomePost(result);
+    }
+    return result;
+  }, []);
+
+  const handleCloseComposer = useCallback(() => {
+    setIsComposerOpen(false);
+  }, []);
 
   const handleOpenTrend = useCallback(
     (trendId, stateSnapshot) => {
@@ -275,7 +291,6 @@ export default function App() {
 
       setPendingSearchQuery(normalizedQuery);
       setActiveSection("Explorar");
-      setPendingComposer(false);
       setActiveTrendId(null);
       setActiveProfileHandle(null);
       setProfileFallbackData(null);
@@ -349,31 +364,47 @@ export default function App() {
         const trendStateId = `trend-${activeTrendId}`;
         const trendViewState = getViewState(trendStateId, defaultTrendState);
         return (
-          <TrendDetailPage
-            {...sharedProps}
-            trendId={activeTrendId}
-            onRequestAddNews={handleRequestAddNews}
-            onCloseTrend={handleCloseTrend}
-            initialScrollTop={trendViewState.scrollTop ?? 0}
-            onRememberState={(snapshot) =>
-              rememberViewState(trendStateId, snapshot)
-            }
-          />
+          <>
+            <TrendDetailPage
+              {...sharedProps}
+              trendId={activeTrendId}
+              onRequestAddNews={handleRequestAddNews}
+              onCloseTrend={handleCloseTrend}
+              initialScrollTop={trendViewState.scrollTop ?? 0}
+              onRememberState={(snapshot) =>
+                rememberViewState(trendStateId, snapshot)
+              }
+            />
+            <NewsComposerModal
+              isOpen={isComposerOpen}
+              onClose={handleCloseComposer}
+              onPublish={handlePublishNews}
+              currentUser={CURRENT_USER}
+            />
+          </>
         );
       }
 
       return (
-        <ExplorePage
-          {...sharedProps}
-          onRequestAddNews={handleRequestAddNews}
-          onOpenTrend={handleOpenTrend}
-          initialActiveTab={exploreViewState.activeTab}
-          initialScrollTop={exploreViewState.scrollTop}
-          onRememberState={handleRememberExploreState}
-          pendingSearchQuery={pendingSearchQuery}
-          onPendingSearchHandled={handlePendingSearchHandled}
-          onExitSearch={handleExploreSearchExit}
-        />
+        <>
+          <ExplorePage
+            {...sharedProps}
+            onRequestAddNews={handleRequestAddNews}
+            onOpenTrend={handleOpenTrend}
+            initialActiveTab={exploreViewState.activeTab}
+            initialScrollTop={exploreViewState.scrollTop}
+            onRememberState={handleRememberExploreState}
+            pendingSearchQuery={pendingSearchQuery}
+            onPendingSearchHandled={handlePendingSearchHandled}
+            onExitSearch={handleExploreSearchExit}
+          />
+          <NewsComposerModal
+            isOpen={isComposerOpen}
+            onClose={handleCloseComposer}
+            onPublish={handlePublishNews}
+            currentUser={CURRENT_USER}
+          />
+        </>
       );
     }
 
@@ -381,13 +412,21 @@ export default function App() {
       const followingViewState = getViewState("following", defaultFollowingState);
 
       return (
-        <SiguiendoPage
-          {...sharedProps}
-          initialScrollTop={followingViewState.scrollTop ?? 0}
-          onRememberState={(snapshot) =>
-            rememberViewState("following", snapshot)
-          }
-        />
+        <>
+          <SiguiendoPage
+            {...sharedProps}
+            initialScrollTop={followingViewState.scrollTop ?? 0}
+            onRememberState={(snapshot) =>
+              rememberViewState("following", snapshot)
+            }
+          />
+          <NewsComposerModal
+            isOpen={isComposerOpen}
+            onClose={handleCloseComposer}
+            onPublish={handlePublishNews}
+            currentUser={CURRENT_USER}
+          />
+        </>
       );
     }
 
@@ -396,34 +435,60 @@ export default function App() {
       const profileViewState = getViewState(profileStateId, defaultProfileState);
 
       return (
-        <ProfilePage
-          {...sharedProps}
-          profileHandle={activeProfileHandle}
-          fallbackProfile={profileFallbackData}
-          initialScrollTop={profileViewState.scrollTop ?? 0}
-          onRememberState={(snapshot) => rememberViewState(profileStateId, snapshot)}
-          onCloseProfile={handleCloseProfile}
-        />
+        <>
+          <ProfilePage
+            {...sharedProps}
+            profileHandle={activeProfileHandle}
+            fallbackProfile={profileFallbackData}
+            initialScrollTop={profileViewState.scrollTop ?? 0}
+            onRememberState={(snapshot) =>
+              rememberViewState(profileStateId, snapshot)
+            }
+            onCloseProfile={handleCloseProfile}
+          />
+          <NewsComposerModal
+            isOpen={isComposerOpen}
+            onClose={handleCloseComposer}
+            onPublish={handlePublishNews}
+            currentUser={CURRENT_USER}
+          />
+        </>
       );
     }
 
     const homeViewState = getViewState("home", defaultHomeState);
     return (
-      <HomePage
-        {...sharedProps}
-        shouldOpenComposer={pendingComposer}
-        onComposerIntentHandled={() => setPendingComposer(false)}
-        initialScrollTop={homeViewState.scrollTop ?? 0}
-        onRememberState={(snapshot) => rememberViewState("home", snapshot)}
-      />
+      <>
+        <HomePage
+          {...sharedProps}
+          initialScrollTop={homeViewState.scrollTop ?? 0}
+          onRememberState={(snapshot) => rememberViewState("home", snapshot)}
+          pendingNewPost={pendingHomePost}
+          onPendingNewPostHandled={() => setPendingHomePost(null)}
+        />
+        <NewsComposerModal
+          isOpen={isComposerOpen}
+          onClose={handleCloseComposer}
+          onPublish={handlePublishNews}
+          currentUser={CURRENT_USER}
+        />
+      </>
     );
   }
 
   return (
-    <LoginPage
-      onLogin={() => {
-        setIsAuthenticated(true);
-      }}
-    />
+    <>
+      <LoginPage
+        onLogin={() => {
+          setIsAuthenticated(true);
+        }}
+      />
+      <NewsComposerModal
+        isOpen={isComposerOpen}
+        onClose={handleCloseComposer}
+        onPublish={handlePublishNews}
+        currentUser={CURRENT_USER}
+      />
+    </>
   );
 }

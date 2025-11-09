@@ -66,7 +66,7 @@
   gap: 12px;
   width: 100%;
   padding: 12px 18px;
-  border: none;
+  border: 1px solid transparent; /* Borde invisible para evitar saltos al aplicar el contorno azul */
   background: none;
   font: inherit;
   text-align: left;
@@ -78,7 +78,8 @@
 .suggestionItem:hover,
 .suggestionItem:focus-visible,
 .suggestionItemActive {
-  background-color: rgba(37, 99, 235, 0.12);
+  background-color: #ffffff; /* Fondo blanco solicitado para las sugerencias en hover/focus */
+  border: 1px solid #2563eb; /* Borde azul corporativo visible al interactuar con la sugerencia */
   outline: none;
 }
 

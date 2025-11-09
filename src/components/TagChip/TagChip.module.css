@@ -1,0 +1,139 @@
+/*
+ * Apariencia base compartida por cada TagChip. El componente expone los dos
+ * estados posibles (editor + pastilla) y centraliza el tratamiento de marca
+ * para que Home y Profile mantengan el mismo aspecto. Este archivo también
+ * agrupa los estilos de las listas visuales antiguamente definidas en
+ * ProfileTags.module.css.
+ */
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chip:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.35);
+}
+
+.label {
+  pointer-events: none;
+}
+
+.visual {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.12);
+  color: #2563eb;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid #2563eb;
+  background-color: #ffffff;
+  color: #2563eb;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.remove:hover,
+.remove:focus-visible {
+  outline: none;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(37, 99, 235, 0.22);
+}
+
+.editor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 18px;
+  background-color: #f8fafc;
+}
+
+.editor input {
+  flex: 1;
+  min-width: 180px;
+  border: none;
+  background: transparent;
+  color: var(--secondary-color, #0f172a);
+  font: inherit;
+}
+
+.editor input:focus {
+  outline: none;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions button {
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.actions button:first-of-type {
+  border: 1px solid rgba(15, 23, 42, 0.15);
+  background: transparent;
+  color: var(--secondary-color, #0f172a);
+}
+
+.actions button:first-of-type:hover,
+.actions button:first-of-type:focus-visible {
+  background-color: rgba(15, 23, 42, 0.05);
+  outline: none;
+}
+
+.actions button:last-of-type {
+  border: none;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.actions button:last-of-type:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.actions button:last-of-type:hover:not(:disabled),
+.actions button:last-of-type:focus-visible:not(:disabled) {
+  outline: none;
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
+}

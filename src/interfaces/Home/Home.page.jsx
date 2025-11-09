@@ -11,9 +11,11 @@ import styles from "./Home.module.css";
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
+import composerStyles from "../../shared/styles/PostComposer.module.css";
 import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
 import AsideSearch from "../../components/AsideSearch";
+import TagChip from "../../components/TagChip";
 import { formatRelativeTime } from "../../shared/utils/date";
 import {
   createPost,
@@ -141,13 +143,14 @@ export default function HomePage({
   onLogout,
   activeSection = "Inicio",
   onNavigateSection,
-  shouldOpenComposer = false,
-  onComposerIntentHandled,
   initialScrollTop = 0,
   onRememberState,
   onOpenProfile,
   isProfileNavActive = false,
   onSubmitGlobalSearch,
+  onRequestAddNews,
+  pendingNewPost = null,
+  onPendingNewPostHandled,
 } = {}) {
   const [postCollection, setPostCollection] = useState([]);
   const [isLoadingPosts, setIsLoadingPosts] = useState(true);
@@ -156,7 +159,6 @@ export default function HomePage({
   const [isPublishingPost, setIsPublishingPost] = useState(false);
   const [isSubmittingComment, setIsSubmittingComment] = useState(false);
   const [isSubmittingInlineComment, setIsSubmittingInlineComment] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const [contentValue, setContentValue] = useState("");
   const [contentError, setContentError] = useState(false);
   const [mediaItems, setMediaItems] = useState([]);
@@ -168,21 +170,17 @@ export default function HomePage({
   const [commentComposerPostId, setCommentComposerPostId] = useState(null);
   const [commentValue, setCommentValue] = useState("");
   const inlineComposerRef = useRef(null);
-  const composerTextareaRefs = useRef({ inline: null, modal: null });
+  const composerTextareaRef = useRef(null);
   const [inlineCommentValue, setInlineCommentValue] = useState("");
   const [isInlineComposerVisible, setInlineComposerVisible] = useState(true);
+  // Solo gestionamos una temática por publicación para respetar el nuevo límite global.
   const [topicValue, setTopicValue] = useState("");
   const [topicDraft, setTopicDraft] = useState("");
   const [isEditingTopic, setIsEditingTopic] = useState(false);
-  const [linkContext, setLinkContext] = useState("inline");
-  const [topicContext, setTopicContext] = useState("inline");
-  const [composerFocusState, setComposerFocusState] = useState({
-    inline: false,
-    modal: false,
-  });
-  const fileInputRefs = useRef({ inline: null, modal: null });
-  const linkInputRefs = useRef({ inline: null, modal: null });
-  const topicInputRefs = useRef({ inline: null, modal: null });
+  const [composerFocusState, setComposerFocusState] = useState(false);
+  const fileInputRef = useRef(null);
+  const linkInputRef = useRef(null);
+  const topicInputRef = useRef(null);
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
   // Referencia al contenedor desplazable principal para recordar la posición de lectura.
   const feedScrollRef = useRef(null);
@@ -507,12 +505,8 @@ export default function HomePage({
     });
   };
 
-  const handleOpenModal = () => {
-    setIsModalOpen(true);
-  };
-
-  const adjustTextareaHeight = useCallback((variant) => {
-    const textarea = composerTextareaRefs.current[variant];
+  const adjustTextareaHeight = useCallback(() => {
+    const textarea = composerTextareaRef.current;
     if (!textarea) {
       return;
     }
@@ -521,14 +515,13 @@ export default function HomePage({
     textarea.style.height = `${textarea.scrollHeight}px`;
   }, []);
 
-  const resetComposerState = () => {
+  const resetComposerState = useCallback(() => {
     setContentValue("");
     setContentError(false);
     setTopicValue("");
     setTopicDraft("");
     setIsEditingTopic(false);
-    setTopicContext("inline");
-    setComposerFocusState({ inline: false, modal: false });
+    setComposerFocusState(false);
     setMediaItems((previous) => {
       previous.forEach((item) => {
         if (item.previewUrl) {
@@ -541,56 +534,29 @@ export default function HomePage({
     setIsAddingLink(false);
     setLinkValue("");
     setAttachmentError(false);
-    setLinkContext("inline");
-    Object.values(fileInputRefs.current).forEach((input) => {
-      if (input) {
-        input.value = "";
-      }
-    });
-    Object.values(composerTextareaRefs.current).forEach((textarea) => {
-      if (textarea) {
-        textarea.style.height = "";
-      }
-    });
-  };
-
-  useEffect(() => {
-    if (shouldOpenComposer) {
-      handleOpenModal();
-      onComposerIntentHandled?.();
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
     }
-  }, [shouldOpenComposer, onComposerIntentHandled]);
-
-  const handleCloseModal = () => {
-    setIsPublishingPost(false);
-    setIsModalOpen(false);
-    resetComposerState();
-  };
+    if (composerTextareaRef.current) {
+      composerTextareaRef.current.style.height = "";
+    }
+  }, []);
 
   useEffect(() => {
     if (isAddingLink) {
-      const target =
-        linkInputRefs.current[linkContext] ??
-        linkInputRefs.current.inline ??
-        linkInputRefs.current.modal;
-      target?.focus();
+      linkInputRef.current?.focus();
     }
-  }, [isAddingLink, linkContext]);
+  }, [isAddingLink]);
 
   useEffect(() => {
-    adjustTextareaHeight("inline");
-    adjustTextareaHeight("modal");
-  }, [adjustTextareaHeight, contentValue, isModalOpen]);
+    adjustTextareaHeight();
+  }, [adjustTextareaHeight, contentValue]);
 
   useEffect(() => {
     if (isEditingTopic) {
-      const target =
-        topicInputRefs.current[topicContext] ??
-        topicInputRefs.current.inline ??
-        topicInputRefs.current.modal;
-      target?.focus();
+      topicInputRef.current?.focus();
     }
-  }, [isEditingTopic, topicContext]);
+  }, [isEditingTopic]);
 
   const handleSelectPost = (post) => {
     rememberHomeState();
@@ -604,9 +570,8 @@ export default function HomePage({
     setInlineComposerVisible(true);
   };
 
-  const handleAddMediaClick = (context) => {
-    const target = fileInputRefs.current[context];
-    target?.click();
+  const handleAddMediaClick = () => {
+    fileInputRef.current?.click();
   };
 
   const handleFilesSelected = (event) => {
@@ -636,15 +601,13 @@ export default function HomePage({
     setAttachmentError(false);
   };
 
-  const handleToggleLinkInput = (context = "inline") => {
-    setLinkContext(context);
+  const handleToggleLinkInput = () => {
     setIsAddingLink((previous) => !previous);
     setLinkValue("");
     setAttachmentError(false);
   };
 
-  const handleStartTopicEditing = (context = "inline") => {
-    setTopicContext(context);
+  const handleStartTopicEditing = () => {
     setTopicDraft(topicValue);
     setIsEditingTopic(true);
   };
@@ -721,6 +684,25 @@ export default function HomePage({
       handleCloseCommentComposer();
     }
   }, [isHomeActive]);
+
+  useEffect(() => {
+    if (!pendingNewPost) {
+      return;
+    }
+
+    // Inserta las noticias creadas desde el modal global sin duplicar entradas
+    // ya presentes en la portada y actualiza la referencia temporal para los
+    // cálculos relativos.
+    setPostCollection((previous) => {
+      const exists = previous.some((post) => post.id === pendingNewPost.id);
+      if (exists) {
+        return previous;
+      }
+      return [pendingNewPost, ...previous];
+    });
+    setTimeReference(Date.now());
+    onPendingNewPostHandled?.();
+  }, [pendingNewPost, onPendingNewPostHandled]);
 
   useEffect(() => {
     setInlineCommentValue("");
@@ -815,48 +797,39 @@ export default function HomePage({
     }
   };
 
-  const handleModalSubmit = async (event) => {
-    event.preventDefault();
-    const published = await publishComposer();
-    if (published) {
-      handleCloseModal();
-    }
-  };
-
-  const renderComposer = (variant, onSubmit) => {
-    const isModal = variant === "modal";
+  // Compositor inline que comparte la misma estética que el modal global.
+  const renderComposer = () => {
     const composerClassNames = [
-      styles.composer,
-      isModal ? styles.composerModal : styles.composerInline,
+      composerStyles.composer,
+      composerStyles.composerInline,
     ];
-    const isFocused = composerFocusState[variant];
-    if (isFocused) {
-      composerClassNames.push(styles.composerFocused);
+    if (composerFocusState) {
+      composerClassNames.push(composerStyles.composerFocused);
     }
     const topicButtonTitle = topicValue
       ? "Editar temática (opcional)"
       : "Añadir temática (opcional)";
 
     return (
-      <form className={composerClassNames.join(" ")} onSubmit={onSubmit}>
-        <div className={styles.composerBody}>
-          <span className={styles.composerAvatar} aria-hidden="true">
+      <form className={composerClassNames.join(" ")} onSubmit={handleInlineSubmit}>
+        <div className={composerStyles.composerBody}>
+          <span className={composerStyles.composerAvatar} aria-hidden="true">
             {CURRENT_USER.initials}
           </span>
-          <div className={styles.composerFields}>
+          <div className={composerStyles.composerFields}>
             <label
-              className={`${styles.composerField} ${
-                contentError ? styles.composerFieldError : ""
+              className={`${composerStyles.composerField} ${
+                contentError ? composerStyles.composerFieldError : ""
               }`.trim()}
             >
               <textarea
                 ref={(node) => {
-                  composerTextareaRefs.current[variant] = node ?? null;
+                  composerTextareaRef.current = node ?? null;
                   if (node) {
-                    adjustTextareaHeight(variant);
+                    adjustTextareaHeight();
                   }
                 }}
-                className={styles.composerTextarea}
+                className={composerStyles.composerTextarea}
                 placeholder="¿Qué está pasando?"
                 rows={1}
                 value={contentValue}
@@ -866,102 +839,52 @@ export default function HomePage({
                   if (value.trim()) {
                     setContentError(false);
                   }
-                  adjustTextareaHeight(variant);
+                  adjustTextareaHeight();
                 }}
                 onFocus={() => {
-                  setComposerFocusState((previous) => ({
-                    ...previous,
-                    [variant]: true,
-                  }));
+                  setComposerFocusState(true);
                 }}
                 onBlur={() => {
-                  setComposerFocusState((previous) => ({
-                    ...previous,
-                    [variant]: false,
-                  }));
+                  setComposerFocusState(false);
                 }}
                 aria-invalid={contentError || undefined}
               ></textarea>
             </label>
             {contentError ? (
               <span
-                className={`${styles.composerError} ${styles.composerFieldMessage}`.trim()}
+                className={`${composerStyles.composerError} ${composerStyles.composerFieldMessage}`.trim()}
                 role="alert"
               >
                 Describe la noticia. Este campo no puede quedar vacío.
               </span>
             ) : null}
 
-            {isEditingTopic ? (
-              <div className={styles.composerTopicEditor}>
-                <input
-                  ref={(node) => {
-                    topicInputRefs.current[variant] = node ?? null;
-                  }}
-                  type="text"
-                  value={topicDraft}
-                  onChange={(event) => setTopicDraft(event.target.value)}
-                  placeholder="Escribe la temática..."
-                  maxLength={80}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter") {
-                      event.preventDefault();
-                      handleConfirmTopic();
-                    } else if (event.key === "Escape") {
-                      event.preventDefault();
-                      handleCancelTopicEditing();
-                    }
-                  }}
-                />
-                <div className={styles.composerTopicActions}>
-                  <button type="button" onClick={handleCancelTopicEditing}>
-                    Cancelar
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleConfirmTopic}
-                    disabled={!topicDraft.trim()}
-                  >
-                    Guardar
-                  </button>
-                </div>
-              </div>
-            ) : topicValue ? (
-              <div
-                className={styles.composerTopicChip}
-                role="button"
-                tabIndex={0}
-                onClick={() => handleStartTopicEditing(variant)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    handleStartTopicEditing(variant);
-                  }
-                }}
-                aria-label="Editar temática"
-                title="Haz clic para editar la temática"
-              >
-                <span className={styles.composerTopicLabel}>{topicValue}</span>
-                <button
-                  type="button"
-                  className={styles.composerTopicRemove}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    handleRemoveTopic();
-                  }}
-                  aria-label="Quitar temática"
-                >
-                  <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                </button>
-              </div>
-            ) : null}
+            {/* Centralizamos la visualización/edición de la temática en un único componente reutilizable. */}
+            <TagChip
+              className={composerStyles.composerTopicContainer}
+              label={topicValue}
+              isEditing={isEditingTopic}
+              draftValue={topicDraft}
+              onDraftChange={setTopicDraft}
+              onConfirm={handleConfirmTopic}
+              onCancel={handleCancelTopicEditing}
+              onRemove={handleRemoveTopic}
+              onEditRequest={handleStartTopicEditing}
+              placeholder="Escribe la temática..."
+              maxLength={80}
+              confirmLabel="Guardar"
+              cancelLabel="Cancelar"
+              removeAriaLabel="Quitar temática"
+              chipAriaLabel="Haz clic para editar la temática"
+              inputRef={(node) => {
+                topicInputRef.current = node ?? null;
+              }}
+            />
 
             {isAddingLink ? (
-              <div className={styles.composerLinkForm}>
+              <div className={composerStyles.composerLinkForm}>
                 <input
-                  ref={(node) => {
-                    linkInputRefs.current[variant] = node ?? null;
-                  }}
+                  ref={linkInputRef}
                   type="url"
                   value={linkValue}
                   onChange={(event) => setLinkValue(event.target.value)}
@@ -972,13 +895,13 @@ export default function HomePage({
                       handleAddLink();
                     } else if (event.key === "Escape") {
                       event.preventDefault();
-                      handleToggleLinkInput(variant);
+                      handleToggleLinkInput();
                     }
                   }}
                   required
                 />
-                <div className={styles.composerLinkActions}>
-                  <button type="button" onClick={() => handleToggleLinkInput(variant)}>
+                <div className={composerStyles.composerLinkActions}>
+                  <button type="button" onClick={handleToggleLinkInput}>
                     Cancelar
                   </button>
                   <button
@@ -993,16 +916,13 @@ export default function HomePage({
             ) : null}
 
             {mediaItems.length > 0 ? (
-              <div
-                className={styles.composerMediaGrid}
-                data-count={mediaItems.length}
-              >
+              <div className={composerStyles.composerMediaGrid}>
                 {mediaItems.map((item) => (
-                  <div key={item.id} className={styles.composerMediaItem}>
+                  <div key={item.id} className={composerStyles.composerMediaItem}>
                     {item.type === "video" ? (
                       <video
                         src={item.previewUrl}
-                        className={styles.composerMedia}
+                        className={composerStyles.composerMedia}
                         muted
                         loop
                         playsInline
@@ -1011,13 +931,13 @@ export default function HomePage({
                       <img
                         src={item.previewUrl}
                         alt={item.name}
-                        className={styles.composerMedia}
+                        className={composerStyles.composerMedia}
                         loading="lazy"
                       />
                     )}
                     <button
                       type="button"
-                      className={styles.composerRemoveAttachment}
+                      className={composerStyles.composerRemoveAttachment}
                       onClick={() => handleRemoveAttachment("media", item.id)}
                       aria-label="Quitar archivo"
                     >
@@ -1029,10 +949,10 @@ export default function HomePage({
             ) : null}
 
             {linkItems.length > 0 ? (
-              <ul className={styles.composerLinkList}>
+              <ul className={composerStyles.composerLinkList}>
                 {linkItems.map((item) => (
-                  <li key={item.id} className={styles.composerLinkItem}>
-                    <span className={styles.composerLinkIcon} aria-hidden="true">
+                  <li key={item.id} className={composerStyles.composerLinkItem}>
+                    <span className={composerStyles.composerLinkIcon} aria-hidden="true">
                       <i className="fa-solid fa-link"></i>
                     </span>
                     <a
@@ -1044,7 +964,7 @@ export default function HomePage({
                     </a>
                     <button
                       type="button"
-                      className={styles.composerRemoveLink}
+                      className={composerStyles.composerRemoveLink}
                       onClick={() => handleRemoveAttachment("links", item.id)}
                       aria-label="Quitar enlace"
                     >
@@ -1058,32 +978,30 @@ export default function HomePage({
           </div>
         </div>
 
-        <div className={styles.composerFooter}>
-          <div className={styles.composerToolbar}>
+        <div className={composerStyles.composerFooter}>
+          <div className={composerStyles.composerToolbar}>
             <button
               type="button"
-              className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
-              onClick={() => handleAddMediaClick(variant)}
+              className={`${composerStyles.composerActionButton} ${composerStyles.composerActionButtonRequired}`.trim()}
+              onClick={handleAddMediaClick}
               title="Añadir imagen o vídeo"
               aria-label="Añadir imagen o vídeo"
             >
               <i className="fa-regular fa-image" aria-hidden="true"></i>
             </button>
             <input
-              ref={(node) => {
-                fileInputRefs.current[variant] = node ?? null;
-              }}
+              ref={fileInputRef}
               type="file"
               accept="image/*,video/*"
               multiple
-              className={styles.hiddenInput}
+              className={composerStyles.hiddenInput}
               onChange={handleFilesSelected}
               tabIndex={-1}
             />
             <button
               type="button"
-              className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
-              onClick={() => handleToggleLinkInput(variant)}
+              className={`${composerStyles.composerActionButton} ${composerStyles.composerActionButtonRequired}`.trim()}
+              onClick={handleToggleLinkInput}
               title="Añadir enlace"
               aria-label="Añadir enlace"
               aria-pressed={isAddingLink}
@@ -1092,12 +1010,12 @@ export default function HomePage({
             </button>
             <button
               type="button"
-              className={`${styles.composerActionButton} ${styles.composerActionButtonOptional}`.trim()}
+              className={`${composerStyles.composerActionButton} ${composerStyles.composerActionButtonOptional}`.trim()}
               onClick={() => {
                 if (isEditingTopic) {
-                  topicInputRefs.current[variant]?.focus();
+                  topicInputRef.current?.focus();
                 } else {
-                  handleStartTopicEditing(variant);
+                  handleStartTopicEditing();
                 }
               }}
               title={topicButtonTitle}
@@ -1107,12 +1025,12 @@ export default function HomePage({
               <i className="fa-solid fa-tag" aria-hidden="true"></i>
             </button>
           </div>
-          <div className={styles.composerAttachmentFeedback}>
-            <span className={styles.composerHelper}>
+          <div className={composerStyles.composerAttachmentFeedback}>
+            <span className={composerStyles.composerHelper}>
               Añade al menos un recurso multimedia o un enlace.
             </span>
             {attachmentError ? (
-              <span className={styles.composerError} role="alert">
+              <span className={composerStyles.composerError} role="alert">
                 Añade al menos un recurso multimedia o un enlace. Este campo no
                 puede quedar vacío.
               </span>
@@ -1120,7 +1038,7 @@ export default function HomePage({
           </div>
           <button
             type="submit"
-            className={styles.composerSubmit}
+            className={composerStyles.composerSubmit}
             disabled={!canPublish || isPublishingPost}
             aria-disabled={!canPublish || isPublishingPost}
           >
@@ -1141,7 +1059,7 @@ export default function HomePage({
           // cuando la vista abierta corresponde al perfil de la redacción actual.
           isProfileNavActive={isProfileNavActive}
           onNavigate={handleNavClick}
-          onAddNews={handleOpenModal}
+          onAddNews={onRequestAddNews}
           onLogout={handleLogout}
         />
 
@@ -1152,7 +1070,7 @@ export default function HomePage({
             <section className={styles.feed}>
               {!selectedPost ? (
                 <div className={styles.feedTimeline} ref={feedScrollRef}>
-                  {renderComposer("inline", handleInlineSubmit)}
+                  {renderComposer()}
                   <SubscriptionBar
                     items={subscriptions}
                     activeId={activeSubscriptionId}
@@ -1379,36 +1297,6 @@ export default function HomePage({
         </div>
       ) : null}
 
-      {isModalOpen ? (
-        <div
-          className={styles.modalOverlay}
-          role="presentation"
-          onClick={handleCloseModal}
-        >
-          <div
-            className={styles.modal}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Añadir noticia"
-            onClick={(event) => {
-              event.stopPropagation();
-            }}
-          >
-            <header className={styles.modalHeader}>
-              <span className={styles.modalTitle}>Crear noticia</span>
-              <button
-                type="button"
-                className={styles.modalClose}
-                aria-label="Cerrar"
-                onClick={handleCloseModal}
-              >
-                <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-              </button>
-            </header>
-            {renderComposer("modal", handleModalSubmit)}
-          </div>
-        </div>
-      ) : null}
     </div>
   );
 }
