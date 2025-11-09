@@ -15,6 +15,7 @@ import {
 } from "../shared/data/profiles";
 import { CURRENT_USER } from "../shared/data/currentUser";
 import { createPost } from "../shared/api/posts";
+import useViewStateRegistry from "./useViewStateRegistry";
 
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(() =>
@@ -38,8 +39,9 @@ export default function App() {
   // usuaria cierra un perfil. Se almacena la sección de procedencia para
   // restaurar correctamente el estado recordado.
   const [profileReturnInfo, setProfileReturnInfo] = useState(null);
-  // Registro general de estados recordados por vista (scroll, pestañas, filtros…).
-  const [viewStateRegistry, setViewStateRegistry] = useState({});
+  // Registro centralizado de estados recordados (scroll, pestañas, filtros…).
+  const { rememberViewState, getViewState, resetAllViewStates } =
+    useViewStateRegistry();
 
   // Estados iniciales con los que se recuperan las vistas cuando aún no tienen historial.
   const defaultHomeState = { scrollTop: 0 };
@@ -49,31 +51,6 @@ export default function App() {
   // La vista de perfil únicamente necesita recordar la posición del scroll
   // central para restaurarla cuando se navega desde/hacia otras secciones.
   const defaultProfileState = { scrollTop: 0 };
-
-  // Permite que cualquier interfaz almacene su posición de scroll, pestañas u
-  // otros filtros antes de navegar a otra vista para que se restauren al volver.
-  const rememberViewState = useCallback((viewId, snapshot) => {
-    if (!viewId || !snapshot) {
-      return;
-    }
-
-    setViewStateRegistry((previous) => {
-      const previousState = previous[viewId] ?? {};
-      return {
-        ...previous,
-        [viewId]: { ...previousState, ...snapshot },
-      };
-    });
-  }, []);
-
-  // Recupera el estado guardado de la vista indicada o devuelve el valor por
-  // defecto cuando todavía no existe ningún registro.
-  const getViewState = useCallback(
-    (viewId, fallback = {}) => {
-      return viewStateRegistry[viewId] ?? fallback;
-    },
-    [viewStateRegistry]
-  );
 
   useEffect(() => {
     function handleStorage() {
@@ -111,7 +88,7 @@ export default function App() {
     setPendingHomePost(null);
     setActiveTrendId(null);
     setPendingSearchQuery(null);
-    setViewStateRegistry({});
+    resetAllViewStates();
   };
 
   const handleNavigateSection = (section) => {
