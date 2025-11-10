@@ -53,25 +53,8 @@
 
 /* Botón circular reutilizado para volver al origen manteniendo el scroll. */
 .backButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid transparent; /* Borde invisible para evitar saltos cuando apliquemos el borde azul en los estados activos */
-  background-color: rgba(15, 23, 42, 0.08);
-  color: var(--secondary-color);
-  cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.2s ease;
-}
-
-.backButton:hover,
-.backButton:focus-visible {
-  transform: translateX(-1px);
-  background-color: #ffffff; /* Fondo blanco solicitado para resaltar el contorno azul corporativo */
-  border: 1px solid #2563eb; /* Borde azul corporativo exigido por la nueva directriz */
-  outline: none;
+  --icon-button-size: 40px;
+  --icon-button-icon-size: 1.1rem;
 }
 
 .headerMeta {
@@ -722,25 +705,8 @@
 }
 
 .modalCloseButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  border: 1px solid transparent; /* Borde transparente para estabilizar el tamaño al aplicar el contorno azul */
-  background: transparent;
-  color: var(--secondary-color);
-  font-size: 1.2rem;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-.modalCloseButton:hover,
-.modalCloseButton:focus-visible {
-  color: #2563eb; /* Azul corporativo unificado */
-  background-color: #ffffff; /* Fondo blanco solicitado para los botones de cierre */
-  border: 1px solid #2563eb; /* Borde azul corporativo visible al interactuar */
+  --icon-button-size: 36px;
+  --icon-button-icon-size: 1.2rem;
 }
 
 .modalBody {

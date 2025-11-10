@@ -16,6 +16,7 @@ import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
 import AsideSearch from "../../components/AsideSearch";
 import TagChip from "../../components/TagChip";
+import IconButton from "../../components/IconButton";
 import tagChipStyles from "../../components/TagChip/TagChip.module.css";
 import { formatNumber } from "../../shared/utils/date";
 import {
@@ -788,14 +789,12 @@ export default function ProfilePage({
                 <div className={styles.scrollArea}>
                   <header className={styles.profileHeaderBar}>
                     {!isProfileNavActive && (
-                      <button
-                        type="button"
+                      <IconButton
                         className={styles.backButton}
+                        icon="fa-solid fa-arrow-left"
+                        label="Volver a la vista anterior"
                         onClick={handleBackClick}
-                        aria-label="Volver a la vista anterior"
-                      >
-                        <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                      </button>
+                      />
                     )}
                     <div className={styles.headerMeta}>
                       <span className={styles.headerTitle}>{profile.displayName}</span>
@@ -1103,14 +1102,12 @@ export default function ProfilePage({
                 {/* Cabecera con jerarquía consistente con el resto de modales: título a la izquierda y cierre a la derecha. */}
                 <header className={styles.modalHeader}>
                   <h2 id="edit-profile-title">Editar perfil</h2>
-                  <button
-                    type="button"
+                  <IconButton
                     className={styles.modalCloseButton}
+                    icon="fa-solid fa-xmark"
+                    label="Cerrar editor"
                     onClick={handleCloseEditModal}
-                    aria-label="Cerrar editor"
-                  >
-                    <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                  </button>
+                  />
                 </header>
 
                 <div className={styles.modalBody}>

@@ -1,4 +1,5 @@
 import { Post } from "../Post";
+import IconButton from "../IconButton";
 import styles from "./PostDetailPanel.module.css";
 
 /**
@@ -39,14 +40,12 @@ export function PostDetailPanel({
   return (
     <div className={containerClassName}>
       <header className={styles.postDetailHeader}>
-        <button
-          type="button"
+        <IconButton
           className={styles.postDetailBack}
+          icon="fa-solid fa-arrow-left"
+          label={backButtonAriaLabel}
           onClick={handleBackClick}
-          aria-label={backButtonAriaLabel}
-        >
-          <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-        </button>
+        />
         <span className={styles.postDetailTitle}>{title}</span>
         {showReplyButton ? (
           <button

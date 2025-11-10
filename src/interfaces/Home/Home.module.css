@@ -523,26 +523,8 @@
 }
 
 .modalClose {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid transparent; /* Borde invisible para estabilizar el botón antes del contorno azul */
-  border-radius: 999px;
-  font-size: 1.2rem;
-  color: var(--secondary-color);
-  background: transparent;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-.modalClose:hover,
-.modalClose:focus-visible {
-  color: #2563eb; /* Azul corporativo unificado */
-  background-color: rgba(37, 99, 235, 0.1);
-  transform: rotate(90deg);
-  outline: none;
+  --icon-button-size: 36px;
+  --icon-button-icon-size: 1.2rem;
 }
 
 /* ========================================
@@ -1155,19 +1137,8 @@
 }
 
 .commentModalClose {
-  border: none;
-  background: transparent;
-  color: var(--secondary-color);
-  font-size: 1.35rem;
-  cursor: pointer;
-  transition: transform 0.2s ease, color 0.2s ease;
-}
-
-.commentModalClose:hover,
-.commentModalClose:focus-visible {
-  color: #2563eb; /* Azul corporativo unificado */
-  transform: scale(1.08);
-  outline: none;
+  --icon-button-size: 34px;
+  --icon-button-icon-size: 1.35rem;
 }
 
 .commentModalBody {

@@ -14,6 +14,7 @@ import { NavigationSidebar } from "../../../components/NavigationSidebar";
 import { TabsNav } from "../../../components/TabsNav";
 import { Post } from "../../../components/Post";
 import { PostDetailPanel } from "../../../components/PostDetailPanel";
+import IconButton from "../../../components/IconButton";
 import {
   communityVoices,
   exploreTimelines,
@@ -302,14 +303,12 @@ export default function TrendDetailPage({
               >
                 <div className={styles.scrollArea} ref={scrollAreaRef}>
                   <header className={styles.detailHeader}>
-                    <button
-                      type="button"
+                    <IconButton
                       className={styles.backButton}
+                      icon="fa-solid fa-arrow-left"
+                      label="Volver a explorar"
                       onClick={handleBack}
-                      aria-label="Volver a explorar"
-                    >
-                      <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                    </button>
+                    />
                     <div className={styles.headerContent}>
                       <h1 className={styles.detailTitle}>
                         {resolvedTrend ? resolvedTrend.topic : "Tendencia no encontrada"}

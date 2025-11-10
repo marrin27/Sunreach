@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { TabsNav } from "../TabsNav";
+import IconButton from "../IconButton";
 
 import styles from "./Post.module.css";
 import { formatNumber, formatRelativeTime } from "../../shared/utils/date";
@@ -914,15 +915,13 @@ export default function PostComments({
       aria-label="Respuestas del comentario seleccionado"
     >
       <header className={styles.commentThreadHeader}>
-        <button
-          type="button"
+        <IconButton
           className={styles.commentThreadBackButton}
-          onClick={handleThreadClose}
-          aria-label="Volver a los comentarios"
+          icon="fa-solid fa-arrow-left"
+          label="Volver a los comentarios"
           title="Volver a los comentarios"
-        >
-          <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-        </button>
+          onClick={handleThreadClose}
+        />
         <h3 className={`${styles.commentsTitle} ${styles.commentThreadTitle}`}>Respuestas</h3>
         {commentComposerTarget && !isThreadComposerVisible ? (
           <button

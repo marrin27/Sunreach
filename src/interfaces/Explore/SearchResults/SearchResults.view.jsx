@@ -16,6 +16,7 @@ import { Post } from "../../../components/Post";
 import { PostDetailPanel } from "../../../components/PostDetailPanel";
 import { NavigationSidebar } from "../../../components/NavigationSidebar";
 import { TabsNav } from "../../../components/TabsNav";
+import IconButton from "../../../components/IconButton";
 import { communityVoices } from "../../../shared/data/explore";
 import { getInitials } from "../../../shared/utils/trends";
 
@@ -241,14 +242,12 @@ export default function SearchResultsView({
                     className={`${exploreStyles.searchRow} ${styles.searchHeader}`.trim()}
                     onSubmit={handleSubmit}
                   >
-                    <button
-                      type="button"
+                    <IconButton
                       className={styles.backButton}
+                      icon="fa-solid fa-arrow-left"
+                      label="Volver a la vista anterior"
                       onClick={onBack}
-                      aria-label="Volver a la vista anterior"
-                    >
-                      <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                    </button>
+                    />
                     <button
                       type="button"
                       className={exploreStyles.filterButton}

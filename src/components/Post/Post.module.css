@@ -614,27 +614,9 @@
 }
 
 .commentThreadBackButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  --icon-button-size: 40px;
+  --icon-button-icon-size: 1rem;
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border: 1px solid transparent; /* Borde invisible para que el contorno azul no altere el layout */
-  border-radius: 50%;
-  background-color: rgba(15, 23, 42, 0.08);
-  color: var(--secondary-color, #0f172a);
-  font-size: 1rem;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.commentThreadBackButton:hover,
-.commentThreadBackButton:focus-visible {
-  background-color: #ffffff; /* Fondo blanco solicitado para el botón de volver en hilos */
-  border: 1px solid #2563eb; /* Borde azul corporativo visible al interactuar */
-  transform: translateX(-1px);
-  outline: none;
 }
 
 .commentThreadTitle {

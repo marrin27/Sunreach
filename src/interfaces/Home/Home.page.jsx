@@ -15,6 +15,7 @@ import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
 import AsideSearch from "../../components/AsideSearch";
 import TagChip from "../../components/TagChip";
+import IconButton from "../../components/IconButton";
 import { formatRelativeTime } from "../../shared/utils/date";
 import {
   createPost,
@@ -166,6 +167,7 @@ export default function HomePage({
   onOpenProfile,
   isProfileNavActive = false,
   onSubmitGlobalSearch,
+  renderOnlyComposer = false,
 } = {}) {
   const [postCollection, setPostCollection] = useState([]);
   const [isLoadingPosts, setIsLoadingPosts] = useState(true);
@@ -343,7 +345,12 @@ export default function HomePage({
     [onOpenProfile, rememberHomeState]
   );
 
-  // Observa el desplazamiento para mantener el registro siempre actualizado.
+    // Cuando la página se usa únicamente como anfitrión del modal global evitamos
+    // renderizar la parrilla completa para mantener visible la sección de origen.
+    const shouldRenderFullLayout = !renderOnlyComposer;
+    const isHomeActive = shouldRenderFullLayout && activeSection === "Inicio";
+
+    // Observa el desplazamiento para mantener el registro siempre actualizado.
   useEffect(() => {
     if (selectedPost) {
       return undefined;
@@ -368,7 +375,7 @@ export default function HomePage({
 
   // Restaura la posición almacenada cada vez que la cronología vuelve a estar visible.
   useLayoutEffect(() => {
-    if (selectedPost) {
+    if (!shouldRenderFullLayout || selectedPost) {
       return undefined;
     }
 
@@ -394,11 +401,13 @@ export default function HomePage({
     latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
 
     return undefined;
-  }, [initialScrollTop, selectedPost]);
+  }, [initialScrollTop, selectedPost, shouldRenderFullLayout]);
 
-  const isHomeActive = activeSection === "Inicio";
+    useEffect(() => {
+      if (!shouldRenderFullLayout) {
+        return undefined;
+      }
 
-  useEffect(() => {
     let isActive = true;
 
     const loadPosts = async () => {
@@ -432,7 +441,7 @@ export default function HomePage({
     return () => {
       isActive = false;
     };
-  }, []);
+  }, [shouldRenderFullLayout]);
 
   const handleOpenCommentComposer = (post) => {
     if (!post) {
@@ -1211,7 +1220,7 @@ export default function HomePage({
     );
   };
 
-  return (
+  const mainLayout = shouldRenderFullLayout ? (
     <div className={`${layoutStyles.page} ${styles.homePage}`}>
       <div className={`${layoutStyles.layout} ${styles.homeLayout}`}>
         <NavigationSidebar
@@ -1374,121 +1383,125 @@ export default function HomePage({
           </aside>
         </div>
       </div>
+    </div>
+  ) : null;
 
-      {isHomeActive && commentComposerPost ? (
-        <div
-          className={styles.commentModalOverlay}
-          role="presentation"
-          onClick={handleCloseCommentComposer}
-        >
-          <div
-            className={styles.commentModal}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="comment-modal-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <header className={styles.commentModalHeader}>
-              <span id="comment-modal-title" className={styles.commentModalTitle}>
-                Responder a {commentComposerPost.displayName}
-              </span>
-              <button
-                type="button"
-                className={styles.commentModalClose}
-                onClick={handleCloseCommentComposer}
-                aria-label="Cerrar"
-              >
-                <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-              </button>
-            </header>
-              <div className={styles.commentModalBody}>
-              <div className={styles.commentModalContext}>
-                <button
-                  type="button"
-                  className={styles.commentModalAvatar}
-                  onClick={() => handleProfileOpen(commentComposerPost)}
-                  aria-label={`Abrir perfil de ${commentComposerPost.displayName}`}
-                >
-                  {commentComposerPost.initials}
-                </button>
-                <div className={styles.commentModalPost}>
-                  <div className={styles.commentModalMeta}>
-                    <span className={styles.commentModalName}>
-                      {commentComposerPost.displayName}
-                    </span>
-                    <span className={styles.commentModalHandle}>
-                      {commentComposerPost.handle}
-                    </span>
-                    <span className={styles.commentModalTime}>
-                      · {commentComposerPost.time}
-                    </span>
-                  </div>
-                  <p className={styles.commentModalText}>{commentComposerPost.text}</p>
-                </div>
+  const commentComposerModal = isHomeActive && commentComposerPost ? (
+    <div
+      className={styles.commentModalOverlay}
+      role="presentation"
+      onClick={handleCloseCommentComposer}
+    >
+      <div
+        className={styles.commentModal}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="comment-modal-title"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <header className={styles.commentModalHeader}>
+          <span id="comment-modal-title" className={styles.commentModalTitle}>
+            Responder a {commentComposerPost.displayName}
+          </span>
+          <IconButton
+            className={styles.commentModalClose}
+            icon="fa-solid fa-xmark"
+            label="Cerrar"
+            onClick={handleCloseCommentComposer}
+          />
+        </header>
+        <div className={styles.commentModalBody}>
+          <div className={styles.commentModalContext}>
+            <button
+              type="button"
+              className={styles.commentModalAvatar}
+              onClick={() => handleProfileOpen(commentComposerPost)}
+              aria-label={`Abrir perfil de ${commentComposerPost.displayName}`}
+            >
+              {commentComposerPost.initials}
+            </button>
+            <div className={styles.commentModalPost}>
+              <div className={styles.commentModalMeta}>
+                <span className={styles.commentModalName}>
+                  {commentComposerPost.displayName}
+                </span>
+                <span className={styles.commentModalHandle}>
+                  {commentComposerPost.handle}
+                </span>
+                <span className={styles.commentModalTime}>
+                  · {commentComposerPost.time}
+                </span>
               </div>
-              <form className={styles.commentModalForm} onSubmit={handleSubmitComment}>
-                <label className={styles.commentModalField}>
-                  <textarea
-                    value={commentValue}
-                    onChange={(event) => setCommentValue(event.target.value)}
-                    placeholder="Escribe tu comentario..."
-                    rows={4}
-                    aria-label="Escribe tu comentario"
-                  ></textarea>
-                </label>
-                <div className={styles.commentModalActions}>
-                  <button
-                    type="button"
-                    className={styles.commentModalSecondary}
-                    onClick={handleCloseCommentComposer}
-                    disabled={isSubmittingComment}
-                  >
-                    Cancelar
-                  </button>
-                  <button
-                    type="submit"
-                    className={styles.commentModalPrimary}
-                    disabled={!commentValue.trim() || isSubmittingComment}
-                  >
-                    {isSubmittingComment ? "Enviando..." : "Responder"}
-                  </button>
-                </div>
-              </form>
+              <p className={styles.commentModalText}>{commentComposerPost.text}</p>
             </div>
           </div>
-        </div>
-      ) : null}
-
-      {isModalOpen ? (
-        <div
-          className={styles.modalOverlay}
-          role="presentation"
-          onClick={() => handleCloseModal({ published: false })}
-        >
-          <div
-            className={styles.modal}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Añadir noticia"
-            onClick={(event) => {
-              event.stopPropagation();
-            }}
-          >
-            <header className={styles.modalHeader}>
-              <span className={styles.modalTitle}>Crear noticia</span>
+          <form className={styles.commentModalForm} onSubmit={handleSubmitComment}>
+            <label className={styles.commentModalField}>
+              <textarea
+                value={commentValue}
+                onChange={(event) => setCommentValue(event.target.value)}
+                placeholder="Escribe tu comentario..."
+                rows={4}
+                aria-label="Escribe tu comentario"
+              ></textarea>
+            </label>
+            <div className={styles.commentModalActions}>
               <button
                 type="button"
-                className={styles.modalClose}
-                aria-label="Cerrar"
-                onClick={() => handleCloseModal({ published: false })}
+                className={styles.commentModalSecondary}
+                onClick={handleCloseCommentComposer}
+                disabled={isSubmittingComment}
               >
-                <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                Cancelar
               </button>
-            </header>
-            {renderComposer("modal", handleModalSubmit)}
-          </div>
+              <button
+                type="submit"
+                className={styles.commentModalPrimary}
+                disabled={!commentValue.trim() || isSubmittingComment}
+              >
+                {isSubmittingComment ? "Enviando..." : "Responder"}
+              </button>
+            </div>
+          </form>
         </div>
-      ) : null}
+      </div>
     </div>
+  ) : null;
+
+  const composerModal = isModalOpen ? (
+    <div
+      className={styles.modalOverlay}
+      role="presentation"
+      onClick={() => handleCloseModal({ published: false })}
+    >
+      <div
+        className={styles.modal}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Añadir noticia"
+        onClick={(event) => {
+          event.stopPropagation();
+        }}
+      >
+        <header className={styles.modalHeader}>
+          <span className={styles.modalTitle}>Crear noticia</span>
+          <IconButton
+            className={styles.modalClose}
+            icon="fa-solid fa-xmark"
+            label="Cerrar"
+            onClick={() => handleCloseModal({ published: false })}
+          />
+        </header>
+        {renderComposer("modal", handleModalSubmit)}
+      </div>
+    </div>
+  ) : null;
+
+  return (
+    <>
+      {mainLayout}
+      {commentComposerModal}
+      {composerModal}
+    </>
   );
 }

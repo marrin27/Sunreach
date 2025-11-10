@@ -113,6 +113,10 @@ export default function App() {
     setComposerReturnInfo(null);
   };
 
+  const handleComposerIntentHandled = useCallback(() => {
+    setPendingComposer(false);
+  }, []);
+
   const handleNavigateSection = (section) => {
     if (section === "Perfil") {
       // Al acceder desde la barra lateral recuperamos siempre el perfil propio
@@ -196,11 +200,7 @@ export default function App() {
         setComposerReturnInfo(null);
       }
 
-      setActiveSection("Inicio");
       setPendingComposer(true);
-      setActiveTrendId(null);
-      setActiveProfileHandle(null);
-      setProfileFallbackData(null);
     },
     [activeSection, activeProfileHandle, activeTrendId, rememberViewState]
   );
@@ -444,45 +444,66 @@ export default function App() {
     }
   }, [activeSection, searchReturnInfo]);
 
-  if (isAuthenticated) {
-    const isViewingCurrentProfile =
-      activeSection === "Perfil" &&
-      normalizeProfileHandle(activeProfileHandle, CURRENT_PROFILE_HANDLE) ===
-        normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
+  if (!isAuthenticated) {
+    return (
+      <LoginPage
+        onLogin={() => {
+          setIsAuthenticated(true);
+        }}
+      />
+    );
+  }
 
-    const sharedProps = {
-      activeSection,
-      onNavigateSection: handleNavigateSection,
-      onLogout: handleLogout,
-      onOpenProfile: handleOpenProfile,
-      onCloseProfile: handleCloseProfile,
-      isProfileNavActive: isViewingCurrentProfile,
-      // Permite que el botón "Añadir noticia" del sidebar siga disponible en todas
-      // las vistas reutilizando el mismo manejador.
-      onRequestAddNews: handleRequestAddNews,
-      onSubmitGlobalSearch: handleSubmitGlobalSearch,
-    };
+  const isViewingCurrentProfile =
+    activeSection === "Perfil" &&
+    normalizeProfileHandle(activeProfileHandle, CURRENT_PROFILE_HANDLE) ===
+      normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
 
-    if (activeSection === "Explorar") {
-      const exploreViewState = getViewState("explore", defaultExploreState);
-      if (activeTrendId) {
-        const trendStateId = `trend-${activeTrendId}`;
-        const trendViewState = getViewState(trendStateId, defaultTrendState);
-        return (
-          <TrendDetailPage
-            {...sharedProps}
-            trendId={activeTrendId}
-            onRequestAddNews={handleRequestAddNews}
-            onCloseTrend={handleCloseTrend}
-            initialScrollTop={trendViewState.scrollTop ?? 0}
-            onRememberState={(snapshot) =>
-              rememberViewState(trendStateId, snapshot)
-            }
-          />
-        );
-      }
+  const sharedProps = {
+    activeSection,
+    onNavigateSection: handleNavigateSection,
+    onLogout: handleLogout,
+    onOpenProfile: handleOpenProfile,
+    onCloseProfile: handleCloseProfile,
+    isProfileNavActive: isViewingCurrentProfile,
+    // Permite que el botón "Añadir noticia" del sidebar siga disponible en todas
+    // las vistas reutilizando el mismo manejador.
+    onRequestAddNews: handleRequestAddNews,
+    onSubmitGlobalSearch: handleSubmitGlobalSearch,
+  };
 
-      return (
+  const homeViewState = getViewState("home", defaultHomeState);
+  const shouldRenderComposerHost = pendingComposer || Boolean(composerReturnInfo);
+
+  let mainView = (
+    <HomePage
+      {...sharedProps}
+      shouldOpenComposer={pendingComposer}
+      onComposerIntentHandled={handleComposerIntentHandled}
+      onComposerClosed={handleComposerClosed}
+      initialScrollTop={homeViewState.scrollTop ?? 0}
+      onRememberState={(snapshot) => rememberViewState("home", snapshot)}
+    />
+  );
+
+  if (activeSection === "Explorar") {
+    const exploreViewState = getViewState("explore", defaultExploreState);
+
+    if (activeTrendId) {
+      const trendStateId = `trend-${activeTrendId}`;
+      const trendViewState = getViewState(trendStateId, defaultTrendState);
+      mainView = (
+        <TrendDetailPage
+          {...sharedProps}
+          trendId={activeTrendId}
+          onRequestAddNews={handleRequestAddNews}
+          onCloseTrend={handleCloseTrend}
+          initialScrollTop={trendViewState.scrollTop ?? 0}
+          onRememberState={(snapshot) => rememberViewState(trendStateId, snapshot)}
+        />
+      );
+    } else {
+      mainView = (
         <ExplorePage
           {...sharedProps}
           onRequestAddNews={handleRequestAddNews}
@@ -496,55 +517,45 @@ export default function App() {
         />
       );
     }
-
-    if (activeSection === "Siguiendo") {
-      const followingViewState = getViewState("following", defaultFollowingState);
-
-      return (
-        <SiguiendoPage
-          {...sharedProps}
-          initialScrollTop={followingViewState.scrollTop ?? 0}
-          onRememberState={(snapshot) =>
-            rememberViewState("following", snapshot)
-          }
-        />
-      );
-    }
-
-    if (activeSection === "Perfil" && activeProfileHandle) {
-      const profileStateId = `profile:${activeProfileHandle}`;
-      const profileViewState = getViewState(profileStateId, defaultProfileState);
-
-      return (
-        <ProfilePage
-          {...sharedProps}
-          profileHandle={activeProfileHandle}
-          fallbackProfile={profileFallbackData}
-          initialScrollTop={profileViewState.scrollTop ?? 0}
-          onRememberState={(snapshot) => rememberViewState(profileStateId, snapshot)}
-          onCloseProfile={handleCloseProfile}
-        />
-      );
-    }
-
-    const homeViewState = getViewState("home", defaultHomeState);
-    return (
-      <HomePage
+  } else if (activeSection === "Siguiendo") {
+    const followingViewState = getViewState("following", defaultFollowingState);
+    mainView = (
+      <SiguiendoPage
         {...sharedProps}
-        shouldOpenComposer={pendingComposer}
-        onComposerIntentHandled={() => setPendingComposer(false)}
-        onComposerClosed={handleComposerClosed}
-        initialScrollTop={homeViewState.scrollTop ?? 0}
-        onRememberState={(snapshot) => rememberViewState("home", snapshot)}
+        initialScrollTop={followingViewState.scrollTop ?? 0}
+        onRememberState={(snapshot) => rememberViewState("following", snapshot)}
+      />
+    );
+  } else if (activeSection === "Perfil" && activeProfileHandle) {
+    const profileStateId = `profile:${activeProfileHandle}`;
+    const profileViewState = getViewState(profileStateId, defaultProfileState);
+    mainView = (
+      <ProfilePage
+        {...sharedProps}
+        profileHandle={activeProfileHandle}
+        fallbackProfile={profileFallbackData}
+        initialScrollTop={profileViewState.scrollTop ?? 0}
+        onRememberState={(snapshot) => rememberViewState(profileStateId, snapshot)}
+        onCloseProfile={handleCloseProfile}
       />
     );
   }
 
   return (
-    <LoginPage
-      onLogin={() => {
-        setIsAuthenticated(true);
-      }}
-    />
+    <>
+      {mainView}
+      {shouldRenderComposerHost && activeSection !== "Inicio" ? (
+        <HomePage
+          {...sharedProps}
+          activeSection={activeSection}
+          shouldOpenComposer={pendingComposer}
+          onComposerIntentHandled={handleComposerIntentHandled}
+          onComposerClosed={handleComposerClosed}
+          initialScrollTop={homeViewState.scrollTop ?? 0}
+          onRememberState={(snapshot) => rememberViewState("home", snapshot)}
+          renderOnlyComposer
+        />
+      ) : null}
+    </>
   );
 }
