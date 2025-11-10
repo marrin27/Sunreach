@@ -178,7 +178,19 @@ export default function SearchResultsView({
   };
 
   const handleAddNews = () => {
-    onRequestAddNews?.();
+    const node = resultsScrollRef.current;
+    const snapshot = {
+      scrollTop: node?.scrollTop ?? latestScrollTopRef.current ?? 0,
+      activeTab,
+    };
+    latestScrollTopRef.current = snapshot.scrollTop;
+
+    onRequestAddNews?.({
+      originView: "explore",
+      originSection: "Explorar",
+      stateSnapshot: snapshot,
+      searchQuery: submittedQuery,
+    });
   };
 
   const handleSelectPost = (post) => {

@@ -233,8 +233,13 @@ export default function TrendDetailPage({
   };
 
   const handleAddNews = () => {
-    rememberTrendState();
-    onRequestAddNews?.();
+    const snapshot = rememberTrendState();
+    onRequestAddNews?.({
+      originView: `trend-${trendId}`,
+      originSection: "Explorar",
+      stateSnapshot: snapshot,
+      originTrendId: trendId,
+    });
   };
 
   const handleBack = () => {

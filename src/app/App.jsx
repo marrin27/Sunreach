@@ -30,6 +30,9 @@ export default function App() {
   // Información necesaria para regresar a la vista de origen tras consultar
   // los resultados globales desde cualquier sidebar.
   const [searchReturnInfo, setSearchReturnInfo] = useState(null);
+  // Permite devolver a la persona usuaria a la vista desde la que abrió el
+  // modal global del compositor una vez que lo cierra.
+  const [composerReturnInfo, setComposerReturnInfo] = useState(null);
   // Mantiene el destino al que debe regresar la navegación cuando la persona
   // usuaria cierra un perfil. Se almacena la sección de procedencia para
   // restaurar correctamente el estado recordado.
@@ -88,6 +91,7 @@ export default function App() {
       setActiveProfileHandle(null);
       setProfileFallbackData(null);
       setPendingSearchQuery(null);
+      setComposerReturnInfo(null);
     }
   }, [isAuthenticated]);
 
@@ -106,6 +110,7 @@ export default function App() {
     setActiveTrendId(null);
     setPendingSearchQuery(null);
     setViewStateRegistry({});
+    setComposerReturnInfo(null);
   };
 
   const handleNavigateSection = (section) => {
@@ -118,6 +123,7 @@ export default function App() {
       setActiveProfileHandle(normalizedCurrent);
       setProfileFallbackData(getProfileByHandle(normalizedCurrent));
       setProfileReturnInfo(null);
+      setComposerReturnInfo(null);
       return;
     }
 
@@ -126,13 +132,127 @@ export default function App() {
     setActiveProfileHandle(null);
     setProfileFallbackData(null);
     setProfileReturnInfo(null);
+    setComposerReturnInfo(null);
   };
 
-  const handleRequestAddNews = () => {
-    setActiveSection("Inicio");
-    setPendingComposer(true);
-    setActiveTrendId(null);
-  };
+  const handleRequestAddNews = useCallback(
+    (options = {}) => {
+      const {
+        originView,
+        originSection,
+        stateSnapshot,
+        originProfileHandle,
+        originProfileFallback,
+        originTrendId,
+        searchQuery,
+      } = options ?? {};
+
+      if (originView && stateSnapshot) {
+        rememberViewState(originView, stateSnapshot);
+      }
+
+      const resolvedSection =
+        typeof originSection === "string" && originSection.trim()
+          ? originSection
+          : activeSection;
+
+      if (resolvedSection && resolvedSection !== "Inicio") {
+        const resolvedProfileHandle =
+          resolvedSection === "Perfil"
+            ? normalizeProfileHandle(
+                originProfileHandle ??
+                  activeProfileHandle ??
+                  CURRENT_PROFILE_HANDLE,
+                CURRENT_PROFILE_HANDLE
+              )
+            : null;
+
+        const resolvedProfileFallback =
+          resolvedSection === "Perfil"
+            ? originProfileFallback ??
+              (resolvedProfileHandle
+                ? getProfileByHandle(resolvedProfileHandle)
+                : null)
+            : null;
+
+        const resolvedTrendId =
+          resolvedSection === "Explorar"
+            ? originTrendId ?? (originView?.startsWith("trend-")
+                ? originTrendId ?? activeTrendId
+                : null)
+            : null;
+
+        const resolvedSearchQuery =
+          resolvedSection === "Explorar" ? searchQuery ?? null : null;
+
+        setComposerReturnInfo({
+          section: resolvedSection,
+          profileHandle: resolvedProfileHandle,
+          profileFallback: resolvedProfileFallback,
+          trendId: resolvedTrendId,
+          searchQuery: resolvedSearchQuery,
+        });
+      } else {
+        setComposerReturnInfo(null);
+      }
+
+      setActiveSection("Inicio");
+      setPendingComposer(true);
+      setActiveTrendId(null);
+      setActiveProfileHandle(null);
+      setProfileFallbackData(null);
+    },
+    [activeSection, activeProfileHandle, activeTrendId, rememberViewState]
+  );
+
+  const handleComposerClosed = useCallback(
+    (options = {}) => {
+      if (!composerReturnInfo) {
+        return;
+      }
+
+      const { section, profileHandle, profileFallback, trendId, searchQuery } =
+        composerReturnInfo;
+
+      setComposerReturnInfo(null);
+
+      if (section === "Perfil" && profileHandle) {
+        setActiveTrendId(null);
+        setActiveProfileHandle(profileHandle);
+        setProfileFallbackData(
+          profileFallback ?? getProfileByHandle(profileHandle)
+        );
+        setActiveSection("Perfil");
+        return;
+      }
+
+      setActiveProfileHandle(null);
+      setProfileFallbackData(null);
+
+      if (section === "Explorar") {
+        setActiveTrendId(trendId ?? null);
+        setActiveSection("Explorar");
+        if (searchQuery != null) {
+          setPendingSearchQuery(searchQuery);
+        }
+        return;
+      }
+
+      if (section) {
+        setActiveSection(section);
+      } else {
+        setActiveSection("Inicio");
+      }
+    },
+    [
+      composerReturnInfo,
+      setActiveProfileHandle,
+      setActiveSection,
+      setActiveTrendId,
+      setPendingSearchQuery,
+      setProfileFallbackData,
+    ]
+  );
 
   const handleOpenTrend = useCallback(
     (trendId, stateSnapshot) => {
@@ -413,6 +533,7 @@ export default function App() {
         {...sharedProps}
         shouldOpenComposer={pendingComposer}
         onComposerIntentHandled={() => setPendingComposer(false)}
+        onComposerClosed={handleComposerClosed}
         initialScrollTop={homeViewState.scrollTop ?? 0}
         onRememberState={(snapshot) => rememberViewState("home", snapshot)}
       />
