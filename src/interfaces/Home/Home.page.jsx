@@ -138,12 +138,29 @@ function decoratePost(post, currentNow) {
   };
 }
 
+// Genera el estado base que el compositor utiliza por cada contexto (inline/modal)
+// para que las interacciones del modal no afecten a la vista principal.
+const createComposerDraft = () => ({
+  contentValue: "",
+  contentError: false,
+  mediaItems: [],
+  linkItems: [],
+  isAddingLink: false,
+  linkValue: "",
+  attachmentError: false,
+  topicValue: "",
+  topicDraft: "",
+  isEditingTopic: false,
+  isPublishing: false,
+});
+
 export default function HomePage({
   onLogout,
   activeSection = "Inicio",
   onNavigateSection,
   shouldOpenComposer = false,
   onComposerIntentHandled,
+  onComposerClosed,
   initialScrollTop = 0,
   onRememberState,
   onOpenProfile,
@@ -154,17 +171,14 @@ export default function HomePage({
   const [isLoadingPosts, setIsLoadingPosts] = useState(true);
   const [postsError, setPostsError] = useState(null);
   const [timeReference, setTimeReference] = useState(() => Date.now());
-  const [isPublishingPost, setIsPublishingPost] = useState(false);
   const [isSubmittingComment, setIsSubmittingComment] = useState(false);
   const [isSubmittingInlineComment, setIsSubmittingInlineComment] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [contentValue, setContentValue] = useState("");
-  const [contentError, setContentError] = useState(false);
-  const [mediaItems, setMediaItems] = useState([]);
-  const [linkItems, setLinkItems] = useState([]);
-  const [isAddingLink, setIsAddingLink] = useState(false);
-  const [linkValue, setLinkValue] = useState("");
-  const [attachmentError, setAttachmentError] = useState(false);
+  // Estados independientes para el compositor inline y el modal.
+  const [composerDrafts, setComposerDrafts] = useState(() => ({
+    inline: createComposerDraft(),
+    modal: createComposerDraft(),
+  }));
   const [selectedPostId, setSelectedPostId] = useState(null);
   const [commentComposerPostId, setCommentComposerPostId] = useState(null);
   const [commentValue, setCommentValue] = useState("");
@@ -172,10 +186,6 @@ export default function HomePage({
   const composerTextareaRefs = useRef({ inline: null, modal: null });
   const [inlineCommentValue, setInlineCommentValue] = useState("");
   const [isInlineComposerVisible, setInlineComposerVisible] = useState(true);
-  // Solo gestionamos una temática por publicación para respetar el nuevo límite global.
-  const [topicValue, setTopicValue] = useState("");
-  const [topicDraft, setTopicDraft] = useState("");
-  const [isEditingTopic, setIsEditingTopic] = useState(false);
   const [linkContext, setLinkContext] = useState("inline");
   const [topicContext, setTopicContext] = useState("inline");
   const [composerFocusState, setComposerFocusState] = useState({
@@ -189,6 +199,19 @@ export default function HomePage({
   // Referencia al contenedor desplazable principal para recordar la posición de lectura.
   const feedScrollRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop);
+  // Actualiza el borrador de un contexto concreto fusionando los cambios recibidos.
+  const updateComposerDraft = useCallback((context, recipe) => {
+    setComposerDrafts((previous) => {
+      const currentDraft = previous[context] ?? createComposerDraft();
+      const nextDraft = recipe(currentDraft);
+      return {
+        ...previous,
+        [context]: nextDraft,
+      };
+    });
+  }, []);
+  const inlineDraft = composerDrafts.inline;
+  const modalDraft = composerDrafts.modal;
 
   const posts = useMemo(
     () => postCollection.map((post) => decoratePost(post, timeReference)),
@@ -523,38 +546,55 @@ export default function HomePage({
     textarea.style.height = `${textarea.scrollHeight}px`;
   }, []);
 
-  const resetComposerState = () => {
-    setContentValue("");
-    setContentError(false);
-    setTopicValue("");
-    setTopicDraft("");
-    setIsEditingTopic(false);
-    setTopicContext("inline");
-    setComposerFocusState({ inline: false, modal: false });
-    setMediaItems((previous) => {
-      previous.forEach((item) => {
-        if (item.previewUrl) {
-          URL.revokeObjectURL(item.previewUrl);
-        }
-      });
-      return [];
-    });
-    setLinkItems([]);
-    setIsAddingLink(false);
-    setLinkValue("");
-    setAttachmentError(false);
-    setLinkContext("inline");
-    Object.values(fileInputRefs.current).forEach((input) => {
-      if (input) {
-        input.value = "";
+  const resetComposerState = useCallback(
+    (context) => {
+      if (!context) {
+        return;
       }
-    });
-    Object.values(composerTextareaRefs.current).forEach((textarea) => {
+
+      setComposerDrafts((previous) => {
+        const draftToReset = previous[context] ?? createComposerDraft();
+        draftToReset.mediaItems.forEach((item) => {
+          if (item.previewUrl) {
+            URL.revokeObjectURL(item.previewUrl);
+          }
+        });
+
+        return {
+          ...previous,
+          [context]: createComposerDraft(),
+        };
+      });
+
+      setComposerFocusState((previous) => ({
+        ...previous,
+        [context]: false,
+      }));
+
+      if (linkContext === context) {
+        setLinkContext("inline");
+      }
+      if (topicContext === context) {
+        setTopicContext("inline");
+      }
+
+      const fileInput = fileInputRefs.current[context];
+      if (fileInput) {
+        fileInput.value = "";
+      }
+
+      const linkInput = linkInputRefs.current[context];
+      if (linkInput) {
+        linkInput.value = "";
+      }
+
+      const textarea = composerTextareaRefs.current[context];
       if (textarea) {
         textarea.style.height = "";
       }
-    });
-  };
+    },
+    [linkContext, topicContext]
+  );
 
   useEffect(() => {
     if (shouldOpenComposer) {
@@ -563,36 +603,58 @@ export default function HomePage({
     }
   }, [shouldOpenComposer, onComposerIntentHandled]);
 
-  const handleCloseModal = () => {
-    setIsPublishingPost(false);
+  const handleCloseModal = (options = {}) => {
     setIsModalOpen(false);
-    resetComposerState();
+    resetComposerState("modal");
+    onComposerClosed?.(options);
   };
 
+  const inlineIsAddingLink = inlineDraft.isAddingLink;
+  const modalIsAddingLink = modalDraft.isAddingLink;
   useEffect(() => {
-    if (isAddingLink) {
+    if (!linkContext) {
+      return;
+    }
+
+    const isAddingInContext =
+      linkContext === "modal" ? modalIsAddingLink : inlineIsAddingLink;
+    if (isAddingInContext) {
       const target =
         linkInputRefs.current[linkContext] ??
         linkInputRefs.current.inline ??
         linkInputRefs.current.modal;
       target?.focus();
     }
-  }, [isAddingLink, linkContext]);
+  }, [linkContext, inlineIsAddingLink, modalIsAddingLink]);
 
   useEffect(() => {
     adjustTextareaHeight("inline");
-    adjustTextareaHeight("modal");
-  }, [adjustTextareaHeight, contentValue, isModalOpen]);
+  }, [adjustTextareaHeight, inlineDraft.contentValue]);
 
   useEffect(() => {
-    if (isEditingTopic) {
+    if (!isModalOpen) {
+      return;
+    }
+    adjustTextareaHeight("modal");
+  }, [adjustTextareaHeight, isModalOpen, modalDraft.contentValue]);
+
+  const inlineIsEditingTopic = inlineDraft.isEditingTopic;
+  const modalIsEditingTopic = modalDraft.isEditingTopic;
+  useEffect(() => {
+    if (!topicContext) {
+      return;
+    }
+
+    const isEditingInContext =
+      topicContext === "modal" ? modalIsEditingTopic : inlineIsEditingTopic;
+    if (isEditingInContext) {
       const target =
         topicInputRefs.current[topicContext] ??
         topicInputRefs.current.inline ??
         topicInputRefs.current.modal;
       target?.focus();
     }
-  }, [isEditingTopic, topicContext]);
+  }, [topicContext, inlineIsEditingTopic, modalIsEditingTopic]);
 
   const handleSelectPost = (post) => {
     rememberHomeState();
@@ -611,7 +673,7 @@ export default function HomePage({
     target?.click();
   };
 
-  const handleFilesSelected = (event) => {
+  const handleFilesSelected = (context, event) => {
     const files = Array.from(event.target.files || []);
     if (!files.length) return;
 
@@ -624,81 +686,113 @@ export default function HomePage({
       return;
     }
 
-    setMediaItems((previous) => [
-      ...previous,
-      ...acceptedFiles.map((file, index) => ({
-        id: `${Date.now()}-${index}`,
-        name: file.name,
-        type: file.type.startsWith("video") ? "video" : "image",
-        previewUrl: URL.createObjectURL(file),
-      })),
-    ]);
+    updateComposerDraft(context, (draft) => ({
+      ...draft,
+      mediaItems: [
+        ...draft.mediaItems,
+        ...acceptedFiles.map((file, index) => ({
+          id: `${Date.now()}-${context}-${index}`,
+          name: file.name,
+          type: file.type.startsWith("video") ? "video" : "image",
+          previewUrl: URL.createObjectURL(file),
+        })),
+      ],
+      attachmentError: false,
+    }));
 
     event.target.value = "";
-    setAttachmentError(false);
   };
 
   const handleToggleLinkInput = (context = "inline") => {
     setLinkContext(context);
-    setIsAddingLink((previous) => !previous);
-    setLinkValue("");
-    setAttachmentError(false);
+    updateComposerDraft(context, (draft) => ({
+      ...draft,
+      isAddingLink: !draft.isAddingLink,
+      linkValue: "",
+      attachmentError: false,
+    }));
   };
 
   const handleStartTopicEditing = (context = "inline") => {
     setTopicContext(context);
-    setTopicDraft(topicValue);
-    setIsEditingTopic(true);
+    updateComposerDraft(context, (draft) => ({
+      ...draft,
+      topicDraft: draft.topicValue,
+      isEditingTopic: true,
+    }));
   };
 
-  const handleConfirmTopic = () => {
-    const trimmed = topicDraft.trim();
-    setTopicValue(trimmed);
-    setTopicDraft(trimmed);
-    setIsEditingTopic(false);
+  const handleConfirmTopic = (context = "inline") => {
+    updateComposerDraft(context, (draft) => {
+      const trimmed = draft.topicDraft.trim();
+      return {
+        ...draft,
+        topicValue: trimmed,
+        topicDraft: trimmed,
+        isEditingTopic: false,
+      };
+    });
   };
 
-  const handleCancelTopicEditing = () => {
-    setTopicDraft(topicValue);
-    setIsEditingTopic(false);
+  const handleCancelTopicEditing = (context = "inline") => {
+    updateComposerDraft(context, (draft) => ({
+      ...draft,
+      topicDraft: draft.topicValue,
+      isEditingTopic: false,
+    }));
   };
 
-  const handleRemoveTopic = () => {
-    setTopicValue("");
-    setTopicDraft("");
-    setIsEditingTopic(false);
+  const handleRemoveTopic = (context = "inline") => {
+    updateComposerDraft(context, (draft) => ({
+      ...draft,
+      topicValue: "",
+      topicDraft: "",
+      isEditingTopic: false,
+    }));
   };
 
-  const handleAddLink = () => {
-    const value = linkValue.trim();
-    if (!value) {
-      return;
-    }
+  const handleAddLink = (context = "inline") => {
+    updateComposerDraft(context, (draft) => {
+      const value = draft.linkValue.trim();
+      if (!value) {
+        return draft;
+      }
 
-    setLinkItems((previous) => [
-      ...previous,
-      {
-        id: `${Date.now()}-${previous.length}`,
-        url: value,
-      },
-    ]);
-    setLinkValue("");
-    setIsAddingLink(false);
-    setAttachmentError(false);
+      return {
+        ...draft,
+        linkItems: [
+          ...draft.linkItems,
+          {
+            id: `${Date.now()}-${context}-${draft.linkItems.length}`,
+            url: value,
+          },
+        ],
+        linkValue: "",
+        isAddingLink: false,
+        attachmentError: false,
+      };
+    });
   };
 
-  const handleRemoveAttachment = (collection, id) => {
-    if (collection === "media") {
-      setMediaItems((previous) => {
-        const removed = previous.find((item) => item.id === id);
+  const handleRemoveAttachment = (context, collection, id) => {
+    updateComposerDraft(context, (draft) => {
+      if (collection === "media") {
+        const removed = draft.mediaItems.find((item) => item.id === id);
         if (removed?.previewUrl) {
           URL.revokeObjectURL(removed.previewUrl);
         }
-        return previous.filter((item) => item.id !== id);
-      });
-    } else {
-      setLinkItems((previous) => previous.filter((item) => item.id !== id));
-    }
+
+        return {
+          ...draft,
+          mediaItems: draft.mediaItems.filter((item) => item.id !== id),
+        };
+      }
+
+      return {
+        ...draft,
+        linkItems: draft.linkItems.filter((item) => item.id !== id),
+      };
+    });
   };
 
   const handleToggleSubscription = (subscriptionId) => {
@@ -713,9 +807,6 @@ export default function HomePage({
     rememberHomeState();
     onNavigateSection?.("Siguiendo");
   };
-
-  const hasAttachments = mediaItems.length > 0 || linkItems.length > 0;
-  const canPublish = Boolean(contentValue.trim()) && hasAttachments;
 
   useEffect(() => {
     if (!isHomeActive) {
@@ -770,30 +861,39 @@ export default function HomePage({
     }
   };
 
-  const publishComposer = async () => {
-    const contentIsEmpty = !contentValue.trim();
+  const publishComposer = async (context = "inline") => {
+    const draft = composerDrafts[context] ?? createComposerDraft();
+    const hasAttachments =
+      draft.mediaItems.length > 0 || draft.linkItems.length > 0;
+    const contentIsEmpty = !draft.contentValue.trim();
     const attachmentsAreEmpty = !hasAttachments;
 
-    setContentError(contentIsEmpty);
-    setAttachmentError(attachmentsAreEmpty);
+    updateComposerDraft(context, (current) => ({
+      ...current,
+      contentError: contentIsEmpty,
+      attachmentError: attachmentsAreEmpty,
+    }));
 
     if (contentIsEmpty || attachmentsAreEmpty) {
       return false;
     }
 
-    setIsPublishingPost(true);
+    updateComposerDraft(context, (current) => ({
+      ...current,
+      isPublishing: true,
+    }));
 
-    const topic = topicValue.trim();
+    const topic = draft.topicValue.trim();
 
     const payload = {
       topic: topic || null,
-      text: contentValue.trim(),
-      media: mediaItems.map((item) => ({
+      text: draft.contentValue.trim(),
+      media: draft.mediaItems.map((item) => ({
         id: item.id,
         name: item.name,
         type: item.type,
       })),
-      links: linkItems.map((item) => item.url),
+      links: draft.linkItems.map((item) => item.url),
     };
 
     try {
@@ -805,23 +905,26 @@ export default function HomePage({
       console.error("Error al publicar la noticia", error);
       return false;
     } finally {
-      setIsPublishingPost(false);
+      updateComposerDraft(context, (current) => ({
+        ...current,
+        isPublishing: false,
+      }));
     }
   };
 
   const handleInlineSubmit = async (event) => {
     event.preventDefault();
-    const published = await publishComposer();
+    const published = await publishComposer("inline");
     if (published) {
-      resetComposerState();
+      resetComposerState("inline");
     }
   };
 
   const handleModalSubmit = async (event) => {
     event.preventDefault();
-    const published = await publishComposer();
+    const published = await publishComposer("modal");
     if (published) {
-      handleCloseModal();
+      handleCloseModal({ published: true });
     }
   };
 
@@ -835,7 +938,11 @@ export default function HomePage({
     if (isFocused) {
       composerClassNames.push(styles.composerFocused);
     }
-    const topicButtonTitle = topicValue
+    const draft = composerDrafts[variant] ?? createComposerDraft();
+    const hasAttachments =
+      draft.mediaItems.length > 0 || draft.linkItems.length > 0;
+    const canPublish = Boolean(draft.contentValue.trim()) && hasAttachments;
+    const topicButtonTitle = draft.topicValue
       ? "Editar temática (opcional)"
       : "Añadir temática (opcional)";
 
@@ -848,7 +955,7 @@ export default function HomePage({
           <div className={styles.composerFields}>
             <label
               className={`${styles.composerField} ${
-                contentError ? styles.composerFieldError : ""
+                draft.contentError ? styles.composerFieldError : ""
               }`.trim()}
             >
               <textarea
@@ -861,13 +968,16 @@ export default function HomePage({
                 className={styles.composerTextarea}
                 placeholder="¿Qué está pasando?"
                 rows={1}
-                value={contentValue}
+                value={draft.contentValue}
                 onChange={(event) => {
                   const { value } = event.target;
-                  setContentValue(value);
-                  if (value.trim()) {
-                    setContentError(false);
-                  }
+                  updateComposerDraft(variant, (previousDraft) => ({
+                    ...previousDraft,
+                    contentValue: value,
+                    contentError: value.trim()
+                      ? false
+                      : previousDraft.contentError,
+                  }));
                   adjustTextareaHeight(variant);
                 }}
                 onFocus={() => {
@@ -882,10 +992,10 @@ export default function HomePage({
                     [variant]: false,
                   }));
                 }}
-                aria-invalid={contentError || undefined}
+                aria-invalid={draft.contentError || undefined}
               ></textarea>
             </label>
-            {contentError ? (
+            {draft.contentError ? (
               <span
                 className={`${styles.composerError} ${styles.composerFieldMessage}`.trim()}
                 role="alert"
@@ -897,13 +1007,18 @@ export default function HomePage({
             {/* Centralizamos la visualización/edición de la temática en un único componente reutilizable. */}
             <TagChip
               className={styles.composerTopicContainer}
-              label={topicValue}
-              isEditing={isEditingTopic}
-              draftValue={topicDraft}
-              onDraftChange={setTopicDraft}
-              onConfirm={handleConfirmTopic}
-              onCancel={handleCancelTopicEditing}
-              onRemove={handleRemoveTopic}
+              label={draft.topicValue}
+              isEditing={draft.isEditingTopic}
+              draftValue={draft.topicDraft}
+              onDraftChange={(value) =>
+                updateComposerDraft(variant, (previousDraft) => ({
+                  ...previousDraft,
+                  topicDraft: value,
+                }))
+              }
+              onConfirm={() => handleConfirmTopic(variant)}
+              onCancel={() => handleCancelTopicEditing(variant)}
+              onRemove={() => handleRemoveTopic(variant)}
               onEditRequest={() => handleStartTopicEditing(variant)}
               placeholder="Escribe la temática..."
               maxLength={80}
@@ -916,20 +1031,25 @@ export default function HomePage({
               }}
             />
 
-            {isAddingLink ? (
+            {draft.isAddingLink ? (
               <div className={styles.composerLinkForm}>
                 <input
                   ref={(node) => {
                     linkInputRefs.current[variant] = node ?? null;
                   }}
                   type="url"
-                  value={linkValue}
-                  onChange={(event) => setLinkValue(event.target.value)}
+                  value={draft.linkValue}
+                  onChange={(event) =>
+                    updateComposerDraft(variant, (previousDraft) => ({
+                      ...previousDraft,
+                      linkValue: event.target.value,
+                    }))
+                  }
                   placeholder="Pega aquí el enlace..."
                   onKeyDown={(event) => {
                     if (event.key === "Enter") {
                       event.preventDefault();
-                      handleAddLink();
+                      handleAddLink(variant);
                     } else if (event.key === "Escape") {
                       event.preventDefault();
                       handleToggleLinkInput(variant);
@@ -943,8 +1063,8 @@ export default function HomePage({
                   </button>
                   <button
                     type="button"
-                    onClick={handleAddLink}
-                    disabled={!linkValue.trim()}
+                    onClick={() => handleAddLink(variant)}
+                    disabled={!draft.linkValue.trim()}
                   >
                     Añadir
                   </button>
@@ -952,12 +1072,12 @@ export default function HomePage({
               </div>
             ) : null}
 
-            {mediaItems.length > 0 ? (
+            {draft.mediaItems.length > 0 ? (
               <div
                 className={styles.composerMediaGrid}
-                data-count={mediaItems.length}
+                data-count={draft.mediaItems.length}
               >
-                {mediaItems.map((item) => (
+                {draft.mediaItems.map((item) => (
                   <div key={item.id} className={styles.composerMediaItem}>
                     {item.type === "video" ? (
                       <video
@@ -978,7 +1098,7 @@ export default function HomePage({
                     <button
                       type="button"
                       className={styles.composerRemoveAttachment}
-                      onClick={() => handleRemoveAttachment("media", item.id)}
+                      onClick={() => handleRemoveAttachment(variant, "media", item.id)}
                       aria-label="Quitar archivo"
                     >
                       <i className="fa-solid fa-xmark" aria-hidden="true"></i>
@@ -988,9 +1108,9 @@ export default function HomePage({
               </div>
             ) : null}
 
-            {linkItems.length > 0 ? (
+            {draft.linkItems.length > 0 ? (
               <ul className={styles.composerLinkList}>
-                {linkItems.map((item) => (
+                {draft.linkItems.map((item) => (
                   <li key={item.id} className={styles.composerLinkItem}>
                     <span className={styles.composerLinkIcon} aria-hidden="true">
                       <i className="fa-solid fa-link"></i>
@@ -1005,7 +1125,7 @@ export default function HomePage({
                     <button
                       type="button"
                       className={styles.composerRemoveLink}
-                      onClick={() => handleRemoveAttachment("links", item.id)}
+                      onClick={() => handleRemoveAttachment(variant, "links", item.id)}
                       aria-label="Quitar enlace"
                     >
                       <i className="fa-solid fa-xmark" aria-hidden="true"></i>
@@ -1037,7 +1157,7 @@ export default function HomePage({
               accept="image/*,video/*"
               multiple
               className={styles.hiddenInput}
-              onChange={handleFilesSelected}
+              onChange={(event) => handleFilesSelected(variant, event)}
               tabIndex={-1}
             />
             <button
@@ -1046,7 +1166,7 @@ export default function HomePage({
               onClick={() => handleToggleLinkInput(variant)}
               title="Añadir enlace"
               aria-label="Añadir enlace"
-              aria-pressed={isAddingLink}
+              aria-pressed={draft.isAddingLink}
             >
               <i className="fa-solid fa-link" aria-hidden="true"></i>
             </button>
@@ -1054,7 +1174,7 @@ export default function HomePage({
               type="button"
               className={`${styles.composerActionButton} ${styles.composerActionButtonOptional}`.trim()}
               onClick={() => {
-                if (isEditingTopic) {
+                if (draft.isEditingTopic) {
                   topicInputRefs.current[variant]?.focus();
                 } else {
                   handleStartTopicEditing(variant);
@@ -1062,7 +1182,7 @@ export default function HomePage({
               }}
               title={topicButtonTitle}
               aria-label={topicButtonTitle}
-              aria-pressed={isEditingTopic}
+              aria-pressed={draft.isEditingTopic}
             >
               <i className="fa-solid fa-tag" aria-hidden="true"></i>
             </button>
@@ -1071,7 +1191,7 @@ export default function HomePage({
             <span className={styles.composerHelper}>
               Añade al menos un recurso multimedia o un enlace.
             </span>
-            {attachmentError ? (
+            {draft.attachmentError ? (
               <span className={styles.composerError} role="alert">
                 Añade al menos un recurso multimedia o un enlace. Este campo no
                 puede quedar vacío.
@@ -1081,10 +1201,10 @@ export default function HomePage({
           <button
             type="submit"
             className={styles.composerSubmit}
-            disabled={!canPublish || isPublishingPost}
-            aria-disabled={!canPublish || isPublishingPost}
+            disabled={!canPublish || draft.isPublishing}
+            aria-disabled={!canPublish || draft.isPublishing}
           >
-            {isPublishingPost ? "Publicando..." : "Publicar"}
+            {draft.isPublishing ? "Publicando..." : "Publicar"}
           </button>
         </div>
       </form>
@@ -1343,7 +1463,7 @@ export default function HomePage({
         <div
           className={styles.modalOverlay}
           role="presentation"
-          onClick={handleCloseModal}
+          onClick={() => handleCloseModal({ published: false })}
         >
           <div
             className={styles.modal}
@@ -1360,7 +1480,7 @@ export default function HomePage({
                 type="button"
                 className={styles.modalClose}
                 aria-label="Cerrar"
-                onClick={handleCloseModal}
+                onClick={() => handleCloseModal({ published: false })}
               >
                 <i className="fa-solid fa-xmark" aria-hidden="true"></i>
               </button>

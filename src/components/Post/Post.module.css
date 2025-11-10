@@ -203,12 +203,7 @@
 .postActionButton:hover,
 .postActionButton:focus-visible {
   color: #2563eb; /* Azul corporativo unificado */
-<<<<<<< HEAD
-  background-color: #ffffff; /* Fondo blanco solicitado para las acciones del post */
-  border: 1px solid #2563eb; /* Borde azul corporativo durante la interacción */
-=======
   background-color: rgba(37, 99, 235, 0.12);
->>>>>>> 7566095 (Align project blues with brand color)
   transform: translateY(-1px);
 }
 
@@ -395,13 +390,8 @@
 .commentCancel:hover,
 .commentCancel:focus-visible {
   color: #2563eb; /* Azul corporativo unificado */
-<<<<<<< HEAD
-  border: 1px solid #2563eb; /* Borde azul corporativo visible en hover/focus */
-  background-color: #ffffff; /* Fondo blanco solicitado para el botón cancelar */
-=======
   border-color: rgba(37, 99, 235, 0.45);
   background-color: rgba(37, 99, 235, 0.08); /* Azul corporativo unificado */
->>>>>>> 7566095 (Align project blues with brand color)
   outline: none;
 }
 
@@ -549,12 +539,7 @@
 
 .commentActionButton:hover,
 .commentActionButton:focus-visible {
-<<<<<<< HEAD
-  background-color: #ffffff; /* Fondo blanco solicitado para las acciones de comentarios */
-  border: 1px solid #2563eb; /* Borde azul corporativo visible en hover/focus */
-=======
   background-color: rgba(37, 99, 235, 0.12);
->>>>>>> 7566095 (Align project blues with brand color)
   color: #2563eb; /* Azul corporativo unificado */
   transform: translateY(-1px);
   outline: none;

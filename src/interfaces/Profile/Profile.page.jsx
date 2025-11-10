@@ -16,7 +16,7 @@ import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
 import AsideSearch from "../../components/AsideSearch";
 import TagChip from "../../components/TagChip";
-import tagStyles from "../../shared/styles/ProfileTags.module.css";
+import tagChipStyles from "../../components/TagChip/TagChip.module.css";
 import { formatNumber } from "../../shared/utils/date";
 import {
   CURRENT_PROFILE_HANDLE,
@@ -110,11 +110,6 @@ export default function ProfilePage({
   const [tagDraft, setTagDraft] = useState("");
   const [tagInitialValue, setTagInitialValue] = useState("");
 
-  // Calculamos el número de coberturas para controlar el límite en la interfaz.
-  const currentCoverTags = editableProfile.tags ?? [];
-  const canAddMoreCoverTags = currentCoverTags.length < MAX_PROFILE_TAGS;
-
-  // Calculamos el número de coberturas para controlar el límite en la interfaz.
   const currentCoverTags = editableProfile.tags ?? [];
   const canAddMoreCoverTags = currentCoverTags.length < MAX_PROFILE_TAGS;
 
@@ -625,8 +620,21 @@ export default function ProfilePage({
   // Facilita reutilizar el botón global de publicación dentro del sidebar
   // disparando el mismo callback que el resto de vistas.
   const handleAddNews = useCallback(() => {
-    onRequestAddNews?.();
-  }, [onRequestAddNews]);
+    const snapshot = rememberProfileState();
+    onRequestAddNews?.({
+      originView: `profile:${normalizedHandle}`,
+      originSection: "Perfil",
+      stateSnapshot: snapshot,
+      originProfileHandle: normalizedHandle,
+      originProfileFallback: profile ?? fallbackProfile ?? null,
+    });
+  }, [
+    fallbackProfile,
+    normalizedHandle,
+    onRequestAddNews,
+    profile,
+    rememberProfileState,
+  ]);
 
   // Enlaza el buscador del aside con la navegación global de resultados.
   const handleAsideSearchSubmit = useCallback(
@@ -943,10 +951,18 @@ export default function ProfilePage({
                         {hasProfileTags ? (
                           <div className={styles.tagSection}>
                             <span className={styles.tagSectionLabel}>Coberturas destacadas</span>
-                            <ul className={tagStyles.tagList}>
+                            <ul className={tagChipStyles.chipList}>
                               {profileTags.map((tag) => (
-                                <li key={`${profile.id}-${tag}`} className={tagStyles.tagItem}>
-                                  {tag}
+                                <li
+                                  key={`${profile.id}-${tag}`}
+                                  className={tagChipStyles.chipListItem}
+                                >
+                                  {/*
+                                   * Reutilizamos TagChip en modo estático para que las coberturas
+                                   * compartan el mismo estilo base que el editor de Home sin
+                                   * permitir interacciones.
+                                   */}
+                                  <TagChip label={tag} variant="static" />
                                 </li>
                               ))}
                             </ul>
@@ -1274,33 +1290,25 @@ export default function ProfilePage({
 
                   {/* Gestión de coberturas destacadas */}
                   <div className={styles.modalField}>
-                    <div className={styles.fieldLabelRow}>
-                      <span>Coberturas destacadas</span>
-                      <button
-                        type="button"
-                        className={styles.addHighlightButton}
-                        onClick={handleAddCoverTag}
-                        disabled={!canAddMoreCoverTags}
-                        aria-disabled={!canAddMoreCoverTags || undefined}
-                        title={
-                          canAddMoreCoverTags
-                            ? "Añade una cobertura destacada"
-                            : "Has alcanzado el máximo de tres coberturas"
-                        }
-                        disabled={!canAddMoreCoverTags}
-                        aria-disabled={!canAddMoreCoverTags || undefined}
-                        title={
-                          canAddMoreCoverTags
-                            ? "Añade una cobertura destacada"
-                            : "Has alcanzado el máximo de tres coberturas"
-                        }
-                      >
-                        <i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir
-                      </button>
-                    </div>
+                      <div className={styles.fieldLabelRow}>
+                        <span>Coberturas destacadas</span>
+                        <button
+                          type="button"
+                          className={styles.addHighlightButton}
+                          onClick={handleAddCoverTag}
+                          disabled={!canAddMoreCoverTags}
+                          aria-disabled={!canAddMoreCoverTags || undefined}
+                          title={
+                            canAddMoreCoverTags
+                              ? "Añade una cobertura destacada"
+                              : "Has alcanzado el máximo de tres coberturas"
+                          }
+                        >
+                          <i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir
+                        </button>
+                      </div>
 
                     <div className={styles.coverTagEditor}>
-                      {currentCoverTags.length === 0 ? (
                       {currentCoverTags.length === 0 ? (
                         <p className={styles.highlightEditorEmpty}>
                           Añade tus coberturas más relevantes.
@@ -1308,31 +1316,13 @@ export default function ProfilePage({
                       ) : (
                         <div className={styles.coverTagList}>
                           {currentCoverTags.map((tag, index) => {
-                          {currentCoverTags.map((tag, index) => {
                             const isEditingTag = editingTagIndex === index;
                             const label = tag?.trim() ?? "";
                             // Cada cobertura utiliza el mismo TagChip reutilizable para conservar las interacciones consistentes.
                             return (
-                              {/* Cada cobertura utiliza el mismo chip reutilizable para mantener las interacciones consistentes. */}
                               <TagChip
                                 key={`editable-tag-${index}`}
                                 className={styles.coverTagItem}
-                                label={label || "Cobertura"}
-                                isEditing={isEditingTag}
-                                draftValue={tagDraft}
-                                onDraftChange={setTagDraft}
-                                onConfirm={handleConfirmCoverTag}
-                                onCancel={handleCancelCoverTagEditing}
-                                onRemove={() => handleRemoveCoverTag(index)}
-                                onEditRequest={() => handleStartEditingCoverTag(index)}
-                                placeholder="Cobertura..."
-                                maxLength={80}
-                                confirmLabel="Guardar"
-                                cancelLabel="Cancelar"
-                                removeAriaLabel={`Eliminar cobertura ${label || index + 1}`}
-                                chipAriaLabel={`Haz clic para editar la cobertura ${label || index + 1}`}
-                                inputRef={isEditingTag ? coverTagInputRef : undefined}
-                              />
                                 label={label || "Cobertura"}
                                 isEditing={isEditingTag}
                                 draftValue={tagDraft}

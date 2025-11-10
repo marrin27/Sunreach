@@ -9,16 +9,33 @@
   gap: 8px;
   padding: 8px 16px;
   border-radius: 999px;
-  background-color: #2563eb;
-  color: #ffffff;
   font-weight: 600;
-  cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.chip:focus-visible {
+/*
+ * Variante interactiva empleada por los editores. Mantiene el fondo sólido y
+ * el color de texto invertido para resaltar que admite clics y acciones.
+ */
+.chipInteractive {
+  background-color: #2563eb;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.chipInteractive:focus-visible {
   outline: none;
   box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.35);
+}
+
+/*
+ * Variante estática reutilizada por las coberturas destacadas del perfil. El
+ * estilo reproduce el antiguo ProfileTags para evitar duplicar definiciones.
+ */
+.chipStatic {
+  background: rgba(37, 99, 235, 0.12);
+  color: #2563eb;
+  cursor: default;
 }
 
 .label {
@@ -111,4 +128,21 @@
 .actions button:last-of-type:focus-visible:not(:disabled) {
   outline: none;
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
+}
+
+/*
+ * Contenedor reutilizable para mostrar listas de chips visuales en las fichas
+ * del perfil. Se replica la estructura flex del antiguo módulo ProfileTags.
+ */
+.chipList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chipListItem {
+  display: inline-flex;
 }

@@ -24,9 +24,16 @@ const TagChip = ({
   chipAriaLabel,
   className,
   inputRef,
+  variant,
 }) => {
+  // Determina el estilo visual aplicado cuando la pastilla está en modo lectura.
+  const variantClassName = variant === "static" ? styles.chipStatic : styles.chipInteractive;
   // Permite mezclar los estilos del consumidor con los del componente base.
-  const combinedClassName = [className, isEditing ? styles.editor : styles.chip]
+  const combinedClassName = [
+    className,
+    isEditing ? styles.editor : styles.chip,
+    isEditing ? null : variantClassName,
+  ]
     .filter(Boolean)
     .join(" ");
 
@@ -131,6 +138,7 @@ TagChip.propTypes = {
     PropTypes.func,
     PropTypes.shape({ current: PropTypes.any }),
   ]),
+  variant: PropTypes.oneOf(["interactive", "static"]),
 };
 
 TagChip.defaultProps = {
@@ -145,6 +153,7 @@ TagChip.defaultProps = {
   chipAriaLabel: undefined,
   className: "",
   inputRef: undefined,
+  variant: "interactive",
 };
 
 export default TagChip;

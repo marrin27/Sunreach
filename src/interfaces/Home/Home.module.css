@@ -199,18 +199,11 @@
   justify-content: center;
   padding: 8px 16px;
   border: 1.5px solid #2563eb; /* Borde azul corporativo constante en las acciones de fuente */
-  border: 1.5px solid #2563eb; /* Borde azul corporativo constante en las acciones de fuente */
   border-radius: 999px;
   font-size: 0.88rem;
   font-weight: 600;
   color: #2563eb; /* Azul corporativo unificado */
-<<<<<<< HEAD
-  background-color: #ffffff; /* Fondo blanco solicitado para los botones de fuente */
-  color: #2563eb; /* Azul corporativo unificado */
-  background-color: #ffffff; /* Fondo blanco solicitado para los botones de fuente */
-=======
   background-color: rgba(37, 99, 235, 0.08);
->>>>>>> 7566095 (Align project blues with brand color)
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
@@ -254,10 +247,6 @@
   font-size: 0.85rem;
   font-weight: 600;
   color: #2563eb; /* Azul corporativo unificado */
-<<<<<<< HEAD
-  color: #2563eb; /* Azul corporativo unificado */
-=======
->>>>>>> 7566095 (Align project blues with brand color)
   text-decoration: none;
   background: none;
   border: none;
@@ -381,10 +370,6 @@
 .subscriptionItem:focus-visible {
   transform: translateY(-1px);
   background: rgba(37, 99, 235, 0.18); /* Azul corporativo unificado */
-<<<<<<< HEAD
-  background: rgba(37, 99, 235, 0.18); /* Azul corporativo unificado */
-=======
->>>>>>> 7566095 (Align project blues with brand color)
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.2);
   outline: none;
 }
@@ -497,10 +482,6 @@
   border-bottom: 1px solid rgba(37, 99, 235, 0.15);
   background: rgba(37, 99, 235, 0.08);
   color: #2563eb; /* Azul corporativo unificado */
-<<<<<<< HEAD
-  color: #2563eb; /* Azul corporativo unificado */
-=======
->>>>>>> 7566095 (Align project blues with brand color)
   font-size: 0.9rem;
 }
 
@@ -548,7 +529,6 @@
   width: 36px;
   height: 36px;
   border: 1px solid transparent; /* Borde invisible para estabilizar el botón antes del contorno azul */
-  border: 1px solid transparent; /* Borde invisible para estabilizar el botón antes del contorno azul */
   border-radius: 999px;
   font-size: 1.2rem;
   color: var(--secondary-color);
@@ -560,15 +540,7 @@
 .modalClose:hover,
 .modalClose:focus-visible {
   color: #2563eb; /* Azul corporativo unificado */
-<<<<<<< HEAD
-  background-color: #ffffff; /* Fondo blanco solicitado para el cierre del modal */
-  border-color: transparent; /* Se elimina el borde visible al interactuar con la "x" */
-  color: #2563eb; /* Azul corporativo unificado */
-  background-color: #ffffff; /* Fondo blanco solicitado para el cierre del modal */
-  border: 1px solid #2563eb; /* Borde azul corporativo visible al interactuar */
-=======
   background-color: rgba(37, 99, 235, 0.1);
->>>>>>> 7566095 (Align project blues with brand color)
   transform: rotate(90deg);
   outline: none;
 }
@@ -672,10 +644,6 @@
   text-transform: uppercase;
   color: #ffffff;
   background: linear-gradient(135deg, #2563eb, #2563eb); /* Azul corporativo unificado */
-<<<<<<< HEAD
-  background: linear-gradient(135deg, #2563eb, #2563eb); /* Azul corporativo unificado */
-=======
->>>>>>> 7566095 (Align project blues with brand color)
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.2);
 }
 
@@ -1081,25 +1049,15 @@
 }
 
 .composerActionButtonRequired {
-<<<<<<< HEAD
-  border: 1.5px solid #2563eb; /* Borde azul corporativo para destacar las acciones obligatorias */
-  background: #ffffff; /* Fondo blanco solicitado para las acciones obligatorias */
-=======
   border: none;
   background: rgba(37, 99, 235, 0.16);
->>>>>>> 7566095 (Align project blues with brand color)
   color: #2563eb; /* Azul corporativo unificado */
 }
 
 .composerActionButtonRequired:hover,
 .composerActionButtonRequired:focus-visible {
   color: #2563eb; /* Azul corporativo unificado */
-<<<<<<< HEAD
-  background: #ffffff; /* Mantiene el fondo blanco en estados interactivos */
-  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18); /* Halo azul suave que sustituye al fondo translúcido */
-=======
   background: rgba(37, 99, 235, 0.28);
->>>>>>> 7566095 (Align project blues with brand color)
 }
 
 .composerActionButtonOptional {
@@ -1113,13 +1071,7 @@
 }
 
 .composerActionButtonRequired[aria-pressed="true"] {
-<<<<<<< HEAD
-  background: #ffffff; /* Fondo blanco constante incluso cuando la acción está activa */
-  border-color: #2563eb; /* Mantiene el borde azul corporativo en el estado presionado */
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22); /* Resalta el estado activo sin teñir el fondo */
-=======
   background: rgba(37, 99, 235, 0.36);
->>>>>>> 7566095 (Align project blues with brand color)
   color: #2563eb; /* Azul corporativo unificado */
 }
 
@@ -1338,13 +1290,8 @@
 .commentModalSecondary:hover,
 .commentModalSecondary:focus-visible {
   color: #2563eb; /* Azul corporativo unificado */
-<<<<<<< HEAD
-  border: 1px solid #2563eb; /* Borde azul corporativo durante hover/focus */
-  background-color: #ffffff; /* Fondo blanco solicitado para el botón secundario del modal */
-=======
   border-color: rgba(37, 99, 235, 0.45);
   background-color: rgba(37, 99, 235, 0.08); /* Azul corporativo unificado */
->>>>>>> 7566095 (Align project blues with brand color)
   transform: translateY(-1px);
   outline: none;
 }
