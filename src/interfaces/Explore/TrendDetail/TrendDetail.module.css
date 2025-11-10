@@ -52,25 +52,8 @@
 }
 
 .backButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid transparent; /* Borde invisible para estabilizar el control antes del borde azul */
-  background-color: rgba(15, 23, 42, 0.08);
-  color: var(--secondary-color);
-  cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.2s ease;
-}
-
-.backButton:hover,
-.backButton:focus-visible {
-  transform: translateX(-1px);
-  background-color: #ffffff; /* Fondo blanco solicitado para el botón de retroceso */
-  border: 1px solid #2563eb; /* Borde azul corporativo visible en hover/focus */
-  outline: none;
+  --icon-button-size: 40px;
+  --icon-button-icon-size: 1.05rem;
 }
 
 .headerContent {
