@@ -1071,6 +1071,31 @@
   justify-content: flex-start;
   width: fit-content;
   max-width: 100%;
+  color: #ffffff;
+}
+
+/* Corrige la herencia dentro del modal de edición de perfil */
+.coverTagItem span {
+  text-transform: none !important;
+  color: #ffffff !important;
+}
+
+.coverTagItem .label {
+  color: #ffffff !important;
+}
+
+/* === Añadir: asegura que el botón “X” copie el look del TagChip de Home === */
+.coverTagItem button {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.18);
+  border: none;
+  transition: background-color 0.2s ease;
+}
+
+.coverTagItem button:hover,
+.coverTagItem button:focus-visible {
+  background-color: rgba(255, 255, 255, 0.28);
+  outline: none;
 }
 
 .coverTagInlineEditor {
