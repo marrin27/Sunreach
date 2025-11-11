@@ -49,15 +49,12 @@
   font-weight: 600;
   background: var(--button-primary-gradient, #2563eb);
   color: var(--button-primary-text-color, #ffffff);
-  transition: transform 0.2s ease, box-shadow 0.2s ease,
-    background-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .postDetailReplyButton:hover,
 .postDetailReplyButton:focus-visible {
-  transform: translateY(-1px);
-  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.16);
-  background-color: #2563eb; /* Azul corporativo unificado */
+  background-color: #1d4ed8;
   outline: none;
 }
 

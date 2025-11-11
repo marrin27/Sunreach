@@ -157,17 +157,15 @@
   background-color: rgba(15, 23, 42, 0.08);
   color: var(--secondary-color);
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease,
-    border-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .iconButton:hover,
 .iconButton:focus-visible {
-  transform: translateY(-1px);
   outline: none;
   border-color: #2563eb; /* Borde azul corporativo para unificar los estados interactivos */
   background-color: #ffffff; /* Fondo blanco solicitado para mantener la lectura con el nuevo borde */
-  box-shadow: 0 14px 34px rgba(37, 99, 235, 0.22);
 }
 
 .iconButton[data-active="true"] {
@@ -192,8 +190,7 @@
   background-color: #2563eb;
   color: #ffffff;
   box-shadow: none; /* Estado base sin sombra según la nueva indicación */
-  transition: transform 0.2s ease, box-shadow 0.2s ease,
-    background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 /* === Estado cuando se está siguiendo === */
@@ -210,7 +207,7 @@
   background-color: #ef4444;
   color: #ffffff;
   border-color: #ef4444;
-  box-shadow: 0 14px 30px rgba(239, 68, 68, 0.35);
+  outline: none;
 }
 
 /* === Texto por defecto / hover === */
@@ -237,9 +234,7 @@
 /* === Hover cuando NO se sigue === */
 .followButton:hover:not([data-following="true"]),
 .followButton:focus-visible:not([data-following="true"]) {
-  transform: translateY(-1px);
-  background-color: #2563eb; /* Azul corporativo unificado */
-  box-shadow: 0 18px 34px rgba(37, 99, 235, 0.3);
+  background-color: #1d4ed8;
   outline: none;
 }
 
@@ -422,16 +417,14 @@
   background-color: rgba(15, 23, 42, 0.08);
   color: var(--secondary-color);
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease,
-    background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .filterButton:hover,
 .filterButton:focus-visible {
-  transform: translateY(-1px);
   background-color: #ffffff; /* Fondo blanco solicitado para los filtros interactivos */
   border: 1px solid #2563eb; /* Borde azul corporativo que sustituye al contorno translúcido anterior */
-  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.18);
   outline: none;
 }
 
@@ -937,17 +930,19 @@
   justify-content: center;
   padding: 10px 24px;
   border-radius: 999px;
-  border: 1px solid rgba(15, 23, 42, 0.15);
+  border: 1px solid rgba(148, 163, 184, 0.6);
   background: #ffffff;
   color: #0f172a;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .modalCancelButton:hover,
 .modalCancelButton:focus-visible {
-  background-color: rgba(15, 23, 42, 0.08);
+  color: #2563eb;
+  border-color: rgba(37, 99, 235, 0.45);
+  background-color: rgba(37, 99, 235, 0.08);
   outline: none;
 }
 
@@ -962,13 +957,12 @@
   color: #ffffff;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .modalSaveButton:hover,
 .modalSaveButton:focus-visible {
-  background-color: #2563eb; /* Azul corporativo unificado */
-  box-shadow: 0 16px 32px rgba(37, 99, 235, 0.24);
+  background-color: #1d4ed8;
   outline: none;
 }
 
@@ -983,15 +977,13 @@
   color: #2563eb; /* Azul corporativo unificado */
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .addHighlightButton:hover,
 .addHighlightButton:focus-visible {
-  background-color: #ffffff; /* Mantiene el fondo blanco durante la interacción */
+  background-color: rgba(37, 99, 235, 0.08);
   border-color: #2563eb; /* Conserva el borde azul corporativo en hover/focus */
-  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.18); /* Refuerzo de interacción sin teñir el fondo */
-  transform: translateY(-1px);
   outline: none;
 }
 
@@ -1253,7 +1245,7 @@
   height: 40px;
   padding: 0 20px;
   border-radius: 999px;
-  border: 1px solid rgba(15, 23, 42, 0.18);
+  border: 1px solid rgba(148, 163, 184, 0.6);
   background-color: transparent;
   color: var(--secondary-color, #0f172a);
   font-weight: 600;
@@ -1264,8 +1256,8 @@
 
 .confirmSecondaryButton:hover,
 .confirmSecondaryButton:focus-visible {
-  background-color: rgba(15, 23, 42, 0.06);
-  border-color: rgba(37, 99, 235, 0.35);
+  background-color: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.45);
   color: #2563eb; /* Azul corporativo unificado */
   outline: none;
 }
@@ -1283,15 +1275,12 @@
   font-weight: 600;
   font-size: 0.98rem;
   cursor: pointer;
-  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.28);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .confirmPrimaryButton:hover,
 .confirmPrimaryButton:focus-visible {
-  transform: translateY(-1px);
-  background-color: #2563eb; /* Azul corporativo unificado */
-  box-shadow: 0 18px 34px rgba(37, 99, 235, 0.3);
+  background-color: #1d4ed8;
   outline: none;
 }
 

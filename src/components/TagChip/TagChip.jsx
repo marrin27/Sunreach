@@ -65,11 +65,16 @@ const TagChip = ({
           onKeyDown={handleKeyDown}
         />
         <div className={styles.actions}>
-          <button type="button" onClick={onCancel}>
+          <button
+            type="button"
+            className={styles.cancelButton}
+            onClick={onCancel}
+          >
             {cancelLabel}
           </button>
           <button
             type="button"
+            className={styles.confirmButton}
             onClick={onConfirm}
             disabled={confirmDisabled}
           >

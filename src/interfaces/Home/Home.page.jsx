@@ -1067,11 +1067,16 @@ export default function HomePage({
                   required
                 />
                 <div className={styles.composerLinkActions}>
-                  <button type="button" onClick={() => handleToggleLinkInput(variant)}>
+                  <button
+                    type="button"
+                    className={styles.composerLinkCancel}
+                    onClick={() => handleToggleLinkInput(variant)}
+                  >
                     Cancelar
                   </button>
                   <button
                     type="button"
+                    className={styles.composerLinkConfirm}
                     onClick={() => handleAddLink(variant)}
                     disabled={!draft.linkValue.trim()}
                   >
