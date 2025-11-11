@@ -11,18 +11,10 @@
   --three-column-main-gap: 24px;
   --three-column-aside-gap: 24px;
   /*
-   * Desactivamos el scroll interno del layout para que el documento recupere el
-   * desplazamiento global, replicando el comportamiento de la vista Explorar y
-   * evitando la barra lateral adicional que el usuario señalaba.
+   * Recuperamos la configuración base del layout compartido para mantener el
+   * ancho exacto de la columna principal dentro del sistema de tres columnas.
    */
-  height: auto;
   min-height: 0;
-  overflow: visible;
-  overflow-y: visible;
-  padding-right: 0;
-  scrollbar-gutter: auto;
-  overscroll-behavior: auto;
-  -webkit-overflow-scrolling: auto;
 }
 
 /* El buscador queda pegado a las tarjetas para replicar el lateral original. */
