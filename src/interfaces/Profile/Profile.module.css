@@ -1138,16 +1138,16 @@
 .coverTagChip {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
+  gap: 6px;
+  padding: 4px 12px;
   border-radius: 999px;
-  background: #ffffff; /* Fondo blanco solicitado para las etiquetas interactivas */
-  border: 1.5px solid #2563eb; /* Borde azul corporativo que reemplaza al relleno translúcido */
-  color: #2563eb; /* Azul corporativo unificado */
+  background-color: #2563eb;
+  color: #ffffff;
   font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  font-size: 0.85rem;
+  line-height: 1;
 }
+
 
 .coverTagChip:focus-visible {
   outline: none;
