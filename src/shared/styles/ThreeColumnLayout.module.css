@@ -3,8 +3,11 @@
   grid-template-columns: minmax(0, 720px) minmax(280px, 360px);
   gap: var(--three-column-gap, 32px);
   align-items: start;
-  height: 100%;
-  min-height: 0;
+  /*
+   * Permitir que el grid crezca con el contenido evita que la altura quede
+   * restringida al alto del viewport y mantiene el scroll unificado en el
+   * contenedor padre.
+   */
 }
 
 .threeColumnMain {
@@ -12,8 +15,10 @@
   flex-direction: column;
   gap: var(--three-column-main-gap, 24px);
   min-width: 0;
-  height: 100%;
-  min-height: 0;
+  /*
+   * Dejamos que la columna principal determine su altura de forma natural
+   * para que continúe desplazándose cuando el aside ya no tenga contenido.
+   */
   margin-top: calc(-1 * var(--layout-offset, 8px));
   padding-top: 0;
 }
