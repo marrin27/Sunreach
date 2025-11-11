@@ -33,18 +33,24 @@ export const HOME_SOURCES = [
     displayName: "Alerta Ciudadana Bilbao",
     handle: "@BilbaoVigilante",
     initials: "AB",
+    description:
+      "Red vecinal que comparte avisos de seguridad y emergencias locales en Bilbao.",
   },
   {
     id: "source-2",
     displayName: "Movilidad Sevilla",
     handle: "@SevillaMueve",
     initials: "MS",
+    description:
+      "Reporta en vivo el estado del transporte público y las incidencias de tráfico sevillanas.",
   },
   {
     id: "source-3",
     displayName: "Radio Costa Comunitaria",
     handle: "@RadioCosta",
     initials: "RC",
+    description:
+      "Cobertura colaborativa de proyectos ciudadanos y servicios públicos en la costa andaluza.",
   },
 ];
 

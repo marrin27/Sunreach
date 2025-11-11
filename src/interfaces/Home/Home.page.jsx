@@ -14,6 +14,7 @@ import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.m
 import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
 import AsideSearch from "../../components/AsideSearch";
+import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import TagChip from "../../components/TagChip";
 import IconButton from "../../components/IconButton";
 import { formatRelativeTime } from "../../shared/utils/date";
@@ -1349,41 +1350,15 @@ export default function HomePage({
               </ol>
             </section>
 
-            <section className={styles.insightCard} aria-labelledby="home-sources-title">
-              <div className={styles.insightHeader}>
-                <h2 id="home-sources-title" className={styles.insightTitle}>
-                  Fuentes sugeridas
-                </h2>
-                <button
-                  type="button"
-                  className={styles.insightLink}
-                  onClick={handleOpenSubscriptionsPanel}
-                >
-                  Ver todas
-                  <i className="fa-solid fa-users" aria-hidden="true"></i>
-                </button>
-              </div>
-              <div className={styles.sourceList}>
-                {HOME_SOURCES.map((source) => (
-                  <button
-                    key={source.id}
-                    type="button"
-                    className={styles.sourceItem}
-                    onClick={() => handleProfileOpen(source)}
-                    aria-label={`Abrir perfil de ${source.displayName}`}
-                  >
-                    <span className={styles.sourceAvatar} aria-hidden="true">
-                      {source.initials}
-                    </span>
-                    <div className={styles.sourceMeta}>
-                      <span className={styles.sourceName}>{source.displayName}</span>
-                      <span className={styles.sourceHandle}>{source.handle}</span>
-                    </div>
-                    <span className={styles.sourceAction}>Ver perfil</span>
-                  </button>
-                ))}
-              </div>
-            </section>
+            {/* Panel unificado de fuentes destacadas con biografías breves. */}
+            <FeaturedSourcesPanel
+              title="Fuentes destacadas"
+              titleId="home-featured-sources-title"
+              items={HOME_SOURCES}
+              headerActionLabel="Ver todas"
+              onHeaderAction={handleOpenSubscriptionsPanel}
+              onItemClick={handleProfileOpen}
+            />
 
           </aside>
         </div>

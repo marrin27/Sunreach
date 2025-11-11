@@ -11,18 +11,10 @@
   --three-column-main-gap: 24px;
   --three-column-aside-gap: 24px;
   /*
-   * Desactivamos el scroll interno del layout para que el documento recupere el
-   * desplazamiento global, replicando el comportamiento de la vista Explorar y
-   * evitando la barra lateral adicional que el usuario señalaba.
+   * Recuperamos la configuración base del layout compartido para mantener el
+   * ancho exacto de la columna principal dentro del sistema de tres columnas.
    */
-  height: auto;
   min-height: 0;
-  overflow: visible;
-  overflow-y: visible;
-  padding-right: 0;
-  scrollbar-gutter: auto;
-  overscroll-behavior: auto;
-  -webkit-overflow-scrolling: auto;
 }
 
 /* El buscador queda pegado a las tarjetas para replicar el lateral original. */
@@ -33,24 +25,6 @@
 /* Ajusta el gap del aside para que el buscador quede pegado al siguiente bloque. */
 .asideRail {
   --three-column-aside-gap: 4px;
-}
-
-.insightCard {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: 24px;
-  border: 1px solid var(--border-color);
-  border-radius: 28px;
-  background-color: #ffffff;
-  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.08);
-}
-
-.insightHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
 }
 
 .trendPanel {
@@ -69,36 +43,6 @@
   justify-content: space-between;
   gap: 16px;
   padding: 20px 24px;
-}
-
-.insightTitle {
-  margin: 0;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--secondary-color);
-}
-
-.insightLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #2563eb;
-  text-decoration: none;
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-}
-
-.insightLink:hover,
-.insightLink:focus-visible {
-  text-decoration: underline;
-}
-
-.insightLink i {
-  font-size: 0.85rem;
 }
 
 /* Lista compacta sin huecos para replicar el módulo original de tendencias. */
@@ -133,84 +77,6 @@
 
 .trendMeta {
   font-size: 0.9rem;
-}
-
-.sourceList {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.sourceItem {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 14px;
-  align-items: center;
-  padding: 0;
-  border: none;
-  background: none;
-  text-align: left;
-  cursor: pointer;
-}
-
-.sourceItem:focus-visible {
-  outline: 3px solid rgba(37, 99, 235, 0.32);
-  border-radius: 999px;
-  outline-offset: 4px;
-}
-
-.sourceAvatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  font-weight: 700;
-  color: #ffffff;
-  background-color: var(--avatar-color, #2563eb);
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
-}
-
-.sourceMeta {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.sourceName {
-  font-size: 0.98rem;
-  font-weight: 600;
-  color: var(--secondary-color);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.sourceHandle {
-  font-size: 0.85rem;
-  color: var(--muted-text);
-}
-
-.sourceAction {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px 16px;
-  border: 1.5px solid #2563eb; /* Borde azul corporativo constante en las acciones de fuente */
-  border-radius: 999px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: #2563eb; /* Azul corporativo unificado */
-  background-color: #ffffff; /* Fondo blanco solicitado para realzar el contorno azul */
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.sourceItem:hover .sourceAction,
-.sourceItem:focus-visible .sourceAction {
-  border-color: #2563eb; /* Refuerza el borde azul durante hover/focus */
-  background-color: rgba(37, 99, 235, 0.16);
 }
 
 .bulletinList {
