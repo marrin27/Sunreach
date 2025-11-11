@@ -159,7 +159,12 @@ export default function SiguiendoPage({
   };
 
   const handleAddNews = () => {
-    onRequestAddNews?.();
+    const snapshot = rememberFollowingState();
+    onRequestAddNews?.({
+      originView: "following",
+      originSection: "Siguiendo",
+      stateSnapshot: snapshot,
+    });
   };
 
   const handleLogout = () => {

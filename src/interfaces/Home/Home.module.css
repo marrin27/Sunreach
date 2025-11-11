@@ -199,27 +199,18 @@
   justify-content: center;
   padding: 8px 16px;
   border: 1.5px solid #2563eb; /* Borde azul corporativo constante en las acciones de fuente */
-  border: 1.5px solid #2563eb; /* Borde azul corporativo constante en las acciones de fuente */
   border-radius: 999px;
   font-size: 0.88rem;
   font-weight: 600;
   color: #2563eb; /* Azul corporativo unificado */
-<<<<<<< HEAD
-  background-color: #ffffff; /* Fondo blanco solicitado para los botones de fuente */
-  color: #2563eb; /* Azul corporativo unificado */
-  background-color: #ffffff; /* Fondo blanco solicitado para los botones de fuente */
-=======
   background-color: rgba(37, 99, 235, 0.08);
->>>>>>> 7566095 (Align project blues with brand color)
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .sourceItem:hover .sourceAction,
 .sourceItem:focus-visible .sourceAction {
-  transform: translateY(-1px);
-  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.16);
   border-color: #2563eb; /* Refuerza el borde azul durante hover/focus */
-  border-color: #2563eb; /* Refuerza el borde azul durante hover/focus */
+  background-color: rgba(37, 99, 235, 0.16);
 }
 
 .bulletinList {
@@ -254,10 +245,6 @@
   font-size: 0.85rem;
   font-weight: 600;
   color: #2563eb; /* Azul corporativo unificado */
-<<<<<<< HEAD
-  color: #2563eb; /* Azul corporativo unificado */
-=======
->>>>>>> 7566095 (Align project blues with brand color)
   text-decoration: none;
   background: none;
   border: none;
@@ -371,28 +358,20 @@
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
   position: relative;
   z-index: 0;
 }
 
 .subscriptionItem:hover,
 .subscriptionItem:focus-visible {
-  transform: translateY(-1px);
   background: rgba(37, 99, 235, 0.18); /* Azul corporativo unificado */
-<<<<<<< HEAD
-  background: rgba(37, 99, 235, 0.18); /* Azul corporativo unificado */
-=======
->>>>>>> 7566095 (Align project blues with brand color)
-  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.2);
   outline: none;
 }
 
 .subscriptionItem:hover .subscriptionAvatar,
 .subscriptionItem:focus-visible .subscriptionAvatar {
   filter: brightness(1.1);
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.32);
 }
 
 .subscriptionItemActive {
@@ -447,6 +426,7 @@
   font-size: 0.75rem;
 }
 
+
 .subscriptionAllButton {
   display: inline-flex;
   flex-direction: column;
@@ -455,16 +435,13 @@
   padding: 10px 12px;
   min-width: 72px;
   border: 1.5px solid #2563eb; /* Borde azul corporativo permanente para el botón "Ver todo" */
-  border: 1.5px solid #2563eb; /* Borde azul corporativo permanente para el botón "Ver todo" */
   border-radius: 18px;
-  background: #ffffff; /* Fondo blanco solicitado para realzar el contorno azul */
   background: #ffffff; /* Fondo blanco solicitado para realzar el contorno azul */
   color: #2563eb;
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease,
-    background-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .subscriptionAllButton i {
@@ -473,14 +450,9 @@
 
 .subscriptionAllButton:hover,
 .subscriptionAllButton:focus-visible {
-  transform: translateY(-1px);
-  background: #ffffff; /* Mantiene el fondo blanco durante la interacción */
-  border-color: #2563eb; /* Reafirma el borde azul al pasar el cursor o enfocar */
-  color: #2563eb; /* Conserva el texto azul incluso en hover */
-  background: #ffffff; /* Mantiene el fondo blanco durante la interacción */
-  border-color: #2563eb; /* Reafirma el borde azul al pasar el cursor o enfocar */
-  color: #0f172a;
-  box-shadow: 0 12px 20px rgba(37, 99, 235, 0.25);
+  background: rgba(37, 99, 235, 0.12);
+  border-color: #2563eb;
+  color: #2563eb;
   outline: none;
 }
 
@@ -497,10 +469,6 @@
   border-bottom: 1px solid rgba(37, 99, 235, 0.15);
   background: rgba(37, 99, 235, 0.08);
   color: #2563eb; /* Azul corporativo unificado */
-<<<<<<< HEAD
-  color: #2563eb; /* Azul corporativo unificado */
-=======
->>>>>>> 7566095 (Align project blues with brand color)
   font-size: 0.9rem;
 }
 
@@ -542,35 +510,8 @@
 }
 
 .modalClose {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid transparent; /* Borde invisible para estabilizar el botón antes del contorno azul */
-  border: 1px solid transparent; /* Borde invisible para estabilizar el botón antes del contorno azul */
-  border-radius: 999px;
-  font-size: 1.2rem;
-  color: var(--secondary-color);
-  background: transparent;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-.modalClose:hover,
-.modalClose:focus-visible {
-  color: #2563eb; /* Azul corporativo unificado */
-<<<<<<< HEAD
-  background-color: #ffffff; /* Fondo blanco solicitado para el cierre del modal */
-  border-color: transparent; /* Se elimina el borde visible al interactuar con la "x" */
-  color: #2563eb; /* Azul corporativo unificado */
-  background-color: #ffffff; /* Fondo blanco solicitado para el cierre del modal */
-  border: 1px solid #2563eb; /* Borde azul corporativo visible al interactuar */
-=======
-  background-color: rgba(37, 99, 235, 0.1);
->>>>>>> 7566095 (Align project blues with brand color)
-  transform: rotate(90deg);
-  outline: none;
+  --icon-button-size: 36px;
+  --icon-button-icon-size: 1.2rem;
 }
 
 /* ========================================
@@ -672,10 +613,6 @@
   text-transform: uppercase;
   color: #ffffff;
   background: linear-gradient(135deg, #2563eb, #2563eb); /* Azul corporativo unificado */
-<<<<<<< HEAD
-  background: linear-gradient(135deg, #2563eb, #2563eb); /* Azul corporativo unificado */
-=======
->>>>>>> 7566095 (Align project blues with brand color)
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.2);
 }
 
@@ -865,42 +802,52 @@
   gap: 8px;
 }
 
-.composerLinkActions button {
+.composerLinkCancel {
   padding: 8px 16px;
+  border: 1px solid rgba(148, 163, 184, 0.6);
   border-radius: 999px;
+  background: transparent;
+  color: #0f172a;
   font-weight: 600;
   font-size: 0.9rem;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.composerLinkActions button:first-of-type {
-  border: 1px solid rgba(15, 23, 42, 0.15);
-  background: transparent;
-  color: var(--secondary-color);
-}
-
-.composerLinkActions button:first-of-type:hover,
-.composerLinkActions button:first-of-type:focus-visible {
-  background-color: rgba(15, 23, 42, 0.05);
+.composerLinkCancel:hover,
+.composerLinkCancel:focus-visible {
+  color: #2563eb;
+  border-color: rgba(37, 99, 235, 0.45);
+  background-color: rgba(37, 99, 235, 0.08);
   outline: none;
 }
 
-.composerLinkActions button:last-of-type {
-  border: none;
-  background: var(--button-primary-gradient, #2563eb);
-  color: var(--button-primary-text-color, #ffffff);
+.composerLinkCancel:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  border-color: rgba(148, 163, 184, 0.4);
 }
 
-.composerLinkActions button:last-of-type:disabled {
+.composerLinkConfirm {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: none;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.composerLinkConfirm:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.composerLinkActions button:last-of-type:hover:not(:disabled),
-.composerLinkActions button:last-of-type:focus-visible:not(:disabled) {
-  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
-  background-color: #2563eb; /* Azul corporativo unificado */
+.composerLinkConfirm:hover:not(:disabled),
+.composerLinkConfirm:focus-visible:not(:disabled) {
+  background: #1d4ed8;
   outline: none;
 }
 
@@ -1063,7 +1010,7 @@
   background-color: rgba(148, 163, 184, 0.12);
   color: #475569;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease,
+  transition: background-color 0.2s ease, color 0.2s ease,
     border-color 0.2s ease;
 }
 
@@ -1076,30 +1023,19 @@
   color: #2563eb; /* Azul corporativo unificado */
   background-color: rgba(148, 163, 184, 0.2);
   border-color: rgba(148, 163, 184, 0.6);
-  transform: translateY(-1px);
   outline: none;
 }
 
 .composerActionButtonRequired {
-<<<<<<< HEAD
-  border: 1.5px solid #2563eb; /* Borde azul corporativo para destacar las acciones obligatorias */
-  background: #ffffff; /* Fondo blanco solicitado para las acciones obligatorias */
-=======
   border: none;
   background: rgba(37, 99, 235, 0.16);
->>>>>>> 7566095 (Align project blues with brand color)
   color: #2563eb; /* Azul corporativo unificado */
 }
 
 .composerActionButtonRequired:hover,
 .composerActionButtonRequired:focus-visible {
   color: #2563eb; /* Azul corporativo unificado */
-<<<<<<< HEAD
-  background: #ffffff; /* Mantiene el fondo blanco en estados interactivos */
-  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18); /* Halo azul suave que sustituye al fondo translúcido */
-=======
   background: rgba(37, 99, 235, 0.28);
->>>>>>> 7566095 (Align project blues with brand color)
 }
 
 .composerActionButtonOptional {
@@ -1113,13 +1049,7 @@
 }
 
 .composerActionButtonRequired[aria-pressed="true"] {
-<<<<<<< HEAD
-  background: #ffffff; /* Fondo blanco constante incluso cuando la acción está activa */
-  border-color: #2563eb; /* Mantiene el borde azul corporativo en el estado presionado */
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22); /* Resalta el estado activo sin teñir el fondo */
-=======
   background: rgba(37, 99, 235, 0.36);
->>>>>>> 7566095 (Align project blues with brand color)
   color: #2563eb; /* Azul corporativo unificado */
 }
 
@@ -1136,14 +1066,12 @@
   font-weight: 700;
   font-size: 0.95rem;
   cursor: pointer;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .composerSubmit:hover,
 .composerSubmit:focus-visible {
-  background-color: #2563eb; /* Azul corporativo unificado */
-  box-shadow: 0 18px 32px rgba(37, 99, 235, 0.35);
-  transform: translateY(-1px);
+  background-color: #1d4ed8;
   outline: none;
 }
 
@@ -1151,8 +1079,6 @@
 .composerSubmit[aria-disabled="true"] {
   cursor: not-allowed;
   opacity: 0.6;
-  box-shadow: none;
-  transform: none;
   pointer-events: none;
 }
 
@@ -1203,19 +1129,8 @@
 }
 
 .commentModalClose {
-  border: none;
-  background: transparent;
-  color: var(--secondary-color);
-  font-size: 1.35rem;
-  cursor: pointer;
-  transition: transform 0.2s ease, color 0.2s ease;
-}
-
-.commentModalClose:hover,
-.commentModalClose:focus-visible {
-  color: #2563eb; /* Azul corporativo unificado */
-  transform: scale(1.08);
-  outline: none;
+  --icon-button-size: 34px;
+  --icon-button-icon-size: 1.35rem;
 }
 
 .commentModalBody {
@@ -1324,28 +1239,20 @@
   border-radius: 999px;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease,
-    color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .commentModalSecondary {
   border: 1px solid rgba(148, 163, 184, 0.6);
   background-color: #ffffff;
   color: #0f172a;
-  box-shadow: none;
 }
 
 .commentModalSecondary:hover,
 .commentModalSecondary:focus-visible {
   color: #2563eb; /* Azul corporativo unificado */
-<<<<<<< HEAD
-  border: 1px solid #2563eb; /* Borde azul corporativo durante hover/focus */
-  background-color: #ffffff; /* Fondo blanco solicitado para el botón secundario del modal */
-=======
   border-color: rgba(37, 99, 235, 0.45);
   background-color: rgba(37, 99, 235, 0.08); /* Azul corporativo unificado */
->>>>>>> 7566095 (Align project blues with brand color)
-  transform: translateY(-1px);
   outline: none;
 }
 
@@ -1353,28 +1260,22 @@
   opacity: 0.55;
   cursor: not-allowed;
   border-color: rgba(148, 163, 184, 0.4);
-  transform: none;
 }
 
 .commentModalPrimary {
   background: var(--button-primary-gradient, #2563eb);
   color: var(--button-primary-text-color, #ffffff);
-  box-shadow: 0 16px 32px rgba(37, 99, 235, 0.25);
 }
 
 .commentModalPrimary:hover,
 .commentModalPrimary:focus-visible {
-  transform: translateY(-1px);
-  box-shadow: 0 20px 42px rgba(37, 99, 235, 0.32);
-  background-color: #2563eb; /* Azul corporativo unificado */
+  background-color: #1d4ed8;
   outline: none;
 }
 
 .commentModalPrimary:disabled {
   opacity: 0.55;
   cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
 }
 
 /* ========================================

@@ -279,7 +279,18 @@ export default function ExplorePage({
   };
 
   const handleAddNews = () => {
-    onRequestAddNews?.();
+    const snapshot = rememberExploreState();
+    const requestOptions = {
+      originView: "explore",
+      originSection: "Explorar",
+      stateSnapshot: snapshot,
+    };
+
+    if (isSearchActive) {
+      requestOptions.searchQuery = submittedQuery;
+    }
+
+    onRequestAddNews?.(requestOptions);
   };
 
   // Construimos las entradas del menú contextual combinando los atajos

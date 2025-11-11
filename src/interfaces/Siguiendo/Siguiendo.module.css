@@ -544,7 +544,7 @@
   height: 40px;
   padding: 0 20px;
   border-radius: 999px;
-  border: 1px solid rgba(15, 23, 42, 0.18);
+  border: 1px solid rgba(148, 163, 184, 0.6);
   background-color: transparent;
   color: var(--secondary-color);
   font-weight: 600;
@@ -555,8 +555,8 @@
 
 .confirmSecondaryButton:hover,
 .confirmSecondaryButton:focus-visible {
-  background-color: rgba(15, 23, 42, 0.06);
-  border-color: rgba(37, 99, 235, 0.35);
+  background-color: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.45);
   color: #2563eb; /* Azul corporativo unificado */
   outline: none;
 }
@@ -574,14 +574,11 @@
   font-weight: 600;
   font-size: 0.98rem;
   cursor: pointer;
-  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.28);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .confirmPrimaryButton:hover,
 .confirmPrimaryButton:focus-visible {
-  transform: translateY(-1px);
-  background-color: #2563eb; /* Azul corporativo unificado */
-  box-shadow: 0 18px 34px rgba(37, 99, 235, 0.3);
+  background-color: #1d4ed8;
   outline: none;
 }
