@@ -170,8 +170,8 @@
   background-color: rgba(15, 23, 42, 0.08);
   color: var(--secondary-color);
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease,
-    border-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .profileToggle[data-active="true"] {
@@ -183,10 +183,9 @@
 
 .profileToggle:hover,
 .profileToggle:focus-visible {
-  transform: translateY(-1px);
   outline: none;
   border-color: #2563eb; /* Mantiene el contorno azul durante hover/focus */
-  box-shadow: 0 14px 34px rgba(37, 99, 235, 0.22);
+  background-color: #ffffff;
 }
 
 .profileToggle[disabled] {
@@ -212,9 +211,8 @@
   font-size: 0.98rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: none; /* Estado base sin sombra como se solicitó */
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease,
-    color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 /* === Estado: siguiendo === */
@@ -231,7 +229,7 @@
   background-color: #ef4444;
   color: #ffffff;
   border-color: #ef4444;
-  box-shadow: 0 14px 30px rgba(239, 68, 68, 0.35);
+  outline: none;
 }
 
 /* === Textos dinámicos === */
@@ -258,9 +256,7 @@
 /* === Hover cuando aún no se sigue === */
 .profileFollowButton:hover:not([data-following="true"]),
 .profileFollowButton:focus-visible:not([data-following="true"]) {
-  transform: translateY(-1px);
-  background-color: #2563eb; /* Azul corporativo unificado */
-  box-shadow: 0 18px 34px rgba(37, 99, 235, 0.3);
+  background-color: #1d4ed8;
   outline: none;
 }
 

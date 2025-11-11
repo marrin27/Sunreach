@@ -7,13 +7,16 @@
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
+  gap: 6px;
+  padding: 4px 12px;
   border-radius: 999px;
+  border: none;
+  font-size: 0.85rem;
   font-weight: 600;
+  line-height: 1;
   background-color: #2563eb;
   color: #ffffff;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .chipInteractive {
@@ -30,16 +33,6 @@
   cursor: default;
 }
 
-/*
- * Variante estática reutilizada por las coberturas destacadas del perfil. El
- * estilo reproduce el antiguo ProfileTags para evitar duplicar definiciones.
- */
-.chipStatic {
-  background: rgba(37, 99, 235, 0.12);
-  color: #2563eb;
-  cursor: default;
-}
-
 .label {
   pointer-events: none;
 }
@@ -48,8 +41,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border-radius: 999px;
   border: none;
   background-color: rgba(255, 255, 255, 0.18);
@@ -139,23 +132,6 @@
 .confirmButton:disabled {
   opacity: 0.6;
   cursor: not-allowed;
-}
-
-/*
- * Contenedor reutilizable para mostrar listas de chips visuales en las fichas
- * del perfil. Se replica la estructura flex del antiguo módulo ProfileTags.
- */
-.chipList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.chipListItem {
-  display: inline-flex;
 }
 
 /*

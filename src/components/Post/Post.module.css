@@ -112,22 +112,6 @@
   color: var(--muted-text, #657786);
 }
 
-.postTone {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  background: var(
-    --button-primary-gradient,
-    linear-gradient(135deg, #0f172a, #2563eb)
-  );
-  color: var(--button-primary-text-color, #ffffff);
-}
 
 .postText {
   color: #0f172a;
