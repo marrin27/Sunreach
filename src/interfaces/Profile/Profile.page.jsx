@@ -1311,34 +1311,34 @@ export default function ProfilePage({
                           Añade tus coberturas más relevantes.
                         </p>
                       ) : (
-                        <div className={styles.coverTagList}>
+                        <ul className={tagChipStyles.chipList}>
                           {currentCoverTags.map((tag, index) => {
                             const isEditingTag = editingTagIndex === index;
                             const label = tag?.trim() ?? "";
                             // Cada cobertura utiliza el mismo TagChip reutilizable para conservar las interacciones consistentes.
                             return (
-                              <TagChip
-                                key={`editable-tag-${index}`}
-                                className={styles.coverTagItem}
-                                label={label || "Cobertura"}
-                                isEditing={isEditingTag}
-                                draftValue={tagDraft}
-                                onDraftChange={setTagDraft}
-                                onConfirm={handleConfirmCoverTag}
-                                onCancel={handleCancelCoverTagEditing}
-                                onRemove={() => handleRemoveCoverTag(index)}
-                                onEditRequest={() => handleStartEditingCoverTag(index)}
-                                placeholder="Cobertura..."
-                                maxLength={80}
-                                confirmLabel="Guardar"
-                                cancelLabel="Cancelar"
-                                removeAriaLabel={`Eliminar cobertura ${label || index + 1}`}
-                                chipAriaLabel={`Haz clic para editar la cobertura ${label || index + 1}`}
-                                inputRef={isEditingTag ? coverTagInputRef : undefined}
-                              />
+                              <li key={`editable-tag-${index}`} className={tagChipStyles.chipListItem}>
+                                <TagChip
+                                  label={label || "Cobertura"}
+                                  isEditing={isEditingTag}
+                                  draftValue={tagDraft}
+                                  onDraftChange={setTagDraft}
+                                  onConfirm={handleConfirmCoverTag}
+                                  onCancel={handleCancelCoverTagEditing}
+                                  onRemove={() => handleRemoveCoverTag(index)}
+                                  onEditRequest={() => handleStartEditingCoverTag(index)}
+                                  placeholder="Cobertura..."
+                                  maxLength={80}
+                                  confirmLabel="Guardar"
+                                  cancelLabel="Cancelar"
+                                  removeAriaLabel={`Eliminar cobertura ${label || index + 1}`}
+                                  chipAriaLabel={`Haz clic para editar la cobertura ${label || index + 1}`}
+                                  inputRef={isEditingTag ? coverTagInputRef : undefined}
+                                />
+                              </li>
                             );
                           })}
-                        </div>
+                        </ul>
                       )}
                     </div>
                   </div>
