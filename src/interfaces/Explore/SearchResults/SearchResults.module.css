@@ -35,27 +35,8 @@
 }
 
 .backButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 1px solid transparent;
-  background-color: rgba(15, 23, 42, 0.08);
-  color: var(--secondary-color);
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease,
-    background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.backButton:hover,
-.backButton:focus-visible {
-  transform: translateY(-1px);
-  background-color: #ffffff; /* Fondo blanco solicitado para el control de retroceso */
-  border: 1px solid #2563eb; /* Borde azul corporativo durante hover/focus */
-  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.18);
-  outline: none;
+  --icon-button-size: 42px;
+  --icon-button-icon-size: 1.1rem;
 }
 
 /* Cabecera donde conviven los titulares y la navegación clásica de pestañas. */
@@ -187,13 +168,13 @@
   color: #ffffff;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .followButton:hover,
 .followButton:focus-visible {
-  transform: translateY(-1px);
-  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.22);
+  background: #1d4ed8;
   outline: none;
 }
 

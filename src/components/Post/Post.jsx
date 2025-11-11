@@ -1,6 +1,7 @@
 import PostActions from "./PostActions";
 import PostComments from "./PostComments";
 import styles from "./Post.module.css";
+import TagChip from "../TagChip";
 import { formatAbsoluteTime } from "../../shared/utils/date";
 
 // Genera un avatar determinista basado en el identificador del perfil cuando no
@@ -117,11 +118,7 @@ export default function Post({
             <span className={styles.handle}>{post.handle}</span>
           </button>
           <span className={styles.time}>· {post.time}</span>
-          {post.tone ? (
-            <span className={styles.postTone} aria-label={`Categoría ${post.tone}`}>
-              {post.tone}
-            </span>
-          ) : null}
+          {post.tone ? <TagChip label={post.tone} variant="static" /> : null}
         </header>
         <p className={styles.postText}>{post.text}</p>
         {post.media ? (

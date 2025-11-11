@@ -3,22 +3,34 @@
  * estados posibles (editor + pastilla) y centraliza el tratamiento de marca
  * para que Home y Profile mantengan el mismo aspecto.
  */
+
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
+  gap: 6px;
+  padding: 4px 12px;
   border-radius: 999px;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1;
   background-color: #2563eb;
   color: #ffffff;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.chip:focus-visible {
+.chipInteractive {
+  cursor: pointer;
+}
+
+.chipInteractive:hover,
+.chipInteractive:focus-visible {
+  background-color: #1d4ed8;
   outline: none;
-  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.35);
+}
+
+.chipStatic {
+  cursor: default;
 }
 
 .label {
@@ -31,19 +43,18 @@
   justify-content: center;
   width: 22px;
   height: 22px;
-  border-radius: 50%;
-  border: 1px solid #2563eb;
-  background-color: #ffffff;
-  color: #2563eb;
+  border-radius: 999px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .remove:hover,
 .remove:focus-visible {
   outline: none;
-  transform: translateY(-1px);
-  box-shadow: 0 8px 16px rgba(37, 99, 235, 0.22);
+  background-color: rgba(255, 255, 255, 0.28);
 }
 
 .editor {
@@ -74,41 +85,68 @@
   gap: 8px;
 }
 
-.actions button {
+.cancelButton {
   padding: 6px 16px;
+  border: 1px solid rgba(148, 163, 184, 0.6);
   border-radius: 999px;
+  background: transparent;
+  color: #0f172a;
   font-weight: 600;
   font-size: 0.85rem;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease,
-    border-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.actions button:first-of-type {
-  border: 1px solid rgba(15, 23, 42, 0.15);
-  background: transparent;
-  color: var(--secondary-color, #0f172a);
-}
-
-.actions button:first-of-type:hover,
-.actions button:first-of-type:focus-visible {
-  background-color: rgba(15, 23, 42, 0.05);
+.cancelButton:hover,
+.cancelButton:focus-visible {
+  color: #2563eb;
+  border-color: rgba(37, 99, 235, 0.45);
+  background-color: rgba(37, 99, 235, 0.08);
   outline: none;
 }
 
-.actions button:last-of-type {
+.cancelButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  border-color: rgba(148, 163, 184, 0.4);
+}
+
+.confirmButton {
+  padding: 6px 16px;
+  border-radius: 999px;
   border: none;
   background: #2563eb;
   color: #ffffff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.actions button:last-of-type:disabled {
+.confirmButton:hover,
+.confirmButton:focus-visible {
+  background: #1d4ed8;
+  outline: none;
+}
+
+.confirmButton:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.actions button:last-of-type:hover:not(:disabled),
-.actions button:last-of-type:focus-visible:not(:disabled) {
-  outline: none;
-  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
+/*
+ * Contenedor reutilizable para mostrar listas de chips visuales en las fichas
+ * del perfil. Se replica la estructura flex del antiguo módulo ProfileTags.
+ */
+.chipList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chipListItem {
+  display: inline-flex;
 }
