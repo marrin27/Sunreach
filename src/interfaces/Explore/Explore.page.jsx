@@ -11,6 +11,7 @@ import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./Explore.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
+import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import SearchResultsView from "./SearchResults";
 import {
   communityVoices,
@@ -693,46 +694,27 @@ export default function ExplorePage({
             className={`${threeColumnStyles.threeColumnAside} ${styles.rightRail}`.trim()}
             aria-label="Comunidad"
           >
-            <section className={styles.panel}>
-              <h2 className={styles.panelTitle}>Creadoras destacadas</h2>
-              <ul className={styles.voiceList}>
-                {communityVoices.map((voice) => (
-                  <li key={voice.id} className={styles.voiceItem}>
-                    <button
-                      type="button"
-                      className={styles.voiceProfileButton}
-                      onClick={() =>
-                        handleProfileOpen({
-                          displayName: voice.name,
-                          handle: voice.handle,
-                          initials: getInitials(voice.name),
-                        })
-                      }
-                      aria-label={`Abrir perfil de ${voice.name}`}
-                    >
-                      <span
-                        className={styles.voiceAvatar}
-                        aria-hidden="true"
-                        style={{ "--voice-accent": voice.accent }}
-                      >
-                        {getInitials(voice.name)}
-                      </span>
-                      <div className={styles.voiceInfo}>
-                        <span className={styles.voiceName}>{voice.name}</span>
-                        <span className={styles.voiceHandle}>{voice.handle}</span>
-                        <p className={styles.voiceBio}>{voice.bio}</p>
-                      </div>
-                    </button>
-                    <button type="button" className={styles.voiceAction}>
-                      Seguir
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              <button type="button" className={styles.showMoreLink}>
-                Ver todas las recomendaciones
-              </button>
-            </section>
+            {/* El aside emplea el nuevo panel de fuentes destacadas para unificar diseño. */}
+            <FeaturedSourcesPanel
+              title="Fuentes destacadas"
+              titleId="explore-featured-sources-title"
+              items={communityVoices.map((voice) => ({
+                id: voice.id,
+                displayName: voice.name,
+                handle: voice.handle,
+                initials: getInitials(voice.name),
+                description: voice.bio,
+                avatarColor: voice.accent,
+              }))}
+              headerActionLabel="Ver todas las recomendaciones"
+              onItemClick={(item) =>
+                handleProfileOpen({
+                  displayName: item.displayName,
+                  handle: item.handle,
+                  initials: item.initials,
+                })
+              }
+            />
           </aside>
         </div>
       </div>

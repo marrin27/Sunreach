@@ -17,6 +17,7 @@ import { PostDetailPanel } from "../../../components/PostDetailPanel";
 import { NavigationSidebar } from "../../../components/NavigationSidebar";
 import { TabsNav } from "../../../components/TabsNav";
 import IconButton from "../../../components/IconButton";
+import FeaturedSourcesPanel from "../../../components/FeaturedSourcesPanel";
 import { communityVoices } from "../../../shared/data/explore";
 import { getInitials } from "../../../shared/utils/trends";
 
@@ -417,46 +418,27 @@ export default function SearchResultsView({
             className={`${threeColumnStyles.threeColumnAside} ${exploreStyles.rightRail}`.trim()}
             aria-label="Comunidad"
           >
-            <section className={exploreStyles.panel}>
-              <h2 className={exploreStyles.panelTitle}>Creadoras destacadas</h2>
-              <ul className={exploreStyles.voiceList}>
-                {communityVoices.map((voice) => (
-                  <li key={voice.id} className={exploreStyles.voiceItem}>
-                    <button
-                      type="button"
-                      className={exploreStyles.voiceProfileButton}
-                      onClick={() =>
-                        handleProfileOpen({
-                          displayName: voice.name,
-                          handle: voice.handle,
-                          initials: getInitials(voice.name),
-                        })
-                      }
-                      aria-label={`Abrir perfil de ${voice.name}`}
-                    >
-                      <span
-                        className={exploreStyles.voiceAvatar}
-                        aria-hidden="true"
-                        style={{ "--voice-accent": voice.accent }}
-                      >
-                        {getInitials(voice.name)}
-                      </span>
-                      <div className={exploreStyles.voiceInfo}>
-                        <span className={exploreStyles.voiceName}>{voice.name}</span>
-                        <span className={exploreStyles.voiceHandle}>{voice.handle}</span>
-                        <p className={exploreStyles.voiceBio}>{voice.bio}</p>
-                      </div>
-                    </button>
-                    <button type="button" className={exploreStyles.voiceAction}>
-                      Seguir
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              <button type="button" className={exploreStyles.showMoreLink}>
-                Ver todas las recomendaciones
-              </button>
-            </section>
+            {/* Reutilizamos el panel de fuentes destacadas para los resultados de búsqueda. */}
+            <FeaturedSourcesPanel
+              title="Fuentes destacadas"
+              titleId="explore-search-featured-sources-title"
+              items={communityVoices.map((voice) => ({
+                id: voice.id,
+                displayName: voice.name,
+                handle: voice.handle,
+                initials: getInitials(voice.name),
+                description: voice.bio,
+                avatarColor: voice.accent,
+              }))}
+              headerActionLabel="Ver todas las recomendaciones"
+              onItemClick={(item) =>
+                handleProfileOpen({
+                  displayName: item.displayName,
+                  handle: item.handle,
+                  initials: item.initials,
+                })
+              }
+            />
           </aside>
         </div>
       </div>
