@@ -1304,6 +1304,7 @@ export default function ProfilePage({
                           <i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir
                         </button>
                       </div>
+                    </div>
 
                     <div className={styles.coverTagEditor}>
                       {currentCoverTags.length === 0 ? (
@@ -1343,7 +1344,6 @@ export default function ProfilePage({
                     </div>
                   </div>
 
-                </div>
 
                 {/*
                  * Pie del modal que replica las acciones primarias/secundarias del resto de ventanas
