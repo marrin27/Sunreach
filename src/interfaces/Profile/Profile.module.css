@@ -1065,7 +1065,12 @@
 }
 
 .coverTagItem {
-  display: flex;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  width: fit-content;
+  max-width: 100%;
 }
 
 .coverTagInlineEditor {
@@ -1141,18 +1146,31 @@
   gap: 6px;
   padding: 4px 12px;
   border-radius: 999px;
-  background-color: #2563eb;
-  color: #ffffff;
+  background-color: #2563eb; /* mismo azul */
+  color: #ffffff; /* texto blanco */
   font-weight: 600;
   font-size: 0.85rem;
   line-height: 1;
+  border: none;
 }
 
+.coverTagChip .coverTagLabel {
+  color: inherit;
+}
 
-.coverTagChip:focus-visible {
+.coverTagChip .coverTagRemove {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.18);
+  border: none;
+  transition: background-color 0.2s ease;
+}
+
+.coverTagChip .coverTagRemove:hover,
+.coverTagChip .coverTagRemove:focus-visible {
+  background-color: rgba(255, 255, 255, 0.28);
   outline: none;
-  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.4);
 }
+
 
 .coverTagLabel {
   pointer-events: none;
@@ -1170,13 +1188,6 @@
   color: currentColor;
   cursor: pointer;
   transition: background-color 0.2s ease;
-}
-
-.coverTagRemove:hover,
-.coverTagRemove:focus-visible {
-  background-color: #ffffff; /* Fondo blanco solicitado para la acción de eliminar etiqueta */
-  border: 1px solid #2563eb; /* Borde azul corporativo que sustituye al resaltado translúcido */
-  outline: none;
 }
 
 /* Modal de confirmación reutilizado para dejar de seguir dentro del perfil. */
