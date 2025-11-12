@@ -23,8 +23,10 @@
   min-height: 0;
 }
 
+
 .threeColumnAside {
   --three-column-aside-stick-top: var(--layout-offset, 8px);
+  --three-column-aside-offset: 0px;
   position: static;
   box-sizing: border-box;
   /*
