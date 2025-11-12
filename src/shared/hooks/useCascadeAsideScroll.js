@@ -2,12 +2,14 @@ import { useEffect } from "react";
 import threeColumnStyles from "../styles/ThreeColumnLayout.module.css";
 
 /**
- * Sincroniza el comportamiento de desplazamiento entre la columna principal y
- * el aside para que ambos viajen juntos hasta que el aside agota su contenido.
+ * Sincroniza el desplazamiento entre la columna principal y el aside para que
+ * ambos se desplacen juntos hasta que la columna secundaria agota su contenido.
  *
- * Mientras la persona usuaria avanza por la vista, el aside permanece en flujo
- * normal (scrolla junto al main). Cuando la altura visible ya no permite mostrar
- * el resto del aside, se activa una clase pegajosa que lo fija en pantalla.
+ * En lugar de fijarlo con `position: sticky`, el hook incrementa progresivamente
+ * el padding superior del aside para acompañar al main. Una vez que la altura
+ * visible ya no permite mostrar más contenido del lateral, el padding se
+ * mantiene en el máximo necesario, evitando el salto brusco al fijar la posición
+ * y permitiendo que el main siga avanzando en solitario.
  */
 export function useCascadeAsideScroll(regionRef) {
   useEffect(() => {
@@ -31,6 +33,7 @@ export function useCascadeAsideScroll(regionRef) {
       region.scrollHeight > region.clientHeight ? region : window;
 
     let stickThreshold = 0;
+    let lastAppliedOffset = -1;
 
     const computeStickThreshold = () => {
       const computedStyles = getComputedStyle(asideColumn);
@@ -50,46 +53,53 @@ export function useCascadeAsideScroll(regionRef) {
       stickThreshold = Math.max(0, asideHeight - (availableViewport - stickTop));
     };
 
-    const updatePinnedState = () => {
+    const updateAsideOffset = () => {
       const currentScrollTop =
         resolvedScrollHost === window ? window.scrollY : region.scrollTop;
 
-      if (currentScrollTop >= stickThreshold) {
-        asideColumn.classList.add(threeColumnStyles.threeColumnAsidePinned);
-      } else {
-        asideColumn.classList.remove(threeColumnStyles.threeColumnAsidePinned);
+      const clampedOffset = Math.min(
+        Math.max(currentScrollTop, 0),
+        stickThreshold
+      );
+
+      if (clampedOffset !== lastAppliedOffset) {
+        asideColumn.style.setProperty(
+          "--three-column-aside-offset",
+          `${clampedOffset}px`
+        );
+        lastAppliedOffset = clampedOffset;
       }
     };
 
     computeStickThreshold();
-    updatePinnedState();
+    updateAsideOffset();
 
     const handleResize = () => {
       computeStickThreshold();
-      updatePinnedState();
+      updateAsideOffset();
     };
 
     const resizeObserver =
       typeof ResizeObserver === "function"
         ? new ResizeObserver(() => {
             computeStickThreshold();
-            updatePinnedState();
+            updateAsideOffset();
           })
         : null;
 
     resizeObserver?.observe(region);
     resizeObserver?.observe(asideColumn);
 
-    resolvedScrollHost.addEventListener("scroll", updatePinnedState, {
+    resolvedScrollHost.addEventListener("scroll", updateAsideOffset, {
       passive: true,
     });
     window.addEventListener("resize", handleResize);
 
     return () => {
       resizeObserver?.disconnect();
-      resolvedScrollHost.removeEventListener("scroll", updatePinnedState);
+      resolvedScrollHost.removeEventListener("scroll", updateAsideOffset);
       window.removeEventListener("resize", handleResize);
-      asideColumn.classList.remove(threeColumnStyles.threeColumnAsidePinned);
+      asideColumn.style.removeProperty("--three-column-aside-offset");
     };
   }, [regionRef]);
 }
