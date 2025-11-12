@@ -10,6 +10,7 @@ import {
 import layoutStyles from "../../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./TrendDetail.module.css";
+import { useCascadeAsideScroll } from "../../../shared/hooks/useCascadeAsideScroll";
 import { NavigationSidebar } from "../../../components/NavigationSidebar";
 import FeaturedSourcesPanel from "../../../components/FeaturedSourcesPanel";
 import { TabsNav } from "../../../components/TabsNav";
@@ -66,7 +67,11 @@ export default function TrendDetailPage({
   const [isInlineComposerVisible, setInlineComposerVisible] = useState(true);
   // Contenedor desplazable cuya posición debemos recordar al abandonar el detalle.
   const scrollAreaRef = useRef(null);
+  const layoutRegionRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop);
+  // Sincroniza el aside editorial con la columna principal sin introducir
+  // barras de desplazamiento adicionales.
+  useCascadeAsideScroll(layoutRegionRef);
 
   const trendContext = useMemo(
     () => findTrendById(exploreTimelines, trendId),
@@ -286,6 +291,7 @@ export default function TrendDetailPage({
         />
 
         <div
+          ref={layoutRegionRef}
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
         >
           <div className={threeColumnStyles.threeColumnMain}>

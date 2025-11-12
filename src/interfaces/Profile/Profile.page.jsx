@@ -11,6 +11,7 @@ import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
 import styles from "./Profile.module.css";
+import { useCascadeAsideScroll } from "../../shared/hooks/useCascadeAsideScroll";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
@@ -69,7 +70,15 @@ export default function ProfilePage({
   // Referencia al contenedor principal desplazable para poder restaurar la
   // posición cuando se regresa desde otra vista.
   const scrollContainerRef = useRef(null);
+  const layoutRegionRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop);
+  // Mantiene el aside del perfil acompasado con el feed central sin añadir
+  // contenedores de desplazamiento extra.
+  useCascadeAsideScroll(layoutRegionRef);
+  const assignLayoutRegionRef = useCallback((node) => {
+    scrollContainerRef.current = node;
+    layoutRegionRef.current = node;
+  }, []);
   const [searchValue, setSearchValue] = useState("");
   // Identificador de la publicación cuyo detalle se está consultando dentro del perfil.
   const [selectedPostId, setSelectedPostId] = useState(null);
@@ -730,7 +739,7 @@ export default function ProfilePage({
             onLogout={onLogout}
           />
           <div
-            ref={scrollContainerRef}
+            ref={assignLayoutRegionRef}
             className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
           >
             <div className={threeColumnStyles.threeColumnMain}>
@@ -762,7 +771,7 @@ export default function ProfilePage({
         />
 
         <div
-          ref={scrollContainerRef}
+          ref={assignLayoutRegionRef}
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
         >
           <div className={threeColumnStyles.threeColumnMain}>
