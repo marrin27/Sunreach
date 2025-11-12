@@ -38,6 +38,7 @@ import {
 } from "../../shared/data/profiles";
 
 
+// Cabecera del feed: se mantiene siempre visible replicando el comportamiento pegajoso del perfil.
 function SubscriptionBar({
   items,
   activeId,
@@ -46,7 +47,7 @@ function SubscriptionBar({
 }) {
   if (!items?.length) {
     return (
-      <div className={styles.subscriptionBar}>
+      <header className={styles.subscriptionBar}>
         <div className={styles.subscriptionScroll}>
           <span className={styles.subscriptionEmpty}>
             Aún no sigues a ningún medio.
@@ -60,12 +61,12 @@ function SubscriptionBar({
           <i className="fa-solid fa-rectangle-list" aria-hidden="true"></i>
           <span>Siguiendo</span>
         </button>
-      </div>
+      </header>
     );
   }
 
   return (
-    <div className={styles.subscriptionBar}>
+    <header className={styles.subscriptionBar}>
       <div className={styles.subscriptionScroll}>
         {items.map((item) => {
           const isActive = item.id === activeId;
@@ -116,7 +117,7 @@ function SubscriptionBar({
         <i className="fa-solid fa-rectangle-list" aria-hidden="true"></i>
         <span>Siguiendo</span>
       </button>
-    </div>
+    </header>
   );
 }
 

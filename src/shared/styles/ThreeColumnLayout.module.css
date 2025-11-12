@@ -27,7 +27,10 @@
   --three-column-aside-stick-top: var(--layout-offset, 8px);
   position: static;
   box-sizing: border-box;
-  /* El aside viaja en flujo normal hasta que el hook comparte la clase pegajosa. */
+  /*
+   * El aside permanece en flujo natural; se elimina la clase pegajosa para evitar
+   * el salto abrupto que provocaba al fijarse en pantalla.
+   */
   padding-block-start: var(
     --three-column-aside-padding-block-start,
     var(--layout-offset, 8px)
@@ -37,15 +40,6 @@
   flex-direction: column;
   gap: var(--three-column-aside-gap, 24px);
   align-self: start;
-}
-
-/*
- * Clase que activa el comportamiento pegajoso una vez que el aside ha viajado
- * junto al main todo lo posible sin cortar su contenido.
- */
-.threeColumnAsidePinned {
-  position: sticky;
-  top: var(--three-column-aside-stick-top, 0px);
 }
 
 @media (max-width: 1360px) {
