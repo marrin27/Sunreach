@@ -3,10 +3,10 @@
   grid-template-columns: minmax(0, 720px) minmax(280px, 360px);
   gap: var(--three-column-gap, 32px);
   align-items: start;
+  min-height: 0;
   /*
-   * Permitir que el grid crezca con el contenido evita que la altura quede
-   * restringida al alto del viewport y mantiene el scroll unificado en el
-   * contenedor padre.
+   * El layout compartido crece con el contenido para garantizar que todas las
+   * interfaces utilicen el mismo canal de desplazamiento.
    */
 }
 
@@ -15,24 +15,35 @@
   flex-direction: column;
   gap: var(--three-column-main-gap, 24px);
   min-width: 0;
+  min-height: 0;
   /*
-   * Dejamos que la columna principal determine su altura de forma natural
-   * para que continúe desplazándose cuando el aside ya no tenga contenido.
+   * La columna principal no fuerza su altura para que pueda seguir
+   * desplazándose aunque el aside ya haya alcanzado su límite.
    */
-  margin-top: calc(-1 * var(--layout-offset, 8px));
-  padding-top: 0;
 }
 
 .threeColumnAside {
   position: sticky;
-  top: var(--three-column-aside-offset, var(--layout-offset, 8px));
+  top: var(--three-column-aside-stick-top, 0px);
   box-sizing: border-box;
-  /* Replica el respiro superior sin desplazar a la columna principal. */
+  /*
+   * El margen inicial permite que el aside viaje junto a la columna principal
+   * hasta agotar su propio contenido. Una vez alcanzado el tope definido por
+   * `--three-column-aside-stick-top`, el aside queda fijo y solo continúa el
+   * desplazamiento del main.
+   */
+  margin-block-start: max(
+    0px,
+    calc(
+      var(--three-column-aside-start-offset, var(--layout-offset, 8px)) -
+        var(--three-column-aside-stick-top, 0px)
+    )
+  );
   padding-block-start: var(
-    --three-column-aside-offset,
+    --three-column-aside-padding-block-start,
     var(--layout-offset, 8px)
   );
-  
+
   display: flex;
   flex-direction: column;
   gap: var(--three-column-aside-gap, 24px);
