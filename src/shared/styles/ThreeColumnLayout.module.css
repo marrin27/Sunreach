@@ -23,29 +23,26 @@
   min-height: 0;
 }
 
+
 .threeColumnAside {
   --three-column-aside-stick-top: var(--layout-offset, 8px);
+  --three-column-aside-offset: 0px;
   position: static;
   box-sizing: border-box;
-  /* El aside viaja en flujo normal hasta que el hook comparte la clase pegajosa. */
-  padding-block-start: var(
-    --three-column-aside-padding-block-start,
-    var(--layout-offset, 8px)
+  /*
+   * El hook comparte un desplazamiento adicional que se suma al padding
+   * superior para que el aside viaje junto al main hasta agotar su contenido
+   * sin saltos bruscos.
+   */
+  padding-block-start: calc(
+    var(--three-column-aside-padding-block-start, var(--layout-offset, 8px)) +
+      var(--three-column-aside-offset, 0px)
   );
 
   display: flex;
   flex-direction: column;
   gap: var(--three-column-aside-gap, 24px);
   align-self: start;
-}
-
-/*
- * Clase que activa el comportamiento pegajoso una vez que el aside ha viajado
- * junto al main todo lo posible sin cortar su contenido.
- */
-.threeColumnAsidePinned {
-  position: sticky;
-  top: var(--three-column-aside-stick-top, 0px);
 }
 
 @media (max-width: 1360px) {
