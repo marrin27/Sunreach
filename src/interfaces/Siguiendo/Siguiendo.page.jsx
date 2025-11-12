@@ -11,6 +11,7 @@ import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
 import styles from "./Siguiendo.module.css";
+import { useCascadeAsideScroll } from "../../shared/hooks/useCascadeAsideScroll";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import AsideSearch from "../../components/AsideSearch";
 import {
@@ -31,10 +32,13 @@ export default function SiguiendoPage({
   onSubmitGlobalSearch,
 }) {
   const scrollContainerRef = useRef(null);
+  const layoutRegionRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop ?? 0);
   // Temporizadores dedicados a los efectos visuales de los controles de cada
   // perfil. Se limpian manualmente para evitar fugas al desmontar la vista.
   const effectTimeoutsRef = useRef(new Map());
+  // Activa la fijación del aside únicamente cuando se ha mostrado por completo.
+  useCascadeAsideScroll(layoutRegionRef);
 
   useLayoutEffect(() => {
     const node = scrollContainerRef.current;
@@ -367,6 +371,7 @@ export default function SiguiendoPage({
         />
 
         <div
+          ref={layoutRegionRef}
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
         >
           <div className={threeColumnStyles.threeColumnMain} ref={scrollContainerRef}>

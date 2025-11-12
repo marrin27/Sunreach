@@ -10,6 +10,7 @@ import {
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./Explore.module.css";
+import { useCascadeAsideScroll } from "../../shared/hooks/useCascadeAsideScroll";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import SearchResultsView from "./SearchResults";
@@ -72,12 +73,17 @@ export default function ExplorePage({
   // Referencia al contenedor con scroll para poder guardar y restaurar la
   // posición cuando se abandona la vista hacia un detalle y se regresa después.
   const scrollAreaRef = useRef(null);
+  const layoutRegionRef = useRef(null);
 
   // Sincronizamos la pestaña activa si la vista recibe un estado recordado.
   useEffect(() => {
     setActiveTab(initialActiveTab);
     latestStateRef.current.activeTab = initialActiveTab;
   }, [initialActiveTab]);
+
+  // Mantiene el aside acompasado con la columna principal para evitar dobles
+  // barras de desplazamiento en las vistas con layout compartido.
+  useCascadeAsideScroll(layoutRegionRef);
 
   // Alineamos el registro del scroll cada vez que cambia la pestaña en ejecución.
   useEffect(() => {
@@ -465,6 +471,7 @@ export default function ExplorePage({
         />
 
         <div
+          ref={layoutRegionRef}
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
         >
           <div className={threeColumnStyles.threeColumnMain}>

@@ -1,3 +1,8 @@
+/*
+ * El layout de tres columnas se apoya en la altura completa del contenedor
+ * principal para que los elementos pegajosos ubicados en su interior (headers
+ * o aside) dispongan siempre del mismo contexto de scroll.
+ */
 .threeColumnLayout {
   display: grid;
   grid-template-columns: minmax(0, 720px) minmax(280px, 360px);
@@ -16,29 +21,13 @@
   gap: var(--three-column-main-gap, 24px);
   min-width: 0;
   min-height: 0;
-  /*
-   * La columna principal no fuerza su altura para que pueda seguir
-   * desplazándose aunque el aside ya haya alcanzado su límite.
-   */
 }
 
 .threeColumnAside {
-  position: sticky;
-  top: var(--three-column-aside-stick-top, 0px);
+  --three-column-aside-stick-top: var(--layout-offset, 8px);
+  position: static;
   box-sizing: border-box;
-  /*
-   * El margen inicial permite que el aside viaje junto a la columna principal
-   * hasta agotar su propio contenido. Una vez alcanzado el tope definido por
-   * `--three-column-aside-stick-top`, el aside queda fijo y solo continúa el
-   * desplazamiento del main.
-   */
-  margin-block-start: max(
-    0px,
-    calc(
-      var(--three-column-aside-start-offset, var(--layout-offset, 8px)) -
-        var(--three-column-aside-stick-top, 0px)
-    )
-  );
+  /* El aside viaja en flujo normal hasta que el hook comparte la clase pegajosa. */
   padding-block-start: var(
     --three-column-aside-padding-block-start,
     var(--layout-offset, 8px)
@@ -48,6 +37,15 @@
   flex-direction: column;
   gap: var(--three-column-aside-gap, 24px);
   align-self: start;
+}
+
+/*
+ * Clase que activa el comportamiento pegajoso una vez que el aside ha viajado
+ * junto al main todo lo posible sin cortar su contenido.
+ */
+.threeColumnAsidePinned {
+  position: sticky;
+  top: var(--three-column-aside-stick-top, 0px);
 }
 
 @media (max-width: 1360px) {

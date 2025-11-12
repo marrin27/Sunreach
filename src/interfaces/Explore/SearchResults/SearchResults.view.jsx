@@ -11,6 +11,7 @@ import exploreStyles from "../Explore.module.css";
 import layoutStyles from "../../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./SearchResults.module.css";
+import { useCascadeAsideScroll } from "../../../shared/hooks/useCascadeAsideScroll";
 import { searchResultDataset, searchResultTabs } from "./SearchResults.data";
 import { Post } from "../../../components/Post";
 import { PostDetailPanel } from "../../../components/PostDetailPanel";
@@ -42,7 +43,10 @@ export default function SearchResultsView({
   const [activeTab, setActiveTab] = useState("top");
   // Referencia al contenedor desplazable para recordar la posición actual del listado.
   const resultsScrollRef = useRef(null);
+  const layoutRegionRef = useRef(null);
   const latestScrollTopRef = useRef(0);
+  // Mantiene sincronizado el aside con la columna principal sin generar barras adicionales.
+  useCascadeAsideScroll(layoutRegionRef);
   // Identificador de la publicación que se está consultando en detalle.
   const [selectedPostId, setSelectedPostId] = useState(null);
 
@@ -227,6 +231,7 @@ export default function SearchResultsView({
         />
 
         <div
+          ref={layoutRegionRef}
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${exploreStyles.contentArea}`.trim()}
         >
           <div className={threeColumnStyles.threeColumnMain}>

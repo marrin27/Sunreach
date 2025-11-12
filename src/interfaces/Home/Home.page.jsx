@@ -10,6 +10,7 @@ import {
 import styles from "./Home.module.css";
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
+import { useCascadeAsideScroll } from "../../shared/hooks/useCascadeAsideScroll";
 import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
 import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
@@ -201,7 +202,11 @@ export default function HomePage({
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
   // Referencia al contenedor desplazable principal para recordar la posición de lectura.
   const feedScrollRef = useRef(null);
+  const layoutRegionRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop);
+  // Coordina el desplazamiento del aside lateral con el main a través del
+  // hook compartido para mantener un único canal de scroll en toda la vista.
+  useCascadeAsideScroll(layoutRegionRef);
   // Actualiza el borrador de un contexto concreto fusionando los cambios recibidos.
   const updateComposerDraft = useCallback((context, recipe) => {
     setComposerDrafts((previous) => {
@@ -1241,6 +1246,7 @@ export default function HomePage({
         />
 
         <div
+          ref={layoutRegionRef}
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
         >
           <div className={threeColumnStyles.threeColumnMain}>
