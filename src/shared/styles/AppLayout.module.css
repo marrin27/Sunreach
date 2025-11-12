@@ -42,6 +42,17 @@
 }
 
 .contentRegion {
+  /*
+   * Definimos cuánto recorrido comparte el aside con la columna principal
+   * antes de fijarse para que todas las interfaces hereden el mismo
+   * comportamiento sin configuraciones locales.
+   */
+  --three-column-aside-stick-top: var(--layout-offset, 8px);
+  --three-column-aside-travel-distance: clamp(48px, 12vh, 96px);
+  --three-column-aside-start-offset: calc(
+    var(--three-column-aside-stick-top) +
+      var(--three-column-aside-travel-distance)
+  );
   height: calc(100vh - (var(--page-padding-y) * 2));
   min-height: 0;
   /*
