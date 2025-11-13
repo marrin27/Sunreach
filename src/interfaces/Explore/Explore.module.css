@@ -45,7 +45,11 @@
 
 .stickyRegion {
   position: sticky;
-  top: 0;
+  /*
+   * Reutiliza el offset global para que la barra de búsqueda no se solape con
+   * la cabecera principal al desplazarse dentro del layout compartido.
+   */
+  top: var(--layout-offset, 0px);
   z-index: 5;
   display: flex;
   flex-direction: column;

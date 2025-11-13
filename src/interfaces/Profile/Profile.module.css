@@ -28,6 +28,13 @@
   border-right: 1px solid var(--border-color);
   background-color: transparent;
   box-shadow: none;
+  /*
+   * Mantiene sincronizado el offset vertical de todos los elementos pegajosos
+   * del perfil con el layout principal para evitar saltos al hacer scroll.
+   */
+  --sticky-header-offset: var(--layout-offset, 0px);
+  /* Altura base de la barra superior para reutilizarla al fijar herramientas. */
+  --profile-header-height: 76px;
 }
 
 .scrollArea {
@@ -40,12 +47,18 @@
 /* Cabecera pegajosa que replica el comportamiento del detalle de tendencias. */
 .profileHeaderBar {
   position: sticky;
-  top: 0;
+  /*
+   * Fija la barra de título justo debajo del encabezado global respetando el
+   * desplazamiento configurado en el layout.
+   */
+  top: var(--sticky-header-offset, var(--layout-offset, 0px));
   z-index: 5;
   display: flex;
   align-items: center;
   gap: 16px;
   padding: 18px 24px;
+  /* Altura mínima equivalente a la empleada en el cálculo del área segura. */
+  min-height: var(--profile-header-height, 76px);
   border-bottom: 1px solid var(--border-color);
   background-color: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
@@ -353,7 +366,14 @@
 /* Herramientas adheridas justo debajo de la cabecera resumida. */
 .profileTools {
   position: sticky;
-  top: 76px;
+  /*
+   * La bandeja de herramientas queda inmediatamente después de la barra de
+   * título reutilizando la altura declarada para mantener una separación fija.
+   */
+  top: calc(
+    var(--sticky-header-offset, var(--layout-offset, 0px)) +
+      var(--profile-header-height, 76px)
+  );
   z-index: 5;
   display: flex;
   flex-direction: column;

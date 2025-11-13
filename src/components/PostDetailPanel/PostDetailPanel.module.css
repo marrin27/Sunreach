@@ -14,6 +14,12 @@
    * (Inicio, Explorar, Siguiendo, etc.).
    */
   --sticky-header-offset: var(--layout-offset, 0px);
+  /*
+   * Propagamos el mismo offset hasta los hilos de comentarios del componente
+   * Post para que sus cabeceras reutilicen el margen superior global cuando se
+   * muestra el detalle integrado en distintas vistas.
+   */
+  --post-detail-sticky-offset: var(--sticky-header-offset, 0px);
   overflow-x: hidden;
   background-color: #ffffff;
 }
