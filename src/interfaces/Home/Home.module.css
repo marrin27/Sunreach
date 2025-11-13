@@ -143,6 +143,7 @@
 .feedTimeline {
   display: flex;
   flex-direction: column;
+  overflow-y: auto
   /*
    * Eliminamos el scroll interno para que la columna principal comparta la
    * misma barra de desplazamiento que el layout y evitemos barras dobles.

@@ -1290,29 +1290,26 @@ export default function HomePage({
                   </div>
                 </div>
               ) : (
-                <PostDetailPanel
-                  /*
-                   * Reutilizamos el panel de detalle compartido para mantener la
-                   * experiencia de lectura y conversación idéntica en todas las
-                   * vistas que abren una publicación concreta.
-                   */
-                  post={selectedPost}
-                  onBack={handleClosePostDetail}
-                  backButtonAriaLabel="Volver al inicio"
-                  showReplyButton={!isInlineComposerVisible}
-                  onReply={() => handleOpenCommentComposer(selectedPost)}
-                  postComponentProps={{
-                    onOpenReply: handleOpenCommentComposer,
-                    inlineComposerRef,
-                    onComposerVisibilityChange: setInlineComposerVisible,
-                    inlineCommentValue,
-                    onInlineCommentChange: setInlineCommentValue,
-                    onInlineCommentSubmit: handleInlineCommentSubmit,
-                    isInlineCommentSubmitting: isSubmittingInlineComment,
-                    onOpenProfile: handleProfileOpen,
-                  }}
-                />
-              )}
+                 <div className={styles.feedTimeline} ref={feedScrollRef}>
+        <PostDetailPanel
+            post={selectedPost}
+            onBack={handleClosePostDetail}
+            backButtonAriaLabel="Volver al inicio"
+            showReplyButton={!isInlineComposerVisible}
+            onReply={() => handleOpenCommentComposer(selectedPost)}
+            postComponentProps={{
+                onOpenReply: handleOpenCommentComposer,
+                inlineComposerRef,
+                onComposerVisibilityChange: setInlineComposerVisible,
+                inlineCommentValue,
+                onInlineCommentChange: setInlineCommentValue,
+                onInlineCommentSubmit: handleInlineCommentSubmit,
+                isInlineCommentSubmitting: isSubmittingInlineComment,
+                onOpenProfile: handleProfileOpen,
+            }}
+        />
+    </div>
+)}
             </section>
           </div>
 
