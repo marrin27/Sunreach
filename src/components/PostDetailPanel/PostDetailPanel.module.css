@@ -8,14 +8,23 @@
   flex-direction: column;
   width: 100%;
   min-height: 100%;
-  --post-detail-sticky-offset: calc(40px + 32px);
+  /*
+   * Conservamos un canal explícito con el desplazamiento superior del layout
+   * para que el encabezado pegajoso respete el mismo offset en cualquier vista
+   * (Inicio, Explorar, Siguiendo, etc.).
+   */
+  --sticky-header-offset: var(--layout-offset, 0px);
   overflow-x: hidden;
   background-color: #ffffff;
 }
 
 .postDetailHeader {
   position: sticky;
-  top: 0;
+  /*
+   * El encabezado se ancla con el mismo desplazamiento vertical que usa la
+   * app completa para que nunca desaparezca al hacer scroll.
+   */
+  top: var(--sticky-header-offset, 0px);
   z-index: 12;
   display: flex;
   align-items: center;

@@ -366,10 +366,16 @@ export default function SiguiendoPage({
           onLogout={handleLogout}
         />
 
+        {/*
+         * El contenedor desplazable vuelve a ser el mismo que usan el resto de
+         * vistas para que los encabezados fijados y el sidebar se comporten de
+         * forma consistente.
+         */}
         <div
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
+          ref={scrollContainerRef}
         >
-          <div className={threeColumnStyles.threeColumnMain} ref={scrollContainerRef}>
+          <div className={threeColumnStyles.threeColumnMain}>
             <section className={styles.mainPanel} aria-label="Perfiles que sigues">
               <ul className={styles.profileList}>
                 {profiles.map((profile) => (
