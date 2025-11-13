@@ -8,7 +8,7 @@ import {
 } from "react";
 
 import layoutStyles from "../../../shared/styles/AppLayout.module.css";
-import threeColumnStyles from "../../../shared/styles/ThreeColumnLayout.module.css";
+import ThreeColumnLayout from "../../../shared/styles/ThreeColumnLayout.jsx";
 import styles from "./TrendDetail.module.css";
 import { NavigationSidebar } from "../../../components/NavigationSidebar";
 import FeaturedSourcesPanel from "../../../components/FeaturedSourcesPanel";
@@ -66,6 +66,8 @@ export default function TrendDetailPage({
   const [isInlineComposerVisible, setInlineComposerVisible] = useState(true);
   // Contenedor desplazable cuya posición debemos recordar al abandonar el detalle.
   const scrollAreaRef = useRef(null);
+  // Referencia al contenedor general con scroll para fijar el panel lateral.
+  const contentRegionRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop);
 
   const trendContext = useMemo(
@@ -286,134 +288,138 @@ export default function TrendDetailPage({
         />
 
         <div
-          className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
+          ref={contentRegionRef}
+          className={`${layoutStyles.contentRegion} ${styles.contentArea}`.trim()}
         >
-          <div className={threeColumnStyles.threeColumnMain}>
-            {/*
-             * Si no hay ninguna publicación abierta mostramos el relato completo de la
-             * tendencia junto con el listado de aportes destacados.
-             */}
-            {!selectedPost ? (
-              <section
-                className={styles.detailMain}
-                aria-label={
-                  resolvedTrend
-                    ? `Detalle ampliado de ${resolvedTrend.topic}`
-                    : "Detalle de tendencia"
-                }
-              >
-                <div className={styles.scrollArea} ref={scrollAreaRef}>
-                  <header className={styles.detailHeader}>
-                    <IconButton
-                      className={styles.backButton}
-                      icon="fa-solid fa-arrow-left"
-                      label="Volver a explorar"
-                      onClick={handleBack}
-                    />
-                    <div className={styles.headerContent}>
-                      <h1 className={styles.detailTitle}>
-                        {resolvedTrend ? resolvedTrend.topic : "Tendencia no encontrada"}
-                      </h1>
-                      {resolvedTrend ? (
-                        <p className={styles.detailMeta}>{activityLabel}</p>
-                      ) : null}
-                    </div>
-                  </header>
-
-                  {resolvedTrend ? (
-                    <div className={styles.detailBody}>
-                      {detailNarrative.map((paragraph, index) => (
-                        <p key={`${resolvedTrend.id}-paragraph-${index}`}>{paragraph}</p>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className={styles.detailBodyFallback}>
-                      No hemos encontrado información sobre la tendencia seleccionada.
-                    </p>
-                  )}
-
-                  {trendPosts.length > 0 ? (
-                    <section
-                      className={styles.detailPosts}
-                      aria-label="Publicaciones vinculadas a la tendencia"
-                    >
-                      <header className={styles.postsHeader}>
-                        <h2 className={styles.postsTitle}>Conversación</h2>
-                        {/* TabsNav replica el estilo de resultados para mantener la experiencia consistente. */}
-                        <TabsNav
-                          ariaLabel="Filtro de publicaciones de la tendencia"
-                          className={styles.postsTabs}
-                          tabs={conversationTabs}
-                          activeTab={activeConversationTab}
-                          onTabChange={(tabId) => handleChangeConversationTab(tabId)}
+          <ThreeColumnLayout
+            scrollContainerRef={contentRegionRef}
+            asideClassName={styles.rightRail}
+            asideProps={{ "aria-label": "Comunidad" }}
+            main={
+              <>
+                {/*
+                 * Si no hay ninguna publicación abierta mostramos el relato completo de la
+                 * tendencia junto con el listado de aportes destacados.
+                 */}
+                {!selectedPost ? (
+                  <section
+                    className={styles.detailMain}
+                    aria-label={
+                      resolvedTrend
+                        ? `Detalle ampliado de ${resolvedTrend.topic}`
+                        : "Detalle de tendencia"
+                    }
+                  >
+                    <div className={styles.scrollArea} ref={scrollAreaRef}>
+                      <header className={styles.detailHeader}>
+                        <IconButton
+                          className={styles.backButton}
+                          icon="fa-solid fa-arrow-left"
+                          label="Volver a explorar"
+                          onClick={handleBack}
                         />
+                        <div className={styles.headerContent}>
+                          <h1 className={styles.detailTitle}>
+                            {resolvedTrend ? resolvedTrend.topic : "Tendencia no encontrada"}
+                          </h1>
+                          {resolvedTrend ? (
+                            <p className={styles.detailMeta}>{activityLabel}</p>
+                          ) : null}
+                        </div>
                       </header>
 
-                      <div className={styles.postsBody}>
-                        <div className={styles.postsList}>
-                          {orderedPosts.map((post) => (
-                            <Post
-                              key={post.id}
-                              post={post}
-                              onSelect={handleSelectPost}
-                              onOpenProfile={handleProfileOpen}
-                            />
+                      {resolvedTrend ? (
+                        <div className={styles.detailBody}>
+                          {detailNarrative.map((paragraph, index) => (
+                            <p key={`${resolvedTrend.id}-paragraph-${index}`}>{paragraph}</p>
                           ))}
                         </div>
-                      </div>
-                    </section>
-                  ) : null}
-                </div>
-              </section>
-            ) : (
-              <PostDetailPanel
-                /*
-                 * Cuando se abre una publicación sustituimos completamente la columna
-                 * principal para replicar la experiencia de Inicio al leer un post.
-                 */
-                post={selectedPost}
-                title="Noticia"
-                onBack={handleClosePostDetail}
-                backButtonAriaLabel="Volver a la conversación de la tendencia"
-                showReplyButton={!isInlineComposerVisible}
-                onReply={handleFocusInlineComposer}
-                postComponentProps={{
-                  onOpenReply: handleFocusInlineComposer,
-                  inlineComposerRef,
-                  onComposerVisibilityChange: setInlineComposerVisible,
-                  onOpenProfile: handleProfileOpen,
-                }}
-              />
-            )}
-          </div>
+                      ) : (
+                        <p className={styles.detailBodyFallback}>
+                          No hemos encontrado información sobre la tendencia seleccionada.
+                        </p>
+                      )}
 
-          <aside
-            className={`${threeColumnStyles.threeColumnAside} ${styles.rightRail}`.trim()}
-            aria-label="Comunidad"
-          >
-            {/* Panel compartido de fuentes destacadas para toda la sección de Explorar. */}
-            <FeaturedSourcesPanel
-              title="Fuentes destacadas"
-              titleId="trend-detail-featured-sources-title"
-              items={communityVoices.map((voice) => ({
-                id: voice.id,
-                displayName: voice.name,
-                handle: voice.handle,
-                initials: getInitials(voice.name),
-                description: voice.bio,
-                avatarColor: voice.accent,
-              }))}
-              headerActionLabel="Ver todas las recomendaciones"
-              onItemClick={(item) =>
-                handleProfileOpen({
-                  displayName: item.displayName,
-                  handle: item.handle,
-                  initials: item.initials,
-                })
-              }
-            />
-          </aside>
+                      {trendPosts.length > 0 ? (
+                        <section
+                          className={styles.detailPosts}
+                          aria-label="Publicaciones vinculadas a la tendencia"
+                        >
+                          <header className={styles.postsHeader}>
+                            <h2 className={styles.postsTitle}>Conversación</h2>
+                            {/* TabsNav replica el estilo de resultados para mantener la experiencia consistente. */}
+                            <TabsNav
+                              ariaLabel="Filtro de publicaciones de la tendencia"
+                              className={styles.postsTabs}
+                              tabs={conversationTabs}
+                              activeTab={activeConversationTab}
+                              onTabChange={(tabId) => handleChangeConversationTab(tabId)}
+                            />
+                          </header>
+
+                          <div className={styles.postsBody}>
+                            <div className={styles.postsList}>
+                              {orderedPosts.map((post) => (
+                                <Post
+                                  key={post.id}
+                                  post={post}
+                                  onSelect={handleSelectPost}
+                                  onOpenProfile={handleProfileOpen}
+                                />
+                              ))}
+                            </div>
+                          </div>
+                        </section>
+                      ) : null}
+                    </div>
+                  </section>
+                ) : (
+                  <PostDetailPanel
+                    /*
+                     * Cuando se abre una publicación sustituimos completamente la columna
+                     * principal para replicar la experiencia de Inicio al leer un post.
+                     */
+                    post={selectedPost}
+                    title="Noticia"
+                    onBack={handleClosePostDetail}
+                    backButtonAriaLabel="Volver a la conversación de la tendencia"
+                    showReplyButton={!isInlineComposerVisible}
+                    onReply={handleFocusInlineComposer}
+                    postComponentProps={{
+                      onOpenReply: handleFocusInlineComposer,
+                      inlineComposerRef,
+                      onComposerVisibilityChange: setInlineComposerVisible,
+                      onOpenProfile: handleProfileOpen,
+                    }}
+                  />
+                )}
+              </>
+            }
+            aside={
+              <FeaturedSourcesPanel
+                title="Fuentes destacadas"
+                titleId="trend-detail-featured-sources-title"
+                items={communityVoices.map((voice) => ({
+                  id: voice.id,
+                  displayName: voice.name,
+                  handle: voice.handle,
+                  initials: getInitials(voice.name),
+                  description: voice.bio,
+                  avatarColor: voice.accent,
+                }))}
+                headerActionLabel="Ver todas las recomendaciones"
+                onItemClick={(item) =>
+                  handleProfileOpen({
+                    displayName: item.displayName,
+                    handle: item.handle,
+                    initials: item.initials,
+                  })
+                }
+              />
+            }
+          />
         </div>
+
       </div>
     </div>
   );

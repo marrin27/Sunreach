@@ -9,7 +9,7 @@ import {
 
 import styles from "./Home.module.css";
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
-import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
+import ThreeColumnLayout from "../../shared/styles/ThreeColumnLayout.jsx";
 import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
 import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
@@ -199,7 +199,9 @@ export default function HomePage({
   const linkInputRefs = useRef({ inline: null, modal: null });
   const topicInputRefs = useRef({ inline: null, modal: null });
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
-  // Referencia al contenedor desplazable principal para recordar la posición de lectura.
+  // Contenedor scrolleable global de la vista; se utiliza para fijar el aside.
+  const contentRegionRef = useRef(null);
+  // Referencia al listado central para recordar la posición de lectura propia del feed.
   const feedScrollRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop);
   // Actualiza el borrador de un contexto concreto fusionando los cambios recibidos.
@@ -1241,126 +1243,191 @@ export default function HomePage({
         />
 
         <div
-          className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
+          ref={contentRegionRef}
+          className={`${layoutStyles.contentRegion} ${styles.contentArea}`.trim()}
         >
-          <div className={threeColumnStyles.threeColumnMain}>
-            <section className={styles.feed}>
-              {!selectedPost ? (
-                <div className={styles.feedTimeline} ref={feedScrollRef}>
-                  {renderComposer("inline", handleInlineSubmit)}
-                  <SubscriptionBar
-                    items={subscriptions}
-                    activeId={activeSubscriptionId}
-                    onToggle={handleToggleSubscription}
-                    onOpenAll={handleOpenSubscriptionsPanel}
-                  />
-                  {activeSubscription ? (
-                    <div className={styles.subscriptionNotice}>
-                      Mostrando noticias de <strong>{activeSubscription.displayName}</strong>.
-                      Pulsa de nuevo para ver todo.
+          <ThreeColumnLayout
+            scrollContainerRef={contentRegionRef}
+            asideClassName={styles.asideRail}
+            asideProps={{ "aria-label": "Panel de contexto" }}
+            main={
+              <section className={styles.feed}>
+                {!selectedPost ? (
+                  <div className={styles.feedTimeline} ref={feedScrollRef}>
+                    {renderComposer("inline", handleInlineSubmit)}
+                    <SubscriptionBar
+                      items={subscriptions}
+                      activeId={activeSubscriptionId}
+                      onToggle={handleToggleSubscription}
+                      onOpenAll={handleOpenSubscriptionsPanel}
+                    />
+                    {activeSubscription ? (
+                      <div className={styles.subscriptionNotice}>
+                        Mostrando noticias de <strong>{activeSubscription.displayName}</strong>.
+                        Pulsa de nuevo para ver todo.
+                      </div>
+                    ) : null}
+                    <div className={styles.feedList}>
+                      {isLoadingPosts ? (
+                        <div className={styles.feedStatus}>Cargando noticias...</div>
+                      ) : postsError ? (
+                        <div
+                          className={`${styles.feedStatus} ${styles.feedStatusError}`.trim()}
+                          role="alert"
+                        >
+                          {postsError}
+                        </div>
+                      ) : timelinePosts.length > 0 ? (
+                        timelinePosts.map((post) => (
+                          <Post
+                            key={post.id}
+                            post={post}
+                            onSelect={handleSelectPost}
+                            onOpenReply={handleOpenCommentComposer}
+                            onOpenProfile={handleProfileOpen}
+                          />
+                        ))
+                      ) : (
+                        <div className={styles.feedStatus}>
+                          {activeSubscription
+                            ? "No hay noticias recientes de esta suscripción."
+                            : "Aún no hay noticias disponibles."}
+                        </div>
+                      )}
                     </div>
-                  ) : null}
-                  <div className={styles.feedList}>
-                    {isLoadingPosts ? (
-                      <div className={styles.feedStatus}>Cargando noticias...</div>
-                    ) : postsError ? (
-                      <div
-                        className={`${styles.feedStatus} ${styles.feedStatusError}`.trim()}
-                        role="alert"
-                      >
-                        {postsError}
-                      </div>
-                    ) : timelinePosts.length > 0 ? (
-                      timelinePosts.map((post) => (
-                        <Post
-                          key={post.id}
-                          post={post}
-                          onSelect={handleSelectPost}
-                          onOpenReply={handleOpenCommentComposer}
-                          onOpenProfile={handleProfileOpen}
-                        />
-                      ))
-                    ) : (
-                      <div className={styles.feedStatus}>
-                        {activeSubscription
-                          ? "No hay noticias recientes de esta suscripción."
-                          : "Aún no hay noticias disponibles."}
-                      </div>
-                    )}
                   </div>
-                </div>
-              ) : (
-                <PostDetailPanel
-                  /*
-                   * Reutilizamos el panel de detalle compartido para mantener la
-                   * experiencia de lectura y conversación idéntica en todas las
-                   * vistas que abren una publicación concreta.
-                   */
-                  post={selectedPost}
-                  onBack={handleClosePostDetail}
-                  backButtonAriaLabel="Volver al inicio"
-                  showReplyButton={!isInlineComposerVisible}
-                  onReply={() => handleOpenCommentComposer(selectedPost)}
-                  postComponentProps={{
-                    onOpenReply: handleOpenCommentComposer,
-                    inlineComposerRef,
-                    onComposerVisibilityChange: setInlineComposerVisible,
-                    inlineCommentValue,
-                    onInlineCommentChange: setInlineCommentValue,
-                    onInlineCommentSubmit: handleInlineCommentSubmit,
-                    isInlineCommentSubmitting: isSubmittingInlineComment,
-                    onOpenProfile: handleProfileOpen,
-                  }}
+                ) : (
+                  <PostDetailPanel
+                    /*
+                     * Reutilizamos el panel de detalle compartido para mantener la
+                     * experiencia de lectura y conversación idéntica en todas las
+                     * vistas que abren una publicación concreta.
+                     */
+                    post={selectedPost}
+                    onBack={handleClosePostDetail}
+                    backButtonAriaLabel="Volver al inicio"
+                    showReplyButton={!isInlineComposerVisible}
+                    onReply={() => handleOpenCommentComposer(selectedPost)}
+                    postComponentProps={{
+                      onOpenReply: handleOpenCommentComposer,
+                      inlineComposerRef,
+                      onComposerVisibilityChange: setInlineComposerVisible,
+                      inlineCommentValue,
+                      onInlineCommentChange: setInlineCommentValue,
+                      onInlineCommentSubmit: handleInlineCommentSubmit,
+                      isInlineCommentSubmitting: isSubmittingInlineComment,
+                      onOpenProfile: handleProfileOpen,
+                    }}
+                  />
+                )}
+              </section>
+            }
+            aside={
+              <>
+                <AsideSearch
+                  className={styles.asideSearch}
+                  onSubmit={handleAsideSearchSubmit}
                 />
-              )}
-            </section>
-          </div>
-
-          <aside
-            className={`${threeColumnStyles.threeColumnAside} ${styles.asideRail}`.trim()}
-            aria-label="Panel de contexto"
-          >
-            <AsideSearch
-              className={styles.asideSearch}
-              onSubmit={handleAsideSearchSubmit}
-            />
-            {/* Panel de tendencias lateral con el formato compacto original. */}
-            <section className={styles.trendPanel} aria-labelledby="home-trends-title">
-              <div className={styles.trendPanelHeader}>
-                <h2 id="home-trends-title" className={styles.insightTitle}>
-                  Tendencias del vecindario
-                </h2>
-                <button
-                  type="button"
-                  className={styles.insightLink}
-                  onClick={() => handleNavClick("Explorar")}
+                {/* Panel de tendencias lateral con el formato compacto original. */}
+                <section
+                  className={styles.trendPanel}
+                  aria-labelledby="home-trends-title"
                 >
-                  Ver más
-                  <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                </button>
-              </div>
-              <ol className={styles.trendList}>
-                {HOME_TRENDS.map((trend) => (
-                  <li key={trend.id} className={styles.trendItem}>
-                    <span className={styles.trendContext}>{trend.context}</span>
-                    <span className={styles.trendTopic}>{trend.topic}</span>
-                    <span className={styles.trendMeta}>{trend.meta}</span>
-                  </li>
-                ))}
-              </ol>
-            </section>
+                  <div className={styles.trendPanelHeader}>
+                    <h2 id="home-trends-title" className={styles.insightTitle}>
+                      Tendencias del vecindario
+                    </h2>
+                    <button
+                      type="button"
+                      className={styles.insightLink}
+                      onClick={() => handleNavClick("Explorar")}
+                    >
+                      Ver más
+                      <i
+                        className="fa-solid fa-arrow-up-right-from-square"
+                        aria-hidden="true"
+                      ></i>
+                    </button>
+                  </div>
+                  <ol className={styles.trendList}>
+                    {HOME_TRENDS.map((trend) => (
+                      <li key={trend.id} className={styles.trendItem}>
+                        <span className={styles.trendContext}>{trend.context}</span>
+                        <span className={styles.trendTopic}>{trend.topic}</span>
+                        <span className={styles.trendMeta}>{trend.meta}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
 
-            {/* Panel unificado de fuentes destacadas con biografías breves. */}
-            <FeaturedSourcesPanel
-              title="Fuentes destacadas"
-              titleId="home-featured-sources-title"
-              items={HOME_SOURCES}
-              headerActionLabel="Ver todas"
-              onHeaderAction={handleOpenSubscriptionsPanel}
-              onItemClick={handleProfileOpen}
-            />
+                {/* Panel unificado de fuentes destacadas con biografías breves. */}
+                <FeaturedSourcesPanel
+                  title="Fuentes destacadas"
+                  titleId="home-featured-sources-title"
+                  items={HOME_SOURCES}
+                  headerActionLabel="Ver todas"
+                  onHeaderAction={handleOpenSubscriptionsPanel}
+                  onItemClick={handleProfileOpen}
+                />
 
-          </aside>
+                <section
+                  className={styles.followingPanel}
+                  aria-labelledby="home-following-title"
+                >
+                  <h2 id="home-following-title" className={styles.insightTitle}>
+                    Siguiendo
+                  </h2>
+                  <ul className={styles.followingList}>
+                    {FOLLOWING_PROFILES.slice(0, 5).map((profile) => (
+                      <li key={profile.id} className={styles.followingItem}>
+                        <button
+                          type="button"
+                          className={styles.followingButton}
+                          onClick={() => handleProfileOpen(profile)}
+                        >
+                          <span
+                            className={`${avatarIndicatorStyles.wrapper} ${styles.followingAvatarWrapper}`.trim()}
+                            style={{ "--avatar-color": profile.avatarColor }}
+                          >
+                            <span className={styles.followingAvatar} aria-hidden="true">
+                              {profile.initials}
+                            </span>
+                            {profile.hasUnseenContent ? (
+                              <>
+                                <span
+                                  className={avatarIndicatorStyles.indicator}
+                                  aria-hidden="true"
+                                ></span>
+                                <span className={avatarIndicatorStyles.visuallyHidden}>
+                                  {`${profile.displayName} tiene publicaciones nuevas`}
+                                </span>
+                              </>
+                            ) : null}
+                          </span>
+                          <span className={styles.followingIdentity}>
+                            <span className={styles.followingName}>
+                              {profile.displayName}
+                            </span>
+                            <span className={styles.followingHandle}>
+                              {profile.handle}
+                            </span>
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                  <button
+                    type="button"
+                    className={styles.followingAllButton}
+                    onClick={handleOpenSubscriptionsPanel}
+                  >
+                    Ver todas las fuentes
+                  </button>
+                </section>
+
+              </>
+            }
+          />
         </div>
       </div>
     </div>

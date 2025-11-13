@@ -8,7 +8,7 @@ import {
 } from "react";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
-import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
+import ThreeColumnLayout from "../../shared/styles/ThreeColumnLayout.jsx";
 import styles from "./Explore.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
@@ -69,6 +69,8 @@ export default function ExplorePage({
     activeTab: initialActiveTab,
     scrollTop: initialScrollTop,
   });
+  // Contenedor desplazable global para fijar el aside y registrar el scroll general.
+  const contentRegionRef = useRef(null);
   // Referencia al contenedor con scroll para poder guardar y restaurar la
   // posición cuando se abandona la vista hacia un detalle y se regresa después.
   const scrollAreaRef = useRef(null);
@@ -465,258 +467,340 @@ export default function ExplorePage({
         />
 
         <div
-          className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
+          ref={contentRegionRef}
+          className={`${layoutStyles.contentRegion} ${styles.contentArea}`.trim()}
         >
-          <div className={threeColumnStyles.threeColumnMain}>
-            <section className={styles.exploreFeed} aria-label="Descubrimiento">
-              <div className={styles.scrollArea} ref={scrollAreaRef}>
-                <div className={styles.stickyRegion}>
-                  <form className={styles.searchRow} onSubmit={handleSearchSubmit}>
-                    <button
-                      type="button"
-                      className={styles.filterButton}
-                      aria-label="Abrir filtros de exploración"
-                    >
-                      <i className="fa-solid fa-sliders" aria-hidden="true"></i>
-                    </button>
-                    <label className={styles.search}>
-                      <i
-                        className="fa-solid fa-magnifying-glass"
-                        aria-hidden="true"
-                      ></i>
-                      <input
-                        type="search"
-                        placeholder="Buscar noticias"
-                        aria-label="Buscar noticias"
-                        value={searchInputValue}
-                        onChange={(event) => setSearchInputValue(event.target.value)}
-                        onFocus={handleSearchFocus}
-                        onBlur={handleSearchBlur}
-                        onKeyDown={handleSearchKeyDown}
-                      />
-                    </label>
-                    {isSearchFocused && suggestionEntries.length > 0 ? (
-                      <div className={styles.searchSuggestions} role="listbox">
-                        <ul>
-                          {suggestionEntries.map((suggestion, index) => {
-                            const isHighlighted =
-                              index === highlightedSuggestionIndex;
-                            return (
-                              <li key={suggestion.id}>
-                                <button
-                                  type="button"
-                                  role="option"
-                                  className={`${styles.suggestionItem} ${
-                                    isHighlighted
-                                      ? styles.suggestionItemActive
-                                      : ""
-                                  }`.trim()}
-                                  aria-selected={isHighlighted}
-                                  onMouseDown={(event) => event.preventDefault()}
-                                  onClick={() => handleSuggestionClick(suggestion)}
-                                >
-                                  {suggestion.type === "profile" ? (
-                                    <span className={styles.suggestionAvatar}>
-                                      {getInitials(suggestion.name)}
-                                    </span>
-                                  ) : (
-                                    <i
-                                      className={`fa-solid ${suggestion.icon}`}
-                                      aria-hidden="true"
-                                    ></i>
-                                  )}
-                                  <span className={styles.suggestionContent}>
+          <ThreeColumnLayout
+            scrollContainerRef={contentRegionRef}
+            asideClassName={styles.rightRail}
+            asideProps={{ "aria-label": "Comunidad" }}
+            main={
+              <section className={styles.exploreFeed} aria-label="Descubrimiento">
+                <div className={styles.scrollArea} ref={scrollAreaRef}>
+                  <div className={styles.stickyRegion}>
+                    <form className={styles.searchRow} onSubmit={handleSearchSubmit}>
+                      <button
+                        type="button"
+                        className={styles.filterButton}
+                        aria-label="Abrir filtros de exploración"
+                      >
+                        <i className="fa-solid fa-sliders" aria-hidden="true"></i>
+                      </button>
+                      <label className={styles.search}>
+                        <i
+                          className="fa-solid fa-magnifying-glass"
+                          aria-hidden="true"
+                        ></i>
+                        <input
+                          type="search"
+                          placeholder="Buscar noticias"
+                          aria-label="Buscar noticias"
+                          value={searchInputValue}
+                          onChange={(event) => setSearchInputValue(event.target.value)}
+                          onFocus={handleSearchFocus}
+                          onBlur={handleSearchBlur}
+                          onKeyDown={handleSearchKeyDown}
+                        />
+                      </label>
+                      {isSearchFocused && suggestionEntries.length > 0 ? (
+                        <div className={styles.searchSuggestions} role="listbox">
+                          <ul>
+                            {suggestionEntries.map((suggestion, index) => {
+                              const isHighlighted = index === highlightedSuggestionIndex;
+                              return (
+                                <li key={suggestion.id}>
+                                  <button
+                                    type="button"
+                                    role="option"
+                                    className={`${styles.suggestionItem} ${
+                                      isHighlighted ? styles.suggestionItemActive : ""
+                                    }`.trim()}
+                                    aria-selected={isHighlighted}
+                                    onMouseDown={(event) => event.preventDefault()}
+                                    onClick={() => handleSuggestionClick(suggestion)}
+                                  >
                                     {suggestion.type === "profile" ? (
-                                      <>
-                                        <span className={styles.suggestionTitle}>
-                                          {suggestion.name}
-                                        </span>
-                                        <span className={styles.suggestionSubtitle}>
-                                          {suggestion.handle}
-                                        </span>
-                                        <span className={styles.suggestionMeta}>
-                                          {suggestion.role}
-                                        </span>
-                                      </>
+                                      <span className={styles.suggestionAvatar}>
+                                        {getInitials(suggestion.name)}
+                                      </span>
                                     ) : (
-                                      <>
-                                        <span className={styles.suggestionTitle}>
-                                          {suggestion.displayLabel}
-                                        </span>
-                                        <span className={styles.suggestionMeta}>
-                                          Explora resultados relacionados
-                                        </span>
-                                      </>
+                                      <i
+                                        className={`fa-solid ${suggestion.icon}`}
+                                        aria-hidden="true"
+                                      ></i>
                                     )}
-                                  </span>
-                                </button>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </div>
-                    ) : null}
-                  </form>
+                                    <span className={styles.suggestionContent}>
+                                      {suggestion.type === "profile" ? (
+                                        <>
+                                          <span className={styles.suggestionTitle}>
+                                            {suggestion.name}
+                                          </span>
+                                          <span className={styles.suggestionSubtitle}>
+                                            {suggestion.handle}
+                                          </span>
+                                          <span className={styles.suggestionMeta}>
+                                            {suggestion.role}
+                                          </span>
+                                        </>
+                                      ) : (
+                                        <>
+                                          <span className={styles.suggestionTitle}>
+                                            {suggestion.displayLabel}
+                                          </span>
+                                          <span className={styles.suggestionMeta}>
+                                            Explora resultados relacionados
+                                          </span>
+                                        </>
+                                      )}
+                                    </span>
+                                  </button>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </div>
+                      ) : null}
+                    </form>
 
-                  <div
-                    className={styles.tablist}
-                    role="tablist"
-                    aria-label="Secciones de exploración"
-                  >
-                    {exploreTabs.map((tab) => {
-                      const isActive = tab.id === activeTab;
-                      return (
-                        <button
-                          key={tab.id}
-                          type="button"
-                          role="tab"
-                          aria-selected={isActive}
-                          className={`${styles.tabButton} ${
-                            isActive ? styles.tabButtonActive : ""
-                          }`.trim()}
-                          onClick={() => handleSelectTab(tab.id)}
-                        >
-                          {tab.label}
-                        </button>
-                      );
-                    })}
+                    <div
+                      className={styles.tablist}
+                      role="tablist"
+                      aria-label="Secciones de exploración"
+                    >
+                      {exploreTabs.map((tab) => {
+                        const isActive = tab.id === activeTab;
+                        return (
+                          <button
+                            key={tab.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={isActive}
+                            className={`${styles.tabButton} ${
+                              isActive ? styles.tabButtonActive : ""
+                            }`.trim()}
+                            onClick={() => handleSelectTab(tab.id)}
+                          >
+                            {tab.label}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
 
-                <div className={styles.timeline}>
-                  <div className={styles.mainColumn}>
-                    <section className={styles.trendSection} aria-label="Temas destacados">
+                  <div className={styles.timelineWrapper}>
+                    <section
+                      className={styles.timelineSection}
+                      role="tabpanel"
+                      aria-live="polite"
+                    >
+                      {entriesToDisplay.length > 0 ? (
+                        <ul className={styles.timelineList}>
+                          {entriesToDisplay.map((entry) => (
+                            <li key={entry.id} className={styles.timelineItem}>
+                              <article className={styles.timelineCard}>
+                                <header className={styles.timelineHeader}>
+                                  <div className={styles.timelineIdentity}>
+                                    <button
+                                      type="button"
+                                      className={styles.timelineAvatar}
+                                      onClick={() => handleProfileOpen(entry)}
+                                      aria-label={`Abrir perfil de ${entry.displayName}`}
+                                    >
+                                      {entry.initials}
+                                    </button>
+                                    <div className={styles.timelineMeta}>
+                                      <button
+                                        type="button"
+                                        className={styles.timelineName}
+                                        onClick={() => handleProfileOpen(entry)}
+                                      >
+                                        {entry.displayName}
+                                      </button>
+                                      <span className={styles.timelineHandle}>{entry.handle}</span>
+                                    </div>
+                                  </div>
+                                  <button
+                                    type="button"
+                                    className={styles.timelineFollow}
+                                    onClick={() => handleToggleFollow(entry.id)}
+                                    aria-pressed={entry.isFollowing}
+                                  >
+                                    {entry.isFollowing ? "Siguiendo" : "Seguir"}
+                                  </button>
+                                </header>
+                                <div className={styles.timelineBody}>
+                                  <h3 className={styles.timelineTitle}>{entry.title}</h3>
+                                  <p className={styles.timelineSummary}>{entry.summary}</p>
+                                  {entry.media ? (
+                                    <figure className={styles.timelineMedia}>
+                                      <img
+                                        src={entry.media.src}
+                                        alt={entry.media.alt ?? ""}
+                                        loading="lazy"
+                                      />
+                                    </figure>
+                                  ) : null}
+                                </div>
+                                <footer className={styles.timelineFooter}>
+                                  <span className={styles.timelineCategory}>{entry.category}</span>
+                                  <span className={styles.timelineMetrics}>{entry.metrics}</span>
+                                  <button
+                                    type="button"
+                                    className={styles.timelineOpen}
+                                    onClick={() => handleOpenEntry(entry)}
+                                  >
+                                    Ver historia
+                                  </button>
+                                </footer>
+                              </article>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <div className={styles.emptyState} role="status">
+                          <i className="fa-regular fa-face-smile"></i>
+                          <p>No hay contenido disponible en esta sección por ahora.</p>
+                        </div>
+                      )}
+                    </section>
+
+                    <section className={styles.trendSection} aria-label="Tendencias destacadas">
+                      <header className={styles.trendHeader}>
+                        <h2 className={styles.trendTitle}>Tendencias del vecindario</h2>
+                        <button
+                          type="button"
+                          className={styles.trendSeeMore}
+                          onClick={() => handleNavigate("Explorar")}
+                        >
+                          Ver todas
+                        </button>
+                      </header>
                       <ul className={styles.trendList}>
-                          {decoratedTimelineEntries.map((trend) => {
-                            const voiceProfiles = trend.voiceProfiles;
-                            const hasVoiceProfiles = voiceProfiles.length > 0;
-                            const voiceNames = voiceProfiles.map((profile) => profile.name);
-                            const voiceGroupProps = voiceProfiles.length
+                        {activeTrends.map((trend) => {
+                          const voiceProfiles = exploreVoiceProfiles[trend.id] ?? [];
+                          const hasVoiceProfiles = voiceProfiles.length > 0;
+                          const voiceNames = voiceProfiles.map((profile) => profile.name);
+                          const voiceGroupProps =
+                            voiceNames.length > 0
                               ? {
                                   role: "group",
                                   "aria-label": `Perfiles que difunden ${trend.topic}: ${voiceNames.join(", ")}`,
                                 }
                               : { "aria-hidden": true };
 
-                            const trendItemClasses = [styles.trendItem];
-                            const activityClasses = [styles.trendActivity];
+                          const trendItemClasses = [styles.trendItem];
+                          const activityClasses = [styles.trendActivity];
 
-                            if (hasVoiceProfiles) {
-                              activityClasses.push(styles.trendActivityWithSpacing);
-                            }
+                          if (hasVoiceProfiles) {
+                            activityClasses.push(styles.trendActivityWithSpacing);
+                          }
 
-                            if (trend.media) {
-                              trendItemClasses.push(styles.trendItemWithMedia);
-                            }
+                          if (trend.media) {
+                            trendItemClasses.push(styles.trendItemWithMedia);
+                          }
 
-                            return (
-                              <li key={trend.id}>
-                                <button
-                                  type="button"
-                                  className={`${trendItemClasses.join(" ")} ${styles.trendItemButton}`.trim()}
-                                  onClick={() => {
-                                    // Guardamos la posición actual y usamos el identificador
-                                    // real de la tendencia antes de navegar al detalle.
-                                    const targetTrendId = trend.detailTrendId ?? trend.id;
-                                    const stateSnapshot = rememberExploreState();
-                                    onOpenTrend?.(targetTrendId, stateSnapshot);
-                                  }}
-                                >
-                                  <div className={styles.trendText}>
-                                    {trend.contextLabel ? (
-                                      <span className={styles.trendContext}>
-                                        {trend.contextLabel}
-                                      </span>
-                                    ) : null}
-                                    <span className={styles.trendTopic}>{trend.topic}</span>
-                                    <p className={styles.trendDescription}>{trend.description}</p>
-                                    {(hasVoiceProfiles || trend.activityLabel) && (
-                                      <div className={styles.trendFooter}>
-                                        {hasVoiceProfiles && (
-                                          <div className={styles.trendAvatars} {...voiceGroupProps}>
-                                            {voiceProfiles.map((profile, index) => (
-                                              <span
-                                                key={`${trend.id}-${profile.name}-${index}`}
-                                                className={styles.trendAvatar}
-                                                style={{
-                                                  "--trend-avatar-accent":
-                                                    profile.accent ??
-                                                    "linear-gradient(135deg, #2563eb, #2563eb)", // Azul corporativo unificado
-                                                }}
-                                                aria-hidden="true"
-                                                title={`${profile.name} · ${profile.role}`}
-                                              >
-                                                {getInitials(profile.name)}
-                                              </span>
-                                            ))}
-                                          </div>
-                                        )}
-                                        {trend.activityLabel ? (
-                                          <div className={activityClasses.join(" ")}>
-                                            {hasVoiceProfiles ? (
-                                              <span className={styles.trendBullet} aria-hidden="true">
-                                                &middot;
-                                              </span>
-                                            ) : null}
-                                            <span className={styles.trendActivityText}>
-                                              {trend.activityLabel}
+                          return (
+                            <li key={trend.id}>
+                              <button
+                                type="button"
+                                className={`${trendItemClasses.join(" ")} ${styles.trendItemButton}`.trim()}
+                                onClick={() => {
+                                  const targetTrendId = trend.detailTrendId ?? trend.id;
+                                  const stateSnapshot = rememberExploreState();
+                                  onOpenTrend?.(targetTrendId, stateSnapshot);
+                                }}
+                              >
+                                <div className={styles.trendText}>
+                                  {trend.contextLabel ? (
+                                    <span className={styles.trendContext}>
+                                      {trend.contextLabel}
+                                    </span>
+                                  ) : null}
+                                  <span className={styles.trendTopic}>{trend.topic}</span>
+                                  <p className={styles.trendDescription}>{trend.description}</p>
+                                  {(hasVoiceProfiles || trend.activityLabel) && (
+                                    <div className={styles.trendFooter}>
+                                      {hasVoiceProfiles && (
+                                        <div className={styles.trendAvatars} {...voiceGroupProps}>
+                                          {voiceProfiles.map((profile, index) => (
+                                            <span
+                                              key={`${trend.id}-${profile.name}-${index}`}
+                                              className={styles.trendAvatar}
+                                              style={{
+                                                "--trend-avatar-accent":
+                                                  profile.accent ??
+                                                  "linear-gradient(135deg, #2563eb, #2563eb)",
+                                              }}
+                                              aria-hidden="true"
+                                              title={`${profile.name} · ${profile.role}`}
+                                            >
+                                              {getInitials(profile.name)}
                                             </span>
-                                          </div>
-                                        ) : null}
-                                      </div>
-                                    )}
-                                  </div>
-                                  {trend.media && (
-                                    <figure className={styles.trendMedia}>
-                                      <img
-                                        src={trend.media}
-                                        alt={trend.mediaAlt ?? ""}
-                                        loading="lazy"
-                                      />
-                                    </figure>
+                                          ))}
+                                        </div>
+                                      )}
+                                      {trend.activityLabel ? (
+                                        <div className={styles.trendActivity}>
+                                          {hasVoiceProfiles ? (
+                                            <span className={styles.trendBullet} aria-hidden="true">
+                                              &middot;
+                                            </span>
+                                          ) : null}
+                                          <span className={styles.trendActivityText}>
+                                            {trend.activityLabel}
+                                          </span>
+                                        </div>
+                                      ) : null}
+                                    </div>
                                   )}
-                                </button>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                        <button type="button" className={styles.showMore}>
-                          Mostrar más
-                        </button>
+                                </div>
+                                {trend.media && (
+                                  <figure className={styles.trendMedia}>
+                                    <img
+                                      src={trend.media}
+                                      alt={trend.mediaAlt ?? ""}
+                                      loading="lazy"
+                                    />
+                                  </figure>
+                                )}
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                      <button type="button" className={styles.showMore}>
+                        Mostrar más
+                      </button>
                     </section>
                   </div>
                 </div>
-              </div>
-            </section>
-          </div>
-
-          <aside
-            className={`${threeColumnStyles.threeColumnAside} ${styles.rightRail}`.trim()}
-            aria-label="Comunidad"
-          >
-            {/* El aside emplea el nuevo panel de fuentes destacadas para unificar diseño. */}
-            <FeaturedSourcesPanel
-              title="Fuentes destacadas"
-              titleId="explore-featured-sources-title"
-              items={communityVoices.map((voice) => ({
-                id: voice.id,
-                displayName: voice.name,
-                handle: voice.handle,
-                initials: getInitials(voice.name),
-                description: voice.bio,
-                avatarColor: voice.accent,
-              }))}
-              headerActionLabel="Ver todas las recomendaciones"
-              onItemClick={(item) =>
-                handleProfileOpen({
-                  displayName: item.displayName,
-                  handle: item.handle,
-                  initials: item.initials,
-                })
-              }
-            />
-          </aside>
+              </section>
+            }
+            aside={
+              <FeaturedSourcesPanel
+                title="Fuentes destacadas"
+                titleId="explore-featured-sources-title"
+                items={communityVoices.map((voice) => ({
+                  id: voice.id,
+                  displayName: voice.name,
+                  handle: voice.handle,
+                  initials: getInitials(voice.name),
+                  description: voice.bio,
+                  avatarColor: voice.accent,
+                }))}
+                headerActionLabel="Ver todas las recomendaciones"
+                onItemClick={(item) =>
+                  handleProfileOpen({
+                    displayName: item.displayName,
+                    handle: item.handle,
+                    initials: item.initials,
+                  })
+                }
+              />
+            }
+          />
         </div>
+
       </div>
     </div>
   );
