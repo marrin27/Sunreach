@@ -3,6 +3,7 @@ import HomePage from "../interfaces/Home";
 import ExplorePage from "../interfaces/Explore";
 import SiguiendoPage from "../interfaces/Siguiendo";
 import ProfilePage from "../interfaces/Profile";
+import HistorialPage from "../interfaces/Historial";
 // Importamos la vista de detalle perteneciente a Explorar para mantener la
 // navegación encapsulada dentro de la misma interfaz.
 import TrendDetailPage from "../interfaces/Explore/TrendDetail";
@@ -45,6 +46,7 @@ export default function App() {
   const defaultExploreState = { activeTab: "para-ti", scrollTop: 0 };
   const defaultFollowingState = { scrollTop: 0 };
   const defaultTrendState = { scrollTop: 0 };
+  const defaultHistoryState = { activeTab: "posts", scrollTop: 0 };
   // La vista de perfil únicamente necesita recordar la posición del scroll
   // central para restaurarla cuando se navega desde/hacia otras secciones.
   const defaultProfileState = { scrollTop: 0 };
@@ -524,6 +526,16 @@ export default function App() {
         {...sharedProps}
         initialScrollTop={followingViewState.scrollTop ?? 0}
         onRememberState={(snapshot) => rememberViewState("following", snapshot)}
+      />
+    );
+  } else if (activeSection === "Historial") {
+    const historyViewState = getViewState("history", defaultHistoryState);
+    mainView = (
+      <HistorialPage
+        {...sharedProps}
+        initialActiveTab={historyViewState.activeTab ?? "posts"}
+        initialScrollTop={historyViewState.scrollTop ?? 0}
+        onRememberState={(snapshot) => rememberViewState("history", snapshot)}
       />
     );
   } else if (activeSection === "Perfil" && activeProfileHandle) {

@@ -51,3 +51,7 @@
 * Prohibido: mover el `ref` de scroll al nodo equivocado. Siempre debe ir en un contenedor hijo dedicado.
 * Prohibido: recolocar manualmente la altura de los main panels si ya existe un card estructural.
 * Obligatorio: replicar el patrón de Inicio para vistas con scroll interno.
+
+## Interacción con publicaciones (NUEVO)
+
+* Siempre que una interfaz muestre posts que puedan abrirse, debes habilitar el panel de detalle (`PostDetailPanel`) para que se visualicen los comentarios y subcomentarios al seleccionarlos.
