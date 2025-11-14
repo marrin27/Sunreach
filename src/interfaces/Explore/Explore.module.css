@@ -32,6 +32,9 @@
   box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
   overflow: hidden;
   min-height: 0;
+  --sticky-header-offset: var(--layout-offset, 0px);
+  /* Altura base empleada por la barra para sincronizar el desplazamiento sticky. */
+  --explore-header-height: 76px;
 }
 
 .scrollArea {
@@ -39,22 +42,77 @@
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
-  scroll-behavior: smooth;
 }
 
 .stickyRegion {
-  position: sticky;
-  /*
-   * Reutiliza el offset global para que la barra de búsqueda no se solape con
-   * la cabecera principal al desplazarse dentro del layout compartido.
-   */
-  top: var(--layout-offset, 0px);
-  z-index: 5;
   display: flex;
   flex-direction: column;
+  gap: 0;
+}
+
+.exploreHeaderBar {
+  position: sticky;
+  /*
+   * Mantiene visible el encabezado real de la vista justo debajo de la cabecera
+   * global, siguiendo el mismo offset que ya utiliza el layout compartido.
+   */
+  top: var(--sticky-header-offset, var(--layout-offset, 0px));
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 18px 24px;
+  min-height: var(--explore-header-height, 76px);
+  border-bottom: 1px solid var(--border-color);
   background-color: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(12px);
+}
+
+.exploreHeaderMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.exploreHeaderTitle {
+  font-size: 1.26rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--secondary-color);
+}
+
+.exploreHeaderSubtitle {
+  font-size: 0.92rem;
+  color: var(--muted-text);
+}
+
+.exploreHeaderActionButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.exploreHeaderActionButton:hover,
+.exploreHeaderActionButton:focus-visible {
+  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.25);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.exploreHeaderActionButton i {
+  font-size: 1rem;
 }
 
 .searchRow {
