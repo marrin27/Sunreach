@@ -200,7 +200,7 @@ export default function HomePage({
   const topicInputRefs = useRef({ inline: null, modal: null });
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
   // Referencia al contenedor desplazable principal para recordar la posición de lectura.
-  const feedScrollRef = useRef(null);
+  const scrollContainerRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop);
   // Actualiza el borrador de un contexto concreto fusionando los cambios recibidos.
   const updateComposerDraft = useCallback((context, recipe) => {
@@ -308,7 +308,7 @@ export default function HomePage({
   // Construye un snapshot reutilizable de la posición y permite almacenarlo en la app.
   const rememberHomeState = useCallback(
     (overrides = {}) => {
-      const node = feedScrollRef.current;
+      const node = scrollContainerRef.current;
       const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
       const snapshot = {
         scrollTop: currentScrollTop,
@@ -357,7 +357,7 @@ export default function HomePage({
       return undefined;
     }
 
-    const node = feedScrollRef.current;
+    const node = scrollContainerRef.current;
     if (!node) {
       return undefined;
     }
@@ -380,7 +380,7 @@ export default function HomePage({
       return undefined;
     }
 
-    const node = feedScrollRef.current;
+    const node = scrollContainerRef.current;
     if (!node) {
       return undefined;
     }
@@ -1241,75 +1241,78 @@ export default function HomePage({
         />
 
         <div
+          ref={scrollContainerRef}
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
         >
           <div className={threeColumnStyles.threeColumnMain}>
-            <section className={styles.feed}>
-              {!selectedPost ? (
-                <div className={styles.feedTimeline} ref={feedScrollRef}>
-                  {renderComposer("inline", handleInlineSubmit)}
-                  <SubscriptionBar
-                    items={subscriptions}
-                    activeId={activeSubscriptionId}
-                    onToggle={handleToggleSubscription}
-                    onOpenAll={handleOpenSubscriptionsPanel}
-                  />
-                  {activeSubscription ? (
-                    <div className={styles.subscriptionNotice}>
-                      Mostrando noticias de <strong>{activeSubscription.displayName}</strong>.
-                      Pulsa de nuevo para ver todo.
-                    </div>
-                  ) : null}
-                  <div className={styles.feedList}>
-                    {isLoadingPosts ? (
-                      <div className={styles.feedStatus}>Cargando noticias...</div>
-                    ) : postsError ? (
-                      <div
-                        className={`${styles.feedStatus} ${styles.feedStatusError}`.trim()}
-                        role="alert"
-                      >
-                        {postsError}
-                      </div>
-                    ) : timelinePosts.length > 0 ? (
-                      timelinePosts.map((post) => (
-                        <Post
-                          key={post.id}
-                          post={post}
-                          onSelect={handleSelectPost}
-                          onOpenReply={handleOpenCommentComposer}
-                          onOpenProfile={handleProfileOpen}
-                        />
-                      ))
-                    ) : (
-                      <div className={styles.feedStatus}>
-                        {activeSubscription
-                          ? "No hay noticias recientes de esta suscripción."
-                          : "Aún no hay noticias disponibles."}
-                      </div>
-                    )}
-                  </div>
-                </div>
+            <section className={styles.feed} aria-label="Noticias más recientes">
+              {selectedPost ? (
+                <PostDetailPanel
+                  className={styles.feedDetail}
+                  post={selectedPost}
+                  onBack={handleClosePostDetail}
+                  backButtonAriaLabel="Volver al inicio"
+                  showReplyButton={!isInlineComposerVisible}
+                  onReply={() => handleOpenCommentComposer(selectedPost)}
+                  postComponentProps={{
+                    onOpenReply: handleOpenCommentComposer,
+                    inlineComposerRef,
+                    onComposerVisibilityChange: setInlineComposerVisible,
+                    inlineCommentValue,
+                    onInlineCommentChange: setInlineCommentValue,
+                    onInlineCommentSubmit: handleInlineCommentSubmit,
+                    isInlineCommentSubmitting: isSubmittingInlineComment,
+                    onOpenProfile: handleProfileOpen,
+                  }}
+                />
               ) : (
-                 <div className={styles.feedTimeline} ref={feedScrollRef}>
-        <PostDetailPanel
-            post={selectedPost}
-            onBack={handleClosePostDetail}
-            backButtonAriaLabel="Volver al inicio"
-            showReplyButton={!isInlineComposerVisible}
-            onReply={() => handleOpenCommentComposer(selectedPost)}
-            postComponentProps={{
-                onOpenReply: handleOpenCommentComposer,
-                inlineComposerRef,
-                onComposerVisibilityChange: setInlineComposerVisible,
-                inlineCommentValue,
-                onInlineCommentChange: setInlineCommentValue,
-                onInlineCommentSubmit: handleInlineCommentSubmit,
-                isInlineCommentSubmitting: isSubmittingInlineComment,
-                onOpenProfile: handleProfileOpen,
-            }}
-        />
-    </div>
-)}
+                <>
+                  {/* Contenedor desplazable original del feed sin cabeceras añadidas. */}
+                  <div className={styles.feedTimeline}>
+                    {renderComposer("inline", handleInlineSubmit)}
+                    <SubscriptionBar
+                      items={subscriptions}
+                      activeId={activeSubscriptionId}
+                      onToggle={handleToggleSubscription}
+                      onOpenAll={handleOpenSubscriptionsPanel}
+                    />
+                    {activeSubscription ? (
+                      <div className={styles.subscriptionNotice}>
+                        Mostrando noticias de <strong>{activeSubscription.displayName}</strong>.
+                        Pulsa de nuevo para ver todo.
+                      </div>
+                    ) : null}
+                    <div className={styles.feedList}>
+                      {isLoadingPosts ? (
+                        <div className={styles.feedStatus}>Cargando noticias...</div>
+                      ) : postsError ? (
+                        <div
+                          className={`${styles.feedStatus} ${styles.feedStatusError}`.trim()}
+                          role="alert"
+                        >
+                          {postsError}
+                        </div>
+                      ) : timelinePosts.length > 0 ? (
+                        timelinePosts.map((post) => (
+                          <Post
+                            key={post.id}
+                            post={post}
+                            onSelect={handleSelectPost}
+                            onOpenReply={handleOpenCommentComposer}
+                            onOpenProfile={handleProfileOpen}
+                          />
+                        ))
+                      ) : (
+                        <div className={styles.feedStatus}>
+                          {activeSubscription
+                            ? "No hay noticias recientes de esta suscripción."
+                            : "Aún no hay noticias disponibles."}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+              </>
+              )}
             </section>
           </div>
 

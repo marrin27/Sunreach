@@ -143,11 +143,15 @@
 .feedTimeline {
   display: flex;
   flex-direction: column;
-  overflow-y: auto
+  overflow-y: auto;
   /*
-   * Eliminamos el scroll interno para que la columna principal comparta la
-   * misma barra de desplazamiento que el layout y evitemos barras dobles.
+   * Contenedor dedicado al scroll del feed que recupera el comportamiento
+   * original sin introducir cabeceras adicionales.
    */
+}
+
+.feedDetail {
+  margin-top: 8px;
 }
 
 .feedList {
