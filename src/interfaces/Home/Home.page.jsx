@@ -1266,68 +1266,52 @@ export default function HomePage({
                   }}
                 />
               ) : (
-                <div className={styles.feedScrollArea}>
-                  <header className={styles.feedHeaderBar}>
-                    <div className={styles.feedHeaderMeta}>
-                      <span className={styles.feedHeaderTitle}>Inicio</span>
-                      <span className={styles.feedHeaderSubtitle}>
-                        Sigue las publicaciones más relevantes de tus fuentes
-                      </span>
-                    </div>
-                    <div className={styles.feedHeaderActions}>
-                      <button
-                        type="button"
-                        className={styles.feedHeaderActionButton}
-                        onClick={handleOpenModal}
-                      >
-                        <i className="fa-solid fa-feather-pointed" aria-hidden="true"></i>
-                        <span>Redactar</span>
-                      </button>
-                    </div>
-                  </header>
-
-                  {renderComposer("inline", handleInlineSubmit)}
-                  <SubscriptionBar
-                    items={subscriptions}
-                    activeId={activeSubscriptionId}
-                    onToggle={handleToggleSubscription}
-                    onOpenAll={handleOpenSubscriptionsPanel}
-                  />
-                  {activeSubscription ? (
-                    <div className={styles.subscriptionNotice}>
-                      Mostrando noticias de <strong>{activeSubscription.displayName}</strong>.
-                      Pulsa de nuevo para ver todo.
-                    </div>
-                  ) : null}
-                  <div className={styles.feedList}>
-                    {isLoadingPosts ? (
-                      <div className={styles.feedStatus}>Cargando noticias...</div>
-                    ) : postsError ? (
-                      <div
-                        className={`${styles.feedStatus} ${styles.feedStatusError}`.trim()}
-                        role="alert"
-                      >
-                        {postsError}
+                <>
+                  {/* Contenedor desplazable original del feed sin cabeceras añadidas. */}
+                  <div className={styles.feedTimeline}>
+                    {renderComposer("inline", handleInlineSubmit)}
+                    <SubscriptionBar
+                      items={subscriptions}
+                      activeId={activeSubscriptionId}
+                      onToggle={handleToggleSubscription}
+                      onOpenAll={handleOpenSubscriptionsPanel}
+                    />
+                    {activeSubscription ? (
+                      <div className={styles.subscriptionNotice}>
+                        Mostrando noticias de <strong>{activeSubscription.displayName}</strong>.
+                        Pulsa de nuevo para ver todo.
                       </div>
-                    ) : timelinePosts.length > 0 ? (
-                      timelinePosts.map((post) => (
-                        <Post
-                          key={post.id}
-                          post={post}
-                          onSelect={handleSelectPost}
-                          onOpenReply={handleOpenCommentComposer}
-                          onOpenProfile={handleProfileOpen}
-                        />
-                      ))
-                    ) : (
-                      <div className={styles.feedStatus}>
-                        {activeSubscription
-                          ? "No hay noticias recientes de esta suscripción."
-                          : "Aún no hay noticias disponibles."}
-                      </div>
-                    )}
+                    ) : null}
+                    <div className={styles.feedList}>
+                      {isLoadingPosts ? (
+                        <div className={styles.feedStatus}>Cargando noticias...</div>
+                      ) : postsError ? (
+                        <div
+                          className={`${styles.feedStatus} ${styles.feedStatusError}`.trim()}
+                          role="alert"
+                        >
+                          {postsError}
+                        </div>
+                      ) : timelinePosts.length > 0 ? (
+                        timelinePosts.map((post) => (
+                          <Post
+                            key={post.id}
+                            post={post}
+                            onSelect={handleSelectPost}
+                            onOpenReply={handleOpenCommentComposer}
+                            onOpenProfile={handleProfileOpen}
+                          />
+                        ))
+                      ) : (
+                        <div className={styles.feedStatus}>
+                          {activeSubscription
+                            ? "No hay noticias recientes de esta suscripción."
+                            : "Aún no hay noticias disponibles."}
+                        </div>
+                      )}
+                    </div>
                   </div>
-                </div>
+              </>
               )}
             </section>
           </div>

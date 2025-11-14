@@ -53,19 +53,14 @@
 .exploreHeaderBar {
   position: sticky;
   /*
-   * Mantiene visible el encabezado real de la vista justo debajo de la cabecera
-   * global, siguiendo el mismo offset que ya utiliza el layout compartido.
+   * Reutiliza el desplazamiento global del layout para anclar el buscador y
+   * las pestañas sin crear cabeceras nuevas.
    */
   top: var(--sticky-header-offset, var(--layout-offset, 0px));
   z-index: 6;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  padding: 18px 24px;
-  min-height: var(--explore-header-height, 76px);
-  border-bottom: 1px solid var(--border-color);
+  flex-direction: column;
+  gap: 0;
   background-color: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(12px);
 }

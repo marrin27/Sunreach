@@ -147,77 +147,11 @@
 .feedScrollArea {
   display: flex;
   flex-direction: column;
-  flex: 1;
-  min-height: 0;
-}
-
-.feedHeaderBar {
-  position: sticky;
-  top: var(--sticky-header-offset, var(--layout-offset, 0px));
-  z-index: 5;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 18px 24px;
-  min-height: var(--feed-header-height, 72px);
-  border-bottom: 1px solid var(--border-color);
-  background-color: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
-}
-
-.feedHeaderMeta {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.feedHeaderTitle {
-  font-size: 1.28rem;
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--secondary-color);
-}
-
-.feedHeaderSubtitle {
-  font-size: 0.92rem;
-  color: var(--muted-text);
-}
-
-.feedHeaderActions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.feedHeaderActionButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 20px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  background: #2563eb;
-  color: #ffffff;
-  font-weight: 600;
-  font-size: 0.95rem;
-  cursor: pointer;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease,
-    transform 0.2s ease;
-}
-
-.feedHeaderActionButton:hover,
-.feedHeaderActionButton:focus-visible {
-  background: #1d4ed8;
-  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.26);
-  outline: none;
-  transform: translateY(-1px);
-}
-
-.feedHeaderActionButton i {
-  font-size: 1rem;
+  overflow-y: auto;
+  /*
+   * Contenedor dedicado al scroll del feed que recupera el comportamiento
+   * original sin introducir cabeceras adicionales.
+   */
 }
 
 .feedDetail {

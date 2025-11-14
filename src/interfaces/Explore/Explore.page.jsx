@@ -473,25 +473,10 @@ export default function ExplorePage({
               <div className={styles.scrollArea}>
                 <div className={styles.stickyRegion}>
                   {/*
-                   * Cabecera principal fijada que replica el patrón del perfil para que la
-                   * navegación principal y la acción destacada permanezcan visibles.
+                   * Mantiene fijados el buscador y la navegación por pestañas dentro
+                   * del contenedor de scroll principal, reutilizando el patrón del
+                   * perfil sin introducir cabeceras adicionales.
                    */}
-                  <header className={styles.exploreHeaderBar}>
-                    <div className={styles.exploreHeaderMeta}>
-                      <span className={styles.exploreHeaderTitle}>Explorar</span>
-                      <span className={styles.exploreHeaderSubtitle}>
-                        Descubre tendencias y perfiles destacados en tu comunidad
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      className={styles.exploreHeaderActionButton}
-                      onClick={handleAddNews}
-                    >
-                      <i className="fa-solid fa-bullhorn" aria-hidden="true"></i>
-                      <span>Proponer cobertura</span>
-                    </button>
-                  </header>
                   <form className={styles.searchRow} onSubmit={handleSearchSubmit}>
                     <button
                       type="button"
