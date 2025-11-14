@@ -200,7 +200,7 @@ export default function HomePage({
   const topicInputRefs = useRef({ inline: null, modal: null });
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
   // Referencia al contenedor desplazable principal para recordar la posición de lectura.
-  const feedScrollRef = useRef(null);
+  const scrollContainerRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop);
   // Actualiza el borrador de un contexto concreto fusionando los cambios recibidos.
   const updateComposerDraft = useCallback((context, recipe) => {
@@ -308,7 +308,7 @@ export default function HomePage({
   // Construye un snapshot reutilizable de la posición y permite almacenarlo en la app.
   const rememberHomeState = useCallback(
     (overrides = {}) => {
-      const node = feedScrollRef.current;
+      const node = scrollContainerRef.current;
       const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
       const snapshot = {
         scrollTop: currentScrollTop,
@@ -357,7 +357,7 @@ export default function HomePage({
       return undefined;
     }
 
-    const node = feedScrollRef.current;
+    const node = scrollContainerRef.current;
     if (!node) {
       return undefined;
     }
@@ -380,7 +380,7 @@ export default function HomePage({
       return undefined;
     }
 
-    const node = feedScrollRef.current;
+    const node = scrollContainerRef.current;
     if (!node) {
       return undefined;
     }
@@ -1241,12 +1241,51 @@ export default function HomePage({
         />
 
         <div
+          ref={scrollContainerRef}
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
         >
           <div className={threeColumnStyles.threeColumnMain}>
-            <section className={styles.feed}>
-              {!selectedPost ? (
-                <div className={styles.feedTimeline} ref={feedScrollRef}>
+            <section className={styles.feed} aria-label="Noticias más recientes">
+              {selectedPost ? (
+                <PostDetailPanel
+                  className={styles.feedDetail}
+                  post={selectedPost}
+                  onBack={handleClosePostDetail}
+                  backButtonAriaLabel="Volver al inicio"
+                  showReplyButton={!isInlineComposerVisible}
+                  onReply={() => handleOpenCommentComposer(selectedPost)}
+                  postComponentProps={{
+                    onOpenReply: handleOpenCommentComposer,
+                    inlineComposerRef,
+                    onComposerVisibilityChange: setInlineComposerVisible,
+                    inlineCommentValue,
+                    onInlineCommentChange: setInlineCommentValue,
+                    onInlineCommentSubmit: handleInlineCommentSubmit,
+                    isInlineCommentSubmitting: isSubmittingInlineComment,
+                    onOpenProfile: handleProfileOpen,
+                  }}
+                />
+              ) : (
+                <div className={styles.feedScrollArea}>
+                  <header className={styles.feedHeaderBar}>
+                    <div className={styles.feedHeaderMeta}>
+                      <span className={styles.feedHeaderTitle}>Inicio</span>
+                      <span className={styles.feedHeaderSubtitle}>
+                        Sigue las publicaciones más relevantes de tus fuentes
+                      </span>
+                    </div>
+                    <div className={styles.feedHeaderActions}>
+                      <button
+                        type="button"
+                        className={styles.feedHeaderActionButton}
+                        onClick={handleOpenModal}
+                      >
+                        <i className="fa-solid fa-feather-pointed" aria-hidden="true"></i>
+                        <span>Redactar</span>
+                      </button>
+                    </div>
+                  </header>
+
                   {renderComposer("inline", handleInlineSubmit)}
                   <SubscriptionBar
                     items={subscriptions}
@@ -1289,27 +1328,7 @@ export default function HomePage({
                     )}
                   </div>
                 </div>
-              ) : (
-                 <div className={styles.feedTimeline} ref={feedScrollRef}>
-        <PostDetailPanel
-            post={selectedPost}
-            onBack={handleClosePostDetail}
-            backButtonAriaLabel="Volver al inicio"
-            showReplyButton={!isInlineComposerVisible}
-            onReply={() => handleOpenCommentComposer(selectedPost)}
-            postComponentProps={{
-                onOpenReply: handleOpenCommentComposer,
-                inlineComposerRef,
-                onComposerVisibilityChange: setInlineComposerVisible,
-                inlineCommentValue,
-                onInlineCommentChange: setInlineCommentValue,
-                onInlineCommentSubmit: handleInlineCommentSubmit,
-                isInlineCommentSubmitting: isSubmittingInlineComment,
-                onOpenProfile: handleProfileOpen,
-            }}
-        />
-    </div>
-)}
+              )}
             </section>
           </div>
 
