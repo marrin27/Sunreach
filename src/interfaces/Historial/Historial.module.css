@@ -47,17 +47,10 @@
 
 .historyHeader {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.titleGroup {
-  display: flex;
   flex-direction: column;
-  gap: 6px;
-  min-width: 0;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
 }
 
 .pageTitle {
@@ -67,14 +60,9 @@
   color: var(--secondary-color);
 }
 
-.pageSubtitle {
-  margin: 0;
-  font-size: 0.95rem;
-  color: var(--muted-text);
-}
-
 .tabNav {
-  margin-left: auto;
+  justify-content: center;
+  width: 100%;
 }
 
 .historyBody {
@@ -114,6 +102,20 @@
 .postsList > li,
 .commentList > li {
   margin: 0;
+}
+
+.detailPanel {
+  margin-bottom: 16px;
+}
+
+.emptyState {
+  margin: 0;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px dashed rgba(15, 23, 42, 0.12);
+  text-align: center;
+  color: var(--muted-text);
+  background-color: rgba(15, 23, 42, 0.015);
 }
 
 .personCard {
@@ -380,9 +382,10 @@
 @media (max-width: 960px) {
   .historyHeader {
     align-items: flex-start;
+    text-align: left;
   }
 
   .tabNav {
-    width: 100%;
+    justify-content: flex-start;
   }
 }

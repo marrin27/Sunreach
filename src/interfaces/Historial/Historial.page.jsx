@@ -1,11 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
@@ -13,6 +6,7 @@ import styles from "./Historial.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import { TabsNav } from "../../components/TabsNav";
 import { Post } from "../../components/Post";
+import { PostDetailPanel } from "../../components/PostDetailPanel";
 import AsideSearch from "../../components/AsideSearch";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import {
@@ -44,6 +38,8 @@ export default function HistorialPage({
 }) {
   // Pestaña actualmente seleccionada en el historial.
   const [activeTab, setActiveTab] = useState(initialActiveTab ?? "posts");
+  // Identificador de la publicación seleccionada para abrir el detalle.
+  const [selectedPostId, setSelectedPostId] = useState(null);
   // Referencia al contenedor desplazable del panel principal.
   const scrollContainerRef = useRef(null);
   // Registro de la última posición de scroll conocida para restaurarla.
@@ -51,7 +47,10 @@ export default function HistorialPage({
 
   // Sincroniza la pestaña activa si la navegación externa aporta un estado previo.
   useEffect(() => {
-    setActiveTab(initialActiveTab ?? "posts");
+    const normalizedInitialTab = initialActiveTab ?? "posts";
+    setActiveTab((previousTab) =>
+      previousTab === normalizedInitialTab ? previousTab : normalizedInitialTab
+    );
   }, [initialActiveTab]);
 
   // Restaura la posición del scroll cuando se monta la vista con historial previo.
@@ -97,8 +96,8 @@ export default function HistorialPage({
     };
   }, [initialScrollTop]);
 
-  // Guarda el estado visible del historial para que pueda restaurarse tras navegar.
-  const rememberHistoryState = useCallback(
+  // Genera una instantánea del estado visible para restaurarlo al volver a la vista.
+  const buildHistorySnapshot = useCallback(
     (overrides = {}) => {
       const node = scrollContainerRef.current;
       const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
@@ -108,19 +107,29 @@ export default function HistorialPage({
         ...overrides,
       };
 
-      latestScrollTopRef.current = currentScrollTop;
-      onRememberState?.(snapshot);
+      latestScrollTopRef.current = snapshot.scrollTop;
       return snapshot;
     },
-    [activeTab, onRememberState]
+    [activeTab]
   );
+
+  // Informa al contenedor global cuando cambia la pestaña activa.
+  useEffect(() => {
+    if (typeof onRememberState !== "function") {
+      return;
+    }
+
+    onRememberState(buildHistorySnapshot());
+  }, [activeTab, buildHistorySnapshot, onRememberState]);
 
   // Registra el último estado antes de desmontar la vista.
   useEffect(() => {
     return () => {
-      rememberHistoryState();
+      if (typeof onRememberState === "function") {
+        onRememberState(buildHistorySnapshot());
+      }
     };
-  }, [rememberHistoryState]);
+  }, [buildHistorySnapshot, onRememberState]);
 
   // Atajos para exponer los listados de la pestaña activa.
   const activePosts = useMemo(() => (activeTab === "posts" ? historyPosts : []), [activeTab]);
@@ -133,9 +142,10 @@ export default function HistorialPage({
     [activeTab]
   );
 
-  // Cambia la pestaña restableciendo la posición de scroll.
+  // Cambia la pestaña restableciendo la posición de scroll y limpiando el detalle.
   const handleTabChange = (tabId) => {
     setActiveTab(tabId);
+    setSelectedPostId(null);
 
     const node = scrollContainerRef.current;
     if (node) {
@@ -143,21 +153,23 @@ export default function HistorialPage({
       node.style.scrollBehavior = "auto";
       node.scrollTop = 0;
       node.style.scrollBehavior = previousBehavior;
+      latestScrollTopRef.current = node.scrollTop ?? 0;
+    } else {
+      latestScrollTopRef.current = 0;
     }
-
-    latestScrollTopRef.current = 0;
-    rememberHistoryState({ activeTab: tabId, scrollTop: 0 });
   };
 
   // Navega a otra sección desde el sidebar conservando el contexto actual.
   const handleNavigate = (section) => {
-    rememberHistoryState();
+    const snapshot = buildHistorySnapshot();
+    onRememberState?.(snapshot);
     onNavigateSection?.(section);
   };
 
   // Solicita abrir el compositor global guardando la posición actual.
   const handleAddNews = () => {
-    const snapshot = rememberHistoryState();
+    const snapshot = buildHistorySnapshot();
+    onRememberState?.(snapshot);
     onRequestAddNews?.({
       originView: "history",
       originSection: "Historial",
@@ -175,7 +187,8 @@ export default function HistorialPage({
       return;
     }
 
-    const snapshot = rememberHistoryState();
+    const snapshot = buildHistorySnapshot();
+    onRememberState?.(snapshot);
     onOpenProfile?.(
       {
         id: profile.handle ?? profile.id ?? profile.displayName,
@@ -193,12 +206,41 @@ export default function HistorialPage({
 
   // Propaga búsquedas realizadas desde el aside para abrir la vista de resultados globales.
   const handleAsideSearchSubmit = (query) => {
-    const snapshot = rememberHistoryState();
+    const snapshot = buildHistorySnapshot();
+    onRememberState?.(snapshot);
     onSubmitGlobalSearch?.(query, {
       originView: "history",
       originSection: "Historial",
       stateSnapshot: snapshot,
     });
+  };
+
+  // Publicación seleccionada que se mostrará en el panel de detalle.
+  const selectedPost = useMemo(() => {
+    if (activeTab !== "posts" || !selectedPostId) {
+      return null;
+    }
+
+    return historyPosts.find((post) => post.id === selectedPostId) ?? null;
+  }, [activeTab, selectedPostId]);
+
+  // Limpia la selección cuando la pestaña activa cambia externamente.
+  useEffect(() => {
+    if (activeTab !== "posts") {
+      setSelectedPostId(null);
+    }
+  }, [activeTab]);
+
+  const handleSelectPost = (post) => {
+    if (!post) {
+      return;
+    }
+
+    setSelectedPostId(post.id);
+  };
+
+  const handleClosePostDetail = () => {
+    setSelectedPostId(null);
   };
 
   // Renderiza un elemento compacto para cada comentario registrado en el historial.
@@ -254,12 +296,7 @@ export default function HistorialPage({
               <div className={styles.historyScrollArea} ref={scrollContainerRef}>
                 <div className={styles.historySticky}>
                   <header className={styles.historyHeader}>
-                    <div className={styles.titleGroup}>
-                      <h1 className={styles.pageTitle}>Historial</h1>
-                      <p className={styles.pageSubtitle}>
-                        Revisa las publicaciones, interacciones y perfiles que seguiste de cerca.
-                      </p>
-                    </div>
+                    <h1 className={styles.pageTitle}>Historial</h1>
                     <TabsNav
                       ariaLabel="Categorías del historial"
                       className={styles.tabNav}
@@ -271,20 +308,36 @@ export default function HistorialPage({
                 </div>
 
                 <div className={styles.historyBody}>
-                  {activePosts.length > 0 ? (
+                  {selectedPost ? (
+                    <PostDetailPanel
+                      className={styles.detailPanel}
+                      post={selectedPost}
+                      onBack={handleClosePostDetail}
+                      backButtonAriaLabel="Volver al historial"
+                      postComponentProps={{
+                        onOpenProfile: handleOpenProfile,
+                      }}
+                    />
+                  ) : null}
+
+                  {!selectedPost && activeTab === "posts" && activePosts.length > 0 ? (
                     <section aria-label="Historial de publicaciones">
                       <h2 className={styles.sectionTitle}>Publicaciones guardadas</h2>
                       <ul className={styles.postsList}>
                         {activePosts.map((post) => (
                           <li key={post.id}>
-                            <Post post={post} onOpenProfile={handleOpenProfile} />
+                            <Post
+                              post={post}
+                              onSelect={handleSelectPost}
+                              onOpenProfile={handleOpenProfile}
+                            />
                           </li>
                         ))}
                       </ul>
                     </section>
                   ) : null}
 
-                  {activeComments.length > 0 ? (
+                  {activeTab === "comentarios" && activeComments.length > 0 ? (
                     <section aria-label="Historial de comentarios">
                       <h2 className={styles.sectionTitle}>Comentarios destacados</h2>
                       <ul className={styles.commentList}>
@@ -293,7 +346,7 @@ export default function HistorialPage({
                     </section>
                   ) : null}
 
-                  {activePeople.length > 0 ? (
+                  {activeTab === "personas" && activePeople.length > 0 ? (
                     <section aria-label="Perfiles seguidos recientemente">
                       <h2 className={styles.sectionTitle}>Personas seguidas</h2>
                       <ul className={styles.peopleList}>
@@ -323,6 +376,24 @@ export default function HistorialPage({
                         ))}
                       </ul>
                     </section>
+                  ) : null}
+
+                  {!selectedPost && activeTab === "posts" && activePosts.length === 0 ? (
+                    <p className={styles.emptyState}>Todavía no guardaste publicaciones aquí.</p>
+                  ) : null}
+
+                  {activeTab === "comentarios" && activeComments.length === 0 ? (
+                    <p className={styles.emptyState}>No tienes comentarios registrados aún.</p>
+                  ) : null}
+
+                  {activeTab === "personas" && activePeople.length === 0 ? (
+                    <p className={styles.emptyState}>Sin seguimientos recientes de personas.</p>
+                  ) : null}
+
+                  {activeTab === "directo" ? (
+                    <p className={styles.emptyState}>
+                      Los directos estarán disponibles próximamente en esta sección.
+                    </p>
                   ) : null}
                 </div>
               </div>
