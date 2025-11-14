@@ -295,8 +295,6 @@ export default function HistorialPage({
             <section className={styles.historyMain} aria-label="Actividad reciente">
               <div className={styles.historyScrollArea} ref={scrollContainerRef}>
                 <div className={styles.historySticky}>
-                  <header className={styles.historyHeader}>
-                    <h1 className={styles.pageTitle}>Historial</h1>
                     <TabsNav
                       ariaLabel="Categorías del historial"
                       className={styles.tabNav}
@@ -304,7 +302,6 @@ export default function HistorialPage({
                       activeTab={activeTab}
                       onTabChange={handleTabChange}
                     />
-                  </header>
                 </div>
 
                 <div className={styles.historyBody}>
@@ -322,7 +319,6 @@ export default function HistorialPage({
 
                   {!selectedPost && activeTab === "posts" && activePosts.length > 0 ? (
                     <section aria-label="Historial de publicaciones">
-                      <h2 className={styles.sectionTitle}>Publicaciones guardadas</h2>
                       <ul className={styles.postsList}>
                         {activePosts.map((post) => (
                           <li key={post.id}>
@@ -339,7 +335,6 @@ export default function HistorialPage({
 
                   {activeTab === "comentarios" && activeComments.length > 0 ? (
                     <section aria-label="Historial de comentarios">
-                      <h2 className={styles.sectionTitle}>Comentarios destacados</h2>
                       <ul className={styles.commentList}>
                         {activeComments.map((comment) => renderCommentItem(comment))}
                       </ul>
@@ -348,7 +343,6 @@ export default function HistorialPage({
 
                   {activeTab === "personas" && activePeople.length > 0 ? (
                     <section aria-label="Perfiles seguidos recientemente">
-                      <h2 className={styles.sectionTitle}>Personas seguidas</h2>
                       <ul className={styles.peopleList}>
                         {activePeople.map((person) => (
                           <li key={person.id}>
