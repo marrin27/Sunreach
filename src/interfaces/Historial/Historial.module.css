@@ -1,0 +1,388 @@
+.historyPage {
+  overflow-x: hidden;
+}
+
+.historyLayout {
+  --layout-gap: 36px;
+}
+
+.contentArea {
+  --three-column-gap: 32px;
+  --three-column-main-gap: 24px;
+  --three-column-aside-gap: 24px;
+  min-height: 0;
+}
+
+.historyMain {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-radius: 28px;
+  background-color: #ffffff;
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.historyScrollArea {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.historySticky {
+  position: sticky;
+  top: var(--layout-offset, 0px);
+  z-index: 5;
+  background-color: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 20px 24px 12px;
+}
+
+.historyHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.titleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pageTitle {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.pageSubtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted-text);
+}
+
+.tabNav {
+  margin-left: auto;
+}
+
+.historyBody {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 24px;
+}
+
+.sectionTitle {
+  margin: 0 0 16px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.postsList,
+.commentList,
+.peopleList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.commentList {
+  gap: 20px;
+}
+
+.peopleList {
+  gap: 18px;
+}
+
+.peopleList > li,
+.postsList > li,
+.commentList > li {
+  margin: 0;
+}
+
+.personCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 18px 22px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 20px;
+  background-color: rgba(15, 23, 42, 0.02);
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.personCard:hover,
+.personCard:focus-within {
+  border-color: rgba(37, 99, 235, 0.35);
+  background-color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.personProfileButton {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.personProfileButton:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.3);
+  border-radius: 16px;
+  outline-offset: 3px;
+}
+
+.personAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb, #2563eb);
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.personInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.personName {
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.personHandle {
+  font-size: 0.95rem;
+  color: var(--muted-text);
+}
+
+.personBio {
+  font-size: 0.95rem;
+  color: var(--secondary-color);
+}
+
+.followButton {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, #2563eb, #2563eb);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.followButton:hover,
+.followButton:focus-visible {
+  background: #1d4ed8;
+  outline: none;
+}
+
+.commentItem {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  padding: 18px 22px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 20px;
+  background-color: rgba(15, 23, 42, 0.02);
+}
+
+.commentAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--avatar-color, #2563eb);
+}
+
+.commentContent {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.commentHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.commentNameButton {
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--secondary-color);
+  cursor: pointer;
+}
+
+.commentNameButton:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.28);
+  border-radius: 6px;
+  outline-offset: 2px;
+}
+
+.commentHandle {
+  font-size: 0.9rem;
+  color: var(--muted-text);
+}
+
+.commentTime {
+  font-size: 0.85rem;
+  color: var(--muted-text);
+}
+
+.commentText {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--secondary-color);
+  line-height: 1.45;
+}
+
+.commentContext {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--muted-text);
+}
+
+.commentContextLabel {
+  font-weight: 600;
+  color: var(--secondary-color);
+}
+
+.commentContextMeta {
+  font-size: 0.85rem;
+  color: var(--muted-text);
+}
+
+.asideRail {
+  --three-column-aside-gap: 4px;
+}
+
+.asideSearch {
+  margin-bottom: 0;
+}
+
+.trendPanel {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+.trendPanelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+}
+
+.insightTitle {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.insightLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #2563eb;
+  background: none;
+  border: none;
+  text-decoration: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.insightLink:hover,
+.insightLink:focus-visible {
+  text-decoration: underline;
+}
+
+.trendList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.trendItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 20px;
+  color: var(--muted-text);
+}
+
+.trendContext {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.trendTopic {
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.trendMeta {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 960px) {
+  .historyHeader {
+    align-items: flex-start;
+  }
+
+  .tabNav {
+    width: 100%;
+  }
+}
