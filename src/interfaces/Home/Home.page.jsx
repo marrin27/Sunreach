@@ -465,7 +465,12 @@ export default function HomePage({
   };
 
   const handleNavClick = (label) => {
-    if (label === "Inicio" || label === "Explorar" || label === "Siguiendo") {
+    if (
+      label === "Inicio" ||
+      label === "Explorar" ||
+      label === "Siguiendo" ||
+      label === "Historial"
+    ) {
       rememberHomeState();
       onNavigateSection?.(label);
       return;
