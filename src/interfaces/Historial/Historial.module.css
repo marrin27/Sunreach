@@ -42,27 +42,83 @@
   background-color: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-  padding: 20px 24px 12px;
 }
 
-.historyHeader {
+.historyTablist {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-  text-align: center;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  column-gap: 16px;
+  row-gap: 0;
+  padding: 0 24px 12px;
+  min-height: 56px;
+  width: 100%;
+  overflow-x: hidden;
 }
 
-.pageTitle {
-  margin: 0;
-  font-size: 1.55rem;
-  font-weight: 700;
+.historyTabButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 8px 10px;
+  border: none;
+  background: none;
+  color: var(--muted-text);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.98rem;
+  cursor: pointer;
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.historyTabButton::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 4px;
+  border-radius: 999px 999px 0 0;
+  background: transparent;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease, background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.historyTabButton:hover {
   color: var(--secondary-color);
 }
 
-.tabNav {
-  justify-content: center;
-  width: 100%;
+.historyTabButton:hover:not(.historyTabButtonActive)::after {
+  transform: scaleX(1);
+  background-color: rgba(37, 99, 235, 0.15);
+}
+
+.historyTabButton:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 3px;
+}
+
+.historyTabButton:focus-visible:not(.historyTabButtonActive)::after {
+  transform: scaleX(1);
+  background-color: rgba(37, 99, 235, 0.2);
+}
+
+.historyTabButtonActive {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.historyTabButtonActive::after {
+  transform: scaleX(1);
+  background: linear-gradient(90deg, #2563eb, #2563eb);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
 }
 
 .historyBody {
@@ -70,13 +126,6 @@
   flex-direction: column;
   gap: 32px;
   padding: 24px;
-}
-
-.sectionTitle {
-  margin: 0 0 16px;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--secondary-color);
 }
 
 .postsList,
@@ -102,10 +151,6 @@
 .postsList > li,
 .commentList > li {
   margin: 0;
-}
-
-.detailPanel {
-  margin-bottom: 16px;
 }
 
 .emptyState {
@@ -379,13 +424,3 @@
   font-size: 0.9rem;
 }
 
-@media (max-width: 960px) {
-  .historyHeader {
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  .tabNav {
-    justify-content: flex-start;
-  }
-}

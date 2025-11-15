@@ -32,6 +32,10 @@
 * Cada vez que añadas a una interfaz un elemento que ya se ha usado en otra, tienes que copiar su estilo tal cual estaba en la interfaz original sin importarlo.
 * Respecto al primer punto, este elemento puede ser un nuevo componente que añadir. Yo te avisaré si lo és realmente y tendrás que transformarlo en un nuevo componente que las interfaces tengan que importar y usar.
 
+## PostDetailPanel y posts
+
+* Siempre que en una interfaz presentes un listado de posts dentro de la columna principal, al seleccionar uno debe abrirse el `PostDetailPanel` ocupando toda esa columna, igual que en las vistas existentes.
+
 ## Sistema de layout y scroll (NUEVO)
 
 * **No sobrescribas `height`, `overflow` ni `min-height`** en el nodo que combine las clases `page`, `layout` o **especialmente** `contentRegion`.
@@ -52,6 +56,3 @@
 * Prohibido: recolocar manualmente la altura de los main panels si ya existe un card estructural.
 * Obligatorio: replicar el patrón de Inicio para vistas con scroll interno.
 
-## Interacción con publicaciones (NUEVO)
-
-* Siempre que una interfaz muestre posts que puedan abrirse, debes habilitar el panel de detalle (`PostDetailPanel`) para que se visualicen los comentarios y subcomentarios al seleccionarlos.
