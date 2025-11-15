@@ -297,145 +297,151 @@ export default function HistorialPage({
           <div className={threeColumnStyles.threeColumnMain}>
             <section className={styles.historyMain} aria-label="Actividad reciente">
               <div className={styles.historyScrollArea} ref={scrollContainerRef}>
-                <div className={styles.historySticky}>
-                  <div
-                    className={styles.historyTablist}
-                    role="tablist"
-                    aria-label="Categorías del historial"
-                  >
-                    {historyTabs.map((tab) => {
-                      const isActive = activeTab === tab.id;
-
-                      return (
-                        <button
-                          key={tab.id}
-                          type="button"
-                          role="tab"
-                          aria-selected={isActive}
-                          aria-controls={`history-panel-${tab.id}`}
-                          className={`${styles.historyTabButton} ${
-                            isActive ? styles.historyTabButtonActive : ""
-                          }`.trim()}
-                          onClick={() => handleTabChange(tab.id)}
-                        >
-                          {tab.label}
-                        </button>
-                      );
-                    })}
+                {selectedPost ? (
+                  <div className={styles.historyDetail}>
+                    <PostDetailPanel
+                      post={selectedPost}
+                      onBack={handleClosePostDetail}
+                      backButtonAriaLabel="Volver al historial"
+                      postComponentProps={{
+                        onOpenProfile: handleOpenProfile,
+                      }}
+                    />
                   </div>
-                </div>
+                ) : (
+                  <>
+                    <div className={styles.historySticky}>
+                      <div
+                        className={styles.historyTablist}
+                        role="tablist"
+                        aria-label="Categorías del historial"
+                      >
+                        {historyTabs.map((tab) => {
+                          const isActive = activeTab === tab.id;
 
-                <div className={styles.historyBody}>
-                  {activeTab === "posts" ? (
-                    <section
-                      id="history-panel-posts"
-                      aria-label="Historial de publicaciones"
-                      role="tabpanel"
-                      tabIndex={0}
-                    >
-                      {selectedPost ? (
-                        <PostDetailPanel
-                          post={selectedPost}
-                          onBack={handleClosePostDetail}
-                          backButtonAriaLabel="Volver al historial"
-                          postComponentProps={{
-                            onOpenProfile: handleOpenProfile,
-                          }}
-                        />
-                      ) : activePosts.length > 0 ? (
-                        <ul className={styles.postsList}>
-                          {activePosts.map((post) => (
-                            <li key={post.id}>
-                              <Post
-                                post={post}
-                                onSelect={handleSelectPost}
-                                onOpenProfile={handleOpenProfile}
-                              />
-                            </li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <p className={styles.emptyState}>
-                          Todavía no guardaste publicaciones aquí.
-                        </p>
-                      )}
-                    </section>
-                  ) : null}
+                          return (
+                            <button
+                              key={tab.id}
+                              type="button"
+                              role="tab"
+                              aria-selected={isActive}
+                              aria-controls={`history-panel-${tab.id}`}
+                              className={`${styles.historyTabButton} ${
+                                isActive ? styles.historyTabButtonActive : ""
+                              }`.trim()}
+                              onClick={() => handleTabChange(tab.id)}
+                            >
+                              {tab.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
 
-                  {activeTab === "comentarios" ? (
-                    <section
-                      id="history-panel-comentarios"
-                      aria-label="Historial de comentarios"
-                      role="tabpanel"
-                      tabIndex={0}
-                    >
-                      {activeComments.length > 0 ? (
-                        <ul className={styles.commentList}>
-                          {activeComments.map((comment) => renderCommentItem(comment))}
-                        </ul>
-                      ) : (
-                        <p className={styles.emptyState}>
-                          No tienes comentarios registrados aún.
-                        </p>
-                      )}
-                    </section>
-                  ) : null}
+                    <div className={styles.historyBody}>
+                      {activeTab === "posts" ? (
+                        <section
+                          id="history-panel-posts"
+                          aria-label="Historial de publicaciones"
+                          role="tabpanel"
+                          tabIndex={0}
+                        >
+                          {activePosts.length > 0 ? (
+                            <ul className={styles.postsList}>
+                              {activePosts.map((post) => (
+                                <li key={post.id}>
+                                  <Post
+                                    post={post}
+                                    onSelect={handleSelectPost}
+                                    onOpenProfile={handleOpenProfile}
+                                  />
+                                </li>
+                              ))}
+                            </ul>
+                          ) : (
+                            <p className={styles.emptyState}>
+                              Todavía no guardaste publicaciones aquí.
+                            </p>
+                          )}
+                        </section>
+                      ) : null}
 
-                  {activeTab === "personas" ? (
-                    <section
-                      id="history-panel-personas"
-                      aria-label="Perfiles seguidos recientemente"
-                      role="tabpanel"
-                      tabIndex={0}
-                    >
-                      {activePeople.length > 0 ? (
-                        <ul className={styles.peopleList}>
-                          {activePeople.map((person) => (
-                            <li key={person.id}>
-                              <article className={styles.personCard}>
-                                <button
-                                  type="button"
-                                  className={styles.personProfileButton}
-                                  onClick={() => handleOpenProfile(person)}
-                                  aria-label={`Abrir perfil de ${person.displayName}`}
-                                >
-                                  <span className={styles.personAvatar} aria-hidden="true">
-                                    {person.initials}
-                                  </span>
-                                  <div className={styles.personInfo}>
-                                    <span className={styles.personName}>{person.displayName}</span>
-                                    <span className={styles.personHandle}>{person.handle}</span>
-                                    <p className={styles.personBio}>{person.bio}</p>
-                                  </div>
-                                </button>
-                                <button type="button" className={styles.followButton}>
-                                  Seguir
-                                </button>
-                              </article>
-                            </li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <p className={styles.emptyState}>
-                          Sin seguimientos recientes de personas.
-                        </p>
-                      )}
-                    </section>
-                  ) : null}
+                      {activeTab === "comentarios" ? (
+                        <section
+                          id="history-panel-comentarios"
+                          aria-label="Historial de comentarios"
+                          role="tabpanel"
+                          tabIndex={0}
+                        >
+                          {activeComments.length > 0 ? (
+                            <ul className={styles.commentList}>
+                              {activeComments.map((comment) => renderCommentItem(comment))}
+                            </ul>
+                          ) : (
+                            <p className={styles.emptyState}>
+                              No tienes comentarios registrados aún.
+                            </p>
+                          )}
+                        </section>
+                      ) : null}
 
-                  {activeTab === "directo" ? (
-                    <section
-                      id="history-panel-directo"
-                      aria-label="Historial de directos"
-                      role="tabpanel"
-                      tabIndex={0}
-                    >
-                      <p className={styles.emptyState}>
-                        Los directos estarán disponibles próximamente en esta sección.
-                      </p>
-                    </section>
-                  ) : null}
-                </div>
+                      {activeTab === "personas" ? (
+                        <section
+                          id="history-panel-personas"
+                          aria-label="Perfiles seguidos recientemente"
+                          role="tabpanel"
+                          tabIndex={0}
+                        >
+                          {activePeople.length > 0 ? (
+                            <ul className={styles.peopleList}>
+                              {activePeople.map((person) => (
+                                <li key={person.id}>
+                                  <article className={styles.personCard}>
+                                    <button
+                                      type="button"
+                                      className={styles.personProfileButton}
+                                      onClick={() => handleOpenProfile(person)}
+                                      aria-label={`Abrir perfil de ${person.displayName}`}
+                                    >
+                                      <span className={styles.personAvatar} aria-hidden="true">
+                                        {person.initials}
+                                      </span>
+                                      <div className={styles.personInfo}>
+                                        <span className={styles.personName}>{person.displayName}</span>
+                                        <span className={styles.personHandle}>{person.handle}</span>
+                                        <p className={styles.personBio}>{person.bio}</p>
+                                      </div>
+                                    </button>
+                                    <button type="button" className={styles.followButton}>
+                                      Seguir
+                                    </button>
+                                  </article>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : (
+                            <p className={styles.emptyState}>
+                              Sin seguimientos recientes de personas.
+                            </p>
+                          )}
+                        </section>
+                      ) : null}
+
+                      {activeTab === "directo" ? (
+                        <section
+                          id="history-panel-directo"
+                          aria-label="Historial de directos"
+                          role="tabpanel"
+                          tabIndex={0}
+                        >
+                          <p className={styles.emptyState}>
+                            Los directos estarán disponibles próximamente en esta sección.
+                          </p>
+                        </section>
+                      ) : null}
+                    </div>
+                  </>
+                )}
               </div>
             </section>
           </div>
