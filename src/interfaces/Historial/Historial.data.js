@@ -207,10 +207,28 @@ export const historyComments = [
     initials: "LF",
     avatarColor: "#f97316",
     time: "Hace 18 minutos",
-    excerpt:
+    postedAt: "2024-06-11T19:52:00-03:00",
+    text:
       "Gracias por actualizar tan rápido el parte. Los cortes en el microcentro nos complicaron ayer y esto nos salva.",
-    threadTitle: "Seguimiento operativo nocturno",
-    threadMeta: "Publicado por @Metropolitana24h",
+    likes: 18,
+    dislikes: 0,
+    replies: [
+      {
+        id: "historial-comment-1-reply-1",
+        displayName: "Metropolitana 24h",
+        handle: "@Metropolitana24h",
+        initials: "M2",
+        text: "Estamos haciendo un hilo con los desvíos confirmados por calle. Te etiquetamos cuando salga.",
+        postedAt: "2024-06-11T19:55:00-03:00",
+        likes: 4,
+        dislikes: 0,
+      },
+    ],
+    relatedPost: {
+      authorHandle: "@Metropolitana24h",
+      text:
+        "Actualizamos el mapa interactivo con los desvíos confirmados para el operativo de esta noche. Revisa tu barrio y planificá el regreso a casa.",
+    },
   },
   {
     id: "historial-comment-2",
@@ -219,10 +237,28 @@ export const historyComments = [
     initials: "OV",
     avatarColor: "#0ea5e9",
     time: "Hace 1 hora",
-    excerpt:
+    postedAt: "2024-06-11T19:28:00-03:00",
+    text:
       "En la zona sur seguimos con baja presión de agua. ¿Alguna cuadrilla confirmó horario de normalización?",
-    threadTitle: "Reporte de servicios esenciales",
-    threadMeta: "Reacción a @Alertaciudad",
+    likes: 12,
+    dislikes: 1,
+    replies: [
+      {
+        id: "historial-comment-2-reply-1",
+        displayName: "Alerta Ciudadana",
+        handle: "@Alertaciudad",
+        initials: "AC",
+        text: "AySA programó una purga para las 22:30. Avisamos si cambian el horario.",
+        postedAt: "2024-06-11T19:35:00-03:00",
+        likes: 3,
+        dislikes: 0,
+      },
+    ],
+    relatedPost: {
+      authorHandle: "@Alertaciudad",
+      text:
+        "El cuerpo de bomberos confirma que el incendio de depósito está controlado. Mantendrán una guardia preventiva hasta las 2:00.",
+    },
   },
   {
     id: "historial-comment-3",
@@ -231,10 +267,28 @@ export const historyComments = [
     initials: "ED",
     avatarColor: "#22c55e",
     time: "Ayer",
-    excerpt:
+    postedAt: "2024-06-10T20:12:00-03:00",
+    text:
       "El tablero de transporte quedó increíble. Lo sumamos al mural del centro comunitario para que vecinas puedan consultarlo.",
-    threadTitle: "Panel de movilidad colaborativo",
-    threadMeta: "Conversación con @MovilidadHoy",
+    likes: 9,
+    dislikes: 0,
+    replies: [
+      {
+        id: "historial-comment-3-reply-1",
+        displayName: "Movilidad Hoy",
+        handle: "@MovilidadHoy",
+        initials: "MH",
+        text: "Si necesitan el archivo editable nos escriben por privado y lo compartimos al instante.",
+        postedAt: "2024-06-10T20:18:00-03:00",
+        likes: 2,
+        dislikes: 0,
+      },
+    ],
+    relatedPost: {
+      authorHandle: "@MovilidadHoy",
+      text:
+        "Los carriles reversibles del corredor norte quedan habilitados desde las 19:00. Personal de tránsito acompaña el operativo para agilizar el egreso.",
+    },
   },
 ];
 

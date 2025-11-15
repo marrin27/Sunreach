@@ -8,6 +8,7 @@ import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
 import AsideSearch from "../../components/AsideSearch";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
+import { formatNumber, formatRelativeTime } from "../../shared/utils/date";
 import {
   historyTabs,
   historyPosts,
@@ -16,6 +17,52 @@ import {
   historyTrends,
   historySources,
 } from "./Historial.data";
+
+const CURRENT_USER_REPLY = {
+  displayName: "Redacción 24/7",
+  handle: "@tu_redaccion",
+  initials: "TR",
+};
+
+function buildCommentReactions(comments = []) {
+  return comments.reduce((accumulator, comment) => {
+    accumulator[comment.id] = {
+      likes: comment.likes ?? 0,
+      dislikes: comment.dislikes ?? 0,
+      liked: false,
+      disliked: false,
+    };
+    return accumulator;
+  }, {});
+}
+
+function normalizeHandle(handle) {
+  if (typeof handle !== "string") {
+    return "";
+  }
+
+  const trimmed = handle.trim();
+  if (!trimmed) {
+    return "";
+  }
+
+  return trimmed.startsWith("@") ? trimmed : `@${trimmed}`;
+}
+
+function buildRelatedPostLabel(comment) {
+  const baseHandle = normalizeHandle(comment?.relatedPost?.authorHandle);
+  const postText = comment?.relatedPost?.text ?? "";
+
+  if (!baseHandle && !postText) {
+    return "Reacción";
+  }
+
+  if (!postText) {
+    return `Reacción a ${baseHandle}`;
+  }
+
+  return `Reacción a ${baseHandle}: ${postText}`;
+}
 
 /**
  * Vista de "Historial" que replica la disposición en tres columnas y el estilo
@@ -39,6 +86,16 @@ export default function HistorialPage({
   const [activeTab, setActiveTab] = useState(initialActiveTab ?? "posts");
   // Identificador de la publicación seleccionada para abrir el detalle.
   const [selectedPostId, setSelectedPostId] = useState(null);
+  // Registro local de las reacciones aplicadas sobre cada comentario listado.
+  const [commentReactions, setCommentReactions] = useState(() =>
+    buildCommentReactions(historyComments)
+  );
+  // Identificador del comentario que mantiene visible el compositor de respuesta.
+  const [activeReplyComposer, setActiveReplyComposer] = useState(null);
+  // Borradores de respuesta que todavía no fueron enviados.
+  const [replyDrafts, setReplyDrafts] = useState({});
+  // Respuestas creadas por la cuenta actual durante la sesión.
+  const [authoredReplies, setAuthoredReplies] = useState({});
   // Referencia al contenedor desplazable del panel principal.
   const scrollContainerRef = useRef(null);
   // Registro de la última posición de scroll conocida para restaurarla.
@@ -132,14 +189,75 @@ export default function HistorialPage({
 
   // Atajos para exponer los listados de la pestaña activa.
   const activePosts = useMemo(() => (activeTab === "posts" ? historyPosts : []), [activeTab]);
-  const activeComments = useMemo(
-    () => (activeTab === "comentarios" ? historyComments : []),
-    [activeTab]
-  );
+  const activeComments = useMemo(() => {
+    if (activeTab !== "comentarios") {
+      return [];
+    }
+
+    return historyComments.map((comment) => ({
+      ...comment,
+      replies: (comment.replies ?? []).map((reply) => ({
+        ...reply,
+        relativeTime: reply.relativeTime ?? formatRelativeTime(reply.postedAt),
+      })),
+    }));
+  }, [activeTab]);
   const activePeople = useMemo(
     () => (activeTab === "personas" ? historyPeople : []),
     [activeTab]
   );
+
+  useEffect(() => {
+    if (activeTab !== "comentarios") {
+      setActiveReplyComposer(null);
+    }
+  }, [activeTab]);
+
+  useEffect(() => {
+    setCommentReactions((previous) => {
+      const nextState = { ...previous };
+      activeComments.forEach((comment) => {
+        if (!nextState[comment.id]) {
+          nextState[comment.id] = {
+            likes: comment.likes ?? 0,
+            dislikes: comment.dislikes ?? 0,
+            liked: false,
+            disliked: false,
+          };
+        }
+      });
+
+      Object.keys(nextState).forEach((commentId) => {
+        if (!activeComments.some((comment) => comment.id === commentId)) {
+          delete nextState[commentId];
+        }
+      });
+
+      return nextState;
+    });
+  }, [activeComments]);
+
+  useEffect(() => {
+    setReplyDrafts((previous) => {
+      const nextDrafts = {};
+      activeComments.forEach((comment) => {
+        if (previous[comment.id]) {
+          nextDrafts[comment.id] = previous[comment.id];
+        }
+      });
+      return nextDrafts;
+    });
+
+    setAuthoredReplies((previous) => {
+      const nextReplies = {};
+      activeComments.forEach((comment) => {
+        if (previous[comment.id]) {
+          nextReplies[comment.id] = previous[comment.id];
+        }
+      });
+      return nextReplies;
+    });
+  }, [activeComments]);
 
   // Cambia la pestaña restableciendo la posición de scroll y limpiando el detalle.
   const handleTabChange = (tabId) => {
@@ -246,38 +364,260 @@ export default function HistorialPage({
     setSelectedPostId(null);
   };
 
-  // Renderiza un elemento compacto para cada comentario registrado en el historial.
-  const renderCommentItem = (comment) => (
-    <li key={comment.id}>
-      <article className={styles.commentItem}>
-        <span
-          className={styles.commentAvatar}
-          style={{ "--avatar-color": comment.avatarColor }}
-          aria-hidden="true"
-        >
-          {comment.initials}
-        </span>
-        <div className={styles.commentContent}>
-          <header className={styles.commentHeader}>
-            <button
-              type="button"
-              className={styles.commentNameButton}
-              onClick={() => handleOpenProfile(comment)}
-            >
-              {comment.displayName}
-            </button>
-            <span className={styles.commentHandle}>{comment.handle}</span>
-            <span className={styles.commentTime}>{comment.time}</span>
-          </header>
-          <p className={styles.commentText}>{comment.excerpt}</p>
-          <div className={styles.commentContext}>
-            <span className={styles.commentContextLabel}>{comment.threadTitle}</span>
-            <span className={styles.commentContextMeta}>{comment.threadMeta}</span>
+  const handleCommentReaction = (commentId, type) => {
+    setCommentReactions((previous) => {
+      const current = previous[commentId];
+      if (!current) {
+        return previous;
+      }
+
+      const nextState = { ...previous };
+      const nextReaction = { ...current };
+
+      if (type === "likes") {
+        const shouldLike = !nextReaction.liked;
+        nextReaction.likes = Math.max(0, nextReaction.likes + (shouldLike ? 1 : -1));
+        nextReaction.liked = shouldLike;
+        if (shouldLike && nextReaction.disliked) {
+          nextReaction.disliked = false;
+          nextReaction.dislikes = Math.max(0, nextReaction.dislikes - 1);
+        }
+      } else if (type === "dislikes") {
+        const shouldDislike = !nextReaction.disliked;
+        nextReaction.dislikes = Math.max(0, nextReaction.dislikes + (shouldDislike ? 1 : -1));
+        nextReaction.disliked = shouldDislike;
+        if (shouldDislike && nextReaction.liked) {
+          nextReaction.liked = false;
+          nextReaction.likes = Math.max(0, nextReaction.likes - 1);
+        }
+      }
+
+      nextState[commentId] = nextReaction;
+      return nextState;
+    });
+  };
+
+  const handleToggleReplyComposer = (commentId) => {
+    setActiveReplyComposer((previous) => (previous === commentId ? null : commentId));
+  };
+
+  const handleReplyDraftChange = (commentId, nextValue) => {
+    setReplyDrafts((previous) => ({ ...previous, [commentId]: nextValue }));
+  };
+
+  const handleSubmitReply = (event, commentId) => {
+    event.preventDefault();
+
+    const draft = (replyDrafts[commentId] ?? "").trim();
+    if (!draft) {
+      return;
+    }
+
+    const now = new Date();
+    const timestamp = now.toISOString();
+    const newReply = {
+      id: `${commentId}-reply-${now.getTime()}`,
+      displayName: CURRENT_USER_REPLY.displayName,
+      handle: CURRENT_USER_REPLY.handle,
+      initials: CURRENT_USER_REPLY.initials,
+      text: draft,
+      postedAt: timestamp,
+      relativeTime: formatRelativeTime(timestamp),
+      likes: 0,
+      dislikes: 0,
+    };
+
+    setAuthoredReplies((previous) => {
+      const authored = previous[commentId] ?? [];
+      return {
+        ...previous,
+        [commentId]: [...authored, newReply],
+      };
+    });
+
+    setReplyDrafts((previous) => ({ ...previous, [commentId]: "" }));
+  };
+
+  const handleCancelReply = (commentId) => {
+    setReplyDrafts((previous) => ({ ...previous, [commentId]: "" }));
+    setActiveReplyComposer((previous) => (previous === commentId ? null : previous));
+  };
+
+  const getCommentReplies = (comment) => {
+    const authored = authoredReplies[comment.id] ?? [];
+    return [...(comment.replies ?? []), ...authored];
+  };
+
+  // Renderiza cada comentario con las mismas interacciones disponibles en los hilos de los posts.
+  const renderCommentItem = (comment) => {
+    const reaction =
+      commentReactions[comment.id] ?? {
+        likes: comment.likes ?? 0,
+        dislikes: comment.dislikes ?? 0,
+        liked: false,
+        disliked: false,
+      };
+    const replies = getCommentReplies(comment);
+    const replyDraft = replyDrafts[comment.id] ?? "";
+    const isComposerVisible = activeReplyComposer === comment.id;
+    const relatedLabel = buildRelatedPostLabel(comment);
+    const totalReplies = replies.length;
+
+    return (
+      <li key={comment.id}>
+        <article className={styles.commentItem}>
+          <button
+            type="button"
+            className={`${styles.commentAvatar} ${styles.commentAvatarButton}`.trim()}
+            style={{ "--avatar-color": comment.avatarColor }}
+            onClick={() => handleOpenProfile(comment)}
+            aria-label={`Abrir perfil de ${comment.displayName}`}
+          >
+            {comment.initials}
+          </button>
+          <div className={styles.commentContent}>
+            <header className={styles.commentHeader}>
+              <button
+                type="button"
+                className={styles.commentNameButton}
+                onClick={() => handleOpenProfile(comment)}
+              >
+                {comment.displayName}
+              </button>
+              <span className={styles.commentHandle}>{comment.handle}</span>
+              <span className={styles.commentTime}>{comment.time}</span>
+            </header>
+            <p className={styles.commentText}>{comment.text}</p>
+            <div className={styles.commentContext}>
+              <span className={styles.commentContextLabel} title={relatedLabel}>
+                {relatedLabel}
+              </span>
+            </div>
+            <div className={styles.commentActionsRow}>
+              <button
+                type="button"
+                className={`${styles.commentActionButton} ${
+                  isComposerVisible ? styles.commentActionButtonActive : ""
+                }`.trim()}
+                aria-label={
+                  isComposerVisible
+                    ? "Ocultar compositor de respuesta"
+                    : "Responder al comentario"
+                }
+                aria-pressed={isComposerVisible}
+                onClick={() => handleToggleReplyComposer(comment.id)}
+              >
+                <i
+                  className={`fa-regular fa-comment-dots ${styles.commentActionIcon}`}
+                  aria-hidden="true"
+                ></i>
+                <span>{formatNumber(totalReplies)}</span>
+              </button>
+              <button
+                type="button"
+                className={`${styles.commentActionButton} ${
+                  reaction.liked ? styles.commentActionButtonActive : ""
+                }`.trim()}
+                aria-label={`Me gusta (${formatNumber(reaction.likes)})`}
+                aria-pressed={reaction.liked}
+                onClick={() => handleCommentReaction(comment.id, "likes")}
+              >
+                <i
+                  className={`fa-${reaction.liked ? "solid" : "regular"} fa-thumbs-up ${styles.commentActionIcon}`}
+                  aria-hidden="true"
+                ></i>
+                <span>{formatNumber(reaction.likes)}</span>
+              </button>
+              <button
+                type="button"
+                className={`${styles.commentActionButton} ${
+                  reaction.disliked ? styles.commentActionButtonActive : ""
+                }`.trim()}
+                aria-label={`No me gusta (${formatNumber(reaction.dislikes)})`}
+                aria-pressed={reaction.disliked}
+                onClick={() => handleCommentReaction(comment.id, "dislikes")}
+              >
+                <i
+                  className={`fa-${reaction.disliked ? "solid" : "regular"} fa-thumbs-down ${styles.commentActionIcon}`}
+                  aria-hidden="true"
+                ></i>
+                <span>{formatNumber(reaction.dislikes)}</span>
+              </button>
+            </div>
+            {isComposerVisible ? (
+              <form
+                className={styles.commentReplyComposer}
+                onSubmit={(event) => handleSubmitReply(event, comment.id)}
+              >
+                <textarea
+                  className={styles.commentReplyInput}
+                  value={replyDraft}
+                  onChange={(event) => handleReplyDraftChange(comment.id, event.target.value)}
+                  placeholder="Responder públicamente"
+                  rows={3}
+                ></textarea>
+                <div className={styles.commentReplyActions}>
+                  <button
+                    type="button"
+                    className={styles.commentReplyCancel}
+                    onClick={() => handleCancelReply(comment.id)}
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="submit"
+                    className={styles.commentReplySubmit}
+                    disabled={!replyDraft.trim()}
+                  >
+                    Responder
+                  </button>
+                </div>
+              </form>
+            ) : null}
+            {replies.length > 0 ? (
+              <ul className={styles.commentReplyList}>
+                {replies.map((reply) => {
+                  const replyAvatarStyle = reply.avatarColor
+                    ? { "--avatar-color": reply.avatarColor }
+                    : undefined;
+
+                  return (
+                    <li key={reply.id} className={styles.commentReplyItem}>
+                      <button
+                        type="button"
+                        className={`${styles.commentReplyAvatar} ${styles.commentAvatarButton}`.trim()}
+                        style={replyAvatarStyle}
+                        onClick={() => handleOpenProfile(reply)}
+                        aria-label={`Abrir perfil de ${reply.displayName}`}
+                      >
+                        {reply.initials ?? (reply.displayName ?? reply.handle ?? "").slice(0, 2).toUpperCase()}
+                      </button>
+                      <div className={styles.commentReplyBody}>
+                        <div className={styles.commentReplyMeta}>
+                          <button
+                            type="button"
+                            className={styles.commentNameButton}
+                            onClick={() => handleOpenProfile(reply)}
+                          >
+                            {reply.displayName}
+                          </button>
+                          <span className={styles.commentHandle}>{reply.handle}</span>
+                          <span className={styles.commentTime}>{
+                            reply.relativeTime ?? formatRelativeTime(reply.postedAt)
+                          }</span>
+                        </div>
+                        <p className={styles.commentReplyText}>{reply.text}</p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : null}
           </div>
-        </div>
-      </article>
-    </li>
-  );
+        </article>
+      </li>
+    );
+  };
 
   return (
     <div className={`${layoutStyles.page} ${styles.historyPage}`}>
