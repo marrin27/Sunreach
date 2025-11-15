@@ -263,6 +263,7 @@ export default function PostComments({
   onSubmit,
   isSubmitting: isComposerSubmitting = false,
   onOpenProfile,
+  initialCommentId,
 }) {
   const [internalValue, setInternalValue] = useState("");
   const [commentReactions, setCommentReactions] = useState(() =>
@@ -333,6 +334,21 @@ export default function PostComments({
   useEffect(() => {
     setCommentReactions(buildReactionState(comments));
   }, [comments]);
+
+  useEffect(() => {
+    if (!initialCommentId) {
+      return;
+    }
+
+    setSelectedCommentId((current) => {
+      if (current === initialCommentId) {
+        return current;
+      }
+
+      const exists = comments.some((comment) => comment.id === initialCommentId);
+      return exists ? initialCommentId : current;
+    });
+  }, [comments, initialCommentId]);
 
   useEffect(() => {
     setReplyReactions((prev) => {

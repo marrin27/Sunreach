@@ -1157,13 +1157,6 @@
   cursor: not-allowed;
 }
 
-.insightTitle {
-  margin: 0;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--secondary-color);
-}
-
 .insightLink {
   display: inline-flex;
   align-items: center;
@@ -1182,6 +1175,12 @@
 .insightLink:focus-visible {
   text-decoration: underline;
 }
+.insightTitle {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
 
 /* ========================================
    Responsive adjustments
@@ -1199,7 +1198,10 @@
     padding: 16px;
   }
 
-
+.insightLink:hover,
+.insightLink:focus-visible {
+  text-decoration: underline;
+}
 
   .subscriptionBar {
     align-items: flex-start;

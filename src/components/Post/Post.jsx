@@ -25,6 +25,7 @@ export default function Post({
   post,
   onSelect,
   showComments = false,
+  initialCommentId,
   onOpenReply,
   inlineComposerRef,
   onComposerVisibilityChange,
@@ -136,6 +137,7 @@ export default function Post({
           <PostComments
             post={post}
             comments={post.comments}
+            initialCommentId={initialCommentId}
             composerRef={inlineComposerRef}
             onVisibilityChange={onComposerVisibilityChange}
             value={inlineCommentValue}
