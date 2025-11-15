@@ -35,6 +35,7 @@
 ## PostDetailPanel y posts
 
 * Siempre que en una interfaz presentes un listado de posts dentro de la columna principal, al seleccionar uno debe abrirse el `PostDetailPanel` ocupando toda esa columna, igual que en las vistas existentes.
+* Si la interfaz muestra comentarios que pertenecen a publicaciones existentes, al seleccionar cualquier comentario se debe navegar al `PostDetailPanel` de ese post con el comentario enfocado como si se hubiese abierto desde la noticia original.
 
 ## Sistema de layout y scroll (NUEVO)
 

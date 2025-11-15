@@ -212,18 +212,8 @@ export const historyComments = [
       "Gracias por actualizar tan rápido el parte. Los cortes en el microcentro nos complicaron ayer y esto nos salva.",
     likes: 18,
     dislikes: 0,
-    replies: [
-      {
-        id: "historial-comment-1-reply-1",
-        displayName: "Metropolitana 24h",
-        handle: "@Metropolitana24h",
-        initials: "M2",
-        text: "Estamos haciendo un hilo con los desvíos confirmados por calle. Te etiquetamos cuando salga.",
-        postedAt: "2024-06-11T19:55:00-03:00",
-        likes: 4,
-        dislikes: 0,
-      },
-    ],
+    relatedPostId: "historial-post-1",
+    relatedCommentId: "historial-post-1-comment-1",
     relatedPost: {
       authorHandle: "@Metropolitana24h",
       text:
@@ -242,18 +232,8 @@ export const historyComments = [
       "En la zona sur seguimos con baja presión de agua. ¿Alguna cuadrilla confirmó horario de normalización?",
     likes: 12,
     dislikes: 1,
-    replies: [
-      {
-        id: "historial-comment-2-reply-1",
-        displayName: "Alerta Ciudadana",
-        handle: "@Alertaciudad",
-        initials: "AC",
-        text: "AySA programó una purga para las 22:30. Avisamos si cambian el horario.",
-        postedAt: "2024-06-11T19:35:00-03:00",
-        likes: 3,
-        dislikes: 0,
-      },
-    ],
+    relatedPostId: "historial-post-2",
+    relatedCommentId: "historial-post-2-comment-1",
     relatedPost: {
       authorHandle: "@Alertaciudad",
       text:
@@ -272,18 +252,8 @@ export const historyComments = [
       "El tablero de transporte quedó increíble. Lo sumamos al mural del centro comunitario para que vecinas puedan consultarlo.",
     likes: 9,
     dislikes: 0,
-    replies: [
-      {
-        id: "historial-comment-3-reply-1",
-        displayName: "Movilidad Hoy",
-        handle: "@MovilidadHoy",
-        initials: "MH",
-        text: "Si necesitan el archivo editable nos escriben por privado y lo compartimos al instante.",
-        postedAt: "2024-06-10T20:18:00-03:00",
-        likes: 2,
-        dislikes: 0,
-      },
-    ],
+    relatedPostId: "historial-post-3",
+    relatedCommentId: "historial-post-3-comment-1",
     relatedPost: {
       authorHandle: "@MovilidadHoy",
       text:
