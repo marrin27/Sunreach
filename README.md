@@ -1,70 +1,183 @@
-# Getting Started with Create React App
+## Se consistente
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+- Siempre tienes que ser consistente. Si hay un elemento que vayas a reutilizar, su estilo y funcionalidad debe ser el mismo.
+- No puedes ignorar cómo está implementado un elemento existente si lo vuelves a usar en otra interfaz o componente.
 
-## Available Scripts
+## Las interfaces
 
-In the project directory, you can run:
+- Cada interfaz tiene su propio JSX, CSS module y archivo JS para datos o llamadas API simuladas.
+- Debe seguir la estructura de tres columnas cuando se pida.
+- Siempre debe importarse `ThreeColumnLayout.module.css`.
+- Las interfaces deben respetar los límites del layout y no romperlos.
 
-### `npm start`
+## Tecnologías
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Usa TailwindCSS para estilos simples.
+- Usa CSS normal para estilos complejos o detallados.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Estructura del proyecto
 
-### `npm test`
+- `/app`: inicializa la app, rutas y vista inicial.
+- `/shared`: elementos compartidos por varias interfaces.
+- `/components`: piezas reutilizables más complejas.
+- Las interfaces nunca importan código de otras interfaces.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Al corregir código o implementar algo nuevo
 
-### `npm run build`
+- Explica de forma clara y detallada los cambios realizados.
+- Documenta el código añadido o modificado explicando su papel.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Consistencia visual y funcional
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- Si un elemento visual ya aparece en otra interfaz, copia su estilo tal cual.
+- Si debe convertirse en componente reusable, se avisará y debe moverse a `/components`.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## PostDetailPanel y posts
 
-### `npm run eject`
+- Siempre que haya un listado de posts en la columna principal, al seleccionar uno debe abrirse `PostDetailPanel` ocupando toda la columna.
+- Seleccionar un comentario debe abrir el `PostDetailPanel` con el comentario enfocado.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Sistema de layout y scroll (NUEVO)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- `contentRegion` es el **único contenedor con scroll real**.
+- Nunca añadas `height`, `overflow`, o `min-height` en `page`, `layout` o `contentRegion`.
+- Si una interfaz necesita scroll interno, debe crear un contenedor hijo dedicado (ej. `feedTimeline`).
+- Entre `contentRegion` y cualquier scroll interno deben existir nodos con:
+  - `min-height: 0`
+  - `overflow: visible`
+  - `flex: 1`
+  - `display: flex; flex-direction: column`
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Tres columnas (NUEVO)
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- El ancho lo determina `ThreeColumnLayout.module.css`.
+- No añadas restricciones de ancho/alto en la columna principal.
+- Los feeds o tarjetas van dentro del main, nunca modificando el grid.
+- El aside es sticky y solo funciona si ningún padre impone overflow o height incorrectos.
 
-## Learn More
+## Reglas estrictas para evitar regresiones
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- Prohibido modificar overflow/height de `contentRegion`.
+- Prohibido mover el ref de scroll al nodo equivocado.
+- Prohibido ajustar manualmente alturas de panels.
+- Obligatorio replicar el patrón de Inicio para vistas con scroll interno.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Cirugía de Sticky Headers (NUEVO)
 
-### Code Splitting
+### Para que cualquier header sea fijo:
+```css
+position: sticky;
+top: var(--layout-offset, 0px);
+z-index: 10;
+background: #fff;
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Para que funcione:
+- No debe haber `overflow: hidden` ni `overflow-y: auto` entre el header y `contentRegion`.
+- No debe haber `height: 100%` bloqueando el flujo.
+- Todos los contenedores intermedios deben tener:
+```css
+min-height: 0;
+overflow: visible;
+flex: 1;
+display: flex;
+flex-direction: column;
+```
 
-### Analyzing the Bundle Size
+### Patrón correcto:
+```
+contentRegion (scroll real)
+ └─ main
+     └─ card/section
+         ├─ stickyHeader
+         └─ scrollableArea (opcional)
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Patrón incorrecto:
+```
+contentRegion
+ └─ main
+     └─ card
+         └─ overflow-y: auto  ← rompe sticky
+             └─ stickyHeader
+```
 
-### Making a Progressive Web App
+## Cirugía para interfaces nuevas
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+1. Estructura base:
+```jsx
+<div className={page}>
+  <div className={layout}>
+    <NavigationSidebar />
+    <div className={`${contentRegion} ${threeColumnLayout}`}>
+      <div className={threeColumnMain}>...</div>
+      <aside className={threeColumnAside}>...</aside>
+    </div>
+  </div>
+</div>
+```
 
-### Advanced Configuration
+2. Dentro del main:
+- `min-height: 0`
+- `overflow: visible`
+- Nunca height fijo
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+3. Sticky header:
+```css
+.myStickyHeader {
+  position: sticky;
+  top: var(--layout-offset, 0px);
+  background: #fff;
+  z-index: 10;
+}
+```
 
-### Deployment
+4. Checklist:
+- ¿Hay overflow intermedio?
+- ¿El sticky es hijo del scroll real?
+- ¿Hay min-height:0 en los padres?
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## Cirugía para componentes nuevos
 
-### `npm run build` fails to minify
+### Si necesita scroll propio (como PostDetailPanel):
+```jsx
+<div className={panel}>
+  <header className={panelHeader}></header>
+  <div className={panelScroll}></div>
+</div>
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+CSS:
+```css
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panelHeader {
+  position: sticky;
+  top: 0;
+}
+
+.panelScroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+```
+
+### Si depende del scroll global (Explore, Historial, SearchResults):
+- No debe tener scroll propio.
+- Usa `top: var(--layout-offset)`.
+
+## Resumen final
+
+Si un sticky no funciona:
+- Hay un overflow incorrecto.
+- Hay un height incorrecto.
+- El sticky no está en el árbol del scroll real.
+
+Siguiendo estas reglas, cualquier interfaz o componente tendrá sticky headers funcionales sin romper el layout.
