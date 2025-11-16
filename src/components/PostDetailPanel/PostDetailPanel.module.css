@@ -4,41 +4,37 @@
  * garantizar consistencia cuando el panel se reutiliza en otras vistas.
  */
 .postDetail {
+  position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
+  /* El panel ocupa toda la altura disponible de su contenedor */
   min-height: 100%;
-  /*
-   * Conservamos un canal explícito con el desplazamiento superior del layout
-   * para que el encabezado pegajoso respete el mismo offset en cualquier vista
-   * (Inicio, Explorar, Siguiendo, etc.).
-   */
-  --sticky-header-offset: var(--layout-offset, 0px);
-  /*
-   * Propagamos el mismo offset hasta los hilos de comentarios del componente
-   * Post para que sus cabeceras reutilicen el margen superior global cuando se
-   * muestra el detalle integrado en distintas vistas.
-   */
-  --post-detail-sticky-offset: var(--sticky-header-offset, 0px);
+  /* Reservamos espacio para que el contenido no quede tapado por el header fijo */
+  --post-detail-header-height: 64px;
+  padding-top: var(--post-detail-header-height);
   overflow-x: hidden;
   background-color: #ffffff;
 }
 
+/*
+ * Header fijo respecto al viewport, pero limitado al ancho y posición de la
+ * columna mediante variables que rellenamos desde JS.
+ */
 .postDetailHeader {
-  position: sticky;
-  /*
-   * El encabezado se ancla con el mismo desplazamiento vertical que usa la
-   * app completa para que nunca desaparezca al hacer scroll.
-   */
-  top: var(--sticky-header-offset, 0px);
+  position: fixed;
+  top: var(--layout-offset, 0px); /* respeta el offset global del layout */
+  left: var(--post-detail-header-left, 0px);
+  width: var(--post-detail-header-width, 100%);
   z-index: 12;
+
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 16px 24px;
   border-bottom: 1px solid var(--border-color);
   background-color: #ffffff;
-  flex-shrink: 0;
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
 }
 
 .postDetailBack {
@@ -79,7 +75,9 @@
   min-height: 0;
 }
 
+/* El scroll sigue siendo el de contentRegion; aquí solo dejamos respirar el contenido */
 .postDetailScroll {
   flex: 1;
   padding-bottom: 40px;
 }
+

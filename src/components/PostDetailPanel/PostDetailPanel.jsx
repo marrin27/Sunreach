@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from "react";
 import { Post } from "../Post";
 import IconButton from "../IconButton";
 import styles from "./PostDetailPanel.module.css";
@@ -18,6 +19,27 @@ export function PostDetailPanel({
   post,
   postComponentProps = {},
 }) {
+
+
+  const containerRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const node = containerRef.current;
+    if (!node) return;
+
+    const updateHeaderBounds = () => {
+      const rect = node.getBoundingClientRect();
+      node.style.setProperty("--post-detail-header-left", `${rect.left}px`);
+      node.style.setProperty("--post-detail-header-width", `${rect.width}px`);
+    };
+
+    updateHeaderBounds();
+    window.addEventListener("resize", updateHeaderBounds);
+    return () => {
+      window.removeEventListener("resize", updateHeaderBounds);
+    };
+  }, []);
+
   if (!post) {
     return null;
   }
@@ -27,6 +49,7 @@ export function PostDetailPanel({
       onBack(post);
     }
   };
+
 
   const handleReplyClick = () => {
     if (typeof onReply === "function") {
@@ -38,7 +61,7 @@ export function PostDetailPanel({
   const resolvedPostProps = { showComments: true, ...postComponentProps };
 
   return (
-    <div className={containerClassName}>
+    <div ref={containerRef} className={containerClassName}>
       <header className={styles.postDetailHeader}>
         <IconButton
           className={styles.postDetailBack}
