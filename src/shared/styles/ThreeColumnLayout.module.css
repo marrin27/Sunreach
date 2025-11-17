@@ -1,7 +1,7 @@
 .threeColumnLayout {
   display: grid;
-  grid-template-columns: minmax(0, 720px) minmax(280px, 360px);
-  gap: var(--three-column-gap, 32px);
+  grid-template-columns: minmax(0, 860px) minmax(300px, 380px);
+  gap: var(--three-column-gap, 16px);
   align-items: start;
   /*
    * Permitir que el grid crezca con el contenido evita que la altura quede
@@ -41,7 +41,7 @@
 
 @media (max-width: 1360px) {
   .threeColumnLayout {
-    grid-template-columns: minmax(0, 640px) minmax(280px, 340px);
+    grid-template-columns: minmax(0, 760px) minmax(280px, 340px);
   }
 }
 
@@ -59,7 +59,7 @@
   .threeColumnLayout {
     gap: var(
       --three-column-gap-mobile,
-      var(--three-column-gap, 32px)
+      var(--three-column-gap, 16px)
     );
   }
 }
