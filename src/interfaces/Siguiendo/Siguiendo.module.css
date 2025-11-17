@@ -323,24 +323,6 @@
   gap: 16px;
 }
 
-.trendPanel {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--border-color);
-  border-radius: 24px;
-  background-color: #ffffff;
-  box-shadow: none;
-  overflow: hidden;
-}
-
-.trendPanelHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 20px 24px;
-}
-
 .insightTitle {
   margin: 0;
   font-size: 1.1rem;
@@ -365,40 +347,6 @@
 .insightLink:hover,
 .insightLink:focus-visible {
   text-decoration: underline;
-}
-
-/* Lista compacta sin espacios para mantener el aspecto original del aside. */
-.trendList {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-/* Compactamos el bloque para replicar la presentación original del aside. */
-.trendItem {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 14px 20px;
-  color: var(--muted-text);
-}
-
-.trendContext {
-  font-size: 0.82rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.trendTopic {
-  font-weight: 700;
-  color: var(--secondary-color);
-}
-
-.trendMeta {
-  font-size: 0.9rem;
 }
 
 .suggestionList {

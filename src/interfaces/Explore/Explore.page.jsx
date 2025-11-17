@@ -201,8 +201,6 @@ export default function ExplorePage({
           ...topEntry,
           id: `para-ti-fallback-${tab.id}-${topEntry.id}`,
           originalTrendId: topEntry.id,
-          contextLabel:
-            topEntry.contextLabel ?? `Selección de ${tab.label}`,
         };
       })
       .filter(Boolean);
@@ -629,11 +627,6 @@ export default function ExplorePage({
                                   }}
                                 >
                                   <div className={styles.trendText}>
-                                    {trend.contextLabel ? (
-                                      <span className={styles.trendContext}>
-                                        {trend.contextLabel}
-                                      </span>
-                                    ) : null}
                                     <span className={styles.trendTopic}>{trend.topic}</span>
                                     <p className={styles.trendDescription}>{trend.description}</p>
                                     {(hasVoiceProfiles || trend.activityLabel) && (
