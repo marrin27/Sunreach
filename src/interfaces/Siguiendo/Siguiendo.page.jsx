@@ -13,11 +13,12 @@ import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.m
 import styles from "./Siguiendo.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import AsideSearch from "../../components/AsideSearch";
+import { TrendPanel } from "../../components/TrendPanel";
 import {
   FOLLOWING_PROFILES,
-  FOLLOWING_TRENDS,
   FOLLOWING_SUGGESTIONS,
 } from "./Siguiendo.data";
+import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 
 export default function SiguiendoPage({
   activeSection,
@@ -35,6 +36,8 @@ export default function SiguiendoPage({
   // Temporizadores dedicados a los efectos visuales de los controles de cada
   // perfil. Se limpian manualmente para evitar fugas al desmontar la vista.
   const effectTimeoutsRef = useRef(new Map());
+  // Tendencias prioritarias compartidas con la portada de Explorar.
+  const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
 
   useLayoutEffect(() => {
     const node = scrollContainerRef.current;
@@ -513,30 +516,12 @@ export default function SiguiendoPage({
               onSubmit={handleAsideSearchSubmit}
             />
             {/* Panel de tendencias lateral coherente con el diseño original. */}
-            <section className={styles.trendPanel} aria-labelledby="following-trends-title">
-              <div className={styles.trendPanelHeader}>
-                <h2 id="following-trends-title" className={styles.insightTitle}>
-                  Tendencias relacionadas
-                </h2>
-                <button
-                  type="button"
-                  className={styles.insightLink}
-                  onClick={() => handleNavigate("Explorar")}
-                >
-                  Ver más
-                  <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                </button>
-              </div>
-              <ol className={styles.trendList}>
-                {FOLLOWING_TRENDS.map((trend) => (
-                  <li key={trend.id} className={styles.trendItem}>
-                    <span className={styles.trendContext}>{trend.context}</span>
-                    <span className={styles.trendTopic}>{trend.topic}</span>
-                    <span className={styles.trendMeta}>{trend.meta}</span>
-                  </li>
-                ))}
-              </ol>
-            </section>
+            <TrendPanel
+              title="Tendencias relacionadas"
+              titleId="following-trends-title"
+              items={topExploreTrends}
+              onAction={() => handleNavigate("Explorar")}
+            />
 
             <section className={styles.insightCard} aria-labelledby="following-suggestions-title">
               <div className={styles.insightHeader}>

@@ -27,58 +27,6 @@
   --three-column-aside-gap: 4px;
 }
 
-.trendPanel {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--border-color);
-  border-radius: 28px;
-  background-color: #ffffff;
-  box-shadow: none;
-  overflow: hidden;
-}
-
-.trendPanelHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 20px 24px;
-}
-
-/* Lista compacta sin huecos para replicar el módulo original de tendencias. */
-.trendList {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-/* Ajustamos relleno y separación para recuperar el bloque compacto anterior. */
-.trendItem {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 14px 20px;
-  color: var(--muted-text);
-}
-
-.trendContext {
-  font-size: 0.82rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.trendTopic {
-  font-weight: 700;
-  color: var(--secondary-color);
-}
-
-.trendMeta {
-  font-size: 0.9rem;
-}
-
 .bulletinList {
   display: flex;
   flex-direction: column;
@@ -1157,31 +1105,6 @@
   cursor: not-allowed;
 }
 
-.insightLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #2563eb;
-  text-decoration: none;
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-}
-
-.insightLink:hover,
-.insightLink:focus-visible {
-  text-decoration: underline;
-}
-.insightTitle {
-  margin: 0;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--secondary-color);
-}
-
 /* ========================================
    Responsive adjustments
    ======================================== */
@@ -1197,11 +1120,6 @@
   .postCard {
     padding: 16px;
   }
-
-.insightLink:hover,
-.insightLink:focus-visible {
-  text-decoration: underline;
-}
 
   .subscriptionBar {
     align-items: flex-start;

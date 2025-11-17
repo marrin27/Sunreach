@@ -8,15 +8,16 @@ import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
 import AsideSearch from "../../components/AsideSearch";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
+import { TrendPanel } from "../../components/TrendPanel";
 import { formatNumber } from "../../shared/utils/date";
 import {
   historyTabs,
   historyPosts,
   historyComments,
   historyPeople,
-  historyTrends,
   historySources,
 } from "./Historial.data";
+import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 
 function buildCommentReactions(comments = []) {
   return comments.reduce((accumulator, comment) => {
@@ -90,6 +91,8 @@ export default function HistorialPage({
   const scrollContainerRef = useRef(null);
   // Registro de la última posición de scroll conocida para restaurarla.
   const latestScrollTopRef = useRef(initialScrollTop ?? 0);
+  // Tendencias destacadas reutilizadas desde la portada de Explorar.
+  const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
 
   // Sincroniza la pestaña activa si la navegación externa aporta un estado previo.
   useEffect(() => {
@@ -700,31 +703,12 @@ export default function HistorialPage({
             aria-label="Panel de contexto"
           >
             <AsideSearch className={styles.asideSearch} onSubmit={handleAsideSearchSubmit} />
-
-            <section className={styles.trendPanel} aria-labelledby="history-trends-title">
-              <div className={styles.trendPanelHeader}>
-                <h2 id="history-trends-title" className={styles.insightTitle}>
-                  Tendencias que sigues
-                </h2>
-                <button
-                  type="button"
-                  className={styles.insightLink}
-                  onClick={() => handleNavigate("Explorar")}
-                >
-                  Ver más
-                  <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                </button>
-              </div>
-              <ol className={styles.trendList}>
-                {historyTrends.map((trend) => (
-                  <li key={trend.id} className={styles.trendItem}>
-                    <span className={styles.trendContext}>{trend.context}</span>
-                    <span className={styles.trendTopic}>{trend.topic}</span>
-                    <span className={styles.trendMeta}>{trend.meta}</span>
-                  </li>
-                ))}
-              </ol>
-            </section>
+            <TrendPanel
+              title="Tendencias que sigues"
+              titleId="history-trends-title"
+              items={topExploreTrends}
+              onAction={() => handleNavigate("Explorar")}
+            />
 
             <FeaturedSourcesPanel
               title="Fuentes que te mantienen al día"

@@ -490,13 +490,6 @@
   row-gap: 6px;
 }
 
-.trendContext {
-  font-size: 0.85rem;
-  color: var(--muted-text);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
 .trendTopic {
   font-size: 1.15rem;
   font-weight: 700;

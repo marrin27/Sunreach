@@ -15,6 +15,7 @@ import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
 import AsideSearch from "../../components/AsideSearch";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
+import { TrendPanel } from "../../components/TrendPanel";
 import TagChip from "../../components/TagChip";
 import IconButton from "../../components/IconButton";
 import { formatRelativeTime } from "../../shared/utils/date";
@@ -27,7 +28,6 @@ import { NavigationSidebar } from "../../components/NavigationSidebar";
 import {
   CURRENT_USER,
   HOME_SOURCES,
-  HOME_TRENDS,
 } from "./Home.data";
 import { FOLLOWING_PROFILES } from "../../shared/data/following";
 import {
@@ -35,6 +35,7 @@ import {
   getProfileByHandle,
   normalizeProfileHandle,
 } from "../../shared/data/profiles";
+import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 
 
 function SubscriptionBar({
@@ -198,6 +199,7 @@ export default function HomePage({
   const fileInputRefs = useRef({ inline: null, modal: null });
   const linkInputRefs = useRef({ inline: null, modal: null });
   const topicInputRefs = useRef({ inline: null, modal: null });
+  const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
   // Referencia al contenedor desplazable principal para recordar la posición de lectura.
   const scrollContainerRef = useRef(null);
@@ -1329,31 +1331,12 @@ export default function HomePage({
               className={styles.asideSearch}
               onSubmit={handleAsideSearchSubmit}
             />
-            {/* Panel de tendencias lateral con el formato compacto original. */}
-            <section className={styles.trendPanel} aria-labelledby="home-trends-title">
-              <div className={styles.trendPanelHeader}>
-                <h2 id="home-trends-title" className={styles.insightTitle}>
-                  Tendencias del vecindario
-                </h2>
-                <button
-                  type="button"
-                  className={styles.insightLink}
-                  onClick={() => handleNavClick("Explorar")}
-                >
-                  Ver más
-                  <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                </button>
-              </div>
-              <ol className={styles.trendList}>
-                {HOME_TRENDS.map((trend) => (
-                  <li key={trend.id} className={styles.trendItem}>
-                    <span className={styles.trendContext}>{trend.context}</span>
-                    <span className={styles.trendTopic}>{trend.topic}</span>
-                    <span className={styles.trendMeta}>{trend.meta}</span>
-                  </li>
-                ))}
-              </ol>
-            </section>
+            <TrendPanel
+              title="Tendencias del vecindario"
+              titleId="home-trends-title"
+              items={topExploreTrends}
+              onAction={() => handleNavClick("Explorar")}
+            />
 
             {/* Panel unificado de fuentes destacadas con biografías breves. */}
             <FeaturedSourcesPanel

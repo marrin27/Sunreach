@@ -286,27 +286,6 @@ export const historyPeople = [
   },
 ];
 
-export const historyTrends = [
-  {
-    id: "tendencia-operativo",
-    context: "Actualidad",
-    topic: "Operativo nocturno en el centro",
-    meta: "3.1K personas comentando",
-  },
-  {
-    id: "tendencia-servicios",
-    context: "Servicios públicos",
-    topic: "Plan de contingencia hídrica",
-    meta: "1.8K reportes",
-  },
-  {
-    id: "tendencia-transporte",
-    context: "Movilidad",
-    topic: "Refuerzos de transporte en hora pico",
-    meta: "Tendencia en tu zona",
-  },
-];
-
 export const historySources = [
   {
     id: "fuente-monitor-ciudad",
