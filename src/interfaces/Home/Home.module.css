@@ -3,11 +3,11 @@
 }
 
 .homeLayout {
-  --layout-gap: 36px;
+  --layout-gap: 16px;
 }
 
 .contentArea {
-  --three-column-gap: 32px;
+  --three-column-gap: 16px;
   --three-column-main-gap: 24px;
   --three-column-aside-gap: 24px;
   /*
@@ -86,7 +86,7 @@
   border-radius: 0;
   background-color: #fff;
   box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
-  max-width: 720px;
+  max-width: 840px;
   width: 100%;
   --sticky-header-offset: var(--layout-offset, 0px);
   --feed-header-height: 72px;
@@ -314,7 +314,7 @@
 .modal {
   display: flex;
   flex-direction: column;
-  width: min(600px, 100%);
+  width: min(760px, 100%);
   border-radius: 20px;
   overflow: hidden;
   background-color: #fff;
@@ -894,6 +894,7 @@
   font-size: 0.95rem;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
+  margin-left: auto;
 }
 
 .composerSubmit:hover,
@@ -933,7 +934,7 @@
 .commentModal {
   display: flex;
   flex-direction: column;
-  width: min(640px, 100%);
+  width: min(820px, 100%);
   max-height: min(90vh, 720px);
   border-radius: 24px;
   overflow: hidden;
@@ -1114,7 +1115,7 @@
   }
 
   .contentArea {
-    --three-column-gap-mobile: 24px;
+    --three-column-gap-mobile: 16px;
   }
 
   .postCard {

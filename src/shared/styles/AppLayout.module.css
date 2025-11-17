@@ -13,21 +13,22 @@
   font-family: "Inter", "Segoe UI", sans-serif;
   background-color: var(--background-muted);
   --page-padding-y: 0px; /* mantenla */
-
+  padding-inline: 8px;
 }
 
 .layout {
-  --sidebar-width: 296px;
-  --layout-gap: 36px;
+  --sidebar-width: 264px;
+  --layout-gap: 16px;
   --layout-offset: 8px;
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   gap: var(--layout-gap);
-  width: min(1440px, 100%);
+  width: 100%;
+  max-width: none;
   align-items: stretch;
   min-height: 100vh;
   height: auto;
- 
+
 }
 
 .sidebarRail {
@@ -57,7 +58,7 @@
    */
   scrollbar-gutter: stable both-edges;
   /* Mantiene la respiración lateral original compensando el ancho del scroll. */
-  padding-right: 8px;
+  padding-right: 4px;
   /* Evita el rebote del scroll al alcanzar los extremos en navegadores modernos. */
   overscroll-behavior: contain;
   /* Habilita el desplazamiento con inercia en dispositivos iOS. */
@@ -79,21 +80,21 @@
 
 @media (max-width: 1400px) {
   .layout {
-    width: min(1320px, 100%);
+    width: 100%;
   }
 }
 
 @media (max-width: 1280px) {
   .layout {
     --sidebar-width: clamp(72px, 16vw, 96px);
-    --layout-gap: 28px;
-    width: min(1180px, 100%);
+    --layout-gap: 16px;
+    width: 100%;
   }
 }
 
 @media (max-width: 900px) {
   .layout {
-    --layout-gap: 24px;
+    --layout-gap: 14px;
     --layout-offset: 0px;
   }
 }
@@ -101,7 +102,7 @@
 @media (max-width: 768px) {
   .page {
     --page-padding-y: 0px;
-    padding: var(--page-padding-y) 16px;
+    padding: var(--page-padding-y) 8px;
   }
 
   .layout {
@@ -111,7 +112,7 @@
 
 @media (max-width: 700px) {
   .contentRegion {
-    padding-right: 4px;
+    padding-right: 2px;
   }
 }
 

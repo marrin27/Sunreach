@@ -3,11 +3,11 @@
 }
 
 .profileLayout {
-  --layout-gap: 36px;
+  --layout-gap: 16px;
 }
 
 .contentArea {
-  --three-column-gap: 32px;
+  --three-column-gap: 16px;
   --three-column-main-gap: 24px;
   --three-column-aside-gap: 4px;
   min-height: 0;
@@ -22,7 +22,7 @@
   display: flex;
   flex-direction: column;
   flex: 1;
-  max-width: 720px;
+  max-width: 840px;
   width: 100%;
   border-left: 1px solid var(--border-color);
   border-right: 1px solid var(--border-color);
@@ -687,7 +687,7 @@
 .modalContent {
   background: #ffffff;
   border-radius: 20px;
-  width: min(620px, 100%);
+  width: min(740px, 100%);
   max-height: calc(100vh - 96px);
   box-shadow: 0 30px 60px rgba(15, 23, 42, 0.18);
   display: flex;
@@ -1095,7 +1095,7 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-  width: min(440px, 100%);
+  width: min(540px, 100%);
   border-radius: 20px;
   padding: 28px 32px;
   background-color: #ffffff;

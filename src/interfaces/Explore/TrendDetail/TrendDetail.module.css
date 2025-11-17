@@ -1,5 +1,5 @@
 .detailLayout {
-  --layout-gap: 36px;
+  --layout-gap: 16px;
 }
 
 .detailPage {
@@ -7,7 +7,7 @@
 }
 
 .contentArea {
-  --three-column-gap: 32px;
+  --three-column-gap: 16px;
   --three-column-main-gap: 24px;
   --three-column-aside-gap: 24px;
   min-height: 0;
@@ -18,7 +18,7 @@
   flex-direction: column;
   flex: 1;
   height: 100%;
-  max-width: 720px;
+  max-width: 840px;
   width: 100%;
   /*
    * Exponemos la misma referencia al offset superior y fijamos la altura mínima
