@@ -2,7 +2,7 @@
    Explore layout
    ======================================== */
 .exploreLayout {
-  --layout-gap: 36px;
+  --layout-gap: 16px;
 }
 
 .explorePage {
@@ -10,7 +10,7 @@
 }
 
 .contentArea {
-  --three-column-gap: 32px;
+  --three-column-gap: 16px;
   --three-column-main-gap: 24px;
   --three-column-aside-gap: 24px;
   min-height: 0;
@@ -21,7 +21,7 @@
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  max-width: 720px;
+  max-width: 840px;
   width: 100%;
   border-left: 1px solid var(--border-color);
   border-right: 1px solid var(--border-color);
@@ -903,7 +903,7 @@
 @media (max-width: 900px) {
   .contentArea {
     padding: 0 16px 48px;
-    --three-column-gap-mobile: 24px;
+    --three-column-gap-mobile: 16px;
   }
 
   .exploreFeed {

@@ -3,11 +3,11 @@
 }
 
 .followingLayout {
-  --layout-gap: 36px;
+  --layout-gap: 16px;
 }
 
 .contentArea {
-  --three-column-gap: 32px;
+  --three-column-gap: 16px;
   --three-column-main-gap: 24px;
   --three-column-aside-gap: 24px;
   min-height: 0;
