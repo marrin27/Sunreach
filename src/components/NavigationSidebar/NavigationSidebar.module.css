@@ -1,10 +1,10 @@
 .sidebar {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 18px;
   width: 100%;
-  padding-right: 8px;
-  padding-bottom: 24px;
+  padding-right: 4px;
+  padding-bottom: 20px;
 }
 
 .brand {
@@ -23,7 +23,7 @@
 .navList {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -32,8 +32,8 @@
 .navItem {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 12px 16px;
+  gap: 12px;
+  padding: 10px 12px;
   border-radius: 999px;
   color: inherit;
   font-size: 1.1rem;
@@ -78,8 +78,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 14px 0;
+  gap: 10px;
+  padding: 12px 0;
   border: none;
   border-radius: 999px;
   font-size: 1.1rem;
