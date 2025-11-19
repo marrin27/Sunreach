@@ -1,0 +1,306 @@
+.listsPage {
+  overflow-x: hidden;
+}
+
+.listsLayout {
+  --layout-gap: 16px;
+}
+
+.contentArea {
+  --three-column-gap: 16px;
+  --three-column-main-gap: 24px;
+  --three-column-aside-gap: 24px;
+  min-height: 0;
+}
+
+.listsMain {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.listsPanel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  border-radius: 24px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background: #ffffff;
+  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
+}
+
+.listsScrollArea {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 32px 32px 40px;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable both-edges;
+}
+
+.listsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 960px) {
+  .listsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.listEntry {
+  display: block;
+}
+
+.listEntryButton {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  padding: 20px 22px;
+  border-radius: 24px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background: linear-gradient(135deg, rgba(248, 250, 252, 0.9), #ffffff);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.listEntryButton:hover,
+.listEntryButton:focus-visible {
+  border-color: rgba(37, 99, 235, 0.5);
+  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.14);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.listInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.listTitle {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.listMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--muted-text);
+}
+
+.listPreviewCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(241, 245, 249, 0.85);
+  min-height: 200px;
+}
+
+.previewHeadline {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.85rem;
+  color: var(--muted-text);
+}
+
+.previewSource {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.previewHandle {
+  font-size: 0.85rem;
+}
+
+.previewExcerpt {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #1f2937;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.previewHint {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2563eb;
+}
+
+.previewEmpty {
+  font-style: italic;
+  color: var(--muted-text);
+}
+
+/* Vista detallada inspirada en TrendDetail */
+.detailMain {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-radius: 24px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background: #ffffff;
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.detailHeader {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(8px);
+}
+
+.backButton {
+  --icon-button-size: 40px;
+  --icon-button-icon-size: 1.05rem;
+}
+
+.headerContent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.detailTitle {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--secondary-color);
+}
+
+.detailMeta {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted-text);
+}
+
+.detailBody {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px 32px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #1f2937;
+}
+
+.detailBody p {
+  margin: 0;
+}
+
+.detailBodyFallback {
+  color: var(--muted-text);
+  font-style: italic;
+}
+
+.detailPosts {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 32px;
+}
+
+.postsHeader {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 32px 12px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+}
+
+.postsTitle {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.postsHelper {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted-text);
+}
+
+.postsBody {
+  display: flex;
+  padding-top: 12px;
+}
+
+.postsList {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.postsList > * {
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 16px 32px;
+}
+
+.postsList > *:first-child {
+  border-top: none;
+}
+
+.postDetailPanel {
+  border-left: 1px solid rgba(148, 163, 184, 0.3);
+  border-right: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 24px;
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.12);
+}
+
+.emptyListMessage {
+  padding: 24px 32px 32px;
+  color: var(--muted-text);
+  font-style: italic;
+}
+
+.asideRail {
+  --three-column-aside-gap: 4px;
+}
+
+.asideSearch {
+  margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .listsScrollArea {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .listsScrollArea {
+    padding: 20px 16px 28px;
+  }
+}
