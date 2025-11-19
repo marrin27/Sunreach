@@ -218,3 +218,36 @@ export const LISTS_OVERVIEW = [
     ],
   },
 ];
+
+export const LISTS_FEATURED_SOURCES = [
+  {
+    id: "listas-renovables",
+    displayName: "Radar vecinal",
+    handle: "@radar_vecinal",
+    initials: "RV",
+    description:
+      "Alertas de movilidad y avisos cívicos que se sincronizan con tus listas prioritarias.",
+    avatar:
+      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=200&q=80",
+  },
+  {
+    id: "listas-cultura",
+    displayName: "Agenda colaborativa",
+    handle: "@agenda_comunitaria",
+    initials: "AC",
+    description:
+      "Eventos confirmados por la comunidad para que completes listas temáticas sin buscarlos de nuevo.",
+    avatar:
+      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
+  },
+  {
+    id: "listas-servicios",
+    displayName: "Señal Urbana",
+    handle: "@senal_urbana",
+    initials: "SU",
+    description:
+      "Resúmenes diarios de servicios municipales listos para guardar en 'Ver más tarde'.",
+    avatar:
+      "https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=200&q=80",
+  },
+];

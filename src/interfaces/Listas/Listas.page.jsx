@@ -15,7 +15,8 @@ import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
 import AsideSearch from "../../components/AsideSearch";
 import { TrendPanel } from "../../components/TrendPanel";
-import { LISTS_OVERVIEW } from "./Listas.data";
+import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
+import { LISTS_FEATURED_SOURCES, LISTS_OVERVIEW } from "./Listas.data";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 
 function buildListsIndex(lists = []) {
@@ -49,6 +50,7 @@ export default function ListasPage({
   const [activeListId, setActiveListId] = useState(initialActiveListId);
   const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
+  const featuredSources = useMemo(() => LISTS_FEATURED_SOURCES, []);
 
   const activeList = activeListId ? listsById.get(activeListId) : null;
   const selectedPost =
@@ -160,52 +162,56 @@ export default function ListasPage({
   };
 
   const renderListPreview = (list) => {
-    const previewPost = list.posts?.[0];
+    const previewPost = list.posts?.[0] ?? null;
+    const isOwnList = Boolean(list.createdBy?.isCurrentUser);
+    const ownerLabel = isOwnList
+      ? list.visibility === "public"
+        ? "Pública"
+        : "Privada"
+      : list.createdBy?.displayName ?? "Autor desconocido";
+    const postCountLabel = `${list.posts?.length ?? 0} posts guardados`;
 
     return (
-      <article className={styles.listCard}>
-        <div className={styles.listCardHeader}>
-          <div>
-            <h3 className={styles.listCardTitle}>{list.name}</h3>
-            <div className={styles.listMeta}>
-              <span>
-                {list.createdBy?.isCurrentUser
-                  ? list.visibility === "public"
-                    ? "Pública"
-                    : "Privada"
-                  : list.createdBy?.displayName}
-              </span>
-              <span aria-hidden="true">•</span>
-              <span>{`${list.posts?.length ?? 0} posts guardados`}</span>
+      <article key={list.id} className={styles.listEntry}>
+        <header className={styles.listInfo}>
+          <h3 className={styles.listTitle}>{list.name}</h3>
+          <div className={styles.listMeta}>
+            <span>{ownerLabel}</span>
+            <span aria-hidden="true">•</span>
+            <span>{postCountLabel}</span>
+            {isOwnList ? (
               <span
-                className={`${styles.pill} ${
-                  list.visibility === "public" ? styles.pillPublic : styles.pillPrivate
+                className={`${styles.listVisibility} ${
+                  list.visibility === "public"
+                    ? styles.listVisibilityPublic
+                    : styles.listVisibilityPrivate
                 }`.trim()}
               >
                 {list.visibility === "public" ? "Pública" : "Privada"}
               </span>
-            </div>
+            ) : null}
           </div>
-        </div>
-        <p className={styles.listsDescription}>{list.description}</p>
-        {previewPost ? (
-          <button
-            type="button"
-            className={styles.listPreviewButton}
-            onClick={() => handleOpenList(list.id)}
-            aria-label={`Abrir la lista ${list.name}`}
-          >
-            <h4 className={styles.previewTitle}>{previewPost.displayName}</h4>
-            <p className={styles.previewExcerpt}>{previewPost.text}</p>
-            <div className={styles.previewTags} aria-hidden="true">
-              {(previewPost.tags ?? []).slice(0, 3).map((tag) => (
-                <span key={tag} className={styles.previewTag}>
-                  #{tag}
-                </span>
-              ))}
-            </div>
-          </button>
-        ) : null}
+        </header>
+
+        <button
+          type="button"
+          className={styles.listPreviewButton}
+          onClick={() => handleOpenList(list.id)}
+          aria-label={`Abrir la lista ${list.name}`}
+        >
+          {previewPost ? (
+            <>
+              <div className={styles.previewHeadline}>
+                <span className={styles.previewSource}>{previewPost.displayName}</span>
+                <span className={styles.previewHandle}>{previewPost.handle}</span>
+              </div>
+              <p className={styles.previewExcerpt}>{previewPost.text}</p>
+              <span className={styles.previewHint}>Ver lista completa</span>
+            </>
+          ) : (
+            <span className={styles.previewEmpty}>Aún no hay publicaciones guardadas</span>
+          )}
+        </button>
       </article>
     );
   };
@@ -227,120 +233,115 @@ export default function ListasPage({
         >
           <div className={threeColumnStyles.threeColumnMain}>
             <section className={styles.listsMain} aria-label="Listas guardadas">
-              <div className={styles.listsHeader}>
-                <div>
-                  <h1 className={styles.listsTitle}>Listas</h1>
-                  <p className={styles.listsDescription}>
-                    Agrupa publicaciones para revisarlas cuando quieras. Todas las listas
-                    pueden editarse en cualquier momento.
-                  </p>
-                </div>
-                <div className={styles.detailActions}>
-                  <button type="button" className={`${styles.detailButton} secondary`.trim()}>
-                    Administrar privacidad
-                  </button>
-                  <button type="button" className={styles.detailButton}>
-                    Crear nueva lista
-                  </button>
-                </div>
-              </div>
-
-              <div className={styles.listsScrollArea} ref={scrollContainerRef}>
-                {selectedPost ? (
-                  <PostDetailPanel
-                    post={selectedPost}
-                    onBack={handleClosePostDetail}
-                    backButtonAriaLabel="Volver a la lista"
-                    postComponentProps={{ onOpenProfile }}
-                  />
-                ) : activeList ? (
-                  <div className={styles.listPosts}>
-                    <button
-                      type="button"
-                      className={styles.backButton}
-                      onClick={handleBackToOverview}
-                    >
-                      <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                      Volver a listas
-                    </button>
-
-                    <header className={styles.listDetailHeader}>
-                      <div className={styles.detailTopRow}>
-                        <div className={styles.detailTitle}>
-                          {activeList.name}
-                          <span
-                            className={`${styles.pill} ${
-                              activeList.visibility === "public"
-                                ? styles.pillPublic
-                                : styles.pillPrivate
-                            }`.trim()}
-                          >
-                            {activeList.visibility === "public" ? "Pública" : "Privada"}
-                          </span>
+              <div className={styles.listsPanel}>
+                <div className={styles.listsScrollArea} ref={scrollContainerRef}>
+                  {selectedPost ? (
+                    <PostDetailPanel
+                      post={selectedPost}
+                      onBack={handleClosePostDetail}
+                      backButtonAriaLabel="Volver a la lista"
+                      postComponentProps={{ onOpenProfile }}
+                    />
+                  ) : activeList ? (
+                    <div className={styles.listDetailWrapper}>
+                      <header className={styles.listDetailHeader}>
+                        <button
+                          type="button"
+                          className={styles.listDetailBack}
+                          onClick={handleBackToOverview}
+                        >
+                          <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                          Volver a listas
+                        </button>
+                        <span className={styles.listDetailLabel}>Lista guardada</span>
+                        <div className={styles.listDetailTitleRow}>
+                          <h2 className={styles.listDetailTitle}>{activeList.name}</h2>
+                          {activeList.createdBy?.isCurrentUser ? (
+                            <span
+                              className={`${styles.listVisibility} ${
+                                activeList.visibility === "public"
+                                  ? styles.listVisibilityPublic
+                                  : styles.listVisibilityPrivate
+                              }`.trim()}
+                            >
+                              {activeList.visibility === "public" ? "Pública" : "Privada"}
+                            </span>
+                          ) : null}
                         </div>
-
-                        <div className={styles.detailActions}>
-                          <button type="button" className={`${styles.detailButton} secondary`.trim()}>
-                            Editar detalles
+                        {activeList.description ? (
+                          <p className={styles.listDetailDescription}>{activeList.description}</p>
+                        ) : null}
+                        <div className={styles.listDetailMeta}>
+                          <span>
+                            Creada por {activeList.createdBy?.displayName ?? "Cuenta desconocida"}
+                          </span>
+                          <span aria-hidden="true">•</span>
+                          <span>{`${activeList.posts?.length ?? 0} posts guardados`}</span>
+                        </div>
+                        <div className={styles.listDetailActions}>
+                          <button type="button" className={`${styles.listDetailActionButton} secondary`.trim()}>
+                            Editar lista
                           </button>
-                          <button type="button" className={styles.detailButton}>
+                          <button type="button" className={styles.listDetailActionButton}>
                             Añadir post
                           </button>
                         </div>
-                      </div>
+                      </header>
 
-                      <div className={styles.detailMetaRow}>
-                        <span>
-                          Creada por {activeList.createdBy?.displayName ?? "Cuenta desconocida"}
-                        </span>
-                        <span aria-hidden="true">•</span>
-                        <span>{`${activeList.posts?.length ?? 0} posts guardados`}</span>
-                      </div>
+                      <section
+                        className={styles.listDetailPosts}
+                        aria-label={`Publicaciones guardadas en ${activeList.name}`}
+                      >
+                        <header className={styles.listDetailPostsHeader}>
+                          <h3>Publicaciones guardadas</h3>
+                          <p>Gestiona qué noticias permanecen en esta lista.</p>
+                        </header>
 
-                      {activeList.description ? (
-                        <p className={styles.detailDescription}>{activeList.description}</p>
-                      ) : null}
-                    </header>
-
-                    <div className={styles.listPosts}>
-                      {activeList.posts?.map((post) => (
-                        <Post
-                          key={post.id}
-                          post={post}
-                          onSelect={handleSelectPost}
-                          onOpenProfile={onOpenProfile}
-                        />
-                      ))}
+                        <div className={styles.listDetailPostList}>
+                          {activeList.posts?.map((post) => (
+                            <Post
+                              key={post.id}
+                              post={post}
+                              onSelect={handleSelectPost}
+                              onOpenProfile={onOpenProfile}
+                            />
+                          ))}
+                        </div>
+                      </section>
                     </div>
-                  </div>
-                ) : (
-                  <div className={styles.listsGrid}>
-                    {LISTS_OVERVIEW.map((list) => (
-                      <div key={list.id}>{renderListPreview(list)}</div>
-                    ))}
-                  </div>
-                )}
+                  ) : (
+                    <div className={styles.listsGrid}>
+                      {LISTS_OVERVIEW.map((list) => renderListPreview(list))}
+                    </div>
+                  )}
+                </div>
               </div>
             </section>
           </div>
 
           <aside className={`${threeColumnStyles.threeColumnAside} ${styles.asideRail}`.trim()}>
-            <div className={styles.asideCard}>
-              <AsideSearch
-                activeSection={activeSection}
-                onSubmit={onSubmitGlobalSearch}
-                originView="lists"
-                onRememberState={() => rememberSnapshot()}
-              />
-            </div>
-            <div className={styles.asideCard}>
-              <TrendPanel
-                title="Tendencias para ti"
-                trends={topExploreTrends}
-                view="lists"
-                onRememberState={() => rememberSnapshot()}
-              />
-            </div>
+            <AsideSearch
+              className={styles.asideSearch}
+              activeSection={activeSection}
+              onSubmit={onSubmitGlobalSearch}
+              originView="lists"
+              onRememberState={() => rememberSnapshot()}
+            />
+            <TrendPanel
+              title="Tendencias para ti"
+              trends={topExploreTrends}
+              view="lists"
+              onRememberState={() => rememberSnapshot()}
+            />
+            <FeaturedSourcesPanel
+              title="Fuentes que alimentan tus listas"
+              titleId="lists-featured-sources"
+              items={featuredSources}
+              headerActionLabel="Ir a 'Ver más tarde'"
+              headerActionIcon="fa-solid fa-list-check"
+              onHeaderAction={() => handleOpenList("ver-mas-tarde")}
+              onItemClick={onOpenProfile}
+            />
           </aside>
         </div>
       </div>
