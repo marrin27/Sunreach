@@ -13,20 +13,12 @@ export default function ListDetail({ list, onBack, onSelectPost, onOpenProfile }
   }
 
   const isOwnList = Boolean(list.createdBy?.isCurrentUser);
-  const ownerSegment = isOwnList
-    ? "Creada por ti"
-    : list.createdBy?.displayName
-    ? `Creada por ${list.createdBy.displayName}`
-    : "Autor desconocido";
-  const visibilitySegment = isOwnList
-    ? list.visibility === "public"
-      ? "Lista pública"
-      : "Lista privada"
-    : null;
-  const postCountSegment = `${list.posts?.length ?? 0} posts guardados`;
-  const metaLabel = [ownerSegment, visibilitySegment, postCountSegment]
-    .filter(Boolean)
-    .join(" · ");
+  const creatorLabel = isOwnList
+    ? list.createdBy?.displayName || "Tú"
+    : list.createdBy?.displayName || "Autor desconocido";
+  const visibilityLabel = list.visibility === "public" ? "Pública" : "Privada";
+  const postCountLabel = `${list.posts?.length ?? 0} posts`;
+  const metaLabel = [creatorLabel, visibilityLabel, postCountLabel].join(" · ");
   const descriptionParagraphs = (list.description || "")
     .split(/\n+/)
     .map((paragraph) => paragraph.trim())

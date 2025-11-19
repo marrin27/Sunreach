@@ -164,20 +164,12 @@ export default function ListasPage({
   const renderListPreview = (list) => {
     const previewPost = list.posts?.[0] ?? null;
     const isOwnList = Boolean(list.createdBy?.isCurrentUser);
-    const ownerLabel = isOwnList
-      ? "Creada por ti"
-      : list.createdBy?.displayName
-      ? `Creada por ${list.createdBy.displayName}`
-      : "Autor desconocido";
-    const visibilityLabel = isOwnList
-      ? list.visibility === "public"
-        ? "Lista pública"
-        : "Lista privada"
-      : null;
-    const postCountLabel = `${list.posts?.length ?? 0} posts guardados`;
-    const metaLabel = [ownerLabel, visibilityLabel, postCountLabel]
-      .filter(Boolean)
-      .join(" · ");
+    const creatorLabel = isOwnList
+      ? list.createdBy?.displayName || "Tú"
+      : list.createdBy?.displayName || "Autor desconocido";
+    const visibilityLabel = list.visibility === "public" ? "Pública" : "Privada";
+    const postCountLabel = `${list.posts?.length ?? 0} posts`;
+    const metaLabel = [creatorLabel, visibilityLabel, postCountLabel].join(" · ");
 
     return (
       <article key={list.id} className={styles.listEntry}>

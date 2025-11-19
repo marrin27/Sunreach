@@ -42,7 +42,9 @@ export const LISTS_OVERVIEW = [
         avatar:
           "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=200&q=80",
         createdAt: "2024-04-16T21:10:00Z",
-        text: "Publicamos el informe comparativo de tarifas eléctricas para comunidades autogestionadas. Incluye escenarios de autoconsumo, baterías compartidas y recomendaciones legales actualizadas.",
+        text: "Publicamos el informe comparativo de tarifas eléctricas para comunidades autogestionadas. Incluye escenarios de autoconsumo, baterías compartidas y recomendaciones legales actualizadas. Añadimos un anexo con calculadoras descargables y una tabla rápida para detectar penalizaciones ocultas.",
+        media:
+          "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80",
         tags: ["energía", "hogar"],
         stats: { replies: 8, retweets: 23, likes: 187, dislikes: 2, views: 13250 },
       },
@@ -104,7 +106,9 @@ export const LISTS_OVERVIEW = [
         avatar:
           "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
         createdAt: "2024-04-17T06:45:00Z",
-        text: "Línea 27 con retrasos de hasta 15 minutos por acumulación de viajeros en Kansas City. Refuerzo progresivo desde las 07:20 y reajuste en Plaza del Duque.",
+        text: "Línea 27 con retrasos de hasta 15 minutos por acumulación de viajeros en Kansas City. Refuerzo progresivo desde las 07:20 y reajuste en Plaza del Duque. Comparte también desvíos sugeridos por la policía local para quienes vayan hacia la estación de Santa Justa.",
+        media:
+          "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80",
         tags: ["bus", "sevilla"],
         stats: { replies: 13, retweets: 22, likes: 158, dislikes: 1, views: 11800 },
       },
@@ -177,7 +181,9 @@ export const LISTS_OVERVIEW = [
         avatar:
           "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=200&q=80",
         createdAt: "2024-04-17T09:30:00Z",
-        text: "Inauguración de la muestra fotográfica 'Ciudades mínimas' en el Centro Cívico Alameda. El curador cuenta cómo se montaron las salas y qué piezas llegan por primera vez a Sevilla.",
+        text: "Inauguración de la muestra fotográfica 'Ciudades mínimas' en el Centro Cívico Alameda. El curador cuenta cómo se montaron las salas y qué piezas llegan por primera vez a Sevilla. Incluimos un mini video de montaje y una infografía sobre horarios especiales del fin de semana.",
+        media:
+          "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
         tags: ["exposición", "fotografía"],
         stats: { replies: 7, retweets: 19, likes: 156, dislikes: 1, views: 9400 },
       },
