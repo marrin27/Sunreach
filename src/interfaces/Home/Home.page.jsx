@@ -466,13 +466,20 @@ export default function HomePage({
     setCommentValue("");
   };
 
+  const primarySidebarSections = new Set([
+    "Inicio",
+    "Explorar",
+    "Siguiendo",
+    "Historial",
+    "Listas",
+  ]);
+
   const handleNavClick = (label) => {
-    if (
-      label === "Inicio" ||
-      label === "Explorar" ||
-      label === "Siguiendo" ||
-      label === "Historial"
-    ) {
+    if (!label) {
+      return;
+    }
+
+    if (primarySidebarSections.has(label)) {
       rememberHomeState();
       onNavigateSection?.(label);
       return;

@@ -41,15 +41,41 @@
 }
 
 .listsGrid {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 960px) {
+  .listsGrid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .listEntry {
+  display: block;
+}
+
+.listEntryButton {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
+  width: 100%;
+  padding: 20px 22px;
+  border-radius: 24px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background: linear-gradient(135deg, rgba(248, 250, 252, 0.9), #ffffff);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.listEntryButton:hover,
+.listEntryButton:focus-visible {
+  border-color: rgba(37, 99, 235, 0.5);
+  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.14);
+  transform: translateY(-2px);
+  outline: none;
 }
 
 .listInfo {
@@ -74,68 +100,43 @@
   color: var(--muted-text);
 }
 
-.listVisibility {
-  border-radius: 999px;
-  padding: 4px 10px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.listVisibilityPublic {
-  background: rgba(37, 99, 235, 0.12);
-  color: #1d4ed8;
-}
-
-.listVisibilityPrivate {
-  background: rgba(248, 113, 113, 0.16);
-  color: #7f1d1d;
-}
-
-.listPreviewButton {
+.listPreviewCard {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  align-items: flex-start;
-  text-align: left;
-  padding: 16px 20px;
+  gap: 10px;
+  padding: 16px 18px;
   border-radius: 20px;
-  border: 1px solid rgba(148, 163, 184, 0.4);
-  background: rgba(241, 245, 249, 0.8);
-  cursor: pointer;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
-}
-
-.listPreviewButton:hover,
-.listPreviewButton:focus-visible {
-  border-color: rgba(37, 99, 235, 0.6);
-  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.16);
-  transform: translateY(-2px);
-  outline: none;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(241, 245, 249, 0.85);
+  min-height: 200px;
 }
 
 .previewHeadline {
   display: flex;
   flex-direction: column;
   gap: 2px;
-}
-
-.previewSource {
-  font-weight: 600;
-  color: var(--secondary-color);
-}
-
-.previewHandle {
   font-size: 0.85rem;
   color: var(--muted-text);
 }
 
+.previewSource {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.previewHandle {
+  font-size: 0.85rem;
+}
+
 .previewExcerpt {
   margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.4;
+  font-size: 0.9rem;
+  line-height: 1.45;
   color: #1f2937;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .previewHint {
@@ -149,145 +150,139 @@
   color: var(--muted-text);
 }
 
-.listDetailWrapper {
+/* Vista detallada inspirada en TrendDetail */
+.detailMain {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-}
-
-.listDetailHeader {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 24px;
+  width: 100%;
   border-radius: 24px;
   border: 1px solid rgba(148, 163, 184, 0.32);
   background: #ffffff;
-  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
 }
 
-.listDetailBack {
-  display: inline-flex;
+.detailHeader {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
   align-items: center;
-  gap: 10px;
-  align-self: flex-start;
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1.5px solid #2563eb;
-  background: #ffffff;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(8px);
+}
+
+.backButton {
+  --icon-button-size: 40px;
+  --icon-button-icon-size: 1.05rem;
+}
+
+.headerContent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.detailTitle {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
   color: var(--secondary-color);
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color 0.18s ease, transform 0.18s ease;
 }
 
-.listDetailBack:hover,
-.listDetailBack:focus-visible {
-  border-color: #1d4ed8;
-  transform: translateY(-1px);
-  outline: none;
-}
-
-.listDetailLabel {
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+.detailMeta {
+  margin: 0;
+  font-size: 0.95rem;
   color: var(--muted-text);
 }
 
-.listDetailTitleRow {
+.detailBody {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px 32px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #1f2937;
 }
 
-.listDetailTitle {
+.detailBody p {
   margin: 0;
-  font-size: 1.6rem;
+}
+
+.detailBodyFallback {
+  color: var(--muted-text);
+  font-style: italic;
+}
+
+.detailPosts {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 32px;
+}
+
+.postsHeader {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 32px 12px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+}
+
+.postsTitle {
+  margin: 0;
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--secondary-color);
 }
 
-.listDetailDescription {
+.postsHelper {
   margin: 0;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: #334155;
-}
-
-.listDetailMeta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   color: var(--muted-text);
 }
 
-.listDetailActions {
+.postsBody {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  padding-top: 12px;
 }
 
-.listDetailActionButton {
-  border-radius: 999px;
-  border: 1px solid rgba(148, 163, 184, 0.5);
-  background: #2563eb;
-  color: #ffffff;
-  font-weight: 600;
-  font-size: 0.9rem;
-  padding: 10px 18px;
-  cursor: pointer;
-  transition: box-shadow 0.18s ease, transform 0.18s ease, background 0.18s ease;
-}
-
-.listDetailActionButton.secondary {
-  background: #ffffff;
-  color: var(--secondary-color);
-}
-
-.listDetailActionButton:hover,
-.listDetailActionButton:focus-visible {
-  transform: translateY(-1px);
-  box-shadow: 0 14px 28px rgba(37, 99, 235, 0.28);
-  outline: none;
-}
-
-.listDetailPosts {
+.postsList {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 24px;
+  width: 100%;
+}
+
+.postsList > * {
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 16px 32px;
+}
+
+.postsList > *:first-child {
+  border-top: none;
+}
+
+.postDetailPanel {
+  border-left: 1px solid rgba(148, 163, 184, 0.3);
+  border-right: 1px solid rgba(148, 163, 184, 0.3);
   border-radius: 24px;
-  border: 1px solid rgba(148, 163, 184, 0.32);
-  background: #ffffff;
-  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.12);
 }
 
-.listDetailPostsHeader {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.listDetailPostsHeader h3 {
-  margin: 0;
-  font-size: 1.1rem;
-  color: var(--secondary-color);
-}
-
-.listDetailPostsHeader p {
-  margin: 0;
-  font-size: 0.9rem;
+.emptyListMessage {
+  padding: 24px 32px 32px;
   color: var(--muted-text);
-}
-
-.listDetailPostList {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  font-style: italic;
 }
 
 .asideRail {
