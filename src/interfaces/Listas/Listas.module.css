@@ -1,0 +1,197 @@
+.listsPage {
+  overflow-x: hidden;
+}
+
+.listsLayout {
+  --layout-gap: 16px;
+}
+
+.contentArea {
+  --three-column-gap: 16px;
+  --three-column-main-gap: 24px;
+  --three-column-aside-gap: 24px;
+  min-height: 0;
+}
+
+.listsMain {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.listsColumn {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+.listsScrollArea {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable both-edges;
+}
+
+.overviewScrollArea {
+  padding: 0 12px 28px;
+}
+
+.detailScrollArea {
+  padding-bottom: 32px;
+}
+
+.postDetailMode {
+  padding: 0;
+  overflow-y: hidden;
+}
+
+.listsOverview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.listsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+  row-gap: 8px;
+  border-top: 1px solid var(--border-color);
+}
+
+@media (max-width: 960px) {
+  .listsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.listEntry {
+  border-bottom: 1px solid var(--border-color);
+  padding: 12px 0 14px;
+}
+
+.listEntryButton {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+
+.listEntryContent {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 6px 8px;
+  border-radius: 12px;
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.listEntryButton:hover .listEntryContent,
+.listEntryButton:focus-visible .listEntryContent {
+  background-color: rgba(37, 99, 235, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.15);
+  outline: none;
+}
+
+.previewFrame {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  min-height: 320px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(248, 250, 252, 0.92), #ffffff);
+}
+
+.previewHeadline {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.9rem;
+  color: var(--muted-text);
+}
+
+.previewSource {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.previewHandle {
+  font-size: 0.85rem;
+}
+
+.previewExcerpt {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #1f2937;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 7;
+  overflow: hidden;
+}
+
+.previewHint {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2563eb;
+}
+
+.previewEmpty {
+  font-style: italic;
+  color: var(--muted-text);
+}
+
+.listInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.listTitle {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.listMeta {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted-text);
+}
+
+.postDetailPanel {
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-radius: 0;
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.12);
+}
+
+.asideRail {
+  --three-column-aside-gap: 4px;
+}
+
+.asideSearch {
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .overviewScrollArea {
+    padding: 0 12px 32px;
+  }
+
+  .previewFrame {
+    min-height: 260px;
+  }
+}
