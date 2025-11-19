@@ -4,6 +4,7 @@ import ExplorePage from "../interfaces/Explore";
 import SiguiendoPage from "../interfaces/Siguiendo";
 import ProfilePage from "../interfaces/Profile";
 import HistorialPage from "../interfaces/Historial";
+import ListasPage from "../interfaces/Listas";
 // Importamos la vista de detalle perteneciente a Explorar para mantener la
 // navegación encapsulada dentro de la misma interfaz.
 import TrendDetailPage from "../interfaces/Explore/TrendDetail";
@@ -47,6 +48,7 @@ export default function App() {
   const defaultFollowingState = { scrollTop: 0 };
   const defaultTrendState = { scrollTop: 0 };
   const defaultHistoryState = { activeTab: "posts", scrollTop: 0 };
+  const defaultListsState = { scrollTop: 0, activeListId: null, selectedPostId: null };
   // La vista de perfil únicamente necesita recordar la posición del scroll
   // central para restaurarla cuando se navega desde/hacia otras secciones.
   const defaultProfileState = { scrollTop: 0 };
@@ -536,6 +538,17 @@ export default function App() {
         initialActiveTab={historyViewState.activeTab ?? "posts"}
         initialScrollTop={historyViewState.scrollTop ?? 0}
         onRememberState={(snapshot) => rememberViewState("history", snapshot)}
+      />
+    );
+  } else if (activeSection === "Listas") {
+    const listsViewState = getViewState("lists", defaultListsState);
+    mainView = (
+      <ListasPage
+        {...sharedProps}
+        initialScrollTop={listsViewState.scrollTop ?? 0}
+        initialActiveListId={listsViewState.activeListId ?? null}
+        initialSelectedPostId={listsViewState.selectedPostId ?? null}
+        onRememberState={(snapshot) => rememberViewState("lists", snapshot)}
       />
     );
   } else if (activeSection === "Perfil" && activeProfileHandle) {
