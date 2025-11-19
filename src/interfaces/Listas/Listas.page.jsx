@@ -188,6 +188,10 @@ export default function ListasPage({
           aria-label={`Abrir la lista ${list.name}`}
         >
           <div className={styles.listEntryContent}>
+            <div className={styles.listInfo}>
+              <h3 className={styles.listTitle}>{list.name}</h3>
+              <p className={styles.listMeta}>{metaLabel}</p>
+            </div>
             <div className={styles.previewFrame}>
               {previewPost ? (
                 <>
@@ -201,11 +205,6 @@ export default function ListasPage({
               ) : (
                 <span className={styles.previewEmpty}>Aún no hay publicaciones guardadas</span>
               )}
-            </div>
-
-            <div className={styles.listInfo}>
-              <h3 className={styles.listTitle}>{list.name}</h3>
-              <p className={styles.listMeta}>{metaLabel}</p>
             </div>
           </div>
         </button>
