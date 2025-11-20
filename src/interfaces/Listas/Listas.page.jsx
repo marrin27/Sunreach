@@ -186,6 +186,15 @@ export default function ListasPage({
 
   const renderListPreview = (list) => {
     const previewPost = list.posts?.[0] ?? null;
+    const previewText = previewPost?.text ?? "";
+    const previewLineClamp = Math.min(
+      14,
+      Math.max(3, Math.ceil(previewText.length / 70))
+    );
+    const canShowMediaPreview = Boolean(
+      (previewPost?.media || previewPost?.video || previewPost?.links?.length) &&
+        previewText.length < 650
+    );
     const isOwnList = Boolean(list.createdBy?.isCurrentUser);
     const creatorLabel = isOwnList
       ? list.createdBy?.displayName || "Tú"
@@ -292,7 +301,40 @@ export default function ListasPage({
                     <span className={styles.previewSource}>{previewPost.displayName}</span>
                     <span className={styles.previewHandle}>{previewPost.handle}</span>
                   </div>
-                  <p className={styles.previewExcerpt}>{previewPost.text}</p>
+                  <p
+                    className={styles.previewExcerpt}
+                    style={{
+                      ["--preview-lines"]: previewLineClamp,
+                      WebkitLineClamp: previewLineClamp,
+                    }}
+                  >
+                    {previewPost.text}
+                  </p>
+                  {canShowMediaPreview && (
+                    <div className={styles.previewMedia} aria-hidden>
+                      {previewPost.media && (
+                        <div
+                          className={styles.previewImage}
+                          style={{ backgroundImage: `url(${previewPost.media})` }}
+                        />
+                      )}
+                      {previewPost.video && (
+                        <div className={styles.previewVideoPlaceholder}>
+                          <i className="fa-solid fa-video"></i>
+                          <span>Video</span>
+                        </div>
+                      )}
+                      {Array.isArray(previewPost.links) && previewPost.links.length > 0 && (
+                        <div className={styles.previewLinks}>
+                          {previewPost.links.slice(0, 2).map((link) => (
+                            <span key={link} className={styles.previewLinkItem}>
+                              {link}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
                   <span className={styles.previewHint}>Abrir lista completa</span>
                 </>
               ) : (
@@ -502,13 +544,32 @@ export default function ListasPage({
 
                   <label className={profileStyles.modalField}>
                     <span>Privacidad</span>
-                    <select
-                      value={editValues.visibility}
-                      onChange={(e) => setEditValues({ ...editValues, visibility: e.target.value })}
-                    >
-                      <option value="public">Pública</option>
-                      <option value="private">Privada</option>
-                    </select>
+                    <div className={styles.radioGroup}>
+                      <label className={styles.radioOption}>
+                        <input
+                          type="radio"
+                          name="edit-visibility"
+                          value="public"
+                          checked={editValues.visibility === "public"}
+                          onChange={(e) =>
+                            setEditValues({ ...editValues, visibility: e.target.value })
+                          }
+                        />
+                        <span>Pública</span>
+                      </label>
+                      <label className={styles.radioOption}>
+                        <input
+                          type="radio"
+                          name="edit-visibility"
+                          value="private"
+                          checked={editValues.visibility === "private"}
+                          onChange={(e) =>
+                            setEditValues({ ...editValues, visibility: e.target.value })
+                          }
+                        />
+                        <span>Privada</span>
+                      </label>
+                    </div>
                   </label>
 
                 </div>

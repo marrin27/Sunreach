@@ -1,3 +1,5 @@
+import { useMemo, useState } from "react";
+
 import IconButton from "../../components/IconButton";
 import { Post } from "../../components/Post";
 import styles from "./ListDetail.module.css";
@@ -41,6 +43,35 @@ export default function ListDetail({
   const canRemoveSaved = !isOwnList && !isWatchLater;
   const canAddNews = isOwnList || isWatchLater;
   const isMenuOpen = openMenuListId === list.id;
+  const [sortMode, setSortMode] = useState("added-desc");
+
+  const sortedPosts = useMemo(() => {
+    const base = Array.isArray(list.posts) ? [...list.posts] : [];
+
+    switch (sortMode) {
+      case "recent":
+        return base.sort(
+          (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+        );
+      case "oldest":
+        return base.sort(
+          (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+        );
+      case "added-asc":
+        return base;
+      case "added-desc":
+        return base.reverse();
+      case "popular":
+        return base.sort((a, b) => {
+          const aMetric = a.stats?.likes ?? 0;
+          const bMetric = b.stats?.likes ?? 0;
+          return bMetric - aMetric;
+        });
+      case "manual":
+      default:
+        return base;
+    }
+  }, [list.posts, sortMode]);
 
   return (
     <section className={styles.detailMain} aria-label={`Detalle de ${list.name}`}>
@@ -151,14 +182,26 @@ export default function ListDetail({
         >
           <header className={styles.postsHeader}>
             <h2 className={styles.postsTitle}>Publicaciones guardadas</h2>
-            <p className={styles.postsHelper}>
-              Abre cualquier nota para revisarla con el mismo panel del feed.
-            </p>
+            <label className={styles.sortControl}>
+              <span className={styles.sortLabel}>Ordenar</span>
+              <select
+                className={styles.sortSelect}
+                value={sortMode}
+                onChange={(event) => setSortMode(event.target.value)}
+              >
+                <option value="recent">Más recientes primero</option>
+                <option value="oldest">Más antiguos primero</option>
+                <option value="added-desc">Incluidas recientemente</option>
+                <option value="added-asc">Incluidas primero</option>
+                <option value="popular">Más populares</option>
+                <option value="manual">Manual</option>
+              </select>
+            </label>
           </header>
 
           <div className={styles.postsBody}>
             <div className={styles.postsList}>
-              {list.posts.map((post) => (
+              {sortedPosts.map((post) => (
                 <Post
                   key={post.id}
                   post={post}
