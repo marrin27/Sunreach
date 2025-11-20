@@ -58,6 +58,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 1px;
   border-top: 1px solid var(--border-color);
+  overflow: visible;
 }
 
 @media (max-width: 960px) {
@@ -69,6 +70,7 @@
 .listEntry {
   border-bottom: 1px solid var(--border-color);
   padding: 8px 0 7px;
+  overflow: visible;
 }
 
 .listEntryButton {
@@ -103,10 +105,11 @@
   flex-direction: column;
   gap: 12px;
   padding: 12px 14px;
-  min-height: 420px;
+  max-height: 420px;
   border: 1px solid var(--border-color);
   border-radius: 10px;
   background: #ffffff;
+  overflow: hidden;
 }
 
 .previewHeadline {
@@ -132,9 +135,56 @@
   color: #1f2937;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  line-clamp: 7;
-  -webkit-line-clamp: 7;
+  line-clamp: var(--preview-lines, 7);
+  -webkit-line-clamp: var(--preview-lines, 7);
   overflow: hidden;
+}
+
+.previewMedia {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  align-items: center;
+  padding: 4px 2px 0;
+}
+
+.previewImage {
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+  height: 120px;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+.previewVideoPlaceholder {
+  border-radius: 10px;
+  border: 1px dashed var(--border-color);
+  color: var(--muted-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  min-height: 80px;
+  font-weight: 600;
+}
+
+.previewLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.previewLinkItem {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(37, 99, 235, 0.06);
+  color: #0f172a;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .previewHint {
@@ -160,14 +210,26 @@
   color: var(--secondary-color);
 }
 
+.listHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.listHeaderActions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  z-index: 1;
+}
+
 .listEntryContent {
   position: relative;
 }
 
 /* Botón tres puntos */
 .listEntryMenuButton {
-  top: 6px;
-  right: 6px;
   width: 34px;
   height: 34px;
   border-radius: 999px;
@@ -190,13 +252,14 @@
 .contextMenu {
   position: absolute;
   top: 42px;
-  right: 6px;
+  right: 0;
   background: #ffffff;
   border-radius: 14px;
   padding: 8px 0;
   box-shadow: 0 14px 42px rgba(15,23,42,0.16);
   border: 1px solid rgba(15,23,42,0.08);
-  z-index: 100;
+  z-index: 140;
+  min-width: 210px;
 }
 
 .contextMenuItem,
@@ -239,6 +302,26 @@
   box-shadow: 0 20px 40px rgba(15, 23, 42, 0.1);
 }
 
+.radioGroup {
+  display: flex;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.radioOption {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: #fff;
+}
+
+.radioOption input[type="radio"] {
+  accent-color: #2563eb;
+}
+
 .asideRail {
   --three-column-aside-gap: 4px;
 }
@@ -253,6 +336,6 @@
   }
 
   .previewFrame {
-    min-height: 260px;
+    max-height: 320px;
   }
 }
