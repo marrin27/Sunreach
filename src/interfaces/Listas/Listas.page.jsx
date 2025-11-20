@@ -10,8 +10,11 @@ import {
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./Listas.module.css";
+import profileStyles from "../Profile/Profile.module.css";
+import followingStyles from "../Siguiendo/Siguiendo.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
+import IconButton from "../../components/IconButton";
 import AsideSearch from "../../components/AsideSearch";
 import { TrendPanel } from "../../components/TrendPanel";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
@@ -46,9 +49,26 @@ export default function ListasPage({
 }) {
   const scrollContainerRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop ?? 0);
-  const listsById = useMemo(() => buildListsIndex(LISTS_OVERVIEW), []);
+  const [lists, setLists] = useState(LISTS_OVERVIEW);
+  const listsById = useMemo(() => buildListsIndex(lists), [lists]);
   const [activeListId, setActiveListId] = useState(initialActiveListId);
   const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
+ 
+  // Estado del menú contextual
+  const [openMenuListId, setOpenMenuListId] = useState(null);
+
+  // Estado del modal de edición
+  const [editingList, setEditingList] = useState(null);
+  const [editValues, setEditValues] = useState({
+    name: "",
+    description: "",
+    visibility: "public",
+  });
+
+  // Estado del modal de confirmación
+  const [deleteConfirmList, setDeleteConfirmList] = useState(null);
+
+  // Estado del menú contextual
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const featuredSources = useMemo(() => LISTS_FEATURED_SOURCES, []);
 
@@ -182,6 +202,36 @@ export default function ListasPage({
           <div className={styles.listEntryContent}>
             <div className={styles.listInfo}>
               <h3 className={styles.listTitle}>{list.name}</h3>
+
+              <button
+                  type="button"
+                  className={styles.listEntryMenuButton}
+                  aria-label="Abrir menú de opciones"
+                  onClick={(event) => handleOpenListMenu(event, list)}
+              >
+                  <i className="fa-solid fa-ellipsis"></i>
+              </button>
+
+               {/* MENÚ CONTEXTUAL */}
+                {openMenuListId === list.id && (
+                  <div className={styles.contextMenu} role="menu">
+                    <button
+                      type="button"
+                      className={styles.contextMenuItem}
+                      onClick={() => handleEditList(list)}
+                    >
+                      <i className="fa-solid fa-pen"></i> Editar
+                    </button>
+
+                    <button
+                      type="button"
+                      className={styles.contextMenuItemDanger}
+                      onClick={() => handleDeleteList(list)}
+                    >
+                      <i className="fa-solid fa-trash"></i> Eliminar
+                    </button>
+                  </div>
+                )}
               <p className={styles.listMeta}>{metaLabel}</p>
             </div>
             <div className={styles.previewFrame}>
@@ -202,6 +252,45 @@ export default function ListasPage({
         </button>
       </article>
     );
+  };
+
+const handleOpenListMenu = (event, list) => {
+  event.stopPropagation();
+  setOpenMenuListId(list.id);
+};
+
+const handleEditList = (list) => {
+  setEditingList(list);
+  setEditValues({
+    name: list.name,
+    description: list.description ?? "",
+    visibility: list.visibility ?? "public",
+  });
+  setOpenMenuListId(null);
+};
+
+  const handleSaveEditedList = () => {
+    editingList.name = editValues.name;
+    editingList.description = editValues.description;
+    editingList.visibility = editValues.visibility;
+    setEditingList(null);
+  };
+
+  const handleDeleteList = (list) => {
+    setDeleteConfirmList(list);
+    setOpenMenuListId(null);
+  };
+
+  const handleConfirmDelete = () => {
+    const id = deleteConfirmList.id;
+    setLists(prev => prev.filter(l => l.id !== deleteConfirmList.id));
+    setDeleteConfirmList(null);
+  };
+
+  const handleCloseAllModals = () => {
+    setEditingList(null);
+    setDeleteConfirmList(null);
+    setOpenMenuListId(null);
   };
 
   const scrollAreaClassName = [
@@ -250,7 +339,7 @@ export default function ListasPage({
                   ) : (
                     <div className={styles.listsOverview}>
                       <div className={styles.listsGrid}>
-                        {LISTS_OVERVIEW.map((list) => renderListPreview(list))}
+                        {lists.map(list => renderListPreview(list))}
                       </div>
                     </div>
                   )}
@@ -283,6 +372,110 @@ export default function ListasPage({
               onItemClick={onOpenProfile}
             />
           </aside>
+
+          {/* MODAL EDITAR LISTA */}
+{editingList && (
+  <div className={profileStyles.modalBackdrop}>
+    <div className={profileStyles.modalContent} role="dialog" aria-modal="true">
+
+      <header className={profileStyles.modalHeader}>
+        <h2>Editar lista</h2>
+        <IconButton
+          className={profileStyles.modalCloseButton}
+          icon="fa-solid fa-xmark"
+          label="Cerrar"
+          onClick={handleCloseAllModals}
+        />
+      </header>
+
+      <div className={profileStyles.modalBody}>
+
+        <label className={profileStyles.modalField}>
+          <span>Título</span>
+          <input
+            type="text"
+            value={editValues.name}
+            onChange={(e) => setEditValues({ ...editValues, name: e.target.value })}
+          />
+        </label>
+
+        <label className={profileStyles.modalField}>
+          <span>Descripción</span>
+          <textarea
+            value={editValues.description}
+            onChange={(e) => setEditValues({ ...editValues, description: e.target.value })}
+          />
+        </label>
+
+        <label className={profileStyles.modalField}>
+          <span>Privacidad</span>
+          <select
+            value={editValues.visibility}
+            onChange={(e) => setEditValues({ ...editValues, visibility: e.target.value })}
+          >
+            <option value="public">Pública</option>
+            <option value="private">Privada</option>
+          </select>
+        </label>
+
+      </div>
+
+      <footer className={profileStyles.modalFooter}>
+        <button
+          className={profileStyles.modalCancelButton}
+          onClick={handleCloseAllModals}
+        >
+          Cancelar
+        </button>
+
+        <button
+          className={profileStyles.modalSaveButton}
+          onClick={handleSaveEditedList}
+        >
+          Guardar cambios
+        </button>
+      </footer>
+
+    </div>
+  </div>
+)}
+
+{/* MODAL CONFIRMAR ELIMINAR */}
+{deleteConfirmList && (
+  <div className={followingStyles.confirmOverlay}>
+    <div className={followingStyles.confirmModal} role="dialog" aria-modal="true">
+
+      <header className={followingStyles.confirmHeader}>
+        <h2 className={followingStyles.confirmTitle}>
+          Eliminar lista "{deleteConfirmList.name}"
+        </h2>
+      </header>
+
+      <p className={followingStyles.confirmMessage}>
+        Esta acción no se puede deshacer. ¿Quieres eliminar la lista?
+      </p>
+
+      <div className={followingStyles.confirmActions}>
+
+        <button
+          className={followingStyles.confirmSecondaryButton}
+          onClick={handleCloseAllModals}
+        >
+          Cancelar
+        </button>
+
+        <button
+          className={followingStyles.confirmPrimaryButton}
+          onClick={handleConfirmDelete}
+        >
+          Eliminar
+        </button>
+
+      </div>
+    </div>
+  </div>
+)}
+
         </div>
       </div>
     </div>
