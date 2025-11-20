@@ -155,14 +155,14 @@
 
 .listTitle {
   margin: 0;
-  font-size: 1.18rem;
+  font-size: 1.10rem;
   font-weight: 700;
   color: var(--secondary-color);
 }
 
 .listMeta {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: var(--muted-text);
 }
 
