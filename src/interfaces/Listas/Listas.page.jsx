@@ -190,9 +190,23 @@ export default function ListasPage({
     const visibilityLabel = list.visibility === "public" ? "Pública" : "Privada";
     const postCountLabel = `${list.posts?.length ?? 0} posts`;
     const metaLabel = [creatorLabel, visibilityLabel, postCountLabel].join(" · ");
+    const isWatchLater = list.id === "ver-mas-tarde";
+    const canEdit = isOwnList || isWatchLater;
+    const canDelete = isOwnList && !isWatchLater;
+    const canRemoveSaved = !isOwnList && !isWatchLater;
 
     return (
       <article key={list.id} className={styles.listEntry}>
+        
+        <button
+            type="button"
+            className={styles.listEntryMenuButton}
+            aria-label="Abrir menú de opciones"
+            onClick={(event) => handleOpenListMenu(event, list)}
+        >
+            <i className="fa-solid fa-ellipsis-vertical"></i>
+        </button>
+        
         <button
           type="button"
           className={styles.listEntryButton}
@@ -203,35 +217,52 @@ export default function ListasPage({
             <div className={styles.listInfo}>
               <h3 className={styles.listTitle}>{list.name}</h3>
 
-              <button
-                  type="button"
-                  className={styles.listEntryMenuButton}
-                  aria-label="Abrir menú de opciones"
-                  onClick={(event) => handleOpenListMenu(event, list)}
-              >
-                  <i className="fa-solid fa-ellipsis"></i>
-              </button>
-
                {/* MENÚ CONTEXTUAL */}
                 {openMenuListId === list.id && (
                   <div className={styles.contextMenu} role="menu">
-                    <button
-                      type="button"
-                      className={styles.contextMenuItem}
-                      onClick={() => handleEditList(list)}
-                    >
-                      <i className="fa-solid fa-pen"></i> Editar
-                    </button>
 
-                    <button
-                      type="button"
-                      className={styles.contextMenuItemDanger}
-                      onClick={() => handleDeleteList(list)}
-                    >
-                      <i className="fa-solid fa-trash"></i> Eliminar
-                    </button>
+                    {canEdit && (
+                      <button
+                        type="button"
+                        className={styles.contextMenuItem}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          handleEditList(list);
+                        }}
+                      >
+                        <i className="fa-solid fa-pen"></i> Editar
+                      </button>
+                    )}
+
+                    {canDelete && (
+                      <button
+                        type="button"
+                        className={styles.contextMenuItemDanger}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          handleDeleteList(list);
+                        }}
+                      >
+                        <i className="fa-solid fa-trash"></i> Eliminar
+                      </button>
+                    )}
+
+                    {canRemoveSaved && (
+                      <button
+                        type="button"
+                        className={styles.contextMenuItemDanger}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          handleRemoveSavedList(list);
+                        }}
+                      >
+                        <i className="fa-solid fa-xmark"></i> Quitar de guardadas
+                      </button>
+                    )}
+
                   </div>
                 )}
+
               <p className={styles.listMeta}>{metaLabel}</p>
             </div>
             <div className={styles.previewFrame}>
@@ -279,6 +310,12 @@ const handleEditList = (list) => {
   const handleDeleteList = (list) => {
     setDeleteConfirmList(list);
     setOpenMenuListId(null);
+  };
+
+  const handleRemoveSavedList = (list) => {
+  // Solo elimina la lista del usuario actual
+  setLists(prev => prev.filter(l => l.id !== list.id));
+  setOpenMenuListId(null);
   };
 
   const handleConfirmDelete = () => {
