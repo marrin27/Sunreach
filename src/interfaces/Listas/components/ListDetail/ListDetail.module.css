@@ -2,6 +2,8 @@
   display: flex;
   flex-direction: column;
   flex: 1;
+  max-width: 840px;
+  margin-inline: auto;
   width: 100%;
   min-height: 0;
   --sticky-header-offset: var(--layout-offset, 0px);
