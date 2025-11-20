@@ -53,147 +53,22 @@ Reglas adicionales:
 
 - Las interfaces jamás deben importarse entre sí.
 
----
+## Recordatorios del usuario
 
-## 5. Normas para Respuestas y Correcciones de Código
+* En la interfaz de Listas no debe haber cabeceras descriptivas con botones antes del grid: se entra directamente al listado.
+* Nunca modifiques los límites de ancho/espaciado definidos por `ThreeColumnLayout.module.css`; la columna principal debe aprovecharlos sin sobrescribirlos.
+* El aside de todas las vistas (excepto Explore) debe mantener los mismos bloques que el resto (buscador, tendencias, fuentes destacadas) y reutilizar sus estilos base.
+* En Listas la información textual (nombre, autor/privacidad, conteo) va fuera del recuadro de previsualización. No se muestra la descripción ni etiquetas de visibilidad en listas ajenas.
+* Cuando añadas nuevas secciones navegables (como Listas) recuerda actualizar el manejador del sidebar de Inicio para que todas las entradas compatibles cambien de vista al hacer clic y se guarde el estado antes de salir.
+* La vista detallada de Listas debe ocupar toda la columna principal igual que TrendDetail y se implementa en el componente `ListDetail` con el mismo patrón de cabecera fija, descripción y listado.
+* Las listas del overview se maquetan como los posts/trend items: sin tarjetas ni bordes decorativos, solo separadores. La miniatura y la información forman un único objetivo interactivo con el efecto hover aplicado al conjunto.
+* El TrendPanel de cada interfaz (salvo Explore) debe reutilizar el contenido completo que ya existe en otras vistas; nunca debe quedar vacío.
+* Los datos de prueba que añadas a nuevas interfaces deben incluir suficientes filas para probar el scroll de esa vista.
+* En la interfaz de Listas evita dejar huecos grandes: minimiza los márgenes y separadores para que el main quede aprovechado al máximo.
+* La información textual de cada lista se sitúa encima de la miniatura y ambos forman un único objetivo interactivo; la miniatura debe ganar altura para mostrar contenido realista.
+* El detalle de listas replica el cascarón de TrendDetail: cabecera fija sin cromados extra, fondo limpio y sin márgenes inesperados.
+* En los metadatos de las listas solo se muestran creador, visibilidad (Pública/Privada) y número de posts, sin prefijos ni chips.
+* Los datos simulados deben mezclar posts largos y cortos, con y sin imágenes, para validar el scroll y las miniaturas amplias.
+* Las vistas de Listas deben aprovechar toda la columna principal: márgenes y rellenos al mínimo imprescindible y sin dejar huecos grandes.
+* El encabezado del detalle de listas debe permanecer fijo durante el scroll igual que TrendDetail; evita cualquier overflow o padding extra que lo desancle.
 
-Cuando se entregue o modifique código:
-
-- Se debe explicar con claridad todo cambio realizado.
-- El nuevo código debe venir documentado internamente, detallando la función de cada pieza añadida o modificada.
-
----
-
-## 6. PostDetailPanel y Gestión de Posts
-
-Toda interfaz que presente una lista de publicaciones en la columna principal debe cumplir lo siguiente:
-
-- Al seleccionar un post, se debe abrir el `PostDetailPanel`, ocupando **toda** la columna principal.
-- Si la interfaz muestra comentarios pertenecientes a publicaciones:
-  - Seleccionar cualquier comentario debe navegar al `PostDetailPanel` de su publicación original.
-  - El comentario debe aparecer enfocado igual que si se hubiese abierto desde la vista de la noticia.
-
----
-
-## 7. Sistema de Layout y Scroll
-
-### 7.1. Contenedor de Scroll Único
-
-`contentRegion` es **el único contenedor con scroll permitido**.
-
-Queda prohibido modificar en dicho nodo:
-
-- `height`
-- `overflow`
-- `min-height`
-
-Alterar estos valores rompe:
-
-- El sidebar sticky
-- El comportamiento del main
-- La columna aside
-
-### 7.2. Scroll Interno de una Interfaz
-
-Si una vista requiere su propio scroll interno:
-
-- Debe crearse un **contenedor hijo dedicado**, como `feedTimeline` o `followingTimeline`.
-- Ese contenedor sí puede usar `overflow-y: auto`.
-- Todos los elementos situados entre `contentRegion` y ese contenedor deben incluir `min-height: 0` para permitir que el scroll funcione correctamente.
-
----
-
-## 8. Sistema de Tres Columnas
-
-### 8.1. Columna Principal
-
-- El ancho viene determinado por `ThreeColumnLayout.module.css`.
-- No se permiten:
-  - `width` fijos
-  - `max-width`
-  - Restricciones que contradigan el sistema de tres columnas.
-
-### 8.2. Cards
-
-- Los cards deben colocarse **dentro** de la columna principal.
-- Nunca deben modificar la estructura del grid original.
-
-### 8.3. Aside Sticky
-
-El aside funciona con `position: sticky`.  
-Para que no se rompa su comportamiento:
-
-- Evitar en los elementos padre:
-  - `overflow: hidden`
-  - `overflow: visible`
-  - `height: auto`
-  - `position: relative` innecesarios
-
----
-
-## 9. Reglas Estrictas para Evitar Regresiones
-
-- Prohibido añadir a `contentRegion`:
-  - `overflow: visible`
-  - `overflow: hidden`
-  - `height: auto`
-  - `min-height: auto`
-- Prohibido mover el `ref` de scroll al nodo incorrecto.  
-  Siempre debe vivir en un contenedor hijo dedicado.
-- Prohibido manipular manualmente la altura del panel principal si ya existe un card estructural.
-- Obligatorio replicar exactamente el patrón de Inicio para cualquier vista que requiera scroll interno.
-
----
-
-## 10. Recordatorios y Reglas Específicas
-
-### 10.1. Interfaz de Listas
-
-- No debe incluir cabeceras descriptivas ni botones antes del grid.  
-  Se entra directamente al listado.
-- La información textual (nombre, autor/privacidad, número de posts):
-  - Va **fuera** de la miniatura.
-  - No se muestran descripciones ni etiquetas en listas ajenas.
-- El diseño del listado sigue el patrón de posts/trends:
-  - Sin tarjetas
-  - Solo separadores
-  - Miniatura + texto como un único objetivo interactivo
-  - Efecto hover aplicado al conjunto
-- La miniatura debe tener suficiente altura para mostrar contenido realista.
-- Deben minimizarse huecos y separadores para aprovechar la columna principal.
-- Los datos de prueba deben incluir:
-  - Posts largos
-  - Posts cortos
-  - Publicaciones con imágenes
-  - Publicaciones sin imágenes
-
-### 10.2. Detalle de Listas
-
-- Ocupa toda la columna principal.
-- Implementado en `ListDetail`.
-- Sigue el patrón de `TrendDetail`:
-  - Cabecera fija
-  - Sin adornos adicionales
-  - Fondo limpio y sin márgenes inesperados
-- Metadatos permitidos:
-  - Creador
-  - Visibilidad (Pública/Privada)
-  - Número de posts  
-  Sin prefijos, chips ni etiquetas adicionales.
-
-### 10.3. Sidebar
-
-Excepto en Explore, el aside debe incluir siempre:
-
-- Buscador
-- Tendencias
-- Fuentes destacadas
-
-Se deben reutilizar exactamente los estilos existentes.
-
-### 10.4. Navegación General
-
-- Cuando se creen nuevas secciones navegables:
-  - Actualizar el manejador del sidebar
-  - Asegurar que la transición a la nueva vista funciona
-  - Guardar el estado antes de salir

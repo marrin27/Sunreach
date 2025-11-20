@@ -8,8 +8,8 @@
 
 .contentArea {
   --three-column-gap: 16px;
-  --three-column-main-gap: 24px;
-  --three-column-aside-gap: 24px;
+  --three-column-main-gap: 12px;
+  --three-column-aside-gap: 20px;
   min-height: 0;
 }
 
@@ -34,14 +34,15 @@
   min-height: 0;
   overflow-y: auto;
   scrollbar-gutter: stable both-edges;
+  position: relative;
 }
 
 .overviewScrollArea {
-  padding: 0 12px 28px;
+  padding: 0 6px 16px;
 }
 
 .detailScrollArea {
-  padding-bottom: 32px;
+  padding-bottom: 20px;
 }
 
 .postDetailMode {
@@ -52,15 +53,15 @@
 .listsOverview {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding-top: 8px;
+  gap: 8px;
+  padding-top: 4px;
 }
 
 .listsGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 16px;
-  row-gap: 8px;
+  column-gap: 12px;
+  row-gap: 6px;
   border-top: 1px solid var(--border-color);
 }
 
@@ -72,7 +73,7 @@
 
 .listEntry {
   border-bottom: 1px solid var(--border-color);
-  padding: 12px 0 14px;
+  padding: 8px 0 10px;
 }
 
 .listEntryButton {
@@ -89,16 +90,16 @@
 .listEntryContent {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 4px 6px 8px;
-  border-radius: 12px;
-  transition: background-color 0.18s ease, box-shadow 0.18s ease;
+  gap: 8px;
+  padding: 4px 4px 8px;
+  border-radius: 10px;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .listEntryButton:hover .listEntryContent,
 .listEntryButton:focus-visible .listEntryContent {
-  background-color: rgba(37, 99, 235, 0.06);
-  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.15);
+  background-color: rgba(37, 99, 235, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.12);
   outline: none;
 }
 
@@ -106,11 +107,11 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 16px 18px;
-  min-height: 320px;
-  border: 1px solid rgba(15, 23, 42, 0.12);
-  border-radius: 14px;
-  background: linear-gradient(180deg, rgba(248, 250, 252, 0.92), #ffffff);
+  padding: 12px 14px;
+  min-height: 420px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: #ffffff;
 }
 
 .previewHeadline {
@@ -155,19 +156,19 @@
 .listInfo {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
 }
 
 .listTitle {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: 1.18rem;
   font-weight: 700;
   color: var(--secondary-color);
 }
 
 .listMeta {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   color: var(--muted-text);
 }
 
@@ -175,7 +176,7 @@
   border-left: 1px solid var(--border-color);
   border-right: 1px solid var(--border-color);
   border-radius: 0;
-  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.1);
 }
 
 .asideRail {
