@@ -1,5 +1,5 @@
-import IconButton from "../../../../components/IconButton";
-import { Post } from "../../../../components/Post";
+import IconButton from "../../components/IconButton";
+import { Post } from "../../components/Post";
 import styles from "./ListDetail.module.css";
 
 /**
@@ -7,7 +7,17 @@ import styles from "./ListDetail.module.css";
  * del TrendDetail: cabecera fija, descripción y cronología de posts que
  * ocupan toda la columna principal.
  */
-export default function ListDetail({ list, onBack, onSelectPost, onOpenProfile }) {
+export default function ListDetail({
+  list,
+  onBack,
+  onSelectPost,
+  onOpenProfile,
+  isMenuOpen = false,
+  onToggleMenu,
+  onRequestRemove,
+  onRequestAddNews,
+  canAddNews = false,
+}) {
   if (!list) {
     return null;
   }
@@ -24,6 +34,12 @@ export default function ListDetail({ list, onBack, onSelectPost, onOpenProfile }
     .map((paragraph) => paragraph.trim())
     .filter(Boolean);
   const hasPosts = Array.isArray(list.posts) && list.posts.length > 0;
+  const handleToggleMenu = () => onToggleMenu?.(list.id);
+  const handleRequestRemove = () => onRequestRemove?.(list);
+  const handleRequestAddNews = () => {
+    if (!canAddNews) return;
+    onRequestAddNews?.(list);
+  };
 
   return (
     <section className={styles.detailMain} aria-label={`Detalle de ${list.name}`}>
@@ -37,6 +53,47 @@ export default function ListDetail({ list, onBack, onSelectPost, onOpenProfile }
         <div className={styles.headerContent}>
           <h1 className={styles.detailTitle}>{list.name}</h1>
           <p className={styles.detailMeta}>{metaLabel}</p>
+        </div>
+
+        <div className={styles.headerActions} data-list-menu-zone="true">
+          <IconButton
+            className={styles.kebabButton}
+            icon="fa-solid fa-ellipsis-vertical"
+            label={`Acciones para ${list.name}`}
+            onClick={handleToggleMenu}
+            aria-expanded={isMenuOpen}
+            aria-haspopup="menu"
+          />
+
+          {isMenuOpen ? (
+            <div className={styles.listContextMenu} role="menu">
+              {canAddNews ? (
+                <button
+                  type="button"
+                  className={styles.menuItem}
+                  role="menuitem"
+                  onClick={handleRequestAddNews}
+                >
+                  <span className={styles.menuIcon} aria-hidden="true">
+                    <i className="fa-solid fa-plus" />
+                  </span>
+                  Añadir noticia
+                </button>
+              ) : null}
+
+              <button
+                type="button"
+                className={styles.menuItem}
+                role="menuitem"
+                onClick={handleRequestRemove}
+              >
+                <span className={styles.menuIcon} aria-hidden="true">
+                  <i className="fa-regular fa-trash-can" />
+                </span>
+                Quitar de tus listas
+              </button>
+            </div>
+          ) : null}
         </div>
       </header>
 

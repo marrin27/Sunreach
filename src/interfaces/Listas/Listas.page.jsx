@@ -17,7 +17,8 @@ import { TrendPanel } from "../../components/TrendPanel";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import { LISTS_FEATURED_SOURCES, LISTS_OVERVIEW } from "./Listas.data";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
-import ListDetail from "./components/ListDetail/ListDetail";
+import IconButton from "../../components/IconButton";
+import ListDetail from "./ListDetail";
 
 function buildListsIndex(lists = []) {
   return lists.reduce((map, list) => {
@@ -49,12 +50,22 @@ export default function ListasPage({
   const listsById = useMemo(() => buildListsIndex(LISTS_OVERVIEW), []);
   const [activeListId, setActiveListId] = useState(initialActiveListId);
   const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
+  const [openMenuForListId, setOpenMenuForListId] = useState(null);
+  const [confirmingRemovalFor, setConfirmingRemovalFor] = useState(null);
+  const [removedListIds, setRemovedListIds] = useState([]);
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const featuredSources = useMemo(() => LISTS_FEATURED_SOURCES, []);
+  const visibleLists = useMemo(() => {
+    return LISTS_OVERVIEW.filter((list) => !removedListIds.includes(list.id));
+  }, [removedListIds]);
 
   const activeList = activeListId ? listsById.get(activeListId) : null;
   const selectedPost =
     activeList?.posts?.find((post) => post.id === selectedPostId) ?? null;
+  const canAddNewsToList = useCallback((list) => {
+    if (!list) return false;
+    return list.id === "ver-mas-tarde" || Boolean(list.createdBy?.isCurrentUser);
+  }, []);
 
   useLayoutEffect(() => {
     const node = scrollContainerRef.current;
@@ -134,7 +145,85 @@ export default function ListasPage({
     onRequestAddNews?.({ originView: "lists", stateSnapshot: rememberSnapshot() });
   };
 
+  const handleToggleMenuForList = (listId) => {
+    setOpenMenuForListId((previous) => (previous === listId ? null : listId));
+  };
+
+  const handleCloseMenus = useCallback(() => {
+    setOpenMenuForListId(null);
+  }, []);
+
+  const handleRequestRemoveList = (list) => {
+    if (!list) return;
+    setConfirmingRemovalFor(list);
+    handleCloseMenus();
+  };
+
+  const handleConfirmRemoveList = () => {
+    if (!confirmingRemovalFor) return;
+
+    setRemovedListIds((previous) => {
+      if (previous.includes(confirmingRemovalFor.id)) return previous;
+      return [...previous, confirmingRemovalFor.id];
+    });
+
+    if (activeListId === confirmingRemovalFor.id) {
+      handleBackToOverview();
+    }
+
+    setConfirmingRemovalFor(null);
+  };
+
+  const handleCancelRemoveList = () => {
+    setConfirmingRemovalFor(null);
+  };
+
+  const handleRequestAddNewsForList = (list) => {
+    if (!canAddNewsToList(list)) return;
+    handleCloseMenus();
+  };
+
+  useEffect(() => {
+    if (!openMenuForListId) return undefined;
+
+    const handleDocumentClick = (event) => {
+      const menuZone = event.target.closest('[data-list-menu-zone="true"]');
+      if (!menuZone) {
+        handleCloseMenus();
+      }
+    };
+
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        handleCloseMenus();
+      }
+    };
+
+    document.addEventListener("mousedown", handleDocumentClick);
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("mousedown", handleDocumentClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [handleCloseMenus, openMenuForListId]);
+
+  useEffect(() => {
+    if (!confirmingRemovalFor) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        handleCancelRemoveList();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [confirmingRemovalFor, handleCancelRemoveList]);
+
   const handleOpenList = (listId) => {
+    handleCloseMenus();
     setActiveListId(listId);
     setSelectedPostId(null);
     const node = scrollContainerRef.current;
@@ -145,6 +234,7 @@ export default function ListasPage({
   };
 
   const handleBackToOverview = () => {
+    handleCloseMenus();
     setActiveListId(null);
     setSelectedPostId(null);
     rememberSnapshot({ activeListId: null, selectedPostId: null });
@@ -170,6 +260,8 @@ export default function ListasPage({
     const visibilityLabel = list.visibility === "public" ? "Pública" : "Privada";
     const postCountLabel = `${list.posts?.length ?? 0} posts`;
     const metaLabel = [creatorLabel, visibilityLabel, postCountLabel].join(" · ");
+    const isMenuOpen = openMenuForListId === list.id;
+    const canAddNews = canAddNewsToList(list);
 
     return (
       <article key={list.id} className={styles.listEntry}>
@@ -200,6 +292,46 @@ export default function ListasPage({
             </div>
           </div>
         </button>
+
+        <div className={styles.listEntryActions} data-list-menu-zone="true">
+          <IconButton
+            className={styles.kebabButton}
+            icon="fa-solid fa-ellipsis-vertical"
+            label={`Acciones rápidas para ${list.name}`}
+            onClick={() => handleToggleMenuForList(list.id)}
+            aria-expanded={isMenuOpen}
+            aria-haspopup="menu"
+          />
+
+          {isMenuOpen ? (
+            <div className={styles.listContextMenu} role="menu">
+              {canAddNews ? (
+                <button
+                  type="button"
+                  className={styles.menuItem}
+                  role="menuitem"
+                  onClick={() => handleRequestAddNewsForList(list)}
+                >
+                  <span className={styles.menuIcon} aria-hidden="true">
+                    <i className="fa-solid fa-plus" />
+                  </span>
+                  Añadir noticia
+                </button>
+              ) : null}
+              <button
+                type="button"
+                className={styles.menuItem}
+                role="menuitem"
+                onClick={() => handleRequestRemoveList(list)}
+              >
+                <span className={styles.menuIcon} aria-hidden="true">
+                  <i className="fa-regular fa-trash-can" />
+                </span>
+                Quitar de tus listas
+              </button>
+            </div>
+          ) : null}
+        </div>
       </article>
     );
   };
@@ -246,11 +378,16 @@ export default function ListasPage({
                       onBack={handleBackToOverview}
                       onSelectPost={handleSelectPost}
                       onOpenProfile={onOpenProfile}
+                      isMenuOpen={openMenuForListId === activeList.id}
+                      onToggleMenu={handleToggleMenuForList}
+                      onRequestRemove={handleRequestRemoveList}
+                      onRequestAddNews={handleRequestAddNewsForList}
+                      canAddNews={canAddNewsToList(activeList)}
                     />
                   ) : (
                     <div className={styles.listsOverview}>
                       <div className={styles.listsGrid}>
-                        {LISTS_OVERVIEW.map((list) => renderListPreview(list))}
+                        {visibleLists.map((list) => renderListPreview(list))}
                       </div>
                     </div>
                   )}
@@ -285,6 +422,48 @@ export default function ListasPage({
           </aside>
         </div>
       </div>
+
+      {confirmingRemovalFor ? (
+        <div
+          className={styles.confirmOverlay}
+          role="presentation"
+          onClick={handleCancelRemoveList}
+        >
+          <div
+            className={styles.confirmModal}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="lists-remove-title"
+            aria-describedby="lists-remove-description"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <header className={styles.confirmHeader}>
+              <h2 id="lists-remove-title" className={styles.confirmTitle}>
+                Quitar lista
+              </h2>
+              <p id="lists-remove-description" className={styles.confirmMessage}>
+                ¿Seguro que quieres quitar "{confirmingRemovalFor.name}" de tus listas guardadas?
+              </p>
+            </header>
+            <div className={styles.confirmActions}>
+              <button
+                type="button"
+                className={styles.confirmSecondaryButton}
+                onClick={handleCancelRemoveList}
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                className={styles.confirmPrimaryButton}
+                onClick={handleConfirmRemoveList}
+              >
+                Quitar
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

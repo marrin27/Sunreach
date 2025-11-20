@@ -20,7 +20,8 @@
   z-index: 6;
   display: flex;
   align-items: center;
-  gap: 16px;
+  justify-content: space-between;
+  gap: 12px;
   padding: 16px 22px;
   min-height: var(--detail-header-height, 112px);
   border-bottom: 1px solid var(--border-color);
@@ -38,6 +39,7 @@
   flex-direction: column;
   gap: 6px;
   min-width: 0;
+  flex: 1;
 }
 
 .detailTitle {
@@ -51,6 +53,66 @@
 .detailMeta {
   margin: 0;
   font-size: 0.95rem;
+  color: var(--muted-text);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.kebabButton {
+  --icon-button-size: 38px;
+  --icon-button-icon-size: 1rem;
+}
+
+.listContextMenu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 188px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+  background: #ffffff;
+  z-index: 8;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #0f172a;
+  cursor: pointer;
+  text-align: left;
+  font-weight: 600;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.menuItem:hover,
+.menuItem:focus-visible {
+  background-color: rgba(37, 99, 235, 0.08);
+  color: #0f172a;
+  outline: none;
+}
+
+.menuIcon {
+  width: 22px;
+  display: inline-flex;
+  justify-content: center;
   color: var(--muted-text);
 }
 
