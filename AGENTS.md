@@ -1,61 +1,57 @@
-## Se consistente
+# AGENTS.md — Versión Reestructurada
 
--Siempre tienes que ser consistente. Si hay un elemento que vayas a reutilizar, su estilo y funcionalidad debe ser el mismo tio.
--No puedes hacer que cuando te pida crear un componente una interfaz o componente nuevo y pongas un elemento que ya estaba en otra interfaz y haga su misma funcionalidad lo ignores y pases olimpicamente de como estaba implementado originalmente.
+## 1. Principio General: Consistencia Absoluta
 
-## Las interfaces
+El sistema debe mantener una coherencia total en todos sus elementos visuales y funcionales.  
+Cuando una interfaz reutilice un elemento existente:
 
-* Cada interfaz tiene sus jsx para montar la estructura, sus css para estilos propios y sus js para llamadas a la API y para datos de prueba.
-* Debe seguir la estructura de tres columnas cuando te lo pida.
-* Debe importarse desde src\shared\styles\ThreeColumnLayout.module.css
-* Las interfaces deben respetar los limites y estilos que marca este estilo y nunca sobrepasarlos
+- Se debe replicar su estilo exactamente como aparece en la interfaz original.  
+- No se importa directamente desde otra interfaz.  
+- Si el elemento debe convertirse en un componente real, se indicará explícitamente y se trasladará a la carpeta `components/`, donde adquirirá su estructura formal.
 
-## Tecnologias que puedes usar
+El objetivo es preservar el comportamiento uniforme de la aplicación en todas sus vistas.
 
-* Usa tailwindCSS para estilos sencillos. Para estilos mas complejos, usa el css normal.
+---
 
-## Aspectos de la estructura del proyecto
+## 2. Estructura de las Interfaces
 
-* La carpeta app inicializa la app, muestra la interfaz inicial y maneja las rutas.
-* Aquellos elementos que se requieran para varias interfaces iran en la carpeta shared.
-* Aquellos elementos compuestos de elementos más pequeños que requieren su reutilización irá en la carpeta components. Te avisaré n todo caso
-* La carpeta de components tiene una estructura similar a la de interfaces.
-* Las interfaces no pueden importar elementos de otras interfaces.
+Cada interfaz debe dividirse de forma estricta en tres archivos:
 
-## Cuando vayas a dar una respuesta o corregir codigo.
+1. **`.jsx`** — Estructura y renderizado.
+2. **`.css`** — Estilos específicos de la interfaz.
+3. **`.js`** — Lógica de datos, llamadas API y datos de prueba.
 
-* Explica de forma clara, extendida y sencilla de entender todos los cambios que has hecho.
-* Documenta todo el código que añadas/modifiques explicando que papel cumple.
+Reglas adicionales:
 
-## Consistencia
+- Las interfaces que usen las tres columnas deben importar:  
+  `src/shared/styles/ThreeColumnLayout.module.css`.
+- No se deben superar los límites de ancho ni las reglas definidas por dicho layout.
+- Las interfaces **no pueden importar elementos desde otras interfaces**.
+- Los elementos compartidos van en `shared/`.  
+- Los elementos compuestos y reutilizables van en `components/` y mantienen la misma estructura que las interfaces.
 
-* Cada vez que añadas a una interfaz un elemento que ya se ha usado en otra, tienes que copiar su estilo tal cual estaba en la interfaz original sin importarlo.
-* Respecto al primer punto, este elemento puede ser un nuevo componente que añadir. Yo te avisaré si lo és realmente y tendrás que transformarlo en un nuevo componente que las interfaces tengan que importar y usar.
+---
 
-## PostDetailPanel y posts
+## 3. Tecnologías Permitidas
 
-* Siempre que en una interfaz presentes un listado de posts dentro de la columna principal, al seleccionar uno debe abrirse el `PostDetailPanel` ocupando toda esa columna, igual que en las vistas existentes.
-* Si la interfaz muestra comentarios que pertenecen a publicaciones existentes, al seleccionar cualquier comentario se debe navegar al `PostDetailPanel` de ese post con el comentario enfocado como si se hubiese abierto desde la noticia original.
+- **TailwindCSS**: para estilos simples, utilitarios y de rápida aplicación.
+- **CSS tradicional**: para composiciones complejas, layouts y casos donde Tailwind no sea suficiente.
 
-## Sistema de layout y scroll (NUEVO)
+---
 
-* **No sobrescribas `height`, `overflow` ni `min-height`** en el nodo que combine las clases `page`, `layout` o **especialmente** `contentRegion`.
-* `contentRegion` es el **único contenedor de scroll** del layout. Cualquier regla que cambie su comportamiento rompe el sidebar sticky, el alto del main y la columna aside.
-* Si una interfaz necesita un scroll interno, debe crearse **un contenedor hijo dedicado** (por ejemplo: `feedTimeline`, `followingTimeline`). Ese contenedor sí puede llevar `overflow-y: auto`.
-* Las interfaces deben mantener `min-height: 0` en todos los elementos intermedios entre `contentRegion` y el contenedor que haga scroll.
+## 4. Estructura del Proyecto
 
-## Tres columnas (NUEVO)
+- `app/`  
+  Inicializa la aplicación, muestra la interfaz inicial y gestiona el sistema de rutas.
 
-* El ancho de la columna principal lo determina `ThreeColumnLayout.module.css`. **Nunca** añadas `max-width`, `width` fijos o restricciones que contradigan este sistema dentro del main.
-* Si necesitas un card (como el feed de Inicio), el card va **dentro** de la columna principal, nunca modificando el contenedor del grid.
-* El aside funciona con `position: sticky`. Esto solo funciona si los padres **no** rompen el contexto de scroll. Evita `overflow: hidden/visible`, `height: auto` o `position: relative` innecesarios en ancestros del aside.
+- `shared/`  
+  Almacena elementos reutilizables entre distintas vistas (estilos comunes, hooks, utilities, layouts globales).
 
-## Reglas estrictas para evitar regresiones (NUEVO)
+- `components/`  
+  Contiene componentes reutilizables compuestos por elementos más pequeños.  
+  Se utilizará esta carpeta únicamente cuando se confirme que un elemento será reutilizado en distintas interfaces.
 
-* Prohibido: añadir `overflow: visible`, `height: auto`, `overflow: hidden` o `min-height: auto` al nodo donde vive `contentRegion`.
-* Prohibido: mover el `ref` de scroll al nodo equivocado. Siempre debe ir en un contenedor hijo dedicado.
-* Prohibido: recolocar manualmente la altura de los main panels si ya existe un card estructural.
-* Obligatorio: replicar el patrón de Inicio para vistas con scroll interno.
+- Las interfaces jamás deben importarse entre sí.
 
 ## Recordatorios del usuario
 
