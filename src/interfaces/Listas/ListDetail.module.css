@@ -40,6 +40,85 @@
   flex-direction: column;
   gap: 6px;
   min-width: 0;
+  flex: 1;
+}
+
+.headerTopRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.listEntryMenuButton {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background-color: rgba(15, 23, 42, 0.06);
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.listEntryMenuButton:hover,
+.listEntryMenuButton:focus-visible {
+  background-color: #ffffff;
+  border-color: #2563eb;
+  outline: none;
+}
+
+.contextMenu {
+  position: absolute;
+  top: 42px;
+  right: 0;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 8px 0;
+  box-shadow: 0 14px 42px rgba(15, 23, 42, 0.16);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  z-index: 100;
+  min-width: 210px;
+}
+
+.contextMenuItem,
+.contextMenuItemDanger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+
+.contextMenuItem:hover {
+  background-color: rgba(37, 99, 235, 0.08);
+}
+
+.contextMenuItemDanger {
+  color: #b91c1c;
+}
+
+.contextMenuItemDanger:hover {
+  background-color: rgba(185, 28, 28, 0.12);
 }
 
 .detailTitle {

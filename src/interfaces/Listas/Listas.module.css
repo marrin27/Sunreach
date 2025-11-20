@@ -160,14 +160,25 @@
   color: var(--secondary-color);
 }
 
+.listHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.listHeaderActions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
 .listEntryContent {
   position: relative;
 }
 
 /* Botón tres puntos */
 .listEntryMenuButton {
-  top: 6px;
-  right: 6px;
   width: 34px;
   height: 34px;
   border-radius: 999px;
@@ -190,13 +201,14 @@
 .contextMenu {
   position: absolute;
   top: 42px;
-  right: 6px;
+  right: 0;
   background: #ffffff;
   border-radius: 14px;
   padding: 8px 0;
   box-shadow: 0 14px 42px rgba(15,23,42,0.16);
   border: 1px solid rgba(15,23,42,0.08);
   z-index: 100;
+  min-width: 210px;
 }
 
 .contextMenuItem,
