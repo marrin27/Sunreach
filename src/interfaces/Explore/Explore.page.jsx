@@ -28,6 +28,7 @@ import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
 } from "../../shared/data/profiles";
+import { LIMITS } from "../../shared/config/constants";
 
 export default function ExplorePage({
   activeSection,
@@ -181,8 +182,9 @@ export default function ExplorePage({
   // disponible para construir un carrusel informativo de respaldo.
   const entriesToDisplay = useMemo(() => {
     const baseEntries = activeTimeline?.entries ?? [];
-    if (baseEntries.length > 0) {
-      return baseEntries;
+    const cappedEntries = baseEntries.slice(0, LIMITS.trendItemsMax);
+    if (cappedEntries.length > 0) {
+      return cappedEntries;
     }
 
     if (activeTab !== "para-ti") {
@@ -203,7 +205,8 @@ export default function ExplorePage({
           originalTrendId: topEntry.id,
         };
       })
-      .filter(Boolean);
+      .filter(Boolean)
+      .slice(0, LIMITS.trendItemsMax);
   }, [activeTab, activeTimeline]);
 
   // Preparamos cada tendencia con los datos necesarios para la lista principal.
@@ -493,6 +496,7 @@ export default function ExplorePage({
                         placeholder="Buscar noticias"
                         aria-label="Buscar noticias"
                         value={searchInputValue}
+                        maxLength={LIMITS.searchMaxLength}
                         onChange={(event) => setSearchInputValue(event.target.value)}
                         onFocus={handleSearchFocus}
                         onBlur={handleSearchBlur}

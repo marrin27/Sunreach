@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import IconButton from "../../components/IconButton";
 import { Post } from "../../components/Post";
 import styles from "./ListDetail.module.css";
+import { LIMITS } from "../../shared/config/constants";
 
 /**
  * Encapsula la vista detallada de una lista reutilizando la disposición
@@ -21,32 +22,45 @@ export default function ListDetail({
   onAddNewsToList,
   openMenuListId,
 }) {
-  if (!list) {
-    return null;
-  }
+  const hasList = Boolean(list);
+  const safeList = list ?? {
+    id: "",
+    name: "",
+    createdBy: {},
+    visibility: "public",
+    posts: [],
+    description: "",
+  };
 
-  const isOwnList = Boolean(list.createdBy?.isCurrentUser);
+  const isOwnList = Boolean(safeList.createdBy?.isCurrentUser);
   const creatorLabel = isOwnList
-    ? list.createdBy?.displayName || "Tú"
-    : list.createdBy?.displayName || "Autor desconocido";
-  const visibilityLabel = list.visibility === "public" ? "Pública" : "Privada";
-  const postCountLabel = `${list.posts?.length ?? 0} posts`;
+    ? safeList.createdBy?.displayName || "Tú"
+    : safeList.createdBy?.displayName || "Autor desconocido";
+  const visibilityLabel = safeList.visibility === "public" ? "Pública" : "Privada";
+  const limitedPosts = useMemo(
+    () =>
+      Array.isArray(safeList.posts)
+        ? safeList.posts.slice(0, LIMITS.listPostsMaxCount)
+        : [],
+    [safeList.posts]
+  );
+  const postCountLabel = `${limitedPosts.length} posts`;
   const metaLabel = [creatorLabel, visibilityLabel, postCountLabel].join(" · ");
-  const descriptionParagraphs = (list.description || "")
+  const descriptionParagraphs = (safeList.description || "")
     .split(/\n+/)
     .map((paragraph) => paragraph.trim())
     .filter(Boolean);
-  const hasPosts = Array.isArray(list.posts) && list.posts.length > 0;
-  const isWatchLater = list.id === "ver-mas-tarde";
+  const hasPosts = limitedPosts.length > 0;
+  const isWatchLater = safeList.id === "ver-mas-tarde";
   const canEdit = isOwnList || isWatchLater;
   const canDelete = isOwnList && !isWatchLater;
   const canRemoveSaved = !isOwnList && !isWatchLater;
   const canAddNews = isOwnList || isWatchLater;
-  const isMenuOpen = openMenuListId === list.id;
+  const isMenuOpen = openMenuListId === safeList.id;
   const [sortMode, setSortMode] = useState("added-desc");
 
   const sortedPosts = useMemo(() => {
-    const base = Array.isArray(list.posts) ? [...list.posts] : [];
+    const base = [...limitedPosts];
 
     switch (sortMode) {
       case "recent":
@@ -71,10 +85,14 @@ export default function ListDetail({
       default:
         return base;
     }
-  }, [list.posts, sortMode]);
+  }, [limitedPosts, sortMode]);
+
+  if (!hasList) {
+    return null;
+  }
 
   return (
-    <section className={styles.detailMain} aria-label={`Detalle de ${list.name}`}>
+    <section className={styles.detailMain} aria-label={`Detalle de ${safeList.name}`}>
       <header className={styles.detailHeader}>
         <IconButton
           className={styles.backButton}
@@ -85,7 +103,7 @@ export default function ListDetail({
         <div className={styles.headerContent}>
           <div className={styles.headerTopRow}>
             <div className={styles.headerText}>
-              <h1 className={styles.detailTitle}>{list.name}</h1>
+              <h1 className={styles.detailTitle}>{safeList.name}</h1>
               <p className={styles.detailMeta}>{metaLabel}</p>
             </div>
 
@@ -97,7 +115,7 @@ export default function ListDetail({
                 aria-expanded={isMenuOpen}
                 onClick={(event) => {
                   event.stopPropagation();
-                  onOpenMenu?.(list);
+                  onOpenMenu?.(safeList);
                 }}
               >
                 <i className="fa-solid fa-ellipsis-vertical"></i>
@@ -111,7 +129,7 @@ export default function ListDetail({
                       className={styles.contextMenuItem}
                       onClick={(event) => {
                         event.stopPropagation();
-                        onAddNewsToList?.(list);
+                        onAddNewsToList?.(safeList);
                       }}
                     >
                       <i className="fa-solid fa-circle-plus"></i> Añadir noticia
@@ -124,7 +142,7 @@ export default function ListDetail({
                       className={styles.contextMenuItem}
                       onClick={(event) => {
                         event.stopPropagation();
-                        onEditList?.(list);
+                        onEditList?.(safeList);
                       }}
                     >
                       <i className="fa-solid fa-pen"></i> Editar
@@ -137,7 +155,7 @@ export default function ListDetail({
                       className={styles.contextMenuItemDanger}
                       onClick={(event) => {
                         event.stopPropagation();
-                        onDeleteList?.(list);
+                        onDeleteList?.(safeList);
                       }}
                     >
                       <i className="fa-solid fa-trash"></i> Eliminar
@@ -150,7 +168,7 @@ export default function ListDetail({
                       className={styles.contextMenuItemDanger}
                       onClick={(event) => {
                         event.stopPropagation();
-                        onRemoveSavedList?.(list);
+                        onRemoveSavedList?.(safeList);
                       }}
                     >
                       <i className="fa-solid fa-xmark"></i> Quitar de guardadas
@@ -166,7 +184,7 @@ export default function ListDetail({
       <div className={styles.detailBody}>
         {descriptionParagraphs.length > 0 ? (
           descriptionParagraphs.map((paragraph, index) => (
-            <p key={`${list.id}-paragraph-${index}`}>{paragraph}</p>
+            <p key={`${safeList.id}-paragraph-${index}`}>{paragraph}</p>
           ))
         ) : (
           <p className={styles.detailBodyFallback}>
@@ -178,7 +196,7 @@ export default function ListDetail({
       {hasPosts ? (
         <section
           className={styles.detailPosts}
-          aria-label={`Publicaciones guardadas en ${list.name}`}
+          aria-label={`Publicaciones guardadas en ${safeList.name}`}
         >
           <header className={styles.postsHeader}>
             <h2 className={styles.postsTitle}>Publicaciones guardadas</h2>

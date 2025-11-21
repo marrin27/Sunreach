@@ -1,5 +1,6 @@
 import PropTypes from "prop-types";
 import styles from "./TagChip.module.css";
+import { LIMITS } from "../../shared/config/constants";
 
 /**
  * Componente reutilizable que alterna entre el formulario de edición y la
@@ -151,7 +152,7 @@ TagChip.defaultProps = {
   isEditing: false,
   draftValue: "",
   placeholder: "",
-  maxLength: 80,
+  maxLength: LIMITS.tagChipMaxLength,
   confirmLabel: "Guardar",
   cancelLabel: "Cancelar",
   removeAriaLabel: "Eliminar elemento",

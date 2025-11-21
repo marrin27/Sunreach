@@ -20,6 +20,7 @@ import IconButton from "../../../components/IconButton";
 import FeaturedSourcesPanel from "../../../components/FeaturedSourcesPanel";
 import { communityVoices } from "../../../shared/data/explore";
 import { getInitials } from "../../../shared/utils/trends";
+import { LIMITS } from "../../../shared/config/constants";
 
 /**
  * Vista dedicada a mostrar resultados ficticios de búsqueda dentro de Explorar.
@@ -48,7 +49,15 @@ export default function SearchResultsView({
 
   // Recupera el bloque de datos ficticios asociado a la pestaña actual.
   const activeResultSet = useMemo(
-    () => searchResultDataset[activeTab] ?? searchResultDataset.top,
+    () => {
+      const dataset = searchResultDataset[activeTab] ?? searchResultDataset.top;
+      const limitedPosts = (dataset.posts ?? []).slice(0, LIMITS.searchResultsMaxPosts);
+
+      return {
+        ...dataset,
+        posts: limitedPosts,
+      };
+    },
     [activeTab]
   );
 
@@ -266,6 +275,7 @@ export default function SearchResultsView({
                         placeholder="Buscar noticias"
                         aria-label="Buscar noticias"
                         value={searchValue}
+                        maxLength={LIMITS.searchMaxLength}
                         onChange={(event) =>
                           onSearchValueChange?.(event.target.value)
                         }

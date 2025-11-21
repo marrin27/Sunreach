@@ -28,6 +28,7 @@ import {
   getInitials,
   getTrendSinceLabel,
 } from "../../../shared/utils/trends";
+import { LIMITS } from "../../../shared/config/constants";
 
 // Tabs disponibles en la conversación del detalle de tendencia. Se mantienen en una
 // constante reutilizable para reflejar la misma estructura que los resultados de búsqueda.
@@ -93,7 +94,7 @@ export default function TrendDetailPage({
   const activityLabel = activityLabelParts.join(" · ");
   const detailNarrative = buildTrendDetailNarrative(resolvedTrend);
   const trendPosts = useMemo(
-    () => buildTrendPosts(resolvedTrend),
+    () => buildTrendPosts(resolvedTrend).slice(0, LIMITS.trendDetailMaxPosts),
     [resolvedTrend]
   );
 
