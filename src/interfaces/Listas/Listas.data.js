@@ -7,7 +7,7 @@ export const LISTS_OVERVIEW = [
     visibility: "private",
     createdBy: {
       displayName: "Agenda personal",
-      handle: "@mi_cuenta",
+      handle: "@agenda_personal",
       isCurrentUser: true,
     },
     posts: [
@@ -233,8 +233,8 @@ export const LISTS_OVERVIEW = [
     visibility: "public",
     createdBy: {
       displayName: "Centro Cívico Alameda",
-      handle: "@mi_cuenta",
-      isCurrentUser: true,
+      handle: "@civico_alameda",
+      isCurrentUser: false,
     },
     posts: [
       {
