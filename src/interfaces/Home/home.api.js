@@ -1,22 +1,16 @@
 import http from "../../shared/api/http";
 import { buildMockPosts } from "../../shared/api/mocks/posts.mock";
-
-export async function fetchStatus() {
-  return http.get("/status");
-}
-
-const MOCK_USER = {
-  displayName: "Redacción 24/7",
-  handle: "@tu_redaccion",
-  initials: "TU",
-  avatarUrl:
-    "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
-};
+// IMPORTANTE: reutilizamos el mismo usuario que la interfaz.
+import { CURRENT_USER } from "./Home.data";
 
 function simulateLatency(result, delay = 400) {
   return new Promise((resolve) => {
     setTimeout(() => resolve(result), delay);
   });
+}
+
+export async function fetchStatus() {
+  return http.get("/status");
 }
 
 export async function listPosts() {
@@ -52,10 +46,10 @@ export async function createPost(payload) {
     const createdAt = new Date().toISOString();
     const mockPost = {
       id: `mock-post-${Date.now()}`,
-      displayName: MOCK_USER.displayName,
-      handle: MOCK_USER.handle,
-      initials: MOCK_USER.initials,
-      avatarUrl: MOCK_USER.avatarUrl,
+      displayName: CURRENT_USER.displayName,
+      handle: CURRENT_USER.handle,
+      initials: CURRENT_USER.initials,
+      avatarUrl: CURRENT_USER.avatarUrl,
       tone: payload?.topic ?? null,
       text: payload?.text ?? "",
       postedAt: createdAt,
@@ -95,10 +89,10 @@ export async function createPostComment(postId, payload) {
 
     const mockComment = {
       id: `mock-comment-${Date.now()}`,
-      displayName: MOCK_USER.displayName,
-      handle: MOCK_USER.handle,
-      initials: MOCK_USER.initials,
-      avatarUrl: MOCK_USER.avatarUrl,
+      displayName: CURRENT_USER.displayName,
+      handle: CURRENT_USER.handle,
+      initials: CURRENT_USER.initials,
+      avatarUrl: CURRENT_USER.avatarUrl,
       text: payload?.text ?? "",
       postedAt: createdAt,
       likes: 0,

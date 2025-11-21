@@ -8,49 +8,33 @@ export const CURRENT_USER = {
 
 export const HOME_SOURCES = [
   {
-    id: "source-1",
+    id: "bilbao-vigilante",
     displayName: "Alerta Ciudadana Bilbao",
     handle: "@BilbaoVigilante",
     initials: "AB",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=200&q=80",
     description:
-      "Red vecinal que comparte avisos de seguridad y emergencias locales en Bilbao.",
+      "Red vecinal que coordina reportes de seguridad, clima y movilidad para barrios del Gran Bilbao.",
   },
   {
-    id: "source-2",
+    id: "sevilla-mueve",
     displayName: "Movilidad Sevilla",
     handle: "@SevillaMueve",
     initials: "MS",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1536148935331-408321065b18?auto=format&fit=crop&w=200&q=80",
     description:
-      "Reporta en vivo el estado del transporte público y las incidencias de tráfico sevillanas.",
+      "Equipo ciudadano que cruza datos de transporte, bici y peatón para anticipar incidencias y rutas inclusivas.",
   },
   {
-    id: "source-3",
+    id: "radio-costa",
     displayName: "Radio Costa Comunitaria",
     handle: "@RadioCosta",
     initials: "RC",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=200&q=80",
     description:
-      "Cobertura colaborativa de proyectos ciudadanos y servicios públicos en la costa andaluza.",
+      "Emisora cooperativa que enlaza a vecindarios costeros con alertas climáticas, culturales y solidarias.",
   },
 ];
-
-export const HOME_BULLETINS = [
-  {
-    id: "bulletin-1",
-    title: "Ronda matinal de corresponsales",
-    schedule: "Cada mañana · 08:30",
-    actionLabel: "Escuchar",
-  },
-  {
-    id: "bulletin-2",
-    title: "Radar climático de proximidad",
-    schedule: "Actualización horaria",
-    actionLabel: "Abrir panel",
-  },
-  {
-    id: "bulletin-3",
-    title: "Agenda cultural vecinal",
-    schedule: "Todos los viernes",
-    actionLabel: "Ver calendario",
-  },
-];
-
