@@ -230,7 +230,7 @@ export const LISTS_OVERVIEW = [
     name: "Emergencias locales",
     description:
       "Alertas de protección civil y reportes cruzados entre bomberos, policía y vecinos verificadores.",
-    visibility: "private",
+    visibility: "public",
     createdBy: {
       displayName: "Centro Cívico Alameda",
       handle: "@cc_alameda",
