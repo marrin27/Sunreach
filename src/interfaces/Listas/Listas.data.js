@@ -234,7 +234,7 @@ export const LISTS_OVERVIEW = [
     createdBy: {
       displayName: "Centro Cívico Alameda",
       handle: "@cc_alameda",
-      isCurrentUser: true,
+      isCurrentUser: false,
     },
     posts: [
       {
