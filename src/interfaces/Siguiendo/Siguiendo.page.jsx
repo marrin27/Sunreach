@@ -19,6 +19,7 @@ import {
   FOLLOWING_SUGGESTIONS,
 } from "./Siguiendo.data";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
+import { LIMITS } from "../../shared/config/constants";
 
 export default function SiguiendoPage({
   activeSection,
@@ -149,6 +150,13 @@ export default function SiguiendoPage({
     [profilePreferences]
   );
 
+  const followingCount = useMemo(
+    () => profiles.filter((profile) => profile.isFollowing).length,
+    [profiles]
+  );
+  const canFollowMore = followingCount < LIMITS.followingMaxProfiles;
+  const [showFollowLimitNotice, setShowFollowLimitNotice] = useState(false);
+
   // Perfil completo asociado al id pendiente de confirmación. Se recalcula al
   // cambiar la lista para que el modal muestre datos actualizados.
   const pendingUnfollowProfile = useMemo(
@@ -233,6 +241,11 @@ export default function SiguiendoPage({
   const handleToggleFollowing = (profileId) => {
     const currentPreferences = profilePreferences[profileId] ?? {};
     const isCurrentlyFollowing = currentPreferences.isFollowing !== false;
+
+    if (!isCurrentlyFollowing && !canFollowMore) {
+      setShowFollowLimitNotice(true);
+      return;
+    }
 
     if (isCurrentlyFollowing) {
       setPendingUnfollowId(profileId);
@@ -339,6 +352,12 @@ export default function SiguiendoPage({
     };
   }, []);
 
+  useEffect(() => {
+    if (canFollowMore) {
+      setShowFollowLimitNotice(false);
+    }
+  }, [canFollowMore]);
+
   // Permite cerrar el modal pulsando Escape para mantener la accesibilidad.
   useEffect(() => {
     if (!pendingUnfollowId) {
@@ -379,12 +398,17 @@ export default function SiguiendoPage({
         >
           <div className={threeColumnStyles.threeColumnMain}>
             <div className={styles.followingTimeline} ref={scrollContainerRef}>
-            <section className={styles.mainPanel} aria-label="Perfiles que sigues">
-              <ul className={styles.profileList}>
-                {profiles.map((profile) => (
-                  <li
-                    key={profile.id}
-                    className={styles.profileItem}
+              <section className={styles.mainPanel} aria-label="Perfiles que sigues">
+                {showFollowLimitNotice ? (
+                  <p className={styles.followLimitNotice} role="status">
+                    Has alcanzado el máximo de {LIMITS.followingMaxProfiles} perfiles seguidos.
+                  </p>
+                ) : null}
+                <ul className={styles.profileList}>
+                  {profiles.map((profile) => (
+                    <li
+                      key={profile.id}
+                      className={styles.profileItem}
                     data-row-flash={
                       visualFeedback[profile.id]?.following ? "true" : "false"
                     }
@@ -472,6 +496,7 @@ export default function SiguiendoPage({
                           visualFeedback[profile.id]?.following ? "true" : "false"
                         }
                         data-following-control="true"
+                        disabled={!profile.isFollowing && !canFollowMore}
                         aria-label={
                           profile.isFollowing
                             ? `Dejar de seguir a ${profile.displayName}`
@@ -502,8 +527,8 @@ export default function SiguiendoPage({
                     </div>
                   </li>
                 ))}
-              </ul>
-            </section>
+                </ul>
+              </section>
             </div>
           </div>
 

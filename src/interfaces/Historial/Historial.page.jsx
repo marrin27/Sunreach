@@ -18,6 +18,7 @@ import {
   historySources,
 } from "./Historial.data";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
+import { LIMITS } from "../../shared/config/constants";
 
 function buildCommentReactions(comments = []) {
   return comments.reduce((accumulator, comment) => {
@@ -84,8 +85,21 @@ export default function HistorialPage({
   // Comentario que debe enfocarse cuando el detalle proviene de la pestaña de comentarios.
   const [selectedCommentId, setSelectedCommentId] = useState(null);
   // Registro local de las reacciones aplicadas sobre cada comentario listado.
+  const limitedHistoryPosts = useMemo(
+    () => historyPosts.slice(0, LIMITS.historyMaxPosts),
+    []
+  );
+  const limitedHistoryComments = useMemo(
+    () => historyComments.slice(0, LIMITS.historyMaxComments),
+    []
+  );
+  const limitedHistoryPeople = useMemo(
+    () => historyPeople.slice(0, LIMITS.historyMaxPeople),
+    []
+  );
+
   const [commentReactions, setCommentReactions] = useState(() =>
-    buildCommentReactions(historyComments)
+    buildCommentReactions(limitedHistoryComments)
   );
   // Referencia al contenedor desplazable del panel principal.
   const scrollContainerRef = useRef(null);
@@ -185,24 +199,24 @@ export default function HistorialPage({
   // Índice rápido para recuperar publicaciones relacionadas a partir de su identificador.
   const postsById = useMemo(() => {
     const map = new Map();
-    historyPosts.forEach((post) => {
+    limitedHistoryPosts.forEach((post) => {
       map.set(post.id, post);
     });
     return map;
     // historyPosts es un conjunto estático importado; no cambia durante la vida del componente.
-  }, []);
+  }, [limitedHistoryPosts]);
 
   // Atajos para exponer los listados de la pestaña activa.
   const activePosts = useMemo(
-    () => (activeTab === "posts" ? historyPosts : []),
-    [activeTab]
+    () => (activeTab === "posts" ? limitedHistoryPosts : []),
+    [activeTab, limitedHistoryPosts]
   );
   const activeComments = useMemo(() => {
     if (activeTab !== "comentarios") {
       return [];
     }
 
-    return historyComments.map((comment) => {
+    return limitedHistoryComments.map((comment) => {
       const relatedPost = comment.relatedPostId
         ? postsById.get(comment.relatedPostId)
         : undefined;
@@ -229,8 +243,8 @@ export default function HistorialPage({
     });
   }, [activeTab, postsById]);
   const activePeople = useMemo(
-    () => (activeTab === "personas" ? historyPeople : []),
-    [activeTab]
+    () => (activeTab === "personas" ? limitedHistoryPeople : []),
+    [activeTab, limitedHistoryPeople]
   );
 
   useEffect(() => {

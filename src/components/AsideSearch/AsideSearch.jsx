@@ -11,6 +11,7 @@ import {
   SEARCH_SUGGESTION_QUICK_ACTIONS,
 } from "../../shared/data/search";
 import { getInitials } from "../../shared/utils/trends";
+import { LIMITS } from "../../shared/config/constants";
 
 /**
  * Buscador reutilizable pensado para los paneles laterales.
@@ -162,6 +163,7 @@ export default function AsideSearch({
           placeholder={placeholder}
           aria-label={ariaLabel}
           value={searchValue}
+          maxLength={LIMITS.searchMaxLength}
           onChange={(event) => setSearchValue(event.target.value)}
           onFocus={handleFocus}
           onBlur={handleBlur}

@@ -51,6 +51,16 @@
   padding: 0;
 }
 
+.followLimitNotice {
+  margin: 0 24px 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: #fef3c7;
+  color: #854d0e;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
 .followingTimeline {
   display: flex;
   flex-direction: column;

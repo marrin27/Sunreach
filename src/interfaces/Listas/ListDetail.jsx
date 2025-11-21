@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import IconButton from "../../components/IconButton";
 import { Post } from "../../components/Post";
 import styles from "./ListDetail.module.css";
+import { LIMITS } from "../../shared/config/constants";
 
 /**
  * Encapsula la vista detallada de una lista reutilizando la disposición
@@ -30,13 +31,17 @@ export default function ListDetail({
     ? list.createdBy?.displayName || "Tú"
     : list.createdBy?.displayName || "Autor desconocido";
   const visibilityLabel = list.visibility === "public" ? "Pública" : "Privada";
-  const postCountLabel = `${list.posts?.length ?? 0} posts`;
+  const limitedPosts = useMemo(
+    () => (Array.isArray(list.posts) ? list.posts.slice(0, LIMITS.listPostsMaxCount) : []),
+    [list.posts]
+  );
+  const postCountLabel = `${limitedPosts.length} posts`;
   const metaLabel = [creatorLabel, visibilityLabel, postCountLabel].join(" · ");
   const descriptionParagraphs = (list.description || "")
     .split(/\n+/)
     .map((paragraph) => paragraph.trim())
     .filter(Boolean);
-  const hasPosts = Array.isArray(list.posts) && list.posts.length > 0;
+  const hasPosts = limitedPosts.length > 0;
   const isWatchLater = list.id === "ver-mas-tarde";
   const canEdit = isOwnList || isWatchLater;
   const canDelete = isOwnList && !isWatchLater;
@@ -46,7 +51,7 @@ export default function ListDetail({
   const [sortMode, setSortMode] = useState("added-desc");
 
   const sortedPosts = useMemo(() => {
-    const base = Array.isArray(list.posts) ? [...list.posts] : [];
+    const base = [...limitedPosts];
 
     switch (sortMode) {
       case "recent":
@@ -71,7 +76,7 @@ export default function ListDetail({
       default:
         return base;
     }
-  }, [list.posts, sortMode]);
+  }, [limitedPosts, sortMode]);
 
   return (
     <section className={styles.detailMain} aria-label={`Detalle de ${list.name}`}>

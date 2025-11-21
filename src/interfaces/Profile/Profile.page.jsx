@@ -24,8 +24,9 @@ import {
   getProfileByHandle,
   normalizeProfileHandle,
 } from "../../shared/data/profiles";
+import { LIMITS } from "../../shared/config/constants";
 
-const MAX_PROFILE_TAGS = 3; // Número máximo de coberturas destacadas permitidas.
+const MAX_PROFILE_TAGS = LIMITS.profileHighlightTagsMax; // Número máximo de coberturas destacadas permitidas.
 
 
 // Genera una fotografía editable del perfil incluyendo campos derivados para
@@ -113,6 +114,8 @@ export default function ProfilePage({
 
   const currentCoverTags = editableProfile.tags ?? [];
   const canAddMoreCoverTags = currentCoverTags.length < MAX_PROFILE_TAGS;
+  const canAddMoreHighlights =
+    (editableProfile.highlights ?? []).length < LIMITS.profileHighlightsMax;
 
   // Estado local de seguimiento y notificaciones (mismo patrón que Siguiendo)
   // Estado local de seguimiento/notificaciones y referencia que memoriza la
@@ -229,10 +232,17 @@ export default function ProfilePage({
 
   // Agrega un nuevo reconocimiento vacío para que el usuario pueda completarlo.
   const handleAddHighlight = useCallback(() => {
-    setEditableProfile((currentProfile) => ({
-      ...currentProfile,
-      highlights: [...(currentProfile.highlights ?? []), ""],
-    }));
+    setEditableProfile((currentProfile) => {
+      const nextHighlights = currentProfile.highlights ?? [];
+      if (nextHighlights.length >= LIMITS.profileHighlightsMax) {
+        return currentProfile;
+      }
+
+      return {
+        ...currentProfile,
+        highlights: [...nextHighlights, ""],
+      };
+    });
   }, []);
 
   // Elimina un reconocimiento específico según su posición en la lista.
@@ -995,6 +1005,7 @@ export default function ProfilePage({
                         <input
                           type="search"
                           value={searchValue}
+                          maxLength={LIMITS.searchMaxLength}
                           onChange={(event) => setSearchValue(event.target.value)}
                           placeholder="Buscar en las publicaciones"
                           aria-label="Buscar en las publicaciones de este perfil"
@@ -1206,6 +1217,7 @@ export default function ProfilePage({
                     <input
                       type="text"
                       value={editableProfile.displayName}
+                      maxLength={LIMITS.profileNameMaxLength}
                       onChange={(e) =>
                         setEditableProfile({ ...editableProfile, displayName: e.target.value })
                       }
@@ -1216,6 +1228,7 @@ export default function ProfilePage({
                     <span>Biografía</span>
                     <textarea
                       value={editableProfile.bio}
+                      maxLength={LIMITS.profileBioMaxLength}
                       onChange={(e) =>
                         setEditableProfile({ ...editableProfile, bio: e.target.value })
                       }
@@ -1227,6 +1240,7 @@ export default function ProfilePage({
                     <input
                       type="text"
                       value={editableProfile.location}
+                      maxLength={LIMITS.profileLocationMaxLength}
                       onChange={(e) =>
                         setEditableProfile({ ...editableProfile, location: e.target.value })
                       }
@@ -1252,6 +1266,13 @@ export default function ProfilePage({
                         type="button"
                         className={styles.addHighlightButton}
                         onClick={handleAddHighlight}
+                        disabled={!canAddMoreHighlights}
+                        aria-disabled={!canAddMoreHighlights || undefined}
+                        title={
+                          canAddMoreHighlights
+                            ? "Añade un nuevo reconocimiento"
+                            : `Has alcanzado el máximo de ${LIMITS.profileHighlightsMax} reconocimientos`
+                        }
                       >
                         <i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir
                       </button>
@@ -1329,7 +1350,7 @@ export default function ProfilePage({
                                   onRemove={() => handleRemoveCoverTag(index)}
                                   onEditRequest={() => handleStartEditingCoverTag(index)}
                                   placeholder="Cobertura..."
-                                  maxLength={80}
+                                  maxLength={LIMITS.tagChipMaxLength}
                                   confirmLabel="Guardar"
                                   cancelLabel="Cancelar"
                                   removeAriaLabel={`Eliminar cobertura ${label || index + 1}`}

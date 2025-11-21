@@ -21,10 +21,15 @@ import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import { LISTS_FEATURED_SOURCES, LISTS_OVERVIEW } from "./Listas.data";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import ListDetail from "./ListDetail";
+import { LIMITS } from "../../shared/config/constants";
 
 function buildListsIndex(lists = []) {
   return lists.reduce((map, list) => {
-    map.set(list.id, list);
+    const limitedPosts = Array.isArray(list.posts)
+      ? list.posts.slice(0, LIMITS.listPostsMaxCount)
+      : [];
+
+    map.set(list.id, { ...list, posts: limitedPosts });
     return map;
   }, new Map());
 }
@@ -49,7 +54,14 @@ export default function ListasPage({
 }) {
   const scrollContainerRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop ?? 0);
-  const [lists, setLists] = useState(LISTS_OVERVIEW);
+  const [lists, setLists] = useState(() =>
+    LISTS_OVERVIEW.slice(0, LIMITS.listsMaxCount).map((list) => ({
+      ...list,
+      posts: Array.isArray(list.posts)
+        ? list.posts.slice(0, LIMITS.listPostsMaxCount)
+        : [],
+    }))
+  );
   const listsById = useMemo(() => buildListsIndex(lists), [lists]);
   const [activeListId, setActiveListId] = useState(initialActiveListId);
   const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
@@ -530,6 +542,7 @@ export default function ListasPage({
                     <input
                       type="text"
                       value={editValues.name}
+                      maxLength={LIMITS.listTitleMaxLength}
                       onChange={(e) => setEditValues({ ...editValues, name: e.target.value })}
                     />
                   </label>
@@ -538,6 +551,7 @@ export default function ListasPage({
                     <span>Descripción</span>
                     <textarea
                       value={editValues.description}
+                      maxLength={LIMITS.listDescriptionMaxLength}
                       onChange={(e) => setEditValues({ ...editValues, description: e.target.value })}
                     />
                   </label>
