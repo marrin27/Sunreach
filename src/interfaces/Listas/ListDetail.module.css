@@ -189,22 +189,35 @@
   margin-left: auto;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   font-size: 0.95rem;
-  color: var(--muted-text);
-}
-
-.sortLabel {
-  font-weight: 600;
+  color: #2563eb;
+  background-color: rgba(37, 99, 235, 0.08);
+  padding: 6px 10px 6px 12px;
+  border-radius: 999px;
 }
 
 .sortSelect {
-  border-radius: 10px;
-  border: 1px solid var(--border-color);
-  padding: 6px 10px;
-  background-color: #fff;
+  border-radius: 999px;
+  border: none;
+  padding: 4px 2px 4px 0;
+  background-color: transparent;
   font-size: 0.95rem;
-  color: #0f172a;
+  color: #2563eb;
+  font-weight: 700;
+  appearance: none;
+  outline: none;
+  min-width: 190px;
+}
+
+.sortSelect:focus-visible {
+  outline: none;
+}
+
+.sortIcon {
+  display: inline-flex;
+  align-items: center;
+  color: #2563eb;
 }
 
 .postsBody {

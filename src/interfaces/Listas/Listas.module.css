@@ -54,16 +54,15 @@
 }
 
 .listsGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 1px;
+  column-count: 2;
+  column-gap: 12px;
   border-top: 1px solid var(--border-color);
   overflow: visible;
 }
 
 @media (max-width: 960px) {
   .listsGrid {
-    grid-template-columns: 1fr;
+    column-count: 1;
   }
 }
 
@@ -71,6 +70,8 @@
   border-bottom: 1px solid var(--border-color);
   padding: 8px 0 7px;
   overflow: visible;
+  break-inside: avoid;
+  width: 100%;
 }
 
 .listEntryButton {

@@ -182,12 +182,15 @@ export default function ListDetail({
         >
           <header className={styles.postsHeader}>
             <h2 className={styles.postsTitle}>Publicaciones guardadas</h2>
-            <label className={styles.sortControl}>
-              <span className={styles.sortLabel}>Ordenar</span>
+            <div className={styles.sortControl}>
+              <span className={styles.sortIcon} aria-hidden>
+                <i className="fa-solid fa-caret-down"></i>
+              </span>
               <select
                 className={styles.sortSelect}
                 value={sortMode}
                 onChange={(event) => setSortMode(event.target.value)}
+                aria-label="Ordenar publicaciones"
               >
                 <option value="recent">Más recientes primero</option>
                 <option value="oldest">Más antiguos primero</option>
@@ -196,7 +199,7 @@ export default function ListDetail({
                 <option value="popular">Más populares</option>
                 <option value="manual">Manual</option>
               </select>
-            </label>
+            </div>
           </header>
 
           <div className={styles.postsBody}>
