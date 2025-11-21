@@ -192,18 +192,13 @@
   gap: 6px;
   font-size: 0.95rem;
   color: #2563eb;
-  background-color: rgba(37, 99, 235, 0.08);
-  padding: 6px 10px 6px 12px;
   border-radius: 999px;
 }
 
 .sortSelect {
-  border-radius: 999px;
-  border: none;
   padding: 4px 2px 4px 0;
   background-color: transparent;
   font-size: 0.95rem;
-  color: #2563eb;
   font-weight: 700;
   appearance: none;
   outline: none;
