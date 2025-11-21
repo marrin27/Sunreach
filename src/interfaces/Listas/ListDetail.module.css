@@ -202,6 +202,16 @@
   appearance: none;
   outline: none;
   min-width: 190px;
+  color: #2563eb; /* Igual que cuando está cerrado */
+}
+
+/* Fuerza el estilo de las opciones del dropdown */
+.sortSelect option {
+  background-color: #ffffff;      /* Misma estética clara */
+  color: #2563eb;                 /* Azul consistente */
+  font-weight: 700;               /* Igual que el seleccionado */
+  font-size: 0.95rem;
+  padding: 10px;                  /* Mejora la percepción visual */
 }
 
 .sortSelect:focus-visible {
