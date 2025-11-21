@@ -20,7 +20,7 @@ import { TrendPanel } from "../../components/TrendPanel";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import { LISTS_FEATURED_SOURCES, LISTS_OVERVIEW } from "./Listas.data";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
-import ListDetail from "./components/ListDetail/ListDetail";
+import ListDetail from "./ListDetail";
 
 function buildListsIndex(lists = []) {
   return lists.reduce((map, list) => {
@@ -67,6 +67,7 @@ export default function ListasPage({
 
   // Estado del modal de confirmación
   const [deleteConfirmList, setDeleteConfirmList] = useState(null);
+  const [removeSavedConfirmList, setRemoveSavedConfirmList] = useState(null);
 
   // Estado del menú contextual
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
@@ -155,6 +156,7 @@ export default function ListasPage({
   };
 
   const handleOpenList = (listId) => {
+    setOpenMenuListId(null);
     setActiveListId(listId);
     setSelectedPostId(null);
     const node = scrollContainerRef.current;
@@ -165,6 +167,7 @@ export default function ListasPage({
   };
 
   const handleBackToOverview = () => {
+    setOpenMenuListId(null);
     setActiveListId(null);
     setSelectedPostId(null);
     rememberSnapshot({ activeListId: null, selectedPostId: null });
@@ -183,6 +186,15 @@ export default function ListasPage({
 
   const renderListPreview = (list) => {
     const previewPost = list.posts?.[0] ?? null;
+    const previewText = previewPost?.text ?? "";
+    const previewLineClamp = Math.min(
+      14,
+      Math.max(3, Math.ceil(previewText.length / 70))
+    );
+    const canShowMediaPreview = Boolean(
+      (previewPost?.media || previewPost?.video || previewPost?.links?.length) &&
+        previewText.length < 650
+    );
     const isOwnList = Boolean(list.createdBy?.isCurrentUser);
     const creatorLabel = isOwnList
       ? list.createdBy?.displayName || "Tú"
@@ -194,19 +206,10 @@ export default function ListasPage({
     const canEdit = isOwnList || isWatchLater;
     const canDelete = isOwnList && !isWatchLater;
     const canRemoveSaved = !isOwnList && !isWatchLater;
+    const canAddNews = isOwnList || isWatchLater;
 
     return (
       <article key={list.id} className={styles.listEntry}>
-        
-        <button
-            type="button"
-            className={styles.listEntryMenuButton}
-            aria-label="Abrir menú de opciones"
-            onClick={(event) => handleOpenListMenu(event, list)}
-        >
-            <i className="fa-solid fa-ellipsis-vertical"></i>
-        </button>
-        
         <button
           type="button"
           className={styles.listEntryButton}
@@ -214,12 +217,40 @@ export default function ListasPage({
           aria-label={`Abrir la lista ${list.name}`}
         >
           <div className={styles.listEntryContent}>
-            <div className={styles.listInfo}>
-              <h3 className={styles.listTitle}>{list.name}</h3>
+            <div className={styles.listHeader}>
+              <div className={styles.listInfo}>
+                <h3 className={styles.listTitle}>{list.name}</h3>
+                <p className={styles.listMeta}>{metaLabel}</p>
+              </div>
 
-               {/* MENÚ CONTEXTUAL */}
+              <div className={styles.listHeaderActions}>
+                <button
+                  type="button"
+                  className={styles.listEntryMenuButton}
+                  aria-label="Abrir menú de opciones"
+                  aria-expanded={openMenuListId === list.id}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    handleToggleListMenu(list);
+                  }}
+                >
+                  <i className="fa-solid fa-ellipsis-vertical"></i>
+                </button>
+
                 {openMenuListId === list.id && (
                   <div className={styles.contextMenu} role="menu">
+                    {canAddNews && (
+                      <button
+                        type="button"
+                        className={styles.contextMenuItem}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          handleAddNewsToList(list);
+                        }}
+                      >
+                        <i className="fa-solid fa-circle-plus"></i> Añadir noticia
+                      </button>
+                    )}
 
                     {canEdit && (
                       <button
@@ -259,11 +290,9 @@ export default function ListasPage({
                         <i className="fa-solid fa-xmark"></i> Quitar de guardadas
                       </button>
                     )}
-
                   </div>
                 )}
-
-              <p className={styles.listMeta}>{metaLabel}</p>
+              </div>
             </div>
             <div className={styles.previewFrame}>
               {previewPost ? (
@@ -272,7 +301,40 @@ export default function ListasPage({
                     <span className={styles.previewSource}>{previewPost.displayName}</span>
                     <span className={styles.previewHandle}>{previewPost.handle}</span>
                   </div>
-                  <p className={styles.previewExcerpt}>{previewPost.text}</p>
+                  <p
+                    className={styles.previewExcerpt}
+                    style={{
+                      ["--preview-lines"]: previewLineClamp,
+                      WebkitLineClamp: previewLineClamp,
+                    }}
+                  >
+                    {previewPost.text}
+                  </p>
+                  {canShowMediaPreview && (
+                    <div className={styles.previewMedia} aria-hidden>
+                      {previewPost.media && (
+                        <div
+                          className={styles.previewImage}
+                          style={{ backgroundImage: `url(${previewPost.media})` }}
+                        />
+                      )}
+                      {previewPost.video && (
+                        <div className={styles.previewVideoPlaceholder}>
+                          <i className="fa-solid fa-video"></i>
+                          <span>Video</span>
+                        </div>
+                      )}
+                      {Array.isArray(previewPost.links) && previewPost.links.length > 0 && (
+                        <div className={styles.previewLinks}>
+                          {previewPost.links.slice(0, 2).map((link) => (
+                            <span key={link} className={styles.previewLinkItem}>
+                              {link}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
                   <span className={styles.previewHint}>Abrir lista completa</span>
                 </>
               ) : (
@@ -284,21 +346,19 @@ export default function ListasPage({
       </article>
     );
   };
+  const handleToggleListMenu = (list) => {
+    setOpenMenuListId((current) => (current === list.id ? null : list.id));
+  };
 
-const handleOpenListMenu = (event, list) => {
-  event.stopPropagation();
-  setOpenMenuListId(list.id);
-};
-
-const handleEditList = (list) => {
-  setEditingList(list);
-  setEditValues({
-    name: list.name,
-    description: list.description ?? "",
-    visibility: list.visibility ?? "public",
-  });
-  setOpenMenuListId(null);
-};
+  const handleEditList = (list) => {
+    setEditingList(list);
+    setEditValues({
+      name: list.name,
+      description: list.description ?? "",
+      visibility: list.visibility ?? "public",
+    });
+    setOpenMenuListId(null);
+  };
 
   const handleSaveEditedList = () => {
     editingList.name = editValues.name;
@@ -313,20 +373,52 @@ const handleEditList = (list) => {
   };
 
   const handleRemoveSavedList = (list) => {
-  // Solo elimina la lista del usuario actual
-  setLists(prev => prev.filter(l => l.id !== list.id));
-  setOpenMenuListId(null);
+    setRemoveSavedConfirmList(list);
+    setOpenMenuListId(null);
+  };
+
+  const handleAddNewsToList = (_list) => {
+    setOpenMenuListId(null);
   };
 
   const handleConfirmDelete = () => {
+    if (!deleteConfirmList) return;
+
     const id = deleteConfirmList.id;
-    setLists(prev => prev.filter(l => l.id !== deleteConfirmList.id));
+
+    setLists((prev) => prev.filter((l) => l.id !== id));
+
+    if (activeListId === id) {
+      setActiveListId(null);
+      setSelectedPostId(null);
+      rememberSnapshot({ activeListId: null, selectedPostId: null });
+    }
+
+    setOpenMenuListId(null);
     setDeleteConfirmList(null);
+  };
+
+  const handleConfirmRemoveSaved = () => {
+    if (!removeSavedConfirmList) return;
+
+    const id = removeSavedConfirmList.id;
+
+    setLists((prev) => prev.filter((l) => l.id !== id));
+
+    if (activeListId === id) {
+      setActiveListId(null);
+      setSelectedPostId(null);
+      rememberSnapshot({ activeListId: null, selectedPostId: null });
+    }
+
+    setOpenMenuListId(null);
+    setRemoveSavedConfirmList(null);
   };
 
   const handleCloseAllModals = () => {
     setEditingList(null);
     setDeleteConfirmList(null);
+    setRemoveSavedConfirmList(null);
     setOpenMenuListId(null);
   };
 
@@ -372,6 +464,12 @@ const handleEditList = (list) => {
                       onBack={handleBackToOverview}
                       onSelectPost={handleSelectPost}
                       onOpenProfile={onOpenProfile}
+                      onOpenMenu={handleToggleListMenu}
+                      onEditList={handleEditList}
+                      onDeleteList={handleDeleteList}
+                      onRemoveSavedList={handleRemoveSavedList}
+                      onAddNewsToList={handleAddNewsToList}
+                      openMenuListId={openMenuListId}
                     />
                   ) : (
                     <div className={styles.listsOverview}>
@@ -411,107 +509,162 @@ const handleEditList = (list) => {
           </aside>
 
           {/* MODAL EDITAR LISTA */}
-{editingList && (
-  <div className={profileStyles.modalBackdrop}>
-    <div className={profileStyles.modalContent} role="dialog" aria-modal="true">
+          {editingList && (
+            <div className={profileStyles.modalBackdrop}>
+              <div className={profileStyles.modalContent} role="dialog" aria-modal="true">
 
-      <header className={profileStyles.modalHeader}>
-        <h2>Editar lista</h2>
-        <IconButton
-          className={profileStyles.modalCloseButton}
-          icon="fa-solid fa-xmark"
-          label="Cerrar"
-          onClick={handleCloseAllModals}
-        />
-      </header>
+                <header className={profileStyles.modalHeader}>
+                  <h2>Editar lista</h2>
+                  <IconButton
+                    className={profileStyles.modalCloseButton}
+                    icon="fa-solid fa-xmark"
+                    label="Cerrar"
+                    onClick={handleCloseAllModals}
+                  />
+                </header>
 
-      <div className={profileStyles.modalBody}>
+                <div className={profileStyles.modalBody}>
 
-        <label className={profileStyles.modalField}>
-          <span>Título</span>
-          <input
-            type="text"
-            value={editValues.name}
-            onChange={(e) => setEditValues({ ...editValues, name: e.target.value })}
-          />
-        </label>
+                  <label className={profileStyles.modalField}>
+                    <span>Título</span>
+                    <input
+                      type="text"
+                      value={editValues.name}
+                      onChange={(e) => setEditValues({ ...editValues, name: e.target.value })}
+                    />
+                  </label>
 
-        <label className={profileStyles.modalField}>
-          <span>Descripción</span>
-          <textarea
-            value={editValues.description}
-            onChange={(e) => setEditValues({ ...editValues, description: e.target.value })}
-          />
-        </label>
+                  <label className={profileStyles.modalField}>
+                    <span>Descripción</span>
+                    <textarea
+                      value={editValues.description}
+                      onChange={(e) => setEditValues({ ...editValues, description: e.target.value })}
+                    />
+                  </label>
 
-        <label className={profileStyles.modalField}>
-          <span>Privacidad</span>
-          <select
-            value={editValues.visibility}
-            onChange={(e) => setEditValues({ ...editValues, visibility: e.target.value })}
-          >
-            <option value="public">Pública</option>
-            <option value="private">Privada</option>
-          </select>
-        </label>
+                  <label className={profileStyles.modalField}>
+                    <span>Privacidad</span>
+                    <div className={styles.radioGroup}>
+                      <label className={styles.radioOption}>
+                        <input
+                          type="radio"
+                          name="edit-visibility"
+                          value="public"
+                          checked={editValues.visibility === "public"}
+                          onChange={(e) =>
+                            setEditValues({ ...editValues, visibility: e.target.value })
+                          }
+                        />
+                        <span>Pública</span>
+                      </label>
+                      <label className={styles.radioOption}>
+                        <input
+                          type="radio"
+                          name="edit-visibility"
+                          value="private"
+                          checked={editValues.visibility === "private"}
+                          onChange={(e) =>
+                            setEditValues({ ...editValues, visibility: e.target.value })
+                          }
+                        />
+                        <span>Privada</span>
+                      </label>
+                    </div>
+                  </label>
 
-      </div>
+                </div>
 
-      <footer className={profileStyles.modalFooter}>
-        <button
-          className={profileStyles.modalCancelButton}
-          onClick={handleCloseAllModals}
-        >
-          Cancelar
-        </button>
+                <footer className={profileStyles.modalFooter}>
+                  <button
+                    className={profileStyles.modalCancelButton}
+                    onClick={handleCloseAllModals}
+                  >
+                    Cancelar
+                  </button>
 
-        <button
-          className={profileStyles.modalSaveButton}
-          onClick={handleSaveEditedList}
-        >
-          Guardar cambios
-        </button>
-      </footer>
+                  <button
+                    className={profileStyles.modalSaveButton}
+                    onClick={handleSaveEditedList}
+                  >
+                    Guardar cambios
+                  </button>
+                </footer>
 
-    </div>
-  </div>
-)}
+              </div>
+            </div>
+          )}
 
-{/* MODAL CONFIRMAR ELIMINAR */}
-{deleteConfirmList && (
-  <div className={followingStyles.confirmOverlay}>
-    <div className={followingStyles.confirmModal} role="dialog" aria-modal="true">
+          {/* MODAL CONFIRMAR ELIMINAR */}
+          {deleteConfirmList && (
+            <div className={followingStyles.confirmOverlay}>
+              <div className={followingStyles.confirmModal} role="dialog" aria-modal="true">
 
-      <header className={followingStyles.confirmHeader}>
-        <h2 className={followingStyles.confirmTitle}>
-          Eliminar lista "{deleteConfirmList.name}"
-        </h2>
-      </header>
+                <header className={followingStyles.confirmHeader}>
+                  <h2 className={followingStyles.confirmTitle}>
+                    Eliminar lista "{deleteConfirmList.name}"
+                  </h2>
+                </header>
 
-      <p className={followingStyles.confirmMessage}>
-        Esta acción no se puede deshacer. ¿Quieres eliminar la lista?
-      </p>
+                <p className={followingStyles.confirmMessage}>
+                  Esta acción no se puede deshacer. ¿Quieres eliminar la lista?
+                </p>
 
-      <div className={followingStyles.confirmActions}>
+                <div className={followingStyles.confirmActions}>
 
-        <button
-          className={followingStyles.confirmSecondaryButton}
-          onClick={handleCloseAllModals}
-        >
-          Cancelar
-        </button>
+                  <button
+                    className={followingStyles.confirmSecondaryButton}
+                    onClick={handleCloseAllModals}
+                  >
+                    Cancelar
+                  </button>
 
-        <button
-          className={followingStyles.confirmPrimaryButton}
-          onClick={handleConfirmDelete}
-        >
-          Eliminar
-        </button>
+                  <button
+                    className={followingStyles.confirmPrimaryButton}
+                    onClick={handleConfirmDelete}
+                  >
+                    Eliminar
+                  </button>
 
-      </div>
-    </div>
-  </div>
-)}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* MODAL CONFIRMAR QUITAR DE GUARDADAS */}
+          {removeSavedConfirmList && (
+            <div className={followingStyles.confirmOverlay}>
+              <div className={followingStyles.confirmModal} role="dialog" aria-modal="true">
+
+                <header className={followingStyles.confirmHeader}>
+                  <h2 className={followingStyles.confirmTitle}>
+                    Quitar lista "{removeSavedConfirmList.name}"
+                  </h2>
+                </header>
+
+                <p className={followingStyles.confirmMessage}>
+                  Esta lista dejará de aparecer en tu colección guardada. ¿Seguro que quieres continuar?
+                </p>
+
+                <div className={followingStyles.confirmActions}>
+
+                  <button
+                    className={followingStyles.confirmSecondaryButton}
+                    onClick={handleCloseAllModals}
+                  >
+                    Cancelar
+                  </button>
+
+                  <button
+                    className={followingStyles.confirmPrimaryButton}
+                    onClick={handleConfirmRemoveSaved}
+                  >
+                    Quitar
+                  </button>
+
+                </div>
+              </div>
+            </div>
+          )}
 
         </div>
       </div>
