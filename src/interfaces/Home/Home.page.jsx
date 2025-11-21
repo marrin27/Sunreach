@@ -36,6 +36,7 @@ import {
   normalizeProfileHandle,
 } from "../../shared/data/profiles";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
+import { LIMITS } from "../../shared/config/constants";
 
 
 function SubscriptionBar({
@@ -423,7 +424,7 @@ export default function HomePage({
           return;
         }
 
-        setPostCollection(data);
+        setPostCollection(data.slice(0, LIMITS.postFeedMaxPosts));
         setTimeReference(Date.now());
       } catch (error) {
         if (!isActive) {
@@ -710,19 +711,27 @@ export default function HomePage({
       return;
     }
 
-    updateComposerDraft(context, (draft) => ({
-      ...draft,
-      mediaItems: [
-        ...draft.mediaItems,
-        ...acceptedFiles.map((file, index) => ({
-          id: `${Date.now()}-${context}-${index}`,
-          name: file.name,
-          type: file.type.startsWith("video") ? "video" : "image",
-          previewUrl: URL.createObjectURL(file),
-        })),
-      ],
-      attachmentError: false,
-    }));
+    updateComposerDraft(context, (draft) => {
+      const remainingSlots = Math.max(
+        0,
+        LIMITS.postMediaMaxItems - draft.mediaItems.length
+      );
+      const filesToInclude = acceptedFiles.slice(0, remainingSlots);
+
+      return {
+        ...draft,
+        mediaItems: [
+          ...draft.mediaItems,
+          ...filesToInclude.map((file, index) => ({
+            id: `${Date.now()}-${context}-${index}`,
+            name: file.name,
+            type: file.type.startsWith("video") ? "video" : "image",
+            previewUrl: URL.createObjectURL(file),
+          })),
+        ],
+        attachmentError: false,
+      };
+    });
 
     event.target.value = "";
   };
@@ -887,8 +896,9 @@ export default function HomePage({
 
   const publishComposer = async (context = "inline") => {
     const draft = composerDrafts[context] ?? createComposerDraft();
+    const limitedMediaItems = draft.mediaItems.slice(0, LIMITS.postMediaMaxItems);
     const hasAttachments =
-      draft.mediaItems.length > 0 || draft.linkItems.length > 0;
+      limitedMediaItems.length > 0 || draft.linkItems.length > 0;
     const contentIsEmpty = !draft.contentValue.trim();
     const attachmentsAreEmpty = !hasAttachments;
 
@@ -912,7 +922,7 @@ export default function HomePage({
     const payload = {
       topic: topic || null,
       text: draft.contentValue.trim(),
-      media: draft.mediaItems.map((item) => ({
+      media: limitedMediaItems.map((item) => ({
         id: item.id,
         name: item.name,
         type: item.type,
@@ -963,8 +973,9 @@ export default function HomePage({
       composerClassNames.push(styles.composerFocused);
     }
     const draft = composerDrafts[variant] ?? createComposerDraft();
+    const limitedMediaItems = draft.mediaItems.slice(0, LIMITS.postMediaMaxItems);
     const hasAttachments =
-      draft.mediaItems.length > 0 || draft.linkItems.length > 0;
+      limitedMediaItems.length > 0 || draft.linkItems.length > 0;
     const canPublish = Boolean(draft.contentValue.trim()) && hasAttachments;
     const topicButtonTitle = draft.topicValue
       ? "Editar temática (opcional)"
@@ -992,6 +1003,7 @@ export default function HomePage({
                 className={styles.composerTextarea}
                 placeholder="¿Qué está pasando?"
                 rows={1}
+                maxLength={LIMITS.postContentMaxLength}
                 value={draft.contentValue}
                 onChange={(event) => {
                   const { value } = event.target;
@@ -1045,7 +1057,7 @@ export default function HomePage({
               onRemove={() => handleRemoveTopic(variant)}
               onEditRequest={() => handleStartTopicEditing(variant)}
               placeholder="Escribe la temática..."
-              maxLength={80}
+              maxLength={LIMITS.tagChipMaxLength}
               confirmLabel="Guardar"
               cancelLabel="Cancelar"
               removeAriaLabel="Quitar temática"
@@ -1101,12 +1113,12 @@ export default function HomePage({
               </div>
             ) : null}
 
-            {draft.mediaItems.length > 0 ? (
+            {limitedMediaItems.length > 0 ? (
               <div
                 className={styles.composerMediaGrid}
-                data-count={draft.mediaItems.length}
+                data-count={limitedMediaItems.length}
               >
-                {draft.mediaItems.map((item) => (
+                {limitedMediaItems.map((item) => (
                   <div key={item.id} className={styles.composerMediaItem}>
                     {item.type === "video" ? (
                       <video

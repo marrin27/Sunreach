@@ -2,6 +2,7 @@
 // la vista dedicada y enriquecer los datos mínimos que llegan desde otras
 // interfaces. Cada entrada describe la información pública del perfil y su
 // actividad reciente en un formato compatible con el componente Post.
+import { LIMITS } from "../config/constants";
 export const PROFILE_DATASET = {
   // Perfil completo de la cuenta autenticada. Alimenta el botón "Perfil" del
   // sidebar y la experiencia dedicada cuando la persona usuaria consulta su
@@ -745,7 +746,8 @@ export function normalizeProfileHandle(handle, fallbackId) {
 
   const sanitized = base.startsWith("@") ? base.slice(1) : base;
   const normalized = sanitized.toLowerCase();
-  return `@${normalized}`;
+  const truncated = normalized.slice(0, Math.max(0, LIMITS.profileHandleMaxLength - 1));
+  return `@${truncated}`;
 }
 
 // Obtiene la ficha completa del perfil solicitada. Si no existe, compone una
