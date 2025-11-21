@@ -197,8 +197,8 @@ export default function ListasPage({
     );
     const isOwnList = Boolean(list.createdBy?.isCurrentUser);
     const creatorLabel = isOwnList
-      ? list.createdBy?.displayName || "Tú"
-      : list.createdBy?.displayName || "Autor desconocido";
+      ? ` ${list.createdBy?.handle} (Tú) ` || "Tú"
+      : list.createdBy?.handle || "Autor desconocido";
     const visibilityLabel = list.visibility === "public" ? "Pública" : "Privada";
     const postCountLabel = `${list.posts?.length ?? 0} posts`;
     const metaLabel = [creatorLabel, visibilityLabel, postCountLabel].join(" · ");
