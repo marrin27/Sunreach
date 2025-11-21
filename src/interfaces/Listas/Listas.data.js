@@ -233,8 +233,8 @@ export const LISTS_OVERVIEW = [
     visibility: "public",
     createdBy: {
       displayName: "Centro Cívico Alameda",
-      handle: "@cc_alameda",
-      isCurrentUser: false,
+      handle: "@mi_cuenta",
+      isCurrentUser: true,
     },
     posts: [
       {
