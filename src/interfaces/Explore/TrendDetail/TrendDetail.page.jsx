@@ -28,6 +28,10 @@ import {
   getInitials,
   getTrendSinceLabel,
 } from "../../../shared/utils/trends";
+import {
+  CURRENT_PROFILE_HANDLE,
+  getProfileByHandle,
+} from "../../../shared/data/profiles";
 import { LIMITS } from "../../../shared/config/constants";
 
 // Tabs disponibles en la conversación del detalle de tendencia. Se mantienen en una
@@ -219,13 +223,11 @@ export default function TrendDetailPage({
 
   const handleNavigate = (label) => {
     if (label === "Perfil") {
-      handleProfileOpen({
-        displayName: "Agencia Global",
-        handle: "@agenciaglobal",
-        initials: "AG",
-      });
-      return;
-    }
+  const currentProfile = getProfileByHandle(CURRENT_PROFILE_HANDLE);
+  handleProfileOpen(currentProfile);
+  return;
+}
+
 
     rememberTrendState();
     onNavigateSection?.(label);

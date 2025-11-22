@@ -1,14 +1,11 @@
 import { SEARCH_PEOPLE_RESULTS } from "../../../shared/data/search";
 
-// Colección de pestañas disponibles en la interfaz de resultados de búsqueda.
-// Se mantienen en castellano para acompañar la captura de referencia.
 export const searchResultTabs = [
   { id: "top", label: "Top" },
   { id: "recientes", label: "Recientes" },
   { id: "personas", label: "Personas" },
 ];
 
-// Publicaciones simuladas para acompañar los resultados de la búsqueda.
 const baseSearchPosts = [
   {
     id: "noticia-movilidad-1",
@@ -16,8 +13,7 @@ const baseSearchPosts = [
     handle: "@AlbaNovoa",
     initials: "AN",
     tone: "Editora en Horizonte Diario",
-    time: "Hace 8 minutos",
-    minutesAgo: 8,
+    postedAt: "2025-11-21T22:14:22.248558Z",
     text:
       "Coordinamos con movilidad la nueva señalización temporal para mantener despejada la vía principal durante la cumbre.",
     media:
@@ -36,8 +32,7 @@ const baseSearchPosts = [
     handle: "@RescarzaTV",
     initials: "RE",
     tone: "Corresponsal en Ruta Internacional",
-    time: "Hace 12 minutos",
-    minutesAgo: 12,
+    postedAt: "2025-11-21T22:10:22.248558Z",
     text:
       "Desde la sala de prensa confirman que las delegaciones coordinan traslados sostenibles para minimizar los cortes urbanos.",
     stats: {
@@ -54,8 +49,7 @@ const baseSearchPosts = [
     handle: "@InesOviedo_",
     initials: "IO",
     tone: "Reportera de campo en Red Andina",
-    time: "Hace 20 minutos",
-    minutesAgo: 20,
+    postedAt: "2025-11-21T22:02:22.248558Z",
     text:
       "Mapeamos puntos de embarque para que vecindarios puedan anticipar desvíos y servicios especiales esta tarde.",
     stats: {
@@ -72,8 +66,7 @@ const baseSearchPosts = [
     handle: "@LauraSantiso",
     initials: "LS",
     tone: "Analista de datos en Radar Público",
-    time: "Hace 34 minutos",
-    minutesAgo: 34,
+    postedAt: "2025-11-21T21:48:22.248558Z",
     text:
       "Publicamos tablero con tiempos de viaje estimados y capas de transporte compartido para planificar recorridos.",
     stats: {
@@ -86,14 +79,10 @@ const baseSearchPosts = [
   },
 ];
 
-// Se reutilizan las publicaciones base pero se invierte el orden para la pestaña
-// de "Recientes" simulando un feed cronológico descendente.
 const recentSearchPosts = [...baseSearchPosts].sort(
-  (a, b) => a.minutesAgo - b.minutesAgo
+  (a, b) => new Date(a.postedAt) - new Date(b.postedAt)
 );
 
-// Mapa final con todos los datos que la interfaz necesita según la pestaña
-// seleccionada.
 export const searchResultDataset = {
   top: {
     people: SEARCH_PEOPLE_RESULTS.slice(0, 3),

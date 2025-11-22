@@ -21,7 +21,10 @@ import FeaturedSourcesPanel from "../../../components/FeaturedSourcesPanel";
 import { communityVoices } from "../../../shared/data/explore";
 import { getInitials } from "../../../shared/utils/trends";
 import { LIMITS } from "../../../shared/config/constants";
-
+import {
+  CURRENT_PROFILE_HANDLE,
+  getProfileByHandle,
+} from "../../../shared/data/profiles";
 /**
  * Vista dedicada a mostrar resultados ficticios de búsqueda dentro de Explorar.
  * Mantiene la misma estructura de tres columnas y reutiliza el aside editorial
@@ -173,13 +176,11 @@ export default function SearchResultsView({
 
   const handleNavigate = (label) => {
     if (label === "Perfil") {
-      handleProfileOpen({
-        displayName: "Agencia Global",
-        handle: "@agenciaglobal",
-        initials: "AG",
-      });
+      const currentProfile = getProfileByHandle(CURRENT_PROFILE_HANDLE);
+      handleProfileOpen(currentProfile);
       return;
     }
+
 
     onNavigateSection?.(label);
   };
