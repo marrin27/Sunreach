@@ -1,8 +1,10 @@
-import { FOLLOWING_PROFILES } from "../../shared/data/following";
+export const FOLLOWING_PROFILES = [
+  { handle: "@agenciaglobal" },
+  { handle: "@BilbaoVigilante" },
+  { handle: "@RadioCosta" },
+  { handle: "@SevillaMueve" },
+];
 
-export { FOLLOWING_PROFILES };
-
-// Fuentes adicionales afines a las que ya se siguen desde la redacción.
 export const FOLLOWING_SUGGESTIONS = [
   {
     id: "laboratorio-clima",
