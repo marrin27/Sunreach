@@ -120,7 +120,6 @@
 
 /* Encabezado de la sección de conversación con las pestañas alineadas a la derecha. */
 .postsHeader {
-  position: sticky;
   /*
    * La cabecera de la conversación se apoya justo debajo del encabezado
    * principal cuando ambos permanecen fijos durante el scroll.

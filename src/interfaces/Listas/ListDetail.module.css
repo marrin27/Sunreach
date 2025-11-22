@@ -164,7 +164,6 @@
 }
 
 .postsHeader {
-  position: sticky;
   top: calc(
     var(--sticky-header-offset, 0px) + var(--detail-header-safe-area, 112px)
   );
