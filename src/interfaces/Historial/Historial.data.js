@@ -11,9 +11,8 @@ export const historyPosts = [
     displayName: "Redacción Metropolitana",
     handle: "@Metropolitana24h",
     initials: "RM",
-    tone: "Cobertura metropolitana",
-    time: "Hace 12 minutos",
-    text:
+    avatarUrl: null,
+    tone: "Cobertura metropolitana",    text:
       "Actualizamos el mapa interactivo con los desvíos confirmados para el operativo de esta noche. Revisa tu barrio y planifica el regreso a casa.",
     media:
       "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=600&q=80",
@@ -24,6 +23,7 @@ export const historyPosts = [
         displayName: "Lucía Farías",
         handle: "@LuFarias",
         initials: "LF",
+    avatarUrl: null,
         text:
           "Gracias por aclarar los desvíos calle por calle. Ayer fue imposible coordinar el regreso del equipo.",
         postedAt: "2024-06-11T19:52:00-03:00",
@@ -35,6 +35,7 @@ export const historyPosts = [
             displayName: "Redacción Metropolitana",
             handle: "@Metropolitana24h",
             initials: "RM",
+    avatarUrl: null,
             text: "Actualizamos la capa cada 15 minutos. Si detectan un nuevo corte avisen por DM para sumarlo.",
             postedAt: "2024-06-11T19:55:00-03:00",
             likes: 6,
@@ -47,6 +48,7 @@ export const historyPosts = [
         displayName: "Operativo Centro",
         handle: "@OperativoCentro",
         initials: "OC",
+    avatarUrl: null,
         text:
           "Coordinamos con tránsito liberar una mano adicional sobre la Av. Costanera entre las 20:00 y 22:00.",
         postedAt: "2024-06-11T19:47:00-03:00",
@@ -58,6 +60,7 @@ export const historyPosts = [
             displayName: "Julia Monte",
             handle: "@JuliMonte",
             initials: "JM",
+    avatarUrl: null,
             text:
               "¿La guardia urbana va a señalizar el desvío alternativo hacia el bajo?",
             postedAt: "2024-06-11T19:50:00-03:00",
@@ -80,9 +83,8 @@ export const historyPosts = [
     displayName: "Alerta Ciudadana",
     handle: "@Alertaciudad",
     initials: "AC",
-    tone: "Boletín en vivo",
-    time: "Hace 35 minutos",
-    text:
+    avatarUrl: null,
+    tone: "Boletín en vivo",    text:
       "El cuerpo de bomberos confirma que el incendio de depósito está controlado. Mantendrán una guardia preventiva hasta las 2:00.",
     postedAt: "2024-06-11T19:15:00-03:00",
     comments: [
@@ -91,6 +93,7 @@ export const historyPosts = [
         displayName: "Observatorio Vecinal",
         handle: "@ObservaBarrio",
         initials: "OV",
+    avatarUrl: null,
         text:
           "En el perímetro aún se percibe humo bajo. ¿Se mantiene la recomendación de cerrar ventanas?",
         postedAt: "2024-06-11T19:28:00-03:00",
@@ -102,6 +105,7 @@ export const historyPosts = [
             displayName: "Alerta Ciudadana",
             handle: "@Alertaciudad",
             initials: "AC",
+    avatarUrl: null,
             text: "Sí, hasta que terminen de ventilar. Defensa Civil avisará cuando se levante la alerta.",
             postedAt: "2024-06-11T19:30:00-03:00",
             likes: 5,
@@ -114,6 +118,7 @@ export const historyPosts = [
         displayName: "Guardia Norte",
         handle: "@GuardiaNorte",
         initials: "GN",
+    avatarUrl: null,
         text:
           "Reforzamos el monitoreo en los depósitos linderos por precaución. Sin novedades por ahora.",
         postedAt: "2024-06-11T19:22:00-03:00",
@@ -135,9 +140,8 @@ export const historyPosts = [
     displayName: "Movilidad Hoy",
     handle: "@MovilidadHoy",
     initials: "MH",
-    tone: "Seguimiento en ruta",
-    time: "Hace 1 hora",
-    text:
+    avatarUrl: null,
+    tone: "Seguimiento en ruta",    text:
       "Los carriles reversibles del corredor norte quedan habilitados desde las 19:00. Personal de tránsito acompaña el operativo para agilizar el egreso.",
     postedAt: "2024-06-11T18:45:00-03:00",
     comments: [
@@ -146,6 +150,7 @@ export const historyPosts = [
         displayName: "Colectivo Barrios Conectados",
         handle: "@BarriosConecta",
         initials: "BC",
+    avatarUrl: null,
         text:
           "Compartimos en los grupos barriales el mapa con los accesos peatonales habilitados.",
         postedAt: "2024-06-11T18:58:00-03:00",
@@ -157,6 +162,7 @@ export const historyPosts = [
             displayName: "Movilidad Hoy",
             handle: "@MovilidadHoy",
             initials: "MH",
+    avatarUrl: null,
             text:
               "Excelente. Si detectan congestión en alguna bajada avisen para redirigir personal.",
             postedAt: "2024-06-11T19:02:00-03:00",
@@ -170,6 +176,7 @@ export const historyPosts = [
         displayName: "Lucía Farías",
         handle: "@LuFarias",
         initials: "LF",
+    avatarUrl: null,
         text:
           "¿Se mantiene la frecuencia reforzada del subte hasta el cierre del operativo?",
         postedAt: "2024-06-11T18:52:00-03:00",
@@ -181,6 +188,7 @@ export const historyPosts = [
             displayName: "Movilidad Hoy",
             handle: "@MovilidadHoy",
             initials: "MH",
+    avatarUrl: null,
             text: "Sí, confirmaron intervalos de 8 minutos hasta las 23:30.",
             postedAt: "2024-06-11T18:55:00-03:00",
             likes: 3,
@@ -205,9 +213,8 @@ export const historyComments = [
     displayName: "Lucía Farías",
     handle: "@LuFarias",
     initials: "LF",
-    avatarColor: "#f97316",
-    time: "Hace 18 minutos",
-    postedAt: "2024-06-11T19:52:00-03:00",
+    avatarUrl: null,
+    avatarColor: "#f97316",    postedAt: "2024-06-11T19:52:00-03:00",
     text:
       "Gracias por actualizar tan rápido el parte. Los cortes en el microcentro nos complicaron ayer y esto nos salva.",
     likes: 18,
@@ -225,9 +232,8 @@ export const historyComments = [
     displayName: "Observatorio Vecinal",
     handle: "@ObservaBarrio",
     initials: "OV",
-    avatarColor: "#0ea5e9",
-    time: "Hace 1 hora",
-    postedAt: "2024-06-11T19:28:00-03:00",
+    avatarUrl: null,
+    avatarColor: "#0ea5e9",    postedAt: "2024-06-11T19:28:00-03:00",
     text:
       "En la zona sur seguimos con baja presión de agua. ¿Alguna cuadrilla confirmó horario de normalización?",
     likes: 12,
@@ -245,9 +251,8 @@ export const historyComments = [
     displayName: "Elián Duarte",
     handle: "@eliduart",
     initials: "ED",
-    avatarColor: "#22c55e",
-    time: "Ayer",
-    postedAt: "2024-06-10T20:12:00-03:00",
+    avatarUrl: null,
+    avatarColor: "#22c55e",    postedAt: "2024-06-10T20:12:00-03:00",
     text:
       "El tablero de transporte quedó increíble. Lo sumamos al mural del centro comunitario para que vecinas puedan consultarlo.",
     likes: 9,
@@ -268,6 +273,7 @@ export const historyPeople = [
     displayName: "Camila Antúnez",
     handle: "@CamilaAntunez",
     initials: "CA",
+    avatarUrl: null,
     bio: "Periodista en Radio Ciudad que cubre emergencias urbanas minuto a minuto.",
   },
   {
@@ -275,6 +281,7 @@ export const historyPeople = [
     displayName: "Sala de Situación",
     handle: "@SalaSituacion",
     initials: "SS",
+    avatarUrl: null,
     bio: "Equipo municipal que coordina reportes oficiales durante contingencias.",
   },
   {
@@ -282,6 +289,7 @@ export const historyPeople = [
     displayName: "Colectivo Barrios Conectados",
     handle: "@BarriosConecta",
     initials: "BC",
+    avatarUrl: null,
     bio: "Vecinas y vecinos que comparten avisos comunitarios y necesidades urgentes.",
   },
 ];
@@ -292,6 +300,7 @@ export const historySources = [
     displayName: "Monitor Ciudad",
     handle: "@MonitorCiudad",
     initials: "MC",
+    avatarUrl: null,
     description: "Alertas verificadas sobre tránsito, clima y servicios urbanos.",
   },
   {
@@ -299,6 +308,7 @@ export const historySources = [
     displayName: "Guardia Norte",
     handle: "@GuardiaNorte",
     initials: "GN",
+    avatarUrl: null,
     description: "Cobertura colaborativa de vecinas sobre seguridad barrial.",
   },
   {
@@ -306,6 +316,7 @@ export const historySources = [
     displayName: "Salud Metropolitana",
     handle: "@SaludMetro",
     initials: "SM",
+    avatarUrl: null,
     description: "Equipo de prensa que difunde partes médicos y preventivos.",
   },
 ];
