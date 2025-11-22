@@ -72,3 +72,133 @@ Reglas adicionales:
 * Las vistas de Listas deben aprovechar toda la columna principal: márgenes y rellenos al mínimo imprescindible y sin dejar huecos grandes.
 * El encabezado del detalle de listas debe permanecer fijo durante el scroll igual que TrendDetail; evita cualquier overflow o padding extra que lo desancle.
 
+
+---
+
+# 5. Consistencia de Datos del Backend Simulado (Nuevo)
+
+Todo dato usado en cualquier vista debe provenir o estar reflejado en el backend simulado:
+
+- Perfiles reales y únicos en `profiles.js`
+- Posts siguiendo el modelo global de posts (sin createdAt, sin time)
+- Comentarios siguiendo el modelo único
+- Tendencias solo con handles existentes
+- Listas solo con creadores reales
+- Siguiendo y Sugerencias solo con perfiles existentes
+
+Ninguna vista puede inventar entidades no registradas.
+
+---
+
+# 6. Estructura Única para Perfiles (Nuevo)
+
+Cada perfil debe contener siempre:
+
+```
+id,
+displayName,
+handle,
+initials,
+avatarUrl,
+avatarColor,
+coverImage,
+coverAlt,
+bio,
+location,
+website,
+joined,
+stats: {
+  following,
+  followers,
+  posts,
+  highlights,
+},
+highlights,
+mutualConnections,
+recommendedProfiles,
+timeline
+```
+
+---
+
+# 7. Estructura Única para Posts (Nuevo)
+
+Posts deben incluir:
+
+```
+id,
+displayName,
+handle,
+initials,
+avatarUrl,
+tone,
+text,
+postedAt, // obligatorio
+media,
+stats: {
+  replies,
+  retweets,
+  likes,
+  dislikes,
+  views
+},
+comments,
+attachments: {
+  media,
+  links
+}
+```
+
+Prohibido: `createdAt`, `time`, `minutesAgo`.
+
+---
+
+# 8. Estructura Única para Comentarios (Nuevo)
+
+```
+id,
+displayName,
+handle,
+initials,
+avatarUrl,
+text,
+postedAt,
+likes,
+dislikes,
+replies
+```
+
+---
+
+# 9. Reglas para Identidades (Nuevo)
+
+- Ningún handle puede repetirse.
+- Ningún perfil puede declararse fuera de `profiles.js`.
+- Cualquier dato nuevo debe añadirse primero al backend simulado.
+
+---
+
+# 10. Reglas Globales de Integración (Nuevo)
+
+- Cualquier vista que abra un perfil debe cargarlo desde `profiles.js`.
+- Explore, Search, Listas, Siguiendo, Historial solo pueden usar perfiles reales.
+- Nunca duplicar atributos de perfil dentro de otras vistas.
+
+---
+
+# 11. Reglas de Navegación y Layout (Nuevo)
+
+- Aside presente en todas las vistas excepto Explore.
+- TrendPanel siempre con datos reales.
+- Tres columnas sin romper límites ni paddings estructurales.
+
+---
+
+# 12. Reglas para Datos Mock (Nuevo)
+
+- Suficientes filas para scroll.
+- Mezcla de posts largos, cortos, con y sin imágenes.
+- Imágenes realistas.
+- Sin identidades inventadas.
+- Estructura estricta.
+
