@@ -14,10 +14,8 @@ import styles from "./Siguiendo.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import AsideSearch from "../../components/AsideSearch";
 import { TrendPanel } from "../../components/TrendPanel";
-import {
-  FOLLOWING_PROFILES,
-  FOLLOWING_SUGGESTIONS,
-} from "./Siguiendo.data";
+import { FOLLOWING_PROFILES } from "../../shared/data/following";
+import { FOLLOWING_SUGGESTIONS } from "./Siguiendo.data";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import { LIMITS } from "../../shared/config/constants";
 
