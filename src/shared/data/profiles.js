@@ -725,300 +725,6 @@ export const PROFILE_DATASET = {
       },
     ],
   },
-    // Perfiles destacados en las sugerencias de búsqueda global
-  "@albanovoa": {
-    id: "alba-novoa",
-    displayName: "Alba Novoa",
-    handle: "@AlbaNovoa",
-    initials: "AN",
-    avatarUrl:
-      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=200&q=80",
-    isVerified: false,
-    avatarColor: "#2563eb",
-    coverImage:
-      "https://images.unsplash.com/photo-1521737604893-ef8e8f0a6c1a?auto=format&fit=crop&w=1200&q=80",
-    coverAlt:
-      "Mesa de trabajo con portátil, libreta y café en una redacción iluminada.",
-    bio:
-      "Curadora de historias emergentes y responsable del boletín matutino.",
-    location: "Madrid · Centro",
-    website: "horizontediario.es/boletin",
-    joined: "Se unió en marzo de 2018",
-    stats: {
-      following: 180,
-      followers: 12400,
-      posts: 384,
-      highlights: 6,
-    },
-    highlights: [
-      "Lanzamiento del boletín ‘Horizonte Amanecer’",
-      "Serie especial sobre barrios en transformación",
-    ],
-    mutualConnections: [],
-    recommendedProfiles: [],
-    timeline: [],
-  },
-
-  "@rescarzatv": {
-    id: "raul-escarza",
-    displayName: "Raúl Escarza",
-    handle: "@RescarzaTV",
-    initials: "RE",
-    avatarUrl:
-      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80",
-    isVerified: true,
-    avatarColor: "#f97316",
-    coverImage:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80",
-    coverAlt:
-      "Cámara de televisión enfocando un atril en una cumbre internacional.",
-    bio:
-      "Corresponsal en Ruta Internacional. Cubre cumbres globales con foco en verificación y contexto regional.",
-    location: "Bruselas · Ciudad de México",
-    website: "rutainternacional.tv/escenadiplomatica",
-    joined: "Se unió en octubre de 2014",
-    stats: {
-      following: 320,
-      followers: 45200,
-      posts: 1290,
-      highlights: 19,
-    },
-    highlights: [
-      "Cobertura verificada del último Consejo Europeo",
-      "Serie de hilos sobre diplomacia climática",
-    ],
-    mutualConnections: [],
-    recommendedProfiles: [],
-    timeline: [],
-  },
-
-  "@inesoviedo_": {
-    id: "ines-oviedo",
-    displayName: "Inés Oviedo",
-    handle: "@InesOviedo_",
-    initials: "IO",
-    avatarUrl:
-      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80",
-    isVerified: false,
-    avatarColor: "#0ea5e9",
-    coverImage:
-      "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80",
-    coverAlt:
-      "Panorámica urbana con edificios en diferentes alturas y obras en primer plano.",
-    bio:
-      "Reportera de campo en Red Andina. Relata transformaciones urbanas con enfoque en derechos ciudadanos.",
-    location: "Bogotá · La Paz",
-    website: "redandina.org/cronicas",
-    joined: "Se unió en agosto de 2019",
-    stats: {
-      following: 210,
-      followers: 18700,
-      posts: 542,
-      highlights: 11,
-    },
-    highlights: [
-      "Cobertura sobre desalojos y derecho a la vivienda",
-      "Reportajes sobre transporte y accesibilidad",
-    ],
-    mutualConnections: [],
-    recommendedProfiles: [],
-    timeline: [],
-  },
-
-  "@tllarena": {
-    id: "tomas-llarena",
-    displayName: "Tomás Llarena",
-    handle: "@tllarena",
-    initials: "TL",
-    avatarUrl:
-      "https://images.unsplash.com/photo-1521747116042-5a810fda9664?auto=format&fit=crop&w=200&q=80",
-    isVerified: false,
-    avatarColor: "#22c55e",
-    coverImage:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
-    coverAlt:
-      "Realizador de televisión frente a un muro de pantallas en una unidad móvil.",
-    bio:
-      "Productor ejecutivo en Señal Local. Coordina enlaces en directo y la verificación audiovisual en redacciones.",
-    location: "Valencia · Área Metropolitana",
-    website: "senallocal.tv/proyectos",
-    joined: "Se unió en enero de 2016",
-    stats: {
-      following: 260,
-      followers: 23100,
-      posts: 765,
-      highlights: 14,
-    },
-    highlights: [
-      "Rediseño del sistema de directos vecinales",
-      "Guía de buenas prácticas para coberturas en vivo",
-    ],
-    mutualConnections: [],
-    recommendedProfiles: [],
-    timeline: [],
-  },
-
-  "@laurasantiso": {
-    id: "laura-santiso",
-    displayName: "Laura Santiso",
-    handle: "@LauraSantiso",
-    initials: "LS",
-    avatarUrl:
-      "https://images.unsplash.com/photo-1525130413817-d45c1d127c42?auto=format&fit=crop&w=200&q=80",
-    isVerified: false,
-    avatarColor: "#a855f7",
-    coverImage:
-      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80",
-    coverAlt:
-      "Mesa con portátil mostrando gráficos y tablas, cuadernos y un vaso de agua.",
-    bio:
-      "Analista de datos en Radar Público. Traduce datasets gubernamentales en historias aptas para el público.",
-    location: "Santiago de Compostela · Centro",
-    website: "radarpublico.es/datos",
-    joined: "Se unió en junio de 2020",
-    stats: {
-      following: 190,
-      followers: 9800,
-      posts: 312,
-      highlights: 7,
-    },
-    highlights: [
-      "Panel interactivo sobre gasto público municipal",
-      "Hilo didáctico sobre cómo leer presupuestos",
-    ],
-    mutualConnections: [],
-    recommendedProfiles: [],
-    timeline: [],
-  },
-
-  // Voces comunitarias destacadas en el panel lateral de Explorar
-  "@mariacuenta": {
-    id: "maria-ruiz",
-    displayName: "María Ruiz",
-    handle: "@MariaCuenta",
-    initials: "MR",
-    avatarUrl:
-      "https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=200&q=80",
-    isVerified: false,
-    avatarColor: "#2563eb",
-    coverImage:
-      "https://images.unsplash.com/photo-1526481280695-3c46973b56c6?auto=format&fit=crop&w=1200&q=80",
-    coverAlt:
-      "Puesto de mercado con frutas y verduras frescas bajo luz natural.",
-    bio:
-      "Periodista especializada en mercados municipales de Sevilla.",
-    location: "Sevilla · Triana",
-    website: "mercadosvivos.es",
-    joined: "Se unió en abril de 2017",
-    stats: {
-      following: 140,
-      followers: 6100,
-      posts: 268,
-      highlights: 4,
-    },
-    highlights: [
-      "Serie de crónicas sobre mercados de barrio",
-    ],
-    mutualConnections: [],
-    recommendedProfiles: [],
-    timeline: [],
-  },
-
-  "@reporterokm0": {
-    id: "raul-pacheco",
-    displayName: "Raúl Pacheco",
-    handle: "@ReporteroKM0",
-    initials: "RP",
-    avatarUrl:
-      "https://images.unsplash.com/photo-1525130413817-d45c1d127c42?auto=format&fit=crop&w=200&q=80",
-    isVerified: false,
-    avatarColor: "#f97316",
-    coverImage:
-      "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80",
-    coverAlt:
-      "Vehículo de emergencias junto a un cruce urbano al anochecer.",
-    bio:
-      "Técnico de emergencias que analiza operativos de protección civil.",
-    location: "Madrid · Km 0",
-    website: null,
-    joined: "Se unió en febrero de 2015",
-    stats: {
-      following: 220,
-      followers: 15800,
-      posts: 534,
-      highlights: 9,
-    },
-    highlights: [
-      "Cobertura de simulacros de emergencias en grandes ciudades",
-    ],
-    mutualConnections: [],
-    recommendedProfiles: [],
-    timeline: [],
-  },
-
-  "@notasdeteatro": {
-    id: "sandra-delgado",
-    displayName: "Sandra Delgado",
-    handle: "@NotasDeTeatro",
-    initials: "SD",
-    avatarUrl:
-      "https://images.unsplash.com/photo-1528892952291-009c663ce843?auto=format&fit=crop&w=200&q=80",
-    isVerified: false,
-    avatarColor: "#a855f7",
-    coverImage:
-      "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80",
-    coverAlt:
-      "Escenario de teatro con telón rojo y focos encendidos.",
-    bio:
-      "Crítica de artes escénicas y programadora independiente.",
-    location: "Barcelona · Gràcia",
-    website: "notasdeteatro.net",
-    joined: "Se unió en septiembre de 2013",
-    stats: {
-      following: 310,
-      followers: 12900,
-      posts: 742,
-      highlights: 16,
-    },
-    highlights: [
-      "Cobertura de festivales de teatro independiente",
-    ],
-    mutualConnections: [],
-    recommendedProfiles: [],
-    timeline: [],
-  },
-
-  "@huertoenazotea": {
-    id: "oscar-benitez",
-    displayName: "Óscar Benítez",
-    handle: "@HuertoEnAzotea",
-    initials: "OB",
-    avatarUrl:
-      "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=200&q=80",
-    isVerified: false,
-    avatarColor: "#22c55e",
-    coverImage:
-      "https://images.unsplash.com/photo-1469796466635-455ede028aca?auto=format&fit=crop&w=1200&q=80",
-    coverAlt:
-      "Azotea con huerto urbano y vistas de edificios al fondo.",
-    bio:
-      "Consultor en agricultura urbana y eficiencia hídrica.",
-    location: "València · Extramurs",
-    website: "huertoenazotea.es",
-    joined: "Se unió en mayo de 2016",
-    stats: {
-      following: 190,
-      followers: 8400,
-      posts: 391,
-      highlights: 8,
-    },
-    highlights: [
-      "Guía de riegos eficientes para huertos urbanos",
-    ],
-    mutualConnections: [],
-    recommendedProfiles: [],
-    timeline: [],
-  },
 };
 
 // Perfil que utiliza la navegación lateral cuando la persona usuaria pulsa el
@@ -1098,5 +804,53 @@ export function getProfileByHandle(handle, fallbackProfile = {}) {
     mutualConnections: fallbackProfile.mutualConnections || [],
     recommendedProfiles: fallbackProfile.recommendedProfiles || [],
     timeline: fallbackProfile.timeline || [],
-  };
+  "@agenciaglobal": { id: "agenciaglobal", displayName: "Agencia Global", handle: "@agenciaglobal", initials: "AG", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@radardeportivo": { id: "radardeportivo", displayName: "Radar Deportivo", handle: "@radardeportivo", initials: "RD", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@investigacionciudadana": { id: "investigacionciudadana", displayName: "Investigación Ciudadana", handle: "@investigacionciudadana", initials: "IC", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@clima_directo": { id: "clima_directo", displayName: "Clima en Directo", handle: "@clima_directo", initials: "CE", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@tecnofiles": { id: "tecnofiles", displayName: "TecnoFiles", handle: "@tecnofiles", initials: "T", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@culturaurbana": { id: "culturaurbana", displayName: "Cultura Urbana", handle: "@culturaurbana", initials: "CU", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@laracampos": { id: "laracampos", displayName: "Lara Campos", handle: "@laracampos", initials: "LC", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@datahub_energy": { id: "datahub_energy", displayName: "DataHub Energy", handle: "@datahub_energy", initials: "DE", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@maria_grid": { id: "maria_grid", displayName: "María Grid", handle: "@maria_grid", initials: "MG", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@ec_publica": { id: "ec_publica", displayName: "Economía Pública", handle: "@ec_publica", initials: "EP", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@gabrielstream": { id: "gabrielstream", displayName: "Gabriel S.", handle: "@gabrielstream", initials: "GS", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@an_brussels": { id: "an_brussels", displayName: "Analítica Bruselas", handle: "@an_brussels", initials: "AB", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@foro_ener": { id: "foro_ener", displayName: "Foro Energético", handle: "@foro_ener", initials: "FE", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@psinfiltro": { id: "psinfiltro", displayName: "Periodismo Sin Filtro", handle: "@psinfiltro", initials: "PS", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@almacena_datos": { id: "almacena_datos", displayName: "Almacena Datos", handle: "@almacena_datos", initials: "AD", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@helenapitlane": { id: "helenapitlane", displayName: "Helena PitLane", handle: "@helenapitlane", initials: "HP", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@tobiracing": { id: "tobiracing", displayName: "Tobias Analytics", handle: "@tobiracing", initials: "TA", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@boxeslatam": { id: "boxeslatam", displayName: "Boxes Latam", handle: "@boxeslatam", initials: "BL", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@pitwall_ing": { id: "pitwall_ing", displayName: "Ingeniera PitWall", handle: "@pitwall_ing", initials: "IP", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@mlaposta": { id: "mlaposta", displayName: "Marcos L.", handle: "@mlaposta", initials: "ML", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@racingdata": { id: "racingdata", displayName: "Racing Data", handle: "@racingdata", initials: "RD", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@mapasurbanos": { id: "mapasurbanos", displayName: "Mapas Urbanos", handle: "@mapasurbanos", initials: "MU", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@geolab_io": { id: "geolab_io", displayName: "GeoLab", handle: "@geolab_io", initials: "G", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@irene_housing": { id: "irene_housing", displayName: "Irene Housing", handle: "@irene_housing", initials: "IH", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@frentevecinal": { id: "frentevecinal", displayName: "Frente Vecinal", handle: "@frentevecinal", initials: "FV", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@obsalquiler": { id: "obsalquiler", displayName: "Observatorio Alquiler", handle: "@obsalquiler", initials: "OA", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@nurireporter": { id: "nuriReporter", displayName: "Nuria Reporter", handle: "@nuriReporter", initials: "NR", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@datos_turismo": { id: "datos_turismo", displayName: "Datos Turismo", handle: "@datos_turismo", initials: "DT", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@meteoourense": { id: "meteoourense", displayName: "Meteo Ourense", handle: "@meteoourense", initials: "MO", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@alertas_gal": { id: "alertas_gal", displayName: "Alertas Galicia", handle: "@alertas_gal", initials: "AG", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@camilatrafic": { id: "camilatrafic", displayName: "Camila Tráfico", handle: "@camilatrafic", initials: "CT", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@dgt_noroeste": { id: "dgt_noroeste", displayName: "DGT Noroeste", handle: "@dgt_noroeste", initials: "DN", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@edumeteo": { id: "edumeteo", displayName: "Edu Meteo", handle: "@edumeteo", initials: "EM", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@radarcastilla": { id: "radarcastilla", displayName: "Radar Castilla", handle: "@radarcastilla", initials: "RC", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@meteolugo": { id: "meteolugo", displayName: "Meteo Lugo", handle: "@meteolugo", initials: "ML", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@noeliacodes": { id: "noeliacodes", displayName: "Noelia Codes", handle: "@noeliacodes", initials: "NC", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@legaltechnow": { id: "legaltechnow", displayName: "LegalTech Now", handle: "@legaltechnow", initials: "LN", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@streaming_ins": { id: "streaming_ins", displayName: "Streaming Insider", handle: "@streaming_ins", initials: "SI", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@martech_club": { id: "martech_club", displayName: "MarTech Club", handle: "@martech_club", initials: "MC", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@javier_mod": { id: "javier_mod", displayName: "Javi Moderador", handle: "@javier_mod", initials: "JM", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@iapolicies": { id: "iapolicies", displayName: "IA Policies", handle: "@iapolicies", initials: "IP", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@agenda_indie": { id: "agenda_indie", displayName: "Agenda Indie", handle: "@agenda_indie", initials: "AI", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@ticketradar": { id: "ticketradar", displayName: "Ticket Radar", handle: "@ticketradar", initials: "TR", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@lupeenvivo": { id: "lupeenvivo", displayName: "Lupe en Vivo", handle: "@lupeenvivo", initials: "LE", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@culturajoven": { id: "culturajoven", displayName: "Cultura Joven", handle: "@culturajoven", initials: "CJ", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@mapafestival": { id: "mapafestival", displayName: "Mapa Festival", handle: "@mapafestival", initials: "MF", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@santiagocrew": { id: "santiagocrew", displayName: "Santiago Crew", handle: "@santiagocrew", initials: "SC", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@archivosonidos": { id: "archivosonidos", displayName: "Archivo Sonidos", handle: "@archivosonidos", initials: "AS", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+};
 }
