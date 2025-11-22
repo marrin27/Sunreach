@@ -58,7 +58,7 @@ function SubscriptionBar({
           className={styles.subscriptionAllButton}
           onClick={onOpenAll}
         >
-          <i className="fa-solid fa-rectangle-list" aria-hidden="true"></i>
+          <i className="fa-solid fa-user-check" aria-hidden="true"></i>
           <span>Siguiendo</span>
         </button>
       </div>
@@ -114,7 +114,7 @@ function SubscriptionBar({
         className={styles.subscriptionAllButton}
         onClick={onOpenAll}
       >
-        <i className="fa-solid fa-rectangle-list" aria-hidden="true"></i>
+        <i className="fa-solid fa-user-check" aria-hidden="true"></i>
         <span>Siguiendo</span>
       </button>
     </div>
