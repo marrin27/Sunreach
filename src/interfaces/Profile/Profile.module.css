@@ -13,6 +13,14 @@
   min-height: 0;
 }
 
+.stickyActions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+
 /* El buscador queda pegado a las tarjetas del panel lateral. */
 .asideSearch {
   margin-bottom: 0;

@@ -77,8 +77,28 @@ export default function ProfilePage({
   // Determina si se ha abierto el panel de detalle para condicionar los efectos
   // del scroll y ocultar el timeline cuando la conversación toma el control.
   const isDetailOpen = selectedPostId != null;
+  const actionsRef = useRef(null);
+  const [actionsShouldStick, setActionsShouldStick] = useState(false);
 
-  
+  useEffect(() => {
+  const node = actionsRef.current;
+  if (!node) return;
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      // Si NO es visible → activamos modo sticky
+      setActionsShouldStick(!entry.isIntersecting);
+    },
+    {
+      root: scrollContainerRef.current,
+      threshold: 0,
+    }
+  );
+
+  observer.observe(node);
+  return () => observer.disconnect();
+}, []);
+
   // Normalizamos el identificador para garantizar que todas las rutas internas
   // utilizan el mismo formato de manejos (con @ y en minúsculas).
   const normalizedHandle = useMemo(
@@ -810,6 +830,71 @@ export default function ProfilePage({
                       <span className={styles.headerTitle}>{profile.displayName}</span>
                       <span className={styles.headerHandle}>{profile.handle}</span>
                     </div>
+
+                    {actionsShouldStick && (
+                    <div className={styles.stickyActions}>
+                          {isProfileNavActive ? (
+                            <button
+                              type="button"
+                              className={styles.editProfileButton}
+                              onClick={handleOpenEditModal}
+                            >
+                              <i className="fa-solid fa-pen" aria-hidden="true"></i> Editar perfil
+                            </button>
+                          ) : (
+                            <>
+                              <button
+                                type="button"
+                                className={styles.iconButton}
+                                aria-label="Activar notificaciones del perfil"
+                                title="Notificar nuevas publicaciones"
+                                onClick={handleToggleNotifications}
+                                data-active={notificationsEnabled}
+                              >
+                                <i
+                                  className={`fa-solid ${
+                                    notificationsEnabled ? "fa-bell" : "fa-bell-slash"
+                                  }`}
+                                  aria-hidden="true"
+                                ></i>
+                              </button>
+
+                              <button
+                                type="button"
+                                className={styles.followButton}
+                                onClick={handleToggleFollow}
+                                data-following={isFollowing}
+                                aria-label={
+                                  isFollowing
+                                    ? `Dejar de seguir a ${profileDisplayName}`
+                                    : `Seguir a ${profileDisplayName}`
+                                }
+                              >
+                                {/* Etiqueta dinámica que muestra "Siguiendo" por defecto y "Dejar de seguir" al interactuar. */}
+                                <span
+                                  className={styles.followButtonLabelDefault}
+                                  aria-hidden="true"
+                                >
+                                  {isFollowing ? "Siguiendo" : "Seguir"}
+                                </span>
+                                {isFollowing ? (
+                                  <span
+                                    className={styles.followButtonLabelHover}
+                                    aria-hidden="true"
+                                  >
+                                    Dejar de seguir
+                                  </span>
+                                ) : null}
+                                <span className={avatarIndicatorStyles.visuallyHidden}>
+                                  {isFollowing
+                                    ? `Dejar de seguir a ${profileDisplayName}`
+                                    : `Seguir a ${profileDisplayName}`}
+                                </span>
+                              </button>
+                            </>
+                          )}
+                        </div>
+                  )}
                   </header>
 
                   <header className={styles.profileHero}>
@@ -823,7 +908,7 @@ export default function ProfilePage({
                     </div>
 
                     <div className={styles.profileSummary}>
-                      <div className={styles.summaryHeader}>
+                      <div className={styles.summaryHeader} ref={actionsRef}>
                         <div className={styles.avatarContainer}>
                           {profile.avatarUrl ? (
                             <img
