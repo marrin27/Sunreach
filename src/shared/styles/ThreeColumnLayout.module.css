@@ -19,7 +19,7 @@
    * Dejamos que la columna principal determine su altura de forma natural
    * para que continúe desplazándose cuando el aside ya no tenga contenido.
    */
-  margin-top: calc(-1 * var(--layout-offset, 8px));
+  margin-top: 0;   /* La columna main empieza EXACTAMENTE en el top */
   padding-top: 0;
 }
 
