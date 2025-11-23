@@ -1,0 +1,175 @@
+.addNewsPage {
+  min-height: 0;
+}
+
+.addNewsLayout {
+  min-height: 100vh;
+}
+
+.contentArea {
+  background-color: #ffffff;
+}
+
+.searchResults {
+  min-height: 0;
+}
+
+.resultsScrollArea {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: visible;
+}
+
+.resultsScrollLocked {
+  overflow: visible;
+}
+
+.resultsSticky {
+  position: sticky;
+  top: var(--layout-offset, 0px);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background-color: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.searchHeader {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+}
+
+.backButton {
+  --icon-button-size: 42px;
+  --icon-button-icon-size: 1.1rem;
+}
+
+.filterButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  color: var(--primary-color);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.filterButton:hover,
+.filterButton:focus-visible {
+  border-color: rgba(37, 99, 235, 0.35);
+  outline: none;
+}
+
+.searchField {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: #f8fafc;
+  color: var(--primary-color);
+}
+
+.searchField input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 1rem;
+  color: inherit;
+}
+
+.resultsBody {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+}
+
+.resultsHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.resultsHeadline {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.listLabel {
+  font-size: 0.95rem;
+  color: var(--muted-text);
+  margin: 0;
+}
+
+.resultsNav {
+  display: flex;
+  gap: 24px;
+  margin-left: auto;
+  align-self: flex-start;
+}
+
+.sectionTitle {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--primary-color);
+  margin: 0;
+}
+
+.queryLabel {
+  font-size: 0.95rem;
+  color: var(--muted-text);
+  margin: 0;
+}
+
+.postsList {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.postsList > li {
+  margin: 0;
+}
+
+.emptyState {
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--muted-text);
+  border: 1px dashed rgba(15, 23, 42, 0.12);
+  border-radius: 18px;
+}
+
+.resultsDetail {
+  margin-top: 12px;
+}
+
+.asideSearch {
+  margin-bottom: 20px;
+}
+
+.rightRail {
+  gap: 16px;
+}

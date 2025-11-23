@@ -22,6 +22,7 @@ import { LISTS_FEATURED_SOURCES, LISTS_OVERVIEW } from "./Listas.data";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import ListDetail from "./ListDetail";
 import { LIMITS } from "../../shared/config/constants";
+import AddNewsToListView from "./AddNewsToList";
 
 function buildListsIndex(lists = []) {
   return lists.reduce((map, list) => {
@@ -76,6 +77,8 @@ export default function ListasPage({
     description: "",
     visibility: "public",
   });
+
+  const [addingNewsForList, setAddingNewsForList] = useState(null);
 
   // Estado del modal de confirmación
   const [deleteConfirmList, setDeleteConfirmList] = useState(null);
@@ -391,6 +394,12 @@ export default function ListasPage({
 
   const handleAddNewsToList = (_list) => {
     setOpenMenuListId(null);
+    rememberSnapshot();
+    setAddingNewsForList(_list ?? activeList ?? null);
+  };
+
+  const handleCloseAddNewsView = () => {
+    setAddingNewsForList(null);
   };
 
   const handleConfirmDelete = () => {
@@ -442,6 +451,23 @@ export default function ListasPage({
   ]
     .filter(Boolean)
     .join(" ");
+
+  if (addingNewsForList) {
+    return (
+      <AddNewsToListView
+        activeSection={activeSection}
+        targetList={addingNewsForList}
+        onBack={handleCloseAddNewsView}
+        onNavigateSection={handleNavigate}
+        onLogout={handleLogout}
+        onRequestAddNews={handleAddNews}
+        onSubmitGlobalSearch={onSubmitGlobalSearch}
+        onOpenProfile={onOpenProfile}
+        trends={topExploreTrends}
+        featuredSources={featuredSources}
+      />
+    );
+  }
 
   return (
     <div className={`${layoutStyles.page} ${styles.listsPage}`}>
