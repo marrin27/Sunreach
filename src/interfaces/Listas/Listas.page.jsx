@@ -484,52 +484,40 @@ export default function ListasPage({
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
         >
           <div className={threeColumnStyles.threeColumnMain}>
-            {addingNewsForList ? (
-              <section className={styles.listsMain} aria-label="Añadir noticia a una lista">
-                <div className={styles.listsColumn}>
-                  <AddNewsToListView
-                    targetList={addingNewsForList}
-                    onBack={handleCloseAddNewsView}
-                    onOpenProfile={onOpenProfile}
-                  />
-                </div>
-              </section>
-            ) : (
-              <section className={styles.listsMain} aria-label="Listas guardadas">
-                <div className={styles.listsColumn}>
-                  <div className={scrollAreaClassName} ref={scrollContainerRef}>
-                    {selectedPost ? (
-                      <PostDetailPanel
-                        className={styles.postDetailPanel}
-                        post={selectedPost}
-                        onBack={handleClosePostDetail}
-                        backButtonAriaLabel="Volver a la lista"
-                        postComponentProps={{ onOpenProfile }}
-                      />
-                    ) : activeList ? (
-                      <ListDetail
-                        list={activeList}
-                        onBack={handleBackToOverview}
-                        onSelectPost={handleSelectPost}
-                        onOpenProfile={onOpenProfile}
-                        onOpenMenu={handleToggleListMenu}
-                        onEditList={handleEditList}
-                        onDeleteList={handleDeleteList}
-                        onRemoveSavedList={handleRemoveSavedList}
-                        onAddNewsToList={handleAddNewsToList}
-                        openMenuListId={openMenuListId}
-                      />
-                    ) : (
-                      <div className={styles.listsOverview}>
-                        <div className={styles.listsGrid}>
-                          {lists.map(list => renderListPreview(list))}
-                        </div>
+            <section className={styles.listsMain} aria-label="Listas guardadas">
+              <div className={styles.listsColumn}>
+                <div className={scrollAreaClassName} ref={scrollContainerRef}>
+                  {selectedPost ? (
+                    <PostDetailPanel
+                      className={styles.postDetailPanel}
+                      post={selectedPost}
+                      onBack={handleClosePostDetail}
+                      backButtonAriaLabel="Volver a la lista"
+                      postComponentProps={{ onOpenProfile }}
+                    />
+                  ) : activeList ? (
+                    <ListDetail
+                      list={activeList}
+                      onBack={handleBackToOverview}
+                      onSelectPost={handleSelectPost}
+                      onOpenProfile={onOpenProfile}
+                      onOpenMenu={handleToggleListMenu}
+                      onEditList={handleEditList}
+                      onDeleteList={handleDeleteList}
+                      onRemoveSavedList={handleRemoveSavedList}
+                      onAddNewsToList={handleAddNewsToList}
+                      openMenuListId={openMenuListId}
+                    />
+                  ) : (
+                    <div className={styles.listsOverview}>
+                      <div className={styles.listsGrid}>
+                        {lists.map(list => renderListPreview(list))}
                       </div>
-                    )}
-                  </div>
+                    </div>
+                  )}
                 </div>
-              </section>
-            )}
+              </div>
+            </section>
           </div>
 
           <aside className={`${threeColumnStyles.threeColumnAside} ${styles.asideRail}`.trim()}>
