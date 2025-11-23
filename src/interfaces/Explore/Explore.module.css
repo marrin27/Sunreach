@@ -30,7 +30,7 @@
   border-radius: 0;
   background-color: #ffffff;
   box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
-  --sticky-header-offset: var(--layout-offset, 0px);
+  --sticky-header-offset: 0px;
   --explore-header-height: 76px;
 }
 

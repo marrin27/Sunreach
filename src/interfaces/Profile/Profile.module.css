@@ -40,7 +40,7 @@
    * Mantiene sincronizado el offset vertical de todos los elementos pegajosos
    * del perfil con el layout principal para evitar saltos al hacer scroll.
    */
-  --sticky-header-offset: var(--layout-offset, 0px);
+  --sticky-header-offset: 0px;
   /* Altura base de la barra superior para reutilizarla al fijar herramientas. */
   --profile-header-height: 76px;
 }

@@ -88,7 +88,7 @@
   box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
   max-width: 840px;
   width: 100%;
-  --sticky-header-offset: var(--layout-offset, 0px);
+  --sticky-header-offset: 0px;
   --feed-header-height: 72px;
 }
 

@@ -6,7 +6,7 @@
   margin-inline: auto;
   width: 100%;
   min-height: 0;
-  --sticky-header-offset: var(--layout-offset, 0px);
+  --sticky-header-offset: 0px;
   --detail-header-height: 112px;
   --detail-header-safe-area: var(--detail-header-height, 112px);
   border-left: 1px solid var(--border-color);
@@ -18,7 +18,7 @@
 
 .detailHeader {
   position: sticky;
-  top: var(--sticky-header-offset, 0px);
+  top: 0px;
   z-index: 7;
   display: flex;
   align-items: center;
