@@ -373,21 +373,17 @@
 
 /* Herramientas adheridas justo debajo de la cabecera resumida. */
 .profileTools {
-  position: sticky;
   /*
    * La bandeja de herramientas queda inmediatamente después de la barra de
    * título reutilizando la altura declarada para mantener una separación fija.
    */
-  top: calc(
-    var(--sticky-header-offset, var(--layout-offset, 0px)) +
-      var(--profile-header-height, 76px)
-  );
-  z-index: 5;
+  top: auto;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   gap: 0;
   background-color: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(12px);
+  backdrop-filter: none;
 }
 
 .searchRow {
