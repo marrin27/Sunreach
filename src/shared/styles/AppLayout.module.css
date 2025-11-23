@@ -19,7 +19,7 @@
 .layout {
   --sidebar-width: 264px;
   --layout-gap: 16px;
-  --layout-offset: 8px;
+  --layout-offset: 0px;
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   gap: var(--layout-gap);
