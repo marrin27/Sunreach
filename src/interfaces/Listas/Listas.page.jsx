@@ -319,7 +319,6 @@ export default function ListasPage({
                   <p
                     className={styles.previewExcerpt}
                     style={{
-                      ["--preview-lines"]: previewLineClamp,
                       WebkitLineClamp: previewLineClamp,
                     }}
                   >
