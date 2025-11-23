@@ -319,7 +319,6 @@ export default function ListasPage({
                   <p
                     className={styles.previewExcerpt}
                     style={{
-                      ["--preview-lines"]: previewLineClamp,
                       WebkitLineClamp: previewLineClamp,
                     }}
                   >
@@ -451,6 +450,23 @@ export default function ListasPage({
   ]
     .filter(Boolean)
     .join(" ");
+
+  if (addingNewsForList) {
+    return (
+      <AddNewsToListView
+        activeSection={activeSection}
+        targetList={addingNewsForList}
+        onBack={handleCloseAddNewsView}
+        onNavigateSection={handleNavigate}
+        onLogout={handleLogout}
+        onRequestAddNews={handleAddNews}
+        onSubmitGlobalSearch={onSubmitGlobalSearch}
+        onOpenProfile={onOpenProfile}
+        trends={topExploreTrends}
+        featuredSources={featuredSources}
+      />
+    );
+  }
 
   return (
     <div className={`${layoutStyles.page} ${styles.listsPage}`}>
