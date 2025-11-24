@@ -1,7 +1,6 @@
 import {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -13,17 +12,23 @@ import { LIMITS } from "../../../shared/config/constants";
 import { TabsNav } from "../../../components/TabsNav";
 import IconButton from "../../../components/IconButton";
 import { Post } from "../../../components/Post";
-import { PostDetailPanel } from "../../../components/PostDetailPanel";
 
+/**
+ * Vista de "Añadir noticias a una lista".
+ * Esta versión está adaptada para integrarse correctamente en Listas.page.jsx,
+ * usando su propio scroll-container interno pero sin interferir con el scroll
+ * principal del layout de tres columnas.
+ */
 export default function AddNewsToListView({
   targetList,
   onBack,
   onOpenProfile,
+  onSelectPost,
 }) {
   const [searchValue, setSearchValue] = useState("");
   const [submittedQuery, setSubmittedQuery] = useState("");
   const [activeTab, setActiveTab] = useState("top");
-  const [selectedPostId, setSelectedPostId] = useState(null);
+
   const resultsScrollRef = useRef(null);
   const latestScrollTopRef = useRef(0);
 
@@ -34,114 +39,38 @@ export default function AddNewsToListView({
   const activeResultSet = useMemo(() => {
     const dataset = datasetByMode[activeTab] ?? datasetByMode.top;
     const limitedPosts = (dataset.posts ?? []).slice(0, LIMITS.searchResultsMaxPosts);
-
-    return {
-      ...dataset,
-      posts: limitedPosts,
-    };
+    return { ...dataset, posts: limitedPosts };
   }, [activeTab, datasetByMode]);
 
-  const selectedPost = useMemo(() => {
-    if (!selectedPostId) return null;
-
-    const activeMatch = (activeResultSet.posts ?? []).find(
-      (post) => post.id === selectedPostId
-    );
-    if (activeMatch) return activeMatch;
-
-    return (
-      Object.values(datasetByMode)
-        .flatMap((set) => set.posts ?? [])
-        .find((post) => post.id === selectedPostId) ?? null
-    );
-  }, [activeResultSet, datasetByMode, selectedPostId]);
-
+  // Reset pestaña al hacer nueva búsqueda
   useEffect(() => {
     setActiveTab("top");
-    setSelectedPostId(null);
+    latestScrollTopRef.current = 0;
+    const node = resultsScrollRef.current;
+    if (node) node.scrollTop = 0;
   }, [submittedQuery]);
 
+  // Borrar query cuando borras el campo
   useEffect(() => {
     if (searchValue.trim() === "" && submittedQuery !== "") {
       setSubmittedQuery("");
     }
   }, [searchValue, submittedQuery]);
 
-  useEffect(() => {
-    if (selectedPost) {
-      return undefined;
-    }
-
-    const node = resultsScrollRef.current;
-    if (!node) return undefined;
-
-    const handleScroll = () => {
-      latestScrollTopRef.current = node.scrollTop;
-    };
-
-    node.addEventListener("scroll", handleScroll, { passive: true });
-    latestScrollTopRef.current = node.scrollTop ?? 0;
-
-    return () => node.removeEventListener("scroll", handleScroll);
-  }, [selectedPost]);
-
-  useLayoutEffect(() => {
-    if (selectedPost) return undefined;
-
-    const node = resultsScrollRef.current;
-    if (!node) return undefined;
-
-    const targetScrollTop = latestScrollTopRef.current ?? 0;
-    const currentScrollTop = node.scrollTop ?? 0;
-
-    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
-      return undefined;
-    }
-
-    const previousBehavior = node.style.scrollBehavior;
-    node.style.scrollBehavior = "auto";
-    node.scrollTop = targetScrollTop;
-    node.style.scrollBehavior = previousBehavior;
-
-    return undefined;
-  }, [selectedPost]);
-
   const handleSubmit = (event) => {
     event.preventDefault();
     setSubmittedQuery(searchValue.trim());
   };
 
-  const handleTabChange = (tabId) => {
-    setActiveTab(tabId);
-  };
-
-  const handleSelectPost = (post) => {
-    if (!post) return;
-
-    latestScrollTopRef.current =
-      resultsScrollRef.current?.scrollTop ?? latestScrollTopRef.current;
-    setSelectedPostId(post.id);
-  };
-
-  const handleClosePostDetail = () => {
-    setSelectedPostId(null);
-  };
-
   const handleOpenProfile = useCallback(
     (profileData) => {
-      if (typeof onOpenProfile !== "function" || !profileData) {
-        return;
-      }
-
+      if (!onOpenProfile || !profileData) return;
       onOpenProfile(profileData);
     },
     [onOpenProfile]
   );
 
-  const resultsScrollClassName = [styles.resultsScrollArea];
-  if (selectedPost) {
-    resultsScrollClassName.push(styles.resultsScrollLocked);
-  }
+  const scrollClasses = [styles.resultsScrollArea].join(" ");
 
   const listHeadline = targetList?.name
     ? `Añadir a "${targetList.name}"`
@@ -152,8 +81,10 @@ export default function AddNewsToListView({
     : "Mostrando publicaciones de tu perfil";
 
   return (
-    <section className={styles.searchResults} aria-label="Añadir a una lista">
-      <div className={resultsScrollClassName.join(" ")} ref={resultsScrollRef}>
+    <section className={styles.searchResults} aria-label="Añadir noticias a una lista">
+      <div className={scrollClasses} ref={resultsScrollRef}>
+        
+        {/* HEADER FIJO */}
         <div className={styles.resultsSticky}>
           <form
             className={`${styles.searchRow} ${styles.searchHeader}`.trim()}
@@ -180,12 +111,13 @@ export default function AddNewsToListView({
                 aria-label="Buscar noticias"
                 value={searchValue}
                 maxLength={LIMITS.searchMaxLength}
-                onChange={(event) => setSearchValue(event.target.value)}
+                onChange={(e) => setSearchValue(e.target.value)}
               />
             </label>
           </form>
         </div>
 
+        {/* CUERPO */}
         <div className={styles.resultsBody}>
           <header className={styles.resultsHeader}>
             <div className={styles.resultsHeadline}>
@@ -198,41 +130,28 @@ export default function AddNewsToListView({
               className={styles.resultsNav}
               tabs={addNewsTabs}
               activeTab={activeTab}
-              onTabChange={handleTabChange}
+              onTabChange={setActiveTab}
             />
           </header>
 
-          {selectedPost ? (
-            <PostDetailPanel
-              post={selectedPost}
-              className={styles.resultsDetail}
-              onBack={handleClosePostDetail}
-              backButtonAriaLabel="Volver al listado"
-              postComponentProps={{ onOpenProfile: handleOpenProfile }}
-            />
-          ) : null}
-
-          {!selectedPost && activeResultSet.posts.length > 0 ? (
+          {/* LISTADO DE POSTS */}
+          {activeResultSet.posts.length > 0 ? (
             <section aria-label="Publicaciones disponibles">
               <ul className={styles.postsList}>
                 {activeResultSet.posts.map((post) => (
                   <li key={post.id}>
                     <Post
                       post={post}
-                      onSelect={handleSelectPost}
+                      onSelect={() => onSelectPost?.(post)}
                       onOpenProfile={handleOpenProfile}
                     />
                   </li>
                 ))}
               </ul>
             </section>
-          ) : null}
-
-          {!selectedPost && activeResultSet.posts.length === 0 ? (
-            <p className={styles.emptyState}>
-              No hay publicaciones para mostrar todavía.
-            </p>
-          ) : null}
+          ) : (
+            <p className={styles.emptyState}>No hay publicaciones para mostrar todavía.</p>
+          )}
         </div>
       </div>
     </section>

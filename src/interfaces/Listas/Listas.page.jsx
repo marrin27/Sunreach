@@ -55,6 +55,7 @@ export default function ListasPage({
 }) {
   const scrollContainerRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop ?? 0);
+
   const [lists, setLists] = useState(() =>
     LISTS_OVERVIEW.slice(0, LIMITS.listsMaxCount).map((list) => ({
       ...list,
@@ -64,9 +65,13 @@ export default function ListasPage({
     }))
   );
   const listsById = useMemo(() => buildListsIndex(lists), [lists]);
+
   const [activeListId, setActiveListId] = useState(initialActiveListId);
   const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
- 
+
+  // Detalle de posts cuando estás en "Añadir noticias a lista"
+  const [selectedAddNewsPost, setSelectedAddNewsPost] = useState(null);
+
   // Estado del menú contextual
   const [openMenuListId, setOpenMenuListId] = useState(null);
 
@@ -84,7 +89,6 @@ export default function ListasPage({
   const [deleteConfirmList, setDeleteConfirmList] = useState(null);
   const [removeSavedConfirmList, setRemoveSavedConfirmList] = useState(null);
 
-  // Estado del menú contextual
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const featuredSources = useMemo(() => LISTS_FEATURED_SOURCES, []);
 
@@ -92,9 +96,72 @@ export default function ListasPage({
   const selectedPost =
     activeList?.posts?.find((post) => post.id === selectedPostId) ?? null;
 
-  useLayoutEffect(() => {
+  // Mantiene la posición conocida alineada con la prop inicial cada vez que se actualiza.
+  useEffect(() => {
+    latestScrollTopRef.current = initialScrollTop ?? 0;
+  }, [initialScrollTop]);
+
+  // Construye un snapshot reutilizable de la posición y permite almacenarlo en la app.
+  const rememberSnapshot = useCallback(
+    (overrides = {}) => {
+      const node = scrollContainerRef.current;
+      const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
+      const snapshot = {
+        scrollTop: currentScrollTop,
+        activeListId,
+        selectedPostId,
+        addingNewsForList: addingNewsForList?.id ?? null,
+        ...overrides,
+      };
+
+      latestScrollTopRef.current = currentScrollTop;
+      if (typeof onRememberState === "function") {
+        onRememberState(snapshot);
+      }
+      return snapshot;
+    },
+    [activeListId, addingNewsForList, onRememberState, selectedPostId]
+  );
+
+  // Guarda la última posición conocida al desmontar la vista de listas.
+  useEffect(() => {
+    return () => {
+      rememberSnapshot();
+    };
+  }, [rememberSnapshot]);
+
+  // Observa el desplazamiento mientras no hay ningún detalle abierto.
+  useEffect(() => {
     const node = scrollContainerRef.current;
     if (!node) return undefined;
+
+    // Si hay un detalle, no actualizamos la posición almacenada.
+    if (selectedPost || selectedAddNewsPost) {
+      return undefined;
+    }
+
+    const handleScroll = () => {
+      latestScrollTopRef.current = node.scrollTop ?? 0;
+    };
+
+    node.addEventListener("scroll", handleScroll, { passive: true });
+    latestScrollTopRef.current = node.scrollTop ?? latestScrollTopRef.current ?? 0;
+
+    return () => {
+      node.removeEventListener("scroll", handleScroll);
+    };
+  }, [selectedPost, selectedAddNewsPost]);
+
+  // Restaura la posición almacenada cuando vuelve a estar visible la lista o la vista de AddNews.
+  useLayoutEffect(() => {
+    if (selectedPost || selectedAddNewsPost) {
+      return undefined;
+    }
+
+    const node = scrollContainerRef.current;
+    if (!node) {
+      return undefined;
+    }
 
     const targetScrollTop = initialScrollTop ?? 0;
     const currentScrollTop = node.scrollTop ?? 0;
@@ -111,49 +178,7 @@ export default function ListasPage({
     latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
 
     return undefined;
-  }, [initialScrollTop]);
-
-  useEffect(() => {
-    const node = scrollContainerRef.current;
-    if (!node) return undefined;
-
-    const handleScroll = () => {
-      latestScrollTopRef.current = node.scrollTop ?? 0;
-    };
-
-    node.addEventListener("scroll", handleScroll, { passive: true });
-    latestScrollTopRef.current = node.scrollTop ?? initialScrollTop ?? 0;
-
-    return () => node.removeEventListener("scroll", handleScroll);
-  }, [initialScrollTop]);
-
-  const rememberSnapshot = useCallback(
-    (overrides = {}) => {
-      const node = scrollContainerRef.current;
-      const snapshot = {
-        scrollTop: node?.scrollTop ?? latestScrollTopRef.current ?? 0,
-        activeListId,
-        selectedPostId,
-        ...overrides,
-      };
-
-      if (typeof onRememberState === "function") {
-        onRememberState(snapshot);
-      }
-      return snapshot;
-    },
-    [activeListId, onRememberState, selectedPostId]
-  );
-
-  useEffect(() => {
-    rememberSnapshot();
-  }, [activeListId, rememberSnapshot, selectedPostId]);
-
-  useEffect(() => {
-    return () => {
-      rememberSnapshot();
-    };
-  }, [rememberSnapshot]);
+  }, [initialScrollTop, selectedPost, selectedAddNewsPost]);
 
   const handleNavigate = (section) => {
     rememberSnapshot();
@@ -174,18 +199,32 @@ export default function ListasPage({
     setOpenMenuListId(null);
     setActiveListId(listId);
     setSelectedPostId(null);
+    setAddingNewsForList(null);
+    setSelectedAddNewsPost(null);
+
     const node = scrollContainerRef.current;
     if (node) {
       node.scrollTop = 0;
     }
-    rememberSnapshot({ activeListId: listId, selectedPostId: null, scrollTop: 0 });
+    rememberSnapshot({
+      activeListId: listId,
+      selectedPostId: null,
+      addingNewsForList: null,
+      scrollTop: 0,
+    });
   };
 
   const handleBackToOverview = () => {
     setOpenMenuListId(null);
     setActiveListId(null);
     setSelectedPostId(null);
-    rememberSnapshot({ activeListId: null, selectedPostId: null });
+    setAddingNewsForList(null);
+    setSelectedAddNewsPost(null);
+    rememberSnapshot({
+      activeListId: null,
+      selectedPostId: null,
+      addingNewsForList: null,
+    });
   };
 
   const handleSelectPost = (post) => {
@@ -197,6 +236,31 @@ export default function ListasPage({
   const handleClosePostDetail = () => {
     setSelectedPostId(null);
     rememberSnapshot({ selectedPostId: null });
+  };
+
+  const handleAddNewsToList = (_list) => {
+    setOpenMenuListId(null);
+    const target = _list ?? activeList ?? null;
+    rememberSnapshot({ addingNewsForList: target?.id ?? null });
+    setAddingNewsForList(target);
+    setSelectedAddNewsPost(null);
+  };
+
+  const handleCloseAddNewsView = () => {
+    setAddingNewsForList(null);
+    setSelectedAddNewsPost(null);
+    rememberSnapshot({ addingNewsForList: null });
+  };
+
+  const handleSelectAddNewsPost = (post) => {
+    if (!post) return;
+    // Igual que en Home: no tocamos scroll, solo cambiamos el contenido del main.
+    setSelectedAddNewsPost(post);
+  };
+
+  const handleCloseAddNewsPostDetail = () => {
+    setSelectedAddNewsPost(null);
+    // No restauramos scroll: nunca lo cambiamos al entrar en el detalle.
   };
 
   const renderListPreview = (list) => {
@@ -360,6 +424,7 @@ export default function ListasPage({
       </article>
     );
   };
+
   const handleToggleListMenu = (list) => {
     setOpenMenuListId((current) => (current === list.id ? null : list.id));
   };
@@ -389,16 +454,6 @@ export default function ListasPage({
   const handleRemoveSavedList = (list) => {
     setRemoveSavedConfirmList(list);
     setOpenMenuListId(null);
-  };
-
-  const handleAddNewsToList = (_list) => {
-    setOpenMenuListId(null);
-    rememberSnapshot();
-    setAddingNewsForList(_list ?? activeList ?? null);
-  };
-
-  const handleCloseAddNewsView = () => {
-    setAddingNewsForList(null);
   };
 
   const handleConfirmDelete = () => {
@@ -451,34 +506,6 @@ export default function ListasPage({
     .filter(Boolean)
     .join(" ");
 
-  if (addingNewsForList) {
-  return (
-    <div className={`${layoutStyles.page}`}>
-      <div className={`${layoutStyles.layout}`}>
-        <NavigationSidebar
-          className={layoutStyles.sidebarRail}
-          activeSection={activeSection}
-          onNavigate={onNavigateSection}
-          onAddNews={onRequestAddNews}
-          onLogout={onLogout}
-        />
-
-        <div className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout}`}>
-          <div className={threeColumnStyles.threeColumnMain}>
-            <AddNewsToListView
-              targetList={addingNewsForList}
-              onBack={handleCloseAddNewsView}
-              onOpenProfile={onOpenProfile}
-            />
-          </div>
-
-          <aside className={threeColumnStyles.threeColumnAside}></aside>
-        </div>
-      </div>
-    </div>
-  );
-}
-
   return (
     <div className={`${layoutStyles.page} ${styles.listsPage}`}>
       <div className={`${layoutStyles.layout} ${styles.listsLayout}`}>
@@ -492,23 +519,38 @@ export default function ListasPage({
         />
 
         <div
+          ref={scrollContainerRef}
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
         >
           <div className={threeColumnStyles.threeColumnMain}>
             {addingNewsForList ? (
-              <section className={styles.listsMain} aria-label="Añadir a una lista">
-                <div className={styles.listsColumn}>
+              // ============================
+              // MODO: AÑADIR NOTICIAS A LISTA
+              // ============================
+              <section className={styles.addNewsMain} aria-label="Añadir noticias a una lista">
+                {selectedAddNewsPost ? (
+                  <PostDetailPanel
+                    post={selectedAddNewsPost}
+                    onBack={handleCloseAddNewsPostDetail}
+                    backButtonAriaLabel="Volver a los resultados"
+                    postComponentProps={{ onOpenProfile }}
+                  />
+                ) : (
                   <AddNewsToListView
                     targetList={addingNewsForList}
                     onBack={handleCloseAddNewsView}
+                    onSelectPost={handleSelectAddNewsPost}
                     onOpenProfile={onOpenProfile}
                   />
-                </div>
+                )}
               </section>
             ) : (
+              // ============================
+              // MODO: LISTAS (overview / detalle / post)
+              // ============================
               <section className={styles.listsMain} aria-label="Listas guardadas">
                 <div className={styles.listsColumn}>
-                  <div className={scrollAreaClassName} ref={scrollContainerRef}>
+                  <div className={scrollAreaClassName}>
                     {selectedPost ? (
                       <PostDetailPanel
                         className={styles.postDetailPanel}
@@ -533,7 +575,7 @@ export default function ListasPage({
                     ) : (
                       <div className={styles.listsOverview}>
                         <div className={styles.listsGrid}>
-                          {lists.map(list => renderListPreview(list))}
+                          {lists.map((list) => renderListPreview(list))}
                         </div>
                       </div>
                     )}
@@ -572,7 +614,6 @@ export default function ListasPage({
           {editingList && (
             <div className={profileStyles.modalBackdrop}>
               <div className={profileStyles.modalContent} role="dialog" aria-modal="true">
-
                 <header className={profileStyles.modalHeader}>
                   <h2>Editar lista</h2>
                   <IconButton
@@ -584,14 +625,15 @@ export default function ListasPage({
                 </header>
 
                 <div className={profileStyles.modalBody}>
-
                   <label className={profileStyles.modalField}>
                     <span>Título</span>
                     <input
                       type="text"
                       value={editValues.name}
                       maxLength={LIMITS.listTitleMaxLength}
-                      onChange={(e) => setEditValues({ ...editValues, name: e.target.value })}
+                      onChange={(e) =>
+                        setEditValues({ ...editValues, name: e.target.value })
+                      }
                     />
                   </label>
 
@@ -600,7 +642,9 @@ export default function ListasPage({
                     <textarea
                       value={editValues.description}
                       maxLength={LIMITS.listDescriptionMaxLength}
-                      onChange={(e) => setEditValues({ ...editValues, description: e.target.value })}
+                      onChange={(e) =>
+                        setEditValues({ ...editValues, description: e.target.value })
+                      }
                     />
                   </label>
 
@@ -633,7 +677,6 @@ export default function ListasPage({
                       </label>
                     </div>
                   </label>
-
                 </div>
 
                 <footer className={profileStyles.modalFooter}>
@@ -651,7 +694,6 @@ export default function ListasPage({
                     Guardar cambios
                   </button>
                 </footer>
-
               </div>
             </div>
           )}
@@ -660,7 +702,6 @@ export default function ListasPage({
           {deleteConfirmList && (
             <div className={followingStyles.confirmOverlay}>
               <div className={followingStyles.confirmModal} role="dialog" aria-modal="true">
-
                 <header className={followingStyles.confirmHeader}>
                   <h2 className={followingStyles.confirmTitle}>
                     Eliminar lista "{deleteConfirmList.name}"
@@ -672,7 +713,6 @@ export default function ListasPage({
                 </p>
 
                 <div className={followingStyles.confirmActions}>
-
                   <button
                     className={followingStyles.confirmSecondaryButton}
                     onClick={handleCloseAllModals}
@@ -686,7 +726,6 @@ export default function ListasPage({
                   >
                     Eliminar
                   </button>
-
                 </div>
               </div>
             </div>
@@ -696,7 +735,6 @@ export default function ListasPage({
           {removeSavedConfirmList && (
             <div className={followingStyles.confirmOverlay}>
               <div className={followingStyles.confirmModal} role="dialog" aria-modal="true">
-
                 <header className={followingStyles.confirmHeader}>
                   <h2 className={followingStyles.confirmTitle}>
                     Quitar lista "{removeSavedConfirmList.name}"
@@ -708,7 +746,6 @@ export default function ListasPage({
                 </p>
 
                 <div className={followingStyles.confirmActions}>
-
                   <button
                     className={followingStyles.confirmSecondaryButton}
                     onClick={handleCloseAllModals}
@@ -722,15 +759,12 @@ export default function ListasPage({
                   >
                     Quitar
                   </button>
-
                 </div>
               </div>
             </div>
           )}
-
         </div>
       </div>
     </div>
   );
 }
-

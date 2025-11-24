@@ -180,3 +180,8 @@
   margin-top: 12px;
 }
 
+/* Cuando se abre un post, el listado desaparece visualmente igual que en Listas */
+.postDetailMode {
+  padding: 0 !important;
+  overflow-y: hidden !important;
+}
