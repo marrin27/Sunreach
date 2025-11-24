@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import styles from "./Post.module.css";
+import ListEditorModal from "../ListEditorModal";
+import { useUserLists } from "../../shared/contexts/UserListsContext";
 
 const ACTION_ITEMS = [
   {
@@ -44,12 +46,30 @@ const TOGGLABLE_KEYS = new Set(["retweets", "likes", "dislikes"]);
 
 const formatCount = (value = 0) => new Intl.NumberFormat("es-ES").format(value);
 
-export default function PostActions({ stats, onReply }) {
+export default function PostActions({ post, stats, onReply }) {
   const [interactions, setInteractions] = useState(() => ({
     likes: { active: false, count: stats?.likes ?? 0 },
     dislikes: { active: false, count: stats?.dislikes ?? 0 },
     retweets: { active: false, count: stats?.retweets ?? 0 },
   }));
+  const { ownedLists, addPostToList, createList, isPostSaved } = useUserLists();
+  const [isSaveMenuOpen, setIsSaveMenuOpen] = useState(false);
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [listDraft, setListDraft] = useState({
+    name: "",
+    description: "",
+    visibility: "private",
+  });
+  const menuRef = useRef(null);
+  const saveButtonRef = useRef(null);
+
+  const saveOptions = useMemo(() => {
+    return [...ownedLists].sort((first, second) => {
+      if (first.id === "ver-mas-tarde") return -1;
+      if (second.id === "ver-mas-tarde") return 1;
+      return first.name.localeCompare(second.name, "es", { sensitivity: "base" });
+    });
+  }, [ownedLists]);
 
   useEffect(() => {
     setInteractions({
@@ -58,6 +78,36 @@ export default function PostActions({ stats, onReply }) {
       retweets: { active: false, count: stats?.retweets ?? 0 },
     });
   }, [stats?.likes, stats?.dislikes, stats?.retweets]);
+
+  useEffect(() => {
+    if (!isSaveMenuOpen) return undefined;
+
+    const handleClickOutside = (event) => {
+      if (
+        menuRef.current &&
+        !menuRef.current.contains(event.target) &&
+        !saveButtonRef.current?.contains(event.target)
+      ) {
+        setIsSaveMenuOpen(false);
+      }
+    };
+
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        setIsSaveMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [isSaveMenuOpen]);
+
+  const isSaved = post?.id ? isPostSaved(post.id) : false;
 
   const toggleInteraction = (key) => {
     setInteractions((previous) => {
@@ -124,52 +174,145 @@ export default function PostActions({ stats, onReply }) {
     });
   };
 
+  const handleToggleSaveMenu = (event) => {
+    event.stopPropagation();
+    setIsSaveMenuOpen((current) => !current);
+  };
+
+  const handleSaveToList = (listId) => {
+    if (!post?.id) return;
+    addPostToList(post, listId);
+    setIsSaveMenuOpen(false);
+  };
+
+  const handleOpenCreateList = () => {
+    setListDraft({ name: "", description: "", visibility: "private" });
+    setIsSaveMenuOpen(false);
+    setIsCreateModalOpen(true);
+  };
+
+  const handleConfirmCreateList = () => {
+    createList(listDraft, post);
+    setIsCreateModalOpen(false);
+  };
+
+  const handleCancelCreateList = () => {
+    setIsCreateModalOpen(false);
+  };
+
   return (
-    <ul className={styles.postActions}>
-      {ACTION_ITEMS.map(({ key, label, icon, activeIcon, interactive }) => {
-        const isTogglable = TOGGLABLE_KEYS.has(key) && interactive;
-        const isReplyAction = key === "replies" && interactive;
-        const state = interactions[key] ?? { active: false, count: stats?.[key] ?? 0 };
-        const isActive = isTogglable ? state.active : false;
-        const count = isTogglable ? state.count : stats?.[key] ?? 0;
-        const iconClass = isActive ? activeIcon : icon;
+    <div className={styles.postActionsRow}>
+      <ul className={styles.postActions}>
+        {ACTION_ITEMS.map(({ key, label, icon, activeIcon, interactive }) => {
+          const isTogglable = TOGGLABLE_KEYS.has(key) && interactive;
+          const isReplyAction = key === "replies" && interactive;
+          const state = interactions[key] ?? { active: false, count: stats?.[key] ?? 0 };
+          const isActive = isTogglable ? state.active : false;
+          const count = isTogglable ? state.count : stats?.[key] ?? 0;
+          const iconClass = isActive ? activeIcon : icon;
 
-        const handleClick = (event) => {
-          if (!interactive) {
-            return;
-          }
+          const handleClick = (event) => {
+            if (!interactive) {
+              return;
+            }
 
-          event.stopPropagation();
-          if (isReplyAction) {
-            onReply?.();
-            return;
-          }
+            event.stopPropagation();
+            if (isReplyAction) {
+              onReply?.();
+              return;
+            }
 
-          if (isTogglable) {
-            toggleInteraction(key);
-          }
-        };
+            if (isTogglable) {
+              toggleInteraction(key);
+            }
+          };
 
-        return (
-          <li key={key}>
+          return (
+            <li key={key}>
+              <button
+                type="button"
+                className={`${styles.postActionButton} ${
+                  isActive ? styles.postActionButtonActive : ""
+                }`}
+                aria-label={`${label} (${formatCount(count)})`}
+                title={label}
+                onClick={handleClick}
+                aria-pressed={isTogglable ? isActive : undefined}
+                aria-haspopup={isReplyAction ? "dialog" : undefined}
+                data-action={key}
+              >
+                <i className={`${iconClass} ${styles.postActionIcon}`} aria-hidden="true"></i>
+                <span className={styles.postActionCount}>{formatCount(count)}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className={styles.saveActionWrapper}>
+        <button
+          type="button"
+          className={`${styles.saveButton} ${isSaved ? styles.saveButtonActive : ""}`.trim()}
+          aria-label="Guardar en listas"
+          aria-haspopup="true"
+          aria-expanded={isSaveMenuOpen}
+          onClick={handleToggleSaveMenu}
+          ref={saveButtonRef}
+        >
+          <i
+            className={`${
+              isSaved ? "fa-solid fa-bookmark" : "fa-regular fa-bookmark"
+            } ${styles.saveButtonIcon}`}
+            aria-hidden="true"
+          ></i>
+        </button>
+
+        {isSaveMenuOpen && (
+          <div className={styles.saveMenu} ref={menuRef} role="menu">
+            <p className={styles.saveMenuHeader}>Tus listas</p>
+            <div className={styles.saveMenuList}>
+              {saveOptions.map((list) => (
+                <button
+                  key={list.id}
+                  type="button"
+                  className={styles.saveMenuItem}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    handleSaveToList(list.id);
+                  }}
+                >
+                  <i
+                    className={`fa-solid fa-bookmark ${styles.saveMenuItemIcon}`}
+                    aria-hidden="true"
+                  ></i>
+                  <span>{list.name}</span>
+                </button>
+              ))}
+            </div>
             <button
               type="button"
-              className={`${styles.postActionButton} ${
-                isActive ? styles.postActionButtonActive : ""
-              }`}
-              aria-label={`${label} (${formatCount(count)})`}
-              title={label}
-              onClick={handleClick}
-              aria-pressed={isTogglable ? isActive : undefined}
-              aria-haspopup={isReplyAction ? "dialog" : undefined}
-              data-action={key}
+              className={styles.saveMenuCreate}
+              onClick={(event) => {
+                event.stopPropagation();
+                handleOpenCreateList();
+              }}
             >
-              <i className={`${iconClass} ${styles.postActionIcon}`} aria-hidden="true"></i>
-              <span className={styles.postActionCount}>{formatCount(count)}</span>
+              <i className="fa-solid fa-plus" aria-hidden="true"></i>
+              <span>Crear nueva lista</span>
             </button>
-          </li>
-        );
-      })}
-    </ul>
+          </div>
+        )}
+      </div>
+
+      <ListEditorModal
+        isOpen={isCreateModalOpen}
+        title="Crear lista"
+        confirmLabel="Crear"
+        values={listDraft}
+        onChange={setListDraft}
+        onCancel={handleCancelCreateList}
+        onConfirm={handleConfirmCreateList}
+      />
+    </div>
   );
 }
