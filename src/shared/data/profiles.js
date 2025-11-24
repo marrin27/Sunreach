@@ -117,6 +117,60 @@ export const PROFILE_DATASET = {
         stats: { replies: 41, retweets: 98, likes: 712, dislikes: 4, views: 35800 },
         comments: [],
       },
+      {
+        id: "tu-004",
+        displayName: "Redacción 24/7",
+        handle: "@tu_redaccion",
+        initials: "TU",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
+        postedAt: "2024-10-17T20:10:00.000Z",
+        text:
+          "Checklist actualizada de fuentes verificadas para la cobertura nocturna. Incluye enlaces directos al drive y responsables por turno.",
+        stats: { replies: 33, retweets: 76, likes: 590, dislikes: 3, views: 27100 },
+        comments: [],
+      },
+      {
+        id: "tu-005",
+        displayName: "Redacción 24/7",
+        handle: "@tu_redaccion",
+        initials: "TU",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
+        postedAt: "2024-10-17T15:45:00.000Z",
+        text:
+          "Compartimos mapa interactivo de incidencias vecinales con capas por barrio y alertas meteorológicas sincronizadas.",
+        media:
+          "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80",
+        stats: { replies: 47, retweets: 120, likes: 880, dislikes: 5, views: 40200 },
+        comments: [],
+      },
+      {
+        id: "tu-006",
+        displayName: "Redacción 24/7",
+        handle: "@tu_redaccion",
+        initials: "TU",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
+        postedAt: "2024-10-17T09:30:00.000Z",
+        text:
+          "Abrimos guardia temprana con seguimiento a cortes eléctricos. Añadimos formulario rápido para que la comunidad reporte restablecimientos.",
+        stats: { replies: 24, retweets: 64, likes: 530, dislikes: 2, views: 25500 },
+        comments: [],
+      },
+      {
+        id: "tu-007",
+        displayName: "Redacción 24/7",
+        handle: "@tu_redaccion",
+        initials: "TU",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
+        postedAt: "2024-10-16T22:05:00.000Z",
+        text:
+          "Resumen de protocolos de evacuación vecinal revisados con protección civil. Incluye enlaces a kits de emergencia y radios comunitarias.",
+        stats: { replies: 29, retweets: 81, likes: 610, dislikes: 3, views: 31100 },
+        comments: [],
+      },
     ],
   },
   "@agenciaglobal": {

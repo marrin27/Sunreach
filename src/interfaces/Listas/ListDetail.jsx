@@ -132,7 +132,7 @@ export default function ListDetail({
                         onAddNewsToList?.(safeList);
                       }}
                     >
-                      <i className="fa-solid fa-circle-plus"></i> Añadir noticia
+                      <i className="fa-solid fa-circle-plus"></i> Añadir a "{safeList.name}"
                     </button>
                   )}
 
