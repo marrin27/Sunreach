@@ -327,7 +327,7 @@ export default function ListasPage({
                           handleAddNewsToList(list);
                         }}
                       >
-                        <i className="fa-solid fa-circle-plus"></i> Añadir a "{list.name}"
+                      <i className="fa-solid fa-circle-plus"></i> Añadir Post
                       </button>
                     )}
 
