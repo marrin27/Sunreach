@@ -27,7 +27,8 @@
 }
 
 .searchHeader {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto auto 1fr;
   align-items: center;
   gap: 12px;
   padding: 16px 24px;
@@ -97,7 +98,7 @@
 .resultsBody {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 32px;
   padding: 24px;
 }
 
