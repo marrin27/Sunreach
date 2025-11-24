@@ -1,5 +1,16 @@
 .searchResults {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   min-height: 0;
+  max-width: 840px;
+  margin-inline: auto;
+  width: 100%;
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  background-color: #ffffff;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+  overflow: visible;
 }
 
 .resultsScrollArea {
@@ -26,14 +37,20 @@
   border-bottom: 1px solid var(--border-color);
 }
 
-.searchHeader {
-  display: grid;
-  grid-template-columns: auto auto 1fr;
+.searchRow {
+  display: flex;
   align-items: center;
   gap: 12px;
   padding: 16px 24px;
   border-bottom: 1px solid var(--border-color);
   position: relative;
+}
+
+.searchHeader {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 12px;
 }
 
 .backButton {

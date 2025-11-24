@@ -155,7 +155,10 @@ export default function AddNewsToListView({
     <section className={styles.searchResults} aria-label="Añadir a una lista">
       <div className={resultsScrollClassName.join(" ")} ref={resultsScrollRef}>
         <div className={styles.resultsSticky}>
-          <form className={styles.searchHeader} onSubmit={handleSubmit}>
+          <form
+            className={`${styles.searchRow} ${styles.searchHeader}`.trim()}
+            onSubmit={handleSubmit}
+          >
             <IconButton
               className={styles.backButton}
               icon="fa-solid fa-arrow-left"
