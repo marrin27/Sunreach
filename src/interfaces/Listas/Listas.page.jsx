@@ -452,21 +452,32 @@ export default function ListasPage({
     .join(" ");
 
   if (addingNewsForList) {
-    return (
-      <AddNewsToListView
-        activeSection={activeSection}
-        targetList={addingNewsForList}
-        onBack={handleCloseAddNewsView}
-        onNavigateSection={handleNavigate}
-        onLogout={handleLogout}
-        onRequestAddNews={handleAddNews}
-        onSubmitGlobalSearch={onSubmitGlobalSearch}
-        onOpenProfile={onOpenProfile}
-        trends={topExploreTrends}
-        featuredSources={featuredSources}
-      />
-    );
-  }
+  return (
+    <div className={`${layoutStyles.page}`}>
+      <div className={`${layoutStyles.layout}`}>
+        <NavigationSidebar
+          className={layoutStyles.sidebarRail}
+          activeSection={activeSection}
+          onNavigate={onNavigateSection}
+          onAddNews={onRequestAddNews}
+          onLogout={onLogout}
+        />
+
+        <div className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout}`}>
+          <div className={threeColumnStyles.threeColumnMain}>
+            <AddNewsToListView
+              targetList={addingNewsForList}
+              onBack={handleCloseAddNewsView}
+              onOpenProfile={onOpenProfile}
+            />
+          </div>
+
+          <aside className={threeColumnStyles.threeColumnAside}></aside>
+        </div>
+      </div>
+    </div>
+  );
+}
 
   return (
     <div className={`${layoutStyles.page} ${styles.listsPage}`}>

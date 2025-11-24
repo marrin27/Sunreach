@@ -3,6 +3,7 @@
   flex-direction: column;
   flex: 1;
   min-height: 0;
+  background: #fff;
 }
 
 .resultsScrollArea {
@@ -159,7 +160,13 @@
 
 .postsList > li {
   margin: 0;
+  padding: 0;   /* evita micro desplazamientos */
 }
+
+.postsList > li > * {
+  border-radius: 0;  /* homogeniza la sombra */
+}
+
 
 .emptyState {
   padding: 48px 24px;
