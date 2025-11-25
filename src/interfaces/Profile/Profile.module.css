@@ -992,6 +992,14 @@
   outline: none;
 }
 
+.modalSaveButton:disabled,
+.modalSaveButton[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.6;
+  background-color: #94a3b8;
+  pointer-events: none;
+}
+
 .addHighlightButton {
   display: inline-flex;
   align-items: center;

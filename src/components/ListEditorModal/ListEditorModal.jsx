@@ -116,6 +116,7 @@ export default function ListEditorModal({
             className={profileStyles.modalSaveButton}
             onClick={onConfirm}
             disabled={isNameEmpty}
+            aria-disabled={isNameEmpty}
           >
             {confirmLabel}
           </button>
