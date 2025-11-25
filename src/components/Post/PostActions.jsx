@@ -52,7 +52,14 @@ export default function PostActions({ post, stats, onReply }) {
     dislikes: { active: false, count: stats?.dislikes ?? 0 },
     retweets: { active: false, count: stats?.retweets ?? 0 },
   }));
-  const { ownedLists, addPostToList, createList, isPostSaved } = useUserLists();
+  const {
+    ownedLists,
+    addPostToList,
+    removePostFromList,
+    createList,
+    isPostSaved,
+    isPostInList,
+  } = useUserLists();
   const [isSaveMenuOpen, setIsSaveMenuOpen] = useState(false);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [listDraft, setListDraft] = useState({
@@ -181,7 +188,14 @@ export default function PostActions({ post, stats, onReply }) {
 
   const handleSaveToList = (listId) => {
     if (!post?.id) return;
-    addPostToList(post, listId);
+    const isAlreadySaved = isPostInList(post.id, listId);
+
+    if (isAlreadySaved) {
+      removePostFromList(post.id, listId);
+    } else {
+      addPostToList(post, listId);
+    }
+
     setIsSaveMenuOpen(false);
   };
 
@@ -192,6 +206,10 @@ export default function PostActions({ post, stats, onReply }) {
   };
 
   const handleConfirmCreateList = () => {
+    if (!listDraft?.name?.trim()) {
+      return;
+    }
+
     createList(listDraft, post);
     setIsCreateModalOpen(false);
   };
@@ -252,7 +270,9 @@ export default function PostActions({ post, stats, onReply }) {
       <div className={styles.saveActionWrapper}>
         <button
           type="button"
-          className={`${styles.saveButton} ${isSaved ? styles.saveButtonActive : ""}`.trim()}
+          className={`${styles.postActionButton} ${styles.saveButton} ${
+            isSaved ? styles.postActionButtonActive : ""
+          }`.trim()}
           aria-label="Guardar en listas"
           aria-haspopup="true"
           aria-expanded={isSaveMenuOpen}
@@ -275,14 +295,20 @@ export default function PostActions({ post, stats, onReply }) {
                 <button
                   key={list.id}
                   type="button"
-                  className={styles.saveMenuItem}
+                  className={`${styles.saveMenuItem} ${
+                    isPostInList(post?.id, list.id) ? styles.saveMenuItemActive : ""
+                  }`}
                   onClick={(event) => {
                     event.stopPropagation();
                     handleSaveToList(list.id);
                   }}
                 >
                   <i
-                    className={`fa-solid fa-bookmark ${styles.saveMenuItemIcon}`}
+                    className={`${
+                      isPostInList(post?.id, list.id)
+                        ? "fa-solid fa-bookmark"
+                        : "fa-regular fa-bookmark"
+                    } ${styles.saveMenuItemIcon}`}
                     aria-hidden="true"
                   ></i>
                   <span>{list.name}</span>

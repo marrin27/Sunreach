@@ -54,6 +54,15 @@ export function UserListsProvider({ children }) {
     [ownedLists]
   );
 
+  const isPostInList = useCallback(
+    (postId, listId) =>
+      lists.some(
+        (list) =>
+          list.id === listId && (list.posts ?? []).some((post) => post.id === postId)
+      ),
+    [lists]
+  );
+
   const addPostToList = useCallback((post, listId) => {
     if (!post || !listId) return;
 
@@ -75,6 +84,20 @@ export function UserListsProvider({ children }) {
         );
 
         return { ...list, posts: updatedPosts };
+      })
+    );
+  }, []);
+
+  const removePostFromList = useCallback((postId, listId) => {
+    if (!postId || !listId) return;
+
+    setLists((previousLists) =>
+      previousLists.map((list) => {
+        if (list.id !== listId) return list;
+
+        const filteredPosts = (list.posts ?? []).filter((post) => post.id !== postId);
+
+        return { ...list, posts: filteredPosts };
       })
     );
   }, []);
@@ -127,12 +150,24 @@ export function UserListsProvider({ children }) {
       lists,
       ownedLists,
       isPostSaved,
+      isPostInList,
       addPostToList,
+      removePostFromList,
       createList,
       updateList,
       removeList,
     }),
-    [addPostToList, createList, isPostSaved, lists, ownedLists, removeList, updateList]
+    [
+      addPostToList,
+      createList,
+      isPostInList,
+      isPostSaved,
+      lists,
+      ownedLists,
+      removeList,
+      removePostFromList,
+      updateList,
+    ]
   );
 
   return (

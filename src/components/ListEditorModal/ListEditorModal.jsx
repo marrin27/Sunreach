@@ -17,10 +17,20 @@ export default function ListEditorModal({
   }
 
   const safeValues = values ?? { name: "", description: "", visibility: "public" };
+  const isNameEmpty = !safeValues.name?.trim();
 
   return (
-    <div className={profileStyles.modalBackdrop}>
-      <div className={profileStyles.modalContent} role="dialog" aria-modal="true">
+    <div
+      className={profileStyles.modalBackdrop}
+      onClick={(event) => event.stopPropagation()}
+      role="presentation"
+    >
+      <div
+        className={profileStyles.modalContent}
+        role="dialog"
+        aria-modal="true"
+        onClick={(event) => event.stopPropagation()}
+      >
         <header className={profileStyles.modalHeader}>
           <h2>{title}</h2>
           <IconButton
@@ -43,6 +53,12 @@ export default function ListEditorModal({
               }
             />
           </label>
+
+          {isNameEmpty ? (
+            <p className={profileStyles.modalHelperText} role="alert">
+              Añade un título para crear la lista.
+            </p>
+          ) : null}
 
           <label className={profileStyles.modalField}>
             <span>Descripción</span>
@@ -91,7 +107,11 @@ export default function ListEditorModal({
             Cancelar
           </button>
 
-          <button className={profileStyles.modalSaveButton} onClick={onConfirm}>
+          <button
+            className={profileStyles.modalSaveButton}
+            onClick={onConfirm}
+            disabled={isNameEmpty}
+          >
             {confirmLabel}
           </button>
         </footer>
