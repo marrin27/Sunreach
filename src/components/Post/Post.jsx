@@ -132,7 +132,7 @@ export default function Post({
             <time dateTime={post.postedAt}>{formatAbsoluteTime(post.postedAt)}</time>
           </div>
         ) : null}
-        <PostActions stats={post.stats} onReply={handleOpenReply} />
+        <PostActions post={post} stats={post.stats} onReply={handleOpenReply} />
         {showComments ? (
           <PostComments
             post={post}

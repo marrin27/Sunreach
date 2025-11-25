@@ -922,6 +922,13 @@
   min-height: 96px;
 }
 
+.modalHelperText {
+  margin: -6px 0 4px;
+  color: #d92d20;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
 /* Cabecera de la sección de reconocimientos con acción de añadido. */
 .fieldLabelRow {
   display: flex;
