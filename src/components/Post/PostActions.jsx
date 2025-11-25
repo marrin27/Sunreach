@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import styles from "./Post.module.css";
 import ListEditorModal from "../ListEditorModal";
+import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { useUserLists } from "../../shared/contexts/UserListsContext";
 
 const ACTION_ITEMS = [
@@ -60,6 +61,7 @@ export default function PostActions({ post, stats, onReply }) {
     isPostSaved,
     isPostInList,
   } = useUserLists();
+  const { showFeedback } = useFeedback();
   const [isSaveMenuOpen, setIsSaveMenuOpen] = useState(false);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [listDraft, setListDraft] = useState({
@@ -77,6 +79,11 @@ export default function PostActions({ post, stats, onReply }) {
       return first.name.localeCompare(second.name, "es", { sensitivity: "base" });
     });
   }, [ownedLists]);
+
+  const findListById = useCallback(
+    (listId) => saveOptions.find((list) => list.id === listId) ?? null,
+    [saveOptions]
+  );
 
   useEffect(() => {
     setInteractions({
@@ -189,11 +196,23 @@ export default function PostActions({ post, stats, onReply }) {
   const handleSaveToList = (listId) => {
     if (!post?.id) return;
     const isAlreadySaved = isPostInList(post.id, listId);
+    const targetList = findListById(listId);
+    const listName = targetList?.name ?? "lista";
 
     if (isAlreadySaved) {
       removePostFromList(post.id, listId);
+      showFeedback({
+        message: `Quitado de "${listName}"`,
+        actionLabel: "Deshacer",
+        onAction: () => addPostToList(post, listId),
+      });
     } else {
       addPostToList(post, listId);
+      showFeedback({
+        message: `Guardado en "${listName}"`,
+        actionLabel: "Deshacer",
+        onAction: () => removePostFromList(post.id, listId),
+      });
     }
 
     setIsSaveMenuOpen(false);
@@ -210,7 +229,10 @@ export default function PostActions({ post, stats, onReply }) {
       return;
     }
 
-    createList(listDraft, post);
+    const createdList = createList(listDraft, post);
+    showFeedback({
+      message: `Lista "${createdList?.name ?? listDraft.name}" creada`,
+    });
     setIsCreateModalOpen(false);
   };
 
