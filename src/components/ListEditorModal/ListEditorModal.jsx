@@ -56,7 +56,7 @@ export default function ListEditorModal({
 
           {isNameEmpty ? (
             <p className={profileStyles.modalHelperText} role="alert">
-              Añade un título para crear la lista.
+              El titulo no se puede dejar vacio.
             </p>
           ) : null}
 
