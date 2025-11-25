@@ -16,7 +16,12 @@ export default function ListEditorModal({
     return null;
   }
 
-  const safeValues = values ?? { name: "", description: "", visibility: "public" };
+  const safeValues = {
+    name: "",
+    description: "",
+    visibility: "public",
+    ...values,
+  };
   const isNameEmpty = !safeValues.name?.trim();
 
   return (

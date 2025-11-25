@@ -433,6 +433,10 @@ export default function ListasPage({
   };
 
   const handleSaveEditedList = () => {
+    if (!editValues?.name?.trim()) {
+      return;
+    }
+
     if (editingList) {
       updateList(editingList.id, editValues);
     }
