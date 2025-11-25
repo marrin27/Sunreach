@@ -922,6 +922,13 @@
   min-height: 96px;
 }
 
+.modalHelperText {
+  margin: -6px 0 4px;
+  color: #d92d20;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
 /* Cabecera de la sección de reconocimientos con acción de añadido. */
 .fieldLabelRow {
   display: flex;
@@ -983,6 +990,14 @@
 .modalSaveButton:focus-visible {
   background-color: #1d4ed8;
   outline: none;
+}
+
+.modalSaveButton:disabled,
+.modalSaveButton[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.6;
+  background-color: #94a3b8;
+  pointer-events: none;
 }
 
 .addHighlightButton {

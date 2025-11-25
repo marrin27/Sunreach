@@ -10,19 +10,19 @@ import {
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./Listas.module.css";
-import profileStyles from "../Profile/Profile.module.css";
 import followingStyles from "../Siguiendo/Siguiendo.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
-import IconButton from "../../components/IconButton";
 import AsideSearch from "../../components/AsideSearch";
 import { TrendPanel } from "../../components/TrendPanel";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
-import { LISTS_FEATURED_SOURCES, LISTS_OVERVIEW } from "./Listas.data";
+import { LISTS_FEATURED_SOURCES } from "./Listas.data";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import ListDetail from "./ListDetail";
 import { LIMITS } from "../../shared/config/constants";
 import AddNewsToListView from "./AddNewsToList";
+import ListEditorModal from "../../components/ListEditorModal";
+import { useUserLists } from "../../shared/contexts/UserListsContext";
 
 function buildListsIndex(lists = []) {
   return lists.reduce((map, list) => {
@@ -56,14 +56,7 @@ export default function ListasPage({
   const scrollContainerRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop ?? 0);
 
-  const [lists, setLists] = useState(() =>
-    LISTS_OVERVIEW.slice(0, LIMITS.listsMaxCount).map((list) => ({
-      ...list,
-      posts: Array.isArray(list.posts)
-        ? list.posts.slice(0, LIMITS.listPostsMaxCount)
-        : [],
-    }))
-  );
+  const { lists, updateList, removeList } = useUserLists();
   const listsById = useMemo(() => buildListsIndex(lists), [lists]);
 
   const [activeListId, setActiveListId] = useState(initialActiveListId);
@@ -440,9 +433,13 @@ export default function ListasPage({
   };
 
   const handleSaveEditedList = () => {
-    editingList.name = editValues.name;
-    editingList.description = editValues.description;
-    editingList.visibility = editValues.visibility;
+    if (!editValues?.name?.trim()) {
+      return;
+    }
+
+    if (editingList) {
+      updateList(editingList.id, editValues);
+    }
     setEditingList(null);
   };
 
@@ -460,8 +457,7 @@ export default function ListasPage({
     if (!deleteConfirmList) return;
 
     const id = deleteConfirmList.id;
-
-    setLists((prev) => prev.filter((l) => l.id !== id));
+    removeList(id);
 
     if (activeListId === id) {
       setActiveListId(null);
@@ -477,8 +473,7 @@ export default function ListasPage({
     if (!removeSavedConfirmList) return;
 
     const id = removeSavedConfirmList.id;
-
-    setLists((prev) => prev.filter((l) => l.id !== id));
+    removeList(id);
 
     if (activeListId === id) {
       setActiveListId(null);
@@ -610,93 +605,15 @@ export default function ListasPage({
             />
           </aside>
 
-          {/* MODAL EDITAR LISTA */}
-          {editingList && (
-            <div className={profileStyles.modalBackdrop}>
-              <div className={profileStyles.modalContent} role="dialog" aria-modal="true">
-                <header className={profileStyles.modalHeader}>
-                  <h2>Editar lista</h2>
-                  <IconButton
-                    className={profileStyles.modalCloseButton}
-                    icon="fa-solid fa-xmark"
-                    label="Cerrar"
-                    onClick={handleCloseAllModals}
-                  />
-                </header>
-
-                <div className={profileStyles.modalBody}>
-                  <label className={profileStyles.modalField}>
-                    <span>Título</span>
-                    <input
-                      type="text"
-                      value={editValues.name}
-                      maxLength={LIMITS.listTitleMaxLength}
-                      onChange={(e) =>
-                        setEditValues({ ...editValues, name: e.target.value })
-                      }
-                    />
-                  </label>
-
-                  <label className={profileStyles.modalField}>
-                    <span>Descripción</span>
-                    <textarea
-                      value={editValues.description}
-                      maxLength={LIMITS.listDescriptionMaxLength}
-                      onChange={(e) =>
-                        setEditValues({ ...editValues, description: e.target.value })
-                      }
-                    />
-                  </label>
-
-                  <label className={profileStyles.modalField}>
-                    <span>Privacidad</span>
-                    <div className={styles.radioGroup}>
-                      <label className={styles.radioOption}>
-                        <input
-                          type="radio"
-                          name="edit-visibility"
-                          value="public"
-                          checked={editValues.visibility === "public"}
-                          onChange={(e) =>
-                            setEditValues({ ...editValues, visibility: e.target.value })
-                          }
-                        />
-                        <span>Pública</span>
-                      </label>
-                      <label className={styles.radioOption}>
-                        <input
-                          type="radio"
-                          name="edit-visibility"
-                          value="private"
-                          checked={editValues.visibility === "private"}
-                          onChange={(e) =>
-                            setEditValues({ ...editValues, visibility: e.target.value })
-                          }
-                        />
-                        <span>Privada</span>
-                      </label>
-                    </div>
-                  </label>
-                </div>
-
-                <footer className={profileStyles.modalFooter}>
-                  <button
-                    className={profileStyles.modalCancelButton}
-                    onClick={handleCloseAllModals}
-                  >
-                    Cancelar
-                  </button>
-
-                  <button
-                    className={profileStyles.modalSaveButton}
-                    onClick={handleSaveEditedList}
-                  >
-                    Guardar cambios
-                  </button>
-                </footer>
-              </div>
-            </div>
-          )}
+          <ListEditorModal
+            isOpen={Boolean(editingList)}
+            title="Editar lista"
+            confirmLabel="Guardar cambios"
+            values={editValues}
+            onChange={setEditValues}
+            onCancel={handleCloseAllModals}
+            onConfirm={handleSaveEditedList}
+          />
 
           {/* MODAL CONFIRMAR ELIMINAR */}
           {deleteConfirmList && (
