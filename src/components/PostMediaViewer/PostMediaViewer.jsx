@@ -99,8 +99,8 @@ export function PostMediaViewer({
       tabIndex={-1}
       ref={overlayRef}
     >
-      <div className={styles.topControls}>
-        <div className={styles.metaGroup}>
+      <header className={styles.header}>
+        <div className={styles.headerLeft}>
           <button
             type="button"
             className={styles.closeButton}
@@ -119,18 +119,21 @@ export function PostMediaViewer({
             <span className={styles.authorHandle}>{post.handle}</span>
           </button>
         </div>
-        <button
-          type="button"
-          className={styles.controlButton}
-          onClick={onToggleComments}
-        >
-          <i
-            className={`fa-solid ${showComments ? "fa-eye-slash" : "fa-eye"}`}
-            aria-hidden="true"
-          ></i>
-          <span>{showComments ? "Ocultar comentarios" : "Mostrar comentarios"}</span>
-        </button>
-      </div>
+
+        <div className={styles.headerActions}>
+          <button
+            type="button"
+            className={styles.headerActionButton}
+            onClick={onToggleComments}
+          >
+            <i
+              className={`fa-solid ${showComments ? "fa-eye-slash" : "fa-eye"}`}
+              aria-hidden="true"
+            ></i>
+            <span>{showComments ? "Ocultar comentarios" : "Mostrar comentarios"}</span>
+          </button>
+        </div>
+      </header>
 
       <div className={bodyClassName}>
         <div className={styles.mediaColumn}>
