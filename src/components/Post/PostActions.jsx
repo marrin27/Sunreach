@@ -95,6 +95,11 @@ export default function PostActions({ post, stats, onReply }) {
     [saveOptions]
   );
 
+  const findListById = useCallback(
+    (listId) => saveOptions.find((list) => list.id === listId) ?? null,
+    [saveOptions]
+  );
+
   useEffect(() => {
     setInteractions({
       likes: { active: false, count: stats?.likes ?? 0 },
