@@ -1,6 +1,5 @@
 import IconButton from "../IconButton";
-import profileStyles from "../../interfaces/Profile/Profile.module.css";
-import listasStyles from "../../interfaces/Listas/Listas.module.css";
+import modalStyles from "../../shared/styles/ModalEditor.module.css";
 import { LIMITS } from "../../shared/config/constants";
 
 export default function ListEditorModal({
@@ -26,28 +25,28 @@ export default function ListEditorModal({
 
   return (
     <div
-      className={profileStyles.modalBackdrop}
+      className={modalStyles.modalBackdrop}
       onClick={(event) => event.stopPropagation()}
       role="presentation"
     >
       <div
-        className={profileStyles.modalContent}
+        className={modalStyles.modalContent}
         role="dialog"
         aria-modal="true"
         onClick={(event) => event.stopPropagation()}
       >
-        <header className={profileStyles.modalHeader}>
+        <header className={modalStyles.modalHeader}>
           <h2>{title}</h2>
           <IconButton
-            className={profileStyles.modalCloseButton}
+            className={modalStyles.modalCloseButton}
             icon="fa-solid fa-xmark"
             label="Cerrar"
             onClick={onCancel}
           />
         </header>
 
-        <div className={profileStyles.modalBody}>
-          <label className={profileStyles.modalField}>
+        <div className={modalStyles.modalBody}>
+          <label className={modalStyles.modalField}>
             <span>Título</span>
             <input
               type="text"
@@ -60,12 +59,12 @@ export default function ListEditorModal({
           </label>
 
           {isNameEmpty ? (
-            <p className={profileStyles.modalHelperText} role="alert">
+            <p className={modalStyles.modalHelperText} role="alert">
               El titulo no se puede dejar vacio.
             </p>
           ) : null}
 
-          <label className={profileStyles.modalField}>
+          <label className={modalStyles.modalField}>
             <span>Descripción</span>
             <textarea
               value={safeValues.description}
@@ -76,10 +75,10 @@ export default function ListEditorModal({
             />
           </label>
 
-          <label className={profileStyles.modalField}>
+          <label className={modalStyles.modalField}>
             <span>Privacidad</span>
-            <div className={listasStyles.radioGroup}>
-              <label className={listasStyles.radioOption}>
+            <div className={modalStyles.radioGroup}>
+              <label className={modalStyles.radioOption}>
                 <input
                   type="radio"
                   name="edit-visibility"
@@ -91,7 +90,7 @@ export default function ListEditorModal({
                 />
                 <span>Pública</span>
               </label>
-              <label className={listasStyles.radioOption}>
+              <label className={modalStyles.radioOption}>
                 <input
                   type="radio"
                   name="edit-visibility"
@@ -107,13 +106,13 @@ export default function ListEditorModal({
           </label>
         </div>
 
-        <footer className={profileStyles.modalFooter}>
-          <button className={profileStyles.modalCancelButton} onClick={onCancel}>
+        <footer className={modalStyles.modalFooter}>
+          <button className={modalStyles.modalCancelButton} onClick={onCancel}>
             Cancelar
           </button>
 
           <button
-            className={profileStyles.modalSaveButton}
+            className={modalStyles.modalSaveButton}
             onClick={onConfirm}
             disabled={isNameEmpty}
             aria-disabled={isNameEmpty}

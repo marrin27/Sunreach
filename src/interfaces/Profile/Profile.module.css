@@ -673,72 +673,14 @@
   background-color: #1d4ed8;
 }
 
-/* === Modal de edición === */
-
-.modalBackdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(15, 23, 42, 0.55);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 48px 16px;
-  overflow-y: auto;
-  z-index: 999;
-}
-
-.modalContent {
-  background: #ffffff;
-  border-radius: 20px;
-  width: min(740px, 100%);
-  max-height: calc(100vh - 96px);
-  box-shadow: 0 30px 60px rgba(15, 23, 42, 0.18);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-/* Cabecera alineada con el resto de modales de la aplicación. */
-.modalHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 20px 24px;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.modalHeader h2 {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.modalCloseButton {
-  --icon-button-size: 36px;
-  --icon-button-icon-size: 1.2rem;
-}
-
-.modalBody {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: 24px;
-  flex: 1 1 auto;
-  overflow-y: auto;
-}
-
 /* Editor de medios del modal con el banner tocando los bordes laterales. */
 .mediaEditor {
   position: relative;
   margin: 0 -24px 32px;
 }
 
-/* Ajuste para evitar solapamiento del avatar sobre el primer campo */
-.mediaEditor + .modalField {
-  margin-top: 40px; /* separa los campos del bloque de banner/avatar */
+.afterMediaEditorField {
+  margin-top: 40px;
 }
 
 /* Escenario que agrupa el banner y el avatar replicando el hero público. */
@@ -883,52 +825,6 @@
   transform: scale(1.05);
 }
 
-/* Campos del formulario con estética equivalente a Twitter/X. */
-.modalField {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.modalField span {
-  font-weight: 600;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: #536471;
-}
-
-.modalField input,
-.modalField textarea {
-  border: 1px solid #cfd9de;
-  border-radius: 12px;
-  padding: 12px 14px;
-  font-size: 0.95rem;
-  color: #0f1419;
-  background: #f8fafc;
-  resize: vertical;
-  min-height: 40px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.modalField input:focus-visible,
-.modalField textarea:focus-visible {
-  border-color: #2563eb; /* Azul corporativo unificado */
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); /* Azul corporativo unificado */
-  outline: none;
-}
-
-.modalField textarea {
-  min-height: 96px;
-}
-
-.modalHelperText {
-  margin: -6px 0 4px;
-  color: #d92d20;
-  font-size: 0.9rem;
-  line-height: 1.4;
-}
-
 /* Cabecera de la sección de reconocimientos con acción de añadido. */
 .fieldLabelRow {
   display: flex;
@@ -940,65 +836,6 @@
   border-top: 1px solid var(--border-color);
 }
 
-
-.modalFooter {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  padding: 16px 24px 24px;
-  border-top: 1px solid var(--border-color);
-  background: #ffffff;
-}
-
-.modalCancelButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 24px;
-  border-radius: 999px;
-  border: 1px solid rgba(148, 163, 184, 0.6);
-  background: #ffffff;
-  color: #0f172a;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.modalCancelButton:hover,
-.modalCancelButton:focus-visible {
-  color: #2563eb;
-  border-color: rgba(37, 99, 235, 0.45);
-  background-color: rgba(37, 99, 235, 0.08);
-  outline: none;
-}
-
-.modalSaveButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 26px;
-  border-radius: 999px;
-  border: none;
-  background-color: #2563eb;
-  color: #ffffff;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.modalSaveButton:hover,
-.modalSaveButton:focus-visible {
-  background-color: #1d4ed8;
-  outline: none;
-}
-
-.modalSaveButton:disabled,
-.modalSaveButton[aria-disabled="true"] {
-  cursor: not-allowed;
-  opacity: 0.6;
-  background-color: #94a3b8;
-  pointer-events: none;
-}
 
 .addHighlightButton {
   display: inline-flex;
@@ -1196,29 +1033,7 @@
 
 
 @media (max-width: 640px) {
-  .modalBackdrop {
-    padding: 32px 12px;
-  }
-
-  .modalContent {
-    border-radius: 16px;
-    max-height: none;
-  }
-
-  .modalHeader {
-    padding: 16px 20px;
-  }
-
-  .modalBody {
-    padding: 20px 16px 16px;
-    gap: 16px;
-  }
-
   .mediaEditor {
     margin: 0 -16px 24px;
-  }
-
-  .modalFooter {
-    padding: 16px;
   }
 }
