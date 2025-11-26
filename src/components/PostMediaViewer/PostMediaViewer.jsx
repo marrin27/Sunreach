@@ -18,7 +18,6 @@ export function PostMediaViewer({
   onClose,
   onNext,
   onPrevious,
-  onOpenProfile,
   onReply,
   commentComposerProps = {},
 }) {
@@ -40,13 +39,6 @@ export function PostMediaViewer({
       document.body.style.overflow = previousOverflow;
     };
   }, []);
-
-  const handleProfileClick = (event) => {
-    event?.stopPropagation?.();
-    if (typeof onOpenProfile === "function") {
-      onOpenProfile(event, post);
-    }
-  };
 
   const renderMedia = () => {
     if (!currentItem) {
@@ -99,41 +91,26 @@ export function PostMediaViewer({
       tabIndex={-1}
       ref={overlayRef}
     >
-      <header className={styles.header}>
-        <div className={styles.headerLeft}>
-          <button
-            type="button"
-            className={styles.closeButton}
-            onClick={onClose}
-            aria-label="Cerrar visor"
-          >
-            <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-          </button>
-          <button
-            type="button"
-            className={styles.authorMeta}
-            onClick={handleProfileClick}
-            aria-label={`Abrir perfil de ${post.displayName ?? post.handle ?? "la cuenta"}`}
-          >
-            <span className={styles.authorName}>{post.displayName}</span>
-            <span className={styles.authorHandle}>{post.handle}</span>
-          </button>
-        </div>
+      <button
+        type="button"
+        className={styles.closeButton}
+        onClick={onClose}
+        aria-label="Cerrar visor"
+      >
+        <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
 
-        <div className={styles.headerActions}>
-          <button
-            type="button"
-            className={styles.headerActionButton}
-            onClick={onToggleComments}
-          >
-            <i
-              className={`fa-solid ${showComments ? "fa-eye-slash" : "fa-eye"}`}
-              aria-hidden="true"
-            ></i>
-            <span>{showComments ? "Ocultar comentarios" : "Mostrar comentarios"}</span>
-          </button>
-        </div>
-      </header>
+      <button
+        type="button"
+        className={styles.controlButton}
+        onClick={onToggleComments}
+      >
+        <i
+          className={`fa-solid ${showComments ? "fa-eye-slash" : "fa-eye"}`}
+          aria-hidden="true"
+        ></i>
+        <span>{showComments ? "Ocultar comentarios" : "Mostrar comentarios"}</span>
+      </button>
 
       <div className={bodyClassName}>
         <div className={styles.mediaColumn}>
