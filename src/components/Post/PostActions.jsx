@@ -47,7 +47,7 @@ const TOGGLABLE_KEYS = new Set(["retweets", "likes", "dislikes"]);
 
 const formatCount = (value = 0) => new Intl.NumberFormat("es-ES").format(value);
 
-export default function PostActions({ post, stats, onReply }) {
+export default function PostActions({ post, stats, onReply, showSave = true }) {
   const [interactions, setInteractions] = useState(() => ({
     likes: { active: false, count: stats?.likes ?? 0 },
     dislikes: { active: false, count: stats?.dislikes ?? 0 },
@@ -298,68 +298,70 @@ export default function PostActions({ post, stats, onReply }) {
         })}
       </ul>
 
-      <div className={styles.saveActionWrapper}>
-        <button
-          type="button"
-          className={`${styles.postActionButton} ${styles.saveButton} ${
-            isSaved ? styles.postActionButtonActive : ""
-          }`.trim()}
-          aria-label="Guardar en listas"
-          aria-haspopup="true"
-          aria-expanded={isSaveMenuOpen}
-          onClick={handleToggleSaveMenu}
-          ref={saveButtonRef}
-        >
-          <i
-            className={`${
-              isSaved ? "fa-solid fa-bookmark" : "fa-regular fa-bookmark"
-            } ${styles.saveButtonIcon}`}
-            aria-hidden="true"
-          ></i>
-        </button>
+      {showSave ? (
+        <div className={styles.saveActionWrapper}>
+          <button
+            type="button"
+            className={`${styles.postActionButton} ${styles.saveButton} ${
+              isSaved ? styles.postActionButtonActive : ""
+            }`.trim()}
+            aria-label="Guardar en listas"
+            aria-haspopup="true"
+            aria-expanded={isSaveMenuOpen}
+            onClick={handleToggleSaveMenu}
+            ref={saveButtonRef}
+          >
+            <i
+              className={`${
+                isSaved ? "fa-solid fa-bookmark" : "fa-regular fa-bookmark"
+              } ${styles.saveButtonIcon}`}
+              aria-hidden="true"
+            ></i>
+          </button>
 
-        {isSaveMenuOpen && (
-          <div className={styles.saveMenu} ref={menuRef} role="menu">
-            <p className={styles.saveMenuHeader}>Tus listas</p>
-            <div className={styles.saveMenuList}>
-              {saveOptions.map((list) => (
-                <button
-                  key={list.id}
-                  type="button"
-                  className={`${styles.saveMenuItem} ${
-                    isPostInList(post?.id, list.id) ? styles.saveMenuItemActive : ""
-                  }`}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    handleSaveToList(list.id);
-                  }}
-                >
-                  <i
-                    className={`${
-                      isPostInList(post?.id, list.id)
-                        ? "fa-solid fa-bookmark"
-                        : "fa-regular fa-bookmark"
-                    } ${styles.saveMenuItemIcon}`}
-                    aria-hidden="true"
-                  ></i>
-                  <span>{list.name}</span>
-                </button>
-              ))}
+          {isSaveMenuOpen && (
+            <div className={styles.saveMenu} ref={menuRef} role="menu">
+              <p className={styles.saveMenuHeader}>Tus listas</p>
+              <div className={styles.saveMenuList}>
+                {saveOptions.map((list) => (
+                  <button
+                    key={list.id}
+                    type="button"
+                    className={`${styles.saveMenuItem} ${
+                      isPostInList(post?.id, list.id) ? styles.saveMenuItemActive : ""
+                    }`}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      handleSaveToList(list.id);
+                    }}
+                  >
+                    <i
+                      className={`${
+                        isPostInList(post?.id, list.id)
+                          ? "fa-solid fa-bookmark"
+                          : "fa-regular fa-bookmark"
+                      } ${styles.saveMenuItemIcon}`}
+                      aria-hidden="true"
+                    ></i>
+                    <span>{list.name}</span>
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                className={styles.saveMenuCreate}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  handleOpenCreateList();
+                }}
+              >
+                <i className="fa-solid fa-plus" aria-hidden="true"></i>
+                <span>Crear nueva lista</span>
+              </button>
             </div>
-            <button
-              type="button"
-              className={styles.saveMenuCreate}
-              onClick={(event) => {
-                event.stopPropagation();
-                handleOpenCreateList();
-              }}
-            >
-              <i className="fa-solid fa-plus" aria-hidden="true"></i>
-              <span>Crear nueva lista</span>
-            </button>
-          </div>
-        )}
-      </div>
+          )}
+        </div>
+      ) : null}
 
       <ListEditorModal
         isOpen={isCreateModalOpen}

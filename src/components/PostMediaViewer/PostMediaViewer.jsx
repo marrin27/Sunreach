@@ -139,7 +139,12 @@ export function PostMediaViewer({
           ) : null}
 
           <div className={styles.actionsBar}>
-            <PostActions post={post} stats={post.stats} onReply={onReply} />
+            <PostActions
+              post={post}
+              stats={post.stats}
+              onReply={onReply}
+              showSave={false}
+            />
           </div>
         </div>
 
