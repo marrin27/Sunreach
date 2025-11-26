@@ -137,6 +137,23 @@ export function buildMockPosts(referenceDate = Date.now()) {
         ],
       },
     ],
+    attachments: {
+      media: [
+        {
+          id: "1-img-1",
+          type: "image",
+          url: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80",
+          alt: "Paneles solares al atardecer",
+        },
+        {
+          id: "1-img-2",
+          type: "image",
+          url: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80",
+          alt: "Vista aérea de redes eléctricas",
+        },
+      ],
+      links: [],
+    },
   },
   {
     id: 2,
@@ -262,6 +279,23 @@ export function buildMockPosts(referenceDate = Date.now()) {
         ],
       },
     ],
+    attachments: {
+      media: [
+        {
+          id: "2-img-1",
+          type: "image",
+          url: "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1600&q=80",
+          alt: "Monoplaza en pista nocturna",
+        },
+        {
+          id: "2-img-2",
+          type: "image",
+          url: "https://images.unsplash.com/photo-1518458028785-8fbcd101ebb9?auto=format&fit=crop&w=1600&q=80",
+          alt: "Detalle técnico de alerón de Fórmula 1",
+        },
+      ],
+      links: [],
+    },
   },
   {
     id: 3,
