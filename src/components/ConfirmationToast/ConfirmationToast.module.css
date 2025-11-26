@@ -22,7 +22,6 @@
   align-items: center;
   gap: 6px;
   width: 100%;
-  max-width: 460px;
   padding: 10px 12px 10px 11px;
   background: var(--button-primary-gradient, #2563eb);
   color: #ffffff;
@@ -53,20 +52,26 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0;
-  border: none;
-  background: transparent;
-  color: #ffffff;
-  font-size: 1rem;      /* antes: 0.86rem */
+
+  /* Tamaño ajustado sin desbordar el toast */
+  padding: 4px 10px; /* vertical suave, horizontal discreto */
+
+  font-size: 1rem;
+  font-weight: 600;
+
+  background-color: #ffffff;
+  color: #2563eb;
+
+  border: 1.5px solid #ffffff;  /* queda perfecto sobre fondo azul */
+  border-radius: 10px;          /* rectangular con esquinas suavemente redondeadas */
+
   cursor: pointer;
-  transition: color 200ms ease, transform 220ms ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .actionButton:hover,
 .actionButton:focus-visible {
-  color: #e5edff;
-  outline: none;
-  transform: translateY(-1px);
+  transform: translateY(-0.5px);
 }
 
 @media (max-width: 600px) {
