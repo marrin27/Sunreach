@@ -1,0 +1,103 @@
+.stack {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  z-index: 40;
+  pointer-events: none;
+  width: min(480px, 100%);
+  padding: 0 12px;
+}
+
+.toast {
+  --display-duration: 4200ms;
+  --exit-duration: 380ms;
+  --exit-delay: calc(var(--display-duration) - var(--exit-duration));
+
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  max-width: 460px;
+  padding: 12px 14px 12px 12px;
+  background: var(--button-primary-gradient, #2563eb);
+  color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+  pointer-events: auto;
+  animation: toastEnter 440ms cubic-bezier(0.22, 1, 0.36, 1),
+    toastExit var(--exit-duration) cubic-bezier(0.4, 0, 0.2, 1) forwards var(--exit-delay);
+}
+
+.accent {
+  width: 6px;
+  height: 34px;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.message {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+}
+
+.actionButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 4px;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: color 200ms ease, transform 220ms ease;
+}
+
+.actionButton:hover,
+.actionButton:focus-visible {
+  color: #e5edff;
+  outline: none;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .toast {
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+  }
+}
+
+@keyframes toastEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastExit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+}
