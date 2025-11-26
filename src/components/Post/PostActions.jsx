@@ -90,12 +90,7 @@ export default function PostActions({ post, stats, onReply }) {
     });
   }, [ownedLists, isPostInList, post?.id]);
 
-  const findListById = useCallback(
-    (listId) => saveOptions.find((list) => list.id === listId) ?? null,
-    [saveOptions]
-  );
-
-  const findListById = useCallback(
+  const getListById = useCallback(
     (listId) => saveOptions.find((list) => list.id === listId) ?? null,
     [saveOptions]
   );
@@ -211,7 +206,7 @@ export default function PostActions({ post, stats, onReply }) {
   const handleSaveToList = (listId) => {
     if (!post?.id) return;
     const isAlreadySaved = isPostInList(post.id, listId);
-    const targetList = findListById(listId);
+    const targetList = getListById(listId);
     const listName = targetList?.name ?? "lista";
 
     if (isAlreadySaved) {
