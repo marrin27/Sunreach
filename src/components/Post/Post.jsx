@@ -1,8 +1,10 @@
+import { useEffect, useMemo, useState } from "react";
 import PostActions from "./PostActions";
 import PostComments from "./PostComments";
 import styles from "./Post.module.css";
 import TagChip from "../TagChip";
 import { formatAbsoluteTime } from "../../shared/utils/date";
+import { PostMediaViewer } from "../PostMediaViewer";
 
 // Genera un avatar determinista basado en el identificador del perfil cuando no
 // existe una imagen asociada en los datos simulados.
@@ -36,6 +38,9 @@ export default function Post({
   onOpenProfile,
 }) {
   const isInteractive = typeof onSelect === "function";
+  const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
+  const [activeMediaIndex, setActiveMediaIndex] = useState(0);
+  const [showViewerComments, setShowViewerComments] = useState(true);
   // Normalizamos el contenido del avatar para que soporte imágenes reales y
   // conserve las iniciales como alternativa accesible.
   const authorInitials =
@@ -49,6 +54,41 @@ export default function Post({
       .toUpperCase();
   const authorAvatar =
     post.avatarUrl || post.avatar || buildAvatarPlaceholder(post.handle, authorInitials);
+
+  const mediaItems = useMemo(() => {
+    const items = [];
+
+    if (post.media) {
+      items.push({
+        id: post.id ? `${post.id}-media-main` : "media-main",
+        url: post.media,
+        alt: post.mediaAlt ?? "Contenido relacionado con la publicación",
+      });
+    }
+
+    if (Array.isArray(post.attachments?.media)) {
+      post.attachments.media.forEach((item, index) => {
+        const isImage = !item?.type || item.type === "image";
+        if (!isImage) return;
+
+        const url =
+          (typeof item === "string" && item) ||
+          item?.url ||
+          item?.previewUrl ||
+          item?.src;
+
+        if (!url) return;
+
+        items.push({
+          id: item?.id ?? `${post.id ?? "post"}-attachment-${index}`,
+          url,
+          alt: item?.alt ?? post.mediaAlt ?? "Contenido relacionado con la publicación",
+        });
+      });
+    }
+
+    return items;
+  }, [post.attachments?.media, post.id, post.media, post.mediaAlt]);
 
   const handleOpenReply = () => {
     if (typeof onOpenReply === "function") {
@@ -68,6 +108,42 @@ export default function Post({
       onSelect(post);
     }
   };
+
+  const handleMediaClick = (event, targetIndex = 0) => {
+    event?.stopPropagation();
+    if (!mediaItems.length) return;
+
+    setActiveMediaIndex(Math.min(Math.max(targetIndex, 0), mediaItems.length - 1));
+    setIsMediaViewerOpen(true);
+  };
+
+  const handleCloseMediaViewer = () => {
+    setIsMediaViewerOpen(false);
+    setShowViewerComments(true);
+  };
+
+  const handleNavigateMedia = (direction) => {
+    setActiveMediaIndex((current) => {
+      if (!mediaItems.length) return current;
+      const nextIndex = (current + direction + mediaItems.length) % mediaItems.length;
+      return nextIndex;
+    });
+  };
+
+  const handleToggleViewerComments = () => {
+    setShowViewerComments((current) => !current);
+  };
+
+  useEffect(() => {
+    if (!isMediaViewerOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isMediaViewerOpen]);
 
   const handleKeyDown = (event) => {
     if (!isInteractive) return;
@@ -122,9 +198,20 @@ export default function Post({
           {post.tone ? <TagChip label={post.tone} variant="static" /> : null}
         </header>
         <p className={styles.postText}>{post.text}</p>
-        {post.media ? (
+        {mediaItems.length ? (
           <div className={styles.postMedia}>
-            <img src={post.media} alt="Contenido relacionado con la publicación" loading="lazy" />
+            <button
+              type="button"
+              className={styles.postMediaButton}
+              onClick={(event) => handleMediaClick(event, activeMediaIndex)}
+              aria-label="Abrir imagen ampliada"
+            >
+              <img
+                src={mediaItems[0].url}
+                alt={mediaItems[0].alt || "Contenido relacionado con la publicación"}
+                loading="lazy"
+              />
+            </button>
           </div>
         ) : null}
         {showComments && post.postedAt ? (
@@ -148,6 +235,31 @@ export default function Post({
           />
         ) : null}
       </div>
+      {isMediaViewerOpen ? (
+        <PostMediaViewer
+          post={post}
+          mediaItems={mediaItems}
+          activeIndex={activeMediaIndex}
+          showComments={showViewerComments}
+          onToggleComments={handleToggleViewerComments}
+          onClose={handleCloseMediaViewer}
+          onNext={() => handleNavigateMedia(1)}
+          onPrevious={() => handleNavigateMedia(-1)}
+          onOpenProfile={handleOpenProfile}
+          onReply={handleOpenReply}
+          commentComposerProps={{
+            comments: post.comments ?? [],
+            composerRef: inlineComposerRef,
+            onVisibilityChange: onComposerVisibilityChange,
+            value: inlineCommentValue,
+            onValueChange: onInlineCommentChange,
+            onSubmit: onInlineCommentSubmit,
+            isSubmitting: isInlineCommentSubmitting,
+            onOpenProfile,
+            initialCommentId,
+          }}
+        />
+      ) : null}
     </article>
   );
 }
