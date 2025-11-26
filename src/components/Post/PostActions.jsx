@@ -73,12 +73,27 @@ export default function PostActions({ post, stats, onReply }) {
   const saveButtonRef = useRef(null);
 
   const saveOptions = useMemo(() => {
+    const postId = post?.id;
+
     return [...ownedLists].sort((first, second) => {
-      if (first.id === "ver-mas-tarde") return -1;
-      if (second.id === "ver-mas-tarde") return 1;
+      const firstSaved = postId ? isPostInList(postId, first.id) : false;
+      const secondSaved = postId ? isPostInList(postId, second.id) : false;
+
+      if (firstSaved !== secondSaved) {
+        return firstSaved ? -1 : 1;
+      }
+
+      if (first.id === "ver-mas-tarde" && second.id !== "ver-mas-tarde") return -1;
+      if (second.id === "ver-mas-tarde" && first.id !== "ver-mas-tarde") return 1;
+
       return first.name.localeCompare(second.name, "es", { sensitivity: "base" });
     });
-  }, [ownedLists]);
+  }, [ownedLists, isPostInList, post?.id]);
+
+  const findListById = useCallback(
+    (listId) => saveOptions.find((list) => list.id === listId) ?? null,
+    [saveOptions]
+  );
 
   const findListById = useCallback(
     (listId) => saveOptions.find((list) => list.id === listId) ?? null,
@@ -215,7 +230,6 @@ export default function PostActions({ post, stats, onReply }) {
       });
     }
 
-    setIsSaveMenuOpen(false);
   };
 
   const handleOpenCreateList = () => {
