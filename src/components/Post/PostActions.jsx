@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import styles from "./Post.module.css";
 import ListEditorModal from "../ListEditorModal";
+import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { useUserLists } from "../../shared/contexts/UserListsContext";
 
 const ACTION_ITEMS = [
@@ -60,6 +61,7 @@ export default function PostActions({ post, stats, onReply }) {
     isPostSaved,
     isPostInList,
   } = useUserLists();
+  const { showFeedback } = useFeedback();
   const [isSaveMenuOpen, setIsSaveMenuOpen] = useState(false);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [listDraft, setListDraft] = useState({
@@ -71,12 +73,27 @@ export default function PostActions({ post, stats, onReply }) {
   const saveButtonRef = useRef(null);
 
   const saveOptions = useMemo(() => {
+    const postId = post?.id;
+
     return [...ownedLists].sort((first, second) => {
-      if (first.id === "ver-mas-tarde") return -1;
-      if (second.id === "ver-mas-tarde") return 1;
+      const firstSaved = postId ? isPostInList(postId, first.id) : false;
+      const secondSaved = postId ? isPostInList(postId, second.id) : false;
+
+      if (firstSaved !== secondSaved) {
+        return firstSaved ? -1 : 1;
+      }
+
+      if (first.id === "ver-mas-tarde" && second.id !== "ver-mas-tarde") return -1;
+      if (second.id === "ver-mas-tarde" && first.id !== "ver-mas-tarde") return 1;
+
       return first.name.localeCompare(second.name, "es", { sensitivity: "base" });
     });
-  }, [ownedLists]);
+  }, [ownedLists, isPostInList, post?.id]);
+
+  const getListById = useCallback(
+    (listId) => saveOptions.find((list) => list.id === listId) ?? null,
+    [saveOptions]
+  );
 
   useEffect(() => {
     setInteractions({
@@ -189,14 +206,25 @@ export default function PostActions({ post, stats, onReply }) {
   const handleSaveToList = (listId) => {
     if (!post?.id) return;
     const isAlreadySaved = isPostInList(post.id, listId);
+    const targetList = getListById(listId);
+    const listName = targetList?.name ?? "lista";
 
     if (isAlreadySaved) {
       removePostFromList(post.id, listId);
+      showFeedback({
+        message: `Quitado de "${listName}"`,
+        actionLabel: "Deshacer",
+        onAction: () => addPostToList(post, listId),
+      });
     } else {
       addPostToList(post, listId);
+      showFeedback({
+        message: `Guardado en "${listName}"`,
+        actionLabel: "Deshacer",
+        onAction: () => removePostFromList(post.id, listId),
+      });
     }
 
-    setIsSaveMenuOpen(false);
   };
 
   const handleOpenCreateList = () => {
@@ -210,7 +238,10 @@ export default function PostActions({ post, stats, onReply }) {
       return;
     }
 
-    createList(listDraft, post);
+    const createdList = createList(listDraft, post);
+    showFeedback({
+      message: `Lista "${createdList?.name ?? listDraft.name}" creada`,
+    });
     setIsCreateModalOpen(false);
   };
 
