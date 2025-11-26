@@ -124,7 +124,17 @@
   border-radius: 20px;
 }
 
-.postMedia img {
+.postMediaButton {
+  display: block;
+  padding: 0;
+  width: 100%;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+}
+
+.postMedia img,
+.postMediaButton img {
   display: block;
   width: 100%;
   height: auto;
