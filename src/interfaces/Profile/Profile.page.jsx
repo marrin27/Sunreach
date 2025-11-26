@@ -10,6 +10,7 @@ import {
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
+import modalStyles from "../../shared/styles/ModalEditor.module.css";
 import styles from "./Profile.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import { Post } from "../../components/Post";
@@ -1188,25 +1189,25 @@ export default function ProfilePage({
             )}
           </aside>
           {isEditModalOpen && (
-            <div className={styles.modalBackdrop}>
+            <div className={modalStyles.modalBackdrop}>
               <div
-                className={styles.modalContent}
+                className={modalStyles.modalContent}
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="edit-profile-title"
               >
                 {/* Cabecera con jerarquía consistente con el resto de modales: título a la izquierda y cierre a la derecha. */}
-                <header className={styles.modalHeader}>
+                <header className={modalStyles.modalHeader}>
                   <h2 id="edit-profile-title">Editar perfil</h2>
                   <IconButton
-                    className={styles.modalCloseButton}
+                    className={modalStyles.modalCloseButton}
                     icon="fa-solid fa-xmark"
                     label="Cerrar editor"
                     onClick={handleCloseEditModal}
                   />
                 </header>
 
-                <div className={styles.modalBody}>
+                <div className={modalStyles.modalBody}>
                   {/*
                    * Editor de medios situado al inicio para replicar la jerarquía de Twitter/X
                    * donde la personalización del banner y el avatar es la primera acción visible.
@@ -1297,7 +1298,9 @@ export default function ProfilePage({
                   </section>
 
                   {/* Campos de texto que completan la ficha editable del perfil. */}
-                  <label className={styles.modalField}>
+                  <label
+                    className={`${modalStyles.modalField} ${styles.afterMediaEditorField}`.trim()}
+                  >
                     <span>Nombre</span>
                     <input
                       type="text"
@@ -1309,7 +1312,7 @@ export default function ProfilePage({
                     />
                   </label>
 
-                  <label className={styles.modalField}>
+                  <label className={modalStyles.modalField}>
                     <span>Biografía</span>
                     <textarea
                       value={editableProfile.bio}
@@ -1320,7 +1323,7 @@ export default function ProfilePage({
                     />
                   </label>
 
-                  <label className={styles.modalField}>
+                  <label className={modalStyles.modalField}>
                     <span>Ubicación</span>
                     <input
                       type="text"
@@ -1332,7 +1335,7 @@ export default function ProfilePage({
                     />
                   </label>
 
-                  <label className={styles.modalField}>
+                  <label className={modalStyles.modalField}>
                     <span>Sitio web</span>
                     <input
                       type="text"
@@ -1344,7 +1347,7 @@ export default function ProfilePage({
                   </label>
 
                   {/* Gestión individual de los reconocimientos con controles específicos. */}
-                  <div className={styles.modalField}>
+                  <div className={modalStyles.modalField}>
                     <div className={styles.fieldLabelRow}>
                       <span>Reconocimientos</span>
                       <button
@@ -1392,7 +1395,7 @@ export default function ProfilePage({
                   </div>
 
                   {/* Gestión de coberturas destacadas */}
-                  <div className={styles.modalField}>
+                  <div className={modalStyles.modalField}>
                       <div className={styles.fieldLabelRow}>
                         <span>Coberturas destacadas</span>
                         <button
@@ -1455,17 +1458,17 @@ export default function ProfilePage({
                  * Pie del modal que replica las acciones primarias/secundarias del resto de ventanas
                  * (Cancelar y Guardar cambios) manteniendo la consistencia visual.
                  */}
-                <footer className={styles.modalFooter}>
+                <footer className={modalStyles.modalFooter}>
                   <button
                     type="button"
-                    className={styles.modalCancelButton}
+                    className={modalStyles.modalCancelButton}
                     onClick={handleCloseEditModal}
                   >
                     Cancelar
                   </button>
                   <button
                     type="button"
-                    className={styles.modalSaveButton}
+                    className={modalStyles.modalSaveButton}
                     onClick={handleSaveProfileChanges}
                   >
                     Guardar cambios

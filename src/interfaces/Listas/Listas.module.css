@@ -303,26 +303,6 @@
   box-shadow: 0 20px 40px rgba(15, 23, 42, 0.1);
 }
 
-.radioGroup {
-  display: flex;
-  gap: 12px;
-  padding-top: 6px;
-}
-
-.radioOption {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--border-color);
-  background: #fff;
-}
-
-.radioOption input[type="radio"] {
-  accent-color: #2563eb;
-}
-
 .asideRail {
   --three-column-aside-gap: 4px;
 }
