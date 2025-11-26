@@ -22,6 +22,7 @@ import ListDetail from "./ListDetail";
 import { LIMITS } from "../../shared/config/constants";
 import AddNewsToListView from "./AddNewsToList";
 import ListEditorModal from "../../components/ListEditorModal";
+import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { useUserLists } from "../../shared/contexts/UserListsContext";
 
 function buildListsIndex(lists = []) {
@@ -57,6 +58,7 @@ export default function ListasPage({
   const latestScrollTopRef = useRef(initialScrollTop ?? 0);
 
   const { lists, updateList, removeList } = useUserLists();
+  const { showFeedback } = useFeedback();
   const listsById = useMemo(() => buildListsIndex(lists), [lists]);
 
   const [activeListId, setActiveListId] = useState(initialActiveListId);
@@ -439,6 +441,9 @@ export default function ListasPage({
 
     if (editingList) {
       updateList(editingList.id, editValues);
+      showFeedback({
+        message: `Lista "${editValues.name}" actualizada`,
+      });
     }
     setEditingList(null);
   };
@@ -467,6 +472,9 @@ export default function ListasPage({
 
     setOpenMenuListId(null);
     setDeleteConfirmList(null);
+    showFeedback({
+      message: `Lista "${deleteConfirmList.name}" eliminada`,
+    });
   };
 
   const handleConfirmRemoveSaved = () => {
@@ -483,6 +491,9 @@ export default function ListasPage({
 
     setOpenMenuListId(null);
     setRemoveSavedConfirmList(null);
+    showFeedback({
+      message: `Lista "${removeSavedConfirmList.name}" quitada de guardadas`,
+    });
   };
 
   const handleCloseAllModals = () => {
