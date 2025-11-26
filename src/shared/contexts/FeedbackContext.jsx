@@ -111,7 +111,7 @@ export function FeedbackProvider({ children }) {
             message={item.message}
             actionLabel={item.actionLabel}
             onAction={item.onAction ? () => handleAction(item.id) : undefined}
-            onClose={() => removeFeedback(item.id)}
+            duration={item.duration}
           />
         ))}
       </div>

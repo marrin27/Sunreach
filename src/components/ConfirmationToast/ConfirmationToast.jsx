@@ -4,16 +4,24 @@ export default function ConfirmationToast({
   message,
   actionLabel,
   onAction,
-  onClose,
+  duration,
 }) {
   if (!message) {
     return null;
   }
 
   const hasAction = Boolean(actionLabel?.trim());
+  const toastStyle = duration
+    ? { "--display-duration": `${duration}ms` }
+    : undefined;
 
   return (
-    <article className={styles.toast} role="status" aria-live="polite">
+    <article
+      className={styles.toast}
+      role="status"
+      aria-live="polite"
+      style={toastStyle}
+    >
       <div className={styles.accent} aria-hidden="true"></div>
       <p className={styles.message}>{message}</p>
 
@@ -27,15 +35,6 @@ export default function ConfirmationToast({
           {actionLabel}
         </button>
       ) : null}
-
-      <button
-        type="button"
-        className={styles.dismissButton}
-        aria-label="Cerrar aviso"
-        onClick={onClose}
-      >
-        <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-      </button>
     </article>
   );
 }

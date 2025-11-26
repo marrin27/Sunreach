@@ -14,27 +14,33 @@
 }
 
 .toast {
+  --display-duration: 4200ms;
+  --exit-duration: 240ms;
+  --exit-delay: calc(var(--display-duration) - var(--exit-duration));
+
   position: relative;
   display: grid;
-  grid-template-columns: auto 1fr auto auto;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 10px;
   width: 100%;
   max-width: 460px;
   padding: 12px 14px 12px 12px;
-  background: linear-gradient(135deg, #0f172a, #111827);
-  color: #f8fafc;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #2563eb;
   border-radius: 14px;
-  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.26);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
   pointer-events: auto;
+  animation: toastEnter 280ms ease, toastExit var(--exit-duration) ease forwards var(--exit-delay);
 }
 
 .accent {
   width: 6px;
   height: 34px;
-  border-radius: 12px;
-  background: linear-gradient(180deg, #22c55e, #16a34a);
-  box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.12);
+  border-radius: 10px;
+  background: #2563eb;
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.2);
 }
 
 .message {
@@ -45,43 +51,25 @@
 }
 
 .actionButton {
-  padding: 6px 10px;
-  border-radius: 10px;
-  border: 1px solid rgba(248, 250, 252, 0.24);
-  background: rgba(15, 118, 110, 0.16);
-  color: #a5f3fc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #2563eb;
+  background: #ffffff;
+  color: #2563eb;
   font-weight: 600;
   font-size: 0.9rem;
   cursor: pointer;
-  transition: background 160ms ease, transform 160ms ease, border-color 160ms ease;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease,
+    transform 180ms ease;
 }
 
 .actionButton:hover,
 .actionButton:focus-visible {
-  background: rgba(45, 212, 191, 0.2);
-  border-color: rgba(165, 243, 252, 0.75);
-  outline: none;
-  transform: translateY(-1px);
-}
-
-.dismissButton {
-  width: 34px;
-  height: 34px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(15, 23, 42, 0.32);
-  color: #e2e8f0;
-  border: 1px solid rgba(248, 250, 252, 0.15);
-  border-radius: 12px;
-  cursor: pointer;
-  transition: background 160ms ease, transform 160ms ease, border-color 160ms ease;
-}
-
-.dismissButton:hover,
-.dismissButton:focus-visible {
-  background: rgba(248, 250, 252, 0.12);
-  border-color: rgba(248, 250, 252, 0.35);
+  background-color: rgba(37, 99, 235, 0.12);
+  border-color: #2563eb;
   outline: none;
   transform: translateY(-1px);
 }
@@ -91,9 +79,28 @@
     grid-template-columns: auto 1fr auto;
     gap: 8px;
   }
+}
 
-  .dismissButton {
-    width: 32px;
-    height: 32px;
+@keyframes toastEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastExit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(6px) scale(0.995);
   }
 }
