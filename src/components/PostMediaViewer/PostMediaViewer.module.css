@@ -115,6 +115,20 @@
   pointer-events: none;
 }
 
+.mediaVideoWrapper {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+
+.mediaVideo {
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
 .mediaCounter {
   position: absolute;
   top: 58px;
@@ -200,6 +214,21 @@
 .actionsBar :global(.postActions) {
   max-width: 760px;
   margin: 0 auto;
+}
+
+.viewerVideoContainer {
+  width: 100%;
+  height: calc(100vh - 68px);
+}
+
+.viewerVideo {
+  background: #000;
+}
+
+.viewerControls {
+  left: 24px;
+  right: 24px;
+  bottom: 20px;
 }
 
 .commentsColumn {
