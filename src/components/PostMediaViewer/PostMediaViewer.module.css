@@ -30,10 +30,23 @@
   left: 16px;
 }
 
+/* Botón estándar cuando los comentarios NO están visibles */
 .controlButton {
   top: 16px;
   right: 16px;
 }
+
+/* Cuando los comentarios SÍ están visibles */
+.controlButtonWithComments {
+  position: absolute;
+  top: 16px;
+
+  /* desplazarlo hacia la izquierda para evitar invadir la columna */
+  right: calc(400px + 24px);  /* ancho columna comentarios (400px) + margen */
+
+  /* mismo estilo minimalista que tienes: sin fondo, sin borde */
+}
+
 
 .closeButton i,
 .controlButton i {
@@ -67,18 +80,18 @@
   align-items: center;
 }
 
+/* Deja espacio para los PostActions sin tocar el borde superior */
 .mediaFrame {
   position: relative;
   width: 100%;
-  height: 100vh;          /* Ahora SÍ ocupa toda la altura disponible */
-  max-height: 100vh;      
-  background: none;       /* sin fondo */
-  border-radius: 0;       /* sin bordes */
-  box-shadow: none;       /* sin sombras */
+  height: calc(100vh - 68px);  /* espacio reservado abajo */
+  max-height: calc(100vh - 68px);
   display: flex;
   align-items: center;
   justify-content: center;
+  background: none;
 }
+
 
 .mediaImage {
   max-width: 100%;
@@ -92,7 +105,7 @@
 
 .mediaCounter {
   position: absolute;
-  top: 16px;
+  top: 58px;
   right: 16px;
   padding: 8px 10px;
   border-radius: 10px;
@@ -184,5 +197,9 @@
   .commentsColumn {
     order: 3;
     max-height: 40vh;
+  }
+
+  .controlButtonWithComments {
+    right: 16px; /* columna pasa abajo → vuelve a sitio normal */
   }
 }

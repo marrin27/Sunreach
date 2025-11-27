@@ -102,12 +102,11 @@ export function PostMediaViewer({
 
       <button
         type="button"
-        className={styles.controlButton}
+        className={`${styles.controlButton} ${showComments ? styles.controlButtonWithComments : ""}`}
         onClick={onToggleComments}
       >
         <i
-          className={`fa-solid ${showComments ? "fa-eye-slash" : "fa-eye"}`}
-          aria-hidden="true"
+  className={`fa-solid ${showComments ? "fa-chevron-right" : "fa-chevron-left"}`}
         ></i>
         <span>{showComments ? "Ocultar comentarios" : "Mostrar comentarios"}</span>
       </button>
