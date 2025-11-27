@@ -71,6 +71,17 @@ export function PostMediaViewer({
     );
   };
 
+  const handleOverlayClick = (event) => {
+    // Evitamos que cualquier interacción dentro del visor propague eventos hacia
+    // el post original, lo que podría reabrir el panel de detalle al cerrar.
+    event.stopPropagation();
+  };
+
+  const handleClose = (event) => {
+    event.stopPropagation();
+    onClose?.();
+  };
+
   const handleKeyDown = (event) => {
     if (event.key === "Escape") {
       onClose?.();
@@ -99,13 +110,14 @@ export function PostMediaViewer({
       aria-modal="true"
       aria-label="Visor de imagen de la publicación"
       onKeyDown={handleKeyDown}
+      onClick={handleOverlayClick}
       tabIndex={-1}
       ref={overlayRef}
     >
       <button
         type="button"
         className={styles.closeButton}
-        onClick={onClose}
+        onClick={handleClose}
         aria-label="Cerrar visor"
       >
         <i className="fa-solid fa-xmark" aria-hidden="true"></i>
