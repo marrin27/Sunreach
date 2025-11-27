@@ -178,21 +178,25 @@ export function PostMediaViewer({
                     {authorInitials}
                   </div>
                 )}
-                <div className={styles.postMeta}>
-                  <div className={styles.postIdentity}>
-                    <span className={styles.postDisplayName}>{post?.displayName}</span>
-                    <span className={styles.postHandle}>{post?.handle}</span>
-                  </div>
-                  {post?.postedAt ? (
-                    <time dateTime={post.postedAt} className={styles.postTime}>
-                      {formatAbsoluteTime(post.postedAt)}
-                    </time>
-                  ) : post?.time ? (
-                    <span className={styles.postTime}>{post.time}</span>
-                  ) : null}
+
+                <div className={styles.postIdentity}>
+                  <span className={styles.postDisplayName}>{post?.displayName}</span>
+                  <span className={styles.postHandle}>{post?.handle}</span>
                 </div>
               </div>
-              {post?.text ? <p className={styles.postText}>{post.text}</p> : null}
+
+              {post?.text ? (
+                <p className={styles.postText}>{post.text}</p>
+              ) : null}
+
+              {/* Fecha/hora movida aquí, como en PostDetailPanel */}
+              {post?.postedAt ? (
+                <time dateTime={post.postedAt} className={styles.postTime}>
+                  {formatAbsoluteTime(post.postedAt)}
+                </time>
+              ) : post?.time ? (
+                <span className={styles.postTime}>{post.time}</span>
+              ) : null}
             </div>
 
             <div className={styles.commentsWrapper}>

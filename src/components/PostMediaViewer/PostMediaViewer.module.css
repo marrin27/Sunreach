@@ -23,6 +23,8 @@
 
   /* Opcional: texto blanco para mejor contraste */
   color: #0f172a;
+  transition: color 0.18s ease, background-color 0.18s ease
+
 }
 
 .closeButton {
@@ -34,6 +36,15 @@
 .controlButton {
   top: 16px;
   right: 16px;
+}
+
+.closeButton:hover,
+.closeButton:focus-visible,
+.controlButton:hover,
+.controlButton:focus-visible {
+  color: #2563eb; /* mismo tono exacto que acciones */
+  background-color: rgba(37, 99, 235, 0.12);
+  outline: none;
 }
 
 /* Cuando los comentarios SÍ están visibles */
@@ -101,6 +112,7 @@
   height: auto;
   border-radius: 0;
   box-shadow: none;
+  pointer-events: none;
 }
 
 .mediaCounter {
@@ -132,6 +144,8 @@
 }
 
 .navButton {
+  z-index: 20; 
+  pointer-events: auto; 
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
@@ -206,12 +220,6 @@
   border-bottom: 1px solid rgba(15, 23, 42, 0.08);
 }
 
-.postHeader {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
 .postAvatar,
 .postAvatarFallback {
   width: 44px;
@@ -250,10 +258,23 @@
   color: #475569;
 }
 
-.postTime {
-  font-size: 0.85rem;
-  color: #475569;
+.postHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
 }
+
+/* La fecha/hora ahora es un bloque separado tal como en PostDetailPanel */
+.postTime {
+  margin-top: -4px;
+  padding-bottom: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;              /* ← ahora sí en negrita igual que PostDetail */
+  font-variant-numeric: tabular-nums;
+  color: #0f172a;                /* mismo tono oscuro del panel de detalle */
+}
+
 
 .postText {
   margin: 0;
