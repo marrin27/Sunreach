@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import PostActions from "../Post/PostActions";
 import PostComments from "../Post/PostComments";
+import { formatAbsoluteTime } from "../../shared/utils/date";
 import styles from "./PostMediaViewer.module.css";
 
 function normalizeIndex(index, total) {
@@ -52,7 +53,12 @@ export function PostMediaViewer({
     return (
       <div className={styles.mediaFrame}>
         {totalMedia > 1 ? (
-          <div className={styles.mediaCounter} aria-live="polite">
+          <div
+            className={`${styles.mediaCounter} ${
+              showComments ? styles.mediaCounterShifted : ""
+            }`.trim()}
+            aria-live="polite"
+          >
             {currentIndex + 1} / {totalMedia}
           </div>
         ) : null}
@@ -81,6 +87,11 @@ export function PostMediaViewer({
     .filter(Boolean)
     .join(" ");
 
+  const authorAvatar = post?.avatarUrl || post?.avatar;
+  const authorInitials = (post?.initials || post?.displayName || post?.handle || "?")
+    .slice(0, 2)
+    .toUpperCase();
+
   return (
     <div
       className={styles.overlay}
@@ -104,11 +115,13 @@ export function PostMediaViewer({
         type="button"
         className={`${styles.controlButton} ${showComments ? styles.controlButtonWithComments : ""}`}
         onClick={onToggleComments}
+        aria-label={showComments ? "Ocultar comentarios" : "Mostrar comentarios"}
+        title={showComments ? "Ocultar comentarios" : "Mostrar"}
       >
         <i
-  className={`fa-solid ${showComments ? "fa-chevron-right" : "fa-chevron-left"}`}
+          className={`fa-solid ${showComments ? "fa-chevron-right" : "fa-chevron-left"}`}
+          aria-hidden="true"
         ></i>
-        <span>{showComments ? "Ocultar comentarios" : "Mostrar comentarios"}</span>
       </button>
 
       <div className={bodyClassName}>
@@ -148,19 +161,54 @@ export function PostMediaViewer({
         </div>
 
         {showComments ? (
-          <aside className={styles.commentsColumn} aria-label="Comentarios de la publicación">
-            <PostComments
-              post={post}
-              comments={commentComposerProps.comments ?? post.comments ?? []}
-              composerRef={commentComposerProps.composerRef}
-              onVisibilityChange={commentComposerProps.onVisibilityChange}
-              value={commentComposerProps.value}
-              onValueChange={commentComposerProps.onValueChange}
-              onSubmit={commentComposerProps.onSubmit}
-              isSubmitting={commentComposerProps.isSubmitting}
-              onOpenProfile={commentComposerProps.onOpenProfile}
-              initialCommentId={commentComposerProps.initialCommentId}
-            />
+          <aside
+            className={styles.commentsColumn}
+            aria-label="Contenido y comentarios de la publicación"
+          >
+            <div className={styles.postContent}>
+              <div className={styles.postHeader}>
+                {authorAvatar ? (
+                  <img
+                    src={authorAvatar}
+                    alt={`Avatar de ${post.displayName ?? post.handle ?? "la cuenta"}`}
+                    className={styles.postAvatar}
+                  />
+                ) : (
+                  <div className={styles.postAvatarFallback} aria-hidden="true">
+                    {authorInitials}
+                  </div>
+                )}
+                <div className={styles.postMeta}>
+                  <div className={styles.postIdentity}>
+                    <span className={styles.postDisplayName}>{post?.displayName}</span>
+                    <span className={styles.postHandle}>{post?.handle}</span>
+                  </div>
+                  {post?.postedAt ? (
+                    <time dateTime={post.postedAt} className={styles.postTime}>
+                      {formatAbsoluteTime(post.postedAt)}
+                    </time>
+                  ) : post?.time ? (
+                    <span className={styles.postTime}>{post.time}</span>
+                  ) : null}
+                </div>
+              </div>
+              {post?.text ? <p className={styles.postText}>{post.text}</p> : null}
+            </div>
+
+            <div className={styles.commentsWrapper}>
+              <PostComments
+                post={post}
+                comments={commentComposerProps.comments ?? post.comments ?? []}
+                composerRef={commentComposerProps.composerRef}
+                onVisibilityChange={commentComposerProps.onVisibilityChange}
+                value={commentComposerProps.value}
+                onValueChange={commentComposerProps.onValueChange}
+                onSubmit={commentComposerProps.onSubmit}
+                isSubmitting={commentComposerProps.isSubmitting}
+                onOpenProfile={commentComposerProps.onOpenProfile}
+                initialCommentId={commentComposerProps.initialCommentId}
+              />
+            </div>
           </aside>
         ) : null}
       </div>
