@@ -648,5 +648,36 @@ export function buildMockPosts(referenceDate = Date.now()) {
       },
     ],
   },
+  {
+    id: 7,
+    displayName: "Agencia Global",
+    handle: "@agenciaglobal",
+    initials: "AG",
+    tone: "Cobertura",
+    postedAt: hoursAgo(6.2),
+    text:
+      "Arrancamos pruebas de directos híbridos desde la sala de prensa central. Compartimos el montaje con operadores remotos y el feed limpio para sindicaciones locales.",
+    stats: { replies: 68, retweets: 152, likes: 980, dislikes: 11, views: 76200 },
+    comments: [],
+    attachments: {
+      media: [
+        {
+          id: "7-video-1",
+          type: "video",
+          url: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+          poster:
+            "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1600&q=80",
+          alt: "Resumen en dron del centro de prensa al anochecer",
+        },
+        {
+          id: "7-img-1",
+          type: "image",
+          url: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80",
+          alt: "Periodistas revisando cintas en sala de edición",
+        },
+      ],
+      links: [],
+    },
+  },
 ];
 }
