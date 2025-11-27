@@ -115,6 +115,10 @@
   font-size: 0.9rem;
 }
 
+.mediaCounterShifted {
+  right: 6px;
+}
+
 .mediaEmpty {
   display: grid;
   place-items: center;
@@ -182,11 +186,82 @@
 }
 
 .commentsColumn {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 16px;
   background: rgba(255, 255, 255, 0.8);
   border-radius: 18px;
   padding: 16px;
   overflow: auto;
   border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.postContent {
+  display: grid;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.postHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.postAvatar,
+.postAvatarFallback {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e2e8f0;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.postAvatarFallback {
+  text-transform: uppercase;
+}
+
+.postMeta {
+  display: grid;
+  gap: 4px;
+}
+
+.postIdentity {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+  color: #0f172a;
+}
+
+.postDisplayName {
+  font-weight: 700;
+}
+
+.postHandle {
+  color: #475569;
+}
+
+.postTime {
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.postText {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #0f172a;
+  line-height: 1.5;
+}
+
+.commentsWrapper {
+  min-height: 0;
+  overflow: auto;
 }
 
 @media (max-width: 1100px) {
