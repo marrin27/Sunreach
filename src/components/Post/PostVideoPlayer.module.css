@@ -41,11 +41,11 @@
 }
 
 .volumeSliderWrapper {
-  display: none;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
   position: absolute;
-  bottom: 125%;
+  bottom: 130%;
   left: 50%;
   transform: translateX(-50%);
   background: #ffffff;
@@ -54,11 +54,19 @@
   padding: 8px 10px;
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
   white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  transform-origin: bottom center;
+  z-index: 5;
 }
 
-.volumeControl:hover .volumeSliderWrapper,
-.volumeControl:focus-within .volumeSliderWrapper {
-  display: inline-flex;
+.volumeSliderOpen {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(-2px);
 }
 
 .volumeSlider {
@@ -112,16 +120,20 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  border: none;
-  background: transparent;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #ffffff;
   color: #0f172a;
   cursor: pointer;
-  transition: color 0.18s ease, transform 0.18s ease;
+  border-radius: 10px;
+  transition: color 0.18s ease, transform 0.18s ease, border-color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .controlButton:hover,
 .controlButton:focus-visible {
   color: #2563eb;
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
   outline: none;
 }
 

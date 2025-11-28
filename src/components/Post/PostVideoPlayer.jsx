@@ -20,6 +20,8 @@ export default function PostVideoPlayer({
   const videoRef = useRef(null);
   const userPausedRef = useRef(false);
   const isVisibleRef = useRef(false);
+  const volumePopoverTimeoutRef = useRef(null);
+  const isVolumeHoveredRef = useRef(false);
   const lastVolumeRef = useRef(
     Number.isFinite(initialState.volume) && initialState.volume > 0
       ? Math.min(1, Math.max(0, initialState.volume))
@@ -36,6 +38,15 @@ export default function PostVideoPlayer({
   const [isPlaying, setIsPlaying] = useState(() => initialState.isPlaying ?? false);
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(() => initialState.currentTime ?? 0);
+  const [isVolumePopoverOpen, setIsVolumePopoverOpen] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      if (volumePopoverTimeoutRef.current) {
+        clearTimeout(volumePopoverTimeoutRef.current);
+      }
+    };
+  }, []);
 
   const persistState = (customState = {}) => {
     if (!videoRef.current) return;
@@ -196,10 +207,28 @@ export default function PostVideoPlayer({
     persistState({ volume: normalizedVolume, isMuted: shouldMute });
   };
 
+  const openVolumePopover = () => {
+    if (volumePopoverTimeoutRef.current) {
+      clearTimeout(volumePopoverTimeoutRef.current);
+    }
+    setIsVolumePopoverOpen(true);
+  };
+
+  const scheduleVolumePopoverClose = () => {
+    if (volumePopoverTimeoutRef.current) {
+      clearTimeout(volumePopoverTimeoutRef.current);
+    }
+    volumePopoverTimeoutRef.current = setTimeout(() => {
+      setIsVolumePopoverOpen(false);
+    }, 2000);
+  };
+
   const handleVolumeSlider = (event) => {
     const nextVolume = Number(event.target.value);
     if (!Number.isFinite(nextVolume)) return;
+    openVolumePopover();
     handleVolumeChangeInternal(nextVolume);
+    scheduleVolumePopoverClose();
   };
 
   const handleToggleMute = () => {
@@ -219,6 +248,9 @@ export default function PostVideoPlayer({
       video.muted = true;
       persistState({ isMuted: true });
     }
+
+    openVolumePopover();
+    scheduleVolumePopoverClose();
   };
 
   const handleTimeUpdate = () => {
@@ -301,7 +333,7 @@ export default function PostVideoPlayer({
   const displayedVolume = isMuted ? 0 : volume;
   const volumeProgress = Math.min(100, Math.max(0, displayedVolume * 100));
 
-  return (
+    return (
     <div className={wrapperClassName} ref={containerRef}>
       <video
         ref={videoRef}
@@ -349,7 +381,13 @@ export default function PostVideoPlayer({
           </div>
         </div>
         <div className={styles.controlsGroup}>
-          <div className={styles.volumeControl}>
+          <div
+            className={styles.volumeControl}
+            onMouseEnter={handleVolumeMouseEnter}
+            onMouseLeave={handleVolumeMouseLeave}
+            onFocus={handleVolumeFocus}
+            onBlur={handleVolumeBlur}
+          >
             <button
               type="button"
               className={styles.controlButton}
@@ -363,7 +401,11 @@ export default function PostVideoPlayer({
                 aria-hidden="true"
               ></i>
             </button>
-            <div className={styles.volumeSliderWrapper}>
+            <div
+              className={`${styles.volumeSliderWrapper} ${
+                isVolumePopoverOpen ? styles.volumeSliderOpen : ""
+              }`.trim()}
+            >
               <input
                 type="range"
                 min="0"

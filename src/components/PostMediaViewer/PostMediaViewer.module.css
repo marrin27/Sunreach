@@ -125,7 +125,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f8fafc;
+  background: rgba(255, 255, 255, 0.36);
 }
 
 .mediaVideo {
@@ -227,13 +227,14 @@
 }
 
 .viewerVideo {
-  background: #000;
+  background: transparent;
 }
 
 .viewerControls {
-  left: 24px;
-  right: 24px;
+  left: 50%;
   bottom: 20px;
+  transform: translateX(-50%);
+  width: min(1180px, calc(100% - 48px));
 }
 
 .commentsColumn {
