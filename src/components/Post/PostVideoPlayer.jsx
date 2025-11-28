@@ -29,6 +29,8 @@ export default function PostVideoPlayer({
   });
   const [isMuted, setIsMuted] = useState(() => initialState.isMuted ?? false);
   const [isPlaying, setIsPlaying] = useState(() => initialState.isPlaying ?? false);
+  const [duration, setDuration] = useState(0);
+  const [currentTime, setCurrentTime] = useState(() => initialState.currentTime ?? 0);
 
   const persistState = (customState = {}) => {
     if (!videoRef.current) return;
@@ -100,6 +102,7 @@ export default function PostVideoPlayer({
     const applyTime = () => {
       try {
         video.currentTime = initialState.currentTime;
+        setCurrentTime(initialState.currentTime);
       } catch (error) {
         console.warn("No se pudo actualizar el tiempo del video", error);
       }
@@ -140,8 +143,16 @@ export default function PostVideoPlayer({
   }, [autoPlayWhenVisible, autoPlay]);
 
   const handleLoadedMetadata = () => {
-    if (initialState?.currentTime != null && videoRef.current) {
+    if (!videoRef.current) return;
+
+    const videoDuration = Number.isFinite(videoRef.current.duration)
+      ? videoRef.current.duration
+      : 0;
+    setDuration(videoDuration);
+
+    if (initialState?.currentTime != null) {
       videoRef.current.currentTime = initialState.currentTime;
+      setCurrentTime(initialState.currentTime);
     }
 
     if (autoPlay || (autoPlayWhenVisible && isVisibleRef.current)) {
@@ -178,7 +189,28 @@ export default function PostVideoPlayer({
   const handleVolumeDown = () => updateVolume(-0.08);
 
   const handleTimeUpdate = () => {
+    if (videoRef.current) {
+      setCurrentTime(videoRef.current.currentTime);
+      if (!Number.isFinite(duration) || duration === 0) {
+        const videoDuration = Number.isFinite(videoRef.current.duration)
+          ? videoRef.current.duration
+          : 0;
+        if (videoDuration) {
+          setDuration(videoDuration);
+        }
+      }
+    }
     persistState();
+  };
+
+  const handleSeek = (event) => {
+    const { value } = event.target;
+    const nextTime = Number(value);
+    if (!videoRef.current || !Number.isFinite(nextTime)) return;
+
+    videoRef.current.currentTime = nextTime;
+    setCurrentTime(nextTime);
+    persistState({ currentTime: nextTime });
   };
 
   const handleExpand = (event) => {
@@ -222,6 +254,17 @@ export default function PostVideoPlayer({
     .filter(Boolean)
     .join(" ");
 
+  const formatTime = (timeInSeconds) => {
+    if (!Number.isFinite(timeInSeconds)) return "0:00";
+    const totalSeconds = Math.max(0, Math.floor(timeInSeconds));
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+    const paddedSeconds = seconds < 10 ? `0${seconds}` : seconds;
+    return `${minutes}:${paddedSeconds}`;
+  };
+
+  const progress = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
+
   return (
     <div className={wrapperClassName} ref={containerRef}>
       <video
@@ -249,6 +292,28 @@ export default function PostVideoPlayer({
               aria-hidden="true"
             ></i>
           </button>
+          <div className={styles.timelineWrapper}>
+            <input
+              type="range"
+              min="0"
+              max={duration || 0}
+              step="0.1"
+              value={currentTime}
+              onChange={handleSeek}
+              className={styles.timeline}
+              style={{
+                background: `linear-gradient(90deg, #60a5fa 0%, #60a5fa ${progress}%, rgba(255,255,255,0.6) ${progress}%, rgba(255,255,255,0.25) 100%)`,
+              }}
+              aria-label="Barra de progreso del video"
+            />
+            <div className={styles.timeMarker}>
+              <span className={styles.timeValue}>{formatTime(currentTime)}</span>
+              <span className={styles.separator}>/</span>
+              <span className={styles.timeValue}>{formatTime(duration || 0)}</span>
+            </div>
+          </div>
+        </div>
+        <div className={styles.controlsGroup}>
           <button
             type="button"
             className={styles.controlButton}
@@ -273,20 +338,20 @@ export default function PostVideoPlayer({
           >
             <i className={`fa-solid fa-gear ${styles.icon}`} aria-hidden="true"></i>
           </button>
+          {showExpandButton ? (
+            <button
+              type="button"
+              className={`${styles.controlButton} ${styles.expandButton}`.trim()}
+              onClick={handleExpand}
+              aria-label="Ampliar video"
+            >
+              <i
+                className={`fa-solid fa-up-right-and-down-left-from-center ${styles.icon}`}
+                aria-hidden="true"
+              ></i>
+            </button>
+          ) : null}
         </div>
-        {showExpandButton ? (
-          <button
-            type="button"
-            className={`${styles.controlButton} ${styles.expandButton}`.trim()}
-            onClick={handleExpand}
-            aria-label="Ampliar video"
-          >
-            <i
-              className={`fa-solid fa-up-right-and-down-left-from-center ${styles.icon}`}
-              aria-hidden="true"
-            ></i>
-          </button>
-        ) : null}
       </div>
     </div>
   );
