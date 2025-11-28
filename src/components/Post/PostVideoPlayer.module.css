@@ -26,6 +26,13 @@
   padding: 10px 0;
   color: #0f172a;
   pointer-events: auto;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.controlBarHidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
 }
 
 .controlsGroup {

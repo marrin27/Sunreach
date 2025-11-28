@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import PostActions from "../Post/PostActions";
 import PostComments from "../Post/PostComments";
 import { formatAbsoluteTime } from "../../shared/utils/date";
@@ -33,6 +33,36 @@ export function PostMediaViewer({
   );
   const currentItem = totalMedia ? validMedia[currentIndex] : null;
   const overlayRef = useRef(null);
+  const mediaElementRef = useRef(null);
+  const mediaResizeObserver = useRef(null);
+  const [shouldShowOverlays, setShouldShowOverlays] = useState(false);
+
+  const updateOverlayVisibility = useCallback((targetElement = mediaElementRef.current) => {
+    const overlayWidth = overlayRef.current?.clientWidth ?? 0;
+    const mediaWidth = targetElement?.clientWidth ?? 0;
+
+    if (!overlayWidth || !mediaWidth) {
+      setShouldShowOverlays(false);
+      return;
+    }
+
+    const fillRatio = mediaWidth / overlayWidth;
+    setShouldShowOverlays(fillRatio > 0.72);
+  }, []);
+
+  const observeMediaElement = useCallback(
+    (element) => {
+      mediaResizeObserver.current?.disconnect();
+      mediaElementRef.current = element;
+
+      if (!element) return;
+
+      mediaResizeObserver.current = new ResizeObserver(() => updateOverlayVisibility(element));
+      mediaResizeObserver.current.observe(element);
+      updateOverlayVisibility(element);
+    },
+    [updateOverlayVisibility]
+  );
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -41,8 +71,19 @@ export function PostMediaViewer({
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      mediaResizeObserver.current?.disconnect();
     };
   }, []);
+
+  useEffect(() => {
+    const handleResize = () => updateOverlayVisibility();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [updateOverlayVisibility]);
+
+  useEffect(() => {
+    updateOverlayVisibility();
+  }, [currentIndex, showComments, updateOverlayVisibility]);
 
   const renderMedia = () => {
     if (!currentItem) {
@@ -57,7 +98,15 @@ export function PostMediaViewer({
     const mediaCounter =
       totalMedia > 1 ? (
         <div
-          className={`${styles.mediaCounter} ${showComments ? styles.mediaCounterShifted : ""}`.trim()}
+          className={
+            [
+              styles.mediaCounter,
+              showComments ? styles.mediaCounterShifted : "",
+              shouldShowOverlays ? styles.mediaCounterVisible : styles.mediaCounterMinimal,
+            ]
+              .filter(Boolean)
+              .join(" ")
+          }
           aria-live="polite"
         >
           {currentIndex + 1} / {totalMedia}
@@ -78,7 +127,10 @@ export function PostMediaViewer({
             className={`${styles.viewerVideoContainer} ${styles.mediaVideoWrapper}`.trim()}
             videoClassName={`${styles.viewerVideo} ${styles.mediaVideo}`.trim()}
             controlsClassName={styles.viewerControls}
+            onExpand={handleClose}
+            showExpandButton
             variant="viewer"
+            onMediaReady={observeMediaElement}
           />
         </div>
       );
@@ -91,6 +143,8 @@ export function PostMediaViewer({
           src={currentItem.url}
           alt={currentItem.alt || "Contenido visual de la publicación"}
           className={styles.mediaImage}
+          ref={observeMediaElement}
+          onLoad={({ currentTarget }) => updateOverlayVisibility(currentTarget)}
         />
       </div>
     );
@@ -141,7 +195,14 @@ export function PostMediaViewer({
     >
       <button
         type="button"
-        className={styles.closeButton}
+        className={
+          [
+            styles.closeButton,
+            shouldShowOverlays ? styles.overlayButtonWithBackground : styles.overlayButtonMinimal,
+          ]
+            .filter(Boolean)
+            .join(" ")
+        }
         onClick={handleClose}
         aria-label="Cerrar visor"
       >
@@ -150,7 +211,15 @@ export function PostMediaViewer({
 
       <button
         type="button"
-        className={`${styles.controlButton} ${showComments ? styles.controlButtonWithComments : ""}`}
+        className={
+          [
+            styles.controlButton,
+            showComments ? styles.controlButtonWithComments : "",
+            shouldShowOverlays ? styles.overlayButtonWithBackground : styles.overlayButtonMinimal,
+          ]
+            .filter(Boolean)
+            .join(" ")
+        }
         onClick={onToggleComments}
         aria-label={showComments ? "Ocultar comentarios" : "Mostrar comentarios"}
         title={showComments ? "Ocultar comentarios" : "Mostrar"}
