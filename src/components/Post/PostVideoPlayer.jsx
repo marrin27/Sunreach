@@ -21,7 +21,6 @@ export default function PostVideoPlayer({
   const userPausedRef = useRef(false);
   const isVisibleRef = useRef(false);
   const volumePopoverTimeoutRef = useRef(null);
-  const isVolumeHoveredRef = useRef(false);
   const lastVolumeRef = useRef(
     Number.isFinite(initialState.volume) && initialState.volume > 0
       ? Math.min(1, Math.max(0, initialState.volume))
@@ -221,6 +220,22 @@ export default function PostVideoPlayer({
     volumePopoverTimeoutRef.current = setTimeout(() => {
       setIsVolumePopoverOpen(false);
     }, 2000);
+  };
+
+  const handleVolumeMouseEnter = () => {
+    openVolumePopover();
+  };
+
+  const handleVolumeMouseLeave = () => {
+    scheduleVolumePopoverClose();
+  };
+
+  const handleVolumeFocus = () => {
+    openVolumePopover();
+  };
+
+  const handleVolumeBlur = () => {
+    scheduleVolumePopoverClose();
   };
 
   const handleVolumeSlider = (event) => {
