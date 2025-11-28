@@ -41,6 +41,7 @@ export default function PostVideoPlayer({
   const [currentTime, setCurrentTime] = useState(() => initialState.currentTime ?? 0);
   const [isVolumePopoverOpen, setIsVolumePopoverOpen] = useState(false);
   const [areControlsVisible, setAreControlsVisible] = useState(true);
+  const hasEnded = duration > 0 && currentTime >= duration - 0.05; 
 
   useEffect(() => {
     if (videoRef.current && onMediaReady) {
@@ -144,8 +145,8 @@ export default function PostVideoPlayer({
   }, [initialState?.currentTime, source]);
 
   useEffect(() => {
+    if (variant === "viewer") return undefined; // ← FIX: nunca autogestionar visibilidad en el visor
     if (!autoPlayWhenVisible || !containerRef.current) return undefined;
-
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -424,11 +425,18 @@ export default function PostVideoPlayer({
           <button
             type="button"
             className={styles.controlButton}
-            onClick={handleTogglePlay}
+            onClick={() => {
+               if (hasEnded) {
+                 videoRef.current.currentTime = 0;
+                 requestPlay();
+                 return;
+               }
+               handleTogglePlay();
+             }}
             aria-label={isPlaying ? "Pausar video" : "Reproducir video"}
           >
             <i
-              className={`fa-solid ${isPlaying ? "fa-pause" : "fa-play"} ${styles.icon}`}
+              className={`fa-solid ${hasEnded ? "fa-rotate-left" : isPlaying ? "fa-pause" : "fa-play"} ${styles.icon}`}
               aria-hidden="true"
             ></i>
           </button>
