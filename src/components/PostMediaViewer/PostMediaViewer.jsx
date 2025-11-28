@@ -73,7 +73,6 @@ export function PostMediaViewer({
             poster={currentItem.poster}
             alt={currentItem.alt || "Video de la publicación"}
             autoPlay
-            showExpandButton={false}
             initialState={currentMediaState}
             onStateChange={(state) => onMediaStateChange?.(currentItem.id, state)}
             className={`${styles.viewerVideoContainer} ${styles.mediaVideoWrapper}`.trim()}

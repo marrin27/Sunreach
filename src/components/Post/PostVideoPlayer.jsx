@@ -20,6 +20,11 @@ export default function PostVideoPlayer({
   const videoRef = useRef(null);
   const userPausedRef = useRef(false);
   const isVisibleRef = useRef(false);
+  const lastVolumeRef = useRef(
+    Number.isFinite(initialState.volume) && initialState.volume > 0
+      ? Math.min(1, Math.max(0, initialState.volume))
+      : 0.72
+  );
 
   const [volume, setVolume] = useState(() => {
     const baseVolume = Number.isFinite(initialState.volume)
@@ -83,6 +88,7 @@ export default function PostVideoPlayer({
 
     if (Number.isFinite(initialVolume)) {
       const safeVolume = Math.min(1, Math.max(0, initialVolume));
+      lastVolumeRef.current = safeVolume || lastVolumeRef.current;
       setVolume(safeVolume);
       setIsMuted(initialMuted ?? safeVolume === 0);
       video.volume = safeVolume;
@@ -172,21 +178,48 @@ export default function PostVideoPlayer({
     }
   };
 
-  const updateVolume = (delta) => {
+  const handleVolumeChangeInternal = (nextVolume) => {
     const video = videoRef.current;
     if (!video) return;
 
-    const nextVolume = Math.min(1, Math.max(0, volume + delta));
-    setVolume(nextVolume);
-    const nextMuted = nextVolume === 0;
-    setIsMuted(nextMuted);
-    video.volume = nextVolume;
-    video.muted = nextMuted;
-    persistState({ volume: nextVolume, isMuted: nextMuted });
+    const normalizedVolume = Math.min(1, Math.max(0, nextVolume));
+    const shouldMute = normalizedVolume === 0;
+
+    if (normalizedVolume > 0) {
+      lastVolumeRef.current = normalizedVolume;
+    }
+
+    setVolume(normalizedVolume);
+    setIsMuted(shouldMute);
+    video.volume = normalizedVolume;
+    video.muted = shouldMute;
+    persistState({ volume: normalizedVolume, isMuted: shouldMute });
   };
 
-  const handleVolumeUp = () => updateVolume(0.08);
-  const handleVolumeDown = () => updateVolume(-0.08);
+  const handleVolumeSlider = (event) => {
+    const nextVolume = Number(event.target.value);
+    if (!Number.isFinite(nextVolume)) return;
+    handleVolumeChangeInternal(nextVolume);
+  };
+
+  const handleToggleMute = () => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (isMuted || volume === 0) {
+      const restoredVolume = lastVolumeRef.current > 0 ? lastVolumeRef.current : 1;
+      setVolume(restoredVolume);
+      setIsMuted(false);
+      video.volume = restoredVolume;
+      video.muted = false;
+      persistState({ volume: restoredVolume, isMuted: false });
+    } else {
+      lastVolumeRef.current = volume > 0 ? volume : lastVolumeRef.current;
+      setIsMuted(true);
+      video.muted = true;
+      persistState({ isMuted: true });
+    }
+  };
 
   const handleTimeUpdate = () => {
     if (videoRef.current) {
@@ -214,6 +247,7 @@ export default function PostVideoPlayer({
   };
 
   const handleExpand = (event) => {
+    if (!onExpand) return;
     const currentTime = videoRef.current?.currentTime ?? initialState?.currentTime ?? 0;
     const state = {
       currentTime,
@@ -264,6 +298,8 @@ export default function PostVideoPlayer({
   };
 
   const progress = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
+  const displayedVolume = isMuted ? 0 : volume;
+  const volumeProgress = Math.min(100, Math.max(0, displayedVolume * 100));
 
   return (
     <div className={wrapperClassName} ref={containerRef}>
@@ -278,7 +314,6 @@ export default function PostVideoPlayer({
         onTimeUpdate={handleTimeUpdate}
         aria-label={alt}
       />
-      <div className={styles.videoOverlay} aria-hidden="true"></div>
       <div className={controlBarClassNames}>
         <div className={styles.controlsGroup}>
           <button
@@ -302,7 +337,7 @@ export default function PostVideoPlayer({
               onChange={handleSeek}
               className={styles.timeline}
               style={{
-                background: `linear-gradient(90deg, #60a5fa 0%, #60a5fa ${progress}%, rgba(255,255,255,0.6) ${progress}%, rgba(255,255,255,0.25) 100%)`,
+                background: `linear-gradient(90deg, #2563eb 0%, #2563eb ${progress}%, #cbd5e1 ${progress}%, #cbd5e1 100%)`,
               }}
               aria-label="Barra de progreso del video"
             />
@@ -314,22 +349,37 @@ export default function PostVideoPlayer({
           </div>
         </div>
         <div className={styles.controlsGroup}>
-          <button
-            type="button"
-            className={styles.controlButton}
-            onClick={handleVolumeDown}
-            aria-label="Bajar volumen"
-          >
-            <i className={`fa-solid fa-volume-low ${styles.icon}`} aria-hidden="true"></i>
-          </button>
-          <button
-            type="button"
-            className={styles.controlButton}
-            onClick={handleVolumeUp}
-            aria-label="Subir volumen"
-          >
-            <i className={`fa-solid fa-volume-high ${styles.icon}`} aria-hidden="true"></i>
-          </button>
+          <div className={styles.volumeControl}>
+            <button
+              type="button"
+              className={styles.controlButton}
+              onClick={handleToggleMute}
+              aria-label={isMuted || volume === 0 ? "Activar sonido" : "Silenciar video"}
+            >
+              <i
+                className={`fa-solid ${
+                  isMuted || volume === 0 ? "fa-volume-xmark" : "fa-volume-high"
+                } ${styles.icon}`}
+                aria-hidden="true"
+              ></i>
+            </button>
+            <div className={styles.volumeSliderWrapper}>
+              <input
+                type="range"
+                min="0"
+                max="1"
+                step="0.01"
+                value={displayedVolume}
+                onChange={handleVolumeSlider}
+                className={styles.volumeSlider}
+                style={{
+                  background: `linear-gradient(90deg, #2563eb 0%, #2563eb ${volumeProgress}%, #cbd5e1 ${volumeProgress}%, #cbd5e1 100%)`,
+                }}
+                aria-label="Control de volumen"
+              />
+              <span className={styles.volumeValue}>{Math.round(displayedVolume * 100)}%</span>
+            </div>
+          </div>
           <button
             type="button"
             className={styles.controlButton}
