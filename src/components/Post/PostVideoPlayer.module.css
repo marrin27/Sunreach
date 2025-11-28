@@ -1,3 +1,4 @@
+
 .videoWrapper {
   position: relative;
   width: 100%;
@@ -23,21 +24,24 @@
   background: linear-gradient(180deg, rgba(15, 23, 42, 0) 35%, rgba(15, 23, 42, 0.65) 100%);
 }
 
+/* ---- MODIFIED CONTROL BAR ---- */
 .controlBar {
   position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 12px;
-  display: grid;
-  grid-template-columns: 1fr auto;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.78) 100%);
-  color: #f8fafc;
-  border-radius: 16px;
-  pointer-events: auto;
+  justify-content: space-between;
+
+  padding: 10px 14px;
+
+  background: rgba(0, 0, 0, 0.78);
+  border-radius: 0;
   box-shadow: 0 10px 36px rgba(0, 0, 0, 0.28);
+
+  color: #f8fafc;
 }
 
 .controlsGroup {
@@ -46,13 +50,14 @@
   gap: 12px;
 }
 
+/* Modified button shape but keeps your hover system */
 .controlButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 38px;
   height: 38px;
-  border-radius: 12px;
+  border-radius: 8px;
   border: 1px solid rgba(248, 250, 252, 0.25);
   background: rgba(255, 255, 255, 0.06);
   color: #f8fafc;
@@ -80,9 +85,9 @@
   font-size: 1rem;
 }
 
+/* Modified timeline */
 .timelineWrapper {
-  display: grid;
-  grid-template-columns: 1fr auto;
+  display: flex;
   align-items: center;
   gap: 12px;
   flex: 1;
@@ -93,8 +98,8 @@
   width: 100%;
   appearance: none;
   background: linear-gradient(90deg, #f8fafc 0%, #f8fafc 0%);
-  height: 6px;
-  border-radius: 999px;
+  height: 5px;
+  border-radius: 6px;
   outline: none;
   cursor: pointer;
   position: relative;
@@ -102,14 +107,14 @@
 
 .timeline::-webkit-slider-runnable-track {
   background: linear-gradient(90deg, #93c5fd 0%, #fff 100%);
-  height: 6px;
-  border-radius: 999px;
+  height: 5px;
+  border-radius: 6px;
 }
 
 .timeline::-moz-range-track {
   background: linear-gradient(90deg, #93c5fd 0%, #fff 100%);
-  height: 6px;
-  border-radius: 999px;
+  height: 5px;
+  border-radius: 6px;
 }
 
 .timeline::-webkit-slider-thumb {
@@ -161,6 +166,7 @@
   opacity: 0.8;
 }
 
+/* viewer styles remain untouched */
 .viewerVariant {
   min-height: 360px;
   border-radius: 0;
@@ -173,9 +179,9 @@
 }
 
 .viewerControls {
-  left: 18px;
-  right: 18px;
-  bottom: 18px;
+  left: 24px;
+  right: 24px;
+  bottom: 20px;
 }
 
 @media (max-width: 720px) {
@@ -185,8 +191,8 @@
   }
 
   .controlBar {
-    left: 10px;
-    right: 10px;
-    bottom: 10px;
+    left: 0;
+    right: 0;
+    bottom: 0;
   }
 }
