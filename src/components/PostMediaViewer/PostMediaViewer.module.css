@@ -20,10 +20,13 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-
-  /* Opcional: texto blanco para mejor contraste */
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
   color: #0f172a;
-  transition: color 0.18s ease, background-color 0.18s ease
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease,
+    box-shadow 0.18s ease;
 
 }
 
@@ -43,7 +46,9 @@
 .controlButton:hover,
 .controlButton:focus-visible {
   color: #2563eb; /* mismo tono exacto que acciones */
-  background-color: rgba(37, 99, 235, 0.12);
+  background-color: #ffffff;
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
   outline: none;
 }
 
@@ -113,6 +118,20 @@
   border-radius: 0;
   box-shadow: none;
   pointer-events: none;
+}
+
+.mediaVideoWrapper {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8fafc;
+}
+
+.mediaVideo {
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
 }
 
 .mediaCounter {
@@ -200,6 +219,21 @@
 .actionsBar :global(.postActions) {
   max-width: 760px;
   margin: 0 auto;
+}
+
+.viewerVideoContainer {
+  width: 100%;
+  height: calc(100vh - 68px);
+}
+
+.viewerVideo {
+  background: #000;
+}
+
+.viewerControls {
+  left: 24px;
+  right: 24px;
+  bottom: 20px;
 }
 
 .commentsColumn {
