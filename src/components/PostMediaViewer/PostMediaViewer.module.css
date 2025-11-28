@@ -253,9 +253,9 @@
 
 .viewerControls {
   left: 50%;
-  bottom: 20px;
+  bottom: 18px;
   transform: translateX(-50%);
-  width: min(1180px, calc(100% - 48px));
+  width: min(960px, 88vw);
 }
 
 .commentsColumn {
