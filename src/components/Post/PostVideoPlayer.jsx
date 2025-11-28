@@ -76,19 +76,22 @@ export default function PostVideoPlayer({
     const video = videoRef.current;
     if (!video) return;
 
-    if (initialState && Number.isFinite(initialState.volume)) {
-      const safeVolume = Math.min(1, Math.max(0, initialState.volume));
+    const { volume: initialVolume, isMuted: initialMuted, isPlaying: initialPlaying } =
+      initialState ?? {};
+
+    if (Number.isFinite(initialVolume)) {
+      const safeVolume = Math.min(1, Math.max(0, initialVolume));
       setVolume(safeVolume);
-      setIsMuted(initialState.isMuted ?? safeVolume === 0);
+      setIsMuted(initialMuted ?? safeVolume === 0);
       video.volume = safeVolume;
-      video.muted = initialState.isMuted ?? safeVolume === 0;
+      video.muted = initialMuted ?? safeVolume === 0;
     }
 
-    if (typeof initialState.isPlaying === "boolean") {
-      setIsPlaying(initialState.isPlaying);
-      userPausedRef.current = !initialState.isPlaying;
+    if (typeof initialPlaying === "boolean") {
+      setIsPlaying(initialPlaying);
+      userPausedRef.current = !initialPlaying;
     }
-  }, [initialState?.volume, initialState?.isPlaying, initialState?.isMuted]);
+  }, [initialState]);
 
   useEffect(() => {
     const video = videoRef.current;
