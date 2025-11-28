@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import PostActions from "../Post/PostActions";
 import PostComments from "../Post/PostComments";
 import { formatAbsoluteTime } from "../../shared/utils/date";
@@ -37,7 +37,7 @@ export function PostMediaViewer({
   const mediaResizeObserver = useRef(null);
   const [shouldShowOverlays, setShouldShowOverlays] = useState(false);
 
-  const updateOverlayVisibility = (targetElement = mediaElementRef.current) => {
+  const updateOverlayVisibility = useCallback((targetElement = mediaElementRef.current) => {
     const overlayWidth = overlayRef.current?.clientWidth ?? 0;
     const mediaWidth = targetElement?.clientWidth ?? 0;
 
@@ -48,18 +48,21 @@ export function PostMediaViewer({
 
     const fillRatio = mediaWidth / overlayWidth;
     setShouldShowOverlays(fillRatio > 0.72);
-  };
+  }, []);
 
-  const observeMediaElement = (element) => {
-    mediaResizeObserver.current?.disconnect();
-    mediaElementRef.current = element;
+  const observeMediaElement = useCallback(
+    (element) => {
+      mediaResizeObserver.current?.disconnect();
+      mediaElementRef.current = element;
 
-    if (!element) return;
+      if (!element) return;
 
-    mediaResizeObserver.current = new ResizeObserver(() => updateOverlayVisibility(element));
-    mediaResizeObserver.current.observe(element);
-    updateOverlayVisibility(element);
-  };
+      mediaResizeObserver.current = new ResizeObserver(() => updateOverlayVisibility(element));
+      mediaResizeObserver.current.observe(element);
+      updateOverlayVisibility(element);
+    },
+    [updateOverlayVisibility]
+  );
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -76,11 +79,11 @@ export function PostMediaViewer({
     const handleResize = () => updateOverlayVisibility();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  }, [updateOverlayVisibility]);
 
   useEffect(() => {
     updateOverlayVisibility();
-  }, [currentIndex, showComments]);
+  }, [currentIndex, showComments, updateOverlayVisibility]);
 
   const renderMedia = () => {
     if (!currentItem) {
