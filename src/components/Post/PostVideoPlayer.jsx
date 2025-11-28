@@ -13,6 +13,7 @@ export default function PostVideoPlayer({
   className,
   videoClassName,
   controlsClassName,
+  onMediaReady,
   showExpandButton = true,
   variant = "inline",
 }) {
@@ -21,6 +22,7 @@ export default function PostVideoPlayer({
   const userPausedRef = useRef(false);
   const isVisibleRef = useRef(false);
   const volumePopoverTimeoutRef = useRef(null);
+  const hideControlsTimeoutRef = useRef(null);
   const lastVolumeRef = useRef(
     Number.isFinite(initialState.volume) && initialState.volume > 0
       ? Math.min(1, Math.max(0, initialState.volume))
@@ -38,11 +40,21 @@ export default function PostVideoPlayer({
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(() => initialState.currentTime ?? 0);
   const [isVolumePopoverOpen, setIsVolumePopoverOpen] = useState(false);
+  const [areControlsVisible, setAreControlsVisible] = useState(true);
+
+  useEffect(() => {
+    if (videoRef.current && onMediaReady) {
+      onMediaReady(videoRef.current);
+    }
+  }, [onMediaReady, source]);
 
   useEffect(() => {
     return () => {
       if (volumePopoverTimeoutRef.current) {
         clearTimeout(volumePopoverTimeoutRef.current);
+      }
+      if (hideControlsTimeoutRef.current) {
+        clearTimeout(hideControlsTimeoutRef.current);
       }
     };
   }, []);
@@ -174,6 +186,10 @@ export default function PostVideoPlayer({
     if (autoPlay || (autoPlayWhenVisible && isVisibleRef.current)) {
       requestPlay();
     }
+
+    if (onMediaReady) {
+      onMediaReady(videoRef.current);
+    }
   };
 
   const handleTogglePlay = () => {
@@ -219,7 +235,7 @@ export default function PostVideoPlayer({
     }
     volumePopoverTimeoutRef.current = setTimeout(() => {
       setIsVolumePopoverOpen(false);
-    }, 2000);
+    }, 120);
   };
 
   const handleVolumeMouseEnter = () => {
@@ -251,7 +267,7 @@ export default function PostVideoPlayer({
     if (!video) return;
 
     if (isMuted || volume === 0) {
-      const restoredVolume = lastVolumeRef.current > 0 ? lastVolumeRef.current : 1;
+      const restoredVolume = volume === 0 ? 1 : lastVolumeRef.current > 0 ? lastVolumeRef.current : 1;
       setVolume(restoredVolume);
       setIsMuted(false);
       video.volume = restoredVolume;
@@ -331,6 +347,7 @@ export default function PostVideoPlayer({
     styles.controlBar,
     variant === "viewer" ? styles.viewerControls : null,
     controlsClassName,
+    !areControlsVisible && isPlaying ? styles.controlBarHidden : null,
   ]
     .filter(Boolean)
     .join(" ");
@@ -347,9 +364,50 @@ export default function PostVideoPlayer({
   const progress = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
   const displayedVolume = isMuted ? 0 : volume;
   const volumeProgress = Math.min(100, Math.max(0, displayedVolume * 100));
+  const isCollapseButton = variant === "viewer";
+  const expandLabel = isCollapseButton ? "Cerrar visor" : "Ampliar video";
+  const expandIcon = isCollapseButton
+    ? "fa-down-left-and-up-right-to-center"
+    : "fa-up-right-and-down-left-from-center";
 
-    return (
-    <div className={wrapperClassName} ref={containerRef}>
+  const resetControlsVisibility = () => {
+    if (hideControlsTimeoutRef.current) {
+      clearTimeout(hideControlsTimeoutRef.current);
+    }
+
+    setAreControlsVisible(true);
+
+    if (isPlaying) {
+      hideControlsTimeoutRef.current = setTimeout(() => {
+        setAreControlsVisible(false);
+      }, 2600);
+    }
+  };
+
+  const handleMouseActivity = () => {
+    resetControlsVisibility();
+  };
+
+  useEffect(() => {
+    if (isPlaying) {
+      resetControlsVisibility();
+    } else {
+      if (hideControlsTimeoutRef.current) {
+        clearTimeout(hideControlsTimeoutRef.current);
+      }
+      setAreControlsVisible(true);
+    }
+  }, [isPlaying]);
+
+  return (
+    <div
+      className={wrapperClassName}
+      ref={containerRef}
+      onMouseMove={handleMouseActivity}
+      onMouseEnter={handleMouseActivity}
+      onClick={handleMouseActivity}
+      onTouchStart={handleMouseActivity}
+    >
       <video
         ref={videoRef}
         className={videoClassNames}
@@ -450,10 +508,11 @@ export default function PostVideoPlayer({
               type="button"
               className={`${styles.controlButton} ${styles.expandButton}`.trim()}
               onClick={handleExpand}
-              aria-label="Ampliar video"
+              aria-label={expandLabel}
+              title={expandLabel}
             >
               <i
-                className={`fa-solid fa-up-right-and-down-left-from-center ${styles.icon}`}
+                className={`fa-solid ${expandIcon} ${styles.icon}`}
                 aria-hidden="true"
               ></i>
             </button>

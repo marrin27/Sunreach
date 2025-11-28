@@ -20,14 +20,26 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 12px;
+  padding: 8px 10px;
   border-radius: 12px;
-  background: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: transparent;
+  border: 1px solid transparent;
   color: #0f172a;
   transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease,
-    box-shadow 0.18s ease;
+    box-shadow 0.18s ease, opacity 0.18s ease;
 
+}
+
+.overlayButtonMinimal {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.overlayButtonWithBackground {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
 }
 
 .closeButton {
@@ -46,9 +58,9 @@
 .controlButton:hover,
 .controlButton:focus-visible {
   color: #2563eb; /* mismo tono exacto que acciones */
-  background-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.92);
   border-color: rgba(37, 99, 235, 0.35);
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18);
   outline: none;
 }
 
@@ -140,10 +152,19 @@
   right: 16px;
   padding: 8px 10px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.8);
   color: #0f172a;
   font-weight: 700;
   font-size: 0.9rem;
+}
+
+.mediaCounterMinimal {
+  background: transparent;
+  text-shadow: 0 2px 6px rgba(15, 23, 42, 0.48);
+}
+
+.mediaCounterVisible {
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
 }
 
 .mediaCounterShifted {
@@ -232,9 +253,9 @@
 
 .viewerControls {
   left: 50%;
-  bottom: 20px;
+  bottom: 18px;
   transform: translateX(-50%);
-  width: min(1180px, calc(100% - 48px));
+  width: min(960px, 88vw);
 }
 
 .commentsColumn {
