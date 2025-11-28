@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from "react";
 import PostActions from "../Post/PostActions";
 import PostComments from "../Post/PostComments";
 import { formatAbsoluteTime } from "../../shared/utils/date";
+import PostVideoPlayer from "../Post/PostVideoPlayer";
 import styles from "./PostMediaViewer.module.css";
 
 function normalizeIndex(index, total) {
@@ -15,11 +16,13 @@ export function PostMediaViewer({
   mediaItems = [],
   activeIndex = 0,
   showComments = true,
+  mediaPlaybackState = {},
   onToggleComments,
   onClose,
   onNext,
   onPrevious,
   onReply,
+  onMediaStateChange,
   commentComposerProps = {},
 }) {
   const validMedia = Array.isArray(mediaItems) ? mediaItems : [];
@@ -50,21 +53,43 @@ export function PostMediaViewer({
       );
     }
 
+    const currentMediaState = mediaPlaybackState?.[currentItem.id];
+    const mediaCounter =
+      totalMedia > 1 ? (
+        <div
+          className={`${styles.mediaCounter} ${showComments ? styles.mediaCounterShifted : ""}`.trim()}
+          aria-live="polite"
+        >
+          {currentIndex + 1} / {totalMedia}
+        </div>
+      ) : null;
+
+    if (currentItem.type === "video") {
+      return (
+        <div className={styles.mediaFrame}>
+          {mediaCounter}
+          <PostVideoPlayer
+            source={currentItem.url}
+            poster={currentItem.poster}
+            alt={currentItem.alt || "Video de la publicación"}
+            autoPlay
+            initialState={currentMediaState}
+            onStateChange={(state) => onMediaStateChange?.(currentItem.id, state)}
+            className={`${styles.viewerVideoContainer} ${styles.mediaVideoWrapper}`.trim()}
+            videoClassName={`${styles.viewerVideo} ${styles.mediaVideo}`.trim()}
+            controlsClassName={styles.viewerControls}
+            variant="viewer"
+          />
+        </div>
+      );
+    }
+
     return (
       <div className={styles.mediaFrame}>
-        {totalMedia > 1 ? (
-          <div
-            className={`${styles.mediaCounter} ${
-              showComments ? styles.mediaCounterShifted : ""
-            }`.trim()}
-            aria-live="polite"
-          >
-            {currentIndex + 1} / {totalMedia}
-          </div>
-        ) : null}
+        {mediaCounter}
         <img
           src={currentItem.url}
-          alt={currentItem.alt || "Imagen de la publicación"}
+          alt={currentItem.alt || "Contenido visual de la publicación"}
           className={styles.mediaImage}
         />
       </div>
@@ -108,7 +133,7 @@ export function PostMediaViewer({
       className={styles.overlay}
       role="dialog"
       aria-modal="true"
-      aria-label="Visor de imagen de la publicación"
+      aria-label="Visor multimedia de la publicación"
       onKeyDown={handleKeyDown}
       onClick={handleOverlayClick}
       tabIndex={-1}
@@ -143,7 +168,7 @@ export function PostMediaViewer({
               type="button"
               className={`${styles.navButton} ${styles.navButtonPrev}`.trim()}
               onClick={onPrevious}
-              aria-label="Imagen anterior"
+              aria-label="Contenido anterior"
             >
               <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
             </button>
@@ -156,7 +181,7 @@ export function PostMediaViewer({
               type="button"
               className={`${styles.navButton} ${styles.navButtonNext}`.trim()}
               onClick={onNext}
-              aria-label="Imagen siguiente"
+              aria-label="Contenido siguiente"
             >
               <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </button>

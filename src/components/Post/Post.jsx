@@ -5,6 +5,7 @@ import styles from "./Post.module.css";
 import TagChip from "../TagChip";
 import { formatAbsoluteTime } from "../../shared/utils/date";
 import { PostMediaViewer } from "../PostMediaViewer";
+import PostVideoPlayer from "./PostVideoPlayer";
 
 // Genera un avatar determinista basado en el identificador del perfil cuando no
 // existe una imagen asociada en los datos simulados.
@@ -41,6 +42,7 @@ export default function Post({
   const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
   const [showViewerComments, setShowViewerComments] = useState(true);
+  const [mediaPlaybackState, setMediaPlaybackState] = useState({});
   // Normalizamos el contenido del avatar para que soporte imágenes reales y
   // conserve las iniciales como alternativa accesible.
   const authorInitials =
@@ -59,18 +61,22 @@ export default function Post({
     const items = [];
 
     if (post.media) {
-      items.push({
-        id: post.id ? `${post.id}-media-main` : "media-main",
-        url: post.media,
-        alt: post.mediaAlt ?? "Contenido relacionado con la publicación",
-      });
+      const mediaIsVideo = typeof post.media === "object" && post.media.type === "video";
+      const mediaUrl = typeof post.media === "string" ? post.media : post.media.url;
+
+      if (mediaUrl) {
+        items.push({
+          id: post.id ? `${post.id}-media-main` : "media-main",
+          url: mediaUrl,
+          alt: post.mediaAlt ?? post.media?.alt ?? "Contenido relacionado con la publicación",
+          type: mediaIsVideo ? "video" : "image",
+          poster: post.media?.poster ?? post.media?.previewUrl ?? post.media?.thumbnail,
+        });
+      }
     }
 
     if (Array.isArray(post.attachments?.media)) {
       post.attachments.media.forEach((item, index) => {
-        const isImage = !item?.type || item.type === "image";
-        if (!isImage) return;
-
         const url =
           (typeof item === "string" && item) ||
           item?.url ||
@@ -83,12 +89,25 @@ export default function Post({
           id: item?.id ?? `${post.id ?? "post"}-attachment-${index}`,
           url,
           alt: item?.alt ?? post.mediaAlt ?? "Contenido relacionado con la publicación",
+          type: item?.type ?? "image",
+          poster: item?.poster ?? item?.thumbnail ?? item?.previewUrl,
         });
       });
     }
 
     return items;
   }, [post.attachments?.media, post.id, post.media, post.mediaAlt]);
+
+  const handleUpdateMediaState = (mediaId, state) => {
+    if (!mediaId || !state) return;
+    setMediaPlaybackState((previous) => ({
+      ...previous,
+      [mediaId]: {
+        ...previous[mediaId],
+        ...state,
+      },
+    }));
+  };
 
   const handleOpenReply = () => {
     if (typeof onOpenReply === "function") {
@@ -109,9 +128,14 @@ export default function Post({
     }
   };
 
-  const handleMediaClick = (event, targetIndex = 0) => {
+  const handleMediaClick = (event, targetIndex = 0, playbackState = null) => {
     event?.stopPropagation();
     if (!mediaItems.length) return;
+
+    const targetMedia = mediaItems[Math.min(Math.max(targetIndex, 0), mediaItems.length - 1)];
+    if (targetMedia && playbackState) {
+      handleUpdateMediaState(targetMedia.id, playbackState);
+    }
 
     setActiveMediaIndex(Math.min(Math.max(targetIndex, 0), mediaItems.length - 1));
     setIsMediaViewerOpen(true);
@@ -200,18 +224,30 @@ export default function Post({
         <p className={styles.postText}>{post.text}</p>
         {mediaItems.length ? (
           <div className={styles.postMedia}>
-            <button
-              type="button"
-              className={styles.postMediaButton}
-              onClick={(event) => handleMediaClick(event, activeMediaIndex)}
-              aria-label="Abrir imagen ampliada"
-            >
-              <img
-                src={mediaItems[0].url}
-                alt={mediaItems[0].alt || "Contenido relacionado con la publicación"}
-                loading="lazy"
+            {mediaItems[0].type === "video" ? (
+              <PostVideoPlayer
+                source={mediaItems[0].url}
+                poster={mediaItems[0].poster}
+                alt={mediaItems[0].alt || "Video de la publicación"}
+                autoPlayWhenVisible
+                initialState={mediaPlaybackState[mediaItems[0].id]}
+                onStateChange={(state) => handleUpdateMediaState(mediaItems[0].id, state)}
+                onExpand={(event, state) => handleMediaClick(event, 0, state)}
               />
-            </button>
+            ) : (
+              <button
+                type="button"
+                className={styles.postMediaButton}
+                onClick={(event) => handleMediaClick(event, activeMediaIndex)}
+                aria-label="Abrir imagen ampliada"
+              >
+                <img
+                  src={mediaItems[0].url}
+                  alt={mediaItems[0].alt || "Contenido relacionado con la publicación"}
+                  loading="lazy"
+                />
+              </button>
+            )}
           </div>
         ) : null}
         {showComments && post.postedAt ? (
@@ -245,6 +281,8 @@ export default function Post({
           onClose={handleCloseMediaViewer}
           onNext={() => handleNavigateMedia(1)}
           onPrevious={() => handleNavigateMedia(-1)}
+          mediaPlaybackState={mediaPlaybackState}
+          onMediaStateChange={handleUpdateMediaState}
           onOpenProfile={handleOpenProfile}
           onReply={handleOpenReply}
           commentComposerProps={{
