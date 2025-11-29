@@ -41,6 +41,11 @@
   gap: 10px;
 }
 
+.controlsGroup:first-of-type {
+  flex: 1;
+  min-width: 0;
+}
+
 .volumeControl {
   position: relative;
   display: inline-flex;
@@ -165,6 +170,7 @@
 
 .timeline {
   width: 100%;
+  max-width: none;
   appearance: none;
   background: linear-gradient(90deg, #2563eb 0%, #2563eb 0%);
   height: 5px;
@@ -247,11 +253,13 @@
 }
 
 .viewerControls {
- position: absolute;
- left: 50%;
- bottom: 18px;
- transform: translateX(-50%);
- width: min(960px, 88vw); /* que coincida visualmente con el ancho máximo del vídeo */
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 18px;
+  transform: none;
+  width: auto;
+  max-width: none;
 }
 
 @media (max-width: 720px) {
