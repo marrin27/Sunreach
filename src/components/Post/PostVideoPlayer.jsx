@@ -23,6 +23,7 @@ export default function PostVideoPlayer({
   const isVisibleRef = useRef(false);
   const lastLocalTimeRef = useRef(initialState?.currentTime ?? 0);
   const volumePopoverTimeoutRef = useRef(null);
+  const isVolumeHoveredRef = useRef(false);
   const hideControlsTimeoutRef = useRef(null);
   const lastVolumeRef = useRef(
     Number.isFinite(initialState.volume) && initialState.volume > 0
@@ -42,13 +43,25 @@ export default function PostVideoPlayer({
   const [currentTime, setCurrentTime] = useState(() => initialState.currentTime ?? 0);
   const [isVolumePopoverOpen, setIsVolumePopoverOpen] = useState(false);
   const [areControlsVisible, setAreControlsVisible] = useState(true);
-  const hasEnded = duration > 0 && currentTime >= duration - 0.05; 
+  const [activePoster, setActivePoster] = useState(poster);
+  const hasEnded = duration > 0 && currentTime >= duration - 0.05;
 
   useEffect(() => {
     if (videoRef.current && onMediaReady) {
       onMediaReady(videoRef.current);
     }
   }, [onMediaReady, source]);
+
+  useEffect(() => {
+    const hasProgress = (initialState?.currentTime ?? 0) > 0 || initialState?.hasPlayed;
+
+    if (initialState?.isPlaying && hasProgress) {
+      setActivePoster(undefined);
+      return;
+    }
+
+    setActivePoster(poster);
+  }, [initialState?.currentTime, initialState?.hasPlayed, initialState?.isPlaying, poster, source]);
 
   useEffect(() => {
     return () => {
@@ -68,6 +81,10 @@ export default function PostVideoPlayer({
       isPlaying: customState.isPlaying ?? !videoRef.current.paused,
       volume: customState.volume ?? volume,
       isMuted: customState.isMuted ?? isMuted,
+      hasPlayed:
+        customState.hasPlayed ??
+        videoRef.current.currentTime > 0 ||
+        !(videoRef.current.paused || videoRef.current.ended),
     };
 
     onStateChange?.(snapshot);
@@ -245,36 +262,39 @@ export default function PostVideoPlayer({
   };
 
   const scheduleVolumePopoverClose = () => {
+    if (isVolumeHoveredRef.current) return;
     if (volumePopoverTimeoutRef.current) {
       clearTimeout(volumePopoverTimeoutRef.current);
     }
     volumePopoverTimeoutRef.current = setTimeout(() => {
       setIsVolumePopoverOpen(false);
-    }, 120);
+    }, 140);
   };
 
   const handleVolumeMouseEnter = () => {
+    isVolumeHoveredRef.current = true;
     openVolumePopover();
   };
 
   const handleVolumeMouseLeave = () => {
+    isVolumeHoveredRef.current = false;
     scheduleVolumePopoverClose();
   };
 
   const handleVolumeFocus = () => {
+    isVolumeHoveredRef.current = true;
     openVolumePopover();
   };
 
   const handleVolumeBlur = () => {
+    isVolumeHoveredRef.current = false;
     scheduleVolumePopoverClose();
   };
 
   const handleVolumeSlider = (event) => {
     const nextVolume = Number(event.target.value);
     if (!Number.isFinite(nextVolume)) return;
-    openVolumePopover();
     handleVolumeChangeInternal(nextVolume);
-    scheduleVolumePopoverClose();
   };
 
   const handleToggleMute = () => {
@@ -296,7 +316,28 @@ export default function PostVideoPlayer({
     }
 
     openVolumePopover();
-    scheduleVolumePopoverClose();
+  };
+
+  const handlePlay = () => {
+    setIsPlaying(true);
+    userPausedRef.current = false;
+    if (activePoster) {
+      setActivePoster(undefined);
+    }
+    persistState({ isPlaying: true, hasPlayed: true });
+  };
+
+  const handlePause = () => {
+    if (videoRef.current?.ended) return;
+    setIsPlaying(false);
+    userPausedRef.current = true;
+    persistState({ isPlaying: false });
+  };
+
+  const handleEnded = () => {
+    setIsPlaying(false);
+    userPausedRef.current = false;
+    persistState({ isPlaying: false, hasPlayed: true });
   };
 
   const handleTimeUpdate = () => {
@@ -334,6 +375,7 @@ export default function PostVideoPlayer({
       isPlaying: true,
       volume,
       isMuted,
+      hasPlayed: currentTime > 0 || isPlaying,
     };
 
     if (videoRef.current) {
@@ -429,11 +471,15 @@ export default function PostVideoPlayer({
         ref={videoRef}
         className={videoClassNames}
         src={source}
-        poster={poster}
+        poster={activePoster}
+        preload="auto"
         playsInline
         muted={isMuted}
         onLoadedMetadata={handleLoadedMetadata}
         onTimeUpdate={handleTimeUpdate}
+        onPlay={handlePlay}
+        onPause={handlePause}
+        onEnded={handleEnded}
         aria-label={alt}
       />
       <div className={controlBarClassNames}>
@@ -442,13 +488,13 @@ export default function PostVideoPlayer({
             type="button"
             className={styles.controlButton}
             onClick={() => {
-               if (hasEnded) {
-                 videoRef.current.currentTime = 0;
-                 requestPlay();
-                 return;
-               }
-               handleTogglePlay();
-             }}
+              if (hasEnded) {
+                videoRef.current.currentTime = 0;
+                requestPlay();
+                return;
+              }
+              handleTogglePlay();
+            }}
             aria-label={isPlaying ? "Pausar video" : "Reproducir video"}
           >
             <i
