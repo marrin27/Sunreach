@@ -114,12 +114,14 @@ export function PostMediaViewer({
       ) : null;
 
     if (currentItem.type === "video") {
+      const shouldShowPoster = !currentMediaState?.currentTime && !currentMediaState?.isPlaying;
+
       return (
         <div className={styles.mediaFrame}>
           {mediaCounter}
           <PostVideoPlayer
             source={currentItem.url}
-            poster={currentItem.poster}
+            poster={shouldShowPoster ? currentItem.poster : undefined}
             alt={currentItem.alt || "Video de la publicación"}
             autoPlay
             initialState={currentMediaState}

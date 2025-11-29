@@ -21,6 +21,7 @@ export default function PostVideoPlayer({
   const videoRef = useRef(null);
   const userPausedRef = useRef(false);
   const isVisibleRef = useRef(false);
+  const lastLocalTimeRef = useRef(initialState?.currentTime ?? 0);
   const volumePopoverTimeoutRef = useRef(null);
   const hideControlsTimeoutRef = useRef(null);
   const lastVolumeRef = useRef(
@@ -128,10 +129,22 @@ export default function PostVideoPlayer({
     const video = videoRef.current;
     if (!video || initialState?.currentTime == null) return;
 
+    const currentVideoTime = video.currentTime ?? 0;
+    const lastLocalTime = lastLocalTimeRef.current ?? 0;
+    const nextTime = initialState.currentTime;
+
+    // Evitamos reposicionar el vídeo cuando el propio reproductor
+    // ya ha emitido el estado —ese bucle era el causante de los
+    // tirones en el visor de PostMedia.
+    if (Math.abs(nextTime - lastLocalTime) < 0.12 || Math.abs(nextTime - currentVideoTime) < 0.12) {
+      return;
+    }
+
     const applyTime = () => {
       try {
-        video.currentTime = initialState.currentTime;
-        setCurrentTime(initialState.currentTime);
+        video.currentTime = nextTime;
+        lastLocalTimeRef.current = nextTime;
+        setCurrentTime(nextTime);
       } catch (error) {
         console.warn("No se pudo actualizar el tiempo del video", error);
       }
@@ -181,6 +194,7 @@ export default function PostVideoPlayer({
 
     if (initialState?.currentTime != null) {
       videoRef.current.currentTime = initialState.currentTime;
+      lastLocalTimeRef.current = initialState.currentTime;
       setCurrentTime(initialState.currentTime);
     }
 
@@ -287,6 +301,7 @@ export default function PostVideoPlayer({
 
   const handleTimeUpdate = () => {
     if (videoRef.current) {
+      lastLocalTimeRef.current = videoRef.current.currentTime;
       setCurrentTime(videoRef.current.currentTime);
       if (!Number.isFinite(duration) || duration === 0) {
         const videoDuration = Number.isFinite(videoRef.current.duration)
@@ -306,6 +321,7 @@ export default function PostVideoPlayer({
     if (!videoRef.current || !Number.isFinite(nextTime)) return;
 
     videoRef.current.currentTime = nextTime;
+    lastLocalTimeRef.current = nextTime;
     setCurrentTime(nextTime);
     persistState({ currentTime: nextTime });
   };
