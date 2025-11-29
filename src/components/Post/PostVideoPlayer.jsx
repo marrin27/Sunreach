@@ -83,8 +83,8 @@ export default function PostVideoPlayer({
       isMuted: customState.isMuted ?? isMuted,
       hasPlayed:
         customState.hasPlayed ??
-        videoRef.current.currentTime > 0 ||
-        !(videoRef.current.paused || videoRef.current.ended),
+        (videoRef.current.currentTime > 0 ||
+          !(videoRef.current.paused || videoRef.current.ended)),
     };
 
     onStateChange?.(snapshot);
