@@ -155,6 +155,7 @@
   color: #0f172a;
   font-weight: 700;
   font-size: 0.9rem;
+  z-index: 12;
 }
 
 .mediaCounterMinimal {
