@@ -145,7 +145,7 @@ export function PostMediaViewer({
             autoPlay
             initialState={currentMediaState}
             onStateChange={(state) => onMediaStateChange?.(currentItem.id, state)}
-            className={viewerVideoWrapperClassName}
+            className={`${styles.viewerVideoContainer} ${styles.mediaVideoWrapper}`.trim()}
             videoClassName={`${styles.viewerVideo} ${styles.mediaVideo}`.trim()}
             controlsClassName={controlBarClassName}
             onExpand={handleClose}
@@ -200,13 +200,6 @@ export function PostMediaViewer({
   const controlBarClassName = [
     styles.viewerControls,
     showComments ? styles.viewerControlsWithComments : styles.viewerControlsNoComments,
-  ]
-    .filter(Boolean)
-    .join(" ");
-  const viewerVideoWrapperClassName = [
-    styles.viewerVideoContainer,
-    styles.mediaVideoWrapper,
-    showComments ? styles.viewerVideoWithComments : styles.viewerVideoNoComments,
   ]
     .filter(Boolean)
     .join(" ");
