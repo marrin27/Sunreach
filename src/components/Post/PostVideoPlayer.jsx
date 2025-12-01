@@ -488,7 +488,10 @@ export default function PostVideoPlayer({
         onEnded={handleEnded}
         aria-label={alt}
       />
-      <div className={controlBarClassNames}>
+      <div
+        className={controlBarClassNames}
+        onClick={(event) => event.stopPropagation()}
+      >
         <div className={styles.controlsGroup}>
           <button
             type="button"
