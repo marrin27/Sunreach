@@ -58,10 +58,14 @@
 .controlButton:hover,
 .controlButton:focus-visible {
   color: #2563eb; /* mismo tono exacto que acciones */
+  outline: none;
+}
+
+.overlayButtonWithBackground:hover,
+.overlayButtonWithBackground:focus-visible {
   background-color: rgba(255, 255, 255, 0.92);
   border-color: rgba(37, 99, 235, 0.35);
   box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18);
-  outline: none;
 }
 
 /* Cuando los comentarios SÍ están visibles */
@@ -222,7 +226,7 @@
 
 .actionsBar {
   width: 100%;
-  padding: 10px 0 4px;
+  padding: 6px 0 2px;
   border-top: 1px solid rgba(15, 23, 42, 0.08);
   display: flex;
   justify-content: center;
@@ -258,31 +262,32 @@
 }
 
 .viewerControls {
-  left: 50%;
-  bottom: 16px;
-  transform: translateX(-50%);
-  width: min(960px, 88vw);
-  max-width: calc(100% - 32px);
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  transform: none;
+  width: 100%;
+  max-width: none;
 }
 
 .viewerControlsNoComments {
-  bottom: 12px;
+  bottom: 14px;
 }
 
 .viewerControlsWithComments {
   bottom: 14px;
-  width: min(840px, 82vw);
-  max-width: calc(100% - 48px);
+  width: 100%;
+  max-width: none;
 }
 
 .actionsBarWithComments {
   margin-top: auto;
-  padding: 6px 0 0;
+  padding: 6px 0 2px;
 }
 
 .actionsBarNoComments {
   margin-top: auto;
-  padding: 8px 0 2px;
+  padding: 6px 0 2px;
 }
 
 .commentsColumn {
