@@ -254,9 +254,30 @@
 
 .viewerControls {
   left: 50%;
-  bottom: 18px;
+  bottom: 16px;
   transform: translateX(-50%);
   width: min(960px, 88vw);
+  max-width: calc(100% - 32px);
+}
+
+.viewerControlsNoComments {
+  bottom: 12px;
+}
+
+.viewerControlsWithComments {
+  bottom: 14px;
+  width: min(840px, 82vw);
+  max-width: calc(100% - 48px);
+}
+
+.actionsBarWithComments {
+  margin-top: auto;
+  padding: 6px 0 0;
+}
+
+.actionsBarNoComments {
+  margin-top: auto;
+  padding: 8px 0 2px;
 }
 
 .commentsColumn {

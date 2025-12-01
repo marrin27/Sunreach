@@ -15,7 +15,7 @@ export function PostMediaViewer({
   post,
   mediaItems = [],
   activeIndex = 0,
-  showComments = true,
+  showComments = false,
   mediaPlaybackState = {},
   onToggleComments,
   onClose,
@@ -35,19 +35,38 @@ export function PostMediaViewer({
   const overlayRef = useRef(null);
   const mediaElementRef = useRef(null);
   const mediaResizeObserver = useRef(null);
+  const closeButtonRef = useRef(null);
+  const toggleCommentsRef = useRef(null);
   const [shouldShowOverlays, setShouldShowOverlays] = useState(false);
 
   const updateOverlayVisibility = useCallback((targetElement = mediaElementRef.current) => {
-    const overlayWidth = overlayRef.current?.clientWidth ?? 0;
-    const mediaWidth = targetElement?.clientWidth ?? 0;
-
-    if (!overlayWidth || !mediaWidth) {
+    if (!targetElement) {
       setShouldShowOverlays(false);
       return;
     }
 
-    const fillRatio = mediaWidth / overlayWidth;
-    setShouldShowOverlays(fillRatio > 0.72);
+    const mediaRect = targetElement.getBoundingClientRect();
+
+    if (!mediaRect?.width || !mediaRect?.height) {
+      setShouldShowOverlays(false);
+      return;
+    }
+
+    const overlayingButtons = [closeButtonRef.current, toggleCommentsRef.current].filter(Boolean);
+    const overlapsMedia = overlayingButtons.some((button) => {
+      const buttonRect = button?.getBoundingClientRect();
+
+      if (!buttonRect?.width || !buttonRect?.height) return false;
+
+      return (
+        buttonRect.left < mediaRect.right &&
+        buttonRect.right > mediaRect.left &&
+        buttonRect.top < mediaRect.bottom &&
+        buttonRect.bottom > mediaRect.top
+      );
+    });
+
+    setShouldShowOverlays(overlapsMedia);
   }, []);
 
   const observeMediaElement = useCallback(
@@ -128,7 +147,7 @@ export function PostMediaViewer({
             onStateChange={(state) => onMediaStateChange?.(currentItem.id, state)}
             className={`${styles.viewerVideoContainer} ${styles.mediaVideoWrapper}`.trim()}
             videoClassName={`${styles.viewerVideo} ${styles.mediaVideo}`.trim()}
-            controlsClassName={styles.viewerControls}
+            controlsClassName={controlBarClassName}
             onExpand={handleClose}
             showExpandButton
             variant="viewer"
@@ -178,6 +197,18 @@ export function PostMediaViewer({
   const bodyClassName = [styles.body, showComments ? "" : styles.bodySingleColumn]
     .filter(Boolean)
     .join(" ");
+  const controlBarClassName = [
+    styles.viewerControls,
+    showComments ? styles.viewerControlsWithComments : styles.viewerControlsNoComments,
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const actionsBarClassName = [
+    styles.actionsBar,
+    showComments ? styles.actionsBarWithComments : styles.actionsBarNoComments,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   const authorAvatar = post?.avatarUrl || post?.avatar;
   const authorInitials = (post?.initials || post?.displayName || post?.handle || "?")
@@ -197,6 +228,7 @@ export function PostMediaViewer({
     >
       <button
         type="button"
+        ref={closeButtonRef}
         className={
           [
             styles.closeButton,
@@ -213,6 +245,7 @@ export function PostMediaViewer({
 
       <button
         type="button"
+        ref={toggleCommentsRef}
         className={
           [
             styles.controlButton,
@@ -258,7 +291,7 @@ export function PostMediaViewer({
             </button>
           ) : null}
 
-          <div className={styles.actionsBar}>
+          <div className={actionsBarClassName}>
             <PostActions
               post={post}
               stats={post.stats}

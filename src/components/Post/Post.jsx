@@ -41,7 +41,7 @@ export default function Post({
   const isInteractive = typeof onSelect === "function";
   const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
-  const [showViewerComments, setShowViewerComments] = useState(true);
+  const [showViewerComments, setShowViewerComments] = useState(false);
   const [mediaPlaybackState, setMediaPlaybackState] = useState({});
   // Normalizamos el contenido del avatar para que soporte imágenes reales y
   // conserve las iniciales como alternativa accesible.
@@ -137,13 +137,14 @@ export default function Post({
       handleUpdateMediaState(targetMedia.id, playbackState);
     }
 
+    setShowViewerComments(false);
     setActiveMediaIndex(Math.min(Math.max(targetIndex, 0), mediaItems.length - 1));
     setIsMediaViewerOpen(true);
   };
 
   const handleCloseMediaViewer = () => {
     setIsMediaViewerOpen(false);
-    setShowViewerComments(true);
+    setShowViewerComments(false);
   };
 
   const handleNavigateMedia = (direction) => {
