@@ -243,6 +243,11 @@
   margin: 0 auto;
 }
 
+.actionsBarCompact {
+  margin-top: 12px;
+  padding: 8px 0 2px;
+}
+
 .viewerVideoContainer {
   width: 100%;
   height: calc(100vh - 68px);
