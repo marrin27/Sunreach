@@ -15,7 +15,7 @@ export function PostMediaViewer({
   post,
   mediaItems = [],
   activeIndex = 0,
-  showComments = true,
+  showComments = false,
   mediaPlaybackState = {},
   onToggleComments,
   onClose,
@@ -199,11 +199,14 @@ export function PostMediaViewer({
     .join(" ");
   const controlBarClassName = [
     styles.viewerControls,
-    showComments ? styles.viewerControlsWithComments : styles.viewerControlsTight,
+    showComments ? styles.viewerControlsWithComments : styles.viewerControlsNoComments,
   ]
     .filter(Boolean)
     .join(" ");
-  const actionsBarClassName = [styles.actionsBar, showComments ? styles.actionsBarCompact : ""]
+  const actionsBarClassName = [
+    styles.actionsBar,
+    showComments ? styles.actionsBarWithComments : styles.actionsBarNoComments,
+  ]
     .filter(Boolean)
     .join(" ");
 
