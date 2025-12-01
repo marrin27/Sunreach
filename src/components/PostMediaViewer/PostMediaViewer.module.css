@@ -145,7 +145,6 @@
 }
 
 .mediaVideo {
-  width: 100%;
   height: 100%;
   max-height: 100%;
   object-fit: contain;
@@ -256,8 +255,6 @@
 .viewerVideoContainer {
   width: 100%;
   height: calc(100vh - 68px);
-  padding: 0 4px;
-  box-sizing: border-box;
 }
 
 .viewerVideo {
@@ -265,20 +262,22 @@
 }
 
 .viewerControls {
-  left: 4px;
-  right: 4px;
-  bottom: 6px;
+  left: 0;
+  right: 0;
+  bottom: 14px;
   transform: none;
-  width: auto;
-  max-width: calc(100% - 8px);
+  width: 100%;
+  max-width: none;
 }
 
 .viewerControlsNoComments {
-  bottom: 6px;
+  bottom: 14px;
 }
 
 .viewerControlsWithComments {
-  bottom: 6px;
+  bottom: 14px;
+  width: 100%;
+  max-width: none;
 }
 
 .actionsBarWithComments {
