@@ -78,7 +78,8 @@ export default function PostVideoPlayer({
     if (!videoRef.current) return;
     const snapshot = {
       currentTime: videoRef.current.currentTime,
-      isPlaying: customState.isPlaying ?? !videoRef.current.paused,
+      // La fuente de verdad de isPlaying es siempre el propio elemento <video>
+      isPlaying: !videoRef.current.paused,
       volume: customState.volume ?? volume,
       isMuted: customState.isMuted ?? isMuted,
       hasPlayed:
@@ -136,13 +137,16 @@ export default function PostVideoPlayer({
       video.muted = initialMuted ?? safeVolume === 0;
     }
 
-    if (typeof initialPlaying === "boolean") {
+    // dentro del useEffect que procesa initialState:
+    if (variant !== "viewer" && typeof initialPlaying === "boolean") {
       setIsPlaying(initialPlaying);
       userPausedRef.current = !initialPlaying;
     }
+
   }, [initialState]);
 
   useEffect(() => {
+    if (variant === "viewer") return; // ← NUEVA LÍNEA CLAVE
     const video = videoRef.current;
     if (!video || initialState?.currentTime == null) return;
 
@@ -229,11 +233,10 @@ export default function PostVideoPlayer({
 
     if (videoRef.current.paused) {
       requestPlay();
-      persistState({ isPlaying: true });
     } else {
       requestPause();
-      persistState({ isPlaying: false });
     }
+    // El estado se persiste de forma coherente a través de los eventos onPlay/onPause
   };
 
   const handleVolumeChangeInternal = (nextVolume) => {
@@ -324,20 +327,23 @@ export default function PostVideoPlayer({
     if (activePoster) {
       setActivePoster(undefined);
     }
-    persistState({ isPlaying: true, hasPlayed: true });
+    // Persistimos el estado confiando en el estado real del <video>
+    persistState({ hasPlayed: true });
   };
 
   const handlePause = () => {
     if (videoRef.current?.ended) return;
     setIsPlaying(false);
     userPausedRef.current = true;
-    persistState({ isPlaying: false });
+    // El snapshot reflejará el estado actual (pausado) del vídeo
+    persistState();
   };
 
   const handleEnded = () => {
     setIsPlaying(false);
     userPausedRef.current = false;
-    persistState({ isPlaying: false, hasPlayed: true });
+    // Marcamos que el vídeo se ha reproducido completamente
+    persistState({ hasPlayed: true });
   };
 
   const handleTimeUpdate = () => {
