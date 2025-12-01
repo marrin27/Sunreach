@@ -137,6 +137,8 @@
 }
 
 .mediaVideoWrapper {
+    width: fit-content;
+  margin: 0 auto;
   height: 100%;
   display: flex;
   align-items: center;
@@ -230,7 +232,7 @@
   border-top: 1px solid rgba(15, 23, 42, 0.08);
   display: flex;
   justify-content: center;
-  margin-top: auto;
+  margin-top: 0;
 }
 
 .actionsBar :global(.postActionsRow) {
@@ -262,6 +264,7 @@
 }
 
 .viewerControls {
+  /* Configuración genérica (sin comentarios / otros usos) */
   left: 0;
   right: 0;
   bottom: 14px;
@@ -270,20 +273,29 @@
   max-width: none;
 }
 
+/* MODO CON COMENTARIOS: aquí sí metemos los márgenes y rompemos el width 100% */
+.viewerControlsWithComments {
+  bottom: 14px;
+  left: 10px;                 /* margen izquierdo respecto al vídeo */
+  right: 10px;                /* margen derecho simétrico */
+  width: auto;               /* clave: que no sea 100% */
+  max-width: calc(100% - 6px); /* por si el contenedor se estira, respetar los 3px por lado */
+}
+
+
 .viewerControlsNoComments {
   bottom: 14px;
 }
 
-.viewerControlsWithComments {
-  bottom: 14px;
-  width: 100%;
-  max-width: none;
+.actionsBarWithComments {
+  margin-top: 0;
 }
 
-.actionsBarWithComments {
-  margin-top: auto;
-  padding: 6px 0 2px;
+/* Modo CON comentarios → vídeo arriba, barra abajo */
+.body:not(.bodySingleColumn) .mediaColumn {
+  justify-content: flex-start;
 }
+
 
 .actionsBarNoComments {
   margin-top: auto;
