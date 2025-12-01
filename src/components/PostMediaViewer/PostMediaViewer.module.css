@@ -243,6 +243,11 @@
   margin: 0 auto;
 }
 
+.actionsBarCompact {
+  margin-top: 12px;
+  padding: 8px 0 2px;
+}
+
 .viewerVideoContainer {
   width: 100%;
   height: calc(100vh - 68px);
@@ -253,10 +258,21 @@
 }
 
 .viewerControls {
-  left: 50%;
-  bottom: 18px;
-  transform: translateX(-50%);
-  width: min(960px, 88vw);
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  transform: none;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 18px;
+}
+
+.viewerControlsWithComments {
+  bottom: 14px;
+}
+
+.viewerControlsTight {
+  bottom: 10px;
 }
 
 .commentsColumn {
