@@ -42,7 +42,6 @@ export default function Post({
   const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
   const [showViewerComments, setShowViewerComments] = useState(false);
-  const [mediaPlaybackState, setMediaPlaybackState] = useState({});
   // Normalizamos el contenido del avatar para que soporte imágenes reales y
   // conserve las iniciales como alternativa accesible.
   const authorInitials =
@@ -98,17 +97,6 @@ export default function Post({
     return items;
   }, [post.attachments?.media, post.id, post.media, post.mediaAlt]);
 
-  const handleUpdateMediaState = (mediaId, state) => {
-    if (!mediaId || !state) return;
-    setMediaPlaybackState((previous) => ({
-      ...previous,
-      [mediaId]: {
-        ...previous[mediaId],
-        ...state,
-      },
-    }));
-  };
-
   const handleOpenReply = () => {
     if (typeof onOpenReply === "function") {
       onOpenReply(post);
@@ -128,15 +116,11 @@ export default function Post({
     }
   };
 
-  const handleMediaClick = (event, targetIndex = 0, playbackState = null) => {
+  const handleMediaClick = (event, targetIndex = 0) => {
     event?.stopPropagation();
     if (!mediaItems.length) return;
 
     const targetMedia = mediaItems[Math.min(Math.max(targetIndex, 0), mediaItems.length - 1)];
-    if (targetMedia && playbackState) {
-      handleUpdateMediaState(targetMedia.id, playbackState);
-    }
-
     setShowViewerComments(false);
     setActiveMediaIndex(Math.min(Math.max(targetIndex, 0), mediaItems.length - 1));
     setIsMediaViewerOpen(true);
@@ -230,10 +214,8 @@ export default function Post({
                 source={mediaItems[0].url}
                 poster={mediaItems[0].poster}
                 alt={mediaItems[0].alt || "Video de la publicación"}
-                autoPlayWhenVisible
-                initialState={mediaPlaybackState[mediaItems[0].id]}
-                onStateChange={(state) => handleUpdateMediaState(mediaItems[0].id, state)}
-                onExpand={(event, state) => handleMediaClick(event, 0, state)}
+                onExpand={(event) => handleMediaClick(event, 0)}
+                variant="inline"
               />
             ) : (
               <button
@@ -282,8 +264,6 @@ export default function Post({
           onClose={handleCloseMediaViewer}
           onNext={() => handleNavigateMedia(1)}
           onPrevious={() => handleNavigateMedia(-1)}
-          mediaPlaybackState={mediaPlaybackState}
-          onMediaStateChange={handleUpdateMediaState}
           onOpenProfile={handleOpenProfile}
           onReply={handleOpenReply}
           commentComposerProps={{

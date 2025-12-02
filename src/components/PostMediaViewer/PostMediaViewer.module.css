@@ -136,22 +136,6 @@
   pointer-events: none;
 }
 
-.mediaVideoWrapper {
-    width: fit-content;
-  margin: 0 auto;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.36);
-}
-
-.mediaVideo {
-  height: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
-
 .mediaCounter {
   position: absolute;
   top: 58px;
@@ -162,11 +146,6 @@
   font-weight: 700;
   font-size: 0.9rem;
   z-index: 12;
-}
-
-.mediaCounterMinimal {
-  background: transparent;
-  text-shadow: 0 2px 6px rgba(15, 23, 42, 0.48);
 }
 
 .mediaCounterVisible {
@@ -252,39 +231,6 @@
 .actionsBarCompact {
   margin-top: 12px;
   padding: 8px 0 2px;
-}
-
-.viewerVideoContainer {
-  width: 100%;
-  height: calc(100vh - 68px);
-}
-
-.viewerVideo {
-  background: transparent;
-}
-
-.viewerControls {
-  /* Configuración genérica (sin comentarios / otros usos) */
-  left: 0;
-  right: 0;
-  bottom: 14px;
-  transform: none;
-  width: 100%;
-  max-width: none;
-}
-
-/* MODO CON COMENTARIOS: aquí sí metemos los márgenes y rompemos el width 100% */
-.viewerControlsWithComments {
-  bottom: 14px;
-  left: 10px;                 /* margen izquierdo respecto al vídeo */
-  right: 10px;                /* margen derecho simétrico */
-  width: auto;               /* clave: que no sea 100% */
-  max-width: calc(100% - 6px); /* por si el contenedor se estira, respetar los 3px por lado */
-}
-
-
-.viewerControlsNoComments {
-  bottom: 14px;
 }
 
 .actionsBarWithComments {
