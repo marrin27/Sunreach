@@ -116,17 +116,10 @@
 .mediaFrame {
   position: relative;
   width: 100%;
-  height: calc(100vh - 68px);  /* espacio reservado abajo */
-  max-height: calc(100vh - 68px);
   display: flex;
   align-items: center;
   justify-content: center;
   background: none;
-}
-
-.mediaFrame :global(.videoWrapper) {
-  width: 100%;
-  height: 100%;
 }
 
 .mediaFrame :global(.viewerVariant) {

@@ -25,6 +25,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  background: transparent;
 }
 
 .videoElement {
@@ -42,7 +43,7 @@
 
 .viewerVideo {
   object-fit: contain;
-  background: #0b1220;
+  background: transparent;
 }
 
 .controlBar {
