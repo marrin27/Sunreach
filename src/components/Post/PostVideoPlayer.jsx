@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./PostVideoPlayer.module.css";
 
 export default function PostVideoPlayer({
@@ -159,7 +159,7 @@ export default function PostVideoPlayer({
       userPausedRef.current = !initialPlaying;
     }
 
-  }, [initialState]);
+  }, [initialState, variant]);
 
   useEffect(() => {
     if (variant === "viewer") return; // ← NUEVA LÍNEA CLAVE
@@ -192,7 +192,7 @@ export default function PostVideoPlayer({
     } else {
       video.addEventListener("loadedmetadata", applyTime, { once: true });
     }
-  }, [initialState?.currentTime, source]);
+  }, [initialState?.currentTime, source, variant]);
 
   useEffect(() => {
     if (variant === "viewer") return undefined; // ← FIX: nunca autogestionar visibilidad en el visor
@@ -219,7 +219,7 @@ export default function PostVideoPlayer({
     observer.observe(containerRef.current);
 
     return () => observer.disconnect();
-  }, [autoPlayWhenVisible, autoPlay]);
+  }, [autoPlayWhenVisible, autoPlay, variant]);
 
   const handleLoadedMetadata = () => {
     if (!videoRef.current) return;
@@ -451,7 +451,7 @@ export default function PostVideoPlayer({
     ? "fa-down-left-and-up-right-to-center"
     : "fa-up-right-and-down-left-from-center";
 
-  const resetControlsVisibility = () => {
+  const resetControlsVisibility = useCallback(() => {
     if (hideControlsTimeoutRef.current) {
       clearTimeout(hideControlsTimeoutRef.current);
     }
@@ -463,7 +463,7 @@ export default function PostVideoPlayer({
         setAreControlsVisible(false);
       }, 2600);
     }
-  };
+  }, [isPlaying]);
 
   const handleMouseActivity = () => {
     resetControlsVisibility();
@@ -478,7 +478,7 @@ export default function PostVideoPlayer({
       }
       setAreControlsVisible(true);
     }
-  }, [isPlaying]);
+  }, [isPlaying, resetControlsVisibility]);
 
   return (
     <div
