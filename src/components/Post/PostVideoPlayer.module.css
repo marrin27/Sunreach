@@ -177,7 +177,7 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  color: #fff;
+  color: #0f172a;
   cursor: pointer;
   border-radius: 10px;
   background: transparent;
@@ -270,7 +270,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #fff;
+  color: #0f172a;
   font-weight: 600;
   font-size: 0.9rem;
   white-space: nowrap;
