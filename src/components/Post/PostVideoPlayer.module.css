@@ -177,7 +177,7 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  color: #0f172a;
+  color: #ffffff;
   cursor: pointer;
   border-radius: 10px;
   background: transparent;
@@ -187,7 +187,7 @@
 
 .controlButton:hover,
 .controlButton:focus-visible {
-  color: #e2e8f0;
+  color: #2563eb; /* azul corporativo */
   outline: none;
 }
 
@@ -278,10 +278,12 @@
 
 .timeValue {
   text-align: right;
+  color: #fff;
 }
 
 .separator {
   opacity: 0.8;
+  color: #fff;
 }
 
 @media (max-width: 720px) {
