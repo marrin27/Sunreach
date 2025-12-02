@@ -1,19 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./PostVideoPlayer.module.css";
 
 export default function PostVideoPlayer({
   source,
   poster,
   alt = "Video de la publicación",
-  autoPlay = false,
-  autoPlayWhenVisible = false,
-  initialState = {},
   onExpand,
-  onStateChange,
-  className,
-  videoClassName,
-  controlsClassName,
-  onMediaReady,
   showExpandButton = true,
   variant = "inline",
 }) {
@@ -21,35 +13,41 @@ export default function PostVideoPlayer({
   const videoRef = useRef(null);
   const userPausedRef = useRef(false);
   const isVisibleRef = useRef(false);
-  const lastLocalTimeRef = useRef(initialState?.currentTime ?? 0);
   const volumePopoverTimeoutRef = useRef(null);
-  const isVolumeHoveredRef = useRef(false);
   const hideControlsTimeoutRef = useRef(null);
-  const lastVolumeRef = useRef(
-    Number.isFinite(initialState.volume) && initialState.volume > 0
-      ? Math.min(1, Math.max(0, initialState.volume))
-      : 0.72
-  );
+  const isVolumeHoveredRef = useRef(false);
 
-  const [volume, setVolume] = useState(() => {
-    const baseVolume = Number.isFinite(initialState.volume)
-      ? initialState.volume
-      : 0.72;
-    return Math.min(1, Math.max(0, baseVolume));
-  });
-  const [isMuted, setIsMuted] = useState(() => initialState.isMuted ?? false);
-  const [isPlaying, setIsPlaying] = useState(() => initialState.isPlaying ?? false);
+  const [volume, setVolume] = useState(0.72);
+  const [isMuted, setIsMuted] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
   const [duration, setDuration] = useState(0);
-  const [currentTime, setCurrentTime] = useState(() => initialState.currentTime ?? 0);
+  const [currentTime, setCurrentTime] = useState(0);
   const [isVolumePopoverOpen, setIsVolumePopoverOpen] = useState(false);
   const [areControlsVisible, setAreControlsVisible] = useState(true);
   const [activePoster, setActivePoster] = useState(poster);
-  const hasEnded = duration > 0 && currentTime >= duration - 0.05;
   const [controlsWidth, setControlsWidth] = useState(null);
 
+  const isViewer = variant === "viewer";
+  const autoPlayWhenVisible = !isViewer;
+
   useEffect(() => {
-    if (videoRef.current && onMediaReady) {
-      onMediaReady(videoRef.current);
+    setActivePoster(poster);
+  }, [poster, source]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.volume = volume;
+    video.muted = isMuted;
+  }, [volume, isMuted]);
+
+  useEffect(() => {
+    if (videoRef.current && !controlsWidth) {
+      const measuredWidth = videoRef.current.clientWidth ?? 0;
+      if (measuredWidth) {
+        setControlsWidth(Math.max(0, measuredWidth - 20));
+      }
     }
 
     if (!videoRef.current) return undefined;
@@ -57,8 +55,7 @@ export default function PostVideoPlayer({
     const updateControlsWidth = () => {
       const measuredWidth = videoRef.current?.clientWidth ?? 0;
       if (!measuredWidth) return;
-      const adjustedWidth = Math.max(0, measuredWidth - 20);
-      setControlsWidth(adjustedWidth);
+      setControlsWidth(Math.max(0, measuredWidth - 20));
     };
 
     const resizeObserver = new ResizeObserver(updateControlsWidth);
@@ -66,18 +63,7 @@ export default function PostVideoPlayer({
     updateControlsWidth();
 
     return () => resizeObserver.disconnect();
-  }, [onMediaReady, source]);
-
-  useEffect(() => {
-    const hasProgress = (initialState?.currentTime ?? 0) > 0 || initialState?.hasPlayed;
-
-    if (initialState?.isPlaying && hasProgress) {
-      setActivePoster(undefined);
-      return;
-    }
-
-    setActivePoster(poster);
-  }, [initialState?.currentTime, initialState?.hasPlayed, initialState?.isPlaying, poster, source]);
+  }, [controlsWidth]);
 
   useEffect(() => {
     return () => {
@@ -90,22 +76,32 @@ export default function PostVideoPlayer({
     };
   }, []);
 
-  const persistState = (customState = {}) => {
-    if (!videoRef.current) return;
-    const snapshot = {
-      currentTime: videoRef.current.currentTime,
-      // La fuente de verdad de isPlaying es siempre el propio elemento <video>
-      isPlaying: !videoRef.current.paused,
-      volume: customState.volume ?? volume,
-      isMuted: customState.isMuted ?? isMuted,
-      hasPlayed:
-        customState.hasPlayed ??
-        (videoRef.current.currentTime > 0 ||
-          !(videoRef.current.paused || videoRef.current.ended)),
-    };
+  useEffect(() => {
+    if (!autoPlayWhenVisible || !containerRef.current || isViewer) return undefined;
 
-    onStateChange?.(snapshot);
-  };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const mostlyVisible = entry.intersectionRatio >= 0.88;
+          isVisibleRef.current = mostlyVisible;
+
+          if (!videoRef.current) return;
+
+          if (mostlyVisible && !userPausedRef.current) {
+            requestPlay();
+          } else if (!mostlyVisible && !videoRef.current.paused) {
+            videoRef.current.pause();
+            setIsPlaying(false);
+          }
+        });
+      },
+      { threshold: [0.4, 0.88, 1] }
+    );
+
+    observer.observe(containerRef.current);
+
+    return () => observer.disconnect();
+  }, [autoPlayWhenVisible, isViewer]);
 
   const requestPlay = () => {
     const video = videoRef.current;
@@ -129,98 +125,6 @@ export default function PostVideoPlayer({
     setIsPlaying(false);
   };
 
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    video.volume = volume;
-    video.muted = isMuted;
-  }, [volume, isMuted]);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const { volume: initialVolume, isMuted: initialMuted, isPlaying: initialPlaying } =
-      initialState ?? {};
-
-    if (Number.isFinite(initialVolume)) {
-      const safeVolume = Math.min(1, Math.max(0, initialVolume));
-      lastVolumeRef.current = safeVolume || lastVolumeRef.current;
-      setVolume(safeVolume);
-      setIsMuted(initialMuted ?? safeVolume === 0);
-      video.volume = safeVolume;
-      video.muted = initialMuted ?? safeVolume === 0;
-    }
-
-    // dentro del useEffect que procesa initialState:
-    if (variant !== "viewer" && typeof initialPlaying === "boolean") {
-      setIsPlaying(initialPlaying);
-      userPausedRef.current = !initialPlaying;
-    }
-
-  }, [initialState, variant]);
-
-  useEffect(() => {
-    if (variant === "viewer") return; // ← NUEVA LÍNEA CLAVE
-    const video = videoRef.current;
-    if (!video || initialState?.currentTime == null) return;
-
-    const currentVideoTime = video.currentTime ?? 0;
-    const lastLocalTime = lastLocalTimeRef.current ?? 0;
-    const nextTime = initialState.currentTime;
-
-    // Evitamos reposicionar el vídeo cuando el propio reproductor
-    // ya ha emitido el estado —ese bucle era el causante de los
-    // tirones en el visor de PostMedia.
-    if (Math.abs(nextTime - lastLocalTime) < 0.12 || Math.abs(nextTime - currentVideoTime) < 0.12) {
-      return;
-    }
-
-    const applyTime = () => {
-      try {
-        video.currentTime = nextTime;
-        lastLocalTimeRef.current = nextTime;
-        setCurrentTime(nextTime);
-      } catch (error) {
-        console.warn("No se pudo actualizar el tiempo del video", error);
-      }
-    };
-
-    if (video.readyState >= 1) {
-      applyTime();
-    } else {
-      video.addEventListener("loadedmetadata", applyTime, { once: true });
-    }
-  }, [initialState?.currentTime, source, variant]);
-
-  useEffect(() => {
-    if (variant === "viewer") return undefined; // ← FIX: nunca autogestionar visibilidad en el visor
-    if (!autoPlayWhenVisible || !containerRef.current) return undefined;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const mostlyVisible = entry.intersectionRatio >= 0.92;
-          isVisibleRef.current = mostlyVisible;
-
-          if (!videoRef.current) return;
-
-          if (mostlyVisible && (autoPlayWhenVisible || autoPlay) && !userPausedRef.current) {
-            requestPlay();
-          } else if (!mostlyVisible && !videoRef.current.paused) {
-            videoRef.current.pause();
-            setIsPlaying(false);
-          }
-        });
-      },
-      { threshold: [0.5, 0.92, 1] }
-    );
-
-    observer.observe(containerRef.current);
-
-    return () => observer.disconnect();
-  }, [autoPlayWhenVisible, autoPlay, variant]);
-
   const handleLoadedMetadata = () => {
     if (!videoRef.current) return;
 
@@ -229,18 +133,8 @@ export default function PostVideoPlayer({
       : 0;
     setDuration(videoDuration);
 
-    if (initialState?.currentTime != null) {
-      videoRef.current.currentTime = initialState.currentTime;
-      lastLocalTimeRef.current = initialState.currentTime;
-      setCurrentTime(initialState.currentTime);
-    }
-
-    if (autoPlay || (autoPlayWhenVisible && isVisibleRef.current)) {
+    if (isViewer || (autoPlayWhenVisible && isVisibleRef.current)) {
       requestPlay();
-    }
-
-    if (onMediaReady) {
-      onMediaReady(videoRef.current);
     }
   };
 
@@ -252,7 +146,6 @@ export default function PostVideoPlayer({
     } else {
       requestPause();
     }
-    // El estado se persiste de forma coherente a través de los eventos onPlay/onPause
   };
 
   const handleVolumeChangeInternal = (nextVolume) => {
@@ -262,15 +155,10 @@ export default function PostVideoPlayer({
     const normalizedVolume = Math.min(1, Math.max(0, nextVolume));
     const shouldMute = normalizedVolume === 0;
 
-    if (normalizedVolume > 0) {
-      lastVolumeRef.current = normalizedVolume;
-    }
-
     setVolume(normalizedVolume);
     setIsMuted(shouldMute);
     video.volume = normalizedVolume;
     video.muted = shouldMute;
-    persistState({ volume: normalizedVolume, isMuted: shouldMute });
   };
 
   const openVolumePopover = () => {
@@ -321,17 +209,14 @@ export default function PostVideoPlayer({
     if (!video) return;
 
     if (isMuted || volume === 0) {
-      const restoredVolume = volume === 0 ? 1 : lastVolumeRef.current > 0 ? lastVolumeRef.current : 1;
+      const restoredVolume = volume === 0 ? 1 : Math.max(volume, 0.3);
       setVolume(restoredVolume);
       setIsMuted(false);
       video.volume = restoredVolume;
       video.muted = false;
-      persistState({ volume: restoredVolume, isMuted: false });
     } else {
-      lastVolumeRef.current = volume > 0 ? volume : lastVolumeRef.current;
       setIsMuted(true);
       video.muted = true;
-      persistState({ isMuted: true });
     }
 
     openVolumePopover();
@@ -343,28 +228,21 @@ export default function PostVideoPlayer({
     if (activePoster) {
       setActivePoster(undefined);
     }
-    // Persistimos el estado confiando en el estado real del <video>
-    persistState({ hasPlayed: true });
   };
 
   const handlePause = () => {
     if (videoRef.current?.ended) return;
     setIsPlaying(false);
     userPausedRef.current = true;
-    // El snapshot reflejará el estado actual (pausado) del vídeo
-    persistState();
   };
 
   const handleEnded = () => {
     setIsPlaying(false);
     userPausedRef.current = false;
-    // Marcamos que el vídeo se ha reproducido completamente
-    persistState({ hasPlayed: true });
   };
 
   const handleTimeUpdate = () => {
     if (videoRef.current) {
-      lastLocalTimeRef.current = videoRef.current.currentTime;
       setCurrentTime(videoRef.current.currentTime);
       if (!Number.isFinite(duration) || duration === 0) {
         const videoDuration = Number.isFinite(videoRef.current.duration)
@@ -375,7 +253,6 @@ export default function PostVideoPlayer({
         }
       }
     }
-    persistState();
   };
 
   const handleSeek = (event) => {
@@ -384,50 +261,65 @@ export default function PostVideoPlayer({
     if (!videoRef.current || !Number.isFinite(nextTime)) return;
 
     videoRef.current.currentTime = nextTime;
-    lastLocalTimeRef.current = nextTime;
     setCurrentTime(nextTime);
-    persistState({ currentTime: nextTime });
   };
 
   const handleExpand = (event) => {
     if (!onExpand) return;
-    const currentTime = videoRef.current?.currentTime ?? initialState?.currentTime ?? 0;
-    const state = {
-      currentTime,
-      isPlaying: true,
-      volume,
-      isMuted,
-      hasPlayed: currentTime > 0 || isPlaying,
-    };
-
     if (videoRef.current) {
       videoRef.current.pause();
+      setIsPlaying(false);
+    }
+    userPausedRef.current = true;
+    onExpand(event);
+  };
+
+  const resetControlsVisibility = () => {
+    if (hideControlsTimeoutRef.current) {
+      clearTimeout(hideControlsTimeoutRef.current);
     }
 
-    setIsPlaying(false);
-    userPausedRef.current = false;
-    onStateChange?.(state);
-    onExpand?.(event, state);
+    setAreControlsVisible(true);
+
+    if (isPlaying) {
+      hideControlsTimeoutRef.current = setTimeout(() => {
+        setAreControlsVisible(false);
+      }, 2600);
+    }
   };
+
+  const handleMouseActivity = () => {
+    resetControlsVisibility();
+  };
+
+  useEffect(() => {
+    if (isPlaying) {
+      resetControlsVisibility();
+    } else {
+      if (hideControlsTimeoutRef.current) {
+        clearTimeout(hideControlsTimeoutRef.current);
+      }
+      setAreControlsVisible(true);
+    }
+  }, [isPlaying]);
 
   const wrapperClassName = [
     styles.videoWrapper,
-    variant === "viewer" ? styles.viewerVariant : null,
-    className,
+    isViewer ? styles.viewerVariant : styles.inlineVariant,
   ]
     .filter(Boolean)
     .join(" ");
+
   const videoClassNames = [
     styles.videoElement,
-    variant === "viewer" ? styles.viewerVideo : null,
-    videoClassName,
+    isViewer ? styles.viewerVideo : styles.inlineVideo,
   ]
     .filter(Boolean)
     .join(" ");
+
   const controlBarClassNames = [
     styles.controlBar,
-    variant === "viewer" ? styles.viewerControls : null,
-    controlsClassName,
+    isViewer ? styles.viewerControls : styles.inlineControls,
     !areControlsVisible && isPlaying ? styles.controlBarHidden : null,
   ]
     .filter(Boolean)
@@ -445,40 +337,12 @@ export default function PostVideoPlayer({
   const progress = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
   const displayedVolume = isMuted ? 0 : volume;
   const volumeProgress = Math.min(100, Math.max(0, displayedVolume * 100));
-  const isCollapseButton = variant === "viewer";
+  const hasEnded = duration > 0 && currentTime >= duration - 0.05;
+  const isCollapseButton = isViewer;
   const expandLabel = isCollapseButton ? "Cerrar visor" : "Ampliar video";
   const expandIcon = isCollapseButton
     ? "fa-down-left-and-up-right-to-center"
     : "fa-up-right-and-down-left-from-center";
-
-  const resetControlsVisibility = useCallback(() => {
-    if (hideControlsTimeoutRef.current) {
-      clearTimeout(hideControlsTimeoutRef.current);
-    }
-
-    setAreControlsVisible(true);
-
-    if (isPlaying) {
-      hideControlsTimeoutRef.current = setTimeout(() => {
-        setAreControlsVisible(false);
-      }, 2600);
-    }
-  }, [isPlaying]);
-
-  const handleMouseActivity = () => {
-    resetControlsVisibility();
-  };
-
-  useEffect(() => {
-    if (isPlaying) {
-      resetControlsVisibility();
-    } else {
-      if (hideControlsTimeoutRef.current) {
-        clearTimeout(hideControlsTimeoutRef.current);
-      }
-      setAreControlsVisible(true);
-    }
-  }, [isPlaying, resetControlsVisibility]);
 
   return (
     <div
@@ -515,7 +379,9 @@ export default function PostVideoPlayer({
             className={styles.controlButton}
             onClick={() => {
               if (hasEnded) {
-                videoRef.current.currentTime = 0;
+                if (videoRef.current) {
+                  videoRef.current.currentTime = 0;
+                }
                 requestPlay();
                 return;
               }

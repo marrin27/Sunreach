@@ -1,34 +1,77 @@
 .videoWrapper {
   position: relative;
   width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f172a;
+}
+
+.inlineVariant {
   border-radius: 16px;
   overflow: hidden;
-  min-height: 260px;
+  aspect-ratio: 16 / 9;
+  min-height: 220px;
+  max-height: min(480px, 60vh);
+}
+
+.viewerVariant {
+  border-radius: 12px;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .videoElement {
   width: 100%;
   height: 100%;
   display: block;
+  background: #0b1220;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.inlineVideo {
   object-fit: cover;
-  background: #f8fafc;
+}
+
+.viewerVideo {
+  object-fit: contain;
+  background: #0b1220;
 }
 
 .controlBar {
   position: absolute;
   left: 50%;
-  bottom: 12px;
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 12px;
-  padding: 10px 0;
-  color: #0f172a;
+  padding: 12px 14px;
+  color: #fff;
+  background: transparent;
+  border-radius: 14px;
+  box-shadow: none;
   pointer-events: auto;
   transition: opacity 0.24s ease, transform 0.24s ease;
+  transform: translateX(-50%);
+}
+
+.inlineControls {
+  bottom: 12px;
   width: var(--control-bar-width, calc(100% - 20px));
   max-width: calc(100% - 20px);
-  transform: translateX(-50%);
+}
+
+.viewerControls {
+  bottom: 18px;
+  width: var(--control-bar-width, calc(100% - 32px));
+  max-width: calc(100% - 32px);
 }
 
 .controlBarHidden {
@@ -125,7 +168,7 @@
 .volumeValue {
   font-size: 0.85rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #fff;
 }
 
 .controlButton {
@@ -137,15 +180,14 @@
   color: #fff;
   cursor: pointer;
   border-radius: 10px;
-  transition: color 0.18s ease, transform 0.18s ease, border-color 0.18s ease,
-    box-shadow 0.18s ease;
+  background: transparent;
+  border: none;
+  transition: color 0.18s ease, transform 0.18s ease;
 }
 
 .controlButton:hover,
 .controlButton:focus-visible {
-  color: #2563eb;
-  border-color: rgba(37, 99, 235, 0.35);
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+  color: #e2e8f0;
   outline: none;
 }
 
@@ -242,34 +284,20 @@
   opacity: 0.8;
 }
 
-.viewerVariant {
-  min-height: 360px;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.viewerVideo {
-  object-fit: contain;
-  background: #f8fafc;
-}
-
-.viewerControls {
-  position: absolute;
-  left: 50%;
-  bottom: 18px;
-  width: var(--control-bar-width, calc(100% - 20px));
-  max-width: calc(100% - 20px);
-  transform: translateX(-50%);
-}
-
-  @media (max-width: 720px) {
-    .videoWrapper {
-      border-radius: 14px;
-      min-height: 220px;
-    }
-
-    .controlBar {
-      left: 50%;
-      bottom: 10px;
-    }
+@media (max-width: 720px) {
+  .inlineVariant {
+    border-radius: 14px;
+    max-height: 320px;
   }
+
+  .viewerVariant {
+    max-height: 70vh;
+    width: 100%;
+  }
+
+  .controlBar {
+    left: 50%;
+    bottom: 10px;
+    padding: 10px 12px;
+  }
+}
