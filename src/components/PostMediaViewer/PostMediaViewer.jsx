@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import PostActions from "../Post/PostActions";
 import PostComments from "../Post/PostComments";
 import { formatAbsoluteTime } from "../../shared/utils/date";
@@ -16,13 +16,11 @@ export function PostMediaViewer({
   mediaItems = [],
   activeIndex = 0,
   showComments = false,
-  mediaPlaybackState = {},
   onToggleComments,
   onClose,
   onNext,
   onPrevious,
   onReply,
-  onMediaStateChange,
   commentComposerProps = {},
 }) {
   const validMedia = Array.isArray(mediaItems) ? mediaItems : [];
@@ -33,55 +31,6 @@ export function PostMediaViewer({
   );
   const currentItem = totalMedia ? validMedia[currentIndex] : null;
   const overlayRef = useRef(null);
-  const mediaElementRef = useRef(null);
-  const mediaResizeObserver = useRef(null);
-  const closeButtonRef = useRef(null);
-  const toggleCommentsRef = useRef(null);
-  const [shouldShowOverlays, setShouldShowOverlays] = useState(false);
-
-  const updateOverlayVisibility = useCallback((targetElement = mediaElementRef.current) => {
-    if (!targetElement) {
-      setShouldShowOverlays(false);
-      return;
-    }
-
-    const mediaRect = targetElement.getBoundingClientRect();
-
-    if (!mediaRect?.width || !mediaRect?.height) {
-      setShouldShowOverlays(false);
-      return;
-    }
-
-    const overlayingButtons = [closeButtonRef.current, toggleCommentsRef.current].filter(Boolean);
-    const overlapsMedia = overlayingButtons.some((button) => {
-      const buttonRect = button?.getBoundingClientRect();
-
-      if (!buttonRect?.width || !buttonRect?.height) return false;
-
-      return (
-        buttonRect.left < mediaRect.right &&
-        buttonRect.right > mediaRect.left &&
-        buttonRect.top < mediaRect.bottom &&
-        buttonRect.bottom > mediaRect.top
-      );
-    });
-
-    setShouldShowOverlays(overlapsMedia);
-  }, []);
-
-  const observeMediaElement = useCallback(
-    (element) => {
-      mediaResizeObserver.current?.disconnect();
-      mediaElementRef.current = element;
-
-      if (!element) return;
-
-      mediaResizeObserver.current = new ResizeObserver(() => updateOverlayVisibility(element));
-      mediaResizeObserver.current.observe(element);
-      updateOverlayVisibility(element);
-    },
-    [updateOverlayVisibility]
-  );
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -90,19 +39,8 @@ export function PostMediaViewer({
 
     return () => {
       document.body.style.overflow = previousOverflow;
-      mediaResizeObserver.current?.disconnect();
     };
   }, []);
-
-  useEffect(() => {
-    const handleResize = () => updateOverlayVisibility();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [updateOverlayVisibility]);
-
-  useEffect(() => {
-    updateOverlayVisibility();
-  }, [currentIndex, showComments, updateOverlayVisibility]);
 
   const renderMedia = () => {
     if (!currentItem) {
@@ -113,15 +51,14 @@ export function PostMediaViewer({
       );
     }
 
-    const currentMediaState = mediaPlaybackState?.[currentItem.id];
     const mediaCounter =
       totalMedia > 1 ? (
         <div
           className={
             [
               styles.mediaCounter,
+              styles.mediaCounterVisible,
               showComments ? styles.mediaCounterShifted : "",
-              shouldShowOverlays ? styles.mediaCounterVisible : styles.mediaCounterMinimal,
             ]
               .filter(Boolean)
               .join(" ")
@@ -133,25 +70,15 @@ export function PostMediaViewer({
       ) : null;
 
     if (currentItem.type === "video") {
-      const shouldShowPoster = !currentMediaState?.currentTime && !currentMediaState?.isPlaying;
-
       return (
         <div className={styles.mediaFrame}>
           {mediaCounter}
           <PostVideoPlayer
             source={currentItem.url}
-            poster={shouldShowPoster ? currentItem.poster : undefined}
+            poster={currentItem.poster}
             alt={currentItem.alt || "Video de la publicación"}
-            autoPlay
-            initialState={currentMediaState}
-            onStateChange={(state) => onMediaStateChange?.(currentItem.id, state)}
-            className={`${styles.viewerVideoContainer} ${styles.mediaVideoWrapper}`.trim()}
-            videoClassName={`${styles.viewerVideo} ${styles.mediaVideo}`.trim()}
-            controlsClassName={controlBarClassName}
             onExpand={handleClose}
-            showExpandButton
             variant="viewer"
-            onMediaReady={observeMediaElement}
           />
         </div>
       );
@@ -164,8 +91,6 @@ export function PostMediaViewer({
           src={currentItem.url}
           alt={currentItem.alt || "Contenido visual de la publicación"}
           className={styles.mediaImage}
-          ref={observeMediaElement}
-          onLoad={({ currentTarget }) => updateOverlayVisibility(currentTarget)}
         />
       </div>
     );
@@ -197,12 +122,6 @@ export function PostMediaViewer({
   const bodyClassName = [styles.body, showComments ? "" : styles.bodySingleColumn]
     .filter(Boolean)
     .join(" ");
-  const controlBarClassName = [
-    styles.viewerControls,
-    showComments ? styles.viewerControlsWithComments : styles.viewerControlsNoComments,
-  ]
-    .filter(Boolean)
-    .join(" ");
   const actionsBarClassName = [
     styles.actionsBar,
     showComments ? styles.actionsBarWithComments : styles.actionsBarNoComments,
@@ -228,11 +147,10 @@ export function PostMediaViewer({
     >
       <button
         type="button"
-        ref={closeButtonRef}
         className={
           [
             styles.closeButton,
-            shouldShowOverlays ? styles.overlayButtonWithBackground : styles.overlayButtonMinimal,
+            styles.overlayButtonWithBackground,
           ]
             .filter(Boolean)
             .join(" ")
@@ -245,12 +163,11 @@ export function PostMediaViewer({
 
       <button
         type="button"
-        ref={toggleCommentsRef}
         className={
           [
             styles.controlButton,
             showComments ? styles.controlButtonWithComments : "",
-            shouldShowOverlays ? styles.overlayButtonWithBackground : styles.overlayButtonMinimal,
+            styles.overlayButtonWithBackground,
           ]
             .filter(Boolean)
             .join(" ")
