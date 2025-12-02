@@ -120,7 +120,6 @@ export default function Post({
     event?.stopPropagation();
     if (!mediaItems.length) return;
 
-    const targetMedia = mediaItems[Math.min(Math.max(targetIndex, 0), mediaItems.length - 1)];
     setShowViewerComments(false);
     setActiveMediaIndex(Math.min(Math.max(targetIndex, 0), mediaItems.length - 1));
     setIsMediaViewerOpen(true);
