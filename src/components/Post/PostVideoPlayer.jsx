@@ -45,11 +45,27 @@ export default function PostVideoPlayer({
   const [areControlsVisible, setAreControlsVisible] = useState(true);
   const [activePoster, setActivePoster] = useState(poster);
   const hasEnded = duration > 0 && currentTime >= duration - 0.05;
+  const [controlsWidth, setControlsWidth] = useState(null);
 
   useEffect(() => {
     if (videoRef.current && onMediaReady) {
       onMediaReady(videoRef.current);
     }
+
+    if (!videoRef.current) return undefined;
+
+    const updateControlsWidth = () => {
+      const measuredWidth = videoRef.current?.clientWidth ?? 0;
+      if (!measuredWidth) return;
+      const adjustedWidth = Math.max(0, measuredWidth - 20);
+      setControlsWidth(adjustedWidth);
+    };
+
+    const resizeObserver = new ResizeObserver(updateControlsWidth);
+    resizeObserver.observe(videoRef.current);
+    updateControlsWidth();
+
+    return () => resizeObserver.disconnect();
   }, [onMediaReady, source]);
 
   useEffect(() => {
@@ -491,6 +507,7 @@ export default function PostVideoPlayer({
       <div
         className={controlBarClassNames}
         onClick={(event) => event.stopPropagation()}
+        style={controlsWidth ? { "--control-bar-width": `${controlsWidth}px` } : undefined}
       >
         <div className={styles.controlsGroup}>
           <button
