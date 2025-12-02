@@ -274,7 +274,7 @@ export default function PostVideoPlayer({
     onExpand(event);
   };
 
-  const resetControlsVisibility = useCallback(() => {
+  const resetControlsVisibility = () => {
     if (hideControlsTimeoutRef.current) {
       clearTimeout(hideControlsTimeoutRef.current);
     }
@@ -286,7 +286,7 @@ export default function PostVideoPlayer({
         setAreControlsVisible(false);
       }, 2600);
     }
-  }, [isPlaying]);
+  };
 
   const handleMouseActivity = () => {
     resetControlsVisibility();
@@ -301,7 +301,7 @@ export default function PostVideoPlayer({
       }
       setAreControlsVisible(true);
     }
-  }, [isPlaying, resetControlsVisibility]);
+  }, [isPlaying]);
 
   const wrapperClassName = [
     styles.videoWrapper,
