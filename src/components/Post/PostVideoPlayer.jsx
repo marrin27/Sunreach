@@ -43,27 +43,20 @@ export default function PostVideoPlayer({
   }, [volume, isMuted]);
 
   useEffect(() => {
-    if (videoRef.current && !controlsWidth) {
-      const measuredWidth = videoRef.current.clientWidth ?? 0;
-      if (measuredWidth) {
-        setControlsWidth(Math.max(0, measuredWidth - 20));
-      }
-    }
+  if (!containerRef.current) return;
 
-    if (!videoRef.current) return undefined;
+  const update = () => {
+    const width = containerRef.current.clientWidth ?? 0;
+    // Le restamos un pequeño padding, igual que antes
+    setControlsWidth(Math.max(0, width - 32));
+  };
 
-    const updateControlsWidth = () => {
-      const measuredWidth = videoRef.current?.clientWidth ?? 0;
-      if (!measuredWidth) return;
-      setControlsWidth(Math.max(0, measuredWidth - 20));
-    };
+  const observer = new ResizeObserver(update);
+  observer.observe(containerRef.current);
+  update();
 
-    const resizeObserver = new ResizeObserver(updateControlsWidth);
-    resizeObserver.observe(videoRef.current);
-    updateControlsWidth();
-
-    return () => resizeObserver.disconnect();
-  }, [controlsWidth]);
+  return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     return () => {
