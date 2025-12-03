@@ -117,14 +117,9 @@
   position: relative;
   width: 100%;
   display: flex;
-  max-height:90vh;
   align-items: center;
   justify-content: center;
   background: none;
-}
-
-.mediaFrame :global(.viewerVariant) {
-  max-height: 100%;
 }
 
 

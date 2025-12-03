@@ -1,6 +1,5 @@
 .videoWrapper {
   position: relative;
-  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -10,6 +9,7 @@
 .inlineVariant {
   border-radius: 16px;
   overflow: hidden;
+  width: 100%;
   aspect-ratio: 16 / 9;
   min-height: 220px;
   max-height: min(480px, 60vh);
@@ -18,11 +18,12 @@
 .viewerVariant {
   border-radius: 12px;
   overflow: hidden;
-  width: 100%;
-  height: auto;
-  max-width: 100%;
-  max-height: 100%;
   aspect-ratio: 16 / 9;
+  max-height: 90vh;                     /* límite vertical */
+  max-width: calc(90vh * 16 / 9);       /* límite horizontal coherente con 16:9 */
+  width: 100%;                          /* hasta el límite anterior */
+  flex: 0 0 auto;                       /* que no se estire por flex */
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -55,7 +56,7 @@
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 12px;
-  padding: 12px 14px;
+  padding: 0px 14px;
   color: #fff;
   background: transparent;
   border-radius: 14px;
