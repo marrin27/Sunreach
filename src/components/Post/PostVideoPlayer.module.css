@@ -22,6 +22,7 @@
   height: auto;
   max-width: 100%;
   max-height: 100%;
+  aspect-ratio: 16 / 9;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -48,7 +49,8 @@
 
 .controlBar {
   position: absolute;
-  left: 50%;
+  left: 12px;
+  right: 12px;
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
@@ -60,25 +62,27 @@
   box-shadow: none;
   pointer-events: auto;
   transition: opacity 0.24s ease, transform 0.24s ease;
-  transform: translateX(-50%);
+  transform: none;
 }
 
 .inlineControls {
   bottom: 12px;
-  width: var(--control-bar-width, calc(100% - 20px));
-  max-width: calc(100% - 20px);
+  width: min(var(--control-bar-width, 100%), calc(100% - 24px));
+  max-width: calc(100% - 24px);
+  margin: 0 auto;
 }
 
 .viewerControls {
   bottom: 18px;
-  width: var(--control-bar-width, calc(100% - 32px));
-  max-width: calc(100% - 32px);
+  width: min(var(--control-bar-width, 100%), calc(100% - 28px));
+  max-width: calc(100% - 28px);
+  margin: 0 auto;
 }
 
 .controlBarHidden {
   opacity: 0;
   pointer-events: none;
-  transform: translateX(-50%) translateY(6px);
+  transform: translateY(6px);
 }
 
 .controlsGroup {
