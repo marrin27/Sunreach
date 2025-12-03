@@ -108,20 +108,23 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
+  /* IMPORTANTE: que la columna reparta el alto entre frame y barra */
+  justify-content: stretch; /* o flex-start; la clave está en el flex del frame */
 }
 
-/* Deja espacio para los PostActions sin tocar el borde superior */
 .mediaFrame {
   position: relative;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: none;
-}
 
+  /* CLAVE: el frame ocupa el espacio disponible, pero deja sitio a la barra */
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: calc(100vh - 64px); /* deja ~64px de margen para la barra de acciones */
+}
 
 .mediaImage {
   max-width: 100%;
@@ -208,11 +211,12 @@
 
 .actionsBar {
   width: 100%;
-  padding: 6px 0 2px;
   border-top: 1px solid rgba(15, 23, 42, 0.08);
   display: flex;
   justify-content: center;
   margin-top: 0;
+
+  flex-shrink: 0; /* ← no se reduce ni desaparece */
 }
 
 .actionsBar :global(.postActionsRow) {
