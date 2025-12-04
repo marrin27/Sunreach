@@ -213,24 +213,34 @@ function CommentComposerForm({
       className={combineClassNames(styles.commentComposer, className)}
       onSubmit={onSubmit}
     >
-      <span className={`${styles.commentAvatar} rounded-circle`}>
-        <CommentAvatar
-          avatarUrl={CURRENT_USER_AVATAR_URL}
-          initials={CURRENT_USER_INITIALS}
-          displayName={CURRENT_USER_DISPLAY_NAME}
-          handle={CURRENT_USER_HANDLE}
-        />
-      </span>
-      <div className={styles.commentField}>
-        <textarea
-          ref={(node) => assignRef(node, textareaRef)}
-          className={styles.commentInput}
-          placeholder={placeholder}
-          value={value}
-          onChange={onChange}
-          aria-label={ariaLabel ?? placeholder}
-        ></textarea>
-        <div className={styles.commentSubmitRow}>
+      <div className={styles.commentComposerBody}>
+        <span
+          className={`${styles.commentComposerAvatar} ${styles.commentAvatar} rounded-circle`}
+          aria-hidden="true"
+        >
+          <CommentAvatar
+            avatarUrl={CURRENT_USER_AVATAR_URL}
+            initials={CURRENT_USER_INITIALS}
+            displayName={CURRENT_USER_DISPLAY_NAME}
+            handle={CURRENT_USER_HANDLE}
+          />
+        </span>
+        <div className={styles.commentComposerFields}>
+          <label className={styles.commentComposerField}>
+            <textarea
+              ref={(node) => assignRef(node, textareaRef)}
+              className={styles.commentComposerTextarea}
+              placeholder={placeholder}
+              value={value}
+              onChange={onChange}
+              aria-label={ariaLabel ?? placeholder}
+              rows={1}
+            ></textarea>
+          </label>
+        </div>
+      </div>
+      <div className={styles.commentComposerFooter}>
+        <div className={styles.commentComposerActions}>
           <button
             type="button"
             className={styles.commentCancel}
