@@ -532,8 +532,9 @@
   justify-content: flex-end;
   gap: 12px;
   flex-wrap: wrap;
-  padding: 10px var(--comment-composer-horizontal-padding) 0
+  padding: 6px var(--comment-composer-horizontal-padding) 0
     var(--comment-composer-footer-offset);
+  transition: padding-top 0.2s ease;
 }
 
 .commentComposerFooter::before {
@@ -546,6 +547,8 @@
   background-color: var(--border-color);
   border-radius: 1px;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
 }
 
 .commentComposerActions {
@@ -553,6 +556,15 @@
   align-items: center;
   gap: 12px;
   margin-left: auto;
+}
+
+.commentComposer:hover .commentComposerFooter::before,
+.commentComposerFocused .commentComposerFooter::before {
+  opacity: 1;
+}
+
+.commentComposerFocused .commentComposerFooter {
+  padding-top: 12px;
 }
 
 .commentSubmit {

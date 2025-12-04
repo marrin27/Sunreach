@@ -205,10 +205,16 @@ function CommentComposerForm({
   submitLabel,
   isSubmitDisabled,
 }) {
+  const [isFocused, setIsFocused] = useState(false);
+
   return (
     <form
       ref={formRef}
-      className={combineClassNames(styles.commentComposer, className)}
+      className={combineClassNames(
+        styles.commentComposer,
+        isFocused ? styles.commentComposerFocused : "",
+        className
+      )}
       onSubmit={onSubmit}
     >
       <div className={styles.commentComposerBody}>
@@ -233,6 +239,8 @@ function CommentComposerForm({
               onChange={onChange}
               aria-label={ariaLabel ?? placeholder}
               rows={1}
+              onFocus={() => setIsFocused(true)}
+              onBlur={() => setIsFocused(false)}
             ></textarea>
           </label>
         </div>
