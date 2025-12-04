@@ -132,6 +132,11 @@
   height: 100%;
 }
 
+.postMediaGrid {
+  padding: 8px;
+  background-color: #f8fafc;
+}
+
 .postMediaButton {
   display: block;
   padding: 0;
