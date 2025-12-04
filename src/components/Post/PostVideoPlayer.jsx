@@ -8,6 +8,11 @@ export default function PostVideoPlayer({
   onExpand,
   showExpandButton = true,
   variant = "inline",
+  initialTime = 0,
+  onTimeSync,
+  onPlayStateChange,
+  onVideoElement,
+  shouldPlay,
 }) {
   const containerRef = useRef(null);
   const videoRef = useRef(null);
@@ -16,6 +21,7 @@ export default function PostVideoPlayer({
   const volumePopoverTimeoutRef = useRef(null);
   const hideControlsTimeoutRef = useRef(null);
   const isVolumeHoveredRef = useRef(false);
+  const hasAppliedInitialTimeRef = useRef(false);
 
   const [volume, setVolume] = useState(0.72);
   const [isMuted, setIsMuted] = useState(false);
@@ -32,6 +38,7 @@ export default function PostVideoPlayer({
 
   useEffect(() => {
     setActivePoster(poster);
+    hasAppliedInitialTimeRef.current = false;
   }, [poster, source]);
 
   useEffect(() => {
@@ -43,19 +50,25 @@ export default function PostVideoPlayer({
   }, [volume, isMuted]);
 
   useEffect(() => {
-  if (!containerRef.current) return;
+    if (typeof onVideoElement === "function") {
+      onVideoElement(videoRef.current);
+    }
+  }, [onVideoElement]);
 
-  const update = () => {
-    const width = containerRef.current.clientWidth ?? 0;
-    // Le restamos un pequeño padding, igual que antes
-    setControlsWidth(Math.max(0, width - 32));
-  };
+  useEffect(() => {
+    if (!containerRef.current) return;
 
-  const observer = new ResizeObserver(update);
-  observer.observe(containerRef.current);
-  update();
+    const update = () => {
+      const width = containerRef.current.clientWidth ?? 0;
+      // Le restamos un pequeño padding, igual que antes
+      setControlsWidth(Math.max(0, width - 32));
+    };
 
-  return () => observer.disconnect();
+    const observer = new ResizeObserver(update);
+    observer.observe(containerRef.current);
+    update();
+
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -125,6 +138,15 @@ export default function PostVideoPlayer({
       ? videoRef.current.duration
       : 0;
     setDuration(videoDuration);
+
+    if (Number.isFinite(initialTime) && !hasAppliedInitialTimeRef.current) {
+      const clampedInitialTime = Math.min(initialTime, videoDuration || initialTime);
+      if (clampedInitialTime > 0) {
+        videoRef.current.currentTime = clampedInitialTime;
+        setCurrentTime(clampedInitialTime);
+      }
+      hasAppliedInitialTimeRef.current = true;
+    }
 
     if (isViewer || (autoPlayWhenVisible && isVisibleRef.current)) {
       requestPlay();
@@ -221,22 +243,34 @@ export default function PostVideoPlayer({
     if (activePoster) {
       setActivePoster(undefined);
     }
+    if (typeof onPlayStateChange === "function") {
+      onPlayStateChange(true);
+    }
   };
 
   const handlePause = () => {
     if (videoRef.current?.ended) return;
     setIsPlaying(false);
     userPausedRef.current = true;
+    if (typeof onPlayStateChange === "function") {
+      onPlayStateChange(false);
+    }
   };
 
   const handleEnded = () => {
     setIsPlaying(false);
     userPausedRef.current = false;
+    if (typeof onPlayStateChange === "function") {
+      onPlayStateChange(false);
+    }
   };
 
   const handleTimeUpdate = () => {
     if (videoRef.current) {
       setCurrentTime(videoRef.current.currentTime);
+      if (typeof onTimeSync === "function") {
+        onTimeSync(videoRef.current.currentTime);
+      }
       if (!Number.isFinite(duration) || duration === 0) {
         const videoDuration = Number.isFinite(videoRef.current.duration)
           ? videoRef.current.duration
@@ -255,6 +289,9 @@ export default function PostVideoPlayer({
 
     videoRef.current.currentTime = nextTime;
     setCurrentTime(nextTime);
+    if (typeof onTimeSync === "function") {
+      onTimeSync(nextTime);
+    }
   };
 
   const handleExpand = (event) => {
@@ -295,6 +332,35 @@ export default function PostVideoPlayer({
       setAreControlsVisible(true);
     }
   }, [isPlaying, resetControlsVisibility]);
+
+  useEffect(() => {
+    if (!videoRef.current) return;
+    if (!Number.isFinite(initialTime)) return;
+
+    const videoDuration = Number.isFinite(videoRef.current.duration)
+      ? videoRef.current.duration
+      : initialTime;
+    const clampedTime = Math.min(initialTime, videoDuration || initialTime);
+
+    if (Math.abs(clampedTime - videoRef.current.currentTime) > 0.45) {
+      videoRef.current.currentTime = clampedTime;
+      setCurrentTime(clampedTime);
+    }
+  }, [initialTime]);
+
+  useEffect(() => {
+    if (typeof shouldPlay !== "boolean") return;
+    if (!videoRef.current) return;
+
+    if (shouldPlay) {
+      if (videoRef.current.ended) {
+        videoRef.current.currentTime = 0;
+      }
+      requestPlay();
+    } else {
+      requestPause();
+    }
+  }, [shouldPlay]);
 
   const wrapperClassName = [
     styles.videoWrapper,
