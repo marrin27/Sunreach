@@ -142,6 +142,8 @@ export function PostMediaViewer({
   };
 
   const handleKeyDown = (event) => {
+    event.stopPropagation();
+
     if (currentItem?.type === "video") {
       if (event.key === " ") {
         event.preventDefault();

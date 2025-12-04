@@ -119,9 +119,17 @@
 }
 
 .postMedia {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border: 1px solid var(--border-color, #e5e7eb);
-  border-radius: 20px;
+  border-radius: 16px;
+  background-color: #000;
+}
+
+.postMediaGrid {
+  height: 100%;
 }
 
 .postMediaButton {
@@ -138,6 +146,83 @@
   display: block;
   width: 100%;
   height: auto;
+}
+
+.mediaGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 6px;
+  height: 100%;
+}
+
+.mediaGridCount2 {
+  grid-template-rows: 1fr;
+}
+
+.mediaGridCount3 {
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.mediaGridCount3 .mediaGridItem:last-child {
+  grid-column: span 2;
+}
+
+.mediaGridCount4 {
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.mediaGridItem {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: #000;
+}
+
+.mediaGridButton {
+  height: 100%;
+  width: 100%;
+}
+
+.mediaGridItem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mediaGridItem :global(.inlineVariant) {
+  width: 100%;
+  height: 100%;
+}
+
+.mediaGridItem :global(.videoWrapper) {
+  height: 100%;
+}
+
+.mediaGridItem :global(video) {
+  object-fit: cover;
+}
+
+.singleMedia {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #000;
+}
+
+.singleMedia img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.singleMedia :global(.inlineVariant) {
+  width: 100%;
+  height: 100%;
+}
+
+.singleMedia :global(.videoWrapper) {
+  height: 100%;
 }
 
 /* ========================================
