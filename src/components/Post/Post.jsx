@@ -161,6 +161,14 @@ export default function Post({
   const primaryPlaybackState = primaryMediaId
     ? mediaPlaybackState[primaryMediaId]
     : undefined;
+  const visibleMediaItems = mediaItems.slice(0, 4);
+  const mediaGridClassName =
+    visibleMediaItems.length > 1
+      ? styles[`mediaGridCount${Math.min(visibleMediaItems.length, 4)}`]
+      : "";
+
+  const getPlaybackStateForMedia = (mediaId) =>
+    mediaId && mediaPlaybackState[mediaId] ? mediaPlaybackState[mediaId] : undefined;
 
   useEffect(() => {
     if (!isMediaViewerOpen) return undefined;
@@ -226,38 +234,97 @@ export default function Post({
           {post.tone ? <TagChip label={post.tone} variant="static" /> : null}
         </header>
         <p className={styles.postText}>{post.text}</p>
-        {mediaItems.length ? (
-          <div className={styles.postMedia}>
-            {mediaItems[0].type === "video" ? (
-              <PostVideoPlayer
-                key={mediaItems[0].id || mediaItems[0].url}
-                source={mediaItems[0].url}
-                poster={mediaItems[0].poster}
-                alt={mediaItems[0].alt || "Video de la publicación"}
-                onExpand={(event) => handleMediaClick(event, 0)}
-                variant="inline"
-                initialTime={primaryPlaybackState?.time ?? 0}
-                shouldPlay={primaryPlaybackState?.isPlaying}
-                onTimeSync={(time) =>
-                  updateMediaPlaybackState(primaryMediaId, { time: time ?? 0 })
-                }
-                onPlayStateChange={(isPlaying) =>
-                  updateMediaPlaybackState(primaryMediaId, { isPlaying: !!isPlaying })
-                }
-              />
+        {visibleMediaItems.length ? (
+          <div
+            className={`${styles.postMedia} ${
+              visibleMediaItems.length > 1 ? styles.postMediaGrid : ""
+            }`.trim()}
+          >
+            {visibleMediaItems.length === 1 ? (
+              visibleMediaItems[0].type === "video" ? (
+                <div className={styles.singleMedia}>
+                  <PostVideoPlayer
+                    key={visibleMediaItems[0].id || visibleMediaItems[0].url}
+                    source={visibleMediaItems[0].url}
+                    poster={visibleMediaItems[0].poster}
+                    alt={
+                      visibleMediaItems[0].alt || "Video de la publicación"
+                    }
+                    onExpand={(event) => handleMediaClick(event, 0)}
+                    variant="inline"
+                    initialTime={primaryPlaybackState?.time ?? 0}
+                    shouldPlay={primaryPlaybackState?.isPlaying}
+                    onTimeSync={(time) =>
+                      updateMediaPlaybackState(primaryMediaId, { time: time ?? 0 })
+                    }
+                    onPlayStateChange={(isPlaying) =>
+                      updateMediaPlaybackState(primaryMediaId, {
+                        isPlaying: !!isPlaying,
+                      })
+                    }
+                  />
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  className={`${styles.postMediaButton} ${styles.singleMedia}`.trim()}
+                  onClick={(event) => handleMediaClick(event, 0)}
+                  aria-label="Abrir imagen ampliada"
+                >
+                  <img
+                    src={visibleMediaItems[0].url}
+                    alt={
+                      visibleMediaItems[0].alt ||
+                      "Contenido relacionado con la publicación"
+                    }
+                    loading="lazy"
+                  />
+                </button>
+              )
             ) : (
-              <button
-                type="button"
-                className={styles.postMediaButton}
-                onClick={(event) => handleMediaClick(event, activeMediaIndex)}
-                aria-label="Abrir imagen ampliada"
-              >
-                <img
-                  src={mediaItems[0].url}
-                  alt={mediaItems[0].alt || "Contenido relacionado con la publicación"}
-                  loading="lazy"
-                />
-              </button>
+              <div className={`${styles.mediaGrid} ${mediaGridClassName}`.trim()}>
+                {visibleMediaItems.map((item, index) => {
+                  const mediaId = item.id || item.url || `${post.id}-media-${index}`;
+                  const playbackState = getPlaybackStateForMedia(mediaId);
+
+                  return (
+                    <div key={mediaId} className={styles.mediaGridItem}>
+                      {item.type === "video" ? (
+                        <PostVideoPlayer
+                          source={item.url}
+                          poster={item.poster}
+                          alt={item.alt || "Video de la publicación"}
+                          onExpand={(event) => handleMediaClick(event, index)}
+                          variant="inline"
+                          initialTime={playbackState?.time ?? 0}
+                          shouldPlay={playbackState?.isPlaying}
+                          onTimeSync={(time) =>
+                            updateMediaPlaybackState(mediaId, { time: time ?? 0 })
+                          }
+                          onPlayStateChange={(isPlaying) =>
+                            updateMediaPlaybackState(mediaId, {
+                              isPlaying: !!isPlaying,
+                            })
+                          }
+                        />
+                      ) : (
+                        <button
+                          type="button"
+                          className={`${styles.postMediaButton} ${styles.mediaGridButton}`.trim()}
+                          onClick={(event) => handleMediaClick(event, index)}
+                          aria-label="Abrir imagen ampliada"
+                        >
+                          <img
+                            src={item.url}
+                            alt={item.alt || "Contenido relacionado con la publicación"}
+                            loading="lazy"
+                          />
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
             )}
           </div>
         ) : null}
