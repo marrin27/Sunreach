@@ -202,10 +202,8 @@ function CommentComposerForm({
   ariaLabel,
   onChange,
   onSubmit,
-  onCancel,
   submitLabel,
   isSubmitDisabled,
-  isCancelDisabled = false,
 }) {
   return (
     <form
@@ -241,14 +239,6 @@ function CommentComposerForm({
       </div>
       <div className={styles.commentComposerFooter}>
         <div className={styles.commentComposerActions}>
-          <button
-            type="button"
-            className={styles.commentCancel}
-            onClick={onCancel}
-            disabled={isCancelDisabled}
-          >
-            Cancelar
-          </button>
           <button
             type="submit"
             className={styles.commentSubmit}
@@ -458,11 +448,6 @@ export default function PostComments({
     } else {
       setInternalValue("");
     }
-  };
-
-  const handleComposerCancel = () => {
-    if (typeof onValueChange === "function") onValueChange("");
-    else setInternalValue("");
   };
 
   const handleReaction = (commentId, type) => {
@@ -686,18 +671,6 @@ export default function PostComments({
     }
   };
 
-  const handleSubcommentCancel = (commentId, shouldResetTarget = false) => {
-    setSubcommentDrafts((prev) => ({ ...prev, [commentId]: "" }));
-    if (shouldResetTarget && selectedComment && selectedComment.id === commentId) {
-      setActiveReplyTarget({
-        commentId,
-        replyId: null,
-        displayName: selectedComment.displayName,
-        handle: selectedComment.handle,
-      });
-    }
-  };
-
   /* ---------- UI helpers (reutilizan los mismos componentes) ---------- */
   const renderCommentActions = (comment, reaction, isThreadActive) => {
     const authored = userSubcomments[comment.id] ?? [];
@@ -766,17 +739,14 @@ export default function PostComments({
     <>
       <CommentComposerForm
         formRef={composerContainerRef}
-        className="flex items-start gap-3"
         textareaRef={composerRef}
         value={commentValue}
         placeholder="Escribe un comentario público..."
         ariaLabel="Escribe un comentario público"
         onChange={handleChange}
         onSubmit={handleComposerSubmit}
-        onCancel={handleComposerCancel}
         submitLabel={isComposerSubmitting ? "Comentando..." : "Comentar"}
         isSubmitDisabled={!commentValue.trim() || isComposerSubmitting}
-        isCancelDisabled={isComposerSubmitting}
       />
 
       <div className={styles.commentListWrapper}>
@@ -928,7 +898,6 @@ export default function PostComments({
         placeholder={placeholder}
         onChange={(e) => handleSubcommentChange(selectedComment.id, e.target.value)}
         onSubmit={(e) => handleSubcommentSubmit(e, selectedComment.id)}
-        onCancel={() => handleSubcommentCancel(selectedComment.id, Boolean(target.replyId))}
         submitLabel="Responder"
         isSubmitDisabled={!subcommentDraft.trim()}
       />
