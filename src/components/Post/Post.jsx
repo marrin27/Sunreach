@@ -42,6 +42,7 @@ export default function Post({
   const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
   const [showViewerComments, setShowViewerComments] = useState(false);
+  const [mediaPlaybackState, setMediaPlaybackState] = useState({});
   // Normalizamos el contenido del avatar para que soporte imágenes reales y
   // conserve las iniciales como alternativa accesible.
   const authorInitials =
@@ -142,6 +143,25 @@ export default function Post({
     setShowViewerComments((current) => !current);
   };
 
+  const updateMediaPlaybackState = (mediaId, payload) => {
+    if (!mediaId) return;
+    setMediaPlaybackState((previous) => {
+      const previousState = previous[mediaId] || { time: 0, isPlaying: false };
+      return {
+        ...previous,
+        [mediaId]: {
+          ...previousState,
+          ...payload,
+        },
+      };
+    });
+  };
+
+  const primaryMediaId = mediaItems[0]?.id || mediaItems[0]?.url;
+  const primaryPlaybackState = primaryMediaId
+    ? mediaPlaybackState[primaryMediaId]
+    : undefined;
+
   useEffect(() => {
     if (!isMediaViewerOpen) return undefined;
 
@@ -210,11 +230,20 @@ export default function Post({
           <div className={styles.postMedia}>
             {mediaItems[0].type === "video" ? (
               <PostVideoPlayer
+                key={mediaItems[0].id || mediaItems[0].url}
                 source={mediaItems[0].url}
                 poster={mediaItems[0].poster}
                 alt={mediaItems[0].alt || "Video de la publicación"}
                 onExpand={(event) => handleMediaClick(event, 0)}
                 variant="inline"
+                initialTime={primaryPlaybackState?.time ?? 0}
+                shouldPlay={primaryPlaybackState?.isPlaying}
+                onTimeSync={(time) =>
+                  updateMediaPlaybackState(primaryMediaId, { time: time ?? 0 })
+                }
+                onPlayStateChange={(isPlaying) =>
+                  updateMediaPlaybackState(primaryMediaId, { isPlaying: !!isPlaying })
+                }
               />
             ) : (
               <button
@@ -265,6 +294,8 @@ export default function Post({
           onPrevious={() => handleNavigateMedia(-1)}
           onOpenProfile={handleOpenProfile}
           onReply={handleOpenReply}
+          mediaPlaybackState={mediaPlaybackState}
+          onMediaPlaybackStateChange={updateMediaPlaybackState}
           commentComposerProps={{
             comments: post.comments ?? [],
             composerRef: inlineComposerRef,

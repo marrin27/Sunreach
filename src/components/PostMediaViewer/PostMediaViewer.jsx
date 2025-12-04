@@ -22,6 +22,8 @@ export function PostMediaViewer({
   onPrevious,
   onReply,
   commentComposerProps = {},
+  mediaPlaybackState = {},
+  onMediaPlaybackStateChange,
 }) {
   const validMedia = Array.isArray(mediaItems) ? mediaItems : [];
   const totalMedia = validMedia.length;
@@ -31,6 +33,7 @@ export function PostMediaViewer({
   );
   const currentItem = totalMedia ? validMedia[currentIndex] : null;
   const overlayRef = useRef(null);
+  const videoElementRef = useRef(null);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -41,6 +44,29 @@ export function PostMediaViewer({
       document.body.style.overflow = previousOverflow;
     };
   }, []);
+
+  useEffect(() => {
+    if (currentItem?.type !== "video") {
+      videoElementRef.current = null;
+    }
+  }, [currentItem]);
+
+  const getPlaybackState = (mediaId) =>
+    (mediaId && mediaPlaybackState?.[mediaId]) || { time: 0, isPlaying: false };
+
+  const currentPlaybackState = currentItem
+    ? getPlaybackState(currentItem.id || currentItem.url)
+    : { time: 0, isPlaying: false };
+
+  const syncPlaybackState = (payload) => {
+    if (!currentItem) return;
+    const mediaId = currentItem.id || currentItem.url;
+    if (!mediaId || typeof onMediaPlaybackStateChange !== "function") return;
+    onMediaPlaybackStateChange(mediaId, {
+      ...getPlaybackState(mediaId),
+      ...payload,
+    });
+  };
 
   const renderMedia = () => {
     if (!currentItem) {
@@ -74,11 +100,19 @@ export function PostMediaViewer({
         <div className={styles.mediaFrame}>
           {mediaCounter}
           <PostVideoPlayer
+            key={currentItem.id || currentItem.url}
             source={currentItem.url}
             poster={currentItem.poster}
             alt={currentItem.alt || "Video de la publicación"}
             onExpand={handleClose}
             variant="viewer"
+            initialTime={currentPlaybackState.time}
+            shouldPlay={currentPlaybackState.isPlaying}
+            onTimeSync={(time) => syncPlaybackState({ time })}
+            onPlayStateChange={(isPlaying) => syncPlaybackState({ isPlaying })}
+            onVideoElement={(videoElement) => {
+              videoElementRef.current = videoElement;
+            }}
           />
         </div>
       );
@@ -108,6 +142,56 @@ export function PostMediaViewer({
   };
 
   const handleKeyDown = (event) => {
+    if (currentItem?.type === "video") {
+      if (event.key === " ") {
+        event.preventDefault();
+        const video = videoElementRef.current;
+        if (video) {
+          if (video.paused) {
+            if (video.ended) {
+              video.currentTime = 0;
+            }
+            video.play();
+          } else {
+            video.pause();
+          }
+          syncPlaybackState({
+            isPlaying: !video.paused,
+            time: video.currentTime,
+          });
+        }
+        return;
+      }
+
+      if (event.key?.toLowerCase() === "j") {
+        event.preventDefault();
+        const video = videoElementRef.current;
+        if (video) {
+          const duration = Number.isFinite(video.duration)
+            ? video.duration
+            : video.currentTime + 5;
+          const nextTime = Math.max(0, video.currentTime - 5);
+          video.currentTime = Math.min(nextTime, duration);
+          syncPlaybackState({ time: video.currentTime });
+        }
+        return;
+      }
+
+      if (event.key?.toLowerCase() === "l") {
+        event.preventDefault();
+        const video = videoElementRef.current;
+        if (video) {
+          const duration = Number.isFinite(video.duration)
+            ? video.duration
+            : video.currentTime + 5;
+          const nextTime = video.currentTime + 5;
+          video.currentTime = Math.min(Math.max(0, nextTime), duration);
+          syncPlaybackState({ time: video.currentTime });
+        }
+        return;
+      }
+    }
+
     if (event.key === "Escape") {
       onClose?.();
     }
