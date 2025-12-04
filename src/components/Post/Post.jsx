@@ -242,30 +242,32 @@ export default function Post({
           >
             {visibleMediaItems.length === 1 ? (
               visibleMediaItems[0].type === "video" ? (
-                <PostVideoPlayer
-                  key={visibleMediaItems[0].id || visibleMediaItems[0].url}
-                  source={visibleMediaItems[0].url}
-                  poster={visibleMediaItems[0].poster}
-                  alt={
-                    visibleMediaItems[0].alt || "Video de la publicación"
-                  }
-                  onExpand={(event) => handleMediaClick(event, 0)}
-                  variant="inline"
-                  initialTime={primaryPlaybackState?.time ?? 0}
-                  shouldPlay={primaryPlaybackState?.isPlaying}
-                  onTimeSync={(time) =>
-                    updateMediaPlaybackState(primaryMediaId, { time: time ?? 0 })
-                  }
-                  onPlayStateChange={(isPlaying) =>
-                    updateMediaPlaybackState(primaryMediaId, {
-                      isPlaying: !!isPlaying,
-                    })
-                  }
-                />
+                <div className={styles.singleMedia}>
+                  <PostVideoPlayer
+                    key={visibleMediaItems[0].id || visibleMediaItems[0].url}
+                    source={visibleMediaItems[0].url}
+                    poster={visibleMediaItems[0].poster}
+                    alt={
+                      visibleMediaItems[0].alt || "Video de la publicación"
+                    }
+                    onExpand={(event) => handleMediaClick(event, 0)}
+                    variant="inline"
+                    initialTime={primaryPlaybackState?.time ?? 0}
+                    shouldPlay={primaryPlaybackState?.isPlaying}
+                    onTimeSync={(time) =>
+                      updateMediaPlaybackState(primaryMediaId, { time: time ?? 0 })
+                    }
+                    onPlayStateChange={(isPlaying) =>
+                      updateMediaPlaybackState(primaryMediaId, {
+                        isPlaying: !!isPlaying,
+                      })
+                    }
+                  />
+                </div>
               ) : (
                 <button
                   type="button"
-                  className={styles.postMediaButton}
+                  className={`${styles.postMediaButton} ${styles.singleMedia}`.trim()}
                   onClick={(event) => handleMediaClick(event, 0)}
                   aria-label="Abrir imagen ampliada"
                 >
