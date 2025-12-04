@@ -22,6 +22,7 @@ export default function PostVideoPlayer({
   const hideControlsTimeoutRef = useRef(null);
   const isVolumeHoveredRef = useRef(false);
   const hasAppliedInitialTimeRef = useRef(false);
+  const skipNextPauseSyncRef = useRef(false);
 
   const [volume, setVolume] = useState(0.72);
   const [isMuted, setIsMuted] = useState(false);
@@ -148,7 +149,12 @@ export default function PostVideoPlayer({
       hasAppliedInitialTimeRef.current = true;
     }
 
-    if (isViewer || (autoPlayWhenVisible && isVisibleRef.current)) {
+    const shouldAutoPlay =
+      typeof shouldPlay === "boolean"
+        ? shouldPlay
+        : isViewer || (autoPlayWhenVisible && isVisibleRef.current);
+
+    if (shouldAutoPlay) {
       requestPlay();
     }
   };
@@ -252,6 +258,10 @@ export default function PostVideoPlayer({
     if (videoRef.current?.ended) return;
     setIsPlaying(false);
     userPausedRef.current = true;
+    if (skipNextPauseSyncRef.current) {
+      skipNextPauseSyncRef.current = false;
+      return;
+    }
     if (typeof onPlayStateChange === "function") {
       onPlayStateChange(false);
     }
@@ -300,6 +310,7 @@ export default function PostVideoPlayer({
       videoRef.current.pause();
       setIsPlaying(false);
     }
+    skipNextPauseSyncRef.current = true;
     userPausedRef.current = true;
     onExpand(event);
   };

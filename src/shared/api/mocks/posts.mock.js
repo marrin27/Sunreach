@@ -658,7 +658,150 @@ export function buildMockPosts(referenceDate = Date.now()) {
     text:
       "Arrancamos pruebas de directos híbridos desde la sala de prensa central. Compartimos el montaje con operadores remotos y el feed limpio para sindicaciones locales.",
     stats: { replies: 68, retweets: 152, likes: 980, dislikes: 11, views: 76200 },
-    comments: [],
+    comments: [
+      {
+        id: "7-1",
+        displayName: "Radio Costa Comunitaria",
+        handle: "@RadioCosta",
+        initials: "RC",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=200&q=80",
+        postedAt: hoursAgo(5.9),
+        text: "Confirmen si en el feed limpio va incluido el audio de sala o solo la mezcla de comentaristas.",
+        likes: 42,
+        dislikes: 1,
+        replies: [
+          {
+            id: "7-1-1",
+            displayName: "Agencia Global",
+            handle: "@agenciaglobal",
+            initials: "AG",
+            avatarUrl:
+              "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
+            postedAt: hoursAgo(5.8),
+            text: "Enviamos dos pistas: la mezcla internacional y el ambiente de sala independiente.",
+            likes: 33,
+            dislikes: 0,
+          },
+          {
+            id: "7-1-2",
+            displayName: "Lara Campos",
+            handle: "@laracampos",
+            initials: "LC",
+            avatarUrl:
+              "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=200&q=80",
+            postedAt: hoursAgo(5.7),
+            text: "¿Podéis incluir metadata de idioma en el canal de descripción? Facilita a las radios locales.",
+            likes: 21,
+            dislikes: 0,
+          },
+        ],
+      },
+      {
+        id: "7-2",
+        displayName: "Movilidad Sevilla",
+        handle: "@SevillaMueve",
+        initials: "MS",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=200&q=80",
+        postedAt: hoursAgo(5.6),
+        text: "En el plano cenital se ven tres focos con parpadeo. ¿Es deliberado o un fallo del dimmer?",
+        likes: 18,
+        dislikes: 2,
+        replies: [
+          {
+            id: "7-2-1",
+            displayName: "Agencia Global",
+            handle: "@agenciaglobal",
+            initials: "AG",
+            avatarUrl:
+              "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
+            postedAt: hoursAgo(5.5),
+            text: "Era una prueba de balance. Ajustamos a 24fps para evitar flicker en emisión.",
+            likes: 15,
+            dislikes: 1,
+          },
+        ],
+      },
+      {
+        id: "7-3",
+        displayName: "Analítica Bruselas",
+        handle: "@an_brussels",
+        initials: "AB",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1521119989659-a83eee488004?auto=format&fit=crop&w=200&q=80",
+        postedAt: hoursAgo(5.4),
+        text: "Gracias por compartir el bruto. Vamos a sincronizar subtítulos en francés y neerlandés.",
+        likes: 27,
+        dislikes: 0,
+        replies: [
+          {
+            id: "7-3-1",
+            displayName: "DataHub Energy",
+            handle: "@datahub_energy",
+            initials: "DE",
+            avatarUrl:
+              "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?auto=format&fit=crop&w=200&q=80",
+            postedAt: hoursAgo(5.2),
+            text: "Subimos guía de marcas de tiempo en el drive compartido para facilitar el autogenerado.",
+            likes: 13,
+            dislikes: 0,
+          },
+        ],
+      },
+      {
+        id: "7-4",
+        displayName: "Foro Energético",
+        handle: "@foro_ener",
+        initials: "FE",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=200&q=80",
+        postedAt: hoursAgo(5.15),
+        text: "¿Podéis fijar un marcador en el minuto 02:10 donde arranca la intervención del portavoz?",
+        likes: 19,
+        dislikes: 0,
+        replies: [],
+      },
+      {
+        id: "7-5",
+        displayName: "Archivo Sonidos",
+        handle: "@archivosonidos",
+        initials: "AS",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?auto=format&fit=crop&w=200&q=80",
+        postedAt: hoursAgo(5),
+        text: "Si mantenéis la claqueta en plano inicial, podemos alinear los stems de inmediato.",
+        likes: 24,
+        dislikes: 1,
+        replies: [
+          {
+            id: "7-5-1",
+            displayName: "Agencia Global",
+            handle: "@agenciaglobal",
+            initials: "AG",
+            avatarUrl:
+              "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
+            postedAt: hoursAgo(4.9),
+            text: "La mantenemos fija en los tres bloques y añadimos texto de referencia.",
+            likes: 16,
+            dislikes: 0,
+          },
+        ],
+      },
+      {
+        id: "7-6",
+        displayName: "Periodismo Sin Filtro",
+        handle: "@psinfiltro",
+        initials: "PF",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
+        postedAt: hoursAgo(4.85),
+        text: "En el modo con comentarios se ve perfecta la señal, gracias. Dejamos marcadores de los mejores momentos.",
+        likes: 31,
+        dislikes: 2,
+        replies: [],
+      },
+    ],
     attachments: {
       media: [
         {
