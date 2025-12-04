@@ -1028,72 +1028,107 @@
   line-height: 1.5;
 }
 
-.commentModalForm {
+.commentModalComposer {
+  --comment-modal-horizontal-padding: 20px;
+  --comment-modal-avatar-size: 42px;
+  --comment-modal-body-gap: 10px;
+  --comment-modal-footer-offset: calc(
+    var(--comment-modal-horizontal-padding) + var(--comment-modal-avatar-size) +
+      var(--comment-modal-body-gap)
+  );
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 0;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--border-color);
 }
 
-.commentModalField {
-  display: block;
+.commentModalComposerBody {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--comment-modal-body-gap);
+  padding: 6px var(--comment-modal-horizontal-padding) 2px;
 }
 
-.commentModalField textarea {
+.commentModalComposerAvatar {
+  width: var(--comment-modal-avatar-size);
+  height: var(--comment-modal-avatar-size);
+  background: linear-gradient(135deg, #2563eb, #2563eb);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.2);
+}
+
+.commentModalComposerFields {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.commentModalComposerField {
+  padding-bottom: 2px;
+}
+
+.commentModalComposerTextarea {
   width: 100%;
-  min-height: 140px;
-  padding: 16px;
-  border: 1px solid var(--border-color);
-  border-radius: 18px;
-  line-height: 1.5;
-  resize: vertical;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  border: none;
+  background: transparent;
+  color: var(--secondary-color);
+  font-family: inherit;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  resize: none;
+  min-height: 44px;
+  padding: 4px 0 2px;
 }
 
-.commentModalField textarea:focus {
-  border-color: rgba(37, 99, 235, 0.5);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+.commentModalComposerTextarea:focus {
   outline: none;
 }
 
-.commentModalActions {
+.commentModalComposerFooter {
+  position: relative;
   display: flex;
+  align-items: center;
   justify-content: flex-end;
   gap: 12px;
+  padding: 6px var(--comment-modal-horizontal-padding) 0
+    var(--comment-modal-footer-offset);
+  transition: padding-top 0.2s ease;
 }
 
-.commentModalSecondary,
+.commentModalComposerFooter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--comment-modal-footer-offset);
+  right: var(--comment-modal-horizontal-padding);
+  height: 1px;
+  background-color: var(--border-color);
+  border-radius: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.commentModalComposer:hover .commentModalComposerFooter::before,
+.commentModalComposerFocused .commentModalComposerFooter::before {
+  opacity: 1;
+}
+
+.commentModalComposerFocused .commentModalComposerFooter {
+  padding-top: 12px;
+}
+
 .commentModalPrimary {
   padding: 10px 22px;
   border: none;
   border-radius: 999px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.commentModalSecondary {
-  border: 1px solid rgba(148, 163, 184, 0.6);
-  background-color: #ffffff;
-  color: #0f172a;
-}
-
-.commentModalSecondary:hover,
-.commentModalSecondary:focus-visible {
-  color: #2563eb; /* Azul corporativo unificado */
-  border-color: rgba(37, 99, 235, 0.45);
-  background-color: rgba(37, 99, 235, 0.08); /* Azul corporativo unificado */
-  outline: none;
-}
-
-.commentModalSecondary:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-  border-color: rgba(148, 163, 184, 0.4);
-}
-
-.commentModalPrimary {
   background: var(--button-primary-gradient, #2563eb);
   color: var(--button-primary-text-color, #ffffff);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .commentModalPrimary:hover,

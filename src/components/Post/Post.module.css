@@ -456,15 +456,143 @@
    Comment composer
    ======================================== */
 .commentComposer {
+  --comment-composer-horizontal-padding: 20px;
+  --comment-composer-avatar-size: 42px;
+  --comment-composer-body-gap: 10px;
+  --comment-composer-footer-offset: calc(
+    var(--comment-composer-horizontal-padding) + var(--comment-composer-avatar-size) +
+      var(--comment-composer-body-gap)
+  );
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 10px 16px 12px;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  border-radius: 16px;
-  background-color: rgba(248, 250, 252, 0.85);
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  background-color: #ffffff;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
 }
 
+.commentComposerBody {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--comment-composer-body-gap);
+  padding: 4px var(--comment-composer-horizontal-padding) 2px;
+}
+
+.commentComposerAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--comment-composer-avatar-size);
+  height: var(--comment-composer-avatar-size);
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb, #2563eb);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.2);
+  overflow: hidden;
+}
+
+.commentComposerFields {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.commentComposerField {
+  padding-bottom: 2px;
+  width: 100%;
+}
+
+.commentComposerTextarea {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--secondary-color);
+  font-family: inherit;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  resize: none;
+  min-height: 44px;
+  padding: 4px 0 2px;
+}
+
+.commentComposerTextarea:focus {
+  outline: none;
+}
+
+.commentComposerFooter {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 6px var(--comment-composer-horizontal-padding) 0
+    var(--comment-composer-footer-offset);
+  transition: padding-top 0.2s ease;
+}
+
+.commentComposerFooter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--comment-composer-footer-offset);
+  right: var(--comment-composer-horizontal-padding);
+  height: 1px;
+  background-color: var(--border-color);
+  border-radius: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.commentComposerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.commentComposer:hover .commentComposerFooter::before,
+.commentComposerFocused .commentComposerFooter::before {
+  opacity: 1;
+}
+
+.commentComposerFocused .commentComposerFooter {
+  padding-top: 12px;
+}
+
+.commentSubmit {
+  padding: 8px 22px;
+  border: none;
+  border-radius: 999px;
+  background: var(--button-primary-gradient, #2563eb);
+  color: var(--button-primary-text-color, #ffffff);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.commentSubmit:hover,
+.commentSubmit:focus-visible {
+  background-color: #1d4ed8;
+  outline: none;
+}
+
+.commentSubmit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   Comment list
+   ======================================== */
 .commentAvatar {
   display: inline-flex;
   align-items: center;
@@ -495,93 +623,6 @@
   text-transform: uppercase;
 }
 
-.commentField {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.commentInput {
-  width: 100%;
-  min-height: 74px;
-  padding: 6px 0 8px;
-  border: none;
-  border-bottom: 1px solid transparent;
-  background-color: transparent;
-  color: #0f172a;
-  font-size: 0.98rem;
-  line-height: 1.55;
-  resize: vertical;
-  transition: border-color 0.2s ease;
-}
-
-.commentInput::placeholder {
-  color: rgba(100, 116, 139, 0.8);
-}
-
-.commentInput:focus {
-  border-bottom-color: rgba(37, 99, 235, 0.45);
-  outline: none;
-}
-
-.commentSubmitRow {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 12px;
-}
-
-.commentSubmit {
-  padding: 8px 20px;
-  border: none;
-  border-radius: 999px;
-  font-weight: 600;
-  background: var(--button-primary-gradient, #2563eb);
-  color: var(--button-primary-text-color, #ffffff);
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.commentSubmit:hover,
-.commentSubmit:focus-visible {
-  background-color: #1d4ed8;
-  outline: none;
-}
-
-.commentSubmit:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.commentCancel {
-  padding: 8px 16px;
-  border: 1px solid rgba(148, 163, 184, 0.6);
-  border-radius: 999px;
-  background: transparent;
-  color: #0f172a;
-  font-weight: 600;
-  cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.commentCancel:hover,
-.commentCancel:focus-visible {
-  color: #2563eb; /* Azul corporativo unificado */
-  border-color: rgba(37, 99, 235, 0.45);
-  background-color: rgba(37, 99, 235, 0.08); /* Azul corporativo unificado */
-  outline: none;
-}
-
-.commentCancel:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-  border-color: rgba(148, 163, 184, 0.4);
-}
-
-/* ========================================
-   Comment list
-   ======================================== */
 .commentListWrapper {
   display: flex;
   flex-direction: column;

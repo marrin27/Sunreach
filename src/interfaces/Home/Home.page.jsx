@@ -178,6 +178,7 @@ export default function HomePage({
   const [timeReference, setTimeReference] = useState(() => Date.now());
   const [isSubmittingComment, setIsSubmittingComment] = useState(false);
   const [isSubmittingInlineComment, setIsSubmittingInlineComment] = useState(false);
+  const [isCommentModalFocused, setIsCommentModalFocused] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   // Estados independientes para el compositor inline y el modal.
   const [composerDrafts, setComposerDrafts] = useState(() => ({
@@ -465,6 +466,7 @@ export default function HomePage({
     setIsSubmittingComment(false);
     setCommentComposerPostId(null);
     setCommentValue("");
+    setIsCommentModalFocused(false);
   };
 
   const primarySidebarSections = new Set([
@@ -1422,25 +1424,35 @@ export default function HomePage({
               <p className={styles.commentModalText}>{commentComposerPost.text}</p>
             </div>
           </div>
-          <form className={styles.commentModalForm} onSubmit={handleSubmitComment}>
-            <label className={styles.commentModalField}>
-              <textarea
-                value={commentValue}
-                onChange={(event) => setCommentValue(event.target.value)}
-                placeholder="Escribe tu comentario..."
-                rows={4}
-                aria-label="Escribe tu comentario"
-              ></textarea>
-            </label>
-            <div className={styles.commentModalActions}>
-              <button
-                type="button"
-                className={styles.commentModalSecondary}
-                onClick={handleCloseCommentComposer}
-                disabled={isSubmittingComment}
+          <form
+            className={`${styles.commentModalComposer} ${
+              isCommentModalFocused ? styles.commentModalComposerFocused : ""
+            }`.trim()}
+            onSubmit={handleSubmitComment}
+          >
+            <div className={styles.commentModalComposerBody}>
+              <span
+                className={`${styles.commentModalAvatar} ${styles.commentModalComposerAvatar}`}
+                aria-hidden="true"
               >
-                Cancelar
-              </button>
+                {CURRENT_USER.initials}
+              </span>
+              <div className={styles.commentModalComposerFields}>
+                <label className={styles.commentModalComposerField}>
+                  <textarea
+                    value={commentValue}
+                    onChange={(event) => setCommentValue(event.target.value)}
+                    placeholder="Escribe tu comentario..."
+                    rows={1}
+                    aria-label="Escribe tu comentario"
+                    className={styles.commentModalComposerTextarea}
+                    onFocus={() => setIsCommentModalFocused(true)}
+                    onBlur={() => setIsCommentModalFocused(false)}
+                  ></textarea>
+                </label>
+              </div>
+            </div>
+            <div className={styles.commentModalComposerFooter}>
               <button
                 type="submit"
                 className={styles.commentModalPrimary}
