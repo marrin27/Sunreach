@@ -21,11 +21,6 @@ const COMMENT_ORDER_TABS = [
   { id: "recientes", label: "Recientes" },
 ];
 
-const COMMENT_MODE_TABS = [
-  { id: "comentarios", label: "Comentarios" },
-  { id: "discursion", label: "Discursión" },
-];
-
 /* ---------- utilidades ---------- */
 function assignRef(node, forwardedRef) {
   if (!forwardedRef) return;
