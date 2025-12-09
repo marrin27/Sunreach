@@ -330,6 +330,14 @@ export default function PostComments({
     [value, internalValue]
   );
 
+  const filteredComments = useMemo(() => {
+    if (isDiscussionMode) {
+      return comments.filter((comment) => comment.mode === "discursion");
+    }
+
+    return comments.filter((comment) => comment.mode !== "discursion");
+  }, [comments, isDiscussionMode]);
+
   useEffect(() => {
     if (isDiscussionMode) {
       setSelectedCommentId(null);
@@ -340,7 +348,7 @@ export default function PostComments({
   // Genera una copia ordenada de los comentarios respetando la pestaña elegida
   // para evitar mutar el array que reciben otros componentes.
   const orderedComments = useMemo(() => {
-    const base = [...comments];
+    const base = [...filteredComments];
 
     if (activeCommentOrder === "top") {
       return base.sort((a, b) => {
@@ -363,7 +371,7 @@ export default function PostComments({
       const bDate = new Date(b.postedAt ?? 0).getTime();
       return bDate - aDate;
     });
-  }, [comments, activeCommentOrder]);
+  }, [filteredComments, activeCommentOrder]);
 
   const selectedComment = useMemo(
     () => comments.find((c) => c.id === selectedCommentId) ?? null,
@@ -943,8 +951,13 @@ export default function PostComments({
   };
 
   /* ---------- render ---------- */
-  const renderCommentList = () => (
-    <>
+  const renderCommentList = () => {
+    const emptyMessage = isDiscussionMode
+      ? "Aún no hay discursiones"
+      : "Sé el primero en comentar";
+
+    return (
+      <>
       <CommentComposerForm
         formRef={composerContainerRef}
         textareaRef={composerRef}
@@ -973,64 +986,64 @@ export default function PostComments({
           isComposerSubmitting ||
           (isDiscussionMode && !hasDiscussionEvidence)
         }
-        footerContent={null}
-        footerActions={
+        footerContent={
           isDiscussionMode ? (
-            <div className={styles.discussionToolbar}>
-              <button
-                type="button"
-                className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
-                onClick={handleDiscussionAddMediaClick}
-                title="Añadir imagen o vídeo"
-                aria-label="Añadir imagen o vídeo"
-              >
-                <i className="fa-regular fa-image" aria-hidden="true"></i>
-              </button>
-              <input
-                ref={discussionFileInputRef}
-                type="file"
-                accept="image/*,video/*"
-                multiple
-                className={styles.hiddenInput}
-                onChange={handleDiscussionFilesSelected}
-                tabIndex={-1}
-              />
-              <button
-                type="button"
-                className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
-                onClick={handleToggleDiscussionLinkInput}
-                title="Añadir enlace"
-                aria-label="Añadir enlace"
-                aria-pressed={isAddingDiscussionLink}
-              >
-                <i className="fa-solid fa-link" aria-hidden="true"></i>
-              </button>
+            <div className={styles.discussionFooterRow}>
+              <div className={styles.discussionToolbar}>
+                <button
+                  type="button"
+                  className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
+                  onClick={handleDiscussionAddMediaClick}
+                  title="Añadir imagen o vídeo"
+                  aria-label="Añadir imagen o vídeo"
+                >
+                  <i className="fa-regular fa-image" aria-hidden="true"></i>
+                </button>
+                <input
+                  ref={discussionFileInputRef}
+                  type="file"
+                  accept="image/*,video/*"
+                  multiple
+                  className={styles.hiddenInput}
+                  onChange={handleDiscussionFilesSelected}
+                  tabIndex={-1}
+                />
+                <button
+                  type="button"
+                  className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
+                  onClick={handleToggleDiscussionLinkInput}
+                  title="Añadir enlace"
+                  aria-label="Añadir enlace"
+                  aria-pressed={isAddingDiscussionLink}
+                >
+                  <i className="fa-solid fa-link" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <div className={styles.discussionToggleGroup}>
+                {[{ id: "aclarar", label: "Aclarar" }, { id: "refutar", label: "Refutar" }].map(
+                  (option) => (
+                    <button
+                      key={option.id}
+                      type="button"
+                      className={`${styles.discussionChip} ${
+                        discussionIntent === option.id ? styles.discussionChipActive : ""
+                      }`.trim()}
+                      onClick={() => setDiscussionIntent(option.id)}
+                      aria-pressed={discussionIntent === option.id}
+                    >
+                      {option.label}
+                    </button>
+                  )
+                )}
+              </div>
             </div>
           ) : null
         }
+        footerActions={null}
       >
         {isDiscussionMode ? (
           <div className={styles.discussionFields}>
-            <div className={styles.discussionChips}>
-              {[{ id: "aclarar", label: "Aclarar" }, { id: "refutar", label: "Refutar" }].map(
-                (option) => (
-                  <button
-                    key={option.id}
-                    type="button"
-                    className={`${styles.discussionChip} ${
-                      discussionIntent === option.id
-                        ? styles.discussionChipActive
-                        : ""
-                    }`.trim()}
-                    onClick={() => setDiscussionIntent(option.id)}
-                    aria-pressed={discussionIntent === option.id}
-                  >
-                    {option.label}
-                  </button>
-                )
-              )}
-            </div>
-
             {isAddingDiscussionLink ? (
               <div className={styles.discussionLinkInputRow}>
                 <input
@@ -1218,11 +1231,12 @@ export default function PostComments({
             })}
           </ul>
         ) : (
-          <p className={styles.commentEmpty}>Sé el primero en comentar</p>
+          <p className={styles.commentEmpty}>{emptyMessage}</p>
         )}
       </div>
     </>
-  );
+    );
+  };
 
   const modeTitle = isDiscussionMode ? "Discursión" : "Comentarios";
 
@@ -1236,11 +1250,34 @@ export default function PostComments({
           <div className={styles.commentTitleGroup}>
             <button
               type="button"
-              className={styles.commentModeToggle}
+              className={`${styles.commentModeToggle} ${
+                isDiscussionMode ? styles.commentModeToggleActive : ""
+              }`.trim()}
               onClick={toggleConversationMode}
               aria-pressed={isDiscussionMode}
+              aria-label="Alternar entre comentarios y discursiones"
             >
-              <h2 className={styles.commentsTitle}>{modeTitle}</h2>
+              <span className={styles.commentModeToggleTrack}>
+                <span
+                  className={`${styles.commentModeOption} ${
+                    !isDiscussionMode ? styles.commentModeOptionActive : ""
+                  }`.trim()}
+                >
+                  Comentarios
+                </span>
+                <span
+                  className={`${styles.commentModeOption} ${
+                    isDiscussionMode ? styles.commentModeOptionActive : ""
+                  }`.trim()}
+                >
+                  Discursión
+                </span>
+                <span
+                  className={styles.commentModeThumb}
+                  data-position={isDiscussionMode ? "right" : "left"}
+                  aria-hidden="true"
+                ></span>
+              </span>
             </button>
           </div>
           <div className={styles.commentsHeaderActions}>

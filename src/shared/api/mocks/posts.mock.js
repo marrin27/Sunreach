@@ -136,6 +136,38 @@ export function buildMockPosts(referenceDate = Date.now()) {
           },
         ],
       },
+      {
+        id: "1-d1",
+        displayName: "Nodo Verifica",
+        handle: "@nodoverifica",
+        initials: "NV",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1521119989659-a83eee488004?auto=format&fit=crop&w=200&q=80",
+        postedAt: minutesAgo(54),
+        text: "Cruce de datos con las actas preliminares muestra cifras distintas a las difundidas en la rueda de prensa.",
+        likes: 64,
+        dislikes: 1,
+        mode: "discursion",
+        intent: "refutar",
+        replies: [],
+        attachments: {
+          media: [
+            {
+              id: "1-d1-media-1",
+              type: "image",
+              url: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80",
+              alt: "Tabla de consumo energético comparado",
+            },
+          ],
+          links: [
+            {
+              id: "1-d1-link-1",
+              url: "https://datos.gob.es/acta-energetica",
+              label: "Acta energética preliminar",
+            },
+          ],
+        },
+      },
     ],
     attachments: {
       media: [
@@ -277,6 +309,38 @@ export function buildMockPosts(referenceDate = Date.now()) {
             dislikes: 1,
           },
         ],
+      },
+      {
+        id: "2-d1",
+        displayName: "BoxData",
+        handle: "@boxdata",
+        initials: "BD",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80",
+        postedAt: hoursAgo(2.2),
+        text: "Comparativa de cargas muestra que el nuevo piso gana velocidad media sin penalizar degradación en tanda larga.",
+        likes: 51,
+        dislikes: 2,
+        mode: "discursion",
+        intent: "aclarar",
+        replies: [],
+        attachments: {
+          media: [
+            {
+              id: "2-d1-media-1",
+              type: "image",
+              url: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80",
+              alt: "Gráfico de rendimiento de monoplaza",
+            },
+          ],
+          links: [
+            {
+              id: "2-d1-link-1",
+              url: "https://f1tech.example.com/mclaren-floor-delta",
+              label: "Reporte de telemetría Austin",
+            },
+          ],
+        },
       },
     ],
     attachments: {
