@@ -95,9 +95,15 @@ export async function createPostComment(postId, payload) {
       avatarUrl: CURRENT_USER.avatarUrl,
       text: payload?.text ?? "",
       postedAt: createdAt,
+      intent: payload?.intent,
+      mode: payload?.mode ?? "comentarios",
       likes: 0,
       dislikes: 0,
       replies: [],
+      attachments: {
+        media: payload?.attachments?.media ?? [],
+        links: payload?.attachments?.links ?? [],
+      },
     };
 
     return simulateLatency(mockComment);
