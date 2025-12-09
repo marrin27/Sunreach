@@ -489,51 +489,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 30px;
-  border-radius: 10px;
-  background: #e2e8f0;
-  color: #475569;
-  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.commentModeSwapArrow {
-  position: relative;
-  display: block;
-  width: 16px;
-  height: 2px;
-  background: currentColor;
-  border-radius: 4px;
-}
-
-.commentModeSwapArrow + .commentModeSwapArrow {
-  margin-top: 6px;
-}
-
-.commentModeSwapArrowLeft::before,
-.commentModeSwapArrowRight::before {
-  content: "";
-  position: absolute;
-  top: -4px;
-  border-top: 5px solid transparent;
-  border-bottom: 5px solid transparent;
-}
-
-.commentModeSwapArrowLeft::before {
-  left: -6px;
-  border-right: 6px solid currentColor;
-}
-
-.commentModeSwapArrowRight::before {
-  right: -6px;
-  border-left: 6px solid currentColor;
+  width: 18px;
+  height: 18px;
+  color: #2563eb;
+  font-size: 16px;
+  transition: color 0.2s ease;
 }
 
 .commentModeToggle:hover .commentModeToggleIcon,
 .commentModeToggle:focus-visible .commentModeToggleIcon {
-  background: #2563eb;
-  color: #ffffff;
-  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+  color: #1d4ed8;
 }
 
 .commentsHeaderActions {
@@ -703,11 +668,10 @@
 .discussionIntentSwitch {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px;
-  border-radius: 14px;
-  border: 1px solid rgba(148, 163, 184, 0.4);
-  background: rgba(148, 163, 184, 0.12);
+  gap: 6px;
+  padding: 0;
+  border: none;
+  background: transparent;
 }
 
 .discussionSwitchButton {

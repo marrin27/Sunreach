@@ -1264,10 +1264,10 @@ export default function PostComments({
               <span className={styles.commentModeLabel}>
                 {isDiscussionMode ? "Discursión" : "Comentarios"}
               </span>
-              <span className={styles.commentModeToggleIcon} aria-hidden="true">
-                <span className={`${styles.commentModeSwapArrow} ${styles.commentModeSwapArrowLeft}`}></span>
-                <span className={`${styles.commentModeSwapArrow} ${styles.commentModeSwapArrowRight}`}></span>
-              </span>
+              <i
+                className={`fa-solid fa-up-down ${styles.commentModeToggleIcon}`}
+                aria-hidden="true"
+              ></i>
             </button>
           </div>
           <div className={styles.commentsHeaderActions}>
