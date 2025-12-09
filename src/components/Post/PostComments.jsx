@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { TabsNav } from "../TabsNav";
 import IconButton from "../IconButton";
+import TagChip from "../TagChip";
 
 import styles from "./Post.module.css";
 import { formatNumber, formatRelativeTime } from "../../shared/utils/date";
@@ -898,54 +899,46 @@ export default function PostComments({
     );
   };
 
-  const renderEvidenceAttachments = (attachments) => {
-    const mediaItems = attachments?.media ?? [];
-    const linkItems = attachments?.links ?? [];
+  const renderEvidenceAttachments = (comment) => {
+    const mediaItems = comment?.attachments?.media ?? [];
+    const isDiscussion = comment?.mode === "discursion";
 
-    if (!mediaItems.length && !linkItems.length) {
+    if (!mediaItems.length) {
       return null;
     }
 
     return (
       <div className={styles.commentEvidence}>
-        {mediaItems.length ? (
-          <div className={styles.commentEvidenceGroup}>
-            <span className={styles.commentEvidenceLabel}>Multimedia</span>
-            <ul className={styles.commentEvidenceList}>
-              {mediaItems.map((item) => (
-                <li key={item.id ?? item.url}>
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={styles.commentEvidenceLink}
-                  >
-                    Ver adjunto
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
-        {linkItems.length ? (
-          <div className={styles.commentEvidenceGroup}>
-            <span className={styles.commentEvidenceLabel}>Referencias</span>
-            <ul className={styles.commentEvidenceList}>
-              {linkItems.map((item) => (
-                <li key={item.id ?? item.url}>
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={styles.commentEvidenceLink}
-                  >
-                    {item.label ?? item.url}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
+        <div
+          className={`${styles.commentEvidenceMedia} ${
+            mediaItems.length > 1 ? styles.commentEvidenceMediaGrid : ""
+          }`.trim()}
+          data-count={mediaItems.length}
+        >
+          {mediaItems.map((item) => (
+            <figure key={item.id ?? item.url} className={styles.commentEvidenceMediaItem}>
+              {item.type === "video" ? (
+                <video
+                  src={item.url}
+                  className={styles.commentEvidenceVisual}
+                  controls
+                  playsInline
+                  muted
+                ></video>
+              ) : (
+                <img
+                  src={item.url}
+                  alt={item.alt ?? "Adjunto multimedia"}
+                  className={styles.commentEvidenceVisual}
+                  loading="lazy"
+                />
+              )}
+              {isDiscussion ? null : item.alt ? (
+                <figcaption className={styles.commentEvidenceCaption}>{item.alt}</figcaption>
+              ) : null}
+            </figure>
+          ))}
+        </div>
       </div>
     );
   };
@@ -1021,21 +1014,25 @@ export default function PostComments({
               </div>
 
               <div className={styles.discussionToggleGroup}>
-                {[{ id: "aclarar", label: "Aclarar" }, { id: "refutar", label: "Refutar" }].map(
-                  (option) => (
-                    <button
-                      key={option.id}
-                      type="button"
-                      className={`${styles.discussionChip} ${
-                        discussionIntent === option.id ? styles.discussionChipActive : ""
-                      }`.trim()}
-                      onClick={() => setDiscussionIntent(option.id)}
-                      aria-pressed={discussionIntent === option.id}
-                    >
-                      {option.label}
-                    </button>
-                  )
-                )}
+                {[
+                  { id: "aclarar", label: "Aclarar", icon: "fa-regular fa-lightbulb" },
+                  { id: "refutar", label: "Refutar", icon: "fa-regular fa-circle-xmark" },
+                ].map((option) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    className={`${styles.discussionChip} ${
+                      discussionIntent === option.id ? styles.discussionChipActive : ""
+                    }`.trim()}
+                    onClick={() => setDiscussionIntent(option.id)}
+                    aria-pressed={discussionIntent === option.id}
+                  >
+                    <span className={styles.discussionChipIcon} aria-hidden="true">
+                      <i className={option.icon}></i>
+                    </span>
+                    <span>{option.label}</span>
+                  </button>
+                ))}
               </div>
             </div>
           ) : null
@@ -1221,8 +1218,17 @@ export default function PostComments({
                         <span aria-hidden="true">·</span>
                         <span className={styles.commentTime}>{comment.time}</span>
                       </div>
+                      {comment.mode === "discursion" ? (
+                        <TagChip
+                          label={
+                            comment.intent === "refutar" ? "Refutación" : "Aclaración"
+                          }
+                          variant="static"
+                          className={styles.commentDiscussionTag}
+                        />
+                      ) : null}
                       <p className={styles.commentText}>{comment.text}</p>
-                      {renderEvidenceAttachments(comment.attachments)}
+                      {renderEvidenceAttachments(comment)}
                     </div>
                     {renderCommentActions(comment, reaction, isThreadActive)}
                   </div>
@@ -1238,7 +1244,9 @@ export default function PostComments({
     );
   };
 
-  const modeTitle = isDiscussionMode ? "Discursión" : "Comentarios";
+  const toggleTooltip = `Pulsa aqui para cambiar al modo ${
+    isDiscussionMode ? "comentarios" : "discursión"
+  }`;
 
   if (!selectedComment) {
     return (
@@ -1256,6 +1264,7 @@ export default function PostComments({
               onClick={toggleConversationMode}
               aria-pressed={isDiscussionMode}
               aria-label="Alternar entre comentarios y discursiones"
+              title={toggleTooltip}
             >
               <span className={styles.commentModeToggleTrack}>
                 <span
@@ -1277,6 +1286,9 @@ export default function PostComments({
                   data-position={isDiscussionMode ? "right" : "left"}
                   aria-hidden="true"
                 ></span>
+              </span>
+              <span className={styles.commentModeToggleIcon} aria-hidden="true">
+                <i className="fa-solid fa-up-down"></i>
               </span>
             </button>
           </div>
@@ -1416,8 +1428,15 @@ export default function PostComments({
             <span aria-hidden="true">·</span>
             <span className={styles.commentTime}>{selectedComment.time}</span>
           </div>
+          {selectedComment.mode === "discursion" ? (
+            <TagChip
+              label={selectedComment.intent === "refutar" ? "Refutación" : "Aclaración"}
+              variant="static"
+              className={styles.commentDiscussionTag}
+            />
+          ) : null}
           <p className={styles.commentText}>{selectedComment.text}</p>
-          {renderEvidenceAttachments(selectedComment.attachments)}
+          {renderEvidenceAttachments(selectedComment)}
           {renderCommentActions(selectedComment, reaction, true)}
           {commentComposerTarget && !commentComposerTarget.replyId ? (
             <div className={styles.commentThreadComposerContainer}>

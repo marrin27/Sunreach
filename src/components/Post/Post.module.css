@@ -452,10 +452,18 @@
 }
 
 .commentModeToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   padding: 2px;
   border: none;
   background: none;
   cursor: pointer;
+}
+
+.commentModeToggle:hover .commentModeToggleTrack {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
 .commentModeToggle:focus-visible {
@@ -480,6 +488,24 @@
 
 .commentModeToggleActive .commentModeToggleTrack {
   border-color: #cbd5e1;
+}
+
+.commentModeToggleIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.08);
+  color: #2563eb;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.commentModeToggle:hover .commentModeToggleIcon,
+.commentModeToggle:focus-visible .commentModeToggleIcon {
+  background: rgba(37, 99, 235, 0.14);
+  color: #1d4ed8;
 }
 
 .commentModeOption {
@@ -669,21 +695,28 @@
 }
 
 .discussionToggleGroup {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   flex-wrap: wrap;
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
 }
 
 .discussionChip {
   padding: 6px 12px;
   border-radius: 999px;
-  border: 1px solid #cbd5e1;
-  background: #f8fafc;
+  border: 1px solid transparent;
+  background: transparent;
   color: #0f172a;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .discussionChip:hover,
@@ -698,6 +731,14 @@
   color: #ffffff;
   border-color: #2563eb;
   box-shadow: 0 8px 24px rgba(37, 99, 235, 0.22);
+}
+
+.discussionChipIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
 }
 
 .discussionToolbar {
@@ -1053,6 +1094,11 @@
   line-height: 1.5;
 }
 
+.commentDiscussionTag {
+  margin: 6px 0 2px;
+  display: inline-flex;
+}
+
 .commentIntentBadge {
   display: inline-flex;
   align-items: center;
@@ -1069,44 +1115,45 @@
 .commentEvidence {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-top: 6px;
+  gap: 10px;
+  margin-top: 8px;
 }
 
-.commentEvidenceGroup {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+.commentEvidenceMedia {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
 }
 
-.commentEvidenceLabel {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #0f172a;
+.commentEvidenceMediaGrid {
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
 }
 
-.commentEvidenceList {
-  margin: 0;
-  padding-left: 16px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+.commentEvidenceMediaItem {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
 }
 
-.commentEvidenceList li {
-  list-style: disc;
+.commentEvidenceVisual {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.commentEvidenceLink {
-  color: #2563eb;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.commentEvidenceLink:hover,
-.commentEvidenceLink:focus-visible {
-  text-decoration: underline;
-  outline: none;
+.commentEvidenceCaption {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+  font-size: 0.85rem;
 }
 
 .commentInteractiveArea {
