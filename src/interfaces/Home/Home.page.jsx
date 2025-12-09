@@ -500,10 +500,22 @@ export default function HomePage({
     console.info(`La sección ${label} estará disponible próximamente.`);
   };
 
+  const normalizeCommentPayload = (submittedValue) => {
+    if (submittedValue && typeof submittedValue === "object") {
+      return {
+        ...submittedValue,
+        text: typeof submittedValue.text === "string" ? submittedValue.text : "",
+      };
+    }
+
+    return { text: typeof submittedValue === "string" ? submittedValue : "" };
+  };
+
   const handleSubmitComment = async (event) => {
     event.preventDefault();
 
-    const trimmed = commentValue.trim();
+    const payload = normalizeCommentPayload(commentValue);
+    const trimmed = (payload.text ?? "").trim();
     if (!trimmed || !commentComposerPostRaw) {
       return;
     }
@@ -512,6 +524,7 @@ export default function HomePage({
 
     try {
       const newComment = await createPostComment(commentComposerPostRaw.id, {
+        ...payload,
         text: trimmed,
       });
 
@@ -857,7 +870,8 @@ export default function HomePage({
   }, [selectedPostId]);
 
   const handleInlineCommentSubmit = async (submittedValue, post) => {
-    const trimmed = (submittedValue ?? "").trim();
+    const payload = normalizeCommentPayload(submittedValue);
+    const trimmed = (payload.text ?? "").trim();
     const targetPostId = post?.id ?? selectedPostRaw?.id ?? null;
 
     if (!trimmed || !targetPostId) {
@@ -868,6 +882,7 @@ export default function HomePage({
 
     try {
       const newComment = await createPostComment(targetPostId, {
+        ...payload,
         text: trimmed,
       });
 
