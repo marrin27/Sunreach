@@ -202,3 +202,9 @@ replies
 - Sin identidades inventadas.
 - Estructura estricta.
 
+---
+
+# Recordatorio adicional
+
+- No añadir etiquetas o textos explicativos nuevos a menos que el usuario lo solicite de forma explícita.
+
