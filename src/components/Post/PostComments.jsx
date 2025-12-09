@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { TabsNav } from "../TabsNav";
 import IconButton from "../IconButton";
+import TagChip from "../TagChip";
 
 import styles from "./Post.module.css";
 import { formatNumber, formatRelativeTime } from "../../shared/utils/date";
@@ -204,6 +205,9 @@ function CommentComposerForm({
   onSubmit,
   submitLabel,
   isSubmitDisabled,
+  children,
+  footerContent,
+  footerActions,
 }) {
   const [isFocused, setIsFocused] = useState(false);
 
@@ -243,10 +247,13 @@ function CommentComposerForm({
               onBlur={() => setIsFocused(false)}
             ></textarea>
           </label>
+          {children}
         </div>
       </div>
       <div className={styles.commentComposerFooter}>
+        <div className={styles.commentComposerMeta}>{footerContent}</div>
         <div className={styles.commentComposerActions}>
+          {footerActions}
           <button
             type="submit"
             className={styles.commentSubmit}
@@ -285,11 +292,25 @@ export default function PostComments({
   // Controla la pestaña activa para reordenar la conversación sin mutar el
   // array original que llega desde el feed.
   const [activeCommentOrder, setActiveCommentOrder] = useState("recientes");
+  const [conversationMode, setConversationMode] = useState("comentarios");
+  const [discussionIntent, setDiscussionIntent] = useState("aclarar");
+  const [discussionMediaItems, setDiscussionMediaItems] = useState([]);
+  const [discussionLinkItems, setDiscussionLinkItems] = useState([]);
+  const [isAddingDiscussionLink, setIsAddingDiscussionLink] = useState(false);
+  const [discussionLinkValue, setDiscussionLinkValue] = useState("");
+  const [discussionError, setDiscussionError] = useState(false);
   const composerContainerRef = useRef(null);
+  const discussionFileInputRef = useRef(null);
   const threadComposerRef = useRef(null);
   const threadComposerContainerRef = useRef(null);
   const threadComposerObserverRef = useRef(null);
   const [isThreadComposerVisible, setThreadComposerVisible] = useState(true);
+
+  const isDiscussionMode = conversationMode === "discursion";
+  const hasDiscussionEvidence = useMemo(
+    () => discussionMediaItems.length > 0 || discussionLinkItems.length > 0,
+    [discussionLinkItems, discussionMediaItems]
+  );
 
   const emitProfileOpen = useCallback(
     (profile) => {
@@ -305,10 +326,25 @@ export default function PostComments({
     [value, internalValue]
   );
 
+  const filteredComments = useMemo(() => {
+    if (isDiscussionMode) {
+      return comments.filter((comment) => comment.mode === "discursion");
+    }
+
+    return comments.filter((comment) => comment.mode !== "discursion");
+  }, [comments, isDiscussionMode]);
+
+  useEffect(() => {
+    if (isDiscussionMode) {
+      setSelectedCommentId(null);
+      setActiveReplyTarget(null);
+    }
+  }, [isDiscussionMode]);
+
   // Genera una copia ordenada de los comentarios respetando la pestaña elegida
   // para evitar mutar el array que reciben otros componentes.
   const orderedComments = useMemo(() => {
-    const base = [...comments];
+    const base = [...filteredComments];
 
     if (activeCommentOrder === "top") {
       return base.sort((a, b) => {
@@ -331,7 +367,7 @@ export default function PostComments({
       const bDate = new Date(b.postedAt ?? 0).getTime();
       return bDate - aDate;
     });
-  }, [comments, activeCommentOrder]);
+  }, [filteredComments, activeCommentOrder]);
 
   const selectedComment = useMemo(
     () => comments.find((c) => c.id === selectedCommentId) ?? null,
@@ -389,6 +425,12 @@ export default function PostComments({
     });
   }, [userSubcomments]);
 
+  useEffect(() => {
+    if (hasDiscussionEvidence) {
+      setDiscussionError(false);
+    }
+  }, [hasDiscussionEvidence]);
+
   /* observador de visibilidad del composer */
   useEffect(() => {
     if (!composerContainerRef.current || typeof onVisibilityChange !== "function") return;
@@ -422,6 +464,13 @@ export default function PostComments({
     else setInternalValue(nextValue);
   };
 
+  const toggleConversationMode = () => {
+    setConversationMode((current) =>
+      current === "discursion" ? "comentarios" : "discursion"
+    );
+    setDiscussionError(false);
+  };
+
   const ensureDraftHasMention = (draft = "", mention = "") => {
     if (!mention) {
       return draft;
@@ -439,6 +488,69 @@ export default function PostComments({
     return `${mention}${existingContent}`;
   };
 
+  const handleDiscussionAddMediaClick = () => {
+    discussionFileInputRef.current?.click();
+  };
+
+  const handleDiscussionFilesSelected = (event) => {
+    const files = Array.from(event.target.files || []);
+    if (!files.length) return;
+
+    const remainingSlots = Math.max(4 - discussionMediaItems.length, 0);
+    if (remainingSlots <= 0) return;
+
+    const selectedItems = files.slice(0, remainingSlots).map((file, index) => {
+      const previewUrl = URL.createObjectURL(file);
+      const isVideo = file.type?.startsWith("video");
+      return {
+        id: `discussion-media-${Date.now()}-${index}`,
+        url: previewUrl,
+        previewUrl,
+        type: isVideo ? "video" : "image",
+        name: file.name,
+      };
+    });
+
+    setDiscussionMediaItems((previous) => [...previous, ...selectedItems]);
+    setDiscussionError(false);
+    event.target.value = "";
+  };
+
+  const handleToggleDiscussionLinkInput = () => {
+    setIsAddingDiscussionLink((previous) => !previous);
+    setDiscussionLinkValue("");
+    setDiscussionError(false);
+  };
+
+  const handleAddDiscussionLink = () => {
+    if (!discussionLinkValue.trim()) return;
+
+    setDiscussionLinkItems((previous) => [
+      ...previous,
+      {
+        id: `discussion-link-${Date.now()}-${previous.length}`,
+        url: discussionLinkValue.trim(),
+        label: discussionLinkValue.trim(),
+      },
+    ]);
+    setDiscussionLinkValue("");
+    setIsAddingDiscussionLink(false);
+    setDiscussionError(false);
+  };
+
+  const handleRemoveDiscussionAttachment = (type, id) => {
+    if (type === "media") {
+      setDiscussionMediaItems((previous) =>
+        previous.filter((item) => item.id !== id)
+      );
+      return;
+    }
+
+    setDiscussionLinkItems((previous) =>
+      previous.filter((item) => item.id !== id)
+    );
+  };
+
 
   const handleComposerSubmit = (event) => {
     event.preventDefault();
@@ -447,14 +559,48 @@ export default function PostComments({
       return;
     }
 
+    if (isDiscussionMode && !hasDiscussionEvidence) {
+      setDiscussionError(true);
+      return;
+    }
+
+    const payload = {
+      text: commentValue.trim(),
+      mode: conversationMode,
+      intent: isDiscussionMode ? discussionIntent : undefined,
+      attachments: isDiscussionMode
+        ? {
+            media: discussionMediaItems.map((item) => ({
+              id: item.id,
+              url: item.url,
+              type: item.type,
+            })),
+            links: discussionLinkItems.map((item) => ({
+              id: item.id,
+              url: item.url,
+              label: item.label,
+            })),
+          }
+        : undefined,
+    };
+
     if (typeof onSubmit === "function") {
-      onSubmit(commentValue.trim(), post);
+      onSubmit(payload, post);
     }
 
     if (typeof onValueChange === "function") {
       onValueChange("");
     } else {
       setInternalValue("");
+    }
+
+    if (isDiscussionMode) {
+      setDiscussionIntent("aclarar");
+      setDiscussionMediaItems([]);
+      setDiscussionLinkItems([]);
+      setIsAddingDiscussionLink(false);
+      setDiscussionLinkValue("");
+      setDiscussionError(false);
     }
   };
 
@@ -526,6 +672,10 @@ export default function PostComments({
   };
 
   const handleCommentSelect = (commentId) => {
+    if (isDiscussionMode) {
+      return;
+    }
+
     const comment = comments.find((x) => x.id === commentId) ?? null;
     setSelectedCommentId(commentId);
     setActiveReplyTarget(
@@ -686,19 +836,21 @@ export default function PostComments({
 
     return (
       <div className={styles.commentActions}>
-        <CommentActionButton
-          isActive={isThreadActive}
-          icon="fa-regular fa-comment-dots"
-          activeIcon="fa-solid fa-comment-dots"
-          label={`Respuestas (${formatNumber(totalReplies)})`}
-          title={`Respuestas (${formatNumber(totalReplies)})`}
-          count={totalReplies}
-          onClick={(e) => {
-            e.stopPropagation();
-            handleCommentSelect(comment.id);
-          }}
-          onKeyDown={(e) => e.stopPropagation()}
-        />
+        {!isDiscussionMode ? (
+          <CommentActionButton
+            isActive={isThreadActive}
+            icon="fa-regular fa-comment-dots"
+            activeIcon="fa-solid fa-comment-dots"
+            label={`Respuestas (${formatNumber(totalReplies)})`}
+            title={`Respuestas (${formatNumber(totalReplies)})`}
+            count={totalReplies}
+            onClick={(e) => {
+              e.stopPropagation();
+              handleCommentSelect(comment.id);
+            }}
+            onKeyDown={(e) => e.stopPropagation()}
+          />
+        ) : null}
         <ReactionButtons
           reaction={reaction}
           onLike={(e) => {
@@ -742,20 +894,253 @@ export default function PostComments({
     );
   };
 
+  const renderEvidenceAttachments = (comment) => {
+    const mediaItems = comment?.attachments?.media ?? [];
+    const isDiscussion = comment?.mode === "discursion";
+
+    if (!mediaItems.length) {
+      return null;
+    }
+
+    return (
+      <div className={styles.commentEvidence}>
+        <div
+          className={`${styles.commentEvidenceMedia} ${
+            mediaItems.length > 1 ? styles.commentEvidenceMediaGrid : ""
+          }`.trim()}
+          data-count={mediaItems.length}
+        >
+          {mediaItems.map((item) => (
+            <figure key={item.id ?? item.url} className={styles.commentEvidenceMediaItem}>
+              {item.type === "video" ? (
+                <video
+                  src={item.url}
+                  className={styles.commentEvidenceVisual}
+                  controls
+                  playsInline
+                  muted
+                ></video>
+              ) : (
+                <img
+                  src={item.url}
+                  alt={item.alt ?? "Adjunto multimedia"}
+                  className={styles.commentEvidenceVisual}
+                  loading="lazy"
+                />
+              )}
+              {isDiscussion ? null : item.alt ? (
+                <figcaption className={styles.commentEvidenceCaption}>{item.alt}</figcaption>
+              ) : null}
+            </figure>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
   /* ---------- render ---------- */
-  const renderCommentList = () => (
-    <>
+  const renderCommentList = () => {
+    const emptyMessage = isDiscussionMode
+      ? "Aún no hay discursiones"
+      : "Sé el primero en comentar";
+
+    return (
+      <>
       <CommentComposerForm
         formRef={composerContainerRef}
         textareaRef={composerRef}
         value={commentValue}
-        placeholder="Escribe un comentario público..."
-        ariaLabel="Escribe un comentario público"
+        placeholder={
+          isDiscussionMode
+            ? "Comparte una discursión con pruebas visibles..."
+            : "Escribe un comentario público..."
+        }
+        ariaLabel={
+          isDiscussionMode
+            ? "Añade una discursión con evidencias"
+            : "Escribe un comentario público"
+        }
         onChange={handleChange}
         onSubmit={handleComposerSubmit}
-        submitLabel={isComposerSubmitting ? "Comentando..." : "Comentar"}
-        isSubmitDisabled={!commentValue.trim() || isComposerSubmitting}
-      />
+        submitLabel={
+          isDiscussionMode
+            ? "Publicar revisión"
+            : isComposerSubmitting
+              ? "Comentando..."
+              : "Comentar"
+        }
+        isSubmitDisabled={
+          !commentValue.trim() ||
+          isComposerSubmitting ||
+          (isDiscussionMode && !hasDiscussionEvidence)
+        }
+        footerContent={
+          isDiscussionMode ? (
+            <div className={styles.discussionFooterRow}>
+              <div className={styles.discussionToolbar}>
+                <button
+                  type="button"
+                  className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
+                  onClick={handleDiscussionAddMediaClick}
+                  title="Añadir imagen o vídeo"
+                  aria-label="Añadir imagen o vídeo"
+                >
+                  <i className="fa-regular fa-image" aria-hidden="true"></i>
+                </button>
+                <input
+                  ref={discussionFileInputRef}
+                  type="file"
+                  accept="image/*,video/*"
+                  multiple
+                  className={styles.hiddenInput}
+                  onChange={handleDiscussionFilesSelected}
+                  tabIndex={-1}
+                />
+                <button
+                  type="button"
+                  className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
+                  onClick={handleToggleDiscussionLinkInput}
+                  title="Añadir enlace"
+                  aria-label="Añadir enlace"
+                  aria-pressed={isAddingDiscussionLink}
+                >
+                  <i className="fa-solid fa-link" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <div className={styles.discussionToggleGroup}>
+                <div className={styles.discussionIntentSwitch} role="group" aria-label="Elegir tipo de discursión">
+                  {[
+                    { id: "aclarar", label: "Aclarar", icon: "fa-regular fa-lightbulb" },
+                    { id: "refutar", label: "Refutar", icon: "fa-regular fa-circle-xmark" },
+                  ].map((option) => (
+                    <button
+                      key={option.id}
+                      type="button"
+                      className={`${styles.composerActionButton} ${styles.discussionSwitchButton} ${
+                        discussionIntent === option.id ? styles.discussionSwitchButtonActive : ""
+                      }`.trim()}
+                      onClick={() => setDiscussionIntent(option.id)}
+                      aria-pressed={discussionIntent === option.id}
+                    >
+                      <i className={option.icon} aria-hidden="true"></i>
+                      <span className={styles.discussionSwitchLabel}>{option.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : null
+        }
+        footerActions={null}
+      >
+        {isDiscussionMode ? (
+          <div className={styles.discussionFields}>
+            {isAddingDiscussionLink ? (
+              <div className={styles.discussionLinkInputRow}>
+                <input
+                  type="url"
+                  value={discussionLinkValue}
+                  onChange={(event) => setDiscussionLinkValue(event.target.value)}
+                  placeholder="Pega aquí el enlace..."
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") {
+                      event.preventDefault();
+                      handleAddDiscussionLink();
+                    }
+                    if (event.key === "Escape") {
+                      event.preventDefault();
+                      handleToggleDiscussionLinkInput();
+                    }
+                  }}
+                />
+                <div className={styles.discussionLinkActions}>
+                  <button
+                    type="button"
+                    className={styles.discussionLinkCancel}
+                    onClick={handleToggleDiscussionLinkInput}
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.discussionLinkConfirm}
+                    onClick={handleAddDiscussionLink}
+                    disabled={!discussionLinkValue.trim()}
+                  >
+                    Añadir
+                  </button>
+                </div>
+              </div>
+            ) : null}
+
+            {discussionMediaItems.length ? (
+              <div
+                className={styles.discussionMediaGrid}
+                data-count={discussionMediaItems.length}
+              >
+                {discussionMediaItems.map((item) => (
+                  <div key={item.id} className={styles.discussionMediaItem}>
+                    {item.type === "video" ? (
+                      <video
+                        src={item.previewUrl ?? item.url}
+                        className={styles.discussionMedia}
+                        muted
+                        loop
+                        playsInline
+                      ></video>
+                    ) : (
+                      <img
+                        src={item.previewUrl ?? item.url}
+                        alt={item.name ?? "Adjunto"}
+                        className={styles.discussionMedia}
+                        loading="lazy"
+                      />
+                    )}
+                    <button
+                      type="button"
+                      className={styles.discussionRemoveAttachment}
+                      onClick={() => handleRemoveDiscussionAttachment("media", item.id)}
+                      aria-label="Quitar archivo"
+                    >
+                      <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+
+            {discussionLinkItems.length ? (
+              <ul className={styles.discussionLinkList}>
+                {discussionLinkItems.map((item) => (
+                  <li key={item.id} className={styles.discussionLinkItem}>
+                    <span className={styles.discussionLinkIcon} aria-hidden="true">
+                      <i className="fa-solid fa-link"></i>
+                    </span>
+                    <a href={item.url} target="_blank" rel="noopener noreferrer">
+                      {item.label}
+                    </a>
+                    <button
+                      type="button"
+                      className={styles.discussionRemoveLink}
+                      onClick={() => handleRemoveDiscussionAttachment("links", item.id)}
+                      aria-label="Quitar enlace"
+                    >
+                      <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+
+            {discussionError ? (
+              <p className={styles.discussionError}>
+                Añade al menos un recurso multimedia o un enlace.
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+      </CommentComposerForm>
 
       <div className={styles.commentListWrapper}>
         {orderedComments.length > 0 ? (
@@ -823,13 +1208,23 @@ export default function PostComments({
                           }}
                           aria-label={`Abrir perfil de ${comment.displayName}`}
                         >
-                          <span className={styles.commentHandle}>{comment.handle}</span>
-                        </button>
-                        <span aria-hidden="true">·</span>
-                        <span className={styles.commentTime}>{comment.time}</span>
-                      </div>
-                      <p className={styles.commentText}>{comment.text}</p>
+                        <span className={styles.commentHandle}>{comment.handle}</span>
+                      </button>
+                      <span aria-hidden="true">·</span>
+                      <span className={styles.commentTime}>{comment.time}</span>
+                      {comment.mode === "discursion" ? (
+                        <TagChip
+                          label={
+                            comment.intent === "refutar" ? "Refutación" : "Aclaración"
+                          }
+                          variant="static"
+                          className={`${styles.commentDiscussionTag} ${styles.commentMetaTag}`.trim()}
+                        />
+                      ) : null}
                     </div>
+                    <p className={styles.commentText}>{comment.text}</p>
+                    {renderEvidenceAttachments(comment)}
+                  </div>
                     {renderCommentActions(comment, reaction, isThreadActive)}
                   </div>
                 </li>
@@ -837,31 +1232,55 @@ export default function PostComments({
             })}
           </ul>
         ) : (
-          <p className={styles.commentEmpty}>Sé el primero en comentar</p>
+          <p className={styles.commentEmpty}>{emptyMessage}</p>
         )}
       </div>
     </>
-  );
+    );
+  };
+
+  const toggleTooltip = `Pulsa aqui para cambiar al modo ${
+    isDiscussionMode ? "comentarios" : "discursión"
+  }`;
 
   if (!selectedComment) {
     return (
       <section
         className={`${styles.commentsSection} ${styles.commentListSection} tw-flex tw-flex-col tw-gap-6`}
-        aria-label="Comentarios de la noticia"
+        aria-label={isDiscussionMode ? "Discursión de la noticia" : "Comentarios de la noticia"}
       >
         <header className={styles.commentsHeader}>
-          {/* El encabezado replica la jerarquía de TrendDetail y mantiene el título contextualizado. */}
-          <h2 className={styles.commentsTitle}>Comentarios</h2>
-          {/* TabsNav replica la navegación de conversación vista en Explorar para mantener consistencia visual. */}
-          <TabsNav
-            ariaLabel="Ordenar comentarios"
-            className={styles.commentsTabs}
-            tabs={COMMENT_ORDER_TABS}
-            activeTab={activeCommentOrder}
-            onTabChange={(tabId) =>
-              setActiveCommentOrder(tabId === "top" ? "top" : "recientes")
-            }
-          />
+          <div className={styles.commentTitleGroup}>
+            <button
+              type="button"
+              className={`${styles.commentModeToggle} ${
+                isDiscussionMode ? styles.commentModeToggleActive : ""
+              }`.trim()}
+              onClick={toggleConversationMode}
+              aria-pressed={isDiscussionMode}
+              aria-label="Alternar entre comentarios y discursiones"
+              title={toggleTooltip}
+            >
+              <span className={styles.commentModeLabel}>
+                {isDiscussionMode ? "Discursión" : "Comentarios"}
+              </span>
+              <span className={styles.commentModeToggleIcon} aria-hidden="true">
+                <span className={`${styles.commentModeSwapArrow} ${styles.commentModeSwapArrowLeft}`}></span>
+                <span className={`${styles.commentModeSwapArrow} ${styles.commentModeSwapArrowRight}`}></span>
+              </span>
+            </button>
+          </div>
+          <div className={styles.commentsHeaderActions}>
+            <TabsNav
+              ariaLabel="Ordenar comentarios"
+              className={styles.commentsTabs}
+              tabs={COMMENT_ORDER_TABS}
+              activeTab={activeCommentOrder}
+              onTabChange={(tabId) =>
+                setActiveCommentOrder(tabId === "top" ? "top" : "recientes")
+              }
+            />
+          </div>
         </header>
 
         {renderCommentList()}
@@ -986,8 +1405,16 @@ export default function PostComments({
             </button>
             <span aria-hidden="true">·</span>
             <span className={styles.commentTime}>{selectedComment.time}</span>
+            {selectedComment.mode === "discursion" ? (
+              <TagChip
+                label={selectedComment.intent === "refutar" ? "Refutación" : "Aclaración"}
+                variant="static"
+                className={`${styles.commentDiscussionTag} ${styles.commentMetaTag}`.trim()}
+              />
+            ) : null}
           </div>
           <p className={styles.commentText}>{selectedComment.text}</p>
+          {renderEvidenceAttachments(selectedComment)}
           {renderCommentActions(selectedComment, reaction, true)}
           {commentComposerTarget && !commentComposerTarget.replyId ? (
             <div className={styles.commentThreadComposerContainer}>
