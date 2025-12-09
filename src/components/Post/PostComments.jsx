@@ -1009,25 +1009,25 @@ export default function PostComments({
               </div>
 
               <div className={styles.discussionToggleGroup}>
-                {[
-                  { id: "aclarar", label: "Aclarar", icon: "fa-regular fa-lightbulb" },
-                  { id: "refutar", label: "Refutar", icon: "fa-regular fa-circle-xmark" },
-                ].map((option) => (
-                  <button
-                    key={option.id}
-                    type="button"
-                    className={`${styles.discussionChip} ${
-                      discussionIntent === option.id ? styles.discussionChipActive : ""
-                    }`.trim()}
-                    onClick={() => setDiscussionIntent(option.id)}
-                    aria-pressed={discussionIntent === option.id}
-                  >
-                    <span className={styles.discussionChipIcon} aria-hidden="true">
-                      <i className={option.icon}></i>
-                    </span>
-                    <span>{option.label}</span>
-                  </button>
-                ))}
+                <div className={styles.discussionIntentSwitch} role="group" aria-label="Elegir tipo de discursión">
+                  {[
+                    { id: "aclarar", label: "Aclarar", icon: "fa-regular fa-lightbulb" },
+                    { id: "refutar", label: "Refutar", icon: "fa-regular fa-circle-xmark" },
+                  ].map((option) => (
+                    <button
+                      key={option.id}
+                      type="button"
+                      className={`${styles.composerActionButton} ${styles.discussionSwitchButton} ${
+                        discussionIntent === option.id ? styles.discussionSwitchButtonActive : ""
+                      }`.trim()}
+                      onClick={() => setDiscussionIntent(option.id)}
+                      aria-pressed={discussionIntent === option.id}
+                    >
+                      <i className={option.icon} aria-hidden="true"></i>
+                      <span className={styles.discussionSwitchLabel}>{option.label}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           ) : null
@@ -1208,23 +1208,23 @@ export default function PostComments({
                           }}
                           aria-label={`Abrir perfil de ${comment.displayName}`}
                         >
-                          <span className={styles.commentHandle}>{comment.handle}</span>
-                        </button>
-                        <span aria-hidden="true">·</span>
-                        <span className={styles.commentTime}>{comment.time}</span>
-                      </div>
+                        <span className={styles.commentHandle}>{comment.handle}</span>
+                      </button>
+                      <span aria-hidden="true">·</span>
+                      <span className={styles.commentTime}>{comment.time}</span>
                       {comment.mode === "discursion" ? (
                         <TagChip
                           label={
                             comment.intent === "refutar" ? "Refutación" : "Aclaración"
                           }
                           variant="static"
-                          className={styles.commentDiscussionTag}
+                          className={`${styles.commentDiscussionTag} ${styles.commentMetaTag}`.trim()}
                         />
                       ) : null}
-                      <p className={styles.commentText}>{comment.text}</p>
-                      {renderEvidenceAttachments(comment)}
                     </div>
+                    <p className={styles.commentText}>{comment.text}</p>
+                    {renderEvidenceAttachments(comment)}
+                  </div>
                     {renderCommentActions(comment, reaction, isThreadActive)}
                   </div>
                 </li>
@@ -1261,29 +1261,12 @@ export default function PostComments({
               aria-label="Alternar entre comentarios y discursiones"
               title={toggleTooltip}
             >
-              <span className={styles.commentModeToggleTrack}>
-                <span
-                  className={`${styles.commentModeOption} ${
-                    !isDiscussionMode ? styles.commentModeOptionActive : ""
-                  }`.trim()}
-                >
-                  Comentarios
-                </span>
-                <span
-                  className={`${styles.commentModeOption} ${
-                    isDiscussionMode ? styles.commentModeOptionActive : ""
-                  }`.trim()}
-                >
-                  Discursión
-                </span>
-                <span
-                  className={styles.commentModeThumb}
-                  data-position={isDiscussionMode ? "right" : "left"}
-                  aria-hidden="true"
-                ></span>
+              <span className={styles.commentModeLabel}>
+                {isDiscussionMode ? "Discursión" : "Comentarios"}
               </span>
               <span className={styles.commentModeToggleIcon} aria-hidden="true">
-                <i className="fa-solid fa-up-down"></i>
+                <span className={`${styles.commentModeSwapArrow} ${styles.commentModeSwapArrowLeft}`}></span>
+                <span className={`${styles.commentModeSwapArrow} ${styles.commentModeSwapArrowRight}`}></span>
               </span>
             </button>
           </div>
@@ -1422,6 +1405,13 @@ export default function PostComments({
             </button>
             <span aria-hidden="true">·</span>
             <span className={styles.commentTime}>{selectedComment.time}</span>
+            {selectedComment.mode === "discursion" ? (
+              <TagChip
+                label={selectedComment.intent === "refutar" ? "Refutación" : "Aclaración"}
+                variant="static"
+                className={`${styles.commentDiscussionTag} ${styles.commentMetaTag}`.trim()}
+              />
+            ) : null}
           </div>
           {selectedComment.mode === "discursion" ? (
             <TagChip
