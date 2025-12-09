@@ -1413,6 +1413,13 @@ export default function PostComments({
               />
             ) : null}
           </div>
+          {selectedComment.mode === "discursion" ? (
+            <TagChip
+              label={selectedComment.intent === "refutar" ? "Refutación" : "Aclaración"}
+              variant="static"
+              className={styles.commentDiscussionTag}
+            />
+          ) : null}
           <p className={styles.commentText}>{selectedComment.text}</p>
           {renderEvidenceAttachments(selectedComment)}
           {renderCommentActions(selectedComment, reaction, true)}
