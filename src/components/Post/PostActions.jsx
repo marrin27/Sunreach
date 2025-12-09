@@ -4,6 +4,7 @@ import styles from "./Post.module.css";
 import ListEditorModal from "../ListEditorModal";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { useUserLists } from "../../shared/contexts/UserListsContext";
+import { formatCompactNumber } from "../../shared/utils/numbers";
 
 const ACTION_ITEMS = [
   {
@@ -45,7 +46,7 @@ const ACTION_ITEMS = [
 
 const TOGGLABLE_KEYS = new Set(["retweets", "likes", "dislikes"]);
 
-const formatCount = (value = 0) => new Intl.NumberFormat("es-ES").format(value);
+const formatCount = (value = 0) => formatCompactNumber(value);
 
 export default function PostActions({ post, stats, onReply, showSave = true }) {
   const [interactions, setInteractions] = useState(() => ({
