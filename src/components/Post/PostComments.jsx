@@ -887,8 +887,14 @@ export default function PostComments({
         />
         <ReactionButtons
           reaction={reaction}
-          onLike={() => handleReplyReaction(commentId, reply.id, "likes")}
-          onDislike={() => handleReplyReaction(commentId, reply.id, "dislikes")}
+          onLike={(e) => {
+            e.stopPropagation();
+            handleReplyReaction(commentId, reply.id, "likes");
+          }}
+          onDislike={(e) => {
+            e.stopPropagation();
+            handleReplyReaction(commentId, reply.id, "dislikes");
+          }}
         />
       </div>
     );
@@ -1156,7 +1162,14 @@ export default function PostComments({
               const isThreadActive = selectedCommentId === comment.id;
 
               return (
-                <li key={comment.id} className={styles.commentItem}>
+                <li
+                  key={comment.id}
+                  className={styles.commentItem}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => handleCommentSelect(comment.id)}
+                  onKeyDown={(e) => handleCommentKeyDown(e, comment.id)}
+                >
                   <button
                     type="button"
                     className={`${styles.commentAvatar} ${styles.commentAvatarButton} rounded-circle`}
@@ -1173,14 +1186,9 @@ export default function PostComments({
                       handle={comment.handle}
                     />
                   </button>
+
                   <div className={styles.commentBody}>
-                    <div
-                      className={styles.commentInteractiveArea}
-                      role="button"
-                      tabIndex={0}
-                      onClick={() => handleCommentSelect(comment.id)}
-                      onKeyDown={(e) => handleCommentKeyDown(e, comment.id)}
-                    >
+                    <div className={styles.commentInteractiveArea}>
                       <div className={styles.commentMeta}>
                         <button
                           type="button"
@@ -1208,28 +1216,29 @@ export default function PostComments({
                           }}
                           aria-label={`Abrir perfil de ${comment.displayName}`}
                         >
-                        <span className={styles.commentHandle}>{comment.handle}</span>
-                      </button>
-                      <span aria-hidden="true">·</span>
-                      <span className={styles.commentTime}>{comment.time}</span>
-                      {comment.mode === "discursion" ? (
-                        <TagChip
-                          label={
-                            comment.intent === "refutar" ? "Refutación" : "Aclaración"
-                          }
-                          variant="static"
-                          className={`${styles.commentDiscussionTag} ${styles.commentMetaTag}`.trim()}
-                        />
-                      ) : null}
+                          <span className={styles.commentHandle}>{comment.handle}</span>
+                        </button>
+                        <span aria-hidden="true">·</span>
+                        <span className={styles.commentTime}>{comment.time}</span>
+                        {comment.mode === "discursion" ? (
+                          <TagChip
+                            label={comment.intent === "refutar" ? "Refutación" : "Aclaración"}
+                            variant="static"
+                            className={`${styles.commentDiscussionTag} ${styles.commentMetaTag}`.trim()}
+                          />
+                        ) : null}
+                      </div>
+
+                      <p className={styles.commentText}>{comment.text}</p>
+                      {renderEvidenceAttachments(comment)}
                     </div>
-                    <p className={styles.commentText}>{comment.text}</p>
-                    {renderEvidenceAttachments(comment)}
-                  </div>
+
                     {renderCommentActions(comment, reaction, isThreadActive)}
                   </div>
                 </li>
               );
             })}
+
           </ul>
         ) : (
           <p className={styles.commentEmpty}>{emptyMessage}</p>
@@ -1444,8 +1453,22 @@ export default function PostComments({
                   disliked: false,
                 };
 
+              const handleReplyKeyDown = (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  handleReplyTargetSelect(selectedComment.id, reply);
+                }
+              };
+
               return (
-                <li key={reply.id} className={styles.commentItem}>
+                <li
+                  key={reply.id}
+                  className={styles.commentItem}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => handleReplyTargetSelect(selectedComment.id, reply)}
+                  onKeyDown={handleReplyKeyDown}
+                >
                   <button
                     type="button"
                     className={`${styles.commentAvatar} ${styles.commentAvatarButton} rounded-circle`}
@@ -1462,6 +1485,7 @@ export default function PostComments({
                       handle={reply.handle}
                     />
                   </button>
+
                   <div className={styles.commentBody}>
                     <div className={styles.commentMeta}>
                       <button
@@ -1499,8 +1523,10 @@ export default function PostComments({
                         {reply.relativeTime ?? reply.time}
                       </span>
                     </div>
+
                     <p className={styles.commentText}>{reply.text}</p>
                     {renderReplyActions(selectedComment.id, reply, replyReaction)}
+
                     {replyTarget?.replyId === reply.id ? (
                       <div className={styles.commentReplyComposerContainer}>
                         {renderThreadComposer(replyTarget)}
@@ -1510,6 +1536,7 @@ export default function PostComments({
                 </li>
               );
             })}
+
           </ul>
         ) : (
           <p className={styles.commentThreadEmpty}>
