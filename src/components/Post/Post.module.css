@@ -493,6 +493,40 @@
   color: #1d4ed8;
 }
 
+/* Botones del toggle Aclarar / Refutar */
+.discussionSwitchButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  height: 34px; /* mantenemos altura uniforme */
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f1f5f9;
+  color: #0f172a;
+  gap: 8px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+/* Estado activo */
+.discussionSwitchButtonActive {
+  background: #16a34a;
+  color: white;
+  border-color: #15803d;
+  box-shadow: 0 4px 10px rgba(22,163,74,0.25);
+}
+
+.discussionSwitchButtonActive:hover,
+.discussionSwitchButtonActive:focus-visible {
+  background: #15803d;
+}
+
+/* Iconos dentro del botón */
+.discussionSwitchButton i {
+  font-size: 1rem;
+}
+
 .commentsHeaderActions {
   display: flex;
   flex-wrap: wrap;

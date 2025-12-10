@@ -1017,7 +1017,7 @@ export default function PostComments({
                     <button
                       key={option.id}
                       type="button"
-                      className={`${styles.composerActionButton} ${styles.discussionSwitchButton} ${
+                      className={`${styles.discussionSwitchButton} ${
                         discussionIntent === option.id ? styles.discussionSwitchButtonActive : ""
                       }`.trim()}
                       onClick={() => setDiscussionIntent(option.id)}
