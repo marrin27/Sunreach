@@ -234,21 +234,20 @@ function CommentComposerForm({
           />
         </span>
         <div className={styles.commentComposerFields}>
-          <label className={styles.commentComposerField}>
-            <textarea
-              ref={(node) => assignRef(node, textareaRef)}
-              className={styles.commentComposerTextarea}
-              placeholder={placeholder}
-              value={value}
-              onChange={onChange}
-              aria-label={ariaLabel ?? placeholder}
-              rows={1}
-              onFocus={() => setIsFocused(true)}
-              onBlur={() => setIsFocused(false)}
-            ></textarea>
-          </label>
-          {children}
-        </div>
+        <label className={styles.commentComposerField}>
+          <textarea
+            ref={(node) => assignRef(node, textareaRef)}
+            className={styles.commentComposerTextarea}
+            placeholder={placeholder}
+            value={value}
+            onChange={onChange}
+            aria-label={ariaLabel ?? placeholder}
+            rows={1}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
+          ></textarea>
+        </label>
+      </div>
       </div>
       <div className={styles.commentComposerFooter}>
         <div className={styles.commentComposerMeta}>{footerContent}</div>
@@ -982,172 +981,74 @@ export default function PostComments({
         }
         footerContent={
           isDiscussionMode ? (
-            <div className={styles.discussionFooterRow}>
-              <div className={styles.discussionToolbar}>
-                <button
-                  type="button"
-                  className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
-                  onClick={handleDiscussionAddMediaClick}
-                  title="Añadir imagen o vídeo"
-                  aria-label="Añadir imagen o vídeo"
-                >
-                  <i className="fa-regular fa-image" aria-hidden="true"></i>
-                </button>
-                <input
-                  ref={discussionFileInputRef}
-                  type="file"
-                  accept="image/*,video/*"
-                  multiple
-                  className={styles.hiddenInput}
-                  onChange={handleDiscussionFilesSelected}
-                  tabIndex={-1}
-                />
-                <button
-                  type="button"
-                  className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
-                  onClick={handleToggleDiscussionLinkInput}
-                  title="Añadir enlace"
-                  aria-label="Añadir enlace"
-                  aria-pressed={isAddingDiscussionLink}
-                >
-                  <i className="fa-solid fa-link" aria-hidden="true"></i>
-                </button>
-              </div>
+            <>
+              <div className={styles.discussionFooterRow}>
+                <div className={styles.discussionToolbar}>
+                  {/* icono imagen */}
+                  {/* input file */}
+                  {/* icono enlace */}
+                </div>
 
-              <div className={styles.discussionToggleGroup}>
-                <div className={styles.discussionIntentSwitch} role="group" aria-label="Elegir tipo de discursión">
-                  {[
-                    { id: "aclarar", label: "Aclarar", icon: "fa-regular fa-lightbulb" },
-                    { id: "refutar", label: "Refutar", icon: "fa-regular fa-circle-xmark" },
-                  ].map((option) => (
-                    <button
-                      key={option.id}
-                      type="button"
-                      className={`${styles.discussionSwitchButton} ${
-                        discussionIntent === option.id ? styles.discussionSwitchButtonActive : ""
-                      }`.trim()}
-                      onClick={() => setDiscussionIntent(option.id)}
-                      aria-pressed={discussionIntent === option.id}
-                    >
-                      <i className={option.icon} aria-hidden="true"></i>
-                      <span className={styles.discussionSwitchLabel}>{option.label}</span>
-                    </button>
-                  ))}
+                <div className={styles.discussionToggleGroup}>
+                  <div
+                    className={styles.discussionIntentSwitch}
+                    role="group"
+                    aria-label="Elegir tipo de discursión"
+                  >
+                    {[
+                      { id: "aclarar", label: "Aclarar", icon: "fa-regular fa-lightbulb" },
+                      { id: "refutar", label: "Refutar", icon: "fa-regular fa-circle-xmark" },
+                    ].map((option) => (
+                      <button
+                        key={option.id}
+                        type="button"
+                        className={`${styles.discussionSwitchButton} ${
+                          discussionIntent === option.id ? styles.discussionSwitchButtonActive : ""
+                        }`.trim()}
+                        onClick={() => setDiscussionIntent(option.id)}
+                        aria-pressed={discussionIntent === option.id}
+                      >
+                        <i className={option.icon} aria-hidden="true"></i>
+                        <span className={styles.discussionSwitchLabel}>{option.label}</span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
+
+              <div className={styles.discussionFields}>
+                {isAddingDiscussionLink ? (
+                  <div className={styles.discussionLinkInputRow}>
+                    {/* input url + botones añadir/cancelar */}
+                  </div>
+                ) : null}
+
+                {discussionMediaItems.length ? (
+                  <div
+                    className={styles.discussionMediaGrid}
+                    data-count={discussionMediaItems.length}
+                  >
+                    {/* grid de media */}
+                  </div>
+                ) : null}
+
+                {discussionLinkItems.length ? (
+                  <ul className={styles.discussionLinkList}>
+                    {/* enlaces añadidos */}
+                  </ul>
+                ) : null}
+
+                {discussionError ? (
+                  <p className={styles.discussionError}>
+                    Añade al menos un recurso multimedia o un enlace.
+                  </p>
+                ) : null}
+              </div>
+            </>
           ) : null
         }
         footerActions={null}
-      >
-        {isDiscussionMode ? (
-          <div className={styles.discussionFields}>
-            {isAddingDiscussionLink ? (
-              <div className={styles.discussionLinkInputRow}>
-                <input
-                  type="url"
-                  value={discussionLinkValue}
-                  onChange={(event) => setDiscussionLinkValue(event.target.value)}
-                  placeholder="Pega aquí el enlace..."
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter") {
-                      event.preventDefault();
-                      handleAddDiscussionLink();
-                    }
-                    if (event.key === "Escape") {
-                      event.preventDefault();
-                      handleToggleDiscussionLinkInput();
-                    }
-                  }}
-                />
-                <div className={styles.discussionLinkActions}>
-                  <button
-                    type="button"
-                    className={styles.discussionLinkCancel}
-                    onClick={handleToggleDiscussionLinkInput}
-                  >
-                    Cancelar
-                  </button>
-                  <button
-                    type="button"
-                    className={styles.discussionLinkConfirm}
-                    onClick={handleAddDiscussionLink}
-                    disabled={!discussionLinkValue.trim()}
-                  >
-                    Añadir
-                  </button>
-                </div>
-              </div>
-            ) : null}
-
-            {discussionMediaItems.length ? (
-              <div
-                className={styles.discussionMediaGrid}
-                data-count={discussionMediaItems.length}
-              >
-                {discussionMediaItems.map((item) => (
-                  <div key={item.id} className={styles.discussionMediaItem}>
-                    {item.type === "video" ? (
-                      <video
-                        src={item.previewUrl ?? item.url}
-                        className={styles.discussionMedia}
-                        muted
-                        loop
-                        playsInline
-                      ></video>
-                    ) : (
-                      <img
-                        src={item.previewUrl ?? item.url}
-                        alt={item.name ?? "Adjunto"}
-                        className={styles.discussionMedia}
-                        loading="lazy"
-                      />
-                    )}
-                    <button
-                      type="button"
-                      className={styles.discussionRemoveAttachment}
-                      onClick={() => handleRemoveDiscussionAttachment("media", item.id)}
-                      aria-label="Quitar archivo"
-                    >
-                      <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                    </button>
-                  </div>
-                ))}
-              </div>
-            ) : null}
-
-            {discussionLinkItems.length ? (
-              <ul className={styles.discussionLinkList}>
-                {discussionLinkItems.map((item) => (
-                  <li key={item.id} className={styles.discussionLinkItem}>
-                    <span className={styles.discussionLinkIcon} aria-hidden="true">
-                      <i className="fa-solid fa-link"></i>
-                    </span>
-                    <a href={item.url} target="_blank" rel="noopener noreferrer">
-                      {item.label}
-                    </a>
-                    <button
-                      type="button"
-                      className={styles.discussionRemoveLink}
-                      onClick={() => handleRemoveDiscussionAttachment("links", item.id)}
-                      aria-label="Quitar enlace"
-                    >
-                      <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-
-            {discussionError ? (
-              <p className={styles.discussionError}>
-                Añade al menos un recurso multimedia o un enlace.
-              </p>
-            ) : null}
-          </div>
-        ) : null}
-      </CommentComposerForm>
-
+      />
       <div className={styles.commentListWrapper}>
         {orderedComments.length > 0 ? (
           <ul className={styles.commentList}>

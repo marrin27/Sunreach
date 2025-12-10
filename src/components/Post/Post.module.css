@@ -553,7 +553,7 @@
    Comment composer
    ======================================== */
 .commentComposer {
-  --comment-composer-horizontal-padding: 20px;
+  --comment-composer-horizontal-padding: 14px;
   --comment-composer-avatar-size: 42px;
   --comment-composer-body-gap: 10px;
   --comment-composer-footer-offset: calc(
@@ -646,7 +646,7 @@
   position: absolute;
   top: 0;
   left: var(--comment-composer-footer-offset);
-  right: var(--comment-composer-horizontal-padding);
+  right: 14px;
   height: 1px;
   background-color: var(--border-color);
   border-radius: 1px;
@@ -1012,16 +1012,20 @@
 
 .commentItem {
   display: flex;
+  align-items: flex-start;     /* Avatar y texto alineados arriba */
+  gap: 12px;                   /* Separación fija avatar-texto */
+  padding: 10px 14px;          /* Acolchado real de la tarjeta */
+  border-radius: 14px;         
   transition: background-color 0.18s ease;
   cursor: pointer;
 }
 
 .commentItem:hover {
-  background-color: rgba(15, 23, 42, 0.04); /* gris suave estilo Twitter/X */
+  background-color: rgba(15, 23, 42, 0.03); /* hover más sutil y limpio */
 }
 
 .commentItem:focus-visible {
-  background-color: rgba(37, 99, 235, 0.12);
+  background-color: rgba(37, 99, 235, 0.10);
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
   outline: none;
 }
@@ -1042,7 +1046,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
 }
 
 .commentMeta {
@@ -1163,11 +1167,9 @@
 .commentInteractiveArea {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin: -6px 0 2px;
-  padding: 10px 12px;
-  border-radius: 16px;
-  cursor: inherit;
+  gap: 6px;            /* Más compacto */
+  margin: 0;           /* Nada de márgenes negativos */
+  padding: 0;          /* Dejamos que el padding de .commentItem controle el espacio */
 }
 
 .commentInteractiveArea:focus-visible {
@@ -1180,7 +1182,7 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 10px;
 }
 
 .commentActionButton {
