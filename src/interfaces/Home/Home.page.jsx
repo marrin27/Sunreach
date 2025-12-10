@@ -203,6 +203,7 @@ export default function HomePage({
   const topicInputRefs = useRef({ inline: null, modal: null });
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
+  const [postConversationModes, setPostConversationModes] = useState({});
   // Referencia al contenedor desplazable principal para recordar la posición de lectura.
   const scrollContainerRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop);
@@ -231,6 +232,15 @@ export default function HomePage({
     posts.find((post) => post.id === commentComposerPostId) ?? null;
   const commentComposerPostRaw =
     postCollection.find((post) => post.id === commentComposerPostId) ?? null;
+  const resolveConversationMode = useCallback(
+    (postId) =>
+      postId && postConversationModes[postId] === "discursion"
+        ? "discursion"
+        : "comentarios",
+    [postConversationModes]
+  );
+  const selectedConversationMode = resolveConversationMode(selectedPostId);
+  const commentComposerMode = resolveConversationMode(commentComposerPostId);
 
   const followingProfileIndex = useMemo(() => {
     const index = new Map();
@@ -462,6 +472,17 @@ export default function HomePage({
     setCommentValue("");
   };
 
+  const handleConversationModeChange = useCallback((postId, mode) => {
+    if (!postId || !mode) {
+      return;
+    }
+
+    setPostConversationModes((current) => ({
+      ...current,
+      [postId]: mode === "discursion" ? "discursion" : "comentarios",
+    }));
+  }, []);
+
   const handleCloseCommentComposer = () => {
     setIsSubmittingComment(false);
     setCommentComposerPostId(null);
@@ -514,7 +535,11 @@ export default function HomePage({
   const handleSubmitComment = async (event) => {
     event.preventDefault();
 
-    const payload = normalizeCommentPayload(commentValue);
+    const payload = {
+      ...normalizeCommentPayload(commentValue),
+      mode: commentComposerMode,
+      intent: commentComposerMode === "discursion" ? "aclarar" : undefined,
+    };
     const trimmed = (payload.text ?? "").trim();
     if (!trimmed || !commentComposerPostRaw) {
       return;
@@ -1296,11 +1321,19 @@ export default function HomePage({
                   onBack={handleClosePostDetail}
                   backButtonAriaLabel="Volver al inicio"
                   showReplyButton={!isInlineComposerVisible}
+                  replyLabel={
+                    selectedConversationMode === "discursion"
+                      ? "Aportar revisión"
+                      : "Comentar"
+                  }
                   onReply={() => handleOpenCommentComposer(selectedPost)}
                   postComponentProps={{
                     onOpenReply: handleOpenCommentComposer,
                     inlineComposerRef,
                     onComposerVisibilityChange: setInlineComposerVisible,
+                    conversationMode: selectedConversationMode,
+                    onConversationModeChange: (mode) =>
+                      handleConversationModeChange(selectedPost?.id, mode),
                     inlineCommentValue,
                     onInlineCommentChange: setInlineCommentValue,
                     onInlineCommentSubmit: handleInlineCommentSubmit,
@@ -1343,6 +1376,10 @@ export default function HomePage({
                             onSelect={handleSelectPost}
                             onOpenReply={handleOpenCommentComposer}
                             onOpenProfile={handleProfileOpen}
+                            conversationMode={resolveConversationMode(post.id)}
+                            onConversationModeChange={(mode) =>
+                              handleConversationModeChange(post.id, mode)
+                            }
                           />
                         ))
                       ) : (
@@ -1389,6 +1426,21 @@ export default function HomePage({
       </div>
     </div>
   ) : null;
+
+  const isCommentDiscussionMode = commentComposerMode === "discursion";
+  const commentModalPlaceholder = isCommentDiscussionMode
+    ? "Comparte una discursión con evidencias..."
+    : "Escribe tu comentario...";
+  const commentModalAriaLabel = isCommentDiscussionMode
+    ? "Redacta una discursión con evidencias adjuntas"
+    : "Escribe tu comentario";
+  const commentModalSubmitLabel = isSubmittingComment
+    ? isCommentDiscussionMode
+      ? "Publicando..."
+      : "Enviando..."
+    : isCommentDiscussionMode
+      ? "Publicar revisión"
+      : "Responder";
 
   const commentComposerModal = isHomeActive && commentComposerPost ? (
     <div
@@ -1457,9 +1509,9 @@ export default function HomePage({
                   <textarea
                     value={commentValue}
                     onChange={(event) => setCommentValue(event.target.value)}
-                    placeholder="Escribe tu comentario..."
+                    placeholder={commentModalPlaceholder}
                     rows={1}
-                    aria-label="Escribe tu comentario"
+                    aria-label={commentModalAriaLabel}
                     className={styles.commentModalComposerTextarea}
                     onFocus={() => setIsCommentModalFocused(true)}
                     onBlur={() => setIsCommentModalFocused(false)}
@@ -1473,7 +1525,7 @@ export default function HomePage({
                 className={styles.commentModalPrimary}
                 disabled={!commentValue.trim() || isSubmittingComment}
               >
-                {isSubmittingComment ? "Enviando..." : "Responder"}
+                {commentModalSubmitLabel}
               </button>
             </div>
           </form>

@@ -272,6 +272,8 @@ export default function PostComments({
   comments = [],
   composerRef,
   onVisibilityChange,
+  initialConversationMode = "comentarios",
+  onConversationModeChange,
   value,
   onValueChange,
   onSubmit,
@@ -291,7 +293,9 @@ export default function PostComments({
   // Controla la pestaña activa para reordenar la conversación sin mutar el
   // array original que llega desde el feed.
   const [activeCommentOrder, setActiveCommentOrder] = useState("recientes");
-  const [conversationMode, setConversationMode] = useState("comentarios");
+  const [conversationMode, setConversationMode] = useState(
+    initialConversationMode === "discursion" ? "discursion" : "comentarios"
+  );
   const [discussionIntent, setDiscussionIntent] = useState("aclarar");
   const [discussionMediaItems, setDiscussionMediaItems] = useState([]);
   const [discussionLinkItems, setDiscussionLinkItems] = useState([]);
@@ -377,6 +381,19 @@ export default function PostComments({
   useEffect(() => {
     setCommentReactions(buildReactionState(comments));
   }, [comments]);
+
+  useEffect(() => {
+    if (!initialConversationMode) return;
+    setConversationMode(
+      initialConversationMode === "discursion" ? "discursion" : "comentarios"
+    );
+  }, [initialConversationMode]);
+
+  useEffect(() => {
+    if (typeof onConversationModeChange === "function") {
+      onConversationModeChange(conversationMode);
+    }
+  }, [conversationMode, onConversationModeChange]);
 
   useEffect(() => {
     if (!initialCommentId) {

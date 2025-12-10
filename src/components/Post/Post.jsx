@@ -37,6 +37,8 @@ export default function Post({
   onInlineCommentSubmit,
   isInlineCommentSubmitting = false,
   onOpenProfile,
+  conversationMode = "comentarios",
+  onConversationModeChange,
 }) {
   const isInteractive = typeof onSelect === "function";
   const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
@@ -341,6 +343,8 @@ export default function Post({
             initialCommentId={initialCommentId}
             composerRef={inlineComposerRef}
             onVisibilityChange={onComposerVisibilityChange}
+            initialConversationMode={conversationMode}
+            onConversationModeChange={onConversationModeChange}
             value={inlineCommentValue}
             onValueChange={onInlineCommentChange}
             onSubmit={onInlineCommentSubmit}
@@ -367,6 +371,8 @@ export default function Post({
             comments: post.comments ?? [],
             composerRef: inlineComposerRef,
             onVisibilityChange: onComposerVisibilityChange,
+            initialConversationMode: conversationMode,
+            onConversationModeChange,
             value: inlineCommentValue,
             onValueChange: onInlineCommentChange,
             onSubmit: onInlineCommentSubmit,
