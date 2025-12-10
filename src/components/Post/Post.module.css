@@ -483,10 +483,6 @@
 
 .commentModeToggleIcon {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
   color: #2563eb;
   font-size: 16px;
   transition: color 0.2s ease;

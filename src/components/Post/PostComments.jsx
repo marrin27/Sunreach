@@ -1265,7 +1265,7 @@ export default function PostComments({
                 {isDiscussionMode ? "Discursión" : "Comentarios"}
               </span>
               <i
-                className={`fa-solid fa-up-down ${styles.commentModeToggleIcon}`}
+                className={`fa-solid fa-right-left ${styles.commentModeToggleIcon}`}
                 aria-hidden="true"
               ></i>
             </button>
