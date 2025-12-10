@@ -984,9 +984,36 @@ export default function PostComments({
             <>
               <div className={styles.discussionFooterRow}>
                 <div className={styles.discussionToolbar}>
-                  {/* icono imagen */}
-                  {/* input file */}
-                  {/* icono enlace */}
+                 <button
+                  type="button"
+                  className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`}
+                  onClick={handleDiscussionAddMediaClick}
+                  title="Añadir imagen o vídeo"
+                  aria-label="Añadir imagen o vídeo"
+              >
+                  <i className="fa-regular fa-image" aria-hidden="true"></i>
+              </button>
+
+              <input
+                  ref={discussionFileInputRef}
+                  type="file"
+                  accept="image/*,video/*"
+                  multiple
+                  className={styles.hiddenInput}
+                  onChange={handleDiscussionFilesSelected}
+                  tabIndex={-1}
+              />
+
+              <button
+                  type="button"
+                  className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`}
+                  onClick={handleToggleDiscussionLinkInput}
+                  title="Añadir enlace"
+                  aria-label="Añadir enlace"
+                  aria-pressed={isAddingDiscussionLink}
+              >
+                  <i className="fa-solid fa-link" aria-hidden="true"></i>
+              </button>
                 </div>
 
                 <div className={styles.discussionToggleGroup}>
