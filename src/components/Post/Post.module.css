@@ -1006,9 +1006,25 @@
   list-style: none;
 }
 
+/* ========================================
+   Hover para tarjeta completa de comentario
+   ======================================== */
+
 .commentItem {
-  display: flex;
-  gap: 16px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  transition: background-color 0.18s ease;
+  cursor: pointer;
+}
+
+.commentItem:hover {
+  background-color: rgba(15, 23, 42, 0.04); /* gris suave estilo Twitter/X */
+}
+
+.commentItem:focus-visible {
+  background-color: rgba(37, 99, 235, 0.12);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+  outline: none;
 }
 
 .commentAvatarButton {
@@ -1152,12 +1168,7 @@
   margin: -6px 0 2px;
   padding: 10px 12px;
   border-radius: 16px;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.commentInteractiveArea:hover {
-  background-color: rgba(15, 23, 42, 0.04);
+  cursor: inherit;
 }
 
 .commentInteractiveArea:focus-visible {
