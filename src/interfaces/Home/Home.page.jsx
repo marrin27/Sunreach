@@ -542,10 +542,15 @@ export default function HomePage({
   const handleSubmitComment = async (event) => {
     event.preventDefault();
 
+    // Nuevo: respetar el modo actual del post
+    const currentMode =
+      commentComposerMode === "discursion" ? "discursion" : "comentarios";
+
     const payload = {
       ...normalizeCommentPayload(commentValue),
-      mode: "comentarios",
+      mode: currentMode,
     };
+
     const trimmed = (payload.text ?? "").trim();
     if (!trimmed || !commentComposerPostRaw) {
       return;
@@ -1434,9 +1439,20 @@ export default function HomePage({
     </div>
   ) : null;
 
-  const commentModalPlaceholder = "Escribe un comentario público...";
-  const commentModalAriaLabel = "Escribe tu comentario";
-  const commentModalSubmitLabel = isSubmittingComment ? "Comentando..." : "Comentar";
+  const isDiscussionComment = commentComposerMode === "discursion";
+
+  const commentModalPlaceholder = isDiscussionComment
+    ? "Comparte una discursión con pruebas visibles..."
+    : "Escribe un comentario público...";
+
+  const commentModalAriaLabel = isDiscussionComment
+    ? "Añade una discursión con evidencias"
+    : "Escribe tu comentario";
+
+  const commentModalSubmitLabel = isDiscussionComment
+    ? (isSubmittingComment ? "Publicando revisión..." : "Publicar revisión")
+    : (isSubmittingComment ? "Comentando..." : "Comentar");
+
 
   const commentComposerModal = isHomeActive && commentComposerPost ? (
     <div
@@ -1453,8 +1469,10 @@ export default function HomePage({
       >
         <header className={styles.commentModalHeader}>
           <span id="comment-modal-title" className={styles.commentModalTitle}>
-            Responder a {commentComposerPost.displayName}
+            {isDiscussionComment ? "Aportar revisión a " : "Responder a "}
+            {commentComposerPost.displayName}
           </span>
+
           <IconButton
             className={styles.commentModalClose}
             icon="fa-solid fa-xmark"
