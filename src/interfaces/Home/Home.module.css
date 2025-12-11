@@ -1029,32 +1029,27 @@
 }
 
 .commentModalComposer {
-  --comment-modal-horizontal-padding: 20px;
-  --comment-modal-avatar-size: 42px;
-  --comment-modal-body-gap: 10px;
-  --comment-modal-footer-offset: calc(
-    var(--comment-modal-horizontal-padding) + var(--comment-modal-avatar-size) +
-      var(--comment-modal-body-gap)
+  --composer-horizontal-padding: 20px;
+  --composer-avatar-size: 42px;
+  --composer-body-gap: 10px;
+  --composer-footer-offset: calc(
+    var(--composer-horizontal-padding) + var(--composer-avatar-size) +
+      var(--composer-body-gap)
   );
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  padding: 12px 0;
+  padding: 12px 0 18px;
   border-top: 1px solid var(--border-color);
 }
 
 .commentModalComposerBody {
   display: flex;
   align-items: flex-start;
-  gap: var(--comment-modal-body-gap);
-  padding: 6px var(--comment-modal-horizontal-padding) 2px;
+  gap: var(--composer-body-gap);
+  padding: 8px var(--composer-horizontal-padding) 4px;
 }
 
 .commentModalComposerAvatar {
-  width: var(--comment-modal-avatar-size);
-  height: var(--comment-modal-avatar-size);
-  background: linear-gradient(135deg, #2563eb, #2563eb);
-  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.2);
+  width: var(--composer-avatar-size);
+  height: var(--composer-avatar-size);
 }
 
 .commentModalComposerFields {
@@ -1093,8 +1088,7 @@
   justify-content: flex-start;
   gap: 12px;
   flex-wrap: wrap;
-  padding: 6px var(--comment-modal-horizontal-padding) 0
-    var(--comment-modal-footer-offset);
+  padding: 6px var(--composer-horizontal-padding) 0 var(--composer-footer-offset);
   transition: padding-top 0.2s ease;
 }
 
@@ -1102,8 +1096,8 @@
   content: "";
   position: absolute;
   top: 0;
-  left: var(--comment-modal-footer-offset);
-  right: var(--comment-modal-horizontal-padding);
+  left: var(--composer-footer-offset);
+  right: var(--composer-horizontal-padding);
   height: 1px;
   background-color: var(--border-color);
   border-radius: 1px;
@@ -1153,7 +1147,7 @@
 .commentModalToolbar {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 4px;
 }
 
 .commentModalSwitchButton {

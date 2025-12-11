@@ -1576,11 +1576,11 @@ export default function HomePage({
   ];
 
   const commentModalPlaceholder = isDiscussionComment
-    ? "Comparte una discursión con pruebas visibles..."
+    ? "Comparte una discusión con pruebas visibles..."
     : "Escribe un comentario público...";
 
   const commentModalAriaLabel = isDiscussionComment
-    ? "Añade una discursión con evidencias"
+    ? "Añade una discusión con evidencias"
     : "Escribe tu comentario";
 
   const commentModalSubmitLabel = isDiscussionComment
@@ -1640,38 +1640,44 @@ export default function HomePage({
             </div>
           </div>
           <form
-            className={`${styles.commentModalComposer} ${
-              isCommentModalFocused ? styles.commentModalComposerFocused : ""
+            className={`${styles.composer} ${styles.composerModal} ${
+              styles.commentModalComposer
+            } ${
+              isCommentModalFocused ? styles.composerFocused : ""
             }`.trim()}
             onSubmit={handleSubmitComment}
           >
-            <div className={styles.commentModalComposerBody}>
+            <div
+              className={`${styles.composerBody} ${styles.commentModalComposerBody}`.trim()}
+            >
               <span
-                className={`${styles.commentModalAvatar} ${styles.commentModalComposerAvatar}`}
+                className={`${styles.composerAvatar} ${styles.commentModalComposerAvatar}`}
                 aria-hidden="true"
               >
                 {CURRENT_USER.initials}
               </span>
-              <div className={styles.commentModalComposerFields}>
-                <label className={styles.commentModalComposerField}>
+              <div className={`${styles.composerFields} ${styles.commentModalComposerFields}`}>
+                <label className={`${styles.composerField} ${styles.commentModalComposerField}`}>
                   <textarea
                     value={commentValue}
                     onChange={(event) => setCommentValue(event.target.value)}
                     placeholder={commentModalPlaceholder}
                     rows={1}
                     aria-label={commentModalAriaLabel}
-                    className={styles.commentModalComposerTextarea}
+                    className={`${styles.composerTextarea} ${styles.commentModalComposerTextarea}`}
                     onFocus={() => setIsCommentModalFocused(true)}
                     onBlur={() => setIsCommentModalFocused(false)}
                   ></textarea>
                 </label>
               </div>
             </div>
-            <div className={styles.commentModalComposerFooter}>
+            <div
+              className={`${styles.composerFooter} ${styles.commentModalComposerFooter}`.trim()}
+            >
               {isDiscussionComment ? (
                 <>
                   <div className={styles.commentModalDiscussionRow}>
-                    <div className={styles.commentModalToolbar}>
+                    <div className={styles.composerToolbar}>
                       <button
                         type="button"
                         className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
@@ -1834,7 +1840,7 @@ export default function HomePage({
               <div className={styles.commentModalComposerActions}>
                 <button
                   type="submit"
-                  className={styles.commentModalPrimary}
+                  className={`${styles.composerSubmit} ${styles.commentModalPrimary}`.trim()}
                   disabled={
                     !commentValue.trim() ||
                     isSubmittingComment ||
