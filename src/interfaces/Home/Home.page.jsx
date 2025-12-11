@@ -1729,6 +1729,20 @@ export default function HomePage({
                         );
                       })}
                     </div>
+
+                    <div className={styles.commentModalComposerActions}>
+                      <button
+                        type="submit"
+                        className={`${styles.composerSubmit} ${styles.commentModalPrimary}`.trim()}
+                        disabled={
+                          !commentValue.trim() ||
+                          isSubmittingComment ||
+                          (isDiscussionComment && !hasCommentDiscussionEvidence)
+                        }
+                      >
+                        {commentModalSubmitLabel}
+                      </button>
+                    </div>
                   </div>
 
                   <div className={styles.commentModalFields}>
@@ -1837,19 +1851,21 @@ export default function HomePage({
                   </div>
                 </>
               ) : null}
-              <div className={styles.commentModalComposerActions}>
-                <button
-                  type="submit"
-                  className={`${styles.composerSubmit} ${styles.commentModalPrimary}`.trim()}
-                  disabled={
-                    !commentValue.trim() ||
-                    isSubmittingComment ||
-                    (isDiscussionComment && !hasCommentDiscussionEvidence)
-                  }
-                >
-                  {commentModalSubmitLabel}
-                </button>
-              </div>
+              {!isDiscussionComment ? (
+                <div className={styles.commentModalComposerActions}>
+                  <button
+                    type="submit"
+                    className={`${styles.composerSubmit} ${styles.commentModalPrimary}`.trim()}
+                    disabled={
+                      !commentValue.trim() ||
+                      isSubmittingComment ||
+                      (isDiscussionComment && !hasCommentDiscussionEvidence)
+                    }
+                  >
+                    {commentModalSubmitLabel}
+                  </button>
+                </div>
+              ) : null}
             </div>
           </form>
         </div>

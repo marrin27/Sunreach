@@ -1157,10 +1157,10 @@
   gap: 8px;
   height: 34px;
   padding: 0 12px;
-  border-radius: 999px;
+  border-radius: 12px;
   border: 1px solid rgba(148, 163, 184, 0.4);
-  background-color: #f8fafc;
-  color: #475569;
+  background-color: rgba(148, 163, 184, 0.12);
+  color: #334155;
   cursor: pointer;
   font-weight: 600;
   transition: background-color 0.2s ease, color 0.2s ease,
