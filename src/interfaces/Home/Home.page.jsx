@@ -529,45 +529,14 @@ export default function HomePage({
     setCommentDiscussionError(false);
   };
 
-  const handleConversationModeChange = useCallback((postId, mode) => {
-    if (!postId || !mode) {
-      return;
-    }
+  const handleCloseCommentComposer = useCallback(() => {
+  setIsSubmittingComment(false);
+  setCommentComposerPostId(null);
+  setCommentValue("");
+  setIsCommentModalFocused(false);
+  resetCommentDiscussionDraft();
+}, [resetCommentDiscussionDraft]);
 
-    setPostConversationModes((current) => ({
-      ...current,
-      [postId]: mode === "discursion" ? "discursion" : "comentarios",
-    }));
-  }, []);
-
-  const handleToggleCommentComposerMode = () => {
-    if (!commentComposerPostId) {
-      return;
-    }
-
-    const nextMode = commentComposerMode === "discursion" ? "comentarios" : "discursion";
-    handleConversationModeChange(commentComposerPostId, nextMode);
-    setCommentDiscussionError(false);
-  };
-
-  const handleConversationModeChange = useCallback((postId, mode) => {
-    if (!postId || !mode) {
-      return;
-    }
-
-    setPostConversationModes((current) => ({
-      ...current,
-      [postId]: mode === "discursion" ? "discursion" : "comentarios",
-    }));
-  }, []);
-
-  const handleCloseCommentComposer = () => {
-    setIsSubmittingComment(false);
-    setCommentComposerPostId(null);
-    setCommentValue("");
-    setIsCommentModalFocused(false);
-    resetCommentDiscussionDraft();
-  };
 
   const primarySidebarSections = new Set([
     "Inicio",
@@ -981,12 +950,13 @@ export default function HomePage({
     onNavigateSection?.("Siguiendo");
   };
 
-  useEffect(() => {
-    if (!isHomeActive) {
-      setSelectedPostId(null);
-      handleCloseCommentComposer();
-    }
-  }, [isHomeActive]);
+ useEffect(() => {
+  if (!isHomeActive) {
+    setSelectedPostId(null);
+    handleCloseCommentComposer();
+  }
+}, [isHomeActive, handleCloseCommentComposer]);
+
 
   useEffect(() => {
     setInlineCommentValue("");
