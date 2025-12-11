@@ -1135,6 +1135,57 @@
   margin-left: auto;
 }
 
+.commentModalDiscussionSwitch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.commentModalSwitchButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background-color: #f8fafc;
+  color: #475569;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.commentModalSwitchButton:hover,
+.commentModalSwitchButton:focus-visible {
+  color: #2563eb;
+  background-color: rgba(148, 163, 184, 0.15);
+  border-color: rgba(148, 163, 184, 0.6);
+  outline: none;
+}
+
+.commentModalSwitchButtonActive {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.22);
+}
+
+.commentModalSwitchButtonActive:hover,
+.commentModalSwitchButtonActive:focus-visible {
+  background: #1d4ed8;
+  color: #ffffff;
+  border-color: #1d4ed8;
+}
+
+.commentModalSwitchLabel {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .commentModalPrimary {
   padding: 10px 22px;
   border: none;

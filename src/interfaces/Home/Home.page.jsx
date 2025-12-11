@@ -188,6 +188,8 @@ export default function HomePage({
   const [selectedPostId, setSelectedPostId] = useState(null);
   const [commentComposerPostId, setCommentComposerPostId] = useState(null);
   const [commentValue, setCommentValue] = useState("");
+  const [commentDiscussionIntent, setCommentDiscussionIntent] =
+    useState("aclarar");
   const inlineComposerRef = useRef(null);
   const composerTextareaRefs = useRef({ inline: null, modal: null });
   const [inlineCommentValue, setInlineCommentValue] = useState("");
@@ -258,6 +260,12 @@ export default function HomePage({
       setConversationModeForPost(commentComposerPostId, "comentarios");
     }
   }, [commentComposerMode, commentComposerPostId, setConversationModeForPost]);
+
+  useEffect(() => {
+    if (commentComposerMode !== "discursion") {
+      setCommentDiscussionIntent("aclarar");
+    }
+  }, [commentComposerMode]);
 
   const followingProfileIndex = useMemo(() => {
     const index = new Map();
@@ -487,6 +495,7 @@ export default function HomePage({
 
     setCommentComposerPostId(post.id);
     setCommentValue("");
+    setCommentDiscussionIntent("aclarar");
   };
 
   const handleCloseCommentComposer = useCallback(() => {
@@ -494,6 +503,7 @@ export default function HomePage({
     setCommentComposerPostId(null);
     setCommentValue("");
     setIsCommentModalFocused(false);
+    setCommentDiscussionIntent("aclarar");
   }, []);
 
 
@@ -545,10 +555,12 @@ export default function HomePage({
     // Nuevo: respetar el modo actual del post
     const currentMode =
       commentComposerMode === "discursion" ? "discursion" : "comentarios";
+    const isDiscussionModeActive = currentMode === "discursion";
 
     const payload = {
       ...normalizeCommentPayload(commentValue),
       mode: currentMode,
+      intent: isDiscussionModeActive ? commentDiscussionIntent : undefined,
     };
 
     const trimmed = (payload.text ?? "").trim();
@@ -1440,6 +1452,10 @@ export default function HomePage({
   ) : null;
 
   const isDiscussionComment = commentComposerMode === "discursion";
+  const discussionIntentOptions = [
+    { id: "aclarar", label: "Aclarar", icon: "fa-regular fa-lightbulb" },
+    { id: "refutar", label: "Refutar", icon: "fa-regular fa-circle-xmark" },
+  ];
 
   const commentModalPlaceholder = isDiscussionComment
     ? "Comparte una discursión con pruebas visibles..."
@@ -1534,7 +1550,35 @@ export default function HomePage({
               </div>
             </div>
             <div className={styles.commentModalComposerFooter}>
-              <div className={styles.commentModalComposerMeta}></div>
+              <div className={styles.commentModalComposerMeta}>
+                {isDiscussionComment ? (
+                  <div
+                    className={styles.commentModalDiscussionSwitch}
+                    role="group"
+                    aria-label="Elegir tipo de revisión"
+                  >
+                    {discussionIntentOptions.map((option) => {
+                      const isActive = commentDiscussionIntent === option.id;
+                      return (
+                        <button
+                          key={option.id}
+                          type="button"
+                          className={`${styles.commentModalSwitchButton} ${
+                            isActive ? styles.commentModalSwitchButtonActive : ""
+                          }`.trim()}
+                          onClick={() => setCommentDiscussionIntent(option.id)}
+                          aria-pressed={isActive}
+                        >
+                          <i className={option.icon} aria-hidden="true"></i>
+                          <span className={styles.commentModalSwitchLabel}>
+                            {option.label}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : null}
+              </div>
               <div className={styles.commentModalComposerActions}>
                 <button
                   type="submit"
