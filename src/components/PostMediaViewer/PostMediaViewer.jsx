@@ -349,6 +349,8 @@ export function PostMediaViewer({
                 comments={commentComposerProps.comments ?? post.comments ?? []}
                 composerRef={commentComposerProps.composerRef}
                 onVisibilityChange={commentComposerProps.onVisibilityChange}
+                initialConversationMode={commentComposerProps.initialConversationMode}
+                onConversationModeChange={commentComposerProps.onConversationModeChange}
                 value={commentComposerProps.value}
                 onValueChange={commentComposerProps.onValueChange}
                 onSubmit={commentComposerProps.onSubmit}
