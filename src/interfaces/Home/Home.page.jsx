@@ -1571,7 +1571,7 @@ export default function HomePage({
 
   const isCommentDiscussionMode = commentComposerMode === "discursion";
   const commentModalPlaceholder = isCommentDiscussionMode
-    ? "Comparte una discursión con evidencias..."
+    ? "Comparte una discursión con pruebas visibles..."
     : "Escribe tu comentario...";
   const commentModalAriaLabel = isCommentDiscussionMode
     ? "Redacta una discursión con evidencias adjuntas"
@@ -1657,32 +1657,6 @@ export default function HomePage({
                   aria-hidden="true"
                 ></i>
               </button>
-
-              {isCommentDiscussionMode ? (
-                <div
-                  className={styles.commentModalIntentGroup}
-                  role="group"
-                  aria-label="Elegir tipo de discursión"
-                >
-                  {[{ id: "aclarar", label: "Aclarar" }, { id: "refutar", label: "Refutar" }].map(
-                    (option) => (
-                      <button
-                        key={option.id}
-                        type="button"
-                        className={`${styles.commentModalIntentButton} ${
-                          commentDiscussionIntent === option.id
-                            ? styles.commentModalIntentButtonActive
-                            : ""
-                        }`.trim()}
-                        onClick={() => setCommentDiscussionIntent(option.id)}
-                        aria-pressed={commentDiscussionIntent === option.id}
-                      >
-                        {option.label}
-                      </button>
-                    )
-                  )}
-                </div>
-              ) : null}
             </div>
             <div className={styles.commentModalComposerBody}>
               <span
@@ -1708,7 +1682,7 @@ export default function HomePage({
             </div>
             {isCommentDiscussionMode ? (
               <div className={styles.commentModalDiscussionArea}>
-                <div className={styles.commentModalToolbarRow}>
+                <div className={styles.commentModalDiscussionRow}>
                   <div className={styles.commentModalToolbar}>
                     <button
                       type="button"
@@ -1738,6 +1712,34 @@ export default function HomePage({
                     >
                       <i className="fa-solid fa-link" aria-hidden="true"></i>
                     </button>
+                  </div>
+                  <div
+                    className={styles.commentModalIntentSwitch}
+                    role="group"
+                    aria-label="Elegir tipo de discursión"
+                  >
+                    {[
+                      { id: "aclarar", label: "Aclarar", icon: "fa-regular fa-lightbulb" },
+                      { id: "refutar", label: "Refutar", icon: "fa-regular fa-circle-xmark" },
+                    ].map((option) => (
+                      <button
+                        key={option.id}
+                        type="button"
+                        className={`${styles.commentModalIntentButton} ${
+                          commentDiscussionIntent === option.id
+                            ? styles.commentModalIntentButtonActive
+                            : ""
+                        }`.trim()}
+                        onClick={() => setCommentDiscussionIntent(option.id)}
+                        aria-pressed={commentDiscussionIntent === option.id}
+                      >
+                        <i
+                          className={`${option.icon} ${styles.commentModalIntentIcon}`}
+                          aria-hidden="true"
+                        ></i>
+                        <span className={styles.commentModalIntentLabel}>{option.label}</span>
+                      </button>
+                    ))}
                   </div>
                 </div>
 
