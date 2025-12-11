@@ -240,6 +240,18 @@ export default function HomePage({
     [postConversationModes]
   );
   const selectedConversationMode = resolveConversationMode(selectedPostId);
+
+  const setConversationModeForPost = useCallback((postId, mode) => {
+    if (!postId || !mode) {
+      return;
+    }
+
+    setPostConversationModes((current) => ({
+      ...current,
+      [postId]: mode === "discursion" ? "discursion" : "comentarios",
+    }));
+  }, []);
+
   const commentComposerMode = resolveConversationMode(commentComposerPostId);
   useEffect(() => {
     if (commentComposerMode !== "discursion") {
@@ -476,17 +488,6 @@ export default function HomePage({
     setCommentComposerPostId(post.id);
     setCommentValue("");
   };
-
-  const setConversationModeForPost = useCallback((postId, mode) => {
-    if (!postId || !mode) {
-      return;
-    }
-
-    setPostConversationModes((current) => ({
-      ...current,
-      [postId]: mode === "discursion" ? "discursion" : "comentarios",
-    }));
-  }, []);
 
   const handleCloseCommentComposer = useCallback(() => {
     setIsSubmittingComment(false);
