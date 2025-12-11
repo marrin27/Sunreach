@@ -538,6 +538,10 @@ export default function PostComments({
     setDiscussionError(false);
   };
 
+  const handleDiscussionLinkValueChange = (event) => {
+    setDiscussionLinkValue(event.target.value);
+  };
+
   const handleAddDiscussionLink = () => {
     if (!discussionLinkValue.trim()) return;
 
@@ -1063,7 +1067,30 @@ export default function PostComments({
               <div className={styles.discussionFields}>
                 {isAddingDiscussionLink ? (
                   <div className={styles.discussionLinkInputRow}>
-                    {/* input url + botones añadir/cancelar */}
+                    <input
+                      type="url"
+                      value={discussionLinkValue}
+                      onChange={handleDiscussionLinkValueChange}
+                      placeholder="Pega un enlace comprobable"
+                      aria-label="Introduce un enlace de referencia"
+                    />
+                    <div className={styles.discussionLinkActions}>
+                      <button
+                        type="button"
+                        className={styles.discussionLinkCancel}
+                        onClick={handleToggleDiscussionLinkInput}
+                      >
+                        Cancelar
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.discussionLinkConfirm}
+                        onClick={handleAddDiscussionLink}
+                        disabled={!discussionLinkValue.trim()}
+                      >
+                        Añadir
+                      </button>
+                    </div>
                   </div>
                 ) : null}
 
@@ -1072,13 +1099,71 @@ export default function PostComments({
                     className={styles.discussionMediaGrid}
                     data-count={discussionMediaItems.length}
                   >
-                    {/* grid de media */}
+                    {discussionMediaItems.map((item) => (
+                      <figure
+                        key={item.id}
+                        className={styles.discussionMediaItem}
+                        aria-label={item.name ?? "Adjunto"}
+                      >
+                        {item.type === "video" ? (
+                          <video
+                            src={item.previewUrl || item.url}
+                            className={styles.discussionMedia}
+                            controls
+                            playsInline
+                          ></video>
+                        ) : (
+                          <img
+                            src={item.previewUrl || item.url}
+                            alt={item.name ?? "Adjunto"}
+                            className={styles.discussionMedia}
+                            loading="lazy"
+                          />
+                        )}
+                        <button
+                          type="button"
+                          className={styles.discussionRemoveAttachment}
+                          onClick={() =>
+                            handleRemoveDiscussionAttachment("media", item.id)
+                          }
+                          aria-label={`Eliminar ${
+                            item.type === "video" ? "video" : "imagen"
+                          } adjunta`}
+                        >
+                          <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                        </button>
+                      </figure>
+                    ))}
                   </div>
                 ) : null}
 
                 {discussionLinkItems.length ? (
                   <ul className={styles.discussionLinkList}>
-                    {/* enlaces añadidos */}
+                    {discussionLinkItems.map((item) => (
+                      <li key={item.id} className={styles.discussionLinkItem}>
+                        <i
+                          className={`fa-solid fa-link ${styles.discussionLinkIcon}`}
+                          aria-hidden="true"
+                        ></i>
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {item.label ?? item.url}
+                        </a>
+                        <button
+                          type="button"
+                          className={styles.discussionRemoveLink}
+                          onClick={() =>
+                            handleRemoveDiscussionAttachment("link", item.id)
+                          }
+                          aria-label="Eliminar enlace"
+                        >
+                          <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                        </button>
+                      </li>
+                    ))}
                   </ul>
                 ) : null}
 
