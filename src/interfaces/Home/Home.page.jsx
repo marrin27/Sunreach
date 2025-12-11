@@ -529,6 +529,38 @@ export default function HomePage({
     setCommentDiscussionError(false);
   };
 
+  const handleConversationModeChange = useCallback((postId, mode) => {
+    if (!postId || !mode) {
+      return;
+    }
+
+    setPostConversationModes((current) => ({
+      ...current,
+      [postId]: mode === "discursion" ? "discursion" : "comentarios",
+    }));
+  }, []);
+
+  const handleToggleCommentComposerMode = () => {
+    if (!commentComposerPostId) {
+      return;
+    }
+
+    const nextMode = commentComposerMode === "discursion" ? "comentarios" : "discursion";
+    handleConversationModeChange(commentComposerPostId, nextMode);
+    setCommentDiscussionError(false);
+  };
+
+  const handleConversationModeChange = useCallback((postId, mode) => {
+    if (!postId || !mode) {
+      return;
+    }
+
+    setPostConversationModes((current) => ({
+      ...current,
+      [postId]: mode === "discursion" ? "discursion" : "comentarios",
+    }));
+  }, []);
+
   const handleCloseCommentComposer = () => {
     setIsSubmittingComment(false);
     setCommentComposerPostId(null);
