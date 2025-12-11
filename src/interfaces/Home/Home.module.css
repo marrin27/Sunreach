@@ -1039,112 +1039,8 @@
   display: flex;
   flex-direction: column;
   gap: 0;
-  padding: 8px 0 0;
+  padding: 12px 0;
   border-top: 1px solid var(--border-color);
-}
-
-.commentModalComposerHeader {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 10px;
-  padding: 0 var(--comment-modal-horizontal-padding);
-}
-
-.commentModalModeToggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--border-color);
-  background: #f8fafc;
-  color: #0f172a;
-  cursor: pointer;
-  font-weight: 600;
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-}
-
-.commentModalModeToggle:hover,
-.commentModalModeToggle:focus-visible {
-  outline: none;
-  border-color: rgba(37, 99, 235, 0.45);
-  color: #1d4ed8;
-}
-
-.commentModalModeToggleActive {
-  background: rgba(37, 99, 235, 0.12);
-  border-color: rgba(37, 99, 235, 0.35);
-  color: #1d4ed8;
-}
-
-.commentModalModeLabel {
-  font-size: 0.95rem;
-}
-
-.commentModalModeIcon {
-  font-size: 0.9rem;
-}
-
-.commentModalDiscussionRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.commentModalIntentSwitch {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.commentModalIntentButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 12px;
-  height: 34px;
-  border-radius: 999px;
-  border: 1px solid #e2e8f0;
-  background: #ffffff;
-  cursor: pointer;
-  color: #475569;
-  font-weight: 700;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.commentModalIntentButton:hover,
-.commentModalIntentButton:focus-visible {
-  background: #f8fafc;
-  border-color: rgba(37, 99, 235, 0.45);
-  color: #1d4ed8;
-  outline: none;
-}
-
-.commentModalIntentButtonActive {
-  background: #2563eb;
-  color: #ffffff;
-  border-color: #2563eb;
-  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.22);
-}
-
-.commentModalIntentButtonActive:hover,
-.commentModalIntentButtonActive:focus-visible {
-  background: #1d4ed8;
-  border-color: #1d4ed8;
-  color: #ffffff;
-}
-
-.commentModalIntentIcon {
-  font-size: 1rem;
-}
-
-.commentModalIntentLabel {
-  font-weight: 700;
 }
 
 .commentModalComposerBody {
@@ -1193,9 +1089,10 @@
 .commentModalComposerFooter {
   position: relative;
   display: flex;
-  align-items: center;
-  justify-content: flex-end;
+  align-items: flex-start;
+  justify-content: flex-start;
   gap: 12px;
+  flex-wrap: wrap;
   padding: 6px var(--comment-modal-horizontal-padding) 0
     var(--comment-modal-footer-offset);
   transition: padding-top 0.2s ease;
@@ -1224,6 +1121,20 @@
   padding-top: 12px;
 }
 
+.commentModalComposerMeta {
+  flex: 1;
+  min-width: 0;
+  color: #475569;
+  font-size: 0.92rem;
+}
+
+.commentModalComposerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
 .commentModalPrimary {
   padding: 10px 22px;
   border: none;
@@ -1246,168 +1157,6 @@
   cursor: not-allowed;
 }
 
-.commentModalDiscussionArea {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 8px var(--comment-modal-horizontal-padding) 0
-    var(--comment-modal-horizontal-padding);
-}
-
-.commentModalToolbar {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.commentModalActionButton {
-  width: 34px;
-  height: 34px;
-  border-radius: 999px;
-  border: 1px solid rgba(148, 163, 184, 0.4);
-  background-color: rgba(148, 163, 184, 0.12);
-  color: #475569;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.commentModalActionButton:hover,
-.commentModalActionButton:focus-visible {
-  color: #2563eb;
-  background-color: rgba(148, 163, 184, 0.2);
-  border-color: rgba(148, 163, 184, 0.6);
-  outline: none;
-}
-
-.commentModalActionButtonRequired {
-  border: 1px solid #2563eb;
-  background-color: #ffffff;
-  color: #2563eb;
-}
-
-.commentModalLinkInputRow {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  padding: 4px 10px;
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  background: #f8fafc;
-}
-
-.commentModalLinkInputRow input {
-  flex: 1;
-  border: none;
-  background: transparent;
-  font: inherit;
-  color: #0f172a;
-  padding: 8px 0;
-}
-
-.commentModalLinkInputRow input:focus {
-  outline: none;
-}
-
-.commentModalLinkActions {
-  display: inline-flex;
-  gap: 8px;
-}
-
-.commentModalLinkCancel,
-.commentModalLinkConfirm {
-  padding: 8px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--border-color);
-  background: #fff;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-.commentModalLinkConfirm {
-  background: #2563eb;
-  color: #fff;
-  border-color: #2563eb;
-}
-
-.commentModalMediaGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 10px;
-}
-
-.commentModalMediaItem {
-  position: relative;
-  overflow: hidden;
-  border-radius: 12px;
-  background: #0f172a;
-}
-
-.commentModalMedia {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.commentModalRemoveAttachment {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: none;
-  background: rgba(15, 23, 42, 0.65);
-  color: #fff;
-  cursor: pointer;
-}
-
-.commentModalLinkList {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.commentModalLinkItem {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 10px;
-  align-items: center;
-  padding: 10px 12px;
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  background: #f8fafc;
-}
-
-.commentModalLinkIcon {
-  color: #1d4ed8;
-}
-
-.commentModalRemoveLink {
-  border: none;
-  background: transparent;
-  color: #ef4444;
-  cursor: pointer;
-}
-
-.commentModalHelperRow {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  color: #475569;
-}
-
-.commentModalHelper {
-  font-size: 0.9rem;
-}
-
-.commentModalError {
-  color: #b91c1c;
-  font-weight: 600;
-}
 
 /* ========================================
    Responsive adjustments
