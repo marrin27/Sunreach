@@ -1139,8 +1139,7 @@
 .commentModalDiscussionRow {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
@@ -1156,11 +1155,11 @@
   justify-content: center;
   gap: 8px;
   height: 34px;
-  padding: 0 12px;
-  border-radius: 12px;
-  border: 1px solid rgba(148, 163, 184, 0.4);
-  background-color: rgba(148, 163, 184, 0.12);
-  color: #334155;
+  padding: 6px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f1f5f9;
+  color: #0f172a;
   cursor: pointer;
   font-weight: 600;
   transition: background-color 0.2s ease, color 0.2s ease,
@@ -1170,8 +1169,8 @@
 .commentModalSwitchButton:hover,
 .commentModalSwitchButton:focus-visible {
   color: #2563eb;
-  background-color: rgba(148, 163, 184, 0.15);
-  border-color: rgba(148, 163, 184, 0.6);
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.18);
   outline: none;
 }
 
@@ -1192,6 +1191,10 @@
 .commentModalSwitchLabel {
   font-weight: 700;
   white-space: nowrap;
+}
+
+.commentModalComposerActions {
+  padding-left: 12px;
 }
 
 .commentModalFields {
