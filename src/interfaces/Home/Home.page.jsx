@@ -508,6 +508,27 @@ export default function HomePage({
     resetCommentDiscussionDraft();
   };
 
+  const setConversationModeForPost = useCallback((postId, mode) => {
+    if (!postId || !mode) {
+      return;
+    }
+
+    setPostConversationModes((current) => ({
+      ...current,
+      [postId]: mode === "discursion" ? "discursion" : "comentarios",
+    }));
+  }, []);
+
+  const handleToggleCommentComposerMode = () => {
+    if (!commentComposerPostId) {
+      return;
+    }
+
+    const nextMode = commentComposerMode === "discursion" ? "comentarios" : "discursion";
+    setConversationModeForPost(commentComposerPostId, nextMode);
+    setCommentDiscussionError(false);
+  };
+
   const handleConversationModeChange = useCallback((postId, mode) => {
     if (!postId || !mode) {
       return;
@@ -1484,7 +1505,7 @@ export default function HomePage({
                     onComposerVisibilityChange: setInlineComposerVisible,
                     conversationMode: selectedConversationMode,
                     onConversationModeChange: (mode) =>
-                      handleConversationModeChange(selectedPost?.id, mode),
+                      setConversationModeForPost(selectedPost?.id, mode),
                     inlineCommentValue,
                     onInlineCommentChange: setInlineCommentValue,
                     onInlineCommentSubmit: handleInlineCommentSubmit,
@@ -1529,7 +1550,7 @@ export default function HomePage({
                             onOpenProfile={handleProfileOpen}
                             conversationMode={resolveConversationMode(post.id)}
                             onConversationModeChange={(mode) =>
-                              handleConversationModeChange(post.id, mode)
+                              setConversationModeForPost(post.id, mode)
                             }
                           />
                         ))
