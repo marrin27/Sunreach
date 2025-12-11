@@ -529,6 +529,17 @@ export default function HomePage({
     setCommentDiscussionError(false);
   };
 
+  const handleConversationModeChange = useCallback((postId, mode) => {
+    if (!postId || !mode) {
+      return;
+    }
+
+    setPostConversationModes((current) => ({
+      ...current,
+      [postId]: mode === "discursion" ? "discursion" : "comentarios",
+    }));
+  }, []);
+
   const handleCloseCommentComposer = () => {
     setIsSubmittingComment(false);
     setCommentComposerPostId(null);
