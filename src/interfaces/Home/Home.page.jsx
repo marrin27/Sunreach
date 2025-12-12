@@ -177,7 +177,6 @@ export default function HomePage({
   const [postsError, setPostsError] = useState(null);
   const [timeReference, setTimeReference] = useState(() => Date.now());
   const [isSubmittingComment, setIsSubmittingComment] = useState(false);
-  const [isSubmittingInlineComment, setIsSubmittingInlineComment] = useState(false);
   const [isCommentModalFocused, setIsCommentModalFocused] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   // Estados independientes para el compositor inline y el modal.
@@ -190,10 +189,7 @@ export default function HomePage({
   const [commentValue, setCommentValue] = useState("");
   const [commentDiscussionIntent, setCommentDiscussionIntent] =
     useState("aclarar");
-  const inlineComposerRef = useRef(null);
   const composerTextareaRefs = useRef({ inline: null, modal: null });
-  const [inlineCommentValue, setInlineCommentValue] = useState("");
-  const [isInlineComposerVisible, setInlineComposerVisible] = useState(true);
   const [linkContext, setLinkContext] = useState("inline");
   const [topicContext, setTopicContext] = useState("inline");
   const [commentDiscussionMediaItems, setCommentDiscussionMediaItems] = useState([]);
@@ -236,8 +232,6 @@ export default function HomePage({
     [postCollection, timeReference]
   );
   const selectedPost = posts.find((post) => post.id === selectedPostId) ?? null;
-  const selectedPostRaw =
-    postCollection.find((post) => post.id === selectedPostId) ?? null;
   const commentComposerPost =
     posts.find((post) => post.id === commentComposerPostId) ?? null;
   const commentComposerPostRaw =
@@ -249,8 +243,6 @@ export default function HomePage({
         : "comentarios",
     [postConversationModes]
   );
-  const selectedConversationMode = resolveConversationMode(selectedPostId);
-
   const setConversationModeForPost = useCallback((postId, mode) => {
     if (!postId || !mode) {
       return;
@@ -498,11 +490,6 @@ export default function HomePage({
 
   const handleOpenCommentComposer = (post) => {
     if (!post) {
-      return;
-    }
-
-    if (post.id === selectedPostId && isInlineComposerVisible) {
-      inlineComposerRef.current?.focus();
       return;
     }
 
@@ -870,8 +857,6 @@ export default function HomePage({
   const handleClosePostDetail = () => {
     setSelectedPostId(null);
     handleCloseCommentComposer();
-    setInlineCommentValue("");
-    setInlineComposerVisible(true);
   };
 
   const handleAddMediaClick = (context) => {
@@ -1022,6 +1007,17 @@ export default function HomePage({
     onNavigateSection?.("Siguiendo");
   };
 
+  const handleDetailPostUpdate = useCallback((updatedPost) => {
+    if (!updatedPost?.id) {
+      return;
+    }
+
+    setPostCollection((previous) =>
+      previous.map((entry) => (entry.id === updatedPost.id ? updatedPost : entry))
+    );
+    setTimeReference(Date.now());
+  }, []);
+
  useEffect(() => {
   if (!isHomeActive) {
     setSelectedPostId(null);
@@ -1029,54 +1025,6 @@ export default function HomePage({
   }
 }, [isHomeActive, handleCloseCommentComposer]);
 
-
-  useEffect(() => {
-    setInlineCommentValue("");
-    setInlineComposerVisible(true);
-    setIsSubmittingInlineComment(false);
-  }, [selectedPostId]);
-
-  const handleInlineCommentSubmit = async (submittedValue, post) => {
-    const payload = normalizeCommentPayload(submittedValue);
-    const trimmed = (payload.text ?? "").trim();
-    const targetPostId = post?.id ?? selectedPostRaw?.id ?? null;
-
-    if (!trimmed || !targetPostId) {
-      return;
-    }
-
-    setIsSubmittingInlineComment(true);
-
-    try {
-      const newComment = await createPostComment(targetPostId, {
-        ...payload,
-        text: trimmed,
-      });
-
-      setPostCollection((previous) =>
-        previous.map((entry) =>
-          entry.id === targetPostId
-            ? {
-                ...entry,
-                comments: [...(entry.comments ?? []), newComment],
-                stats: entry.stats
-                  ? {
-                      ...entry.stats,
-                      replies: (entry.stats.replies ?? 0) + 1,
-                    }
-                  : entry.stats,
-              }
-            : entry
-        )
-      );
-
-      setTimeReference(Date.now());
-    } catch (error) {
-      console.error("Error al enviar el comentario", error);
-    } finally {
-      setIsSubmittingInlineComment(false);
-    }
-  };
 
   const publishComposer = async (context = "inline") => {
     const draft = composerDrafts[context] ?? createComposerDraft();
@@ -1462,26 +1410,10 @@ export default function HomePage({
                   post={selectedPost}
                   onBack={handleClosePostDetail}
                   backButtonAriaLabel="Volver al inicio"
-                  showReplyButton={!isInlineComposerVisible}
-                  replyLabel={
-                    selectedConversationMode === "discursion"
-                      ? "Aportar revisión"
-                      : "Comentar"
-                  }
+                  onCreateComment={createPostComment}
+                  onPostUpdate={handleDetailPostUpdate}
+                  onOpenProfile={handleProfileOpen}
                   onReply={() => handleOpenCommentComposer(selectedPost)}
-                  postComponentProps={{
-                    onOpenReply: handleOpenCommentComposer,
-                    inlineComposerRef,
-                    onComposerVisibilityChange: setInlineComposerVisible,
-                    conversationMode: selectedConversationMode,
-                    onConversationModeChange: (mode) =>
-                      setConversationModeForPost(selectedPost?.id, mode),
-                    inlineCommentValue,
-                    onInlineCommentChange: setInlineCommentValue,
-                    onInlineCommentSubmit: handleInlineCommentSubmit,
-                    isInlineCommentSubmitting: isSubmittingInlineComment,
-                    onOpenProfile: handleProfileOpen,
-                  }}
                 />
               ) : (
                 <>
