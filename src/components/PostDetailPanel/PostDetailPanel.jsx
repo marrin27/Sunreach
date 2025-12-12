@@ -52,16 +52,17 @@ import styles from "./PostDetailPanel.module.css";
       setIsSubmittingInlineComment(false);
     }, [post]);
 
-    if (!currentPost) {
-      return null;
-    }
-
   const handleBackClick = () => {
       if (typeof onBack === "function") {
         onBack(currentPost);
       }
     };
 
+  const handleBackClick = () => {
+      if (typeof onBack === "function") {
+        onBack(currentPost);
+      }
+    };
 
     const handleReplyClick = () => {
       if (typeof onReply === "function") {
@@ -73,6 +74,10 @@ import styles from "./PostDetailPanel.module.css";
       () => (typeof onCreateComment === "function" ? onCreateComment : null),
       [onCreateComment]
     );
+
+    if (!currentPost) {
+      return null;
+    }
 
     const handleInlineCommentSubmit = async (submittedValue, sourcePost) => {
       const basePost = sourcePost ?? currentPost;
@@ -141,7 +146,7 @@ import styles from "./PostDetailPanel.module.css";
       inlineCommentValue,
       onInlineCommentChange: setInlineCommentValue,
       onInlineCommentSubmit: handleInlineCommentSubmit,
-      isInlineCommentSubmitting,
+      isInlineCommentSubmitting: isSubmittingInlineComment,
       onOpenProfile,
     };
 
