@@ -129,7 +129,6 @@ export function PostDetailPanel({
     } finally {
       setIsSubmittingInlineComment(false);
     }
-  };
 
   const containerClassName = [styles.postDetail, className].filter(Boolean).join(" ");
   const resolvedPostProps = {
@@ -168,7 +167,6 @@ export function PostDetailPanel({
         <div className={styles.postDetailScroll}>
           <Post post={currentPost} {...resolvedPostProps} />
         </div>
-      </div>
     </div>
   );
 }
