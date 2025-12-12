@@ -1084,10 +1084,10 @@
 .commentModalComposerFooter {
   position: relative;
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;           /* ⬅️ CLAVE: en columna */
+  align-items: stretch;             /* ⬅️ cada hijo ocupa todo el ancho disponible */
   justify-content: flex-start;
   gap: 12px;
-  flex-wrap: wrap;
   padding: 6px var(--composer-horizontal-padding) 0 var(--composer-footer-offset);
   transition: padding-top 0.2s ease;
 }
@@ -1126,7 +1126,9 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-left: auto;
+  margin-left: auto;      /* ⬅️ En la fila lo manda a la derecha */
+  justify-content: flex-end;
+  align-self: flex-end;   /* ⬅️ En el footer en columna también se pega al borde derecho */
 }
 
 .commentModalDiscussionSwitch {
@@ -1141,6 +1143,7 @@
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
+  width: 100%;              /* ⬅️ ocupa todo el ancho del modal */
 }
 
 .commentModalToolbar {
