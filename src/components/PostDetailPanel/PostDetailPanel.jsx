@@ -58,12 +58,6 @@ import styles from "./PostDetailPanel.module.css";
       }
     };
 
-  const handleBackClick = () => {
-      if (typeof onBack === "function") {
-        onBack(currentPost);
-      }
-    };
-
     const handleReplyClick = () => {
       if (typeof onReply === "function") {
         onReply(currentPost);
