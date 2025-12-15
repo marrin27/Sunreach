@@ -285,8 +285,12 @@ export default function PostComments({
   onDiscussionIntentChange,
   discussionAttachments = { media: [], links: [] },
   onDiscussionAttachmentsChange,
+  discussionError,
+  onDiscussionErrorChange,
   drafts = {},
   onDraftsChange,
+  filteredComments: filteredCommentsProp,
+  orderedComments: orderedCommentsProp,
   value = "",
   onValueChange,
   onSubmit,
@@ -301,7 +305,6 @@ export default function PostComments({
   const [userSubcomments, setUserSubcomments] = useState({});
   const [isAddingDiscussionLink, setIsAddingDiscussionLink] = useState(false);
   const [discussionLinkValue, setDiscussionLinkValue] = useState("");
-  const [discussionError, setDiscussionError] = useState(false);
   const composerContainerRef = useRef(null);
   const discussionFileInputRef = useRef(null);
   const threadComposerRef = useRef(null);
@@ -325,6 +328,22 @@ export default function PostComments({
     () => discussionMediaItems.length > 0 || discussionLinkItems.length > 0,
     [discussionLinkItems, discussionMediaItems]
   );
+  const [localDiscussionError, setLocalDiscussionError] = useState(false);
+  const resolvedDiscussionError =
+    typeof discussionError === "boolean" ? discussionError : localDiscussionError;
+
+  const updateDiscussionError = useCallback(
+    (nextValue) => {
+      if (typeof onDiscussionErrorChange === "function") {
+        onDiscussionErrorChange(nextValue);
+      }
+
+      if (typeof discussionError !== "boolean") {
+        setLocalDiscussionError(nextValue);
+      }
+    },
+    [discussionError, onDiscussionErrorChange]
+  );
 
   const emitProfileOpen = useCallback(
     (profile) => {
@@ -338,12 +357,16 @@ export default function PostComments({
   const commentValue = typeof value === "string" ? value : "";
 
   const filteredComments = useMemo(() => {
+    if (Array.isArray(filteredCommentsProp)) {
+      return filteredCommentsProp;
+    }
+
     if (isDiscussionMode) {
       return comments.filter((comment) => comment.mode === "discursion");
     }
 
     return comments.filter((comment) => comment.mode !== "discursion");
-  }, [comments, isDiscussionMode]);
+  }, [comments, filteredCommentsProp, isDiscussionMode]);
 
   useEffect(() => {
     if (isDiscussionMode) {
@@ -360,6 +383,10 @@ export default function PostComments({
   // Genera una copia ordenada de los comentarios respetando la pestaña elegida
   // para evitar mutar el array que reciben otros componentes.
   const orderedComments = useMemo(() => {
+    if (Array.isArray(orderedCommentsProp)) {
+      return orderedCommentsProp;
+    }
+
     const base = [...filteredComments];
 
     if (commentOrder === "top") {
@@ -383,7 +410,7 @@ export default function PostComments({
       const bDate = new Date(b.postedAt ?? 0).getTime();
       return bDate - aDate;
     });
-  }, [commentOrder, filteredComments]);
+  }, [commentOrder, filteredComments, orderedCommentsProp]);
 
   const selectedComment = useMemo(
     () => comments.find((c) => c.id === selectedCommentId) ?? null,
@@ -443,9 +470,9 @@ export default function PostComments({
 
   useEffect(() => {
     if (hasDiscussionEvidence) {
-      setDiscussionError(false);
+      updateDiscussionError(false);
     }
-  }, [hasDiscussionEvidence]);
+  }, [hasDiscussionEvidence, updateDiscussionError]);
 
   /* observador de visibilidad del composer */
   useEffect(() => {
@@ -485,7 +512,7 @@ export default function PostComments({
     if (typeof onConversationModeChange === "function") {
       onConversationModeChange(nextMode);
     }
-    setDiscussionError(false);
+    updateDiscussionError(false);
   };
 
   const ensureDraftHasMention = (draft = "", mention = "") => {
@@ -534,14 +561,14 @@ export default function PostComments({
         links: discussionLinkItems,
       });
     }
-    setDiscussionError(false);
+    updateDiscussionError(false);
     event.target.value = "";
   };
 
   const handleToggleDiscussionLinkInput = () => {
     setIsAddingDiscussionLink((previous) => !previous);
     setDiscussionLinkValue("");
-    setDiscussionError(false);
+    updateDiscussionError(false);
   };
 
   const handleDiscussionLinkValueChange = (event) => {
@@ -565,7 +592,7 @@ export default function PostComments({
     }
     setDiscussionLinkValue("");
     setIsAddingDiscussionLink(false);
-    setDiscussionError(false);
+    updateDiscussionError(false);
   };
 
   const handleRemoveDiscussionAttachment = (type, id) => {
@@ -596,7 +623,7 @@ export default function PostComments({
     }
 
     if (isDiscussionMode && !hasDiscussionEvidence) {
-      setDiscussionError(true);
+      updateDiscussionError(true);
       return;
     }
 
@@ -637,7 +664,7 @@ export default function PostComments({
       }
       setIsAddingDiscussionLink(false);
       setDiscussionLinkValue("");
-      setDiscussionError(false);
+      updateDiscussionError(false);
     }
   };
 
@@ -1191,7 +1218,7 @@ export default function PostComments({
                   </ul>
                 ) : null}
 
-                {discussionError ? (
+                {resolvedDiscussionError ? (
                   <p className={styles.discussionError}>
                     Añade al menos un recurso multimedia o un enlace.
                   </p>

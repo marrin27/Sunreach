@@ -39,6 +39,22 @@ export default function Post({
   onOpenProfile,
   conversationMode = "comentarios",
   onConversationModeChange,
+  commentOrder = "recientes",
+  onCommentOrderChange,
+  selectedCommentId,
+  onSelectComment,
+  activeReplyTarget,
+  onSelectReplyTarget,
+  discussionIntent = "aclarar",
+  onDiscussionIntentChange,
+  discussionAttachments,
+  onDiscussionAttachmentsChange,
+  discussionError,
+  onDiscussionErrorChange,
+  drafts,
+  onDraftsChange,
+  filteredComments,
+  orderedComments,
 }) {
   const isInteractive = typeof onSelect === "function";
   const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
@@ -344,7 +360,24 @@ export default function Post({
             composerRef={inlineComposerRef}
             onVisibilityChange={onComposerVisibilityChange}
             initialConversationMode={conversationMode}
+            conversationMode={conversationMode}
             onConversationModeChange={onConversationModeChange}
+            commentOrder={commentOrder}
+            onCommentOrderChange={onCommentOrderChange}
+            selectedCommentId={selectedCommentId}
+            onSelectComment={onSelectComment}
+            activeReplyTarget={activeReplyTarget}
+            onSelectReplyTarget={onSelectReplyTarget}
+            discussionIntent={discussionIntent}
+            onDiscussionIntentChange={onDiscussionIntentChange}
+            discussionAttachments={discussionAttachments}
+            onDiscussionAttachmentsChange={onDiscussionAttachmentsChange}
+            discussionError={discussionError}
+            onDiscussionErrorChange={onDiscussionErrorChange}
+            drafts={drafts}
+            onDraftsChange={onDraftsChange}
+            filteredComments={filteredComments}
+            orderedComments={orderedComments}
             value={inlineCommentValue}
             onValueChange={onInlineCommentChange}
             onSubmit={onInlineCommentSubmit}
@@ -372,7 +405,24 @@ export default function Post({
             composerRef: inlineComposerRef,
             onVisibilityChange: onComposerVisibilityChange,
             initialConversationMode: conversationMode,
+            conversationMode,
             onConversationModeChange,
+            commentOrder,
+            onCommentOrderChange,
+            selectedCommentId,
+            onSelectComment,
+            activeReplyTarget,
+            onSelectReplyTarget,
+            discussionIntent,
+            onDiscussionIntentChange,
+            discussionAttachments,
+            onDiscussionAttachmentsChange,
+            discussionError,
+            onDiscussionErrorChange,
+            drafts,
+            onDraftsChange,
+            filteredComments,
+            orderedComments,
             value: inlineCommentValue,
             onValueChange: onInlineCommentChange,
             onSubmit: onInlineCommentSubmit,
