@@ -233,6 +233,7 @@ export default function PostComments({
 
   const handleDiscussionAddMediaClick = () => {
     discussionFileInputRef.current?.click();
+    onDiscussionErrorChange?.(false);
   };
 
   const handleDiscussionFilesSelected = (event) => {
