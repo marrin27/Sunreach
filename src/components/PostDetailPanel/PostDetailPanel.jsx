@@ -3,6 +3,13 @@ import { Post } from "../Post";
 import IconButton from "../IconButton";
 import styles from "./PostDetailPanel.module.css";
 import CommentReactionButtons from "../Post/CommentReactionButtons";
+import { formatRelativeTime } from "../../shared/utils/date";
+
+const CURRENT_USER_INITIALS = "TU";
+const CURRENT_USER_DISPLAY_NAME = "Redacción 24/7";
+const CURRENT_USER_HANDLE = "@tu_redaccion";
+const CURRENT_USER_AVATAR_URL =
+  "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80";
 
 /**
  * Panel reutilizable que muestra una publicación con su conversación expandida.
@@ -32,7 +39,8 @@ export function PostDetailPanel({
   const [discussionIntent, setDiscussionIntent] = useState("aclarar");
   const [discussionAttachments, setDiscussionAttachments] = useState({ media: [], links: [] });
   const [discussionError, setDiscussionError] = useState(false);
-  const [drafts, setDrafts] = useState({});
+  const [replyDrafts, setReplyDrafts] = useState({});
+  const [localReplies, setLocalReplies] = useState({});
   const [commentReactions, setCommentReactions] = useState({});
   const [replyReactions, setReplyReactions] = useState({});
 
@@ -66,7 +74,8 @@ export function PostDetailPanel({
     setDiscussionIntent("aclarar");
     setDiscussionAttachments({ media: [], links: [] });
     setDiscussionError(false);
-    setDrafts({});
+    setReplyDrafts({});
+    setLocalReplies({});
     setCommentReactions({});
     setReplyReactions({});
   }, [post]);
@@ -83,7 +92,12 @@ export function PostDetailPanel({
         disliked: false,
       };
 
-      (comment.replies ?? []).forEach((reply) => {
+      const combinedReplies = [
+        ...(comment.replies ?? []),
+        ...(localReplies[comment.id] ?? []),
+      ];
+
+      combinedReplies.forEach((reply) => {
         replyMap[`${comment.id}:${reply.id}`] = {
           likes: reply.likes ?? 0,
           dislikes: reply.dislikes ?? 0,
@@ -108,7 +122,7 @@ export function PostDetailPanel({
       });
       return next;
     });
-  }, [currentPost]);
+  }, [currentPost, localReplies]);
 
   useEffect(() => {
     if (conversationMode === "discursion") {
@@ -187,6 +201,58 @@ export function PostDetailPanel({
 
       return prev;
     });
+  };
+
+  const handleReplyTargetSelect = (target) => {
+    setActiveReplyTarget(target);
+  };
+
+  const handleReplyDraftChange = (commentId, value) => {
+    setReplyDrafts((prev) => ({
+      ...prev,
+      [commentId]: value,
+    }));
+  };
+
+  const handleReplySubmit = (commentId, replyTarget) => {
+    const draft = (replyDrafts[commentId] ?? "").trim();
+    if (!draft) return;
+
+    const resolvedTarget =
+      replyTarget && replyTarget.commentId === commentId ? replyTarget : null;
+
+    const newReply = {
+      id: `local-reply-${Date.now()}`,
+      displayName: CURRENT_USER_DISPLAY_NAME,
+      handle: CURRENT_USER_HANDLE,
+      initials: CURRENT_USER_INITIALS,
+      avatarUrl: CURRENT_USER_AVATAR_URL,
+      text: draft,
+      postedAt: new Date().toISOString(),
+      relativeTime: formatRelativeTime(new Date()),
+      inReplyTo: resolvedTarget?.replyId ?? null,
+    };
+
+    setLocalReplies((prev) => ({
+      ...prev,
+      [commentId]: [...(prev[commentId] ?? []), newReply],
+    }));
+
+    setReplyDrafts((prev) => ({
+      ...prev,
+      [commentId]: "",
+    }));
+
+    const targetComment = (currentPost?.comments ?? []).find((comment) => comment.id === commentId);
+
+    if (resolvedTarget?.replyId && targetComment) {
+      setActiveReplyTarget({
+        commentId,
+        replyId: null,
+        displayName: targetComment.displayName,
+        handle: targetComment.handle,
+      });
+    }
   };
 
   const handleBackClick = () => {
@@ -311,8 +377,8 @@ export function PostDetailPanel({
         const bScore = (b.likes ?? 0) - (b.dislikes ?? 0);
         if (bScore !== aScore) return bScore - aScore;
 
-        const aReplies = a.replies?.length ?? 0;
-        const bReplies = b.replies?.length ?? 0;
+        const aReplies = (a.replies?.length ?? 0) + (localReplies[a.id]?.length ?? 0);
+        const bReplies = (b.replies?.length ?? 0) + (localReplies[b.id]?.length ?? 0);
         if (bReplies !== aReplies) return bReplies - aReplies;
 
         const aDate = new Date(a.postedAt ?? 0).getTime();
@@ -327,6 +393,37 @@ export function PostDetailPanel({
       return bDate - aDate;
     });
   }, [commentOrder, filteredComments]);
+
+  const replyCollections = useMemo(() => {
+    const collections = {};
+
+    (currentPost?.comments ?? []).forEach((comment) => {
+      const mergedReplies = [
+        ...(comment.replies ?? []).map((reply) => ({
+          ...reply,
+          relativeTime: reply.relativeTime ?? reply.time ?? formatRelativeTime(reply.postedAt),
+        })),
+        ...(localReplies[comment.id] ?? []).map((reply) => ({
+          ...reply,
+          relativeTime: reply.relativeTime ?? formatRelativeTime(reply.postedAt),
+        })),
+      ];
+
+      collections[comment.id] = mergedReplies;
+    });
+
+    return collections;
+  }, [currentPost, localReplies]);
+
+  const replyCounts = useMemo(() => {
+    const counts = {};
+
+    Object.entries(replyCollections).forEach(([commentId, replies]) => {
+      counts[commentId] = replies.length;
+    });
+
+    return counts;
+  }, [replyCollections]);
 
   const renderReactionButtons = (props) => <CommentReactionButtons {...props} />;
 
@@ -351,15 +448,18 @@ export function PostDetailPanel({
         selectedCommentId,
         onSelectComment: setSelectedCommentId,
         activeReplyTarget,
-        onSelectReplyTarget: setActiveReplyTarget,
+        onReplyTargetSelect: handleReplyTargetSelect,
         discussionIntent,
         onDiscussionIntentChange: setDiscussionIntent,
         discussionAttachments,
         onDiscussionAttachmentsChange: setDiscussionAttachments,
         discussionError,
         onDiscussionErrorChange: setDiscussionError,
-        drafts,
-        onDraftsChange: setDrafts,
+        replyDrafts,
+        onReplyDraftChange: handleReplyDraftChange,
+        onReplySubmit: handleReplySubmit,
+        replyCollections,
+        replyCounts,
         filteredComments,
         orderedComments,
         commentReactions,
