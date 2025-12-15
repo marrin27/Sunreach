@@ -11,6 +11,16 @@ const CURRENT_USER_HANDLE = "@tu_redaccion";
 const CURRENT_USER_AVATAR_URL =
   "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80";
 
+const COMMENT_ORDER_TABS = [
+  { id: "top", label: "Top" },
+  { id: "recientes", label: "Recientes" },
+];
+
+const DISCUSSION_INTENT_OPTIONS = [
+  { id: "aclarar", label: "Aclarar", icon: "fa-regular fa-lightbulb" },
+  { id: "refutar", label: "Refutar", icon: "fa-regular fa-circle-xmark" },
+];
+
 const formatMention = (handle, displayName) => {
   const normalizedHandle = handle?.trim();
   if (normalizedHandle) {
@@ -70,6 +80,8 @@ export function PostDetailPanel({
   const [discussionIntent, setDiscussionIntent] = useState("aclarar");
   const [discussionAttachments, setDiscussionAttachments] = useState({ media: [], links: [] });
   const [discussionError, setDiscussionError] = useState(false);
+  const [isAddingDiscussionLink, setIsAddingDiscussionLink] = useState(false);
+  const [discussionLinkValue, setDiscussionLinkValue] = useState("");
   const [replyDrafts, setReplyDrafts] = useState({});
   const [localReplies, setLocalReplies] = useState({});
   const [commentReactions, setCommentReactions] = useState({});
@@ -105,6 +117,8 @@ export function PostDetailPanel({
     setDiscussionIntent("aclarar");
     setDiscussionAttachments({ media: [], links: [] });
     setDiscussionError(false);
+    setIsAddingDiscussionLink(false);
+    setDiscussionLinkValue("");
     setReplyDrafts({});
     setLocalReplies({});
     setCommentReactions({});
@@ -264,6 +278,29 @@ export function PostDetailPanel({
     }
   };
 
+  const handleCommentSelect = (commentId) => {
+    if (!commentId) {
+      setSelectedCommentId(null);
+      setActiveReplyTarget(null);
+      return;
+    }
+
+    if (conversationMode === "discursion") {
+      return;
+    }
+
+    const targetComment = (currentPost?.comments ?? []).find((comment) => comment.id === commentId);
+    setSelectedCommentId(commentId);
+    if (targetComment) {
+      setActiveReplyTarget({
+        commentId,
+        replyId: null,
+        displayName: targetComment.displayName,
+        handle: targetComment.handle,
+      });
+    }
+  };
+
   const handleReplyDraftChange = (commentId, value) => {
     const replyTarget =
       activeReplyTarget && activeReplyTarget.commentId === commentId ? activeReplyTarget : null;
@@ -350,6 +387,42 @@ export function PostDetailPanel({
     }
   };
 
+  const handleConversationModeToggle = () => {
+    setConversationMode((previous) =>
+      previous === "discursion" ? "comentarios" : "discursion"
+    );
+    setDiscussionError(false);
+  };
+
+  const handleCommentOrderChange = (nextOrder) => {
+    setCommentOrder(nextOrder === "top" ? "top" : "recientes");
+  };
+
+  const handleDiscussionLinkToggle = () => {
+    setIsAddingDiscussionLink((previous) => !previous);
+    setDiscussionLinkValue("");
+  };
+
+  const handleDiscussionLinkValueChange = (value) => {
+    setDiscussionLinkValue(value ?? "");
+  };
+
+  const handleDiscussionAttachmentRemove = (type, id) => {
+    setDiscussionAttachments((previous) => {
+      if (type === "media") {
+        return {
+          ...previous,
+          media: (previous.media ?? []).filter((item) => item.id !== id),
+        };
+      }
+
+      return {
+        ...previous,
+        links: (previous.links ?? []).filter((item) => item.id !== id),
+      };
+    });
+  };
+
   const handleInlineCommentSubmit = async (event, sourcePost) => {
     if (event?.preventDefault) {
       event.preventDefault();
@@ -433,6 +506,55 @@ export function PostDetailPanel({
     }
   };
 
+  const handleDiscussionFilesSelected = (event) => {
+    const files = Array.from(event?.target?.files ?? []);
+    if (!files.length) return;
+
+    const remainingSlots = Math.max(4 - (discussionAttachments.media?.length ?? 0), 0);
+    if (remainingSlots <= 0) return;
+
+    const selectedItems = files.slice(0, remainingSlots).map((file, index) => {
+      const previewUrl = URL.createObjectURL(file);
+      const isVideo = file.type?.startsWith("video");
+      return {
+        id: `discussion-media-${Date.now()}-${index}`,
+        url: previewUrl,
+        previewUrl,
+        type: isVideo ? "video" : "image",
+        name: file.name,
+      };
+    });
+
+    setDiscussionAttachments((previous) => ({
+      ...previous,
+      media: [...(previous.media ?? []), ...selectedItems],
+    }));
+    setDiscussionError(false);
+    if (event?.target) {
+      // eslint-disable-next-line no-param-reassign
+      event.target.value = "";
+    }
+  };
+
+  const handleAddDiscussionLink = () => {
+    const trimmedValue = discussionLinkValue.trim();
+    if (!trimmedValue) return;
+
+    const nextLink = {
+      id: `discussion-link-${Date.now()}-${discussionAttachments.links?.length ?? 0}`,
+      url: trimmedValue,
+      label: trimmedValue,
+    };
+
+    setDiscussionAttachments((previous) => ({
+      ...previous,
+      links: [...(previous.links ?? []), nextLink],
+    }));
+    setDiscussionLinkValue("");
+    setIsAddingDiscussionLink(false);
+    setDiscussionError(false);
+  };
+
   useEffect(() => {
     if (conversationMode !== "discursion") {
       setDiscussionError(false);
@@ -447,6 +569,30 @@ export function PostDetailPanel({
       setDiscussionError(false);
     }
   }, [conversationMode, discussionAttachments, discussionError]);
+
+  const isDiscussionMode = conversationMode === "discursion";
+  const hasDiscussionEvidence = useMemo(() => {
+    if (!isDiscussionMode) return true;
+
+    return (
+      (Array.isArray(discussionAttachments?.media) && discussionAttachments.media.length > 0) ||
+      (Array.isArray(discussionAttachments?.links) && discussionAttachments.links.length > 0)
+    );
+  }, [discussionAttachments, isDiscussionMode]);
+
+  const composerPlaceholder = isDiscussionMode
+    ? "Comparte una discursión con pruebas visibles..."
+    : "Escribe un comentario público...";
+
+  const composerAriaLabel = isDiscussionMode
+    ? "Añade una discursión con evidencias"
+    : "Escribe un comentario público";
+
+  const composerSubmitLabel = isDiscussionMode
+    ? "Publicar revisión"
+    : isSubmittingInlineComment
+      ? "Comentando..."
+      : "Comentar";
 
   const allComments = useMemo(() => currentPost?.comments ?? [], [currentPost]);
   const filteredComments = useMemo(() => {
@@ -481,7 +627,7 @@ export function PostDetailPanel({
       const bDate = new Date(b.postedAt ?? 0).getTime();
       return bDate - aDate;
     });
-  }, [commentOrder, filteredComments,localReplies]);
+  }, [commentOrder, filteredComments, localReplies]);
 
   const replyCollections = useMemo(() => {
     const collections = {};
@@ -514,6 +660,30 @@ export function PostDetailPanel({
     return counts;
   }, [replyCollections]);
 
+
+  const replySubmitDisabled = useMemo(() => {
+    const next = {};
+
+    Object.entries(replyDraftValues).forEach(([commentId, value]) => {
+      next[commentId] = !(value && value.trim());
+    });
+
+    return next;
+  }, [replyDraftValues]);
+
+  const selectedComment = useMemo(
+    () => orderedComments.find((comment) => comment.id === selectedCommentId) ?? null,
+    [orderedComments, selectedCommentId]
+  );
+
+  const selectedReplies = useMemo(
+    () => (selectedCommentId ? replyCollections[selectedCommentId] ?? [] : []),
+    [replyCollections, selectedCommentId]
+  );
+
+  const isComposerSubmitDisabled =
+    isSubmittingInlineComment || !inlineCommentValue.trim() || (isDiscussionMode && !hasDiscussionEvidence);
+
   const renderReactionButtons = (props) => <CommentReactionButtons {...props} />;
 
   const shouldRenderContent = Boolean(currentPost);
@@ -531,25 +701,36 @@ export function PostDetailPanel({
         showComments: true,
         inlineComposerRef,
         conversationMode,
-        onConversationModeChange: (mode) => {
-          setConversationMode(mode);
-          setDiscussionError(false);
-        },
+        onConversationModeToggle: handleConversationModeToggle,
         inlineCommentValue,
         onInlineCommentChange: setInlineCommentValue,
         onInlineCommentSubmit: handleInlineCommentSubmit,
         isInlineCommentSubmitting: isSubmittingInlineComment,
+        isComposerSubmitDisabled,
+        composerPlaceholder,
+        composerAriaLabel,
+        composerSubmitLabel,
         onOpenProfile,
         commentOrder,
-        onCommentOrderChange: setCommentOrder,
+        onCommentOrderChange: handleCommentOrderChange,
+        commentOrderTabs: COMMENT_ORDER_TABS,
         selectedCommentId,
-        onSelectComment: setSelectedCommentId,
+        selectedComment,
+        selectedReplies,
+        onSelectComment: handleCommentSelect,
         activeReplyTarget,
         onReplyTargetSelect: handleReplyTargetSelect,
+        discussionIntentOptions: DISCUSSION_INTENT_OPTIONS,
         discussionIntent,
         onDiscussionIntentChange: setDiscussionIntent,
         discussionAttachments,
-        onDiscussionAttachmentsChange: setDiscussionAttachments,
+        onDiscussionFilesSelected: handleDiscussionFilesSelected,
+        isAddingDiscussionLink,
+        discussionLinkValue,
+        onDiscussionLinkToggle: handleDiscussionLinkToggle,
+        onDiscussionLinkValueChange: handleDiscussionLinkValueChange,
+        onDiscussionLinkAdd: handleAddDiscussionLink,
+        onDiscussionAttachmentRemove: handleDiscussionAttachmentRemove,
         discussionError,
         onDiscussionErrorChange: setDiscussionError,
         replyDrafts: replyDraftValues,
@@ -557,8 +738,8 @@ export function PostDetailPanel({
         onReplySubmit: handleReplySubmit,
         replyCollections,
         replyCounts,
-        filteredComments,
         orderedComments,
+        replySubmitDisabled,
         commentReactions,
         replyReactions,
         onCommentLike: (commentId) => toggleCommentReaction(commentId, "like"),

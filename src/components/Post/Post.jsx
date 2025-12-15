@@ -28,7 +28,6 @@ export default function Post({
   post,
   onSelect,
   showComments = false,
-  initialCommentId,
   onOpenReply,
   inlineComposerRef,
   onComposerVisibilityChange,
@@ -38,17 +37,31 @@ export default function Post({
   isInlineCommentSubmitting = false,
   onOpenProfile,
   conversationMode = "comentarios",
-  onConversationModeChange,
+  onConversationModeToggle,
   commentOrder = "recientes",
   onCommentOrderChange,
+  commentOrderTabs,
   selectedCommentId,
+  selectedComment,
+  selectedReplies,
   onSelectComment,
   activeReplyTarget,
   onReplyTargetSelect,
+  composerPlaceholder,
+  composerAriaLabel,
+  composerSubmitLabel,
+  isComposerSubmitDisabled,
   discussionIntent = "aclarar",
+  discussionIntentOptions,
   onDiscussionIntentChange,
   discussionAttachments,
-  onDiscussionAttachmentsChange,
+  onDiscussionFilesSelected,
+  isAddingDiscussionLink,
+  discussionLinkValue,
+  onDiscussionLinkToggle,
+  onDiscussionLinkValueChange,
+  onDiscussionLinkAdd,
+  onDiscussionAttachmentRemove,
   discussionError,
   onDiscussionErrorChange,
   replyDrafts,
@@ -56,8 +69,8 @@ export default function Post({
   onReplySubmit,
   replyCollections,
   replyCounts,
-  filteredComments,
   orderedComments,
+  replySubmitDisabled,
   commentReactions,
   replyReactions,
   onCommentLike,
@@ -366,22 +379,34 @@ export default function Post({
           <PostComments
             post={post}
             comments={post.comments}
-            initialCommentId={initialCommentId}
             composerRef={inlineComposerRef}
             onVisibilityChange={onComposerVisibilityChange}
-            initialConversationMode={conversationMode}
             conversationMode={conversationMode}
-            onConversationModeChange={onConversationModeChange}
+            onConversationModeToggle={onConversationModeToggle}
             commentOrder={commentOrder}
             onCommentOrderChange={onCommentOrderChange}
+            commentOrderTabs={commentOrderTabs}
             selectedCommentId={selectedCommentId}
+            selectedComment={selectedComment}
+            selectedReplies={selectedReplies}
             onSelectComment={onSelectComment}
             activeReplyTarget={activeReplyTarget}
             onReplyTargetSelect={onReplyTargetSelect}
+            composerPlaceholder={composerPlaceholder}
+            composerAriaLabel={composerAriaLabel}
+            composerSubmitLabel={composerSubmitLabel}
+            isComposerSubmitDisabled={isComposerSubmitDisabled}
             discussionIntent={discussionIntent}
+            discussionIntentOptions={discussionIntentOptions}
             onDiscussionIntentChange={onDiscussionIntentChange}
             discussionAttachments={discussionAttachments}
-            onDiscussionAttachmentsChange={onDiscussionAttachmentsChange}
+            onDiscussionFilesSelected={onDiscussionFilesSelected}
+            isAddingDiscussionLink={isAddingDiscussionLink}
+            discussionLinkValue={discussionLinkValue}
+            onDiscussionLinkToggle={onDiscussionLinkToggle}
+            onDiscussionLinkValueChange={onDiscussionLinkValueChange}
+            onDiscussionLinkAdd={onDiscussionLinkAdd}
+            onDiscussionAttachmentRemove={onDiscussionAttachmentRemove}
             discussionError={discussionError}
             onDiscussionErrorChange={onDiscussionErrorChange}
             replyDrafts={replyDrafts}
@@ -389,8 +414,8 @@ export default function Post({
             onReplySubmit={onReplySubmit}
             replyCollections={replyCollections}
             replyCounts={replyCounts}
-            filteredComments={filteredComments}
             orderedComments={orderedComments}
+            replySubmitDisabled={replySubmitDisabled}
             composerValue={inlineCommentValue}
             onComposerChange={onInlineCommentChange}
             onSubmit={onInlineCommentSubmit}
@@ -424,19 +449,32 @@ export default function Post({
             comments: post.comments ?? [],
             composerRef: inlineComposerRef,
             onVisibilityChange: onComposerVisibilityChange,
-            initialConversationMode: conversationMode,
             conversationMode,
-            onConversationModeChange,
+            onConversationModeToggle,
             commentOrder,
             onCommentOrderChange,
+            commentOrderTabs,
             selectedCommentId,
+            selectedComment,
+            selectedReplies,
             onSelectComment,
             activeReplyTarget,
             onReplyTargetSelect,
+            composerPlaceholder,
+            composerAriaLabel,
+            composerSubmitLabel,
+            isComposerSubmitDisabled,
             discussionIntent,
+            discussionIntentOptions,
             onDiscussionIntentChange,
             discussionAttachments,
-            onDiscussionAttachmentsChange,
+            onDiscussionFilesSelected,
+            isAddingDiscussionLink,
+            discussionLinkValue,
+            onDiscussionLinkToggle,
+            onDiscussionLinkValueChange,
+            onDiscussionLinkAdd,
+            onDiscussionAttachmentRemove,
             discussionError,
             onDiscussionErrorChange,
             replyDrafts,
@@ -444,14 +482,13 @@ export default function Post({
             onReplySubmit,
             replyCollections,
             replyCounts,
-            filteredComments,
             orderedComments,
+            replySubmitDisabled,
             composerValue: inlineCommentValue,
             onComposerChange: onInlineCommentChange,
             onSubmit: onInlineCommentSubmit,
             isSubmitting: isInlineCommentSubmitting,
             onOpenProfile,
-            initialCommentId,
             commentReactions,
             replyReactions,
             onCommentLike,
