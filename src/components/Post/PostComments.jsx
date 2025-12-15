@@ -233,6 +233,7 @@ export default function PostComments({
 
   const handleDiscussionAddMediaClick = () => {
     discussionFileInputRef.current?.click();
+    onDiscussionErrorChange?.(false);
   };
 
   const handleDiscussionFilesSelected = (event) => {
@@ -591,6 +592,7 @@ export default function PostComments({
                   tabIndex={0}
                   onClick={() => handleCommentSelect(comment.id)}
                   onKeyDown={(e) => handleCommentKeyDown(e, comment.id)}
+                  aria-pressed={isThreadActive}
                 >
                   <button
                     type="button"
