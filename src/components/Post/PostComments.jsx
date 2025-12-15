@@ -621,7 +621,7 @@ export default function PostComments({
     if (!draft) return;
 
     if (typeof onReplySubmit === "function") {
-      onReplySubmit(commentId, activeReplyTarget);
+      onReplySubmit(commentId, { text: draft, replyTarget: activeReplyTarget });
     }
   };
 
