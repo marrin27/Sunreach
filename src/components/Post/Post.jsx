@@ -55,6 +55,13 @@ export default function Post({
   onDraftsChange,
   filteredComments,
   orderedComments,
+  commentReactions,
+  replyReactions,
+  onCommentLike,
+  onCommentDislike,
+  onReplyLike,
+  onReplyDislike,
+  renderReactionButtons,
 }) {
   const isInteractive = typeof onSelect === "function";
   const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
@@ -383,6 +390,13 @@ export default function Post({
             onSubmit={onInlineCommentSubmit}
             isSubmitting={isInlineCommentSubmitting}
             onOpenProfile={onOpenProfile}
+            commentReactions={commentReactions}
+            replyReactions={replyReactions}
+            onCommentLike={onCommentLike}
+            onCommentDislike={onCommentDislike}
+            onReplyLike={onReplyLike}
+            onReplyDislike={onReplyDislike}
+            renderReactionButtons={renderReactionButtons}
           />
         ) : null}
       </div>
@@ -429,6 +443,13 @@ export default function Post({
             isSubmitting: isInlineCommentSubmitting,
             onOpenProfile,
             initialCommentId,
+            commentReactions,
+            replyReactions,
+            onCommentLike,
+            onCommentDislike,
+            onReplyLike,
+            onReplyDislike,
+            renderReactionButtons,
           }}
         />
       ) : null}
