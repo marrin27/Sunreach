@@ -291,8 +291,8 @@ export default function PostComments({
   onDraftsChange,
   filteredComments: filteredCommentsProp,
   orderedComments: orderedCommentsProp,
-  value = "",
-  onValueChange,
+  composerValue = "",
+  onComposerChange,
   onSubmit,
   isSubmitting: isComposerSubmitting = false,
   onOpenProfile,
@@ -328,22 +328,7 @@ export default function PostComments({
     () => discussionMediaItems.length > 0 || discussionLinkItems.length > 0,
     [discussionLinkItems, discussionMediaItems]
   );
-  const [localDiscussionError, setLocalDiscussionError] = useState(false);
-  const resolvedDiscussionError =
-    typeof discussionError === "boolean" ? discussionError : localDiscussionError;
-
-  const updateDiscussionError = useCallback(
-    (nextValue) => {
-      if (typeof onDiscussionErrorChange === "function") {
-        onDiscussionErrorChange(nextValue);
-      }
-
-      if (typeof discussionError !== "boolean") {
-        setLocalDiscussionError(nextValue);
-      }
-    },
-    [discussionError, onDiscussionErrorChange]
-  );
+  const resolvedDiscussionError = typeof discussionError === "boolean" ? discussionError : false;
 
   const emitProfileOpen = useCallback(
     (profile) => {
@@ -354,7 +339,7 @@ export default function PostComments({
     [onOpenProfile]
   );
 
-  const commentValue = typeof value === "string" ? value : "";
+  const commentValue = typeof composerValue === "string" ? composerValue : "";
 
   const filteredComments = useMemo(() => {
     if (Array.isArray(filteredCommentsProp)) {
@@ -468,12 +453,6 @@ export default function PostComments({
     });
   }, [userSubcomments]);
 
-  useEffect(() => {
-    if (hasDiscussionEvidence) {
-      updateDiscussionError(false);
-    }
-  }, [hasDiscussionEvidence, updateDiscussionError]);
-
   /* observador de visibilidad del composer */
   useEffect(() => {
     if (!composerContainerRef.current || typeof onVisibilityChange !== "function") return;
@@ -504,7 +483,7 @@ export default function PostComments({
   /* handlers comunes */
   const handleChange = (e) => {
     const nextValue = e.target.value;
-    if (typeof onValueChange === "function") onValueChange(nextValue);
+    if (typeof onComposerChange === "function") onComposerChange(nextValue);
   };
 
   const toggleConversationMode = () => {
@@ -512,7 +491,9 @@ export default function PostComments({
     if (typeof onConversationModeChange === "function") {
       onConversationModeChange(nextMode);
     }
-    updateDiscussionError(false);
+    if (typeof onDiscussionErrorChange === "function") {
+      onDiscussionErrorChange(false);
+    }
   };
 
   const ensureDraftHasMention = (draft = "", mention = "") => {
@@ -561,14 +542,18 @@ export default function PostComments({
         links: discussionLinkItems,
       });
     }
-    updateDiscussionError(false);
+    if (typeof onDiscussionErrorChange === "function") {
+      onDiscussionErrorChange(false);
+    }
     event.target.value = "";
   };
 
   const handleToggleDiscussionLinkInput = () => {
     setIsAddingDiscussionLink((previous) => !previous);
     setDiscussionLinkValue("");
-    updateDiscussionError(false);
+    if (typeof onDiscussionErrorChange === "function") {
+      onDiscussionErrorChange(false);
+    }
   };
 
   const handleDiscussionLinkValueChange = (event) => {
@@ -592,7 +577,9 @@ export default function PostComments({
     }
     setDiscussionLinkValue("");
     setIsAddingDiscussionLink(false);
-    updateDiscussionError(false);
+    if (typeof onDiscussionErrorChange === "function") {
+      onDiscussionErrorChange(false);
+    }
   };
 
   const handleRemoveDiscussionAttachment = (type, id) => {
@@ -622,49 +609,8 @@ export default function PostComments({
       return;
     }
 
-    if (isDiscussionMode && !hasDiscussionEvidence) {
-      updateDiscussionError(true);
-      return;
-    }
-
-    const payload = {
-      text: commentValue.trim(),
-      mode: controlledConversationMode,
-      intent: isDiscussionMode ? discussionIntent : undefined,
-      attachments: isDiscussionMode
-        ? {
-            media: discussionMediaItems.map((item) => ({
-              id: item.id,
-              url: item.url,
-              type: item.type,
-            })),
-            links: discussionLinkItems.map((item) => ({
-              id: item.id,
-              url: item.url,
-              label: item.label,
-            })),
-          }
-        : undefined,
-    };
-
     if (typeof onSubmit === "function") {
-      onSubmit(payload, post);
-    }
-
-    if (typeof onValueChange === "function") {
-      onValueChange("");
-    }
-
-    if (isDiscussionMode) {
-      if (typeof onDiscussionIntentChange === "function") {
-        onDiscussionIntentChange("aclarar");
-      }
-      if (typeof onDiscussionAttachmentsChange === "function") {
-        onDiscussionAttachmentsChange({ media: [], links: [] });
-      }
-      setIsAddingDiscussionLink(false);
-      setDiscussionLinkValue("");
-      updateDiscussionError(false);
+      onSubmit(event);
     }
   };
 
