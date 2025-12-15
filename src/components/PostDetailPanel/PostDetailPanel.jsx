@@ -481,7 +481,7 @@ export function PostDetailPanel({
       const bDate = new Date(b.postedAt ?? 0).getTime();
       return bDate - aDate;
     });
-  }, [commentOrder, filteredComments]);
+  }, [commentOrder, filteredComments,localReplies]);
 
   const replyCollections = useMemo(() => {
     const collections = {};
