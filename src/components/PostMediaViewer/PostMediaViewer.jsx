@@ -376,7 +376,6 @@ export function PostMediaViewer({
                 onDiscussionLinkAdd={commentComposerProps.onDiscussionLinkAdd}
                 onDiscussionAttachmentRemove={commentComposerProps.onDiscussionAttachmentRemove}
                 discussionError={commentComposerProps.discussionError}
-                onDiscussionErrorChange={commentComposerProps.onDiscussionErrorChange}
                 replyDrafts={commentComposerProps.replyDrafts}
                 onReplyDraftChange={commentComposerProps.onReplyDraftChange}
                 onReplySubmit={commentComposerProps.onReplySubmit}

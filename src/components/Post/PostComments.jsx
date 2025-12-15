@@ -589,7 +589,6 @@ export default function PostComments({
                 <article
                   key={comment.id}
                   className={`${styles.comment} ${isThreadActive ? styles.commentActive : ""}`.trim()}
-                  role="article"
                   tabIndex={0}
                   onClick={() => handleCommentSelect(comment.id)}
                   onKeyDown={(e) => handleCommentKeyDown(e, comment.id)}

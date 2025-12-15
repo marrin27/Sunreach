@@ -63,7 +63,6 @@ export default function Post({
   onDiscussionLinkAdd,
   onDiscussionAttachmentRemove,
   discussionError,
-  onDiscussionErrorChange,
   replyDrafts,
   onReplyDraftChange,
   onReplySubmit,
@@ -408,7 +407,6 @@ export default function Post({
             onDiscussionLinkAdd={onDiscussionLinkAdd}
             onDiscussionAttachmentRemove={onDiscussionAttachmentRemove}
             discussionError={discussionError}
-            onDiscussionErrorChange={onDiscussionErrorChange}
             replyDrafts={replyDrafts}
             onReplyDraftChange={onReplyDraftChange}
             onReplySubmit={onReplySubmit}
@@ -476,7 +474,6 @@ export default function Post({
             onDiscussionLinkAdd,
             onDiscussionAttachmentRemove,
             discussionError,
-            onDiscussionErrorChange,
             replyDrafts,
             onReplyDraftChange,
             onReplySubmit,

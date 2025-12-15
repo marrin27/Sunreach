@@ -660,6 +660,14 @@ export function PostDetailPanel({
     return counts;
   }, [replyCollections]);
 
+  const replyDraftValues = useMemo(() => {
+    const entries = Object.entries(replyDrafts).map(([commentId, entry]) => [
+      commentId,
+      entry?.value ?? "",
+    ]);
+
+    return Object.fromEntries(entries);
+  }, [replyDrafts]);
 
   const replySubmitDisabled = useMemo(() => {
     const next = {};
@@ -687,14 +695,6 @@ export function PostDetailPanel({
   const renderReactionButtons = (props) => <CommentReactionButtons {...props} />;
 
   const shouldRenderContent = Boolean(currentPost);
-  const replyDraftValues = useMemo(() => {
-    const entries = Object.entries(replyDrafts).map(([commentId, entry]) => [
-      commentId,
-      entry?.value ?? "",
-    ]);
-
-    return Object.fromEntries(entries);
-  }, [replyDrafts]);
   const containerClassName = [styles.postDetail, className].filter(Boolean).join(" ");
   const resolvedPostProps = shouldRenderContent
     ? {
@@ -732,7 +732,6 @@ export function PostDetailPanel({
         onDiscussionLinkAdd: handleAddDiscussionLink,
         onDiscussionAttachmentRemove: handleDiscussionAttachmentRemove,
         discussionError,
-        onDiscussionErrorChange: setDiscussionError,
         replyDrafts: replyDraftValues,
         onReplyDraftChange: handleReplyDraftChange,
         onReplySubmit: handleReplySubmit,
