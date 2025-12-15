@@ -11,6 +11,32 @@ const CURRENT_USER_HANDLE = "@tu_redaccion";
 const CURRENT_USER_AVATAR_URL =
   "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80";
 
+const formatMention = (handle, displayName) => {
+  const normalizedHandle = handle?.trim();
+  if (normalizedHandle) {
+    return normalizedHandle.startsWith("@") ? normalizedHandle : `@${normalizedHandle}`;
+  }
+
+  const normalizedName = displayName?.trim();
+  return normalizedName ? `@${normalizedName}` : "";
+};
+
+const normalizeReplyDraft = (value, target) => {
+  const mention = target ? formatMention(target.handle, target.displayName) : "";
+  const baseValue = typeof value === "string" ? value : "";
+
+  if (!mention) return baseValue;
+
+  const trimmedValue = baseValue.replace(/^\s+/, "");
+  const withoutExistingMention = trimmedValue.replace(/^@\S+\s*/, "").trimStart();
+
+  if (!withoutExistingMention) {
+    return `${mention} `;
+  }
+
+  return `${mention} ${withoutExistingMention}`;
+};
+
 /**
  * Panel reutilizable que muestra una publicación con su conversación expandida.
  * Replica el diseño existente en Inicio e introduce callbacks parametrizables
@@ -205,12 +231,32 @@ export function PostDetailPanel({
 
   const handleReplyTargetSelect = (target) => {
     setActiveReplyTarget(target);
+
+    if (target?.commentId) {
+      setReplyDrafts((prev) => {
+        const currentValue = prev[target.commentId] ?? "";
+        const normalizedValue = normalizeReplyDraft(currentValue, target);
+
+        if (normalizedValue === currentValue) {
+          return prev;
+        }
+
+        return {
+          ...prev,
+          [target.commentId]: normalizedValue,
+        };
+      });
+    }
   };
 
   const handleReplyDraftChange = (commentId, value) => {
+    const replyTarget =
+      activeReplyTarget && activeReplyTarget.commentId === commentId ? activeReplyTarget : null;
+    const normalizedValue = normalizeReplyDraft(value, replyTarget);
+
     setReplyDrafts((prev) => ({
       ...prev,
-      [commentId]: value,
+      [commentId]: normalizedValue,
     }));
   };
 
