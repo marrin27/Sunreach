@@ -266,8 +266,14 @@ export default function PostComments({
     [conversationMode, initialConversationMode]
   );
   const isDiscussionMode = controlledConversationMode === "discursion";
-  const discussionMediaItems = discussionAttachments?.media ?? [];
-  const discussionLinkItems = discussionAttachments?.links ?? [];
+  const discussionMediaItems = useMemo(
+    () => discussionAttachments?.media ?? [],
+    [discussionAttachments]
+  );
+  const discussionLinkItems = useMemo(
+    () => discussionAttachments?.links ?? [],
+    [discussionAttachments]
+  );
   const hasDiscussionEvidence = useMemo(
     () => discussionMediaItems.length > 0 || discussionLinkItems.length > 0,
     [discussionLinkItems, discussionMediaItems]

@@ -195,10 +195,6 @@ export function PostDetailPanel({
     }
   };
 
-  if (!currentPost) {
-    return null;
-  }
-
   const handleInlineCommentSubmit = async (event, sourcePost) => {
     if (event?.preventDefault) {
       event.preventDefault();
@@ -334,45 +330,51 @@ export function PostDetailPanel({
 
   const renderReactionButtons = (props) => <CommentReactionButtons {...props} />;
 
+  const shouldRenderContent = Boolean(currentPost);
   const containerClassName = [styles.postDetail, className].filter(Boolean).join(" ");
-  const resolvedPostProps = {
-    showComments: true,
-    inlineComposerRef,
-    conversationMode,
-    onConversationModeChange: (mode) => {
-      setConversationMode(mode);
-      setDiscussionError(false);
-    },
-    inlineCommentValue,
-    onInlineCommentChange: setInlineCommentValue,
-    onInlineCommentSubmit: handleInlineCommentSubmit,
-    isInlineCommentSubmitting: isSubmittingInlineComment,
-    onOpenProfile,
-    commentOrder,
-    onCommentOrderChange: setCommentOrder,
-    selectedCommentId,
-    onSelectComment: setSelectedCommentId,
-    activeReplyTarget,
-    onSelectReplyTarget: setActiveReplyTarget,
-    discussionIntent,
-    onDiscussionIntentChange: setDiscussionIntent,
-    discussionAttachments,
-    onDiscussionAttachmentsChange: setDiscussionAttachments,
-    discussionError,
-    onDiscussionErrorChange: setDiscussionError,
-    drafts,
-    onDraftsChange: setDrafts,
-    filteredComments,
-    orderedComments,
-    commentReactions,
-    replyReactions,
-    onCommentLike: (commentId) => toggleCommentReaction(commentId, "like"),
-    onCommentDislike: (commentId) => toggleCommentReaction(commentId, "dislike"),
-    onReplyLike: (commentId, replyId) => toggleReplyReaction(commentId, replyId, "like"),
-    onReplyDislike: (commentId, replyId) => toggleReplyReaction(commentId, replyId, "dislike"),
-    renderReactionButtons,
-  };
+  const resolvedPostProps = shouldRenderContent
+    ? {
+        showComments: true,
+        inlineComposerRef,
+        conversationMode,
+        onConversationModeChange: (mode) => {
+          setConversationMode(mode);
+          setDiscussionError(false);
+        },
+        inlineCommentValue,
+        onInlineCommentChange: setInlineCommentValue,
+        onInlineCommentSubmit: handleInlineCommentSubmit,
+        isInlineCommentSubmitting: isSubmittingInlineComment,
+        onOpenProfile,
+        commentOrder,
+        onCommentOrderChange: setCommentOrder,
+        selectedCommentId,
+        onSelectComment: setSelectedCommentId,
+        activeReplyTarget,
+        onSelectReplyTarget: setActiveReplyTarget,
+        discussionIntent,
+        onDiscussionIntentChange: setDiscussionIntent,
+        discussionAttachments,
+        onDiscussionAttachmentsChange: setDiscussionAttachments,
+        discussionError,
+        onDiscussionErrorChange: setDiscussionError,
+        drafts,
+        onDraftsChange: setDrafts,
+        filteredComments,
+        orderedComments,
+        commentReactions,
+        replyReactions,
+        onCommentLike: (commentId) => toggleCommentReaction(commentId, "like"),
+        onCommentDislike: (commentId) => toggleCommentReaction(commentId, "dislike"),
+        onReplyLike: (commentId, replyId) => toggleReplyReaction(commentId, replyId, "like"),
+        onReplyDislike: (commentId, replyId) => toggleReplyReaction(commentId, replyId, "dislike"),
+        renderReactionButtons,
+      }
+    : {};
 
+  if (!shouldRenderContent) {
+    return null;
+  }
 
   return (
     <div ref={containerRef} className={containerClassName}>
