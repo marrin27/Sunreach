@@ -40,11 +40,19 @@ export default function Post({
   onConversationModeToggle,
   commentOrder = "recientes",
   onCommentOrderChange,
+  commentOrderTabs,
   selectedCommentId,
+  selectedComment,
+  selectedReplies,
   onSelectComment,
   activeReplyTarget,
   onReplyTargetSelect,
+  composerPlaceholder,
+  composerAriaLabel,
+  composerSubmitLabel,
+  isComposerSubmitDisabled,
   discussionIntent = "aclarar",
+  discussionIntentOptions,
   onDiscussionIntentChange,
   discussionAttachments,
   onDiscussionFilesSelected,
@@ -61,8 +69,8 @@ export default function Post({
   onReplySubmit,
   replyCollections,
   replyCounts,
-  filteredComments,
   orderedComments,
+  replySubmitDisabled,
   commentReactions,
   replyReactions,
   onCommentLike,
@@ -377,11 +385,19 @@ export default function Post({
             onConversationModeToggle={onConversationModeToggle}
             commentOrder={commentOrder}
             onCommentOrderChange={onCommentOrderChange}
+            commentOrderTabs={commentOrderTabs}
             selectedCommentId={selectedCommentId}
+            selectedComment={selectedComment}
+            selectedReplies={selectedReplies}
             onSelectComment={onSelectComment}
             activeReplyTarget={activeReplyTarget}
             onReplyTargetSelect={onReplyTargetSelect}
+            composerPlaceholder={composerPlaceholder}
+            composerAriaLabel={composerAriaLabel}
+            composerSubmitLabel={composerSubmitLabel}
+            isComposerSubmitDisabled={isComposerSubmitDisabled}
             discussionIntent={discussionIntent}
+            discussionIntentOptions={discussionIntentOptions}
             onDiscussionIntentChange={onDiscussionIntentChange}
             discussionAttachments={discussionAttachments}
             onDiscussionFilesSelected={onDiscussionFilesSelected}
@@ -398,8 +414,8 @@ export default function Post({
             onReplySubmit={onReplySubmit}
             replyCollections={replyCollections}
             replyCounts={replyCounts}
-            filteredComments={filteredComments}
             orderedComments={orderedComments}
+            replySubmitDisabled={replySubmitDisabled}
             composerValue={inlineCommentValue}
             onComposerChange={onInlineCommentChange}
             onSubmit={onInlineCommentSubmit}
@@ -437,11 +453,19 @@ export default function Post({
             onConversationModeToggle,
             commentOrder,
             onCommentOrderChange,
+            commentOrderTabs,
             selectedCommentId,
+            selectedComment,
+            selectedReplies,
             onSelectComment,
             activeReplyTarget,
             onReplyTargetSelect,
+            composerPlaceholder,
+            composerAriaLabel,
+            composerSubmitLabel,
+            isComposerSubmitDisabled,
             discussionIntent,
+            discussionIntentOptions,
             onDiscussionIntentChange,
             discussionAttachments,
             onDiscussionFilesSelected,
@@ -458,8 +482,8 @@ export default function Post({
             onReplySubmit,
             replyCollections,
             replyCounts,
-            filteredComments,
             orderedComments,
+            replySubmitDisabled,
             composerValue: inlineCommentValue,
             onComposerChange: onInlineCommentChange,
             onSubmit: onInlineCommentSubmit,
