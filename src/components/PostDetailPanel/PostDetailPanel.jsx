@@ -37,6 +37,11 @@ const normalizeReplyDraft = (value, target) => {
   return `${mention} ${withoutExistingMention}`;
 };
 
+const buildReplyTargetKey = (target) => {
+  if (!target) return null;
+  return `${target.commentId}:${target.replyId ?? "comment"}`;
+};
+
 /**
  * Panel reutilizable que muestra una publicación con su conversación expandida.
  * Replica el diseño existente en Inicio e introduce callbacks parametrizables
@@ -229,43 +234,55 @@ export function PostDetailPanel({
     });
   };
 
+  const updateReplyDraftForTarget = (commentId, value, target) => {
+    const normalizedValue = normalizeReplyDraft(value, target);
+    const targetKey = buildReplyTargetKey(target);
+
+    setReplyDrafts((prev) => {
+      const current = prev[commentId] ?? { value: "", targetKey: null };
+
+      if (current.value === normalizedValue && current.targetKey === targetKey) {
+        return prev;
+      }
+
+      return {
+        ...prev,
+        [commentId]: {
+          value: normalizedValue,
+          targetKey,
+        },
+      };
+    });
+  };
+
   const handleReplyTargetSelect = (target) => {
     setActiveReplyTarget(target);
 
     if (target?.commentId) {
-      setReplyDrafts((prev) => {
-        const currentValue = prev[target.commentId] ?? "";
-        const normalizedValue = normalizeReplyDraft(currentValue, target);
-
-        if (normalizedValue === currentValue) {
-          return prev;
-        }
-
-        return {
-          ...prev,
-          [target.commentId]: normalizedValue,
-        };
-      });
+      const currentValue = replyDrafts[target.commentId]?.value ?? "";
+      updateReplyDraftForTarget(target.commentId, currentValue, target);
     }
   };
 
   const handleReplyDraftChange = (commentId, value) => {
     const replyTarget =
       activeReplyTarget && activeReplyTarget.commentId === commentId ? activeReplyTarget : null;
-    const normalizedValue = normalizeReplyDraft(value, replyTarget);
 
-    setReplyDrafts((prev) => ({
-      ...prev,
-      [commentId]: normalizedValue,
-    }));
+    updateReplyDraftForTarget(commentId, value, replyTarget);
   };
 
-  const handleReplySubmit = (commentId, replyTarget) => {
-    const draft = (replyDrafts[commentId] ?? "").trim();
+  const handleReplySubmit = (commentId, payload) => {
+    const draftValue = payload?.text ?? replyDrafts[commentId]?.value ?? "";
+    const draft = draftValue.trim();
     if (!draft) return;
 
+    const payloadTarget = payload?.replyTarget;
     const resolvedTarget =
-      replyTarget && replyTarget.commentId === commentId ? replyTarget : null;
+      payloadTarget && payloadTarget.commentId === commentId
+        ? payloadTarget
+        : activeReplyTarget && activeReplyTarget.commentId === commentId
+          ? activeReplyTarget
+          : null;
 
     const newReply = {
       id: `local-reply-${Date.now()}`,
@@ -277,6 +294,8 @@ export function PostDetailPanel({
       postedAt: new Date().toISOString(),
       relativeTime: formatRelativeTime(new Date()),
       inReplyTo: resolvedTarget?.replyId ?? null,
+      likes: 0,
+      dislikes: 0,
     };
 
     setLocalReplies((prev) => ({
@@ -284,21 +303,45 @@ export function PostDetailPanel({
       [commentId]: [...(prev[commentId] ?? []), newReply],
     }));
 
-    setReplyDrafts((prev) => ({
+    setReplyReactions((prev) => ({
       ...prev,
-      [commentId]: "",
+      [`${commentId}:${newReply.id}`]: {
+        likes: 0,
+        dislikes: 0,
+        liked: false,
+        disliked: false,
+      },
     }));
 
     const targetComment = (currentPost?.comments ?? []).find((comment) => comment.id === commentId);
+    const basePost = currentPost ?? post;
 
-    if (resolvedTarget?.replyId && targetComment) {
-      setActiveReplyTarget({
-        commentId,
-        replyId: null,
-        displayName: targetComment.displayName,
-        handle: targetComment.handle,
-      });
+    if (basePost) {
+      const updatedPost = {
+        ...basePost,
+        stats: basePost.stats
+          ? { ...basePost.stats, replies: (basePost.stats.replies ?? 0) + 1 }
+          : basePost.stats,
+      };
+
+      setCurrentPost(updatedPost);
+      onPostUpdate?.(updatedPost);
     }
+
+    const fallbackTarget =
+      resolvedTarget?.replyId && targetComment
+        ? {
+            commentId,
+            replyId: null,
+            displayName: targetComment.displayName,
+            handle: targetComment.handle,
+          }
+        : resolvedTarget && resolvedTarget.commentId === commentId
+          ? resolvedTarget
+          : null;
+
+    setActiveReplyTarget(fallbackTarget);
+    updateReplyDraftForTarget(commentId, "", fallbackTarget);
   };
 
   const handleBackClick = () => {
@@ -474,6 +517,14 @@ export function PostDetailPanel({
   const renderReactionButtons = (props) => <CommentReactionButtons {...props} />;
 
   const shouldRenderContent = Boolean(currentPost);
+  const replyDraftValues = useMemo(() => {
+    const entries = Object.entries(replyDrafts).map(([commentId, entry]) => [
+      commentId,
+      entry?.value ?? "",
+    ]);
+
+    return Object.fromEntries(entries);
+  }, [replyDrafts]);
   const containerClassName = [styles.postDetail, className].filter(Boolean).join(" ");
   const resolvedPostProps = shouldRenderContent
     ? {
@@ -501,7 +552,7 @@ export function PostDetailPanel({
         onDiscussionAttachmentsChange: setDiscussionAttachments,
         discussionError,
         onDiscussionErrorChange: setDiscussionError,
-        replyDrafts,
+        replyDrafts: replyDraftValues,
         onReplyDraftChange: handleReplyDraftChange,
         onReplySubmit: handleReplySubmit,
         replyCollections,
