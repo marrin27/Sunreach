@@ -112,14 +112,6 @@ function buildReactionState(comments = []) {
   }, {});
 }
 
-function formatMention(handle, displayName) {
-  const h = handle?.trim();
-  if (h) return h.startsWith("@") ? h : `@${h}`;
-
-  const n = displayName?.trim();
-  return n ? `@${n}` : "";
-}
-
 /* ---------- componentes reutilizables ---------- */
 function CommentComposerForm({
   formRef,
@@ -298,7 +290,7 @@ export default function PostComments({
       }
 
       if (activeReplyTarget && typeof onReplyTargetSelect === "function") {
-        onReplyTargetSelect(null);
+        onReplyTargetSelect(null, null);
       }
     }
   }, [activeReplyTarget, isDiscussionMode, onSelectComment, onReplyTargetSelect, selectedCommentId]);
@@ -540,12 +532,9 @@ export default function PostComments({
 
     const comment = comments.find((x) => x.id === commentId) ?? null;
     if (typeof onSelectComment === "function") onSelectComment(commentId);
-    if (typeof onReplyTargetSelect === "function")
-      onReplyTargetSelect(
-        comment
-          ? { commentId, replyId: null, displayName: comment.displayName, handle: comment.handle }
-          : null
-      );
+    if (comment && typeof onReplyTargetSelect === "function") {
+      onReplyTargetSelect(commentId, null);
+    }
   };
 
   const handleCommentKeyDown = (e, commentId) => {
@@ -557,7 +546,7 @@ export default function PostComments({
 
   const handleThreadClose = () => {
     if (typeof onSelectComment === "function") onSelectComment(null);
-    if (typeof onReplyTargetSelect === "function") onReplyTargetSelect(null);
+    if (typeof onReplyTargetSelect === "function") onReplyTargetSelect(null, null);
   };
 
   // Mantiene una referencia estable al nodo del compositor de respuestas para
@@ -603,15 +592,9 @@ export default function PostComments({
     }
   };
 
-  /* ←——— FIX: sustituir mención en lugar de acumular ———→ */
-  const handleReplyTargetSelect = (commentId, reply) => {
+  const handleReplyTargetSelect = (commentId, replyId) => {
     if (typeof onReplyTargetSelect === "function") {
-      onReplyTargetSelect({
-        commentId,
-        replyId: reply.id,
-        displayName: reply.displayName,
-        handle: reply.handle,
-      });
+      onReplyTargetSelect(commentId, replyId);
     }
   };
 
@@ -621,7 +604,7 @@ export default function PostComments({
     if (!draft) return;
 
     if (typeof onReplySubmit === "function") {
-      onReplySubmit(commentId, { text: draft, replyTarget: activeReplyTarget });
+      onReplySubmit(commentId, { text: draft });
     }
   };
 
@@ -679,7 +662,7 @@ export default function PostComments({
           showCount={false}
           onClick={() => {
             if (isActive) handleCommentSelect(commentId);
-            else handleReplyTargetSelect(commentId, reply);
+            else handleReplyTargetSelect(commentId, reply.id);
           }}
         />
         {typeof renderReactionButtons === "function"
@@ -1125,18 +1108,12 @@ export default function PostComments({
     activeReplyTarget && activeReplyTarget.commentId === selectedComment.id
       ? activeReplyTarget
       : null;
-  const commentComposerTarget = replyTarget ?? {
-    commentId: selectedComment.id,
-    replyId: null,
-    displayName: selectedComment.displayName,
-    handle: selectedComment.handle,
-  };
+  const shouldRenderMainComposer = !replyTarget || !replyTarget.replyId;
 
   const renderThreadComposer = (target) => {
-    if (!target || target.commentId !== selectedComment.id) return null;
-
-    const placeholder = target.replyId
-      ? `Responder a ${target.displayName}`
+    const isReplyingToComment = !target || !target.replyId || target.commentId !== selectedComment.id;
+    const placeholder = !isReplyingToComment
+      ? `Responder a ${target.displayName ?? selectedComment.displayName}`
       : `Responder a ${selectedComment.displayName}`;
 
     return (
@@ -1168,7 +1145,7 @@ export default function PostComments({
           onClick={handleThreadClose}
         />
         <h3 className={`${styles.commentsTitle} ${styles.commentThreadTitle}`}>Respuestas</h3>
-        {commentComposerTarget && !isThreadComposerVisible ? (
+        {!isThreadComposerVisible ? (
           <button
             type="button"
             className={styles.commentThreadReplyButton}
@@ -1246,9 +1223,9 @@ export default function PostComments({
           <p className={styles.commentText}>{selectedComment.text}</p>
           {renderEvidenceAttachments(selectedComment)}
           {renderCommentActions(selectedComment, reaction, true)}
-          {commentComposerTarget && !commentComposerTarget.replyId ? (
+          {shouldRenderMainComposer ? (
             <div className={styles.commentThreadComposerContainer}>
-              {renderThreadComposer(commentComposerTarget)}
+              {renderThreadComposer(replyTarget)}
             </div>
           ) : null}
         </div>
@@ -1270,7 +1247,7 @@ export default function PostComments({
               const handleReplyKeyDown = (event) => {
                 if (event.key === "Enter" || event.key === " ") {
                   event.preventDefault();
-                  handleReplyTargetSelect(selectedComment.id, reply);
+                  handleReplyTargetSelect(selectedComment.id, reply.id);
                 }
               };
 
@@ -1280,7 +1257,7 @@ export default function PostComments({
                   className={styles.commentItem}
                   role="button"
                   tabIndex={0}
-                  onClick={() => handleReplyTargetSelect(selectedComment.id, reply)}
+                  onClick={() => handleReplyTargetSelect(selectedComment.id, reply.id)}
                   onKeyDown={handleReplyKeyDown}
                 >
                   <button
@@ -1328,9 +1305,7 @@ export default function PostComments({
                         }}
                         aria-label={`Abrir perfil de ${reply.displayName}`}
                       >
-                        <span className={styles.commentHandle}>
-                          {reply.handle || formatMention(reply.handle, reply.displayName)}
-                        </span>
+                        <span className={styles.commentHandle}>{reply.handle ?? reply.displayName}</span>
                       </button>
                       <span aria-hidden="true">·</span>
                       <span className={styles.commentTime}>

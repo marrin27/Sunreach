@@ -75,6 +75,45 @@ export function PostDetailPanel({
   const [commentReactions, setCommentReactions] = useState({});
   const [replyReactions, setReplyReactions] = useState({});
 
+  const getCommentById = (commentId) =>
+    (currentPost?.comments ?? []).find((comment) => comment.id === commentId) ?? null;
+
+  const getReplyById = (commentId, replyId) => {
+    if (!commentId || !replyId) return null;
+
+    const comment = getCommentById(commentId);
+    if (!comment) return null;
+
+    const mergedReplies = [...(comment.replies ?? []), ...(localReplies[commentId] ?? [])];
+    return mergedReplies.find((reply) => reply.id === replyId) ?? null;
+  };
+
+  const resolveReplyTargetDetails = (commentId, replyId) => {
+    if (!commentId) return null;
+
+    const comment = getCommentById(commentId);
+    if (!comment) return null;
+
+    if (replyId) {
+      const reply = getReplyById(commentId, replyId);
+      if (reply) {
+        return {
+          commentId,
+          replyId,
+          displayName: reply.displayName,
+          handle: reply.handle,
+        };
+      }
+    }
+
+    return {
+      commentId,
+      replyId: null,
+      displayName: comment.displayName,
+      handle: comment.handle,
+    };
+  };
+
   useLayoutEffect(() => {
     const node = containerRef.current;
     if (!node) return;
@@ -255,18 +294,24 @@ export function PostDetailPanel({
     });
   };
 
-  const handleReplyTargetSelect = (target) => {
-    setActiveReplyTarget(target);
-
-    if (target?.commentId) {
-      const currentValue = replyDrafts[target.commentId]?.value ?? "";
-      updateReplyDraftForTarget(target.commentId, currentValue, target);
+  const handleReplyTargetSelect = (commentId, replyId) => {
+    if (!commentId) {
+      setActiveReplyTarget(null);
+      return;
     }
+
+    const resolvedTarget = resolveReplyTargetDetails(commentId, replyId);
+    setActiveReplyTarget(resolvedTarget);
+
+    const currentValue = replyDrafts[commentId]?.value ?? "";
+    updateReplyDraftForTarget(commentId, currentValue, resolvedTarget);
   };
 
   const handleReplyDraftChange = (commentId, value) => {
     const replyTarget =
-      activeReplyTarget && activeReplyTarget.commentId === commentId ? activeReplyTarget : null;
+      activeReplyTarget && activeReplyTarget.commentId === commentId
+        ? activeReplyTarget
+        : resolveReplyTargetDetails(commentId, null);
 
     updateReplyDraftForTarget(commentId, value, replyTarget);
   };
@@ -274,15 +319,15 @@ export function PostDetailPanel({
   const handleReplySubmit = (commentId, payload) => {
     const draftValue = payload?.text ?? replyDrafts[commentId]?.value ?? "";
     const draft = draftValue.trim();
-    if (!draft) return;
+    if (!draft || !commentId) return;
 
-    const payloadTarget = payload?.replyTarget;
+    const targetComment = getCommentById(commentId);
+    if (!targetComment) return;
+
     const resolvedTarget =
-      payloadTarget && payloadTarget.commentId === commentId
-        ? payloadTarget
-        : activeReplyTarget && activeReplyTarget.commentId === commentId
-          ? activeReplyTarget
-          : null;
+      activeReplyTarget && activeReplyTarget.commentId === commentId
+        ? activeReplyTarget
+        : resolveReplyTargetDetails(commentId, null);
 
     const newReply = {
       id: `local-reply-${Date.now()}`,
@@ -313,7 +358,6 @@ export function PostDetailPanel({
       },
     }));
 
-    const targetComment = (currentPost?.comments ?? []).find((comment) => comment.id === commentId);
     const basePost = currentPost ?? post;
 
     if (basePost) {
@@ -328,17 +372,7 @@ export function PostDetailPanel({
       onPostUpdate?.(updatedPost);
     }
 
-    const fallbackTarget =
-      resolvedTarget?.replyId && targetComment
-        ? {
-            commentId,
-            replyId: null,
-            displayName: targetComment.displayName,
-            handle: targetComment.handle,
-          }
-        : resolvedTarget && resolvedTarget.commentId === commentId
-          ? resolvedTarget
-          : null;
+    const fallbackTarget = resolveReplyTargetDetails(commentId, null);
 
     setActiveReplyTarget(fallbackTarget);
     updateReplyDraftForTarget(commentId, "", fallbackTarget);
