@@ -70,6 +70,8 @@ export function PostDetailPanel({
   const [discussionIntent, setDiscussionIntent] = useState("aclarar");
   const [discussionAttachments, setDiscussionAttachments] = useState({ media: [], links: [] });
   const [discussionError, setDiscussionError] = useState(false);
+  const [isAddingDiscussionLink, setIsAddingDiscussionLink] = useState(false);
+  const [discussionLinkValue, setDiscussionLinkValue] = useState("");
   const [replyDrafts, setReplyDrafts] = useState({});
   const [localReplies, setLocalReplies] = useState({});
   const [commentReactions, setCommentReactions] = useState({});
@@ -105,6 +107,8 @@ export function PostDetailPanel({
     setDiscussionIntent("aclarar");
     setDiscussionAttachments({ media: [], links: [] });
     setDiscussionError(false);
+    setIsAddingDiscussionLink(false);
+    setDiscussionLinkValue("");
     setReplyDrafts({});
     setLocalReplies({});
     setCommentReactions({});
@@ -264,6 +268,29 @@ export function PostDetailPanel({
     }
   };
 
+  const handleCommentSelect = (commentId) => {
+    if (!commentId) {
+      setSelectedCommentId(null);
+      setActiveReplyTarget(null);
+      return;
+    }
+
+    if (conversationMode === "discursion") {
+      return;
+    }
+
+    const targetComment = (currentPost?.comments ?? []).find((comment) => comment.id === commentId);
+    setSelectedCommentId(commentId);
+    if (targetComment) {
+      setActiveReplyTarget({
+        commentId,
+        replyId: null,
+        displayName: targetComment.displayName,
+        handle: targetComment.handle,
+      });
+    }
+  };
+
   const handleReplyDraftChange = (commentId, value) => {
     const replyTarget =
       activeReplyTarget && activeReplyTarget.commentId === commentId ? activeReplyTarget : null;
@@ -350,6 +377,42 @@ export function PostDetailPanel({
     }
   };
 
+  const handleConversationModeToggle = () => {
+    setConversationMode((previous) =>
+      previous === "discursion" ? "comentarios" : "discursion"
+    );
+    setDiscussionError(false);
+  };
+
+  const handleCommentOrderChange = (nextOrder) => {
+    setCommentOrder(nextOrder === "top" ? "top" : "recientes");
+  };
+
+  const handleDiscussionLinkToggle = () => {
+    setIsAddingDiscussionLink((previous) => !previous);
+    setDiscussionLinkValue("");
+  };
+
+  const handleDiscussionLinkValueChange = (value) => {
+    setDiscussionLinkValue(value ?? "");
+  };
+
+  const handleDiscussionAttachmentRemove = (type, id) => {
+    setDiscussionAttachments((previous) => {
+      if (type === "media") {
+        return {
+          ...previous,
+          media: (previous.media ?? []).filter((item) => item.id !== id),
+        };
+      }
+
+      return {
+        ...previous,
+        links: (previous.links ?? []).filter((item) => item.id !== id),
+      };
+    });
+  };
+
   const handleInlineCommentSubmit = async (event, sourcePost) => {
     if (event?.preventDefault) {
       event.preventDefault();
@@ -433,6 +496,55 @@ export function PostDetailPanel({
     }
   };
 
+  const handleDiscussionFilesSelected = (event) => {
+    const files = Array.from(event?.target?.files ?? []);
+    if (!files.length) return;
+
+    const remainingSlots = Math.max(4 - (discussionAttachments.media?.length ?? 0), 0);
+    if (remainingSlots <= 0) return;
+
+    const selectedItems = files.slice(0, remainingSlots).map((file, index) => {
+      const previewUrl = URL.createObjectURL(file);
+      const isVideo = file.type?.startsWith("video");
+      return {
+        id: `discussion-media-${Date.now()}-${index}`,
+        url: previewUrl,
+        previewUrl,
+        type: isVideo ? "video" : "image",
+        name: file.name,
+      };
+    });
+
+    setDiscussionAttachments((previous) => ({
+      ...previous,
+      media: [...(previous.media ?? []), ...selectedItems],
+    }));
+    setDiscussionError(false);
+    if (event?.target) {
+      // eslint-disable-next-line no-param-reassign
+      event.target.value = "";
+    }
+  };
+
+  const handleAddDiscussionLink = () => {
+    const trimmedValue = discussionLinkValue.trim();
+    if (!trimmedValue) return;
+
+    const nextLink = {
+      id: `discussion-link-${Date.now()}-${discussionAttachments.links?.length ?? 0}`,
+      url: trimmedValue,
+      label: trimmedValue,
+    };
+
+    setDiscussionAttachments((previous) => ({
+      ...previous,
+      links: [...(previous.links ?? []), nextLink],
+    }));
+    setDiscussionLinkValue("");
+    setIsAddingDiscussionLink(false);
+    setDiscussionError(false);
+  };
+
   useEffect(() => {
     if (conversationMode !== "discursion") {
       setDiscussionError(false);
@@ -481,7 +593,7 @@ export function PostDetailPanel({
       const bDate = new Date(b.postedAt ?? 0).getTime();
       return bDate - aDate;
     });
-  }, [commentOrder, filteredComments,localReplies]);
+  }, [commentOrder, filteredComments, localReplies]);
 
   const replyCollections = useMemo(() => {
     const collections = {};
@@ -531,25 +643,28 @@ export function PostDetailPanel({
         showComments: true,
         inlineComposerRef,
         conversationMode,
-        onConversationModeChange: (mode) => {
-          setConversationMode(mode);
-          setDiscussionError(false);
-        },
+        onConversationModeToggle: handleConversationModeToggle,
         inlineCommentValue,
         onInlineCommentChange: setInlineCommentValue,
         onInlineCommentSubmit: handleInlineCommentSubmit,
         isInlineCommentSubmitting: isSubmittingInlineComment,
         onOpenProfile,
         commentOrder,
-        onCommentOrderChange: setCommentOrder,
+        onCommentOrderChange: handleCommentOrderChange,
         selectedCommentId,
-        onSelectComment: setSelectedCommentId,
+        onSelectComment: handleCommentSelect,
         activeReplyTarget,
         onReplyTargetSelect: handleReplyTargetSelect,
         discussionIntent,
         onDiscussionIntentChange: setDiscussionIntent,
         discussionAttachments,
-        onDiscussionAttachmentsChange: setDiscussionAttachments,
+        onDiscussionFilesSelected: handleDiscussionFilesSelected,
+        isAddingDiscussionLink,
+        discussionLinkValue,
+        onDiscussionLinkToggle: handleDiscussionLinkToggle,
+        onDiscussionLinkValueChange: handleDiscussionLinkValueChange,
+        onDiscussionLinkAdd: handleAddDiscussionLink,
+        onDiscussionAttachmentRemove: handleDiscussionAttachmentRemove,
         discussionError,
         onDiscussionErrorChange: setDiscussionError,
         replyDrafts: replyDraftValues,

@@ -349,9 +349,8 @@ export function PostMediaViewer({
                 comments={commentComposerProps.comments ?? post.comments ?? []}
                 composerRef={commentComposerProps.composerRef}
                 onVisibilityChange={commentComposerProps.onVisibilityChange}
-                initialConversationMode={commentComposerProps.initialConversationMode}
                 conversationMode={commentComposerProps.conversationMode}
-                onConversationModeChange={commentComposerProps.onConversationModeChange}
+                onConversationModeToggle={commentComposerProps.onConversationModeToggle}
                 commentOrder={commentComposerProps.commentOrder}
                 onCommentOrderChange={commentComposerProps.onCommentOrderChange}
                 selectedCommentId={commentComposerProps.selectedCommentId}
@@ -361,7 +360,13 @@ export function PostMediaViewer({
                 discussionIntent={commentComposerProps.discussionIntent}
                 onDiscussionIntentChange={commentComposerProps.onDiscussionIntentChange}
                 discussionAttachments={commentComposerProps.discussionAttachments}
-                onDiscussionAttachmentsChange={commentComposerProps.onDiscussionAttachmentsChange}
+                onDiscussionFilesSelected={commentComposerProps.onDiscussionFilesSelected}
+                isAddingDiscussionLink={commentComposerProps.isAddingDiscussionLink}
+                discussionLinkValue={commentComposerProps.discussionLinkValue}
+                onDiscussionLinkToggle={commentComposerProps.onDiscussionLinkToggle}
+                onDiscussionLinkValueChange={commentComposerProps.onDiscussionLinkValueChange}
+                onDiscussionLinkAdd={commentComposerProps.onDiscussionLinkAdd}
+                onDiscussionAttachmentRemove={commentComposerProps.onDiscussionAttachmentRemove}
                 discussionError={commentComposerProps.discussionError}
                 onDiscussionErrorChange={commentComposerProps.onDiscussionErrorChange}
                 replyDrafts={commentComposerProps.replyDrafts}
@@ -376,7 +381,6 @@ export function PostMediaViewer({
                 onSubmit={commentComposerProps.onSubmit}
                 isSubmitting={commentComposerProps.isSubmitting}
                 onOpenProfile={commentComposerProps.onOpenProfile}
-                initialCommentId={commentComposerProps.initialCommentId}
                 commentReactions={commentComposerProps.commentReactions}
                 replyReactions={commentComposerProps.replyReactions}
                 onCommentLike={commentComposerProps.onCommentLike}

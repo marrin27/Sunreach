@@ -100,18 +100,6 @@ function buildAvatarPlaceholder(handle, initials) {
   )}`;
 }
 
-function buildReactionState(comments = []) {
-  return comments.reduce((acc, c) => {
-    acc[c.id] = {
-      likes: c.likes ?? 0,
-      dislikes: c.dislikes ?? 0,
-      liked: false,
-      disliked: false,
-    };
-    return acc;
-  }, {});
-}
-
 function formatMention(handle, displayName) {
   const h = handle?.trim();
   if (h) return h.startsWith("@") ? h : `@${h}`;
@@ -199,9 +187,8 @@ export default function PostComments({
   comments = [],
   composerRef,
   onVisibilityChange,
-  initialConversationMode = "comentarios",
   conversationMode,
-  onConversationModeChange,
+  onConversationModeToggle,
   commentOrder = "recientes",
   onCommentOrderChange,
   selectedCommentId,
@@ -211,7 +198,13 @@ export default function PostComments({
   discussionIntent = "aclarar",
   onDiscussionIntentChange,
   discussionAttachments = { media: [], links: [] },
-  onDiscussionAttachmentsChange,
+  onDiscussionFilesSelected,
+  isAddingDiscussionLink = false,
+  discussionLinkValue = "",
+  onDiscussionLinkToggle,
+  onDiscussionLinkValueChange,
+  onDiscussionLinkAdd,
+  onDiscussionAttachmentRemove,
   discussionError,
   onDiscussionErrorChange,
   replyDrafts = {},
@@ -226,7 +219,6 @@ export default function PostComments({
   onSubmit,
   isSubmitting: isComposerSubmitting = false,
   onOpenProfile,
-  initialCommentId,
   commentReactions,
   replyReactions,
   onCommentLike,
@@ -235,8 +227,6 @@ export default function PostComments({
   onReplyDislike,
   renderReactionButtons,
 }) {
-  const [isAddingDiscussionLink, setIsAddingDiscussionLink] = useState(false);
-  const [discussionLinkValue, setDiscussionLinkValue] = useState("");
   const composerContainerRef = useRef(null);
   const discussionFileInputRef = useRef(null);
   const threadComposerRef = useRef(null);
@@ -244,16 +234,7 @@ export default function PostComments({
   const threadComposerObserverRef = useRef(null);
   const [isThreadComposerVisible, setThreadComposerVisible] = useState(true);
 
-  const controlledConversationMode = useMemo(
-    () =>
-      conversationMode
-        ? conversationMode
-        : initialConversationMode === "discursion"
-          ? "discursion"
-          : "comentarios",
-    [conversationMode, initialConversationMode]
-  );
-  const isDiscussionMode = controlledConversationMode === "discursion";
+  const isDiscussionMode = conversationMode === "discursion";
   const discussionMediaItems = useMemo(
     () => discussionAttachments?.media ?? [],
     [discussionAttachments]
@@ -279,115 +260,21 @@ export default function PostComments({
 
   const commentValue = typeof composerValue === "string" ? composerValue : "";
 
-  const filteredComments = useMemo(() => {
-    if (Array.isArray(filteredCommentsProp)) {
-      return filteredCommentsProp;
-    }
-
-    if (isDiscussionMode) {
-      return comments.filter((comment) => comment.mode === "discursion");
-    }
-
-    return comments.filter((comment) => comment.mode !== "discursion");
-  }, [comments, filteredCommentsProp, isDiscussionMode]);
-
-  useEffect(() => {
-    if (isDiscussionMode) {
-      if (selectedCommentId && typeof onSelectComment === "function") {
-        onSelectComment(null);
-      }
-
-      if (activeReplyTarget && typeof onReplyTargetSelect === "function") {
-        onReplyTargetSelect(null);
-      }
-    }
-  }, [activeReplyTarget, isDiscussionMode, onSelectComment, onReplyTargetSelect, selectedCommentId]);
-
-  // Genera una copia ordenada de los comentarios respetando la pestaña elegida
-  // para evitar mutar el array que reciben otros componentes.
   const orderedComments = useMemo(() => {
-    if (Array.isArray(orderedCommentsProp)) {
-      return orderedCommentsProp;
-    }
-
-    const base = [...filteredComments];
-
-    if (commentOrder === "top") {
-      return base.sort((a, b) => {
-        const aScore = (a.likes ?? 0) - (a.dislikes ?? 0);
-        const bScore = (b.likes ?? 0) - (b.dislikes ?? 0);
-        if (bScore !== aScore) return bScore - aScore;
-
-        const aReplies = a.replies?.length ?? 0;
-        const bReplies = b.replies?.length ?? 0;
-        if (bReplies !== aReplies) return bReplies - aReplies;
-
-        const aDate = new Date(a.postedAt ?? 0).getTime();
-        const bDate = new Date(b.postedAt ?? 0).getTime();
-        return bDate - aDate;
-      });
-    }
-
-    return base.sort((a, b) => {
-      const aDate = new Date(a.postedAt ?? 0).getTime();
-      const bDate = new Date(b.postedAt ?? 0).getTime();
-      return bDate - aDate;
-    });
-  }, [commentOrder, filteredComments, orderedCommentsProp]);
+    if (Array.isArray(orderedCommentsProp)) return orderedCommentsProp;
+    if (Array.isArray(filteredCommentsProp)) return filteredCommentsProp;
+    if (Array.isArray(comments)) return comments;
+    return [];
+  }, [comments, filteredCommentsProp, orderedCommentsProp]);
 
   const selectedComment = useMemo(
-    () => comments.find((c) => c.id === selectedCommentId) ?? null,
-    [comments, selectedCommentId]
+    () => orderedComments.find((c) => c.id === selectedCommentId) ?? null,
+    [orderedComments, selectedCommentId]
   );
 
-  const fallbackCommentReactions = useMemo(
-    () => buildReactionState(comments),
-    [comments]
-  );
+  const resolvedCommentReactions = commentReactions ?? {};
 
-  const resolvedCommentReactions =
-    commentReactions && Object.keys(commentReactions).length
-      ? commentReactions
-      : fallbackCommentReactions;
-
-  const fallbackReplyReactions = useMemo(() => {
-    const base = {};
-    comments.forEach((comment) => {
-      const replies = replyCollections[comment.id] ?? comment.replies ?? [];
-
-      replies.forEach((reply) => {
-        const key = `${comment.id}:${reply.id}`;
-        base[key] = {
-          likes: reply.likes ?? 0,
-          dislikes: reply.dislikes ?? 0,
-          liked: false,
-          disliked: false,
-        };
-      });
-    });
-
-    return base;
-  }, [comments, replyCollections]);
-
-  const resolvedReplyReactions =
-    replyReactions && Object.keys(replyReactions).length
-      ? replyReactions
-      : fallbackReplyReactions;
-
-  useEffect(() => {
-    if (!initialCommentId) {
-      return;
-    }
-
-    if (selectedCommentId === initialCommentId) {
-      return;
-    }
-
-    const exists = comments.some((comment) => comment.id === initialCommentId);
-    if (exists && typeof onSelectComment === "function") {
-      onSelectComment(initialCommentId);
-    }
-  }, [comments, initialCommentId, onSelectComment, selectedCommentId]);
+  const resolvedReplyReactions = replyReactions ?? {};
 
   /* observador de visibilidad del composer */
   useEffect(() => {
@@ -423,101 +310,35 @@ export default function PostComments({
   };
 
   const toggleConversationMode = () => {
-    const nextMode = isDiscussionMode ? "comentarios" : "discursion";
-    if (typeof onConversationModeChange === "function") {
-      onConversationModeChange(nextMode);
-    }
-    if (typeof onDiscussionErrorChange === "function") {
-      onDiscussionErrorChange(false);
-    }
+    onConversationModeToggle?.();
+    onDiscussionErrorChange?.(false);
   };
 
   const handleDiscussionAddMediaClick = () => {
     discussionFileInputRef.current?.click();
+    onDiscussionErrorChange?.(false);
   };
 
   const handleDiscussionFilesSelected = (event) => {
-    const files = Array.from(event.target.files || []);
-    if (!files.length) return;
-
-    const remainingSlots = Math.max(4 - discussionMediaItems.length, 0);
-    if (remainingSlots <= 0) return;
-
-    const selectedItems = files.slice(0, remainingSlots).map((file, index) => {
-      const previewUrl = URL.createObjectURL(file);
-      const isVideo = file.type?.startsWith("video");
-      return {
-        id: `discussion-media-${Date.now()}-${index}`,
-        url: previewUrl,
-        previewUrl,
-        type: isVideo ? "video" : "image",
-        name: file.name,
-      };
-    });
-
-    if (typeof onDiscussionAttachmentsChange === "function") {
-      onDiscussionAttachmentsChange({
-        media: [...discussionMediaItems, ...selectedItems],
-        links: discussionLinkItems,
-      });
-    }
-    if (typeof onDiscussionErrorChange === "function") {
-      onDiscussionErrorChange(false);
-    }
-    event.target.value = "";
+    onDiscussionFilesSelected?.(event);
   };
 
   const handleToggleDiscussionLinkInput = () => {
-    setIsAddingDiscussionLink((previous) => !previous);
-    setDiscussionLinkValue("");
-    if (typeof onDiscussionErrorChange === "function") {
-      onDiscussionErrorChange(false);
-    }
+    onDiscussionLinkToggle?.();
+    onDiscussionErrorChange?.(false);
   };
 
   const handleDiscussionLinkValueChange = (event) => {
-    setDiscussionLinkValue(event.target.value);
+    onDiscussionLinkValueChange?.(event.target.value);
   };
 
   const handleAddDiscussionLink = () => {
-    if (!discussionLinkValue.trim()) return;
-
-    if (typeof onDiscussionAttachmentsChange === "function") {
-      const nextLink = {
-        id: `discussion-link-${Date.now()}-${discussionLinkItems.length}`,
-        url: discussionLinkValue.trim(),
-        label: discussionLinkValue.trim(),
-      };
-
-      onDiscussionAttachmentsChange({
-        media: discussionMediaItems,
-        links: [...discussionLinkItems, nextLink],
-      });
-    }
-    setDiscussionLinkValue("");
-    setIsAddingDiscussionLink(false);
-    if (typeof onDiscussionErrorChange === "function") {
-      onDiscussionErrorChange(false);
-    }
+    onDiscussionLinkAdd?.();
+    onDiscussionErrorChange?.(false);
   };
 
   const handleRemoveDiscussionAttachment = (type, id) => {
-    if (type === "media") {
-      if (typeof onDiscussionAttachmentsChange === "function") {
-        onDiscussionAttachmentsChange({
-          media: discussionMediaItems.filter((item) => item.id !== id),
-          links: discussionLinkItems,
-        });
-      }
-      return;
-    }
-
-    if (typeof onDiscussionAttachmentsChange === "function") {
-      onDiscussionAttachmentsChange({
-        media: discussionMediaItems,
-        links: discussionLinkItems.filter((item) => item.id !== id),
-      });
-    }
+    onDiscussionAttachmentRemove?.(type, id);
   };
 
 
@@ -534,18 +355,7 @@ export default function PostComments({
   };
 
   const handleCommentSelect = (commentId) => {
-    if (isDiscussionMode) {
-      return;
-    }
-
-    const comment = comments.find((x) => x.id === commentId) ?? null;
     if (typeof onSelectComment === "function") onSelectComment(commentId);
-    if (typeof onReplyTargetSelect === "function")
-      onReplyTargetSelect(
-        comment
-          ? { commentId, replyId: null, displayName: comment.displayName, handle: comment.handle }
-          : null
-      );
   };
 
   const handleCommentKeyDown = (e, commentId) => {
@@ -1098,11 +908,7 @@ export default function PostComments({
               className={styles.commentsTabs}
               tabs={COMMENT_ORDER_TABS}
               activeTab={commentOrder}
-              onTabChange={(tabId) =>
-                typeof onCommentOrderChange === "function"
-                  ? onCommentOrderChange(tabId === "top" ? "top" : "recientes")
-                  : null
-              }
+              onTabChange={(tabId) => onCommentOrderChange?.(tabId)}
             />
           </div>
         </header>
