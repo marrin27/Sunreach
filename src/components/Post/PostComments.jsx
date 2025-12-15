@@ -273,32 +273,32 @@ export default function PostComments({
   composerRef,
   onVisibilityChange,
   initialConversationMode = "comentarios",
+  conversationMode,
   onConversationModeChange,
-  value,
+  commentOrder = "recientes",
+  onCommentOrderChange,
+  selectedCommentId,
+  onSelectComment,
+  activeReplyTarget,
+  onSelectReplyTarget,
+  discussionIntent = "aclarar",
+  onDiscussionIntentChange,
+  discussionAttachments = { media: [], links: [] },
+  onDiscussionAttachmentsChange,
+  drafts = {},
+  onDraftsChange,
+  value = "",
   onValueChange,
   onSubmit,
   isSubmitting: isComposerSubmitting = false,
   onOpenProfile,
   initialCommentId,
 }) {
-  const [internalValue, setInternalValue] = useState("");
   const [commentReactions, setCommentReactions] = useState(() =>
     buildReactionState(comments)
   );
   const [replyReactions, setReplyReactions] = useState({});
   const [userSubcomments, setUserSubcomments] = useState({});
-  const [subcommentDrafts, setSubcommentDrafts] = useState({});
-  const [selectedCommentId, setSelectedCommentId] = useState(null);
-  const [activeReplyTarget, setActiveReplyTarget] = useState(null);
-  // Controla la pestaña activa para reordenar la conversación sin mutar el
-  // array original que llega desde el feed.
-  const [activeCommentOrder, setActiveCommentOrder] = useState("recientes");
-  const [conversationMode, setConversationMode] = useState(
-    initialConversationMode === "discursion" ? "discursion" : "comentarios"
-  );
-  const [discussionIntent, setDiscussionIntent] = useState("aclarar");
-  const [discussionMediaItems, setDiscussionMediaItems] = useState([]);
-  const [discussionLinkItems, setDiscussionLinkItems] = useState([]);
   const [isAddingDiscussionLink, setIsAddingDiscussionLink] = useState(false);
   const [discussionLinkValue, setDiscussionLinkValue] = useState("");
   const [discussionError, setDiscussionError] = useState(false);
@@ -309,7 +309,18 @@ export default function PostComments({
   const threadComposerObserverRef = useRef(null);
   const [isThreadComposerVisible, setThreadComposerVisible] = useState(true);
 
-  const isDiscussionMode = conversationMode === "discursion";
+  const controlledConversationMode = useMemo(
+    () =>
+      conversationMode
+        ? conversationMode
+        : initialConversationMode === "discursion"
+          ? "discursion"
+          : "comentarios",
+    [conversationMode, initialConversationMode]
+  );
+  const isDiscussionMode = controlledConversationMode === "discursion";
+  const discussionMediaItems = discussionAttachments?.media ?? [];
+  const discussionLinkItems = discussionAttachments?.links ?? [];
   const hasDiscussionEvidence = useMemo(
     () => discussionMediaItems.length > 0 || discussionLinkItems.length > 0,
     [discussionLinkItems, discussionMediaItems]
@@ -324,10 +335,7 @@ export default function PostComments({
     [onOpenProfile]
   );
 
-  const commentValue = useMemo(
-    () => (typeof value === "string" ? value : internalValue),
-    [value, internalValue]
-  );
+  const commentValue = typeof value === "string" ? value : "";
 
   const filteredComments = useMemo(() => {
     if (isDiscussionMode) {
@@ -339,17 +347,22 @@ export default function PostComments({
 
   useEffect(() => {
     if (isDiscussionMode) {
-      setSelectedCommentId(null);
-      setActiveReplyTarget(null);
+      if (selectedCommentId && typeof onSelectComment === "function") {
+        onSelectComment(null);
+      }
+
+      if (activeReplyTarget && typeof onSelectReplyTarget === "function") {
+        onSelectReplyTarget(null);
+      }
     }
-  }, [isDiscussionMode]);
+  }, [activeReplyTarget, isDiscussionMode, onSelectComment, onSelectReplyTarget, selectedCommentId]);
 
   // Genera una copia ordenada de los comentarios respetando la pestaña elegida
   // para evitar mutar el array que reciben otros componentes.
   const orderedComments = useMemo(() => {
     const base = [...filteredComments];
 
-    if (activeCommentOrder === "top") {
+    if (commentOrder === "top") {
       return base.sort((a, b) => {
         const aScore = (a.likes ?? 0) - (a.dislikes ?? 0);
         const bScore = (b.likes ?? 0) - (b.dislikes ?? 0);
@@ -370,7 +383,7 @@ export default function PostComments({
       const bDate = new Date(b.postedAt ?? 0).getTime();
       return bDate - aDate;
     });
-  }, [filteredComments, activeCommentOrder]);
+  }, [commentOrder, filteredComments]);
 
   const selectedComment = useMemo(
     () => comments.find((c) => c.id === selectedCommentId) ?? null,
@@ -383,32 +396,19 @@ export default function PostComments({
   }, [comments]);
 
   useEffect(() => {
-    if (!initialConversationMode) return;
-    setConversationMode(
-      initialConversationMode === "discursion" ? "discursion" : "comentarios"
-    );
-  }, [initialConversationMode]);
-
-  useEffect(() => {
-    if (typeof onConversationModeChange === "function") {
-      onConversationModeChange(conversationMode);
-    }
-  }, [conversationMode, onConversationModeChange]);
-
-  useEffect(() => {
     if (!initialCommentId) {
       return;
     }
 
-    setSelectedCommentId((current) => {
-      if (current === initialCommentId) {
-        return current;
-      }
+    if (selectedCommentId === initialCommentId) {
+      return;
+    }
 
-      const exists = comments.some((comment) => comment.id === initialCommentId);
-      return exists ? initialCommentId : current;
-    });
-  }, [comments, initialCommentId]);
+    const exists = comments.some((comment) => comment.id === initialCommentId);
+    if (exists && typeof onSelectComment === "function") {
+      onSelectComment(initialCommentId);
+    }
+  }, [comments, initialCommentId, onSelectComment, selectedCommentId]);
 
   useEffect(() => {
     setReplyReactions((prev) => {
@@ -465,8 +465,9 @@ export default function PostComments({
 
   /* cerrar hilo si el comentario desaparece por cambios */
   useEffect(() => {
-    if (selectedCommentId && !selectedComment) setSelectedCommentId(null);
-  }, [selectedCommentId, selectedComment]);
+    if (selectedCommentId && !selectedComment && typeof onSelectComment === "function")
+      onSelectComment(null);
+  }, [onSelectComment, selectedComment, selectedCommentId]);
 
   useEffect(() => {
     if (!selectedCommentId) return;
@@ -477,13 +478,13 @@ export default function PostComments({
   const handleChange = (e) => {
     const nextValue = e.target.value;
     if (typeof onValueChange === "function") onValueChange(nextValue);
-    else setInternalValue(nextValue);
   };
 
   const toggleConversationMode = () => {
-    setConversationMode((current) =>
-      current === "discursion" ? "comentarios" : "discursion"
-    );
+    const nextMode = isDiscussionMode ? "comentarios" : "discursion";
+    if (typeof onConversationModeChange === "function") {
+      onConversationModeChange(nextMode);
+    }
     setDiscussionError(false);
   };
 
@@ -527,7 +528,12 @@ export default function PostComments({
       };
     });
 
-    setDiscussionMediaItems((previous) => [...previous, ...selectedItems]);
+    if (typeof onDiscussionAttachmentsChange === "function") {
+      onDiscussionAttachmentsChange({
+        media: [...discussionMediaItems, ...selectedItems],
+        links: discussionLinkItems,
+      });
+    }
     setDiscussionError(false);
     event.target.value = "";
   };
@@ -545,14 +551,18 @@ export default function PostComments({
   const handleAddDiscussionLink = () => {
     if (!discussionLinkValue.trim()) return;
 
-    setDiscussionLinkItems((previous) => [
-      ...previous,
-      {
-        id: `discussion-link-${Date.now()}-${previous.length}`,
+    if (typeof onDiscussionAttachmentsChange === "function") {
+      const nextLink = {
+        id: `discussion-link-${Date.now()}-${discussionLinkItems.length}`,
         url: discussionLinkValue.trim(),
         label: discussionLinkValue.trim(),
-      },
-    ]);
+      };
+
+      onDiscussionAttachmentsChange({
+        media: discussionMediaItems,
+        links: [...discussionLinkItems, nextLink],
+      });
+    }
     setDiscussionLinkValue("");
     setIsAddingDiscussionLink(false);
     setDiscussionError(false);
@@ -560,15 +570,21 @@ export default function PostComments({
 
   const handleRemoveDiscussionAttachment = (type, id) => {
     if (type === "media") {
-      setDiscussionMediaItems((previous) =>
-        previous.filter((item) => item.id !== id)
-      );
+      if (typeof onDiscussionAttachmentsChange === "function") {
+        onDiscussionAttachmentsChange({
+          media: discussionMediaItems.filter((item) => item.id !== id),
+          links: discussionLinkItems,
+        });
+      }
       return;
     }
 
-    setDiscussionLinkItems((previous) =>
-      previous.filter((item) => item.id !== id)
-    );
+    if (typeof onDiscussionAttachmentsChange === "function") {
+      onDiscussionAttachmentsChange({
+        media: discussionMediaItems,
+        links: discussionLinkItems.filter((item) => item.id !== id),
+      });
+    }
   };
 
 
@@ -586,7 +602,7 @@ export default function PostComments({
 
     const payload = {
       text: commentValue.trim(),
-      mode: conversationMode,
+      mode: controlledConversationMode,
       intent: isDiscussionMode ? discussionIntent : undefined,
       attachments: isDiscussionMode
         ? {
@@ -610,14 +626,15 @@ export default function PostComments({
 
     if (typeof onValueChange === "function") {
       onValueChange("");
-    } else {
-      setInternalValue("");
     }
 
     if (isDiscussionMode) {
-      setDiscussionIntent("aclarar");
-      setDiscussionMediaItems([]);
-      setDiscussionLinkItems([]);
+      if (typeof onDiscussionIntentChange === "function") {
+        onDiscussionIntentChange("aclarar");
+      }
+      if (typeof onDiscussionAttachmentsChange === "function") {
+        onDiscussionAttachmentsChange({ media: [], links: [] });
+      }
       setIsAddingDiscussionLink(false);
       setDiscussionLinkValue("");
       setDiscussionError(false);
@@ -697,32 +714,32 @@ export default function PostComments({
     }
 
     const comment = comments.find((x) => x.id === commentId) ?? null;
-    setSelectedCommentId(commentId);
-    setActiveReplyTarget(
-      comment
-        ? { commentId, replyId: null, displayName: comment.displayName, handle: comment.handle }
-        : null
-    );
+    if (typeof onSelectComment === "function") onSelectComment(commentId);
+    if (typeof onSelectReplyTarget === "function")
+      onSelectReplyTarget(
+        comment
+          ? { commentId, replyId: null, displayName: comment.displayName, handle: comment.handle }
+          : null
+      );
 
     // Si veníamos de responder a alguien concreto, quitar esa mención al pasar a responder al comentario raíz
-    setSubcommentDrafts((prev) => {
-      const existingDraft = prev[commentId] ?? "";
-      if (
-        !comment ||
-        !activeReplyTarget ||
-        activeReplyTarget.commentId !== commentId ||
-        !activeReplyTarget.replyId
-      ) {
-        return { ...prev, [commentId]: existingDraft };
-      }
+    if (
+      comment &&
+      activeReplyTarget &&
+      activeReplyTarget.commentId === commentId &&
+      activeReplyTarget.replyId &&
+      typeof onDraftsChange === "function"
+    ) {
+      const existingDraft = drafts[commentId] ?? "";
       const mentionToRemove = formatMention(activeReplyTarget.handle, activeReplyTarget.displayName);
       const trimmedStart = existingDraft.trimStart();
       let cleaned = existingDraft;
       if (trimmedStart === mentionToRemove) cleaned = "";
       else if (trimmedStart.startsWith(`${mentionToRemove} `))
         cleaned = trimmedStart.slice(mentionToRemove.length).trimStart();
-      return { ...prev, [commentId]: cleaned };
-    });
+
+      onDraftsChange({ ...drafts, [commentId]: cleaned });
+    }
   };
 
   const handleCommentKeyDown = (e, commentId) => {
@@ -733,8 +750,8 @@ export default function PostComments({
   };
 
   const handleThreadClose = () => {
-    setSelectedCommentId(null);
-    setActiveReplyTarget(null);
+    if (typeof onSelectComment === "function") onSelectComment(null);
+    if (typeof onSelectReplyTarget === "function") onSelectReplyTarget(null);
   };
 
   // Mantiene una referencia estable al nodo del compositor de respuestas para
@@ -775,39 +792,44 @@ export default function PostComments({
   };
 
   const handleSubcommentChange = (commentId, nextValue) => {
-    setSubcommentDrafts((prev) => ({ ...prev, [commentId]: nextValue }));
+    if (typeof onDraftsChange === "function") {
+      onDraftsChange({ ...drafts, [commentId]: nextValue });
+    }
   };
 
   /* ←——— FIX: sustituir mención en lugar de acumular ———→ */
   const handleReplyTargetSelect = (commentId, reply) => {
     const mention = formatMention(reply.handle, reply.displayName);
 
-    setActiveReplyTarget({
-      commentId,
-      replyId: reply.id,
-      displayName: reply.displayName,
-      handle: reply.handle,
-    });
+    if (typeof onSelectReplyTarget === "function") {
+      onSelectReplyTarget({
+        commentId,
+        replyId: reply.id,
+        displayName: reply.displayName,
+        handle: reply.handle,
+      });
+    }
 
-    setSubcommentDrafts((prev) => {
-      const currentDraft = prev[commentId] ?? "";
+    if (typeof onDraftsChange === "function") {
+      const currentDraft = drafts[commentId] ?? "";
 
       // Elimina una mención inicial previa (p.ej. "@ec_publica ") antes de añadir la nueva
       const cleanedDraft = currentDraft.replace(/^@\S+\s*/, "");
 
       // Si no quedaba texto, deja solo la @ nueva + espacio
       if (!cleanedDraft.trim()) {
-        return { ...prev, [commentId]: mention ? `${mention} ` : "" };
+        onDraftsChange({ ...drafts, [commentId]: mention ? `${mention} ` : "" });
+        return;
       }
 
       // Si había texto, anteponer solo la nueva mención
-      return { ...prev, [commentId]: `${mention} ${cleanedDraft.trim()}` };
-    });
+      onDraftsChange({ ...drafts, [commentId]: `${mention} ${cleanedDraft.trim()}` });
+    }
   };
 
   const handleSubcommentSubmit = (e, commentId) => {
     e.preventDefault();
-    const draft = (subcommentDrafts[commentId] ?? "").trim();
+    const draft = (drafts[commentId] ?? "").trim();
     if (!draft) return;
 
     const replyTarget =
@@ -833,19 +855,17 @@ export default function PostComments({
       [commentId]: [...(prev[commentId] ?? []), newReply],
     }));
 
-    setSubcommentDrafts((prev) => ({ ...prev, [commentId]: "" }));
+    if (typeof onDraftsChange === "function") {
+      onDraftsChange({ ...drafts, [commentId]: "" });
+    }
 
-    if (replyTarget?.replyId) {
-      setActiveReplyTarget((current) =>
-        current && current.commentId === commentId
-          ? {
-              commentId,
-              replyId: null,
-              displayName: selectedComment?.displayName ?? "",
-              handle: selectedComment?.handle ?? "",
-            }
-          : current
-      );
+    if (replyTarget?.replyId && typeof onSelectReplyTarget === "function") {
+      onSelectReplyTarget({
+        commentId,
+        replyId: null,
+        displayName: selectedComment?.displayName ?? "",
+        handle: selectedComment?.handle ?? "",
+      });
     }
   };
 
@@ -1053,7 +1073,11 @@ export default function PostComments({
                         className={`${styles.discussionSwitchButton} ${
                           discussionIntent === option.id ? styles.discussionSwitchButtonActive : ""
                         }`.trim()}
-                        onClick={() => setDiscussionIntent(option.id)}
+                        onClick={() =>
+                          typeof onDiscussionIntentChange === "function"
+                            ? onDiscussionIntentChange(option.id)
+                            : null
+                        }
                         aria-pressed={discussionIntent === option.id}
                       >
                         <i className={option.icon} aria-hidden="true"></i>
@@ -1314,9 +1338,11 @@ export default function PostComments({
               ariaLabel="Ordenar comentarios"
               className={styles.commentsTabs}
               tabs={COMMENT_ORDER_TABS}
-              activeTab={activeCommentOrder}
+              activeTab={commentOrder}
               onTabChange={(tabId) =>
-                setActiveCommentOrder(tabId === "top" ? "top" : "recientes")
+                typeof onCommentOrderChange === "function"
+                  ? onCommentOrderChange(tabId === "top" ? "top" : "recientes")
+                  : null
               }
             />
           </div>
@@ -1336,7 +1362,7 @@ export default function PostComments({
     };
   const authoredReplies = userSubcomments[selectedComment.id] ?? [];
   const combinedReplies = buildReplyCollection(selectedComment, authoredReplies);
-  const subcommentDraft = subcommentDrafts[selectedComment.id] ?? "";
+  const subcommentDraft = drafts[selectedComment.id] ?? "";
   const replyTarget =
     activeReplyTarget && activeReplyTarget.commentId === selectedComment.id
       ? activeReplyTarget
