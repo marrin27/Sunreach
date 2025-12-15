@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Post } from "../Post";
 import IconButton from "../IconButton";
 import styles from "./PostDetailPanel.module.css";
@@ -8,31 +8,34 @@ import styles from "./PostDetailPanel.module.css";
  * Replica el diseño existente en Inicio e introduce callbacks parametrizables
  * para que distintas vistas controlen la navegación y acciones del encabezado.
  */
-  export function PostDetailPanel({
-    className = "",
-    title = "Noticia",
-    backButtonAriaLabel = "Volver a la vista anterior",
-    onBack,
-    post,
-    onCreateComment,
-    onPostUpdate,
-    onOpenProfile,
-  }) {
-    const containerRef = useRef(null);
-    const inlineComposerRef = useRef(null);
-    const [currentPost, setCurrentPost] = useState(post ?? null);
-    const [inlineCommentValue, setInlineCommentValue] = useState("");
-    const [isSubmittingInlineComment, setIsSubmittingInlineComment] = useState(false);
-    const [conversationMode, setConversationMode] = useState("comentarios");
-    // Estado específico de discusiones
-    const [discussionIntent, setDiscussionIntent] = useState("aclarar");
-    const [discussionMediaItems, setDiscussionMediaItems] = useState([]);
-    const [discussionLinkItems, setDiscussionLinkItems] = useState([]);
-    const [discussionError, setDiscussionError] = useState(false);
+export function PostDetailPanel({
+  className = "",
+  title = "Noticia",
+  backButtonAriaLabel = "Volver a la vista anterior",
+  onBack,
+  post,
+  onCreateComment,
+  onPostUpdate,
+  onOpenProfile,
+}) {
+  const containerRef = useRef(null);
+  const inlineComposerRef = useRef(null);
+  const [currentPost, setCurrentPost] = useState(post ?? null);
+  const [inlineCommentValue, setInlineCommentValue] = useState("");
+  const [isSubmittingInlineComment, setIsSubmittingInlineComment] = useState(false);
+  const [conversationMode, setConversationMode] = useState("comentarios");
+  const [commentOrder, setCommentOrder] = useState("recientes");
+  const [selectedCommentId, setSelectedCommentId] = useState(null);
+  const [activeReplyTarget, setActiveReplyTarget] = useState(null);
+  // Estado específico de discusiones
+  const [discussionIntent, setDiscussionIntent] = useState("aclarar");
+  const [discussionAttachments, setDiscussionAttachments] = useState({ media: [], links: [] });
+  const [discussionError, setDiscussionError] = useState(false);
+  const [drafts, setDrafts] = useState({});
 
-    useLayoutEffect(() => {
-      const node = containerRef.current;
-      if (!node) return;
+  useLayoutEffect(() => {
+    const node = containerRef.current;
+    if (!node) return;
 
     const updateHeaderBounds = () => {
       const rect = node.getBoundingClientRect();
@@ -47,130 +50,195 @@ import styles from "./PostDetailPanel.module.css";
     };
   }, []);
 
-    useEffect(() => {
-      setCurrentPost(post ?? null);
-      setInlineCommentValue("");
-      setConversationMode("comentarios");
-      setIsSubmittingInlineComment(false);
+  useEffect(() => {
+    setCurrentPost(post ?? null);
+    setInlineCommentValue("");
+    setConversationMode("comentarios");
+    setIsSubmittingInlineComment(false);
+    setCommentOrder("recientes");
+    setSelectedCommentId(null);
+    setActiveReplyTarget(null);
 
-      // reset discusión
-      setDiscussionIntent("aclarar");
-      setDiscussionMediaItems([]);
-      setDiscussionLinkItems([]);
-      setDiscussionError(false);
-    }, [post]);
+    // reset discusión
+    setDiscussionIntent("aclarar");
+    setDiscussionAttachments({ media: [], links: [] });
+    setDiscussionError(false);
+    setDrafts({});
+  }, [post]);
 
+  useEffect(() => {
+    if (conversationMode === "discursion") {
+      setSelectedCommentId(null);
+      setActiveReplyTarget(null);
+    }
+  }, [conversationMode]);
 
   const handleBackClick = () => {
-      if (typeof onBack === "function") {
-        onBack(currentPost);
-      }
-    };
+    if (typeof onBack === "function") {
+      onBack(currentPost);
+    }
+  };
 
-    if (!currentPost) {
-      return null;
+  if (!currentPost) {
+    return null;
+  }
+
+  const handleInlineCommentSubmit = async (submittedPayload, sourcePost) => {
+    const basePost = sourcePost ?? currentPost;
+    const targetPostId = basePost?.id;
+
+    const payloadText =
+      typeof submittedPayload === "string" ? submittedPayload : submittedPayload?.text;
+    const trimmedValue = (payloadText ?? "").trim();
+
+    if (!targetPostId || !trimmedValue) {
+      return;
     }
 
-    const handleInlineCommentSubmit = async (submittedValue, sourcePost) => {
-      const basePost = sourcePost ?? currentPost;
-      const targetPostId = basePost?.id;
-      const trimmedValue = (submittedValue ?? "").trim();
+    const nextMode =
+      typeof submittedPayload === "object" && submittedPayload?.mode
+        ? submittedPayload.mode
+        : conversationMode;
+    const isDiscussion = nextMode === "discursion";
+    const attachmentPayload =
+      typeof submittedPayload === "object" && submittedPayload?.attachments
+        ? submittedPayload.attachments
+        : discussionAttachments;
+    const intentPayload =
+      typeof submittedPayload === "object" && submittedPayload?.intent
+        ? submittedPayload.intent
+        : discussionIntent;
 
-      if (!targetPostId || !trimmedValue) {
-        return;
+    const hasEvidence =
+      !isDiscussion ||
+      (Array.isArray(attachmentPayload?.media) && attachmentPayload.media.length > 0) ||
+      (Array.isArray(attachmentPayload?.links) && attachmentPayload.links.length > 0);
+    const hasIntent = !isDiscussion || !!intentPayload;
+
+    if (isDiscussion && (!hasEvidence || !hasIntent)) {
+      setDiscussionError(true);
+      return;
+    }
+
+    const payload = {
+      text: trimmedValue,
+      mode: nextMode,
+      intent: isDiscussion ? intentPayload : undefined,
+      attachments: isDiscussion ? attachmentPayload : undefined,
+    };
+
+    setIsSubmittingInlineComment(true);
+
+    try {
+      let newComment = null;
+
+      if (typeof onCreateComment === "function") {
+        newComment = await onCreateComment(targetPostId, payload);
       }
 
-      const isDiscussion = conversationMode === "discursion";
-
-      if (
-        isDiscussion &&
-        discussionMediaItems.length === 0 &&
-        discussionLinkItems.length === 0
-      ) {
-        setDiscussionError(true);
-        return;
+      if (!newComment) {
+        newComment = {
+          id: `local-comment-${Date.now()}`,
+          text: trimmedValue,
+          postedAt: new Date().toISOString(),
+          mode: nextMode,
+          intent: payload.intent,
+          attachments: payload.attachments,
+          replies: [],
+        };
       }
 
-      const payload = {
-        text: trimmedValue,
-        mode: conversationMode,
-        intent: isDiscussion ? discussionIntent : undefined,
-        attachments: isDiscussion
+      const updatedPost = {
+        ...basePost,
+        comments: [...(basePost.comments ?? []), newComment],
+        stats: basePost.stats
           ? {
-              media: discussionMediaItems,
-              links: discussionLinkItems,
+              ...basePost.stats,
+              replies: (basePost.stats.replies ?? 0) + 1,
             }
-          : undefined,
+          : basePost.stats,
       };
 
-      setIsSubmittingInlineComment(true);
+      setCurrentPost(updatedPost);
+      onPostUpdate?.(updatedPost);
 
-      try {
-        let newComment = null;
+      // reset composer
+      setInlineCommentValue("");
+      setDiscussionAttachments({ media: [], links: [] });
+      setDiscussionError(false);
+    } catch (error) {
+      console.error("No se pudo publicar el comentario", error);
+    } finally {
+      setIsSubmittingInlineComment(false);
+    }
+  };
 
-        if (typeof onCreateComment === "function") {
-          newComment = await onCreateComment(targetPostId, payload);
-        }
+  const allComments = useMemo(() => currentPost?.comments ?? [], [currentPost]);
+  const filteredComments = useMemo(() => {
+    if (conversationMode === "discursion") {
+      return allComments.filter((comment) => comment.mode === "discursion");
+    }
 
-        if (!newComment) {
-          newComment = {
-            id: `local-comment-${Date.now()}`,
-            text: trimmedValue,
-            postedAt: new Date().toISOString(),
-            mode: conversationMode,
-            intent: payload.intent,
-            attachments: payload.attachments,
-            replies: [],
-          };
-        }
+    return allComments.filter((comment) => comment.mode !== "discursion");
+  }, [allComments, conversationMode]);
 
-        const updatedPost = {
-          ...basePost,
-          comments: [...(basePost.comments ?? []), newComment],
-          stats: basePost.stats
-            ? {
-                ...basePost.stats,
-                replies: (basePost.stats.replies ?? 0) + 1,
-              }
-            : basePost.stats,
-        };
+  const orderedComments = useMemo(() => {
+    const base = [...filteredComments];
 
-        setCurrentPost(updatedPost);
-        onPostUpdate?.(updatedPost);
+    if (commentOrder === "top") {
+      return base.sort((a, b) => {
+        const aScore = (a.likes ?? 0) - (a.dislikes ?? 0);
+        const bScore = (b.likes ?? 0) - (b.dislikes ?? 0);
+        if (bScore !== aScore) return bScore - aScore;
 
-        // reset composer
-        setInlineCommentValue("");
-        setDiscussionMediaItems([]);
-        setDiscussionLinkItems([]);
-        setDiscussionError(false);
-      } catch (error) {
-        console.error("No se pudo publicar el comentario", error);
-      } finally {
-        setIsSubmittingInlineComment(false);
-      }
-    };
+        const aReplies = a.replies?.length ?? 0;
+        const bReplies = b.replies?.length ?? 0;
+        if (bReplies !== aReplies) return bReplies - aReplies;
 
-    const containerClassName = [styles.postDetail, className].filter(Boolean).join(" ");
-    const resolvedPostProps = {
-      showComments: true,
-      inlineComposerRef,
-      conversationMode,
-      onConversationModeChange: setConversationMode,
-      inlineCommentValue,
-      onInlineCommentChange: setInlineCommentValue,
-      onInlineCommentSubmit: handleInlineCommentSubmit,
-      isInlineCommentSubmitting: isSubmittingInlineComment,
-      onOpenProfile,
+        const aDate = new Date(a.postedAt ?? 0).getTime();
+        const bDate = new Date(b.postedAt ?? 0).getTime();
+        return bDate - aDate;
+      });
+    }
 
-      // 👇 DISCUSIÓN
-      discussionIntent,
-      onDiscussionIntentChange: setDiscussionIntent,
-      discussionMediaItems,
-      onDiscussionMediaItemsChange: setDiscussionMediaItems,
-      discussionLinkItems,
-      onDiscussionLinkItemsChange: setDiscussionLinkItems,
-      discussionError,
-    };
+    return base.sort((a, b) => {
+      const aDate = new Date(a.postedAt ?? 0).getTime();
+      const bDate = new Date(b.postedAt ?? 0).getTime();
+      return bDate - aDate;
+    });
+  }, [commentOrder, filteredComments]);
+
+  const containerClassName = [styles.postDetail, className].filter(Boolean).join(" ");
+  const resolvedPostProps = {
+    showComments: true,
+    inlineComposerRef,
+    conversationMode,
+    onConversationModeChange: (mode) => {
+      setConversationMode(mode);
+      setDiscussionError(false);
+    },
+    inlineCommentValue,
+    onInlineCommentChange: setInlineCommentValue,
+    onInlineCommentSubmit: handleInlineCommentSubmit,
+    isInlineCommentSubmitting: isSubmittingInlineComment,
+    onOpenProfile,
+    commentOrder,
+    onCommentOrderChange: setCommentOrder,
+    selectedCommentId,
+    onSelectComment: setSelectedCommentId,
+    activeReplyTarget,
+    onSelectReplyTarget: setActiveReplyTarget,
+    discussionIntent,
+    onDiscussionIntentChange: setDiscussionIntent,
+    discussionAttachments,
+    onDiscussionAttachmentsChange: setDiscussionAttachments,
+    discussionError,
+    onDiscussionErrorChange: setDiscussionError,
+    drafts,
+    onDraftsChange: setDrafts,
+    filteredComments,
+    orderedComments,
+  };
 
 
   return (
@@ -186,9 +254,9 @@ import styles from "./PostDetailPanel.module.css";
       </header>
       <div className={styles.postDetailContent}>
         <div className={styles.postDetailScroll}>
-            <Post post={currentPost} {...resolvedPostProps} />
-          </div>
+          <Post post={currentPost} {...resolvedPostProps} />
         </div>
+      </div>
     </div>
   );
 }
