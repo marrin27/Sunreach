@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Post } from "../Post";
 import IconButton from "../IconButton";
 import styles from "./PostDetailPanel.module.css";
+import CommentReactionButtons from "../Post/CommentReactionButtons";
 
 /**
  * Panel reutilizable que muestra una publicación con su conversación expandida.
@@ -32,6 +33,8 @@ export function PostDetailPanel({
   const [discussionAttachments, setDiscussionAttachments] = useState({ media: [], links: [] });
   const [discussionError, setDiscussionError] = useState(false);
   const [drafts, setDrafts] = useState({});
+  const [commentReactions, setCommentReactions] = useState({});
+  const [replyReactions, setReplyReactions] = useState({});
 
   useLayoutEffect(() => {
     const node = containerRef.current;
@@ -64,7 +67,48 @@ export function PostDetailPanel({
     setDiscussionAttachments({ media: [], links: [] });
     setDiscussionError(false);
     setDrafts({});
+    setCommentReactions({});
+    setReplyReactions({});
   }, [post]);
+
+  useEffect(() => {
+    const commentMap = {};
+    const replyMap = {};
+
+    (currentPost?.comments ?? []).forEach((comment) => {
+      commentMap[comment.id] = {
+        likes: comment.likes ?? 0,
+        dislikes: comment.dislikes ?? 0,
+        liked: false,
+        disliked: false,
+      };
+
+      (comment.replies ?? []).forEach((reply) => {
+        replyMap[`${comment.id}:${reply.id}`] = {
+          likes: reply.likes ?? 0,
+          dislikes: reply.dislikes ?? 0,
+          liked: false,
+          disliked: false,
+        };
+      });
+    });
+
+    setCommentReactions((prev) => {
+      const next = {};
+      Object.entries(commentMap).forEach(([key, base]) => {
+        next[key] = prev[key] ?? base;
+      });
+      return next;
+    });
+
+    setReplyReactions((prev) => {
+      const next = {};
+      Object.entries(replyMap).forEach(([key, base]) => {
+        next[key] = prev[key] ?? base;
+      });
+      return next;
+    });
+  }, [currentPost]);
 
   useEffect(() => {
     if (conversationMode === "discursion") {
@@ -72,6 +116,78 @@ export function PostDetailPanel({
       setActiveReplyTarget(null);
     }
   }, [conversationMode]);
+
+  const toggleCommentReaction = (commentId, target) => {
+    setCommentReactions((prev) => {
+      const current = prev[commentId] ?? { likes: 0, dislikes: 0, liked: false, disliked: false };
+      const next = { ...prev };
+
+      if (target === "like") {
+        const liked = !current.liked;
+        const disliked = liked && current.disliked ? false : current.disliked;
+        next[commentId] = {
+          ...current,
+          liked,
+          likes: Math.max((current.likes ?? 0) + (liked ? 1 : -1), 0),
+          disliked,
+          dislikes: disliked ? Math.max((current.dislikes ?? 0) - 1, 0) : current.dislikes ?? 0,
+        };
+        return next;
+      }
+
+      if (target === "dislike") {
+        const disliked = !current.disliked;
+        const liked = disliked && current.liked ? false : current.liked;
+        next[commentId] = {
+          ...current,
+          disliked,
+          dislikes: Math.max((current.dislikes ?? 0) + (disliked ? 1 : -1), 0),
+          liked,
+          likes: liked ? Math.max((current.likes ?? 0) - 1, 0) : current.likes ?? 0,
+        };
+        return next;
+      }
+
+      return prev;
+    });
+  };
+
+  const toggleReplyReaction = (commentId, replyId, target) => {
+    const key = `${commentId}:${replyId}`;
+
+    setReplyReactions((prev) => {
+      const current = prev[key] ?? { likes: 0, dislikes: 0, liked: false, disliked: false };
+      const next = { ...prev };
+
+      if (target === "like") {
+        const liked = !current.liked;
+        const disliked = liked && current.disliked ? false : current.disliked;
+        next[key] = {
+          ...current,
+          liked,
+          likes: Math.max((current.likes ?? 0) + (liked ? 1 : -1), 0),
+          disliked,
+          dislikes: disliked ? Math.max((current.dislikes ?? 0) - 1, 0) : current.dislikes ?? 0,
+        };
+        return next;
+      }
+
+      if (target === "dislike") {
+        const disliked = !current.disliked;
+        const liked = disliked && current.liked ? false : current.liked;
+        next[key] = {
+          ...current,
+          disliked,
+          dislikes: Math.max((current.dislikes ?? 0) + (disliked ? 1 : -1), 0),
+          liked,
+          likes: liked ? Math.max((current.likes ?? 0) - 1, 0) : current.likes ?? 0,
+        };
+        return next;
+      }
+
+      return prev;
+    });
+  };
 
   const handleBackClick = () => {
     if (typeof onBack === "function") {
@@ -216,6 +332,8 @@ export function PostDetailPanel({
     });
   }, [commentOrder, filteredComments]);
 
+  const renderReactionButtons = (props) => <CommentReactionButtons {...props} />;
+
   const containerClassName = [styles.postDetail, className].filter(Boolean).join(" ");
   const resolvedPostProps = {
     showComments: true,
@@ -246,6 +364,13 @@ export function PostDetailPanel({
     onDraftsChange: setDrafts,
     filteredComments,
     orderedComments,
+    commentReactions,
+    replyReactions,
+    onCommentLike: (commentId) => toggleCommentReaction(commentId, "like"),
+    onCommentDislike: (commentId) => toggleCommentReaction(commentId, "dislike"),
+    onReplyLike: (commentId, replyId) => toggleReplyReaction(commentId, replyId, "like"),
+    onReplyDislike: (commentId, replyId) => toggleReplyReaction(commentId, replyId, "dislike"),
+    renderReactionButtons,
   };
 
 

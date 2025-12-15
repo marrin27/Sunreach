@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { TabsNav } from "../TabsNav";
 import IconButton from "../IconButton";
 import TagChip from "../TagChip";
+import CommentActionButton from "./CommentActionButton";
 
 import styles from "./Post.module.css";
 import { formatNumber, formatRelativeTime } from "../../shared/utils/date";
@@ -134,66 +135,6 @@ function formatMention(handle, displayName) {
 }
 
 /* ---------- componentes reutilizables ---------- */
-function CommentActionButton({
-  isActive = false,
-  onClick,
-  onKeyDown,
-  icon,
-  activeIcon,
-  label,
-  title,
-  count,
-  showCount = true,
-  className = "",
-}) {
-  return (
-    <button
-      type="button"
-      className={combineClassNames(
-        styles.commentActionButton,
-        className,
-        isActive ? styles.commentActionButtonActive : ""
-      )}
-      aria-label={label}
-      aria-pressed={isActive}
-      title={title ?? (!showCount ? label : undefined)}
-      onClick={onClick}
-      onKeyDown={onKeyDown}
-    >
-      <i
-        className={`${isActive ? activeIcon : icon} ${styles.commentActionIcon}`}
-        aria-hidden="true"
-      ></i>
-      {showCount && typeof count === "number" ? (
-        <span>{formatNumber(count)}</span>
-      ) : null}
-    </button>
-  );
-}
-
-function ReactionButtons({ reaction, onLike, onDislike }) {
-  return (
-    <>
-      <CommentActionButton
-        isActive={reaction.liked}
-        icon="fa-regular fa-thumbs-up"
-        activeIcon="fa-solid fa-thumbs-up"
-        label={`Me gusta (${formatNumber(reaction.likes)})`}
-        count={reaction.likes}
-        onClick={onLike}
-      />
-      <CommentActionButton
-        isActive={reaction.disliked}
-        icon="fa-regular fa-thumbs-down"
-        activeIcon="fa-solid fa-thumbs-down"
-        label={`No me gusta (${formatNumber(reaction.dislikes)})`}
-        count={reaction.dislikes}
-        onClick={onDislike}
-      />
-    </>
-  );
-}
-
 function CommentComposerForm({
   formRef,
   className,
@@ -297,11 +238,14 @@ export default function PostComments({
   isSubmitting: isComposerSubmitting = false,
   onOpenProfile,
   initialCommentId,
+  commentReactions,
+  replyReactions,
+  onCommentLike,
+  onCommentDislike,
+  onReplyLike,
+  onReplyDislike,
+  renderReactionButtons,
 }) {
-  const [commentReactions, setCommentReactions] = useState(() =>
-    buildReactionState(comments)
-  );
-  const [replyReactions, setReplyReactions] = useState({});
   const [userSubcomments, setUserSubcomments] = useState({});
   const [isAddingDiscussionLink, setIsAddingDiscussionLink] = useState(false);
   const [discussionLinkValue, setDiscussionLinkValue] = useState("");
@@ -402,10 +346,51 @@ export default function PostComments({
     [comments, selectedCommentId]
   );
 
-  /* estados iniciales de reacciones para comentarios y respuestas */
-  useEffect(() => {
-    setCommentReactions(buildReactionState(comments));
-  }, [comments]);
+  const fallbackCommentReactions = useMemo(
+    () => buildReactionState(comments),
+    [comments]
+  );
+
+  const resolvedCommentReactions =
+    commentReactions && Object.keys(commentReactions).length
+      ? commentReactions
+      : fallbackCommentReactions;
+
+  const fallbackReplyReactions = useMemo(() => {
+    const base = {};
+    comments.forEach((comment) => {
+      (comment.replies ?? []).forEach((reply) => {
+        const key = `${comment.id}:${reply.id}`;
+        base[key] = {
+          likes: reply.likes ?? 0,
+          dislikes: reply.dislikes ?? 0,
+          liked: false,
+          disliked: false,
+        };
+      });
+    });
+
+    Object.entries(userSubcomments).forEach(([commentId, replies]) => {
+      replies.forEach((reply) => {
+        const key = `${commentId}:${reply.id}`;
+        if (!base[key]) {
+          base[key] = {
+            likes: reply.likes ?? 0,
+            dislikes: reply.dislikes ?? 0,
+            liked: false,
+            disliked: false,
+          };
+        }
+      });
+    });
+
+    return base;
+  }, [comments, userSubcomments]);
+
+  const resolvedReplyReactions =
+    replyReactions && Object.keys(replyReactions).length
+      ? replyReactions
+      : fallbackReplyReactions;
 
   useEffect(() => {
     if (!initialCommentId) {
@@ -421,37 +406,6 @@ export default function PostComments({
       onSelectComment(initialCommentId);
     }
   }, [comments, initialCommentId, onSelectComment, selectedCommentId]);
-
-  useEffect(() => {
-    setReplyReactions((prev) => {
-      const next = {};
-      comments.forEach((c) => {
-        (c.replies ?? []).forEach((r) => {
-          const key = `${c.id}:${r.id}`;
-          const ex = prev[key];
-          next[key] = ex
-            ? ex
-            : { likes: r.likes ?? 0, dislikes: r.dislikes ?? 0, liked: false, disliked: false };
-        });
-      });
-      return next;
-    });
-  }, [comments]);
-
-  useEffect(() => {
-    setReplyReactions((prev) => {
-      const next = { ...prev };
-      Object.entries(userSubcomments).forEach(([commentId, replies]) => {
-        replies.forEach((r) => {
-          const key = `${commentId}:${r.id}`;
-          if (!next[key]) {
-            next[key] = { likes: r.likes ?? 0, dislikes: r.dislikes ?? 0, liked: false, disliked: false };
-          }
-        });
-      });
-      return next;
-    });
-  }, [userSubcomments]);
 
   /* observador de visibilidad del composer */
   useEffect(() => {
@@ -612,73 +566,6 @@ export default function PostComments({
     if (typeof onSubmit === "function") {
       onSubmit(event);
     }
-  };
-
-  const handleReaction = (commentId, type) => {
-    setCommentReactions((prev) => {
-      const current = prev[commentId];
-      if (!current) return prev;
-      const next = { ...prev };
-      if (type === "likes") {
-        const liked = !current.liked;
-        const disliked = liked && current.disliked ? false : current.disliked;
-        next[commentId] = {
-          ...current,
-          liked,
-          likes: Math.max(current.likes + (liked ? 1 : -1), 0),
-          disliked,
-          dislikes: disliked ? Math.max(current.dislikes - 1, 0) : current.dislikes,
-        };
-        return next;
-      }
-      if (type === "dislikes") {
-        const disliked = !current.disliked;
-        const liked = disliked && current.liked ? false : current.liked;
-        next[commentId] = {
-          ...current,
-          disliked,
-          dislikes: Math.max(current.dislikes + (disliked ? 1 : -1), 0),
-          liked,
-          likes: liked ? Math.max(current.likes - 1, 0) : current.likes,
-        };
-        return next;
-      }
-      return prev;
-    });
-  };
-
-  const handleReplyReaction = (commentId, replyId, type) => {
-    const key = `${commentId}:${replyId}`;
-    setReplyReactions((prev) => {
-      const current = prev[key];
-      if (!current) return prev;
-      const next = { ...prev };
-      if (type === "likes") {
-        const liked = !current.liked;
-        const disliked = liked && current.disliked ? false : current.disliked;
-        next[key] = {
-          ...current,
-          liked,
-          likes: Math.max(current.likes + (liked ? 1 : -1), 0),
-          disliked,
-          dislikes: disliked ? Math.max(current.dislikes - 1, 0) : current.dislikes,
-        };
-        return next;
-      }
-      if (type === "dislikes") {
-        const disliked = !current.disliked;
-        const liked = disliked && current.liked ? false : current.liked;
-        next[key] = {
-          ...current,
-          disliked,
-          dislikes: Math.max(current.dislikes + (disliked ? 1 : -1), 0),
-          liked,
-          likes: liked ? Math.max(current.likes - 1, 0) : current.likes,
-        };
-        return next;
-      }
-      return prev;
-    });
   };
 
   const handleCommentSelect = (commentId) => {
@@ -864,17 +751,19 @@ export default function PostComments({
             onKeyDown={(e) => e.stopPropagation()}
           />
         ) : null}
-        <ReactionButtons
-          reaction={reaction}
-          onLike={(e) => {
-            e.stopPropagation();
-            handleReaction(comment.id, "likes");
-          }}
-          onDislike={(e) => {
-            e.stopPropagation();
-            handleReaction(comment.id, "dislikes");
-          }}
-        />
+        {typeof renderReactionButtons === "function"
+          ? renderReactionButtons({
+              reaction,
+              onLike: (event) => {
+                event.stopPropagation();
+                onCommentLike?.(comment.id);
+              },
+              onDislike: (event) => {
+                event.stopPropagation();
+                onCommentDislike?.(comment.id);
+              },
+            })
+          : null}
       </div>
     );
   };
@@ -898,17 +787,19 @@ export default function PostComments({
             else handleReplyTargetSelect(commentId, reply);
           }}
         />
-        <ReactionButtons
-          reaction={reaction}
-          onLike={(e) => {
-            e.stopPropagation();
-            handleReplyReaction(commentId, reply.id, "likes");
-          }}
-          onDislike={(e) => {
-            e.stopPropagation();
-            handleReplyReaction(commentId, reply.id, "dislikes");
-          }}
-        />
+        {typeof renderReactionButtons === "function"
+          ? renderReactionButtons({
+              reaction,
+              onLike: (event) => {
+                event.stopPropagation();
+                onReplyLike?.(commentId, reply.id);
+              },
+              onDislike: (event) => {
+                event.stopPropagation();
+                onReplyDislike?.(commentId, reply.id);
+              },
+            })
+          : null}
       </div>
     );
   };
@@ -1180,7 +1071,7 @@ export default function PostComments({
           <ul className={styles.commentList}>
             {orderedComments.map((comment) => {
               const reaction =
-                commentReactions[comment.id] ?? {
+                resolvedCommentReactions[comment.id] ?? {
                   likes: comment.likes ?? 0,
                   dislikes: comment.dislikes ?? 0,
                   liked: false,
@@ -1327,7 +1218,7 @@ export default function PostComments({
   }
 
   const reaction =
-    commentReactions[selectedComment.id] ?? {
+    resolvedCommentReactions[selectedComment.id] ?? {
       likes: selectedComment.likes ?? 0,
       dislikes: selectedComment.dislikes ?? 0,
       liked: false,
@@ -1475,7 +1366,7 @@ export default function PostComments({
             {combinedReplies.map((reply) => {
               const key = `${selectedComment.id}:${reply.id}`;
               const replyReaction =
-                replyReactions[key] ?? {
+                resolvedReplyReactions[key] ?? {
                   likes: reply.likes ?? 0,
                   dislikes: reply.dislikes ?? 0,
                   liked: false,

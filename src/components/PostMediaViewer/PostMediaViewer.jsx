@@ -368,12 +368,19 @@ export function PostMediaViewer({
                 onDraftsChange={commentComposerProps.onDraftsChange}
                 filteredComments={commentComposerProps.filteredComments}
                 orderedComments={commentComposerProps.orderedComments}
-                value={commentComposerProps.value}
-                onValueChange={commentComposerProps.onValueChange}
+                composerValue={commentComposerProps.composerValue}
+                onComposerChange={commentComposerProps.onComposerChange}
                 onSubmit={commentComposerProps.onSubmit}
                 isSubmitting={commentComposerProps.isSubmitting}
                 onOpenProfile={commentComposerProps.onOpenProfile}
                 initialCommentId={commentComposerProps.initialCommentId}
+                commentReactions={commentComposerProps.commentReactions}
+                replyReactions={commentComposerProps.replyReactions}
+                onCommentLike={commentComposerProps.onCommentLike}
+                onCommentDislike={commentComposerProps.onCommentDislike}
+                onReplyLike={commentComposerProps.onReplyLike}
+                onReplyDislike={commentComposerProps.onReplyDislike}
+                renderReactionButtons={commentComposerProps.renderReactionButtons}
               />
             </div>
           </aside>
