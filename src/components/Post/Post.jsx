@@ -378,8 +378,8 @@ export default function Post({
             onDraftsChange={onDraftsChange}
             filteredComments={filteredComments}
             orderedComments={orderedComments}
-            value={inlineCommentValue}
-            onValueChange={onInlineCommentChange}
+            composerValue={inlineCommentValue}
+            onComposerChange={onInlineCommentChange}
             onSubmit={onInlineCommentSubmit}
             isSubmitting={isInlineCommentSubmitting}
             onOpenProfile={onOpenProfile}
@@ -423,8 +423,8 @@ export default function Post({
             onDraftsChange,
             filteredComments,
             orderedComments,
-            value: inlineCommentValue,
-            onValueChange: onInlineCommentChange,
+            composerValue: inlineCommentValue,
+            onComposerChange: onInlineCommentChange,
             onSubmit: onInlineCommentSubmit,
             isSubmitting: isInlineCommentSubmitting,
             onOpenProfile,

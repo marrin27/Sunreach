@@ -83,31 +83,23 @@ export function PostDetailPanel({
     return null;
   }
 
-  const handleInlineCommentSubmit = async (submittedPayload, sourcePost) => {
+  const handleInlineCommentSubmit = async (event, sourcePost) => {
+    if (event?.preventDefault) {
+      event.preventDefault();
+    }
+
     const basePost = sourcePost ?? currentPost;
     const targetPostId = basePost?.id;
-
-    const payloadText =
-      typeof submittedPayload === "string" ? submittedPayload : submittedPayload?.text;
-    const trimmedValue = (payloadText ?? "").trim();
+    const trimmedValue = (inlineCommentValue ?? "").trim();
 
     if (!targetPostId || !trimmedValue) {
       return;
     }
 
-    const nextMode =
-      typeof submittedPayload === "object" && submittedPayload?.mode
-        ? submittedPayload.mode
-        : conversationMode;
+    const nextMode = conversationMode;
     const isDiscussion = nextMode === "discursion";
-    const attachmentPayload =
-      typeof submittedPayload === "object" && submittedPayload?.attachments
-        ? submittedPayload.attachments
-        : discussionAttachments;
-    const intentPayload =
-      typeof submittedPayload === "object" && submittedPayload?.intent
-        ? submittedPayload.intent
-        : discussionIntent;
+    const attachmentPayload = discussionAttachments;
+    const intentPayload = discussionIntent;
 
     const hasEvidence =
       !isDiscussion ||
@@ -166,12 +158,28 @@ export function PostDetailPanel({
       setInlineCommentValue("");
       setDiscussionAttachments({ media: [], links: [] });
       setDiscussionError(false);
+      setDiscussionIntent("aclarar");
     } catch (error) {
       console.error("No se pudo publicar el comentario", error);
     } finally {
       setIsSubmittingInlineComment(false);
     }
   };
+
+  useEffect(() => {
+    if (conversationMode !== "discursion") {
+      setDiscussionError(false);
+      return;
+    }
+
+    const hasEvidence =
+      (Array.isArray(discussionAttachments?.media) && discussionAttachments.media.length > 0) ||
+      (Array.isArray(discussionAttachments?.links) && discussionAttachments.links.length > 0);
+
+    if (hasEvidence && discussionError) {
+      setDiscussionError(false);
+    }
+  }, [conversationMode, discussionAttachments, discussionError]);
 
   const allComments = useMemo(() => currentPost?.comments ?? [], [currentPost]);
   const filteredComments = useMemo(() => {
