@@ -44,15 +44,18 @@ export default function Post({
   selectedCommentId,
   onSelectComment,
   activeReplyTarget,
-  onSelectReplyTarget,
+  onReplyTargetSelect,
   discussionIntent = "aclarar",
   onDiscussionIntentChange,
   discussionAttachments,
   onDiscussionAttachmentsChange,
   discussionError,
   onDiscussionErrorChange,
-  drafts,
-  onDraftsChange,
+  replyDrafts,
+  onReplyDraftChange,
+  onReplySubmit,
+  replyCollections,
+  replyCounts,
   filteredComments,
   orderedComments,
   commentReactions,
@@ -374,15 +377,18 @@ export default function Post({
             selectedCommentId={selectedCommentId}
             onSelectComment={onSelectComment}
             activeReplyTarget={activeReplyTarget}
-            onSelectReplyTarget={onSelectReplyTarget}
+            onReplyTargetSelect={onReplyTargetSelect}
             discussionIntent={discussionIntent}
             onDiscussionIntentChange={onDiscussionIntentChange}
             discussionAttachments={discussionAttachments}
             onDiscussionAttachmentsChange={onDiscussionAttachmentsChange}
             discussionError={discussionError}
             onDiscussionErrorChange={onDiscussionErrorChange}
-            drafts={drafts}
-            onDraftsChange={onDraftsChange}
+            replyDrafts={replyDrafts}
+            onReplyDraftChange={onReplyDraftChange}
+            onReplySubmit={onReplySubmit}
+            replyCollections={replyCollections}
+            replyCounts={replyCounts}
             filteredComments={filteredComments}
             orderedComments={orderedComments}
             composerValue={inlineCommentValue}
@@ -426,15 +432,18 @@ export default function Post({
             selectedCommentId,
             onSelectComment,
             activeReplyTarget,
-            onSelectReplyTarget,
+            onReplyTargetSelect,
             discussionIntent,
             onDiscussionIntentChange,
             discussionAttachments,
             onDiscussionAttachmentsChange,
             discussionError,
             onDiscussionErrorChange,
-            drafts,
-            onDraftsChange,
+            replyDrafts,
+            onReplyDraftChange,
+            onReplySubmit,
+            replyCollections,
+            replyCounts,
             filteredComments,
             orderedComments,
             composerValue: inlineCommentValue,

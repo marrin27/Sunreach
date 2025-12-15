@@ -6,7 +6,7 @@ import TagChip from "../TagChip";
 import CommentActionButton from "./CommentActionButton";
 
 import styles from "./Post.module.css";
-import { formatNumber, formatRelativeTime } from "../../shared/utils/date";
+import { formatNumber } from "../../shared/utils/date";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_DISPLAY_NAME = "Redacción 24/7";
@@ -112,20 +112,6 @@ function buildReactionState(comments = []) {
   }, {});
 }
 
-function buildReplyCollection(comment, authoredReplies) {
-  const baseReplies = (comment.replies ?? []).map((r) => ({
-    ...r,
-    relativeTime: r.time ?? formatRelativeTime(r.postedAt),
-  }));
-
-  const userReplies = (authoredReplies ?? []).map((r) => ({
-    ...r,
-    relativeTime: formatRelativeTime(r.postedAt),
-  }));
-
-  return [...baseReplies, ...userReplies];
-}
-
 function formatMention(handle, displayName) {
   const h = handle?.trim();
   if (h) return h.startsWith("@") ? h : `@${h}`;
@@ -221,15 +207,18 @@ export default function PostComments({
   selectedCommentId,
   onSelectComment,
   activeReplyTarget,
-  onSelectReplyTarget,
+  onReplyTargetSelect,
   discussionIntent = "aclarar",
   onDiscussionIntentChange,
   discussionAttachments = { media: [], links: [] },
   onDiscussionAttachmentsChange,
   discussionError,
   onDiscussionErrorChange,
-  drafts = {},
-  onDraftsChange,
+  replyDrafts = {},
+  onReplyDraftChange,
+  onReplySubmit,
+  replyCollections = {},
+  replyCounts = {},
   filteredComments: filteredCommentsProp,
   orderedComments: orderedCommentsProp,
   composerValue = "",
@@ -246,7 +235,6 @@ export default function PostComments({
   onReplyDislike,
   renderReactionButtons,
 }) {
-  const [userSubcomments, setUserSubcomments] = useState({});
   const [isAddingDiscussionLink, setIsAddingDiscussionLink] = useState(false);
   const [discussionLinkValue, setDiscussionLinkValue] = useState("");
   const composerContainerRef = useRef(null);
@@ -309,11 +297,11 @@ export default function PostComments({
         onSelectComment(null);
       }
 
-      if (activeReplyTarget && typeof onSelectReplyTarget === "function") {
-        onSelectReplyTarget(null);
+      if (activeReplyTarget && typeof onReplyTargetSelect === "function") {
+        onReplyTargetSelect(null);
       }
     }
-  }, [activeReplyTarget, isDiscussionMode, onSelectComment, onSelectReplyTarget, selectedCommentId]);
+  }, [activeReplyTarget, isDiscussionMode, onSelectComment, onReplyTargetSelect, selectedCommentId]);
 
   // Genera una copia ordenada de los comentarios respetando la pestaña elegida
   // para evitar mutar el array que reciben otros componentes.
@@ -365,7 +353,9 @@ export default function PostComments({
   const fallbackReplyReactions = useMemo(() => {
     const base = {};
     comments.forEach((comment) => {
-      (comment.replies ?? []).forEach((reply) => {
+      const replies = replyCollections[comment.id] ?? comment.replies ?? [];
+
+      replies.forEach((reply) => {
         const key = `${comment.id}:${reply.id}`;
         base[key] = {
           likes: reply.likes ?? 0,
@@ -376,22 +366,8 @@ export default function PostComments({
       });
     });
 
-    Object.entries(userSubcomments).forEach(([commentId, replies]) => {
-      replies.forEach((reply) => {
-        const key = `${commentId}:${reply.id}`;
-        if (!base[key]) {
-          base[key] = {
-            likes: reply.likes ?? 0,
-            dislikes: reply.dislikes ?? 0,
-            liked: false,
-            disliked: false,
-          };
-        }
-      });
-    });
-
     return base;
-  }, [comments, userSubcomments]);
+  }, [comments, replyCollections]);
 
   const resolvedReplyReactions =
     replyReactions && Object.keys(replyReactions).length
@@ -454,23 +430,6 @@ export default function PostComments({
     if (typeof onDiscussionErrorChange === "function") {
       onDiscussionErrorChange(false);
     }
-  };
-
-  const ensureDraftHasMention = (draft = "", mention = "") => {
-    if (!mention) {
-      return draft;
-    }
-
-    const trimmedDraft = draft.trimStart();
-    if (
-      trimmedDraft.startsWith(mention) ||
-      trimmedDraft.startsWith(`${mention} `)
-    ) {
-      return draft;
-    }
-
-    const existingContent = draft.trim() ? ` ${draft.trim()}` : " ";
-    return `${mention}${existingContent}`;
   };
 
   const handleDiscussionAddMediaClick = () => {
@@ -581,31 +540,12 @@ export default function PostComments({
 
     const comment = comments.find((x) => x.id === commentId) ?? null;
     if (typeof onSelectComment === "function") onSelectComment(commentId);
-    if (typeof onSelectReplyTarget === "function")
-      onSelectReplyTarget(
+    if (typeof onReplyTargetSelect === "function")
+      onReplyTargetSelect(
         comment
           ? { commentId, replyId: null, displayName: comment.displayName, handle: comment.handle }
           : null
       );
-
-    // Si veníamos de responder a alguien concreto, quitar esa mención al pasar a responder al comentario raíz
-    if (
-      comment &&
-      activeReplyTarget &&
-      activeReplyTarget.commentId === commentId &&
-      activeReplyTarget.replyId &&
-      typeof onDraftsChange === "function"
-    ) {
-      const existingDraft = drafts[commentId] ?? "";
-      const mentionToRemove = formatMention(activeReplyTarget.handle, activeReplyTarget.displayName);
-      const trimmedStart = existingDraft.trimStart();
-      let cleaned = existingDraft;
-      if (trimmedStart === mentionToRemove) cleaned = "";
-      else if (trimmedStart.startsWith(`${mentionToRemove} `))
-        cleaned = trimmedStart.slice(mentionToRemove.length).trimStart();
-
-      onDraftsChange({ ...drafts, [commentId]: cleaned });
-    }
   };
 
   const handleCommentKeyDown = (e, commentId) => {
@@ -617,7 +557,7 @@ export default function PostComments({
 
   const handleThreadClose = () => {
     if (typeof onSelectComment === "function") onSelectComment(null);
-    if (typeof onSelectReplyTarget === "function") onSelectReplyTarget(null);
+    if (typeof onReplyTargetSelect === "function") onReplyTargetSelect(null);
   };
 
   // Mantiene una referencia estable al nodo del compositor de respuestas para
@@ -658,87 +598,36 @@ export default function PostComments({
   };
 
   const handleSubcommentChange = (commentId, nextValue) => {
-    if (typeof onDraftsChange === "function") {
-      onDraftsChange({ ...drafts, [commentId]: nextValue });
+    if (typeof onReplyDraftChange === "function") {
+      onReplyDraftChange(commentId, nextValue);
     }
   };
 
   /* ←——— FIX: sustituir mención en lugar de acumular ———→ */
   const handleReplyTargetSelect = (commentId, reply) => {
-    const mention = formatMention(reply.handle, reply.displayName);
-
-    if (typeof onSelectReplyTarget === "function") {
-      onSelectReplyTarget({
+    if (typeof onReplyTargetSelect === "function") {
+      onReplyTargetSelect({
         commentId,
         replyId: reply.id,
         displayName: reply.displayName,
         handle: reply.handle,
       });
     }
-
-    if (typeof onDraftsChange === "function") {
-      const currentDraft = drafts[commentId] ?? "";
-
-      // Elimina una mención inicial previa (p.ej. "@ec_publica ") antes de añadir la nueva
-      const cleanedDraft = currentDraft.replace(/^@\S+\s*/, "");
-
-      // Si no quedaba texto, deja solo la @ nueva + espacio
-      if (!cleanedDraft.trim()) {
-        onDraftsChange({ ...drafts, [commentId]: mention ? `${mention} ` : "" });
-        return;
-      }
-
-      // Si había texto, anteponer solo la nueva mención
-      onDraftsChange({ ...drafts, [commentId]: `${mention} ${cleanedDraft.trim()}` });
-    }
   };
 
   const handleSubcommentSubmit = (e, commentId) => {
     e.preventDefault();
-    const draft = (drafts[commentId] ?? "").trim();
+    const draft = (replyDrafts[commentId] ?? "").trim();
     if (!draft) return;
 
-    const replyTarget =
-      activeReplyTarget && activeReplyTarget.commentId === commentId ? activeReplyTarget : null;
-
-    const mention = replyTarget?.replyId
-      ? formatMention(replyTarget.handle, replyTarget.displayName)
-      : null;
-    const textWithMention = mention ? ensureDraftHasMention(draft, mention) : draft;
-
-    const newReply = {
-      id: `${commentId}-reply-${Date.now()}`,
-      displayName: CURRENT_USER_DISPLAY_NAME,
-      handle: CURRENT_USER_HANDLE,
-      initials: CURRENT_USER_INITIALS,
-      text: textWithMention,
-      postedAt: new Date().toISOString(),
-      inReplyTo: replyTarget?.replyId ?? null,
-    };
-
-    setUserSubcomments((prev) => ({
-      ...prev,
-      [commentId]: [...(prev[commentId] ?? []), newReply],
-    }));
-
-    if (typeof onDraftsChange === "function") {
-      onDraftsChange({ ...drafts, [commentId]: "" });
-    }
-
-    if (replyTarget?.replyId && typeof onSelectReplyTarget === "function") {
-      onSelectReplyTarget({
-        commentId,
-        replyId: null,
-        displayName: selectedComment?.displayName ?? "",
-        handle: selectedComment?.handle ?? "",
-      });
+    if (typeof onReplySubmit === "function") {
+      onReplySubmit(commentId, activeReplyTarget);
     }
   };
 
   /* ---------- UI helpers (reutilizan los mismos componentes) ---------- */
   const renderCommentActions = (comment, reaction, isThreadActive) => {
-    const authored = userSubcomments[comment.id] ?? [];
-    const totalReplies = (comment.replies?.length ?? 0) + authored.length;
+    const totalReplies = replyCounts[comment.id] ?? comment.replies?.length ?? 0;
 
     return (
       <div className={styles.commentActions}>
@@ -1230,9 +1119,8 @@ export default function PostComments({
       liked: false,
       disliked: false,
     };
-  const authoredReplies = userSubcomments[selectedComment.id] ?? [];
-  const combinedReplies = buildReplyCollection(selectedComment, authoredReplies);
-  const subcommentDraft = drafts[selectedComment.id] ?? "";
+  const combinedReplies = replyCollections[selectedComment.id] ?? selectedComment.replies ?? [];
+  const subcommentDraft = replyDrafts[selectedComment.id] ?? "";
   const replyTarget =
     activeReplyTarget && activeReplyTarget.commentId === selectedComment.id
       ? activeReplyTarget
