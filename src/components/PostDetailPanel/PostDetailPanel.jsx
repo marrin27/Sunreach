@@ -8,8 +8,6 @@ import PostComments from "../Post/PostComments/PostComments";
 import { TabsNav } from "../TabsNav";
 
 const CURRENT_USER_INITIALS = "TU";
-const CURRENT_USER_DISPLAY_NAME = "Redacción 24/7";
-const CURRENT_USER_HANDLE = "@tu_redaccion";
 const CURRENT_USER_AVATAR_URL =
   "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80";
 
@@ -77,7 +75,6 @@ export function PostDetailPanel({
   const [conversationMode, setConversationMode] = useState("comentarios");
   const [commentOrder, setCommentOrder] = useState("recientes");
   const [selectedCommentId, setSelectedCommentId] = useState(null);
-  const [activeReplyTarget, setActiveReplyTarget] = useState(null);
   // Estado específico de discusiones
   const [discussionIntent, setDiscussionIntent] = useState("aclarar");
   const [discussionAttachments, setDiscussionAttachments] = useState({ media: [], links: [] });
@@ -113,7 +110,6 @@ export function PostDetailPanel({
     setIsSubmittingInlineComment(false);
     setCommentOrder("recientes");
     setSelectedCommentId(null);
-    setActiveReplyTarget(null);
 
     // reset discusión
     setDiscussionIntent("aclarar");
@@ -174,7 +170,6 @@ export function PostDetailPanel({
   useEffect(() => {
     if (conversationMode === "discursion") {
       setSelectedCommentId(null);
-      setActiveReplyTarget(null);
     }
   }, [conversationMode]);
 
@@ -272,7 +267,6 @@ export function PostDetailPanel({
   };
 
   const handleReplyTargetSelect = (target) => {
-    setActiveReplyTarget(target);
 
     if (target?.commentId) {
       const currentValue = replyDrafts[target.commentId]?.value ?? "";
@@ -283,24 +277,13 @@ export function PostDetailPanel({
   const handleCommentSelect = (commentId) => {
     if (!commentId) {
       setSelectedCommentId(null);
-      setActiveReplyTarget(null);
       return;
     }
 
     if (conversationMode === "discursion") {
       return;
     }
-
-    const targetComment = (currentPost?.comments ?? []).find((comment) => comment.id === commentId);
     setSelectedCommentId(commentId);
-    if (targetComment) {
-      setActiveReplyTarget({
-        commentId,
-        replyId: null,
-        displayName: targetComment.displayName,
-        handle: targetComment.handle,
-      });
-    }
   };
 
   const handleBackClick = () => {
@@ -572,14 +555,6 @@ export function PostDetailPanel({
     return collections;
   }, [currentPost, localReplies]);
 
-  const replyDraftValues = useMemo(() => {
-    const entries = Object.entries(replyDrafts).map(([commentId, entry]) => [
-      commentId,
-      entry?.value ?? "",
-    ]);
-
-    return Object.fromEntries(entries);
-  }, [replyDrafts]);
 
   const selectedComment = useMemo(
     () => orderedComments.find((comment) => comment.id === selectedCommentId) ?? null,
