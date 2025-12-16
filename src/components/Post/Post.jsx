@@ -39,6 +39,20 @@ export default function Post({
   onOpenProfile,
   conversationMode = "comentarios",
   onConversationModeChange,
+  commentOrder = "recientes",
+  onCommentOrderChange,
+  discussionIntent = "aclarar",
+  onDiscussionIntentChange,
+  discussionMediaItems = [],
+  onDiscussionMediaItemsChange,
+  discussionLinkItems = [],
+  onDiscussionLinkItemsChange,
+  isAddingDiscussionLink = false,
+  onToggleDiscussionLink,
+  discussionLinkValue = "",
+  onDiscussionLinkValueChange,
+  discussionError = false,
+  onDiscussionErrorChange,
 }) {
   const isInteractive = typeof onSelect === "function";
   const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
@@ -343,8 +357,22 @@ export default function Post({
             initialCommentId={initialCommentId}
             composerRef={inlineComposerRef}
             onVisibilityChange={onComposerVisibilityChange}
-            initialConversationMode={conversationMode}
             onConversationModeChange={onConversationModeChange}
+            conversationMode={conversationMode}
+            commentOrder={commentOrder}
+            onCommentOrderChange={onCommentOrderChange}
+            discussionIntent={discussionIntent}
+            onDiscussionIntentChange={onDiscussionIntentChange}
+            discussionMediaItems={discussionMediaItems}
+            onDiscussionMediaItemsChange={onDiscussionMediaItemsChange}
+            discussionLinkItems={discussionLinkItems}
+            onDiscussionLinkItemsChange={onDiscussionLinkItemsChange}
+            isAddingDiscussionLink={isAddingDiscussionLink}
+            onToggleDiscussionLink={onToggleDiscussionLink}
+            discussionLinkValue={discussionLinkValue}
+            onDiscussionLinkValueChange={onDiscussionLinkValueChange}
+            onDiscussionErrorChange={onDiscussionErrorChange}
+            discussionError={discussionError}
             value={inlineCommentValue}
             onValueChange={onInlineCommentChange}
             onSubmit={onInlineCommentSubmit}
@@ -371,8 +399,22 @@ export default function Post({
             comments: post.comments ?? [],
             composerRef: inlineComposerRef,
             onVisibilityChange: onComposerVisibilityChange,
-            initialConversationMode: conversationMode,
+            conversationMode,
             onConversationModeChange,
+            commentOrder,
+            onCommentOrderChange,
+            discussionIntent,
+            onDiscussionIntentChange,
+            discussionMediaItems,
+            onDiscussionMediaItemsChange,
+            discussionLinkItems,
+            onDiscussionLinkItemsChange,
+            isAddingDiscussionLink,
+            onToggleDiscussionLink,
+            discussionLinkValue,
+            onDiscussionLinkValueChange,
+            onDiscussionErrorChange,
+            discussionError,
             value: inlineCommentValue,
             onValueChange: onInlineCommentChange,
             onSubmit: onInlineCommentSubmit,

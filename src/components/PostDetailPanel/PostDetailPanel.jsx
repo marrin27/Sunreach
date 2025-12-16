@@ -24,11 +24,14 @@ import styles from "./PostDetailPanel.module.css";
     const [inlineCommentValue, setInlineCommentValue] = useState("");
     const [isSubmittingInlineComment, setIsSubmittingInlineComment] = useState(false);
     const [conversationMode, setConversationMode] = useState("comentarios");
+    const [commentOrder, setCommentOrder] = useState("recientes");
     // Estado específico de discusiones
     const [discussionIntent, setDiscussionIntent] = useState("aclarar");
     const [discussionMediaItems, setDiscussionMediaItems] = useState([]);
     const [discussionLinkItems, setDiscussionLinkItems] = useState([]);
     const [discussionError, setDiscussionError] = useState(false);
+    const [isAddingDiscussionLink, setIsAddingDiscussionLink] = useState(false);
+    const [discussionLinkValue, setDiscussionLinkValue] = useState("");
 
     useLayoutEffect(() => {
       const node = containerRef.current;
@@ -51,6 +54,7 @@ import styles from "./PostDetailPanel.module.css";
       setCurrentPost(post ?? null);
       setInlineCommentValue("");
       setConversationMode("comentarios");
+      setCommentOrder("recientes");
       setIsSubmittingInlineComment(false);
 
       // reset discusión
@@ -58,6 +62,8 @@ import styles from "./PostDetailPanel.module.css";
       setDiscussionMediaItems([]);
       setDiscussionLinkItems([]);
       setDiscussionError(false);
+      setIsAddingDiscussionLink(false);
+      setDiscussionLinkValue("");
     }, [post]);
 
 
@@ -70,6 +76,12 @@ import styles from "./PostDetailPanel.module.css";
     if (!currentPost) {
       return null;
     }
+
+    const handleToggleDiscussionLink = () => {
+      setIsAddingDiscussionLink((previous) => !previous);
+      setDiscussionLinkValue("");
+      setDiscussionError(false);
+    };
 
     const handleInlineCommentSubmit = async (submittedValue, sourcePost) => {
       const basePost = sourcePost ?? currentPost;
@@ -169,7 +181,14 @@ import styles from "./PostDetailPanel.module.css";
       onDiscussionMediaItemsChange: setDiscussionMediaItems,
       discussionLinkItems,
       onDiscussionLinkItemsChange: setDiscussionLinkItems,
+      isAddingDiscussionLink,
+      onToggleDiscussionLink: handleToggleDiscussionLink,
+      discussionLinkValue,
+      onDiscussionLinkValueChange: setDiscussionLinkValue,
       discussionError,
+      commentOrder,
+      onCommentOrderChange: setCommentOrder,
+      onDiscussionErrorChange: setDiscussionError,
     };
 
 
