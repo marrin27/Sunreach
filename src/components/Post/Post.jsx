@@ -30,7 +30,19 @@ export default function Post({
   showTimestamp = false,
   onOpenReply,
   onOpenProfile,
-  commentComposerProps,
+  selectedCommentId,
+  selectedComment,
+  selectedReplies,
+  onSelectComment,
+  orderedComments,
+  commentReactions,
+  replyReactions,
+  onCommentLike,
+  onCommentDislike,
+  onReplyLike,
+  onReplyDislike,
+  renderReactionButtons,
+  onReplyTargetSelect,
 }) {
   const isInteractive = typeof onSelect === "function";
   const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
@@ -328,6 +340,24 @@ export default function Post({
           </div>
         ) : null}
         <PostActions post={post} stats={post.stats} onReply={handleOpenReply} />
+        {showComments ? (
+          <PostComments
+            comments={orderedComments ?? post.comments ?? []}
+            selectedCommentId={selectedCommentId}
+            selectedComment={selectedComment}
+            selectedReplies={selectedReplies}
+            onSelectComment={onSelectComment}
+            onReplySelect={onReplyTargetSelect}
+            onOpenProfile={onOpenProfile}
+            commentReactions={commentReactions}
+            replyReactions={replyReactions}
+            onCommentLike={onCommentLike}
+            onCommentDislike={onCommentDislike}
+            onReplyLike={onReplyLike}
+            onReplyDislike={onReplyDislike}
+            renderReactionButtons={renderReactionButtons}
+          />
+        ) : null}
       </div>
       {isMediaViewerOpen ? (
         <PostMediaViewer
@@ -343,7 +373,22 @@ export default function Post({
           onReply={handleOpenReply}
           mediaPlaybackState={mediaPlaybackState}
           onMediaPlaybackStateChange={updateMediaPlaybackState}
-          commentComposerProps={commentComposerProps}
+          commentComposerProps={{
+            comments: post.comments ?? [],
+            selectedCommentId,
+            selectedComment,
+            selectedReplies,
+            onSelectComment,
+            onReplyTargetSelect,
+            onOpenProfile,
+            commentReactions,
+            replyReactions,
+            onCommentLike,
+            onCommentDislike,
+            onReplyLike,
+            onReplyDislike,
+            renderReactionButtons,
+          }}
         />
       ) : null}
     </article>
