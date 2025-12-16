@@ -84,6 +84,7 @@
 .postDetailComments {
   padding: 0 24px;
   margin-top: 8px;
+  background-color: #fff;
 }
 
 /*
@@ -175,8 +176,8 @@
   flex-direction: column;
   gap: 0;
   width: 100%;
-  background-color: #ffffff;
-  padding: 12px 0;
+  background-color: transparent;
+  padding: 8px 0;
   border-bottom: 1px solid var(--border-color);
 }
 

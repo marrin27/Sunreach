@@ -6,7 +6,6 @@
   flex-direction: column;
   gap: 20px;
   padding-top: 4px;
-  border-top: 1px solid var(--border-color, #e5e7eb);
 }
 
 .commentListSection {
@@ -113,10 +112,11 @@
 
 .commentItem {
   display: flex;
+  background-color: rgba(248, 250, 252, 0.9);
   align-items: flex-start;     /* Avatar y texto alineados arriba */
   gap: 12px;                   /* Separación fija avatar-texto */
   padding: 10px 14px;          /* Acolchado real de la tarjeta */
-  border-radius: 14px;         
+  border-radius: 16px;         
   transition: background-color 0.18s ease;
   cursor: pointer;
 }
