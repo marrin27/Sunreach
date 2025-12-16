@@ -5,6 +5,7 @@ import styles from "./PostDetailPanel.module.css";
 import CommentReactionButtons from "../Post/CommentReactionButtons";
 import { formatRelativeTime } from "../../shared/utils/date";
 import PostComments from "../Post/PostComments/PostComments";
+import { TabsNav } from "../TabsNav";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_DISPLAY_NAME = "Redacción 24/7";
@@ -690,6 +691,22 @@ export function PostDetailPanel({
     [replyCollections, selectedCommentId]
   );
 
+  const preparedComments = useMemo(
+    () =>
+      orderedComments.map((comment) => {
+        const mergedReplies = replyCollections[comment.id] ?? comment.replies ?? [];
+        const attachmentCount =
+          (comment.attachments?.media?.length ?? 0) + (comment.attachments?.links?.length ?? 0);
+
+        return {
+          ...comment,
+          replies: mergedReplies,
+          attachmentCount,
+        };
+      }),
+    [orderedComments, replyCollections]
+  );
+
   const isComposerSubmitDisabled =
     isSubmittingInlineComment || !inlineCommentValue.trim() || (isDiscussionMode && !hasDiscussionEvidence);
 
@@ -697,47 +714,14 @@ export function PostDetailPanel({
 
   const shouldRenderContent = Boolean(currentPost);
   const containerClassName = [styles.postDetail, className].filter(Boolean).join(" ");
-  const commentComposerProps = shouldRenderContent
+  const commentListProps = shouldRenderContent
     ? {
-        comments: orderedComments,
-        composerRef: inlineComposerRef,
-        conversationMode,
-        onConversationModeToggle: handleConversationModeToggle,
-        commentOrder,
-        onCommentOrderChange: handleCommentOrderChange,
-        commentOrderTabs: COMMENT_ORDER_TABS,
+        comments: preparedComments,
         selectedCommentId,
         selectedComment,
         selectedReplies,
         onSelectComment: handleCommentSelect,
-        activeReplyTarget,
-        onReplyTargetSelect: handleReplyTargetSelect,
-        discussionIntentOptions: DISCUSSION_INTENT_OPTIONS,
-        discussionIntent,
-        onDiscussionIntentChange: setDiscussionIntent,
-        discussionAttachments,
-        onDiscussionFilesSelected: handleDiscussionFilesSelected,
-        isAddingDiscussionLink,
-        discussionLinkValue,
-        onDiscussionLinkToggle: handleDiscussionLinkToggle,
-        onDiscussionLinkValueChange: handleDiscussionLinkValueChange,
-        onDiscussionLinkAdd: handleAddDiscussionLink,
-        onDiscussionAttachmentRemove: handleDiscussionAttachmentRemove,
-        discussionError,
-        replyDrafts: replyDraftValues,
-        onReplyDraftChange: handleReplyDraftChange,
-        onReplySubmit: handleReplySubmit,
-        replyCollections,
-        replyCounts,
-        replySubmitDisabled,
-        composerValue: inlineCommentValue,
-        onComposerChange: setInlineCommentValue,
-        composerPlaceholder,
-        composerAriaLabel,
-        composerSubmitLabel,
-        isComposerSubmitDisabled,
-        onSubmit: handleInlineCommentSubmit,
-        isSubmitting: isSubmittingInlineComment,
+        onReplySelect: handleReplyTargetSelect,
         onOpenProfile,
         commentReactions,
         replyReactions,
@@ -748,6 +732,225 @@ export function PostDetailPanel({
         renderReactionButtons,
       }
     : {};
+
+  const commentComposerProps = commentListProps;
+
+  const renderConversationHeader = () => (
+    <div className={styles.commentsHeader}>
+      <div className={styles.commentTitleGroup}>
+        <button
+          type="button"
+          className={`${styles.commentModeToggle} ${
+            isDiscussionMode ? styles.commentModeToggleActive : ""
+          }`.trim()}
+          onClick={handleConversationModeToggle}
+        >
+          <i
+            className={`fa-solid ${
+              isDiscussionMode ? "fa-circle-nodes" : "fa-comments"
+            } ${styles.commentModeToggleIcon}`}
+            aria-hidden="true"
+          ></i>
+          <span className={styles.commentModeLabel}>
+            {isDiscussionMode ? "Discusión con evidencias" : "Comentarios"}
+          </span>
+        </button>
+      </div>
+      <TabsNav
+        tabs={COMMENT_ORDER_TABS}
+        activeTab={commentOrder}
+        onTabChange={handleCommentOrderChange}
+        ariaLabel="Ordenar comentarios"
+        className={`${styles.commentsTabs} ${styles.commentModeTabs}`.trim()}
+      />
+    </div>
+  );
+
+  const renderDiscussionToolbar = () => (
+    <div className={styles.discussionToolbar}>
+      {isDiscussionMode ? (
+        <div className={styles.discussionToggleGroup}>
+          {DISCUSSION_INTENT_OPTIONS.map((option) => {
+            const isActive = option.id === discussionIntent;
+            return (
+              <button
+                key={option.id}
+                type="button"
+                className={`${styles.discussionSwitchButton} ${
+                  isActive ? styles.discussionSwitchButtonActive : ""
+                }`.trim()}
+                onClick={() => setDiscussionIntent(option.id)}
+              >
+                <i className={option.icon} aria-hidden="true"></i>
+                <span>{option.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+
+      <div className={styles.discussionToolbarActions}>
+        <label className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}>
+          <input
+            className={styles.hiddenInput}
+            type="file"
+            accept="image/*,video/*"
+            multiple
+            onChange={handleDiscussionFilesSelected}
+          />
+          <i className="fa-regular fa-image" aria-hidden="true"></i>
+          <span className="sr-only">Adjuntar multimedia</span>
+        </label>
+        <button
+          type="button"
+          className={styles.composerActionButton}
+          onClick={handleDiscussionLinkToggle}
+          aria-pressed={isAddingDiscussionLink}
+        >
+          <i className="fa-solid fa-link" aria-hidden="true"></i>
+          <span className="sr-only">Añadir enlace</span>
+        </button>
+      </div>
+    </div>
+  );
+
+  const renderDiscussionAttachments = () => {
+    const hasMedia = Array.isArray(discussionAttachments?.media) && discussionAttachments.media.length > 0;
+    const hasLinks = Array.isArray(discussionAttachments?.links) && discussionAttachments.links.length > 0;
+
+    if (!hasMedia && !hasLinks) return null;
+
+    return (
+      <div className={styles.discussionFields}>
+        {hasMedia ? (
+          <div className={styles.discussionMediaGrid}>
+            {discussionAttachments.media.map((item) => (
+              <figure key={item.id} className={styles.discussionMediaItem}>
+                {item.type === "video" ? (
+                  <video src={item.url} className={styles.discussionMedia} playsInline muted controls></video>
+                ) : (
+                  <img src={item.url} alt={item.name ?? "Adjunto"} className={styles.discussionMedia} />
+                )}
+                <button
+                  type="button"
+                  className={styles.discussionRemoveAttachment}
+                  onClick={() => handleDiscussionAttachmentRemove("media", item.id)}
+                  aria-label="Eliminar adjunto"
+                >
+                  <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+              </figure>
+            ))}
+          </div>
+        ) : null}
+
+        {hasLinks ? (
+          <ul className={styles.discussionLinkList}>
+            {discussionAttachments.links.map((item) => (
+              <li key={item.id} className={styles.discussionLinkItem}>
+                <i className={`fa-solid fa-link ${styles.discussionLinkIcon}`} aria-hidden="true"></i>
+                <a href={item.url} target="_blank" rel="noreferrer" className={styles.discussionLinkText}>
+                  {item.label || item.url}
+                </a>
+                <button
+                  type="button"
+                  className={styles.discussionRemoveLink}
+                  onClick={() => handleDiscussionAttachmentRemove("links", item.id)}
+                  aria-label="Eliminar enlace"
+                >
+                  <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+    );
+  };
+
+  const renderCommentComposer = () => (
+    <section className={styles.commentComposer} aria-label="Compositor de comentarios">
+      <div className={styles.commentComposerBody}>
+        <div className={styles.commentComposerAvatar}>
+          {CURRENT_USER_AVATAR_URL ? (
+            <img src={CURRENT_USER_AVATAR_URL} alt="Avatar del autor" className={styles.commentComposerAvatarImage} />
+          ) : (
+            <span aria-hidden="true">{CURRENT_USER_INITIALS}</span>
+          )}
+        </div>
+        <div className={styles.commentComposerFields}>
+          <div className={styles.commentComposerField}>
+            <textarea
+              ref={inlineComposerRef}
+              className={styles.commentComposerTextarea}
+              placeholder={composerPlaceholder}
+              aria-label={composerAriaLabel}
+              value={inlineCommentValue}
+              onChange={(event) => setInlineCommentValue(event.target.value)}
+              rows={3}
+            ></textarea>
+          </div>
+
+          {isDiscussionMode ? (
+            <div className={styles.discussionFields}>
+              {renderDiscussionToolbar()}
+              {isAddingDiscussionLink ? (
+                <div className={styles.discussionLinkInputRow}>
+                  <input
+                    type="url"
+                    value={discussionLinkValue}
+                    onChange={(event) => handleDiscussionLinkValueChange(event.target.value)}
+                    placeholder="Pega un enlace de evidencia"
+                  />
+                  <div className={styles.discussionLinkActions}>
+                    <button
+                      type="button"
+                      className={styles.discussionLinkCancel}
+                      onClick={handleDiscussionLinkToggle}
+                    >
+                      Cancelar
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.discussionLinkConfirm}
+                      onClick={handleAddDiscussionLink}
+                      disabled={!discussionLinkValue.trim()}
+                    >
+                      Añadir
+                    </button>
+                  </div>
+                </div>
+              ) : null}
+              {renderDiscussionAttachments()}
+              {discussionError ? (
+                <p className={styles.discussionError} role="alert">
+                  Añade al menos una evidencia o enlace para publicar tu discusión.
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
+      </div>
+      <div className={styles.commentComposerFooter}>
+        {!isDiscussionMode ? (
+          <div className={styles.commentComposerMeta}>Comparte tu opinión con la redacción.</div>
+        ) : null}
+        <div className={styles.commentComposerActions}>
+          {isDiscussionMode ? renderDiscussionToolbar() : null}
+          <button
+            type="button"
+            className={`${styles.commentSubmitButton} ${
+              isComposerSubmitDisabled ? styles.commentSubmitButtonDisabled : ""
+            }`.trim()}
+            onClick={(event) => handleInlineCommentSubmit(event)}
+            disabled={isComposerSubmitDisabled}
+          >
+            {composerSubmitLabel}
+          </button>
+        </div>
+      </div>
+    </section>
+  );
 
   const focusInlineComposer = () => {
     if (!inlineComposerRef?.current) return;
@@ -772,9 +975,16 @@ export function PostDetailPanel({
       </header>
       <div className={styles.postDetailContent}>
         <div className={styles.postDetailScroll}>
-          <Post post={currentPost} showTimestamp onOpenReply={focusInlineComposer} commentComposerProps={commentComposerProps} />
+          <Post
+            post={currentPost}
+            showTimestamp
+            onOpenReply={focusInlineComposer}
+            commentComposerProps={commentComposerProps}
+          />
           <div className={styles.postDetailComments}>
-            <PostComments {...commentComposerProps} />
+            {renderConversationHeader()}
+            {renderCommentComposer()}
+            <PostComments {...commentListProps} />
           </div>
         </div>
       </div>

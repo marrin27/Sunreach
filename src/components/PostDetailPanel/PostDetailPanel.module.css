@@ -86,3 +86,487 @@
   margin-top: 8px;
 }
 
+/*
+ * Encabezado de conversación y pestañas de orden.
+ * Replica el estilo original de PostComments para mantener consistencia.
+ */
+.commentsHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.commentTitleGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.commentModeToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  color: #0f172a;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.commentModeToggle:hover {
+  color: #2563eb;
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.18);
+}
+
+.commentModeToggle:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+.commentModeToggleActive {
+  color: #2563eb;
+}
+
+.commentModeLabel {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary-color, #0f172a);
+}
+
+.commentModeToggleIcon {
+  display: inline-flex;
+  color: #2563eb;
+  font-size: 16px;
+  transition: color 0.2s ease;
+}
+
+.commentModeToggle:hover .commentModeToggleIcon,
+.commentModeToggle:focus-visible .commentModeToggleIcon {
+  color: #1d4ed8;
+}
+
+.commentsTabs {
+  display: flex;
+  gap: 24px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.commentModeTabs {
+  gap: 12px;
+}
+
+/*
+ * Composer y toolbar de discusión
+ */
+.commentComposer {
+  --comment-composer-horizontal-padding: 14px;
+  --comment-composer-avatar-size: 42px;
+  --comment-composer-body-gap: 10px;
+  --comment-composer-footer-offset: calc(
+    var(--comment-composer-horizontal-padding) + var(--comment-composer-avatar-size) + var(--comment-composer-body-gap)
+  );
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  background-color: #ffffff;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.commentComposerBody {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--comment-composer-body-gap);
+  padding: 4px var(--comment-composer-horizontal-padding) 2px;
+}
+
+.commentComposerAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--comment-composer-avatar-size);
+  height: var(--comment-composer-avatar-size);
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb, #2563eb);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.2);
+  overflow: hidden;
+}
+
+.commentComposerAvatarImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.commentComposerFields {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.commentComposerField {
+  padding-bottom: 2px;
+  width: 100%;
+}
+
+.commentComposerTextarea {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--secondary-color);
+  font-family: inherit;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  resize: none;
+  min-height: 44px;
+  padding: 4px 0 2px;
+}
+
+.commentComposerTextarea:focus {
+  outline: none;
+}
+
+.commentComposerFooter {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 6px var(--comment-composer-horizontal-padding) 0 var(--comment-composer-footer-offset);
+  transition: padding-top 0.2s ease;
+}
+
+.commentComposerMeta {
+  flex: 1;
+  min-width: 0;
+  color: #475569;
+  font-size: 0.92rem;
+}
+
+.commentComposerFooter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--comment-composer-footer-offset);
+  right: 14px;
+  height: 1px;
+  background-color: var(--border-color);
+  border-radius: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.commentComposer:hover .commentComposerFooter::before,
+.commentComposerFocused .commentComposerFooter::before {
+  opacity: 1;
+}
+
+.commentComposerFocused .commentComposerFooter {
+  padding-top: 12px;
+}
+
+.commentComposerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.discussionToolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.discussionToolbarActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.discussionToggleGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.discussionSwitchButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f1f5f9;
+  color: #0f172a;
+  gap: 8px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.discussionSwitchButtonActive {
+  background: #16a34a;
+  color: white;
+  border-color: #15803d;
+  box-shadow: 0 4px 10px rgba(22, 163, 74, 0.25);
+}
+
+.discussionSwitchButtonActive:hover,
+.discussionSwitchButtonActive:focus-visible {
+  background: #15803d;
+}
+
+.composerActionButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background-color: rgba(148, 163, 184, 0.12);
+  color: #475569;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.composerActionButton i {
+  font-size: 1.05rem;
+}
+
+.composerActionButton:hover,
+.composerActionButton:focus-visible {
+  color: #2563eb;
+  background-color: rgba(148, 163, 184, 0.2);
+  border-color: rgba(148, 163, 184, 0.6);
+  outline: none;
+}
+
+.composerActionButtonRequired {
+  border: 1px solid #2563eb;
+  background-color: #ffffff;
+  color: #2563eb;
+}
+
+.composerActionButtonRequired:hover,
+.composerActionButtonRequired:focus-visible {
+  color: #2563eb;
+  background-color: #eff6ff;
+  border-color: #2563eb;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.discussionFields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.discussionLinkInputRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.discussionLinkInputRow input {
+  width: 100%;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  background: #f8fafc;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.discussionLinkInputRow input:focus-visible {
+  border-color: #2563eb;
+  outline: 2px solid #2563eb;
+  background: #ffffff;
+}
+
+.discussionLinkActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.discussionLinkCancel,
+.discussionLinkConfirm {
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-weight: 700;
+  background: #ffffff;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.discussionLinkCancel {
+  border-color: #e2e8f0;
+  color: #475569;
+}
+
+.discussionLinkCancel:hover,
+.discussionLinkCancel:focus-visible {
+  border-color: #cbd5e1;
+  outline: none;
+}
+
+.discussionLinkConfirm {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+.discussionLinkConfirm:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.discussionLinkConfirm:hover:not(:disabled),
+.discussionLinkConfirm:focus-visible:not(:disabled) {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  outline: none;
+}
+
+.discussionMediaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.discussionMediaItem {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0f172a;
+  min-height: 120px;
+}
+
+.discussionMedia {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.discussionRemoveAttachment {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.18s ease;
+}
+
+.discussionRemoveAttachment:hover,
+.discussionRemoveAttachment:focus-visible {
+  background: rgba(15, 23, 42, 0.9);
+  outline: none;
+}
+
+.discussionLinkList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.discussionLinkItem {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.discussionLinkIcon {
+  color: #2563eb;
+}
+
+.discussionLinkText {
+  color: #0f172a;
+  word-break: break-word;
+}
+
+.discussionRemoveLink {
+  border: none;
+  background: none;
+  color: #64748b;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 10px;
+}
+
+.discussionRemoveLink:hover,
+.discussionRemoveLink:focus-visible {
+  color: #0f172a;
+  background: #e2e8f0;
+  outline: none;
+}
+
+.discussionError {
+  margin: 0;
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.commentSubmitButton {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.commentSubmitButton:hover,
+.commentSubmitButton:focus-visible {
+  background: #1d4ed8;
+  outline: none;
+}
+
+.commentSubmitButtonDisabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
