@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
-import PostActions from "../Post/PostActions";
-import PostComments from "../Post/PostComments";
+import PostActions from "../Post/PostActions/PostActions";
+import PostComments from "../Post/PostComments/PostComments";
 import { formatAbsoluteTime } from "../../shared/utils/date";
 import PostVideoPlayer from "../Post/PostVideoPlayer";
 import styles from "./PostMediaViewer.module.css";

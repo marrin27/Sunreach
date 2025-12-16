@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import PostActions from "./PostActions";
-import PostComments from "./PostComments";
+import PostActions from "./PostActions/PostActions";
+import PostComments from "./PostComments/PostComments";
 import styles from "./Post.module.css";
 import TagChip from "../TagChip";
 import { formatAbsoluteTime } from "../../shared/utils/date";
