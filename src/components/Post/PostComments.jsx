@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useMemo } from "react";
 
 import { TabsNav } from "../TabsNav";
 import IconButton from "../IconButton";
@@ -10,26 +10,22 @@ import { formatNumber, formatRelativeTime } from "../../shared/utils/date";
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_DISPLAY_NAME = "Redacción 24/7";
 const CURRENT_USER_HANDLE = "@tu_redaccion";
-// Imagen de referencia para la redacción actualmente autenticada.
 const CURRENT_USER_AVATAR_URL =
   "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80";
 
-// Juego de pestañas utilizado para alternar rápidamente entre los comentarios
-// más recientes y los destacados sin acoplar la lógica a un componente externo.
 const COMMENT_ORDER_TABS = [
   { id: "top", label: "Top" },
   { id: "recientes", label: "Recientes" },
 ];
 
-/* ---------- utilidades ---------- */
+function combineClassNames(...classes) {
+  return classes.filter(Boolean).join(" ");
+}
+
 function assignRef(node, forwardedRef) {
   if (!forwardedRef) return;
   if (typeof forwardedRef === "function") forwardedRef(node);
   else forwardedRef.current = node;
-}
-
-function combineClassNames(...classes) {
-  return classes.filter(Boolean).join(" ");
 }
 
 function resolveAvatarInitials(initials, displayName, handle) {
@@ -49,6 +45,21 @@ function resolveAvatarInitials(initials, displayName, handle) {
     .map((part) => part[0])
     .join("")
     .toUpperCase();
+}
+
+function buildAvatarPlaceholder(handle, initials) {
+  if (!handle && !initials) {
+    return null;
+  }
+
+  const baseHandle =
+    typeof handle === "string" && handle.trim()
+      ? handle.replace(/^@/, "").trim().toLowerCase()
+      : "perfil";
+  const safeInitials = initials ? initials.slice(0, 2).toUpperCase() : "";
+  return `https://avatar.vercel.sh/${encodeURIComponent(baseHandle)}.svg?text=${encodeURIComponent(
+    safeInitials
+  )}`;
 }
 
 function CommentAvatar({
@@ -83,57 +94,6 @@ function CommentAvatar({
   );
 }
 
-// Genera un avatar determinista para los comentarios cuando no hay imagen real.
-function buildAvatarPlaceholder(handle, initials) {
-  if (!handle && !initials) {
-    return null;
-  }
-
-  const baseHandle =
-    typeof handle === "string" && handle.trim()
-      ? handle.replace(/^@/, "").trim().toLowerCase()
-      : "perfil";
-  const safeInitials = initials ? initials.slice(0, 2).toUpperCase() : "";
-  return `https://avatar.vercel.sh/${encodeURIComponent(baseHandle)}.svg?text=${encodeURIComponent(
-    safeInitials
-  )}`;
-}
-
-function buildReactionState(comments = []) {
-  return comments.reduce((acc, c) => {
-    acc[c.id] = {
-      likes: c.likes ?? 0,
-      dislikes: c.dislikes ?? 0,
-      liked: false,
-      disliked: false,
-    };
-    return acc;
-  }, {});
-}
-
-function buildReplyCollection(comment, authoredReplies) {
-  const baseReplies = (comment.replies ?? []).map((r) => ({
-    ...r,
-    relativeTime: r.time ?? formatRelativeTime(r.postedAt),
-  }));
-
-  const userReplies = (authoredReplies ?? []).map((r) => ({
-    ...r,
-    relativeTime: formatRelativeTime(r.postedAt),
-  }));
-
-  return [...baseReplies, ...userReplies];
-}
-
-function formatMention(handle, displayName) {
-  const h = handle?.trim();
-  if (h) return h.startsWith("@") ? h : `@${h}`;
-
-  const n = displayName?.trim();
-  return n ? `@${n}` : "";
-}
-
-/* ---------- componentes reutilizables ---------- */
 function CommentActionButton({
   isActive = false,
   onClick,
@@ -175,19 +135,19 @@ function ReactionButtons({ reaction, onLike, onDislike }) {
   return (
     <>
       <CommentActionButton
-        isActive={reaction.liked}
+        isActive={reaction?.liked}
         icon="fa-regular fa-thumbs-up"
         activeIcon="fa-solid fa-thumbs-up"
-        label={`Me gusta (${formatNumber(reaction.likes)})`}
-        count={reaction.likes}
+        label={`Me gusta (${formatNumber(reaction?.likes ?? 0)})`}
+        count={reaction?.likes ?? 0}
         onClick={onLike}
       />
       <CommentActionButton
-        isActive={reaction.disliked}
+        isActive={reaction?.disliked}
         icon="fa-regular fa-thumbs-down"
         activeIcon="fa-solid fa-thumbs-down"
-        label={`No me gusta (${formatNumber(reaction.dislikes)})`}
-        count={reaction.dislikes}
+        label={`No me gusta (${formatNumber(reaction?.dislikes ?? 0)})`}
+        count={reaction?.dislikes ?? 0}
         onClick={onDislike}
       />
     </>
@@ -209,16 +169,10 @@ function CommentComposerForm({
   footerContent,
   footerActions,
 }) {
-  const [isFocused, setIsFocused] = useState(false);
-
   return (
     <form
       ref={formRef}
-      className={combineClassNames(
-        styles.commentComposer,
-        isFocused ? styles.commentComposerFocused : "",
-        className
-      )}
+      className={combineClassNames(styles.commentComposer, className)}
       onSubmit={onSubmit}
     >
       <div className={styles.commentComposerBody}>
@@ -234,20 +188,19 @@ function CommentComposerForm({
           />
         </span>
         <div className={styles.commentComposerFields}>
-        <label className={styles.commentComposerField}>
-          <textarea
-            ref={(node) => assignRef(node, textareaRef)}
-            className={styles.commentComposerTextarea}
-            placeholder={placeholder}
-            value={value}
-            onChange={onChange}
-            aria-label={ariaLabel ?? placeholder}
-            rows={1}
-            onFocus={() => setIsFocused(true)}
-            onBlur={() => setIsFocused(false)}
-          ></textarea>
-        </label>
-      </div>
+          <label className={styles.commentComposerField}>
+            <textarea
+              ref={(node) => assignRef(node, textareaRef)}
+              className={styles.commentComposerTextarea}
+              placeholder={placeholder}
+              value={value}
+              onChange={onChange}
+              aria-label={ariaLabel ?? placeholder}
+              rows={1}
+            ></textarea>
+          </label>
+          {children}
+        </div>
       </div>
       <div className={styles.commentComposerFooter}>
         <div className={styles.commentComposerMeta}>{footerContent}</div>
@@ -266,585 +219,81 @@ function CommentComposerForm({
   );
 }
 
-/* ---------- componente principal ---------- */
+/**
+ * Presentational renderer for comments and discursion threads.
+ * All stateful operations (orden, modo, adjuntos, menciones, observadores) deben resolverse fuera y pasarse como props.
+ */
 export default function PostComments({
-  post,
-  comments = [],
-  composerRef,
-  onVisibilityChange,
   conversationMode = "comentarios",
-  onConversationModeChange,
   commentOrder = "recientes",
+  onConversationModeChange,
   onCommentOrderChange,
-  discussionIntent = "aclarar",
-  onDiscussionIntentChange,
-  discussionMediaItems = [],
-  onDiscussionMediaItemsChange,
-  discussionLinkItems = [],
-  onDiscussionLinkItemsChange,
-  isAddingDiscussionLink = false,
-  onToggleDiscussionLink,
-  discussionLinkValue = "",
-  onDiscussionLinkValueChange,
-  discussionError = false,
-  onDiscussionErrorChange,
-  value = "",
-  onValueChange,
-  onSubmit,
-  isSubmitting: isComposerSubmitting = false,
+  comments = [],
+  emptyMessage = "Todavía no hay comentarios",
+  commentReactions = {},
+  replyReactions = {},
+  onReact,
+  onReplyReact,
   onOpenProfile,
-  initialCommentId,
+  onSelectComment,
+  selectedComment,
+  combinedReplies = [],
+  replyTarget,
+  onCloseThread,
+  onReplyTargetSelect,
+  onReplyShortcut,
+  commentComposerProps = {},
+  discussionComposerProps = {},
+  threadComposerProps = {},
 }) {
-  const [commentReactions, setCommentReactions] = useState(() =>
-    buildReactionState(comments)
-  );
-  const [replyReactions, setReplyReactions] = useState({});
-  const [userSubcomments, setUserSubcomments] = useState({});
-  const [subcommentDrafts, setSubcommentDrafts] = useState({});
-  const [selectedCommentId, setSelectedCommentId] = useState(null);
-  const [activeReplyTarget, setActiveReplyTarget] = useState(null);
-  const composerContainerRef = useRef(null);
-  const discussionFileInputRef = useRef(null);
-  const threadComposerRef = useRef(null);
-  const threadComposerContainerRef = useRef(null);
-  const threadComposerObserverRef = useRef(null);
-  const [isThreadComposerVisible, setThreadComposerVisible] = useState(true);
-
   const isDiscussionMode = conversationMode === "discursion";
-  const hasDiscussionEvidence = useMemo(
-    () => discussionMediaItems.length > 0 || discussionLinkItems.length > 0,
-    [discussionLinkItems, discussionMediaItems]
-  );
+  const orderedComments = useMemo(() => comments, [comments]);
 
-  const emitProfileOpen = useCallback(
-    (profile) => {
-      if (typeof onOpenProfile === "function" && profile) {
-        onOpenProfile(profile);
-      }
-    },
-    [onOpenProfile]
-  );
+  const renderEvidenceAttachments = (comment) => {
+    const mediaItems = comment?.attachments?.media ?? [];
+    const isDiscussion = comment?.mode === "discursion";
 
-  const commentValue = useMemo(
-    () => (typeof value === "string" ? value : ""),
-    [value]
-  );
-
-  const filteredComments = useMemo(() => {
-    if (isDiscussionMode) {
-      return comments.filter((comment) => comment.mode === "discursion");
+    if (!mediaItems.length) {
+      return null;
     }
 
-    return comments.filter((comment) => comment.mode !== "discursion");
-  }, [comments, isDiscussionMode]);
-
-  useEffect(() => {
-    if (isDiscussionMode) {
-      setSelectedCommentId(null);
-      setActiveReplyTarget(null);
-    }
-  }, [isDiscussionMode]);
-
-  // Genera una copia ordenada de los comentarios respetando la pestaña elegida
-  // para evitar mutar el array que reciben otros componentes.
-  const orderedComments = useMemo(() => {
-    const base = [...filteredComments];
-
-    if (commentOrder === "top") {
-      return base.sort((a, b) => {
-        const aScore = (a.likes ?? 0) - (a.dislikes ?? 0);
-        const bScore = (b.likes ?? 0) - (b.dislikes ?? 0);
-        if (bScore !== aScore) return bScore - aScore;
-
-        const aReplies = a.replies?.length ?? 0;
-        const bReplies = b.replies?.length ?? 0;
-        if (bReplies !== aReplies) return bReplies - aReplies;
-
-        const aDate = new Date(a.postedAt ?? 0).getTime();
-        const bDate = new Date(b.postedAt ?? 0).getTime();
-        return bDate - aDate;
-      });
-    }
-
-    return base.sort((a, b) => {
-      const aDate = new Date(a.postedAt ?? 0).getTime();
-      const bDate = new Date(b.postedAt ?? 0).getTime();
-      return bDate - aDate;
-    });
-  }, [filteredComments, commentOrder]);
-
-  const selectedComment = useMemo(
-    () => comments.find((c) => c.id === selectedCommentId) ?? null,
-    [comments, selectedCommentId]
-  );
-
-  /* estados iniciales de reacciones para comentarios y respuestas */
-  useEffect(() => {
-    setCommentReactions(buildReactionState(comments));
-  }, [comments]);
-
-  useEffect(() => {
-    if (!initialCommentId) {
-      return;
-    }
-
-    setSelectedCommentId((current) => {
-      if (current === initialCommentId) {
-        return current;
-      }
-
-      const exists = comments.some((comment) => comment.id === initialCommentId);
-      return exists ? initialCommentId : current;
-    });
-  }, [comments, initialCommentId]);
-
-  useEffect(() => {
-    setReplyReactions((prev) => {
-      const next = {};
-      comments.forEach((c) => {
-        (c.replies ?? []).forEach((r) => {
-          const key = `${c.id}:${r.id}`;
-          const ex = prev[key];
-          next[key] = ex
-            ? ex
-            : { likes: r.likes ?? 0, dislikes: r.dislikes ?? 0, liked: false, disliked: false };
-        });
-      });
-      return next;
-    });
-  }, [comments]);
-
-  useEffect(() => {
-    setReplyReactions((prev) => {
-      const next = { ...prev };
-      Object.entries(userSubcomments).forEach(([commentId, replies]) => {
-        replies.forEach((r) => {
-          const key = `${commentId}:${r.id}`;
-          if (!next[key]) {
-            next[key] = { likes: r.likes ?? 0, dislikes: r.dislikes ?? 0, liked: false, disliked: false };
-          }
-        });
-      });
-      return next;
-    });
-  }, [userSubcomments]);
-
-  useEffect(() => {
-    if (hasDiscussionEvidence) {
-      onDiscussionErrorChange?.(false);
-    }
-  }, [hasDiscussionEvidence, onDiscussionErrorChange]);
-
-  /* observador de visibilidad del composer */
-  useEffect(() => {
-    if (!composerContainerRef.current || typeof onVisibilityChange !== "function") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const [entry] = entries;
-        onVisibilityChange(entry?.isIntersecting ?? false);
-      },
-      { threshold: 0.3 }
-    );
-    observer.observe(composerContainerRef.current);
-    return () => observer.disconnect();
-  }, [onVisibilityChange]);
-
-  useEffect(() => () => threadComposerObserverRef.current?.disconnect(), []);
-
-  /* cerrar hilo si el comentario desaparece por cambios */
-  useEffect(() => {
-    if (selectedCommentId && !selectedComment) setSelectedCommentId(null);
-  }, [selectedCommentId, selectedComment]);
-
-  useEffect(() => {
-    if (!selectedCommentId) return;
-    threadComposerRef.current?.focus();
-  }, [selectedCommentId, activeReplyTarget]);
-
-  /* handlers comunes */
-  const handleChange = (e) => {
-    const nextValue = e.target.value;
-    if (typeof onValueChange === "function") onValueChange(nextValue);
-  };
-
-  const toggleConversationMode = () => {
-    const nextMode =
-      conversationMode === "discursion" ? "comentarios" : "discursion";
-    onConversationModeChange?.(nextMode);
-    onDiscussionErrorChange?.(false);
-  };
-
-  const ensureDraftHasMention = (draft = "", mention = "") => {
-    if (!mention) {
-      return draft;
-    }
-
-    const trimmedDraft = draft.trimStart();
-    if (
-      trimmedDraft.startsWith(mention) ||
-      trimmedDraft.startsWith(`${mention} `)
-    ) {
-      return draft;
-    }
-
-    const existingContent = draft.trim() ? ` ${draft.trim()}` : " ";
-    return `${mention}${existingContent}`;
-  };
-
-  const handleDiscussionAddMediaClick = () => {
-    discussionFileInputRef.current?.click();
-  };
-
-  const handleDiscussionFilesSelected = (event) => {
-    const files = Array.from(event.target.files || []);
-    if (!files.length) return;
-
-    const remainingSlots = Math.max(4 - discussionMediaItems.length, 0);
-    if (remainingSlots <= 0) return;
-
-    const selectedItems = files.slice(0, remainingSlots).map((file, index) => {
-      const previewUrl = URL.createObjectURL(file);
-      const isVideo = file.type?.startsWith("video");
-      return {
-        id: `discussion-media-${Date.now()}-${index}`,
-        url: previewUrl,
-        previewUrl,
-        type: isVideo ? "video" : "image",
-        name: file.name,
-      };
-    });
-
-    onDiscussionMediaItemsChange?.((previous = []) => [
-      ...previous,
-      ...selectedItems,
-    ]);
-    onDiscussionErrorChange?.(false);
-    event.target.value = "";
-  };
-
-  const handleToggleDiscussionLinkInput = () => {
-    onToggleDiscussionLink?.();
-    onDiscussionLinkValueChange?.("");
-    onDiscussionErrorChange?.(false);
-  };
-
-  const handleDiscussionLinkValueChange = (event) => {
-    onDiscussionLinkValueChange?.(event.target.value);
-  };
-
-  const handleAddDiscussionLink = () => {
-    if (!discussionLinkValue.trim()) return;
-
-    onDiscussionLinkItemsChange?.((previous = []) => [
-      ...previous,
-      {
-        id: `discussion-link-${Date.now()}-${previous.length}`,
-        url: discussionLinkValue.trim(),
-        label: discussionLinkValue.trim(),
-      },
-    ]);
-    onDiscussionLinkValueChange?.("");
-    if (isAddingDiscussionLink) {
-      onToggleDiscussionLink?.();
-    }
-    onDiscussionErrorChange?.(false);
-  };
-
-  const handleRemoveDiscussionAttachment = (type, id) => {
-    if (type === "media") {
-      onDiscussionMediaItemsChange?.((previous = []) =>
-        previous.filter((item) => item.id !== id)
-      );
-      return;
-    }
-
-    onDiscussionLinkItemsChange?.((previous = []) =>
-      previous.filter((item) => item.id !== id)
+    return (
+      <div
+        className={combineClassNames(
+          styles.commentEvidenceGrid,
+          isDiscussion ? styles.commentEvidenceGridDense : ""
+        )}
+      >
+        {mediaItems.map((item) => (
+          <figure key={item.id} className={styles.commentEvidenceItem}>
+            {item.type === "video" ? (
+              <video
+                src={item.url}
+                className={styles.commentEvidenceMedia}
+                controls
+                playsInline
+              ></video>
+            ) : (
+              <img
+                src={item.url}
+                alt={item.alt ?? "Adjunto"}
+                className={styles.commentEvidenceMedia}
+                loading="lazy"
+              />
+            )}
+            {item.caption ? (
+              <figcaption className={styles.commentEvidenceCaption}>
+                {item.caption}
+              </figcaption>
+            ) : null}
+          </figure>
+        ))}
+      </div>
     );
   };
 
-
-  const handleComposerSubmit = (event) => {
-    event.preventDefault();
-
-    if (isComposerSubmitting || !commentValue.trim()) {
-      return;
-    }
-
-    if (isDiscussionMode && !hasDiscussionEvidence) {
-      onDiscussionErrorChange?.(true);
-      return;
-    }
-
-    const payload = {
-      text: commentValue.trim(),
-      mode: conversationMode,
-      intent: isDiscussionMode ? discussionIntent : undefined,
-      attachments: isDiscussionMode
-        ? {
-            media: discussionMediaItems.map((item) => ({
-              id: item.id,
-              url: item.url,
-              type: item.type,
-            })),
-            links: discussionLinkItems.map((item) => ({
-              id: item.id,
-              url: item.url,
-              label: item.label,
-            })),
-          }
-        : undefined,
-    };
-
-    if (typeof onSubmit === "function") {
-      onSubmit(payload, post);
-    }
-
-    if (typeof onValueChange === "function") {
-      onValueChange("");
-    }
-
-    if (isDiscussionMode) {
-      onDiscussionIntentChange?.("aclarar");
-      onDiscussionMediaItemsChange?.([]);
-      onDiscussionLinkItemsChange?.([]);
-      if (isAddingDiscussionLink) {
-        onToggleDiscussionLink?.();
-      }
-      onDiscussionLinkValueChange?.("");
-      onDiscussionErrorChange?.(false);
-    }
-  };
-
-  const handleReaction = (commentId, type) => {
-    setCommentReactions((prev) => {
-      const current = prev[commentId];
-      if (!current) return prev;
-      const next = { ...prev };
-      if (type === "likes") {
-        const liked = !current.liked;
-        const disliked = liked && current.disliked ? false : current.disliked;
-        next[commentId] = {
-          ...current,
-          liked,
-          likes: Math.max(current.likes + (liked ? 1 : -1), 0),
-          disliked,
-          dislikes: disliked ? Math.max(current.dislikes - 1, 0) : current.dislikes,
-        };
-        return next;
-      }
-      if (type === "dislikes") {
-        const disliked = !current.disliked;
-        const liked = disliked && current.liked ? false : current.liked;
-        next[commentId] = {
-          ...current,
-          disliked,
-          dislikes: Math.max(current.dislikes + (disliked ? 1 : -1), 0),
-          liked,
-          likes: liked ? Math.max(current.likes - 1, 0) : current.likes,
-        };
-        return next;
-      }
-      return prev;
-    });
-  };
-
-  const handleReplyReaction = (commentId, replyId, type) => {
-    const key = `${commentId}:${replyId}`;
-    setReplyReactions((prev) => {
-      const current = prev[key];
-      if (!current) return prev;
-      const next = { ...prev };
-      if (type === "likes") {
-        const liked = !current.liked;
-        const disliked = liked && current.disliked ? false : current.disliked;
-        next[key] = {
-          ...current,
-          liked,
-          likes: Math.max(current.likes + (liked ? 1 : -1), 0),
-          disliked,
-          dislikes: disliked ? Math.max(current.dislikes - 1, 0) : current.dislikes,
-        };
-        return next;
-      }
-      if (type === "dislikes") {
-        const disliked = !current.disliked;
-        const liked = disliked && current.liked ? false : current.liked;
-        next[key] = {
-          ...current,
-          disliked,
-          dislikes: Math.max(current.dislikes + (disliked ? 1 : -1), 0),
-          liked,
-          likes: liked ? Math.max(current.likes - 1, 0) : current.likes,
-        };
-        return next;
-      }
-      return prev;
-    });
-  };
-
-  const handleCommentSelect = (commentId) => {
-    if (isDiscussionMode) {
-      return;
-    }
-
-    const comment = comments.find((x) => x.id === commentId) ?? null;
-    setSelectedCommentId(commentId);
-    setActiveReplyTarget(
-      comment
-        ? { commentId, replyId: null, displayName: comment.displayName, handle: comment.handle }
-        : null
-    );
-
-    // Si veníamos de responder a alguien concreto, quitar esa mención al pasar a responder al comentario raíz
-    setSubcommentDrafts((prev) => {
-      const existingDraft = prev[commentId] ?? "";
-      if (
-        !comment ||
-        !activeReplyTarget ||
-        activeReplyTarget.commentId !== commentId ||
-        !activeReplyTarget.replyId
-      ) {
-        return { ...prev, [commentId]: existingDraft };
-      }
-      const mentionToRemove = formatMention(activeReplyTarget.handle, activeReplyTarget.displayName);
-      const trimmedStart = existingDraft.trimStart();
-      let cleaned = existingDraft;
-      if (trimmedStart === mentionToRemove) cleaned = "";
-      else if (trimmedStart.startsWith(`${mentionToRemove} `))
-        cleaned = trimmedStart.slice(mentionToRemove.length).trimStart();
-      return { ...prev, [commentId]: cleaned };
-    });
-  };
-
-  const handleCommentKeyDown = (e, commentId) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      handleCommentSelect(commentId);
-    }
-  };
-
-  const handleThreadClose = () => {
-    setSelectedCommentId(null);
-    setActiveReplyTarget(null);
-  };
-
-  // Mantiene una referencia estable al nodo del compositor de respuestas para
-  // reconectar el observador sin provocar ciclos de renderizado infinitos.
-  const handleThreadComposerFormRef = useCallback((node) => {
-    if (threadComposerContainerRef.current === node) {
-      return;
-    }
-
-    threadComposerObserverRef.current?.disconnect();
-    threadComposerContainerRef.current = node;
-
-    if (!node) {
-      threadComposerObserverRef.current = null;
-      setThreadComposerVisible(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      const [entry] = entries;
-      setThreadComposerVisible(entry?.isIntersecting ?? false);
-    }, { threshold: 0.35 });
-
-    observer.observe(node);
-    threadComposerObserverRef.current = observer;
-  }, []);
-
-  const handleThreadReplyShortcut = () => {
-    if (!threadComposerContainerRef.current) {
-      return;
-    }
-
-    threadComposerContainerRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
-
-    requestAnimationFrame(() => {
-      threadComposerRef.current?.focus({ preventScroll: true });
-    });
-  };
-
-  const handleSubcommentChange = (commentId, nextValue) => {
-    setSubcommentDrafts((prev) => ({ ...prev, [commentId]: nextValue }));
-  };
-
-  /* ←——— FIX: sustituir mención en lugar de acumular ———→ */
-  const handleReplyTargetSelect = (commentId, reply) => {
-    const mention = formatMention(reply.handle, reply.displayName);
-
-    setActiveReplyTarget({
-      commentId,
-      replyId: reply.id,
-      displayName: reply.displayName,
-      handle: reply.handle,
-    });
-
-    setSubcommentDrafts((prev) => {
-      const currentDraft = prev[commentId] ?? "";
-
-      // Elimina una mención inicial previa (p.ej. "@ec_publica ") antes de añadir la nueva
-      const cleanedDraft = currentDraft.replace(/^@\S+\s*/, "");
-
-      // Si no quedaba texto, deja solo la @ nueva + espacio
-      if (!cleanedDraft.trim()) {
-        return { ...prev, [commentId]: mention ? `${mention} ` : "" };
-      }
-
-      // Si había texto, anteponer solo la nueva mención
-      return { ...prev, [commentId]: `${mention} ${cleanedDraft.trim()}` };
-    });
-  };
-
-  const handleSubcommentSubmit = (e, commentId) => {
-    e.preventDefault();
-    const draft = (subcommentDrafts[commentId] ?? "").trim();
-    if (!draft) return;
-
-    const replyTarget =
-      activeReplyTarget && activeReplyTarget.commentId === commentId ? activeReplyTarget : null;
-
-    const mention = replyTarget?.replyId
-      ? formatMention(replyTarget.handle, replyTarget.displayName)
-      : null;
-    const textWithMention = mention ? ensureDraftHasMention(draft, mention) : draft;
-
-    const newReply = {
-      id: `${commentId}-reply-${Date.now()}`,
-      displayName: CURRENT_USER_DISPLAY_NAME,
-      handle: CURRENT_USER_HANDLE,
-      initials: CURRENT_USER_INITIALS,
-      text: textWithMention,
-      postedAt: new Date().toISOString(),
-      inReplyTo: replyTarget?.replyId ?? null,
-    };
-
-    setUserSubcomments((prev) => ({
-      ...prev,
-      [commentId]: [...(prev[commentId] ?? []), newReply],
-    }));
-
-    setSubcommentDrafts((prev) => ({ ...prev, [commentId]: "" }));
-
-    if (replyTarget?.replyId) {
-      setActiveReplyTarget((current) =>
-        current && current.commentId === commentId
-          ? {
-              commentId,
-              replyId: null,
-              displayName: selectedComment?.displayName ?? "",
-              handle: selectedComment?.handle ?? "",
-            }
-          : current
-      );
-    }
-  };
-
-  /* ---------- UI helpers (reutilizan los mismos componentes) ---------- */
   const renderCommentActions = (comment, reaction, isThreadActive) => {
-    const authored = userSubcomments[comment.id] ?? [];
-    const totalReplies = (comment.replies?.length ?? 0) + authored.length;
+    const totalReplies = comment.repliesCount ?? comment.replies?.length ?? 0;
 
     return (
       <div className={styles.commentActions}>
@@ -856,22 +305,22 @@ export default function PostComments({
             label={`Respuestas (${formatNumber(totalReplies)})`}
             title={`Respuestas (${formatNumber(totalReplies)})`}
             count={totalReplies}
-            onClick={(e) => {
-              e.stopPropagation();
-              handleCommentSelect(comment.id);
+            onClick={(event) => {
+              event.stopPropagation();
+              onSelectComment?.(comment.id);
             }}
-            onKeyDown={(e) => e.stopPropagation()}
+            onKeyDown={(event) => event.stopPropagation()}
           />
         ) : null}
         <ReactionButtons
           reaction={reaction}
-          onLike={(e) => {
-            e.stopPropagation();
-            handleReaction(comment.id, "likes");
+          onLike={(event) => {
+            event.stopPropagation();
+            onReact?.(comment.id, "likes");
           }}
-          onDislike={(e) => {
-            e.stopPropagation();
-            handleReaction(comment.id, "dislikes");
+          onDislike={(event) => {
+            event.stopPropagation();
+            onReact?.(comment.id, "dislikes");
           }}
         />
       </div>
@@ -880,7 +329,7 @@ export default function PostComments({
 
   const renderReplyActions = (commentId, reply, reaction) => {
     const isActive =
-      activeReplyTarget?.commentId === commentId && activeReplyTarget?.replyId === reply.id;
+      replyTarget?.commentId === commentId && replyTarget?.replyId === reply.id;
 
     return (
       <div className={styles.commentActions}>
@@ -892,381 +341,354 @@ export default function PostComments({
           label={`Responder a ${reply.displayName}`}
           title={`Responder a ${reply.displayName}`}
           showCount={false}
-          onClick={() => {
-            if (isActive) handleCommentSelect(commentId);
-            else handleReplyTargetSelect(commentId, reply);
-          }}
+          onClick={() => onReplyTargetSelect?.(commentId, reply)}
         />
         <ReactionButtons
           reaction={reaction}
-          onLike={(e) => {
-            e.stopPropagation();
-            handleReplyReaction(commentId, reply.id, "likes");
+          onLike={(event) => {
+            event.stopPropagation();
+            onReplyReact?.(commentId, reply.id, "likes");
           }}
-          onDislike={(e) => {
-            e.stopPropagation();
-            handleReplyReaction(commentId, reply.id, "dislikes");
+          onDislike={(event) => {
+            event.stopPropagation();
+            onReplyReact?.(commentId, reply.id, "dislikes");
           }}
         />
       </div>
     );
   };
 
-  const renderEvidenceAttachments = (comment) => {
-    const mediaItems = comment?.attachments?.media ?? [];
-    const isDiscussion = comment?.mode === "discursion";
+  const renderDiscussionComposer = () => {
+    const {
+      intent = "aclarar",
+      onIntentChange,
+      mediaItems = [],
+      linkItems = [],
+      onAddMediaClick,
+      onToggleAddLink,
+      onConfirmLink,
+      isAddingLink,
+      linkValue = "",
+      onLinkValueChange,
+      onRemoveAttachment,
+      error,
+    } = discussionComposerProps;
 
-    if (!mediaItems.length) {
+    if (isDiscussionMode && !commentComposerProps.hideComposer) {
+      return (
+        <div className={styles.discussionComposerPanel}>
+          <div className={styles.discussionIntentRow}>
+            <span className={styles.discussionIntentLabel}>Objetivo</span>
+            <div className={styles.discussionIntentButtons}>
+              <IconButton
+                className={combineClassNames(
+                  styles.discussionIntentButton,
+                  intent === "aclarar" ? styles.discussionIntentButtonActive : ""
+                )}
+                label="Aclaración"
+                icon="fa-regular fa-lightbulb"
+                onClick={() => onIntentChange?.("aclarar")}
+              />
+              <IconButton
+                className={combineClassNames(
+                  styles.discussionIntentButton,
+                  intent === "refutar" ? styles.discussionIntentButtonActive : ""
+                )}
+                label="Refutación"
+                icon="fa-solid fa-flag"
+                onClick={() => onIntentChange?.("refutar")}
+              />
+            </div>
+          </div>
+
+          <div className={styles.discussionAttachmentRow}>
+            <div className={styles.discussionAttachmentActions}>
+              <IconButton
+                className={styles.discussionAttachmentButton}
+                label="Añadir adjunto"
+                icon="fa-regular fa-image"
+                onClick={onAddMediaClick}
+              />
+              <IconButton
+                className={styles.discussionAttachmentButton}
+                label="Añadir enlace"
+                icon="fa-solid fa-link"
+                onClick={onToggleAddLink}
+              />
+            </div>
+
+            {isAddingLink ? (
+              <div className={styles.discussionLinkInputRow}>
+                <input
+                  type="url"
+                  value={linkValue}
+                  onChange={onLinkValueChange}
+                  className={styles.discussionLinkInput}
+                  placeholder="Pega un enlace a la prueba"
+                />
+                <button
+                  type="button"
+                  className={styles.discussionLinkConfirm}
+                  onClick={onConfirmLink}
+                  disabled={!linkValue?.trim()}
+                >
+                  Añadir
+                </button>
+              </div>
+            ) : null}
+
+            {mediaItems.length ? (
+              <div
+                className={styles.discussionMediaGrid}
+                data-count={mediaItems.length}
+              >
+                {mediaItems.map((item) => (
+                  <figure
+                    key={item.id}
+                    className={styles.discussionMediaItem}
+                    aria-label={item.name ?? "Adjunto"}
+                  >
+                    {item.type === "video" ? (
+                      <video
+                        src={item.previewUrl || item.url}
+                        className={styles.discussionMedia}
+                        controls
+                        playsInline
+                      ></video>
+                    ) : (
+                      <img
+                        src={item.previewUrl || item.url}
+                        alt={item.name ?? "Adjunto"}
+                        className={styles.discussionMedia}
+                        loading="lazy"
+                      />
+                    )}
+                    <button
+                      type="button"
+                      className={styles.discussionRemoveAttachment}
+                      onClick={() => onRemoveAttachment?.("media", item.id)}
+                      aria-label={`Eliminar ${
+                        item.type === "video" ? "video" : "imagen"
+                      } adjunta`}
+                    >
+                      <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                  </figure>
+                ))}
+              </div>
+            ) : null}
+
+            {linkItems.length ? (
+              <ul className={styles.discussionLinkList}>
+                {linkItems.map((item) => (
+                  <li key={item.id} className={styles.discussionLinkItem}>
+                    <i
+                      className={`fa-solid fa-link ${styles.discussionLinkIcon}`}
+                      aria-hidden="true"
+                    ></i>
+                    <a href={item.url} target="_blank" rel="noreferrer">
+                      {item.label ?? item.url}
+                    </a>
+                    <button
+                      type="button"
+                      className={styles.discussionRemoveLink}
+                      onClick={() => onRemoveAttachment?.("link", item.id)}
+                      aria-label="Eliminar enlace"
+                    >
+                      <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+
+            {error ? (
+              <p className={styles.discussionError}>
+                Añade al menos un recurso multimedia o un enlace.
+              </p>
+            ) : null}
+          </div>
+        </div>
+      );
+    }
+
+    return null;
+  };
+
+  const renderCommentList = () => {
+    const {
+      formRef,
+      textareaRef,
+      value,
+      placeholder,
+      ariaLabel,
+      onChange,
+      onSubmit,
+      submitLabel = "Comentar",
+      isSubmitDisabled,
+      footerContent,
+      footerActions,
+      hideComposer,
+    } = commentComposerProps;
+
+    return (
+      <>
+        {hideComposer ? null : (
+          <CommentComposerForm
+            formRef={formRef}
+            textareaRef={textareaRef}
+            value={value}
+            placeholder={placeholder}
+            ariaLabel={ariaLabel}
+            onChange={onChange}
+            onSubmit={onSubmit}
+            submitLabel={submitLabel}
+            isSubmitDisabled={isSubmitDisabled}
+            footerContent={footerContent}
+            footerActions={footerActions}
+          >
+            {renderDiscussionComposer()}
+          </CommentComposerForm>
+        )}
+
+        <div className={styles.commentListWrapper}>
+          {orderedComments.length > 0 ? (
+            <ul className={styles.commentList}>
+              {orderedComments.map((comment) => {
+                const reaction =
+                  commentReactions[comment.id] ?? {
+                    likes: comment.likes ?? 0,
+                    dislikes: comment.dislikes ?? 0,
+                  };
+                const isThreadActive = selectedComment?.id === comment.id;
+
+                const relativeTime = comment.time ?? formatRelativeTime(comment.postedAt);
+
+                return (
+                  <li
+                    key={comment.id}
+                    className={styles.commentItem}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => onSelectComment?.(comment.id)}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        onSelectComment?.(comment.id);
+                      }
+                    }}
+                  >
+                    <button
+                      type="button"
+                      className={`${styles.commentAvatar} ${styles.commentAvatarButton} rounded-circle`}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        onOpenProfile?.(comment);
+                      }}
+                      aria-label={`Abrir perfil de ${comment.displayName}`}
+                    >
+                      <CommentAvatar
+                        avatarUrl={comment.avatarUrl}
+                        initials={comment.initials}
+                        displayName={comment.displayName}
+                        handle={comment.handle}
+                      />
+                    </button>
+
+                    <div className={styles.commentBody}>
+                      <div className={styles.commentInteractiveArea}>
+                        <div className={styles.commentMeta}>
+                          <button
+                            type="button"
+                            className={styles.commentDisplayNameButton}
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              onOpenProfile?.(comment);
+                            }}
+                            aria-label={`Abrir perfil de ${comment.displayName}`}
+                          >
+                            <span className={styles.commentDisplayName}>{comment.displayName}</span>
+                          </button>
+                          {comment.isVerified ? (
+                            <i
+                              className={`fa-solid fa-circle-check ${styles.commentVerifiedIcon}`}
+                              aria-label="Cuenta verificada"
+                            ></i>
+                          ) : null}
+                          <button
+                            type="button"
+                            className={styles.commentHandleButton}
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              onOpenProfile?.(comment);
+                            }}
+                            aria-label={`Abrir perfil de ${comment.displayName}`}
+                          >
+                            <span className={styles.commentHandle}>{comment.handle}</span>
+                          </button>
+                          <span aria-hidden="true">·</span>
+                          <span className={styles.commentTime}>{relativeTime}</span>
+                          {comment.mode === "discursion" ? (
+                            <TagChip
+                              label={comment.intent === "refutar" ? "Refutación" : "Aclaración"}
+                              variant="static"
+                              className={`${styles.commentDiscussionTag} ${styles.commentMetaTag}`.trim()}
+                            />
+                          ) : null}
+                        </div>
+
+                        <p className={styles.commentText}>{comment.text}</p>
+                        {renderEvidenceAttachments(comment)}
+                      </div>
+
+                      {renderCommentActions(comment, reaction, isThreadActive)}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p className={styles.commentEmpty}>{emptyMessage}</p>
+          )}
+        </div>
+      </>
+    );
+  };
+
+  const renderThreadComposer = (target) => {
+    const {
+      formRef,
+      textareaRef,
+      value,
+      placeholder,
+      ariaLabel,
+      onChange,
+      onSubmit,
+      submitLabel = "Responder",
+      isSubmitDisabled,
+      footerContent,
+      footerActions,
+      isVisible = true,
+    } = threadComposerProps;
+
+    if (!isVisible) {
       return null;
     }
 
     return (
-      <div className={styles.commentEvidence}>
-        <div
-          className={`${styles.commentEvidenceMedia} ${
-            mediaItems.length > 1 ? styles.commentEvidenceMediaGrid : ""
-          }`.trim()}
-          data-count={mediaItems.length}
-        >
-          {mediaItems.map((item) => (
-            <figure key={item.id ?? item.url} className={styles.commentEvidenceMediaItem}>
-              {item.type === "video" ? (
-                <video
-                  src={item.url}
-                  className={styles.commentEvidenceVisual}
-                  controls
-                  playsInline
-                  muted
-                ></video>
-              ) : (
-                <img
-                  src={item.url}
-                  alt={item.alt ?? "Adjunto multimedia"}
-                  className={styles.commentEvidenceVisual}
-                  loading="lazy"
-                />
-              )}
-              {isDiscussion ? null : item.alt ? (
-                <figcaption className={styles.commentEvidenceCaption}>{item.alt}</figcaption>
-              ) : null}
-            </figure>
-          ))}
-        </div>
-      </div>
-    );
-  };
-
-  /* ---------- render ---------- */
-  const renderCommentList = () => {
-    const emptyMessage = isDiscussionMode
-      ? "Aún no hay discursiones"
-      : "Sé el primero en comentar";
-
-    return (
-      <>
       <CommentComposerForm
-        formRef={composerContainerRef}
-        textareaRef={composerRef}
-        value={commentValue}
-        placeholder={
-          isDiscussionMode
-            ? "Comparte una discursión con pruebas visibles..."
-            : "Escribe un comentario público..."
-        }
-        ariaLabel={
-          isDiscussionMode
-            ? "Añade una discursión con evidencias"
-            : "Escribe un comentario público"
-        }
-        onChange={handleChange}
-        onSubmit={handleComposerSubmit}
-        submitLabel={
-          isDiscussionMode
-            ? "Publicar revisión"
-            : isComposerSubmitting
-              ? "Comentando..."
-              : "Comentar"
-        }
-        isSubmitDisabled={
-          !commentValue.trim() ||
-          isComposerSubmitting ||
-          (isDiscussionMode && !hasDiscussionEvidence)
-        }
-        footerContent={
-          isDiscussionMode ? (
-            <>
-              <div className={styles.discussionFooterRow}>
-                <div className={styles.discussionToolbar}>
-                 <button
-                  type="button"
-                  className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`}
-                  onClick={handleDiscussionAddMediaClick}
-                  title="Añadir imagen o vídeo"
-                  aria-label="Añadir imagen o vídeo"
-              >
-                  <i className="fa-regular fa-image" aria-hidden="true"></i>
-              </button>
-
-              <input
-                  ref={discussionFileInputRef}
-                  type="file"
-                  accept="image/*,video/*"
-                  multiple
-                  className={styles.hiddenInput}
-                  onChange={handleDiscussionFilesSelected}
-                  tabIndex={-1}
-              />
-
-              <button
-                  type="button"
-                  className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`}
-                  onClick={handleToggleDiscussionLinkInput}
-                  title="Añadir enlace"
-                  aria-label="Añadir enlace"
-                  aria-pressed={isAddingDiscussionLink}
-              >
-                  <i className="fa-solid fa-link" aria-hidden="true"></i>
-              </button>
-                </div>
-
-                <div className={styles.discussionToggleGroup}>
-                  <div
-                    className={styles.discussionIntentSwitch}
-                    role="group"
-                    aria-label="Elegir tipo de discursión"
-                  >
-                    {[
-                      { id: "aclarar", label: "Aclarar", icon: "fa-regular fa-lightbulb" },
-                      { id: "refutar", label: "Refutar", icon: "fa-regular fa-circle-xmark" },
-                    ].map((option) => (
-                      <button
-                        key={option.id}
-                        type="button"
-                        className={`${styles.discussionSwitchButton} ${
-                          discussionIntent === option.id ? styles.discussionSwitchButtonActive : ""
-                        }`.trim()}
-                        onClick={() => onDiscussionIntentChange?.(option.id)}
-                        aria-pressed={discussionIntent === option.id}
-                      >
-                        <i className={option.icon} aria-hidden="true"></i>
-                        <span className={styles.discussionSwitchLabel}>{option.label}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div className={styles.discussionFields}>
-                {isAddingDiscussionLink ? (
-                  <div className={styles.discussionLinkInputRow}>
-                    <input
-                      type="url"
-                      value={discussionLinkValue}
-                      onChange={handleDiscussionLinkValueChange}
-                      placeholder="Pega un enlace comprobable"
-                      aria-label="Introduce un enlace de referencia"
-                    />
-                    <div className={styles.discussionLinkActions}>
-                      <button
-                        type="button"
-                        className={styles.discussionLinkCancel}
-                        onClick={handleToggleDiscussionLinkInput}
-                      >
-                        Cancelar
-                      </button>
-                      <button
-                        type="button"
-                        className={styles.discussionLinkConfirm}
-                        onClick={handleAddDiscussionLink}
-                        disabled={!discussionLinkValue.trim()}
-                      >
-                        Añadir
-                      </button>
-                    </div>
-                  </div>
-                ) : null}
-
-                {discussionMediaItems.length ? (
-                  <div
-                    className={styles.discussionMediaGrid}
-                    data-count={discussionMediaItems.length}
-                  >
-                    {discussionMediaItems.map((item) => (
-                      <figure
-                        key={item.id}
-                        className={styles.discussionMediaItem}
-                        aria-label={item.name ?? "Adjunto"}
-                      >
-                        {item.type === "video" ? (
-                          <video
-                            src={item.previewUrl || item.url}
-                            className={styles.discussionMedia}
-                            controls
-                            playsInline
-                          ></video>
-                        ) : (
-                          <img
-                            src={item.previewUrl || item.url}
-                            alt={item.name ?? "Adjunto"}
-                            className={styles.discussionMedia}
-                            loading="lazy"
-                          />
-                        )}
-                        <button
-                          type="button"
-                          className={styles.discussionRemoveAttachment}
-                          onClick={() =>
-                            handleRemoveDiscussionAttachment("media", item.id)
-                          }
-                          aria-label={`Eliminar ${
-                            item.type === "video" ? "video" : "imagen"
-                          } adjunta`}
-                        >
-                          <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                        </button>
-                      </figure>
-                    ))}
-                  </div>
-                ) : null}
-
-                {discussionLinkItems.length ? (
-                  <ul className={styles.discussionLinkList}>
-                    {discussionLinkItems.map((item) => (
-                      <li key={item.id} className={styles.discussionLinkItem}>
-                        <i
-                          className={`fa-solid fa-link ${styles.discussionLinkIcon}`}
-                          aria-hidden="true"
-                        ></i>
-                        <a
-                          href={item.url}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          {item.label ?? item.url}
-                        </a>
-                        <button
-                          type="button"
-                          className={styles.discussionRemoveLink}
-                          onClick={() =>
-                            handleRemoveDiscussionAttachment("link", item.id)
-                          }
-                          aria-label="Eliminar enlace"
-                        >
-                          <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-
-                {discussionError ? (
-                  <p className={styles.discussionError}>
-                    Añade al menos un recurso multimedia o un enlace.
-                  </p>
-                ) : null}
-              </div>
-            </>
-          ) : null
-        }
-        footerActions={null}
+        formRef={formRef}
+        textareaRef={textareaRef}
+        value={value}
+        placeholder={placeholder ?? `Responder a ${target.displayName}`}
+        ariaLabel={ariaLabel}
+        onChange={onChange}
+        onSubmit={onSubmit}
+        submitLabel={submitLabel}
+        isSubmitDisabled={isSubmitDisabled}
+        footerContent={footerContent}
+        footerActions={footerActions}
       />
-      <div className={styles.commentListWrapper}>
-        {orderedComments.length > 0 ? (
-          <ul className={styles.commentList}>
-            {orderedComments.map((comment) => {
-              const reaction =
-                commentReactions[comment.id] ?? {
-                  likes: comment.likes ?? 0,
-                  dislikes: comment.dislikes ?? 0,
-                  liked: false,
-                  disliked: false,
-                };
-              const isThreadActive = selectedCommentId === comment.id;
-
-              return (
-                <li
-                  key={comment.id}
-                  className={styles.commentItem}
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => handleCommentSelect(comment.id)}
-                  onKeyDown={(e) => handleCommentKeyDown(e, comment.id)}
-                >
-                  <button
-                    type="button"
-                    className={`${styles.commentAvatar} ${styles.commentAvatarButton} rounded-circle`}
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      emitProfileOpen(comment);
-                    }}
-                    aria-label={`Abrir perfil de ${comment.displayName}`}
-                  >
-                    <CommentAvatar
-                      avatarUrl={comment.avatarUrl}
-                      initials={comment.initials}
-                      displayName={comment.displayName}
-                      handle={comment.handle}
-                    />
-                  </button>
-
-                  <div className={styles.commentBody}>
-                    <div className={styles.commentInteractiveArea}>
-                      <div className={styles.commentMeta}>
-                        <button
-                          type="button"
-                          className={styles.commentDisplayNameButton}
-                          onClick={(event) => {
-                            event.stopPropagation();
-                            emitProfileOpen(comment);
-                          }}
-                          aria-label={`Abrir perfil de ${comment.displayName}`}
-                        >
-                          <span className={styles.commentDisplayName}>{comment.displayName}</span>
-                        </button>
-                        {comment.isVerified ? (
-                          <i
-                            className={`fa-solid fa-circle-check ${styles.commentVerifiedIcon}`}
-                            aria-label="Cuenta verificada"
-                          ></i>
-                        ) : null}
-                        <button
-                          type="button"
-                          className={styles.commentHandleButton}
-                          onClick={(event) => {
-                            event.stopPropagation();
-                            emitProfileOpen(comment);
-                          }}
-                          aria-label={`Abrir perfil de ${comment.displayName}`}
-                        >
-                          <span className={styles.commentHandle}>{comment.handle}</span>
-                        </button>
-                        <span aria-hidden="true">·</span>
-                        <span className={styles.commentTime}>{comment.time}</span>
-                        {comment.mode === "discursion" ? (
-                          <TagChip
-                            label={comment.intent === "refutar" ? "Refutación" : "Aclaración"}
-                            variant="static"
-                            className={`${styles.commentDiscussionTag} ${styles.commentMetaTag}`.trim()}
-                          />
-                        ) : null}
-                      </div>
-
-                      <p className={styles.commentText}>{comment.text}</p>
-                      {renderEvidenceAttachments(comment)}
-                    </div>
-
-                    {renderCommentActions(comment, reaction, isThreadActive)}
-                  </div>
-                </li>
-              );
-            })}
-
-          </ul>
-        ) : (
-          <p className={styles.commentEmpty}>{emptyMessage}</p>
-        )}
-      </div>
-    </>
     );
   };
 
@@ -1287,7 +709,9 @@ export default function PostComments({
               className={`${styles.commentModeToggle} ${
                 isDiscussionMode ? styles.commentModeToggleActive : ""
               }`.trim()}
-              onClick={toggleConversationMode}
+              onClick={() => onConversationModeChange?.(
+                isDiscussionMode ? "comentarios" : "discursion"
+              )}
               aria-pressed={isDiscussionMode}
               aria-label="Alternar entre comentarios y discursiones"
               title={toggleTooltip}
@@ -1323,16 +747,11 @@ export default function PostComments({
     commentReactions[selectedComment.id] ?? {
       likes: selectedComment.likes ?? 0,
       dislikes: selectedComment.dislikes ?? 0,
-      liked: false,
-      disliked: false,
     };
-  const authoredReplies = userSubcomments[selectedComment.id] ?? [];
-  const combinedReplies = buildReplyCollection(selectedComment, authoredReplies);
-  const subcommentDraft = subcommentDrafts[selectedComment.id] ?? "";
-  const replyTarget =
-    activeReplyTarget && activeReplyTarget.commentId === selectedComment.id
-      ? activeReplyTarget
-      : null;
+
+  const relativeTime =
+    selectedComment.time ?? formatRelativeTime(selectedComment.postedAt);
+
   const commentComposerTarget = replyTarget ?? {
     commentId: selectedComment.id,
     replyId: null,
@@ -1340,82 +759,66 @@ export default function PostComments({
     handle: selectedComment.handle,
   };
 
-  const renderThreadComposer = (target) => {
-    if (!target || target.commentId !== selectedComment.id) return null;
-
-    const placeholder = target.replyId
-      ? `Responder a ${target.displayName}`
-      : `Responder a ${selectedComment.displayName}`;
-
-    return (
-      <CommentComposerForm
-        formRef={handleThreadComposerFormRef}
-        className={styles.commentThreadComposer}
-        textareaRef={threadComposerRef}
-        value={subcommentDraft}
-        placeholder={placeholder}
-        onChange={(e) => handleSubcommentChange(selectedComment.id, e.target.value)}
-        onSubmit={(e) => handleSubcommentSubmit(e, selectedComment.id)}
-        submitLabel="Responder"
-        isSubmitDisabled={!subcommentDraft.trim()}
-      />
-    );
-  };
-
   return (
     <section
-      className={`${styles.commentsSection} ${styles.commentThreadSection}`}
-      aria-label="Respuestas del comentario seleccionado"
+      className={`${styles.commentsSection} tw-flex tw-flex-col tw-gap-6`}
+      aria-label="Hilo de comentarios"
     >
-      <header className={styles.commentThreadHeader}>
-        <IconButton
-          className={styles.commentThreadBackButton}
-          icon="fa-solid fa-arrow-left"
-          label="Volver a los comentarios"
-          title="Volver a los comentarios"
-          onClick={handleThreadClose}
-        />
-        <h3 className={`${styles.commentsTitle} ${styles.commentThreadTitle}`}>Respuestas</h3>
-        {commentComposerTarget && !isThreadComposerVisible ? (
+      <header className={styles.commentsHeader}>
+        <div className={styles.commentTitleGroup}>
           <button
             type="button"
-            className={styles.commentThreadReplyButton}
-            onClick={handleThreadReplyShortcut}
+            className={styles.commentBackButton}
+            onClick={onCloseThread}
           >
-            Responder
+            <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            <span>Volver</span>
           </button>
-        ) : null}
+          <div className={styles.commentTitle}>Respuestas</div>
+        </div>
+        <div className={styles.commentsHeaderActions}>
+          <button
+            type="button"
+            className={styles.commentQuickReply}
+            onClick={onReplyShortcut}
+          >
+            <i className="fa-regular fa-comment-dots" aria-hidden="true"></i>
+            <span>Responder</span>
+          </button>
+        </div>
       </header>
 
-      <article className={styles.commentThreadFocus} aria-label="Comentario seleccionado">
-        <button
-          type="button"
-          className={`${styles.commentAvatar} ${styles.commentAvatarButton} rounded-circle`}
-          onClick={(event) => {
-            event.stopPropagation();
-            emitProfileOpen(selectedComment);
-          }}
-          aria-label={`Abrir perfil de ${selectedComment.displayName}`}
-        >
-          <CommentAvatar
-            avatarUrl={selectedComment.avatarUrl}
-            initials={selectedComment.initials}
-            displayName={selectedComment.displayName}
-            handle={selectedComment.handle}
-          />
-        </button>
-        <div className={`${styles.commentBody} ${styles.commentThreadFocusBody}`}>
+      <article className={styles.commentThreadEntry}>
+        <div className={styles.commentThreadHeader}>
+          <button
+            type="button"
+            className={`${styles.commentAvatar} ${styles.commentAvatarButton} rounded-circle`}
+            onClick={(event) => {
+              event.stopPropagation();
+              onOpenProfile?.(selectedComment);
+            }}
+            aria-label={`Abrir perfil de ${selectedComment.displayName}`}
+          >
+            <CommentAvatar
+              avatarUrl={selectedComment.avatarUrl}
+              initials={selectedComment.initials}
+              displayName={selectedComment.displayName}
+              handle={selectedComment.handle}
+            />
+          </button>
           <div className={styles.commentMeta}>
             <button
               type="button"
               className={styles.commentDisplayNameButton}
               onClick={(event) => {
                 event.stopPropagation();
-                emitProfileOpen(selectedComment);
+                onOpenProfile?.(selectedComment);
               }}
               aria-label={`Abrir perfil de ${selectedComment.displayName}`}
             >
-              <span className={styles.commentDisplayName}>{selectedComment.displayName}</span>
+              <span className={styles.commentDisplayName}>
+                {selectedComment.displayName}
+              </span>
             </button>
             {selectedComment.isVerified ? (
               <i
@@ -1428,22 +831,18 @@ export default function PostComments({
               className={styles.commentHandleButton}
               onClick={(event) => {
                 event.stopPropagation();
-                emitProfileOpen(selectedComment);
+                onOpenProfile?.(selectedComment);
               }}
               aria-label={`Abrir perfil de ${selectedComment.displayName}`}
             >
               <span className={styles.commentHandle}>{selectedComment.handle}</span>
             </button>
             <span aria-hidden="true">·</span>
-            <span className={styles.commentTime}>{selectedComment.time}</span>
-            {selectedComment.mode === "discursion" ? (
-              <TagChip
-                label={selectedComment.intent === "refutar" ? "Refutación" : "Aclaración"}
-                variant="static"
-                className={`${styles.commentDiscussionTag} ${styles.commentMetaTag}`.trim()}
-              />
-            ) : null}
+            <span className={styles.commentTime}>{relativeTime}</span>
           </div>
+        </div>
+
+        <div className={styles.commentBody}>
           {selectedComment.mode === "discursion" ? (
             <TagChip
               label={selectedComment.intent === "refutar" ? "Refutación" : "Aclaración"}
@@ -1471,16 +870,16 @@ export default function PostComments({
                 replyReactions[key] ?? {
                   likes: reply.likes ?? 0,
                   dislikes: reply.dislikes ?? 0,
-                  liked: false,
-                  disliked: false,
                 };
 
               const handleReplyKeyDown = (event) => {
                 if (event.key === "Enter" || event.key === " ") {
                   event.preventDefault();
-                  handleReplyTargetSelect(selectedComment.id, reply);
+                  onReplyTargetSelect?.(selectedComment.id, reply);
                 }
               };
+
+              const replyTime = reply.relativeTime ?? reply.time ?? formatRelativeTime(reply.postedAt);
 
               return (
                 <li
@@ -1488,7 +887,7 @@ export default function PostComments({
                   className={styles.commentItem}
                   role="button"
                   tabIndex={0}
-                  onClick={() => handleReplyTargetSelect(selectedComment.id, reply)}
+                  onClick={() => onReplyTargetSelect?.(selectedComment.id, reply)}
                   onKeyDown={handleReplyKeyDown}
                 >
                   <button
@@ -1496,7 +895,7 @@ export default function PostComments({
                     className={`${styles.commentAvatar} ${styles.commentAvatarButton} rounded-circle`}
                     onClick={(event) => {
                       event.stopPropagation();
-                      emitProfileOpen(reply);
+                      onOpenProfile?.(reply);
                     }}
                     aria-label={`Abrir perfil de ${reply.displayName}`}
                   >
@@ -1515,7 +914,7 @@ export default function PostComments({
                         className={styles.commentDisplayNameButton}
                         onClick={(event) => {
                           event.stopPropagation();
-                          emitProfileOpen(reply);
+                          onOpenProfile?.(reply);
                         }}
                         aria-label={`Abrir perfil de ${reply.displayName}`}
                       >
@@ -1532,18 +931,14 @@ export default function PostComments({
                         className={styles.commentHandleButton}
                         onClick={(event) => {
                           event.stopPropagation();
-                          emitProfileOpen(reply);
+                          onOpenProfile?.(reply);
                         }}
                         aria-label={`Abrir perfil de ${reply.displayName}`}
                       >
-                        <span className={styles.commentHandle}>
-                          {reply.handle || formatMention(reply.handle, reply.displayName)}
-                        </span>
+                        <span className={styles.commentHandle}>{reply.handle}</span>
                       </button>
                       <span aria-hidden="true">·</span>
-                      <span className={styles.commentTime}>
-                        {reply.relativeTime ?? reply.time}
-                      </span>
+                      <span className={styles.commentTime}>{replyTime}</span>
                     </div>
 
                     <p className={styles.commentText}>{reply.text}</p>
@@ -1558,7 +953,6 @@ export default function PostComments({
                 </li>
               );
             })}
-
           </ul>
         ) : (
           <p className={styles.commentThreadEmpty}>
