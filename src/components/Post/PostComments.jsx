@@ -233,6 +233,7 @@ export default function PostComments({
 
   const handleDiscussionAddMediaClick = () => {
     discussionFileInputRef.current?.click();
+    onDiscussionErrorChange?.(false);
   };
 
   const handleDiscussionFilesSelected = (event) => {
@@ -408,9 +409,7 @@ export default function PostComments({
   };
 
   const renderCommentList = () => {
-    const emptyMessage = isDiscussionMode
-      ? "Aún no hay discursiones"
-      : "Sé el primero en comentar";
+    const emptyMessage = isDiscussionMode ? "Aún no hay discursiones" : "Sé el primero en comentar";
 
     const toggleTooltip = `Pulsa aqui para cambiar al modo ${
       isDiscussionMode ? "comentarios" : "discursión"
@@ -974,3 +973,4 @@ export default function PostComments({
     </section>
   );
 }
+
