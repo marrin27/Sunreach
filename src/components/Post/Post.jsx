@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import PostActions from "./PostActions/PostActions";
-import PostComments from "./PostComments/PostComments";
 import styles from "./Post.module.css";
 import TagChip from "../TagChip";
 import { formatAbsoluteTime } from "../../shared/utils/date";
@@ -28,6 +27,7 @@ export default function Post({
   post,
   onSelect,
   showComments = false,
+  showTimestamp = false,
   onOpenReply,
   onOpenProfile,
   selectedCommentId,
@@ -334,7 +334,7 @@ export default function Post({
             )}
           </div>
         ) : null}
-        {showComments && post.postedAt ? (
+        {(showTimestamp || showComments) && post.postedAt ? (
           <div className={styles.postTimestamp}>
             <time dateTime={post.postedAt}>{formatAbsoluteTime(post.postedAt)}</time>
           </div>
