@@ -176,6 +176,7 @@ export default function PostComments({
   onDiscussionIntentChange,
   discussionAttachments = { media: [], links: [] },
   onDiscussionFilesSelected,
+  onDiscussionErrorChange,
   isAddingDiscussionLink = false,
   discussionLinkValue = "",
   onDiscussionLinkToggle,
