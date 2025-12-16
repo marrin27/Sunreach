@@ -1,4 +1,4 @@
-import styles from "./Post.module.css";
+import styles from "./PostComments/PostComments.module.css";
 import { formatNumber } from "../../shared/utils/date";
 
 export function CommentActionButton({
