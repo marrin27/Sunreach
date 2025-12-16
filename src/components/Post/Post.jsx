@@ -45,6 +45,10 @@ export default function Post({
   renderReactionButtons,
   onReplyTargetSelect,
 }) {
+  if (!post) {
+    return null;
+  }
+
   const isInteractive = typeof onSelect === "function";
   const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
