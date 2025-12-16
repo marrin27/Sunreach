@@ -592,7 +592,6 @@ export default function PostComments({
                   tabIndex={0}
                   onClick={() => handleCommentSelect(comment.id)}
                   onKeyDown={(e) => handleCommentKeyDown(e, comment.id)}
-                  aria-pressed={isThreadActive}
                 >
                   <button
                     type="button"
@@ -912,3 +911,4 @@ export default function PostComments({
     </section>
   );
 }
+
