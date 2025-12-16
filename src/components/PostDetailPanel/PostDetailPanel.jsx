@@ -4,6 +4,7 @@ import IconButton from "../IconButton";
 import styles from "./PostDetailPanel.module.css";
 import CommentReactionButtons from "../Post/CommentReactionButtons";
 import { formatRelativeTime } from "../../shared/utils/date";
+import PostComments from "../Post/PostComments/PostComments";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_DISPLAY_NAME = "Redacción 24/7";
@@ -696,21 +697,12 @@ export function PostDetailPanel({
 
   const shouldRenderContent = Boolean(currentPost);
   const containerClassName = [styles.postDetail, className].filter(Boolean).join(" ");
-  const resolvedPostProps = shouldRenderContent
+  const commentComposerProps = shouldRenderContent
     ? {
-        showComments: true,
-        inlineComposerRef,
+        comments: orderedComments,
+        composerRef: inlineComposerRef,
         conversationMode,
         onConversationModeToggle: handleConversationModeToggle,
-        inlineCommentValue,
-        onInlineCommentChange: setInlineCommentValue,
-        onInlineCommentSubmit: handleInlineCommentSubmit,
-        isInlineCommentSubmitting: isSubmittingInlineComment,
-        isComposerSubmitDisabled,
-        composerPlaceholder,
-        composerAriaLabel,
-        composerSubmitLabel,
-        onOpenProfile,
         commentOrder,
         onCommentOrderChange: handleCommentOrderChange,
         commentOrderTabs: COMMENT_ORDER_TABS,
@@ -737,8 +729,16 @@ export function PostDetailPanel({
         onReplySubmit: handleReplySubmit,
         replyCollections,
         replyCounts,
-        orderedComments,
         replySubmitDisabled,
+        composerValue: inlineCommentValue,
+        onComposerChange: setInlineCommentValue,
+        composerPlaceholder,
+        composerAriaLabel,
+        composerSubmitLabel,
+        isComposerSubmitDisabled,
+        onSubmit: handleInlineCommentSubmit,
+        isSubmitting: isSubmittingInlineComment,
+        onOpenProfile,
         commentReactions,
         replyReactions,
         onCommentLike: (commentId) => toggleCommentReaction(commentId, "like"),
@@ -748,6 +748,12 @@ export function PostDetailPanel({
         renderReactionButtons,
       }
     : {};
+
+  const focusInlineComposer = () => {
+    if (!inlineComposerRef?.current) return;
+    inlineComposerRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
+    inlineComposerRef.current.focus?.();
+  };
 
   if (!shouldRenderContent) {
     return null;
@@ -766,7 +772,10 @@ export function PostDetailPanel({
       </header>
       <div className={styles.postDetailContent}>
         <div className={styles.postDetailScroll}>
-          <Post post={currentPost} {...resolvedPostProps} />
+          <Post post={currentPost} showTimestamp onOpenReply={focusInlineComposer} commentComposerProps={commentComposerProps} />
+          <div className={styles.postDetailComments}>
+            <PostComments {...commentComposerProps} />
+          </div>
         </div>
       </div>
     </div>

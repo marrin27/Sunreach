@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import PostActions from "./PostActions/PostActions";
-import PostComments from "./PostComments/PostComments";
 import styles from "./Post.module.css";
 import TagChip from "../TagChip";
 import { formatAbsoluteTime } from "../../shared/utils/date";
@@ -28,55 +27,10 @@ export default function Post({
   post,
   onSelect,
   showComments = false,
+  showTimestamp = false,
   onOpenReply,
-  inlineComposerRef,
-  onComposerVisibilityChange,
-  inlineCommentValue,
-  onInlineCommentChange,
-  onInlineCommentSubmit,
-  isInlineCommentSubmitting = false,
   onOpenProfile,
-  conversationMode = "comentarios",
-  onConversationModeToggle,
-  commentOrder = "recientes",
-  onCommentOrderChange,
-  commentOrderTabs,
-  selectedCommentId,
-  selectedComment,
-  selectedReplies,
-  onSelectComment,
-  activeReplyTarget,
-  onReplyTargetSelect,
-  composerPlaceholder,
-  composerAriaLabel,
-  composerSubmitLabel,
-  isComposerSubmitDisabled,
-  discussionIntent = "aclarar",
-  discussionIntentOptions,
-  onDiscussionIntentChange,
-  discussionAttachments,
-  onDiscussionFilesSelected,
-  isAddingDiscussionLink,
-  discussionLinkValue,
-  onDiscussionLinkToggle,
-  onDiscussionLinkValueChange,
-  onDiscussionLinkAdd,
-  onDiscussionAttachmentRemove,
-  discussionError,
-  replyDrafts,
-  onReplyDraftChange,
-  onReplySubmit,
-  replyCollections,
-  replyCounts,
-  orderedComments,
-  replySubmitDisabled,
-  commentReactions,
-  replyReactions,
-  onCommentLike,
-  onCommentDislike,
-  onReplyLike,
-  onReplyDislike,
-  renderReactionButtons,
+  commentComposerProps,
 }) {
   const isInteractive = typeof onSelect === "function";
   const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
@@ -368,66 +322,12 @@ export default function Post({
             )}
           </div>
         ) : null}
-        {showComments && post.postedAt ? (
+        {(showTimestamp || showComments) && post.postedAt ? (
           <div className={styles.postTimestamp}>
             <time dateTime={post.postedAt}>{formatAbsoluteTime(post.postedAt)}</time>
           </div>
         ) : null}
         <PostActions post={post} stats={post.stats} onReply={handleOpenReply} />
-        {showComments ? (
-          <PostComments
-            post={post}
-            comments={post.comments}
-            composerRef={inlineComposerRef}
-            onVisibilityChange={onComposerVisibilityChange}
-            conversationMode={conversationMode}
-            onConversationModeToggle={onConversationModeToggle}
-            commentOrder={commentOrder}
-            onCommentOrderChange={onCommentOrderChange}
-            commentOrderTabs={commentOrderTabs}
-            selectedCommentId={selectedCommentId}
-            selectedComment={selectedComment}
-            selectedReplies={selectedReplies}
-            onSelectComment={onSelectComment}
-            activeReplyTarget={activeReplyTarget}
-            onReplyTargetSelect={onReplyTargetSelect}
-            composerPlaceholder={composerPlaceholder}
-            composerAriaLabel={composerAriaLabel}
-            composerSubmitLabel={composerSubmitLabel}
-            isComposerSubmitDisabled={isComposerSubmitDisabled}
-            discussionIntent={discussionIntent}
-            discussionIntentOptions={discussionIntentOptions}
-            onDiscussionIntentChange={onDiscussionIntentChange}
-            discussionAttachments={discussionAttachments}
-            onDiscussionFilesSelected={onDiscussionFilesSelected}
-            isAddingDiscussionLink={isAddingDiscussionLink}
-            discussionLinkValue={discussionLinkValue}
-            onDiscussionLinkToggle={onDiscussionLinkToggle}
-            onDiscussionLinkValueChange={onDiscussionLinkValueChange}
-            onDiscussionLinkAdd={onDiscussionLinkAdd}
-            onDiscussionAttachmentRemove={onDiscussionAttachmentRemove}
-            discussionError={discussionError}
-            replyDrafts={replyDrafts}
-            onReplyDraftChange={onReplyDraftChange}
-            onReplySubmit={onReplySubmit}
-            replyCollections={replyCollections}
-            replyCounts={replyCounts}
-            orderedComments={orderedComments}
-            replySubmitDisabled={replySubmitDisabled}
-            composerValue={inlineCommentValue}
-            onComposerChange={onInlineCommentChange}
-            onSubmit={onInlineCommentSubmit}
-            isSubmitting={isInlineCommentSubmitting}
-            onOpenProfile={onOpenProfile}
-            commentReactions={commentReactions}
-            replyReactions={replyReactions}
-            onCommentLike={onCommentLike}
-            onCommentDislike={onCommentDislike}
-            onReplyLike={onReplyLike}
-            onReplyDislike={onReplyDislike}
-            renderReactionButtons={renderReactionButtons}
-          />
-        ) : null}
       </div>
       {isMediaViewerOpen ? (
         <PostMediaViewer
@@ -443,57 +343,7 @@ export default function Post({
           onReply={handleOpenReply}
           mediaPlaybackState={mediaPlaybackState}
           onMediaPlaybackStateChange={updateMediaPlaybackState}
-          commentComposerProps={{
-            comments: post.comments ?? [],
-            composerRef: inlineComposerRef,
-            onVisibilityChange: onComposerVisibilityChange,
-            conversationMode,
-            onConversationModeToggle,
-            commentOrder,
-            onCommentOrderChange,
-            commentOrderTabs,
-            selectedCommentId,
-            selectedComment,
-            selectedReplies,
-            onSelectComment,
-            activeReplyTarget,
-            onReplyTargetSelect,
-            composerPlaceholder,
-            composerAriaLabel,
-            composerSubmitLabel,
-            isComposerSubmitDisabled,
-            discussionIntent,
-            discussionIntentOptions,
-            onDiscussionIntentChange,
-            discussionAttachments,
-            onDiscussionFilesSelected,
-            isAddingDiscussionLink,
-            discussionLinkValue,
-            onDiscussionLinkToggle,
-            onDiscussionLinkValueChange,
-            onDiscussionLinkAdd,
-            onDiscussionAttachmentRemove,
-            discussionError,
-            replyDrafts,
-            onReplyDraftChange,
-            onReplySubmit,
-            replyCollections,
-            replyCounts,
-            orderedComments,
-            replySubmitDisabled,
-            composerValue: inlineCommentValue,
-            onComposerChange: onInlineCommentChange,
-            onSubmit: onInlineCommentSubmit,
-            isSubmitting: isInlineCommentSubmitting,
-            onOpenProfile,
-            commentReactions,
-            replyReactions,
-            onCommentLike,
-            onCommentDislike,
-            onReplyLike,
-            onReplyDislike,
-            renderReactionButtons,
-          }}
+          commentComposerProps={commentComposerProps}
         />
       ) : null}
     </article>
