@@ -272,16 +272,29 @@ export default function PostComments({
   comments = [],
   composerRef,
   onVisibilityChange,
-  initialConversationMode = "comentarios",
+  conversationMode = "comentarios",
   onConversationModeChange,
-  value,
+  commentOrder = "recientes",
+  onCommentOrderChange,
+  discussionIntent = "aclarar",
+  onDiscussionIntentChange,
+  discussionMediaItems = [],
+  onDiscussionMediaItemsChange,
+  discussionLinkItems = [],
+  onDiscussionLinkItemsChange,
+  isAddingDiscussionLink = false,
+  onToggleDiscussionLink,
+  discussionLinkValue = "",
+  onDiscussionLinkValueChange,
+  discussionError = false,
+  onDiscussionErrorChange,
+  value = "",
   onValueChange,
   onSubmit,
   isSubmitting: isComposerSubmitting = false,
   onOpenProfile,
   initialCommentId,
 }) {
-  const [internalValue, setInternalValue] = useState("");
   const [commentReactions, setCommentReactions] = useState(() =>
     buildReactionState(comments)
   );
@@ -290,18 +303,6 @@ export default function PostComments({
   const [subcommentDrafts, setSubcommentDrafts] = useState({});
   const [selectedCommentId, setSelectedCommentId] = useState(null);
   const [activeReplyTarget, setActiveReplyTarget] = useState(null);
-  // Controla la pestaña activa para reordenar la conversación sin mutar el
-  // array original que llega desde el feed.
-  const [activeCommentOrder, setActiveCommentOrder] = useState("recientes");
-  const [conversationMode, setConversationMode] = useState(
-    initialConversationMode === "discursion" ? "discursion" : "comentarios"
-  );
-  const [discussionIntent, setDiscussionIntent] = useState("aclarar");
-  const [discussionMediaItems, setDiscussionMediaItems] = useState([]);
-  const [discussionLinkItems, setDiscussionLinkItems] = useState([]);
-  const [isAddingDiscussionLink, setIsAddingDiscussionLink] = useState(false);
-  const [discussionLinkValue, setDiscussionLinkValue] = useState("");
-  const [discussionError, setDiscussionError] = useState(false);
   const composerContainerRef = useRef(null);
   const discussionFileInputRef = useRef(null);
   const threadComposerRef = useRef(null);
@@ -325,8 +326,8 @@ export default function PostComments({
   );
 
   const commentValue = useMemo(
-    () => (typeof value === "string" ? value : internalValue),
-    [value, internalValue]
+    () => (typeof value === "string" ? value : ""),
+    [value]
   );
 
   const filteredComments = useMemo(() => {
@@ -349,7 +350,7 @@ export default function PostComments({
   const orderedComments = useMemo(() => {
     const base = [...filteredComments];
 
-    if (activeCommentOrder === "top") {
+    if (commentOrder === "top") {
       return base.sort((a, b) => {
         const aScore = (a.likes ?? 0) - (a.dislikes ?? 0);
         const bScore = (b.likes ?? 0) - (b.dislikes ?? 0);
@@ -370,7 +371,7 @@ export default function PostComments({
       const bDate = new Date(b.postedAt ?? 0).getTime();
       return bDate - aDate;
     });
-  }, [filteredComments, activeCommentOrder]);
+  }, [filteredComments, commentOrder]);
 
   const selectedComment = useMemo(
     () => comments.find((c) => c.id === selectedCommentId) ?? null,
@@ -381,19 +382,6 @@ export default function PostComments({
   useEffect(() => {
     setCommentReactions(buildReactionState(comments));
   }, [comments]);
-
-  useEffect(() => {
-    if (!initialConversationMode) return;
-    setConversationMode(
-      initialConversationMode === "discursion" ? "discursion" : "comentarios"
-    );
-  }, [initialConversationMode]);
-
-  useEffect(() => {
-    if (typeof onConversationModeChange === "function") {
-      onConversationModeChange(conversationMode);
-    }
-  }, [conversationMode, onConversationModeChange]);
 
   useEffect(() => {
     if (!initialCommentId) {
@@ -443,9 +431,9 @@ export default function PostComments({
 
   useEffect(() => {
     if (hasDiscussionEvidence) {
-      setDiscussionError(false);
+      onDiscussionErrorChange?.(false);
     }
-  }, [hasDiscussionEvidence]);
+  }, [hasDiscussionEvidence, onDiscussionErrorChange]);
 
   /* observador de visibilidad del composer */
   useEffect(() => {
@@ -477,14 +465,13 @@ export default function PostComments({
   const handleChange = (e) => {
     const nextValue = e.target.value;
     if (typeof onValueChange === "function") onValueChange(nextValue);
-    else setInternalValue(nextValue);
   };
 
   const toggleConversationMode = () => {
-    setConversationMode((current) =>
-      current === "discursion" ? "comentarios" : "discursion"
-    );
-    setDiscussionError(false);
+    const nextMode =
+      conversationMode === "discursion" ? "comentarios" : "discursion";
+    onConversationModeChange?.(nextMode);
+    onDiscussionErrorChange?.(false);
   };
 
   const ensureDraftHasMention = (draft = "", mention = "") => {
@@ -527,25 +514,28 @@ export default function PostComments({
       };
     });
 
-    setDiscussionMediaItems((previous) => [...previous, ...selectedItems]);
-    setDiscussionError(false);
+    onDiscussionMediaItemsChange?.((previous = []) => [
+      ...previous,
+      ...selectedItems,
+    ]);
+    onDiscussionErrorChange?.(false);
     event.target.value = "";
   };
 
   const handleToggleDiscussionLinkInput = () => {
-    setIsAddingDiscussionLink((previous) => !previous);
-    setDiscussionLinkValue("");
-    setDiscussionError(false);
+    onToggleDiscussionLink?.();
+    onDiscussionLinkValueChange?.("");
+    onDiscussionErrorChange?.(false);
   };
 
   const handleDiscussionLinkValueChange = (event) => {
-    setDiscussionLinkValue(event.target.value);
+    onDiscussionLinkValueChange?.(event.target.value);
   };
 
   const handleAddDiscussionLink = () => {
     if (!discussionLinkValue.trim()) return;
 
-    setDiscussionLinkItems((previous) => [
+    onDiscussionLinkItemsChange?.((previous = []) => [
       ...previous,
       {
         id: `discussion-link-${Date.now()}-${previous.length}`,
@@ -553,20 +543,22 @@ export default function PostComments({
         label: discussionLinkValue.trim(),
       },
     ]);
-    setDiscussionLinkValue("");
-    setIsAddingDiscussionLink(false);
-    setDiscussionError(false);
+    onDiscussionLinkValueChange?.("");
+    if (isAddingDiscussionLink) {
+      onToggleDiscussionLink?.();
+    }
+    onDiscussionErrorChange?.(false);
   };
 
   const handleRemoveDiscussionAttachment = (type, id) => {
     if (type === "media") {
-      setDiscussionMediaItems((previous) =>
+      onDiscussionMediaItemsChange?.((previous = []) =>
         previous.filter((item) => item.id !== id)
       );
       return;
     }
 
-    setDiscussionLinkItems((previous) =>
+    onDiscussionLinkItemsChange?.((previous = []) =>
       previous.filter((item) => item.id !== id)
     );
   };
@@ -580,7 +572,7 @@ export default function PostComments({
     }
 
     if (isDiscussionMode && !hasDiscussionEvidence) {
-      setDiscussionError(true);
+      onDiscussionErrorChange?.(true);
       return;
     }
 
@@ -610,17 +602,17 @@ export default function PostComments({
 
     if (typeof onValueChange === "function") {
       onValueChange("");
-    } else {
-      setInternalValue("");
     }
 
     if (isDiscussionMode) {
-      setDiscussionIntent("aclarar");
-      setDiscussionMediaItems([]);
-      setDiscussionLinkItems([]);
-      setIsAddingDiscussionLink(false);
-      setDiscussionLinkValue("");
-      setDiscussionError(false);
+      onDiscussionIntentChange?.("aclarar");
+      onDiscussionMediaItemsChange?.([]);
+      onDiscussionLinkItemsChange?.([]);
+      if (isAddingDiscussionLink) {
+        onToggleDiscussionLink?.();
+      }
+      onDiscussionLinkValueChange?.("");
+      onDiscussionErrorChange?.(false);
     }
   };
 
@@ -1053,7 +1045,7 @@ export default function PostComments({
                         className={`${styles.discussionSwitchButton} ${
                           discussionIntent === option.id ? styles.discussionSwitchButtonActive : ""
                         }`.trim()}
-                        onClick={() => setDiscussionIntent(option.id)}
+                        onClick={() => onDiscussionIntentChange?.(option.id)}
                         aria-pressed={discussionIntent === option.id}
                       >
                         <i className={option.icon} aria-hidden="true"></i>
@@ -1314,9 +1306,9 @@ export default function PostComments({
               ariaLabel="Ordenar comentarios"
               className={styles.commentsTabs}
               tabs={COMMENT_ORDER_TABS}
-              activeTab={activeCommentOrder}
+              activeTab={commentOrder}
               onTabChange={(tabId) =>
-                setActiveCommentOrder(tabId === "top" ? "top" : "recientes")
+                onCommentOrderChange?.(tabId === "top" ? "top" : "recientes")
               }
             />
           </div>
