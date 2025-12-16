@@ -303,86 +303,6 @@ export function PostDetailPanel({
     }
   };
 
-  const handleReplyDraftChange = (commentId, value) => {
-    const replyTarget =
-      activeReplyTarget && activeReplyTarget.commentId === commentId ? activeReplyTarget : null;
-
-    updateReplyDraftForTarget(commentId, value, replyTarget);
-  };
-
-  const handleReplySubmit = (commentId, payload) => {
-    const draftValue = payload?.text ?? replyDrafts[commentId]?.value ?? "";
-    const draft = draftValue.trim();
-    if (!draft) return;
-
-    const payloadTarget = payload?.replyTarget;
-    const resolvedTarget =
-      payloadTarget && payloadTarget.commentId === commentId
-        ? payloadTarget
-        : activeReplyTarget && activeReplyTarget.commentId === commentId
-          ? activeReplyTarget
-          : null;
-
-    const newReply = {
-      id: `local-reply-${Date.now()}`,
-      displayName: CURRENT_USER_DISPLAY_NAME,
-      handle: CURRENT_USER_HANDLE,
-      initials: CURRENT_USER_INITIALS,
-      avatarUrl: CURRENT_USER_AVATAR_URL,
-      text: draft,
-      postedAt: new Date().toISOString(),
-      relativeTime: formatRelativeTime(new Date()),
-      inReplyTo: resolvedTarget?.replyId ?? null,
-      likes: 0,
-      dislikes: 0,
-    };
-
-    setLocalReplies((prev) => ({
-      ...prev,
-      [commentId]: [...(prev[commentId] ?? []), newReply],
-    }));
-
-    setReplyReactions((prev) => ({
-      ...prev,
-      [`${commentId}:${newReply.id}`]: {
-        likes: 0,
-        dislikes: 0,
-        liked: false,
-        disliked: false,
-      },
-    }));
-
-    const targetComment = (currentPost?.comments ?? []).find((comment) => comment.id === commentId);
-    const basePost = currentPost ?? post;
-
-    if (basePost) {
-      const updatedPost = {
-        ...basePost,
-        stats: basePost.stats
-          ? { ...basePost.stats, replies: (basePost.stats.replies ?? 0) + 1 }
-          : basePost.stats,
-      };
-
-      setCurrentPost(updatedPost);
-      onPostUpdate?.(updatedPost);
-    }
-
-    const fallbackTarget =
-      resolvedTarget?.replyId && targetComment
-        ? {
-            commentId,
-            replyId: null,
-            displayName: targetComment.displayName,
-            handle: targetComment.handle,
-          }
-        : resolvedTarget && resolvedTarget.commentId === commentId
-          ? resolvedTarget
-          : null;
-
-    setActiveReplyTarget(fallbackTarget);
-    updateReplyDraftForTarget(commentId, "", fallbackTarget);
-  };
-
   const handleBackClick = () => {
     if (typeof onBack === "function") {
       onBack(currentPost);
@@ -652,16 +572,6 @@ export function PostDetailPanel({
     return collections;
   }, [currentPost, localReplies]);
 
-  const replyCounts = useMemo(() => {
-    const counts = {};
-
-    Object.entries(replyCollections).forEach(([commentId, replies]) => {
-      counts[commentId] = replies.length;
-    });
-
-    return counts;
-  }, [replyCollections]);
-
   const replyDraftValues = useMemo(() => {
     const entries = Object.entries(replyDrafts).map(([commentId, entry]) => [
       commentId,
@@ -670,16 +580,6 @@ export function PostDetailPanel({
 
     return Object.fromEntries(entries);
   }, [replyDrafts]);
-
-  const replySubmitDisabled = useMemo(() => {
-    const next = {};
-
-    Object.entries(replyDraftValues).forEach(([commentId, value]) => {
-      next[commentId] = !(value && value.trim());
-    });
-
-    return next;
-  }, [replyDraftValues]);
 
   const selectedComment = useMemo(
     () => orderedComments.find((comment) => comment.id === selectedCommentId) ?? null,
