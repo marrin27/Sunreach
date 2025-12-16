@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import styles from "./Post.module.css";
-import ListEditorModal from "../ListEditorModal";
-import { useFeedback } from "../../shared/contexts/FeedbackContext";
-import { useUserLists } from "../../shared/contexts/UserListsContext";
-import { formatCompactNumber } from "../../shared/utils/numbers";
+import styles from "./PostActions.module.css";
+import ListEditorModal from "../../ListEditorModal";
+import { useFeedback } from "../../../shared/contexts/FeedbackContext";
+import { useUserLists } from "../../../shared/contexts/UserListsContext";
+import { formatCompactNumber } from "../../../shared/utils/numbers";
 
 const ACTION_ITEMS = [
   {

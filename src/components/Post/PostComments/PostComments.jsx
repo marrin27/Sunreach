@@ -1,12 +1,12 @@
 import { useMemo, useRef, useState } from "react";
 
-import { TabsNav } from "../TabsNav";
-import IconButton from "../IconButton";
-import TagChip from "../TagChip";
-import CommentActionButton from "./CommentActionButton";
+import { TabsNav } from "../../TabsNav";
+import IconButton from "../../IconButton";
+import TagChip from "../../TagChip";
+import CommentActionButton from "../CommentActionButton";
 
-import styles from "./Post.module.css";
-import { formatNumber } from "../../shared/utils/date";
+import styles from "./PostComments.module.css";
+import { formatNumber } from "../../../shared/utils/date";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_DISPLAY_NAME = "Redacción 24/7";
@@ -178,13 +178,14 @@ export default function PostComments({
   onDiscussionFilesSelected,
   isAddingDiscussionLink = false,
   discussionLinkValue = "",
-  onDiscussionLinkToggle,
-  onDiscussionLinkValueChange,
-  onDiscussionLinkAdd,
-  onDiscussionAttachmentRemove,
-  discussionError,
-  replyDrafts = {},
-  replySubmitDisabled = {},
+    onDiscussionLinkToggle,
+    onDiscussionLinkValueChange,
+    onDiscussionLinkAdd,
+    onDiscussionAttachmentRemove,
+    discussionError,
+    onDiscussionErrorChange,
+    replyDrafts = {},
+    replySubmitDisabled = {},
   onReplyDraftChange,
   onReplySubmit,
   replyCollections = {},

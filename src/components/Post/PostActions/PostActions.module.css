@@ -1,0 +1,160 @@
+/* ========================================
+   Post actions
+   ======================================== */
+.postActionsRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.postActions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(94px, 1fr));
+  gap: 10px;
+  max-width: 560px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex: 1 1 auto;
+}
+
+.postActionButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  border: 1px solid transparent; /* Borde transparente para estabilizar el botón antes del borde azul */
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted-text, #657786);
+  font-size: 0.92rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.postActionButton:hover,
+.postActionButton:focus-visible {
+  color: #2563eb; /* Azul corporativo unificado */
+  background-color: rgba(37, 99, 235, 0.12);
+}
+
+.postActionButton:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+.postActionButtonActive {
+  color: #2563eb; /* Azul corporativo unificado */
+}
+
+.postActionIcon {
+  font-size: 1rem;
+}
+
+.postActionButtonActive .postActionCount {
+  color: currentColor;
+}
+
+.postActionCount {
+  font-variant-numeric: tabular-nums;
+}
+
+.saveActionWrapper {
+  position: relative;
+  margin-left: auto;
+}
+
+.saveButton {
+  gap: 8px;
+  padding: 8px 12px;
+  border-color: transparent;
+  margin-left: auto;
+}
+
+.saveButtonIcon {
+  font-size: 1.1rem;
+}
+
+.saveMenu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 260px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.15);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 2;
+}
+
+.saveMenuHeader {
+  margin: 0;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.saveMenuList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.saveMenuItem,
+.saveMenuCreate {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  background: #f8fafc;
+  color: #0f172a;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  text-align: left;
+}
+
+.saveMenuItem:hover,
+.saveMenuItem:focus-visible,
+.saveMenuCreate:hover,
+.saveMenuCreate:focus-visible {
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.2);
+  color: #0f172a;
+  outline: none;
+}
+
+.saveMenuItemIcon {
+  color: inherit;
+}
+
+.saveMenuItemActive {
+  border-color: rgba(37, 99, 235, 0.3);
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.saveMenuCreate {
+  justify-content: center;
+  font-weight: 700;
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+}
+
+.saveMenuCreate:hover,
+.saveMenuCreate:focus-visible {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #fff;
+}
