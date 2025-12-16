@@ -176,7 +176,6 @@ export default function PostComments({
   onDiscussionIntentChange,
   discussionAttachments = { media: [], links: [] },
   onDiscussionFilesSelected,
-  onDiscussionErrorChange,
   isAddingDiscussionLink = false,
   discussionLinkValue = "",
   onDiscussionLinkToggle,
@@ -412,8 +411,44 @@ export default function PostComments({
   const renderCommentList = () => {
     const emptyMessage = isDiscussionMode ? "Aún no hay discursiones" : "Sé el primero en comentar";
 
+    const toggleTooltip = `Pulsa aqui para cambiar al modo ${
+      isDiscussionMode ? "comentarios" : "discursión"
+    }`;
+
     return (
-      <>
+      <section
+        className={`${styles.commentsSection} ${styles.commentListSection} tw-flex tw-flex-col tw-gap-6`}
+        aria-label={isDiscussionMode ? "Discursión de la noticia" : "Comentarios de la noticia"}
+      >
+        <header className={styles.commentsHeader}>
+          <div className={styles.commentTitleGroup}>
+            <button
+              type="button"
+              className={`${styles.commentModeToggle} ${
+                isDiscussionMode ? styles.commentModeToggleActive : ""
+              }`.trim()}
+              onClick={toggleConversationMode}
+              aria-pressed={isDiscussionMode}
+              aria-label="Alternar entre comentarios y discursiones"
+              title={toggleTooltip}
+            >
+              <span className={styles.commentModeLabel}>
+                {isDiscussionMode ? "Discursión" : "Comentarios"}
+              </span>
+              <i className={`fa-solid fa-right-left ${styles.commentModeToggleIcon}`} aria-hidden="true"></i>
+            </button>
+          </div>
+          <div className={styles.commentsHeaderActions}>
+            <TabsNav
+              ariaLabel="Ordenar comentarios"
+              className={`${styles.commentsTabs} ${styles.commentModeTabs}`}
+              tabs={commentOrderTabs}
+              activeTab={commentOrder}
+              onTabChange={onCommentOrderChange}
+            />
+          </div>
+        </header>
+
         <CommentComposerForm
           formRef={composerContainerRef}
           textareaRef={composerRef}
@@ -485,9 +520,9 @@ export default function PostComments({
                 </div>
 
                 {discussionError ? (
-                  <div className={styles.discussionError} role="alert">
-                    Añade al menos una evidencia visual o un enlace para publicar la discursión.
-                  </div>
+                  <p className={styles.discussionError}>
+                    Añade al menos un recurso multimedia o un enlace.
+                  </p>
                 ) : null}
 
                 {isAddingDiscussionLink ? (
@@ -527,13 +562,19 @@ export default function PostComments({
                       </li>
                     ))}
                     {discussionLinkItems.map((item) => (
-                      <li key={item.id} className={styles.discussionAttachment}>
-                        <span className={styles.discussionAttachmentLabel}>{item.label ?? item.url}</span>
+                      <li key={item.id} className={styles.discussionLinkItem}>
+                        <i
+                          className={`fa-solid fa-link ${styles.discussionLinkIcon}`}
+                          aria-hidden="true"
+                        ></i>
+                        <a href={item.url} target="_blank" rel="noreferrer">
+                          {item.label ?? item.url}
+                        </a>
                         <button
                           type="button"
-                          className={styles.discussionAttachmentRemove}
+                          className={styles.discussionRemoveLink}
                           onClick={() => handleRemoveDiscussionAttachment("links", item.id)}
-                          aria-label="Eliminar adjunto"
+                          aria-label="Eliminar enlace"
                         >
                           <i className="fa-solid fa-xmark" aria-hidden="true"></i>
                         </button>
@@ -542,167 +583,132 @@ export default function PostComments({
                   </ul>
                 ) : null}
               </>
-            ) : (
-              <span className={styles.commentAudienceHint}>Comentarios visibles para todos</span>
-            )
+            ) : null
           }
+          footerActions={null}
         />
 
-        <div className={styles.commentsHeader}>
-          <h3 className={styles.commentsTitle}>{isDiscussionMode ? "Discursiones" : "Comentarios"}</h3>
-          <div className={styles.commentControls}>
-            {onConversationModeToggle ? (
-              <IconButton
-                className={styles.commentModeToggle}
-                icon={isDiscussionMode ? "fa-regular fa-comments" : "fa-regular fa-circle-dot"}
-                label={isDiscussionMode ? "Ver comentarios" : "Ver discursiones"}
-                title={isDiscussionMode ? "Ver comentarios" : "Ver discursiones"}
-                onClick={toggleConversationMode}
-              />
-            ) : null}
+        <div className={styles.commentListWrapper}>
+          {orderedComments.length > 0 ? (
+            <ul className={styles.commentList}>
+              {orderedComments.map((comment) => {
+                const reaction =
+                  resolvedCommentReactions[comment.id] ?? {
+                    likes: comment.likes ?? 0,
+                    dislikes: comment.dislikes ?? 0,
+                    liked: false,
+                    disliked: false,
+                  };
 
-            {commentOrderTabs.length ? (
-              <TabsNav
-                className={styles.commentTabs}
-                tabs={commentOrderTabs}
-                selectedTab={commentOrder}
-                onTabChange={onCommentOrderChange}
-              />
-            ) : null}
-          </div>
-        </div>
+                const isThreadActive = selectedCommentId === comment.id;
 
-        <section className={styles.commentList} aria-label="Comentarios de la publicación">
-          {!orderedComments.length ? (
-            <p className={styles.emptyComments}>{emptyMessage}</p>
-          ) : (
-            orderedComments.map((comment) => {
-              const reaction =
-                resolvedCommentReactions[comment.id] ?? {
-                  likes: comment.likes ?? 0,
-                  dislikes: comment.dislikes ?? 0,
-                  liked: false,
-                  disliked: false,
-                };
-              const isThreadActive = selectedCommentId === comment.id;
-
-              return (
-                <article
-                  key={comment.id}
-                  className={`${styles.comment} ${isThreadActive ? styles.commentActive : ""}`.trim()}
-                  tabIndex={0}
-                  onClick={() => handleCommentSelect(comment.id)}
-                  onKeyDown={(e) => handleCommentKeyDown(e, comment.id)}
-                >
-                  <button
-                    type="button"
-                    className={`${styles.commentAvatar} ${styles.commentAvatarButton} rounded-circle`}
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      onOpenProfile?.(comment);
-                    }}
-                    aria-label={`Abrir perfil de ${comment.displayName}`}
+                return (
+                  <li
+                    key={comment.id}
+                    className={styles.commentItem}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => handleCommentSelect(comment.id)}
+                    onKeyDown={(e) => handleCommentKeyDown(e, comment.id)}
                   >
-                    <CommentAvatar
-                      avatarUrl={comment.avatarUrl}
-                      initials={comment.initials}
-                      displayName={comment.displayName}
-                      handle={comment.handle}
-                    />
-                  </button>
-                  <div className={styles.commentBody}>
-                    <div className={styles.commentMeta}>
-                      <button
-                        type="button"
-                        className={styles.commentDisplayNameButton}
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          onOpenProfile?.(comment);
-                        }}
-                        aria-label={`Abrir perfil de ${comment.displayName}`}
-                      >
-                        <span className={styles.commentDisplayName}>{comment.displayName}</span>
-                      </button>
-                      {comment.isVerified ? (
-                        <i
-                          className={`fa-solid fa-circle-check ${styles.commentVerifiedIcon}`}
-                          aria-label="Cuenta verificada"
-                        ></i>
-                      ) : null}
-                      <button
-                        type="button"
-                        className={styles.commentHandleButton}
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          onOpenProfile?.(comment);
-                        }}
-                        aria-label={`Abrir perfil de ${comment.displayName}`}
-                      >
-                        <span className={styles.commentHandle}>{comment.handle}</span>
-                      </button>
-                      <span aria-hidden="true">·</span>
-                      <span className={styles.commentTime}>{comment.time ?? comment.relativeTime}</span>
-                      {comment.mode === "discursion" ? (
-                        <TagChip
-                          label={comment.intent === "refutar" ? "Refutación" : "Aclaración"}
-                          variant="static"
-                          size="sm"
-                        />
-                      ) : null}
-                      {comment.attachmentCount ? (
-                        <TagChip
-                          label={`${comment.attachmentCount} adjunto${comment.attachmentCount === 1 ? "" : "s"}`}
-                          variant="mono"
-                          size="sm"
-                        />
-                      ) : null}
-                    </div>
-                    <p className={styles.commentText}>{comment.text}</p>
-                    {renderEvidenceAttachments(comment)}
-                    <div className={styles.commentFooter}>
-                      <div className={styles.commentReactions}>
-                        <span className={styles.commentReaction}>
-                          <i className="fa-regular fa-thumbs-up" aria-hidden="true"></i>
-                          <span>{reaction.likes ?? 0}</span>
-                        </span>
-                        <span className={styles.commentReaction}>
-                          <i className="fa-regular fa-thumbs-down" aria-hidden="true"></i>
-                          <span>{reaction.dislikes ?? 0}</span>
-                        </span>
-                      </div>
-                      {renderCommentActions(comment, reaction, isThreadActive)}
-                    </div>
-
-                    {Array.isArray(comment.replies) && comment.replies.length ? (
-                      <ul className={styles.commentReplyPreview}>
-                        {comment.replies.slice(0, 2).map((reply) => (
-                          <li key={reply.id} className={styles.commentReplyItem}>
-                            <CommentAvatar
-                              className={styles.commentReplyAvatar}
-                              avatarUrl={reply.avatarUrl}
-                              initials={reply.initials}
-                              displayName={reply.displayName}
-                              handle={reply.handle}
+                    <button
+                      type="button"
+                      className={`${styles.commentAvatar} ${styles.commentAvatarButton} rounded-circle`}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        onOpenProfile?.(comment);
+                      }}
+                      aria-label={`Abrir perfil de ${comment.displayName}`}
+                    >
+                      <CommentAvatar
+                        avatarUrl={comment.avatarUrl}
+                        initials={comment.initials}
+                        displayName={comment.displayName}
+                        handle={comment.handle}
+                      />
+                    </button>
+                    <div className={styles.commentBody}>
+                      <div className={styles.commentInteractiveArea}>
+                        <div className={styles.commentMeta}>
+                          <button
+                            type="button"
+                            className={styles.commentDisplayNameButton}
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              onOpenProfile?.(comment);
+                            }}
+                            aria-label={`Abrir perfil de ${comment.displayName}`}
+                          >
+                            <span className={styles.commentDisplayName}>{comment.displayName}</span>
+                          </button>
+                          {comment.isVerified ? (
+                            <i
+                              className={`fa-solid fa-circle-check ${styles.commentVerifiedIcon}`}
+                              aria-label="Cuenta verificada"
+                            ></i>
+                          ) : null}
+                          <button
+                            type="button"
+                            className={styles.commentHandleButton}
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              onOpenProfile?.(comment);
+                            }}
+                            aria-label={`Abrir perfil de ${comment.displayName}`}
+                          >
+                            <span className={styles.commentHandle}>{comment.handle}</span>
+                          </button>
+                          <span aria-hidden="true">·</span>
+                          <span className={styles.commentTime}>{comment.time ?? comment.relativeTime}</span>
+                          {comment.mode === "discursion" ? (
+                            <TagChip
+                              label={comment.intent === "refutar" ? "Refutación" : "Aclaración"}
+                              variant="static"
+                              className={`${styles.commentDiscussionTag} ${styles.commentMetaTag}`.trim()}
                             />
-                            <div className={styles.commentReplyContent}>
-                              <div className={styles.commentReplyHeader}>
-                                <span className={styles.commentReplyDisplayName}>{reply.displayName}</span>
-                                <span className={styles.commentReplyHandle}>{reply.handle}</span>
-                                <span className={styles.commentReplyTime}>{reply.time ?? reply.relativeTime}</span>
+                          ) : null}
+                        </div>
+
+                        <p className={styles.commentText}>{comment.text}</p>
+                        {renderEvidenceAttachments(comment)}
+
+                        {renderCommentActions(comment, reaction, isThreadActive)}
+                      </div>
+
+                      {Array.isArray(comment.replies) && comment.replies.length ? (
+                        <ul className={styles.commentReplyPreview}>
+                          {comment.replies.slice(0, 2).map((reply) => (
+                            <li key={reply.id} className={styles.commentReplyItem}>
+                              <CommentAvatar
+                                className={styles.commentReplyAvatar}
+                                avatarUrl={reply.avatarUrl}
+                                initials={reply.initials ?? CURRENT_USER_INITIALS}
+                                displayName={reply.displayName}
+                                handle={reply.handle}
+                              />
+                              <div className={styles.commentReplyContent}>
+                                <div className={styles.commentReplyHeader}>
+                                  <span className={styles.commentReplyDisplayName}>{reply.displayName}</span>
+                                  <span className={styles.commentReplyHandle}>{reply.handle}</span>
+                                  <span className={styles.commentReplyTime}>{reply.time ?? reply.relativeTime}</span>
+                                </div>
+                                <p className={styles.commentReplyText}>{reply.text}</p>
                               </div>
-                              <p className={styles.commentReplyText}>{reply.text}</p>
-                            </div>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </div>
-                </article>
-              );
-            })
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
+                    </div>
+                  </li>
+                );
+              })}
+
+            </ul>
+          ) : (
+            <p className={styles.commentEmpty}>{emptyMessage}</p>
           )}
-        </section>
-      </>
+        </div>
+      </section>
     );
   };
 
@@ -751,44 +757,99 @@ export default function PostComments({
   };
 
   const renderReplies = () => {
-    if (!selectedReplies.length) return null;
+    if (!selectedReplies.length) {
+      return (
+        <p className={styles.commentThreadEmpty}>
+          Aún no hay respuestas. Sé el primero en participar.
+        </p>
+      );
+    }
 
     return (
-      <ul className={styles.commentReplies} aria-label="Respuestas del comentario seleccionado">
-        {selectedReplies.map((reply) => {
-          const replyReaction =
-            resolvedReplyReactions[`${selectedComment.id}:${reply.id}`] ?? {
-              likes: reply.likes ?? 0,
-              dislikes: reply.dislikes ?? 0,
-              liked: false,
-              disliked: false,
+      <div className={styles.commentThreadListWrapper}>
+        <ul className={`${styles.commentList} ${styles.commentThreadList}`}>
+          {selectedReplies.map((reply) => {
+            const key = `${selectedComment.id}:${reply.id}`;
+            const replyReaction =
+              resolvedReplyReactions[key] ?? {
+                likes: reply.likes ?? 0,
+                dislikes: reply.dislikes ?? 0,
+                liked: false,
+                disliked: false,
+              };
+
+            const handleReplyKeyDown = (event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                handleReplyTargetSelect(selectedComment.id, reply);
+              }
             };
 
-          return (
-            <li key={reply.id} className={styles.commentReplyRow}>
-              <CommentAvatar
-                className={styles.commentReplyAvatar}
-                avatarUrl={reply.avatarUrl}
-                initials={reply.initials}
-                displayName={reply.displayName}
-                handle={reply.handle}
-              />
-              <div className={styles.commentReplyBody}>
-                <div className={styles.commentReplyHeader}>
-                  <span className={styles.commentReplyDisplayName}>{reply.displayName}</span>
-                  <span className={styles.commentReplyHandle}>{reply.handle}</span>
-                  <span className={styles.commentReplyTime}>{reply.relativeTime ?? reply.time}</span>
-                  {reply.inReplyTo ? (
-                    <span className={styles.commentReplyTarget}>en respuesta a {formatMention(reply.handle)}</span>
-                  ) : null}
+            return (
+              <li
+                key={reply.id}
+                className={styles.commentItem}
+                role="button"
+                tabIndex={0}
+                onClick={() => handleReplyTargetSelect(selectedComment.id, reply)}
+                onKeyDown={handleReplyKeyDown}
+              >
+                <button
+                  type="button"
+                  className={`${styles.commentAvatar} ${styles.commentAvatarButton} rounded-circle`}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onOpenProfile?.(reply);
+                  }}
+                  aria-label={`Abrir perfil de ${reply.displayName}`}
+                >
+                  <CommentAvatar
+                    avatarUrl={reply.avatarUrl}
+                    initials={reply.initials ?? CURRENT_USER_INITIALS}
+                    displayName={reply.displayName}
+                    handle={reply.handle}
+                  />
+                </button>
+
+                <div className={styles.commentBody}>
+                  <div className={styles.commentMeta}>
+                    <button
+                      type="button"
+                      className={styles.commentDisplayNameButton}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        onOpenProfile?.(reply);
+                      }}
+                      aria-label={`Abrir perfil de ${reply.displayName}`}
+                    >
+                      <span className={styles.commentDisplayName}>{reply.displayName}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.commentHandleButton}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        onOpenProfile?.(reply);
+                      }}
+                      aria-label={`Abrir perfil de ${reply.displayName}`}
+                    >
+                      <span className={styles.commentHandle}>
+                        {reply.handle || formatMention(reply.handle, reply.displayName)}
+                      </span>
+                    </button>
+                    <span aria-hidden="true">·</span>
+                    <span className={styles.commentTime}>{reply.relativeTime ?? reply.time}</span>
+                  </div>
+
+                  <p className={styles.commentText}>{reply.text}</p>
+                  {renderReplyActions(selectedComment.id, reply, replyReaction)}
                 </div>
-                <p className={styles.commentReplyText}>{reply.text}</p>
-                <div className={styles.commentFooter}>{renderReplyActions(selectedComment.id, reply, replyReaction)}</div>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+              </li>
+            );
+          })}
+
+        </ul>
+      </div>
     );
   };
 
