@@ -29,47 +29,12 @@ export default function Post({
   onSelect,
   showComments = false,
   onOpenReply,
-  inlineComposerRef,
-  onComposerVisibilityChange,
-  inlineCommentValue,
-  onInlineCommentChange,
-  onInlineCommentSubmit,
-  isInlineCommentSubmitting = false,
   onOpenProfile,
-  conversationMode = "comentarios",
-  onConversationModeToggle,
-  commentOrder = "recientes",
-  onCommentOrderChange,
-  commentOrderTabs,
   selectedCommentId,
   selectedComment,
   selectedReplies,
   onSelectComment,
-  activeReplyTarget,
-  onReplyTargetSelect,
-  composerPlaceholder,
-  composerAriaLabel,
-  composerSubmitLabel,
-  isComposerSubmitDisabled,
-  discussionIntent = "aclarar",
-  discussionIntentOptions,
-  onDiscussionIntentChange,
-  discussionAttachments,
-  onDiscussionFilesSelected,
-  isAddingDiscussionLink,
-  discussionLinkValue,
-  onDiscussionLinkToggle,
-  onDiscussionLinkValueChange,
-  onDiscussionLinkAdd,
-  onDiscussionAttachmentRemove,
-  discussionError,
-  replyDrafts,
-  onReplyDraftChange,
-  onReplySubmit,
-  replyCollections,
-  replyCounts,
   orderedComments,
-  replySubmitDisabled,
   commentReactions,
   replyReactions,
   onCommentLike,
@@ -77,6 +42,7 @@ export default function Post({
   onReplyLike,
   onReplyDislike,
   renderReactionButtons,
+  onReplyTargetSelect,
 }) {
   const isInteractive = typeof onSelect === "function";
   const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
@@ -376,48 +342,12 @@ export default function Post({
         <PostActions post={post} stats={post.stats} onReply={handleOpenReply} />
         {showComments ? (
           <PostComments
-            post={post}
-            comments={post.comments}
-            composerRef={inlineComposerRef}
-            onVisibilityChange={onComposerVisibilityChange}
-            conversationMode={conversationMode}
-            onConversationModeToggle={onConversationModeToggle}
-            commentOrder={commentOrder}
-            onCommentOrderChange={onCommentOrderChange}
-            commentOrderTabs={commentOrderTabs}
+            comments={orderedComments ?? post.comments ?? []}
             selectedCommentId={selectedCommentId}
             selectedComment={selectedComment}
             selectedReplies={selectedReplies}
             onSelectComment={onSelectComment}
-            activeReplyTarget={activeReplyTarget}
-            onReplyTargetSelect={onReplyTargetSelect}
-            composerPlaceholder={composerPlaceholder}
-            composerAriaLabel={composerAriaLabel}
-            composerSubmitLabel={composerSubmitLabel}
-            isComposerSubmitDisabled={isComposerSubmitDisabled}
-            discussionIntent={discussionIntent}
-            discussionIntentOptions={discussionIntentOptions}
-            onDiscussionIntentChange={onDiscussionIntentChange}
-            discussionAttachments={discussionAttachments}
-            onDiscussionFilesSelected={onDiscussionFilesSelected}
-            isAddingDiscussionLink={isAddingDiscussionLink}
-            discussionLinkValue={discussionLinkValue}
-            onDiscussionLinkToggle={onDiscussionLinkToggle}
-            onDiscussionLinkValueChange={onDiscussionLinkValueChange}
-            onDiscussionLinkAdd={onDiscussionLinkAdd}
-            onDiscussionAttachmentRemove={onDiscussionAttachmentRemove}
-            discussionError={discussionError}
-            replyDrafts={replyDrafts}
-            onReplyDraftChange={onReplyDraftChange}
-            onReplySubmit={onReplySubmit}
-            replyCollections={replyCollections}
-            replyCounts={replyCounts}
-            orderedComments={orderedComments}
-            replySubmitDisabled={replySubmitDisabled}
-            composerValue={inlineCommentValue}
-            onComposerChange={onInlineCommentChange}
-            onSubmit={onInlineCommentSubmit}
-            isSubmitting={isInlineCommentSubmitting}
+            onReplySelect={onReplyTargetSelect}
             onOpenProfile={onOpenProfile}
             commentReactions={commentReactions}
             replyReactions={replyReactions}
@@ -445,46 +375,11 @@ export default function Post({
           onMediaPlaybackStateChange={updateMediaPlaybackState}
           commentComposerProps={{
             comments: post.comments ?? [],
-            composerRef: inlineComposerRef,
-            onVisibilityChange: onComposerVisibilityChange,
-            conversationMode,
-            onConversationModeToggle,
-            commentOrder,
-            onCommentOrderChange,
-            commentOrderTabs,
             selectedCommentId,
             selectedComment,
             selectedReplies,
             onSelectComment,
-            activeReplyTarget,
             onReplyTargetSelect,
-            composerPlaceholder,
-            composerAriaLabel,
-            composerSubmitLabel,
-            isComposerSubmitDisabled,
-            discussionIntent,
-            discussionIntentOptions,
-            onDiscussionIntentChange,
-            discussionAttachments,
-            onDiscussionFilesSelected,
-            isAddingDiscussionLink,
-            discussionLinkValue,
-            onDiscussionLinkToggle,
-            onDiscussionLinkValueChange,
-            onDiscussionLinkAdd,
-            onDiscussionAttachmentRemove,
-            discussionError,
-            replyDrafts,
-            onReplyDraftChange,
-            onReplySubmit,
-            replyCollections,
-            replyCounts,
-            orderedComments,
-            replySubmitDisabled,
-            composerValue: inlineCommentValue,
-            onComposerChange: onInlineCommentChange,
-            onSubmit: onInlineCommentSubmit,
-            isSubmitting: isInlineCommentSubmitting,
             onOpenProfile,
             commentReactions,
             replyReactions,
