@@ -84,6 +84,27 @@ export function PostDetailPanel({
   const [localReplies, setLocalReplies] = useState({});
   const [commentReactions, setCommentReactions] = useState({});
   const [replyReactions, setReplyReactions] = useState({});
+  const scrollRef = useRef(null);
+
+  const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
+
+  useEffect(() => {
+  const el = scrollRef.current;
+  if (!el) return;
+
+  const saved = sessionStorage.getItem(scrollKey);
+  if (saved !== null) {
+    const y = Number(saved);
+    if (!Number.isNaN(y)) {
+      el.scrollTop = y;
+    }
+  }
+
+  return () => {
+    sessionStorage.setItem(scrollKey, String(el.scrollTop ?? 0));
+  };
+}, [scrollKey]);
+
 
   useLayoutEffect(() => {
     const node = containerRef.current;
@@ -284,11 +305,23 @@ export function PostDetailPanel({
     setSelectedCommentId(commentId);
   };
 
-  const handleBackClick = () => {
-    if (typeof onBack === "function") {
-      onBack(currentPost);
-    }
-  };
+   const handleBackClick = () => {
+  // 1) Intenta volver “bien” (lo controla el padre)
+  if (typeof onBack === "function") {
+    onBack(currentPost);
+    return;
+  }
+
+  // 2) Fallback: vuelve con el historial del navegador
+  if (window.history.length > 1) {
+    window.history.back();
+    return;
+  }
+
+  // 3) Último fallback: ir al inicio del sitio (evita quedarse muerto)
+  window.location.assign("/");
+};
+
 
   const handleConversationModeToggle = () => {
     setConversationMode((previous) =>
@@ -716,7 +749,7 @@ export function PostDetailPanel({
         <span className={styles.postDetailTitle}>{title}</span>
       </header>
       <div className={styles.postDetailContent}>
-        <div className={styles.postDetailScroll}>
+        <div ref={scrollRef} className={styles.postDetailScroll}>
           <Post
             post={currentPost}
             showTimestamp
