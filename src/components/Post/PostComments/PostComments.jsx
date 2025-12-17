@@ -407,16 +407,6 @@ export default function PostComments({
           <p className={styles.commentText}>{activeComment.text}</p>
           {renderEvidenceAttachments(activeComment)}
           <div className={styles.commentFooter}>
-            <div className={styles.commentReactions}>
-              <span className={styles.commentReaction}>
-                <i className="fa-regular fa-thumbs-up" aria-hidden="true"></i>
-                <span>{reaction.likes ?? 0}</span>
-              </span>
-              <span className={styles.commentReaction}>
-                <i className="fa-regular fa-thumbs-down" aria-hidden="true"></i>
-                <span>{reaction.dislikes ?? 0}</span>
-              </span>
-            </div>
             {renderCommentActions(activeComment, reaction, true)}
           </div>
         </div>
