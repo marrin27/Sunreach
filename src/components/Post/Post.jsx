@@ -45,9 +45,8 @@ export default function Post({
   renderReactionButtons,
   onReplyTargetSelect,
 }) {
-  if (!post) {
-    return null;
-  }
+  const hasPost = Boolean(post);
+  const safePost = post ?? {};
 
   const isInteractive = typeof onSelect === "function";
   const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
@@ -57,8 +56,8 @@ export default function Post({
   // Normalizamos el contenido del avatar para que soporte imágenes reales y
   // conserve las iniciales como alternativa accesible.
   const authorInitials =
-    post.initials ||
-    (post.displayName || post.handle || "?")
+    safePost.initials ||
+    (safePost.displayName || safePost.handle || "?")
       .split(" ")
       .filter(Boolean)
       .map((part) => part[0])
@@ -66,28 +65,37 @@ export default function Post({
       .join("")
       .toUpperCase();
   const authorAvatar =
-    post.avatarUrl || post.avatar || buildAvatarPlaceholder(post.handle, authorInitials);
+    safePost.avatarUrl ||
+    safePost.avatar ||
+    buildAvatarPlaceholder(safePost.handle, authorInitials);
 
   const mediaItems = useMemo(() => {
     const items = [];
 
-    if (post.media) {
-      const mediaIsVideo = typeof post.media === "object" && post.media.type === "video";
-      const mediaUrl = typeof post.media === "string" ? post.media : post.media.url;
+    if (safePost.media) {
+      const mediaIsVideo =
+        typeof safePost.media === "object" && safePost.media.type === "video";
+      const mediaUrl = typeof safePost.media === "string" ? safePost.media : safePost.media.url;
 
       if (mediaUrl) {
         items.push({
-          id: post.id ? `${post.id}-media-main` : "media-main",
+          id: safePost.id ? `${safePost.id}-media-main` : "media-main",
           url: mediaUrl,
-          alt: post.mediaAlt ?? post.media?.alt ?? "Contenido relacionado con la publicación",
+          alt:
+            safePost.mediaAlt ??
+            safePost.media?.alt ??
+            "Contenido relacionado con la publicación",
           type: mediaIsVideo ? "video" : "image",
-          poster: post.media?.poster ?? post.media?.previewUrl ?? post.media?.thumbnail,
+          poster:
+            safePost.media?.poster ??
+            safePost.media?.previewUrl ??
+            safePost.media?.thumbnail,
         });
       }
     }
 
-    if (Array.isArray(post.attachments?.media)) {
-      post.attachments.media.forEach((item, index) => {
+    if (Array.isArray(safePost.attachments?.media)) {
+      safePost.attachments.media.forEach((item, index) => {
         const url =
           (typeof item === "string" && item) ||
           item?.url ||
@@ -97,9 +105,9 @@ export default function Post({
         if (!url) return;
 
         items.push({
-          id: item?.id ?? `${post.id ?? "post"}-attachment-${index}`,
+          id: item?.id ?? `${safePost.id ?? "post"}-attachment-${index}`,
           url,
-          alt: item?.alt ?? post.mediaAlt ?? "Contenido relacionado con la publicación",
+          alt: item?.alt ?? safePost.mediaAlt ?? "Contenido relacionado con la publicación",
           type: item?.type ?? "image",
           poster: item?.poster ?? item?.thumbnail ?? item?.previewUrl,
         });
@@ -107,15 +115,15 @@ export default function Post({
     }
 
     return items;
-  }, [post.attachments?.media, post.id, post.media, post.mediaAlt]);
+  }, [safePost.attachments?.media, safePost.id, safePost.media, safePost.mediaAlt]);
 
   const handleOpenReply = () => {
     if (typeof onOpenReply === "function") {
-      onOpenReply(post);
+      onOpenReply(safePost);
     }
   };
 
-  const handleOpenProfile = (event, profile = post) => {
+  const handleOpenProfile = (event, profile = safePost) => {
     event?.stopPropagation();
     if (typeof onOpenProfile === "function" && profile) {
       onOpenProfile(profile);
@@ -124,7 +132,7 @@ export default function Post({
 
   const handleClick = () => {
     if (isInteractive) {
-      onSelect(post);
+      onSelect(safePost);
     }
   };
 
@@ -197,9 +205,13 @@ export default function Post({
 
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      onSelect(post);
+      onSelect(safePost);
     }
   };
+
+  if (!hasPost) {
+    return null;
+  }
 
   return (
     <article
@@ -214,13 +226,13 @@ export default function Post({
       <button
         type="button"
         className={`${styles.avatar} ${styles.avatarButton}`.trim()}
-        onClick={(event) => handleOpenProfile(event, post)}
-        aria-label={`Abrir perfil de ${post.displayName ?? "la cuenta"}`}
+        onClick={(event) => handleOpenProfile(event, safePost)}
+        aria-label={`Abrir perfil de ${safePost.displayName ?? "la cuenta"}`}
       >
         {authorAvatar ? (
           <img
             src={authorAvatar}
-            alt={`Avatar de ${post.displayName ?? post.handle ?? "la cuenta"}`}
+            alt={`Avatar de ${safePost.displayName ?? safePost.handle ?? "la cuenta"}`}
             className={styles.avatarImage}
             loading="lazy"
           />
@@ -235,16 +247,16 @@ export default function Post({
           <button
             type="button"
             className={styles.authorButton}
-            onClick={(event) => handleOpenProfile(event, post)}
-            aria-label={`Abrir perfil de ${post.displayName ?? post.handle ?? "la cuenta"}`}
+            onClick={(event) => handleOpenProfile(event, safePost)}
+            aria-label={`Abrir perfil de ${safePost.displayName ?? safePost.handle ?? "la cuenta"}`}
           >
-            <span className={styles.displayName}>{post.displayName}</span>
-            <span className={styles.handle}>{post.handle}</span>
+            <span className={styles.displayName}>{safePost.displayName}</span>
+            <span className={styles.handle}>{safePost.handle}</span>
           </button>
-          <span className={styles.time}>· {post.time}</span>
-          {post.tone ? <TagChip label={post.tone} variant="static" /> : null}
+          <span className={styles.time}>· {safePost.time}</span>
+          {safePost.tone ? <TagChip label={safePost.tone} variant="static" /> : null}
         </header>
-        <p className={styles.postText}>{post.text}</p>
+        <p className={styles.postText}>{safePost.text}</p>
         {visibleMediaItems.length ? (
           <div
             className={`${styles.postMedia} ${
@@ -295,7 +307,7 @@ export default function Post({
             ) : (
               <div className={`${styles.mediaGrid} ${mediaGridClassName}`.trim()}>
                 {visibleMediaItems.map((item, index) => {
-                  const mediaId = item.id || item.url || `${post.id}-media-${index}`;
+                  const mediaId = item.id || item.url || `${safePost.id}-media-${index}`;
                   const playbackState = getPlaybackStateForMedia(mediaId);
 
                   return (
@@ -339,15 +351,15 @@ export default function Post({
             )}
           </div>
         ) : null}
-        {(showTimestamp || showComments) && post.postedAt ? (
+        {(showTimestamp || showComments) && safePost.postedAt ? (
           <div className={styles.postTimestamp}>
-            <time dateTime={post.postedAt}>{formatAbsoluteTime(post.postedAt)}</time>
+            <time dateTime={safePost.postedAt}>{formatAbsoluteTime(safePost.postedAt)}</time>
           </div>
         ) : null}
-        <PostActions post={post} stats={post.stats} onReply={handleOpenReply} />
+        <PostActions post={safePost} stats={safePost.stats} onReply={handleOpenReply} />
         {showComments ? (
           <PostComments
-            comments={orderedComments ?? post.comments ?? []}
+            comments={orderedComments ?? safePost.comments ?? []}
             selectedCommentId={selectedCommentId}
             selectedComment={selectedComment}
             selectedReplies={selectedReplies}
@@ -366,7 +378,7 @@ export default function Post({
       </div>
       {isMediaViewerOpen ? (
         <PostMediaViewer
-          post={post}
+          post={safePost}
           mediaItems={mediaItems}
           activeIndex={activeMediaIndex}
           showComments={showViewerComments}
@@ -379,7 +391,7 @@ export default function Post({
           mediaPlaybackState={mediaPlaybackState}
           onMediaPlaybackStateChange={updateMediaPlaybackState}
           commentComposerProps={{
-            comments: post.comments ?? [],
+            comments: safePost.comments ?? [],
             selectedCommentId,
             selectedComment,
             selectedReplies,
