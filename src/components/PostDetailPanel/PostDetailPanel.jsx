@@ -707,9 +707,6 @@ export function PostDetailPanel({
         </div>
       </div>
       <div className={styles.commentComposerFooter}>
-        {!isDiscussionMode ? (
-          <div className={styles.commentComposerMeta}>Comparte tu opinión con la redacción.</div>
-        ) : null}
         <div className={styles.commentComposerActions}>
           {isDiscussionMode ? renderDiscussionToolbar() : null}
           <button
