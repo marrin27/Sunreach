@@ -234,18 +234,19 @@ export default function PostComments({
   };
 
   if (!activeComment) {
-   if (!hasComments) {
+    if (!hasComments) {
+      return (
+        <section className={styles.commentsSection} aria-label="Comentarios">
+          <p className={styles.commentEmpty}>No hay comentarios aún</p>
+        </section>
+      );
+    }
+
     return (
-      <section
-        className={styles.commentsSection}
-        aria-label="Comentarios"
-      >
-        <p className={styles.commentEmpty}>No hay comentarios aún</p>
+      <section className={`${styles.commentsSection} ${styles.commentThreadSection}`.trim()} aria-label="Comentarios">
+        <p className={styles.commentEmpty}>Selecciona un comentario para ver el hilo completo</p>
       </section>
     );
-  }
-
-  return null;
   }
 
   const reaction =
