@@ -132,19 +132,6 @@ export default function PostComments({
           }}
           onKeyDown={(e) => e.stopPropagation()}
         />
-        {typeof renderReactionButtons === "function"
-          ? renderReactionButtons({
-              reaction,
-              onLike: (event) => {
-                event.stopPropagation();
-                onCommentLike?.(comment.id);
-              },
-              onDislike: (event) => {
-                event.stopPropagation();
-                onCommentDislike?.(comment.id);
-              },
-            })
-          : null}
       </div>
     );
   };
@@ -161,24 +148,15 @@ export default function PostComments({
           showCount={false}
           onClick={() => onReplySelect?.({ commentId, replyId: reply.id })}
         />
-        {typeof renderReactionButtons === "function"
-          ? renderReactionButtons({
-              reaction,
-              onLike: (event) => {
-                event.stopPropagation();
-                onReplyLike?.(commentId, reply.id);
-              },
-              onDislike: (event) => {
-                event.stopPropagation();
-                onReplyDislike?.(commentId, reply.id);
-              },
-            })
-          : null}
       </div>
     );
   };
 
   const renderEvidenceAttachments = (comment) => {
+    if (comment?.mode !== "discursion") {
+      return null;
+    }
+
     const mediaItems = comment?.attachments?.media ?? [];
 
     if (!mediaItems.length) {
@@ -388,20 +366,22 @@ export default function PostComments({
             <span aria-hidden="true">·</span>
             <span className={styles.commentTime}>{activeComment.time ?? activeComment.relativeTime}</span>
             {activeComment.mode === "discursion" ? (
-              <TagChip
-                label={activeComment.intent === "refutar" ? "Refutación" : "Aclaración"}
-                variant="static"
-                size="sm"
-              />
-            ) : null}
-            {activeComment.attachmentCount ? (
-              <TagChip
-                label={`${activeComment.attachmentCount} adjunto${
-                  activeComment.attachmentCount === 1 ? "" : "s"
-                }`}
-                variant="mono"
-                size="sm"
-              />
+              <>
+                <TagChip
+                  label={activeComment.intent === "refutar" ? "Refutación" : "Aclaración"}
+                  variant="static"
+                  size="sm"
+                />
+                {activeComment.attachmentCount ? (
+                  <TagChip
+                    label={`${activeComment.attachmentCount} adjunto${
+                      activeComment.attachmentCount === 1 ? "" : "s"
+                    }`}
+                    variant="mono"
+                    size="sm"
+                  />
+                ) : null}
+              </>
             ) : null}
           </div>
           <p className={styles.commentText}>{activeComment.text}</p>
