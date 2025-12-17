@@ -571,9 +571,7 @@ export function PostDetailPanel({
       orderedComments.map((comment) => {
         const mergedReplies = replyCollections[comment.id] ?? comment.replies ?? [];
         const attachmentCount =
-          comment.mode === "discursion"
-            ? (comment.attachments?.media?.length ?? 0) + (comment.attachments?.links?.length ?? 0)
-            : 0;
+          (comment.attachments?.media?.length ?? 0) + (comment.attachments?.links?.length ?? 0);
 
         return {
           ...comment,

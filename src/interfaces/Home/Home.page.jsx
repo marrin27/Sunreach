@@ -612,16 +612,6 @@ export default function HomePage({
     setSelectedPostId(post?.id ?? null);
   };
 
-  const handleClosePostDetail = useCallback(() => {
-    setSelectedPostId(null);
-
-    const node = scrollContainerRef.current;
-    if (node) {
-      const targetScrollTop = latestScrollTopRef.current ?? 0;
-      node.scrollTo({ top: targetScrollTop, behavior: "auto" });
-    }
-  }, []);
-
   const handleAddMediaClick = (context) => {
     const target = fileInputRefs.current[context];
     target?.click();
@@ -1164,7 +1154,6 @@ export default function HomePage({
                   className={styles.feedDetail}
                   post={selectedPost}
                   backButtonAriaLabel="Volver al inicio"
-                  onBack={handleClosePostDetail}
                   onCreateComment={createPostComment}
                   onPostUpdate={handleDetailPostUpdate}
                   onOpenProfile={handleProfileOpen}
