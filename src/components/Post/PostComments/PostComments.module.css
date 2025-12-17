@@ -116,9 +116,14 @@
   align-items: flex-start;     /* Avatar y texto alineados arriba */
   gap: 12px;                   /* Separación fija avatar-texto */
   padding: 10px 14px;          /* Acolchado real de la tarjeta */
-  border-radius: 16px;         
+  border-radius: 16px;
   transition: background-color 0.18s ease;
   cursor: pointer;
+}
+
+.commentItemActive {
+  background-color: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.18);
 }
 
 .commentItem:hover {
