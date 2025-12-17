@@ -96,7 +96,11 @@ export default function PostComments({
 
   const activeComment = useMemo(() => {
     if (selectedComment) return selectedComment;
-    return comments.find((comment) => comment.id === selectedCommentId) ?? null;
+    if (selectedCommentId) {
+      return comments.find((comment) => comment.id === selectedCommentId) ?? null;
+    }
+
+    return comments[0] ?? null;
   }, [comments, selectedComment, selectedCommentId]);
 
   const repliesToRender =
@@ -216,6 +220,17 @@ export default function PostComments({
       </div>
     );
   };
+
+  if (!activeComment) {
+    return (
+      <section
+        className={`${styles.commentsSection} ${styles.commentThreadSection}`}
+        aria-label="Respuestas del comentario seleccionado"
+      >
+        <p className={styles.commentEmpty}>No hay comentarios aún</p>
+      </section>
+    );
+  }
 
   const reaction =
     resolvedCommentReactions[activeComment.id] ?? {
