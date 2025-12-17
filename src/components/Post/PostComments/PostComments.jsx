@@ -100,8 +100,11 @@ export default function PostComments({
       return comments.find((comment) => comment.id === selectedCommentId) ?? null;
     }
 
-    return comments[0] ?? null;
+    return null;
   }, [comments, selectedComment, selectedCommentId]);
+
+  const hasComments = comments.length > 0;
+
 
   const repliesToRender =
     selectedReplies.length > 0
@@ -185,7 +188,7 @@ export default function PostComments({
 
   const mediaItems = comment?.attachments?.media ?? [];
   const linkItems = comment?.attachments?.links ?? [];
-
+  
   if (!mediaItems.length && !linkItems.length) {
     return null;
   }
@@ -231,14 +234,18 @@ export default function PostComments({
   };
 
   if (!activeComment) {
+   if (!hasComments) {
     return (
       <section
-        className={`${styles.commentsSection} ${styles.commentThreadSection}`}
-        aria-label="Respuestas del comentario seleccionado"
+        className={styles.commentsSection}
+        aria-label="Comentarios"
       >
         <p className={styles.commentEmpty}>No hay comentarios aún</p>
       </section>
     );
+  }
+
+  return null;
   }
 
   const reaction =

@@ -305,8 +305,6 @@ export function PostDetailPanel({
     setIsAddingDiscussionLink((previous) => !previous);
   };
 
-  
-
   const handleInlineCommentSubmit = async (event, sourcePost) => {
     if (event?.preventDefault) {
       event.preventDefault();
