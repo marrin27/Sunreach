@@ -80,7 +80,6 @@ export function PostDetailPanel({
   const [discussionAttachments, setDiscussionAttachments] = useState({ media: [], links: [] });
   const [discussionError, setDiscussionError] = useState(false);
   const [isAddingDiscussionLink, setIsAddingDiscussionLink] = useState(false);
-  const [discussionLinkValue, setDiscussionLinkValue] = useState("");
   const [replyDrafts, setReplyDrafts] = useState({});
   const [localReplies, setLocalReplies] = useState({});
   const [commentReactions, setCommentReactions] = useState({});
@@ -116,7 +115,6 @@ export function PostDetailPanel({
     setDiscussionAttachments({ media: [], links: [] });
     setDiscussionError(false);
     setIsAddingDiscussionLink(false);
-    setDiscussionLinkValue("");
     setReplyDrafts({});
     setLocalReplies({});
     setCommentReactions({});
@@ -305,28 +303,9 @@ export function PostDetailPanel({
 
   const handleDiscussionLinkToggle = () => {
     setIsAddingDiscussionLink((previous) => !previous);
-    setDiscussionLinkValue("");
   };
 
-  const handleDiscussionLinkValueChange = (value) => {
-    setDiscussionLinkValue(value ?? "");
-  };
-
-  const handleDiscussionAttachmentRemove = (type, id) => {
-    setDiscussionAttachments((previous) => {
-      if (type === "media") {
-        return {
-          ...previous,
-          media: (previous.media ?? []).filter((item) => item.id !== id),
-        };
-      }
-
-      return {
-        ...previous,
-        links: (previous.links ?? []).filter((item) => item.id !== id),
-      };
-    });
-  };
+  
 
   const handleInlineCommentSubmit = async (event, sourcePost) => {
     if (event?.preventDefault) {
@@ -441,24 +420,6 @@ export function PostDetailPanel({
     }
   };
 
-  const handleAddDiscussionLink = () => {
-    const trimmedValue = discussionLinkValue.trim();
-    if (!trimmedValue) return;
-
-    const nextLink = {
-      id: `discussion-link-${Date.now()}-${discussionAttachments.links?.length ?? 0}`,
-      url: trimmedValue,
-      label: trimmedValue,
-    };
-
-    setDiscussionAttachments((previous) => ({
-      ...previous,
-      links: [...(previous.links ?? []), nextLink],
-    }));
-    setDiscussionLinkValue("");
-    setIsAddingDiscussionLink(false);
-    setDiscussionError(false);
-  };
 
   useEffect(() => {
     if (conversationMode !== "discursion") {
@@ -689,60 +650,6 @@ export function PostDetailPanel({
     </div>
   );
 
-  const renderDiscussionAttachments = () => {
-    const hasMedia = Array.isArray(discussionAttachments?.media) && discussionAttachments.media.length > 0;
-    const hasLinks = Array.isArray(discussionAttachments?.links) && discussionAttachments.links.length > 0;
-
-    if (!hasMedia && !hasLinks) return null;
-
-    return (
-      <div className={styles.discussionFields}>
-        {hasMedia ? (
-          <div className={styles.discussionMediaGrid}>
-            {discussionAttachments.media.map((item) => (
-              <figure key={item.id} className={styles.discussionMediaItem}>
-                {item.type === "video" ? (
-                  <video src={item.url} className={styles.discussionMedia} playsInline muted controls></video>
-                ) : (
-                  <img src={item.url} alt={item.name ?? "Adjunto"} className={styles.discussionMedia} />
-                )}
-                <button
-                  type="button"
-                  className={styles.discussionRemoveAttachment}
-                  onClick={() => handleDiscussionAttachmentRemove("media", item.id)}
-                  aria-label="Eliminar adjunto"
-                >
-                  <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                </button>
-              </figure>
-            ))}
-          </div>
-        ) : null}
-
-        {hasLinks ? (
-          <ul className={styles.discussionLinkList}>
-            {discussionAttachments.links.map((item) => (
-              <li key={item.id} className={styles.discussionLinkItem}>
-                <i className={`fa-solid fa-link ${styles.discussionLinkIcon}`} aria-hidden="true"></i>
-                <a href={item.url} target="_blank" rel="noreferrer" className={styles.discussionLinkText}>
-                  {item.label || item.url}
-                </a>
-                <button
-                  type="button"
-                  className={styles.discussionRemoveLink}
-                  onClick={() => handleDiscussionAttachmentRemove("links", item.id)}
-                  aria-label="Eliminar enlace"
-                >
-                  <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                </button>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </div>
-    );
-  };
-
   const renderCommentComposer = () => (
     <section className={styles.commentComposer} aria-label="Compositor de comentarios">
       <div className={styles.commentComposerBody}>
@@ -766,44 +673,6 @@ export function PostDetailPanel({
             ></textarea>
           </div>
 
-          {isDiscussionMode ? (
-            <div className={styles.discussionFields}>
-              {renderDiscussionToolbar()}
-              {isAddingDiscussionLink ? (
-                <div className={styles.discussionLinkInputRow}>
-                  <input
-                    type="url"
-                    value={discussionLinkValue}
-                    onChange={(event) => handleDiscussionLinkValueChange(event.target.value)}
-                    placeholder="Pega un enlace de evidencia"
-                  />
-                  <div className={styles.discussionLinkActions}>
-                    <button
-                      type="button"
-                      className={styles.discussionLinkCancel}
-                      onClick={handleDiscussionLinkToggle}
-                    >
-                      Cancelar
-                    </button>
-                    <button
-                      type="button"
-                      className={styles.discussionLinkConfirm}
-                      onClick={handleAddDiscussionLink}
-                      disabled={!discussionLinkValue.trim()}
-                    >
-                      Añadir
-                    </button>
-                  </div>
-                </div>
-              ) : null}
-              {renderDiscussionAttachments()}
-              {discussionError ? (
-                <p className={styles.discussionError} role="alert">
-                  Añade al menos una evidencia o enlace para publicar tu discusión.
-                </p>
-              ) : null}
-            </div>
-          ) : null}
         </div>
       </div>
       <div className={styles.commentComposerFooter}>

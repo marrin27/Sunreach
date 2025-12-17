@@ -179,7 +179,16 @@ export default function PostComments({
   };
 
   const renderEvidenceAttachments = (comment) => {
-    const mediaItems = comment?.attachments?.media ?? [];
+    if (comment?.mode !== "discursion") {
+    return null;
+  }
+
+  const mediaItems = comment?.attachments?.media ?? [];
+  const linkItems = comment?.attachments?.links ?? [];
+
+  if (!mediaItems.length && !linkItems.length) {
+    return null;
+  }
 
     if (!mediaItems.length) {
       return null;
