@@ -241,7 +241,7 @@ export default function HistorialPage({
         relatedReplyCount: relatedComment?.replies?.length ?? 0,
       };
     });
-  }, [activeTab, postsById]);
+  }, [activeTab, limitedHistoryComments, postsById]);
   const activePeople = useMemo(
     () => (activeTab === "personas" ? limitedHistoryPeople : []),
     [activeTab, limitedHistoryPeople]
