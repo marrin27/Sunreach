@@ -101,6 +101,8 @@
   justify-content: space-between;
   gap: 16px;
   border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  padding-bottom: 8px;
+  
 }
 
 .commentTitleGroup {
@@ -248,7 +250,6 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
   flex-wrap: wrap;
   padding: 2px var(--comment-composer-horizontal-padding) 8px var(--comment-composer-footer-offset);
   transition: padding-top 0.2s ease;
@@ -273,7 +274,7 @@
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.2s ease;
-  transform: translateY(-4px);
+  transform: translateY(-1px);
 }
 
 .commentComposer:hover .commentComposerFooter::before,
@@ -282,7 +283,7 @@
 }
 
 .commentComposerFocused .commentComposerFooter {
-  padding-top: 10px;
+  padding-top: 6px;
 }
 
 .commentComposerActions {
@@ -303,7 +304,7 @@
 .discussionToolbarActions {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
