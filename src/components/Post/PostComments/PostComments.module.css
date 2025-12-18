@@ -112,7 +112,6 @@
 
 .commentItem {
   display: flex;
-  background-color: rgba(248, 250, 252, 0.9);
   align-items: flex-start;     /* Avatar y texto alineados arriba */
   gap: 12px;                   /* Separación fija avatar-texto */
   padding: 10px 14px;          /* Acolchado real de la tarjeta */
