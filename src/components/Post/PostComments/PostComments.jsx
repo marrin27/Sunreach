@@ -219,6 +219,15 @@ export default function PostComments({
     return Array.isArray(comment.replies) ? comment.replies : [];
   };
 
+  const getReplyCount = (comment) => {
+    const repliesForCount =
+      activeCommentId === comment?.id && selectedReplies.length > 0
+        ? selectedReplies
+        : comment?.replies ?? [];
+
+    return repliesForCount.length;
+  };
+
   const handleCommentSelect = (commentId) => {
     if (!onSelectComment) return;
 
