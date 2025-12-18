@@ -5,7 +5,6 @@ import styles from "./PostDetailPanel.module.css";
 import CommentReactionButtons from "../Post/CommentReactionButtons";
 import { formatRelativeTime } from "../../shared/utils/date";
 import PostComments from "../Post/PostComments/PostComments";
-import commentStyles from "../Post/PostComments/PostComments.module.css";
 import { TabsNav } from "../TabsNav";
 import CommentActionButton from "../Post/CommentActionButton";
 
@@ -345,7 +344,7 @@ export function PostDetailPanel({
   };
 
   const handleCommentSelect = (commentId) => {
-    if (!commentId) {
+    if (!commentId || commentId === selectedCommentId) {
       setSelectedCommentId(null);
       return;
     }
@@ -659,197 +658,6 @@ export function PostDetailPanel({
 
   const commentComposerProps = commentThreadProps;
 
-  const renderCommentMeta = (comment) => (
-    <div className={commentStyles.commentMeta}>
-      <button
-        type="button"
-        className={commentStyles.commentDisplayNameButton}
-        onClick={(event) => {
-          event.stopPropagation();
-          onOpenProfile?.(comment);
-        }}
-        aria-label={`Abrir perfil de ${comment.displayName}`}
-      >
-        <span className={commentStyles.commentDisplayName}>{comment.displayName}</span>
-      </button>
-      {comment.isVerified ? (
-        <i className={`fa-solid fa-circle-check ${commentStyles.commentVerifiedIcon}`} aria-label="Cuenta verificada"></i>
-      ) : null}
-      <button
-        type="button"
-        className={commentStyles.commentHandleButton}
-        onClick={(event) => {
-          event.stopPropagation();
-          onOpenProfile?.(comment);
-        }}
-        aria-label={`Abrir perfil de ${comment.displayName}`}
-      >
-        <span className={commentStyles.commentHandle}>{comment.handle || formatMention(comment.handle, comment.displayName)}</span>
-      </button>
-      <span aria-hidden="true">·</span>
-      <span className={commentStyles.commentTime}>{comment.relativeTime ?? comment.time}</span>
-    </div>
-  );
-
-  const renderCommentAvatar = (comment) => {
-    const baseHandle = comment.handle?.replace(/^@/, "") ?? "";
-    const initials = (comment.initials || baseHandle.slice(0, 2) || comment.displayName?.slice(0, 2) || "??")
-      .toString()
-      .trim()
-      .slice(0, 2)
-      .toUpperCase();
-
-    return (
-      <div className={`${commentStyles.commentAvatar} ${commentStyles.commentAvatarButton}`.trim()} aria-hidden="true">
-        {comment.avatarUrl ? (
-          <img src={comment.avatarUrl} alt="" className={commentStyles.commentAvatarImage} loading="lazy" />
-        ) : (
-          <span className={commentStyles.commentAvatarInitials}>{initials}</span>
-        )}
-      </div>
-    );
-  };
-
-  const renderCommentActions = (comment) => {
-    const reaction =
-      commentReactions[comment.id] ?? {
-        likes: comment.likes ?? 0,
-        dislikes: comment.dislikes ?? 0,
-        liked: false,
-        disliked: false,
-      };
-
-      return (
-        <div className={commentStyles.commentActions}>
-          <CommentActionButton
-            icon="fa-regular fa-comment-dots"
-            activeIcon="fa-solid fa-comment-dots"
-          label={`Respuestas (${comment.replies?.length ?? 0})`}
-          title={`Respuestas (${comment.replies?.length ?? 0})`}
-          count={comment.replies?.length ?? 0}
-          isActive={selectedCommentId === comment.id}
-          onClick={(event) => {
-            event.stopPropagation();
-            handleCommentSelect(comment.id);
-          }}
-        />
-        {renderReactionButtons({
-          reaction,
-          onLike: (event) => {
-            event.stopPropagation();
-            toggleCommentReaction(comment.id, "like");
-          },
-          onDislike: (event) => {
-            event.stopPropagation();
-            toggleCommentReaction(comment.id, "dislike");
-          },
-        })}
-      </div>
-    );
-  };
-
-  const renderCommentMedia = (comment) => {
-    const mediaItems = comment.mediaItems ?? mapCommentMediaItems(comment);
-    if (!mediaItems.length) return null;
-
-    if (mediaItems.length === 1) {
-      const item = mediaItems[0];
-      return (
-        <div className={commentStyles.commentMedia} data-count="1">
-          <figure className={`${commentStyles.commentMediaItem} ${commentStyles.commentMediaSingle}`.trim()}>
-            {item.type === "video" ? (
-              <video
-                src={item.url}
-                className={commentStyles.commentMediaVisual}
-                controls
-                playsInline
-                muted
-              ></video>
-            ) : (
-              <img
-                src={item.url}
-                alt={item.alt ?? "Contenido relacionado con el comentario"}
-                className={commentStyles.commentMediaVisual}
-                loading="lazy"
-              />
-            )}
-          </figure>
-        </div>
-      );
-    }
-
-    const gridClassName = `${commentStyles.commentMediaGrid} ${
-      mediaItems.length === 3 ? commentStyles.commentMediaGridThree : ""
-    }`.trim();
-
-    return (
-      <div className={commentStyles.commentMedia} data-count={mediaItems.length}>
-        <div className={gridClassName} data-count={mediaItems.length}>
-          {mediaItems.map((item) => (
-            <figure key={item.id ?? item.url} className={commentStyles.commentMediaItem}>
-              {item.type === "video" ? (
-                <video
-                  src={item.url}
-                  className={commentStyles.commentMediaVisual}
-                  controls
-                  playsInline
-                  muted
-                ></video>
-              ) : (
-                <img
-                  src={item.url}
-                  alt={item.alt ?? "Contenido relacionado con el comentario"}
-                  className={commentStyles.commentMediaVisual}
-                  loading="lazy"
-                />
-              )}
-            </figure>
-          ))}
-        </div>
-      </div>
-    );
-  };
-
-  const renderCommentList = () => {
-    if (!preparedComments.length) {
-      return (
-        <section className={`${commentStyles.commentsSection} ${commentStyles.commentListSection}`.trim()} aria-label="Comentarios">
-          <p className={commentStyles.commentEmpty}>No hay comentarios aún</p>
-        </section>
-      );
-    }
-
-    return (
-      <section className={`${commentStyles.commentsSection} ${commentStyles.commentListSection}`.trim()} aria-label="Comentarios">
-        <div className={commentStyles.commentListWrapper}>
-          <ul className={commentStyles.commentList}>
-            {preparedComments.map((comment) => {
-              const isActive = selectedCommentId === comment.id;
-              return (
-                <li key={comment.id}>
-                  <button
-                    type="button"
-                    className={`${commentStyles.commentItem} ${isActive ? commentStyles.commentItemActive : ""}`.trim()}
-                    onClick={() => handleCommentSelect(comment.id)}
-                    aria-pressed={isActive}
-                  >
-                    {renderCommentAvatar(comment)}
-                    <div className={commentStyles.commentBody}>
-                      {renderCommentMeta(comment)}
-                      <p className={commentStyles.commentText}>{comment.text}</p>
-                      {renderCommentMedia(comment)}
-                      {renderCommentActions(comment)}
-                    </div>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
-    );
-  };
-
   const renderConversationHeader = () => (
     <div className={styles.commentsHeader}>
       <div className={styles.commentTitleGroup}>
@@ -1016,7 +824,6 @@ export function PostDetailPanel({
           <div className={styles.postDetailComments}>
             {renderConversationHeader()}
             {renderCommentComposer()}
-            {renderCommentList()}
             <PostComments {...commentThreadProps} />
           </div>
         </div>
