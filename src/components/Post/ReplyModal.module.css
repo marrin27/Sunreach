@@ -1,0 +1,135 @@
+.replyModal {
+  max-width: 720px;
+  width: 100%;
+}
+
+.replyPreview {
+  padding: 12px 14px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.replyPreviewMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: #475569;
+  font-size: 0.92rem;
+}
+
+.replyPreviewAuthor {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.replyPreviewHandle {
+  color: #475569;
+}
+
+.replyPreviewTime {
+  color: #64748b;
+}
+
+.replyPreviewText {
+  margin: 0;
+  color: #0f172a;
+  line-height: 1.5;
+}
+
+.replyComposer {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.replyComposerModes {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.replyModeButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #ffffff;
+  color: #0f172a;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.replyModeButtonActive {
+  background-color: rgba(37, 99, 235, 0.12);
+  border-color: rgba(37, 99, 235, 0.32);
+  color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
+}
+
+.replyComposerTextarea {
+  width: 100%;
+  min-height: 140px;
+  resize: vertical;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  font: inherit;
+  color: inherit;
+}
+
+.replyComposerTextarea:focus-visible {
+  outline: none;
+  border-color: rgba(37, 99, 235, 0.4);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
+}
+
+.replyComposerActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.replyCancel {
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #ffffff;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+.replyCancel:hover,
+.replyCancel:focus-visible {
+  background-color: rgba(15, 23, 42, 0.05);
+  outline: none;
+}
+
+.replySubmit {
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: none;
+  background: var(--button-primary-gradient, #2563eb);
+  color: var(--button-primary-text-color, #ffffff);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.replySubmit:hover,
+.replySubmit:focus-visible {
+  background-color: #1d4ed8;
+  outline: none;
+}
+
+.replySubmitDisabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
