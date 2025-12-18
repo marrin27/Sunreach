@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Post } from "../Post";
 import IconButton from "../IconButton";
 import styles from "./PostDetailPanel.module.css";
@@ -91,11 +91,11 @@ export function PostDetailPanel({
 
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
 
-  const persistScrollPosition = () => {
+  const persistScrollPosition = useCallback(() => {
     const el = scrollRef.current;
     if (!el) return;
     sessionStorage.setItem(scrollKey, String(el.scrollTop ?? 0));
-  };
+  }, [scrollKey]);
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -112,7 +112,7 @@ export function PostDetailPanel({
     return () => {
       persistScrollPosition();
     };
-  }, [scrollKey]);
+  }, [persistScrollPosition, scrollKey]);
 
   useLayoutEffect(() => {
     const node = containerRef.current;
