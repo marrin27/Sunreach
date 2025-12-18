@@ -280,6 +280,13 @@
   outline: none;
 }
 
+.commentFooter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
 .commentActions {
   display: flex;
   align-items: center;
@@ -329,6 +336,96 @@
 /* ========================================
    Comment thread view
    ======================================== */
+.commentInlineThread {
+  margin-left: 52px;
+  padding-left: 12px;
+  border-left: 2px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.commentThreadToolbar {
+  position: sticky;
+  top: calc(var(--post-detail-sticky-offset, 0) + 4px);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  background: linear-gradient(
+    135deg,
+    rgba(248, 250, 252, 0.96),
+    rgba(255, 255, 255, 0.96)
+  );
+  backdrop-filter: blur(6px);
+}
+
+.commentThreadLabel {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.commentThreadCloseButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.commentThreadCloseButton:hover,
+.commentThreadCloseButton:focus-visible {
+  background-color: rgba(37, 99, 235, 0.08);
+  color: #2563eb;
+  border-color: rgba(37, 99, 235, 0.32);
+  outline: none;
+}
+
+.commentReplyList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.commentReplyListItem {
+  display: flex;
+}
+
+.commentReplyItem {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background-color: rgba(248, 250, 252, 0.88);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.commentReplyBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.commentReplyAvatar {
+  width: 40px;
+  height: 40px;
+}
+
 .commentThreadSection {
   position: relative;
   display: flex;
