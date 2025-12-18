@@ -337,12 +337,12 @@
    Comment thread view
    ======================================== */
 .commentInlineThread {
-  margin-left: 52px;
-  padding-left: 12px;
-  border-left: 2px solid rgba(15, 23, 42, 0.08);
+  margin-left: 36px;
+  padding-left: 8px;
+  border-left: 1px solid rgba(15, 23, 42, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .commentThreadToolbar {
@@ -393,7 +393,7 @@
 .commentReplyList {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -409,9 +409,6 @@
   align-items: flex-start;
   gap: 12px;
   padding: 10px 12px;
-  border-radius: 16px;
-  background-color: rgba(248, 250, 252, 0.88);
-  border: 1px solid rgba(15, 23, 42, 0.08);
 }
 
 .commentReplyBody {

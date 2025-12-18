@@ -3,7 +3,6 @@ import { useMemo } from "react";
 import CommentActionButton from "../CommentActionButton";
 
 import styles from "./PostComments.module.css";
-import { formatNumber } from "../../../shared/utils/date";
 
 function combineClassNames(...classes) {
   return classes.filter(Boolean).join(" ");
@@ -232,7 +231,6 @@ export default function PostComments({
   };
 
   const renderCommentActions = (comment, reaction, isThreadActive) => {
-    const totalReplies = getRepliesForComment(comment).length || comment.replies?.length || 0;
 
     return (
       <div className={styles.commentActions}>
@@ -240,9 +238,7 @@ export default function PostComments({
           isActive={isThreadActive}
           icon="fa-regular fa-comment-dots"
           activeIcon="fa-solid fa-comment-dots"
-          label={`Respuestas (${formatNumber(totalReplies)})`}
-          title={`Respuestas (${formatNumber(totalReplies)})`}
-          count={totalReplies}
+          showCount={false}
           onClick={(e) => {
             e.stopPropagation();
             handleCommentSelect(comment.id);
@@ -385,23 +381,6 @@ export default function PostComments({
 
   const renderInlineReplies = (comment, replies) => (
     <div className={styles.commentInlineThread} aria-label={`Respuestas a ${comment.displayName}`}>
-      <div className={styles.commentThreadToolbar}>
-        <span className={styles.commentThreadLabel}>
-          {replies.length ? `${formatNumber(replies.length)} respuestas` : "Sin respuestas"}
-        </span>
-        <button
-          type="button"
-          className={styles.commentThreadCloseButton}
-          onClick={(event) => {
-            event.stopPropagation();
-            handleCommentSelect(null);
-          }}
-        >
-          <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-          <span>Cerrar hilo</span>
-        </button>
-      </div>
-
       {replies.length ? (
         <ul className={styles.commentReplyList}>
           {replies.map((reply) => {
