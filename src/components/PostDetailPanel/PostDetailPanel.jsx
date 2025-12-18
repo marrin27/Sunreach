@@ -6,7 +6,6 @@ import CommentReactionButtons from "../Post/CommentReactionButtons";
 import { formatRelativeTime } from "../../shared/utils/date";
 import PostComments from "../Post/PostComments/PostComments";
 import { TabsNav } from "../TabsNav";
-import CommentActionButton from "../Post/CommentActionButton";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL =
