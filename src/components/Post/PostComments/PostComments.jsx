@@ -247,8 +247,8 @@ export default function PostComments({
           isActive={isThreadActive}
           icon="fa-regular fa-comment-dots"
           activeIcon="fa-solid fa-comment-dots"
-          count={getReplyCount(comment)}
           label={isThreadActive ? "Cerrar hilo de respuestas" : "Abrir hilo de respuestas"}
+          showCount={false}
           onClick={(e) => {
             e.stopPropagation();
             handleCommentSelect(comment.id);
@@ -390,25 +390,8 @@ export default function PostComments({
   };
 
   const renderInlineReplies = (comment, replies) => {
-    const totalReplies = replies.length;
-    const threadLabel = totalReplies === 1 ? "1 respuesta" : `${totalReplies} respuestas`;
-
     return (
       <div className={styles.commentInlineThread} aria-label={`Respuestas a ${comment.displayName}`}>
-        <div className={styles.commentThreadToolbar}>
-          <span className={styles.commentThreadLabel}>{threadLabel}</span>
-          <button
-            type="button"
-            className={styles.commentThreadCloseButton}
-            onClick={(event) => {
-              event.stopPropagation();
-              handleCommentSelect(null);
-            }}
-          >
-            <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-            <span>Ocultar hilo</span>
-          </button>
-        </div>
         {replies.length ? (
           <ul className={styles.commentReplyList}>
             {replies.map((reply) => {
@@ -447,6 +430,18 @@ export default function PostComments({
         ) : (
           <p className={styles.commentEmpty}>No hay respuestas aún</p>
         )}
+        <button
+          type="button"
+          className={styles.commentThreadFloatingClose}
+          onClick={(event) => {
+            event.stopPropagation();
+            handleCommentSelect(null);
+          }}
+          aria-label="Cerrar hilo de respuestas"
+        >
+          <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+          <span>Cerrar hilo</span>
+        </button>
       </div>
     );
   };
