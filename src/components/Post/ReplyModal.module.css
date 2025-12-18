@@ -1,5 +1,3 @@
-@import "../PostComments/PostComments.module.css";
-
 .replyModalSurface {
   width: min(880px, 100%);
   max-height: calc(100vh - 120px);
