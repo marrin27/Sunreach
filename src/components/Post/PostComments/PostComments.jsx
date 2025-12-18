@@ -219,6 +219,15 @@ export default function PostComments({
     return Array.isArray(comment.replies) ? comment.replies : [];
   };
 
+  const getReplyCount = (comment) => {
+    const repliesForCount =
+      activeCommentId === comment?.id && selectedReplies.length > 0
+        ? selectedReplies
+        : comment?.replies ?? [];
+
+    return repliesForCount.length;
+  };
+
   const handleCommentSelect = (commentId) => {
     if (!onSelectComment) return;
 
@@ -238,8 +247,8 @@ export default function PostComments({
           isActive={isThreadActive}
           icon="fa-regular fa-comment-dots"
           activeIcon="fa-solid fa-comment-dots"
+          count={getReplyCount(comment)}
           label={isThreadActive ? "Cerrar hilo de respuestas" : "Abrir hilo de respuestas"}
-          showCount={false}
           onClick={(e) => {
             e.stopPropagation();
             handleCommentSelect(comment.id);

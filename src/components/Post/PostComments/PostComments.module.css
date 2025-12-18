@@ -118,6 +118,7 @@
   border-radius: 16px;
   transition: background-color 0.18s ease;
   cursor: pointer;
+  width: 100%;
 }
 
 .commentItemActive {
