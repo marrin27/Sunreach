@@ -1,7 +1,6 @@
 import { useMemo } from "react";
 
 import IconButton from "../../IconButton";
-import TagChip from "../../TagChip";
 import CommentActionButton from "../CommentActionButton";
 
 import styles from "./PostComments.module.css";
@@ -105,6 +104,110 @@ export default function PostComments({
 
   const hasComments = comments.length > 0;
 
+  const mapCommentMediaItems = (comment) => {
+    if (!comment) return [];
+
+    const mediaSources = [];
+
+    if (comment.media) {
+      const mediaUrl = typeof comment.media === "string" ? comment.media : comment.media.url;
+      if (mediaUrl) {
+        mediaSources.push({
+          id: `${comment.id ?? "comment"}-media-main`,
+          url: mediaUrl,
+          alt: comment.media?.alt ?? "Contenido relacionado con el comentario",
+          type: comment.media?.type ?? "image",
+          poster: comment.media?.poster ?? comment.media?.thumbnail ?? comment.media?.previewUrl,
+        });
+      }
+    }
+
+    if (Array.isArray(comment.attachments?.media)) {
+      comment.attachments.media.forEach((item, index) => {
+        const url =
+          (typeof item === "string" && item) ||
+          item?.url ||
+          item?.previewUrl ||
+          item?.src ||
+          item?.thumbnail;
+
+        if (!url) return;
+
+        mediaSources.push({
+          id: item?.id ?? `${comment.id ?? "comment"}-attachment-${index}`,
+          url,
+          alt: item?.alt ?? "Contenido relacionado con el comentario",
+          type: item?.type ?? "image",
+          poster: item?.poster ?? item?.thumbnail ?? item?.previewUrl,
+        });
+      });
+    }
+
+    return mediaSources;
+  };
+
+  const renderCommentMedia = (comment) => {
+    const mediaItems = comment?.mediaItems ?? mapCommentMediaItems(comment);
+    if (!mediaItems.length) return null;
+
+    if (mediaItems.length === 1) {
+      const item = mediaItems[0];
+      return (
+        <div className={styles.commentMedia} data-count="1">
+          <figure className={`${styles.commentMediaItem} ${styles.commentMediaSingle}`.trim()}>
+            {item.type === "video" ? (
+              <video
+                src={item.url}
+                className={styles.commentMediaVisual}
+                controls
+                playsInline
+                muted
+              ></video>
+            ) : (
+              <img
+                src={item.url}
+                alt={item.alt ?? "Contenido relacionado con el comentario"}
+                className={styles.commentMediaVisual}
+                loading="lazy"
+              />
+            )}
+          </figure>
+        </div>
+      );
+    }
+
+    const gridClassName = `${styles.commentMediaGrid} ${
+      mediaItems.length === 3 ? styles.commentMediaGridThree : ""
+    }`.trim();
+
+    return (
+      <div className={styles.commentMedia} data-count={mediaItems.length}>
+        <div className={gridClassName} data-count={mediaItems.length}>
+          {mediaItems.map((item) => (
+            <figure key={item.id ?? item.url} className={styles.commentMediaItem}>
+              {item.type === "video" ? (
+                <video
+                  src={item.url}
+                  className={styles.commentMediaVisual}
+                  controls
+                  playsInline
+                  muted
+                ></video>
+              ) : (
+                <img
+                  src={item.url}
+                  alt={item.alt ?? "Contenido relacionado con el comentario"}
+                  className={styles.commentMediaVisual}
+                  loading="lazy"
+                />
+              )}
+            </figure>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
 
   const repliesToRender =
     selectedReplies.length > 0
@@ -181,71 +284,22 @@ export default function PostComments({
     );
   };
 
-  const renderEvidenceAttachments = (comment) => {
-    if (comment?.mode !== "discursion") {
-    return null;
-  }
+  const renderEvidenceAttachments = (comment) => renderCommentMedia(comment);
 
-  const mediaItems = comment?.attachments?.media ?? [];
-  const linkItems = comment?.attachments?.links ?? [];
-  
-  if (!mediaItems.length && !linkItems.length) {
-    return null;
-  }
-
-    if (!mediaItems.length) {
-      return null;
+  if (!activeComment) {
+    if (!hasComments) {
+      return (
+        <section className={styles.commentsSection} aria-label="Comentarios">
+          <p className={styles.commentEmpty}>No hay comentarios aún</p>
+        </section>
+      );
     }
 
     return (
-      <div className={styles.commentEvidence}>
-        <div
-          className={`${styles.commentEvidenceMedia} ${
-            mediaItems.length > 1 ? styles.commentEvidenceMediaGrid : ""
-          }`.trim()}
-          data-count={mediaItems.length}
-        >
-          {mediaItems.map((item) => (
-            <figure key={item.id ?? item.url} className={styles.commentEvidenceMediaItem}>
-              {item.type === "video" ? (
-                <video
-                  src={item.url}
-                  className={styles.commentEvidenceVisual}
-                  controls
-                  playsInline
-                  muted
-                ></video>
-              ) : (
-                <img
-                  src={item.url}
-                  alt={item.alt ?? "Adjunto multimedia"}
-                  className={styles.commentEvidenceVisual}
-                  loading="lazy"
-                />
-              )}
-              {item.alt ? (
-                <figcaption className={styles.commentEvidenceCaption}>{item.alt}</figcaption>
-              ) : null}
-            </figure>
-          ))}
-        </div>
-      </div>
-    );
-  };
-
-  if (!activeComment) {
-   if (!hasComments) {
-    return (
-      <section
-        className={styles.commentsSection}
-        aria-label="Comentarios"
-      >
-        <p className={styles.commentEmpty}>No hay comentarios aún</p>
+      <section className={`${styles.commentsSection} ${styles.commentThreadSection}`.trim()} aria-label="Comentarios">
+        <p className={styles.commentEmpty}>Selecciona un comentario para ver el hilo completo</p>
       </section>
     );
-  }
-
-  return null;
   }
 
   const reaction =
@@ -399,26 +453,12 @@ export default function PostComments({
               }}
               aria-label={`Abrir perfil de ${activeComment.displayName}`}
             >
-              <span className={styles.commentHandle}>{activeComment.handle}</span>
+              <span className={styles.commentHandle}>
+                {activeComment.handle || formatMention(activeComment.handle, activeComment.displayName)}
+              </span>
             </button>
             <span aria-hidden="true">·</span>
             <span className={styles.commentTime}>{activeComment.time ?? activeComment.relativeTime}</span>
-            {activeComment.mode === "discursion" ? (
-              <TagChip
-                label={activeComment.intent === "refutar" ? "Refutación" : "Aclaración"}
-                variant="static"
-                size="sm"
-              />
-            ) : null}
-            {activeComment.attachmentCount ? (
-              <TagChip
-                label={`${activeComment.attachmentCount} adjunto${
-                  activeComment.attachmentCount === 1 ? "" : "s"
-                }`}
-                variant="mono"
-                size="sm"
-              />
-            ) : null}
           </div>
           <p className={styles.commentText}>{activeComment.text}</p>
           {renderEvidenceAttachments(activeComment)}

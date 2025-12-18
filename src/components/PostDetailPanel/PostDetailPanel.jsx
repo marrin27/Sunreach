@@ -5,7 +5,9 @@ import styles from "./PostDetailPanel.module.css";
 import CommentReactionButtons from "../Post/CommentReactionButtons";
 import { formatRelativeTime } from "../../shared/utils/date";
 import PostComments from "../Post/PostComments/PostComments";
+import commentStyles from "../Post/PostComments/PostComments.module.css";
 import { TabsNav } from "../TabsNav";
+import CommentActionButton from "../Post/CommentActionButton";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL =
@@ -84,27 +86,33 @@ export function PostDetailPanel({
   const [localReplies, setLocalReplies] = useState({});
   const [commentReactions, setCommentReactions] = useState({});
   const [replyReactions, setReplyReactions] = useState({});
+  const [isComposerFocused, setIsComposerFocused] = useState(false);
   const scrollRef = useRef(null);
 
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
 
-  useEffect(() => {
-  const el = scrollRef.current;
-  if (!el) return;
-
-  const saved = sessionStorage.getItem(scrollKey);
-  if (saved !== null) {
-    const y = Number(saved);
-    if (!Number.isNaN(y)) {
-      el.scrollTop = y;
-    }
-  }
-
-  return () => {
+  const persistScrollPosition = () => {
+    const el = scrollRef.current;
+    if (!el) return;
     sessionStorage.setItem(scrollKey, String(el.scrollTop ?? 0));
   };
-}, [scrollKey]);
 
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+
+    const saved = sessionStorage.getItem(scrollKey);
+    if (saved !== null) {
+      const y = Number(saved);
+      if (!Number.isNaN(y)) {
+        el.scrollTop = y;
+      }
+    }
+
+    return () => {
+      persistScrollPosition();
+    };
+  }, [scrollKey]);
 
   useLayoutEffect(() => {
     const node = containerRef.current;
@@ -140,6 +148,7 @@ export function PostDetailPanel({
     setLocalReplies({});
     setCommentReactions({});
     setReplyReactions({});
+    setIsComposerFocused(false);
   }, [post]);
 
   useEffect(() => {
@@ -264,6 +273,48 @@ export function PostDetailPanel({
     });
   };
 
+  const mapCommentMediaItems = (comment) => {
+    if (!comment) return [];
+
+    const mediaSources = [];
+
+    if (comment.media) {
+      const mediaUrl = typeof comment.media === "string" ? comment.media : comment.media.url;
+      if (mediaUrl) {
+        mediaSources.push({
+          id: `${comment.id ?? "comment"}-media-main`,
+          url: mediaUrl,
+          alt: comment.media?.alt ?? "Contenido relacionado con el comentario",
+          type: comment.media?.type ?? "image",
+          poster: comment.media?.poster ?? comment.media?.thumbnail ?? comment.media?.previewUrl,
+        });
+      }
+    }
+
+    if (Array.isArray(comment.attachments?.media)) {
+      comment.attachments.media.forEach((item, index) => {
+        const url =
+          (typeof item === "string" && item) ||
+          item?.url ||
+          item?.previewUrl ||
+          item?.src ||
+          item?.thumbnail;
+
+        if (!url) return;
+
+        mediaSources.push({
+          id: item?.id ?? `${comment.id ?? "comment"}-attachment-${index}`,
+          url,
+          alt: item?.alt ?? "Contenido relacionado con el comentario",
+          type: item?.type ?? "image",
+          poster: item?.poster ?? item?.thumbnail ?? item?.previewUrl,
+        });
+      });
+    }
+
+    return mediaSources;
+  };
+
   const updateReplyDraftForTarget = (commentId, value, target) => {
     const normalizedValue = normalizeReplyDraft(value, target);
     const targetKey = buildReplyTargetKey(target);
@@ -305,22 +356,23 @@ export function PostDetailPanel({
     setSelectedCommentId(commentId);
   };
 
-   const handleBackClick = () => {
-  // 1) Intenta volver “bien” (lo controla el padre)
-  if (typeof onBack === "function") {
-    onBack(currentPost);
-    return;
-  }
+  const handleBackClick = () => {
+    persistScrollPosition();
+    // 1) Intenta volver “bien” (lo controla el padre)
+    if (typeof onBack === "function") {
+      onBack(currentPost);
+      return;
+    }
 
-  // 2) Fallback: vuelve con el historial del navegador
-  if (window.history.length > 1) {
-    window.history.back();
-    return;
-  }
+    // 2) Fallback: vuelve con el historial del navegador
+    if (window.history.length > 1) {
+      window.history.back();
+      return;
+    }
 
-  // 3) Último fallback: ir al inicio del sitio (evita quedarse muerto)
-  window.location.assign("/");
-};
+    // 3) Último fallback: ir al inicio del sitio (evita quedarse muerto)
+    window.location.assign("/");
+  };
 
 
   const handleConversationModeToggle = () => {
@@ -564,11 +616,16 @@ export function PostDetailPanel({
         const mergedReplies = replyCollections[comment.id] ?? comment.replies ?? [];
         const attachmentCount =
           (comment.attachments?.media?.length ?? 0) + (comment.attachments?.links?.length ?? 0);
+        const relativeTime = comment.relativeTime ?? comment.time ?? formatRelativeTime(comment.postedAt);
+        const displayTime = comment.time ?? relativeTime;
 
         return {
           ...comment,
           replies: mergedReplies,
           attachmentCount,
+          mediaItems: mapCommentMediaItems(comment),
+          relativeTime,
+          time: displayTime,
         };
       }),
     [orderedComments, replyCollections]
@@ -581,7 +638,7 @@ export function PostDetailPanel({
 
   const shouldRenderContent = Boolean(currentPost);
   const containerClassName = [styles.postDetail, className].filter(Boolean).join(" ");
-  const commentListProps = shouldRenderContent
+  const commentThreadProps = shouldRenderContent
     ? {
         comments: preparedComments,
         selectedCommentId,
@@ -600,7 +657,198 @@ export function PostDetailPanel({
       }
     : {};
 
-  const commentComposerProps = commentListProps;
+  const commentComposerProps = commentThreadProps;
+
+  const renderCommentMeta = (comment) => (
+    <div className={commentStyles.commentMeta}>
+      <button
+        type="button"
+        className={commentStyles.commentDisplayNameButton}
+        onClick={(event) => {
+          event.stopPropagation();
+          onOpenProfile?.(comment);
+        }}
+        aria-label={`Abrir perfil de ${comment.displayName}`}
+      >
+        <span className={commentStyles.commentDisplayName}>{comment.displayName}</span>
+      </button>
+      {comment.isVerified ? (
+        <i className={`fa-solid fa-circle-check ${commentStyles.commentVerifiedIcon}`} aria-label="Cuenta verificada"></i>
+      ) : null}
+      <button
+        type="button"
+        className={commentStyles.commentHandleButton}
+        onClick={(event) => {
+          event.stopPropagation();
+          onOpenProfile?.(comment);
+        }}
+        aria-label={`Abrir perfil de ${comment.displayName}`}
+      >
+        <span className={commentStyles.commentHandle}>{comment.handle || formatMention(comment.handle, comment.displayName)}</span>
+      </button>
+      <span aria-hidden="true">·</span>
+      <span className={commentStyles.commentTime}>{comment.relativeTime ?? comment.time}</span>
+    </div>
+  );
+
+  const renderCommentAvatar = (comment) => {
+    const baseHandle = comment.handle?.replace(/^@/, "") ?? "";
+    const initials = (comment.initials || baseHandle.slice(0, 2) || comment.displayName?.slice(0, 2) || "??")
+      .toString()
+      .trim()
+      .slice(0, 2)
+      .toUpperCase();
+
+    return (
+      <div className={`${commentStyles.commentAvatar} ${commentStyles.commentAvatarButton}`.trim()} aria-hidden="true">
+        {comment.avatarUrl ? (
+          <img src={comment.avatarUrl} alt="" className={commentStyles.commentAvatarImage} loading="lazy" />
+        ) : (
+          <span className={commentStyles.commentAvatarInitials}>{initials}</span>
+        )}
+      </div>
+    );
+  };
+
+  const renderCommentActions = (comment) => {
+    const reaction =
+      commentReactions[comment.id] ?? {
+        likes: comment.likes ?? 0,
+        dislikes: comment.dislikes ?? 0,
+        liked: false,
+        disliked: false,
+      };
+
+      return (
+        <div className={commentStyles.commentActions}>
+          <CommentActionButton
+            icon="fa-regular fa-comment-dots"
+            activeIcon="fa-solid fa-comment-dots"
+          label={`Respuestas (${comment.replies?.length ?? 0})`}
+          title={`Respuestas (${comment.replies?.length ?? 0})`}
+          count={comment.replies?.length ?? 0}
+          isActive={selectedCommentId === comment.id}
+          onClick={(event) => {
+            event.stopPropagation();
+            handleCommentSelect(comment.id);
+          }}
+        />
+        {renderReactionButtons({
+          reaction,
+          onLike: (event) => {
+            event.stopPropagation();
+            toggleCommentReaction(comment.id, "like");
+          },
+          onDislike: (event) => {
+            event.stopPropagation();
+            toggleCommentReaction(comment.id, "dislike");
+          },
+        })}
+      </div>
+    );
+  };
+
+  const renderCommentMedia = (comment) => {
+    const mediaItems = comment.mediaItems ?? mapCommentMediaItems(comment);
+    if (!mediaItems.length) return null;
+
+    if (mediaItems.length === 1) {
+      const item = mediaItems[0];
+      return (
+        <div className={commentStyles.commentMedia} data-count="1">
+          <figure className={`${commentStyles.commentMediaItem} ${commentStyles.commentMediaSingle}`.trim()}>
+            {item.type === "video" ? (
+              <video
+                src={item.url}
+                className={commentStyles.commentMediaVisual}
+                controls
+                playsInline
+                muted
+              ></video>
+            ) : (
+              <img
+                src={item.url}
+                alt={item.alt ?? "Contenido relacionado con el comentario"}
+                className={commentStyles.commentMediaVisual}
+                loading="lazy"
+              />
+            )}
+          </figure>
+        </div>
+      );
+    }
+
+    const gridClassName = `${commentStyles.commentMediaGrid} ${
+      mediaItems.length === 3 ? commentStyles.commentMediaGridThree : ""
+    }`.trim();
+
+    return (
+      <div className={commentStyles.commentMedia} data-count={mediaItems.length}>
+        <div className={gridClassName} data-count={mediaItems.length}>
+          {mediaItems.map((item) => (
+            <figure key={item.id ?? item.url} className={commentStyles.commentMediaItem}>
+              {item.type === "video" ? (
+                <video
+                  src={item.url}
+                  className={commentStyles.commentMediaVisual}
+                  controls
+                  playsInline
+                  muted
+                ></video>
+              ) : (
+                <img
+                  src={item.url}
+                  alt={item.alt ?? "Contenido relacionado con el comentario"}
+                  className={commentStyles.commentMediaVisual}
+                  loading="lazy"
+                />
+              )}
+            </figure>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
+  const renderCommentList = () => {
+    if (!preparedComments.length) {
+      return (
+        <section className={`${commentStyles.commentsSection} ${commentStyles.commentListSection}`.trim()} aria-label="Comentarios">
+          <p className={commentStyles.commentEmpty}>No hay comentarios aún</p>
+        </section>
+      );
+    }
+
+    return (
+      <section className={`${commentStyles.commentsSection} ${commentStyles.commentListSection}`.trim()} aria-label="Comentarios">
+        <div className={commentStyles.commentListWrapper}>
+          <ul className={commentStyles.commentList}>
+            {preparedComments.map((comment) => {
+              const isActive = selectedCommentId === comment.id;
+              return (
+                <li key={comment.id}>
+                  <button
+                    type="button"
+                    className={`${commentStyles.commentItem} ${isActive ? commentStyles.commentItemActive : ""}`.trim()}
+                    onClick={() => handleCommentSelect(comment.id)}
+                    aria-pressed={isActive}
+                  >
+                    {renderCommentAvatar(comment)}
+                    <div className={commentStyles.commentBody}>
+                      {renderCommentMeta(comment)}
+                      <p className={commentStyles.commentText}>{comment.text}</p>
+                      {renderCommentMedia(comment)}
+                      {renderCommentActions(comment)}
+                    </div>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+    );
+  };
 
   const renderConversationHeader = () => (
     <div className={styles.commentsHeader}>
@@ -635,27 +883,6 @@ export function PostDetailPanel({
 
   const renderDiscussionToolbar = () => (
     <div className={styles.discussionToolbar}>
-      {isDiscussionMode ? (
-        <div className={styles.discussionToggleGroup}>
-          {DISCUSSION_INTENT_OPTIONS.map((option) => {
-            const isActive = option.id === discussionIntent;
-            return (
-              <button
-                key={option.id}
-                type="button"
-                className={`${styles.discussionSwitchButton} ${
-                  isActive ? styles.discussionSwitchButtonActive : ""
-                }`.trim()}
-                onClick={() => setDiscussionIntent(option.id)}
-              >
-                <i className={option.icon} aria-hidden="true"></i>
-                <span>{option.label}</span>
-              </button>
-            );
-          })}
-        </div>
-      ) : null}
-
       <div className={styles.discussionToolbarActions}>
         <label className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}>
           <input
@@ -670,19 +897,44 @@ export function PostDetailPanel({
         </label>
         <button
           type="button"
-          className={styles.composerActionButton}
+          className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
           onClick={handleDiscussionLinkToggle}
           aria-pressed={isAddingDiscussionLink}
         >
           <i className="fa-solid fa-link" aria-hidden="true"></i>
           <span className="sr-only">Añadir enlace</span>
         </button>
+        {isDiscussionMode ? (
+          <div className={styles.discussionToggleGroup}>
+            {DISCUSSION_INTENT_OPTIONS.map((option) => {
+              const isActive = option.id === discussionIntent;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  className={`${styles.discussionSwitchButton} ${
+                    isActive ? styles.discussionSwitchButtonActive : ""
+                  }`.trim()}
+                  onClick={() => setDiscussionIntent(option.id)}
+                >
+                  <i className={option.icon} aria-hidden="true"></i>
+                  <span>{option.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
       </div>
     </div>
   );
 
-  const renderCommentComposer = () => (
-    <section className={styles.commentComposer} aria-label="Compositor de comentarios">
+  const renderCommentComposer = () => {
+    const composerClassName = `${styles.commentComposer} ${
+      isComposerFocused ? styles.commentComposerFocused : ""
+    }`.trim();
+
+    return (
+      <section className={composerClassName} aria-label="Compositor de comentarios">
       <div className={styles.commentComposerBody}>
         <div className={styles.commentComposerAvatar}>
           {CURRENT_USER_AVATAR_URL ? (
@@ -700,6 +952,8 @@ export function PostDetailPanel({
               aria-label={composerAriaLabel}
               value={inlineCommentValue}
               onChange={(event) => setInlineCommentValue(event.target.value)}
+              onFocus={() => setIsComposerFocused(true)}
+              onBlur={() => setIsComposerFocused(false)}
               rows={3}
             ></textarea>
           </div>
@@ -721,8 +975,9 @@ export function PostDetailPanel({
           </button>
         </div>
       </div>
-    </section>
-  );
+      </section>
+    );
+  };
 
   const focusInlineComposer = () => {
     if (!inlineComposerRef?.current) return;
@@ -756,7 +1011,8 @@ export function PostDetailPanel({
           <div className={styles.postDetailComments}>
             {renderConversationHeader()}
             {renderCommentComposer()}
-            <PostComments {...commentListProps} />
+            {renderCommentList()}
+            <PostComments {...commentThreadProps} />
           </div>
         </div>
       </div>

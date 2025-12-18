@@ -47,11 +47,12 @@ Reglas adicionales:
 - `shared/`  
   Almacena elementos reutilizables entre distintas vistas (estilos comunes, hooks, utilities, layouts globales).
 
-- `components/`  
-  Contiene componentes reutilizables compuestos por elementos más pequeños.  
+- `components/`
+  Contiene componentes reutilizables compuestos por elementos más pequeños.
   Se utilizará esta carpeta únicamente cuando se confirme que un elemento será reutilizado en distintas interfaces.
 
 - Las interfaces jamás deben importarse entre sí.
+- La lista de comentarios se construye en `PostDetailPanel`; `PostComments` solo se encarga del hilo seleccionado.
 
 ## Recordatorios del usuario
 
