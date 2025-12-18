@@ -951,10 +951,15 @@ export function PostDetailPanel({
               placeholder={composerPlaceholder}
               aria-label={composerAriaLabel}
               value={inlineCommentValue}
-              onChange={(event) => setInlineCommentValue(event.target.value)}
+               onChange={(event) => {
+                setInlineCommentValue(event.target.value);
+                const el = event.target;
+                el.style.height = "auto";
+                el.style.height = `${el.scrollHeight}px`;
+              }}
               onFocus={() => setIsComposerFocused(true)}
               onBlur={() => setIsComposerFocused(false)}
-              rows={3}
+              rows={1}
             ></textarea>
           </div>
 

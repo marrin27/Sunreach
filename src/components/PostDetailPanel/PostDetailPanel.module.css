@@ -97,11 +97,12 @@
 .commentsHeader {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   border-bottom: 1px solid rgba(15, 23, 42, 0.08);
   padding-bottom: 8px;
+  margin-bottom: 12px;
   
 }
 
@@ -114,7 +115,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 14px;
+  padding: 6px 14px;
   border-radius: 12px;
   color: #0f172a;
   cursor: pointer;
@@ -251,7 +252,7 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  padding: 2px var(--comment-composer-horizontal-padding) 8px var(--comment-composer-footer-offset);
+  padding: 6px var(--comment-composer-horizontal-padding) 0 var(--comment-composer-footer-offset);
   transition: padding-top 0.2s ease;
 }
 
@@ -274,7 +275,6 @@
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.2s ease;
-  transform: translateY(-1px);
 }
 
 .commentComposer:hover .commentComposerFooter::before,
@@ -283,7 +283,7 @@
 }
 
 .commentComposerFocused .commentComposerFooter {
-  padding-top: 6px;
+  padding-top: 12px;
 }
 
 .commentComposerActions {
@@ -558,12 +558,12 @@
 
 .commentSubmitButton {
   margin-left: auto;
-  padding: 10px 18px;
+  padding: 8px 18px;
   border-radius: 999px;
   border: none;
   background: #2563eb;
   color: #ffffff;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease, opacity 0.2s ease;
 }
