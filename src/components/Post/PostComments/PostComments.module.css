@@ -418,6 +418,7 @@
   flex: 1;
   flex-direction: column;
   gap: 6px;
+  width: 100%;
 }
 
 .commentReplyAvatar {
@@ -590,4 +591,73 @@
   text-align: center;
   color: var(--muted-text, #657786);
   font-size: 0.95rem;
+}
+
+.inlineReplyComposer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 0 4px;
+  width: 100%;
+}
+
+.inlineReplyTextarea {
+  width: 100%;
+  min-height: 72px;
+  resize: vertical;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  font: inherit;
+  color: inherit;
+}
+
+.inlineReplyTextarea:focus-visible {
+  outline: none;
+  border-color: rgba(37, 99, 235, 0.4);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
+}
+
+.inlineReplyActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.inlineReplyCancel {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #ffffff;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+.inlineReplyCancel:hover,
+.inlineReplyCancel:focus-visible {
+  background-color: rgba(15, 23, 42, 0.05);
+  outline: none;
+}
+
+.inlineReplySubmit {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: none;
+  background: var(--button-primary-gradient, #2563eb);
+  color: var(--button-primary-text-color, #ffffff);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.inlineReplySubmit:hover,
+.inlineReplySubmit:focus-visible {
+  background-color: #1d4ed8;
+  outline: none;
+}
+
+.inlineReplySubmitDisabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }

@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import CommentActionButton from "../CommentActionButton";
 
@@ -90,6 +90,8 @@ export default function PostComments({
 }) {
   const resolvedCommentReactions = commentReactions ?? {};
   const resolvedReplyReactions = replyReactions ?? {};
+  const [activeReplyTarget, setActiveReplyTarget] = useState(null);
+  const [replyDrafts, setReplyDrafts] = useState({});
 
   const activeComment = useMemo(() => {
     if (selectedComment) return selectedComment;
@@ -239,6 +241,88 @@ export default function PostComments({
     onSelectComment(commentId);
   };
 
+  useEffect(() => {
+    const handleEsc = (event) => {
+      if (event.key === "Escape" && activeCommentId) {
+        onSelectComment?.(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleEsc);
+    return () => window.removeEventListener("keydown", handleEsc);
+  }, [activeCommentId, onSelectComment]);
+
+  const buildTargetKey = (target) =>
+    target?.replyId ? `${target.commentId}-${target.replyId}` : `${target?.commentId ?? ""}`;
+
+  const handleOpenReplyComposer = (target) => {
+    if (!target?.commentId) return;
+    setActiveReplyTarget(target);
+    const key = buildTargetKey(target);
+    setReplyDrafts((prev) => ({
+      ...prev,
+      [key]: prev[key] ?? "",
+    }));
+    onReplySelect?.(target);
+  };
+
+  const handleReplyDraftChange = (target, value) => {
+    const key = buildTargetKey(target);
+    setReplyDrafts((prev) => ({
+      ...prev,
+      [key]: value,
+    }));
+  };
+
+  const handleReplyDraftSubmit = (target) => {
+    const key = buildTargetKey(target);
+    const text = (replyDrafts[key] ?? "").trim();
+    if (!text) return;
+
+    // Aquí podríamos conectar con el manejador real de envío cuando exista.
+    setReplyDrafts((prev) => ({
+      ...prev,
+      [key]: "",
+    }));
+    setActiveReplyTarget(null);
+  };
+
+  const renderInlineComposer = (target, placeholder = "Responder...") => {
+    const key = buildTargetKey(target);
+    const value = replyDrafts[key] ?? "";
+
+    return (
+      <div className={styles.inlineReplyComposer}>
+        <textarea
+          className={styles.inlineReplyTextarea}
+          placeholder={placeholder}
+          value={value}
+          onChange={(event) => handleReplyDraftChange(target, event.target.value)}
+          rows={2}
+        ></textarea>
+        <div className={styles.inlineReplyActions}>
+          <button
+            type="button"
+            className={styles.inlineReplyCancel}
+            onClick={() => {
+              setActiveReplyTarget(null);
+            }}
+          >
+            Cancelar
+          </button>
+          <button
+            type="button"
+            className={`${styles.inlineReplySubmit} ${!value.trim() ? styles.inlineReplySubmitDisabled : ""}`.trim()}
+            disabled={!value.trim()}
+            onClick={() => handleReplyDraftSubmit(target)}
+          >
+            Responder
+          </button>
+        </div>
+      </div>
+    );
+  };
+
   const renderCommentActions = (comment, reaction, isThreadActive) => {
 
     return (
@@ -248,10 +332,10 @@ export default function PostComments({
           icon="fa-regular fa-comment-dots"
           activeIcon="fa-solid fa-comment-dots"
           count={getReplyCount(comment)}
-          label={isThreadActive ? "Cerrar hilo de respuestas" : "Abrir hilo de respuestas"}
+          label="Responder a este comentario"
           onClick={(e) => {
             e.stopPropagation();
-            handleCommentSelect(comment.id);
+            handleOpenReplyComposer({ commentId: comment.id });
           }}
           onKeyDown={(e) => e.stopPropagation()}
         />
@@ -282,7 +366,7 @@ export default function PostComments({
           label={`Responder a ${reply.displayName}`}
           title={`Responder a ${reply.displayName}`}
           showCount={false}
-          onClick={() => onReplySelect?.({ commentId, replyId: reply.id })}
+          onClick={() => handleOpenReplyComposer({ commentId, replyId: reply.id })}
         />
         {typeof renderReactionButtons === "function"
           ? renderReactionButtons({
@@ -381,6 +465,9 @@ export default function PostComments({
             <div className={styles.commentFooter}>
               {renderCommentActions(comment, reaction, isThreadActive)}
             </div>
+            {activeReplyTarget?.commentId === comment.id && !activeReplyTarget?.replyId
+              ? renderInlineComposer({ commentId: comment.id }, "Responder a este comentario...")
+              : null}
           </div>
         </button>
 
@@ -420,6 +507,13 @@ export default function PostComments({
                       {renderCommentMedia(reply)}
                       <div className={styles.commentFooter}>
                         {renderReplyActions(comment.id, reply, replyReaction)}
+                        {activeReplyTarget?.commentId === comment.id &&
+                        activeReplyTarget?.replyId === reply.id
+                          ? renderInlineComposer(
+                              { commentId: comment.id, replyId: reply.id },
+                              `Responder a ${reply.displayName}...`
+                            )
+                          : null}
                       </div>
                     </div>
                   </div>
@@ -430,18 +524,6 @@ export default function PostComments({
         ) : (
           <p className={styles.commentEmpty}>No hay respuestas aún</p>
         )}
-        <button
-          type="button"
-          className={styles.commentThreadFloatingClose}
-          onClick={(event) => {
-            event.stopPropagation();
-            handleCommentSelect(null);
-          }}
-          aria-label="Cerrar hilo de respuestas"
-        >
-          <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-          <span>Cerrar hilo</span>
-        </button>
       </div>
     );
   };
