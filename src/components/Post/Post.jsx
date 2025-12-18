@@ -6,6 +6,7 @@ import TagChip from "../TagChip";
 import { formatAbsoluteTime } from "../../shared/utils/date";
 import { PostMediaViewer } from "../PostMediaViewer";
 import PostVideoPlayer from "./PostVideoPlayer";
+import ReplyModal from "./ReplyModal";
 
 // Genera un avatar determinista basado en el identificador del perfil cuando no
 // existe una imagen asociada en los datos simulados.
@@ -53,6 +54,7 @@ export default function Post({
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
   const [showViewerComments, setShowViewerComments] = useState(false);
   const [mediaPlaybackState, setMediaPlaybackState] = useState({});
+  const [isReplyModalOpen, setIsReplyModalOpen] = useState(false);
   // Normalizamos el contenido del avatar para que soporte imágenes reales y
   // conserve las iniciales como alternativa accesible.
   const authorInitials =
@@ -118,9 +120,7 @@ export default function Post({
   }, [safePost.attachments?.media, safePost.id, safePost.media, safePost.mediaAlt]);
 
   const handleOpenReply = () => {
-    if (typeof onOpenReply === "function") {
-      onOpenReply(safePost);
-    }
+    setIsReplyModalOpen(true);
   };
 
   const handleOpenProfile = (event, profile = safePost) => {
@@ -148,6 +148,10 @@ export default function Post({
   const handleCloseMediaViewer = () => {
     setIsMediaViewerOpen(false);
     setShowViewerComments(false);
+  };
+
+  const handleCloseReplyModal = () => {
+    setIsReplyModalOpen(false);
   };
 
   const handleNavigateMedia = (direction) => {
@@ -408,6 +412,7 @@ export default function Post({
           }}
         />
       ) : null}
+      <ReplyModal isOpen={isReplyModalOpen} onClose={handleCloseReplyModal} post={safePost} />
     </article>
   );
 }
