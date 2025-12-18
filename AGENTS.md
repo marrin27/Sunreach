@@ -208,4 +208,4 @@ replies
 # Recordatorio adicional
 
 - No añadir etiquetas o textos explicativos nuevos a menos que el usuario lo solicite de forma explícita.
-
+- Evitar el uso de estilos de “carta” en modales o composiciones nuevas; mantener superficies lisas y consistentes con el compositor de PostDetailPanel.

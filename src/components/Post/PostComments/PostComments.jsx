@@ -4,6 +4,9 @@ import CommentActionButton from "../CommentActionButton";
 
 import styles from "./PostComments.module.css";
 
+const CURRENT_USER_INITIALS = "TU";
+const CURRENT_USER_AVATAR_URL = "";
+
 function combineClassNames(...classes) {
   return classes.filter(Boolean).join(" ");
 }
@@ -243,21 +246,31 @@ export default function PostComments({
 
   useEffect(() => {
     const handleEsc = (event) => {
-      if (event.key === "Escape" && activeCommentId) {
-        onSelectComment?.(null);
+      if (event.key === "Escape") {
+        if (activeCommentId) {
+          onSelectComment?.(null);
+        }
+        if (activeReplyTarget) {
+          setActiveReplyTarget(null);
+        }
       }
     };
 
     window.addEventListener("keydown", handleEsc);
     return () => window.removeEventListener("keydown", handleEsc);
-  }, [activeCommentId, onSelectComment]);
+  }, [activeCommentId, activeReplyTarget, onSelectComment]);
 
   const buildTargetKey = (target) =>
     target?.replyId ? `${target.commentId}-${target.replyId}` : `${target?.commentId ?? ""}`;
 
   const handleOpenReplyComposer = (target) => {
     if (!target?.commentId) return;
-    setActiveReplyTarget(target);
+    setActiveReplyTarget((previous) => {
+      if (previous && buildTargetKey(previous) === buildTargetKey(target)) {
+        return null;
+      }
+      return target;
+    });
     const key = buildTargetKey(target);
     setReplyDrafts((prev) => ({
       ...prev,
@@ -292,32 +305,42 @@ export default function PostComments({
     const value = replyDrafts[key] ?? "";
 
     return (
-      <div className={styles.inlineReplyComposer}>
-        <textarea
-          className={styles.inlineReplyTextarea}
-          placeholder={placeholder}
-          value={value}
-          onChange={(event) => handleReplyDraftChange(target, event.target.value)}
-          rows={2}
-        ></textarea>
-        <div className={styles.inlineReplyActions}>
-          <button
-            type="button"
-            className={styles.inlineReplyCancel}
-            onClick={() => {
-              setActiveReplyTarget(null);
-            }}
-          >
-            Cancelar
-          </button>
-          <button
-            type="button"
-            className={`${styles.inlineReplySubmit} ${!value.trim() ? styles.inlineReplySubmitDisabled : ""}`.trim()}
-            disabled={!value.trim()}
-            onClick={() => handleReplyDraftSubmit(target)}
-          >
-            Responder
-          </button>
+      <div className={styles.inlineReplyComposer} aria-label="Responder comentario">
+        <div className={styles.inlineReplyComposerBody}>
+          <div className={styles.inlineReplyComposerAvatar} aria-hidden="true">
+            {CURRENT_USER_AVATAR_URL ? (
+              <img
+                src={CURRENT_USER_AVATAR_URL}
+                alt="Avatar del autor"
+                className={styles.inlineReplyComposerAvatarImage}
+              />
+            ) : (
+              <span>{CURRENT_USER_INITIALS}</span>
+            )}
+          </div>
+          <div className={styles.inlineReplyComposerFields}>
+            <div className={styles.inlineReplyComposerField}>
+              <textarea
+                className={styles.inlineReplyComposerTextarea}
+                placeholder={placeholder}
+                value={value}
+                onChange={(event) => handleReplyDraftChange(target, event.target.value)}
+                rows={2}
+              ></textarea>
+            </div>
+            <div className={styles.inlineReplyComposerFooter}>
+              <div className={styles.inlineReplyComposerActions}>
+                <button
+                  type="button"
+                  className={`${styles.inlineReplySubmit} ${!value.trim() ? styles.inlineReplySubmitDisabled : ""}`.trim()}
+                  disabled={!value.trim()}
+                  onClick={() => handleReplyDraftSubmit(target)}
+                >
+                  Responder
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     );
