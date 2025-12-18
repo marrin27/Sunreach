@@ -238,6 +238,7 @@ export default function PostComments({
           isActive={isThreadActive}
           icon="fa-regular fa-comment-dots"
           activeIcon="fa-solid fa-comment-dots"
+          label={isThreadActive ? "Cerrar hilo de respuestas" : "Abrir hilo de respuestas"}
           showCount={false}
           onClick={(e) => {
             e.stopPropagation();
@@ -379,48 +380,62 @@ export default function PostComments({
     );
   };
 
-  const renderInlineReplies = (comment, replies) => (
-    <div className={styles.commentInlineThread} aria-label={`Respuestas a ${comment.displayName}`}>
-      {replies.length ? (
-        <ul className={styles.commentReplyList}>
-          {replies.map((reply) => {
-            const replyReaction =
-              resolvedReplyReactions[comment.id]?.[reply.id] ?? {
-                likes: reply.likes ?? 0,
-                dislikes: reply.dislikes ?? 0,
-                liked: false,
-                disliked: false,
-              };
+  const renderInlineReplies = (comment, replies) => {
+    return (
+      <div className={styles.commentInlineThread} aria-label={`Respuestas a ${comment.displayName}`}>
+        {replies.length ? (
+          <ul className={styles.commentReplyList}>
+            {replies.map((reply) => {
+              const replyReaction =
+                resolvedReplyReactions[comment.id]?.[reply.id] ?? {
+                  likes: reply.likes ?? 0,
+                  dislikes: reply.dislikes ?? 0,
+                  liked: false,
+                  disliked: false,
+                };
 
-            return (
-              <li key={reply.id} className={styles.commentReplyListItem}>
-                <div className={`${styles.commentItem} ${styles.commentReplyItem}`.trim()}>
-                  <div className={`${styles.commentAvatar} ${styles.commentReplyAvatar}`.trim()} aria-hidden="true">
-                    <CommentAvatar
-                      avatarUrl={reply.avatarUrl}
-                      initials={reply.initials}
-                      displayName={reply.displayName}
-                      handle={reply.handle}
-                    />
-                  </div>
-                  <div className={`${styles.commentBody} ${styles.commentReplyBody}`.trim()}>
-                    {renderCommentMeta(reply)}
-                    <p className={styles.commentText}>{reply.text}</p>
-                    {renderCommentMedia(reply)}
-                    <div className={styles.commentFooter}>
-                      {renderReplyActions(comment.id, reply, replyReaction)}
+              return (
+                <li key={reply.id} className={styles.commentReplyListItem}>
+                  <div className={`${styles.commentItem} ${styles.commentReplyItem}`.trim()}>
+                    <div className={`${styles.commentAvatar} ${styles.commentReplyAvatar}`.trim()} aria-hidden="true">
+                      <CommentAvatar
+                        avatarUrl={reply.avatarUrl}
+                        initials={reply.initials}
+                        displayName={reply.displayName}
+                        handle={reply.handle}
+                      />
+                    </div>
+                    <div className={`${styles.commentBody} ${styles.commentReplyBody}`.trim()}>
+                      {renderCommentMeta(reply)}
+                      <p className={styles.commentText}>{reply.text}</p>
+                      {renderCommentMedia(reply)}
+                      <div className={styles.commentFooter}>
+                        {renderReplyActions(comment.id, reply, replyReaction)}
+                      </div>
                     </div>
                   </div>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <p className={styles.commentEmpty}>No hay respuestas aún</p>
-      )}
-    </div>
-  );
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p className={styles.commentEmpty}>No hay respuestas aún</p>
+        )}
+        <button
+          type="button"
+          className={styles.commentThreadFloatingClose}
+          onClick={(event) => {
+            event.stopPropagation();
+            handleCommentSelect(null);
+          }}
+          aria-label="Cerrar hilo de respuestas"
+        >
+          <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+          <span>Cerrar hilo</span>
+        </button>
+      </div>
+    );
+  };
 
   return (
     <section className={`${styles.commentsSection} ${styles.commentListSection}`.trim()} aria-label="Comentarios">
