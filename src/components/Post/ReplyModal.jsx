@@ -68,7 +68,7 @@ export default function ReplyModal({ isOpen, onClose, post }) {
             <p className={styles.replyPreviewText}>{post?.text}</p>
           </article>
 
-          <div className={styles.replyComposer} aria-label="Compositor de respuesta">
+          <section className={styles.replyComposer} aria-label="Compositor de respuesta">
             <div className={styles.replyComposerBody}>
               <div className={styles.replyComposerAvatar} aria-hidden="true">
                 {CURRENT_USER_AVATAR_URL ? (
@@ -112,27 +112,27 @@ export default function ReplyModal({ isOpen, onClose, post }) {
                       setText(event.target.value);
                       autosizeTextarea(event.target);
                     }}
-                    rows={4}
+                    rows={1}
                   ></textarea>
-                </div>
-                <div className={styles.replyComposerFooter}>
-                  <div className={styles.replyComposerActions}>
-                    <button
-                      type="button"
-                      className={`${styles.replySubmit} ${!text.trim() ? styles.replySubmitDisabled : ""}`.trim()}
-                      disabled={!text.trim()}
-                      onClick={() => {
-                        setText("");
-                        onClose?.();
-                      }}
-                    >
-                      Publicar
-                    </button>
-                  </div>
                 </div>
               </div>
             </div>
-          </div>
+            <div className={styles.replyComposerFooter}>
+              <div className={styles.replyComposerActions}>
+                <button
+                  type="button"
+                  className={`${styles.replySubmit} ${!text.trim() ? styles.replySubmitDisabled : ""}`.trim()}
+                  disabled={!text.trim()}
+                  onClick={() => {
+                    setText("");
+                    onClose?.();
+                  }}
+                >
+                  Publicar
+                </button>
+              </div>
+            </div>
+          </section>
         </div>
       </div>
     </div>

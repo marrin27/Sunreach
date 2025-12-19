@@ -87,6 +87,7 @@
   display: flex;
   align-items: flex-start;
   gap: 12px;
+  padding: 4px 0;
 }
 
 .replyComposerAvatar {
@@ -153,6 +154,15 @@
   justify-content: flex-end;
   align-items: center;
   padding-top: 8px;
+  margin-top: 2px;
+  border-top: 1px solid var(--border-color);
+}
+
+.replyComposerFooter {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-top: 8px;
   margin-top: 4px;
   border-top: 1px solid var(--border-color);
 }
@@ -166,7 +176,7 @@
   font-size: 1.05rem;
   line-height: 1.45;
   resize: none;
-  min-height: 120px;
+  min-height: 48px;
   padding: 4px 0 2px;
 }
 
