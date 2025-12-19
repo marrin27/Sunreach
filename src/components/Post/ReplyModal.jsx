@@ -8,6 +8,7 @@ const CURRENT_USER_AVATAR_URL = "";
 export default function ReplyModal({ isOpen, onClose, post }) {
   const [mode, setMode] = useState("comentarios");
   const [text, setText] = useState("");
+  const [isComposerFocused, setIsComposerFocused] = useState(false);
   const textareaRef = useRef(null);
 
   const autosizeTextarea = (element) => {
@@ -20,6 +21,7 @@ export default function ReplyModal({ isOpen, onClose, post }) {
     if (isOpen) {
       setText("");
       setMode("comentarios");
+      setIsComposerFocused(false);
       setTimeout(() => {
         if (textareaRef.current) {
           autosizeTextarea(textareaRef.current);
@@ -43,6 +45,7 @@ export default function ReplyModal({ isOpen, onClose, post }) {
 
   const postAuthor = post?.displayName || post?.handle || "Autor";
   const postTime = post?.postedAt ? formatAbsoluteTime(post.postedAt) : "";
+  const composerClassName = `${styles.replyComposer} ${isComposerFocused ? styles.replyComposerFocused : ""}`.trim();
 
   return (
     <div className={styles.modalBackdrop} role="dialog" aria-modal="true" aria-label="Responder publicación">
@@ -68,7 +71,7 @@ export default function ReplyModal({ isOpen, onClose, post }) {
             <p className={styles.replyPreviewText}>{post?.text}</p>
           </article>
 
-          <div className={styles.replyComposer} aria-label="Compositor de respuesta">
+          <section className={composerClassName} aria-label="Compositor de respuesta">
             <div className={styles.replyComposerBody}>
               <div className={styles.replyComposerAvatar} aria-hidden="true">
                 {CURRENT_USER_AVATAR_URL ? (
@@ -112,27 +115,29 @@ export default function ReplyModal({ isOpen, onClose, post }) {
                       setText(event.target.value);
                       autosizeTextarea(event.target);
                     }}
-                    rows={4}
+                    onFocus={() => setIsComposerFocused(true)}
+                    onBlur={() => setIsComposerFocused(false)}
+                    rows={1}
                   ></textarea>
-                </div>
-                <div className={styles.replyComposerFooter}>
-                  <div className={styles.replyComposerActions}>
-                    <button
-                      type="button"
-                      className={`${styles.replySubmit} ${!text.trim() ? styles.replySubmitDisabled : ""}`.trim()}
-                      disabled={!text.trim()}
-                      onClick={() => {
-                        setText("");
-                        onClose?.();
-                      }}
-                    >
-                      Publicar
-                    </button>
-                  </div>
                 </div>
               </div>
             </div>
-          </div>
+            <div className={styles.replyComposerFooter}>
+              <div className={styles.replyComposerActions}>
+                <button
+                  type="button"
+                  className={`${styles.replySubmit} ${!text.trim() ? styles.replySubmitDisabled : ""}`.trim()}
+                  disabled={!text.trim()}
+                  onClick={() => {
+                    setText("");
+                    onClose?.();
+                  }}
+                >
+                  Publicar
+                </button>
+              </div>
+            </div>
+          </section>
         </div>
       </div>
     </div>

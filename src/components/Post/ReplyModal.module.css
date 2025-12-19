@@ -74,27 +74,34 @@
 }
 
 .replyComposer {
+  --reply-composer-horizontal-padding: 14px;
+  --reply-composer-avatar-size: 42px;
+  --reply-composer-body-gap: 10px;
+  --reply-composer-footer-offset: calc(
+    var(--reply-composer-horizontal-padding) + var(--reply-composer-avatar-size) + var(--reply-composer-body-gap)
+  );
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  background: #ffffff;
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  padding: 10px 12px 12px;
+  gap: 0;
+  width: 100%;
+  background-color: transparent;
+  padding: 6px 0 10px;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .replyComposerBody {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: var(--reply-composer-body-gap);
+  padding: 0 var(--reply-composer-horizontal-padding);
 }
 
 .replyComposerAvatar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: var(--reply-composer-avatar-size);
+  height: var(--reply-composer-avatar-size);
   border-radius: 50%;
   flex-shrink: 0;
   font-weight: 700;
@@ -115,6 +122,7 @@
   flex: 1;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
 }
 
 .replyComposerModes {
@@ -130,31 +138,56 @@
   gap: 8px;
   padding: 8px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(15, 23, 42, 0.14);
-  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  background: #f1f5f9;
   color: #0f172a;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .replyModeButtonActive {
-  background-color: rgba(37, 99, 235, 0.12);
-  border-color: rgba(37, 99, 235, 0.32);
-  color: #2563eb;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
+  background-color: rgba(37, 99, 235, 0.16);
+  border-color: rgba(37, 99, 235, 0.4);
+  color: #1d4ed8;
 }
 
 .replyComposerField {
+  padding-bottom: 2px;
   width: 100%;
 }
 
 .replyComposerFooter {
+  position: relative;
   display: flex;
-  justify-content: flex-end;
   align-items: center;
+  justify-content: space-between;
   padding-top: 8px;
-  margin-top: 4px;
-  border-top: 1px solid var(--border-color);
+  padding-right: var(--reply-composer-horizontal-padding);
+  padding-left: var(--reply-composer-footer-offset);
+  transition: padding-top 0.2s ease;
+}
+
+.replyComposerFooter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--reply-composer-footer-offset);
+  right: var(--reply-composer-horizontal-padding);
+  height: 1px;
+  background-color: var(--border-color);
+  border-radius: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.replyComposer:hover .replyComposerFooter::before,
+.replyComposerFocused .replyComposerFooter::before {
+  opacity: 1;
+}
+
+.replyComposerFocused .replyComposerFooter {
+  padding-top: 12px;
 }
 
 .replyComposerTextarea {
@@ -166,7 +199,7 @@
   font-size: 1.05rem;
   line-height: 1.45;
   resize: none;
-  min-height: 120px;
+  min-height: 44px;
   padding: 4px 0 2px;
 }
 
@@ -176,8 +209,10 @@
 
 .replyComposerActions {
   display: flex;
-  justify-content: flex-end;
-  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
 }
 
 .replySubmit {
@@ -201,7 +236,8 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
- .modalBackdrop {
+
+.modalBackdrop {
   position: fixed;
   inset: 0;
   background: rgba(15, 23, 42, 0.55);
