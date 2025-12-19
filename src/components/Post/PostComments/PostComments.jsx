@@ -509,8 +509,25 @@ export default function PostComments({
   };
 
   const renderInlineReplies = (comment, replies) => {
+    const handleCloseThread = (event) => {
+      event?.stopPropagation?.();
+      onSelectComment?.(null);
+    };
+
     return (
       <div className={styles.commentInlineThread} aria-label={`Respuestas a ${comment.displayName}`}>
+        <div className={styles.commentThreadToolbar}>
+          <span className={styles.commentThreadLabel}>Hilo de respuestas</span>
+          <button
+            type="button"
+            className={styles.commentThreadCloseButton}
+            aria-label="Cerrar hilo de respuestas"
+            onClick={handleCloseThread}
+          >
+            <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+            <span>Cerrar hilo</span>
+          </button>
+        </div>
         {replies.length ? (
           <ul className={styles.commentReplyList}>
             {replies.map((reply) => {
