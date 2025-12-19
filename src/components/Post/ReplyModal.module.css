@@ -148,6 +148,15 @@
   width: 100%;
 }
 
+.replyComposerFooter {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-top: 8px;
+  margin-top: 4px;
+  border-top: 1px solid var(--border-color);
+}
+
 .replyComposerTextarea {
   width: 100%;
   border: none;

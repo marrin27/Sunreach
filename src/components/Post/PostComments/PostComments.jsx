@@ -287,6 +287,12 @@ export default function PostComments({
     }));
   };
 
+  const autosizeTextarea = (element) => {
+    if (!element) return;
+    element.style.height = "auto";
+    element.style.height = `${element.scrollHeight}px`;
+  };
+
   const handleReplyDraftSubmit = (target) => {
     const key = buildTargetKey(target);
     const text = (replyDrafts[key] ?? "").trim();
@@ -324,7 +330,10 @@ export default function PostComments({
                 className={styles.inlineReplyComposerTextarea}
                 placeholder={placeholder}
                 value={value}
-                onChange={(event) => handleReplyDraftChange(target, event.target.value)}
+                onChange={(event) => {
+                  handleReplyDraftChange(target, event.target.value);
+                  autosizeTextarea(event.target);
+                }}
                 rows={2}
               ></textarea>
             </div>

@@ -662,7 +662,8 @@
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  padding-top: 4px;
+  padding-top: 6px;
+  margin-top: 2px;
   border-top: 1px solid var(--border-color);
 }
 

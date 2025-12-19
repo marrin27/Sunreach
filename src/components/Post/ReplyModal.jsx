@@ -10,11 +10,22 @@ export default function ReplyModal({ isOpen, onClose, post }) {
   const [text, setText] = useState("");
   const textareaRef = useRef(null);
 
+  const autosizeTextarea = (element) => {
+    if (!element) return;
+    element.style.height = "auto";
+    element.style.height = `${element.scrollHeight}px`;
+  };
+
   useEffect(() => {
     if (isOpen) {
       setText("");
       setMode("comentarios");
-      setTimeout(() => textareaRef.current?.focus(), 50);
+      setTimeout(() => {
+        if (textareaRef.current) {
+          autosizeTextarea(textareaRef.current);
+          textareaRef.current.focus();
+        }
+      }, 50);
     }
   }, [isOpen]);
 
@@ -97,22 +108,27 @@ export default function ReplyModal({ isOpen, onClose, post }) {
                     className={styles.replyComposerTextarea}
                     placeholder={mode === "discursion" ? "Añade una discusión con evidencias..." : "Escribe tu respuesta..."}
                     value={text}
-                    onChange={(event) => setText(event.target.value)}
+                    onChange={(event) => {
+                      setText(event.target.value);
+                      autosizeTextarea(event.target);
+                    }}
                     rows={4}
                   ></textarea>
                 </div>
-                <div className={styles.replyComposerActions}>
-                  <button
-                    type="button"
-                    className={`${styles.replySubmit} ${!text.trim() ? styles.replySubmitDisabled : ""}`.trim()}
-                    disabled={!text.trim()}
-                    onClick={() => {
-                      setText("");
-                      onClose?.();
-                    }}
-                  >
-                    Publicar
-                  </button>
+                <div className={styles.replyComposerFooter}>
+                  <div className={styles.replyComposerActions}>
+                    <button
+                      type="button"
+                      className={`${styles.replySubmit} ${!text.trim() ? styles.replySubmitDisabled : ""}`.trim()}
+                      disabled={!text.trim()}
+                      onClick={() => {
+                        setText("");
+                        onClose?.();
+                      }}
+                    >
+                      Publicar
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
