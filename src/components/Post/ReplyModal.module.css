@@ -40,9 +40,10 @@
 }
 
 .replyPreview {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: start;
 }
 
 .replyPreviewMeta {
@@ -73,28 +74,61 @@
   line-height: 1.5;
 }
 
-.replyComposer {
+.replyPreviewAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb, #2563eb);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.2);
+  overflow: hidden;
+}
+
+.replyPreviewAvatarImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.replyPreviewContent {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  background: #ffffff;
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  padding: 10px 12px 12px;
+  gap: 6px;
+}
+
+.replyComposer {
+  --reply-composer-horizontal-padding: 14px;
+  --reply-composer-avatar-size: 42px;
+  --reply-composer-body-gap: 10px;
+  --reply-composer-footer-offset: calc(
+    var(--reply-composer-horizontal-padding) + var(--reply-composer-avatar-size) + var(--reply-composer-body-gap)
+  );
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  background-color: transparent;
+  padding: 6px 0 10px;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .replyComposerBody {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: var(--reply-composer-body-gap);
+  padding: 0 var(--reply-composer-horizontal-padding);
 }
 
 .replyComposerAvatar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: var(--reply-composer-avatar-size);
+  height: var(--reply-composer-avatar-size);
   border-radius: 50%;
   flex-shrink: 0;
   font-weight: 700;
@@ -115,6 +149,7 @@
   flex: 1;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
 }
 
 .replyComposerModes {
@@ -130,31 +165,56 @@
   gap: 8px;
   padding: 8px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(15, 23, 42, 0.14);
-  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  background: #f1f5f9;
   color: #0f172a;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .replyModeButtonActive {
-  background-color: rgba(37, 99, 235, 0.12);
-  border-color: rgba(37, 99, 235, 0.32);
-  color: #2563eb;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
+  background-color: rgba(37, 99, 235, 0.16);
+  border-color: rgba(37, 99, 235, 0.4);
+  color: #1d4ed8;
 }
 
 .replyComposerField {
+  padding-bottom: 2px;
   width: 100%;
 }
 
 .replyComposerFooter {
+  position: relative;
   display: flex;
-  justify-content: flex-end;
   align-items: center;
+  justify-content: space-between;
   padding-top: 8px;
-  margin-top: 4px;
-  border-top: 1px solid var(--border-color);
+  padding-right: var(--reply-composer-horizontal-padding);
+  padding-left: var(--reply-composer-footer-offset);
+  transition: padding-top 0.2s ease;
+}
+
+.replyComposerFooter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--reply-composer-footer-offset);
+  right: var(--reply-composer-horizontal-padding);
+  height: 1px;
+  background-color: var(--border-color);
+  border-radius: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.replyComposer:hover .replyComposerFooter::before,
+.replyComposerFocused .replyComposerFooter::before {
+  opacity: 1;
+}
+
+.replyComposerFocused .replyComposerFooter {
+  padding-top: 12px;
 }
 
 .replyComposerTextarea {
@@ -166,7 +226,7 @@
   font-size: 1.05rem;
   line-height: 1.45;
   resize: none;
-  min-height: 120px;
+  min-height: 44px;
   padding: 4px 0 2px;
 }
 
@@ -176,11 +236,14 @@
 
 .replyComposerActions {
   display: flex;
-  justify-content: flex-end;
-  gap: 10px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
 }
 
 .replySubmit {
+  margin-left: auto;
   padding: 10px 16px;
   border-radius: 999px;
   border: none;
@@ -201,7 +264,99 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
- .modalBackdrop {
+
+.discussionToolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.discussionToolbarActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.discussionToggleGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.discussionSwitchButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f1f5f9;
+  color: #0f172a;
+  gap: 8px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.discussionSwitchButtonActive {
+  background: #2563eb;
+  color: white;
+  border-color: #1d4ed8;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+}
+
+.discussionSwitchButtonActive:hover,
+.discussionSwitchButtonActive:focus-visible {
+  background: #1d4ed8;
+}
+
+.composerActionButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background-color: rgba(148, 163, 184, 0.12);
+  color: #475569;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.composerActionButton i {
+  font-size: 1.05rem;
+}
+
+.composerActionButton:hover,
+.composerActionButton:focus-visible {
+  color: #2563eb;
+  background-color: rgba(148, 163, 184, 0.2);
+  border-color: rgba(148, 163, 184, 0.6);
+  outline: none;
+}
+
+.composerActionButtonRequired {
+  border: 1px solid #2563eb;
+  background-color: #ffffff;
+  color: #2563eb;
+}
+
+.composerActionButtonRequired:hover,
+.composerActionButtonRequired:focus-visible {
+  color: #2563eb;
+  background-color: #eff6ff;
+  border-color: #2563eb;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.modalBackdrop {
   position: fixed;
   inset: 0;
   background: rgba(15, 23, 42, 0.55);
