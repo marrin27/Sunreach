@@ -1,8 +1,11 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import CommentActionButton from "../CommentActionButton";
 
 import styles from "./PostComments.module.css";
+
+const CURRENT_USER_INITIALS = "TU";
+const CURRENT_USER_AVATAR_URL = "";
 
 function combineClassNames(...classes) {
   return classes.filter(Boolean).join(" ");
@@ -90,6 +93,8 @@ export default function PostComments({
 }) {
   const resolvedCommentReactions = commentReactions ?? {};
   const resolvedReplyReactions = replyReactions ?? {};
+  const [activeReplyTarget, setActiveReplyTarget] = useState(null);
+  const [replyDrafts, setReplyDrafts] = useState({});
 
   const activeComment = useMemo(() => {
     if (selectedComment) return selectedComment;
@@ -219,6 +224,15 @@ export default function PostComments({
     return Array.isArray(comment.replies) ? comment.replies : [];
   };
 
+  const getReplyCount = (comment) => {
+    const repliesForCount =
+      activeCommentId === comment?.id && selectedReplies.length > 0
+        ? selectedReplies
+        : comment?.replies ?? [];
+
+    return repliesForCount.length;
+  };
+
   const handleCommentSelect = (commentId) => {
     if (!onSelectComment) return;
 
@@ -230,6 +244,117 @@ export default function PostComments({
     onSelectComment(commentId);
   };
 
+  useEffect(() => {
+    const handleEsc = (event) => {
+      if (event.key === "Escape") {
+        if (activeCommentId) {
+          onSelectComment?.(null);
+        }
+        if (activeReplyTarget) {
+          setActiveReplyTarget(null);
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleEsc);
+    return () => window.removeEventListener("keydown", handleEsc);
+  }, [activeCommentId, activeReplyTarget, onSelectComment]);
+
+  const buildTargetKey = (target) =>
+    target?.replyId ? `${target.commentId}-${target.replyId}` : `${target?.commentId ?? ""}`;
+
+  const handleOpenReplyComposer = (target) => {
+    if (!target?.commentId) return;
+    setActiveReplyTarget((previous) => {
+      if (previous && buildTargetKey(previous) === buildTargetKey(target)) {
+        return null;
+      }
+      return target;
+    });
+    const key = buildTargetKey(target);
+    setReplyDrafts((prev) => ({
+      ...prev,
+      [key]: prev[key] ?? "",
+    }));
+    onReplySelect?.(target);
+  };
+
+  const handleReplyDraftChange = (target, value) => {
+    const key = buildTargetKey(target);
+    setReplyDrafts((prev) => ({
+      ...prev,
+      [key]: value,
+    }));
+  };
+
+  const autosizeTextarea = (element) => {
+    if (!element) return;
+    element.style.height = "auto";
+    element.style.height = `${element.scrollHeight}px`;
+  };
+
+  const handleReplyDraftSubmit = (target) => {
+    const key = buildTargetKey(target);
+    const text = (replyDrafts[key] ?? "").trim();
+    if (!text) return;
+
+    // Aquí podríamos conectar con el manejador real de envío cuando exista.
+    setReplyDrafts((prev) => ({
+      ...prev,
+      [key]: "",
+    }));
+    setActiveReplyTarget(null);
+  };
+
+  const renderInlineComposer = (target, placeholder = "Responder...") => {
+    const key = buildTargetKey(target);
+    const value = replyDrafts[key] ?? "";
+
+    return (
+      <div className={styles.inlineReplyComposer} aria-label="Responder comentario">
+        <div className={styles.inlineReplyComposerBody}>
+          <div className={styles.inlineReplyComposerAvatar} aria-hidden="true">
+            {CURRENT_USER_AVATAR_URL ? (
+              <img
+                src={CURRENT_USER_AVATAR_URL}
+                alt="Avatar del autor"
+                className={styles.inlineReplyComposerAvatarImage}
+              />
+            ) : (
+              <span>{CURRENT_USER_INITIALS}</span>
+            )}
+          </div>
+          <div className={styles.inlineReplyComposerFields}>
+            <div className={styles.inlineReplyComposerField}>
+              <textarea
+                className={styles.inlineReplyComposerTextarea}
+                placeholder={placeholder}
+                value={value}
+                onChange={(event) => {
+                  handleReplyDraftChange(target, event.target.value);
+                  autosizeTextarea(event.target);
+                }}
+                rows={2}
+              ></textarea>
+            </div>
+            <div className={styles.inlineReplyComposerFooter}>
+              <div className={styles.inlineReplyComposerActions}>
+                <button
+                  type="button"
+                  className={`${styles.inlineReplySubmit} ${!value.trim() ? styles.inlineReplySubmitDisabled : ""}`.trim()}
+                  disabled={!value.trim()}
+                  onClick={() => handleReplyDraftSubmit(target)}
+                >
+                  Responder
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   const renderCommentActions = (comment, reaction, isThreadActive) => {
 
     return (
@@ -238,10 +363,11 @@ export default function PostComments({
           isActive={isThreadActive}
           icon="fa-regular fa-comment-dots"
           activeIcon="fa-solid fa-comment-dots"
-          showCount={false}
+          count={getReplyCount(comment)}
+          label="Responder a este comentario"
           onClick={(e) => {
             e.stopPropagation();
-            handleCommentSelect(comment.id);
+            handleOpenReplyComposer({ commentId: comment.id });
           }}
           onKeyDown={(e) => e.stopPropagation()}
         />
@@ -272,7 +398,7 @@ export default function PostComments({
           label={`Responder a ${reply.displayName}`}
           title={`Responder a ${reply.displayName}`}
           showCount={false}
-          onClick={() => onReplySelect?.({ commentId, replyId: reply.id })}
+          onClick={() => handleOpenReplyComposer({ commentId, replyId: reply.id })}
         />
         {typeof renderReactionButtons === "function"
           ? renderReactionButtons({
@@ -371,6 +497,9 @@ export default function PostComments({
             <div className={styles.commentFooter}>
               {renderCommentActions(comment, reaction, isThreadActive)}
             </div>
+            {activeReplyTarget?.commentId === comment.id && !activeReplyTarget?.replyId
+              ? renderInlineComposer({ commentId: comment.id }, "Responder a este comentario...")
+              : null}
           </div>
         </button>
 
@@ -379,48 +508,57 @@ export default function PostComments({
     );
   };
 
-  const renderInlineReplies = (comment, replies) => (
-    <div className={styles.commentInlineThread} aria-label={`Respuestas a ${comment.displayName}`}>
-      {replies.length ? (
-        <ul className={styles.commentReplyList}>
-          {replies.map((reply) => {
-            const replyReaction =
-              resolvedReplyReactions[comment.id]?.[reply.id] ?? {
-                likes: reply.likes ?? 0,
-                dislikes: reply.dislikes ?? 0,
-                liked: false,
-                disliked: false,
-              };
+  const renderInlineReplies = (comment, replies) => {
+    return (
+      <div className={styles.commentInlineThread} aria-label={`Respuestas a ${comment.displayName}`}>
+        {replies.length ? (
+          <ul className={styles.commentReplyList}>
+            {replies.map((reply) => {
+              const replyReaction =
+                resolvedReplyReactions[comment.id]?.[reply.id] ?? {
+                  likes: reply.likes ?? 0,
+                  dislikes: reply.dislikes ?? 0,
+                  liked: false,
+                  disliked: false,
+                };
 
-            return (
-              <li key={reply.id} className={styles.commentReplyListItem}>
-                <div className={`${styles.commentItem} ${styles.commentReplyItem}`.trim()}>
-                  <div className={`${styles.commentAvatar} ${styles.commentReplyAvatar}`.trim()} aria-hidden="true">
-                    <CommentAvatar
-                      avatarUrl={reply.avatarUrl}
-                      initials={reply.initials}
-                      displayName={reply.displayName}
-                      handle={reply.handle}
-                    />
-                  </div>
-                  <div className={`${styles.commentBody} ${styles.commentReplyBody}`.trim()}>
-                    {renderCommentMeta(reply)}
-                    <p className={styles.commentText}>{reply.text}</p>
-                    {renderCommentMedia(reply)}
-                    <div className={styles.commentFooter}>
-                      {renderReplyActions(comment.id, reply, replyReaction)}
+              return (
+                <li key={reply.id} className={styles.commentReplyListItem}>
+                  <div className={`${styles.commentItem} ${styles.commentReplyItem}`.trim()}>
+                    <div className={`${styles.commentAvatar} ${styles.commentReplyAvatar}`.trim()} aria-hidden="true">
+                      <CommentAvatar
+                        avatarUrl={reply.avatarUrl}
+                        initials={reply.initials}
+                        displayName={reply.displayName}
+                        handle={reply.handle}
+                      />
+                    </div>
+                    <div className={`${styles.commentBody} ${styles.commentReplyBody}`.trim()}>
+                      {renderCommentMeta(reply)}
+                      <p className={styles.commentText}>{reply.text}</p>
+                      {renderCommentMedia(reply)}
+                      <div className={styles.commentFooter}>
+                        {renderReplyActions(comment.id, reply, replyReaction)}
+                        {activeReplyTarget?.commentId === comment.id &&
+                        activeReplyTarget?.replyId === reply.id
+                          ? renderInlineComposer(
+                              { commentId: comment.id, replyId: reply.id },
+                              `Responder a ${reply.displayName}...`
+                            )
+                          : null}
+                      </div>
                     </div>
                   </div>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <p className={styles.commentEmpty}>No hay respuestas aún</p>
-      )}
-    </div>
-  );
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p className={styles.commentEmpty}>No hay respuestas aún</p>
+        )}
+      </div>
+    );
+  };
 
   return (
     <section className={`${styles.commentsSection} ${styles.commentListSection}`.trim()} aria-label="Comentarios">
