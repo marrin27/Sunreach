@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { formatRelativeTime } from "../../../shared/utils/date";
 
 import CommentActionButton from "../CommentActionButton";
 
@@ -95,6 +96,8 @@ export default function PostComments({
   const resolvedReplyReactions = replyReactions ?? {};
   const [activeReplyTarget, setActiveReplyTarget] = useState(null);
   const [replyDrafts, setReplyDrafts] = useState({});
+  const activeCommentRef = useRef(null);
+  const [isActiveCommentVisible, setIsActiveCommentVisible] = useState(true);
 
   const activeComment = useMemo(() => {
     if (selectedComment) return selectedComment;
@@ -106,6 +109,25 @@ export default function PostComments({
   }, [comments, selectedComment, selectedCommentId]);
 
   const activeCommentId = activeComment?.id ?? null;
+
+  useEffect(() => {
+    const target = activeCommentRef.current;
+
+    if (!activeCommentId) {
+      setIsActiveCommentVisible(true);
+      return undefined;
+    }
+
+    if (!target) return undefined;
+
+    const observer = new IntersectionObserver((entries) => {
+      const [entry] = entries;
+      setIsActiveCommentVisible(entry?.isIntersecting ?? true);
+    });
+
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [activeCommentId]);
 
   const hasComments = comments.length > 0;
 
@@ -453,14 +475,16 @@ export default function PostComments({
         }}
         aria-label={`Abrir perfil de ${comment.displayName}`}
       >
-        <span className={styles.commentHandle}>
-          {comment.handle || formatMention(comment.handle, comment.displayName)}
-        </span>
-      </button>
-      <span aria-hidden="true">·</span>
-      <span className={styles.commentTime}>{comment.relativeTime ?? comment.time}</span>
-    </div>
-  );
+      <span className={styles.commentHandle}>
+        {comment.handle || formatMention(comment.handle, comment.displayName)}
+      </span>
+    </button>
+    <span aria-hidden="true">·</span>
+    <span className={styles.commentTime}>
+      {comment.relativeTime ?? comment.time ?? formatRelativeTime(comment.postedAt)}
+    </span>
+  </div>
+);
 
   const renderCommentItem = (comment) => {
     const reaction =
@@ -481,6 +505,7 @@ export default function PostComments({
           className={`${styles.commentItem} ${isThreadActive ? styles.commentItemActive : ""}`.trim()}
           onClick={() => handleCommentSelect(comment.id)}
           aria-pressed={isThreadActive}
+          ref={isThreadActive ? activeCommentRef : null}
         >
           <div className={`${styles.commentAvatar} ${styles.commentAvatarButton}`.trim()} aria-hidden="true">
             <CommentAvatar
@@ -513,21 +538,22 @@ export default function PostComments({
       event?.stopPropagation?.();
       onSelectComment?.(null);
     };
+    const showThreadNotice = activeCommentId === comment.id && !isActiveCommentVisible;
 
     return (
       <div className={styles.commentInlineThread} aria-label={`Respuestas a ${comment.displayName}`}>
-        <div className={styles.commentThreadToolbar}>
-          <span className={styles.commentThreadLabel}>Hilo de respuestas</span>
+        {showThreadNotice ? (
           <button
             type="button"
-            className={styles.commentThreadCloseButton}
+            className={styles.commentThreadNotice}
             aria-label="Cerrar hilo de respuestas"
             onClick={handleCloseThread}
           >
-            <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-            <span>Cerrar hilo</span>
+            <span>
+              Viendo respuestas de <strong>{comment.displayName}</strong>. Pulsa aquí para cerrar el hilo.
+            </span>
           </button>
-        </div>
+        ) : null}
         {replies.length ? (
           <ul className={styles.commentReplyList}>
             {replies.map((reply) => {
