@@ -1,13 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./ReplyModal.module.css";
-import { formatAbsoluteTime } from "../../shared/utils/date";
+import { formatRelativeTime } from "../../shared/utils/date";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL = "";
+const DISCUSSION_INTENT_OPTIONS = [
+  { id: "aclarar", label: "Aclarar", icon: "fa-regular fa-lightbulb" },
+  { id: "refutar", label: "Refutar", icon: "fa-regular fa-circle-xmark" },
+];
 
 export default function ReplyModal({ isOpen, onClose, post }) {
   const [mode, setMode] = useState("comentarios");
   const [text, setText] = useState("");
+  const [discussionIntent, setDiscussionIntent] = useState("aclarar");
+  const [isAddingLink, setIsAddingLink] = useState(false);
   const [isComposerFocused, setIsComposerFocused] = useState(false);
   const textareaRef = useRef(null);
 
@@ -21,6 +27,8 @@ export default function ReplyModal({ isOpen, onClose, post }) {
     if (isOpen) {
       setText("");
       setMode("comentarios");
+      setIsAddingLink(false);
+      setDiscussionIntent("aclarar");
       setIsComposerFocused(false);
       setTimeout(() => {
         if (textareaRef.current) {
@@ -44,8 +52,10 @@ export default function ReplyModal({ isOpen, onClose, post }) {
   if (!isOpen) return null;
 
   const postAuthor = post?.displayName || post?.handle || "Autor";
-  const postTime = post?.postedAt ? formatAbsoluteTime(post.postedAt) : "";
+  const postAvatar = post?.avatarUrl;
+  const postTime = post?.relativeTime ?? (post?.postedAt ? formatRelativeTime(post.postedAt) : "");
   const composerClassName = `${styles.replyComposer} ${isComposerFocused ? styles.replyComposerFocused : ""}`.trim();
+  const isDiscussionMode = mode === "discursion";
 
   return (
     <div className={styles.modalBackdrop} role="dialog" aria-modal="true" aria-label="Responder publicación">
@@ -58,17 +68,26 @@ export default function ReplyModal({ isOpen, onClose, post }) {
         </header>
         <div className={styles.replyModalBody}>
           <article className={styles.replyPreview} aria-label="Publicación original">
-            <div className={styles.replyPreviewMeta}>
-              <span className={styles.replyPreviewAuthor}>{postAuthor}</span>
-              {post?.handle ? <span className={styles.replyPreviewHandle}>{post.handle}</span> : null}
-              {postTime ? (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <time className={styles.replyPreviewTime}>{postTime}</time>
-                </>
-              ) : null}
+            <div className={styles.replyPreviewAvatar} aria-hidden="true">
+              {postAvatar ? (
+                <img src={postAvatar} alt={`Avatar de ${postAuthor}`} className={styles.replyPreviewAvatarImage} />
+              ) : (
+                <span>{postAuthor?.[0]}</span>
+              )}
             </div>
-            <p className={styles.replyPreviewText}>{post?.text}</p>
+            <div className={styles.replyPreviewContent}>
+              <div className={styles.replyPreviewMeta}>
+                <span className={styles.replyPreviewAuthor}>{postAuthor}</span>
+                {post?.handle ? <span className={styles.replyPreviewHandle}>{post.handle}</span> : null}
+                {postTime ? (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <time className={styles.replyPreviewTime}>{postTime}</time>
+                  </>
+                ) : null}
+              </div>
+              <p className={styles.replyPreviewText}>{post?.text}</p>
+            </div>
           </article>
 
           <section className={composerClassName} aria-label="Compositor de respuesta">
@@ -124,6 +143,44 @@ export default function ReplyModal({ isOpen, onClose, post }) {
             </div>
             <div className={styles.replyComposerFooter}>
               <div className={styles.replyComposerActions}>
+                {isDiscussionMode ? (
+                  <div className={styles.discussionToolbar}>
+                    <div className={styles.discussionToolbarActions}>
+                      <label className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}>
+                        <input className={styles.hiddenInput} type="file" accept="image/*,video/*" multiple />
+                        <i className="fa-regular fa-image" aria-hidden="true"></i>
+                        <span className="sr-only">Adjuntar multimedia</span>
+                      </label>
+                      <button
+                        type="button"
+                        className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
+                        aria-pressed={isAddingLink}
+                        onClick={() => setIsAddingLink((prev) => !prev)}
+                      >
+                        <i className="fa-solid fa-link" aria-hidden="true"></i>
+                        <span className="sr-only">Añadir enlace</span>
+                      </button>
+                      <div className={styles.discussionToggleGroup}>
+                        {DISCUSSION_INTENT_OPTIONS.map((option) => {
+                          const isActive = option.id === discussionIntent;
+                          return (
+                            <button
+                              key={option.id}
+                              type="button"
+                              className={`${styles.discussionSwitchButton} ${
+                                isActive ? styles.discussionSwitchButtonActive : ""
+                              }`.trim()}
+                              onClick={() => setDiscussionIntent(option.id)}
+                            >
+                              <i className={option.icon} aria-hidden="true"></i>
+                              <span>{option.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                ) : null}
                 <button
                   type="button"
                   className={`${styles.replySubmit} ${!text.trim() ? styles.replySubmitDisabled : ""}`.trim()}
