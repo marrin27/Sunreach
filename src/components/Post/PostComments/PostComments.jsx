@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState,useCallback } from "react";
 import { formatRelativeTime } from "../../../shared/utils/date";
 
 import CommentActionButton from "../CommentActionButton";
@@ -168,7 +168,7 @@ export default function PostComments({
 
     observer.observe(target);
     return () => observer.disconnect();
-  }, [activeCommentId, observerRoot]);
+  }, [activeCommentId, observerRoot, onThreadNoticeChange]);
 
   useEffect(() => {
     if (!activeCommentId) {
@@ -217,7 +217,7 @@ export default function PostComments({
 
     observer.observe(target);
     return () => observer.disconnect();
-  }, [activeCommentId]);
+  }, [activeCommentId,onThreadNoticeChange]);
 
   useEffect(() => {
     if (!activeCommentId) {
