@@ -85,6 +85,7 @@ export function PostDetailPanel({
   const [commentReactions, setCommentReactions] = useState({});
   const [replyReactions, setReplyReactions] = useState({});
   const [isComposerFocused, setIsComposerFocused] = useState(false);
+  const [threadNotice, setThreadNotice] = useState(null);
   const scrollRef = useRef(null);
 
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
@@ -147,6 +148,7 @@ export function PostDetailPanel({
     setCommentReactions({});
     setReplyReactions({});
     setIsComposerFocused(false);
+    setThreadNotice(null);
   }, [post]);
 
   useEffect(() => {
@@ -652,6 +654,8 @@ export function PostDetailPanel({
         onReplyLike: (commentId, replyId) => toggleReplyReaction(commentId, replyId, "like"),
         onReplyDislike: (commentId, replyId) => toggleReplyReaction(commentId, replyId, "dislike"),
         renderReactionButtons,
+        onThreadNoticeChange: setThreadNotice,
+        visibilityRootRef: scrollRef,
       }
     : {};
 
@@ -814,6 +818,22 @@ export function PostDetailPanel({
       </header>
       <div className={styles.postDetailContent}>
         <div ref={scrollRef} className={styles.postDetailScroll}>
+          {threadNotice ? (
+            <div className={styles.threadNoticeBar}>
+              <button
+                type="button"
+                className={styles.threadNoticeButton}
+                onClick={() => {
+                  threadNotice.onClose?.();
+                  setThreadNotice(null);
+                }}
+              >
+                <span>
+                  Viendo respuestas de <strong>{threadNotice.displayName}</strong>. Pulsa aquí para cerrar el hilo.
+                </span>
+              </button>
+            </div>
+          ) : null}
           <Post
             post={currentPost}
             showTimestamp
