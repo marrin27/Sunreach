@@ -98,6 +98,8 @@ export default function PostComments({
   const [replyDrafts, setReplyDrafts] = useState({});
   const activeCommentRef = useRef(null);
   const [isActiveCommentVisible, setIsActiveCommentVisible] = useState(true);
+  const activeThreadRef = useRef(null);
+  const [isActiveThreadVisible, setIsActiveThreadVisible] = useState(false);
 
   const activeComment = useMemo(() => {
     if (selectedComment) return selectedComment;
@@ -124,6 +126,29 @@ export default function PostComments({
       const [entry] = entries;
       setIsActiveCommentVisible(entry?.isIntersecting ?? true);
     });
+
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [activeCommentId]);
+
+  useEffect(() => {
+    if (!activeCommentId) {
+      setIsActiveThreadVisible(false);
+      return undefined;
+    }
+
+    const target = activeThreadRef.current;
+    if (!target) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const [entry] = entries;
+        setIsActiveThreadVisible(entry?.isIntersecting ?? false);
+      },
+      {
+        threshold: 0.1,
+      }
+    );
 
     observer.observe(target);
     return () => observer.disconnect();
@@ -538,21 +563,29 @@ export default function PostComments({
       event?.stopPropagation?.();
       onSelectComment?.(null);
     };
-    const showThreadNotice = activeCommentId === comment.id && !isActiveCommentVisible;
+    const isThreadActive = activeCommentId === comment.id;
+    const showThreadNotice =
+      isThreadActive && isActiveThreadVisible && !isActiveCommentVisible;
 
     return (
-      <div className={styles.commentInlineThread} aria-label={`Respuestas a ${comment.displayName}`}>
+      <div
+        ref={isThreadActive ? activeThreadRef : null}
+        className={styles.commentInlineThread}
+        aria-label={`Respuestas a ${comment.displayName}`}
+      >
         {showThreadNotice ? (
-          <button
-            type="button"
-            className={styles.commentThreadNotice}
-            aria-label="Cerrar hilo de respuestas"
-            onClick={handleCloseThread}
-          >
-            <span>
-              Viendo respuestas de <strong>{comment.displayName}</strong>. Pulsa aquí para cerrar el hilo.
-            </span>
-          </button>
+          <div className={styles.commentThreadNoticeBar}>
+            <button
+              type="button"
+              className={styles.commentThreadNotice}
+              aria-label="Cerrar hilo de respuestas"
+              onClick={handleCloseThread}
+            >
+              <span>
+                Viendo respuestas de <strong>{comment.displayName}</strong>. Pulsa aquí para cerrar el hilo.
+              </span>
+            </button>
+          </div>
         ) : null}
         {replies.length ? (
           <ul className={styles.commentReplyList}>
