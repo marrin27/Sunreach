@@ -195,6 +195,55 @@ export default function PostComments({
     onThreadNoticeChange,
   ]);
 
+  useEffect(() => {
+    if (!activeCommentId) {
+      setIsActiveThreadVisible(false);
+      onThreadNoticeChange?.(null);
+      return undefined;
+    }
+
+    const target = activeThreadRef.current;
+    if (!target) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const [entry] = entries;
+        setIsActiveThreadVisible(entry?.isIntersecting ?? false);
+      },
+      {
+        threshold: 0.1,
+      }
+    );
+
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [activeCommentId]);
+
+  useEffect(() => {
+    if (!activeCommentId) {
+      onThreadNoticeChange?.(null);
+      return;
+    }
+
+    if (isActiveThreadVisible && !isActiveCommentVisible) {
+      onThreadNoticeChange?.({
+        commentId: activeCommentId,
+        displayName: activeComment?.displayName,
+        onClose: handleCloseThreadExternally,
+      });
+      return;
+    }
+
+    onThreadNoticeChange?.(null);
+  }, [
+    activeComment?.displayName,
+    activeCommentId,
+    handleCloseThreadExternally,
+    isActiveCommentVisible,
+    isActiveThreadVisible,
+    onThreadNoticeChange,
+  ]);
+
   const hasComments = comments.length > 0;
 
   const mapCommentMediaItems = (comment) => {
