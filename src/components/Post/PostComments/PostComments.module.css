@@ -392,39 +392,6 @@
   outline: none;
 }
 
-.commentThreadNoticeBar {
-  position: sticky;
-  top: calc(var(--post-detail-sticky-offset, 0) + 6px);
-  z-index: 6;
-  width: 100%;
-}
-
-.commentThreadNotice {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  padding: 12px 18px;
-  border: 1px solid rgba(37, 99, 235, 0.15);
-  background: rgba(37, 99, 235, 0.08);
-  color: #2563eb; /* Reutiliza la barra azul informativa de Home */
-  font-size: 0.9rem;
-  font-weight: 700;
-  border-radius: 10px;
-  text-align: left;
-  cursor: pointer;
-}
-
-.commentThreadNotice strong {
-  font-weight: 700;
-}
-
-.commentThreadNotice:hover,
-.commentThreadNotice:focus-visible {
-  background: rgba(37, 99, 235, 0.14);
-  outline: none;
-}
-
 .commentReplyList {
   display: flex;
   flex-direction: column;
