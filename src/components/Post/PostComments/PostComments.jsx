@@ -91,6 +91,7 @@ export default function PostComments({
   onReplyLike,
   onReplyDislike,
   renderReactionButtons,
+  onThreadNoticeChange,
 }) {
   const resolvedCommentReactions = commentReactions ?? {};
   const resolvedReplyReactions = replyReactions ?? {};
@@ -98,6 +99,11 @@ export default function PostComments({
   const [replyDrafts, setReplyDrafts] = useState({});
   const activeCommentRef = useRef(null);
   const [isActiveCommentVisible, setIsActiveCommentVisible] = useState(true);
+  const activeThreadRef = useRef(null);
+  const [isActiveThreadVisible, setIsActiveThreadVisible] = useState(false);
+  const handleCloseThreadExternally = useCallback(() => {
+    onSelectComment?.(null);
+  }, [onSelectComment]);
 
   const activeComment = useMemo(() => {
     if (selectedComment) return selectedComment;
@@ -128,6 +134,55 @@ export default function PostComments({
     observer.observe(target);
     return () => observer.disconnect();
   }, [activeCommentId]);
+
+  useEffect(() => {
+    if (!activeCommentId) {
+      setIsActiveThreadVisible(false);
+      onThreadNoticeChange?.(null);
+      return undefined;
+    }
+
+    const target = activeThreadRef.current;
+    if (!target) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const [entry] = entries;
+        setIsActiveThreadVisible(entry?.isIntersecting ?? false);
+      },
+      {
+        threshold: 0.1,
+      }
+    );
+
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [activeCommentId]);
+
+  useEffect(() => {
+    if (!activeCommentId) {
+      onThreadNoticeChange?.(null);
+      return;
+    }
+
+    if (isActiveThreadVisible && !isActiveCommentVisible) {
+      onThreadNoticeChange?.({
+        commentId: activeCommentId,
+        displayName: activeComment?.displayName,
+        onClose: handleCloseThreadExternally,
+      });
+      return;
+    }
+
+    onThreadNoticeChange?.(null);
+  }, [
+    activeComment?.displayName,
+    activeCommentId,
+    handleCloseThreadExternally,
+    isActiveCommentVisible,
+    isActiveThreadVisible,
+    onThreadNoticeChange,
+  ]);
 
   const hasComments = comments.length > 0;
 
@@ -534,26 +589,14 @@ export default function PostComments({
   };
 
   const renderInlineReplies = (comment, replies) => {
-    const handleCloseThread = (event) => {
-      event?.stopPropagation?.();
-      onSelectComment?.(null);
-    };
-    const showThreadNotice = activeCommentId === comment.id && !isActiveCommentVisible;
+    const isThreadActive = activeCommentId === comment.id;
 
     return (
-      <div className={styles.commentInlineThread} aria-label={`Respuestas a ${comment.displayName}`}>
-        {showThreadNotice ? (
-          <button
-            type="button"
-            className={styles.commentThreadNotice}
-            aria-label="Cerrar hilo de respuestas"
-            onClick={handleCloseThread}
-          >
-            <span>
-              Viendo respuestas de <strong>{comment.displayName}</strong>. Pulsa aquí para cerrar el hilo.
-            </span>
-          </button>
-        ) : null}
+      <div
+        ref={isThreadActive ? activeThreadRef : null}
+        className={styles.commentInlineThread}
+        aria-label={`Respuestas a ${comment.displayName}`}
+      >
         {replies.length ? (
           <ul className={styles.commentReplyList}>
             {replies.map((reply) => {
