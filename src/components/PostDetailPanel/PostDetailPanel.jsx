@@ -655,6 +655,7 @@ export function PostDetailPanel({
         onReplyDislike: (commentId, replyId) => toggleReplyReaction(commentId, replyId, "dislike"),
         renderReactionButtons,
         onThreadNoticeChange: setThreadNotice,
+        visibilityRootRef: scrollRef,
       }
     : {};
 

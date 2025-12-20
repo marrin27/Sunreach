@@ -92,6 +92,7 @@ export default function PostComments({
   onReplyDislike,
   renderReactionButtons,
   onThreadNoticeChange,
+  visibilityRootRef,
 }) {
   const resolvedCommentReactions = commentReactions ?? {};
   const resolvedReplyReactions = replyReactions ?? {};
@@ -115,6 +116,8 @@ export default function PostComments({
   }, [comments, selectedComment, selectedCommentId]);
 
   const activeCommentId = activeComment?.id ?? null;
+  const observerRoot = visibilityRootRef?.current ?? null;
+  const observerRootMargin = "-76px 0px 0px 0px"; // compensa el header fijo
 
   useEffect(() => {
     const target = activeCommentRef.current;
@@ -126,14 +129,71 @@ export default function PostComments({
 
     if (!target) return undefined;
 
-    const observer = new IntersectionObserver((entries) => {
-      const [entry] = entries;
-      setIsActiveCommentVisible(entry?.isIntersecting ?? true);
-    });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const [entry] = entries;
+        setIsActiveCommentVisible(entry?.isIntersecting ?? true);
+      },
+      {
+        root: observerRoot,
+        rootMargin: observerRootMargin,
+      }
+    );
 
     observer.observe(target);
     return () => observer.disconnect();
-  }, [activeCommentId]);
+  }, [activeCommentId, observerRoot]);
+
+  useEffect(() => {
+    if (!activeCommentId) {
+      setIsActiveThreadVisible(false);
+      onThreadNoticeChange?.(null);
+      return undefined;
+    }
+
+    const target = activeThreadRef.current;
+    if (!target) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const [entry] = entries;
+        setIsActiveThreadVisible(entry?.isIntersecting ?? false);
+      },
+      {
+        threshold: 0.1,
+        root: observerRoot,
+        rootMargin: observerRootMargin,
+      }
+    );
+
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [activeCommentId, observerRoot]);
+
+  useEffect(() => {
+    if (!activeCommentId) {
+      onThreadNoticeChange?.(null);
+      return;
+    }
+
+    if (isActiveThreadVisible && !isActiveCommentVisible) {
+      onThreadNoticeChange?.({
+        commentId: activeCommentId,
+        displayName: activeComment?.displayName,
+        onClose: handleCloseThreadExternally,
+      });
+      return;
+    }
+
+    onThreadNoticeChange?.(null);
+  }, [
+    activeComment?.displayName,
+    activeCommentId,
+    handleCloseThreadExternally,
+    isActiveCommentVisible,
+    isActiveThreadVisible,
+    onThreadNoticeChange,
+  ]);
 
   useEffect(() => {
     if (!activeCommentId) {
