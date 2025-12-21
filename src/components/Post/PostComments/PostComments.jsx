@@ -102,7 +102,7 @@ export default function PostComments({
   const [replyDrafts, setReplyDrafts] = useState({});
   const activeCommentRef = useRef(null);
   const [isActiveCommentVisible, setIsActiveCommentVisible] = useState(true);
-  const activeThreadContainerRef = useRef(null);
+  const activeThreadRef = useRef(null);
   const [isActiveThreadVisible, setIsActiveThreadVisible] = useState(false);
 
   const handleCloseThreadExternally = useCallback(() => {
@@ -174,28 +174,28 @@ export default function PostComments({
   ]);
 
   useEffect(() => {
-    if (!activeCommentId) {
-      setIsActiveThreadVisible(false);
-      return undefined;
+  if (!activeCommentId) {
+    setIsActiveThreadVisible(false);
+    return undefined;
+  }
+
+  const target = activeThreadRef.current;
+  if (!target) return undefined;
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      setIsActiveThreadVisible(entry?.isIntersecting ?? false);
+    },
+    {
+      root: observerRoot,               // ✅ MISMO ROOT que el comentario
+      rootMargin: observerRootMargin,   // ✅ MISMO MARGIN que el comentario
+      threshold: 0.1,
     }
+  );
 
-    const target = activeThreadContainerRef.current;
-    if (!target) return undefined;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsActiveThreadVisible(entry?.isIntersecting ?? false);
-      },
-      {
-        root: observerRoot, // ✅ MISMO ROOT que el comentario
-        rootMargin: observerRootMargin, // ✅ MISMO MARGIN que el comentario
-        threshold: 0.1,
-      }
-    );
-
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, [activeCommentId, observerRoot]);
+  observer.observe(target);
+  return () => observer.disconnect();
+}, [activeCommentId, observerRoot]);
 
   const hasComments = comments.length > 0;
 
@@ -607,7 +607,7 @@ export default function PostComments({
     return (
       <div className={styles.commentInlineThread}>
         <div
-          ref={isThreadActive ? activeThreadContainerRef : null}
+          ref={isThreadActive ? activeThreadRef : null}
           className={styles.threadSentinel}
           aria-hidden="true"
         />
