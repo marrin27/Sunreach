@@ -87,6 +87,7 @@ export function PostDetailPanel({
   const [isComposerFocused, setIsComposerFocused] = useState(false);
   const [threadNotice, setThreadNotice] = useState(null);
   const scrollRef = useRef(null);
+  const [visibilityRootEl, setVisibilityRootEl] = useState(null);
 
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
 
@@ -95,6 +96,10 @@ export function PostDetailPanel({
     if (!el) return;
     sessionStorage.setItem(scrollKey, String(el.scrollTop ?? 0));
   }, [scrollKey]);
+
+  useLayoutEffect(() => {
+  setVisibilityRootEl(scrollRef.current);
+}, [currentPost?.id]);
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -655,7 +660,7 @@ export function PostDetailPanel({
         onReplyDislike: (commentId, replyId) => toggleReplyReaction(commentId, replyId, "dislike"),
         renderReactionButtons,
         onThreadNoticeChange: setThreadNotice,
-        visibilityRootRef: scrollRef,
+        visibilityRoot: visibilityRootEl,
       }
     : {};
 
@@ -818,8 +823,11 @@ export function PostDetailPanel({
       </header>
       <div className={styles.postDetailContent}>
         <div ref={scrollRef} className={styles.postDetailScroll}>
-          {threadNotice ? (
-            <div className={styles.threadNoticeBar}>
+          <div
+            className={styles.threadNoticeBar}
+            data-active={threadNotice ? "true" : "false"}
+          >
+            {threadNotice ? (
               <button
                 type="button"
                 className={styles.threadNoticeButton}
@@ -832,8 +840,11 @@ export function PostDetailPanel({
                   Viendo respuestas de <strong>{threadNotice.displayName}</strong>. Pulsa aquí para cerrar el hilo.
                 </span>
               </button>
-            </div>
-          ) : null}
+            ) : (
+              // Placeholder para evitar “layout shift”
+              <div className={styles.threadNoticePlaceholder} aria-hidden="true" />
+            )}
+          </div>
           <Post
             post={currentPost}
             showTimestamp

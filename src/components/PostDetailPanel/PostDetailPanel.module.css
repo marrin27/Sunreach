@@ -79,6 +79,9 @@
 .postDetailScroll {
   flex: 1;
   padding-bottom: 40px;
+  overflow-y: auto;
+  min-height: 0;
+
 }
 
 .threadNoticeBar {
@@ -86,11 +89,24 @@
   top: calc(var(--post-detail-header-height) + var(--layout-offset, 0px));
   z-index: 11;
   padding: 0 24px 12px;
+  min-height: 62px;
   background: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.96) 0%,
     rgba(255, 255, 255, 0.9) 100%
   );
+}
+
+.threadNoticeBar[data-active="false"] {
+  background: transparent;
+  padding-bottom: 0;
+}
+.threadNoticeBar[data-active="false"] .threadNoticePlaceholder {
+  height: 0;
+}
+
+.threadNoticePlaceholder {
+  height: 50px; /* altura aproximada del botón */
 }
 
 .threadNoticeButton {

@@ -8,6 +8,7 @@ import styles from "./PostComments.module.css";
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL = "";
 
+
 function combineClassNames(...classes) {
   return classes.filter(Boolean).join(" ");
 }
@@ -92,6 +93,7 @@ export default function PostComments({
   onReplyDislike,
   renderReactionButtons,
   onThreadNoticeChange,
+  visibilityRoot,
   visibilityRootRef,
 }) {
   const resolvedCommentReactions = commentReactions ?? {};
@@ -102,6 +104,7 @@ export default function PostComments({
   const [isActiveCommentVisible, setIsActiveCommentVisible] = useState(true);
   const activeThreadRef = useRef(null);
   const [isActiveThreadVisible, setIsActiveThreadVisible] = useState(false);
+
   const handleCloseThreadExternally = useCallback(() => {
     onSelectComment?.(null);
   }, [onSelectComment]);
@@ -116,7 +119,7 @@ export default function PostComments({
   }, [comments, selectedComment, selectedCommentId]);
 
   const activeCommentId = activeComment?.id ?? null;
-  const observerRoot = visibilityRootRef?.current ?? null;
+  const observerRoot = visibilityRoot ?? visibilityRootRef?.current ?? null;
   const observerRootMargin = "-76px 0px 0px 0px"; // compensa el header fijo
 
   useEffect(() => {
@@ -144,31 +147,6 @@ export default function PostComments({
     return () => observer.disconnect();
   }, [activeCommentId, observerRoot]);
 
-  useEffect(() => {
-    if (!activeCommentId) {
-      setIsActiveThreadVisible(false);
-      onThreadNoticeChange?.(null);
-      return undefined;
-    }
-
-    const target = activeThreadRef.current;
-    if (!target) return undefined;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const [entry] = entries;
-        setIsActiveThreadVisible(entry?.isIntersecting ?? false);
-      },
-      {
-        threshold: 0.1,
-        root: observerRoot,
-        rootMargin: observerRootMargin,
-      }
-    );
-
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, [activeCommentId, observerRoot, onThreadNoticeChange]);
 
   useEffect(() => {
     if (!activeCommentId) {
@@ -196,53 +174,28 @@ export default function PostComments({
   ]);
 
   useEffect(() => {
-    if (!activeCommentId) {
-      setIsActiveThreadVisible(false);
-      onThreadNoticeChange?.(null);
-      return undefined;
+  if (!activeCommentId) {
+    setIsActiveThreadVisible(false);
+    return undefined;
+  }
+
+  const target = activeThreadRef.current;
+  if (!target) return undefined;
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      setIsActiveThreadVisible(entry?.isIntersecting ?? false);
+    },
+    {
+      root: observerRoot,               // ✅ MISMO ROOT que el comentario
+      rootMargin: observerRootMargin,   // ✅ MISMO MARGIN que el comentario
+      threshold: 0.1,
     }
+  );
 
-    const target = activeThreadRef.current;
-    if (!target) return undefined;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const [entry] = entries;
-        setIsActiveThreadVisible(entry?.isIntersecting ?? false);
-      },
-      {
-        threshold: 0.1,
-      }
-    );
-
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, [activeCommentId,onThreadNoticeChange]);
-
-  useEffect(() => {
-    if (!activeCommentId) {
-      onThreadNoticeChange?.(null);
-      return;
-    }
-
-    if (isActiveThreadVisible && !isActiveCommentVisible) {
-      onThreadNoticeChange?.({
-        commentId: activeCommentId,
-        displayName: activeComment?.displayName,
-        onClose: handleCloseThreadExternally,
-      });
-      return;
-    }
-
-    onThreadNoticeChange?.(null);
-  }, [
-    activeComment?.displayName,
-    activeCommentId,
-    handleCloseThreadExternally,
-    isActiveCommentVisible,
-    isActiveThreadVisible,
-    onThreadNoticeChange,
-  ]);
+  observer.observe(target);
+  return () => observer.disconnect();
+}, [activeCommentId, observerRoot]);
 
   const hasComments = comments.length > 0;
 
@@ -652,11 +605,13 @@ export default function PostComments({
     const isThreadActive = activeCommentId === comment.id;
 
     return (
-      <div
-        ref={isThreadActive ? activeThreadRef : null}
-        className={styles.commentInlineThread}
-        aria-label={`Respuestas a ${comment.displayName}`}
-      >
+      <div className={styles.commentInlineThread}>
+        <div
+          ref={isThreadActive ? activeThreadRef : null}
+          className={styles.threadSentinel}
+          aria-hidden="true"
+        />
+
         {replies.length ? (
           <ul className={styles.commentReplyList}>
             {replies.map((reply) => {

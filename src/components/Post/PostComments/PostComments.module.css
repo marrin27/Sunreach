@@ -370,6 +370,11 @@
   color: #0f172a;
 }
 
+.threadSentinel {
+  height: 24px;        /* separación vertical real */
+  margin-top: 8px;
+}
+
 .commentThreadCloseButton {
   display: inline-flex;
   align-items: center;
