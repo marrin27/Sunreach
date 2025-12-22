@@ -88,6 +88,7 @@ export function PostDetailPanel({
   const [threadNotice, setThreadNotice] = useState(null);
   const scrollRef = useRef(null);
   const [visibilityRootEl, setVisibilityRootEl] = useState(null);
+  const [visibilityRootMargin, setVisibilityRootMargin] = useState("-76px 0px 0px 0px");
 
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
 
@@ -98,8 +99,18 @@ export function PostDetailPanel({
   }, [scrollKey]);
 
   useLayoutEffect(() => {
-  setVisibilityRootEl(scrollRef.current);
-}, [currentPost?.id]);
+    const rootEl = scrollRef.current;
+    setVisibilityRootEl(rootEl);
+
+    if (!rootEl || !containerRef.current) return;
+
+    const computed = getComputedStyle(containerRef.current);
+    const headerHeight = parseFloat(computed.getPropertyValue("--post-detail-header-height")) || 64;
+    const layoutOffset = parseFloat(computed.getPropertyValue("--layout-offset")) || 0;
+    const marginTop = -(headerHeight + layoutOffset + 4);
+
+    setVisibilityRootMargin(`${marginTop}px 0px 0px 0px`);
+  }, [currentPost?.id]);
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -661,6 +672,7 @@ export function PostDetailPanel({
         renderReactionButtons,
         onThreadNoticeChange: setThreadNotice,
         visibilityRoot: visibilityRootEl,
+        visibilityRootMargin,
       }
     : {};
 

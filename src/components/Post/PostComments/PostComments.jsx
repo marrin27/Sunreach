@@ -95,6 +95,7 @@ export default function PostComments({
   onThreadNoticeChange,
   visibilityRoot,
   visibilityRootRef,
+  visibilityRootMargin = "-72px 0px 0px 0px",
 }) {
   const resolvedCommentReactions = commentReactions ?? {};
   const resolvedReplyReactions = replyReactions ?? {};
@@ -102,7 +103,7 @@ export default function PostComments({
   const [replyDrafts, setReplyDrafts] = useState({});
   const activeCommentRef = useRef(null);
   const [isActiveCommentVisible, setIsActiveCommentVisible] = useState(true);
-  const activeThreadRef = useRef(null);
+  const activeThreadContainerRef = useRef(null);
   const [isActiveThreadVisible, setIsActiveThreadVisible] = useState(false);
 
   const handleCloseThreadExternally = useCallback(() => {
@@ -120,7 +121,7 @@ export default function PostComments({
 
   const activeCommentId = activeComment?.id ?? null;
   const observerRoot = visibilityRoot ?? visibilityRootRef?.current ?? null;
-  const observerRootMargin = "-76px 0px 0px 0px"; // compensa el header fijo
+  const observerRootMargin = visibilityRootMargin || "-72px 0px 0px 0px"; // compensa el header fijo
 
   useEffect(() => {
     const target = activeCommentRef.current;
@@ -140,12 +141,13 @@ export default function PostComments({
       {
         root: observerRoot,
         rootMargin: observerRootMargin,
+        threshold: 0,
       }
     );
 
     observer.observe(target);
     return () => observer.disconnect();
-  }, [activeCommentId, observerRoot]);
+  }, [activeCommentId, observerRoot, observerRootMargin]);
 
 
   useEffect(() => {
@@ -174,28 +176,28 @@ export default function PostComments({
   ]);
 
   useEffect(() => {
-  if (!activeCommentId) {
-    setIsActiveThreadVisible(false);
-    return undefined;
-  }
-
-  const target = activeThreadRef.current;
-  if (!target) return undefined;
-
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      setIsActiveThreadVisible(entry?.isIntersecting ?? false);
-    },
-    {
-      root: observerRoot,               // ✅ MISMO ROOT que el comentario
-      rootMargin: observerRootMargin,   // ✅ MISMO MARGIN que el comentario
-      threshold: 0.1,
+    if (!activeCommentId) {
+      setIsActiveThreadVisible(false);
+      return undefined;
     }
-  );
 
-  observer.observe(target);
-  return () => observer.disconnect();
-}, [activeCommentId, observerRoot]);
+    const target = activeThreadContainerRef.current;
+    if (!target) return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsActiveThreadVisible(entry?.isIntersecting ?? false);
+      },
+      {
+        root: observerRoot, // ✅ MISMO ROOT que el comentario
+        rootMargin: observerRootMargin, // ✅ MISMO MARGIN que el comentario
+        threshold: 0,
+      }
+    );
+
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [activeCommentId, observerRoot, observerRootMargin]);
 
   const hasComments = comments.length > 0;
 
@@ -605,12 +607,11 @@ export default function PostComments({
     const isThreadActive = activeCommentId === comment.id;
 
     return (
-      <div className={styles.commentInlineThread}>
-        <div
-          ref={isThreadActive ? activeThreadRef : null}
-          className={styles.threadSentinel}
-          aria-hidden="true"
-        />
+      <div
+        ref={isThreadActive ? activeThreadContainerRef : null}
+        className={styles.commentInlineThread}
+      >
+        <div className={styles.threadSentinel} aria-hidden="true" />
 
         {replies.length ? (
           <ul className={styles.commentReplyList}>
