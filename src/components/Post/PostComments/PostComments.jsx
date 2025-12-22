@@ -102,9 +102,7 @@ export default function PostComments({
   const [activeReplyTarget, setActiveReplyTarget] = useState(null);
   const [replyDrafts, setReplyDrafts] = useState({});
   const activeCommentRef = useRef(null);
-  const [isActiveCommentVisible, setIsActiveCommentVisible] = useState(true);
   const activeThreadContainerRef = useRef(null);
-  const [isActiveThreadVisible, setIsActiveThreadVisible] = useState(false);
 
   const handleCloseThreadExternally = useCallback(() => {
     onSelectComment?.(null);
@@ -121,34 +119,14 @@ export default function PostComments({
 
   const activeCommentId = activeComment?.id ?? null;
   const observerRoot = visibilityRoot ?? visibilityRootRef?.current ?? null;
-  const observerRootMargin = visibilityRootMargin || "-72px 0px 0px 0px"; // compensa el header fijo
 
-  useEffect(() => {
-    const target = activeCommentRef.current;
-
-    if (!activeCommentId) {
-      setIsActiveCommentVisible(true);
-      return undefined;
-    }
-
-    if (!target) return undefined;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const [entry] = entries;
-        setIsActiveCommentVisible(entry?.isIntersecting ?? true);
-      },
-      {
-        root: observerRoot,
-        rootMargin: observerRootMargin,
-        threshold: 0,
-      }
-    );
-
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, [activeCommentId, observerRoot, observerRootMargin]);
-
+  // extrae el "offset" (en px) desde rootMargin (ej: "-76px 0px 0px 0px")
+  const headerCompensationPx = useMemo(() => {
+    const top = (visibilityRootMargin ?? "").split(" ")[0] ?? "0px";
+    const n = parseFloat(top);
+    // top suele ser negativo, lo convertimos a positivo
+    return Number.isFinite(n) ? Math.abs(n) : 0;
+  }, [visibilityRootMargin]);
 
   useEffect(() => {
     if (!activeCommentId) {
@@ -156,48 +134,66 @@ export default function PostComments({
       return;
     }
 
-    if (isActiveThreadVisible && !isActiveCommentVisible) {
-      onThreadNoticeChange?.({
-        commentId: activeCommentId,
-        displayName: activeComment?.displayName,
-        onClose: handleCloseThreadExternally,
-      });
+    const rootEl = observerRoot; // scroll container (idealmente)
+    const commentEl = activeCommentRef.current;
+    const threadEl = activeThreadContainerRef.current;
+
+    if (!commentEl || !threadEl) {
+      onThreadNoticeChange?.(null);
       return;
     }
 
-    onThreadNoticeChange?.(null);
+    const getRects = () => {
+      const rootRect = rootEl
+        ? rootEl.getBoundingClientRect()
+        : { top: 0, bottom: window.innerHeight };
+
+      const visibleTop = rootRect.top + headerCompensationPx;
+      const visibleBottom = rootRect.bottom;
+
+      const c = commentEl.getBoundingClientRect();
+      const t = threadEl.getBoundingClientRect();
+
+      const isCommentVisible = c.bottom > visibleTop && c.top < visibleBottom;
+      const isThreadVisible = t.bottom > visibleTop && t.top < visibleBottom;
+
+      return { isCommentVisible, isThreadVisible };
+    };
+
+    const updateNotice = () => {
+      const { isCommentVisible, isThreadVisible } = getRects();
+
+      if (isThreadVisible && !isCommentVisible) {
+        onThreadNoticeChange?.({
+          commentId: activeCommentId,
+          displayName: activeComment?.displayName,
+          onClose: handleCloseThreadExternally,
+        });
+      } else {
+        onThreadNoticeChange?.(null);
+      }
+    };
+
+    // inicial
+    updateNotice();
+
+    // listeners
+    const scrollTarget = rootEl ?? window;
+    scrollTarget.addEventListener("scroll", updateNotice, { passive: true });
+    window.addEventListener("resize", updateNotice);
+
+    return () => {
+      scrollTarget.removeEventListener("scroll", updateNotice);
+      window.removeEventListener("resize", updateNotice);
+    };
   }, [
-    activeComment?.displayName,
     activeCommentId,
+    activeComment?.displayName,
+    observerRoot,
+    headerCompensationPx,
     handleCloseThreadExternally,
-    isActiveCommentVisible,
-    isActiveThreadVisible,
     onThreadNoticeChange,
   ]);
-
-  useEffect(() => {
-    if (!activeCommentId) {
-      setIsActiveThreadVisible(false);
-      return undefined;
-    }
-
-    const target = activeThreadContainerRef.current;
-    if (!target) return undefined;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsActiveThreadVisible(entry?.isIntersecting ?? false);
-      },
-      {
-        root: observerRoot, // ✅ MISMO ROOT que el comentario
-        rootMargin: observerRootMargin, // ✅ MISMO MARGIN que el comentario
-        threshold: 0,
-      }
-    );
-
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, [activeCommentId, observerRoot, observerRootMargin]);
 
   const hasComments = comments.length > 0;
 
