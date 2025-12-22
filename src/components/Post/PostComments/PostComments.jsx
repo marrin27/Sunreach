@@ -47,6 +47,31 @@ function buildAvatarPlaceholder(handle, initials) {
   )}`;
 }
 
+function parseMarginOffsets(marginString) {
+  const raw = typeof marginString === "string" ? marginString.trim() : "";
+  if (!raw) {
+    return { top: 0, bottom: 0 };
+  }
+
+  const parts = raw.split(/\s+/);
+  const [top, horizontal, bottom] =
+    parts.length === 1
+      ? [parts[0], parts[0], parts[0]]
+      : parts.length === 2
+        ? [parts[0], parts[1], parts[0]]
+        : [parts[0], parts[1], parts[2]];
+
+  const parseValue = (value) => {
+    const parsed = parseFloat(value);
+    return Number.isFinite(parsed) ? parsed : 0;
+  };
+
+  return {
+    top: parseValue(top),
+    bottom: parseValue(bottom ?? horizontal ?? top),
+  };
+}
+
 function CommentAvatar({ avatarUrl, initials, displayName, handle, className = "" }) {
   const resolvedInitials = resolveAvatarInitials(initials, displayName, handle);
   const effectiveAvatarUrl = avatarUrl || buildAvatarPlaceholder(handle, resolvedInitials);
@@ -128,85 +153,94 @@ export default function PostComments({
   // return Number.isFinite(n) ? Math.abs(n) : 0;
 // }, [visibilityRootMargin]);
 
-useEffect(() => {
-  if (!activeCommentId) {
-    onThreadNoticeChange?.(null);
-    return;
-  }
+  const marginOffsets = useMemo(
+    () => parseMarginOffsets(visibilityRootMargin),
+    [visibilityRootMargin]
+  );
 
-  const rootEl = visibilityRoot ?? visibilityRootRef?.current ?? null;
-
-  // Decide quién scrollea de verdad
-  const rootIsScrollable =
-    !!rootEl && rootEl.scrollHeight - rootEl.clientHeight > 1;
-
-  const scrollTarget = rootIsScrollable ? rootEl : window;
-
-  const getViewportBounds = () => {
-    if (scrollTarget === window) {
-      return { top: 0, bottom: window.innerHeight };
-    }
-    const r = rootEl.getBoundingClientRect();
-    return { top: r.top, bottom: r.bottom };
-  };
-
-  const isVisible = (rect, top, bottom) => rect.bottom > top && rect.top < bottom;
-
-  const update = () => {
-    // Lee refs en cada tick para no capturar null/stale
-    const commentEl = activeCommentRef.current;
-    const threadEl = activeThreadContainerRef.current; // usa el contenedor del hilo (no sentinel)
-    if (!commentEl || !threadEl) {
+  useEffect(() => {
+    if (!activeCommentId) {
       onThreadNoticeChange?.(null);
       return;
     }
 
-    const { top, bottom } = getViewportBounds();
+    const rootEl = visibilityRoot ?? visibilityRootRef?.current ?? null;
 
-    const commentRect = commentEl.getBoundingClientRect();
-    const threadRect = threadEl.getBoundingClientRect();
+    // Decide quién scrollea de verdad
+    const rootIsScrollable =
+      !!rootEl && rootEl.scrollHeight - rootEl.clientHeight > 1;
 
-    const isCommentVisible = isVisible(commentRect, top, bottom);
-    const isThreadVisible = isVisible(threadRect, top, bottom);
+    const scrollTarget = rootIsScrollable ? rootEl : window;
 
-    if (isThreadVisible && !isCommentVisible) {
-      onThreadNoticeChange?.({
-        commentId: activeCommentId,
-        displayName: activeComment?.displayName,
-      });
-    } else {
-      onThreadNoticeChange?.(null);
-    }
-  };
+    const getViewportBounds = () => {
+      if (scrollTarget === window) {
+        return { top: 0, bottom: window.innerHeight };
+      }
+      const r = rootEl.getBoundingClientRect();
+      return { top: r.top, bottom: r.bottom };
+    };
 
-  // 1) primer cálculo tras layout (evita “medir antes de que pinte”)
-  const raf = requestAnimationFrame(update);
+    const isVisible = (rect, top, bottom) => rect.bottom > top && rect.top < bottom;
 
-  // 2) listeners
-  if (scrollTarget === window) {
-    window.addEventListener("scroll", update, { passive: true });
-  } else {
-    rootEl.addEventListener("scroll", update, { passive: true });
-  }
-  window.addEventListener("resize", update);
+    const update = () => {
+      // Lee refs en cada tick para no capturar null/stale
+      const commentEl = activeCommentRef.current;
+      const threadEl = activeThreadContainerRef.current; // usa el contenedor del hilo (no sentinel)
+      if (!commentEl || !threadEl) {
+        onThreadNoticeChange?.(null);
+        return;
+      }
 
-  return () => {
-    cancelAnimationFrame(raf);
+      const { top, bottom } = getViewportBounds();
+      const adjustedTop = top + marginOffsets.top;
+      const adjustedBottom = bottom - marginOffsets.bottom;
+
+      const commentRect = commentEl.getBoundingClientRect();
+      const threadRect = threadEl.getBoundingClientRect();
+
+      const isCommentVisible = isVisible(commentRect, adjustedTop, adjustedBottom);
+      const isThreadVisible = isVisible(threadRect, adjustedTop, adjustedBottom);
+
+      if (isThreadVisible && !isCommentVisible) {
+        onThreadNoticeChange?.({
+          commentId: activeCommentId,
+          displayName: activeComment?.displayName,
+        });
+      } else {
+        onThreadNoticeChange?.(null);
+      }
+    };
+
+    // 1) primer cálculo tras layout (evita “medir antes de que pinte”)
+    const raf = requestAnimationFrame(update);
+
+    // 2) listeners
     if (scrollTarget === window) {
-      window.removeEventListener("scroll", update);
+      window.addEventListener("scroll", update, { passive: true });
     } else {
-      rootEl.removeEventListener("scroll", update);
+      rootEl.addEventListener("scroll", update, { passive: true });
     }
-    window.removeEventListener("resize", update);
-  };
-}, [
-  activeCommentId,
-  activeComment?.displayName,
-  visibilityRoot,
-  visibilityRootRef,
-  handleCloseThreadExternally,
-  onThreadNoticeChange,
-]);
+    window.addEventListener("resize", update);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      if (scrollTarget === window) {
+        window.removeEventListener("scroll", update);
+      } else {
+        rootEl.removeEventListener("scroll", update);
+      }
+      window.removeEventListener("resize", update);
+    };
+  }, [
+    activeCommentId,
+    activeComment?.displayName,
+    visibilityRoot,
+    visibilityRootRef,
+    handleCloseThreadExternally,
+    onThreadNoticeChange,
+    marginOffsets.bottom,
+    marginOffsets.top,
+  ]);
 
   const hasComments = comments.length > 0;
 
