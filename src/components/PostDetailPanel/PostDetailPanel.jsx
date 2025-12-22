@@ -101,6 +101,11 @@ export function PostDetailPanel({
     });
   }, []);
 
+  const handleThreadNoticeDismiss = useCallback(() => {
+    setSelectedCommentId(null);
+    setThreadNotice(null);
+  }, []);
+
   const persistScrollPosition = useCallback(() => {
     const el = scrollRef.current;
     if (!el) return;
@@ -175,6 +180,17 @@ export function PostDetailPanel({
     setIsComposerFocused(false);
     setThreadNotice(null);
   }, [post]);
+
+  useEffect(() => {
+    if (!selectedCommentId) {
+      setThreadNotice(null);
+      return;
+    }
+
+    if (threadNotice?.commentId && threadNotice.commentId !== selectedCommentId) {
+      setThreadNotice(null);
+    }
+  }, [selectedCommentId, threadNotice?.commentId]);
 
   useEffect(() => {
     const commentMap = {};
@@ -855,10 +871,8 @@ export function PostDetailPanel({
               <button
                 type="button"
                 className={styles.threadNoticeButton}
-                onClick={() => {
-                  setSelectedCommentId(null);
-                  setThreadNotice(null);
-                }}
+                onClick={handleThreadNoticeDismiss}
+                aria-label={`Cerrar hilo de respuestas de ${threadNotice.displayName}`}
               >
                 <span>
                   Viendo respuestas de <strong>{threadNotice.displayName}</strong>. Pulsa aquí para cerrar el hilo.
