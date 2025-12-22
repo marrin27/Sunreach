@@ -62,9 +62,18 @@ export default function App() {
 
     setViewStateRegistry((previous) => {
       const previousState = previous[viewId] ?? {};
+      const nextState = { ...previousState, ...snapshot };
+      const hasChanged =
+        Object.keys(nextState).length !== Object.keys(previousState).length ||
+        Object.entries(nextState).some(([key, value]) => previousState[key] !== value);
+
+      if (!hasChanged) {
+        return previous;
+      }
+
       return {
         ...previous,
-        [viewId]: { ...previousState, ...snapshot },
+        [viewId]: nextState,
       };
     });
   }, []);
