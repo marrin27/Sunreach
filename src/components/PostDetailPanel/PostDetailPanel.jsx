@@ -92,6 +92,15 @@ export function PostDetailPanel({
 
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
 
+  // justo después del useState(threadNotice)
+  const handleThreadNoticeChange = useCallback((next) => {
+    setThreadNotice((prev) => {
+      const prevKey = prev ? `${prev.commentId}|${prev.displayName}` : "";
+      const nextKey = next ? `${next.commentId}|${next.displayName}` : "";
+      return prevKey === nextKey ? prev : next;
+    });
+  }, []);
+
   const persistScrollPosition = useCallback(() => {
     const el = scrollRef.current;
     if (!el) return;
@@ -675,8 +684,9 @@ export function PostDetailPanel({
         onReplyLike: (commentId, replyId) => toggleReplyReaction(commentId, replyId, "like"),
         onReplyDislike: (commentId, replyId) => toggleReplyReaction(commentId, replyId, "dislike"),
         renderReactionButtons,
-        onThreadNoticeChange: setThreadNotice,
+        onThreadNoticeChange: handleThreadNoticeChange,
         visibilityRoot: visibilityRootEl,
+        visibilityRootRef: scrollRef,
         visibilityRootMargin,
       }
     : {};
@@ -846,7 +856,7 @@ export function PostDetailPanel({
                 type="button"
                 className={styles.threadNoticeButton}
                 onClick={() => {
-                  threadNotice.onClose?.();
+                  setSelectedCommentId(null);
                   setThreadNotice(null);
                 }}
               >
