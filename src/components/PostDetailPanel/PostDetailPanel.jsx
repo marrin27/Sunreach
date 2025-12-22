@@ -601,11 +601,15 @@ export function PostDetailPanel({
       const mergedReplies = [
         ...(comment.replies ?? []).map((reply) => ({
           ...reply,
-          relativeTime: reply.relativeTime ?? reply.time ?? formatRelativeTime(reply.postedAt),
+          relativeTime: (reply.postedAt || reply.time)
+            ? formatRelativeTime(reply.postedAt ?? reply.time)
+            : reply.relativeTime,
         })),
         ...(localReplies[comment.id] ?? []).map((reply) => ({
           ...reply,
-          relativeTime: reply.relativeTime ?? formatRelativeTime(reply.postedAt),
+          relativeTime: (reply.postedAt || reply.time)
+            ? formatRelativeTime(reply.postedAt ?? reply.time)
+            : reply.relativeTime,
         })),
       ];
 
@@ -632,8 +636,9 @@ export function PostDetailPanel({
         const mergedReplies = replyCollections[comment.id] ?? comment.replies ?? [];
         const attachmentCount =
           (comment.attachments?.media?.length ?? 0) + (comment.attachments?.links?.length ?? 0);
-        const relativeTime = comment.relativeTime ?? comment.time ?? formatRelativeTime(comment.postedAt);
-        const displayTime = comment.time ?? relativeTime;
+        const resolvedDate = comment.postedAt ?? comment.time;
+        const relativeTime = resolvedDate ? formatRelativeTime(resolvedDate) : comment.relativeTime;
+        const displayTime = relativeTime ?? comment.relativeTime ?? comment.time;
 
         return {
           ...comment,
@@ -835,11 +840,8 @@ export function PostDetailPanel({
       </header>
       <div className={styles.postDetailContent}>
         <div ref={scrollRef} className={styles.postDetailScroll}>
-          <div
-            className={styles.threadNoticeBar}
-            data-active={threadNotice ? "true" : "false"}
-          >
-            {threadNotice ? (
+          {threadNotice ? (
+            <div className={styles.threadNoticeBar}>
               <button
                 type="button"
                 className={styles.threadNoticeButton}
@@ -852,11 +854,8 @@ export function PostDetailPanel({
                   Viendo respuestas de <strong>{threadNotice.displayName}</strong>. Pulsa aquí para cerrar el hilo.
                 </span>
               </button>
-            ) : (
-              // Placeholder para evitar “layout shift”
-              <div className={styles.threadNoticePlaceholder} aria-hidden="true" />
-            )}
-          </div>
+            </div>
+          ) : null}
           <Post
             post={currentPost}
             showTimestamp

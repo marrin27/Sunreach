@@ -89,20 +89,7 @@
   top: calc(var(--post-detail-header-height) + var(--layout-offset, 0px));
   z-index: 11;
   padding: 0 24px 12px;
-  min-height: 62px;
   background: transparent;
-}
-
-.threadNoticeBar[data-active="false"] {
-  background: transparent;
-  padding-bottom: 0;
-}
-.threadNoticeBar[data-active="false"] .threadNoticePlaceholder {
-  height: 0;
-}
-
-.threadNoticePlaceholder {
-  height: 50px; /* altura aproximada del botón */
 }
 
 .threadNoticeButton {
