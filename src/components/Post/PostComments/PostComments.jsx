@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { formatRelativeTime } from "../../../shared/utils/date";
 
 import CommentActionButton from "../CommentActionButton";
@@ -146,20 +146,23 @@ export default function PostComments({
     [visibilityRootMargin]
   );
 
-  const getRepliesForComment = (comment) => {
-    if (!comment) return [];
+  const getRepliesForComment = useCallback(
+    (comment) => {
+      if (!comment) return [];
 
-    if (activeCommentId === comment.id && selectedReplies.length > 0) {
-      return selectedReplies;
-    }
+      if (activeCommentId === comment.id && selectedReplies.length > 0) {
+        return selectedReplies;
+      }
 
-    return Array.isArray(comment.replies) ? comment.replies : [];
-  };
+      return Array.isArray(comment.replies) ? comment.replies : [];
+    },
+    [activeCommentId, selectedReplies]
+  );
 
   const activeThreadReplies = useMemo(() => {
     if (!activeCommentId || !activeComment) return [];
     return getRepliesForComment(activeComment);
-  }, [activeComment, activeCommentId, selectedReplies]);
+  }, [activeComment, activeCommentId, getRepliesForComment]);
 
   useEffect(() => {
     if (!activeCommentId) {
