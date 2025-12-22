@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, useCallback } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { formatRelativeTime } from "../../../shared/utils/date";
 
 import CommentActionButton from "../CommentActionButton";
@@ -130,10 +130,6 @@ export default function PostComments({
   const activeThreadContainerRef = useRef(null);
   const threadSentinelRef = useRef(null);
 
-  const handleCloseThreadExternally = useCallback(() => {
-    onSelectComment?.(null);
-  }, [onSelectComment]);
-
   const activeComment = useMemo(() => {
     if (selectedComment) return selectedComment;
     if (selectedCommentId) {
@@ -144,22 +140,34 @@ export default function PostComments({
   }, [comments, selectedComment, selectedCommentId]);
 
   const activeCommentId = activeComment?.id ?? null;
-  // const observerRoot = visibilityRoot ?? visibilityRootRef?.current ?? null;
-
-  // extrae el "offset" (en px) desde rootMargin (ej: "-76px 0px 0px 0px")
-  // const headerCompensationPx = useMemo(() => {
-  //const top = (visibilityRootMargin ?? "").split(" ")[0] ?? "0px";
-  // const n = parseFloat(top);
-  // return Number.isFinite(n) ? Math.abs(n) : 0;
-// }, [visibilityRootMargin]);
 
   const marginOffsets = useMemo(
     () => parseMarginOffsets(visibilityRootMargin),
     [visibilityRootMargin]
   );
 
+  const getRepliesForComment = (comment) => {
+    if (!comment) return [];
+
+    if (activeCommentId === comment.id && selectedReplies.length > 0) {
+      return selectedReplies;
+    }
+
+    return Array.isArray(comment.replies) ? comment.replies : [];
+  };
+
+  const activeThreadReplies = useMemo(() => {
+    if (!activeCommentId || !activeComment) return [];
+    return getRepliesForComment(activeComment);
+  }, [activeComment, activeCommentId, selectedReplies]);
+
   useEffect(() => {
     if (!activeCommentId) {
+      onThreadNoticeChange?.(null);
+      return;
+    }
+
+    if (!activeThreadReplies.length) {
       onThreadNoticeChange?.(null);
       return;
     }
@@ -211,32 +219,44 @@ export default function PostComments({
       }
     };
 
+    let queuedFrame = null;
+    const scheduleUpdate = () => {
+      if (queuedFrame) return;
+      queuedFrame = requestAnimationFrame(() => {
+        queuedFrame = null;
+        update();
+      });
+    };
+
     // 1) primer cálculo tras layout (evita “medir antes de que pinte”)
     const raf = requestAnimationFrame(update);
 
     // 2) listeners
     if (scrollTarget === window) {
-      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("scroll", scheduleUpdate, { passive: true });
     } else {
-      rootEl.addEventListener("scroll", update, { passive: true });
+      rootEl.addEventListener("scroll", scheduleUpdate, { passive: true });
     }
-    window.addEventListener("resize", update);
+    window.addEventListener("resize", scheduleUpdate);
 
     return () => {
       cancelAnimationFrame(raf);
-      if (scrollTarget === window) {
-        window.removeEventListener("scroll", update);
-      } else {
-        rootEl.removeEventListener("scroll", update);
+      if (queuedFrame) {
+        cancelAnimationFrame(queuedFrame);
       }
-      window.removeEventListener("resize", update);
+      if (scrollTarget === window) {
+        window.removeEventListener("scroll", scheduleUpdate);
+      } else {
+        rootEl.removeEventListener("scroll", scheduleUpdate);
+      }
+      window.removeEventListener("resize", scheduleUpdate);
     };
   }, [
     activeCommentId,
     activeComment?.displayName,
+    activeThreadReplies.length,
     visibilityRoot,
     visibilityRootRef,
-    handleCloseThreadExternally,
     onThreadNoticeChange,
     marginOffsets.bottom,
     marginOffsets.top,
@@ -347,16 +367,6 @@ export default function PostComments({
     );
   };
 
-
-  const getRepliesForComment = (comment) => {
-    if (!comment) return [];
-
-    if (activeCommentId === comment.id && selectedReplies.length > 0) {
-      return selectedReplies;
-    }
-
-    return Array.isArray(comment.replies) ? comment.replies : [];
-  };
 
   const getReplyCount = (comment) => {
     const repliesForCount =
