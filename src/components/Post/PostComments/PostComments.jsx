@@ -102,6 +102,22 @@ function formatMention(handle, displayName) {
   return n ? `@${n}` : "";
 }
 
+function resolveRelativeTimestamp(entry) {
+  if (!entry) {
+    return { relativeTime: "", time: "" };
+  }
+
+  const sourceDate = entry.postedAt ?? entry.time;
+  const computedRelative = sourceDate ? formatRelativeTime(sourceDate) : "";
+  const normalizedRelative = computedRelative || entry.relativeTime || "";
+  const normalizedTime = normalizedRelative || entry.time || entry.relativeTime || "";
+
+  return {
+    relativeTime: normalizedRelative,
+    time: normalizedTime,
+  };
+}
+
 export default function PostComments({
   comments = [],
   selectedCommentId,
@@ -130,14 +146,58 @@ export default function PostComments({
   const activeThreadContainerRef = useRef(null);
   const threadSentinelRef = useRef(null);
 
+  const normalizeReplies = useCallback(
+    (replyList = []) =>
+      replyList.map((reply) => {
+        const { relativeTime, time } = resolveRelativeTimestamp(reply);
+        return {
+          ...reply,
+          relativeTime,
+          time,
+        };
+      }),
+    []
+  );
+
+  const normalizeComment = useCallback(
+    (comment) => {
+      if (!comment) return null;
+
+      const { relativeTime, time } = resolveRelativeTimestamp(comment);
+
+      return {
+        ...comment,
+        relativeTime,
+        time,
+        replies: normalizeReplies(comment.replies ?? []),
+      };
+    },
+    [normalizeReplies]
+  );
+
+  const normalizedComments = useMemo(
+    () => comments.map((comment) => normalizeComment(comment)),
+    [comments, normalizeComment]
+  );
+
+  const normalizedSelectedComment = useMemo(
+    () => (selectedComment ? normalizeComment(selectedComment) : null),
+    [normalizeComment, selectedComment]
+  );
+
+  const normalizedSelectedReplies = useMemo(
+    () => normalizeReplies(selectedReplies),
+    [normalizeReplies, selectedReplies]
+  );
+
   const activeComment = useMemo(() => {
-    if (selectedComment) return selectedComment;
+    if (normalizedSelectedComment) return normalizedSelectedComment;
     if (selectedCommentId) {
-      return comments.find((comment) => comment.id === selectedCommentId) ?? null;
+      return normalizedComments.find((comment) => comment.id === selectedCommentId) ?? null;
     }
 
     return null;
-  }, [comments, selectedComment, selectedCommentId]);
+  }, [normalizedComments, normalizedSelectedComment, selectedCommentId]);
 
   const activeCommentId = activeComment?.id ?? null;
 
@@ -150,13 +210,13 @@ export default function PostComments({
     (comment) => {
       if (!comment) return [];
 
-      if (activeCommentId === comment.id && selectedReplies.length > 0) {
-        return selectedReplies;
+      if (activeCommentId === comment.id && normalizedSelectedReplies.length > 0) {
+        return normalizedSelectedReplies;
       }
 
       return Array.isArray(comment.replies) ? comment.replies : [];
     },
-    [activeCommentId, selectedReplies]
+    [activeCommentId, normalizedSelectedReplies]
   );
 
   const activeThreadReplies = useMemo(() => {
@@ -265,7 +325,7 @@ export default function PostComments({
     marginOffsets.top,
   ]);
 
-  const hasComments = comments.length > 0;
+  const hasComments = normalizedComments.length > 0;
 
   const mapCommentMediaItems = (comment) => {
     if (!comment) return [];
@@ -373,8 +433,8 @@ export default function PostComments({
 
   const getReplyCount = (comment) => {
     const repliesForCount =
-      activeCommentId === comment?.id && selectedReplies.length > 0
-        ? selectedReplies
+      activeCommentId === comment?.id && normalizedSelectedReplies.length > 0
+        ? normalizedSelectedReplies
         : comment?.replies ?? [];
 
     return repliesForCount.length;
@@ -605,9 +665,7 @@ export default function PostComments({
         </span>
       </button>
       <span aria-hidden="true">·</span>
-      <span className={styles.commentTime}>
-        {comment.relativeTime ?? comment.time ?? formatRelativeTime(comment.postedAt)}
-      </span>
+      <span className={styles.commentTime}>{comment.relativeTime || comment.time}</span>
     </div>
   );
 
@@ -729,7 +787,9 @@ export default function PostComments({
   return (
     <section className={`${styles.commentsSection} ${styles.commentListSection}`.trim()} aria-label="Comentarios">
       <div className={styles.commentListWrapper}>
-        <ul className={styles.commentList}>{comments.map((comment) => renderCommentItem(comment))}</ul>
+        <ul className={styles.commentList}>
+          {normalizedComments.map((comment) => renderCommentItem(comment))}
+        </ul>
       </div>
     </section>
   );
