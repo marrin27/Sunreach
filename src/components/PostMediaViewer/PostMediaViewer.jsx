@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import PostActions from "../Post/PostActions/PostActions";
 import PostComments from "../Post/PostComments/PostComments";
 import { formatAbsoluteTime } from "../../shared/utils/date";
@@ -34,6 +34,9 @@ export function PostMediaViewer({
   const currentItem = totalMedia ? validMedia[currentIndex] : null;
   const overlayRef = useRef(null);
   const videoElementRef = useRef(null);
+  const commentsScrollRef = useRef(null);
+  const [threadNotice, setThreadNotice] = useState(null);
+  const threadVisibilityRootMargin = "-12px 0px 12px 0px";
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -50,6 +53,20 @@ export function PostMediaViewer({
       videoElementRef.current = null;
     }
   }, [currentItem]);
+
+  useEffect(() => {
+    if (!commentComposerProps.selectedCommentId) {
+      setThreadNotice(null);
+      return;
+    }
+
+    if (
+      threadNotice?.commentId &&
+      threadNotice.commentId !== commentComposerProps.selectedCommentId
+    ) {
+      setThreadNotice(null);
+    }
+  }, [commentComposerProps.selectedCommentId, threadNotice?.commentId]);
 
   const getPlaybackState = (mediaId) =>
     (mediaId && mediaPlaybackState?.[mediaId]) || { time: 0, isPlaying: false };
@@ -139,6 +156,11 @@ export function PostMediaViewer({
   const handleClose = (event) => {
     event.stopPropagation();
     onClose?.();
+  };
+
+  const handleThreadNoticeClose = () => {
+    commentComposerProps.onSelectComment?.(null);
+    setThreadNotice(null);
   };
 
   const handleKeyDown = (event) => {
@@ -343,7 +365,21 @@ export function PostMediaViewer({
               ) : null}
             </div>
 
-            <div className={styles.commentsWrapper}>
+            <div className={styles.commentsWrapper} ref={commentsScrollRef}>
+              {threadNotice ? (
+                <div className={styles.threadNoticeBar}>
+                  <button
+                    type="button"
+                    className={styles.threadNoticeButton}
+                    onClick={handleThreadNoticeClose}
+                    aria-label={`Cerrar hilo de respuestas de ${threadNotice.displayName}`}
+                  >
+                    <span>
+                      Viendo respuestas de <strong>{threadNotice.displayName}</strong>. Pulsa aquí para cerrar el hilo.
+                    </span>
+                  </button>
+                </div>
+              ) : null}
               <PostComments
                 comments={commentComposerProps.comments ?? post.comments ?? []}
                 selectedCommentId={commentComposerProps.selectedCommentId}
@@ -359,6 +395,9 @@ export function PostMediaViewer({
                 onReplyLike={commentComposerProps.onReplyLike}
                 onReplyDislike={commentComposerProps.onReplyDislike}
                 renderReactionButtons={commentComposerProps.renderReactionButtons}
+                onThreadNoticeChange={setThreadNotice}
+                visibilityRootRef={commentsScrollRef}
+                visibilityRootMargin={threadVisibilityRootMargin}
               />
             </div>
           </aside>
