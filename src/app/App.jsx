@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import HomePage from "../interfaces/Home";
 import ExplorePage from "../interfaces/Explore";
 import SiguiendoPage from "../interfaces/Siguiendo";
@@ -448,16 +448,6 @@ export default function App() {
     }
   }, [activeSection, searchReturnInfo]);
 
-  if (!isAuthenticated) {
-    return (
-      <LoginPage
-        onLogin={() => {
-          setIsAuthenticated(true);
-        }}
-      />
-    );
-  }
-
   const isViewingCurrentProfile =
     activeSection === "Perfil" &&
     normalizeProfileHandle(activeProfileHandle, CURRENT_PROFILE_HANDLE) ===
@@ -476,6 +466,55 @@ export default function App() {
     onSubmitGlobalSearch: handleSubmitGlobalSearch,
   };
 
+  const rememberHomeStateHandler = useCallback(
+    (snapshot) => rememberViewState("home", snapshot),
+    [rememberViewState]
+  );
+  const rememberFollowingStateHandler = useCallback(
+    (snapshot) => rememberViewState("following", snapshot),
+    [rememberViewState]
+  );
+  const rememberHistoryStateHandler = useCallback(
+    (snapshot) => rememberViewState("history", snapshot),
+    [rememberViewState]
+  );
+  const rememberListsStateHandler = useCallback(
+    (snapshot) => rememberViewState("lists", snapshot),
+    [rememberViewState]
+  );
+  const rememberProfileStateHandler = useCallback(
+    (profileHandle, snapshot) => {
+      if (!profileHandle) {
+        return;
+      }
+      rememberViewState(`profile:${profileHandle}`, snapshot);
+    },
+    [rememberViewState]
+  );
+  const trendStateId = activeTrendId ? `trend-${activeTrendId}` : null;
+  const rememberTrendStateHandler = useMemo(() => {
+    if (!trendStateId) {
+      return null;
+    }
+    return (snapshot) => rememberViewState(trendStateId, snapshot);
+  }, [rememberViewState, trendStateId]);
+  const rememberProfileState = useMemo(() => {
+    if (!activeProfileHandle) {
+      return null;
+    }
+    return (snapshot) => rememberProfileStateHandler(activeProfileHandle, snapshot);
+  }, [activeProfileHandle, rememberProfileStateHandler]);
+
+  if (!isAuthenticated) {
+    return (
+      <LoginPage
+        onLogin={() => {
+          setIsAuthenticated(true);
+        }}
+      />
+    );
+  }
+
   const homeViewState = getViewState("home", defaultHomeState);
   const shouldRenderComposerHost = pendingComposer || Boolean(composerReturnInfo);
 
@@ -486,7 +525,7 @@ export default function App() {
       onComposerIntentHandled={handleComposerIntentHandled}
       onComposerClosed={handleComposerClosed}
       initialScrollTop={homeViewState.scrollTop ?? 0}
-      onRememberState={(snapshot) => rememberViewState("home", snapshot)}
+      onRememberState={rememberHomeStateHandler}
     />
   );
 
@@ -494,7 +533,6 @@ export default function App() {
     const exploreViewState = getViewState("explore", defaultExploreState);
 
     if (activeTrendId) {
-      const trendStateId = `trend-${activeTrendId}`;
       const trendViewState = getViewState(trendStateId, defaultTrendState);
       mainView = (
         <TrendDetailPage
@@ -503,7 +541,7 @@ export default function App() {
           onRequestAddNews={handleRequestAddNews}
           onCloseTrend={handleCloseTrend}
           initialScrollTop={trendViewState.scrollTop ?? 0}
-          onRememberState={(snapshot) => rememberViewState(trendStateId, snapshot)}
+          onRememberState={rememberTrendStateHandler ?? undefined}
         />
       );
     } else {
@@ -527,7 +565,7 @@ export default function App() {
       <SiguiendoPage
         {...sharedProps}
         initialScrollTop={followingViewState.scrollTop ?? 0}
-        onRememberState={(snapshot) => rememberViewState("following", snapshot)}
+        onRememberState={rememberFollowingStateHandler}
       />
     );
   } else if (activeSection === "Historial") {
@@ -537,7 +575,7 @@ export default function App() {
         {...sharedProps}
         initialActiveTab={historyViewState.activeTab ?? "posts"}
         initialScrollTop={historyViewState.scrollTop ?? 0}
-        onRememberState={(snapshot) => rememberViewState("history", snapshot)}
+        onRememberState={rememberHistoryStateHandler}
       />
     );
   } else if (activeSection === "Listas") {
@@ -548,7 +586,7 @@ export default function App() {
         initialScrollTop={listsViewState.scrollTop ?? 0}
         initialActiveListId={listsViewState.activeListId ?? null}
         initialSelectedPostId={listsViewState.selectedPostId ?? null}
-        onRememberState={(snapshot) => rememberViewState("lists", snapshot)}
+        onRememberState={rememberListsStateHandler}
       />
     );
   } else if (activeSection === "Perfil" && activeProfileHandle) {
@@ -560,7 +598,7 @@ export default function App() {
         profileHandle={activeProfileHandle}
         fallbackProfile={profileFallbackData}
         initialScrollTop={profileViewState.scrollTop ?? 0}
-        onRememberState={(snapshot) => rememberViewState(profileStateId, snapshot)}
+        onRememberState={rememberProfileState ?? undefined}
         onCloseProfile={handleCloseProfile}
       />
     );
@@ -573,14 +611,14 @@ export default function App() {
         <HomePage
           {...sharedProps}
           activeSection={activeSection}
-          shouldOpenComposer={pendingComposer}
-          onComposerIntentHandled={handleComposerIntentHandled}
-          onComposerClosed={handleComposerClosed}
-          initialScrollTop={homeViewState.scrollTop ?? 0}
-          onRememberState={(snapshot) => rememberViewState("home", snapshot)}
-          renderOnlyComposer
-        />
-      ) : null}
+        shouldOpenComposer={pendingComposer}
+        onComposerIntentHandled={handleComposerIntentHandled}
+        onComposerClosed={handleComposerClosed}
+        initialScrollTop={homeViewState.scrollTop ?? 0}
+        onRememberState={rememberHomeStateHandler}
+        renderOnlyComposer
+      />
+    ) : null}
     </>
   );
 }
