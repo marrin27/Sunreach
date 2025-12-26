@@ -12,6 +12,11 @@
   min-height: 100%;
   /* Reservamos espacio para que el contenido no quede tapado por el header fijo */
   --post-detail-header-height: 64px;
+
+  --post-detail-sticky-offset: calc(
+    var(--post-detail-header-height) + var(--layout-offset, 0px)
+  );
+
   padding-top: var(--post-detail-header-height);
   overflow-x: hidden;
   background-color: #ffffff;
@@ -86,7 +91,7 @@
 
 .threadNoticeBar {
   position: sticky;
-  top: 0;
+  top: var(--post-detail-sticky-offset);
   z-index: 11;
   padding: 0 24px 12px;
   background: transparent;

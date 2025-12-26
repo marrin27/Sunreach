@@ -224,7 +224,33 @@ export default function PostComments({
     return getRepliesForComment(activeComment);
   }, [activeComment, activeCommentId, getRepliesForComment]);
 
+
+  const getScrollParent = (start) => {
+  let el = start;
+
+  while (el && el !== document.body) {
+    const style = getComputedStyle(el);
+    const canScroll = /(auto|scroll|overlay)/.test(style.overflowY);
+    const isScrollable = canScroll && el.scrollHeight - el.clientHeight > 1;
+
+    if (isScrollable) return el;
+    el = el.parentElement;
+  }
+
+  return window;
+};
+
   useEffect(() => {
+
+    const TRACE = true;
+const log = (...args) => TRACE && console.log(...args);
+
+log("[TRACE PostComments] effect ENTER", {
+  activeCommentId,
+  repliesLen: activeThreadReplies.length,
+});
+
+
     if (!activeCommentId) {
       onThreadNoticeChange?.(null);
       return;
@@ -237,40 +263,69 @@ export default function PostComments({
 
     const rootEl = visibilityRoot ?? visibilityRootRef?.current ?? null;
 
-    // Decide quién scrollea de verdad
-    const rootIsScrollable =
-      !!rootEl && rootEl.scrollHeight - rootEl.clientHeight > 1;
+    // punto de partida para buscar (mejor que rootEl si rootEl no scrollea)
+    const baseNode = rootEl ?? activeCommentRef.current ?? activeThreadContainerRef.current;
 
-    const scrollTarget = rootIsScrollable ? rootEl : window;
+    const scrollTarget = getScrollParent(baseNode);
+
+
+    log("[TRACE PostComments] root decision", {
+    rootEl: !!rootEl,
+    rootClientHeight: rootEl?.clientHeight,
+    rootScrollHeight: rootEl?.scrollHeight,
+    scrollTarget: scrollTarget === window ? "WINDOW" : "ROOT",
+  });
+
 
     const getViewportBounds = () => {
       if (scrollTarget === window) {
         return { top: 0, bottom: window.innerHeight };
       }
-      const r = rootEl.getBoundingClientRect();
+      const r = scrollTarget.getBoundingClientRect();
       return { top: r.top, bottom: r.bottom };
     };
+
+  
 
     const isVisible = (rect, top, bottom) => rect.bottom > top && rect.top < bottom;
 
     const update = () => {
-      // Lee refs en cada tick para no capturar null/stale
+      log("[TRACE PostComments] update() RUN");
+
       const commentEl = activeCommentRef.current;
-      const threadEl = activeThreadContainerRef.current; // usa el contenedor del hilo (no sentinel)
-      if (!commentEl || !threadEl) {
+      const threadEl = activeThreadContainerRef.current;
+
+      log("[TRACE PostComments] refs", {
+        hasCommentEl: !!commentEl,
+        hasThreadEl: !!threadEl,
+      });
+  
+  if (!commentEl || !threadEl) {
         onThreadNoticeChange?.(null);
         return;
       }
 
       const { top, bottom } = getViewportBounds();
-      const adjustedTop = top + marginOffsets.top;
-      const adjustedBottom = bottom - marginOffsets.bottom;
+      const adjustedTop = top - marginOffsets.top;
+      const adjustedBottom = bottom + marginOffsets.bottom;
 
       const commentRect = commentEl.getBoundingClientRect();
       const threadRect = threadEl.getBoundingClientRect();
 
       const isCommentVisible = isVisible(commentRect, adjustedTop, adjustedBottom);
       const isThreadVisible = isVisible(threadRect, adjustedTop, adjustedBottom);
+      
+      log("[TRACE PostComments] visibility", {
+        isCommentVisible,
+        isThreadVisible,
+        willShow: isThreadVisible && !isCommentVisible,
+      });
+
+      log("[TRACE PostComments] rects", {
+        viewport: { top, bottom, adjustedTop, adjustedBottom },
+        comment: { top: commentRect.top, bottom: commentRect.bottom },
+        thread: { top: threadRect.top, bottom: threadRect.bottom },
+      });
 
       if (isThreadVisible && !isCommentVisible) {
         onThreadNoticeChange?.({
@@ -283,23 +338,27 @@ export default function PostComments({
     };
 
     let queuedFrame = null;
+    
     const scheduleUpdate = () => {
-      if (queuedFrame) return;
-      queuedFrame = requestAnimationFrame(() => {
-        queuedFrame = null;
-        update();
-      });
-    };
+    log("[TRACE PostComments] scheduleUpdate fired");
+    if (queuedFrame) return;
+    queuedFrame = requestAnimationFrame(() => {
+      queuedFrame = null;
+      update();
+    });
+  };
+
 
     // 1) primer cálculo tras layout (evita “medir antes de que pinte”)
     const raf = requestAnimationFrame(update);
 
     // 2) listeners
-    if (scrollTarget === window) {
+   if (scrollTarget === window) {
       window.addEventListener("scroll", scheduleUpdate, { passive: true });
     } else {
-      rootEl.addEventListener("scroll", scheduleUpdate, { passive: true });
+      scrollTarget.addEventListener("scroll", scheduleUpdate, { passive: true });
     }
+
     window.addEventListener("resize", scheduleUpdate);
 
     return () => {
@@ -310,7 +369,7 @@ export default function PostComments({
       if (scrollTarget === window) {
         window.removeEventListener("scroll", scheduleUpdate);
       } else {
-        rootEl.removeEventListener("scroll", scheduleUpdate);
+        scrollTarget.removeEventListener("scroll", scheduleUpdate);
       }
       window.removeEventListener("resize", scheduleUpdate);
     };
