@@ -197,6 +197,48 @@ export function PostDetailPanel({
     }
   }, [selectedCommentId, threadNotice?.commentId]);
 
+  useEffect(() => {
+    const hasNotice = Boolean(threadNotice);
+    const rootEl = visibilityRootEl;
+    const noticeEl = rootEl?.querySelector?.(`.${styles.threadNoticeBar}`) ?? null;
+
+    if (!hasNotice) {
+      console.debug("[threadNotice:panel]", {
+        status: "cleared",
+        threadNotice,
+      });
+      return;
+    }
+
+    if (!noticeEl) {
+      console.debug("[threadNotice:panel]", {
+        status: "missing-element",
+        threadNotice,
+        rootEl: rootEl?.className || rootEl?.id || null,
+      });
+      return;
+    }
+
+    const viewportRect =
+      rootEl === window || !rootEl?.getBoundingClientRect
+        ? { top: 0, bottom: window.innerHeight }
+        : rootEl.getBoundingClientRect();
+    const noticeRect = noticeEl.getBoundingClientRect();
+
+    console.debug("[threadNotice:panel]", {
+      status: "visible-state",
+      threadNotice,
+      rootEl: rootEl?.className || rootEl?.id || null,
+      viewport: { top: viewportRect.top, bottom: viewportRect.bottom },
+      noticeRect: {
+        top: noticeRect.top,
+        bottom: noticeRect.bottom,
+        height: noticeRect.height,
+      },
+      isNoticeInViewport: noticeRect.bottom > viewportRect.top && noticeRect.top < viewportRect.bottom,
+    });
+  }, [threadNotice, visibilityRootEl]);
+
 
   useEffect(() => {
     const commentMap = {};
