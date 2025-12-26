@@ -66,6 +66,7 @@ export function PostDetailPanel({
   onCreateComment,
   onPostUpdate,
   onOpenProfile,
+  visibilityRootRef,
 }) {
   const containerRef = useRef(null);
   const inlineComposerRef = useRef(null);
@@ -92,27 +93,6 @@ export function PostDetailPanel({
 
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
 
-useEffect(() => {
-  const el = scrollRef.current;
-  if (!el) {
-    console.warn("[TRACE] scrollRef.current es null");
-    return;
-  }
-
-  const onRootScroll = () => console.log("[TRACE] scroll en ROOT", el.scrollTop);
-  const onWinScroll = () => console.log("[TRACE] scroll en WINDOW", window.scrollY);
-
-  console.log("[TRACE] root overflowY:", getComputedStyle(el).overflowY);
-  console.log("[TRACE] root clientHeight:", el.clientHeight, "scrollHeight:", el.scrollHeight);
-
-  el.addEventListener("scroll", onRootScroll, { passive: true });
-  window.addEventListener("scroll", onWinScroll, { passive: true });
-
-  return () => {
-    el.removeEventListener("scroll", onRootScroll);
-    window.removeEventListener("scroll", onWinScroll);
-  };
-}, []);
 
   
   // justo después del useState(threadNotice)
@@ -136,7 +116,7 @@ useEffect(() => {
   }, [scrollKey]);
 
   useLayoutEffect(() => {
-    const rootEl = scrollRef.current;
+    const rootEl = visibilityRootRef?.current ?? scrollRef.current;
     setVisibilityRootEl(rootEl);
 
     if (!rootEl || !containerRef.current) return;
@@ -149,7 +129,7 @@ useEffect(() => {
     setVisibilityRootMargin(`${marginTop}px 0px 0px 0px`);
 
     
-  }, [currentPost?.id]);
+  }, [currentPost?.id, visibilityRootRef]);
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -217,13 +197,6 @@ useEffect(() => {
     }
   }, [selectedCommentId, threadNotice?.commentId]);
 
-  useEffect(() => {
-  const onAnyScroll = (e) => {
-    console.log("[TRACE ANY SCROLL] target =", e.target);
-  };
-  window.addEventListener("scroll", onAnyScroll, true); // capture!
-  return () => window.removeEventListener("scroll", onAnyScroll, true);
-}, []);
 
   useEffect(() => {
     const commentMap = {};
@@ -735,7 +708,7 @@ useEffect(() => {
         renderReactionButtons,
         onThreadNoticeChange: handleThreadNoticeChange,
         visibilityRoot: visibilityRootEl,
-        visibilityRootRef: scrollRef,
+        visibilityRootRef: visibilityRootRef ?? scrollRef,
         visibilityRootMargin,
       }
     : {};
