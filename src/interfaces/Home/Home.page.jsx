@@ -1170,6 +1170,7 @@ export default function HomePage({
                   onCreateComment={createPostComment}
                   onPostUpdate={handleDetailPostUpdate}
                   onOpenProfile={handleProfileOpen}
+                  visibilityRootRef={scrollContainerRef}
                 />
               ) : (
                 <>
