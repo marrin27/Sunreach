@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Post } from "../Post";
 import IconButton from "../IconButton";
 import styles from "./PostDetailPanel.module.css";
@@ -90,6 +91,7 @@ export function PostDetailPanel({
   const scrollRef = useRef(null);
   const [visibilityRootEl, setVisibilityRootEl] = useState(null);
   const [visibilityRootMargin, setVisibilityRootMargin] = useState("-76px 0px 0px 0px");
+  const [threadNoticeRootEl, setThreadNoticeRootEl] = useState(null);
 
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
 
@@ -928,6 +930,26 @@ export function PostDetailPanel({
     return null;
   }
 
+  const threadNoticeNode = threadNotice ? (
+    <div className={styles.threadNoticeBar}>
+      <button
+        type="button"
+        className={styles.threadNoticeButton}
+        onClick={handleThreadNoticeDismiss}
+        aria-label={`Cerrar hilo de respuestas de ${threadNotice.displayName}`}
+      >
+        <span>
+          Viendo respuestas de <strong>{threadNotice.displayName}</strong>. Pulsa aquí para cerrar el hilo.
+        </span>
+      </button>
+    </div>
+  ) : null;
+
+  const threadNoticePortal =
+    threadNoticeNode && threadNoticeRootEl
+      ? createPortal(threadNoticeNode, threadNoticeRootEl)
+      : threadNoticeNode;
+
   return (
     <div ref={containerRef} className={containerClassName}>
       <header className={styles.postDetailHeader}>
@@ -954,6 +976,20 @@ export function PostDetailPanel({
         </div>
       ) : null}
       <div className={styles.postDetailContent}>
+        {threadNotice ? (
+          <div className={styles.threadNoticeBar}>
+            <button
+              type="button"
+              className={styles.threadNoticeButton}
+              onClick={handleThreadNoticeDismiss}
+              aria-label={`Cerrar hilo de respuestas de ${threadNotice.displayName}`}
+            >
+              <span>
+                Viendo respuestas de <strong>{threadNotice.displayName}</strong>. Pulsa aquí para cerrar el hilo.
+              </span>
+            </button>
+          </div>
+        ) : null}
         <div ref={scrollRef} className={styles.postDetailScroll}>
           <Post
             post={currentPost}
