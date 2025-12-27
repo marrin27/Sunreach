@@ -67,6 +67,7 @@ export default function TrendDetailPage({
   const [selectedPostId, setSelectedPostId] = useState(null);
   // Referencia al compositor en línea del detalle para poder focalizarlo.
   const inlineComposerRef = useRef(null);
+  const contentRegionRef = useRef(null);
   // Seguimiento de la visibilidad del compositor para replicar el botón "Comentar".
   const [isInlineComposerVisible, setInlineComposerVisible] = useState(true);
   // Contenedor desplazable cuya posición debemos recordar al abandonar el detalle.
@@ -289,6 +290,7 @@ export default function TrendDetailPage({
         />
 
         <div
+          ref={contentRegionRef}
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
         >
           <div className={threeColumnStyles.threeColumnMain}>
@@ -386,6 +388,7 @@ export default function TrendDetailPage({
                   onComposerVisibilityChange: setInlineComposerVisible,
                   onOpenProfile: handleProfileOpen,
                 }}
+                visibilityRootRef={contentRegionRef}
               />
             )}
           </div>
