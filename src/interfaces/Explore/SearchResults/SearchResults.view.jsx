@@ -46,6 +46,7 @@ export default function SearchResultsView({
   const [activeTab, setActiveTab] = useState("top");
   // Referencia al contenedor desplazable para recordar la posición actual del listado.
   const resultsScrollRef = useRef(null);
+  const contentRegionRef = useRef(null);
   const latestScrollTopRef = useRef(0);
   // Identificador de la publicación que se está consultando en detalle.
   const [selectedPostId, setSelectedPostId] = useState(null);
@@ -237,6 +238,7 @@ export default function SearchResultsView({
         />
 
         <div
+          ref={contentRegionRef}
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${exploreStyles.contentArea}`.trim()}
         >
           <div className={threeColumnStyles.threeColumnMain}>
@@ -317,6 +319,7 @@ export default function SearchResultsView({
                       onBack={handleClosePostDetail}
                       backButtonAriaLabel="Volver a los resultados"
                       postComponentProps={{ onOpenProfile: handleProfileOpen }}
+                      visibilityRootRef={contentRegionRef}
                     />
                   ) : null}
 

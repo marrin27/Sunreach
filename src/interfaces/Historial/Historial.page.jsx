@@ -103,6 +103,7 @@ export default function HistorialPage({
   );
   // Referencia al contenedor desplazable del panel principal.
   const scrollContainerRef = useRef(null);
+  const contentRegionRef = useRef(null);
   // Registro de la última posición de scroll conocida para restaurarla.
   const latestScrollTopRef = useRef(initialScrollTop ?? 0);
   // Tendencias destacadas reutilizadas desde la portada de Explorar.
@@ -557,6 +558,7 @@ export default function HistorialPage({
         />
 
         <div
+          ref={contentRegionRef}
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
         >
           <div className={threeColumnStyles.threeColumnMain}>
@@ -572,6 +574,7 @@ export default function HistorialPage({
                         onOpenProfile: handleOpenProfile,
                         initialCommentId: selectedCommentId,
                       }}
+                      visibilityRootRef={contentRegionRef}
                     />
                   </div>
                 ) : (
