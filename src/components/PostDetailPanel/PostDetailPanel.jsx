@@ -213,11 +213,30 @@ export function PostDetailPanel({
       rootEl && rootEl !== window && rootEl?.getBoundingClientRect
         ? rootEl.getBoundingClientRect()
         : { top: 0, bottom: window.innerHeight };
+    const noticeStyles = noticeEl ? getComputedStyle(noticeEl) : null;
+    const noticeParent = noticeEl?.parentElement ?? null;
+    const parentStyles = noticeParent ? getComputedStyle(noticeParent) : null;
+    const portalRootStyles = threadNoticeRootEl ? getComputedStyle(threadNoticeRootEl) : null;
+    const overflowChain = [];
+    let ancestor = noticeEl?.parentElement ?? null;
+
+    while (ancestor && ancestor !== document.body) {
+      const ancestorStyles = getComputedStyle(ancestor);
+      overflowChain.push({
+        el: ancestor.className || ancestor.id || ancestor.tagName,
+        overflowY: ancestorStyles.overflowY,
+        overflowX: ancestorStyles.overflowX,
+        position: ancestorStyles.position,
+      });
+      ancestor = ancestor.parentElement;
+      if (overflowChain.length > 8) break;
+    }
 
     console.debug("[threadNotice:panel]", {
       status: threadNotice ? "active" : "cleared",
       threadNotice,
       rootEl: rootEl?.className || rootEl?.id || null,
+      portalRootEl: threadNoticeRootEl?.className || threadNoticeRootEl?.id || null,
       noticeInDom: Boolean(noticeEl),
       rootRect,
       noticeRect: noticeRect
@@ -227,6 +246,32 @@ export function PostDetailPanel({
             height: noticeRect.height,
           }
         : null,
+      noticeStyles: noticeStyles
+        ? {
+            position: noticeStyles.position,
+            top: noticeStyles.top,
+            zIndex: noticeStyles.zIndex,
+            opacity: noticeStyles.opacity,
+            display: noticeStyles.display,
+            visibility: noticeStyles.visibility,
+          }
+        : null,
+      parentStyles: parentStyles
+        ? {
+            el: noticeParent?.className || noticeParent?.id || null,
+            position: parentStyles.position,
+            overflowY: parentStyles.overflowY,
+            overflowX: parentStyles.overflowX,
+          }
+        : null,
+      portalRootStyles: portalRootStyles
+        ? {
+            position: portalRootStyles.position,
+            overflowY: portalRootStyles.overflowY,
+            overflowX: portalRootStyles.overflowX,
+          }
+        : null,
+      overflowChain,
       isNoticeInViewport: noticeRect
         ? noticeRect.bottom > rootRect.top && noticeRect.top < rootRect.bottom
         : false,
