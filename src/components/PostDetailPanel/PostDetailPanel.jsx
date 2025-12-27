@@ -131,6 +131,9 @@ export function PostDetailPanel({
     setVisibilityRootMargin(`${marginTop}px 0px 0px 0px`);
 
     
+    const noticeRoot =
+      containerRef.current?.closest('[class*="threeColumnMain"]') ?? containerRef.current;
+    setThreadNoticeRootEl(noticeRoot);
   }, [currentPost?.id, visibilityRootRef]);
 
   useEffect(() => {
@@ -213,7 +216,7 @@ export function PostDetailPanel({
     const noticeStyles = noticeEl ? getComputedStyle(noticeEl) : null;
     const noticeParent = noticeEl?.parentElement ?? null;
     const parentStyles = noticeParent ? getComputedStyle(noticeParent) : null;
-    const portalRootStyles = null;
+    const portalRootStyles = threadNoticeRootEl ? getComputedStyle(threadNoticeRootEl) : null;
     const overflowChain = [];
     let ancestor = noticeEl?.parentElement ?? null;
 
@@ -233,7 +236,7 @@ export function PostDetailPanel({
       status: threadNotice ? "active" : "cleared",
       threadNotice,
       rootEl: rootEl?.className || rootEl?.id || null,
-      portalRootEl: null,
+      portalRootEl: threadNoticeRootEl?.className || threadNoticeRootEl?.id || null,
       noticeInDom: Boolean(noticeEl),
       rootRect,
       noticeRect: noticeRect
@@ -261,7 +264,13 @@ export function PostDetailPanel({
             overflowX: parentStyles.overflowX,
           }
         : null,
-      portalRootStyles: null,
+      portalRootStyles: portalRootStyles
+        ? {
+            position: portalRootStyles.position,
+            overflowY: portalRootStyles.overflowY,
+            overflowX: portalRootStyles.overflowX,
+          }
+        : null,
       overflowChain,
       isNoticeInViewport: noticeRect
         ? noticeRect.bottom > rootRect.top && noticeRect.top < rootRect.bottom
@@ -961,20 +970,7 @@ export function PostDetailPanel({
         />
         <span className={styles.postDetailTitle}>{title}</span>
       </header>
-      {threadNotice ? (
-        <div className={styles.threadNoticeBar}>
-          <button
-            type="button"
-            className={styles.threadNoticeButton}
-            onClick={handleThreadNoticeDismiss}
-            aria-label={`Cerrar hilo de respuestas de ${threadNotice.displayName}`}
-          >
-            <span>
-              Viendo respuestas de <strong>{threadNotice.displayName}</strong>. Pulsa aquí para cerrar el hilo.
-            </span>
-          </button>
-        </div>
-      ) : null}
+      {threadNoticePortal}
       <div className={styles.postDetailContent}>
         {threadNotice ? (
           <div className={styles.threadNoticeBar}>
