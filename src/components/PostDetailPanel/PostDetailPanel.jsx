@@ -198,6 +198,37 @@ export function PostDetailPanel({
   }, [selectedCommentId, threadNotice?.commentId]);
 
   useEffect(() => {
+    const rootEl = visibilityRootEl;
+    const noticeEl =
+      rootEl?.querySelector?.(`.${styles.threadNoticeBar}`) ??
+      document.querySelector?.(`.${styles.threadNoticeBar}`) ??
+      null;
+    const noticeRect = noticeEl?.getBoundingClientRect?.() ?? null;
+    const rootRect =
+      rootEl && rootEl !== window && rootEl?.getBoundingClientRect
+        ? rootEl.getBoundingClientRect()
+        : { top: 0, bottom: window.innerHeight };
+
+    console.debug("[threadNotice:panel]", {
+      status: threadNotice ? "active" : "cleared",
+      threadNotice,
+      rootEl: rootEl?.className || rootEl?.id || null,
+      noticeInDom: Boolean(noticeEl),
+      rootRect,
+      noticeRect: noticeRect
+        ? {
+            top: noticeRect.top,
+            bottom: noticeRect.bottom,
+            height: noticeRect.height,
+          }
+        : null,
+      isNoticeInViewport: noticeRect
+        ? noticeRect.bottom > rootRect.top && noticeRect.top < rootRect.bottom
+        : false,
+    });
+  }, [threadNotice, visibilityRootEl]);
+
+  useEffect(() => {
     const commentMap = {};
     const replyMap = {};
 

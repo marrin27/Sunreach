@@ -256,6 +256,12 @@ export default function PostComments({
     // punto de partida para buscar (mejor que rootEl si rootEl no scrollea)
     const baseNode = rootEl ?? activeCommentRef.current ?? activeThreadContainerRef.current;
     const scrollTarget = rootEl ?? getScrollParent(baseNode);
+    const scrollTargetLabel =
+      scrollTarget === window
+        ? "window"
+        : scrollTarget
+          ? scrollTarget.className || scrollTarget.id || "element"
+          : "null";
 
     const getViewportBounds = () => {
       if (scrollTarget === window) {
@@ -285,6 +291,25 @@ export default function PostComments({
 
       const isCommentVisible = isVisible(commentRect, adjustedTop, adjustedBottom);
       const isThreadVisible = isVisible(threadRect, adjustedTop, adjustedBottom);
+
+      console.debug("[threadNotice:comments]", {
+        activeCommentId,
+        scrollTarget: scrollTargetLabel,
+        marginOffsets,
+        viewport: { top, bottom, adjustedTop, adjustedBottom },
+        commentRect: {
+          top: commentRect.top,
+          bottom: commentRect.bottom,
+          height: commentRect.height,
+        },
+        threadRect: {
+          top: threadRect.top,
+          bottom: threadRect.bottom,
+          height: threadRect.height,
+        },
+        isCommentVisible,
+        isThreadVisible,
+      });
 
       if (isThreadVisible && !isCommentVisible) {
         onThreadNoticeChange?.({
