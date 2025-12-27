@@ -19,6 +19,7 @@
 
   padding-top: var(--post-detail-header-height);
   overflow-x: hidden;
+  overflow-y: visible;
   background-color: #ffffff;
 }
 
@@ -76,6 +77,7 @@
 
 .postDetailContent {
   display: flex;
+  flex-direction: column;
   flex: 1;
   min-height: 0;
 }
@@ -84,7 +86,7 @@
 .postDetailScroll {
   flex: 1;
   padding-bottom: 40px;
-  overflow-y: auto;
+  overflow-y: visible;
   min-height: 0;
 
 }
