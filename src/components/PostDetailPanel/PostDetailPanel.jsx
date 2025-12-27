@@ -927,6 +927,20 @@ export function PostDetailPanel({
       </header>
       {threadNoticePortal}
       <div className={styles.postDetailContent}>
+        {threadNotice ? (
+          <div className={styles.threadNoticeBar}>
+            <button
+              type="button"
+              className={styles.threadNoticeButton}
+              onClick={handleThreadNoticeDismiss}
+              aria-label={`Cerrar hilo de respuestas de ${threadNotice.displayName}`}
+            >
+              <span>
+                Viendo respuestas de <strong>{threadNotice.displayName}</strong>. Pulsa aquí para cerrar el hilo.
+              </span>
+            </button>
+          </div>
+        ) : null}
         <div ref={scrollRef} className={styles.postDetailScroll}>
           <Post
             post={currentPost}
