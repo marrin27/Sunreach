@@ -66,6 +66,7 @@ export function PostDetailPanel({
   onCreateComment,
   onPostUpdate,
   onOpenProfile,
+  visibilityRootRef,
 }) {
   const containerRef = useRef(null);
   const inlineComposerRef = useRef(null);
@@ -92,27 +93,6 @@ export function PostDetailPanel({
 
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
 
-useEffect(() => {
-  const el = scrollRef.current;
-  if (!el) {
-    console.warn("[TRACE] scrollRef.current es null");
-    return;
-  }
-
-  const onRootScroll = () => console.log("[TRACE] scroll en ROOT", el.scrollTop);
-  const onWinScroll = () => console.log("[TRACE] scroll en WINDOW", window.scrollY);
-
-  console.log("[TRACE] root overflowY:", getComputedStyle(el).overflowY);
-  console.log("[TRACE] root clientHeight:", el.clientHeight, "scrollHeight:", el.scrollHeight);
-
-  el.addEventListener("scroll", onRootScroll, { passive: true });
-  window.addEventListener("scroll", onWinScroll, { passive: true });
-
-  return () => {
-    el.removeEventListener("scroll", onRootScroll);
-    window.removeEventListener("scroll", onWinScroll);
-  };
-}, []);
 
   
   // justo después del useState(threadNotice)
@@ -136,7 +116,7 @@ useEffect(() => {
   }, [scrollKey]);
 
   useLayoutEffect(() => {
-    const rootEl = scrollRef.current;
+    const rootEl = visibilityRootRef?.current ?? scrollRef.current;
     setVisibilityRootEl(rootEl);
 
     if (!rootEl || !containerRef.current) return;
@@ -149,7 +129,7 @@ useEffect(() => {
     setVisibilityRootMargin(`${marginTop}px 0px 0px 0px`);
 
     
-  }, [currentPost?.id]);
+  }, [currentPost?.id, visibilityRootRef]);
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -218,12 +198,35 @@ useEffect(() => {
   }, [selectedCommentId, threadNotice?.commentId]);
 
   useEffect(() => {
-  const onAnyScroll = (e) => {
-    console.log("[TRACE ANY SCROLL] target =", e.target);
-  };
-  window.addEventListener("scroll", onAnyScroll, true); // capture!
-  return () => window.removeEventListener("scroll", onAnyScroll, true);
-}, []);
+    const rootEl = visibilityRootEl;
+    const noticeEl =
+      rootEl?.querySelector?.(`.${styles.threadNoticeBar}`) ??
+      document.querySelector?.(`.${styles.threadNoticeBar}`) ??
+      null;
+    const noticeRect = noticeEl?.getBoundingClientRect?.() ?? null;
+    const rootRect =
+      rootEl && rootEl !== window && rootEl?.getBoundingClientRect
+        ? rootEl.getBoundingClientRect()
+        : { top: 0, bottom: window.innerHeight };
+
+    console.debug("[threadNotice:panel]", {
+      status: threadNotice ? "active" : "cleared",
+      threadNotice,
+      rootEl: rootEl?.className || rootEl?.id || null,
+      noticeInDom: Boolean(noticeEl),
+      rootRect,
+      noticeRect: noticeRect
+        ? {
+            top: noticeRect.top,
+            bottom: noticeRect.bottom,
+            height: noticeRect.height,
+          }
+        : null,
+      isNoticeInViewport: noticeRect
+        ? noticeRect.bottom > rootRect.top && noticeRect.top < rootRect.bottom
+        : false,
+    });
+  }, [threadNotice, visibilityRootEl]);
 
   useEffect(() => {
     const commentMap = {};
@@ -735,7 +738,7 @@ useEffect(() => {
         renderReactionButtons,
         onThreadNoticeChange: handleThreadNoticeChange,
         visibilityRoot: visibilityRootEl,
-        visibilityRootRef: scrollRef,
+        visibilityRootRef: visibilityRootRef ?? scrollRef,
         visibilityRootMargin,
       }
     : {};
@@ -898,21 +901,21 @@ useEffect(() => {
         <span className={styles.postDetailTitle}>{title}</span>
       </header>
       <div className={styles.postDetailContent}>
+        {threadNotice ? (
+          <div className={styles.threadNoticeBar}>
+            <button
+              type="button"
+              className={styles.threadNoticeButton}
+              onClick={handleThreadNoticeDismiss}
+              aria-label={`Cerrar hilo de respuestas de ${threadNotice.displayName}`}
+            >
+              <span>
+                Viendo respuestas de <strong>{threadNotice.displayName}</strong>. Pulsa aquí para cerrar el hilo.
+              </span>
+            </button>
+          </div>
+        ) : null}
         <div ref={scrollRef} className={styles.postDetailScroll}>
-          {threadNotice ? (
-            <div className={styles.threadNoticeBar}>
-              <button
-                type="button"
-                className={styles.threadNoticeButton}
-                onClick={handleThreadNoticeDismiss}
-                aria-label={`Cerrar hilo de respuestas de ${threadNotice.displayName}`}
-              >
-                <span>
-                  Viendo respuestas de <strong>{threadNotice.displayName}</strong>. Pulsa aquí para cerrar el hilo.
-                </span>
-              </button>
-            </div>
-          ) : null}
           <Post
             post={currentPost}
             showTimestamp
