@@ -257,12 +257,6 @@ export default function PostComments({
     // punto de partida para buscar (mejor que rootEl si rootEl no scrollea)
     const baseNode = rootEl ?? activeCommentRef.current ?? activeThreadContainerRef.current;
     const scrollTarget = rootEl ?? getScrollParent(baseNode);
-    const scrollTargetLabel =
-      scrollTarget === window
-        ? "window"
-        : scrollTarget
-          ? scrollTarget.className || scrollTarget.id || "element"
-          : "null";
 
     const getViewportBounds = () => {
       if (scrollTarget === window) {
@@ -274,13 +268,21 @@ export default function PostComments({
 
     const isVisible = (rect, top, bottom) => rect.bottom > top && rect.top < bottom;
     const edgeBuffer = 12;
+    const noticeHeight = 48;           // coincide con --post-detail-notice-height
+    const showBuffer = edgeBuffer + noticeHeight; // para MOSTRAR: exige estar más fuera
+    const hideBuffer = edgeBuffer;              // para OCULTAR: basta estar claramente dentro
+
 
     const update = () => {
       const commentEl = activeCommentRef.current;
       const threadEl = activeThreadContainerRef.current;
 
+      // Si no hay nodos, solo “apaga” si antes estaba encendida
       if (!commentEl || !threadEl) {
-        onThreadNoticeChange?.(null);
+        if (noticeStateRef.current !== "hide") {
+          noticeStateRef.current = "hide";
+          onThreadNoticeChange?.(null);
+        }
         return;
       }
 
@@ -292,61 +294,14 @@ export default function PostComments({
       const threadRect = threadEl.getBoundingClientRect();
 
       const commentClearlyHidden =
-        commentRect.bottom < adjustedTop - edgeBuffer || commentRect.top > adjustedBottom + edgeBuffer;
+        commentRect.bottom < adjustedTop - showBuffer ||
+        commentRect.top > adjustedBottom + showBuffer;
+
       const commentClearlyVisible =
-        commentRect.bottom > adjustedTop + edgeBuffer && commentRect.top < adjustedBottom - edgeBuffer;
-      const isCommentVisible = isVisible(commentRect, adjustedTop, adjustedBottom);
+        commentRect.bottom > adjustedTop + hideBuffer &&
+        commentRect.top < adjustedBottom - hideBuffer;
+
       const isThreadVisible = isVisible(threadRect, adjustedTop, adjustedBottom);
-
-      const scrollRect =
-        scrollTarget && scrollTarget !== window && scrollTarget?.getBoundingClientRect
-          ? scrollTarget.getBoundingClientRect()
-          : null;
-      const commentStyles = getComputedStyle(commentEl);
-      const threadStyles = getComputedStyle(threadEl);
-
-      console.debug("[threadNotice:comments]", {
-        activeCommentId,
-        scrollTarget: scrollTargetLabel,
-        scrollRect: scrollRect
-          ? {
-              top: scrollRect.top,
-              bottom: scrollRect.bottom,
-              left: scrollRect.left,
-              right: scrollRect.right,
-              width: scrollRect.width,
-              height: scrollRect.height,
-            }
-          : null,
-        commentNode: commentEl?.className || commentEl?.id || null,
-        threadNode: threadEl?.className || threadEl?.id || null,
-        marginOffsets,
-        viewport: { top, bottom, adjustedTop, adjustedBottom },
-        commentRect: {
-          top: commentRect.top,
-          bottom: commentRect.bottom,
-          height: commentRect.height,
-        },
-        commentStyles: {
-          position: commentStyles.position,
-          display: commentStyles.display,
-          visibility: commentStyles.visibility,
-          zIndex: commentStyles.zIndex,
-        },
-        threadRect: {
-          top: threadRect.top,
-          bottom: threadRect.bottom,
-          height: threadRect.height,
-        },
-        threadStyles: {
-          position: threadStyles.position,
-          display: threadStyles.display,
-          visibility: threadStyles.visibility,
-          zIndex: threadStyles.zIndex,
-        },
-        isCommentVisible,
-        isThreadVisible,
-      });
 
       const nextNoticeState = isThreadVisible
         ? commentClearlyHidden
@@ -355,6 +310,9 @@ export default function PostComments({
             ? "hide"
             : noticeStateRef.current
         : "hide";
+
+      // 👇 CLAVE: si no cambia, no hagas nada (evita “temblores”)
+      if (nextNoticeState === noticeStateRef.current) return;
 
       noticeStateRef.current = nextNoticeState;
 

@@ -126,10 +126,6 @@
   outline: none;
 }
 
-.threadNoticeSpacer {
-  height: var(--post-detail-notice-height);
-}
-
 .postDetailComments {
   padding: 12px 24px 20px;
   margin-top: 8px;
