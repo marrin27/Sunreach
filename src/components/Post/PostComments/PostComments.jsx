@@ -241,16 +241,6 @@ export default function PostComments({
 };
 
   useEffect(() => {
-
-    const TRACE = true;
-const log = (...args) => TRACE && console.log(...args);
-
-log("[TRACE PostComments] effect ENTER", {
-  activeCommentId,
-  repliesLen: activeThreadReplies.length,
-});
-
-
     if (!activeCommentId) {
       onThreadNoticeChange?.(null);
       return;
@@ -265,17 +255,13 @@ log("[TRACE PostComments] effect ENTER", {
 
     // punto de partida para buscar (mejor que rootEl si rootEl no scrollea)
     const baseNode = rootEl ?? activeCommentRef.current ?? activeThreadContainerRef.current;
-
-    const scrollTarget = getScrollParent(baseNode);
-
-
-    log("[TRACE PostComments] root decision", {
-    rootEl: !!rootEl,
-    rootClientHeight: rootEl?.clientHeight,
-    rootScrollHeight: rootEl?.scrollHeight,
-    scrollTarget: scrollTarget === window ? "WINDOW" : "ROOT",
-  });
-
+    const scrollTarget = rootEl ?? getScrollParent(baseNode);
+    const scrollTargetLabel =
+      scrollTarget === window
+        ? "window"
+        : scrollTarget
+          ? scrollTarget.className || scrollTarget.id || "element"
+          : "null";
 
     const getViewportBounds = () => {
       if (scrollTarget === window) {
@@ -285,22 +271,13 @@ log("[TRACE PostComments] effect ENTER", {
       return { top: r.top, bottom: r.bottom };
     };
 
-  
-
     const isVisible = (rect, top, bottom) => rect.bottom > top && rect.top < bottom;
 
     const update = () => {
-      log("[TRACE PostComments] update() RUN");
-
       const commentEl = activeCommentRef.current;
       const threadEl = activeThreadContainerRef.current;
 
-      log("[TRACE PostComments] refs", {
-        hasCommentEl: !!commentEl,
-        hasThreadEl: !!threadEl,
-      });
-  
-  if (!commentEl || !threadEl) {
+      if (!commentEl || !threadEl) {
         onThreadNoticeChange?.(null);
         return;
       }
@@ -314,17 +291,55 @@ log("[TRACE PostComments] effect ENTER", {
 
       const isCommentVisible = isVisible(commentRect, adjustedTop, adjustedBottom);
       const isThreadVisible = isVisible(threadRect, adjustedTop, adjustedBottom);
-      
-      log("[TRACE PostComments] visibility", {
+
+      const scrollRect =
+        scrollTarget && scrollTarget !== window && scrollTarget?.getBoundingClientRect
+          ? scrollTarget.getBoundingClientRect()
+          : null;
+      const commentStyles = getComputedStyle(commentEl);
+      const threadStyles = getComputedStyle(threadEl);
+
+      console.debug("[threadNotice:comments]", {
+        activeCommentId,
+        scrollTarget: scrollTargetLabel,
+        scrollRect: scrollRect
+          ? {
+              top: scrollRect.top,
+              bottom: scrollRect.bottom,
+              left: scrollRect.left,
+              right: scrollRect.right,
+              width: scrollRect.width,
+              height: scrollRect.height,
+            }
+          : null,
+        commentNode: commentEl?.className || commentEl?.id || null,
+        threadNode: threadEl?.className || threadEl?.id || null,
+        marginOffsets,
+        viewport: { top, bottom, adjustedTop, adjustedBottom },
+        commentRect: {
+          top: commentRect.top,
+          bottom: commentRect.bottom,
+          height: commentRect.height,
+        },
+        commentStyles: {
+          position: commentStyles.position,
+          display: commentStyles.display,
+          visibility: commentStyles.visibility,
+          zIndex: commentStyles.zIndex,
+        },
+        threadRect: {
+          top: threadRect.top,
+          bottom: threadRect.bottom,
+          height: threadRect.height,
+        },
+        threadStyles: {
+          position: threadStyles.position,
+          display: threadStyles.display,
+          visibility: threadStyles.visibility,
+          zIndex: threadStyles.zIndex,
+        },
         isCommentVisible,
         isThreadVisible,
-        willShow: isThreadVisible && !isCommentVisible,
-      });
-
-      log("[TRACE PostComments] rects", {
-        viewport: { top, bottom, adjustedTop, adjustedBottom },
-        comment: { top: commentRect.top, bottom: commentRect.bottom },
-        thread: { top: threadRect.top, bottom: threadRect.bottom },
       });
 
       if (isThreadVisible && !isCommentVisible) {
@@ -338,22 +353,20 @@ log("[TRACE PostComments] effect ENTER", {
     };
 
     let queuedFrame = null;
-    
-    const scheduleUpdate = () => {
-    log("[TRACE PostComments] scheduleUpdate fired");
-    if (queuedFrame) return;
-    queuedFrame = requestAnimationFrame(() => {
-      queuedFrame = null;
-      update();
-    });
-  };
 
+    const scheduleUpdate = () => {
+      if (queuedFrame) return;
+      queuedFrame = requestAnimationFrame(() => {
+        queuedFrame = null;
+        update();
+      });
+    };
 
     // 1) primer cálculo tras layout (evita “medir antes de que pinte”)
     const raf = requestAnimationFrame(update);
 
     // 2) listeners
-   if (scrollTarget === window) {
+    if (scrollTarget === window) {
       window.addEventListener("scroll", scheduleUpdate, { passive: true });
     } else {
       scrollTarget.addEventListener("scroll", scheduleUpdate, { passive: true });

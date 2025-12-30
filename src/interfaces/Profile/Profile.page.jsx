@@ -815,6 +815,7 @@ export default function ProfilePage({
                   onBack={handleClosePostDetail}
                   backButtonAriaLabel="Volver al perfil"
                   postComponentProps={{ onOpenProfile: handleProfileOpen }}
+                  visibilityRootRef={scrollContainerRef}
                 />
               ) : (
                 <div className={styles.scrollArea}>

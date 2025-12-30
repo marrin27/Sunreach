@@ -540,6 +540,7 @@ export default function ListasPage({
                     onBack={handleCloseAddNewsPostDetail}
                     backButtonAriaLabel="Volver a los resultados"
                     postComponentProps={{ onOpenProfile }}
+                    visibilityRootRef={scrollContainerRef}
                   />
                 ) : (
                   <AddNewsToListView
@@ -564,6 +565,7 @@ export default function ListasPage({
                         onBack={handleClosePostDetail}
                         backButtonAriaLabel="Volver a la lista"
                         postComponentProps={{ onOpenProfile }}
+                        visibilityRootRef={scrollContainerRef}
                       />
                     ) : activeList ? (
                       <ListDetail
