@@ -66,6 +66,7 @@ export function PostDetailPanel({
   onCreateComment,
   onPostUpdate,
   onOpenProfile,
+  visibilityRootRef,
 }) {
   const containerRef = useRef(null);
   const inlineComposerRef = useRef(null);
@@ -92,27 +93,6 @@ export function PostDetailPanel({
 
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
 
-useEffect(() => {
-  const el = scrollRef.current;
-  if (!el) {
-    console.warn("[TRACE] scrollRef.current es null");
-    return;
-  }
-
-  const onRootScroll = () => console.log("[TRACE] scroll en ROOT", el.scrollTop);
-  const onWinScroll = () => console.log("[TRACE] scroll en WINDOW", window.scrollY);
-
-  console.log("[TRACE] root overflowY:", getComputedStyle(el).overflowY);
-  console.log("[TRACE] root clientHeight:", el.clientHeight, "scrollHeight:", el.scrollHeight);
-
-  el.addEventListener("scroll", onRootScroll, { passive: true });
-  window.addEventListener("scroll", onWinScroll, { passive: true });
-
-  return () => {
-    el.removeEventListener("scroll", onRootScroll);
-    window.removeEventListener("scroll", onWinScroll);
-  };
-}, []);
 
   
   // justo después del useState(threadNotice)
@@ -136,7 +116,7 @@ useEffect(() => {
   }, [scrollKey]);
 
   useLayoutEffect(() => {
-    const rootEl = scrollRef.current;
+    const rootEl = visibilityRootRef?.current ?? scrollRef.current;
     setVisibilityRootEl(rootEl);
 
     if (!rootEl || !containerRef.current) return;
@@ -149,7 +129,7 @@ useEffect(() => {
     setVisibilityRootMargin(`${marginTop}px 0px 0px 0px`);
 
     
-  }, [currentPost?.id]);
+  }, [currentPost?.id, visibilityRootRef]);
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -176,6 +156,17 @@ useEffect(() => {
       const rect = node.getBoundingClientRect();
       node.style.setProperty("--post-detail-header-left", `${rect.left}px`);
       node.style.setProperty("--post-detail-header-width", `${rect.width}px`);
+      console.debug("[threadNotice:layout]", {
+        stage: "updateHeaderBounds",
+        containerRect: {
+          top: rect.top,
+          bottom: rect.bottom,
+          left: rect.left,
+          right: rect.right,
+          width: rect.width,
+          height: rect.height,
+        },
+      });
     };
 
     updateHeaderBounds();
@@ -218,12 +209,170 @@ useEffect(() => {
   }, [selectedCommentId, threadNotice?.commentId]);
 
   useEffect(() => {
-  const onAnyScroll = (e) => {
-    console.log("[TRACE ANY SCROLL] target =", e.target);
-  };
-  window.addEventListener("scroll", onAnyScroll, true); // capture!
-  return () => window.removeEventListener("scroll", onAnyScroll, true);
-}, []);
+    const rootEl = visibilityRootEl;
+    const noticeEl =
+      rootEl?.querySelector?.(`.${styles.threadNoticeBar}`) ??
+      document.querySelector?.(`.${styles.threadNoticeBar}`) ??
+      null;
+    const headerEl = containerRef.current?.querySelector?.(`.${styles.postDetailHeader}`) ?? null;
+    const mainEl = containerRef.current?.closest?.(".threeColumnMain") ?? null;
+    const noticeRect = noticeEl?.getBoundingClientRect?.() ?? null;
+    const headerRect = headerEl?.getBoundingClientRect?.() ?? null;
+    const mainRect = mainEl?.getBoundingClientRect?.() ?? null;
+    const rootRect =
+      rootEl && rootEl !== window && rootEl?.getBoundingClientRect
+        ? rootEl.getBoundingClientRect()
+        : { top: 0, bottom: window.innerHeight };
+    const noticeStyles = noticeEl ? getComputedStyle(noticeEl) : null;
+    const noticeParent = noticeEl?.parentElement ?? null;
+    const parentStyles = noticeParent ? getComputedStyle(noticeParent) : null;
+    const headerStyles = headerEl ? getComputedStyle(headerEl) : null;
+    const mainStyles = mainEl ? getComputedStyle(mainEl) : null;
+    const containerStyles = containerRef.current ? getComputedStyle(containerRef.current) : null;
+    const portalRootStyles = null;
+    const overflowChain = [];
+    let ancestor = noticeEl?.parentElement ?? null;
+    let scrollAncestor = noticeEl?.parentElement ?? null;
+    let scrollRoot = null;
+
+    while (scrollAncestor && scrollAncestor !== document.body) {
+      const scrollStyles = getComputedStyle(scrollAncestor);
+      if (
+        /(auto|scroll|hidden)/.test(scrollStyles.overflowY) ||
+        /(auto|scroll|hidden)/.test(scrollStyles.overflowX)
+      ) {
+        scrollRoot = scrollAncestor;
+        break;
+      }
+      scrollAncestor = scrollAncestor.parentElement;
+    }
+
+    while (ancestor && ancestor !== document.body) {
+      const ancestorStyles = getComputedStyle(ancestor);
+      overflowChain.push({
+        el: ancestor.className || ancestor.id || ancestor.tagName,
+        overflowY: ancestorStyles.overflowY,
+        overflowX: ancestorStyles.overflowX,
+        position: ancestorStyles.position,
+      });
+      ancestor = ancestor.parentElement;
+      if (overflowChain.length > 8) break;
+    }
+
+    console.debug("[threadNotice:panel]", {
+      status: threadNotice ? "active" : "cleared",
+      threadNotice,
+      rootEl: rootEl?.className || rootEl?.id || null,
+      mainEl: mainEl?.className || mainEl?.id || null,
+      headerEl: headerEl?.className || headerEl?.id || null,
+      scrollRoot: scrollRoot?.className || scrollRoot?.id || null,
+      portalRootEl: null,
+      noticeInDom: Boolean(noticeEl),
+      rootRect,
+      headerRect: headerRect
+        ? {
+            top: headerRect.top,
+            bottom: headerRect.bottom,
+            left: headerRect.left,
+            right: headerRect.right,
+            width: headerRect.width,
+            height: headerRect.height,
+          }
+        : null,
+      mainRect: mainRect
+        ? {
+            top: mainRect.top,
+            bottom: mainRect.bottom,
+            left: mainRect.left,
+            right: mainRect.right,
+            width: mainRect.width,
+            height: mainRect.height,
+          }
+        : null,
+      noticeRect: noticeRect
+        ? {
+            top: noticeRect.top,
+            bottom: noticeRect.bottom,
+            height: noticeRect.height,
+            left: noticeRect.left,
+            right: noticeRect.right,
+            width: noticeRect.width,
+          }
+        : null,
+      noticeStyles: noticeStyles
+        ? {
+            position: noticeStyles.position,
+            top: noticeStyles.top,
+            left: noticeStyles.left,
+            width: noticeStyles.width,
+            zIndex: noticeStyles.zIndex,
+            opacity: noticeStyles.opacity,
+            display: noticeStyles.display,
+            visibility: noticeStyles.visibility,
+          }
+        : null,
+      parentStyles: parentStyles
+        ? {
+            el: noticeParent?.className || noticeParent?.id || null,
+            position: parentStyles.position,
+            overflowY: parentStyles.overflowY,
+            overflowX: parentStyles.overflowX,
+          }
+        : null,
+      headerStyles: headerStyles
+        ? {
+            position: headerStyles.position,
+            top: headerStyles.top,
+            left: headerStyles.left,
+            width: headerStyles.width,
+            zIndex: headerStyles.zIndex,
+          }
+        : null,
+      mainStyles: mainStyles
+        ? {
+            position: mainStyles.position,
+            overflowY: mainStyles.overflowY,
+            overflowX: mainStyles.overflowX,
+          }
+        : null,
+      containerStyles: containerStyles
+        ? {
+            position: containerStyles.position,
+            overflowY: containerStyles.overflowY,
+            overflowX: containerStyles.overflowX,
+            paddingTop: containerStyles.paddingTop,
+            width: containerStyles.width,
+          }
+        : null,
+      cssVars: containerStyles
+        ? {
+            headerLeft: containerStyles.getPropertyValue("--post-detail-header-left").trim(),
+            headerWidth: containerStyles.getPropertyValue("--post-detail-header-width").trim(),
+            headerHeight: containerStyles.getPropertyValue("--post-detail-header-height").trim(),
+            noticeHeight: containerStyles.getPropertyValue("--post-detail-notice-height").trim(),
+            layoutOffset: containerStyles.getPropertyValue("--layout-offset").trim(),
+          }
+        : null,
+      scrollRootRect: scrollRoot?.getBoundingClientRect
+        ? (() => {
+            const rect = scrollRoot.getBoundingClientRect();
+            return {
+              top: rect.top,
+              bottom: rect.bottom,
+              left: rect.left,
+              right: rect.right,
+              width: rect.width,
+              height: rect.height,
+            };
+          })()
+        : null,
+      portalRootStyles: null,
+      overflowChain,
+      isNoticeInViewport: noticeRect
+        ? noticeRect.bottom > rootRect.top && noticeRect.top < rootRect.bottom
+        : false,
+    });
+  }, [threadNotice, visibilityRootEl]);
 
   useEffect(() => {
     const commentMap = {};
@@ -735,7 +884,7 @@ useEffect(() => {
         renderReactionButtons,
         onThreadNoticeChange: handleThreadNoticeChange,
         visibilityRoot: visibilityRootEl,
-        visibilityRootRef: scrollRef,
+        visibilityRootRef: visibilityRootRef ?? scrollRef,
         visibilityRootMargin,
       }
     : {};
@@ -887,7 +1036,10 @@ useEffect(() => {
   }
 
   return (
-    <div ref={containerRef} className={containerClassName}>
+    <div
+      ref={containerRef}
+      className={`${containerClassName} ${threadNotice ? styles.postDetailWithNotice : ""}`.trim()}
+    >
       <header className={styles.postDetailHeader}>
         <IconButton
           className={styles.postDetailBack}
@@ -897,22 +1049,25 @@ useEffect(() => {
         />
         <span className={styles.postDetailTitle}>{title}</span>
       </header>
+      {threadNotice ? (
+        <>
+          <div className={styles.threadNoticeBar}>
+            <button
+              type="button"
+              className={styles.threadNoticeButton}
+              onClick={handleThreadNoticeDismiss}
+              aria-label={`Cerrar hilo de respuestas de ${threadNotice.displayName}`}
+            >
+              <span>
+                Viendo respuestas de <strong>{threadNotice.displayName}</strong>. Pulsa aquí para cerrar el hilo.
+              </span>
+            </button>
+          </div>
+          <div className={styles.threadNoticeSpacer} aria-hidden="true"></div>
+        </>
+      ) : null}
       <div className={styles.postDetailContent}>
         <div ref={scrollRef} className={styles.postDetailScroll}>
-          {threadNotice ? (
-            <div className={styles.threadNoticeBar}>
-              <button
-                type="button"
-                className={styles.threadNoticeButton}
-                onClick={handleThreadNoticeDismiss}
-                aria-label={`Cerrar hilo de respuestas de ${threadNotice.displayName}`}
-              >
-                <span>
-                  Viendo respuestas de <strong>{threadNotice.displayName}</strong>. Pulsa aquí para cerrar el hilo.
-                </span>
-              </button>
-            </div>
-          ) : null}
           <Post
             post={currentPost}
             showTimestamp
