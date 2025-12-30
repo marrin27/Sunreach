@@ -254,9 +254,16 @@ export default function PostComments({
 
     const rootEl = visibilityRoot ?? visibilityRootRef?.current ?? null;
 
-    // punto de partida para buscar (mejor que rootEl si rootEl no scrollea)
-    const baseNode = rootEl ?? activeCommentRef.current ?? activeThreadContainerRef.current;
-    const scrollTarget = rootEl ?? getScrollParent(baseNode);
+    const isScrollable = (el) => {
+      if (!el || el === window) return el === window;
+      const style = getComputedStyle(el);
+      const canScroll = /(auto|scroll|overlay)/.test(style.overflowY);
+      return canScroll && el.scrollHeight - el.clientHeight > 1;
+    };
+
+    const baseNode = activeCommentRef.current ?? activeThreadContainerRef.current ?? rootEl;
+    const scrollTarget =
+      rootEl && isScrollable(rootEl) ? rootEl : getScrollParent(baseNode);
 
     const getViewportBounds = () => {
       if (scrollTarget === window) {
@@ -267,10 +274,8 @@ export default function PostComments({
     };
 
     const isVisible = (rect, top, bottom) => rect.bottom > top && rect.top < bottom;
-    const edgeBuffer = 12;
-    const noticeHeight = 48;           // coincide con --post-detail-notice-height
-    const showBuffer = edgeBuffer + noticeHeight; // para MOSTRAR: exige estar más fuera
-    const hideBuffer = edgeBuffer;              // para OCULTAR: basta estar claramente dentro
+    const showBuffer = 2; // para MOSTRAR: exige estar más fuera
+    const hideBuffer = 16;              // para OCULTAR: basta estar claramente dentro
 
 
     const update = () => {
@@ -291,17 +296,18 @@ export default function PostComments({
       const adjustedBottom = bottom + marginOffsets.bottom;
 
       const commentRect = commentEl.getBoundingClientRect();
-      const threadRect = threadEl.getBoundingClientRect();
+      const sentinelEl = threadSentinelRef.current;
+      const threadRect = (sentinelEl ?? threadEl).getBoundingClientRect();
+      const isThreadVisible = isVisible(threadRect, adjustedTop, adjustedBottom);
+
 
       const commentClearlyHidden =
-        commentRect.bottom < adjustedTop - showBuffer ||
-        commentRect.top > adjustedBottom + showBuffer;
+        commentRect.bottom < adjustedTop + showBuffer ||
+        commentRect.top > adjustedBottom - showBuffer;
 
       const commentClearlyVisible =
         commentRect.bottom > adjustedTop + hideBuffer &&
         commentRect.top < adjustedBottom - hideBuffer;
-
-      const isThreadVisible = isVisible(threadRect, adjustedTop, adjustedBottom);
 
       const nextNoticeState = isThreadVisible
         ? commentClearlyHidden
