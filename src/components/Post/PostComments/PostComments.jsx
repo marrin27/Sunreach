@@ -272,6 +272,8 @@ export default function PostComments({
     };
 
     const isVisible = (rect, top, bottom) => rect.bottom > top && rect.top < bottom;
+    const edgeBuffer = 12;
+    let lastNoticeState = null;
 
     const update = () => {
       const commentEl = activeCommentRef.current;
@@ -289,6 +291,10 @@ export default function PostComments({
       const commentRect = commentEl.getBoundingClientRect();
       const threadRect = threadEl.getBoundingClientRect();
 
+      const commentClearlyHidden =
+        commentRect.bottom < adjustedTop - edgeBuffer || commentRect.top > adjustedBottom + edgeBuffer;
+      const commentClearlyVisible =
+        commentRect.bottom > adjustedTop + edgeBuffer && commentRect.top < adjustedBottom - edgeBuffer;
       const isCommentVisible = isVisible(commentRect, adjustedTop, adjustedBottom);
       const isThreadVisible = isVisible(threadRect, adjustedTop, adjustedBottom);
 
@@ -342,7 +348,17 @@ export default function PostComments({
         isThreadVisible,
       });
 
-      if (isThreadVisible && !isCommentVisible) {
+      const nextNoticeState = isThreadVisible
+        ? commentClearlyHidden
+          ? "show"
+          : commentClearlyVisible
+            ? "hide"
+            : lastNoticeState
+        : "hide";
+
+      lastNoticeState = nextNoticeState;
+
+      if (nextNoticeState === "show") {
         onThreadNoticeChange?.({
           commentId: activeCommentId,
           displayName: activeComment?.displayName,
