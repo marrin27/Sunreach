@@ -408,6 +408,7 @@ export default function PostComments({
     activeThreadReplies.length,
     visibilityRoot,
     visibilityRootRef,
+    marginOffsets,
     onThreadNoticeChange,
     marginOffsets.bottom,
     marginOffsets.top,
