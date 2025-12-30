@@ -292,9 +292,28 @@ export default function PostComments({
       const isCommentVisible = isVisible(commentRect, adjustedTop, adjustedBottom);
       const isThreadVisible = isVisible(threadRect, adjustedTop, adjustedBottom);
 
+      const scrollRect =
+        scrollTarget && scrollTarget !== window && scrollTarget?.getBoundingClientRect
+          ? scrollTarget.getBoundingClientRect()
+          : null;
+      const commentStyles = getComputedStyle(commentEl);
+      const threadStyles = getComputedStyle(threadEl);
+
       console.debug("[threadNotice:comments]", {
         activeCommentId,
         scrollTarget: scrollTargetLabel,
+        scrollRect: scrollRect
+          ? {
+              top: scrollRect.top,
+              bottom: scrollRect.bottom,
+              left: scrollRect.left,
+              right: scrollRect.right,
+              width: scrollRect.width,
+              height: scrollRect.height,
+            }
+          : null,
+        commentNode: commentEl?.className || commentEl?.id || null,
+        threadNode: threadEl?.className || threadEl?.id || null,
         marginOffsets,
         viewport: { top, bottom, adjustedTop, adjustedBottom },
         commentRect: {
@@ -302,10 +321,22 @@ export default function PostComments({
           bottom: commentRect.bottom,
           height: commentRect.height,
         },
+        commentStyles: {
+          position: commentStyles.position,
+          display: commentStyles.display,
+          visibility: commentStyles.visibility,
+          zIndex: commentStyles.zIndex,
+        },
         threadRect: {
           top: threadRect.top,
           bottom: threadRect.bottom,
           height: threadRect.height,
+        },
+        threadStyles: {
+          position: threadStyles.position,
+          display: threadStyles.display,
+          visibility: threadStyles.visibility,
+          zIndex: threadStyles.zIndex,
         },
         isCommentVisible,
         isThreadVisible,

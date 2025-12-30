@@ -158,6 +158,17 @@ export function PostDetailPanel({
       const rect = node.getBoundingClientRect();
       node.style.setProperty("--post-detail-header-left", `${rect.left}px`);
       node.style.setProperty("--post-detail-header-width", `${rect.width}px`);
+      console.debug("[threadNotice:layout]", {
+        stage: "updateHeaderBounds",
+        containerRect: {
+          top: rect.top,
+          bottom: rect.bottom,
+          left: rect.left,
+          right: rect.right,
+          width: rect.width,
+          height: rect.height,
+        },
+      });
     };
 
     updateHeaderBounds();
@@ -205,7 +216,11 @@ export function PostDetailPanel({
       rootEl?.querySelector?.(`.${styles.threadNoticeBar}`) ??
       document.querySelector?.(`.${styles.threadNoticeBar}`) ??
       null;
+    const headerEl = containerRef.current?.querySelector?.(`.${styles.postDetailHeader}`) ?? null;
+    const mainEl = containerRef.current?.closest?.(".threeColumnMain") ?? null;
     const noticeRect = noticeEl?.getBoundingClientRect?.() ?? null;
+    const headerRect = headerEl?.getBoundingClientRect?.() ?? null;
+    const mainRect = mainEl?.getBoundingClientRect?.() ?? null;
     const rootRect =
       rootEl && rootEl !== window && rootEl?.getBoundingClientRect
         ? rootEl.getBoundingClientRect()
@@ -213,9 +228,26 @@ export function PostDetailPanel({
     const noticeStyles = noticeEl ? getComputedStyle(noticeEl) : null;
     const noticeParent = noticeEl?.parentElement ?? null;
     const parentStyles = noticeParent ? getComputedStyle(noticeParent) : null;
+    const headerStyles = headerEl ? getComputedStyle(headerEl) : null;
+    const mainStyles = mainEl ? getComputedStyle(mainEl) : null;
+    const containerStyles = containerRef.current ? getComputedStyle(containerRef.current) : null;
     const portalRootStyles = null;
     const overflowChain = [];
     let ancestor = noticeEl?.parentElement ?? null;
+    let scrollAncestor = noticeEl?.parentElement ?? null;
+    let scrollRoot = null;
+
+    while (scrollAncestor && scrollAncestor !== document.body) {
+      const scrollStyles = getComputedStyle(scrollAncestor);
+      if (
+        /(auto|scroll|hidden)/.test(scrollStyles.overflowY) ||
+        /(auto|scroll|hidden)/.test(scrollStyles.overflowX)
+      ) {
+        scrollRoot = scrollAncestor;
+        break;
+      }
+      scrollAncestor = scrollAncestor.parentElement;
+    }
 
     while (ancestor && ancestor !== document.body) {
       const ancestorStyles = getComputedStyle(ancestor);
@@ -233,20 +265,48 @@ export function PostDetailPanel({
       status: threadNotice ? "active" : "cleared",
       threadNotice,
       rootEl: rootEl?.className || rootEl?.id || null,
+      mainEl: mainEl?.className || mainEl?.id || null,
+      headerEl: headerEl?.className || headerEl?.id || null,
+      scrollRoot: scrollRoot?.className || scrollRoot?.id || null,
       portalRootEl: null,
       noticeInDom: Boolean(noticeEl),
       rootRect,
+      headerRect: headerRect
+        ? {
+            top: headerRect.top,
+            bottom: headerRect.bottom,
+            left: headerRect.left,
+            right: headerRect.right,
+            width: headerRect.width,
+            height: headerRect.height,
+          }
+        : null,
+      mainRect: mainRect
+        ? {
+            top: mainRect.top,
+            bottom: mainRect.bottom,
+            left: mainRect.left,
+            right: mainRect.right,
+            width: mainRect.width,
+            height: mainRect.height,
+          }
+        : null,
       noticeRect: noticeRect
         ? {
             top: noticeRect.top,
             bottom: noticeRect.bottom,
             height: noticeRect.height,
+            left: noticeRect.left,
+            right: noticeRect.right,
+            width: noticeRect.width,
           }
         : null,
       noticeStyles: noticeStyles
         ? {
             position: noticeStyles.position,
             top: noticeStyles.top,
+            left: noticeStyles.left,
+            width: noticeStyles.width,
             zIndex: noticeStyles.zIndex,
             opacity: noticeStyles.opacity,
             display: noticeStyles.display,
@@ -261,13 +321,60 @@ export function PostDetailPanel({
             overflowX: parentStyles.overflowX,
           }
         : null,
+      headerStyles: headerStyles
+        ? {
+            position: headerStyles.position,
+            top: headerStyles.top,
+            left: headerStyles.left,
+            width: headerStyles.width,
+            zIndex: headerStyles.zIndex,
+          }
+        : null,
+      mainStyles: mainStyles
+        ? {
+            position: mainStyles.position,
+            overflowY: mainStyles.overflowY,
+            overflowX: mainStyles.overflowX,
+          }
+        : null,
+      containerStyles: containerStyles
+        ? {
+            position: containerStyles.position,
+            overflowY: containerStyles.overflowY,
+            overflowX: containerStyles.overflowX,
+            paddingTop: containerStyles.paddingTop,
+            width: containerStyles.width,
+          }
+        : null,
+      cssVars: containerStyles
+        ? {
+            headerLeft: containerStyles.getPropertyValue("--post-detail-header-left").trim(),
+            headerWidth: containerStyles.getPropertyValue("--post-detail-header-width").trim(),
+            headerHeight: containerStyles.getPropertyValue("--post-detail-header-height").trim(),
+            noticeHeight: containerStyles.getPropertyValue("--post-detail-notice-height").trim(),
+            layoutOffset: containerStyles.getPropertyValue("--layout-offset").trim(),
+          }
+        : null,
+      scrollRootRect: scrollRoot?.getBoundingClientRect
+        ? (() => {
+            const rect = scrollRoot.getBoundingClientRect();
+            return {
+              top: rect.top,
+              bottom: rect.bottom,
+              left: rect.left,
+              right: rect.right,
+              width: rect.width,
+              height: rect.height,
+            };
+          })()
+        : null,
       portalRootStyles: null,
       overflowChain,
       isNoticeInViewport: noticeRect
         ? noticeRect.bottom > rootRect.top && noticeRect.top < rootRect.bottom
         : false,
     });
-  }, [threadNotice, visibilityRootEl, threadNoticeRootEl]);
+  }, [threadNotice, visibilityRootEl]);
 
   useEffect(() => {
     const commentMap = {};
