@@ -145,6 +145,7 @@ export default function PostComments({
   const activeCommentRef = useRef(null);
   const activeThreadContainerRef = useRef(null);
   const threadSentinelRef = useRef(null);
+  const noticeStateRef = useRef("hide");
 
   const normalizeReplies = useCallback(
     (replyList = []) =>
@@ -273,7 +274,6 @@ export default function PostComments({
 
     const isVisible = (rect, top, bottom) => rect.bottom > top && rect.top < bottom;
     const edgeBuffer = 12;
-    let lastNoticeState = null;
 
     const update = () => {
       const commentEl = activeCommentRef.current;
@@ -353,10 +353,10 @@ export default function PostComments({
           ? "show"
           : commentClearlyVisible
             ? "hide"
-            : lastNoticeState
+            : noticeStateRef.current
         : "hide";
 
-      lastNoticeState = nextNoticeState;
+      noticeStateRef.current = nextNoticeState;
 
       if (nextNoticeState === "show") {
         onThreadNoticeChange?.({
