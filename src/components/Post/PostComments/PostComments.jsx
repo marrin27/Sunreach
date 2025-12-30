@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { formatRelativeTime } from "../../../shared/utils/date";
 
 import CommentActionButton from "../CommentActionButton";
 
@@ -6,6 +7,7 @@ import styles from "./PostComments.module.css";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL = "";
+
 
 function combineClassNames(...classes) {
   return classes.filter(Boolean).join(" ");
@@ -45,6 +47,31 @@ function buildAvatarPlaceholder(handle, initials) {
   )}`;
 }
 
+function parseMarginOffsets(marginString) {
+  const raw = typeof marginString === "string" ? marginString.trim() : "";
+  if (!raw) {
+    return { top: 0, bottom: 0 };
+  }
+
+  const parts = raw.split(/\s+/);
+  const [top, horizontal, bottom] =
+    parts.length === 1
+      ? [parts[0], parts[0], parts[0]]
+      : parts.length === 2
+        ? [parts[0], parts[1], parts[0]]
+        : [parts[0], parts[1], parts[2]];
+
+  const parseValue = (value) => {
+    const parsed = parseFloat(value);
+    return Number.isFinite(parsed) ? parsed : 0;
+  };
+
+  return {
+    top: parseValue(top),
+    bottom: parseValue(bottom ?? horizontal ?? top),
+  };
+}
+
 function CommentAvatar({ avatarUrl, initials, displayName, handle, className = "" }) {
   const resolvedInitials = resolveAvatarInitials(initials, displayName, handle);
   const effectiveAvatarUrl = avatarUrl || buildAvatarPlaceholder(handle, resolvedInitials);
@@ -75,6 +102,22 @@ function formatMention(handle, displayName) {
   return n ? `@${n}` : "";
 }
 
+function resolveRelativeTimestamp(entry) {
+  if (!entry) {
+    return { relativeTime: "", time: "" };
+  }
+
+  const sourceDate = entry.postedAt ?? entry.time;
+  const computedRelative = sourceDate ? formatRelativeTime(sourceDate) : "";
+  const normalizedRelative = computedRelative || entry.relativeTime || "";
+  const normalizedTime = normalizedRelative || entry.time || entry.relativeTime || "";
+
+  return {
+    relativeTime: normalizedRelative,
+    time: normalizedTime,
+  };
+}
+
 export default function PostComments({
   comments = [],
   selectedCommentId,
@@ -90,24 +133,246 @@ export default function PostComments({
   onReplyLike,
   onReplyDislike,
   renderReactionButtons,
+  onThreadNoticeChange,
+  visibilityRoot,
+  visibilityRootRef,
+  visibilityRootMargin = "-72px 0px 0px 0px",
 }) {
   const resolvedCommentReactions = commentReactions ?? {};
   const resolvedReplyReactions = replyReactions ?? {};
   const [activeReplyTarget, setActiveReplyTarget] = useState(null);
   const [replyDrafts, setReplyDrafts] = useState({});
+  const activeCommentRef = useRef(null);
+  const activeThreadContainerRef = useRef(null);
+  const threadSentinelRef = useRef(null);
+  const noticeStateRef = useRef("hide");
+
+  const normalizeReplies = useCallback(
+    (replyList = []) =>
+      replyList.map((reply) => {
+        const { relativeTime, time } = resolveRelativeTimestamp(reply);
+        return {
+          ...reply,
+          relativeTime,
+          time,
+        };
+      }),
+    []
+  );
+
+  const normalizeComment = useCallback(
+    (comment) => {
+      if (!comment) return null;
+
+      const { relativeTime, time } = resolveRelativeTimestamp(comment);
+
+      return {
+        ...comment,
+        relativeTime,
+        time,
+        replies: normalizeReplies(comment.replies ?? []),
+      };
+    },
+    [normalizeReplies]
+  );
+
+  const normalizedComments = useMemo(
+    () => comments.map((comment) => normalizeComment(comment)),
+    [comments, normalizeComment]
+  );
+
+  const normalizedSelectedComment = useMemo(
+    () => (selectedComment ? normalizeComment(selectedComment) : null),
+    [normalizeComment, selectedComment]
+  );
+
+  const normalizedSelectedReplies = useMemo(
+    () => normalizeReplies(selectedReplies),
+    [normalizeReplies, selectedReplies]
+  );
 
   const activeComment = useMemo(() => {
-    if (selectedComment) return selectedComment;
+    if (normalizedSelectedComment) return normalizedSelectedComment;
     if (selectedCommentId) {
-      return comments.find((comment) => comment.id === selectedCommentId) ?? null;
+      return normalizedComments.find((comment) => comment.id === selectedCommentId) ?? null;
     }
 
     return null;
-  }, [comments, selectedComment, selectedCommentId]);
+  }, [normalizedComments, normalizedSelectedComment, selectedCommentId]);
 
   const activeCommentId = activeComment?.id ?? null;
 
-  const hasComments = comments.length > 0;
+  const marginOffsets = useMemo(
+    () => parseMarginOffsets(visibilityRootMargin),
+    [visibilityRootMargin]
+  );
+
+  const getRepliesForComment = useCallback(
+    (comment) => {
+      if (!comment) return [];
+
+      if (activeCommentId === comment.id && normalizedSelectedReplies.length > 0) {
+        return normalizedSelectedReplies;
+      }
+
+      return Array.isArray(comment.replies) ? comment.replies : [];
+    },
+    [activeCommentId, normalizedSelectedReplies]
+  );
+
+  const activeThreadReplies = useMemo(() => {
+    if (!activeCommentId || !activeComment) return [];
+    return getRepliesForComment(activeComment);
+  }, [activeComment, activeCommentId, getRepliesForComment]);
+
+
+  const getScrollParent = (start) => {
+  let el = start;
+
+  while (el && el !== document.body) {
+    const style = getComputedStyle(el);
+    const canScroll = /(auto|scroll|overlay)/.test(style.overflowY);
+    const isScrollable = canScroll && el.scrollHeight - el.clientHeight > 1;
+
+    if (isScrollable) return el;
+    el = el.parentElement;
+  }
+
+  return window;
+};
+
+  useEffect(() => {
+    if (!activeCommentId) {
+      onThreadNoticeChange?.(null);
+      return;
+    }
+
+    if (!activeThreadReplies.length) {
+      onThreadNoticeChange?.(null);
+      return;
+    }
+
+    const rootEl = visibilityRoot ?? visibilityRootRef?.current ?? null;
+
+    // punto de partida para buscar (mejor que rootEl si rootEl no scrollea)
+    const baseNode = rootEl ?? activeCommentRef.current ?? activeThreadContainerRef.current;
+    const scrollTarget = rootEl ?? getScrollParent(baseNode);
+
+    const getViewportBounds = () => {
+      if (scrollTarget === window) {
+        return { top: 0, bottom: window.innerHeight };
+      }
+      const r = scrollTarget.getBoundingClientRect();
+      return { top: r.top, bottom: r.bottom };
+    };
+
+    const isVisible = (rect, top, bottom) => rect.bottom > top && rect.top < bottom;
+    const edgeBuffer = 12;
+    const noticeHeight = 48;           // coincide con --post-detail-notice-height
+    const showBuffer = edgeBuffer + noticeHeight; // para MOSTRAR: exige estar más fuera
+    const hideBuffer = edgeBuffer;              // para OCULTAR: basta estar claramente dentro
+
+
+    const update = () => {
+      const commentEl = activeCommentRef.current;
+      const threadEl = activeThreadContainerRef.current;
+
+      // Si no hay nodos, solo “apaga” si antes estaba encendida
+      if (!commentEl || !threadEl) {
+        if (noticeStateRef.current !== "hide") {
+          noticeStateRef.current = "hide";
+          onThreadNoticeChange?.(null);
+        }
+        return;
+      }
+
+      const { top, bottom } = getViewportBounds();
+      const adjustedTop = top - marginOffsets.top;
+      const adjustedBottom = bottom + marginOffsets.bottom;
+
+      const commentRect = commentEl.getBoundingClientRect();
+      const threadRect = threadEl.getBoundingClientRect();
+
+      const commentClearlyHidden =
+        commentRect.bottom < adjustedTop - showBuffer ||
+        commentRect.top > adjustedBottom + showBuffer;
+
+      const commentClearlyVisible =
+        commentRect.bottom > adjustedTop + hideBuffer &&
+        commentRect.top < adjustedBottom - hideBuffer;
+
+      const isThreadVisible = isVisible(threadRect, adjustedTop, adjustedBottom);
+
+      const nextNoticeState = isThreadVisible
+        ? commentClearlyHidden
+          ? "show"
+          : commentClearlyVisible
+            ? "hide"
+            : noticeStateRef.current
+        : "hide";
+
+      // 👇 CLAVE: si no cambia, no hagas nada (evita “temblores”)
+      if (nextNoticeState === noticeStateRef.current) return;
+
+      noticeStateRef.current = nextNoticeState;
+
+      if (nextNoticeState === "show") {
+        onThreadNoticeChange?.({
+          commentId: activeCommentId,
+          displayName: activeComment?.displayName,
+        });
+      } else {
+        onThreadNoticeChange?.(null);
+      }
+    };
+
+    let queuedFrame = null;
+
+    const scheduleUpdate = () => {
+      if (queuedFrame) return;
+      queuedFrame = requestAnimationFrame(() => {
+        queuedFrame = null;
+        update();
+      });
+    };
+
+    // 1) primer cálculo tras layout (evita “medir antes de que pinte”)
+    const raf = requestAnimationFrame(update);
+
+    // 2) listeners
+    if (scrollTarget === window) {
+      window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    } else {
+      scrollTarget.addEventListener("scroll", scheduleUpdate, { passive: true });
+    }
+
+    window.addEventListener("resize", scheduleUpdate);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      if (queuedFrame) {
+        cancelAnimationFrame(queuedFrame);
+      }
+      if (scrollTarget === window) {
+        window.removeEventListener("scroll", scheduleUpdate);
+      } else {
+        scrollTarget.removeEventListener("scroll", scheduleUpdate);
+      }
+      window.removeEventListener("resize", scheduleUpdate);
+    };
+  }, [
+    activeCommentId,
+    activeComment?.displayName,
+    activeThreadReplies.length,
+    visibilityRoot,
+    visibilityRootRef,
+    marginOffsets,
+    onThreadNoticeChange,
+    marginOffsets.bottom,
+    marginOffsets.top,
+  ]);
+
+  const hasComments = normalizedComments.length > 0;
 
   const mapCommentMediaItems = (comment) => {
     if (!comment) return [];
@@ -181,9 +446,8 @@ export default function PostComments({
       );
     }
 
-    const gridClassName = `${styles.commentMediaGrid} ${
-      mediaItems.length === 3 ? styles.commentMediaGridThree : ""
-    }`.trim();
+    const gridClassName = `${styles.commentMediaGrid} ${mediaItems.length === 3 ? styles.commentMediaGridThree : ""
+      }`.trim();
 
     return (
       <div className={styles.commentMedia} data-count={mediaItems.length}>
@@ -214,20 +478,10 @@ export default function PostComments({
   };
 
 
-  const getRepliesForComment = (comment) => {
-    if (!comment) return [];
-
-    if (activeCommentId === comment.id && selectedReplies.length > 0) {
-      return selectedReplies;
-    }
-
-    return Array.isArray(comment.replies) ? comment.replies : [];
-  };
-
   const getReplyCount = (comment) => {
     const repliesForCount =
-      activeCommentId === comment?.id && selectedReplies.length > 0
-        ? selectedReplies
+      activeCommentId === comment?.id && normalizedSelectedReplies.length > 0
+        ? normalizedSelectedReplies
         : comment?.replies ?? [];
 
     return repliesForCount.length;
@@ -373,16 +627,16 @@ export default function PostComments({
         />
         {typeof renderReactionButtons === "function"
           ? renderReactionButtons({
-              reaction,
-              onLike: (event) => {
-                event.stopPropagation();
-                onCommentLike?.(comment.id);
-              },
-              onDislike: (event) => {
-                event.stopPropagation();
-                onCommentDislike?.(comment.id);
-              },
-            })
+            reaction,
+            onLike: (event) => {
+              event.stopPropagation();
+              onCommentLike?.(comment.id);
+            },
+            onDislike: (event) => {
+              event.stopPropagation();
+              onCommentDislike?.(comment.id);
+            },
+          })
           : null}
       </div>
     );
@@ -402,16 +656,16 @@ export default function PostComments({
         />
         {typeof renderReactionButtons === "function"
           ? renderReactionButtons({
-              reaction,
-              onLike: (event) => {
-                event.stopPropagation();
-                onReplyLike?.(commentId, reply.id);
-              },
-              onDislike: (event) => {
-                event.stopPropagation();
-                onReplyDislike?.(commentId, reply.id);
-              },
-            })
+            reaction,
+            onLike: (event) => {
+              event.stopPropagation();
+              onReplyLike?.(commentId, reply.id);
+            },
+            onDislike: (event) => {
+              event.stopPropagation();
+              onReplyDislike?.(commentId, reply.id);
+            },
+          })
           : null}
       </div>
     );
@@ -458,7 +712,7 @@ export default function PostComments({
         </span>
       </button>
       <span aria-hidden="true">·</span>
-      <span className={styles.commentTime}>{comment.relativeTime ?? comment.time}</span>
+      <span className={styles.commentTime}>{comment.relativeTime || comment.time}</span>
     </div>
   );
 
@@ -476,11 +730,19 @@ export default function PostComments({
 
     return (
       <li key={comment.id} className={styles.commentListItem}>
-        <button
-          type="button"
+        <div
           className={`${styles.commentItem} ${isThreadActive ? styles.commentItemActive : ""}`.trim()}
-          onClick={() => handleCommentSelect(comment.id)}
+          role="button"
+          tabIndex={0}
           aria-pressed={isThreadActive}
+          onClick={() => handleCommentSelect(comment.id)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              handleCommentSelect(comment.id);
+            }
+          }}
+          ref={isThreadActive ? activeCommentRef : null}
         >
           <div className={`${styles.commentAvatar} ${styles.commentAvatarButton}`.trim()} aria-hidden="true">
             <CommentAvatar
@@ -501,16 +763,25 @@ export default function PostComments({
               ? renderInlineComposer({ commentId: comment.id }, "Responder a este comentario...")
               : null}
           </div>
-        </button>
-
+        </div>
         {isThreadActive ? renderInlineReplies(comment, replies) : null}
       </li>
     );
   };
 
   const renderInlineReplies = (comment, replies) => {
+    const isThreadActive = activeCommentId === comment.id;
+
     return (
-      <div className={styles.commentInlineThread} aria-label={`Respuestas a ${comment.displayName}`}>
+      <div
+        ref={isThreadActive ? activeThreadContainerRef : null}
+        className={styles.commentInlineThread}
+      >
+      <div
+        ref={isThreadActive ? threadSentinelRef : null}
+        className={styles.threadSentinel}
+        aria-hidden="true"
+      />
         {replies.length ? (
           <ul className={styles.commentReplyList}>
             {replies.map((reply) => {
@@ -540,11 +811,11 @@ export default function PostComments({
                       <div className={styles.commentFooter}>
                         {renderReplyActions(comment.id, reply, replyReaction)}
                         {activeReplyTarget?.commentId === comment.id &&
-                        activeReplyTarget?.replyId === reply.id
+                          activeReplyTarget?.replyId === reply.id
                           ? renderInlineComposer(
-                              { commentId: comment.id, replyId: reply.id },
-                              `Responder a ${reply.displayName}...`
-                            )
+                            { commentId: comment.id, replyId: reply.id },
+                            `Responder a ${reply.displayName}...`
+                          )
                           : null}
                       </div>
                     </div>
@@ -563,7 +834,9 @@ export default function PostComments({
   return (
     <section className={`${styles.commentsSection} ${styles.commentListSection}`.trim()} aria-label="Comentarios">
       <div className={styles.commentListWrapper}>
-        <ul className={styles.commentList}>{comments.map((comment) => renderCommentItem(comment))}</ul>
+        <ul className={styles.commentList}>
+          {normalizedComments.map((comment) => renderCommentItem(comment))}
+        </ul>
       </div>
     </section>
   );

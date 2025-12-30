@@ -66,6 +66,7 @@ export function PostDetailPanel({
   onCreateComment,
   onPostUpdate,
   onOpenProfile,
+  visibilityRootRef,
 }) {
   const containerRef = useRef(null);
   const inlineComposerRef = useRef(null);
@@ -85,15 +86,48 @@ export function PostDetailPanel({
   const [commentReactions, setCommentReactions] = useState({});
   const [replyReactions, setReplyReactions] = useState({});
   const [isComposerFocused, setIsComposerFocused] = useState(false);
+  const [threadNotice, setThreadNotice] = useState(null);
   const scrollRef = useRef(null);
-
+  const [visibilityRootEl, setVisibilityRootEl] = useState(null);
+  const [visibilityRootMargin, setVisibilityRootMargin] = useState("-76px 0px 0px 0px");
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
+  const isNoticeOpen = Boolean(threadNotice);
+  const noticeName = threadNotice?.displayName ?? "";
+  // justo después del useState(threadNotice)
+  const handleThreadNoticeChange = useCallback((next) => {
+    setThreadNotice((prev) => {
+      const prevKey = prev ? `${prev.commentId}|${prev.displayName}` : "";
+      const nextKey = next ? `${next.commentId}|${next.displayName}` : "";
+      return prevKey === nextKey ? prev : next;
+    });
+  }, []);
+
+  const handleThreadNoticeDismiss = useCallback(() => {
+    setSelectedCommentId(null);
+    setThreadNotice(null);
+  }, []);
 
   const persistScrollPosition = useCallback(() => {
     const el = scrollRef.current;
     if (!el) return;
     sessionStorage.setItem(scrollKey, String(el.scrollTop ?? 0));
   }, [scrollKey]);
+
+  useLayoutEffect(() => {
+    const rootEl = visibilityRootRef?.current ?? scrollRef.current;
+    setVisibilityRootEl(rootEl);
+
+    if (!rootEl || !containerRef.current) return;
+
+    const computed = getComputedStyle(containerRef.current);
+    const headerHeight = parseFloat(computed.getPropertyValue("--post-detail-header-height")) || 64;
+    const layoutOffset = parseFloat(computed.getPropertyValue("--layout-offset")) || 0;
+    const marginTop = -(headerHeight + layoutOffset + 4);
+
+    setVisibilityRootMargin(`${marginTop}px 0px 0px 0px`);
+
+    
+  }, [currentPost?.id, visibilityRootRef]);
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -120,6 +154,17 @@ export function PostDetailPanel({
       const rect = node.getBoundingClientRect();
       node.style.setProperty("--post-detail-header-left", `${rect.left}px`);
       node.style.setProperty("--post-detail-header-width", `${rect.width}px`);
+      console.debug("[threadNotice:layout]", {
+        stage: "updateHeaderBounds",
+        containerRect: {
+          top: rect.top,
+          bottom: rect.bottom,
+          left: rect.left,
+          right: rect.right,
+          width: rect.width,
+          height: rect.height,
+        },
+      });
     };
 
     updateHeaderBounds();
@@ -147,7 +192,184 @@ export function PostDetailPanel({
     setCommentReactions({});
     setReplyReactions({});
     setIsComposerFocused(false);
+    setThreadNotice(null);
   }, [post]);
+
+  useEffect(() => {
+    if (!selectedCommentId) {
+      setThreadNotice(null);
+      return;
+    }
+
+    if (threadNotice?.commentId && threadNotice.commentId !== selectedCommentId) {
+      setThreadNotice(null);
+    }
+  }, [selectedCommentId, threadNotice?.commentId]);
+
+  useEffect(() => {
+    const rootEl = visibilityRootEl;
+    const noticeEl =
+      rootEl?.querySelector?.(`.${styles.threadNoticeBar}`) ??
+      document.querySelector?.(`.${styles.threadNoticeBar}`) ??
+      null;
+    const headerEl = containerRef.current?.querySelector?.(`.${styles.postDetailHeader}`) ?? null;
+    const mainEl = containerRef.current?.closest?.(".threeColumnMain") ?? null;
+    const noticeRect = noticeEl?.getBoundingClientRect?.() ?? null;
+    const headerRect = headerEl?.getBoundingClientRect?.() ?? null;
+    const mainRect = mainEl?.getBoundingClientRect?.() ?? null;
+    const rootRect =
+      rootEl && rootEl !== window && rootEl?.getBoundingClientRect
+        ? rootEl.getBoundingClientRect()
+        : { top: 0, bottom: window.innerHeight };
+    const noticeStyles = noticeEl ? getComputedStyle(noticeEl) : null;
+    const noticeParent = noticeEl?.parentElement ?? null;
+    const parentStyles = noticeParent ? getComputedStyle(noticeParent) : null;
+    const headerStyles = headerEl ? getComputedStyle(headerEl) : null;
+    const mainStyles = mainEl ? getComputedStyle(mainEl) : null;
+    const containerStyles = containerRef.current ? getComputedStyle(containerRef.current) : null;
+    const overflowChain = [];
+    let ancestor = noticeEl?.parentElement ?? null;
+    let scrollAncestor = noticeEl?.parentElement ?? null;
+    let scrollRoot = null;
+
+    while (scrollAncestor && scrollAncestor !== document.body) {
+      const scrollStyles = getComputedStyle(scrollAncestor);
+      if (
+        /(auto|scroll|hidden)/.test(scrollStyles.overflowY) ||
+        /(auto|scroll|hidden)/.test(scrollStyles.overflowX)
+      ) {
+        scrollRoot = scrollAncestor;
+        break;
+      }
+      scrollAncestor = scrollAncestor.parentElement;
+    }
+
+    while (ancestor && ancestor !== document.body) {
+      const ancestorStyles = getComputedStyle(ancestor);
+      overflowChain.push({
+        el: ancestor.className || ancestor.id || ancestor.tagName,
+        overflowY: ancestorStyles.overflowY,
+        overflowX: ancestorStyles.overflowX,
+        position: ancestorStyles.position,
+      });
+      ancestor = ancestor.parentElement;
+      if (overflowChain.length > 8) break;
+    }
+
+    console.debug("[threadNotice:panel]", {
+      status: threadNotice ? "active" : "cleared",
+      threadNotice,
+      rootEl: rootEl?.className || rootEl?.id || null,
+      mainEl: mainEl?.className || mainEl?.id || null,
+      headerEl: headerEl?.className || headerEl?.id || null,
+      scrollRoot: scrollRoot?.className || scrollRoot?.id || null,
+      portalRootEl: null,
+      noticeInDom: Boolean(noticeEl),
+      rootRect,
+      headerRect: headerRect
+        ? {
+            top: headerRect.top,
+            bottom: headerRect.bottom,
+            left: headerRect.left,
+            right: headerRect.right,
+            width: headerRect.width,
+            height: headerRect.height,
+          }
+        : null,
+      mainRect: mainRect
+        ? {
+            top: mainRect.top,
+            bottom: mainRect.bottom,
+            left: mainRect.left,
+            right: mainRect.right,
+            width: mainRect.width,
+            height: mainRect.height,
+          }
+        : null,
+      noticeRect: noticeRect
+        ? {
+            top: noticeRect.top,
+            bottom: noticeRect.bottom,
+            height: noticeRect.height,
+            left: noticeRect.left,
+            right: noticeRect.right,
+            width: noticeRect.width,
+          }
+        : null,
+      noticeStyles: noticeStyles
+        ? {
+            position: noticeStyles.position,
+            top: noticeStyles.top,
+            left: noticeStyles.left,
+            width: noticeStyles.width,
+            zIndex: noticeStyles.zIndex,
+            opacity: noticeStyles.opacity,
+            display: noticeStyles.display,
+            visibility: noticeStyles.visibility,
+          }
+        : null,
+      parentStyles: parentStyles
+        ? {
+            el: noticeParent?.className || noticeParent?.id || null,
+            position: parentStyles.position,
+            overflowY: parentStyles.overflowY,
+            overflowX: parentStyles.overflowX,
+          }
+        : null,
+      headerStyles: headerStyles
+        ? {
+            position: headerStyles.position,
+            top: headerStyles.top,
+            left: headerStyles.left,
+            width: headerStyles.width,
+            zIndex: headerStyles.zIndex,
+          }
+        : null,
+      mainStyles: mainStyles
+        ? {
+            position: mainStyles.position,
+            overflowY: mainStyles.overflowY,
+            overflowX: mainStyles.overflowX,
+          }
+        : null,
+      containerStyles: containerStyles
+        ? {
+            position: containerStyles.position,
+            overflowY: containerStyles.overflowY,
+            overflowX: containerStyles.overflowX,
+            paddingTop: containerStyles.paddingTop,
+            width: containerStyles.width,
+          }
+        : null,
+      cssVars: containerStyles
+        ? {
+            headerLeft: containerStyles.getPropertyValue("--post-detail-header-left").trim(),
+            headerWidth: containerStyles.getPropertyValue("--post-detail-header-width").trim(),
+            headerHeight: containerStyles.getPropertyValue("--post-detail-header-height").trim(),
+            noticeHeight: containerStyles.getPropertyValue("--post-detail-notice-height").trim(),
+            layoutOffset: containerStyles.getPropertyValue("--layout-offset").trim(),
+          }
+        : null,
+      scrollRootRect: scrollRoot?.getBoundingClientRect
+        ? (() => {
+            const rect = scrollRoot.getBoundingClientRect();
+            return {
+              top: rect.top,
+              bottom: rect.bottom,
+              left: rect.left,
+              right: rect.right,
+              width: rect.width,
+              height: rect.height,
+            };
+          })()
+        : null,
+      portalRootStyles: null,
+      overflowChain,
+      isNoticeInViewport: noticeRect
+        ? noticeRect.bottom > rootRect.top && noticeRect.top < rootRect.bottom
+        : false,
+    });
+  }, [threadNotice, visibilityRootEl]);
 
   useEffect(() => {
     const commentMap = {};
@@ -583,11 +805,15 @@ export function PostDetailPanel({
       const mergedReplies = [
         ...(comment.replies ?? []).map((reply) => ({
           ...reply,
-          relativeTime: reply.relativeTime ?? reply.time ?? formatRelativeTime(reply.postedAt),
+          relativeTime: (reply.postedAt || reply.time)
+            ? formatRelativeTime(reply.postedAt ?? reply.time)
+            : reply.relativeTime,
         })),
         ...(localReplies[comment.id] ?? []).map((reply) => ({
           ...reply,
-          relativeTime: reply.relativeTime ?? formatRelativeTime(reply.postedAt),
+          relativeTime: (reply.postedAt || reply.time)
+            ? formatRelativeTime(reply.postedAt ?? reply.time)
+            : reply.relativeTime,
         })),
       ];
 
@@ -614,8 +840,9 @@ export function PostDetailPanel({
         const mergedReplies = replyCollections[comment.id] ?? comment.replies ?? [];
         const attachmentCount =
           (comment.attachments?.media?.length ?? 0) + (comment.attachments?.links?.length ?? 0);
-        const relativeTime = comment.relativeTime ?? comment.time ?? formatRelativeTime(comment.postedAt);
-        const displayTime = comment.time ?? relativeTime;
+        const resolvedDate = comment.postedAt ?? comment.time;
+        const relativeTime = resolvedDate ? formatRelativeTime(resolvedDate) : comment.relativeTime;
+        const displayTime = relativeTime ?? comment.relativeTime ?? comment.time;
 
         return {
           ...comment,
@@ -652,6 +879,10 @@ export function PostDetailPanel({
         onReplyLike: (commentId, replyId) => toggleReplyReaction(commentId, replyId, "like"),
         onReplyDislike: (commentId, replyId) => toggleReplyReaction(commentId, replyId, "dislike"),
         renderReactionButtons,
+        onThreadNoticeChange: handleThreadNoticeChange,
+        visibilityRoot: visibilityRootEl,
+        visibilityRootRef: visibilityRootRef ?? scrollRef,
+        visibilityRootMargin,
       }
     : {};
 
@@ -802,7 +1033,10 @@ export function PostDetailPanel({
   }
 
   return (
-    <div ref={containerRef} className={containerClassName}>
+    <div
+      ref={containerRef}
+      className={`${containerClassName} ${threadNotice ? styles.postDetailWithNotice : ""}`.trim()}
+    >
       <header className={styles.postDetailHeader}>
         <IconButton
           className={styles.postDetailBack}
@@ -812,6 +1046,32 @@ export function PostDetailPanel({
         />
         <span className={styles.postDetailTitle}>{title}</span>
       </header>
+      {threadNotice ? (
+        <div
+          className={styles.threadNoticeBar}
+          data-state={isNoticeOpen ? "open" : "closed"}
+          aria-hidden={!isNoticeOpen}
+        >
+          <button
+            type="button"
+            className={styles.threadNoticeButton}
+            onClick={handleThreadNoticeDismiss}
+            disabled={!isNoticeOpen}
+            title={
+              isNoticeOpen
+                ? `Viendo respuestas de ${noticeName}. Pulsa aquí para cerrar el hilo.`
+                : ""
+            }
+            aria-label={
+              isNoticeOpen ? `Cerrar hilo de respuestas de ${noticeName}` : "Barra de hilo oculta"
+            }
+          >
+            <span>
+              Viendo respuestas de <strong>{noticeName}</strong>. Pulsa aquí para cerrar el hilo.
+            </span>
+          </button>
+        </div>
+      ) : null}
       <div className={styles.postDetailContent}>
         <div ref={scrollRef} className={styles.postDetailScroll}>
           <Post

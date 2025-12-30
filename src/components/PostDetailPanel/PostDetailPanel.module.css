@@ -12,9 +12,21 @@
   min-height: 100%;
   /* Reservamos espacio para que el contenido no quede tapado por el header fijo */
   --post-detail-header-height: 64px;
-  padding-top: var(--post-detail-header-height);
-  overflow-x: hidden;
+  --post-detail-notice-height: 48px;
+  --post-detail-notice-offset: 0px;
+  --post-detail-sticky-offset: calc(
+    var(--post-detail-header-height) + var(--layout-offset, 0px)
+  );
+
+  padding-top: calc(var(--post-detail-header-height) + var(--post-detail-notice-offset));
+  transition: padding-top 180ms ease;  overflow-x: hidden;
+  overflow-y: visible;
   background-color: #ffffff;
+}
+
+.postDetailWithNotice {
+  --post-detail-notice-offset: var(--post-detail-notice-height);
+  padding-top: calc(var(--post-detail-header-height) + var(--post-detail-notice-height));
 }
 
 /*
@@ -71,6 +83,7 @@
 
 .postDetailContent {
   display: flex;
+  flex-direction: column;
   flex: 1;
   min-height: 0;
 }
@@ -79,6 +92,62 @@
 .postDetailScroll {
   flex: 1;
   padding-bottom: 40px;
+  overflow-y: visible;
+  min-height: 0;
+
+}
+
+.threadNoticeBar {
+  position: fixed;
+  top: calc(var(--layout-offset, 0px) + var(--post-detail-header-height));
+  left: var(--post-detail-header-left, 0px);
+  width: var(--post-detail-header-width, 100%);
+  z-index: 11;
+
+  height: var(--post-detail-notice-height);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 24px;              /* para alinear con el header (que usa 24px) */
+  border-bottom: 1px solid rgba(37, 99, 235, 0.15);
+  background: rgba(37, 99, 235, 0.08);
+  color: #2563eb;
+  font-size: 0.9rem;
+
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 180ms ease, opacity 180ms ease;
+  will-change: transform, opacity;
+}
+
+.threadNoticeBar[data-state="open"] {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.threadNoticeButton {
+  all: unset;
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  display: flex;
+  cursor: pointer;
+  font-weight: 600;
+  align-items: center;
+}
+
+.threadNoticeButton span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.threadNoticeButton:hover,
+.threadNoticeButton:focus-visible {
+  outline: none;
 }
 
 .postDetailComments {
@@ -577,4 +646,9 @@
 .commentSubmitButtonDisabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .postDetail { transition: none; }
+  .threadNoticeBar { transition: none; }
 }
