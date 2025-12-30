@@ -276,7 +276,7 @@ export function PostDetailPanel({
         ? noticeRect.bottom > rootRect.top && noticeRect.top < rootRect.bottom
         : false,
     });
-  }, [threadNotice, visibilityRootEl]);
+  }, [threadNotice, visibilityRootEl, threadNoticeRootEl]);
 
   useEffect(() => {
     const commentMap = {};
