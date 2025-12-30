@@ -91,7 +91,8 @@ export function PostDetailPanel({
   const [visibilityRootEl, setVisibilityRootEl] = useState(null);
   const [visibilityRootMargin, setVisibilityRootMargin] = useState("-76px 0px 0px 0px");
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
-  
+  const isNoticeOpen = Boolean(threadNotice);
+  const noticeName = threadNotice?.displayName ?? "";
   // justo después del useState(threadNotice)
   const handleThreadNoticeChange = useCallback((next) => {
     setThreadNotice((prev) => {
@@ -1046,15 +1047,27 @@ export function PostDetailPanel({
         <span className={styles.postDetailTitle}>{title}</span>
       </header>
       {threadNotice ? (
-        <div className={styles.threadNoticeBar}>
+        <div
+          className={styles.threadNoticeBar}
+          data-state={isNoticeOpen ? "open" : "closed"}
+          aria-hidden={!isNoticeOpen}
+        >
           <button
             type="button"
             className={styles.threadNoticeButton}
             onClick={handleThreadNoticeDismiss}
-            aria-label={`Cerrar hilo de respuestas de ${threadNotice.displayName}`}
+            disabled={!isNoticeOpen}
+            title={
+              isNoticeOpen
+                ? `Viendo respuestas de ${noticeName}. Pulsa aquí para cerrar el hilo.`
+                : ""
+            }
+            aria-label={
+              isNoticeOpen ? `Cerrar hilo de respuestas de ${noticeName}` : "Barra de hilo oculta"
+            }
           >
             <span>
-              Viendo respuestas de <strong>{threadNotice.displayName}</strong>. Pulsa aquí para cerrar el hilo.
+              Viendo respuestas de <strong>{noticeName}</strong>. Pulsa aquí para cerrar el hilo.
             </span>
           </button>
         </div>
