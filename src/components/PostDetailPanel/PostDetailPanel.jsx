@@ -91,8 +91,8 @@ export function PostDetailPanel({
   const [visibilityRootEl, setVisibilityRootEl] = useState(null);
   const [visibilityRootMargin, setVisibilityRootMargin] = useState("-76px 0px 0px 0px");
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
-  const isNoticeOpen = Boolean(threadNotice);
   const [isThreadNoticeOpen, setIsThreadNoticeOpen] = useState(false);
+  const isNoticeOpen = isThreadNoticeOpen;
 
   useEffect(() => {
   if (isThreadNoticeOpen) return;
@@ -115,6 +115,7 @@ export function PostDetailPanel({
 
   const handleThreadNoticeDismiss = useCallback(() => {
     setSelectedCommentId(null);
+    setIsThreadNoticeOpen(false);
     setThreadNotice(null);
   }, []);
 
@@ -217,11 +218,13 @@ export function PostDetailPanel({
   useEffect(() => {
     if (!selectedCommentId) {
       setThreadNotice(null);
+      setIsThreadNoticeOpen(false);
       return;
     }
 
     if (threadNotice?.commentId && threadNotice.commentId !== selectedCommentId) {
       setThreadNotice(null);
+      setIsThreadNoticeOpen(false);
     }
   }, [selectedCommentId, threadNotice?.commentId]);
 
