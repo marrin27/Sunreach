@@ -93,6 +93,7 @@ export function PostDetailPanel({
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
   const [isThreadNoticeOpen, setIsThreadNoticeOpen] = useState(false);
   const isNoticeOpen = isThreadNoticeOpen;
+  const noticeOpenRef = useRef(isThreadNoticeOpen);
 
   useEffect(() => {
   if (isThreadNoticeOpen) return;
@@ -213,7 +214,27 @@ export function PostDetailPanel({
     setReplyReactions({});
     setIsComposerFocused(false);
     setThreadNotice(null);
+    setIsThreadNoticeOpen(false);
   }, [post]);
+
+  useLayoutEffect(() => {
+    const scrollEl = scrollRef.current;
+    const containerEl = containerRef.current;
+    const wasOpen = noticeOpenRef.current;
+
+    if (!scrollEl || !containerEl || wasOpen === isThreadNoticeOpen) {
+      noticeOpenRef.current = isThreadNoticeOpen;
+      return;
+    }
+
+    const computed = getComputedStyle(containerEl);
+    const noticeHeight =
+      parseFloat(computed.getPropertyValue("--post-detail-notice-height")) || 48;
+    const delta = isThreadNoticeOpen ? noticeHeight : -noticeHeight;
+
+    scrollEl.scrollTop += delta;
+    noticeOpenRef.current = isThreadNoticeOpen;
+  }, [isThreadNoticeOpen]);
 
   useEffect(() => {
     if (!selectedCommentId) {
