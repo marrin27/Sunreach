@@ -1054,7 +1054,7 @@ export function PostDetailPanel({
   return (
     <div
       ref={containerRef}
-      className={`${containerClassName}`.trim()}
+      className={`${containerClassName} ${isThreadNoticeOpen ? styles.postDetailWithNotice : ""}`.trim()}
     >
       <header className={styles.postDetailHeader}>
         <IconButton

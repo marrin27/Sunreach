@@ -273,7 +273,6 @@ export default function PostComments({
       return { top: r.top, bottom: r.bottom };
     };
 
-    const isVisible = (rect, top, bottom) => rect.bottom > top && rect.top < bottom;
     const showBuffer = 2; // para MOSTRAR: exige estar más fuera
     const hideBuffer = 16;              // para OCULTAR: basta estar claramente dentro
 
@@ -296,10 +295,11 @@ export default function PostComments({
       const adjustedBottom = bottom + marginOffsets.bottom;
 
       const commentRect = commentEl.getBoundingClientRect();
-      const sentinelEl = threadSentinelRef.current;
-      const threadRect = (sentinelEl ?? threadEl).getBoundingClientRect();
-      const isThreadVisible = isVisible(threadRect, adjustedTop, adjustedBottom);
+      const threadRect = threadEl.getBoundingClientRect();
 
+      // pequeño margen para evitar casos “pegados al borde”
+      const isThreadVisible =
+        threadRect.bottom > adjustedTop + 4 && threadRect.top < adjustedBottom - 4;
 
       const commentClearlyHidden =
         commentRect.bottom < adjustedTop + showBuffer ||

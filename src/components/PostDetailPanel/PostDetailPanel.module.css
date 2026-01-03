@@ -16,11 +16,11 @@
   --post-detail-notice-offset: 0px;
   --post-detail-sticky-offset: calc(
   var(--post-detail-header-height) + var(--post-detail-notice-offset) + var(--layout-offset, 0px)
-  transition: padding-top 220ms cubic-bezier(0.22, 1, 0.36, 1);
 );
 
   padding-top: calc(var(--post-detail-header-height) + var(--post-detail-notice-offset));
-  transition: padding-top 180ms ease;  overflow-x: hidden;
+  transition: padding-top 180ms ease;  
+  overflow-x: hidden;
   overflow-y: visible;
   background-color: #ffffff;
 }
@@ -115,7 +115,6 @@
   color: #2563eb;
   font-size: 0.9rem;
 
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
   opacity: 0;
   pointer-events: none;
   transition: transform 180ms ease, opacity 180ms ease;
