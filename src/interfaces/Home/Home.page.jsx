@@ -1193,9 +1193,9 @@ export default function HomePage({
                           type="button"
                           className={styles.subscriptionNoticeAction}
                           onClick={() => handleToggleSubscription(activeSubscription.id)}
-                          aria-label="Ver todas las noticias"
+                          aria-label="Quitar filtro de noticias"
                         >
-                          Ver todo
+                          Quitar filtro
                         </button>
                       </div>
                     ) : null}

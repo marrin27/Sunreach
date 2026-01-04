@@ -1099,7 +1099,7 @@ export function PostDetailPanel({
                 : "Cerrar hilo de respuestas"
             }
           >
-            Cerrar
+            Cerrar hilo
           </button>
         </div>
       ) : null}
