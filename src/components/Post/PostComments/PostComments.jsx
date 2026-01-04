@@ -812,9 +812,13 @@ export default function PostComments({
         </div>
         {isThreadActive && threadNotice?.commentId === comment.id ? (
           <div ref={inlineNoticeRef} className={styles.threadNoticeBarInFlow}>
+            <span className={styles.threadNoticeAccent} aria-hidden="true"></span>
+            <span className={styles.threadNoticeText}>
+              Viendo respuestas de <strong>{threadNotice?.displayName ?? ""}</strong>.
+            </span>
             <button
               type="button"
-              className={styles.threadNoticeButtonInFlow}
+              className={styles.threadNoticeAction}
               onClick={(e) => {
                 e.stopPropagation();        // IMPORTANTÍSIMO: no “re-selecciones” el comentario
                 onDismissThreadNotice?.();
@@ -825,9 +829,7 @@ export default function PostComments({
                   : "Cerrar hilo de respuestas"
               }
             >
-              <span>
-                Viendo respuestas de <strong>{threadNotice?.displayName ?? ""}</strong>. Pulsa aquí para cerrar el hilo.
-              </span>
+              Cerrar
             </button>
           </div>
         ) : null}

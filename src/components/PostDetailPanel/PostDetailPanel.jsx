@@ -1085,14 +1085,21 @@ export function PostDetailPanel({
             "--thread-notice-dock-y": `${threadNoticeVisuals.dockY ?? 0}px`,
           }}
         >
+          <span className={styles.threadNoticeAccent} aria-hidden="true"></span>
+          <span className={styles.threadNoticeText}>
+            Viendo respuestas de <strong>{threadNotice.displayName ?? ""}</strong>.
+          </span>
           <button
             type="button"
-            className={styles.threadNoticeButton}
+            className={styles.threadNoticeAction}
             onClick={handleThreadNoticeDismiss}
+            aria-label={
+              threadNotice.displayName
+                ? `Cerrar hilo de respuestas de ${threadNotice.displayName}`
+                : "Cerrar hilo de respuestas"
+            }
           >
-            <span>
-              Viendo respuestas de <strong>{threadNotice.displayName ?? ""}</strong>. Pulsa aquí para cerrar el hilo.
-            </span>
+            Cerrar
           </button>
         </div>
       ) : null}
