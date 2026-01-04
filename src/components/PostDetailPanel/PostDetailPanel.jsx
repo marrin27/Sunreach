@@ -89,22 +89,37 @@ export function PostDetailPanel({
   const [threadNotice, setThreadNotice] = useState(null);
   const scrollRef = useRef(null);
   const [visibilityRootEl, setVisibilityRootEl] = useState(null);
-  const [visibilityRootMargin, setVisibilityRootMargin] = useState("-76px 0px 0px 0px");
+  const [visibilityRootMargin, setVisibilityRootMargin] = useState("0px 0px 0px 0px");
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
-  const isNoticeOpen = Boolean(threadNotice);
-  const noticeName = threadNotice?.displayName ?? "";
-  // justo después del useState(threadNotice)
-  const handleThreadNoticeChange = useCallback((next) => {
-    setThreadNotice((prev) => {
-      const prevKey = prev ? `${prev.commentId}|${prev.displayName}` : "";
-      const nextKey = next ? `${next.commentId}|${next.displayName}` : "";
-      return prevKey === nextKey ? prev : next;
-    });
-  }, []);
+  const [isThreadNoticeDocked, setIsThreadNoticeDocked] = useState(false);
+  const [threadNoticeVisuals, setThreadNoticeVisuals] = useState({
+    progress: 0,
+    dockY: 0,
+    interactive: false,
+  });
+
+  const handleThreadNoticeVisuals = useCallback(
+    ({ docked, progress = 0, dockY = 0, interactive = false }) => {
+      setIsThreadNoticeDocked((prev) => (prev === docked ? prev : docked));
+      setThreadNoticeVisuals((prev) => {
+        if (
+          prev.progress === progress &&
+          prev.dockY === dockY &&
+          prev.interactive === interactive
+        ) {
+          return prev;
+        }
+        return { progress, dockY, interactive };
+      });
+    },
+    []
+  );
 
   const handleThreadNoticeDismiss = useCallback(() => {
     setSelectedCommentId(null);
     setThreadNotice(null);
+    setIsThreadNoticeDocked(false);
+    setThreadNoticeVisuals({ progress: 0, dockY: 0, interactive: false });
   }, []);
 
   const persistScrollPosition = useCallback(() => {
@@ -113,21 +128,25 @@ export function PostDetailPanel({
     sessionStorage.setItem(scrollKey, String(el.scrollTop ?? 0));
   }, [scrollKey]);
 
-  useLayoutEffect(() => {
-    const rootEl = visibilityRootRef?.current ?? scrollRef.current;
-    setVisibilityRootEl(rootEl);
+ useLayoutEffect(() => {
+  const rootEl = visibilityRootRef?.current ?? scrollRef.current;
+  setVisibilityRootEl(rootEl);
 
-    if (!rootEl || !containerRef.current) return;
+  if (!rootEl || !containerRef.current) return;
 
-    const computed = getComputedStyle(containerRef.current);
-    const headerHeight = parseFloat(computed.getPropertyValue("--post-detail-header-height")) || 64;
-    const layoutOffset = parseFloat(computed.getPropertyValue("--layout-offset")) || 0;
-    const marginTop = -(headerHeight + layoutOffset + 4);
+  const computed = getComputedStyle(containerRef.current);
 
-    setVisibilityRootMargin(`${marginTop}px 0px 0px 0px`);
+  const headerHeight =
+    parseFloat(computed.getPropertyValue("--post-detail-header-height")) || 64;
 
-    
-  }, [currentPost?.id, visibilityRootRef]);
+  const layoutOffset =
+    parseFloat(computed.getPropertyValue("--layout-offset")) || 0;
+
+  // 👇 esto es el “techo real” que tapa contenido
+  const occludedTop = headerHeight + layoutOffset + 4;
+
+  setVisibilityRootMargin(`${-occludedTop}px 0px 0px 0px`);
+}, [currentPost?.id, visibilityRootRef]);
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -173,6 +192,7 @@ export function PostDetailPanel({
       window.removeEventListener("resize", updateHeaderBounds);
     };
   }, []);
+
 
   useEffect(() => {
     setCurrentPost(post ?? null);
@@ -834,6 +854,17 @@ export function PostDetailPanel({
     [replyCollections, selectedCommentId]
   );
 
+  useEffect(() => {
+  if (selectedCommentId && selectedReplies?.length) {
+    setThreadNotice({
+      commentId: selectedCommentId,
+      displayName: selectedComment?.displayName ?? "",
+    });
+  } else {
+    setThreadNotice(null);
+  }
+}, [selectedCommentId, selectedReplies?.length, selectedComment?.displayName]);
+
   const preparedComments = useMemo(
     () =>
       orderedComments.map((comment) => {
@@ -879,7 +910,6 @@ export function PostDetailPanel({
         onReplyLike: (commentId, replyId) => toggleReplyReaction(commentId, replyId, "like"),
         onReplyDislike: (commentId, replyId) => toggleReplyReaction(commentId, replyId, "dislike"),
         renderReactionButtons,
-        onThreadNoticeChange: handleThreadNoticeChange,
         visibilityRoot: visibilityRootEl,
         visibilityRootRef: visibilityRootRef ?? scrollRef,
         visibilityRootMargin,
@@ -1035,7 +1065,7 @@ export function PostDetailPanel({
   return (
     <div
       ref={containerRef}
-      className={`${containerClassName} ${threadNotice ? styles.postDetailWithNotice : ""}`.trim()}
+      className={`${containerClassName}`.trim()}
     >
       <header className={styles.postDetailHeader}>
         <IconButton
@@ -1046,32 +1076,34 @@ export function PostDetailPanel({
         />
         <span className={styles.postDetailTitle}>{title}</span>
       </header>
-      {threadNotice ? (
+      {threadNotice && isThreadNoticeDocked ? (
         <div
           className={styles.threadNoticeBar}
-          data-state={isNoticeOpen ? "open" : "closed"}
-          aria-hidden={!isNoticeOpen}
+          data-interactive={threadNoticeVisuals.interactive ? "true" : "false"}
+          style={{
+            "--thread-notice-progress": threadNoticeVisuals.progress ?? 1,
+            "--thread-notice-dock-y": `${threadNoticeVisuals.dockY ?? 0}px`,
+          }}
         >
+          <span className={styles.threadNoticeAccent} aria-hidden="true"></span>
+          <span className={styles.threadNoticeText}>
+            Viendo respuestas de <strong>{threadNotice.displayName ?? ""}</strong>.
+          </span>
           <button
             type="button"
-            className={styles.threadNoticeButton}
+            className={styles.threadNoticeAction}
             onClick={handleThreadNoticeDismiss}
-            disabled={!isNoticeOpen}
-            title={
-              isNoticeOpen
-                ? `Viendo respuestas de ${noticeName}. Pulsa aquí para cerrar el hilo.`
-                : ""
-            }
             aria-label={
-              isNoticeOpen ? `Cerrar hilo de respuestas de ${noticeName}` : "Barra de hilo oculta"
+              threadNotice.displayName
+                ? `Cerrar hilo de respuestas de ${threadNotice.displayName}`
+                : "Cerrar hilo de respuestas"
             }
           >
-            <span>
-              Viendo respuestas de <strong>{noticeName}</strong>. Pulsa aquí para cerrar el hilo.
-            </span>
+            Cerrar
           </button>
         </div>
       ) : null}
+
       <div className={styles.postDetailContent}>
         <div ref={scrollRef} className={styles.postDetailScroll}>
           <Post
@@ -1083,7 +1115,12 @@ export function PostDetailPanel({
           <div className={styles.postDetailComments}>
             {renderConversationHeader()}
             {renderCommentComposer()}
-            <PostComments {...commentThreadProps} />
+          <PostComments
+            {...commentThreadProps}
+            threadNotice={threadNotice}                 // { commentId, displayName } o null
+            onDismissThreadNotice={handleThreadNoticeDismiss}
+            onThreadNoticeVisuals={handleThreadNoticeVisuals}
+          />
           </div>
         </div>
       </div>

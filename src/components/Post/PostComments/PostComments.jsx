@@ -134,6 +134,9 @@ export default function PostComments({
   onReplyDislike,
   renderReactionButtons,
   onThreadNoticeChange,
+  onThreadNoticeVisuals,
+  threadNotice,
+  onDismissThreadNotice,
   visibilityRoot,
   visibilityRootRef,
   visibilityRootMargin = "-72px 0px 0px 0px",
@@ -146,6 +149,7 @@ export default function PostComments({
   const activeThreadContainerRef = useRef(null);
   const threadSentinelRef = useRef(null);
   const noticeStateRef = useRef("hide");
+  const inlineNoticeRef = useRef(null);
 
   const normalizeReplies = useCallback(
     (replyList = []) =>
@@ -254,9 +258,16 @@ export default function PostComments({
 
     const rootEl = visibilityRoot ?? visibilityRootRef?.current ?? null;
 
-    // punto de partida para buscar (mejor que rootEl si rootEl no scrollea)
-    const baseNode = rootEl ?? activeCommentRef.current ?? activeThreadContainerRef.current;
-    const scrollTarget = rootEl ?? getScrollParent(baseNode);
+    const isScrollable = (el) => {
+      if (!el || el === window) return el === window;
+      const style = getComputedStyle(el);
+      const canScroll = /(auto|scroll|overlay)/.test(style.overflowY);
+      return canScroll && el.scrollHeight - el.clientHeight > 1;
+    };
+
+    const baseNode = activeCommentRef.current ?? activeThreadContainerRef.current ?? rootEl;
+    const scrollTarget =
+      rootEl && isScrollable(rootEl) ? rootEl : getScrollParent(baseNode);
 
     const getViewportBounds = () => {
       if (scrollTarget === window) {
@@ -266,19 +277,18 @@ export default function PostComments({
       return { top: r.top, bottom: r.bottom };
     };
 
-    const isVisible = (rect, top, bottom) => rect.bottom > top && rect.top < bottom;
-    const edgeBuffer = 12;
-    const noticeHeight = 48;           // coincide con --post-detail-notice-height
-    const showBuffer = edgeBuffer + noticeHeight; // para MOSTRAR: exige estar más fuera
-    const hideBuffer = edgeBuffer;              // para OCULTAR: basta estar claramente dentro
-
-
     const update = () => {
       const commentEl = activeCommentRef.current;
       const threadEl = activeThreadContainerRef.current;
 
       // Si no hay nodos, solo “apaga” si antes estaba encendida
       if (!commentEl || !threadEl) {
+        onThreadNoticeVisuals?.({
+          docked: false,
+          progress: 0,
+          dockY: 0,
+          interactive: false,
+        });
         if (noticeStateRef.current !== "hide") {
           noticeStateRef.current = "hide";
           onThreadNoticeChange?.(null);
@@ -293,20 +303,55 @@ export default function PostComments({
       const commentRect = commentEl.getBoundingClientRect();
       const threadRect = threadEl.getBoundingClientRect();
 
-      const commentClearlyHidden =
-        commentRect.bottom < adjustedTop - showBuffer ||
-        commentRect.top > adjustedBottom + showBuffer;
+      const clamp01 = (x) => Math.max(0, Math.min(1, x));
+      const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
-      const commentClearlyVisible =
-        commentRect.bottom > adjustedTop + hideBuffer &&
-        commentRect.top < adjustedBottom - hideBuffer;
+      // Distancia (px) desde el “techo que tapa” hasta el bottom del comentario raíz
+      // dist > 0 => aún está por debajo (visible en parte)
+      // dist <= 0 => ya se fue por arriba
+      const dist = commentRect.bottom - adjustedTop;
 
-      const isThreadVisible = isVisible(threadRect, adjustedTop, adjustedBottom);
+      // 1) Progreso visual: empieza antes (fadeRange px antes del umbral)
+      const fadeRange = 260; // ajustable: "mucho antes"
+      const rawP = (fadeRange - dist) / fadeRange; // dist=fadeRange => 0 ; dist=0 => 1
+      const progress = easeOutCubic(clamp01(rawP));
+
+      const docked = commentRect.bottom <= adjustedTop - 4; // ✅ raíz ya NO visible
+
+      // progreso solo para inline cuando NO está docked
+      const inlineProgress = docked ? 0 : progress;
+
+      const noticeEl = inlineNoticeRef.current;
+      if (noticeEl) {
+          noticeEl.style.setProperty("--thread-notice-progress", String(inlineProgress));
+          noticeEl.dataset.visible = inlineProgress > 0.01 ? "true" : "false";
+      }
+
+      // 2) Posición distinta: flotamos debajo del header hasta maxDock px
+      const maxDock = 12;               // sutil
+      const dockY = -maxDock * (1 - progress); // p=0 -> -12px, p=1 -> 0px
+
+      // 3) Interactividad solo cuando ya está “natural”
+      const interactive = progress > 0.92 && dist <= 8;
+
+      // avisa al Panel para mostrar la barra docked cuando toque
+      onThreadNoticeVisuals?.({ docked, progress, dockY, interactive });
+
+
+      // pequeño margen para evitar casos “pegados al borde”
+      const isThreadVisible =
+        threadRect.bottom > adjustedTop + 4 && threadRect.top < adjustedBottom - 4;
+
+      const showThreshold = 0.08;
+      const hideThreshold = 0.02;
+
+      const shouldRevealNotice = progress >= showThreshold;
+      const shouldHideNotice = progress <= hideThreshold;
 
       const nextNoticeState = isThreadVisible
-        ? commentClearlyHidden
+        ? shouldRevealNotice
           ? "show"
-          : commentClearlyVisible
+          : shouldHideNotice
             ? "hide"
             : noticeStateRef.current
         : "hide";
@@ -370,6 +415,7 @@ export default function PostComments({
     onThreadNoticeChange,
     marginOffsets.bottom,
     marginOffsets.top,
+    onThreadNoticeVisuals,
   ]);
 
   const hasComments = normalizedComments.length > 0;
@@ -764,6 +810,29 @@ export default function PostComments({
               : null}
           </div>
         </div>
+        {isThreadActive && threadNotice?.commentId === comment.id ? (
+          <div ref={inlineNoticeRef} className={styles.threadNoticeBarInFlow}>
+            <span className={styles.threadNoticeAccent} aria-hidden="true"></span>
+            <span className={styles.threadNoticeText}>
+              Viendo respuestas de <strong>{threadNotice?.displayName ?? ""}</strong>.
+            </span>
+            <button
+              type="button"
+              className={styles.threadNoticeAction}
+              onClick={(e) => {
+                e.stopPropagation();        // IMPORTANTÍSIMO: no “re-selecciones” el comentario
+                onDismissThreadNotice?.();
+              }}
+              aria-label={
+                threadNotice?.displayName
+                  ? `Cerrar hilo de respuestas de ${threadNotice.displayName}`
+                  : "Cerrar hilo de respuestas"
+              }
+            >
+              Cerrar
+            </button>
+          </div>
+        ) : null}
         {isThreadActive ? renderInlineReplies(comment, replies) : null}
       </li>
     );
