@@ -318,16 +318,22 @@ export default function PostComments({
 
       const docked = commentRect.bottom <= adjustedTop - 4; // ✅ raíz ya NO visible
 
-      // progreso solo para inline cuando NO está docked
-      const inlineProgress = docked ? 0 : progress;
+      const inlineProgress = progress;
+      const gapFadeStart = 60;
+      const gapFadeEnd = 40;
+      const gapT = docked
+        ? clamp01((dist + gapFadeStart) / (gapFadeStart - gapFadeEnd))
+        : progress;
+      const gapProgress = docked ? 0.5 + 0.5 * gapT : gapT;
 
       const noticeEl = inlineNoticeRef.current;
       if (noticeEl) {
-          noticeEl.style.setProperty("--thread-notice-progress", String(inlineProgress));
-          noticeEl.dataset.visible = inlineProgress > 0.01 ? "true" : "false";
+        noticeEl.style.setProperty("--thread-notice-progress", String(inlineProgress));
+        noticeEl.style.setProperty("--thread-notice-gap-progress", String(gapProgress));
+        noticeEl.dataset.visible = inlineProgress > 0.01 ? "true" : "false";
       }
       if (threadEl) {
-        threadEl.style.setProperty("--thread-notice-gap", `${4 * inlineProgress}px`);
+        threadEl.style.setProperty("--thread-notice-gap", `${4 * gapProgress}px`);
       }
 
       // 2) Posición distinta: flotamos debajo del header hasta maxDock px

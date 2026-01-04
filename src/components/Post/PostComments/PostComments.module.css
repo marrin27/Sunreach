@@ -705,6 +705,7 @@
 
 .threadNoticeBarInFlow {
   --p: var(--thread-notice-progress, 0);
+  --gap-p: var(--thread-notice-gap-progress, var(--p));
 
   position: relative;
 
@@ -713,7 +714,7 @@
   align-items: center;
   gap: 8px;
   padding: 0 24px;
-  margin: calc(2px * var(--p)) -24px calc(2px * var(--p));
+  margin: calc(2px * var(--p)) -24px calc(2px * var(--gap-p));
 
   border-radius: 0;
   background: var(--button-primary-gradient, #2563eb);
