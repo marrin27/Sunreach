@@ -277,17 +277,18 @@ export default function PostComments({
       return { top: r.top, bottom: r.bottom };
     };
 
-    const showBuffer = 2; // para MOSTRAR: exige estar más fuera
-    const hideBuffer = 16;              // para OCULTAR: basta estar claramente dentro
-
-
     const update = () => {
       const commentEl = activeCommentRef.current;
       const threadEl = activeThreadContainerRef.current;
 
       // Si no hay nodos, solo “apaga” si antes estaba encendida
       if (!commentEl || !threadEl) {
-        onThreadNoticeVisuals?.({ progress: 0, dockY: 0, interactive: false });
+        onThreadNoticeVisuals?.({
+          docked: false,
+          progress: 0,
+          dockY: 0,
+          interactive: false,
+        });
         if (noticeStateRef.current !== "hide") {
           noticeStateRef.current = "hide";
           onThreadNoticeChange?.(null);
@@ -310,25 +311,21 @@ export default function PostComments({
       // dist <= 0 => ya se fue por arriba
       const dist = commentRect.bottom - adjustedTop;
 
-
       // 1) Progreso visual: empieza antes (fadeRange px antes del umbral)
-      const fadeRange = 180; // ajustable: "mucho antes"
+      const fadeRange = 260; // ajustable: "mucho antes"
       const rawP = (fadeRange - dist) / fadeRange; // dist=fadeRange => 0 ; dist=0 => 1
       const progress = easeOutCubic(clamp01(rawP));
 
-      const docked = commentRect.bottom <= adjustedTop; // ✅ raíz ya NO visible
+      const docked = commentRect.bottom <= adjustedTop - 4; // ✅ raíz ya NO visible
 
-        // progreso solo para inline cuando NO está docked
+      // progreso solo para inline cuando NO está docked
       const inlineProgress = docked ? 0 : progress;
 
       const noticeEl = inlineNoticeRef.current;
       if (noticeEl) {
           noticeEl.style.setProperty("--thread-notice-progress", String(inlineProgress));
-          noticeEl.dataset.visible = inlineProgress > 0.02 ? "true" : "false";
+          noticeEl.dataset.visible = inlineProgress > 0.01 ? "true" : "false";
       }
-
-        // avisa al Panel para mostrar la barra docked cuando toque
-      onThreadNoticeVisuals?.({ docked });
 
       // 2) Posición distinta: flotamos debajo del header hasta maxDock px
       const maxDock = 12;               // sutil
@@ -337,25 +334,24 @@ export default function PostComments({
       // 3) Interactividad solo cuando ya está “natural”
       const interactive = progress > 0.92 && dist <= 8;
 
-      onThreadNoticeVisuals?.({ progress, dockY, interactive });
+      // avisa al Panel para mostrar la barra docked cuando toque
+      onThreadNoticeVisuals?.({ docked, progress, dockY, interactive });
 
 
       // pequeño margen para evitar casos “pegados al borde”
       const isThreadVisible =
         threadRect.bottom > adjustedTop + 4 && threadRect.top < adjustedBottom - 4;
 
-      const commentClearlyHidden =
-        commentRect.bottom < adjustedTop + showBuffer ||
-        commentRect.top > adjustedBottom - showBuffer;
+      const showThreshold = 0.08;
+      const hideThreshold = 0.02;
 
-      const commentClearlyVisible =
-        commentRect.bottom > adjustedTop + hideBuffer &&
-        commentRect.top < adjustedBottom - hideBuffer;
+      const shouldRevealNotice = progress >= showThreshold;
+      const shouldHideNotice = progress <= hideThreshold;
 
       const nextNoticeState = isThreadVisible
-        ? commentClearlyHidden
+        ? shouldRevealNotice
           ? "show"
-          : commentClearlyVisible
+          : shouldHideNotice
             ? "hide"
             : noticeStateRef.current
         : "hide";
