@@ -134,6 +134,7 @@ export default function PostComments({
   onReplyDislike,
   renderReactionButtons,
   onThreadNoticeChange,
+  onThreadNoticeVisuals,
   visibilityRoot,
   visibilityRootRef,
   visibilityRootMargin = "-72px 0px 0px 0px",
@@ -283,6 +284,7 @@ export default function PostComments({
 
       // Si no hay nodos, solo “apaga” si antes estaba encendida
       if (!commentEl || !threadEl) {
+        onThreadNoticeVisuals?.({ progress: 0, dockY: 0, interactive: false });
         if (noticeStateRef.current !== "hide") {
           noticeStateRef.current = "hide";
           onThreadNoticeChange?.(null);
@@ -296,6 +298,29 @@ export default function PostComments({
 
       const commentRect = commentEl.getBoundingClientRect();
       const threadRect = threadEl.getBoundingClientRect();
+
+      const clamp01 = (x) => Math.max(0, Math.min(1, x));
+      const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+      // Distancia (px) desde el “techo que tapa” hasta el bottom del comentario raíz
+      // dist > 0 => aún está por debajo (visible en parte)
+      // dist <= 0 => ya se fue por arriba
+      const dist = commentRect.bottom - adjustedTop;
+
+      // 1) Progreso visual: empieza antes (fadeRange px antes del umbral)
+      const fadeRange = 180; // ajustable: "mucho antes"
+      const rawP = (fadeRange - dist) / fadeRange; // dist=fadeRange => 0 ; dist=0 => 1
+      const progress = easeOutCubic(clamp01(rawP));
+
+      // 2) Posición distinta: flotamos debajo del header hasta maxDock px
+      const maxDock = 12;               // sutil
+      const dockY = -maxDock * (1 - progress); // p=0 -> -12px, p=1 -> 0px
+
+      // 3) Interactividad solo cuando ya está “natural”
+      const interactive = progress > 0.92 && dist <= 8;
+
+      onThreadNoticeVisuals?.({ progress, dockY, interactive });
+
 
       // pequeño margen para evitar casos “pegados al borde”
       const isThreadVisible =
@@ -376,6 +401,7 @@ export default function PostComments({
     onThreadNoticeChange,
     marginOffsets.bottom,
     marginOffsets.top,
+    onThreadNoticeVisuals,
   ]);
 
   const hasComments = normalizedComments.length > 0;

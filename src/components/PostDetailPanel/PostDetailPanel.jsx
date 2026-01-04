@@ -89,36 +89,55 @@ export function PostDetailPanel({
   const [threadNotice, setThreadNotice] = useState(null);
   const scrollRef = useRef(null);
   const [visibilityRootEl, setVisibilityRootEl] = useState(null);
-  const [visibilityRootMargin, setVisibilityRootMargin] = useState("-76px 0px 0px 0px");
+  const [visibilityRootMargin, setVisibilityRootMargin] = useState("0px 0px 0px 0px");
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
-  const [isThreadNoticeOpen, setIsThreadNoticeOpen] = useState(false);
-  const isNoticeOpen = isThreadNoticeOpen;
-  const noticeOpenRef = useRef(isThreadNoticeOpen);
 
-  useEffect(() => {
-  if (isThreadNoticeOpen) return;
+ const [isThreadNoticeActive, setIsThreadNoticeActive] = useState(false);
+ const [isThreadNoticeInteractive, setIsThreadNoticeInteractive] = useState(false);
+
+const handleThreadNoticeVisuals = useCallback(({ progress, dockY, interactive }) => {
+  const node = containerRef.current;
+  if (!node) return;
+
+  node.style.setProperty("--thread-notice-progress", String(progress));
+  node.style.setProperty("--thread-notice-dock-y", `${dockY}px`);
+
+  setIsThreadNoticeInteractive(interactive);
+}, []);
+
+const handleThreadNoticeChange = useCallback((next) => {
+  if (next) {
+    setThreadNotice(next);
+    setIsThreadNoticeActive(true);
+    return;
+  }
+  setIsThreadNoticeActive(false);
+  setIsThreadNoticeInteractive(false);
+}, []);
+
+useEffect(() => {
+  if (isThreadNoticeActive) return;
   if (!threadNotice) return;
 
-  const t = setTimeout(() => setThreadNotice(null), 180); // mismo tiempo que CSS
+  const t = setTimeout(() => setThreadNotice(null), 180);
   return () => clearTimeout(t);
-}, [isThreadNoticeOpen, threadNotice]);
-
-  // justo después del useState(threadNotice)
-  const handleThreadNoticeChange = useCallback((next) => {
-    if (next) {
-      setThreadNotice(next);
-      setIsThreadNoticeOpen(true);
-      return;
-    }
-    setIsThreadNoticeOpen(false);
-  }, []);
-
+}, [isThreadNoticeActive, threadNotice]);
 
   const handleThreadNoticeDismiss = useCallback(() => {
-    setSelectedCommentId(null);
-    setIsThreadNoticeOpen(false);
-    setThreadNotice(null);
-  }, []);
+  setSelectedCommentId(null);
+
+  // apaga estados lógicos
+  setIsThreadNoticeActive(false);
+  setIsThreadNoticeInteractive(false);
+  setThreadNotice(null);
+
+  // apaga visuals inmediatamente (evitas “fantasmas” 1 frame)
+  const node = containerRef.current;
+  if (node) {
+    node.style.setProperty("--thread-notice-progress", "0");
+    node.style.setProperty("--thread-notice-dock-y", "0px");
+  }
+}, []);
 
   const persistScrollPosition = useCallback(() => {
     const el = scrollRef.current;
@@ -144,11 +163,10 @@ export function PostDetailPanel({
     parseFloat(computed.getPropertyValue("--layout-offset")) || 0;
 
   // 👇 esto es el “techo real” que tapa contenido
-  const occludedTop = headerHeight + layoutOffset + (isNoticeOpen ? noticeHeight : 0) + 4;
+  const occludedTop = headerHeight + layoutOffset + noticeHeight + 4;
 
-  const marginTop = -occludedTop;
-  setVisibilityRootMargin(`${marginTop}px 0px 0px 0px`);
-}, [currentPost?.id, visibilityRootRef, isNoticeOpen]);
+  setVisibilityRootMargin(`${-occludedTop}px 0px 0px 0px`);
+}, [currentPost?.id, visibilityRootRef]);
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -214,38 +232,16 @@ export function PostDetailPanel({
     setReplyReactions({});
     setIsComposerFocused(false);
     setThreadNotice(null);
-    setIsThreadNoticeOpen(false);
   }, [post]);
-
-  useLayoutEffect(() => {
-    const scrollEl = scrollRef.current;
-    const containerEl = containerRef.current;
-    const wasOpen = noticeOpenRef.current;
-
-    if (!scrollEl || !containerEl || wasOpen === isThreadNoticeOpen) {
-      noticeOpenRef.current = isThreadNoticeOpen;
-      return;
-    }
-
-    const computed = getComputedStyle(containerEl);
-    const noticeHeight =
-      parseFloat(computed.getPropertyValue("--post-detail-notice-height")) || 48;
-    const delta = isThreadNoticeOpen ? noticeHeight : -noticeHeight;
-
-    scrollEl.scrollTop += delta;
-    noticeOpenRef.current = isThreadNoticeOpen;
-  }, [isThreadNoticeOpen]);
 
   useEffect(() => {
     if (!selectedCommentId) {
       setThreadNotice(null);
-      setIsThreadNoticeOpen(false);
       return;
     }
 
     if (threadNotice?.commentId && threadNotice.commentId !== selectedCommentId) {
       setThreadNotice(null);
-      setIsThreadNoticeOpen(false);
     }
   }, [selectedCommentId, threadNotice?.commentId]);
 
@@ -1078,7 +1074,7 @@ export function PostDetailPanel({
   return (
     <div
       ref={containerRef}
-      className={`${containerClassName} ${isThreadNoticeOpen ? styles.postDetailWithNotice : ""}`.trim()}
+      className={`${containerClassName}`.trim()}
     >
       <header className={styles.postDetailHeader}>
         <IconButton
@@ -1091,14 +1087,14 @@ export function PostDetailPanel({
       </header>
      <div
         className={styles.threadNoticeBar}
-        data-state={isThreadNoticeOpen ? "open" : "closed"}
-        aria-hidden={!isThreadNoticeOpen}
+        data-interactive={isThreadNoticeInteractive ? "true" : "false"}
+        aria-hidden={!isThreadNoticeActive}
       >
         <button
           type="button"
           className={styles.threadNoticeButton}
           onClick={handleThreadNoticeDismiss}
-          tabIndex={isThreadNoticeOpen ? 0 : -1}
+          tabIndex={isThreadNoticeInteractive ? 0 : -1}
           aria-label={
             threadNotice?.displayName
               ? `Cerrar hilo de respuestas de ${threadNotice.displayName}`
@@ -1121,7 +1117,7 @@ export function PostDetailPanel({
           <div className={styles.postDetailComments}>
             {renderConversationHeader()}
             {renderCommentComposer()}
-            <PostComments {...commentThreadProps} />
+            <PostComments {...commentThreadProps} onThreadNoticeVisuals={handleThreadNoticeVisuals}/>
           </div>
         </div>
       </div>
