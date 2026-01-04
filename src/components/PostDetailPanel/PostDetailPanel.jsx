@@ -91,52 +91,16 @@ export function PostDetailPanel({
   const [visibilityRootEl, setVisibilityRootEl] = useState(null);
   const [visibilityRootMargin, setVisibilityRootMargin] = useState("0px 0px 0px 0px");
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
+  const [isThreadNoticeDocked, setIsThreadNoticeDocked] = useState(false);
 
- const [isThreadNoticeActive, setIsThreadNoticeActive] = useState(false);
- const [isThreadNoticeInteractive, setIsThreadNoticeInteractive] = useState(false);
-
-const handleThreadNoticeVisuals = useCallback(({ progress, dockY, interactive }) => {
-  const node = containerRef.current;
-  if (!node) return;
-
-  node.style.setProperty("--thread-notice-progress", String(progress));
-  node.style.setProperty("--thread-notice-dock-y", `${dockY}px`);
-
-  setIsThreadNoticeInteractive(interactive);
-}, []);
-
-const handleThreadNoticeChange = useCallback((next) => {
-  if (next) {
-    setThreadNotice(next);
-    setIsThreadNoticeActive(true);
-    return;
-  }
-  setIsThreadNoticeActive(false);
-  setIsThreadNoticeInteractive(false);
-}, []);
-
-useEffect(() => {
-  if (isThreadNoticeActive) return;
-  if (!threadNotice) return;
-
-  const t = setTimeout(() => setThreadNotice(null), 180);
-  return () => clearTimeout(t);
-}, [isThreadNoticeActive, threadNotice]);
+  const handleThreadNoticeVisuals = useCallback(({ docked }) => {
+    setIsThreadNoticeDocked((prev) => (prev === docked ? prev : docked));
+  }, []);
 
   const handleThreadNoticeDismiss = useCallback(() => {
   setSelectedCommentId(null);
-
-  // apaga estados lógicos
-  setIsThreadNoticeActive(false);
-  setIsThreadNoticeInteractive(false);
   setThreadNotice(null);
-
-  // apaga visuals inmediatamente (evitas “fantasmas” 1 frame)
-  const node = containerRef.current;
-  if (node) {
-    node.style.setProperty("--thread-notice-progress", "0");
-    node.style.setProperty("--thread-notice-dock-y", "0px");
-  }
+  setIsThreadNoticeDocked(false);
 }, []);
 
   const persistScrollPosition = useCallback(() => {
@@ -156,14 +120,11 @@ useEffect(() => {
   const headerHeight =
     parseFloat(computed.getPropertyValue("--post-detail-header-height")) || 64;
 
-  const noticeHeight =
-    parseFloat(computed.getPropertyValue("--post-detail-notice-height")) || 48;
-
   const layoutOffset =
     parseFloat(computed.getPropertyValue("--layout-offset")) || 0;
 
   // 👇 esto es el “techo real” que tapa contenido
-  const occludedTop = headerHeight + layoutOffset + noticeHeight + 4;
+  const occludedTop = headerHeight + layoutOffset + 4;
 
   setVisibilityRootMargin(`${-occludedTop}px 0px 0px 0px`);
 }, [currentPost?.id, visibilityRootRef]);
@@ -212,6 +173,7 @@ useEffect(() => {
       window.removeEventListener("resize", updateHeaderBounds);
     };
   }, []);
+
 
   useEffect(() => {
     setCurrentPost(post ?? null);
@@ -873,6 +835,17 @@ useEffect(() => {
     [replyCollections, selectedCommentId]
   );
 
+  useEffect(() => {
+  if (selectedCommentId && selectedReplies?.length) {
+    setThreadNotice({
+      commentId: selectedCommentId,
+      displayName: selectedComment?.displayName ?? "",
+    });
+  } else {
+    setThreadNotice(null);
+  }
+}, [selectedCommentId, selectedReplies?.length, selectedComment?.displayName]);
+
   const preparedComments = useMemo(
     () =>
       orderedComments.map((comment) => {
@@ -918,7 +891,6 @@ useEffect(() => {
         onReplyLike: (commentId, replyId) => toggleReplyReaction(commentId, replyId, "like"),
         onReplyDislike: (commentId, replyId) => toggleReplyReaction(commentId, replyId, "dislike"),
         renderReactionButtons,
-        onThreadNoticeChange: handleThreadNoticeChange,
         visibilityRoot: visibilityRootEl,
         visibilityRootRef: visibilityRootRef ?? scrollRef,
         visibilityRootMargin,
@@ -1085,27 +1057,20 @@ useEffect(() => {
         />
         <span className={styles.postDetailTitle}>{title}</span>
       </header>
-     <div
-        className={styles.threadNoticeBar}
-        data-interactive={isThreadNoticeInteractive ? "true" : "false"}
-        aria-hidden={!isThreadNoticeActive}
-      >
+      {threadNotice && isThreadNoticeDocked ? (
+      <div className={styles.threadNoticeBarDocked}>
         <button
           type="button"
           className={styles.threadNoticeButton}
           onClick={handleThreadNoticeDismiss}
-          tabIndex={isThreadNoticeInteractive ? 0 : -1}
-          aria-label={
-            threadNotice?.displayName
-              ? `Cerrar hilo de respuestas de ${threadNotice.displayName}`
-              : "Cerrar hilo de respuestas"
-          }
         >
           <span>
-            Viendo respuestas de <strong>{threadNotice?.displayName ?? ""}</strong>. Pulsa aquí para cerrar el hilo.
+            Viendo respuestas de <strong>{threadNotice.displayName ?? ""}</strong>. Pulsa aquí para cerrar el hilo.
           </span>
         </button>
       </div>
+    ) : null}
+
       <div className={styles.postDetailContent}>
         <div ref={scrollRef} className={styles.postDetailScroll}>
           <Post
@@ -1117,7 +1082,12 @@ useEffect(() => {
           <div className={styles.postDetailComments}>
             {renderConversationHeader()}
             {renderCommentComposer()}
-            <PostComments {...commentThreadProps} onThreadNoticeVisuals={handleThreadNoticeVisuals}/>
+          <PostComments
+            {...commentThreadProps}
+            threadNotice={threadNotice}                 // { commentId, displayName } o null
+            onDismissThreadNotice={handleThreadNoticeDismiss}
+            onThreadNoticeVisuals={handleThreadNoticeVisuals}
+          />
           </div>
         </div>
       </div>

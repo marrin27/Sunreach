@@ -135,6 +135,8 @@ export default function PostComments({
   renderReactionButtons,
   onThreadNoticeChange,
   onThreadNoticeVisuals,
+  threadNotice,
+  onDismissThreadNotice,
   visibilityRoot,
   visibilityRootRef,
   visibilityRootMargin = "-72px 0px 0px 0px",
@@ -147,6 +149,7 @@ export default function PostComments({
   const activeThreadContainerRef = useRef(null);
   const threadSentinelRef = useRef(null);
   const noticeStateRef = useRef("hide");
+  const inlineNoticeRef = useRef(null);
 
   const normalizeReplies = useCallback(
     (replyList = []) =>
@@ -307,10 +310,25 @@ export default function PostComments({
       // dist <= 0 => ya se fue por arriba
       const dist = commentRect.bottom - adjustedTop;
 
+
       // 1) Progreso visual: empieza antes (fadeRange px antes del umbral)
       const fadeRange = 180; // ajustable: "mucho antes"
       const rawP = (fadeRange - dist) / fadeRange; // dist=fadeRange => 0 ; dist=0 => 1
       const progress = easeOutCubic(clamp01(rawP));
+
+      const docked = commentRect.bottom <= adjustedTop; // ✅ raíz ya NO visible
+
+        // progreso solo para inline cuando NO está docked
+      const inlineProgress = docked ? 0 : progress;
+
+      const noticeEl = inlineNoticeRef.current;
+      if (noticeEl) {
+          noticeEl.style.setProperty("--thread-notice-progress", String(inlineProgress));
+          noticeEl.dataset.visible = inlineProgress > 0.02 ? "true" : "false";
+      }
+
+        // avisa al Panel para mostrar la barra docked cuando toque
+      onThreadNoticeVisuals?.({ docked });
 
       // 2) Posición distinta: flotamos debajo del header hasta maxDock px
       const maxDock = 12;               // sutil
@@ -796,6 +814,27 @@ export default function PostComments({
               : null}
           </div>
         </div>
+        {isThreadActive && threadNotice?.commentId === comment.id ? (
+          <div ref={inlineNoticeRef} className={styles.threadNoticeBarInFlow}>
+            <button
+              type="button"
+              className={styles.threadNoticeButtonInFlow}
+              onClick={(e) => {
+                e.stopPropagation();        // IMPORTANTÍSIMO: no “re-selecciones” el comentario
+                onDismissThreadNotice?.();
+              }}
+              aria-label={
+                threadNotice?.displayName
+                  ? `Cerrar hilo de respuestas de ${threadNotice.displayName}`
+                  : "Cerrar hilo de respuestas"
+              }
+            >
+              <span>
+                Viendo respuestas de <strong>{threadNotice?.displayName ?? ""}</strong>. Pulsa aquí para cerrar el hilo.
+              </span>
+            </button>
+          </div>
+        ) : null}
         {isThreadActive ? renderInlineReplies(comment, replies) : null}
       </li>
     );

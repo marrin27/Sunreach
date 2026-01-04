@@ -13,10 +13,11 @@
   /* Reservamos espacio para que el contenido no quede tapado por el header fijo */
   --post-detail-header-height: 64px;
   --post-detail-notice-height: 48px;
-  --post-detail-notice-offset: var(--post-detail-notice-height); /* ✅ coherente */
+  --post-detail-notice-offset: 0px;
   --post-detail-sticky-offset: calc(
-  var(--post-detail-header-height) + var(--post-detail-notice-offset) + var(--layout-offset, 0px)
-);
+    var(--post-detail-header-height) + var(--layout-offset, 0px)
+  );
+  padding-top: var(--post-detail-header-height);
 
   padding-top: calc(var(--post-detail-header-height) + var(--post-detail-notice-offset));
   overflow-x: hidden;
@@ -77,9 +78,6 @@
 }
 
 .postDetailContent {
-  transform: translateY(calc((var(--thread-notice-progress, 0) - 1) * var(--post-detail-notice-height)));
-  will-change: transform;
-
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -654,6 +652,28 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+.threadNoticeBarDocked {
+  position: fixed;
+  top: calc(var(--layout-offset, 0px) + var(--post-detail-header-height));
+  left: var(--post-detail-header-left, 0px);
+  width: var(--post-detail-header-width, 100%);
+  z-index: 11;
+
+  height: var(--post-detail-notice-height);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 24px;
+
+  border-bottom: 1px solid rgba(37, 99, 235, 0.15);
+  background: rgba(37, 99, 235, 0.08);
+  color: #2563eb;
+
+  opacity: 1;
+  transform: translateY(0);
+}
+
 
 @media (prefers-reduced-motion: reduce) {
   .postDetail { transition: none; }
