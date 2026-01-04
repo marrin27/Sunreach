@@ -339,6 +339,7 @@
    ======================================== */
 .commentInlineThread {
   margin-left: 36px;
+  margin-top: var(--thread-notice-gap, 0px);
   padding-left: 8px;
   border-left: 2px solid rgba(15, 23, 42, 0.08);
   display: flex;
@@ -371,8 +372,8 @@
 }
 
 .threadSentinel {
-  height: 24px;        /* separación vertical real */
-  margin-top: 8px;
+  height: 16px;        /* separación vertical real */
+  margin-top: 4px;
 }
 
 .commentThreadCloseButton {
@@ -711,7 +712,7 @@
   align-items: center;
   gap: 8px;
   padding: 0 24px;
-  margin: calc(2px * var(--p)) -24px 0;
+  margin: calc(2px * var(--p)) -24px calc(4px * var(--p));
 
   border-radius: 0;
   background: var(--button-primary-gradient, #2563eb);

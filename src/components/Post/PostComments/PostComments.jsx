@@ -326,6 +326,9 @@ export default function PostComments({
           noticeEl.style.setProperty("--thread-notice-progress", String(inlineProgress));
           noticeEl.dataset.visible = inlineProgress > 0.01 ? "true" : "false";
       }
+      if (threadEl) {
+        threadEl.style.setProperty("--thread-notice-gap", `${8 * inlineProgress}px`);
+      }
 
       // 2) Posición distinta: flotamos debajo del header hasta maxDock px
       const maxDock = 12;               // sutil
@@ -829,7 +832,7 @@ export default function PostComments({
                   : "Cerrar hilo de respuestas"
               }
             >
-              Cerrar
+              Cerrar hilo
             </button>
           </div>
         ) : null}

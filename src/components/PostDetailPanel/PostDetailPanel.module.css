@@ -12,7 +12,7 @@
   min-height: 100%;
   /* Reservamos espacio para que el contenido no quede tapado por el header fijo */
   --post-detail-header-height: 64px;
-  --post-detail-notice-height: 48px;
+  --post-detail-notice-height: 56px;
   --post-detail-notice-offset: 0px;
   --post-detail-sticky-offset: calc(
     var(--post-detail-header-height) + var(--layout-offset, 0px)
