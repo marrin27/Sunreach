@@ -346,6 +346,7 @@
   flex-direction: column;
   gap: 10px;
   position: relative;
+  transition: margin-top 0.2s ease;
 }
 
 .commentThreadToolbar {
@@ -712,7 +713,7 @@
   align-items: center;
   gap: 8px;
   padding: 0 24px;
-  margin: calc(2px * var(--p)) -24px calc(4px * var(--p));
+  margin: calc(2px * var(--p)) -24px calc(2px * var(--p));
 
   border-radius: 0;
   background: var(--button-primary-gradient, #2563eb);

@@ -327,7 +327,7 @@ export default function PostComments({
           noticeEl.dataset.visible = inlineProgress > 0.01 ? "true" : "false";
       }
       if (threadEl) {
-        threadEl.style.setProperty("--thread-notice-gap", `${8 * inlineProgress}px`);
+        threadEl.style.setProperty("--thread-notice-gap", `${4 * inlineProgress}px`);
       }
 
       // 2) Posición distinta: flotamos debajo del header hasta maxDock px
