@@ -373,7 +373,7 @@
 }
 
 .threadSentinel {
-  height: 16px;        /* separación vertical real */
+  height: 4px;        /* separación vertical real */
   margin-top: 4px;
 }
 
