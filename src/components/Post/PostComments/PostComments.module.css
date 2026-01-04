@@ -704,9 +704,7 @@
 .threadNoticeBarInFlow {
   --p: var(--thread-notice-progress, 0);
 
-  position: sticky;
-  top: calc(var(--layout-offset, 0px) + var(--post-detail-header-height));
-  z-index: 11;
+  position: relative;
 
   height: var(--post-detail-notice-height, 48px);
   display: flex;
@@ -721,15 +719,15 @@
 
    /* 🔻 por defecto invisible */
   opacity: 0;
-  transform: translateY(8px);
-  filter: blur(6px);
+  transform: translateY(12px);
+  filter: blur(8px);
   pointer-events: none;
 }
 
 .threadNoticeBarInFlow[data-visible="true"] {
   opacity: var(--p);
-  transform: translateY(0);
-  filter: blur(calc((1 - var(--p)) * 4px));
+  transform: translateY(calc((1 - var(--p)) * 12px));
+  filter: blur(calc((1 - var(--p)) * 6px));
   pointer-events: auto;
 }
 
