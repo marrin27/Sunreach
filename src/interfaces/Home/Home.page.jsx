@@ -1185,8 +1185,18 @@ export default function HomePage({
                     />
                     {activeSubscription ? (
                       <div className={styles.subscriptionNotice}>
-                        Mostrando noticias de <strong>{activeSubscription.displayName}</strong>.
-                        Pulsa de nuevo para ver todo.
+                        <span className={styles.subscriptionNoticeAccent} aria-hidden="true"></span>
+                        <span className={styles.subscriptionNoticeText}>
+                          Mostrando noticias de <strong>{activeSubscription.displayName}</strong>.
+                        </span>
+                        <button
+                          type="button"
+                          className={styles.subscriptionNoticeAction}
+                          onClick={() => handleToggleSubscription(activeSubscription.id)}
+                          aria-label="Ver todas las noticias"
+                        >
+                          Ver todo
+                        </button>
                       </div>
                     ) : null}
                     <div className={styles.feedList}>

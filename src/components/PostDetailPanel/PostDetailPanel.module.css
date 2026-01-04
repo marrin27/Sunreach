@@ -111,9 +111,11 @@
   gap: 8px;
   padding: 0 24px;
 
-  border-bottom: 1px solid rgba(37, 99, 235, 0.15);
-  background: rgba(37, 99, 235, 0.08);
-  color: #2563eb;
+  border-radius: 0;
+  background: var(--button-primary-gradient, #2563eb);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
 
   opacity: var(--p);
   transform: translateY(var(--dockY));
@@ -122,6 +124,7 @@
   /* ✅ clave anti-solape: solo “existe” visualmente 48·p */
   clip-path: inset(calc((1 - var(--p)) * 100%) 0 0 0);
 
+  transition: opacity 0.2s ease, transform 0.2s ease, filter 0.2s ease;
   will-change: transform, opacity, filter, clip-path;
   pointer-events: none;
 }
@@ -143,11 +146,43 @@
   align-items: center;
 }
 
-.threadNoticeButton span {
+.threadNoticeAccent {
+  width: 6px;
+  height: 24px;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+}
+
+.threadNoticeText {
+  flex: 1;
   display: block;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.threadNoticeAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: #ffffff;
+  color: #2563eb;
+  border: 1.5px solid #ffffff;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.threadNoticeAction:hover,
+.threadNoticeAction:focus-visible {
+  transform: translateY(-0.5px);
+  outline: none;
 }
 
 .threadNoticeButton:hover,
@@ -652,28 +687,6 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
-
-.threadNoticeBarDocked {
-  position: fixed;
-  top: calc(var(--layout-offset, 0px) + var(--post-detail-header-height));
-  left: var(--post-detail-header-left, 0px);
-  width: var(--post-detail-header-width, 100%);
-  z-index: 11;
-
-  height: var(--post-detail-notice-height);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 24px;
-
-  border-bottom: 1px solid rgba(37, 99, 235, 0.15);
-  background: rgba(37, 99, 235, 0.08);
-  color: #2563eb;
-
-  opacity: 1;
-  transform: translateY(0);
-}
-
 
 @media (prefers-reduced-motion: reduce) {
   .postDetail { transition: none; }
