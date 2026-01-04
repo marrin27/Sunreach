@@ -207,8 +207,7 @@
   left: calc(var(--subscription-item-padding-inline) * -1);
   right: calc(var(--subscription-item-padding-inline) * -1);
   border-radius: 20px;
-  background: rgba(37, 99, 235, 0.12);
-  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22);
+  background: rgba(37, 99, 235, 0.26);
   z-index: -1;
 }
 
@@ -234,8 +233,8 @@
 }
 
 .subscriptionItemActive .subscriptionAvatar {
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.35),
-    0 12px 24px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.22);
+  filter: brightness(1.08);
 }
 
 .subscriptionLabel {
@@ -285,15 +284,51 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 32px;
-  border-bottom: 1px solid rgba(37, 99, 235, 0.15);
-  background: rgba(37, 99, 235, 0.08);
-  color: #2563eb; /* Azul corporativo unificado */
-  font-size: 0.9rem;
+  padding: 10px 24px;
+  background: var(--button-primary-gradient, #2563eb);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 0;
 }
 
-.subscriptionNotice strong {
-  font-weight: 700;
+.subscriptionNoticeAccent {
+  width: 6px;
+  height: 24px;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+}
+
+.subscriptionNoticeText {
+  flex: 1;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.subscriptionNoticeAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: #ffffff;
+  color: #2563eb;
+  border: 1.5px solid #ffffff;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.subscriptionNoticeAction:hover,
+.subscriptionNoticeAction:focus-visible {
+  transform: translateY(-0.5px);
+  outline: none;
 }
 
 /* ========================================

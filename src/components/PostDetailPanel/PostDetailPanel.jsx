@@ -92,16 +92,35 @@ export function PostDetailPanel({
   const [visibilityRootMargin, setVisibilityRootMargin] = useState("0px 0px 0px 0px");
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
   const [isThreadNoticeDocked, setIsThreadNoticeDocked] = useState(false);
+  const [threadNoticeVisuals, setThreadNoticeVisuals] = useState({
+    progress: 0,
+    dockY: 0,
+    interactive: false,
+  });
 
-  const handleThreadNoticeVisuals = useCallback(({ docked }) => {
-    setIsThreadNoticeDocked((prev) => (prev === docked ? prev : docked));
-  }, []);
+  const handleThreadNoticeVisuals = useCallback(
+    ({ docked, progress = 0, dockY = 0, interactive = false }) => {
+      setIsThreadNoticeDocked((prev) => (prev === docked ? prev : docked));
+      setThreadNoticeVisuals((prev) => {
+        if (
+          prev.progress === progress &&
+          prev.dockY === dockY &&
+          prev.interactive === interactive
+        ) {
+          return prev;
+        }
+        return { progress, dockY, interactive };
+      });
+    },
+    []
+  );
 
   const handleThreadNoticeDismiss = useCallback(() => {
-  setSelectedCommentId(null);
-  setThreadNotice(null);
-  setIsThreadNoticeDocked(false);
-}, []);
+    setSelectedCommentId(null);
+    setThreadNotice(null);
+    setIsThreadNoticeDocked(false);
+    setThreadNoticeVisuals({ progress: 0, dockY: 0, interactive: false });
+  }, []);
 
   const persistScrollPosition = useCallback(() => {
     const el = scrollRef.current;
@@ -1058,18 +1077,32 @@ export function PostDetailPanel({
         <span className={styles.postDetailTitle}>{title}</span>
       </header>
       {threadNotice && isThreadNoticeDocked ? (
-      <div className={styles.threadNoticeBarDocked}>
-        <button
-          type="button"
-          className={styles.threadNoticeButton}
-          onClick={handleThreadNoticeDismiss}
+        <div
+          className={styles.threadNoticeBar}
+          data-interactive={threadNoticeVisuals.interactive ? "true" : "false"}
+          style={{
+            "--thread-notice-progress": threadNoticeVisuals.progress ?? 1,
+            "--thread-notice-dock-y": `${threadNoticeVisuals.dockY ?? 0}px`,
+          }}
         >
-          <span>
-            Viendo respuestas de <strong>{threadNotice.displayName ?? ""}</strong>. Pulsa aquí para cerrar el hilo.
+          <span className={styles.threadNoticeAccent} aria-hidden="true"></span>
+          <span className={styles.threadNoticeText}>
+            Viendo respuestas de <strong>{threadNotice.displayName ?? ""}</strong>.
           </span>
-        </button>
-      </div>
-    ) : null}
+          <button
+            type="button"
+            className={styles.threadNoticeAction}
+            onClick={handleThreadNoticeDismiss}
+            aria-label={
+              threadNotice.displayName
+                ? `Cerrar hilo de respuestas de ${threadNotice.displayName}`
+                : "Cerrar hilo de respuestas"
+            }
+          >
+            Cerrar hilo
+          </button>
+        </div>
+      ) : null}
 
       <div className={styles.postDetailContent}>
         <div ref={scrollRef} className={styles.postDetailScroll}>
