@@ -284,6 +284,20 @@
   color: #0f172a;
 }
 
+.postAvatarButton {
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  display: inline-flex;
+}
+
+.postAvatarButton:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.28);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
 .postAvatarFallback {
   text-transform: uppercase;
 }
