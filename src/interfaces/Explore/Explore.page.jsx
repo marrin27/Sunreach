@@ -715,13 +715,10 @@ export default function ExplorePage({
                 avatarColor: voice.accent,
               }))}
               headerActionLabel="Ver todas las recomendaciones"
-              onItemClick={(item) =>
-                handleProfileOpen({
-                  displayName: item.displayName,
-                  handle: item.handle,
-                  initials: item.initials,
-                })
-              }
+              onItemClick={(item) => {
+                const resolvedProfile = getProfileByHandle(item.handle, item);
+                handleProfileOpen(resolvedProfile ?? item);
+              }}
             />
           </aside>
         </div>

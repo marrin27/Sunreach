@@ -1260,7 +1260,10 @@ export default function HomePage({
               items={HOME_SOURCES}
               headerActionLabel="Ver todas"
               onHeaderAction={handleOpenSubscriptionsPanel}
-              onItemClick={handleProfileOpen}
+              onItemClick={(item) => {
+                const resolvedProfile = getProfileByHandle(item.handle, item);
+                handleProfileOpen(resolvedProfile ?? item);
+              }}
             />
 
           </aside>

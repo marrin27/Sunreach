@@ -333,19 +333,20 @@ export default function HistorialPage({
       return;
     }
 
+    const resolvedProfile = getProfileByHandle(profile.handle, profile) ?? profile;
     const snapshot = buildHistorySnapshot();
     onRememberState?.(snapshot);
     onOpenProfile?.(
       {
-        id: profile.handle ?? profile.id ?? profile.displayName,
-        displayName: profile.displayName,
-        handle: profile.handle,
+        id: resolvedProfile.handle ?? resolvedProfile.id ?? resolvedProfile.displayName,
+        displayName: resolvedProfile.displayName,
+        handle: resolvedProfile.handle,
       },
       {
         originView: "history",
         originSection: "Historial",
         stateSnapshot: snapshot,
-        originProfileHandle: profile.handle,
+        originProfileHandle: resolvedProfile.handle,
       }
     );
   };
