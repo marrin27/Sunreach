@@ -19,6 +19,7 @@ import {
 } from "./Historial.data";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import { LIMITS } from "../../shared/config/constants";
+import { getProfileByHandle } from "../../shared/data/profiles";
 
 function buildCommentReactions(comments = []) {
   return comments.reduce((accumulator, comment) => {
@@ -74,6 +75,8 @@ export default function HistorialPage({
   onOpenProfile,
   onRememberState,
   initialActiveTab = "posts",
+  initialSelectedPostId = null,
+  initialSelectedCommentId = null,
   initialScrollTop = 0,
   isProfileNavActive = false,
   onSubmitGlobalSearch,
@@ -81,9 +84,9 @@ export default function HistorialPage({
   // Pestaña actualmente seleccionada en el historial.
   const [activeTab, setActiveTab] = useState(initialActiveTab ?? "posts");
   // Identificador de la publicación seleccionada para abrir el detalle.
-  const [selectedPostId, setSelectedPostId] = useState(null);
+  const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
   // Comentario que debe enfocarse cuando el detalle proviene de la pestaña de comentarios.
-  const [selectedCommentId, setSelectedCommentId] = useState(null);
+  const [selectedCommentId, setSelectedCommentId] = useState(initialSelectedCommentId);
   // Registro local de las reacciones aplicadas sobre cada comentario listado.
   const limitedHistoryPosts = useMemo(
     () => historyPosts.slice(0, LIMITS.historyMaxPosts),
@@ -116,6 +119,14 @@ export default function HistorialPage({
       previousTab === normalizedInitialTab ? previousTab : normalizedInitialTab
     );
   }, [initialActiveTab]);
+
+  useEffect(() => {
+    setSelectedPostId(initialSelectedPostId ?? null);
+  }, [initialSelectedPostId]);
+
+  useEffect(() => {
+    setSelectedCommentId(initialSelectedCommentId ?? null);
+  }, [initialSelectedCommentId]);
 
   // Restaura la posición del scroll cuando se monta la vista con historial previo.
   useLayoutEffect(() => {
@@ -422,6 +433,7 @@ export default function HistorialPage({
 
   // Renderiza cada comentario replicando el listado del feed principal sin mostrar subrespuestas.
   const renderCommentItem = (comment) => {
+    const commentProfile = getProfileByHandle(comment?.handle, comment ?? {});
     const reaction =
       commentReactions[comment.id] ?? {
         likes: comment.likes ?? 0,
@@ -455,14 +467,23 @@ export default function HistorialPage({
           <button
             type="button"
             className={`${styles.commentAvatar} ${styles.commentAvatarButton}`.trim()}
-            style={{ "--avatar-color": comment.avatarColor }}
+            style={{ "--avatar-color": commentProfile?.avatarColor ?? comment.avatarColor }}
             onClick={(event) => {
               event.stopPropagation();
-              handleOpenProfile(comment);
+              handleOpenProfile(commentProfile ?? comment);
             }}
-            aria-label={`Abrir perfil de ${comment.displayName}`}
+            aria-label={`Abrir perfil de ${commentProfile?.displayName ?? comment.displayName}`}
           >
-            {comment.initials}
+            {commentProfile?.avatarUrl ? (
+              <img
+                src={commentProfile.avatarUrl}
+                alt={`Avatar de ${commentProfile.displayName ?? comment.displayName}`}
+                className={styles.commentAvatarImage}
+                loading="lazy"
+              />
+            ) : (
+              commentProfile?.initials ?? comment.initials
+            )}
           </button>
           <div className={styles.commentContent}>
             <header className={styles.commentHeader}>
@@ -471,12 +492,12 @@ export default function HistorialPage({
                 className={styles.commentNameButton}
                 onClick={(event) => {
                   event.stopPropagation();
-                  handleOpenProfile(comment);
+                  handleOpenProfile(commentProfile ?? comment);
                 }}
               >
-                {comment.displayName}
+                {commentProfile?.displayName ?? comment.displayName}
               </button>
-              <span className={styles.commentHandle}>{comment.handle}</span>
+              <span className={styles.commentHandle}>{commentProfile?.handle ?? comment.handle}</span>
               <span aria-hidden="true">·</span>
               <span className={styles.commentTime}>{comment.time}</span>
             </header>

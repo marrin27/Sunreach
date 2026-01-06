@@ -48,7 +48,13 @@ const TOGGLABLE_KEYS = new Set(["retweets", "likes", "dislikes"]);
 
 const formatCount = (value = 0) => formatCompactNumber(value);
 
-export default function PostActions({ post, stats, onReply, showSave = true }) {
+export default function PostActions({
+  post,
+  stats,
+  onReply,
+  showSave = true,
+  replyActive = false,
+}) {
   const [interactions, setInteractions] = useState(() => ({
     likes: { active: false, count: stats?.likes ?? 0 },
     dislikes: { active: false, count: stats?.dislikes ?? 0 },
@@ -257,7 +263,7 @@ export default function PostActions({ post, stats, onReply, showSave = true }) {
           const isTogglable = TOGGLABLE_KEYS.has(key) && interactive;
           const isReplyAction = key === "replies" && interactive;
           const state = interactions[key] ?? { active: false, count: stats?.[key] ?? 0 };
-          const isActive = isTogglable ? state.active : false;
+          const isActive = isReplyAction ? replyActive : isTogglable ? state.active : false;
           const count = isTogglable ? state.count : stats?.[key] ?? 0;
           const iconClass = isActive ? activeIcon : icon;
 

@@ -63,6 +63,7 @@ export default function ProfilePage({
   profileHandle,
   fallbackProfile,
   initialScrollTop = 0,
+  initialSelectedPostId = null,
   onRememberState,
   isProfileNavActive = false,
   onRequestAddNews,
@@ -74,7 +75,7 @@ export default function ProfilePage({
   const latestScrollTopRef = useRef(initialScrollTop);
   const [searchValue, setSearchValue] = useState("");
   // Identificador de la publicación cuyo detalle se está consultando dentro del perfil.
-  const [selectedPostId, setSelectedPostId] = useState(null);
+  const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
   // Determina si se ha abierto el panel de detalle para condicionar los efectos
   // del scroll y ocultar el timeline cuando la conversación toma el control.
   const isDetailOpen = selectedPostId != null;
@@ -540,6 +541,7 @@ export default function ProfilePage({
       const node = scrollContainerRef.current;
       const snapshot = {
         scrollTop: node?.scrollTop ?? latestScrollTopRef.current ?? 0,
+        selectedPostId,
         ...overrides,
       };
 
@@ -547,7 +549,7 @@ export default function ProfilePage({
       onRememberState?.(snapshot);
       return snapshot;
     },
-    [onRememberState]
+    [onRememberState, selectedPostId]
   );
 
   // Al desmontar la vista notificamos a la aplicación el último estado visible.
@@ -556,6 +558,10 @@ export default function ProfilePage({
       rememberProfileState();
     };
   }, [rememberProfileState]);
+
+  useEffect(() => {
+    setSelectedPostId(initialSelectedPostId ?? null);
+  }, [initialSelectedPostId]);
 
   // Seguimos el desplazamiento interno para mantener el valor actualizado.
   useEffect(() => {

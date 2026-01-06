@@ -31,6 +31,19 @@
   --icon-button-icon-size: 1.1rem;
 }
 
+.replyPreviewAvatarButton {
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.replyPreviewAvatarButton:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.24);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
 .replyModalBody {
   display: flex;
   flex-direction: column;

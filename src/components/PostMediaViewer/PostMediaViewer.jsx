@@ -3,6 +3,7 @@ import PostActions from "../Post/PostActions/PostActions";
 import PostComments from "../Post/PostComments/PostComments";
 import { formatAbsoluteTime } from "../../shared/utils/date";
 import PostVideoPlayer from "../Post/PostVideoPlayer";
+import { getProfileByHandle } from "../../shared/data/profiles";
 import styles from "./PostMediaViewer.module.css";
 
 function normalizeIndex(index, total) {
@@ -20,7 +21,9 @@ export function PostMediaViewer({
   onClose,
   onNext,
   onPrevious,
+  onOpenProfile,
   onReply,
+  replyActive = false,
   commentComposerProps = {},
   mediaPlaybackState = {},
   onMediaPlaybackStateChange,
@@ -158,6 +161,11 @@ export function PostMediaViewer({
     onClose?.();
   };
 
+  const handleOpenProfile = (event, profile = post) => {
+    event?.stopPropagation();
+    onOpenProfile?.(profile);
+  };
+
   const handleThreadNoticeClose = () => {
     commentComposerProps.onSelectComment?.(null);
     setThreadNotice(null);
@@ -237,8 +245,9 @@ export function PostMediaViewer({
     .filter(Boolean)
     .join(" ");
 
-  const authorAvatar = post?.avatarUrl || post?.avatar;
-  const authorInitials = (post?.initials || post?.displayName || post?.handle || "?")
+  const resolvedProfile = getProfileByHandle(post?.handle, post ?? {});
+  const authorAvatar = resolvedProfile?.avatarUrl ?? post?.avatarUrl ?? post?.avatar;
+  const authorInitials = (resolvedProfile?.initials || post?.initials || resolvedProfile?.displayName || post?.displayName || post?.handle || "?")
     .slice(0, 2)
     .toUpperCase();
 
@@ -321,6 +330,7 @@ export function PostMediaViewer({
               post={post}
               stats={post.stats}
               onReply={onReply}
+              replyActive={replyActive}
               showSave={false}
             />
           </div>
@@ -333,21 +343,32 @@ export function PostMediaViewer({
           >
             <div className={styles.postContent}>
               <div className={styles.postHeader}>
-                {authorAvatar ? (
-                  <img
-                    src={authorAvatar}
-                    alt={`Avatar de ${post.displayName ?? post.handle ?? "la cuenta"}`}
-                    className={styles.postAvatar}
-                  />
-                ) : (
-                  <div className={styles.postAvatarFallback} aria-hidden="true">
-                    {authorInitials}
-                  </div>
-                )}
+                <button
+                  type="button"
+                  className={styles.postAvatarButton}
+                  onClick={(event) => handleOpenProfile(event, post)}
+                  aria-label={`Abrir perfil de ${resolvedProfile?.displayName ?? post.displayName ?? post.handle ?? "la cuenta"}`}
+                >
+                  {authorAvatar ? (
+                    <img
+                      src={authorAvatar}
+                      alt={`Avatar de ${resolvedProfile?.displayName ?? post.displayName ?? post.handle ?? "la cuenta"}`}
+                      className={styles.postAvatar}
+                    />
+                  ) : (
+                    <div className={styles.postAvatarFallback} aria-hidden="true">
+                      {authorInitials}
+                    </div>
+                  )}
+                </button>
 
                 <div className={styles.postIdentity}>
-                  <span className={styles.postDisplayName}>{post?.displayName}</span>
-                  <span className={styles.postHandle}>{post?.handle}</span>
+                  <span className={styles.postDisplayName}>
+                    {resolvedProfile?.displayName ?? post?.displayName}
+                  </span>
+                  <span className={styles.postHandle}>
+                    {resolvedProfile?.handle ?? post?.handle}
+                  </span>
                 </div>
               </div>
 

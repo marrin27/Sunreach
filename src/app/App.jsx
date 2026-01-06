@@ -43,15 +43,20 @@ export default function App() {
   const [viewStateRegistry, setViewStateRegistry] = useState({});
 
   // Estados iniciales con los que se recuperan las vistas cuando aún no tienen historial.
-  const defaultHomeState = { scrollTop: 0 };
+  const defaultHomeState = { scrollTop: 0, selectedPostId: null };
   const defaultExploreState = { activeTab: "para-ti", scrollTop: 0 };
   const defaultFollowingState = { scrollTop: 0 };
-  const defaultTrendState = { scrollTop: 0 };
-  const defaultHistoryState = { activeTab: "posts", scrollTop: 0 };
+  const defaultTrendState = { scrollTop: 0, selectedPostId: null };
+  const defaultHistoryState = {
+    activeTab: "posts",
+    scrollTop: 0,
+    selectedPostId: null,
+    selectedCommentId: null,
+  };
   const defaultListsState = { scrollTop: 0, activeListId: null, selectedPostId: null };
   // La vista de perfil únicamente necesita recordar la posición del scroll
   // central para restaurarla cuando se navega desde/hacia otras secciones.
-  const defaultProfileState = { scrollTop: 0 };
+  const defaultProfileState = { scrollTop: 0, selectedPostId: null };
 
   // Permite que cualquier interfaz almacene su posición de scroll, pestañas u
   // otros filtros antes de navegar a otra vista para que se restauren al volver.
@@ -534,6 +539,7 @@ export default function App() {
       onComposerIntentHandled={handleComposerIntentHandled}
       onComposerClosed={handleComposerClosed}
       initialScrollTop={homeViewState.scrollTop ?? 0}
+      initialSelectedPostId={homeViewState.selectedPostId ?? null}
       onRememberState={rememberHomeStateHandler}
     />
   );
@@ -550,6 +556,7 @@ export default function App() {
           onRequestAddNews={handleRequestAddNews}
           onCloseTrend={handleCloseTrend}
           initialScrollTop={trendViewState.scrollTop ?? 0}
+          initialSelectedPostId={trendViewState.selectedPostId ?? null}
           onRememberState={rememberTrendStateHandler ?? undefined}
         />
       );
@@ -584,6 +591,8 @@ export default function App() {
         {...sharedProps}
         initialActiveTab={historyViewState.activeTab ?? "posts"}
         initialScrollTop={historyViewState.scrollTop ?? 0}
+        initialSelectedPostId={historyViewState.selectedPostId ?? null}
+        initialSelectedCommentId={historyViewState.selectedCommentId ?? null}
         onRememberState={rememberHistoryStateHandler}
       />
     );
@@ -607,6 +616,7 @@ export default function App() {
         profileHandle={activeProfileHandle}
         fallbackProfile={profileFallbackData}
         initialScrollTop={profileViewState.scrollTop ?? 0}
+        initialSelectedPostId={profileViewState.selectedPostId ?? null}
         onRememberState={rememberProfileState ?? undefined}
         onCloseProfile={handleCloseProfile}
       />
@@ -620,14 +630,15 @@ export default function App() {
         <HomePage
           {...sharedProps}
           activeSection={activeSection}
-        shouldOpenComposer={pendingComposer}
-        onComposerIntentHandled={handleComposerIntentHandled}
-        onComposerClosed={handleComposerClosed}
-        initialScrollTop={homeViewState.scrollTop ?? 0}
-        onRememberState={rememberHomeStateHandler}
-        renderOnlyComposer
-      />
-    ) : null}
+          shouldOpenComposer={pendingComposer}
+          onComposerIntentHandled={handleComposerIntentHandled}
+          onComposerClosed={handleComposerClosed}
+          initialScrollTop={homeViewState.scrollTop ?? 0}
+          initialSelectedPostId={homeViewState.selectedPostId ?? null}
+          onRememberState={rememberHomeStateHandler}
+          renderOnlyComposer
+        />
+      ) : null}
     </>
   );
 }

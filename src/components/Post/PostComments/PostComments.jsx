@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { formatRelativeTime } from "../../../shared/utils/date";
+import { getProfileByHandle } from "../../../shared/data/profiles";
 
 import CommentActionButton from "../CommentActionButton";
 
@@ -30,6 +31,12 @@ function resolveAvatarInitials(initials, displayName, handle) {
     .map((part) => part[0])
     .join("")
     .toUpperCase();
+}
+
+function resolveProfileForEntry(entry) {
+  if (!entry) return null;
+  const profile = getProfileByHandle(entry.handle, entry);
+  return profile ?? entry;
 }
 
 function buildAvatarPlaceholder(handle, initials) {
@@ -145,6 +152,7 @@ export default function PostComments({
   const resolvedReplyReactions = replyReactions ?? {};
   const [activeReplyTarget, setActiveReplyTarget] = useState(null);
   const [replyDrafts, setReplyDrafts] = useState({});
+  const [repliedTargets, setRepliedTargets] = useState({});
   const activeCommentRef = useRef(null);
   const activeThreadContainerRef = useRef(null);
   const threadSentinelRef = useRef(null);
@@ -572,6 +580,11 @@ export default function PostComments({
   const buildTargetKey = (target) =>
     target?.replyId ? `${target.commentId}-${target.replyId}` : `${target?.commentId ?? ""}`;
 
+  const isTargetReplied = useCallback(
+    (target) => Boolean(repliedTargets[buildTargetKey(target)]),
+    [repliedTargets]
+  );
+
   const handleOpenReplyComposer = (target) => {
     if (!target?.commentId) return;
     setActiveReplyTarget((previous) => {
@@ -611,6 +624,10 @@ export default function PostComments({
     setReplyDrafts((prev) => ({
       ...prev,
       [key]: "",
+    }));
+    setRepliedTargets((prev) => ({
+      ...prev,
+      [key]: true,
     }));
     setActiveReplyTarget(null);
   };
@@ -664,12 +681,13 @@ export default function PostComments({
     );
   };
 
-  const renderCommentActions = (comment, reaction, isThreadActive) => {
+  const renderCommentActions = (comment, reaction) => {
+    const isActive = isTargetReplied({ commentId: comment.id });
 
     return (
       <div className={styles.commentActions}>
         <CommentActionButton
-          isActive={isThreadActive}
+          isActive={isActive}
           icon="fa-regular fa-comment-dots"
           activeIcon="fa-solid fa-comment-dots"
           count={getReplyCount(comment)}
@@ -698,10 +716,13 @@ export default function PostComments({
   };
 
   const renderReplyActions = (commentId, reply, reaction) => {
+    const isActive = isTargetReplied({ commentId, replyId: reply.id });
+
     return (
       <div className={styles.commentActions}>
         <CommentActionButton
           className={styles.commentActionButtonIconOnly}
+          isActive={isActive}
           icon="fa-regular fa-comment-dots"
           activeIcon="fa-solid fa-comment-dots"
           label={`Responder a ${reply.displayName}`}
@@ -734,18 +755,20 @@ export default function PostComments({
     );
   }
 
-  const renderCommentMeta = (comment) => (
+  const renderCommentMeta = (comment, commentProfile = resolveProfileForEntry(comment)) => (
     <div className={styles.commentMeta}>
       <button
         type="button"
         className={styles.commentDisplayNameButton}
         onClick={(event) => {
           event.stopPropagation();
-          onOpenProfile?.(comment);
+          onOpenProfile?.(commentProfile ?? comment);
         }}
-        aria-label={`Abrir perfil de ${comment.displayName}`}
+        aria-label={`Abrir perfil de ${commentProfile?.displayName ?? comment.displayName}`}
       >
-        <span className={styles.commentDisplayName}>{comment.displayName}</span>
+        <span className={styles.commentDisplayName}>
+          {commentProfile?.displayName ?? comment.displayName}
+        </span>
       </button>
       {comment.isVerified ? (
         <i
@@ -758,12 +781,12 @@ export default function PostComments({
         className={styles.commentHandleButton}
         onClick={(event) => {
           event.stopPropagation();
-          onOpenProfile?.(comment);
+          onOpenProfile?.(commentProfile ?? comment);
         }}
-        aria-label={`Abrir perfil de ${comment.displayName}`}
+        aria-label={`Abrir perfil de ${commentProfile?.displayName ?? comment.displayName}`}
       >
         <span className={styles.commentHandle}>
-          {comment.handle || formatMention(comment.handle, comment.displayName)}
+          {commentProfile?.handle || comment.handle || formatMention(comment.handle, comment.displayName)}
         </span>
       </button>
       <span aria-hidden="true">·</span>
@@ -772,6 +795,7 @@ export default function PostComments({
   );
 
   const renderCommentItem = (comment) => {
+    const commentProfile = resolveProfileForEntry(comment);
     const reaction =
       resolvedCommentReactions[comment.id] ?? {
         likes: comment.likes ?? 0,
@@ -799,20 +823,30 @@ export default function PostComments({
           }}
           ref={isThreadActive ? activeCommentRef : null}
         >
-          <div className={`${styles.commentAvatar} ${styles.commentAvatarButton}`.trim()} aria-hidden="true">
+          <button
+            type="button"
+            className={`${styles.commentAvatar} ${styles.commentAvatarButton}`.trim()}
+            onClick={(event) => {
+              event.stopPropagation();
+              onOpenProfile?.(commentProfile ?? comment);
+            }}
+            aria-label={`Abrir perfil de ${
+              commentProfile?.displayName ?? comment.displayName ?? comment.handle ?? "la cuenta"
+            }`}
+          >
             <CommentAvatar
-              avatarUrl={comment.avatarUrl}
-              initials={comment.initials}
-              displayName={comment.displayName}
-              handle={comment.handle}
+              avatarUrl={commentProfile?.avatarUrl ?? comment.avatarUrl}
+              initials={commentProfile?.initials ?? comment.initials}
+              displayName={commentProfile?.displayName ?? comment.displayName}
+              handle={commentProfile?.handle ?? comment.handle}
             />
-          </div>
+          </button>
           <div className={styles.commentBody}>
-            {renderCommentMeta(comment)}
+            {renderCommentMeta(comment, commentProfile)}
             <p className={styles.commentText}>{comment.text}</p>
             {renderCommentMedia(comment)}
             <div className={styles.commentFooter}>
-              {renderCommentActions(comment, reaction, isThreadActive)}
+              {renderCommentActions(comment, reaction)}
             </div>
             {activeReplyTarget?.commentId === comment.id && !activeReplyTarget?.replyId
               ? renderInlineComposer({ commentId: comment.id }, "Responder a este comentario...")
@@ -863,6 +897,7 @@ export default function PostComments({
         {replies.length ? (
           <ul className={styles.commentReplyList}>
             {replies.map((reply) => {
+              const replyProfile = resolveProfileForEntry(reply);
               const replyReaction =
                 resolvedReplyReactions[comment.id]?.[reply.id] ?? {
                   likes: reply.likes ?? 0,
@@ -874,16 +909,26 @@ export default function PostComments({
               return (
                 <li key={reply.id} className={styles.commentReplyListItem}>
                   <div className={`${styles.commentItem} ${styles.commentReplyItem}`.trim()}>
-                    <div className={`${styles.commentAvatar} ${styles.commentReplyAvatar}`.trim()} aria-hidden="true">
+                    <button
+                      type="button"
+                      className={`${styles.commentAvatar} ${styles.commentReplyAvatar} ${styles.commentAvatarButton}`.trim()}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        onOpenProfile?.(replyProfile ?? reply);
+                      }}
+                      aria-label={`Abrir perfil de ${
+                        replyProfile?.displayName ?? reply.displayName ?? reply.handle ?? "la cuenta"
+                      }`}
+                    >
                       <CommentAvatar
-                        avatarUrl={reply.avatarUrl}
-                        initials={reply.initials}
-                        displayName={reply.displayName}
-                        handle={reply.handle}
+                        avatarUrl={replyProfile?.avatarUrl ?? reply.avatarUrl}
+                        initials={replyProfile?.initials ?? reply.initials}
+                        displayName={replyProfile?.displayName ?? reply.displayName}
+                        handle={replyProfile?.handle ?? reply.handle}
                       />
-                    </div>
+                    </button>
                     <div className={`${styles.commentBody} ${styles.commentReplyBody}`.trim()}>
-                      {renderCommentMeta(reply)}
+                      {renderCommentMeta(reply, replyProfile)}
                       <p className={styles.commentText}>{reply.text}</p>
                       {renderCommentMedia(reply)}
                       <div className={styles.commentFooter}>
