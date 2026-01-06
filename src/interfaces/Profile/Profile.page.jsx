@@ -1165,7 +1165,13 @@ export default function ProfilePage({
                       <button
                         type="button"
                         className={styles.recommendedAvatarButton}
-                        onClick={() => handleProfileOpen(recommended)}
+                        onClick={() => {
+                          const resolvedProfile = getProfileByHandle(
+                            recommended.handle,
+                            recommended
+                          );
+                          handleProfileOpen(resolvedProfile ?? recommended);
+                        }}
                         aria-label={`Abrir perfil de ${recommended.displayName}`}
                       >
                         <span className={styles.recommendedAvatar} aria-hidden="true">

@@ -370,13 +370,18 @@ export default function SearchResultsView({
                               <button
                                 type="button"
                                 className={styles.personProfileButton}
-                                onClick={() =>
-                                  handleProfileOpen({
+                                onClick={() => {
+                                  const fallbackProfile = {
                                     displayName: person.name,
                                     handle: person.handle,
                                     initials: getInitials(person.name),
-                                  })
-                                }
+                                  };
+                                  const resolvedProfile = getProfileByHandle(
+                                    person.handle,
+                                    fallbackProfile
+                                  );
+                                  handleProfileOpen(resolvedProfile ?? fallbackProfile);
+                                }}
                                 aria-label={`Abrir perfil de ${person.name}`}
                               >
                                 <span className={styles.personAvatar} aria-hidden="true">
@@ -482,13 +487,10 @@ export default function SearchResultsView({
                 avatarColor: voice.accent,
               }))}
               headerActionLabel="Ver todas las recomendaciones"
-              onItemClick={(item) =>
-                handleProfileOpen({
-                  displayName: item.displayName,
-                  handle: item.handle,
-                  initials: item.initials,
-                })
-              }
+              onItemClick={(item) => {
+                const resolvedProfile = getProfileByHandle(item.handle, item);
+                handleProfileOpen(resolvedProfile ?? item);
+              }}
             />
           </aside>
         </div>

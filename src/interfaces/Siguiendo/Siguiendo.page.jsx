@@ -18,6 +18,7 @@ import { FOLLOWING_PROFILES } from "../../shared/data/following";
 import { FOLLOWING_SUGGESTIONS } from "./Siguiendo.data";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import { LIMITS } from "../../shared/config/constants";
+import { getProfileByHandle } from "../../shared/data/profiles";
 
 export default function SiguiendoPage({
   activeSection,
@@ -273,11 +274,12 @@ export default function SiguiendoPage({
       return;
     }
 
+    const resolvedProfile = getProfileByHandle(profile.handle, profile) ?? profile;
     onOpenProfile?.(
       {
-        id: profile.id,
-        displayName: profile.displayName,
-        handle: profile.handle,
+        id: resolvedProfile.id ?? resolvedProfile.handle ?? profile.id,
+        displayName: resolvedProfile.displayName,
+        handle: resolvedProfile.handle,
       },
       {
         originSection: "Siguiendo",
