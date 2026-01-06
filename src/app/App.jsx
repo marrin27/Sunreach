@@ -15,6 +15,28 @@ import {
   normalizeProfileHandle,
 } from "../shared/data/profiles";
 
+// Estados iniciales con los que se recuperan las vistas cuando aún no tienen historial.
+const defaultHomeState = { scrollTop: 0, selectedPostId: null };
+const defaultExploreState = { activeTab: "para-ti", scrollTop: 0 };
+const defaultExploreSearchState = {
+  activeTab: "top",
+  scrollTop: 0,
+  selectedPostId: null,
+  searchQuery: "",
+};
+const defaultFollowingState = { scrollTop: 0 };
+const defaultTrendState = { scrollTop: 0, selectedPostId: null };
+const defaultHistoryState = {
+  activeTab: "posts",
+  scrollTop: 0,
+  selectedPostId: null,
+  selectedCommentId: null,
+};
+const defaultListsState = { scrollTop: 0, activeListId: null, selectedPostId: null };
+// La vista de perfil únicamente necesita recordar la posición del scroll
+// central para restaurarla cuando se navega desde/hacia otras secciones.
+const defaultProfileState = { scrollTop: 0, selectedPostId: null };
+
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(() =>
     Boolean(typeof window !== "undefined" && localStorage.getItem("token"))
@@ -41,28 +63,6 @@ export default function App() {
   const [profileReturnInfo, setProfileReturnInfo] = useState(null);
   // Registro general de estados recordados por vista (scroll, pestañas, filtros…).
   const [viewStateRegistry, setViewStateRegistry] = useState({});
-
-  // Estados iniciales con los que se recuperan las vistas cuando aún no tienen historial.
-  const defaultHomeState = { scrollTop: 0, selectedPostId: null };
-  const defaultExploreState = { activeTab: "para-ti", scrollTop: 0 };
-  const defaultExploreSearchState = {
-    activeTab: "top",
-    scrollTop: 0,
-    selectedPostId: null,
-    searchQuery: "",
-  };
-  const defaultFollowingState = { scrollTop: 0 };
-  const defaultTrendState = { scrollTop: 0, selectedPostId: null };
-  const defaultHistoryState = {
-    activeTab: "posts",
-    scrollTop: 0,
-    selectedPostId: null,
-    selectedCommentId: null,
-  };
-  const defaultListsState = { scrollTop: 0, activeListId: null, selectedPostId: null };
-  // La vista de perfil únicamente necesita recordar la posición del scroll
-  // central para restaurarla cuando se navega desde/hacia otras secciones.
-  const defaultProfileState = { scrollTop: 0, selectedPostId: null };
 
   // Permite que cualquier interfaz almacene su posición de scroll, pestañas u
   // otros filtros antes de navegar a otra vista para que se restauren al volver.
@@ -497,14 +497,6 @@ export default function App() {
     setActiveTrendId(null);
     setProfileReturnInfo(null);
   }, [
-    defaultExploreSearchState,
-    defaultExploreState,
-    defaultFollowingState,
-    defaultHistoryState,
-    defaultHomeState,
-    defaultListsState,
-    defaultProfileState,
-    defaultTrendState,
     getViewState,
     profileReturnInfo,
   ]);
