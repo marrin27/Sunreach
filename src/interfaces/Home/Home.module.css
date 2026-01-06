@@ -195,20 +195,14 @@
 }
 
 .subscriptionItemActive {
-  background: transparent;
+  background-color: rgba(37, 99, 235, 0.26); /* un pelín más oscuro que hover */
   box-shadow: none;
 }
 
-.subscriptionItemActive::after {
-  content: "";
-  position: absolute;
-  top: calc(var(--subscription-bar-padding-y) * -1);
-  bottom: calc(var(--subscription-bar-padding-y) * -1);
-  left: calc(var(--subscription-item-padding-inline) * -1);
-  right: calc(var(--subscription-item-padding-inline) * -1);
-  border-radius: 20px;
-  background: rgba(37, 99, 235, 0.26);
-  z-index: -1;
+.subscriptionItemActive:hover,
+.subscriptionItemActive:focus-visible {
+  background-color: rgba(37, 99, 235, 0.26);
+  outline: none;
 }
 
 .subscriptionAvatarWrapper {
@@ -233,8 +227,7 @@
 }
 
 .subscriptionItemActive .subscriptionAvatar {
-  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.22);
-  filter: brightness(1.08);
+  filter: brightness(1.1);
 }
 
 .subscriptionLabel {

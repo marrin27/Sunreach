@@ -20,7 +20,9 @@ export function PostMediaViewer({
   onClose,
   onNext,
   onPrevious,
+  onOpenProfile,
   onReply,
+  replyActive = false,
   commentComposerProps = {},
   mediaPlaybackState = {},
   onMediaPlaybackStateChange,
@@ -156,6 +158,11 @@ export function PostMediaViewer({
   const handleClose = (event) => {
     event.stopPropagation();
     onClose?.();
+  };
+
+  const handleOpenProfile = (event, profile = post) => {
+    event?.stopPropagation();
+    onOpenProfile?.(profile);
   };
 
   const handleThreadNoticeClose = () => {
@@ -321,6 +328,7 @@ export function PostMediaViewer({
               post={post}
               stats={post.stats}
               onReply={onReply}
+              replyActive={replyActive}
               showSave={false}
             />
           </div>
@@ -333,17 +341,24 @@ export function PostMediaViewer({
           >
             <div className={styles.postContent}>
               <div className={styles.postHeader}>
-                {authorAvatar ? (
-                  <img
-                    src={authorAvatar}
-                    alt={`Avatar de ${post.displayName ?? post.handle ?? "la cuenta"}`}
-                    className={styles.postAvatar}
-                  />
-                ) : (
-                  <div className={styles.postAvatarFallback} aria-hidden="true">
-                    {authorInitials}
-                  </div>
-                )}
+                <button
+                  type="button"
+                  className={styles.postAvatarButton}
+                  onClick={(event) => handleOpenProfile(event, post)}
+                  aria-label={`Abrir perfil de ${post.displayName ?? post.handle ?? "la cuenta"}`}
+                >
+                  {authorAvatar ? (
+                    <img
+                      src={authorAvatar}
+                      alt={`Avatar de ${post.displayName ?? post.handle ?? "la cuenta"}`}
+                      className={styles.postAvatar}
+                    />
+                  ) : (
+                    <div className={styles.postAvatarFallback} aria-hidden="true">
+                      {authorInitials}
+                    </div>
+                  )}
+                </button>
 
                 <div className={styles.postIdentity}>
                   <span className={styles.postDisplayName}>{post?.displayName}</span>
