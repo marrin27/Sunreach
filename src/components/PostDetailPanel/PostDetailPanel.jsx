@@ -66,6 +66,7 @@ export function PostDetailPanel({
   onCreateComment,
   onPostUpdate,
   onOpenProfile,
+  postComponentProps = {},
   visibilityRootRef,
 }) {
   const containerRef = useRef(null);
@@ -1112,6 +1113,7 @@ export function PostDetailPanel({
             onOpenReply={focusInlineComposer}
             onOpenProfile={onOpenProfile}
             commentComposerProps={commentComposerProps}
+            {...postComponentProps}
           />
           <div className={styles.postDetailComments}>
             {renderConversationHeader()}
