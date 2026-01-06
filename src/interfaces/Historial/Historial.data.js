@@ -1,3 +1,5 @@
+import { hydrateProfileEntry } from "../../shared/data/profiles";
+
 export const historyTabs = [
   { id: "posts", label: "Posts" },
   { id: "comentarios", label: "Comentarios" },
@@ -5,7 +7,24 @@ export const historyTabs = [
   { id: "personas", label: "Personas" },
 ];
 
-export const historyPosts = [
+const hydrateThreadEntry = (entry) => ({
+  ...entry,
+  ...hydrateProfileEntry(entry),
+});
+
+const hydrateHistoryComment = (comment) => ({
+  ...comment,
+  ...hydrateProfileEntry(comment),
+  replies: Array.isArray(comment.replies) ? comment.replies.map(hydrateThreadEntry) : [],
+});
+
+const hydrateHistoryPost = (post) => ({
+  ...post,
+  ...hydrateProfileEntry(post),
+  comments: Array.isArray(post.comments) ? post.comments.map(hydrateHistoryComment) : [],
+});
+
+const historyPostsRaw = [
   {
     id: "historial-post-1",
     displayName: "Redacción Metropolitana",
@@ -207,7 +226,9 @@ export const historyPosts = [
   },
 ];
 
-export const historyComments = [
+export const historyPosts = historyPostsRaw.map(hydrateHistoryPost);
+
+const historyCommentsRaw = [
   {
     id: "historial-comment-1",
     displayName: "Lucía Farías",
@@ -267,7 +288,9 @@ export const historyComments = [
   },
 ];
 
-export const historyPeople = [
+export const historyComments = historyCommentsRaw.map(hydrateThreadEntry);
+
+const historyPeopleRaw = [
   {
     id: "historial-person-1",
     displayName: "Camila Antúnez",
@@ -294,7 +317,9 @@ export const historyPeople = [
   },
 ];
 
-export const historySources = [
+export const historyPeople = historyPeopleRaw.map(hydrateThreadEntry);
+
+const historySourcesRaw = [
   {
     id: "fuente-monitor-ciudad",
     displayName: "Monitor Ciudad",
@@ -320,3 +345,5 @@ export const historySources = [
     description: "Equipo de prensa que difunde partes médicos y preventivos.",
   },
 ];
+
+export const historySources = historySourcesRaw.map(hydrateThreadEntry);

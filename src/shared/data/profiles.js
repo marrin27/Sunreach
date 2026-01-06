@@ -1008,6 +1008,25 @@ export function normalizeProfileHandle(handle, fallbackId) {
   return `@${truncated}`;
 }
 
+export function hydrateProfileEntry(entry = {}) {
+  const resolvedProfile = getProfileByHandle(entry?.handle, entry ?? {});
+  if (!resolvedProfile) {
+    return {
+      displayName: entry?.displayName ?? "",
+      handle: entry?.handle ?? "",
+      initials: entry?.initials ?? "",
+      avatarUrl: entry?.avatarUrl ?? null,
+    };
+  }
+
+  return {
+    displayName: resolvedProfile.displayName,
+    handle: resolvedProfile.handle,
+    initials: resolvedProfile.initials,
+    avatarUrl: resolvedProfile.avatarUrl ?? entry?.avatarUrl ?? null,
+  };
+}
+
 // Obtiene la ficha completa del perfil solicitada. Si no existe, compone una
 // versión mínima con los datos de respaldo entregados por la vista origen para
 // evitar pantallas vacías.
@@ -1019,6 +1038,9 @@ export function getProfileByHandle(handle, fallbackProfile = {}) {
 
   const registryEntry = PROFILE_DATASET[normalizedHandle];
   if (registryEntry) {
+    if (!registryEntry.avatarUrl && fallbackProfile.avatarUrl) {
+      return { ...registryEntry, avatarUrl: fallbackProfile.avatarUrl };
+    }
     return registryEntry;
   }
 
@@ -1154,5 +1176,22 @@ export function getProfileByHandle(handle, fallbackProfile = {}) {
   "@diariofrontera": { id: "DiarioFrontera", displayName: "Diariofrontera", handle: "@DiarioFrontera", initials: "D", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
   "@energia_vecinal": { id: "energia_vecinal", displayName: "Energia Vecinal", handle: "@energia_vecinal", initials: "EV", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
   "@sevilla_bici": { id: "sevilla_bici", displayName: "Sevilla Bici", handle: "@sevilla_bici", initials: "SB", avatarUrl: null, bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@boxdata": { id: "boxdata", displayName: "BoxData", handle: "@boxdata", initials: "BD", avatarUrl: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80", bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@ctiming": { id: "ctiming", displayName: "Claudia Timing", handle: "@ctiming", initials: "CT", avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80", bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@fangarage": { id: "fangarage", displayName: "FanGarage", handle: "@fangarage", initials: "FG", avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80", bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@lauraovercut": { id: "lauraovercut", displayName: "Laura Overcut", handle: "@lauraovercut", initials: "LO", avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80", bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@nodoverifica": { id: "nodoverifica", displayName: "Nodo Verifica", handle: "@nodoverifica", initials: "NV", avatarUrl: "https://images.unsplash.com/photo-1521119989659-a83eee488004?auto=format&fit=crop&w=200&q=80", bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@albanovoa": { id: "albanovoa", displayName: "Alba Novoa", handle: "@AlbaNovoa", initials: "AN", avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80", bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@rescarzatv": { id: "rescarzatv", displayName: "Raúl Escarza", handle: "@RescarzaTV", initials: "RE", avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80", bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@inesoviedo_": { id: "inesoviedo_", displayName: "Inés Oviedo", handle: "@InesOviedo_", initials: "IO", avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80", bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@tllarena": { id: "tllarena", displayName: "Tomás Llarena", handle: "@tllarena", initials: "TL", avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80", bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@laurasantiso": { id: "laurasantiso", displayName: "Laura Santiso", handle: "@LauraSantiso", initials: "LS", avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80", bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@mariacuenta": { id: "mariacuenta", displayName: "María Cuenta", handle: "@MariaCuenta", initials: "MC", avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80", bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@reporterokm0": { id: "reporterokm0", displayName: "Reportero KM0", handle: "@ReporteroKM0", initials: "RK", avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80", bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@notasdeteatro": { id: "notasdeteatro", displayName: "Notas de Teatro", handle: "@NotasDeTeatro", initials: "NT", avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80", bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@huertoenazotea": { id: "huertoenazotea", displayName: "Huerto en Azotea", handle: "@HuertoEnAzotea", initials: "HA", avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80", bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@climaurbano": { id: "climaurbano", displayName: "Laboratorio Clima Urbano", handle: "@climaurbano", initials: "LC", avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80", bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@datosmovilidad": { id: "datosmovilidad", displayName: "Datos de Movilidad", handle: "@datosmovilidad", initials: "DM", avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80", bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
+  "@rescatecostero": { id: "rescatecostero", displayName: "Rescate Costero", handle: "@rescatecostero", initials: "RC", avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80", bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
 };
 }

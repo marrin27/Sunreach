@@ -1,6 +1,7 @@
 import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
+  hydrateProfileEntry,
 } from "../../../shared/data/profiles";
 import { LIMITS } from "../../../shared/config/constants";
 
@@ -13,13 +14,20 @@ function normalizeUserTimelinePosts() {
   const profile = getProfileByHandle(CURRENT_PROFILE_HANDLE);
   const timeline = Array.isArray(profile?.timeline) ? profile.timeline : [];
 
-  return timeline.map((post) => ({
-    ...post,
-    displayName: profile?.displayName ?? post.displayName,
-    handle: profile?.handle ?? post.handle,
-    initials: profile?.initials ?? post.initials,
-    avatarUrl: profile?.avatarUrl ?? post.avatarUrl,
-  }));
+  return timeline.map((post) => {
+    const resolvedPost = {
+      ...post,
+      displayName: profile?.displayName ?? post.displayName,
+      handle: profile?.handle ?? post.handle,
+      initials: profile?.initials ?? post.initials,
+      avatarUrl: profile?.avatarUrl ?? post.avatarUrl,
+    };
+
+    return {
+      ...resolvedPost,
+      ...hydrateProfileEntry(resolvedPost),
+    };
+  });
 }
 
 function sortByEngagement(posts) {
@@ -30,6 +38,11 @@ function sortByEngagement(posts) {
     return bScore - aScore;
   });
 }
+
+const hydratePostEntry = (post) => ({
+  ...post,
+  ...hydrateProfileEntry(post),
+});
 
 function sortByRecency(posts) {
   return [...posts].sort(
@@ -121,7 +134,7 @@ const algorithmicBasePosts = [
       "Mantenimiento programado en San Bernardo de 22:00 a 06:00. Servicio cada 20 minutos y personal de refuerzo en estaciones clave.",
     stats: { replies: 10, retweets: 25, likes: 184, dislikes: 1, views: 12100 },
   },
-];
+].map(hydratePostEntry);
 
 const algorithmicRecentPosts = sortByRecency(algorithmicBasePosts);
 

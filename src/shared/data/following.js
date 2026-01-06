@@ -1,6 +1,8 @@
+import { hydrateProfileEntry } from "./profiles";
+
 // Conjunto de perfiles seguidos por la redacción para reutilizarlo en
 // múltiples interfaces sin duplicar definiciones ni perder consistencia.
-export const FOLLOWING_PROFILES = [
+const FOLLOWING_PROFILES_BASE = [
   {
     id: "agencia-global",
     displayName: "Agencia Global",
@@ -62,3 +64,8 @@ export const FOLLOWING_PROFILES = [
     tags: ["Movilidad urbana", "Datos abiertos", "Eventos en directo"],
   },
 ];
+
+export const FOLLOWING_PROFILES = FOLLOWING_PROFILES_BASE.map((profile) => ({
+  ...profile,
+  ...hydrateProfileEntry(profile),
+}));
