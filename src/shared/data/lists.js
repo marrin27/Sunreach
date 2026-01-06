@@ -1,4 +1,32 @@
-export const LISTS_OVERVIEW = [
+import { hydrateProfileEntry } from "./profiles";
+
+const hydrateListReply = (reply) => ({
+  ...reply,
+  ...hydrateProfileEntry(reply),
+});
+
+const hydrateListComment = (comment) => ({
+  ...comment,
+  ...hydrateProfileEntry(comment),
+  replies: Array.isArray(comment.replies) ? comment.replies.map(hydrateListReply) : [],
+});
+
+const hydrateListPost = (post) => ({
+  ...post,
+  ...hydrateProfileEntry(post),
+  comments: Array.isArray(post.comments) ? post.comments.map(hydrateListComment) : [],
+});
+
+const hydrateListEntry = (list) => ({
+  ...list,
+  createdBy: {
+    ...list.createdBy,
+    ...hydrateProfileEntry(list.createdBy),
+  },
+  posts: Array.isArray(list.posts) ? list.posts.map(hydrateListPost) : [],
+});
+
+const LISTS_OVERVIEW_BASE = [
   {
     id: "ver-mas-tarde",
     name: "Ver más tarde",
@@ -362,6 +390,8 @@ export const LISTS_OVERVIEW = [
     ],
   },
 ];
+
+export const LISTS_OVERVIEW = LISTS_OVERVIEW_BASE.map(hydrateListEntry);
 
 export const LISTS_FEATURED_SOURCES = [
   {

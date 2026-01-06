@@ -1,12 +1,17 @@
-export const CURRENT_USER = {
+import { hydrateProfileEntry } from "../../shared/data/profiles";
+
+const CURRENT_USER_BASE = {
   displayName: "Redacción 24/7",
   handle: "@tu_redaccion",
   initials: "TU",
-  avatarUrl:
-    "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
 };
 
-export const HOME_SOURCES = [
+export const CURRENT_USER = {
+  ...CURRENT_USER_BASE,
+  ...hydrateProfileEntry(CURRENT_USER_BASE),
+};
+
+const HOME_SOURCES_BASE = [
   {
     id: "bilbao-vigilante",
     displayName: "Alerta Ciudadana Bilbao",
@@ -38,3 +43,8 @@ export const HOME_SOURCES = [
       "Emisora cooperativa que enlaza a vecindarios costeros con alertas climáticas, culturales y solidarias.",
   },
 ];
+
+export const HOME_SOURCES = HOME_SOURCES_BASE.map((source) => ({
+  ...source,
+  ...hydrateProfileEntry(source),
+}));
