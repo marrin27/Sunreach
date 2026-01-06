@@ -187,8 +187,28 @@ export default function ListasPage({
 
   const handleAddNews = () => {
     rememberSnapshot();
-    onRequestAddNews?.({ originView: "lists", stateSnapshot: rememberSnapshot() });
+    onRequestAddNews?.({
+      originView: "lists",
+      originSection: "Listas",
+      stateSnapshot: rememberSnapshot(),
+    });
   };
+
+  const handleOpenProfile = useCallback(
+    (profileData) => {
+      if (!profileData) {
+        return;
+      }
+
+      const snapshot = rememberSnapshot();
+      onOpenProfile?.(profileData, {
+        originView: "lists",
+        originSection: "Listas",
+        stateSnapshot: snapshot,
+      });
+    },
+    [onOpenProfile, rememberSnapshot]
+  );
 
   const handleOpenList = (listId) => {
     setOpenMenuListId(null);
@@ -539,7 +559,7 @@ export default function ListasPage({
                     post={selectedAddNewsPost}
                     onBack={handleCloseAddNewsPostDetail}
                     backButtonAriaLabel="Volver a los resultados"
-                    postComponentProps={{ onOpenProfile }}
+                    postComponentProps={{ onOpenProfile: handleOpenProfile }}
                     visibilityRootRef={scrollContainerRef}
                   />
                 ) : (
@@ -547,7 +567,7 @@ export default function ListasPage({
                     targetList={addingNewsForList}
                     onBack={handleCloseAddNewsView}
                     onSelectPost={handleSelectAddNewsPost}
-                    onOpenProfile={onOpenProfile}
+                    onOpenProfile={handleOpenProfile}
                   />
                 )}
               </section>
@@ -564,7 +584,7 @@ export default function ListasPage({
                         post={selectedPost}
                         onBack={handleClosePostDetail}
                         backButtonAriaLabel="Volver a la lista"
-                        postComponentProps={{ onOpenProfile }}
+                        postComponentProps={{ onOpenProfile: handleOpenProfile }}
                         visibilityRootRef={scrollContainerRef}
                       />
                     ) : activeList ? (
@@ -572,7 +592,7 @@ export default function ListasPage({
                         list={activeList}
                         onBack={handleBackToOverview}
                         onSelectPost={handleSelectPost}
-                        onOpenProfile={onOpenProfile}
+                        onOpenProfile={handleOpenProfile}
                         onOpenMenu={handleToggleListMenu}
                         onEditList={handleEditList}
                         onDeleteList={handleDeleteList}
@@ -614,7 +634,7 @@ export default function ListasPage({
               headerActionLabel="Ir a 'Ver más tarde'"
               headerActionIcon="fa-solid fa-list-check"
               onHeaderAction={() => handleOpenList("ver-mas-tarde")}
-              onItemClick={onOpenProfile}
+              onItemClick={handleOpenProfile}
             />
           </aside>
 

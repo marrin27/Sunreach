@@ -45,6 +45,12 @@ export default function App() {
   // Estados iniciales con los que se recuperan las vistas cuando aún no tienen historial.
   const defaultHomeState = { scrollTop: 0, selectedPostId: null };
   const defaultExploreState = { activeTab: "para-ti", scrollTop: 0 };
+  const defaultExploreSearchState = {
+    activeTab: "top",
+    scrollTop: 0,
+    selectedPostId: null,
+    searchQuery: "",
+  };
   const defaultFollowingState = { scrollTop: 0 };
   const defaultTrendState = { scrollTop: 0, selectedPostId: null };
   const defaultHistoryState = {
@@ -310,27 +316,76 @@ export default function App() {
         return;
       }
 
-      const { originView, originSection, stateSnapshot, originProfileHandle } = options;
-      if (originView && stateSnapshot) {
-        rememberViewState(originView, stateSnapshot);
-      }
+      const {
+        originView,
+        originSection,
+        stateSnapshot,
+        originProfileHandle,
+        searchQuery,
+      } = options;
 
       const resolvedOriginSection =
         typeof originSection === "string" && originSection.trim()
           ? originSection
           : activeSection;
+
+      const shouldOverrideHostOrigin =
+        originView === "home" &&
+        resolvedOriginSection === "Inicio" &&
+        activeSection !== "Inicio";
+
+      const fallbackOriginViewId = (() => {
+        if (resolvedOriginSection === "Explorar") {
+          return activeTrendId ? `trend-${activeTrendId}` : "explore";
+        }
+
+        if (resolvedOriginSection === "Historial") {
+          return "history";
+        }
+
+        if (resolvedOriginSection === "Siguiendo") {
+          return "following";
+        }
+
+        if (resolvedOriginSection === "Listas") {
+          return "lists";
+        }
+
+        if (resolvedOriginSection === "Perfil") {
+          const profileHandle = normalizeProfileHandle(
+            activeProfileHandle ?? CURRENT_PROFILE_HANDLE,
+            CURRENT_PROFILE_HANDLE
+          );
+          return profileHandle ? `profile:${profileHandle}` : "profile";
+        }
+
+        return "home";
+      })();
+
+      const resolvedOriginViewId =
+        originView && !shouldOverrideHostOrigin ? originView : fallbackOriginViewId;
+
+      if (resolvedOriginViewId && stateSnapshot) {
+        rememberViewState(resolvedOriginViewId, stateSnapshot);
+      }
       // Cuando un perfil abre a otro perfil relacionado guardamos el identificador
       // original para poder volver exactamente al mismo usuario y restaurar su
       // desplazamiento anterior en lugar de regresar a la vista de inicio.
       const resolvedOriginProfileHandle =
         resolvedOriginSection === "Perfil"
           ? normalizeProfileHandle(
-              originProfileHandle ?? activeProfileHandle ?? CURRENT_PROFILE_HANDLE
+              originProfileHandle ??
+                activeProfileHandle ??
+                resolvedOriginViewId?.replace("profile:", "") ??
+                CURRENT_PROFILE_HANDLE
             )
           : null;
       setProfileReturnInfo({
-        section: resolvedOriginSection,
+        originSection: resolvedOriginSection,
+        originViewId: resolvedOriginViewId,
         profileHandle: resolvedOriginProfileHandle,
+        searchQuery: searchQuery ?? stateSnapshot?.searchQuery ?? null,
+        stateSnapshot: stateSnapshot ?? null,
       });
 
       setActiveSection("Perfil");
@@ -338,24 +393,100 @@ export default function App() {
       setActiveProfileHandle(normalized);
       setProfileFallbackData(profileInput);
     },
-    [rememberViewState, activeSection, activeProfileHandle]
+    [rememberViewState, activeSection, activeProfileHandle, activeTrendId]
   );
 
   const handleCloseProfile = useCallback(() => {
-    const returnSection = profileReturnInfo?.section;
+    const returnViewId = profileReturnInfo?.originViewId;
+    const returnSection = profileReturnInfo?.originSection;
     const returnHandle = profileReturnInfo?.profileHandle;
 
-    if (returnSection === "Perfil" && returnHandle) {
-      // Al regresar desde un perfil relacionado reabrimos el perfil de origen para
-      // mantener el historial y el estado de scroll exactamente como se dejó.
-      setActiveProfileHandle(returnHandle);
-      setProfileFallbackData(getProfileByHandle(returnHandle));
-      setProfileReturnInfo(null);
-      return;
+    const resolvedViewState =
+      returnViewId
+        ? getViewState(
+            returnViewId,
+            returnViewId.startsWith("trend-")
+              ? defaultTrendState
+              : returnViewId === "explore"
+                ? defaultExploreState
+                : returnViewId === "explore-search"
+                  ? defaultExploreSearchState
+                  : returnViewId === "history"
+                    ? defaultHistoryState
+                    : returnViewId === "following"
+                      ? defaultFollowingState
+                      : returnViewId === "lists"
+                        ? defaultListsState
+                        : returnViewId?.startsWith("profile:")
+                          ? defaultProfileState
+                          : defaultHomeState
+          )
+        : null;
+
+    if (returnViewId?.startsWith("profile:") || (returnSection === "Perfil" && returnHandle)) {
+      const resolvedHandle =
+        returnHandle ?? returnViewId?.replace("profile:", "") ?? null;
+      if (resolvedHandle) {
+        setActiveTrendId(null);
+        setActiveSection("Perfil");
+        setActiveProfileHandle(resolvedHandle);
+        setProfileFallbackData(getProfileByHandle(resolvedHandle));
+        setProfileReturnInfo(null);
+        return;
+      }
     }
 
     setActiveProfileHandle(null);
     setProfileFallbackData(null);
+
+    if (returnViewId?.startsWith("trend-")) {
+      setActiveSection("Explorar");
+      setActiveTrendId(returnViewId.replace("trend-", ""));
+      setPendingSearchQuery(null);
+      setProfileReturnInfo(null);
+      return;
+    }
+
+    if (returnViewId === "explore-search") {
+      setActiveSection("Explorar");
+      setActiveTrendId(null);
+      setPendingSearchQuery(
+        profileReturnInfo?.searchQuery ??
+          resolvedViewState?.searchQuery ??
+          null
+      );
+      setProfileReturnInfo(null);
+      return;
+    }
+
+    if (returnViewId === "explore") {
+      setActiveSection("Explorar");
+      setActiveTrendId(null);
+      setPendingSearchQuery(null);
+      setProfileReturnInfo(null);
+      return;
+    }
+
+    if (returnViewId === "history") {
+      setActiveSection("Historial");
+      setActiveTrendId(null);
+      setProfileReturnInfo(null);
+      return;
+    }
+
+    if (returnViewId === "following") {
+      setActiveSection("Siguiendo");
+      setActiveTrendId(null);
+      setProfileReturnInfo(null);
+      return;
+    }
+
+    if (returnViewId === "lists") {
+      setActiveSection("Listas");
+      setActiveTrendId(null);
+      setProfileReturnInfo(null);
+      return;
+    }
 
     if (returnSection) {
       setActiveSection(returnSection);
@@ -363,8 +494,20 @@ export default function App() {
       setActiveSection("Inicio");
     }
 
+    setActiveTrendId(null);
     setProfileReturnInfo(null);
-  }, [profileReturnInfo]);
+  }, [
+    defaultExploreSearchState,
+    defaultExploreState,
+    defaultFollowingState,
+    defaultHistoryState,
+    defaultHomeState,
+    defaultListsState,
+    defaultProfileState,
+    defaultTrendState,
+    getViewState,
+    profileReturnInfo,
+  ]);
 
   // Permite que cualquier buscador lateral abra directamente la vista de resultados.
   const handleSubmitGlobalSearch = useCallback(
@@ -546,6 +689,10 @@ export default function App() {
 
   if (activeSection === "Explorar") {
     const exploreViewState = getViewState("explore", defaultExploreState);
+    const exploreSearchViewState = getViewState(
+      "explore-search",
+      defaultExploreSearchState
+    );
 
     if (activeTrendId) {
       const trendViewState = getViewState(trendStateId, defaultTrendState);
@@ -568,6 +715,7 @@ export default function App() {
           onOpenTrend={handleOpenTrend}
           initialActiveTab={exploreViewState.activeTab}
           initialScrollTop={exploreViewState.scrollTop}
+          initialSearchState={exploreSearchViewState}
           onRememberState={handleRememberExploreState}
           pendingSearchQuery={pendingSearchQuery}
           onPendingSearchHandled={handlePendingSearchHandled}
