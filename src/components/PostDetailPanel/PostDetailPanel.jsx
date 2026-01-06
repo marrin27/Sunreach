@@ -1110,6 +1110,7 @@ export function PostDetailPanel({
             post={currentPost}
             showTimestamp
             onOpenReply={focusInlineComposer}
+            onOpenProfile={onOpenProfile}
             commentComposerProps={commentComposerProps}
           />
           <div className={styles.postDetailComments}>

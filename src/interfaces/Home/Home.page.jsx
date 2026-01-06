@@ -166,6 +166,7 @@ export default function HomePage({
   onComposerIntentHandled,
   onComposerClosed,
   initialScrollTop = 0,
+  initialSelectedPostId = null,
   onRememberState,
   onOpenProfile,
   isProfileNavActive = false,
@@ -182,7 +183,7 @@ export default function HomePage({
     inline: createComposerDraft(),
     modal: createComposerDraft(),
   }));
-  const [selectedPostId, setSelectedPostId] = useState(null);
+  const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
   const composerTextareaRefs = useRef({ inline: null, modal: null });
   const [linkContext, setLinkContext] = useState("inline");
   const [topicContext, setTopicContext] = useState("inline");
@@ -303,6 +304,7 @@ export default function HomePage({
       const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
       const snapshot = {
         scrollTop: currentScrollTop,
+        selectedPostId,
         ...overrides,
       };
 
@@ -310,7 +312,7 @@ export default function HomePage({
       onRememberState?.(snapshot);
       return snapshot;
     },
-    [onRememberState]
+    [onRememberState, selectedPostId]
   );
 
   // Guarda la última posición conocida al desmontar la portada.
@@ -319,6 +321,10 @@ export default function HomePage({
       rememberHomeState();
     };
   }, [rememberHomeState]);
+
+  useEffect(() => {
+    setSelectedPostId(initialSelectedPostId ?? null);
+  }, [initialSelectedPostId]);
 
   // Centraliza la navegación hacia la vista de perfil conservando la posición actual.
   const handleProfileOpen = useCallback(

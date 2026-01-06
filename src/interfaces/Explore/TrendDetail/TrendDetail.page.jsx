@@ -56,6 +56,7 @@ export default function TrendDetailPage({
   onLogout,
   onRequestAddNews,
   onCloseTrend,
+  initialSelectedPostId = null,
   initialScrollTop = 0,
   onRememberState,
   onOpenProfile,
@@ -64,7 +65,7 @@ export default function TrendDetailPage({
   // Estado interno para alternar entre las pestañas "Top" y "Recientes".
   const [activeConversationTab, setActiveConversationTab] = useState("top");
   // Identificador de la publicación seleccionada para mostrarla con comentarios.
-  const [selectedPostId, setSelectedPostId] = useState(null);
+  const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
   // Referencia al compositor en línea del detalle para poder focalizarlo.
   const inlineComposerRef = useRef(null);
   const contentRegionRef = useRef(null);
@@ -106,9 +107,9 @@ export default function TrendDetailPage({
   // Reiniciamos el estado de pestañas y selección al cambiar de tendencia.
   useEffect(() => {
     setActiveConversationTab("top");
-    setSelectedPostId(null);
+    setSelectedPostId(initialSelectedPostId ?? null);
     setInlineComposerVisible(true);
-  }, [trendId]);
+  }, [trendId, initialSelectedPostId]);
 
   // Ordenamos las publicaciones en función de la pestaña activa.
   const orderedPosts = useMemo(() => {
@@ -137,6 +138,7 @@ export default function TrendDetailPage({
       const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
       const snapshot = {
         scrollTop: currentScrollTop,
+        selectedPostId,
         ...overrides,
       };
 
@@ -144,7 +146,7 @@ export default function TrendDetailPage({
       onRememberState?.(snapshot);
       return snapshot;
     },
-    [onRememberState]
+    [onRememberState, selectedPostId]
   );
 
   // Guarda la posición actual cuando el detalle se desmonta.
