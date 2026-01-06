@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import IconButton from "../IconButton";
 import styles from "./ReplyModal.module.css";
 import { formatRelativeTime } from "../../shared/utils/date";
 
@@ -9,7 +10,7 @@ const DISCUSSION_INTENT_OPTIONS = [
   { id: "refutar", label: "Refutar", icon: "fa-regular fa-circle-xmark" },
 ];
 
-export default function ReplyModal({ isOpen, onClose, post }) {
+export default function ReplyModal({ isOpen, onClose, onOpenProfile, onSubmit, post }) {
   const [mode, setMode] = useState("comentarios");
   const [text, setText] = useState("");
   const [discussionIntent, setDiscussionIntent] = useState("aclarar");
@@ -62,19 +63,30 @@ export default function ReplyModal({ isOpen, onClose, post }) {
       <div className={styles.replyModalSurface}>
         <header className={styles.replyModalHeader}>
           <h2 className={styles.replyModalTitle}>Responder</h2>
-          <button type="button" className={styles.replyModalClose} onClick={onClose} aria-label="Cerrar">
-            <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-          </button>
+          <IconButton
+            className={styles.replyModalClose}
+            icon="fa-solid fa-xmark"
+            label="Cerrar"
+            onClick={onClose}
+          />
         </header>
         <div className={styles.replyModalBody}>
           <article className={styles.replyPreview} aria-label="Publicación original">
-            <div className={styles.replyPreviewAvatar} aria-hidden="true">
+            <button
+              type="button"
+              className={`${styles.replyPreviewAvatar} ${styles.replyPreviewAvatarButton}`.trim()}
+              onClick={(event) => {
+                event.stopPropagation();
+                onOpenProfile?.(post);
+              }}
+              aria-label={`Abrir perfil de ${postAuthor}`}
+            >
               {postAvatar ? (
                 <img src={postAvatar} alt={`Avatar de ${postAuthor}`} className={styles.replyPreviewAvatarImage} />
               ) : (
                 <span>{postAuthor?.[0]}</span>
               )}
-            </div>
+            </button>
             <div className={styles.replyPreviewContent}>
               <div className={styles.replyPreviewMeta}>
                 <span className={styles.replyPreviewAuthor}>{postAuthor}</span>
@@ -187,6 +199,7 @@ export default function ReplyModal({ isOpen, onClose, post }) {
                   disabled={!text.trim()}
                   onClick={() => {
                     setText("");
+                    onSubmit?.();
                     onClose?.();
                   }}
                 >

@@ -55,6 +55,7 @@ export default function Post({
   const [showViewerComments, setShowViewerComments] = useState(false);
   const [mediaPlaybackState, setMediaPlaybackState] = useState({});
   const [isReplyModalOpen, setIsReplyModalOpen] = useState(false);
+  const [hasReplied, setHasReplied] = useState(false);
   // Normalizamos el contenido del avatar para que soporte imágenes reales y
   // conserve las iniciales como alternativa accesible.
   const authorInitials =
@@ -152,6 +153,10 @@ export default function Post({
 
   const handleCloseReplyModal = () => {
     setIsReplyModalOpen(false);
+  };
+
+  const handleReplySubmit = () => {
+    setHasReplied(true);
   };
 
   const handleNavigateMedia = (direction) => {
@@ -360,7 +365,12 @@ export default function Post({
             <time dateTime={safePost.postedAt}>{formatAbsoluteTime(safePost.postedAt)}</time>
           </div>
         ) : null}
-        <PostActions post={safePost} stats={safePost.stats} onReply={handleOpenReply} />
+        <PostActions
+          post={safePost}
+          stats={safePost.stats}
+          onReply={handleOpenReply}
+          replyActive={hasReplied}
+        />
         {showComments ? (
           <PostComments
             comments={orderedComments ?? safePost.comments ?? []}
@@ -392,6 +402,7 @@ export default function Post({
           onPrevious={() => handleNavigateMedia(-1)}
           onOpenProfile={handleOpenProfile}
           onReply={handleOpenReply}
+          replyActive={hasReplied}
           mediaPlaybackState={mediaPlaybackState}
           onMediaPlaybackStateChange={updateMediaPlaybackState}
           commentComposerProps={{
@@ -412,7 +423,13 @@ export default function Post({
           }}
         />
       ) : null}
-      <ReplyModal isOpen={isReplyModalOpen} onClose={handleCloseReplyModal} post={safePost} />
+      <ReplyModal
+        isOpen={isReplyModalOpen}
+        onClose={handleCloseReplyModal}
+        onSubmit={handleReplySubmit}
+        onOpenProfile={handleOpenProfile}
+        post={safePost}
+      />
     </article>
   );
 }
