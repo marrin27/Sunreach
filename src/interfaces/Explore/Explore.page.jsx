@@ -39,6 +39,7 @@ export default function ExplorePage({
   onOpenProfile,
   initialActiveTab = "para-ti",
   initialScrollTop = 0,
+  initialSearchState = null,
   onRememberState,
   isProfileNavActive = false,
   pendingSearchQuery = null,
@@ -440,6 +441,10 @@ export default function ExplorePage({
         activeSection={activeSection}
         searchValue={searchInputValue}
         submittedQuery={submittedQuery}
+        initialActiveTab={initialSearchState?.activeTab}
+        initialScrollTop={initialSearchState?.scrollTop}
+        initialSelectedPostId={initialSearchState?.selectedPostId}
+        initialSearchQuery={initialSearchState?.searchQuery}
         onSearchValueChange={setSearchInputValue}
         onSubmitSearch={handleSearchSubmit}
         onBack={handleCloseSearch}

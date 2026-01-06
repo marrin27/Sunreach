@@ -34,6 +34,10 @@ export default function SearchResultsView({
   activeSection,
   searchValue,
   submittedQuery,
+  initialActiveTab = "top",
+  initialScrollTop = 0,
+  initialSelectedPostId = null,
+  initialSearchQuery = "",
   onSearchValueChange,
   onSubmitSearch,
   onBack,
@@ -43,13 +47,15 @@ export default function SearchResultsView({
   onOpenProfile,
 }) {
   // Controla qué pestaña de resultados está activa (Top, Recientes o Personas).
-  const [activeTab, setActiveTab] = useState("top");
+  const [activeTab, setActiveTab] = useState(initialActiveTab);
   // Referencia al contenedor desplazable para recordar la posición actual del listado.
   const resultsScrollRef = useRef(null);
   const contentRegionRef = useRef(null);
-  const latestScrollTopRef = useRef(0);
+  const latestScrollTopRef = useRef(initialScrollTop ?? 0);
   // Identificador de la publicación que se está consultando en detalle.
-  const [selectedPostId, setSelectedPostId] = useState(null);
+  const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
+  const restoredQueryRef = useRef(initialSearchQuery || null);
+  const initialStateAppliedRef = useRef(false);
 
   // Recupera el bloque de datos ficticios asociado a la pestaña actual.
   const activeResultSet = useMemo(
@@ -86,9 +92,26 @@ export default function SearchResultsView({
 
   // Siempre que cambie el texto confirmado volvemos a la pestaña principal.
   useEffect(() => {
+    if (!initialStateAppliedRef.current && restoredQueryRef.current === submittedQuery) {
+      initialStateAppliedRef.current = true;
+      restoredQueryRef.current = null;
+      return;
+    }
+
     setActiveTab("top");
     setSelectedPostId(null);
   }, [submittedQuery]);
+
+  useEffect(() => {
+    if (initialStateAppliedRef.current) {
+      return;
+    }
+
+    setActiveTab(initialActiveTab);
+    setSelectedPostId(initialSelectedPostId);
+    latestScrollTopRef.current = initialScrollTop ?? 0;
+    initialStateAppliedRef.current = true;
+  }, [initialActiveTab, initialScrollTop, initialSelectedPostId]);
 
   useEffect(() => {
     if (!selectedPostId) {
@@ -170,9 +193,23 @@ export default function SearchResultsView({
         return;
       }
 
-      onOpenProfile(profileData);
+      const node = resultsScrollRef.current;
+      const snapshot = {
+        activeTab,
+        scrollTop: node?.scrollTop ?? latestScrollTopRef.current ?? 0,
+        selectedPostId,
+        searchQuery: submittedQuery,
+      };
+      latestScrollTopRef.current = snapshot.scrollTop;
+
+      onOpenProfile(profileData, {
+        originView: "explore-search",
+        originSection: "Explorar",
+        stateSnapshot: snapshot,
+        searchQuery: submittedQuery,
+      });
     },
-    [onOpenProfile]
+    [activeTab, onOpenProfile, selectedPostId, submittedQuery]
   );
 
   const handleNavigate = (label) => {
