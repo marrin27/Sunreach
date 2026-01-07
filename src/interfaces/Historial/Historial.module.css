@@ -428,3 +428,8 @@
 .asideSearch {
   margin-bottom: 0;
 }
+
+.historyDetailPanel {
+  flex: 1;
+  min-height: 0;
+}

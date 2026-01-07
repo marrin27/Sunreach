@@ -647,18 +647,17 @@ export default function HistorialPage({
             <section className={styles.historyMain} aria-label="Actividad reciente">
               <div className={styles.historyScrollArea} ref={scrollContainerRef}>
                 {selectedPost ? (
-                  <div className={styles.historyDetail}>
-                    <PostDetailPanel
-                      post={selectedPost}
-                      onBack={handleClosePostDetail}
-                      backButtonAriaLabel="Volver al historial"
-                      onOpenProfile={handleOpenProfile}
-                      postComponentProps={{
-                        initialCommentId: selectedCommentId,
-                      }}
-                      visibilityRootRef={contentRegionRef}
-                    />
-                  </div>
+                  <PostDetailPanel
+                    className={styles.historyDetailPanel}
+                    post={selectedPost}
+                    onBack={handleClosePostDetail}
+                    backButtonAriaLabel="Volver al historial"
+                    onOpenProfile={handleOpenProfile}
+                    postComponentProps={{
+                      initialCommentId: selectedCommentId,
+                    }}
+                    visibilityRootRef={contentRegionRef}
+                  />
                 ) : (
                   <>
                     <div className={styles.historySticky}>
