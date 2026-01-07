@@ -72,14 +72,23 @@ export default function ExplorePage({
     activeTab: initialActiveTab,
     scrollTop: initialScrollTop,
   });
+  const pendingRestoreScrollRef = useRef(initialScrollTop ?? 0);
+  const didRestoreScrollRef = useRef(false);
+  const didHydrateTabRef = useRef(false);
+  const didRememberRef = useRef(false);
   // Referencia al contenedor con scroll para poder guardar y restaurar la
   // posición cuando se abandona la vista hacia un detalle y se regresa después.
   const scrollContainerRef = useRef(null);
 
   // Sincronizamos la pestaña activa si la vista recibe un estado recordado.
   useEffect(() => {
+    if (didHydrateTabRef.current) {
+      return;
+    }
+
     setActiveTab(initialActiveTab);
     latestStateRef.current.activeTab = initialActiveTab;
+    didHydrateTabRef.current = true;
   }, [initialActiveTab]);
 
   // Alineamos el registro del scroll cada vez que cambia la pestaña en ejecución.
@@ -95,11 +104,15 @@ export default function ExplorePage({
     }
 
     const handleScroll = () => {
-      latestStateRef.current.scrollTop = node.scrollTop;
+      const currentScrollTop = node.scrollTop;
+      latestStateRef.current.scrollTop = currentScrollTop;
+      pendingRestoreScrollRef.current = currentScrollTop;
     };
 
     node.addEventListener("scroll", handleScroll, { passive: true });
-    latestStateRef.current.scrollTop = node.scrollTop;
+    const currentScrollTop = node.scrollTop;
+    latestStateRef.current.scrollTop = currentScrollTop;
+    pendingRestoreScrollRef.current = currentScrollTop;
 
     return () => {
       node.removeEventListener("scroll", handleScroll);
@@ -120,7 +133,7 @@ export default function ExplorePage({
   // Permite compartir con la aplicación el punto exacto del listado para que
   // pueda restaurarse al regresar desde un detalle o desde otra sección.
   const rememberExploreState = useCallback(
-    (overrides = {}) => {
+    (overrides = {}, options = {}) => {
       const node = scrollContainerRef.current;
       const currentScrollTop = node?.scrollTop ?? latestStateRef.current.scrollTop ?? 0;
       const stateSnapshot = {
@@ -130,6 +143,10 @@ export default function ExplorePage({
       };
 
       latestStateRef.current = stateSnapshot;
+      pendingRestoreScrollRef.current = stateSnapshot.scrollTop;
+      if (options.markRemembered) {
+        didRememberRef.current = true;
+      }
       onRememberState?.(stateSnapshot);
       return stateSnapshot;
     },
@@ -139,9 +156,28 @@ export default function ExplorePage({
   // Guardamos el último estado visible justo antes de desmontar la vista.
   useEffect(() => {
     return () => {
+      if (didRememberRef.current) {
+        return;
+      }
+
       rememberExploreState();
     };
   }, [rememberExploreState]);
+
+  useEffect(() => {
+    if (didRestoreScrollRef.current) {
+      return;
+    }
+
+    const nextScrollTop = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
+    pendingRestoreScrollRef.current = nextScrollTop;
+  }, [initialScrollTop]);
+
+  useEffect(() => {
+    if (isSearchActive) {
+      didRestoreScrollRef.current = false;
+    }
+  }, [isSearchActive]);
 
   // Cuando la vista vuelve a mostrarse aseguramos que el scroll regrese a la
   // posición recordada sin animaciones, evitando saltos perceptibles.
@@ -155,11 +191,16 @@ export default function ExplorePage({
       return undefined;
     }
 
-    const targetScrollTop = initialScrollTop ?? 0;
+    if (didRestoreScrollRef.current) {
+      return undefined;
+    }
+
+    const targetScrollTop = pendingRestoreScrollRef.current ?? 0;
     const currentScrollTop = node.scrollTop ?? 0;
 
     if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
       latestStateRef.current.scrollTop = currentScrollTop;
+      didRestoreScrollRef.current = true;
       return undefined;
     }
 
@@ -169,9 +210,10 @@ export default function ExplorePage({
     node.scrollTop = targetScrollTop;
     node.style.scrollBehavior = previousBehavior;
     latestStateRef.current.scrollTop = node.scrollTop ?? targetScrollTop;
+    didRestoreScrollRef.current = true;
 
     return undefined;
-  }, [initialScrollTop, isSearchActive]);
+  }, [isSearchActive]);
 
   // Seleccionamos la línea temporal correspondiente a la pestaña activa.
   const activeTimeline = useMemo(
@@ -253,6 +295,7 @@ export default function ExplorePage({
       }
 
       const snapshot = rememberExploreState();
+      didRememberRef.current = true;
       onOpenProfile(profileData, {
         originView: "explore",
         originSection: "Explorar",
@@ -275,6 +318,7 @@ export default function ExplorePage({
       return;
     }
 
+    rememberExploreState({}, { markRemembered: true });
     onNavigateSection?.(label);
   };
 
@@ -284,6 +328,7 @@ export default function ExplorePage({
 
   const handleAddNews = () => {
     const snapshot = rememberExploreState();
+    didRememberRef.current = true;
     const requestOptions = {
       originView: "explore",
       originSection: "Explorar",

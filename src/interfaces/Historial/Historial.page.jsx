@@ -109,24 +109,54 @@ export default function HistorialPage({
   const contentRegionRef = useRef(null);
   // Registro de la última posición de scroll conocida para restaurarla.
   const latestScrollTopRef = useRef(initialScrollTop ?? 0);
+  const pendingScrollTopRef = useRef(initialScrollTop ?? 0);
+  const didRestoreScrollRef = useRef(false);
+  const didRememberRef = useRef(false);
+  const didHydrateTabRef = useRef(false);
+  const didHydrateSelectedPostRef = useRef(false);
+  const didHydrateSelectedCommentRef = useRef(false);
   // Tendencias destacadas reutilizadas desde la portada de Explorar.
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
 
   // Sincroniza la pestaña activa si la navegación externa aporta un estado previo.
   useEffect(() => {
+    if (didHydrateTabRef.current) {
+      return;
+    }
+
     const normalizedInitialTab = initialActiveTab ?? "posts";
     setActiveTab((previousTab) =>
       previousTab === normalizedInitialTab ? previousTab : normalizedInitialTab
     );
+    didHydrateTabRef.current = true;
   }, [initialActiveTab]);
 
-useEffect(() => {
-  if (initialSelectedPostId == null) return;
-  setSelectedPostId((current) => (current == null ? initialSelectedPostId : current));
-}, [initialSelectedPostId]);
+  useEffect(() => {
+    if (didHydrateSelectedPostRef.current) {
+      return;
+    }
+
+    if (initialSelectedPostId == null) {
+      return;
+    }
+
+    setSelectedPostId((current) =>
+      current == null ? initialSelectedPostId : current
+    );
+    didHydrateSelectedPostRef.current = true;
+  }, [initialSelectedPostId]);
 
   useEffect(() => {
+    if (didHydrateSelectedCommentRef.current) {
+      return;
+    }
+
+    if (initialSelectedCommentId == null) {
+      return;
+    }
+
     setSelectedCommentId(initialSelectedCommentId ?? null);
+    didHydrateSelectedCommentRef.current = true;
   }, [initialSelectedCommentId]);
 
   // Restaura la posición del scroll cuando se monta la vista con historial previo.
@@ -136,11 +166,16 @@ useEffect(() => {
       return undefined;
     }
 
-    const targetScrollTop = initialScrollTop ?? 0;
+    if (didRestoreScrollRef.current) {
+      return undefined;
+    }
+
+    const targetScrollTop = pendingScrollTopRef.current ?? 0;
     const currentScrollTop = node.scrollTop ?? 0;
 
     if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
       latestScrollTopRef.current = currentScrollTop;
+      didRestoreScrollRef.current = true;
       return undefined;
     }
 
@@ -149,9 +184,10 @@ useEffect(() => {
     node.scrollTop = targetScrollTop;
     node.style.scrollBehavior = previousBehavior;
     latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
+    didRestoreScrollRef.current = true;
 
     return undefined;
-  }, [initialScrollTop]);
+  }, []);
 
   // Actualiza la posición almacenada cada vez que la persona usuaria desplaza el listado.
   useEffect(() => {
@@ -161,15 +197,28 @@ useEffect(() => {
     }
 
     const handleScroll = () => {
-      latestScrollTopRef.current = node.scrollTop ?? 0;
+      const currentScrollTop = node.scrollTop ?? 0;
+      latestScrollTopRef.current = currentScrollTop;
+      pendingScrollTopRef.current = currentScrollTop;
     };
 
     node.addEventListener("scroll", handleScroll, { passive: true });
-    latestScrollTopRef.current = node.scrollTop ?? initialScrollTop ?? 0;
+    const currentScrollTop = node.scrollTop ?? pendingScrollTopRef.current ?? 0;
+    latestScrollTopRef.current = currentScrollTop;
+    pendingScrollTopRef.current = currentScrollTop;
 
     return () => {
       node.removeEventListener("scroll", handleScroll);
     };
+  }, []);
+
+  useEffect(() => {
+    if (didRestoreScrollRef.current) {
+      return;
+    }
+
+    const nextScrollTop = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
+    pendingScrollTopRef.current = nextScrollTop;
   }, [initialScrollTop]);
 
   // Genera una instantánea del estado visible para restaurarlo al volver a la vista.
@@ -186,6 +235,7 @@ useEffect(() => {
       };
 
       latestScrollTopRef.current = snapshot.scrollTop;
+      pendingScrollTopRef.current = snapshot.scrollTop;
       return snapshot;
     },
     [activeTab, selectedCommentId, selectedPostId]
@@ -203,6 +253,10 @@ useEffect(() => {
   // Registra el último estado antes de desmontar la vista.
   useEffect(() => {
     return () => {
+      if (didRememberRef.current) {
+        return;
+      }
+
       if (typeof onRememberState === "function") {
         onRememberState(buildHistorySnapshot());
       }
@@ -309,6 +363,7 @@ useEffect(() => {
   // Navega a otra sección desde el sidebar conservando el contexto actual.
   const handleNavigate = (section) => {
     const snapshot = buildHistorySnapshot();
+    didRememberRef.current = true;
     onRememberState?.(snapshot);
     onNavigateSection?.(section);
   };
@@ -316,6 +371,7 @@ useEffect(() => {
   // Solicita abrir el compositor global guardando la posición actual.
   const handleAddNews = () => {
     const snapshot = buildHistorySnapshot();
+    didRememberRef.current = true;
     onRememberState?.(snapshot);
     onRequestAddNews?.({
       originView: "history",
@@ -325,6 +381,7 @@ useEffect(() => {
   };
 
   const handleLogout = () => {
+    didRememberRef.current = true;
     onLogout?.();
   };
 
@@ -336,6 +393,7 @@ useEffect(() => {
 
     const resolvedProfile = getProfileByHandle(profile.handle, profile) ?? profile;
     const snapshot = buildHistorySnapshot();
+    didRememberRef.current = true;
     onRememberState?.(snapshot);
     onOpenProfile?.(
       {
@@ -355,6 +413,7 @@ useEffect(() => {
   // Propaga búsquedas realizadas desde el aside para abrir la vista de resultados globales.
   const handleAsideSearchSubmit = (query) => {
     const snapshot = buildHistorySnapshot();
+    didRememberRef.current = true;
     onRememberState?.(snapshot);
     onSubmitGlobalSearch?.(query, {
       originView: "history",

@@ -73,6 +73,10 @@ export default function ProfilePage({
   // posición cuando se regresa desde otra vista.
   const scrollContainerRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop);
+  const pendingScrollTopRef = useRef(initialScrollTop ?? 0);
+  const didRestoreScrollRef = useRef(false);
+  const didRememberRef = useRef(false);
+  const didHydrateSelectedPostRef = useRef(false);
   const [searchValue, setSearchValue] = useState("");
   // Identificador de la publicación cuyo detalle se está consultando dentro del perfil.
   const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
@@ -107,6 +111,12 @@ export default function ProfilePage({
     () => normalizeProfileHandle(profileHandle, fallbackProfile?.handle ?? CURRENT_PROFILE_HANDLE),
     [profileHandle, fallbackProfile]
   );
+
+  useEffect(() => {
+    didHydrateSelectedPostRef.current = false;
+    didRestoreScrollRef.current = false;
+    pendingScrollTopRef.current = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
+  }, [initialScrollTop, normalizedHandle]);
 
   // Resolvemos el perfil a partir del registro compartido combinando los datos
   // enriquecidos con la información mínima de respaldo recibida de la vista origen.
@@ -531,7 +541,12 @@ export default function ProfilePage({
   }, [isUnfollowConfirmOpen]);
 
   useEffect(() => {
-    latestScrollTopRef.current = initialScrollTop;
+    if (didRestoreScrollRef.current) {
+      return;
+    }
+
+    const nextScrollTop = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
+    pendingScrollTopRef.current = nextScrollTop;
   }, [initialScrollTop]);
 
   // Guarda la posición actual para que la app pueda restaurarla al volver desde
@@ -546,6 +561,7 @@ export default function ProfilePage({
       };
 
       latestScrollTopRef.current = snapshot.scrollTop;
+      pendingScrollTopRef.current = snapshot.scrollTop;
       onRememberState?.(snapshot);
       return snapshot;
     },
@@ -555,14 +571,28 @@ export default function ProfilePage({
   // Al desmontar la vista notificamos a la aplicación el último estado visible.
   useEffect(() => {
     return () => {
+      if (didRememberRef.current) {
+        return;
+      }
+
       rememberProfileState();
     };
   }, [rememberProfileState]);
 
-useEffect(() => {
-  if (initialSelectedPostId == null) return;
-  setSelectedPostId((current) => (current == null ? initialSelectedPostId : current));
-}, [initialSelectedPostId]);
+  useEffect(() => {
+    if (didHydrateSelectedPostRef.current) {
+      return;
+    }
+
+    if (initialSelectedPostId == null) {
+      return;
+    }
+
+    setSelectedPostId((current) =>
+      current == null ? initialSelectedPostId : current
+    );
+    didHydrateSelectedPostRef.current = true;
+  }, [initialSelectedPostId]);
 
   // Seguimos el desplazamiento interno para mantener el valor actualizado.
   useEffect(() => {
@@ -576,11 +606,15 @@ useEffect(() => {
     }
 
     const handleScroll = () => {
-      latestScrollTopRef.current = node.scrollTop;
+      const currentScrollTop = node.scrollTop;
+      latestScrollTopRef.current = currentScrollTop;
+      pendingScrollTopRef.current = currentScrollTop;
     };
 
     node.addEventListener("scroll", handleScroll, { passive: true });
-    latestScrollTopRef.current = node.scrollTop ?? latestScrollTopRef.current ?? 0;
+    const currentScrollTop = node.scrollTop ?? latestScrollTopRef.current ?? 0;
+    latestScrollTopRef.current = currentScrollTop;
+    pendingScrollTopRef.current = currentScrollTop;
 
     return () => {
       node.removeEventListener("scroll", handleScroll);
@@ -591,6 +625,7 @@ useEffect(() => {
   // la vista vuelve a ser visible.
   useLayoutEffect(() => {
     if (isDetailOpen) {
+      didRestoreScrollRef.current = false;
       return undefined;
     }
 
@@ -599,11 +634,16 @@ useEffect(() => {
       return undefined;
     }
 
-    const targetScrollTop = initialScrollTop ?? 0;
+    if (didRestoreScrollRef.current) {
+      return undefined;
+    }
+
+    const targetScrollTop = pendingScrollTopRef.current ?? 0;
     const currentScrollTop = node.scrollTop ?? 0;
 
     if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
       latestScrollTopRef.current = currentScrollTop;
+      didRestoreScrollRef.current = true;
       return undefined;
     }
 
@@ -612,9 +652,10 @@ useEffect(() => {
     node.scrollTop = targetScrollTop;
     node.style.scrollBehavior = previousBehavior;
     latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
+    didRestoreScrollRef.current = true;
 
     return undefined;
-  }, [initialScrollTop, normalizedHandle, isDetailOpen]);
+  }, [normalizedHandle, isDetailOpen]);
 
   const handleProfileOpen = useCallback(
     (profileData) => {
@@ -623,6 +664,7 @@ useEffect(() => {
       }
 
       const snapshot = rememberProfileState();
+      didRememberRef.current = true;
       onOpenProfile(profileData, {
         originView: `profile:${normalizedHandle}`,
         stateSnapshot: snapshot,
@@ -651,6 +693,7 @@ useEffect(() => {
       }
 
       rememberProfileState();
+      didRememberRef.current = true;
       onNavigateSection?.(label);
     },
     [handleProfileOpen, rememberProfileState, onNavigateSection, profile]
@@ -660,6 +703,7 @@ useEffect(() => {
   // disparando el mismo callback que el resto de vistas.
   const handleAddNews = useCallback(() => {
     const snapshot = rememberProfileState();
+    didRememberRef.current = true;
     onRequestAddNews?.({
       originView: `profile:${normalizedHandle}`,
       originSection: "Perfil",
@@ -679,6 +723,7 @@ useEffect(() => {
   const handleAsideSearchSubmit = useCallback(
     (query) => {
       const snapshot = rememberProfileState();
+      didRememberRef.current = true;
       onSubmitGlobalSearch?.(query, {
         originView: `profile:${normalizedHandle}`,
         originSection: "Perfil",
@@ -699,6 +744,7 @@ useEffect(() => {
   // Botón de regreso que devuelve a la sección origen restaurando la posición.
   const handleBackClick = useCallback(() => {
     rememberProfileState();
+    didRememberRef.current = true;
     onCloseProfile?.();
   }, [rememberProfileState, onCloseProfile]);
 
