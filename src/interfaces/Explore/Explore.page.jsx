@@ -41,6 +41,7 @@ export default function ExplorePage({
   initialScrollTop = 0,
   initialSearchState = null,
   onRememberState,
+  onRememberSearchState,
   isProfileNavActive = false,
   pendingSearchQuery = null,
   onPendingSearchHandled,
@@ -445,6 +446,7 @@ export default function ExplorePage({
         initialScrollTop={initialSearchState?.scrollTop}
         initialSelectedPostId={initialSearchState?.selectedPostId}
         initialSearchQuery={initialSearchState?.searchQuery}
+        onRememberState={onRememberSearchState}
         onSearchValueChange={setSearchInputValue}
         onSubmitSearch={handleSearchSubmit}
         onBack={handleCloseSearch}

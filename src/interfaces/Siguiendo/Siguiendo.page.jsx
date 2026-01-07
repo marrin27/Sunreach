@@ -275,6 +275,7 @@ export default function SiguiendoPage({
     }
 
     const resolvedProfile = getProfileByHandle(profile.handle, profile) ?? profile;
+    const snapshot = rememberFollowingState();
     onOpenProfile?.(
       {
         id: resolvedProfile.id ?? resolvedProfile.handle ?? profile.id,
@@ -284,7 +285,7 @@ export default function SiguiendoPage({
       {
         originSection: "Siguiendo",
         originView: "following",
-        stateSnapshot: { scrollTop: latestScrollTopRef.current ?? 0 },
+        stateSnapshot: snapshot,
       }
     );
   };

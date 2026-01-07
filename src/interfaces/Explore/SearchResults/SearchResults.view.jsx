@@ -38,6 +38,7 @@ export default function SearchResultsView({
   initialScrollTop = 0,
   initialSelectedPostId = null,
   initialSearchQuery = "",
+  onRememberState,
   onSearchValueChange,
   onSubmitSearch,
   onBack,
@@ -112,6 +113,35 @@ export default function SearchResultsView({
     latestScrollTopRef.current = initialScrollTop ?? 0;
     initialStateAppliedRef.current = true;
   }, [initialActiveTab, initialScrollTop, initialSelectedPostId]);
+
+  const rememberSearchState = useCallback(
+    (overrides = {}) => {
+      const node = resultsScrollRef.current;
+      const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
+      const snapshot = {
+        activeTab,
+        scrollTop: currentScrollTop,
+        selectedPostId,
+        searchQuery: submittedQuery,
+        ...overrides,
+      };
+
+      latestScrollTopRef.current = currentScrollTop;
+      onRememberState?.(snapshot);
+      return snapshot;
+    },
+    [activeTab, onRememberState, selectedPostId, submittedQuery]
+  );
+
+  useEffect(() => {
+    rememberSearchState();
+  }, [rememberSearchState]);
+
+  useEffect(() => {
+    return () => {
+      rememberSearchState();
+    };
+  }, [rememberSearchState]);
 
   useEffect(() => {
     if (!selectedPostId) {
@@ -193,15 +223,7 @@ export default function SearchResultsView({
         return;
       }
 
-      const node = resultsScrollRef.current;
-      const snapshot = {
-        activeTab,
-        scrollTop: node?.scrollTop ?? latestScrollTopRef.current ?? 0,
-        selectedPostId,
-        searchQuery: submittedQuery,
-      };
-      latestScrollTopRef.current = snapshot.scrollTop;
-
+      const snapshot = rememberSearchState();
       onOpenProfile(profileData, {
         originView: "explore-search",
         originSection: "Explorar",
@@ -209,7 +231,7 @@ export default function SearchResultsView({
         searchQuery: submittedQuery,
       });
     },
-    [activeTab, onOpenProfile, selectedPostId, submittedQuery]
+    [onOpenProfile, rememberSearchState, submittedQuery]
   );
 
   const handleNavigate = (label) => {
@@ -219,7 +241,7 @@ export default function SearchResultsView({
       return;
     }
 
-
+    rememberSearchState();
     onNavigateSection?.(label);
   };
 
@@ -228,13 +250,7 @@ export default function SearchResultsView({
   };
 
   const handleAddNews = () => {
-    const node = resultsScrollRef.current;
-    const snapshot = {
-      scrollTop: node?.scrollTop ?? latestScrollTopRef.current ?? 0,
-      activeTab,
-    };
-    latestScrollTopRef.current = snapshot.scrollTop;
-
+    const snapshot = rememberSearchState();
     onRequestAddNews?.({
       originView: "explore",
       originSection: "Explorar",
@@ -249,8 +265,7 @@ export default function SearchResultsView({
     }
 
     // Congelamos la posición actual antes de mostrar el panel de detalle.
-    latestScrollTopRef.current =
-      resultsScrollRef.current?.scrollTop ?? latestScrollTopRef.current;
+    rememberSearchState();
     setSelectedPostId(post.id);
   };
 
