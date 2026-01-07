@@ -119,21 +119,23 @@ export function PostMediaViewer({
       return (
         <div className={styles.mediaFrame}>
           {mediaCounter}
-          <PostVideoPlayer
-            key={currentItem.id || currentItem.url}
-            source={currentItem.url}
-            poster={currentItem.poster}
-            alt={currentItem.alt || "Video de la publicación"}
-            onExpand={handleClose}
-            variant="viewer"
-            initialTime={currentPlaybackState.time}
-            shouldPlay={currentPlaybackState.isPlaying}
-            onTimeSync={(time) => syncPlaybackState({ time })}
-            onPlayStateChange={(isPlaying) => syncPlaybackState({ isPlaying })}
-            onVideoElement={(videoElement) => {
-              videoElementRef.current = videoElement;
-            }}
-          />
+          <div className={styles.mediaContent}>
+            <PostVideoPlayer
+              key={currentItem.id || currentItem.url}
+              source={currentItem.url}
+              poster={currentItem.poster}
+              alt={currentItem.alt || "Video de la publicación"}
+              onExpand={handleClose}
+              variant="viewer"
+              initialTime={currentPlaybackState.time}
+              shouldPlay={currentPlaybackState.isPlaying}
+              onTimeSync={(time) => syncPlaybackState({ time })}
+              onPlayStateChange={(isPlaying) => syncPlaybackState({ isPlaying })}
+              onVideoElement={(videoElement) => {
+                videoElementRef.current = videoElement;
+              }}
+            />
+          </div>
         </div>
       );
     }
@@ -141,11 +143,13 @@ export function PostMediaViewer({
     return (
       <div className={styles.mediaFrame}>
         {mediaCounter}
-        <img
-          src={currentItem.url}
-          alt={currentItem.alt || "Contenido visual de la publicación"}
-          className={styles.mediaImage}
-        />
+        <div className={styles.mediaContent}>
+          <img
+            src={currentItem.url}
+            alt={currentItem.alt || "Contenido visual de la publicación"}
+            className={styles.mediaImage}
+          />
+        </div>
       </div>
     );
   };
@@ -312,7 +316,19 @@ export function PostMediaViewer({
             </button>
           ) : null}
 
-          {renderMedia()}
+          <div className={styles.mediaStage}>
+            {renderMedia()}
+
+            <div className={actionsBarClassName}>
+              <PostActions
+                post={post}
+                stats={post.stats}
+                onReply={onReply}
+                replyActive={replyActive}
+                showSave={false}
+              />
+            </div>
+          </div>
 
           {totalMedia > 1 ? (
             <button
@@ -324,16 +340,6 @@ export function PostMediaViewer({
               <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </button>
           ) : null}
-
-          <div className={actionsBarClassName}>
-            <PostActions
-              post={post}
-              stats={post.stats}
-              onReply={onReply}
-              replyActive={replyActive}
-              showSave={false}
-            />
-          </div>
         </div>
 
         {showComments ? (
