@@ -199,6 +199,10 @@ export default function HomePage({
   // Referencia al contenedor desplazable principal para recordar la posición de lectura.
   const scrollContainerRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop);
+
+  const didRestoreInitialScrollRef = useRef(false);
+  const pendingInitialScrollTopRef = useRef(initialScrollTop ?? 0);
+
   // Actualiza el borrador de un contexto concreto fusionando los cambios recibidos.
   const updateComposerDraft = useCallback((context, recipe) => {
     setComposerDrafts((previous) => {
@@ -292,10 +296,14 @@ export default function HomePage({
     });
   }, [posts, activeSubscriptionId]);
 
-  // Mantiene la posición conocida alineada con la prop inicial cada vez que se actualiza.
-  useEffect(() => {
-    latestScrollTopRef.current = initialScrollTop;
-  }, [initialScrollTop]);
+    useEffect(() => {
+      // Solo capturamos el initialScrollTop mientras NO hayamos restaurado todavía.
+      if (didRestoreInitialScrollRef.current) return;
+
+      const next = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
+      pendingInitialScrollTopRef.current = next;
+    }, [initialScrollTop]);
+
 
   // Construye un snapshot reutilizable de la posición y permite almacenarlo en la app.
   const rememberHomeState = useCallback(
@@ -315,16 +323,11 @@ export default function HomePage({
     [onRememberState, selectedPostId]
   );
 
-  // Guarda la última posición conocida al desmontar la portada.
-  useEffect(() => {
-    return () => {
-      rememberHomeState();
-    };
-  }, [rememberHomeState]);
 
-  useEffect(() => {
-    setSelectedPostId(initialSelectedPostId ?? null);
-  }, [initialSelectedPostId]);
+useEffect(() => {
+  if (initialSelectedPostId == null) return;
+  setSelectedPostId((current) => (current == null ? initialSelectedPostId : current));
+}, [initialSelectedPostId]);
 
   // Centraliza la navegación hacia la vista de perfil conservando la posición actual.
   const handleProfileOpen = useCallback(
@@ -372,33 +375,31 @@ export default function HomePage({
 
   // Restaura la posición almacenada cada vez que la cronología vuelve a estar visible.
   useLayoutEffect(() => {
-    if (!shouldRenderFullLayout || selectedPost) {
-      return undefined;
-    }
+  if (!shouldRenderFullLayout || selectedPost) return;
+  const node = scrollContainerRef.current;
+  if (!node) return;
 
-    const node = scrollContainerRef.current;
-    if (!node) {
-      return undefined;
-    }
+  // ✅ Solo restauramos una vez por montaje
+  if (didRestoreInitialScrollRef.current) return;
 
-    const targetScrollTop = initialScrollTop ?? 0;
-    const currentScrollTop = node.scrollTop ?? 0;
+  const targetScrollTop = pendingInitialScrollTopRef.current ?? 0;
+  const currentScrollTop = node.scrollTop ?? 0;
 
-    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
-      latestScrollTopRef.current = currentScrollTop;
-      return undefined;
-    }
+  if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
+    latestScrollTopRef.current = currentScrollTop;
+    didRestoreInitialScrollRef.current = true;
+    return;
+  }
 
-    // Restaurar el desplazamiento antes del repintado evita parpadeos perceptibles
-    // cuando se vuelve desde el detalle de una publicación.
-    const previousBehavior = node.style.scrollBehavior;
-    node.style.scrollBehavior = "auto";
-    node.scrollTop = targetScrollTop;
-    node.style.scrollBehavior = previousBehavior;
-    latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
+  const previousBehavior = node.style.scrollBehavior;
+  node.style.scrollBehavior = "auto";
+  node.scrollTop = targetScrollTop;
+  node.style.scrollBehavior = previousBehavior;
 
-    return undefined;
-  }, [initialScrollTop, selectedPost, shouldRenderFullLayout]);
+  latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
+  didRestoreInitialScrollRef.current = true;
+}, [selectedPost, shouldRenderFullLayout]);
+
 
     useEffect(() => {
       if (!shouldRenderFullLayout) {

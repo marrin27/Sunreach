@@ -559,9 +559,10 @@ export default function ProfilePage({
     };
   }, [rememberProfileState]);
 
-  useEffect(() => {
-    setSelectedPostId(initialSelectedPostId ?? null);
-  }, [initialSelectedPostId]);
+useEffect(() => {
+  if (initialSelectedPostId == null) return;
+  setSelectedPostId((current) => (current == null ? initialSelectedPostId : current));
+}, [initialSelectedPostId]);
 
   // Seguimos el desplazamiento interno para mantener el valor actualizado.
   useEffect(() => {

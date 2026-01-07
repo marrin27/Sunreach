@@ -120,9 +120,10 @@ export default function HistorialPage({
     );
   }, [initialActiveTab]);
 
-  useEffect(() => {
-    setSelectedPostId(initialSelectedPostId ?? null);
-  }, [initialSelectedPostId]);
+useEffect(() => {
+  if (initialSelectedPostId == null) return;
+  setSelectedPostId((current) => (current == null ? initialSelectedPostId : current));
+}, [initialSelectedPostId]);
 
   useEffect(() => {
     setSelectedCommentId(initialSelectedCommentId ?? null);
