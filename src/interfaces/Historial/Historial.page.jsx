@@ -652,8 +652,8 @@ export default function HistorialPage({
                       post={selectedPost}
                       onBack={handleClosePostDetail}
                       backButtonAriaLabel="Volver al historial"
+                      onOpenProfile={handleOpenProfile}
                       postComponentProps={{
-                        onOpenProfile: handleOpenProfile,
                         initialCommentId: selectedCommentId,
                       }}
                       visibilityRootRef={contentRegionRef}

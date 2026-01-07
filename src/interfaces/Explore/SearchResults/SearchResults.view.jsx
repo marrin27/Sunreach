@@ -381,7 +381,7 @@ export default function SearchResultsView({
                       className={styles.resultsDetail}
                       onBack={handleClosePostDetail}
                       backButtonAriaLabel="Volver a los resultados"
-                      postComponentProps={{ onOpenProfile: handleProfileOpen }}
+                      onOpenProfile={handleProfileOpen}
                       visibilityRootRef={contentRegionRef}
                     />
                   ) : null}
