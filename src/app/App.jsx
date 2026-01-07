@@ -302,6 +302,13 @@ export default function App() {
     [rememberViewState]
   );
 
+  const handleRememberExploreSearchState = useCallback(
+    (stateSnapshot) => {
+      rememberViewState("explore-search", stateSnapshot);
+    },
+    [rememberViewState]
+  );
+
   const handleOpenProfile = useCallback(
     (profileInput, options = {}) => {
       if (!profileInput) {
@@ -705,6 +712,7 @@ export default function App() {
           initialScrollTop={exploreViewState.scrollTop}
           initialSearchState={exploreSearchViewState}
           onRememberState={handleRememberExploreState}
+          onRememberSearchState={handleRememberExploreSearchState}
           pendingSearchQuery={pendingSearchQuery}
           onPendingSearchHandled={handlePendingSearchHandled}
           onExitSearch={handleExploreSearchExit}
