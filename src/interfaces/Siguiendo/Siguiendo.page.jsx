@@ -18,6 +18,7 @@ import { FOLLOWING_PROFILES } from "../../shared/data/following";
 import { FOLLOWING_SUGGESTIONS } from "./Siguiendo.data";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import { LIMITS } from "../../shared/config/constants";
+import { getProfileByHandle } from "../../shared/data/profiles";
 
 export default function SiguiendoPage({
   activeSection,
@@ -32,6 +33,9 @@ export default function SiguiendoPage({
 }) {
   const scrollContainerRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop ?? 0);
+  const pendingScrollTopRef = useRef(initialScrollTop ?? 0);
+  const didRestoreScrollRef = useRef(false);
+  const didRememberRef = useRef(false);
   // Temporizadores dedicados a los efectos visuales de los controles de cada
   // perfil. Se limpian manualmente para evitar fugas al desmontar la vista.
   const effectTimeoutsRef = useRef(new Map());
@@ -44,11 +48,16 @@ export default function SiguiendoPage({
       return undefined;
     }
 
-    const targetScrollTop = initialScrollTop ?? 0;
+    if (didRestoreScrollRef.current) {
+      return undefined;
+    }
+
+    const targetScrollTop = pendingScrollTopRef.current ?? 0;
     const currentScrollTop = node.scrollTop ?? 0;
 
     if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
       latestScrollTopRef.current = currentScrollTop;
+      didRestoreScrollRef.current = true;
       return undefined;
     }
 
@@ -57,9 +66,10 @@ export default function SiguiendoPage({
     node.scrollTop = targetScrollTop;
     node.style.scrollBehavior = previousBehavior;
     latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
+    didRestoreScrollRef.current = true;
 
     return undefined;
-  }, [initialScrollTop]);
+  }, []);
 
   useEffect(() => {
     const node = scrollContainerRef.current;
@@ -68,15 +78,28 @@ export default function SiguiendoPage({
     }
 
     const handleScroll = () => {
-      latestScrollTopRef.current = node.scrollTop ?? 0;
+      const currentScrollTop = node.scrollTop ?? 0;
+      latestScrollTopRef.current = currentScrollTop;
+      pendingScrollTopRef.current = currentScrollTop;
     };
 
     node.addEventListener("scroll", handleScroll, { passive: true });
-    latestScrollTopRef.current = node.scrollTop ?? initialScrollTop ?? 0;
+    const currentScrollTop = node.scrollTop ?? pendingScrollTopRef.current ?? 0;
+    latestScrollTopRef.current = currentScrollTop;
+    pendingScrollTopRef.current = currentScrollTop;
 
     return () => {
       node.removeEventListener("scroll", handleScroll);
     };
+  }, []);
+
+  useEffect(() => {
+    if (didRestoreScrollRef.current) {
+      return;
+    }
+
+    const nextScrollTop = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
+    pendingScrollTopRef.current = nextScrollTop;
   }, [initialScrollTop]);
 
   const rememberFollowingState = useCallback(
@@ -89,6 +112,7 @@ export default function SiguiendoPage({
       };
 
       latestScrollTopRef.current = currentScrollTop;
+      pendingScrollTopRef.current = currentScrollTop;
       onRememberState?.(snapshot);
       return snapshot;
     },
@@ -97,6 +121,10 @@ export default function SiguiendoPage({
 
   useEffect(() => {
     return () => {
+      if (didRememberRef.current) {
+        return;
+      }
+
       rememberFollowingState();
     };
   }, [rememberFollowingState]);
@@ -164,11 +192,13 @@ export default function SiguiendoPage({
 
   const handleNavigate = (section) => {
     rememberFollowingState();
+    didRememberRef.current = true;
     onNavigateSection?.(section);
   };
 
   const handleAddNews = () => {
     const snapshot = rememberFollowingState();
+    didRememberRef.current = true;
     onRequestAddNews?.({
       originView: "following",
       originSection: "Siguiendo",
@@ -177,12 +207,14 @@ export default function SiguiendoPage({
   };
 
   const handleLogout = () => {
+    didRememberRef.current = true;
     onLogout?.();
   };
 
   // Propaga el término buscado hacia la navegación central para abrir Explorar.
   const handleAsideSearchSubmit = (query) => {
     const snapshot = rememberFollowingState();
+    didRememberRef.current = true;
     onSubmitGlobalSearch?.(query, {
       originView: "following",
       originSection: "Siguiendo",
@@ -273,16 +305,19 @@ export default function SiguiendoPage({
       return;
     }
 
+    const resolvedProfile = getProfileByHandle(profile.handle, profile) ?? profile;
+    const snapshot = rememberFollowingState();
+    didRememberRef.current = true;
     onOpenProfile?.(
       {
-        id: profile.id,
-        displayName: profile.displayName,
-        handle: profile.handle,
+        id: resolvedProfile.id ?? resolvedProfile.handle ?? profile.id,
+        displayName: resolvedProfile.displayName,
+        handle: resolvedProfile.handle,
       },
       {
         originSection: "Siguiendo",
         originView: "following",
-        stateSnapshot: { scrollTop: latestScrollTopRef.current ?? 0 },
+        stateSnapshot: snapshot,
       }
     );
   };

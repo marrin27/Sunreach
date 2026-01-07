@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import IconButton from "../IconButton";
 import styles from "./ReplyModal.module.css";
 import { formatRelativeTime } from "../../shared/utils/date";
+import { getProfileByHandle } from "../../shared/data/profiles";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL = "";
@@ -52,8 +53,10 @@ export default function ReplyModal({ isOpen, onClose, onOpenProfile, onSubmit, p
 
   if (!isOpen) return null;
 
-  const postAuthor = post?.displayName || post?.handle || "Autor";
-  const postAvatar = post?.avatarUrl;
+  const resolvedProfile = getProfileByHandle(post?.handle, post ?? {});
+  const postAuthor = resolvedProfile?.displayName || post?.displayName || post?.handle || "Autor";
+  const postHandle = resolvedProfile?.handle || post?.handle || "";
+  const postAvatar = resolvedProfile?.avatarUrl ?? post?.avatarUrl;
   const postTime = post?.relativeTime ?? (post?.postedAt ? formatRelativeTime(post.postedAt) : "");
   const composerClassName = `${styles.replyComposer} ${isComposerFocused ? styles.replyComposerFocused : ""}`.trim();
   const isDiscussionMode = mode === "discursion";
@@ -77,7 +80,7 @@ export default function ReplyModal({ isOpen, onClose, onOpenProfile, onSubmit, p
               className={`${styles.replyPreviewAvatar} ${styles.replyPreviewAvatarButton}`.trim()}
               onClick={(event) => {
                 event.stopPropagation();
-                onOpenProfile?.(post);
+                onOpenProfile?.(resolvedProfile ?? post);
               }}
               aria-label={`Abrir perfil de ${postAuthor}`}
             >
@@ -90,7 +93,7 @@ export default function ReplyModal({ isOpen, onClose, onOpenProfile, onSubmit, p
             <div className={styles.replyPreviewContent}>
               <div className={styles.replyPreviewMeta}>
                 <span className={styles.replyPreviewAuthor}>{postAuthor}</span>
-                {post?.handle ? <span className={styles.replyPreviewHandle}>{post.handle}</span> : null}
+                {postHandle ? <span className={styles.replyPreviewHandle}>{postHandle}</span> : null}
                 {postTime ? (
                   <>
                     <span aria-hidden="true">·</span>

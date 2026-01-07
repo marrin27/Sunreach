@@ -15,6 +15,28 @@ import {
   normalizeProfileHandle,
 } from "../shared/data/profiles";
 
+// Estados iniciales con los que se recuperan las vistas cuando aún no tienen historial.
+const defaultHomeState = { scrollTop: 0, selectedPostId: null };
+const defaultExploreState = { activeTab: "para-ti", scrollTop: 0 };
+const defaultExploreSearchState = {
+  activeTab: "top",
+  scrollTop: 0,
+  selectedPostId: null,
+  searchQuery: "",
+};
+const defaultFollowingState = { scrollTop: 0 };
+const defaultTrendState = { scrollTop: 0, selectedPostId: null };
+const defaultHistoryState = {
+  activeTab: "posts",
+  scrollTop: 0,
+  selectedPostId: null,
+  selectedCommentId: null,
+};
+const defaultListsState = { scrollTop: 0, activeListId: null, selectedPostId: null };
+// La vista de perfil únicamente necesita recordar la posición del scroll
+// central para restaurarla cuando se navega desde/hacia otras secciones.
+const defaultProfileState = { scrollTop: 0, selectedPostId: null };
+
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(() =>
     Boolean(typeof window !== "undefined" && localStorage.getItem("token"))
@@ -41,17 +63,6 @@ export default function App() {
   const [profileReturnInfo, setProfileReturnInfo] = useState(null);
   // Registro general de estados recordados por vista (scroll, pestañas, filtros…).
   const [viewStateRegistry, setViewStateRegistry] = useState({});
-
-  // Estados iniciales con los que se recuperan las vistas cuando aún no tienen historial.
-  const defaultHomeState = { scrollTop: 0 };
-  const defaultExploreState = { activeTab: "para-ti", scrollTop: 0 };
-  const defaultFollowingState = { scrollTop: 0 };
-  const defaultTrendState = { scrollTop: 0 };
-  const defaultHistoryState = { activeTab: "posts", scrollTop: 0 };
-  const defaultListsState = { scrollTop: 0, activeListId: null, selectedPostId: null };
-  // La vista de perfil únicamente necesita recordar la posición del scroll
-  // central para restaurarla cuando se navega desde/hacia otras secciones.
-  const defaultProfileState = { scrollTop: 0 };
 
   // Permite que cualquier interfaz almacene su posición de scroll, pestañas u
   // otros filtros antes de navegar a otra vista para que se restauren al volver.
@@ -291,6 +302,13 @@ export default function App() {
     [rememberViewState]
   );
 
+  const handleRememberExploreSearchState = useCallback(
+    (stateSnapshot) => {
+      rememberViewState("explore-search", stateSnapshot);
+    },
+    [rememberViewState]
+  );
+
   const handleOpenProfile = useCallback(
     (profileInput, options = {}) => {
       if (!profileInput) {
@@ -305,27 +323,71 @@ export default function App() {
         return;
       }
 
-      const { originView, originSection, stateSnapshot, originProfileHandle } = options;
-      if (originView && stateSnapshot) {
-        rememberViewState(originView, stateSnapshot);
-      }
+      const {
+        originView,
+        originSection,
+        stateSnapshot,
+        originProfileHandle,
+        searchQuery,
+      } = options;
 
       const resolvedOriginSection =
         typeof originSection === "string" && originSection.trim()
           ? originSection
           : activeSection;
+
+      const fallbackOriginViewId = (() => {
+        if (resolvedOriginSection === "Explorar") {
+          return activeTrendId ? `trend-${activeTrendId}` : "explore";
+        }
+
+        if (resolvedOriginSection === "Historial") {
+          return "history";
+        }
+
+        if (resolvedOriginSection === "Siguiendo") {
+          return "following";
+        }
+
+        if (resolvedOriginSection === "Listas") {
+          return "lists";
+        }
+
+        if (resolvedOriginSection === "Perfil") {
+          const profileHandle = normalizeProfileHandle(
+            activeProfileHandle ?? CURRENT_PROFILE_HANDLE,
+            CURRENT_PROFILE_HANDLE
+          );
+          return profileHandle ? `profile:${profileHandle}` : "profile";
+        }
+
+        return "home";
+      })();
+
+      const resolvedOriginViewId =
+        originView ?? fallbackOriginViewId;
+
+      if (resolvedOriginViewId && stateSnapshot) {
+        rememberViewState(resolvedOriginViewId, stateSnapshot);
+      }
       // Cuando un perfil abre a otro perfil relacionado guardamos el identificador
       // original para poder volver exactamente al mismo usuario y restaurar su
       // desplazamiento anterior en lugar de regresar a la vista de inicio.
       const resolvedOriginProfileHandle =
         resolvedOriginSection === "Perfil"
           ? normalizeProfileHandle(
-              originProfileHandle ?? activeProfileHandle ?? CURRENT_PROFILE_HANDLE
+              originProfileHandle ??
+                activeProfileHandle ??
+                resolvedOriginViewId?.replace("profile:", "") ??
+                CURRENT_PROFILE_HANDLE
             )
           : null;
       setProfileReturnInfo({
-        section: resolvedOriginSection,
+        originSection: resolvedOriginSection,
+        originViewId: resolvedOriginViewId,
         profileHandle: resolvedOriginProfileHandle,
+        searchQuery: searchQuery ?? stateSnapshot?.searchQuery ?? null,
+        stateSnapshot: stateSnapshot ?? null,
       });
 
       setActiveSection("Perfil");
@@ -333,24 +395,101 @@ export default function App() {
       setActiveProfileHandle(normalized);
       setProfileFallbackData(profileInput);
     },
-    [rememberViewState, activeSection, activeProfileHandle]
+    [rememberViewState, activeSection, activeProfileHandle, activeTrendId]
   );
 
   const handleCloseProfile = useCallback(() => {
-    const returnSection = profileReturnInfo?.section;
+    const returnViewId = profileReturnInfo?.originViewId;
+    const returnSection = profileReturnInfo?.originSection;
     const returnHandle = profileReturnInfo?.profileHandle;
 
-    if (returnSection === "Perfil" && returnHandle) {
-      // Al regresar desde un perfil relacionado reabrimos el perfil de origen para
-      // mantener el historial y el estado de scroll exactamente como se dejó.
-      setActiveProfileHandle(returnHandle);
-      setProfileFallbackData(getProfileByHandle(returnHandle));
-      setProfileReturnInfo(null);
-      return;
+    const resolvedViewState =
+      profileReturnInfo?.stateSnapshot ??
+      (returnViewId
+        ? getViewState(
+            returnViewId,
+            returnViewId.startsWith("trend-")
+              ? defaultTrendState
+              : returnViewId === "explore"
+                ? defaultExploreState
+                : returnViewId === "explore-search"
+                  ? defaultExploreSearchState
+                  : returnViewId === "history"
+                    ? defaultHistoryState
+                    : returnViewId === "following"
+                      ? defaultFollowingState
+                      : returnViewId === "lists"
+                        ? defaultListsState
+                        : returnViewId?.startsWith("profile:")
+                          ? defaultProfileState
+                          : defaultHomeState
+          )
+        : null);
+
+    if (returnViewId?.startsWith("profile:") || (returnSection === "Perfil" && returnHandle)) {
+      const resolvedHandle =
+        returnHandle ?? returnViewId?.replace("profile:", "") ?? null;
+      if (resolvedHandle) {
+        setActiveTrendId(null);
+        setActiveSection("Perfil");
+        setActiveProfileHandle(resolvedHandle);
+        setProfileFallbackData(getProfileByHandle(resolvedHandle));
+        setProfileReturnInfo(null);
+        return;
+      }
     }
 
     setActiveProfileHandle(null);
     setProfileFallbackData(null);
+
+    if (returnViewId?.startsWith("trend-")) {
+      setActiveSection("Explorar");
+      setActiveTrendId(returnViewId.replace("trend-", ""));
+      setPendingSearchQuery(null);
+      setProfileReturnInfo(null);
+      return;
+    }
+
+    if (returnViewId === "explore-search") {
+      setActiveSection("Explorar");
+      setActiveTrendId(null);
+      setPendingSearchQuery(
+        profileReturnInfo?.searchQuery ??
+          resolvedViewState?.searchQuery ??
+          null
+      );
+      setProfileReturnInfo(null);
+      return;
+    }
+
+    if (returnViewId === "explore") {
+      setActiveSection("Explorar");
+      setActiveTrendId(null);
+      setPendingSearchQuery(null);
+      setProfileReturnInfo(null);
+      return;
+    }
+
+    if (returnViewId === "history") {
+      setActiveSection("Historial");
+      setActiveTrendId(null);
+      setProfileReturnInfo(null);
+      return;
+    }
+
+    if (returnViewId === "following") {
+      setActiveSection("Siguiendo");
+      setActiveTrendId(null);
+      setProfileReturnInfo(null);
+      return;
+    }
+
+    if (returnViewId === "lists") {
+      setActiveSection("Listas");
+      setActiveTrendId(null);
+      setProfileReturnInfo(null);
+      return;
+    }
 
     if (returnSection) {
       setActiveSection(returnSection);
@@ -358,8 +497,12 @@ export default function App() {
       setActiveSection("Inicio");
     }
 
+    setActiveTrendId(null);
     setProfileReturnInfo(null);
-  }, [profileReturnInfo]);
+  }, [
+    getViewState,
+    profileReturnInfo,
+  ]);
 
   // Permite que cualquier buscador lateral abra directamente la vista de resultados.
   const handleSubmitGlobalSearch = useCallback(
@@ -534,12 +677,17 @@ export default function App() {
       onComposerIntentHandled={handleComposerIntentHandled}
       onComposerClosed={handleComposerClosed}
       initialScrollTop={homeViewState.scrollTop ?? 0}
+      initialSelectedPostId={homeViewState.selectedPostId ?? null}
       onRememberState={rememberHomeStateHandler}
     />
   );
 
   if (activeSection === "Explorar") {
     const exploreViewState = getViewState("explore", defaultExploreState);
+    const exploreSearchViewState = getViewState(
+      "explore-search",
+      defaultExploreSearchState
+    );
 
     if (activeTrendId) {
       const trendViewState = getViewState(trendStateId, defaultTrendState);
@@ -550,6 +698,7 @@ export default function App() {
           onRequestAddNews={handleRequestAddNews}
           onCloseTrend={handleCloseTrend}
           initialScrollTop={trendViewState.scrollTop ?? 0}
+          initialSelectedPostId={trendViewState.selectedPostId ?? null}
           onRememberState={rememberTrendStateHandler ?? undefined}
         />
       );
@@ -561,7 +710,9 @@ export default function App() {
           onOpenTrend={handleOpenTrend}
           initialActiveTab={exploreViewState.activeTab}
           initialScrollTop={exploreViewState.scrollTop}
+          initialSearchState={exploreSearchViewState}
           onRememberState={handleRememberExploreState}
+          onRememberSearchState={handleRememberExploreSearchState}
           pendingSearchQuery={pendingSearchQuery}
           onPendingSearchHandled={handlePendingSearchHandled}
           onExitSearch={handleExploreSearchExit}
@@ -584,6 +735,8 @@ export default function App() {
         {...sharedProps}
         initialActiveTab={historyViewState.activeTab ?? "posts"}
         initialScrollTop={historyViewState.scrollTop ?? 0}
+        initialSelectedPostId={historyViewState.selectedPostId ?? null}
+        initialSelectedCommentId={historyViewState.selectedCommentId ?? null}
         onRememberState={rememberHistoryStateHandler}
       />
     );
@@ -607,6 +760,7 @@ export default function App() {
         profileHandle={activeProfileHandle}
         fallbackProfile={profileFallbackData}
         initialScrollTop={profileViewState.scrollTop ?? 0}
+        initialSelectedPostId={profileViewState.selectedPostId ?? null}
         onRememberState={rememberProfileState ?? undefined}
         onCloseProfile={handleCloseProfile}
       />
@@ -620,14 +774,15 @@ export default function App() {
         <HomePage
           {...sharedProps}
           activeSection={activeSection}
-        shouldOpenComposer={pendingComposer}
-        onComposerIntentHandled={handleComposerIntentHandled}
-        onComposerClosed={handleComposerClosed}
-        initialScrollTop={homeViewState.scrollTop ?? 0}
-        onRememberState={rememberHomeStateHandler}
-        renderOnlyComposer
-      />
-    ) : null}
+          shouldOpenComposer={pendingComposer}
+          onComposerIntentHandled={handleComposerIntentHandled}
+          onComposerClosed={handleComposerClosed}
+          initialScrollTop={homeViewState.scrollTop ?? 0}
+          initialSelectedPostId={homeViewState.selectedPostId ?? null}
+          onRememberState={rememberHomeStateHandler}
+          renderOnlyComposer
+        />
+      ) : null}
     </>
   );
 }

@@ -1,3 +1,5 @@
+import { hydrateProfileEntry } from "../../data/profiles";
+
 export function buildMockPosts(referenceDate = Date.now()) {
   const referenceTime = typeof referenceDate === "number" ? referenceDate : new Date(referenceDate).getTime();
 
@@ -5,7 +7,24 @@ export function buildMockPosts(referenceDate = Date.now()) {
   const hoursAgo = (value) => new Date(referenceTime - value * 60 * 60 * 1000).toISOString();
   const daysAgo = (value) => new Date(referenceTime - value * 24 * 60 * 60 * 1000).toISOString();
 
-  return [
+  const hydrateReply = (reply) => ({
+    ...reply,
+    ...hydrateProfileEntry(reply),
+  });
+
+  const hydrateComment = (comment) => ({
+    ...comment,
+    ...hydrateProfileEntry(comment),
+    replies: Array.isArray(comment.replies) ? comment.replies.map(hydrateReply) : [],
+  });
+
+  const hydratePost = (post) => ({
+    ...post,
+    ...hydrateProfileEntry(post),
+    comments: Array.isArray(post.comments) ? post.comments.map(hydrateComment) : [],
+  });
+
+  const posts = [
   {
     id: 1,
     displayName: "Agencia Global",
@@ -1209,5 +1228,7 @@ export function buildMockPosts(referenceDate = Date.now()) {
       links: [],
     },
   },
-];
+  ];
+
+  return posts.map(hydratePost);
 }

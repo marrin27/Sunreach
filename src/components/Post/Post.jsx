@@ -4,6 +4,7 @@ import PostComments from "./PostComments/PostComments";
 import styles from "./Post.module.css";
 import TagChip from "../TagChip";
 import { formatAbsoluteTime } from "../../shared/utils/date";
+import { getProfileByHandle } from "../../shared/data/profiles";
 import { PostMediaViewer } from "../PostMediaViewer";
 import PostVideoPlayer from "./PostVideoPlayer";
 import ReplyModal from "./ReplyModal";
@@ -48,6 +49,11 @@ export default function Post({
 }) {
   const hasPost = Boolean(post);
   const safePost = post ?? {};
+  const resolvedProfile = getProfileByHandle(safePost.handle, safePost);
+  const resolvedDisplayName = resolvedProfile?.displayName ?? safePost.displayName;
+  const resolvedHandle = resolvedProfile?.handle ?? safePost.handle;
+  const resolvedAvatarUrl = resolvedProfile?.avatarUrl ?? safePost.avatarUrl ?? safePost.avatar;
+  const resolvedInitials = resolvedProfile?.initials ?? safePost.initials;
 
   const isInteractive = typeof onSelect === "function";
   const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
@@ -59,8 +65,8 @@ export default function Post({
   // Normalizamos el contenido del avatar para que soporte imágenes reales y
   // conserve las iniciales como alternativa accesible.
   const authorInitials =
-    safePost.initials ||
-    (safePost.displayName || safePost.handle || "?")
+    resolvedInitials ||
+    (resolvedDisplayName || resolvedHandle || "?")
       .split(" ")
       .filter(Boolean)
       .map((part) => part[0])
@@ -68,9 +74,7 @@ export default function Post({
       .join("")
       .toUpperCase();
   const authorAvatar =
-    safePost.avatarUrl ||
-    safePost.avatar ||
-    buildAvatarPlaceholder(safePost.handle, authorInitials);
+    resolvedAvatarUrl || buildAvatarPlaceholder(resolvedHandle, authorInitials);
 
   const mediaItems = useMemo(() => {
     const items = [];
@@ -235,13 +239,13 @@ export default function Post({
       <button
         type="button"
         className={`${styles.avatar} ${styles.avatarButton}`.trim()}
-        onClick={(event) => handleOpenProfile(event, safePost)}
-        aria-label={`Abrir perfil de ${safePost.displayName ?? "la cuenta"}`}
+        onClick={(event) => handleOpenProfile(event, resolvedProfile ?? safePost)}
+        aria-label={`Abrir perfil de ${resolvedDisplayName ?? "la cuenta"}`}
       >
         {authorAvatar ? (
           <img
             src={authorAvatar}
-            alt={`Avatar de ${safePost.displayName ?? safePost.handle ?? "la cuenta"}`}
+            alt={`Avatar de ${resolvedDisplayName ?? resolvedHandle ?? "la cuenta"}`}
             className={styles.avatarImage}
             loading="lazy"
           />
@@ -256,11 +260,11 @@ export default function Post({
           <button
             type="button"
             className={styles.authorButton}
-            onClick={(event) => handleOpenProfile(event, safePost)}
-            aria-label={`Abrir perfil de ${safePost.displayName ?? safePost.handle ?? "la cuenta"}`}
+            onClick={(event) => handleOpenProfile(event, resolvedProfile ?? safePost)}
+            aria-label={`Abrir perfil de ${resolvedDisplayName ?? resolvedHandle ?? "la cuenta"}`}
           >
-            <span className={styles.displayName}>{safePost.displayName}</span>
-            <span className={styles.handle}>{safePost.handle}</span>
+            <span className={styles.displayName}>{resolvedDisplayName}</span>
+            <span className={styles.handle}>{resolvedHandle}</span>
           </button>
           <span className={styles.time}>· {safePost.time}</span>
           {safePost.tone ? <TagChip label={safePost.tone} variant="static" /> : null}

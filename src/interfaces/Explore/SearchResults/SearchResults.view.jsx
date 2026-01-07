@@ -34,6 +34,11 @@ export default function SearchResultsView({
   activeSection,
   searchValue,
   submittedQuery,
+  initialActiveTab = "top",
+  initialScrollTop = 0,
+  initialSelectedPostId = null,
+  initialSearchQuery = "",
+  onRememberState,
   onSearchValueChange,
   onSubmitSearch,
   onBack,
@@ -43,13 +48,16 @@ export default function SearchResultsView({
   onOpenProfile,
 }) {
   // Controla qué pestaña de resultados está activa (Top, Recientes o Personas).
-  const [activeTab, setActiveTab] = useState("top");
+  const [activeTab, setActiveTab] = useState(initialActiveTab);
   // Referencia al contenedor desplazable para recordar la posición actual del listado.
   const resultsScrollRef = useRef(null);
   const contentRegionRef = useRef(null);
-  const latestScrollTopRef = useRef(0);
+  const latestScrollTopRef = useRef(initialScrollTop ?? 0);
   // Identificador de la publicación que se está consultando en detalle.
-  const [selectedPostId, setSelectedPostId] = useState(null);
+  const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
+  const restoredQueryRef = useRef(initialSearchQuery || null);
+  const initialStateAppliedRef = useRef(false);
+  const didRememberRef = useRef(false);
 
   // Recupera el bloque de datos ficticios asociado a la pestaña actual.
   const activeResultSet = useMemo(
@@ -86,9 +94,62 @@ export default function SearchResultsView({
 
   // Siempre que cambie el texto confirmado volvemos a la pestaña principal.
   useEffect(() => {
+    if (!initialStateAppliedRef.current && restoredQueryRef.current === submittedQuery) {
+      initialStateAppliedRef.current = true;
+      restoredQueryRef.current = null;
+      return;
+    }
+
     setActiveTab("top");
     setSelectedPostId(null);
   }, [submittedQuery]);
+
+  useEffect(() => {
+    if (initialStateAppliedRef.current) {
+      return;
+    }
+
+    setActiveTab(initialActiveTab);
+    setSelectedPostId(initialSelectedPostId);
+    latestScrollTopRef.current = initialScrollTop ?? 0;
+    initialStateAppliedRef.current = true;
+  }, [initialActiveTab, initialScrollTop, initialSelectedPostId]);
+
+  const rememberSearchState = useCallback(
+    (overrides = {}, options = {}) => {
+      const node = resultsScrollRef.current;
+      const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
+      const snapshot = {
+        activeTab,
+        scrollTop: currentScrollTop,
+        selectedPostId,
+        searchQuery: submittedQuery,
+        ...overrides,
+      };
+
+      latestScrollTopRef.current = currentScrollTop;
+      if (options.markRemembered) {
+        didRememberRef.current = true;
+      }
+      onRememberState?.(snapshot);
+      return snapshot;
+    },
+    [activeTab, onRememberState, selectedPostId, submittedQuery]
+  );
+
+  useEffect(() => {
+    rememberSearchState();
+  }, [rememberSearchState]);
+
+  useEffect(() => {
+    return () => {
+      if (didRememberRef.current) {
+        return;
+      }
+
+      rememberSearchState();
+    };
+  }, [rememberSearchState]);
 
   useEffect(() => {
     if (!selectedPostId) {
@@ -170,9 +231,16 @@ export default function SearchResultsView({
         return;
       }
 
-      onOpenProfile(profileData);
+      const snapshot = rememberSearchState();
+      didRememberRef.current = true;
+      onOpenProfile(profileData, {
+        originView: "explore-search",
+        originSection: "Explorar",
+        stateSnapshot: snapshot,
+        searchQuery: submittedQuery,
+      });
     },
-    [onOpenProfile]
+    [onOpenProfile, rememberSearchState, submittedQuery]
   );
 
   const handleNavigate = (label) => {
@@ -182,7 +250,8 @@ export default function SearchResultsView({
       return;
     }
 
-
+    rememberSearchState();
+    didRememberRef.current = true;
     onNavigateSection?.(label);
   };
 
@@ -191,13 +260,8 @@ export default function SearchResultsView({
   };
 
   const handleAddNews = () => {
-    const node = resultsScrollRef.current;
-    const snapshot = {
-      scrollTop: node?.scrollTop ?? latestScrollTopRef.current ?? 0,
-      activeTab,
-    };
-    latestScrollTopRef.current = snapshot.scrollTop;
-
+    const snapshot = rememberSearchState();
+    didRememberRef.current = true;
     onRequestAddNews?.({
       originView: "explore",
       originSection: "Explorar",
@@ -212,8 +276,7 @@ export default function SearchResultsView({
     }
 
     // Congelamos la posición actual antes de mostrar el panel de detalle.
-    latestScrollTopRef.current =
-      resultsScrollRef.current?.scrollTop ?? latestScrollTopRef.current;
+    rememberSearchState();
     setSelectedPostId(post.id);
   };
 
@@ -333,13 +396,18 @@ export default function SearchResultsView({
                               <button
                                 type="button"
                                 className={styles.personProfileButton}
-                                onClick={() =>
-                                  handleProfileOpen({
+                                onClick={() => {
+                                  const fallbackProfile = {
                                     displayName: person.name,
                                     handle: person.handle,
                                     initials: getInitials(person.name),
-                                  })
-                                }
+                                  };
+                                  const resolvedProfile = getProfileByHandle(
+                                    person.handle,
+                                    fallbackProfile
+                                  );
+                                  handleProfileOpen(resolvedProfile ?? fallbackProfile);
+                                }}
                                 aria-label={`Abrir perfil de ${person.name}`}
                               >
                                 <span className={styles.personAvatar} aria-hidden="true">
@@ -445,13 +513,10 @@ export default function SearchResultsView({
                 avatarColor: voice.accent,
               }))}
               headerActionLabel="Ver todas las recomendaciones"
-              onItemClick={(item) =>
-                handleProfileOpen({
-                  displayName: item.displayName,
-                  handle: item.handle,
-                  initials: item.initials,
-                })
-              }
+              onItemClick={(item) => {
+                const resolvedProfile = getProfileByHandle(item.handle, item);
+                handleProfileOpen(resolvedProfile ?? item);
+              }}
             />
           </aside>
         </div>

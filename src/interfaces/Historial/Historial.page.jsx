@@ -19,6 +19,7 @@ import {
 } from "./Historial.data";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import { LIMITS } from "../../shared/config/constants";
+import { getProfileByHandle } from "../../shared/data/profiles";
 
 function buildCommentReactions(comments = []) {
   return comments.reduce((accumulator, comment) => {
@@ -74,6 +75,8 @@ export default function HistorialPage({
   onOpenProfile,
   onRememberState,
   initialActiveTab = "posts",
+  initialSelectedPostId = null,
+  initialSelectedCommentId = null,
   initialScrollTop = 0,
   isProfileNavActive = false,
   onSubmitGlobalSearch,
@@ -81,9 +84,9 @@ export default function HistorialPage({
   // Pestaña actualmente seleccionada en el historial.
   const [activeTab, setActiveTab] = useState(initialActiveTab ?? "posts");
   // Identificador de la publicación seleccionada para abrir el detalle.
-  const [selectedPostId, setSelectedPostId] = useState(null);
+  const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
   // Comentario que debe enfocarse cuando el detalle proviene de la pestaña de comentarios.
-  const [selectedCommentId, setSelectedCommentId] = useState(null);
+  const [selectedCommentId, setSelectedCommentId] = useState(initialSelectedCommentId);
   // Registro local de las reacciones aplicadas sobre cada comentario listado.
   const limitedHistoryPosts = useMemo(
     () => historyPosts.slice(0, LIMITS.historyMaxPosts),
@@ -106,16 +109,55 @@ export default function HistorialPage({
   const contentRegionRef = useRef(null);
   // Registro de la última posición de scroll conocida para restaurarla.
   const latestScrollTopRef = useRef(initialScrollTop ?? 0);
+  const pendingScrollTopRef = useRef(initialScrollTop ?? 0);
+  const didRestoreScrollRef = useRef(false);
+  const didRememberRef = useRef(false);
+  const didHydrateTabRef = useRef(false);
+  const didHydrateSelectedPostRef = useRef(false);
+  const didHydrateSelectedCommentRef = useRef(false);
   // Tendencias destacadas reutilizadas desde la portada de Explorar.
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
 
   // Sincroniza la pestaña activa si la navegación externa aporta un estado previo.
   useEffect(() => {
+    if (didHydrateTabRef.current) {
+      return;
+    }
+
     const normalizedInitialTab = initialActiveTab ?? "posts";
     setActiveTab((previousTab) =>
       previousTab === normalizedInitialTab ? previousTab : normalizedInitialTab
     );
+    didHydrateTabRef.current = true;
   }, [initialActiveTab]);
+
+  useEffect(() => {
+    if (didHydrateSelectedPostRef.current) {
+      return;
+    }
+
+    if (initialSelectedPostId == null) {
+      return;
+    }
+
+    setSelectedPostId((current) =>
+      current == null ? initialSelectedPostId : current
+    );
+    didHydrateSelectedPostRef.current = true;
+  }, [initialSelectedPostId]);
+
+  useEffect(() => {
+    if (didHydrateSelectedCommentRef.current) {
+      return;
+    }
+
+    if (initialSelectedCommentId == null) {
+      return;
+    }
+
+    setSelectedCommentId(initialSelectedCommentId ?? null);
+    didHydrateSelectedCommentRef.current = true;
+  }, [initialSelectedCommentId]);
 
   // Restaura la posición del scroll cuando se monta la vista con historial previo.
   useLayoutEffect(() => {
@@ -124,11 +166,16 @@ export default function HistorialPage({
       return undefined;
     }
 
-    const targetScrollTop = initialScrollTop ?? 0;
+    if (didRestoreScrollRef.current) {
+      return undefined;
+    }
+
+    const targetScrollTop = pendingScrollTopRef.current ?? 0;
     const currentScrollTop = node.scrollTop ?? 0;
 
     if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
       latestScrollTopRef.current = currentScrollTop;
+      didRestoreScrollRef.current = true;
       return undefined;
     }
 
@@ -137,9 +184,10 @@ export default function HistorialPage({
     node.scrollTop = targetScrollTop;
     node.style.scrollBehavior = previousBehavior;
     latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
+    didRestoreScrollRef.current = true;
 
     return undefined;
-  }, [initialScrollTop]);
+  }, []);
 
   // Actualiza la posición almacenada cada vez que la persona usuaria desplaza el listado.
   useEffect(() => {
@@ -149,15 +197,28 @@ export default function HistorialPage({
     }
 
     const handleScroll = () => {
-      latestScrollTopRef.current = node.scrollTop ?? 0;
+      const currentScrollTop = node.scrollTop ?? 0;
+      latestScrollTopRef.current = currentScrollTop;
+      pendingScrollTopRef.current = currentScrollTop;
     };
 
     node.addEventListener("scroll", handleScroll, { passive: true });
-    latestScrollTopRef.current = node.scrollTop ?? initialScrollTop ?? 0;
+    const currentScrollTop = node.scrollTop ?? pendingScrollTopRef.current ?? 0;
+    latestScrollTopRef.current = currentScrollTop;
+    pendingScrollTopRef.current = currentScrollTop;
 
     return () => {
       node.removeEventListener("scroll", handleScroll);
     };
+  }, []);
+
+  useEffect(() => {
+    if (didRestoreScrollRef.current) {
+      return;
+    }
+
+    const nextScrollTop = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
+    pendingScrollTopRef.current = nextScrollTop;
   }, [initialScrollTop]);
 
   // Genera una instantánea del estado visible para restaurarlo al volver a la vista.
@@ -174,6 +235,7 @@ export default function HistorialPage({
       };
 
       latestScrollTopRef.current = snapshot.scrollTop;
+      pendingScrollTopRef.current = snapshot.scrollTop;
       return snapshot;
     },
     [activeTab, selectedCommentId, selectedPostId]
@@ -191,6 +253,10 @@ export default function HistorialPage({
   // Registra el último estado antes de desmontar la vista.
   useEffect(() => {
     return () => {
+      if (didRememberRef.current) {
+        return;
+      }
+
       if (typeof onRememberState === "function") {
         onRememberState(buildHistorySnapshot());
       }
@@ -297,6 +363,7 @@ export default function HistorialPage({
   // Navega a otra sección desde el sidebar conservando el contexto actual.
   const handleNavigate = (section) => {
     const snapshot = buildHistorySnapshot();
+    didRememberRef.current = true;
     onRememberState?.(snapshot);
     onNavigateSection?.(section);
   };
@@ -304,6 +371,7 @@ export default function HistorialPage({
   // Solicita abrir el compositor global guardando la posición actual.
   const handleAddNews = () => {
     const snapshot = buildHistorySnapshot();
+    didRememberRef.current = true;
     onRememberState?.(snapshot);
     onRequestAddNews?.({
       originView: "history",
@@ -313,6 +381,7 @@ export default function HistorialPage({
   };
 
   const handleLogout = () => {
+    didRememberRef.current = true;
     onLogout?.();
   };
 
@@ -322,19 +391,21 @@ export default function HistorialPage({
       return;
     }
 
+    const resolvedProfile = getProfileByHandle(profile.handle, profile) ?? profile;
     const snapshot = buildHistorySnapshot();
+    didRememberRef.current = true;
     onRememberState?.(snapshot);
     onOpenProfile?.(
       {
-        id: profile.handle ?? profile.id ?? profile.displayName,
-        displayName: profile.displayName,
-        handle: profile.handle,
+        id: resolvedProfile.handle ?? resolvedProfile.id ?? resolvedProfile.displayName,
+        displayName: resolvedProfile.displayName,
+        handle: resolvedProfile.handle,
       },
       {
         originView: "history",
         originSection: "Historial",
         stateSnapshot: snapshot,
-        originProfileHandle: profile.handle,
+        originProfileHandle: resolvedProfile.handle,
       }
     );
   };
@@ -342,6 +413,7 @@ export default function HistorialPage({
   // Propaga búsquedas realizadas desde el aside para abrir la vista de resultados globales.
   const handleAsideSearchSubmit = (query) => {
     const snapshot = buildHistorySnapshot();
+    didRememberRef.current = true;
     onRememberState?.(snapshot);
     onSubmitGlobalSearch?.(query, {
       originView: "history",
@@ -422,6 +494,7 @@ export default function HistorialPage({
 
   // Renderiza cada comentario replicando el listado del feed principal sin mostrar subrespuestas.
   const renderCommentItem = (comment) => {
+    const commentProfile = getProfileByHandle(comment?.handle, comment ?? {});
     const reaction =
       commentReactions[comment.id] ?? {
         likes: comment.likes ?? 0,
@@ -455,14 +528,23 @@ export default function HistorialPage({
           <button
             type="button"
             className={`${styles.commentAvatar} ${styles.commentAvatarButton}`.trim()}
-            style={{ "--avatar-color": comment.avatarColor }}
+            style={{ "--avatar-color": commentProfile?.avatarColor ?? comment.avatarColor }}
             onClick={(event) => {
               event.stopPropagation();
-              handleOpenProfile(comment);
+              handleOpenProfile(commentProfile ?? comment);
             }}
-            aria-label={`Abrir perfil de ${comment.displayName}`}
+            aria-label={`Abrir perfil de ${commentProfile?.displayName ?? comment.displayName}`}
           >
-            {comment.initials}
+            {commentProfile?.avatarUrl ? (
+              <img
+                src={commentProfile.avatarUrl}
+                alt={`Avatar de ${commentProfile.displayName ?? comment.displayName}`}
+                className={styles.commentAvatarImage}
+                loading="lazy"
+              />
+            ) : (
+              commentProfile?.initials ?? comment.initials
+            )}
           </button>
           <div className={styles.commentContent}>
             <header className={styles.commentHeader}>
@@ -471,12 +553,12 @@ export default function HistorialPage({
                 className={styles.commentNameButton}
                 onClick={(event) => {
                   event.stopPropagation();
-                  handleOpenProfile(comment);
+                  handleOpenProfile(commentProfile ?? comment);
                 }}
               >
-                {comment.displayName}
+                {commentProfile?.displayName ?? comment.displayName}
               </button>
-              <span className={styles.commentHandle}>{comment.handle}</span>
+              <span className={styles.commentHandle}>{commentProfile?.handle ?? comment.handle}</span>
               <span aria-hidden="true">·</span>
               <span className={styles.commentTime}>{comment.time}</span>
             </header>

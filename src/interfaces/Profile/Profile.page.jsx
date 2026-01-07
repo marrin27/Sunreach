@@ -63,6 +63,7 @@ export default function ProfilePage({
   profileHandle,
   fallbackProfile,
   initialScrollTop = 0,
+  initialSelectedPostId = null,
   onRememberState,
   isProfileNavActive = false,
   onRequestAddNews,
@@ -72,9 +73,13 @@ export default function ProfilePage({
   // posición cuando se regresa desde otra vista.
   const scrollContainerRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop);
+  const pendingScrollTopRef = useRef(initialScrollTop ?? 0);
+  const didRestoreScrollRef = useRef(false);
+  const didRememberRef = useRef(false);
+  const didHydrateSelectedPostRef = useRef(false);
   const [searchValue, setSearchValue] = useState("");
   // Identificador de la publicación cuyo detalle se está consultando dentro del perfil.
-  const [selectedPostId, setSelectedPostId] = useState(null);
+  const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
   // Determina si se ha abierto el panel de detalle para condicionar los efectos
   // del scroll y ocultar el timeline cuando la conversación toma el control.
   const isDetailOpen = selectedPostId != null;
@@ -106,6 +111,12 @@ export default function ProfilePage({
     () => normalizeProfileHandle(profileHandle, fallbackProfile?.handle ?? CURRENT_PROFILE_HANDLE),
     [profileHandle, fallbackProfile]
   );
+
+  useEffect(() => {
+    didHydrateSelectedPostRef.current = false;
+    didRestoreScrollRef.current = false;
+    pendingScrollTopRef.current = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
+  }, [initialScrollTop, normalizedHandle]);
 
   // Resolvemos el perfil a partir del registro compartido combinando los datos
   // enriquecidos con la información mínima de respaldo recibida de la vista origen.
@@ -530,7 +541,12 @@ export default function ProfilePage({
   }, [isUnfollowConfirmOpen]);
 
   useEffect(() => {
-    latestScrollTopRef.current = initialScrollTop;
+    if (didRestoreScrollRef.current) {
+      return;
+    }
+
+    const nextScrollTop = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
+    pendingScrollTopRef.current = nextScrollTop;
   }, [initialScrollTop]);
 
   // Guarda la posición actual para que la app pueda restaurarla al volver desde
@@ -540,22 +556,43 @@ export default function ProfilePage({
       const node = scrollContainerRef.current;
       const snapshot = {
         scrollTop: node?.scrollTop ?? latestScrollTopRef.current ?? 0,
+        selectedPostId,
         ...overrides,
       };
 
       latestScrollTopRef.current = snapshot.scrollTop;
+      pendingScrollTopRef.current = snapshot.scrollTop;
       onRememberState?.(snapshot);
       return snapshot;
     },
-    [onRememberState]
+    [onRememberState, selectedPostId]
   );
 
   // Al desmontar la vista notificamos a la aplicación el último estado visible.
   useEffect(() => {
     return () => {
+      if (didRememberRef.current) {
+        return;
+      }
+
       rememberProfileState();
     };
   }, [rememberProfileState]);
+
+  useEffect(() => {
+    if (didHydrateSelectedPostRef.current) {
+      return;
+    }
+
+    if (initialSelectedPostId == null) {
+      return;
+    }
+
+    setSelectedPostId((current) =>
+      current == null ? initialSelectedPostId : current
+    );
+    didHydrateSelectedPostRef.current = true;
+  }, [initialSelectedPostId]);
 
   // Seguimos el desplazamiento interno para mantener el valor actualizado.
   useEffect(() => {
@@ -569,11 +606,15 @@ export default function ProfilePage({
     }
 
     const handleScroll = () => {
-      latestScrollTopRef.current = node.scrollTop;
+      const currentScrollTop = node.scrollTop;
+      latestScrollTopRef.current = currentScrollTop;
+      pendingScrollTopRef.current = currentScrollTop;
     };
 
     node.addEventListener("scroll", handleScroll, { passive: true });
-    latestScrollTopRef.current = node.scrollTop ?? latestScrollTopRef.current ?? 0;
+    const currentScrollTop = node.scrollTop ?? latestScrollTopRef.current ?? 0;
+    latestScrollTopRef.current = currentScrollTop;
+    pendingScrollTopRef.current = currentScrollTop;
 
     return () => {
       node.removeEventListener("scroll", handleScroll);
@@ -584,6 +625,7 @@ export default function ProfilePage({
   // la vista vuelve a ser visible.
   useLayoutEffect(() => {
     if (isDetailOpen) {
+      didRestoreScrollRef.current = false;
       return undefined;
     }
 
@@ -592,11 +634,16 @@ export default function ProfilePage({
       return undefined;
     }
 
-    const targetScrollTop = initialScrollTop ?? 0;
+    if (didRestoreScrollRef.current) {
+      return undefined;
+    }
+
+    const targetScrollTop = pendingScrollTopRef.current ?? 0;
     const currentScrollTop = node.scrollTop ?? 0;
 
     if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
       latestScrollTopRef.current = currentScrollTop;
+      didRestoreScrollRef.current = true;
       return undefined;
     }
 
@@ -605,9 +652,10 @@ export default function ProfilePage({
     node.scrollTop = targetScrollTop;
     node.style.scrollBehavior = previousBehavior;
     latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
+    didRestoreScrollRef.current = true;
 
     return undefined;
-  }, [initialScrollTop, normalizedHandle, isDetailOpen]);
+  }, [normalizedHandle, isDetailOpen]);
 
   const handleProfileOpen = useCallback(
     (profileData) => {
@@ -616,6 +664,7 @@ export default function ProfilePage({
       }
 
       const snapshot = rememberProfileState();
+      didRememberRef.current = true;
       onOpenProfile(profileData, {
         originView: `profile:${normalizedHandle}`,
         stateSnapshot: snapshot,
@@ -644,6 +693,7 @@ export default function ProfilePage({
       }
 
       rememberProfileState();
+      didRememberRef.current = true;
       onNavigateSection?.(label);
     },
     [handleProfileOpen, rememberProfileState, onNavigateSection, profile]
@@ -653,6 +703,7 @@ export default function ProfilePage({
   // disparando el mismo callback que el resto de vistas.
   const handleAddNews = useCallback(() => {
     const snapshot = rememberProfileState();
+    didRememberRef.current = true;
     onRequestAddNews?.({
       originView: `profile:${normalizedHandle}`,
       originSection: "Perfil",
@@ -672,6 +723,7 @@ export default function ProfilePage({
   const handleAsideSearchSubmit = useCallback(
     (query) => {
       const snapshot = rememberProfileState();
+      didRememberRef.current = true;
       onSubmitGlobalSearch?.(query, {
         originView: `profile:${normalizedHandle}`,
         originSection: "Perfil",
@@ -692,6 +744,7 @@ export default function ProfilePage({
   // Botón de regreso que devuelve a la sección origen restaurando la posición.
   const handleBackClick = useCallback(() => {
     rememberProfileState();
+    didRememberRef.current = true;
     onCloseProfile?.();
   }, [rememberProfileState, onCloseProfile]);
 
@@ -1159,7 +1212,13 @@ export default function ProfilePage({
                       <button
                         type="button"
                         className={styles.recommendedAvatarButton}
-                        onClick={() => handleProfileOpen(recommended)}
+                        onClick={() => {
+                          const resolvedProfile = getProfileByHandle(
+                            recommended.handle,
+                            recommended
+                          );
+                          handleProfileOpen(resolvedProfile ?? recommended);
+                        }}
                         aria-label={`Abrir perfil de ${recommended.displayName}`}
                       >
                         <span className={styles.recommendedAvatar} aria-hidden="true">
