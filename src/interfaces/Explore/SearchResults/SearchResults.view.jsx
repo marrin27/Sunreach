@@ -57,6 +57,7 @@ export default function SearchResultsView({
   const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
   const restoredQueryRef = useRef(initialSearchQuery || null);
   const initialStateAppliedRef = useRef(false);
+  const didRememberRef = useRef(false);
 
   // Recupera el bloque de datos ficticios asociado a la pestaña actual.
   const activeResultSet = useMemo(
@@ -115,7 +116,7 @@ export default function SearchResultsView({
   }, [initialActiveTab, initialScrollTop, initialSelectedPostId]);
 
   const rememberSearchState = useCallback(
-    (overrides = {}) => {
+    (overrides = {}, options = {}) => {
       const node = resultsScrollRef.current;
       const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
       const snapshot = {
@@ -127,6 +128,9 @@ export default function SearchResultsView({
       };
 
       latestScrollTopRef.current = currentScrollTop;
+      if (options.markRemembered) {
+        didRememberRef.current = true;
+      }
       onRememberState?.(snapshot);
       return snapshot;
     },
@@ -139,6 +143,10 @@ export default function SearchResultsView({
 
   useEffect(() => {
     return () => {
+      if (didRememberRef.current) {
+        return;
+      }
+
       rememberSearchState();
     };
   }, [rememberSearchState]);
@@ -224,6 +232,7 @@ export default function SearchResultsView({
       }
 
       const snapshot = rememberSearchState();
+      didRememberRef.current = true;
       onOpenProfile(profileData, {
         originView: "explore-search",
         originSection: "Explorar",
@@ -242,6 +251,7 @@ export default function SearchResultsView({
     }
 
     rememberSearchState();
+    didRememberRef.current = true;
     onNavigateSection?.(label);
   };
 
@@ -251,6 +261,7 @@ export default function SearchResultsView({
 
   const handleAddNews = () => {
     const snapshot = rememberSearchState();
+    didRememberRef.current = true;
     onRequestAddNews?.({
       originView: "explore",
       originSection: "Explorar",

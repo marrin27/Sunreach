@@ -56,6 +56,9 @@ export default function ListasPage({
 }) {
   const scrollContainerRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop ?? 0);
+  const pendingScrollTopRef = useRef(initialScrollTop ?? 0);
+  const didRestoreScrollRef = useRef(false);
+  const didRememberRef = useRef(false);
 
   const { lists, updateList, removeList } = useUserLists();
   const { showFeedback } = useFeedback();
@@ -91,9 +94,13 @@ export default function ListasPage({
   const selectedPost =
     activeList?.posts?.find((post) => post.id === selectedPostId) ?? null;
 
-  // Mantiene la posición conocida alineada con la prop inicial cada vez que se actualiza.
   useEffect(() => {
-    latestScrollTopRef.current = initialScrollTop ?? 0;
+    if (didRestoreScrollRef.current) {
+      return;
+    }
+
+    const nextScrollTop = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
+    pendingScrollTopRef.current = nextScrollTop;
   }, [initialScrollTop]);
 
   // Construye un snapshot reutilizable de la posición y permite almacenarlo en la app.
@@ -110,6 +117,7 @@ export default function ListasPage({
       };
 
       latestScrollTopRef.current = currentScrollTop;
+      pendingScrollTopRef.current = currentScrollTop;
       if (typeof onRememberState === "function") {
         onRememberState(snapshot);
       }
@@ -121,6 +129,10 @@ export default function ListasPage({
   // Guarda la última posición conocida al desmontar la vista de listas.
   useEffect(() => {
     return () => {
+      if (didRememberRef.current) {
+        return;
+      }
+
       rememberSnapshot();
     };
   }, [rememberSnapshot]);
@@ -136,11 +148,15 @@ export default function ListasPage({
     }
 
     const handleScroll = () => {
-      latestScrollTopRef.current = node.scrollTop ?? 0;
+      const currentScrollTop = node.scrollTop ?? 0;
+      latestScrollTopRef.current = currentScrollTop;
+      pendingScrollTopRef.current = currentScrollTop;
     };
 
     node.addEventListener("scroll", handleScroll, { passive: true });
-    latestScrollTopRef.current = node.scrollTop ?? latestScrollTopRef.current ?? 0;
+    const currentScrollTop = node.scrollTop ?? latestScrollTopRef.current ?? 0;
+    latestScrollTopRef.current = currentScrollTop;
+    pendingScrollTopRef.current = currentScrollTop;
 
     return () => {
       node.removeEventListener("scroll", handleScroll);
@@ -150,6 +166,7 @@ export default function ListasPage({
   // Restaura la posición almacenada cuando vuelve a estar visible la lista o la vista de AddNews.
   useLayoutEffect(() => {
     if (selectedPost || selectedAddNewsPost) {
+      didRestoreScrollRef.current = false;
       return undefined;
     }
 
@@ -158,11 +175,16 @@ export default function ListasPage({
       return undefined;
     }
 
-    const targetScrollTop = initialScrollTop ?? 0;
+    if (didRestoreScrollRef.current) {
+      return undefined;
+    }
+
+    const targetScrollTop = pendingScrollTopRef.current ?? 0;
     const currentScrollTop = node.scrollTop ?? 0;
 
     if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
       latestScrollTopRef.current = currentScrollTop;
+      didRestoreScrollRef.current = true;
       return undefined;
     }
 
@@ -171,22 +193,26 @@ export default function ListasPage({
     node.scrollTop = targetScrollTop;
     node.style.scrollBehavior = previousBehavior;
     latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
+    didRestoreScrollRef.current = true;
 
     return undefined;
-  }, [initialScrollTop, selectedPost, selectedAddNewsPost]);
+  }, [selectedPost, selectedAddNewsPost]);
 
   const handleNavigate = (section) => {
     rememberSnapshot();
+    didRememberRef.current = true;
     onNavigateSection?.(section);
   };
 
   const handleLogout = () => {
     rememberSnapshot();
+    didRememberRef.current = true;
     onLogout?.();
   };
 
   const handleAddNews = () => {
     rememberSnapshot();
+    didRememberRef.current = true;
     onRequestAddNews?.({
       originView: "lists",
       originSection: "Listas",
@@ -201,6 +227,7 @@ export default function ListasPage({
       }
 
       const snapshot = rememberSnapshot();
+      didRememberRef.current = true;
       onOpenProfile?.(profileData, {
         originView: "lists",
         originSection: "Listas",
