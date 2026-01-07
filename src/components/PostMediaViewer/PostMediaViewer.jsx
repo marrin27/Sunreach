@@ -119,23 +119,21 @@ export function PostMediaViewer({
       return (
         <div className={styles.mediaFrame}>
           {mediaCounter}
-          <div className={styles.mediaContent}>
-            <PostVideoPlayer
-              key={currentItem.id || currentItem.url}
-              source={currentItem.url}
-              poster={currentItem.poster}
-              alt={currentItem.alt || "Video de la publicación"}
-              onExpand={handleClose}
-              variant="viewer"
-              initialTime={currentPlaybackState.time}
-              shouldPlay={currentPlaybackState.isPlaying}
-              onTimeSync={(time) => syncPlaybackState({ time })}
-              onPlayStateChange={(isPlaying) => syncPlaybackState({ isPlaying })}
-              onVideoElement={(videoElement) => {
-                videoElementRef.current = videoElement;
-              }}
-            />
-          </div>
+          <PostVideoPlayer
+            key={currentItem.id || currentItem.url}
+            source={currentItem.url}
+            poster={currentItem.poster}
+            alt={currentItem.alt || "Video de la publicación"}
+            onExpand={handleClose}
+            variant="viewer"
+            initialTime={currentPlaybackState.time}
+            shouldPlay={currentPlaybackState.isPlaying}
+            onTimeSync={(time) => syncPlaybackState({ time })}
+            onPlayStateChange={(isPlaying) => syncPlaybackState({ isPlaying })}
+            onVideoElement={(videoElement) => {
+              videoElementRef.current = videoElement;
+            }}
+          />
         </div>
       );
     }
@@ -143,13 +141,11 @@ export function PostMediaViewer({
     return (
       <div className={styles.mediaFrame}>
         {mediaCounter}
-        <div className={styles.mediaContent}>
-          <img
-            src={currentItem.url}
-            alt={currentItem.alt || "Contenido visual de la publicación"}
-            className={styles.mediaImage}
-          />
-        </div>
+        <img
+          src={currentItem.url}
+          alt={currentItem.alt || "Contenido visual de la publicación"}
+          className={styles.mediaImage}
+        />
       </div>
     );
   };
@@ -305,40 +301,38 @@ export function PostMediaViewer({
 
       <div className={bodyClassName}>
         <div className={styles.mediaColumn}>
-          <div className={styles.mediaStage}>
-            {totalMedia > 1 ? (
-              <button
-                type="button"
-                className={`${styles.navButton} ${styles.navButtonPrev}`.trim()}
-                onClick={onPrevious}
-                aria-label="Contenido anterior"
-              >
-                <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-              </button>
-            ) : null}
+          {totalMedia > 1 ? (
+            <button
+              type="button"
+              className={`${styles.navButton} ${styles.navButtonPrev}`.trim()}
+              onClick={onPrevious}
+              aria-label="Contenido anterior"
+            >
+              <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            </button>
+          ) : null}
 
-            {renderMedia()}
+          {renderMedia()}
 
-            {totalMedia > 1 ? (
-              <button
-                type="button"
-                className={`${styles.navButton} ${styles.navButtonNext}`.trim()}
-                onClick={onNext}
-                aria-label="Contenido siguiente"
-              >
-                <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
-              </button>
-            ) : null}
+          {totalMedia > 1 ? (
+            <button
+              type="button"
+              className={`${styles.navButton} ${styles.navButtonNext}`.trim()}
+              onClick={onNext}
+              aria-label="Contenido siguiente"
+            >
+              <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          ) : null}
 
-            <div className={actionsBarClassName}>
-              <PostActions
-                post={post}
-                stats={post.stats}
-                onReply={onReply}
-                replyActive={replyActive}
-                showSave={false}
-              />
-            </div>
+          <div className={actionsBarClassName}>
+            <PostActions
+              post={post}
+              stats={post.stats}
+              onReply={onReply}
+              replyActive={replyActive}
+              showSave={false}
+            />
           </div>
         </div>
 
