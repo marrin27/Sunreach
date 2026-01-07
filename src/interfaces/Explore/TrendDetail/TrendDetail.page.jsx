@@ -431,6 +431,7 @@ export default function TrendDetailPage({
                 backButtonAriaLabel="Volver a la conversación de la tendencia"
                 showReplyButton={!isInlineComposerVisible}
                 onReply={handleFocusInlineComposer}
+                onOpenProfile={handleProfileOpen}
                 postComponentProps={{
                   onOpenReply: handleFocusInlineComposer,
                   inlineComposerRef,
