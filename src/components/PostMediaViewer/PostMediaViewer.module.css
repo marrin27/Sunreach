@@ -108,19 +108,9 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  justify-content: stretch;
-}
-
-.mediaStage {
-  position: relative;
-  display: flex;
   align-items: center;
-  justify-content: center;
-  flex: 1 1 auto;
-  min-height: 0;
-  gap: 20px;
-  padding-right: 24px;
+  /* IMPORTANTE: que la columna reparta el alto entre frame y barra */
+  justify-content: stretch; /* o flex-start; la clave está en el flex del frame */
 }
 
 .mediaFrame {
@@ -131,18 +121,9 @@
   justify-content: center;
 
   /* CLAVE: el frame ocupa el espacio disponible, pero deja sitio a la barra */
-  flex: 1 1 auto;
+  flex: 1 1 0;
   min-height: 0;
-  max-height: 100vh;
-}
-
-.mediaContent {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  max-height: 100%;
-  width: 100%;
-  transform: translateX(-24px);
+  max-height: calc(100vh - 64px); /* deja ~64px de margen para la barra de acciones */
 }
 
 .mediaImage {
@@ -225,42 +206,31 @@
 }
 
 .navButtonNext {
-  right: 86px;
+  right: 18px;
 }
 
 .actionsBar {
-  width: auto;
-  border-top: none;
+  width: 100%;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
   display: flex;
   justify-content: center;
   margin-top: 0;
-  flex: 0 0 auto;
-  align-self: stretch;
-  padding: 12px 6px;
+
+  flex-shrink: 0; /* ← no se reduce ni desaparece */
 }
 
 .actionsBar :global(.postActionsRow) {
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
+  justify-content: center;
+  gap: 10px;
+}
+
+.actionsBar :global(.saveActionWrapper) {
+  margin-left: 0;
 }
 
 .actionsBar :global(.postActions) {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-width: none;
-}
-
-.actionsBar :global(.postActionButton) {
-  justify-content: center;
-  min-width: 48px;
-  padding: 10px 12px;
-}
-
-.actionsBar :global(.postActionCount) {
-  min-width: 28px;
-  text-align: center;
+  max-width: 760px;
+  margin: 0 auto;
 }
 
 .actionsBarCompact {
@@ -269,7 +239,7 @@
 }
 
 .actionsBarWithComments {
-  margin-top: 0;
+  margin-top: 16px; /* o 20px si quieres más aire */
 }
 
 /* Modo CON comentarios → vídeo arriba, barra abajo */
@@ -279,7 +249,8 @@
 
 
 .actionsBarNoComments {
-  margin-top: 0;
+  margin-top: auto;
+  padding: 6px 0 2px;
 }
 
 .commentsColumn {
@@ -432,13 +403,5 @@
 
   .controlButtonWithComments {
     right: 16px; /* columna pasa abajo → vuelve a sitio normal */
-  }
-
-  .mediaStage {
-    padding-right: 12px;
-  }
-
-  .mediaContent {
-    transform: translateX(-12px);
   }
 }
