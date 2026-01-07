@@ -115,9 +115,10 @@
 }
 
 .mediaStage {
+  --media-offset: 12px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 16px;
+  gap: var(--media-offset);
   width: 100%;
   height: 100%;
   min-height: 0;
@@ -158,7 +159,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transform: translateX(-12px);
+  transform: translateX(calc(-1 * var(--media-offset)));
 }
 
 .mediaImage {
@@ -190,7 +191,7 @@
 }
 
 .mediaCounterShifted {
-  right: 6px;
+  right: calc(16px + var(--media-offset));
 }
 
 .mediaEmpty {
@@ -457,7 +458,7 @@
     right: 16px; /* columna pasa abajo → vuelve a sitio normal */
   }
 
-  .mediaContent {
-    transform: translateX(-4px);
+  .mediaStage {
+    --media-offset: 6px;
   }
 }
