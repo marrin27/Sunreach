@@ -436,7 +436,6 @@ export default function TrendDetailPage({
                   onOpenReply: handleFocusInlineComposer,
                   inlineComposerRef,
                   onComposerVisibilityChange: setInlineComposerVisible,
-                  onOpenProfile: handleProfileOpen,
                 }}
                 visibilityRootRef={contentRegionRef}
               />

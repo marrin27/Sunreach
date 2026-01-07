@@ -69,9 +69,7 @@ export function PostDetailPanel({
   postComponentProps = {},
   visibilityRootRef,
 }) {
-  const { onOpenProfile: postComponentOnOpenProfile, ...resolvedPostComponentProps } =
-    postComponentProps ?? {};
-  const resolvedOnOpenProfile = onOpenProfile ?? postComponentOnOpenProfile;
+  const resolvedPostComponentProps = postComponentProps ?? {};
   const containerRef = useRef(null);
   const inlineComposerRef = useRef(null);
   const [currentPost, setCurrentPost] = useState(post ?? null);
@@ -1114,7 +1112,7 @@ export function PostDetailPanel({
             post={currentPost}
             showTimestamp
             onOpenReply={focusInlineComposer}
-            onOpenProfile={resolvedOnOpenProfile}
+            onOpenProfile={onOpenProfile}
             commentComposerProps={commentComposerProps}
             {...resolvedPostComponentProps}
           />
