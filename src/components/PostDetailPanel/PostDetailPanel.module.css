@@ -245,8 +245,7 @@
   color: #2563eb;
 
   /* ✅ asegura que NO aparezcan fondo/borde “raros” */
-  background: transparent;
-  border-color: transparent;
+  background-color: rgba(37, 99, 235, 0.1);
 }
 
 .commentModeToggle:active {
