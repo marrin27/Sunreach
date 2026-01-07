@@ -305,19 +305,32 @@ export function PostMediaViewer({
 
       <div className={bodyClassName}>
         <div className={styles.mediaColumn}>
-          {totalMedia > 1 ? (
-            <button
-              type="button"
-              className={`${styles.navButton} ${styles.navButtonPrev}`.trim()}
-              onClick={onPrevious}
-              aria-label="Contenido anterior"
-            >
-              <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-            </button>
-          ) : null}
-
           <div className={styles.mediaStage}>
-            {renderMedia()}
+            <div className={styles.mediaViewport}>
+              {totalMedia > 1 ? (
+                <button
+                  type="button"
+                  className={`${styles.navButton} ${styles.navButtonPrev}`.trim()}
+                  onClick={onPrevious}
+                  aria-label="Contenido anterior"
+                >
+                  <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                </button>
+              ) : null}
+
+              {renderMedia()}
+
+              {totalMedia > 1 ? (
+                <button
+                  type="button"
+                  className={`${styles.navButton} ${styles.navButtonNext}`.trim()}
+                  onClick={onNext}
+                  aria-label="Contenido siguiente"
+                >
+                  <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              ) : null}
+            </div>
 
             <div className={actionsBarClassName}>
               <PostActions
@@ -330,16 +343,6 @@ export function PostMediaViewer({
             </div>
           </div>
 
-          {totalMedia > 1 ? (
-            <button
-              type="button"
-              className={`${styles.navButton} ${styles.navButtonNext}`.trim()}
-              onClick={onNext}
-              aria-label="Contenido siguiente"
-            >
-              <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </button>
-          ) : null}
         </div>
 
         {showComments ? (
