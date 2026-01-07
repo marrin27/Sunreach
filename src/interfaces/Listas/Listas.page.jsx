@@ -586,7 +586,7 @@ export default function ListasPage({
                     post={selectedAddNewsPost}
                     onBack={handleCloseAddNewsPostDetail}
                     backButtonAriaLabel="Volver a los resultados"
-                    postComponentProps={{ onOpenProfile: handleOpenProfile }}
+                    onOpenProfile={handleOpenProfile}
                     visibilityRootRef={scrollContainerRef}
                   />
                 ) : (
@@ -611,7 +611,7 @@ export default function ListasPage({
                         post={selectedPost}
                         onBack={handleClosePostDetail}
                         backButtonAriaLabel="Volver a la lista"
-                        postComponentProps={{ onOpenProfile: handleOpenProfile }}
+                        onOpenProfile={handleOpenProfile}
                         visibilityRootRef={scrollContainerRef}
                       />
                     ) : activeList ? (

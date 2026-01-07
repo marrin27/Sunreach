@@ -309,190 +309,183 @@ export default function SearchResultsView({
               className={`${exploreStyles.exploreFeed} ${styles.searchResults}`.trim()}
               aria-label="Resultados de búsqueda"
             >
-              <div
-                className={resultsScrollClassName.join(" ")}
-                ref={resultsScrollRef}
-              >
-                <div className={styles.resultsSticky}>
-                  <form
-                    className={`${exploreStyles.searchRow} ${styles.searchHeader}`.trim()}
-                    onSubmit={handleSubmit}
-                  >
-                    <IconButton
-                      className={styles.backButton}
-                      icon="fa-solid fa-arrow-left"
-                      label="Volver a la vista anterior"
-                      onClick={onBack}
-                    />
+<div
+  className={resultsScrollClassName.join(" ")}
+  ref={resultsScrollRef}
+>
+  {selectedPost ? (
+    <PostDetailPanel
+      post={selectedPost}
+      className={styles.resultsDetailPanel}
+      onBack={handleClosePostDetail}
+      backButtonAriaLabel="Volver a los resultados"
+      onOpenProfile={handleProfileOpen}
+      visibilityRootRef={contentRegionRef}
+    />
+  ) : (
+    <>
+      <div className={styles.resultsSticky}>
+        <form
+          className={`${exploreStyles.searchRow} ${styles.searchHeader}`.trim()}
+          onSubmit={handleSubmit}
+        >
+          <IconButton
+            className={styles.backButton}
+            icon="fa-solid fa-arrow-left"
+            label="Volver a la vista anterior"
+            onClick={onBack}
+          />
+          <button
+            type="button"
+            className={exploreStyles.filterButton}
+            aria-label="Abrir filtros de búsqueda"
+          >
+            <i className="fa-solid fa-sliders" aria-hidden="true"></i>
+          </button>
+          <label className={exploreStyles.search}>
+            <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input
+              type="search"
+              placeholder="Buscar noticias"
+              aria-label="Buscar noticias"
+              value={searchValue}
+              maxLength={LIMITS.searchMaxLength}
+              onChange={(event) => onSearchValueChange?.(event.target.value)}
+            />
+          </label>
+        </form>
+      </div>
+
+      <div className={styles.resultsBody}>
+        <header className={styles.resultsHeader}>
+          <div className={styles.resultsHeadline}>
+            <h1 className={styles.sectionTitle}>Resultados</h1>
+            <p className={styles.queryLabel}>
+              Mostrando coincidencias para{" "}
+              <strong>{submittedQuery || "tu búsqueda"}</strong>
+            </p>
+          </div>
+
+          <TabsNav
+            ariaLabel="Filtrar resultados"
+            className={styles.resultsNav}
+            tabs={searchResultTabs}
+            activeTab={activeTab}
+            onTabChange={(tabId) => handleTabChange(tabId)}
+          />
+        </header>
+
+        {activeTab === "top" && activeResultSet.people.length > 0 ? (
+          <section aria-label="Personas relacionadas">
+            <h2 className={styles.sectionTitle}>Personas</h2>
+            <ul className={styles.peopleList}>
+              {activeResultSet.people.map((person) => (
+                <li key={person.id}>
+                  <article className={styles.personCard}>
                     <button
                       type="button"
-                      className={exploreStyles.filterButton}
-                      aria-label="Abrir filtros de búsqueda"
+                      className={styles.personProfileButton}
+                      onClick={() => {
+                        const fallbackProfile = {
+                          displayName: person.name,
+                          handle: person.handle,
+                          initials: getInitials(person.name),
+                        };
+                        const resolvedProfile = getProfileByHandle(
+                          person.handle,
+                          fallbackProfile
+                        );
+                        handleProfileOpen(resolvedProfile ?? fallbackProfile);
+                      }}
+                      aria-label={`Abrir perfil de ${person.name}`}
                     >
-                      <i className="fa-solid fa-sliders" aria-hidden="true"></i>
+                      <span className={styles.personAvatar} aria-hidden="true">
+                        {getInitials(person.name)}
+                      </span>
+                      <div className={styles.personInfo}>
+                        <span className={styles.personName}>{person.name}</span>
+                        <span className={styles.personHandle}>
+                          {person.handle}
+                        </span>
+                        <p className={styles.personBio}>{person.bio}</p>
+                      </div>
                     </button>
-                    <label className={exploreStyles.search}>
-                      <i
-                        className="fa-solid fa-magnifying-glass"
-                        aria-hidden="true"
-                      ></i>
-                      <input
-                        type="search"
-                        placeholder="Buscar noticias"
-                        aria-label="Buscar noticias"
-                        value={searchValue}
-                        maxLength={LIMITS.searchMaxLength}
-                        onChange={(event) =>
-                          onSearchValueChange?.(event.target.value)
-                        }
-                      />
-                    </label>
-                  </form>
+                    <button type="button" className={styles.followButton}>
+                      Seguir
+                    </button>
+                  </article>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
-                </div>
+        {activeResultSet.posts.length > 0 ? (
+          <section aria-label="Publicaciones relacionadas">
+            <h2 className={styles.sectionTitle}>Publicaciones</h2>
+            <ul className={styles.postsList}>
+              {activeResultSet.posts.map((post) => (
+                <li key={post.id}>
+                  <Post
+                    post={post}
+                    onSelect={handleSelectPost}
+                    onOpenProfile={handleProfileOpen}
+                  />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
-                <div className={styles.resultsBody}>
-                  {/*
-                   * La cabecera combina los titulares con la navegación para replicar el
-                   * comportamiento original donde las pestañas quedaban alineadas a la
-                   * derecha del resumen de resultados.
-                   */}
-                  <header className={styles.resultsHeader}>
-                    <div className={styles.resultsHeadline}>
-                      <h1 className={styles.sectionTitle}>Resultados</h1>
-                      <p className={styles.queryLabel}>
-                        Mostrando coincidencias para <strong>{submittedQuery || "tu búsqueda"}</strong>
-                      </p>
-                    </div>
+        {activeTab === "personas" && activeResultSet.people.length > 0 ? (
+          <section aria-label="Perfiles encontrados">
+            <h2 className={styles.sectionTitle}>Personas</h2>
+            <ul className={styles.peopleList}>
+              {activeResultSet.people.map((person) => (
+                <li key={person.id}>
+                  <article className={styles.personCard}>
+                    <button
+                      type="button"
+                      className={styles.personProfileButton}
+                      onClick={() =>
+                        handleProfileOpen({
+                          displayName: person.name,
+                          handle: person.handle,
+                          initials: getInitials(person.name),
+                        })
+                      }
+                      aria-label={`Abrir perfil de ${person.name}`}
+                    >
+                      <span className={styles.personAvatar} aria-hidden="true">
+                        {getInitials(person.name)}
+                      </span>
+                      <div className={styles.personInfo}>
+                        <span className={styles.personName}>{person.name}</span>
+                        <span className={styles.personHandle}>
+                          {person.handle}
+                        </span>
+                        <p className={styles.personBio}>{person.bio}</p>
+                      </div>
+                    </button>
+                    <button type="button" className={styles.followButton}>
+                      Seguir
+                    </button>
+                  </article>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
-                    {/* Se reutiliza TabsNav para asegurar el mismo estilo de pestañas que en el detalle de tendencia. */}
-                    <TabsNav
-                      ariaLabel="Filtrar resultados"
-                      className={styles.resultsNav}
-                      tabs={searchResultTabs}
-                      activeTab={activeTab}
-                      onTabChange={(tabId) => handleTabChange(tabId)}
-                    />
-                  </header>
-
-                  {selectedPost ? (
-                    <PostDetailPanel
-                      post={selectedPost}
-                      className={styles.resultsDetail}
-                      onBack={handleClosePostDetail}
-                      backButtonAriaLabel="Volver a los resultados"
-                      postComponentProps={{ onOpenProfile: handleProfileOpen }}
-                      visibilityRootRef={contentRegionRef}
-                    />
-                  ) : null}
-
-                  {!selectedPost && activeTab === "top" && activeResultSet.people.length > 0 ? (
-                    <section aria-label="Personas relacionadas">
-                      <h2 className={styles.sectionTitle}>Personas</h2>
-                      <ul className={styles.peopleList}>
-                        {activeResultSet.people.map((person) => (
-                          <li key={person.id}>
-                            <article className={styles.personCard}>
-                              <button
-                                type="button"
-                                className={styles.personProfileButton}
-                                onClick={() => {
-                                  const fallbackProfile = {
-                                    displayName: person.name,
-                                    handle: person.handle,
-                                    initials: getInitials(person.name),
-                                  };
-                                  const resolvedProfile = getProfileByHandle(
-                                    person.handle,
-                                    fallbackProfile
-                                  );
-                                  handleProfileOpen(resolvedProfile ?? fallbackProfile);
-                                }}
-                                aria-label={`Abrir perfil de ${person.name}`}
-                              >
-                                <span className={styles.personAvatar} aria-hidden="true">
-                                  {getInitials(person.name)}
-                                </span>
-                                <div className={styles.personInfo}>
-                                  <span className={styles.personName}>{person.name}</span>
-                                  <span className={styles.personHandle}>{person.handle}</span>
-                                  <p className={styles.personBio}>{person.bio}</p>
-                                </div>
-                              </button>
-                              <button type="button" className={styles.followButton}>
-                                Seguir
-                              </button>
-                            </article>
-                          </li>
-                        ))}
-                      </ul>
-                    </section>
-                  ) : null}
-
-                  {!selectedPost && activeResultSet.posts.length > 0 ? (
-                    <section aria-label="Publicaciones relacionadas">
-                      <h2 className={styles.sectionTitle}>Publicaciones</h2>
-                      <ul className={styles.postsList}>
-                        {activeResultSet.posts.map((post) => (
-                          <li key={post.id}>
-                            <Post
-                              post={post}
-                              onSelect={handleSelectPost}
-                              onOpenProfile={handleProfileOpen}
-                            />
-                          </li>
-                        ))}
-                      </ul>
-                    </section>
-                  ) : null}
-
-                  {!selectedPost && activeTab === "personas" && activeResultSet.people.length > 0 ? (
-                    <section aria-label="Perfiles encontrados">
-                      <h2 className={styles.sectionTitle}>Personas</h2>
-                      <ul className={styles.peopleList}>
-                        {activeResultSet.people.map((person) => (
-                          <li key={person.id}>
-                            <article className={styles.personCard}>
-                              <button
-                                type="button"
-                                className={styles.personProfileButton}
-                                onClick={() =>
-                                  handleProfileOpen({
-                                    displayName: person.name,
-                                    handle: person.handle,
-                                    initials: getInitials(person.name),
-                                  })
-                                }
-                                aria-label={`Abrir perfil de ${person.name}`}
-                              >
-                                <span className={styles.personAvatar} aria-hidden="true">
-                                  {getInitials(person.name)}
-                                </span>
-                                <div className={styles.personInfo}>
-                                  <span className={styles.personName}>{person.name}</span>
-                                  <span className={styles.personHandle}>{person.handle}</span>
-                                  <p className={styles.personBio}>{person.bio}</p>
-                                </div>
-                              </button>
-                              <button type="button" className={styles.followButton}>
-                                Seguir
-                              </button>
-                            </article>
-                          </li>
-                        ))}
-                      </ul>
-                    </section>
-                  ) : null}
-
-                  {!selectedPost &&
-                  activeResultSet.posts.length === 0 &&
-                  activeResultSet.people.length === 0 ? (
-                    <p className={styles.emptyState}>
-                      No hay resultados disponibles en esta pestaña todavía.
-                    </p>
-                  ) : null}
-                </div>
-              </div>
+        {activeResultSet.posts.length === 0 && activeResultSet.people.length === 0 ? (
+          <p className={styles.emptyState}>
+            No hay resultados disponibles en esta pestaña todavía.
+          </p>
+        ) : null}
+      </div>
+    </>
+  )}
+</div>
             </section>
           </div>
 

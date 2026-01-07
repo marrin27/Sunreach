@@ -242,7 +242,7 @@
 }
 
 .commentModeToggle:hover {
-  color: #2563eb;
+   color: #2563eb;
 
   /* ✅ asegura que NO aparezcan fondo/borde “raros” */
   background-color: rgba(37, 99, 235, 0.1);

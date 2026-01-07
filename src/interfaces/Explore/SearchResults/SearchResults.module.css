@@ -212,3 +212,8 @@
 .resultsDetail {
   margin-top: 16px;
 }
+
+.resultsDetailPanel {
+  flex: 1;
+  min-height: 0;
+}
