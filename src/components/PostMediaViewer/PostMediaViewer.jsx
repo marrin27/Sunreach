@@ -238,6 +238,13 @@ export function PostMediaViewer({
   const bodyClassName = [styles.body, showComments ? "" : styles.bodySingleColumn]
     .filter(Boolean)
     .join(" ");
+  const actionsBarClassName = [
+    styles.actionsBar,
+    showComments ? styles.actionsBarWithComments : styles.actionsBarNoComments,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   const resolvedProfile = getProfileByHandle(post?.handle, post ?? {});
   const authorAvatar = resolvedProfile?.avatarUrl ?? post?.avatarUrl ?? post?.avatar;
   const authorInitials = (resolvedProfile?.initials || post?.initials || resolvedProfile?.displayName || post?.displayName || post?.handle || "?")
@@ -294,40 +301,38 @@ export function PostMediaViewer({
 
       <div className={bodyClassName}>
         <div className={styles.mediaColumn}>
-          <div className={styles.mediaStage}>
-            {totalMedia > 1 ? (
-              <button
-                type="button"
-                className={`${styles.navButton} ${styles.navButtonPrev}`.trim()}
-                onClick={onPrevious}
-                aria-label="Contenido anterior"
-              >
-                <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-              </button>
-            ) : null}
+          {totalMedia > 1 ? (
+            <button
+              type="button"
+              className={`${styles.navButton} ${styles.navButtonPrev}`.trim()}
+              onClick={onPrevious}
+              aria-label="Contenido anterior"
+            >
+              <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            </button>
+          ) : null}
 
-            <div className={styles.mediaStageInner}>{renderMedia()}</div>
+          {renderMedia()}
 
-            <div className={styles.mediaActions}>
-              <PostActions
-                post={post}
-                stats={post.stats}
-                onReply={onReply}
-                replyActive={replyActive}
-                showSave={false}
-              />
-            </div>
+          {totalMedia > 1 ? (
+            <button
+              type="button"
+              className={`${styles.navButton} ${styles.navButtonNext}`.trim()}
+              onClick={onNext}
+              aria-label="Contenido siguiente"
+            >
+              <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          ) : null}
 
-            {totalMedia > 1 ? (
-              <button
-                type="button"
-                className={`${styles.navButton} ${styles.navButtonNext}`.trim()}
-                onClick={onNext}
-                aria-label="Contenido siguiente"
-              >
-                <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
-              </button>
-            ) : null}
+          <div className={actionsBarClassName}>
+            <PostActions
+              post={post}
+              stats={post.stats}
+              onReply={onReply}
+              replyActive={replyActive}
+              showSave={false}
+            />
           </div>
         </div>
 
