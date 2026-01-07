@@ -329,11 +329,6 @@ export default function App() {
           ? originSection
           : activeSection;
 
-      const shouldOverrideHostOrigin =
-        originView === "home" &&
-        resolvedOriginSection === "Inicio" &&
-        activeSection !== "Inicio";
-
       const fallbackOriginViewId = (() => {
         if (resolvedOriginSection === "Explorar") {
           return activeTrendId ? `trend-${activeTrendId}` : "explore";
@@ -363,7 +358,7 @@ export default function App() {
       })();
 
       const resolvedOriginViewId =
-        originView && !shouldOverrideHostOrigin ? originView : fallbackOriginViewId;
+        originView ?? fallbackOriginViewId;
 
       if (resolvedOriginViewId && stateSnapshot) {
         rememberViewState(resolvedOriginViewId, stateSnapshot);
@@ -402,7 +397,8 @@ export default function App() {
     const returnHandle = profileReturnInfo?.profileHandle;
 
     const resolvedViewState =
-      returnViewId
+      profileReturnInfo?.stateSnapshot ??
+      (returnViewId
         ? getViewState(
             returnViewId,
             returnViewId.startsWith("trend-")
@@ -421,7 +417,7 @@ export default function App() {
                           ? defaultProfileState
                           : defaultHomeState
           )
-        : null;
+        : null);
 
     if (returnViewId?.startsWith("profile:") || (returnSection === "Perfil" && returnHandle)) {
       const resolvedHandle =
