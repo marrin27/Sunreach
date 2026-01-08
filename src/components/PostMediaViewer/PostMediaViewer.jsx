@@ -303,7 +303,7 @@ export function PostMediaViewer({
         ></i>
       </button>
 
-      <div className={bodyClassName}>
+        <div className={bodyClassName}>
         <div className={styles.mediaColumn}>
           <div className={styles.mediaStage}>
             {totalMedia > 1 ? (
@@ -329,19 +329,18 @@ export function PostMediaViewer({
                 <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
               </button>
             ) : null}
-
-            <div className={actionsBarClassName}>
-              <PostActions
-                post={post}
-                stats={post.stats}
-                onReply={onReply}
-                replyActive={replyActive}
-                showSave={false}
-                layout="vertical"
-              />
-            </div>
           </div>
 
+          <div className={actionsBarClassName}>
+            <PostActions
+              post={post}
+              stats={post.stats}
+              onReply={onReply}
+              replyActive={replyActive}
+              showSave={false}
+              layout="vertical"
+            />
+          </div>
         </div>
 
         {showComments ? (
