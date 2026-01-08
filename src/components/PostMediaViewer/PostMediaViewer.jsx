@@ -341,6 +341,7 @@ export function PostMediaViewer({
               />
             </div>
           </div>
+
         </div>
 
         {showComments ? (
