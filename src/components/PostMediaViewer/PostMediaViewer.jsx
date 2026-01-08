@@ -88,6 +88,24 @@ export function PostMediaViewer({
     });
   };
 
+  const mediaCounter =
+    totalMedia > 1 ? (
+      <div
+        className={
+          [
+            styles.mediaCounter,
+            styles.mediaCounterVisible,
+            showComments ? styles.mediaCounterShifted : "",
+          ]
+            .filter(Boolean)
+            .join(" ")
+        }
+        aria-live="polite"
+      >
+        {currentIndex + 1} / {totalMedia}
+      </div>
+    ) : null;
+
   const renderMedia = () => {
     if (!currentItem) {
       return (
@@ -97,28 +115,9 @@ export function PostMediaViewer({
       );
     }
 
-    const mediaCounter =
-      totalMedia > 1 ? (
-        <div
-          className={
-            [
-              styles.mediaCounter,
-              styles.mediaCounterVisible,
-              showComments ? styles.mediaCounterShifted : "",
-            ]
-              .filter(Boolean)
-              .join(" ")
-          }
-          aria-live="polite"
-        >
-          {currentIndex + 1} / {totalMedia}
-        </div>
-      ) : null;
-
     if (currentItem.type === "video") {
       return (
         <div className={styles.mediaFrame}>
-          {mediaCounter}
           <div className={styles.mediaContent}>
             <PostVideoPlayer
               key={currentItem.id || currentItem.url}
@@ -142,7 +141,6 @@ export function PostMediaViewer({
 
     return (
       <div className={styles.mediaFrame}>
-        {mediaCounter}
         <div className={styles.mediaContent}>
           <img
             src={currentItem.url}
@@ -303,32 +301,35 @@ export function PostMediaViewer({
         ></i>
       </button>
 
-        <div className={bodyClassName}>
+      <div className={styles.overlayControls}>
+        {mediaCounter}
+        {totalMedia > 1 ? (
+          <button
+            type="button"
+            className={`${styles.navButton} ${styles.navButtonPrev}`.trim()}
+            onClick={onPrevious}
+            aria-label="Contenido anterior"
+          >
+            <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          </button>
+        ) : null}
+
+        {totalMedia > 1 ? (
+          <button
+            type="button"
+            className={`${styles.navButton} ${styles.navButtonNext}`.trim()}
+            onClick={onNext}
+            aria-label="Contenido siguiente"
+          >
+            <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+        ) : null}
+      </div>
+
+      <div className={bodyClassName}>
         <div className={styles.mediaColumn}>
           <div className={styles.mediaStage}>
-            {totalMedia > 1 ? (
-              <button
-                type="button"
-                className={`${styles.navButton} ${styles.navButtonPrev}`.trim()}
-                onClick={onPrevious}
-                aria-label="Contenido anterior"
-              >
-                <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-              </button>
-            ) : null}
-
             {renderMedia()}
-
-            {totalMedia > 1 ? (
-              <button
-                type="button"
-                className={`${styles.navButton} ${styles.navButtonNext}`.trim()}
-                onClick={onNext}
-                aria-label="Contenido siguiente"
-              >
-                <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
-              </button>
-            ) : null}
           </div>
 
           <div className={actionsBarClassName}>
