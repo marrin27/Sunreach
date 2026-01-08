@@ -8,6 +8,11 @@
   padding-top: 4px;
 }
 
+.commentsSectionCompact {
+  gap: 14px;
+  padding-top: 2px;
+}
+
 .commentListSection {
   animation: commentViewFade 0.24s ease;
 }
@@ -31,6 +36,10 @@
   font-size: 1.2rem;
   font-weight: 700;
   color: var(--primary-color, #0f172a);
+}
+
+.commentsSectionCompact .commentsTitle {
+  font-size: 1rem;
 }
 
 
@@ -72,6 +81,11 @@
   background-color: var(--avatar-color, #2563eb);
 }
 
+.commentsSectionCompact .commentAvatar {
+  width: 34px;
+  height: 34px;
+}
+
 .commentAvatarImage {
   display: block;
   width: 100%;
@@ -91,10 +105,18 @@
   text-transform: uppercase;
 }
 
+.commentsSectionCompact .commentAvatarInitials {
+  font-size: 0.8rem;
+}
+
 .commentListWrapper {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.commentsSectionCompact .commentListWrapper {
+  gap: 12px;
 }
 
 .commentList {
@@ -104,6 +126,10 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.commentsSectionCompact .commentList {
+  gap: 18px;
 }
 
 /* ========================================
@@ -119,6 +145,12 @@
   transition: background-color 0.18s ease;
   cursor: pointer;
   width: 100%;
+}
+
+.commentsSectionCompact .commentItem {
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
 }
 
 .commentItemActive {
@@ -163,6 +195,11 @@
   font-size: 0.86rem;
 }
 
+.commentsSectionCompact .commentMeta {
+  gap: 6px;
+  font-size: 0.82rem;
+}
+
 .commentDisplayName {
   color: #0f172a;
   font-weight: 600;
@@ -203,6 +240,11 @@
   font-size: 0.94rem;
   line-height: 1.5;
   text-align: left;
+}
+
+.commentsSectionCompact .commentText {
+  font-size: 0.9rem;
+  line-height: 1.45;
 }
 
 .commentDiscussionTag {
@@ -288,6 +330,11 @@
   margin-top: 6px;
 }
 
+.commentsSectionCompact .commentFooter {
+  gap: 8px;
+  margin-top: 4px;
+}
+
 .commentActions {
   display: flex;
   align-items: center;
@@ -309,6 +356,11 @@
   font-variant-numeric: tabular-nums;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.commentsSectionCompact .commentActionButton {
+  padding: 4px 10px;
+  font-size: 0.8rem;
 }
 
 .commentActionButton:hover,
@@ -349,6 +401,12 @@
   transition: margin-top 0.2s ease;
 }
 
+.commentsSectionCompact .commentInlineThread {
+  margin-left: 28px;
+  padding-left: 6px;
+  gap: 8px;
+}
+
 .commentThreadToolbar {
   position: sticky;
   top: calc(var(--post-detail-sticky-offset, 0) + 4px);
@@ -366,10 +424,19 @@
   backdrop-filter: blur(6px);
 }
 
+.commentsSectionCompact .commentThreadToolbar {
+  gap: 10px;
+  padding: 4px 0;
+}
+
 .commentThreadLabel {
   font-size: 0.9rem;
   font-weight: 600;
   color: #0f172a;
+}
+
+.commentsSectionCompact .commentThreadLabel {
+  font-size: 0.82rem;
 }
 
 .threadSentinel {
@@ -389,6 +456,11 @@
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.commentsSectionCompact .commentThreadCloseButton {
+  padding: 4px 10px;
+  font-size: 0.82rem;
 }
 
 .commentThreadCloseButton:hover,
@@ -420,6 +492,11 @@
   padding: 10px 12px;
 }
 
+.commentsSectionCompact .commentReplyItem {
+  gap: 10px;
+  padding: 8px 10px;
+}
+
 .commentReplyBody {
   display: flex;
   flex: 1;
@@ -433,12 +510,21 @@
   height: 40px;
 }
 
+.commentsSectionCompact .commentReplyAvatar {
+  width: 34px;
+  height: 34px;
+}
+
 .commentThreadSection {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 24px;
   animation: commentViewSlide 0.28s ease;
+}
+
+.commentsSectionCompact .commentThreadSection {
+  gap: 18px;
 }
 
 .commentThreadHeader {
@@ -458,6 +544,11 @@
   border-bottom: 1px solid rgba(15, 23, 42, 0.08);
 }
 
+.commentsSectionCompact .commentThreadHeader {
+  gap: 12px;
+  padding: 10px 0;
+}
+
 .commentThreadReplyButton {
   display: inline-flex;
   align-items: center;
@@ -473,6 +564,11 @@
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+.commentsSectionCompact .commentThreadReplyButton {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
 .commentThreadReplyButton:hover,
 .commentThreadReplyButton:focus-visible {
   background-color: #1d4ed8;
@@ -483,6 +579,11 @@
   --icon-button-size: 40px;
   --icon-button-icon-size: 1rem;
   flex-shrink: 0;
+}
+
+.commentsSectionCompact .commentThreadBackButton {
+  --icon-button-size: 34px;
+  --icon-button-icon-size: 0.9rem;
 }
 
 .commentThreadTitle {
@@ -499,6 +600,12 @@
   background-color: rgba(248, 250, 252, 0.85);
 }
 
+.commentsSectionCompact .commentThreadFocus {
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+}
+
 .commentThreadFocusBody {
   gap: 12px;
 }
@@ -506,6 +613,10 @@
 .commentThreadComposer {
   border: 1px solid rgba(15, 23, 42, 0.08);
   background-color: rgba(248, 250, 252, 0.85);
+}
+
+.commentsSectionCompact .commentThreadComposer {
+  border-radius: 14px;
 }
 
 .commentThreadComposerContainer,
@@ -524,8 +635,17 @@
   padding-top: 8px;
 }
 
+.commentsSectionCompact .commentThreadListWrapper {
+  gap: 12px;
+  padding-top: 6px;
+}
+
 .commentThreadList {
   gap: 20px;
+}
+
+.commentsSectionCompact .commentThreadList {
+  gap: 14px;
 }
 
 .commentThreadEmpty {
@@ -534,6 +654,11 @@
   text-align: center;
   color: var(--muted-text, #657786);
   font-size: 0.95rem;
+}
+
+.commentsSectionCompact .commentThreadEmpty {
+  padding: 24px 0;
+  font-size: 0.9rem;
 }
 
 .commentThreadFloatingClose {
@@ -609,6 +734,12 @@
   width: 100%;
 }
 
+.commentsSectionCompact .inlineReplyComposer {
+  --inline-reply-avatar-size: 30px;
+  gap: 4px;
+  padding: 6px 0 2px;
+}
+
 .inlineReplyComposerBody {
   display: flex;
   align-items: flex-start;
@@ -661,6 +792,11 @@
   padding: 4px 0;
 }
 
+.commentsSectionCompact .inlineReplyComposerTextarea {
+  font-size: 0.9rem;
+  min-height: 40px;
+}
+
 .inlineReplyComposerTextarea:focus-visible {
   outline: none;
 }
@@ -672,6 +808,10 @@
   padding-top: 6px;
   margin-top: 2px;
   border-top: 1px solid var(--border-color);
+}
+
+.commentsSectionCompact .inlineReplyComposerFooter {
+  padding-top: 4px;
 }
 
 .inlineReplyComposerActions {
@@ -691,6 +831,10 @@
   transition: background-color 0.2s ease, opacity 0.2s ease;
 }
 
+.commentsSectionCompact .inlineReplySubmit {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
 .inlineReplySubmit:hover,
 .inlineReplySubmit:focus-visible {
   background-color: #1d4ed8;

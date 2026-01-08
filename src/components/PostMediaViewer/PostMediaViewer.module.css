@@ -4,6 +4,8 @@
   z-index: 1200;
   display: grid;
   grid-template-columns: 1fr;
+  --comments-column-width: 400px;
+  --comments-column-gap: 16px;
   background: rgba(255, 255, 255, 0.68);
   backdrop-filter: blur(14px);
   overflow: auto;
@@ -74,7 +76,7 @@
   top: 16px;
 
   /* desplazarlo hacia la izquierda para evitar invadir la columna */
-  right: calc(400px + 24px);  /* ancho columna comentarios (400px) + margen */
+  right: calc(var(--comments-column-width) + var(--comments-column-gap));
 
   /* mismo estilo minimalista que tienes: sin fondo, sin borde */
 }
@@ -89,8 +91,8 @@
 .body {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 400px;
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) var(--comments-column-width);
+  gap: var(--comments-column-gap);
   width: 100%;
   height: 100vh;
   align-items: stretch;
@@ -191,7 +193,7 @@
 }
 
 .mediaCounterShifted {
-  right: 16px;
+  right: calc(var(--comments-column-width) + var(--comments-column-gap));
 }
 
 .mediaEmpty {
@@ -245,30 +247,8 @@
   right: 16px;
 }
 
-.actionsBar {
-  position: absolute;
-  right: var(--media-offset);
-  top: 50%;
-  transform: translateY(-50%);
-  width: auto;
-  border-top: none;
-  display: flex;
-  justify-content: center;
-  margin-top: 0;
-  flex: 0 0 auto;
-  align-self: center;
-  justify-self: start;
-  padding: 0;
-  z-index: 5;
-}
-
-.actionsBarCompact {
-  margin-top: 12px;
-  padding: 8px 0 2px;
-}
-
-.actionsBarWithComments {
-  margin-top: 0;
+.navButtonShifted {
+  right: calc(var(--comments-column-width) + var(--comments-column-gap));
 }
 
 /* Modo CON comentarios → vídeo arriba, barra abajo */
@@ -277,147 +257,21 @@
 }
 
 
-.actionsBarNoComments {
-  margin-top: 0;
-}
-
 .commentsColumn {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  gap: 16px;
-  background: rgba(255, 255, 255, 0.8);
-  border-radius: 18px;
-  padding: 16px;
-  overflow: auto;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  min-height: 0;
-}
-
-.postContent {
-  display: grid;
-  gap: 12px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-}
-
-.postAvatar,
-.postAvatarFallback {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  object-fit: cover;
-  background: #e2e8f0;
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.postAvatarButton {
-  border: none;
-  padding: 0;
-  background: none;
-  cursor: pointer;
-  display: inline-flex;
-}
-
-.postAvatarButton:focus-visible {
-  outline: 3px solid rgba(37, 99, 235, 0.28);
-  outline-offset: 4px;
-  border-radius: 999px;
-}
-
-.postAvatarFallback {
-  text-transform: uppercase;
-}
-
-.postMeta {
-  display: grid;
-  gap: 4px;
-}
-
-.postIdentity {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.95rem;
-  color: #0f172a;
-}
-
-.postDisplayName {
-  font-weight: 700;
-}
-
-.postHandle {
-  color: #475569;
-}
-
-.postHeader {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 4px;
-}
-
-/* La fecha/hora ahora es un bloque separado tal como en PostDetailPanel */
-.postTime {
-  margin-top: -4px;
-  padding-bottom: 8px;
-  font-size: 0.88rem;
-  font-weight: 600;              /* ← ahora sí en negrita igual que PostDetail */
-  font-variant-numeric: tabular-nums;
-  color: #0f172a;                /* mismo tono oscuro del panel de detalle */
-}
-
-
-.postText {
-  margin: 0;
-  font-size: 0.95rem;
-  color: #0f172a;
-  line-height: 1.5;
-}
-
-.commentsWrapper {
-  min-height: 0;
-  overflow: auto;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  background: transparent;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  min-height: 0;
 }
 
-.threadNoticeBar {
-  position: sticky;
-  top: 0;
-  z-index: 6;
-  padding-bottom: 8px;
-  background: linear-gradient(
-    135deg,
-    rgba(248, 250, 252, 0.96),
-    rgba(255, 255, 255, 0.96)
-  );
-}
-
-.threadNoticeButton {
-  display: inline-flex;
-  width: 100%;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 14px;
-  border: 1px solid #1d4ed8;
-  border-radius: 12px;
-  background: #2563eb;
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 0.95rem;
-  cursor: pointer;
-  text-align: left;
-  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.2);
-}
-
-.threadNoticeButton:hover,
-.threadNoticeButton:focus-visible {
-  background: #1d4ed8;
-  outline: none;
+.commentsPanel {
+  flex: 1;
+  min-height: 0;
+  border-radius: 18px;
+  overflow: hidden;
 }
 
 @media (max-width: 1100px) {
@@ -436,5 +290,10 @@
 
   .controlButtonWithComments {
     right: 16px; /* columna pasa abajo → vuelve a sitio normal */
+  }
+
+  .mediaCounterShifted,
+  .navButtonShifted {
+    right: 16px;
   }
 }

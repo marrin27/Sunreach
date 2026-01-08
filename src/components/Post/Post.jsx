@@ -29,6 +29,8 @@ function buildAvatarPlaceholder(handle, initials) {
 export default function Post({
   post,
   onSelect,
+  variant = "default",
+  showMedia = true,
   showComments = false,
   showTimestamp = false,
   onOpenReply,
@@ -49,6 +51,7 @@ export default function Post({
 }) {
   const hasPost = Boolean(post);
   const safePost = post ?? {};
+  const isCompact = variant === "compact";
   const resolvedProfile = getProfileByHandle(safePost.handle, safePost);
   const resolvedDisplayName = resolvedProfile?.displayName ?? safePost.displayName;
   const resolvedHandle = resolvedProfile?.handle ?? safePost.handle;
@@ -230,7 +233,7 @@ export default function Post({
     <article
       className={`${styles.postCard} ${
         isInteractive ? styles.postCardInteractive : ""
-      }`}
+      } ${isCompact ? styles.postCardCompact : ""}`.trim()}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       role={isInteractive ? "button" : undefined}
@@ -270,7 +273,7 @@ export default function Post({
           {safePost.tone ? <TagChip label={safePost.tone} variant="static" /> : null}
         </header>
         <p className={styles.postText}>{safePost.text}</p>
-        {visibleMediaItems.length ? (
+        {showMedia && visibleMediaItems.length ? (
           <div
             className={`${styles.postMedia} ${
               visibleMediaItems.length > 1 ? styles.postMediaGrid : ""
@@ -374,6 +377,7 @@ export default function Post({
           stats={safePost.stats}
           onReply={handleOpenReply}
           replyActive={hasReplied}
+          variant={variant}
         />
         {showComments ? (
           <PostComments
@@ -391,6 +395,7 @@ export default function Post({
             onReplyLike={onReplyLike}
             onReplyDislike={onReplyDislike}
             renderReactionButtons={renderReactionButtons}
+            variant={variant}
           />
         ) : null}
       </div>
@@ -405,26 +410,8 @@ export default function Post({
           onNext={() => handleNavigateMedia(1)}
           onPrevious={() => handleNavigateMedia(-1)}
           onOpenProfile={handleOpenProfile}
-          onReply={handleOpenReply}
-          replyActive={hasReplied}
           mediaPlaybackState={mediaPlaybackState}
           onMediaPlaybackStateChange={updateMediaPlaybackState}
-          commentComposerProps={{
-            comments: safePost.comments ?? [],
-            selectedCommentId,
-            selectedComment,
-            selectedReplies,
-            onSelectComment,
-            onReplyTargetSelect,
-            onOpenProfile,
-            commentReactions,
-            replyReactions,
-            onCommentLike,
-            onCommentDislike,
-            onReplyLike,
-            onReplyDislike,
-            renderReactionButtons,
-          }}
         />
       ) : null}
       <ReplyModal

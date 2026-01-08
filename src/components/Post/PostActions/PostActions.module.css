@@ -16,6 +16,10 @@
   gap: 12px;
 }
 
+.postActionsRowCompact {
+  gap: 10px;
+}
+
 .postActions {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(94px, 1fr));
@@ -35,6 +39,11 @@
   width: auto;
 }
 
+.postActionsCompact {
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+  gap: 8px;
+}
+
 .postActionButton {
   display: inline-flex;
   align-items: center;
@@ -49,6 +58,11 @@
   font-variant-numeric: tabular-nums;
   cursor: pointer;
   transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.postActionButtonCompact {
+  padding: 6px 10px;
+  font-size: 0.85rem;
 }
 
 .postActionButton:hover,

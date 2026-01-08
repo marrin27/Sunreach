@@ -55,7 +55,9 @@ export default function PostActions({
   showSave = true,
   replyActive = false,
   layout = "horizontal",
+  variant = "default",
 }) {
+  const isCompact = variant === "compact";
   const [interactions, setInteractions] = useState(() => ({
     likes: { active: false, count: stats?.likes ?? 0 },
     dislikes: { active: false, count: stats?.dislikes ?? 0 },
@@ -260,6 +262,7 @@ export default function PostActions({
   const rowClassName = [
     styles.postActionsRow,
     layout === "vertical" ? styles.postActionsRowVertical : "",
+    isCompact ? styles.postActionsRowCompact : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -267,6 +270,7 @@ export default function PostActions({
   const actionsClassName = [
     styles.postActions,
     layout === "vertical" ? styles.postActionsVertical : "",
+    isCompact ? styles.postActionsCompact : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -304,7 +308,7 @@ export default function PostActions({
                 type="button"
                 className={`${styles.postActionButton} ${
                   isActive ? styles.postActionButtonActive : ""
-                }`}
+                } ${isCompact ? styles.postActionButtonCompact : ""}`.trim()}
                 aria-label={`${label} (${formatCount(count)})`}
                 title={label}
                 onClick={handleClick}

@@ -1,9 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import PostActions from "../Post/PostActions/PostActions";
-import PostComments from "../Post/PostComments/PostComments";
-import { formatAbsoluteTime } from "../../shared/utils/date";
+import { useEffect, useMemo, useRef } from "react";
+import PostDetailPanel from "../PostDetailPanel";
 import PostVideoPlayer from "../Post/PostVideoPlayer";
-import { getProfileByHandle } from "../../shared/data/profiles";
 import styles from "./PostMediaViewer.module.css";
 
 function normalizeIndex(index, total) {
@@ -22,9 +19,6 @@ export function PostMediaViewer({
   onNext,
   onPrevious,
   onOpenProfile,
-  onReply,
-  replyActive = false,
-  commentComposerProps = {},
   mediaPlaybackState = {},
   onMediaPlaybackStateChange,
 }) {
@@ -37,9 +31,6 @@ export function PostMediaViewer({
   const currentItem = totalMedia ? validMedia[currentIndex] : null;
   const overlayRef = useRef(null);
   const videoElementRef = useRef(null);
-  const commentsScrollRef = useRef(null);
-  const [threadNotice, setThreadNotice] = useState(null);
-  const threadVisibilityRootMargin = "-12px 0px 12px 0px";
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -56,20 +47,6 @@ export function PostMediaViewer({
       videoElementRef.current = null;
     }
   }, [currentItem]);
-
-  useEffect(() => {
-    if (!commentComposerProps.selectedCommentId) {
-      setThreadNotice(null);
-      return;
-    }
-
-    if (
-      threadNotice?.commentId &&
-      threadNotice.commentId !== commentComposerProps.selectedCommentId
-    ) {
-      setThreadNotice(null);
-    }
-  }, [commentComposerProps.selectedCommentId, threadNotice?.commentId]);
 
   const getPlaybackState = (mediaId) =>
     (mediaId && mediaPlaybackState?.[mediaId]) || { time: 0, isPlaying: false };
@@ -163,14 +140,14 @@ export function PostMediaViewer({
     onClose?.();
   };
 
-  const handleOpenProfile = (event, profile = post) => {
-    event?.stopPropagation();
-    onOpenProfile?.(profile);
-  };
+  const handleOpenProfile = (eventOrProfile, profile) => {
+    if (eventOrProfile && typeof eventOrProfile.stopPropagation === "function") {
+      eventOrProfile.stopPropagation();
+      onOpenProfile?.(profile ?? post);
+      return;
+    }
 
-  const handleThreadNoticeClose = () => {
-    commentComposerProps.onSelectComment?.(null);
-    setThreadNotice(null);
+    onOpenProfile?.(profile ?? eventOrProfile ?? post);
   };
 
   const handleKeyDown = (event) => {
@@ -240,18 +217,9 @@ export function PostMediaViewer({
   const bodyClassName = [styles.body, showComments ? "" : styles.bodySingleColumn]
     .filter(Boolean)
     .join(" ");
-  const actionsBarClassName = [
-    styles.actionsBar,
-    showComments ? styles.actionsBarWithComments : styles.actionsBarNoComments,
-  ]
-    .filter(Boolean)
-    .join(" ");
-
-  const resolvedProfile = getProfileByHandle(post?.handle, post ?? {});
-  const authorAvatar = resolvedProfile?.avatarUrl ?? post?.avatarUrl ?? post?.avatar;
-  const authorInitials = (resolvedProfile?.initials || post?.initials || resolvedProfile?.displayName || post?.displayName || post?.handle || "?")
-    .slice(0, 2)
-    .toUpperCase();
+  const handleBackFromComments = () => {
+    onToggleComments?.();
+  };
 
   return (
     <div
@@ -317,7 +285,15 @@ export function PostMediaViewer({
         {totalMedia > 1 ? (
           <button
             type="button"
-            className={`${styles.navButton} ${styles.navButtonNext}`.trim()}
+            className={
+              [
+                styles.navButton,
+                styles.navButtonNext,
+                showComments ? styles.navButtonShifted : "",
+              ]
+                .filter(Boolean)
+                .join(" ")
+            }
             onClick={onNext}
             aria-label="Contenido siguiente"
           >
@@ -331,104 +307,25 @@ export function PostMediaViewer({
           <div className={styles.mediaStage}>
             {renderMedia()}
           </div>
-
-          <div className={actionsBarClassName}>
-            <PostActions
-              post={post}
-              stats={post.stats}
-              onReply={onReply}
-              replyActive={replyActive}
-              showSave={false}
-              layout="vertical"
-            />
-          </div>
         </div>
 
         {showComments ? (
           <aside
             className={styles.commentsColumn}
-            aria-label="Contenido y comentarios de la publicación"
+            aria-label="Detalle y comentarios de la publicación"
           >
-            <div className={styles.postContent}>
-              <div className={styles.postHeader}>
-                <button
-                  type="button"
-                  className={styles.postAvatarButton}
-                  onClick={(event) => handleOpenProfile(event, post)}
-                  aria-label={`Abrir perfil de ${resolvedProfile?.displayName ?? post.displayName ?? post.handle ?? "la cuenta"}`}
-                >
-                  {authorAvatar ? (
-                    <img
-                      src={authorAvatar}
-                      alt={`Avatar de ${resolvedProfile?.displayName ?? post.displayName ?? post.handle ?? "la cuenta"}`}
-                      className={styles.postAvatar}
-                    />
-                  ) : (
-                    <div className={styles.postAvatarFallback} aria-hidden="true">
-                      {authorInitials}
-                    </div>
-                  )}
-                </button>
-
-                <div className={styles.postIdentity}>
-                  <span className={styles.postDisplayName}>
-                    {resolvedProfile?.displayName ?? post?.displayName}
-                  </span>
-                  <span className={styles.postHandle}>
-                    {resolvedProfile?.handle ?? post?.handle}
-                  </span>
-                </div>
-              </div>
-
-              {post?.text ? (
-                <p className={styles.postText}>{post.text}</p>
-              ) : null}
-
-              {/* Fecha/hora movida aquí, como en PostDetailPanel */}
-              {post?.postedAt ? (
-                <time dateTime={post.postedAt} className={styles.postTime}>
-                  {formatAbsoluteTime(post.postedAt)}
-                </time>
-              ) : post?.time ? (
-                <span className={styles.postTime}>{post.time}</span>
-              ) : null}
-            </div>
-
-            <div className={styles.commentsWrapper} ref={commentsScrollRef}>
-              {threadNotice ? (
-                <div className={styles.threadNoticeBar}>
-                  <button
-                    type="button"
-                    className={styles.threadNoticeButton}
-                    onClick={handleThreadNoticeClose}
-                    aria-label={`Cerrar hilo de respuestas de ${threadNotice.displayName}`}
-                  >
-                    <span>
-                      Viendo respuestas de <strong>{threadNotice.displayName}</strong>. Pulsa aquí para cerrar el hilo.
-                    </span>
-                  </button>
-                </div>
-              ) : null}
-              <PostComments
-                comments={commentComposerProps.comments ?? post.comments ?? []}
-                selectedCommentId={commentComposerProps.selectedCommentId}
-                selectedComment={commentComposerProps.selectedComment}
-                selectedReplies={commentComposerProps.selectedReplies}
-                onSelectComment={commentComposerProps.onSelectComment}
-                onReplySelect={commentComposerProps.onReplyTargetSelect}
-                onOpenProfile={commentComposerProps.onOpenProfile}
-                commentReactions={commentComposerProps.commentReactions}
-                replyReactions={commentComposerProps.replyReactions}
-                onCommentLike={commentComposerProps.onCommentLike}
-                onCommentDislike={commentComposerProps.onCommentDislike}
-                onReplyLike={commentComposerProps.onReplyLike}
-                onReplyDislike={commentComposerProps.onReplyDislike}
-                renderReactionButtons={commentComposerProps.renderReactionButtons}
-                onThreadNoticeChange={setThreadNotice}
-                visibilityRootRef={commentsScrollRef}
-                visibilityRootMargin={threadVisibilityRootMargin}
-              />
-            </div>
+            <PostDetailPanel
+              className={styles.commentsPanel}
+              title="Noticia"
+              backButtonAriaLabel="Volver al visor multimedia"
+              onBack={handleBackFromComments}
+              post={post}
+              onOpenProfile={handleOpenProfile}
+              variant="compact"
+              postComponentProps={{
+                showMedia: false,
+              }}
+            />
           </aside>
         ) : null}
       </div>

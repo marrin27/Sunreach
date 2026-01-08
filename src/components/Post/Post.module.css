@@ -9,6 +9,11 @@
   background-color: #fff;
 }
 
+.postCardCompact {
+  gap: 14px;
+  padding: 16px 18px;
+}
+
 .postCardInteractive {
   cursor: pointer;
   transition: background-color 0.2s ease, box-shadow 0.2s ease;
@@ -35,6 +40,11 @@
   border-radius: 50%;
   overflow: hidden;
   background-color: var(--avatar-color, #2563eb);
+}
+
+.postCardCompact .avatar {
+  width: 44px;
+  height: 44px;
 }
 
 .avatarButton {
@@ -68,6 +78,10 @@
   text-transform: uppercase;
 }
 
+.postCardCompact .avatarInitials {
+  font-size: 0.92rem;
+}
+
 /* ========================================
    Post content structure
    ======================================== */
@@ -78,12 +92,21 @@
   gap: 8px;
 }
 
+.postCardCompact .postContent {
+  gap: 6px;
+}
+
 .postHeader {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
   gap: 8px;
   font-size: 0.95rem;
+}
+
+.postCardCompact .postHeader {
+  gap: 6px;
+  font-size: 0.9rem;
 }
 
 .authorButton {
@@ -116,6 +139,11 @@
 .postText {
   color: #0f172a;
   line-height: 1.58;
+}
+
+.postCardCompact .postText {
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 
 .postMedia {
@@ -239,6 +267,12 @@
   border-bottom: 1px solid var(--border-color, #e5e7eb);
 }
 
+.postCardCompact .postTimestamp {
+  gap: 6px;
+  padding-bottom: 10px;
+  font-size: 0.84rem;
+}
+
 .postTimestamp time {
   color: #0f172a;
   font-weight: 600;
@@ -249,4 +283,3 @@
   color: #0f172a;
   font-weight: 500;
 }
-

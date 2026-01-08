@@ -68,8 +68,13 @@ export function PostDetailPanel({
   onOpenProfile,
   postComponentProps = {},
   visibilityRootRef,
+  variant = "default",
 }) {
-  const resolvedPostComponentProps = postComponentProps ?? {};
+  const isCompact = variant === "compact";
+  const resolvedPostComponentProps = {
+    variant: postComponentProps?.variant ?? (isCompact ? "compact" : "default"),
+    ...postComponentProps,
+  };
   const containerRef = useRef(null);
   const inlineComposerRef = useRef(null);
   const [currentPost, setCurrentPost] = useState(post ?? null);
@@ -168,6 +173,7 @@ export function PostDetailPanel({
   }, [persistScrollPosition, scrollKey]);
 
   useLayoutEffect(() => {
+    if (isCompact) return;
     const node = containerRef.current;
     if (!node) return;
 
@@ -193,7 +199,7 @@ export function PostDetailPanel({
     return () => {
       window.removeEventListener("resize", updateHeaderBounds);
     };
-  }, []);
+  }, [isCompact]);
 
 
   useEffect(() => {
@@ -895,7 +901,13 @@ export function PostDetailPanel({
   const renderReactionButtons = (props) => <CommentReactionButtons {...props} />;
 
   const shouldRenderContent = Boolean(currentPost);
-  const containerClassName = [styles.postDetail, className].filter(Boolean).join(" ");
+  const containerClassName = [
+    styles.postDetail,
+    isCompact ? styles.postDetailCompact : "",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
   const commentThreadProps = shouldRenderContent
     ? {
         comments: preparedComments,
@@ -915,6 +927,7 @@ export function PostDetailPanel({
         visibilityRoot: visibilityRootEl,
         visibilityRootRef: visibilityRootRef ?? scrollRef,
         visibilityRootMargin,
+        variant: isCompact ? "compact" : "default",
       }
     : {};
 
