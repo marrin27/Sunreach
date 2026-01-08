@@ -306,31 +306,29 @@ export function PostMediaViewer({
       <div className={bodyClassName}>
         <div className={styles.mediaColumn}>
           <div className={styles.mediaStage}>
-            <div className={styles.mediaViewport}>
-              {totalMedia > 1 ? (
-                <button
-                  type="button"
-                  className={`${styles.navButton} ${styles.navButtonPrev}`.trim()}
-                  onClick={onPrevious}
-                  aria-label="Contenido anterior"
-                >
-                  <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                </button>
-              ) : null}
+            {totalMedia > 1 ? (
+              <button
+                type="button"
+                className={`${styles.navButton} ${styles.navButtonPrev}`.trim()}
+                onClick={onPrevious}
+                aria-label="Contenido anterior"
+              >
+                <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              </button>
+            ) : null}
 
-              {renderMedia()}
+            {renderMedia()}
 
-              {totalMedia > 1 ? (
-                <button
-                  type="button"
-                  className={`${styles.navButton} ${styles.navButtonNext}`.trim()}
-                  onClick={onNext}
-                  aria-label="Contenido siguiente"
-                >
-                  <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                </button>
-              ) : null}
-            </div>
+            {totalMedia > 1 ? (
+              <button
+                type="button"
+                className={`${styles.navButton} ${styles.navButtonNext}`.trim()}
+                onClick={onNext}
+                aria-label="Contenido siguiente"
+              >
+                <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            ) : null}
 
             <div className={actionsBarClassName}>
               <PostActions
@@ -339,6 +337,7 @@ export function PostMediaViewer({
                 onReply={onReply}
                 replyActive={replyActive}
                 showSave={false}
+                layout="vertical"
               />
             </div>
           </div>

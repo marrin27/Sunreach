@@ -54,6 +54,7 @@ export default function PostActions({
   onReply,
   showSave = true,
   replyActive = false,
+  layout = "horizontal",
 }) {
   const [interactions, setInteractions] = useState(() => ({
     likes: { active: false, count: stats?.likes ?? 0 },
@@ -256,9 +257,23 @@ export default function PostActions({
     setIsCreateModalOpen(false);
   };
 
+  const rowClassName = [
+    styles.postActionsRow,
+    layout === "vertical" ? styles.postActionsRowVertical : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const actionsClassName = [
+    styles.postActions,
+    layout === "vertical" ? styles.postActionsVertical : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <div className={styles.postActionsRow}>
-      <ul className={styles.postActions}>
+    <div className={rowClassName}>
+      <ul className={actionsClassName}>
         {ACTION_ITEMS.map(({ key, label, icon, activeIcon, interactive }) => {
           const isTogglable = TOGGLABLE_KEYS.has(key) && interactive;
           const isReplyAction = key === "replies" && interactive;
@@ -306,7 +321,11 @@ export default function PostActions({
       </ul>
 
       {showSave ? (
-        <div className={styles.saveActionWrapper}>
+        <div
+          className={`${styles.saveActionWrapper} ${
+            layout === "vertical" ? styles.saveActionWrapperVertical : ""
+          }`.trim()}
+        >
           <button
             type="button"
             className={`${styles.postActionButton} ${styles.saveButton} ${
