@@ -68,7 +68,6 @@ export function PostDetailPanel({
   onOpenProfile,
   postComponentProps = {},
   visibilityRootRef,
-  variant = "standard",
 }) {
   const resolvedPostComponentProps = postComponentProps ?? {};
   const containerRef = useRef(null);
@@ -896,14 +895,7 @@ export function PostDetailPanel({
   const renderReactionButtons = (props) => <CommentReactionButtons {...props} />;
 
   const shouldRenderContent = Boolean(currentPost);
-  const isEmbedded = variant === "embedded";
-  const containerClassName = [
-    styles.postDetail,
-    isEmbedded ? styles.postDetailEmbedded : "",
-    className,
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const containerClassName = [styles.postDetail, className].filter(Boolean).join(" ");
   const commentThreadProps = shouldRenderContent
     ? {
         comments: preparedComments,
@@ -1077,17 +1069,15 @@ export function PostDetailPanel({
       ref={containerRef}
       className={`${containerClassName}`.trim()}
     >
-      {!isEmbedded ? (
-        <header className={styles.postDetailHeader}>
-          <IconButton
-            className={styles.postDetailBack}
-            icon="fa-solid fa-arrow-left"
-            label={backButtonAriaLabel}
-            onClick={handleBackClick}
-          />
-          <span className={styles.postDetailTitle}>{title}</span>
-        </header>
-      ) : null}
+      <header className={styles.postDetailHeader}>
+        <IconButton
+          className={styles.postDetailBack}
+          icon="fa-solid fa-arrow-left"
+          label={backButtonAriaLabel}
+          onClick={handleBackClick}
+        />
+        <span className={styles.postDetailTitle}>{title}</span>
+      </header>
       {threadNotice && isThreadNoticeDocked ? (
         <div
           className={styles.threadNoticeBar}
