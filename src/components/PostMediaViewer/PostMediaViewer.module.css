@@ -114,6 +114,17 @@
   justify-content: stretch;
 }
 
+.overlayControls {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.overlayControls > * {
+  pointer-events: auto;
+}
+
 .mediaStage {
   position: relative;
   display: flex;
