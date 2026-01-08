@@ -103,7 +103,7 @@
 
 .mediaColumn {
   position: relative;
-  --rail-gap: 8px;
+  --media-offset: 8px;
   width: 100%;
   height: 100vh;
   min-height: 0;
@@ -157,7 +157,7 @@
   max-height: 100%;
   height: 100%;
   width: 100%;
-  transform: translateX(calc(-1 * var(--rail-gap)));
+  transform: translateX(calc(-1 * var(--media-offset)));
 }
 
 .mediaImage {
@@ -245,7 +245,7 @@
 
 .actionsBar {
   position: absolute;
-  right: var(--rail-gap);
+  right: var(--media-offset);
   top: 50%;
   transform: translateY(-50%);
   width: auto;
@@ -423,7 +423,7 @@
   }
 
   .mediaColumn {
-    --rail-gap: 4px;
+    --media-offset: 4px;
   }
 
   .commentsColumn {
@@ -433,9 +433,5 @@
 
   .controlButtonWithComments {
     right: 16px; /* columna pasa abajo → vuelve a sitio normal */
-  }
-
-  .mediaContent {
-    transform: translateX(calc(-1 * var(--rail-gap)));
   }
 }
