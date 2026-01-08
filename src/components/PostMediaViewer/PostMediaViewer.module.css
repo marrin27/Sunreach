@@ -115,16 +115,26 @@
   justify-content: stretch;
 }
 
+.overlayControls {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.overlayControls > * {
+  pointer-events: auto;
+}
+
 .mediaStage {
   position: relative;
-  display: grid;
+  display: flex;
   align-items: center;
   justify-content: center;
   flex: 1 1 auto;
+  height: 100%;
   min-height: 0;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 4px;
-  padding: 0 8px 0 0;
+  padding: 0;
 }
 
 .mediaFrame {
@@ -149,7 +159,7 @@
   max-height: 100%;
   height: 100%;
   width: 100%;
-  transform: translateX(-8px);
+  transform: translateX(calc(-1 * var(--media-offset)));
 }
 
 .mediaImage {
@@ -236,6 +246,10 @@
 }
 
 .actionsBar {
+  position: absolute;
+  right: var(--media-offset);
+  top: 50%;
+  transform: translateY(-50%);
   width: auto;
   border-top: none;
   display: flex;
@@ -245,6 +259,7 @@
   align-self: center;
   justify-self: start;
   padding: 0;
+  z-index: 5;
 }
 
 .actionsBarCompact {
@@ -269,12 +284,13 @@
 .commentsColumn {
   display: grid;
   grid-template-rows: auto 1fr;
-  gap: 0;
-  background: transparent;
-  border-radius: 0;
-  padding: 0;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 18px;
+  padding: 16px;
   overflow: auto;
-  border: none;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  min-height: 0;
 }
 
 .postContent {
@@ -420,14 +436,5 @@
 
   .controlButtonWithComments {
     right: 16px; /* columna pasa abajo → vuelve a sitio normal */
-  }
-
-  .mediaStage {
-    grid-template-columns: 1fr;
-    padding-right: 8px;
-  }
-
-  .mediaContent {
-    transform: translateX(-4px);
   }
 }
