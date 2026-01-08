@@ -25,6 +25,15 @@
   background-color: #ffffff;
 }
 
+.postDetailCompact {
+  --layout-offset: 0px;
+  --post-detail-header-height: 56px;
+  --post-detail-notice-height: 48px;
+  padding-top: 0;
+  min-height: 0;
+  height: 100%;
+}
+
 /*
  * Header fijo respecto al viewport, pero limitado al ancho y posición de la
  * columna mediante variables que rellenamos desde JS.
@@ -43,6 +52,24 @@
   border-bottom: 1px solid var(--border-color);
   background-color: #ffffff;
   box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+}
+
+.postDetailCompact .postDetailHeader {
+  position: sticky;
+  top: 0;
+  left: auto;
+  width: 100%;
+  padding: 12px 16px;
+  box-shadow: none;
+}
+
+.postDetailCompact .postDetailBack {
+  --icon-button-size: 36px;
+  --icon-button-icon-size: 1rem;
+}
+
+.postDetailCompact .postDetailTitle {
+  font-size: 1rem;
 }
 
 .postDetailBack {
@@ -93,6 +120,11 @@
 
 }
 
+.postDetailCompact .postDetailScroll {
+  overflow-y: auto;
+  padding-bottom: 20px;
+}
+
 .threadNoticeBar {
   --p: var(--thread-notice-progress, 0);
 
@@ -127,6 +159,14 @@
   transition: opacity 0.2s ease, transform 0.2s ease, filter 0.2s ease;
   will-change: transform, opacity, filter, clip-path;
   pointer-events: none;
+}
+
+.postDetailCompact .threadNoticeBar {
+  position: sticky;
+  top: var(--post-detail-header-height);
+  left: auto;
+  width: 100%;
+  box-shadow: none;
 }
 
 /* Solo clicable cuando ya está “en su forma natural” (p≈1) */
@@ -199,6 +239,11 @@
   box-shadow: none;
 }
 
+.postDetailCompact .postDetailComments {
+  padding: 10px 16px 16px;
+  margin-top: 4px;
+}
+
 /*
  * Encabezado de conversación y pestañas de orden.
  * Replica el estilo original de PostComments para mantener consistencia.
@@ -213,6 +258,12 @@
   padding-bottom: 8px;
   margin-bottom: 12px;
   
+}
+
+.postDetailCompact .commentsHeader {
+  gap: 10px;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
 }
 
 .commentTitleGroup {
@@ -241,6 +292,11 @@
 
 }
 
+.postDetailCompact .commentModeToggle {
+  padding: 4px 10px;
+  border-radius: 10px;
+}
+
 .commentModeToggle:hover {
    color: #2563eb;
 
@@ -261,6 +317,10 @@
   color: var(--primary-color, #0f172a);
 }
 
+.postDetailCompact .commentModeLabel {
+  font-size: 1rem;
+}
+
 .commentModeToggleIcon {
   display: inline-flex;
   color: #2563eb;
@@ -278,6 +338,10 @@
   gap: 24px;
   margin-left: auto;
   flex-shrink: 0;
+}
+
+.postDetailCompact .commentsTabs {
+  gap: 12px;
 }
 
 .commentModeTabs {
@@ -301,6 +365,13 @@
   background-color: transparent;
   padding: 6px 0 10px;
   border-bottom: 1px solid var(--border-color);
+}
+
+.postDetailCompact .commentComposer {
+  --comment-composer-horizontal-padding: 12px;
+  --comment-composer-avatar-size: 36px;
+  --comment-composer-body-gap: 8px;
+  padding: 4px 0 8px;
 }
 
 .commentComposerBody {
@@ -358,6 +429,11 @@
   padding: 4px 0 2px;
 }
 
+.postDetailCompact .commentComposerTextarea {
+  font-size: 0.98rem;
+  min-height: 38px;
+}
+
 .commentComposerTextarea:focus {
   outline: none;
 }
@@ -370,6 +446,10 @@
   flex-wrap: wrap;
   padding: 6px var(--comment-composer-horizontal-padding) 0 var(--comment-composer-footer-offset);
   transition: padding-top 0.2s ease;
+}
+
+.postDetailCompact .commentComposerFooter {
+  padding-top: 4px;
 }
 
 .commentComposerMeta {

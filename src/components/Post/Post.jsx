@@ -29,6 +29,7 @@ function buildAvatarPlaceholder(handle, initials) {
 export default function Post({
   post,
   onSelect,
+  showMedia = true,
   showComments = false,
   showTimestamp = false,
   onOpenReply,
@@ -270,7 +271,7 @@ export default function Post({
           {safePost.tone ? <TagChip label={safePost.tone} variant="static" /> : null}
         </header>
         <p className={styles.postText}>{safePost.text}</p>
-        {visibleMediaItems.length ? (
+        {showMedia && visibleMediaItems.length ? (
           <div
             className={`${styles.postMedia} ${
               visibleMediaItems.length > 1 ? styles.postMediaGrid : ""
@@ -405,26 +406,8 @@ export default function Post({
           onNext={() => handleNavigateMedia(1)}
           onPrevious={() => handleNavigateMedia(-1)}
           onOpenProfile={handleOpenProfile}
-          onReply={handleOpenReply}
-          replyActive={hasReplied}
           mediaPlaybackState={mediaPlaybackState}
           onMediaPlaybackStateChange={updateMediaPlaybackState}
-          commentComposerProps={{
-            comments: safePost.comments ?? [],
-            selectedCommentId,
-            selectedComment,
-            selectedReplies,
-            onSelectComment,
-            onReplyTargetSelect,
-            onOpenProfile,
-            commentReactions,
-            replyReactions,
-            onCommentLike,
-            onCommentDislike,
-            onReplyLike,
-            onReplyDislike,
-            renderReactionButtons,
-          }}
         />
       ) : null}
       <ReplyModal
