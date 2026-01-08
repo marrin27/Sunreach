@@ -31,6 +31,7 @@ export default function Post({
   onSelect,
   showComments = false,
   showTimestamp = false,
+  showMedia = true,
   onOpenReply,
   onOpenProfile,
   selectedCommentId,
@@ -270,7 +271,7 @@ export default function Post({
           {safePost.tone ? <TagChip label={safePost.tone} variant="static" /> : null}
         </header>
         <p className={styles.postText}>{safePost.text}</p>
-        {visibleMediaItems.length ? (
+        {showMedia && visibleMediaItems.length ? (
           <div
             className={`${styles.postMedia} ${
               visibleMediaItems.length > 1 ? styles.postMediaGrid : ""
