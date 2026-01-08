@@ -406,26 +406,8 @@ export default function Post({
           onNext={() => handleNavigateMedia(1)}
           onPrevious={() => handleNavigateMedia(-1)}
           onOpenProfile={handleOpenProfile}
-          onReply={handleOpenReply}
-          replyActive={hasReplied}
           mediaPlaybackState={mediaPlaybackState}
           onMediaPlaybackStateChange={updateMediaPlaybackState}
-          commentComposerProps={{
-            comments: safePost.comments ?? [],
-            selectedCommentId,
-            selectedComment,
-            selectedReplies,
-            onSelectComment,
-            onReplyTargetSelect,
-            onOpenProfile,
-            commentReactions,
-            replyReactions,
-            onCommentLike,
-            onCommentDislike,
-            onReplyLike,
-            onReplyDislike,
-            renderReactionButtons,
-          }}
         />
       ) : null}
       <ReplyModal

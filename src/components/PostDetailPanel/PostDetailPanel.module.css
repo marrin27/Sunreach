@@ -25,6 +25,13 @@
   background-color: #ffffff;
 }
 
+.postDetailCompact {
+  --layout-offset: 0px;
+  padding-top: 0;
+  min-height: 0;
+  height: 100%;
+}
+
 /*
  * Header fijo respecto al viewport, pero limitado al ancho y posición de la
  * columna mediante variables que rellenamos desde JS.
@@ -43,6 +50,14 @@
   border-bottom: 1px solid var(--border-color);
   background-color: #ffffff;
   box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+}
+
+.postDetailCompact .postDetailHeader {
+  position: sticky;
+  top: 0;
+  left: auto;
+  width: 100%;
+  box-shadow: none;
 }
 
 .postDetailBack {
@@ -93,6 +108,11 @@
 
 }
 
+.postDetailCompact .postDetailScroll {
+  overflow-y: auto;
+  padding-bottom: 24px;
+}
+
 .threadNoticeBar {
   --p: var(--thread-notice-progress, 0);
 
@@ -127,6 +147,14 @@
   transition: opacity 0.2s ease, transform 0.2s ease, filter 0.2s ease;
   will-change: transform, opacity, filter, clip-path;
   pointer-events: none;
+}
+
+.postDetailCompact .threadNoticeBar {
+  position: sticky;
+  top: var(--post-detail-header-height);
+  left: auto;
+  width: 100%;
+  box-shadow: none;
 }
 
 /* Solo clicable cuando ya está “en su forma natural” (p≈1) */

@@ -321,6 +321,7 @@ export function PostMediaViewer({
               onBack={handleBackFromComments}
               post={post}
               onOpenProfile={handleOpenProfile}
+              variant="compact"
               postComponentProps={{
                 showMedia: false,
               }}
