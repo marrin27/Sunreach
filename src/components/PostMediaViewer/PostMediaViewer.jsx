@@ -66,6 +66,24 @@ export function PostMediaViewer({
     });
   };
 
+  const mediaCounter =
+    totalMedia > 1 ? (
+      <div
+        className={
+          [
+            styles.mediaCounter,
+            styles.mediaCounterVisible,
+            showComments ? styles.mediaCounterShifted : "",
+          ]
+            .filter(Boolean)
+            .join(" ")
+        }
+        aria-live="polite"
+      >
+        {currentIndex + 1} / {totalMedia}
+      </div>
+    ) : null;
+
   const renderMedia = () => {
     if (!currentItem) {
       return (
@@ -74,24 +92,6 @@ export function PostMediaViewer({
         </div>
       );
     }
-
-    const mediaCounter =
-      totalMedia > 1 ? (
-        <div
-          className={
-            [
-              styles.mediaCounter,
-              styles.mediaCounterVisible,
-              showComments ? styles.mediaCounterShifted : "",
-            ]
-              .filter(Boolean)
-              .join(" ")
-          }
-          aria-live="polite"
-        >
-          {currentIndex + 1} / {totalMedia}
-        </div>
-      ) : null;
 
     if (currentItem.type === "video") {
       return (
@@ -262,6 +262,31 @@ export function PostMediaViewer({
           aria-hidden="true"
         ></i>
       </button>
+
+      <div className={styles.overlayControls}>
+        {mediaCounter}
+        {totalMedia > 1 ? (
+          <button
+            type="button"
+            className={`${styles.navButton} ${styles.navButtonPrev}`.trim()}
+            onClick={onPrevious}
+            aria-label="Contenido anterior"
+          >
+            <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          </button>
+        ) : null}
+
+        {totalMedia > 1 ? (
+          <button
+            type="button"
+            className={`${styles.navButton} ${styles.navButtonNext}`.trim()}
+            onClick={onNext}
+            aria-label="Contenido siguiente"
+          >
+            <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+        ) : null}
+      </div>
 
       <div className={bodyClassName}>
         <div className={styles.mediaColumn}>
