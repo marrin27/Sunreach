@@ -25,6 +25,14 @@
   background-color: #ffffff;
 }
 
+.postDetailEmbedded {
+  --post-detail-header-height: 0px;
+  --post-detail-notice-height: 48px;
+  --post-detail-notice-offset: 0px;
+  padding-top: 0;
+  background-color: #ffffff;
+}
+
 /*
  * Header fijo respecto al viewport, pero limitado al ancho y posición de la
  * columna mediante variables que rellenamos desde JS.
@@ -43,6 +51,10 @@
   border-bottom: 1px solid var(--border-color);
   background-color: #ffffff;
   box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+}
+
+.postDetailEmbedded .postDetailHeader {
+  display: none;
 }
 
 .postDetailBack {
@@ -127,6 +139,15 @@
   transition: opacity 0.2s ease, transform 0.2s ease, filter 0.2s ease;
   will-change: transform, opacity, filter, clip-path;
   pointer-events: none;
+}
+
+.postDetailEmbedded .threadNoticeBar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  box-shadow: none;
+  border-radius: 0 0 12px 12px;
 }
 
 /* Solo clicable cuando ya está “en su forma natural” (p≈1) */
