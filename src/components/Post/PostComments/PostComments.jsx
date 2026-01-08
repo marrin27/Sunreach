@@ -147,6 +147,7 @@ export default function PostComments({
   visibilityRoot,
   visibilityRootRef,
   visibilityRootMargin = "-72px 0px 0px 0px",
+  variant = "default",
 }) {
   const resolvedCommentReactions = commentReactions ?? {};
   const resolvedReplyReactions = replyReactions ?? {};
@@ -213,6 +214,21 @@ export default function PostComments({
   }, [normalizedComments, normalizedSelectedComment, selectedCommentId]);
 
   const activeCommentId = activeComment?.id ?? null;
+
+  const isCompact = variant === "compact";
+  const sectionClassName = [
+    styles.commentsSection,
+    isCompact ? styles.commentsSectionCompact : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const listSectionClassName = [
+    styles.commentsSection,
+    styles.commentListSection,
+    isCompact ? styles.commentsSectionCompact : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   const marginOffsets = useMemo(
     () => parseMarginOffsets(visibilityRootMargin),
@@ -749,7 +765,7 @@ export default function PostComments({
 
   if (!hasComments) {
     return (
-      <section className={styles.commentsSection} aria-label="Comentarios">
+      <section className={sectionClassName} aria-label="Comentarios">
         <p className={styles.commentEmpty}>No hay comentarios aún</p>
       </section>
     );
@@ -955,7 +971,7 @@ export default function PostComments({
   };
 
   return (
-    <section className={`${styles.commentsSection} ${styles.commentListSection}`.trim()} aria-label="Comentarios">
+    <section className={listSectionClassName} aria-label="Comentarios">
       <div className={styles.commentListWrapper}>
         <ul className={styles.commentList}>
           {normalizedComments.map((comment) => renderCommentItem(comment))}
