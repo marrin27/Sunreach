@@ -18,10 +18,11 @@
 .viewerVariant {
   border-radius: 12px;
   overflow: hidden;
-  aspect-ratio: 16 / 9;
-  max-height: 90vh;                     /* límite vertical */
-  max-width: calc(90vh * 16 / 9);       /* límite horizontal coherente con 16:9 */
-  width: 100%;                          /* hasta el límite anterior */
+  aspect-ratio: auto;
+  height: 100%;
+  max-height: 100%;
+  max-width: 100%;
+  width: 100%;
   flex: 0 0 auto;                       /* que no se estire por flex */
 
   display: flex;
@@ -46,6 +47,7 @@
 .viewerVideo {
   object-fit: contain;
   background: transparent;
+  max-height: 100%;
 }
 
 .controlBar {
