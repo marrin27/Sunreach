@@ -77,7 +77,6 @@ export function PostDetailPanel({
   };
   const containerRef = useRef(null);
   const inlineComposerRef = useRef(null);
-  const isCompact = variant === "compact";
   const [currentPost, setCurrentPost] = useState(post ?? null);
   const [inlineCommentValue, setInlineCommentValue] = useState("");
   const [isSubmittingInlineComment, setIsSubmittingInlineComment] = useState(false);
