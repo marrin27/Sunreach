@@ -36,7 +36,6 @@ export function PostMediaViewer({
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     overlayRef.current?.focus();
-
     return () => {
       document.body.style.overflow = previousOverflow;
     };
@@ -68,15 +67,13 @@ export function PostMediaViewer({
   const mediaCounter =
     totalMedia > 1 ? (
       <div
-        className={
-          [
-            styles.mediaCounter,
-            styles.mediaCounterVisible,
-            showComments ? styles.mediaCounterShifted : "",
-          ]
-            .filter(Boolean)
-            .join(" ")
-        }
+        className={[
+          styles.mediaCounter,
+          styles.mediaCounterVisible,
+          showComments ? styles.mediaCounterShifted : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
         aria-live="polite"
       >
         {currentIndex + 1} / {totalMedia}
@@ -144,7 +141,6 @@ export function PostMediaViewer({
       onOpenProfile?.(profile ?? post);
       return;
     }
-
     onOpenProfile?.(profile ?? eventOrProfile ?? post);
   };
 
@@ -174,11 +170,8 @@ export function PostMediaViewer({
         event.preventDefault();
         const video = videoElementRef.current;
         if (video) {
-          const duration = Number.isFinite(video.duration)
-            ? video.duration
-            : video.currentTime + 5;
           const nextTime = Math.max(0, video.currentTime - 5);
-          video.currentTime = Math.min(nextTime, duration);
+          video.currentTime = nextTime;
           syncPlaybackState({ time: video.currentTime });
         }
         return;
@@ -188,11 +181,8 @@ export function PostMediaViewer({
         event.preventDefault();
         const video = videoElementRef.current;
         if (video) {
-          const duration = Number.isFinite(video.duration)
-            ? video.duration
-            : video.currentTime + 5;
           const nextTime = video.currentTime + 5;
-          video.currentTime = Math.min(Math.max(0, nextTime), duration);
+          video.currentTime = nextTime;
           syncPlaybackState({ time: video.currentTime });
         }
         return;
@@ -204,13 +194,12 @@ export function PostMediaViewer({
     if (event.key === "ArrowRight") onNext?.();
   };
 
-  const bodyClassName = [styles.body, showComments ? "" : styles.bodySingleColumn]
+  const bodyClassName = [
+    styles.body,
+    showComments ? "" : styles.bodySingleColumn,
+  ]
     .filter(Boolean)
     .join(" ");
-
-  const handleBackFromComments = () => {
-    onToggleComments?.();
-  };
 
   return (
     <div
@@ -232,49 +221,52 @@ export function PostMediaViewer({
         <i className="fa-solid fa-xmark" aria-hidden="true"></i>
       </button>
 
-      {/* Toggle SOLO cuando no hay columna (evita duplicar “back” del panel) */}
-      {!showComments ? (
-        <button
-          type="button"
-          className={[styles.controlButton, styles.overlayButtonWithBackground].join(" ")}
-          onClick={onToggleComments}
-          aria-label="Mostrar comentarios"
-          title="Mostrar comentarios"
-        >
-          <i className="fa-solid fa-chevron-left" aria-hidden="true"></i>
-        </button>
-      ) : null}
+      {/* Chevron izquierdo/derecho controlando apertura/cierre de comentarios */}
+      <button
+  type="button"
+  className={[
+    styles.controlButton,
+    showComments ? styles.controlButtonWithComments : "",
+    styles.overlayButtonWithBackground,
+  ]
+    .filter(Boolean)
+    .join(" ")}
+  onClick={onToggleComments}
+  aria-label={showComments ? "Ocultar comentarios" : "Mostrar comentarios"}
+  title={showComments ? "Ocultar comentarios" : "Mostrar"}
+>
+  <i
+    className={`fa-solid ${showComments ? "fa-chevron-right" : "fa-chevron-left"}`}
+    aria-hidden="true"
+  />
+</button>
+
 
       <div className={styles.overlayControls}>
         {mediaCounter}
 
-        {totalMedia > 1 ? (
-          <button
-            type="button"
-            className={`${styles.navButton} ${styles.navButtonPrev}`.trim()}
-            onClick={onPrevious}
-            aria-label="Contenido anterior"
-          >
-            <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-          </button>
-        ) : null}
-
-        {totalMedia > 1 ? (
-          <button
-            type="button"
-            className={[
-              styles.navButton,
-              styles.navButtonNext,
-              showComments ? styles.navButtonShifted : "",
-            ]
-              .filter(Boolean)
-              .join(" ")}
-            onClick={onNext}
-            aria-label="Contenido siguiente"
-          >
-            <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </button>
-        ) : null}
+        {totalMedia > 1 && (
+          <>
+            <button
+              type="button"
+              className={`${styles.navButton} ${styles.navButtonPrev}`}
+              onClick={onPrevious}
+              aria-label="Contenido anterior"
+            >
+              <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            </button>
+            <button
+              type="button"
+              className={`${styles.navButton} ${styles.navButtonNext} ${
+                showComments ? styles.navButtonShifted : ""
+              }`}
+              onClick={onNext}
+              aria-label="Contenido siguiente"
+            >
+              <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </>
+        )}
       </div>
 
       <div className={bodyClassName}>
@@ -282,25 +274,27 @@ export function PostMediaViewer({
           <div className={styles.mediaStage}>{renderMedia()}</div>
         </div>
 
-        {showComments ? (
-          <aside className={styles.commentsColumn} aria-label="Detalle y comentarios de la publicación">
+        {showComments && (
+          <aside
+            className={styles.commentsColumn}
+            aria-label="Detalle y comentarios de la publicación"
+          >
             <PostDetailPanel
-              className={styles.commentsPanel}
-              title="Noticia"
-              backButtonAriaLabel="Volver al visor multimedia"
-              onBack={handleBackFromComments}
-              post={post}
-              onOpenProfile={handleOpenProfile}
-              variant="compact"
-              postComponentProps={{
-                showMedia: false,
-                // Si tu Post/PostDetailPanel admite esto, fuerzas la barra horizontal “debajo del texto”.
-                showActions: true,
-                postActionsLayout: "horizontal",
-              }}
-            />
+  className={styles.commentsPanel}
+  post={post}
+  hideHeader
+  useMiniPostHeader
+  variant="compact"
+  onOpenProfile={handleOpenProfile}
+  postComponentProps={{
+    showMedia: false,
+    showActions: true,
+    postActionsLayout: "horizontal",
+  }}
+/>
+
           </aside>
-        ) : null}
+        )}
       </div>
     </div>
   );

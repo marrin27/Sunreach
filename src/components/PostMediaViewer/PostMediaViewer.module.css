@@ -4,12 +4,10 @@
   z-index: 1200;
   display: grid;
   grid-template-columns: 1fr;
-  /* Columna de comentarios: fija pero responsiva (se reduce si el viewport es estrecho). */
   --comments-column-width: min(420px, 38vw);
-  --comments-column-gap: 16px;
-  background: rgba(255, 255, 255, 0.68);
+  --comments-column-gap: 4px;
+  background: rgba(255, 255, 255, 0.65);
   backdrop-filter: blur(14px);
-  /* Evita scroll global “doble”. El scroll real debe vivir en la columna de comentarios. */
   overflow: hidden;
 }
 
@@ -19,29 +17,16 @@
   position: absolute;
   cursor: pointer;
   z-index: 3;
-
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 8px 10px;
   border-radius: 12px;
-  background: transparent;
-  border: 1px solid transparent;
-  color: #0f172a;
-  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease,
-    box-shadow 0.18s ease, opacity 0.18s ease;
-}
-
-.overlayButtonMinimal {
-  background: transparent;
-  border-color: transparent;
-  box-shadow: none;
-}
-
-.overlayButtonWithBackground {
   background: #ffffff;
   border: 1px solid rgba(15, 23, 42, 0.1);
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+  color: #0f172a;
+  transition: all 0.18s ease;
 }
 
 .closeButton {
@@ -52,26 +37,21 @@
 .controlButton {
   top: 16px;
   right: 16px;
+  transform: none;
 }
 
-.closeButton:hover,
-.closeButton:focus-visible,
+.controlButtonWithComments {
+  right: calc(var(--comments-column-width) + var(--comments-column-gap) + 16px);
+}
+
 .controlButton:hover,
-.controlButton:focus-visible {
+.controlButton:focus-visible,
+.closeButton:hover,
+.closeButton:focus-visible {
   color: #2563eb;
-  outline: none;
-}
-
-.overlayButtonWithBackground:hover,
-.overlayButtonWithBackground:focus-visible {
-  background-color: rgba(255, 255, 255, 0.92);
+  background-color: #fff;
   border-color: rgba(37, 99, 235, 0.35);
   box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18);
-}
-
-.closeButton i,
-.controlButton i {
-  font-size: 1.4rem;
 }
 
 .body {
@@ -95,70 +75,41 @@
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  justify-content: stretch;
-}
-
-.overlayControls {
-  position: absolute;
-  inset: 0;
-  z-index: 30;
-  pointer-events: none;
-}
-
-.overlayControls > * {
-  pointer-events: auto;
 }
 
 .mediaStage {
-  position: relative;
+  flex: 1 1 auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 1 1 auto;
   height: 100%;
-  min-height: 0;
-  padding: 0;
 }
 
 .mediaFrame {
   position: relative;
   width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  align-self: stretch;
-
-  flex: 1 1 auto;
-  min-height: 0;
-  max-height: 100vh;
-  height: 100%;
 }
 
 .mediaContent {
   display: flex;
   align-items: center;
   justify-content: center;
-  max-height: 100%;
-  height: 100%;
   width: 100%;
-  /* No “empujamos” el media a la izquierda: con grid ya queda bien centrado. */
-  transform: none;
+  height: 100%;
 }
 
 .mediaImage {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  width: 100%;
-  height: 100%;
-  border-radius: 0;
-  box-shadow: none;
-  pointer-events: none;
 }
 
 .mediaCounter {
@@ -166,31 +117,17 @@
   top: 58px;
   right: 16px;
   padding: 8px 10px;
-  border-radius: 10px;
+  border-radius: 8px;
   color: #0f172a;
   font-weight: 700;
   font-size: 0.9rem;
   z-index: 12;
-}
-
-.mediaCounterVisible {
   background: rgba(255, 255, 255, 0.84);
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
 }
 
 .mediaCounterShifted {
   right: calc(var(--comments-column-width) + var(--comments-column-gap));
-}
-
-.mediaEmpty {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  min-height: 360px;
-  border-radius: 12px;
-  background: #e2e8f0;
-  color: #0f172a;
-  border: 1px dashed rgba(15, 23, 42, 0.18);
 }
 
 .navButton {
@@ -204,23 +141,13 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  border-radius: 14px;
+  border-radius: 8px;
   border: 1px solid rgba(15, 23, 42, 0.1);
   background: #ffffff;
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
   color: #0f172a;
   cursor: pointer;
-  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease,
-    box-shadow 0.18s ease;
-}
-
-.navButton:hover,
-.navButton:focus-visible {
-  color: #2563eb;
-  background-color: rgba(255, 255, 255, 0.92);
-  border-color: rgba(37, 99, 235, 0.35);
-  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18);
-  outline: none;
+  transition: all 0.18s ease;
 }
 
 .navButtonPrev {
@@ -235,27 +162,32 @@
   right: calc(var(--comments-column-width) + var(--comments-column-gap));
 }
 
+.navButton:hover,
+.navButton:focus-visible {
+  color: #2563eb;
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18);
+  outline: none;
+}
+
 .commentsColumn {
   display: flex;
   flex-direction: column;
   background: transparent;
-  /* Aire visual para que el mini panel no quede pegado al borde derecho. */
-  padding: 16px 16px 16px 0;
+  padding: 0;
   overflow: hidden;
   border: none;
-  min-height: 0;
+  height: 100%;
 }
 
 .commentsPanel {
   flex: 1;
-  min-height: 0;
-  border-radius: 18px;
-  /* El mini panel debe ser el scroll-root del hilo (para sticky headers, notices, etc). */
-  overflow: auto;
-  overscroll-behavior: contain;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.14);
+  height: 100%;
+  overflow-y: auto;
+  background: #fff;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 @media (max-width: 1100px) {
@@ -263,18 +195,12 @@
     grid-template-columns: 1fr;
   }
 
-  .commentsColumn {
-    order: 3;
-    max-height: 40vh;
-    padding: 0 16px 16px;
-  }
-
-  .mediaCounterShifted,
-  .navButtonShifted {
+  .controlButtonShifted,
+  .navButtonShifted,
+  .mediaCounterShifted {
     right: 16px;
   }
 
-  /* En móvil/tablet, vuelve el scroll global para poder ver media + columna apilada. */
   .overlay {
     overflow: auto;
   }
