@@ -130,8 +130,6 @@ export function PostMediaViewer({
   };
 
   const handleOverlayClick = (event) => {
-    // Evitamos que cualquier interacción dentro del visor propague eventos hacia
-    // el post original, lo que podría reabrir el panel de detalle al cerrar.
     event.stopPropagation();
   };
 
@@ -159,9 +157,7 @@ export function PostMediaViewer({
         const video = videoElementRef.current;
         if (video) {
           if (video.paused) {
-            if (video.ended) {
-              video.currentTime = 0;
-            }
+            if (video.ended) video.currentTime = 0;
             video.play();
           } else {
             video.pause();
@@ -203,20 +199,15 @@ export function PostMediaViewer({
       }
     }
 
-    if (event.key === "Escape") {
-      onClose?.();
-    }
-    if (event.key === "ArrowLeft") {
-      onPrevious?.();
-    }
-    if (event.key === "ArrowRight") {
-      onNext?.();
-    }
+    if (event.key === "Escape") onClose?.();
+    if (event.key === "ArrowLeft") onPrevious?.();
+    if (event.key === "ArrowRight") onNext?.();
   };
 
   const bodyClassName = [styles.body, showComments ? "" : styles.bodySingleColumn]
     .filter(Boolean)
     .join(" ");
+
   const handleBackFromComments = () => {
     onToggleComments?.();
   };
@@ -234,43 +225,29 @@ export function PostMediaViewer({
     >
       <button
         type="button"
-        className={
-          [
-            styles.closeButton,
-            styles.overlayButtonWithBackground,
-          ]
-            .filter(Boolean)
-            .join(" ")
-        }
+        className={[styles.closeButton, styles.overlayButtonWithBackground].join(" ")}
         onClick={handleClose}
         aria-label="Cerrar visor"
       >
         <i className="fa-solid fa-xmark" aria-hidden="true"></i>
       </button>
 
-      <button
-        type="button"
-        className={
-          [
-            styles.controlButton,
-            showComments ? styles.controlButtonWithComments : "",
-            styles.overlayButtonWithBackground,
-          ]
-            .filter(Boolean)
-            .join(" ")
-        }
-        onClick={onToggleComments}
-        aria-label={showComments ? "Ocultar comentarios" : "Mostrar comentarios"}
-        title={showComments ? "Ocultar comentarios" : "Mostrar"}
-      >
-        <i
-          className={`fa-solid ${showComments ? "fa-chevron-right" : "fa-chevron-left"}`}
-          aria-hidden="true"
-        ></i>
-      </button>
+      {/* Toggle SOLO cuando no hay columna (evita duplicar “back” del panel) */}
+      {!showComments ? (
+        <button
+          type="button"
+          className={[styles.controlButton, styles.overlayButtonWithBackground].join(" ")}
+          onClick={onToggleComments}
+          aria-label="Mostrar comentarios"
+          title="Mostrar comentarios"
+        >
+          <i className="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+      ) : null}
 
       <div className={styles.overlayControls}>
         {mediaCounter}
+
         {totalMedia > 1 ? (
           <button
             type="button"
@@ -285,15 +262,13 @@ export function PostMediaViewer({
         {totalMedia > 1 ? (
           <button
             type="button"
-            className={
-              [
-                styles.navButton,
-                styles.navButtonNext,
-                showComments ? styles.navButtonShifted : "",
-              ]
-                .filter(Boolean)
-                .join(" ")
-            }
+            className={[
+              styles.navButton,
+              styles.navButtonNext,
+              showComments ? styles.navButtonShifted : "",
+            ]
+              .filter(Boolean)
+              .join(" ")}
             onClick={onNext}
             aria-label="Contenido siguiente"
           >
@@ -304,16 +279,11 @@ export function PostMediaViewer({
 
       <div className={bodyClassName}>
         <div className={styles.mediaColumn}>
-          <div className={styles.mediaStage}>
-            {renderMedia()}
-          </div>
+          <div className={styles.mediaStage}>{renderMedia()}</div>
         </div>
 
         {showComments ? (
-          <aside
-            className={styles.commentsColumn}
-            aria-label="Detalle y comentarios de la publicación"
-          >
+          <aside className={styles.commentsColumn} aria-label="Detalle y comentarios de la publicación">
             <PostDetailPanel
               className={styles.commentsPanel}
               title="Noticia"
@@ -324,6 +294,9 @@ export function PostMediaViewer({
               variant="compact"
               postComponentProps={{
                 showMedia: false,
+                // Si tu Post/PostDetailPanel admite esto, fuerzas la barra horizontal “debajo del texto”.
+                showActions: true,
+                postActionsLayout: "horizontal",
               }}
             />
           </aside>

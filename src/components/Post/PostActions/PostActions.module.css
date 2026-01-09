@@ -7,6 +7,9 @@
   gap: 14px;
   justify-content: space-between;
   flex-wrap: wrap;
+
+  /* Permite adaptar la barra de acciones al ancho real del contenedor (mini panel). */
+  container-type: inline-size;
 }
 
 .postActionsRowVertical {
@@ -27,6 +30,14 @@
   flex: 1 1 auto;
 }
 
+/* =============================
+   Compact mode (mini post-detail panels)
+   =============================
+
+   En una columna estrecha (~400px) el grid de "pills" queda feo (se parte en 2-3 filas).
+   Aquí lo convertimos en una barra compacta tipo Twitter: una sola fila, icono + contador.
+*/
+
 .postActionsVertical {
   display: flex;
   flex-direction: column;
@@ -40,7 +51,7 @@
   align-items: center;
   gap: 5px;
   padding: 8px 12px;
-  border: 1px solid transparent; /* Borde transparente para estabilizar el botón antes del borde azul */
+  border: 1px solid transparent;
   border-radius: 999px;
   background: transparent;
   color: var(--muted-text, #657786);
@@ -53,7 +64,7 @@
 
 .postActionButton:hover,
 .postActionButton:focus-visible {
-  color: #2563eb; /* Azul corporativo unificado */
+  color: #2563eb;
   background-color: rgba(37, 99, 235, 0.12);
 }
 
@@ -63,7 +74,7 @@
 }
 
 .postActionButtonActive {
-  color: #2563eb; /* Azul corporativo unificado */
+  color: #2563eb;
 }
 
 .postActionIcon {
@@ -176,4 +187,52 @@
   background: #1d4ed8;
   border-color: #1d4ed8;
   color: #fff;
+}
+
+/* ========================================
+   Mini panel (columna estrecha)
+   ======================================== */
+
+@container (max-width: 440px) {
+  .postActionsRow {
+    gap: 10px;
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
+  /* En columna estrecha queremos una barra real (una fila), no un grid de “píldoras”. */
+  .postActions {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    max-width: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .postActions::-webkit-scrollbar {
+    display: none;
+  }
+
+  .postActionButton {
+    padding: 6px 8px;
+    gap: 6px;
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+
+  .postActionIcon {
+    font-size: 0.95rem;
+  }
+
+  .saveActionWrapper {
+    margin-left: 0;
+    flex-shrink: 0;
+  }
+
+  .saveButton {
+    padding: 6px 8px;
+  }
 }

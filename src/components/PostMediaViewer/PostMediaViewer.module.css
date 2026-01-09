@@ -4,21 +4,22 @@
   z-index: 1200;
   display: grid;
   grid-template-columns: 1fr;
-  --comments-column-width: 400px;
+  /* Columna de comentarios: fija pero responsiva (se reduce si el viewport es estrecho). */
+  --comments-column-width: min(420px, 38vw);
   --comments-column-gap: 16px;
   background: rgba(255, 255, 255, 0.68);
   backdrop-filter: blur(14px);
-  overflow: auto;
+  /* Evita scroll global “doble”. El scroll real debe vivir en la columna de comentarios. */
+  overflow: hidden;
 }
 
 .closeButton,
 .controlButton {
-  all: unset;              /* Limpia todo el styling del botón */
+  all: unset;
   position: absolute;
   cursor: pointer;
   z-index: 3;
 
-  /* Diseño plano tipo label */
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -29,7 +30,6 @@
   color: #0f172a;
   transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease,
     box-shadow 0.18s ease, opacity 0.18s ease;
-
 }
 
 .overlayButtonMinimal {
@@ -49,7 +49,6 @@
   left: 16px;
 }
 
-/* Botón estándar cuando los comentarios NO están visibles */
 .controlButton {
   top: 16px;
   right: 16px;
@@ -59,7 +58,7 @@
 .closeButton:focus-visible,
 .controlButton:hover,
 .controlButton:focus-visible {
-  color: #2563eb; /* mismo tono exacto que acciones */
+  color: #2563eb;
   outline: none;
 }
 
@@ -70,23 +69,10 @@
   box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18);
 }
 
-/* Cuando los comentarios SÍ están visibles */
-.controlButtonWithComments {
-  position: absolute;
-  top: 16px;
-
-  /* desplazarlo hacia la izquierda para evitar invadir la columna */
-  right: calc(var(--comments-column-width) + var(--comments-column-gap));
-
-  /* mismo estilo minimalista que tienes: sin fondo, sin borde */
-}
-
-
 .closeButton i,
 .controlButton i {
-  font-size: 1.4rem; /* Queda como icono sin botón */
+  font-size: 1.4rem;
 }
-
 
 .body {
   position: relative;
@@ -95,6 +81,7 @@
   gap: var(--comments-column-gap);
   width: 100%;
   height: 100vh;
+  height: 100dvh;
   align-items: stretch;
   padding: 0;
   box-sizing: border-box;
@@ -106,7 +93,6 @@
 
 .mediaColumn {
   position: relative;
-  --media-offset: 8px;
   width: 100%;
   height: 100%;
   min-height: 0;
@@ -147,7 +133,6 @@
   justify-content: center;
   align-self: stretch;
 
-  /* CLAVE: el frame ocupa el espacio disponible, pero deja sitio a la barra */
   flex: 1 1 auto;
   min-height: 0;
   max-height: 100vh;
@@ -161,13 +146,14 @@
   max-height: 100%;
   height: 100%;
   width: 100%;
-  transform: translateX(calc(-1 * var(--media-offset)));
+  /* No “empujamos” el media a la izquierda: con grid ya queda bien centrado. */
+  transform: none;
 }
 
 .mediaImage {
   max-width: 100%;
   max-height: 100%;
-  object-fit: contain;    /* Mantiene proporciones */
+  object-fit: contain;
   width: 100%;
   height: 100%;
   border-radius: 0;
@@ -205,7 +191,6 @@
   background: #e2e8f0;
   color: #0f172a;
   border: 1px dashed rgba(15, 23, 42, 0.18);
-  
 }
 
 .navButton {
@@ -229,10 +214,9 @@
     box-shadow 0.18s ease;
 }
 
-/* HOVER azul corporativo unificado */
 .navButton:hover,
 .navButton:focus-visible {
-  color: #2563eb; /* mismo tono exacto que acciones */
+  color: #2563eb;
   background-color: rgba(255, 255, 255, 0.92);
   border-color: rgba(37, 99, 235, 0.35);
   box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18);
@@ -251,17 +235,12 @@
   right: calc(var(--comments-column-width) + var(--comments-column-gap));
 }
 
-/* Modo CON comentarios → vídeo arriba, barra abajo */
-.body:not(.bodySingleColumn) .mediaColumn {
-  justify-content: flex-start;
-}
-
-
 .commentsColumn {
   display: flex;
   flex-direction: column;
   background: transparent;
-  padding: 0;
+  /* Aire visual para que el mini panel no quede pegado al borde derecho. */
+  padding: 16px 16px 16px 0;
   overflow: hidden;
   border: none;
   min-height: 0;
@@ -271,7 +250,12 @@
   flex: 1;
   min-height: 0;
   border-radius: 18px;
-  overflow: hidden;
+  /* El mini panel debe ser el scroll-root del hilo (para sticky headers, notices, etc). */
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.14);
 }
 
 @media (max-width: 1100px) {
@@ -279,21 +263,19 @@
     grid-template-columns: 1fr;
   }
 
-  .mediaColumn {
-    --media-offset: 4px;
-  }
-
   .commentsColumn {
     order: 3;
     max-height: 40vh;
-  }
-
-  .controlButtonWithComments {
-    right: 16px; /* columna pasa abajo → vuelve a sitio normal */
+    padding: 0 16px 16px;
   }
 
   .mediaCounterShifted,
   .navButtonShifted {
     right: 16px;
+  }
+
+  /* En móvil/tablet, vuelve el scroll global para poder ver media + columna apilada. */
+  .overlay {
+    overflow: auto;
   }
 }

@@ -6,6 +6,9 @@
   flex-direction: column;
   gap: 20px;
   padding-top: 4px;
+
+  /* Permite ajustar el hilo a anchos pequeños (mini panel de comentarios). */
+  container-type: inline-size;
 }
 
 .commentListSection {
@@ -774,4 +777,57 @@
 .threadNoticeAction:focus-visible {
   transform: translateY(-0.5px);
   outline: none;
+}
+
+/* ========================================
+   Mini panel (columna estrecha)
+   ======================================== */
+
+@container (max-width: 440px) {
+  .commentItem {
+    padding: 8px 10px;
+    border-radius: 14px;
+  }
+
+  .commentReplyItem {
+    padding: 8px 10px;
+  }
+
+  .commentAvatar {
+    width: 34px;
+    height: 34px;
+  }
+
+  .commentReplyAvatar {
+    width: 34px;
+    height: 34px;
+  }
+
+  .commentMeta {
+    gap: 6px;
+    font-size: 0.84rem;
+  }
+
+  .commentText {
+    font-size: 0.92rem;
+  }
+
+  .commentInlineThread {
+    margin-left: 20px;
+    padding-left: 6px;
+  }
+
+  .threadNoticeBarInFlow {
+    padding: 0 16px;
+    margin: calc(2px * var(--p)) -16px calc(2px * var(--gap-p));
+  }
+
+  .threadNoticeAction {
+    font-size: 0.95rem;
+    padding: 4px 8px;
+  }
+
+  .inlineReplyComposer {
+    --inline-reply-avatar-size: 32px;
+  }
 }
