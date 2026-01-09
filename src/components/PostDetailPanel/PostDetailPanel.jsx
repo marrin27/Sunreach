@@ -70,7 +70,11 @@ export function PostDetailPanel({
   visibilityRootRef,
   variant = "default",
 }) {
-  const resolvedPostComponentProps = postComponentProps ?? {};
+  const isCompact = variant === "compact";
+  const resolvedPostComponentProps = {
+    variant: postComponentProps?.variant ?? (isCompact ? "compact" : "default"),
+    ...postComponentProps,
+  };
   const containerRef = useRef(null);
   const inlineComposerRef = useRef(null);
   const isCompact = variant === "compact";
@@ -924,6 +928,7 @@ export function PostDetailPanel({
         visibilityRoot: visibilityRootEl,
         visibilityRootRef: visibilityRootRef ?? scrollRef,
         visibilityRootMargin,
+        variant: isCompact ? "compact" : "default",
       }
     : {};
 

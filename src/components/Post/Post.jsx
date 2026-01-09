@@ -29,6 +29,7 @@ function buildAvatarPlaceholder(handle, initials) {
 export default function Post({
   post,
   onSelect,
+  variant = "default",
   showMedia = true,
   showComments = false,
   showTimestamp = false,
@@ -50,6 +51,7 @@ export default function Post({
 }) {
   const hasPost = Boolean(post);
   const safePost = post ?? {};
+  const isCompact = variant === "compact";
   const resolvedProfile = getProfileByHandle(safePost.handle, safePost);
   const resolvedDisplayName = resolvedProfile?.displayName ?? safePost.displayName;
   const resolvedHandle = resolvedProfile?.handle ?? safePost.handle;
@@ -231,7 +233,7 @@ export default function Post({
     <article
       className={`${styles.postCard} ${
         isInteractive ? styles.postCardInteractive : ""
-      }`}
+      } ${isCompact ? styles.postCardCompact : ""}`.trim()}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       role={isInteractive ? "button" : undefined}
@@ -375,6 +377,7 @@ export default function Post({
           stats={safePost.stats}
           onReply={handleOpenReply}
           replyActive={hasReplied}
+          variant={variant}
         />
         {showComments ? (
           <PostComments
@@ -392,6 +395,7 @@ export default function Post({
             onReplyLike={onReplyLike}
             onReplyDislike={onReplyDislike}
             renderReactionButtons={renderReactionButtons}
+            variant={variant}
           />
         ) : null}
       </div>
