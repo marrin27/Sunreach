@@ -6,7 +6,7 @@ import CommentReactionButtons from "../Post/CommentReactionButtons";
 import { formatRelativeTime } from "../../shared/utils/date";
 import PostComments from "../Post/PostComments/PostComments";
 import { TabsNav } from "../TabsNav";
-
+import PostActions from "../Post/PostActions/PostActions";
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL =
   "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80";
@@ -1009,6 +1009,20 @@ export function PostDetailPanel({
 
         {/* ✅ CLAVE: texto debajo de avatar+nombre+handle, sin sangría */}
         {p.text ? <p className={styles.miniPostText}>{p.text}</p> : null}
+         {/* ✅ PostActions en mini panel (solo si están habilitadas) */}
+        {resolvedPostComponentProps?.showActions ? (
+          <div className={styles.miniPostActionsRow}>
+            <PostActions
+              post={p}
+              stats={p.stats}
+              onReply={focusInlineComposer}
+              layout={postComponentProps?.postActionsLayout ?? "horizontal"}
+              replyActive={false}
+              showSave={true}
+            />
+          </div>
+        ) : null}
+
       </section>
     );
   };
