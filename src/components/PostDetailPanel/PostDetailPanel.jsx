@@ -69,7 +69,12 @@ export function PostDetailPanel({
   postComponentProps = {},
   visibilityRootRef,
   variant = "default",
+
+  // ✅ NUEVO
+  hideHeader = false,
+  useMiniPostHeader = false,
 }) {
+
   const isCompact = variant === "compact";
   const resolvedPostComponentProps = {
     variant: postComponentProps?.variant ?? (isCompact ? "compact" : "default"),
@@ -964,6 +969,50 @@ export function PostDetailPanel({
     </div>
   );
 
+    const renderMiniHeader = () => {
+    const p = currentPost ?? post;
+    if (!p) return null;
+
+    const displayName = p.displayName ?? p.author?.displayName ?? "";
+    const handle = p.handle ?? p.author?.handle ?? "";
+    const avatarUrl = p.avatarUrl ?? p.avatar ?? p.author?.avatarUrl ?? p.author?.avatar ?? "";
+    const initials = (displayName || handle || "??").replace("@", "").slice(0, 2).toUpperCase();
+
+    return (
+      <section className={styles.miniPostBlock} aria-label="Contenido del post">
+        <div className={styles.miniPostHeaderRow}>
+          <button
+            type="button"
+            className={styles.miniPostAvatarButton}
+            onClick={(e) => {
+              e.stopPropagation();
+              onOpenProfile?.(p);
+            }}
+            aria-label={`Abrir perfil de ${displayName || handle || "la cuenta"}`}
+          >
+            {avatarUrl ? (
+              <img src={avatarUrl} alt="" className={styles.miniPostAvatar} />
+            ) : (
+              <span className={styles.miniPostAvatarFallback} aria-hidden="true">
+                {initials}
+              </span>
+            )}
+          </button>
+
+          <div className={styles.miniPostIdentity}>
+            <div className={styles.miniPostNameRow}>
+              <span className={styles.miniPostDisplayName}>{displayName}</span>
+              <span className={styles.miniPostHandle}>{handle}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* ✅ CLAVE: texto debajo de avatar+nombre+handle, sin sangría */}
+        {p.text ? <p className={styles.miniPostText}>{p.text}</p> : null}
+      </section>
+    );
+  };
+
   const renderDiscussionToolbar = () => (
     <div className={styles.discussionToolbar}>
       <div className={styles.discussionToolbarActions}>
@@ -1077,20 +1126,21 @@ export function PostDetailPanel({
     return null;
   }
 
-  return (
-    <div
-      ref={containerRef}
-      className={`${containerClassName}`.trim()}
-    >
-      <header className={styles.postDetailHeader}>
-        <IconButton
-          className={styles.postDetailBack}
-          icon="fa-solid fa-arrow-left"
-          label={backButtonAriaLabel}
-          onClick={handleBackClick}
-        />
-        <span className={styles.postDetailTitle}>{title}</span>
-      </header>
+    return (
+    <div ref={containerRef} className={`${containerClassName}`.trim()}>
+      {/* ✅ Header “Noticia” eliminado COMPLETAMENTE */}
+      {!hideHeader ? (
+        <header className={styles.postDetailHeader}>
+          <IconButton
+            className={styles.postDetailBack}
+            icon="fa-solid fa-arrow-left"
+            label={backButtonAriaLabel}
+            onClick={handleBackClick}
+          />
+          <span className={styles.postDetailTitle}>{title}</span>
+        </header>
+      ) : null}
+
       {threadNotice && isThreadNoticeDocked ? (
         <div
           className={styles.threadNoticeBar}
@@ -1108,11 +1158,6 @@ export function PostDetailPanel({
             type="button"
             className={styles.threadNoticeAction}
             onClick={handleThreadNoticeDismiss}
-            aria-label={
-              threadNotice.displayName
-                ? `Cerrar hilo de respuestas de ${threadNotice.displayName}`
-                : "Cerrar hilo de respuestas"
-            }
           >
             Cerrar hilo
           </button>
@@ -1121,28 +1166,37 @@ export function PostDetailPanel({
 
       <div className={styles.postDetailContent}>
         <div ref={scrollRef} className={styles.postDetailScroll}>
-          <Post
-            post={currentPost}
-            showTimestamp
-            onOpenReply={focusInlineComposer}
-            onOpenProfile={onOpenProfile}
-            commentComposerProps={commentComposerProps}
-            {...resolvedPostComponentProps}
-          />
+
+          {/* ✅ Mini header estilo v1 cuando estamos en columna */}
+          {useMiniPostHeader ? renderMiniHeader() : null}
+
+          {/* ✅ En mini NO renders el Post normal (evitas sangrías / layout grande) */}
+          {!useMiniPostHeader ? (
+            <Post
+              post={currentPost}
+              showTimestamp
+              onOpenReply={focusInlineComposer}
+              onOpenProfile={onOpenProfile}
+              commentComposerProps={commentComposerProps}
+              {...resolvedPostComponentProps}
+            />
+          ) : null}
+
           <div className={styles.postDetailComments}>
             {renderConversationHeader()}
             {renderCommentComposer()}
-          <PostComments
-            {...commentThreadProps}
-            threadNotice={threadNotice}                 // { commentId, displayName } o null
-            onDismissThreadNotice={handleThreadNoticeDismiss}
-            onThreadNoticeVisuals={handleThreadNoticeVisuals}
-          />
+            <PostComments
+              {...commentThreadProps}
+              threadNotice={threadNotice}
+              onDismissThreadNotice={handleThreadNoticeDismiss}
+              onThreadNoticeVisuals={handleThreadNoticeVisuals}
+            />
           </div>
         </div>
       </div>
     </div>
   );
+
 }
 
 export default PostDetailPanel;
