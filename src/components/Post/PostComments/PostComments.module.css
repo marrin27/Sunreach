@@ -201,8 +201,8 @@
 .commentsSectionCompact .commentMeta {
   gap: 6px;
   font-size: 0.82rem;
-  flex-direction: column;
-  align-items: flex-start;
+  flex-direction: row;
+  align-items: center;
 }
 
 .commentMetaIdentity,
@@ -211,6 +211,11 @@
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
+}
+
+.commentsSectionCompact .commentMetaIdentity,
+.commentsSectionCompact .commentMetaSecondary {
+  flex-wrap: nowrap;
 }
 
 .commentDisplayName {
