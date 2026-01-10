@@ -1016,9 +1016,9 @@ export function PostDetailPanel({
           </button>
 
           <div className={styles.miniPostIdentity}>
-            <span className={styles.miniPostDisplayName}>{displayName}</span>
+            <div className={styles.miniPostDisplayName}>{displayName}</div>
             {normalizedHandle ? (
-              <span className={styles.miniPostHandle}>{normalizedHandle}</span>
+              <div className={styles.miniPostHandle}>{normalizedHandle}</div>
             ) : null}
           </div>
         </div>
