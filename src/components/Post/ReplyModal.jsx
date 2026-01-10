@@ -143,7 +143,11 @@ export default function ReplyModal({ isOpen, onClose, onOpenProfile, onSubmit, p
                   <textarea
                     ref={textareaRef}
                     className={styles.replyComposerTextarea}
-                    placeholder={mode === "discursion" ? "Añade una aportación con evidencias..." : "Escribe tu respuesta..."}
+                    placeholder={
+                      mode === "discursion"
+                        ? "Escribe una aportación pública"
+                        : "Escribe un comentario público…"
+                    }
                     value={text}
                     onChange={(event) => {
                       setText(event.target.value);
