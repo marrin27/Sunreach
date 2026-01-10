@@ -106,11 +106,41 @@ export function PostDetailPanel({
   const [visibilityRootMargin, setVisibilityRootMargin] = useState("0px 0px 0px 0px");
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
   const [isThreadNoticeDocked, setIsThreadNoticeDocked] = useState(false);
-  const [threadNoticeVisuals, setThreadNoticeVisuals] = useState({
-    progress: 0,
-    dockY: 0,
-    interactive: false,
-  });
+
+  // ✅ En vez de guardar visuals en state (que re-renderiza), los guardamos en refs.
+const threadNoticeBarRef = useRef(null);
+const threadNoticeVisualsRef = useRef({ progress: 0, dockY: 0, interactive: false });
+const threadNoticeRafRef = useRef(null);
+
+// ✅ Aplica las CSS vars directamente al DOM (sin re-render)
+const flushThreadNoticeVisuals = useCallback(() => {
+  threadNoticeRafRef.current = null;
+
+  const el = threadNoticeBarRef.current;
+  if (!el) return;
+
+  const { progress, dockY, interactive } = threadNoticeVisualsRef.current;
+
+  el.style.setProperty("--thread-notice-progress", String(progress ?? 0));
+  el.style.setProperty("--thread-notice-dock-y", `${dockY ?? 0}px`);
+  el.dataset.interactive = interactive ? "true" : "false";
+}, []);
+
+// ✅ Limpieza: si el componente se desmonta, cancelamos el RAF pendiente
+useEffect(() => {
+  return () => {
+    if (threadNoticeRafRef.current != null) {
+      cancelAnimationFrame(threadNoticeRafRef.current);
+    }
+  };
+}, []);
+
+// ✅ Cuando la bar aparece (docked), aplicamos el último estado guardado
+useLayoutEffect(() => {
+  if (threadNotice && isThreadNoticeDocked) {
+    flushThreadNoticeVisuals();
+  }
+}, [threadNotice, isThreadNoticeDocked, flushThreadNoticeVisuals]);
 
   const handleOpenReplyModal = () => {
     setIsReplyModalOpen(true);
@@ -125,28 +155,30 @@ export function PostDetailPanel({
   };
 
   const handleThreadNoticeVisuals = useCallback(
-    ({ docked, progress = 0, dockY = 0, interactive = false }) => {
-      setIsThreadNoticeDocked((prev) => (prev === docked ? prev : docked));
-      setThreadNoticeVisuals((prev) => {
-        if (
-          prev.progress === progress &&
-          prev.dockY === dockY &&
-          prev.interactive === interactive
-        ) {
-          return prev;
-        }
-        return { progress, dockY, interactive };
-      });
-    },
-    []
-  );
+  ({ docked, progress = 0, dockY = 0, interactive = false }) => {
+    // Esto cambia poco: OK en state
+    setIsThreadNoticeDocked((prev) => (prev === docked ? prev : docked));
 
-  const handleThreadNoticeDismiss = useCallback(() => {
-    setSelectedCommentId(null);
-    setThreadNotice(null);
-    setIsThreadNoticeDocked(false);
-    setThreadNoticeVisuals({ progress: 0, dockY: 0, interactive: false });
-  }, []);
+    // Esto cambia MUCHÍSIMO mientras scrolleas: NO state, solo ref + RAF
+    threadNoticeVisualsRef.current = { progress, dockY, interactive };
+
+    if (threadNoticeRafRef.current == null) {
+      threadNoticeRafRef.current = requestAnimationFrame(flushThreadNoticeVisuals);
+    }
+  },
+  [flushThreadNoticeVisuals]
+);
+
+
+ const handleThreadNoticeDismiss = useCallback(() => {
+  setSelectedCommentId(null);
+  setThreadNotice(null);
+  setIsThreadNoticeDocked(false);
+
+  // reset visuals en ref y aplicamos al DOM
+  threadNoticeVisualsRef.current = { progress: 0, dockY: 0, interactive: false };
+  flushThreadNoticeVisuals();
+}, [flushThreadNoticeVisuals]);
 
   const persistScrollPosition = useCallback(() => {
     const el = scrollRef.current;
@@ -921,12 +953,14 @@ export function PostDetailPanel({
 
   const shouldRenderContent = Boolean(currentPost);
   const containerClassName = [
-    styles.postDetail,
-    isCompact ? styles.postDetailCompact : "",
-    className,
-  ]
-    .filter(Boolean)
-    .join(" ");
+  styles.postDetail,
+  isCompact ? styles.postDetailCompact : "",
+  hideHeader ? styles.postDetailNoHeader : "",
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+
   const commentThreadProps = shouldRenderContent
     ? {
         comments: preparedComments,
@@ -1181,27 +1215,29 @@ export function PostDetailPanel({
       ) : null}
 
       {threadNotice && isThreadNoticeDocked ? (
-        <div
-          className={styles.threadNoticeBar}
-          data-interactive={threadNoticeVisuals.interactive ? "true" : "false"}
-          style={{
-            "--thread-notice-progress": threadNoticeVisuals.progress ?? 1,
-            "--thread-notice-dock-y": `${threadNoticeVisuals.dockY ?? 0}px`,
-          }}
-        >
-          <span className={styles.threadNoticeAccent} aria-hidden="true"></span>
-          <span className={styles.threadNoticeText}>
-            Viendo respuestas de <strong>{threadNotice.displayName ?? ""}</strong>.
-          </span>
-          <button
-            type="button"
-            className={styles.threadNoticeAction}
-            onClick={handleThreadNoticeDismiss}
-          >
-            Cerrar hilo
-          </button>
-        </div>
-      ) : null}
+  <div
+    ref={threadNoticeBarRef}
+    className={styles.threadNoticeBar}
+    data-interactive="false"
+    style={{
+      "--thread-notice-progress": 0,
+      "--thread-notice-dock-y": "0px",
+    }}
+  >
+    <span className={styles.threadNoticeAccent} aria-hidden="true"></span>
+    <span className={styles.threadNoticeText}>
+      Viendo respuestas de <strong>{threadNotice.displayName ?? ""}</strong>.
+    </span>
+    <button
+      type="button"
+      className={styles.threadNoticeAction}
+      onClick={handleThreadNoticeDismiss}
+    >
+      Cerrar hilo
+    </button>
+  </div>
+) : null}
+
 
       <div className={styles.postDetailContent}>
         <div ref={scrollRef} className={styles.postDetailScroll}>
