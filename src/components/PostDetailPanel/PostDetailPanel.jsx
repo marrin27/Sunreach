@@ -1096,9 +1096,13 @@ export function PostDetailPanel({
   );
 
   const renderCommentComposer = () => {
-    const composerClassName = `${styles.commentComposer} ${
-      isComposerFocused ? styles.commentComposerFocused : ""
-    }`.trim();
+    const composerClassName = [
+      styles.commentComposer,
+      isComposerFocused ? styles.commentComposerFocused : "",
+      isCompact && isDiscussionMode ? styles.commentComposerCompactDiscussion : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
 
     return (
       <section className={composerClassName} aria-label="Compositor de comentarios">
