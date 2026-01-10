@@ -779,44 +779,38 @@ export default function PostComments({
     if (isCompact) {
       return (
         <div className={styles.commentMeta}>
-          <div className={styles.commentMetaIdentity}>
-            <button
-              type="button"
-              className={styles.commentDisplayNameButton}
-              onClick={(event) => {
-                event.stopPropagation();
-                onOpenProfile?.(commentProfile ?? comment);
-              }}
-              aria-label={`Abrir perfil de ${commentProfile?.displayName ?? comment.displayName}`}
-            >
-              <span className={styles.commentDisplayName}>
-                {commentProfile?.displayName ?? comment.displayName}
-              </span>
-            </button>
-            {comment.isVerified ? (
-              <i
-                className={`fa-solid fa-circle-check ${styles.commentVerifiedIcon}`}
-                aria-label="Cuenta verificada"
-              ></i>
-            ) : null}
-          </div>
-          <div className={styles.commentMetaSecondary}>
-            <button
-              type="button"
-              className={styles.commentHandleButton}
-              onClick={(event) => {
-                event.stopPropagation();
-                onOpenProfile?.(commentProfile ?? comment);
-              }}
-              aria-label={`Abrir perfil de ${commentProfile?.displayName ?? comment.displayName}`}
-            >
-              <span className={styles.commentHandle}>{resolvedHandle}</span>
-            </button>
-            {resolvedTime ? <span aria-hidden="true">·</span> : null}
-            {resolvedTime ? (
-              <span className={styles.commentTime}>{resolvedTime}</span>
-            ) : null}
-          </div>
+          <button
+            type="button"
+            className={styles.commentDisplayNameButton}
+            onClick={(event) => {
+              event.stopPropagation();
+              onOpenProfile?.(commentProfile ?? comment);
+            }}
+            aria-label={`Abrir perfil de ${commentProfile?.displayName ?? comment.displayName}`}
+          >
+            <span className={styles.commentDisplayName}>
+              {commentProfile?.displayName ?? comment.displayName}
+            </span>
+          </button>
+          {comment.isVerified ? (
+            <i
+              className={`fa-solid fa-circle-check ${styles.commentVerifiedIcon}`}
+              aria-label="Cuenta verificada"
+            ></i>
+          ) : null}
+          <button
+            type="button"
+            className={styles.commentHandleButton}
+            onClick={(event) => {
+              event.stopPropagation();
+              onOpenProfile?.(commentProfile ?? comment);
+            }}
+            aria-label={`Abrir perfil de ${commentProfile?.displayName ?? comment.displayName}`}
+          >
+            <span className={styles.commentHandle}>{resolvedHandle}</span>
+          </button>
+          <span aria-hidden="true">·</span>
+          <span className={styles.commentTime}>{resolvedTime}</span>
         </div>
       );
     }
