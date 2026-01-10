@@ -3,7 +3,7 @@ import { Post } from "../Post";
 import IconButton from "../IconButton";
 import styles from "./PostDetailPanel.module.css";
 import CommentReactionButtons from "../Post/CommentReactionButtons";
-import { formatRelativeTime } from "../../shared/utils/date";
+import { formatAbsoluteTime, formatRelativeTime } from "../../shared/utils/date";
 import PostComments from "../Post/PostComments/PostComments";
 import { TabsNav } from "../TabsNav";
 import PostActions from "../Post/PostActions/PostActions";
@@ -989,8 +989,10 @@ export function PostDetailPanel({
 
     const displayName = p.displayName ?? p.author?.displayName ?? "";
     const handle = p.handle ?? p.author?.handle ?? "";
+    const normalizedHandle = handle ? (handle.startsWith("@") ? handle : `@${handle}`) : "";
     const avatarUrl = p.avatarUrl ?? p.avatar ?? p.author?.avatarUrl ?? p.author?.avatar ?? "";
     const initials = (displayName || handle || "??").replace("@", "").slice(0, 2).toUpperCase();
+    const timestampLabel = formatAbsoluteTime(p.postedAt);
 
     return (
       <section className={styles.miniPostBlock} aria-label="Contenido del post">
@@ -1014,10 +1016,15 @@ export function PostDetailPanel({
           </button>
 
           <div className={styles.miniPostIdentity}>
-            <div className={styles.miniPostNameRow}>
-              <span className={styles.miniPostDisplayName}>{displayName}</span>
-              <span className={styles.miniPostHandle}>{handle}</span>
-            </div>
+            <span className={styles.miniPostDisplayName}>{displayName}</span>
+            {normalizedHandle ? (
+              <span className={styles.miniPostHandle}>{normalizedHandle}</span>
+            ) : null}
+            {timestampLabel ? (
+              <time className={styles.miniPostTimestamp} dateTime={p.postedAt}>
+                {timestampLabel}
+              </time>
+            ) : null}
           </div>
         </div>
 
