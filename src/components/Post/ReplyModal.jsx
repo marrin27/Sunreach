@@ -136,14 +136,14 @@ export default function ReplyModal({ isOpen, onClose, onOpenProfile, onSubmit, p
                     aria-pressed={mode === "discursion"}
                   >
                     <i className="fa-solid fa-circle-nodes" aria-hidden="true"></i>
-                    <span>Discusión</span>
+                    <span>Aportación</span>
                   </button>
                 </div>
                 <div className={styles.replyComposerField}>
                   <textarea
                     ref={textareaRef}
                     className={styles.replyComposerTextarea}
-                    placeholder={mode === "discursion" ? "Añade una discusión con evidencias..." : "Escribe tu respuesta..."}
+                    placeholder={mode === "discursion" ? "Añade una aportación con evidencias..." : "Escribe tu respuesta..."}
                     value={text}
                     onChange={(event) => {
                       setText(event.target.value);
