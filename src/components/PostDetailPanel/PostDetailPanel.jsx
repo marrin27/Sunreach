@@ -797,8 +797,8 @@ export function PostDetailPanel({
   }, [discussionAttachments, isDiscussionMode]);
 
   const composerPlaceholder = isDiscussionMode
-    ? "Comparte una discursión con pruebas visibles..."
-    : "Escribe un comentario público...";
+    ? "Escribe una aportación pública"
+    : "Escribe un comentario público…";
 
   const composerAriaLabel = isDiscussionMode
     ? "Añade una discursión con evidencias"
