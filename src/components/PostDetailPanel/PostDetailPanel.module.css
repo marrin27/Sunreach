@@ -880,6 +880,23 @@
   color: inherit;
 }
 
+.miniPostTimestampInline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 12px;
+  font-size: 0.88rem;
+  color: var(--muted-text, #657786);
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+.miniPostTimestampInline time {
+  color: #0f172a;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
 .miniPostActionsRow {
   margin-top: 8px;
 }
