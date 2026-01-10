@@ -206,7 +206,7 @@ export default function ReplyModal({ isOpen, onClose, onOpenProfile, onSubmit, p
                     onClose?.();
                   }}
                 >
-                  Publicar
+                  {isDiscussionMode ? "Aportar" : "Publicar"}
                 </button>
               </div>
             </div>

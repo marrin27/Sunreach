@@ -805,7 +805,7 @@ export function PostDetailPanel({
     : "Escribe un comentario público";
 
   const composerSubmitLabel = isDiscussionMode
-    ? "Publicar revisión"
+    ? "Aportar"
     : isSubmittingInlineComment
       ? "Comentando..."
       : "Comentar";
