@@ -1020,16 +1020,16 @@ export function PostDetailPanel({
             {normalizedHandle ? (
               <span className={styles.miniPostHandle}>{normalizedHandle}</span>
             ) : null}
-            {timestampLabel ? (
-              <time className={styles.miniPostTimestamp} dateTime={p.postedAt}>
-                {timestampLabel}
-              </time>
-            ) : null}
           </div>
         </div>
 
         {/* ✅ CLAVE: texto debajo de avatar+nombre+handle, sin sangría */}
         {p.text ? <p className={styles.miniPostText}>{p.text}</p> : null}
+        {timestampLabel ? (
+          <div className={styles.miniPostTimestampInline}>
+            <time dateTime={p.postedAt}>{timestampLabel}</time>
+          </div>
+        ) : null}
          {/* ✅ PostActions en mini panel (solo si están habilitadas) */}
         {resolvedPostComponentProps?.showActions ? (
           <div className={styles.miniPostActionsRow}>
