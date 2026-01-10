@@ -969,7 +969,7 @@ export function PostDetailPanel({
             aria-hidden="true"
           ></i>
           <span className={styles.commentModeLabel}>
-            {isDiscussionMode ? "Discusión con evidencias" : "Comentarios"}
+            {isDiscussionMode ? "Aportaciones" : "Comentarios"}
           </span>
         </button>
       </div>
