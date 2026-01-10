@@ -181,7 +181,7 @@
 .commentsPanel {
   flex: 1;
   height: 100%;
-  overflow-y: auto;
+  overflow: hidden;
   background: #fff;
   border: none;
   border-radius: 0;

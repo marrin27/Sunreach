@@ -201,11 +201,16 @@
 .commentsSectionCompact .commentMeta {
   gap: 6px;
   font-size: 0.82rem;
+  align-items: flex-start;
 }
 
 .commentDisplayName {
   color: #0f172a;
   font-weight: 600;
+}
+
+.commentsSectionCompact .commentDisplayName {
+  font-weight: 700;
 }
 
 .commentDisplayNameButton,
@@ -235,6 +240,16 @@
 .commentHandle,
 .commentTime {
   color: var(--muted-text, #657786);
+}
+
+.commentMetaBreak {
+  display: none;
+}
+
+.commentsSectionCompact .commentMetaBreak {
+  display: block;
+  flex-basis: 100%;
+  height: 0;
 }
 
 .commentText {
