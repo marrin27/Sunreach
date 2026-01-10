@@ -7,6 +7,7 @@ import { formatRelativeTime } from "../../shared/utils/date";
 import PostComments from "../Post/PostComments/PostComments";
 import { TabsNav } from "../TabsNav";
 import PostActions from "../Post/PostActions/PostActions";
+import ReplyModal from "../Post/ReplyModal";
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL =
   "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80";
@@ -93,6 +94,7 @@ export function PostDetailPanel({
   const [discussionAttachments, setDiscussionAttachments] = useState({ media: [], links: [] });
   const [discussionError, setDiscussionError] = useState(false);
   const [isAddingDiscussionLink, setIsAddingDiscussionLink] = useState(false);
+  const [isReplyModalOpen, setIsReplyModalOpen] = useState(false);
   const [replyDrafts, setReplyDrafts] = useState({});
   const [localReplies, setLocalReplies] = useState({});
   const [commentReactions, setCommentReactions] = useState({});
@@ -109,6 +111,18 @@ export function PostDetailPanel({
     dockY: 0,
     interactive: false,
   });
+
+  const handleOpenReplyModal = () => {
+    setIsReplyModalOpen(true);
+  };
+
+  const handleCloseReplyModal = () => {
+    setIsReplyModalOpen(false);
+  };
+
+  const handleReplySubmit = () => {
+    setIsReplyModalOpen(false);
+  };
 
   const handleThreadNoticeVisuals = useCallback(
     ({ docked, progress = 0, dockY = 0, interactive = false }) => {
@@ -1015,7 +1029,7 @@ export function PostDetailPanel({
             <PostActions
               post={p}
               stats={p.stats}
-              onReply={focusInlineComposer}
+              onReply={handleOpenReplyModal}
               layout={postComponentProps?.postActionsLayout ?? "horizontal"}
               replyActive={false}
               showSave={true}
@@ -1064,7 +1078,7 @@ export function PostDetailPanel({
                   onClick={() => setDiscussionIntent(option.id)}
                 >
                   <i className={option.icon} aria-hidden="true"></i>
-                  <span>{option.label}</span>
+                  <span className={styles.discussionSwitchLabel}>{option.label}</span>
                 </button>
               );
             })}
@@ -1208,6 +1222,13 @@ export function PostDetailPanel({
           </div>
         </div>
       </div>
+      <ReplyModal
+        isOpen={isReplyModalOpen}
+        onClose={handleCloseReplyModal}
+        onSubmit={handleReplySubmit}
+        onOpenProfile={onOpenProfile}
+        post={currentPost}
+      />
     </div>
   );
 

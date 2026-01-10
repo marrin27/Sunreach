@@ -188,7 +188,7 @@ export default function ReplyModal({ isOpen, onClose, onOpenProfile, onSubmit, p
                               onClick={() => setDiscussionIntent(option.id)}
                             >
                               <i className={option.icon} aria-hidden="true"></i>
-                              <span>{option.label}</span>
+                              <span className={styles.discussionSwitchLabel}>{option.label}</span>
                             </button>
                           );
                         })}

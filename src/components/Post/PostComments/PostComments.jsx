@@ -792,6 +792,7 @@ export default function PostComments({
           aria-label="Cuenta verificada"
         ></i>
       ) : null}
+      {isCompact ? <span className={styles.commentMetaBreak} aria-hidden="true" /> : null}
       <button
         type="button"
         className={styles.commentHandleButton}
