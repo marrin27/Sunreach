@@ -16,6 +16,8 @@ export default function PostVideoPlayer({
 }) {
   const containerRef = useRef(null);
   const videoRef = useRef(null);
+  const viewportRef = useRef(null);
+
   const userPausedRef = useRef(false);
   const isVisibleRef = useRef(false);
   const volumePopoverTimeoutRef = useRef(null);
@@ -33,9 +35,41 @@ export default function PostVideoPlayer({
   const [areControlsVisible, setAreControlsVisible] = useState(true);
   const [activePoster, setActivePoster] = useState(poster);
   const [controlsWidth, setControlsWidth] = useState(null);
+  const [viewerViewportSize, setViewerViewportSize] = useState(null);
+  const [videoAspectRatio, setVideoAspectRatio] = useState(16 / 9);
 
   const isViewer = variant === "viewer";
   const autoPlayWhenVisible = !isViewer;
+
+  const computeViewerViewport = useCallback(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const containerWidth = container.clientWidth ?? 0;
+    const containerHeight = container.clientHeight ?? 0;
+
+    if (!isViewer) {
+      setViewerViewportSize(null);
+      setControlsWidth(Math.max(0, containerWidth - 32));
+      return;
+    }
+
+    const ratio = Number.isFinite(videoAspectRatio) && videoAspectRatio > 0 ? videoAspectRatio : 16 / 9;
+    let viewportWidth = containerWidth;
+    let viewportHeight = viewportWidth / ratio;
+
+    if (viewportHeight > containerHeight) {
+      viewportHeight = containerHeight;
+      viewportWidth = viewportHeight * ratio;
+    }
+
+    // Evita re-renders por diferencias minúsculas (subpíxel).
+    const roundedWidth = Math.max(0, Math.floor(viewportWidth));
+    const roundedHeight = Math.max(0, Math.floor(viewportHeight));
+
+    setViewerViewportSize({ width: roundedWidth, height: roundedHeight });
+    setControlsWidth(Math.max(0, roundedWidth - 32));
+  }, [isViewer, videoAspectRatio]);
 
   useEffect(() => {
     setActivePoster(poster);
@@ -59,18 +93,15 @@ export default function PostVideoPlayer({
   useEffect(() => {
     if (!containerRef.current) return;
 
-    const update = () => {
-      const width = containerRef.current.clientWidth ?? 0;
-      // Le restamos un pequeño padding, igual que antes
-      setControlsWidth(Math.max(0, width - 32));
-    };
+    const observer = new ResizeObserver(() => {
+      computeViewerViewport();
+    });
 
-    const observer = new ResizeObserver(update);
     observer.observe(containerRef.current);
-    update();
+    computeViewerViewport();
 
     return () => observer.disconnect();
-  }, []);
+  }, [computeViewerViewport]);
 
   useEffect(() => {
     return () => {
@@ -139,6 +170,13 @@ export default function PostVideoPlayer({
       ? videoRef.current.duration
       : 0;
     setDuration(videoDuration);
+
+    // Ajusta el área interactiva al aspecto real del vídeo.
+    const intrinsicWidth = videoRef.current.videoWidth;
+    const intrinsicHeight = videoRef.current.videoHeight;
+    if (intrinsicWidth && intrinsicHeight) {
+      setVideoAspectRatio(intrinsicWidth / intrinsicHeight);
+    }
 
     if (Number.isFinite(initialTime) && !hasAppliedInitialTimeRef.current) {
       const clampedInitialTime = Math.min(initialTime, videoDuration || initialTime);
@@ -414,6 +452,11 @@ export default function PostVideoPlayer({
     ? "fa-down-left-and-up-right-to-center"
     : "fa-up-right-and-down-left-from-center";
 
+  const viewportStyle =
+    isViewer && viewerViewportSize
+      ? { width: `${viewerViewportSize.width}px`, height: `${viewerViewportSize.height}px` }
+      : undefined;
+
   return (
     <div
       className={wrapperClassName}
@@ -423,7 +466,8 @@ export default function PostVideoPlayer({
       onClick={handleMouseActivity}
       onTouchStart={handleMouseActivity}
     >
-      <video
+      <div className={styles.viewport} ref={viewportRef} style={viewportStyle} data-testid="post-video-viewport">
+        <video
         ref={videoRef}
         className={videoClassNames}
         src={source}
@@ -439,6 +483,7 @@ export default function PostVideoPlayer({
         aria-label={alt}
       />
       <div
+        data-testid="post-video-controls"
         className={controlBarClassNames}
         onClick={(event) => event.stopPropagation()}
         style={controlsWidth ? { "--control-bar-width": `${controlsWidth}px` } : undefined}
@@ -550,6 +595,7 @@ export default function PostVideoPlayer({
             </button>
           ) : null}
         </div>
+      </div>
       </div>
     </div>
   );
