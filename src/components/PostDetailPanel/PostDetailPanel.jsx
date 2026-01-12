@@ -75,6 +75,8 @@ export function PostDetailPanel({
   postComponentProps = {},
   visibilityRootRef,
   variant = "default",
+  initialConversationMode = "comentarios",
+  autoFocusComposer = false,
 
   // ✅ NUEVO
   hideHeader = false,
@@ -108,7 +110,7 @@ export function PostDetailPanel({
   const [currentPost, setCurrentPost] = useState(post ?? null);
   const [inlineCommentValue, setInlineCommentValue] = useState("");
   const [isSubmittingInlineComment, setIsSubmittingInlineComment] = useState(false);
-  const [conversationMode, setConversationMode] = useState("comentarios");
+  const [conversationMode, setConversationMode] = useState(initialConversationMode);
   const [commentOrder, setCommentOrder] = useState("recientes");
   const [selectedCommentId, setSelectedCommentId] = useState(null);
   // Estado específico de discusiones
@@ -277,9 +279,11 @@ useLayoutEffect(() => {
 
 
   useEffect(() => {
+    const nextMode = initialConversationMode === "discursion" ? "discursion" : "comentarios";
+
     setCurrentPost(post ?? null);
     setInlineCommentValue("");
-    setConversationMode("comentarios");
+    setConversationMode(nextMode);
     setIsSubmittingInlineComment(false);
     setCommentOrder("recientes");
     setSelectedCommentId(null);
@@ -295,7 +299,13 @@ useLayoutEffect(() => {
     setReplyReactions({});
     setIsComposerFocused(false);
     setThreadNotice(null);
-  }, [post]);
+
+    if (autoFocusComposer && nextMode === "discursion") {
+      requestAnimationFrame(() => {
+        focusInlineComposer();
+      });
+    }
+  }, [autoFocusComposer, initialConversationMode, post]);
 
   useEffect(() => {
     if (!selectedCommentId) {

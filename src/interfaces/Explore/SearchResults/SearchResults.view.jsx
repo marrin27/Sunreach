@@ -55,6 +55,7 @@ export default function SearchResultsView({
   const latestScrollTopRef = useRef(initialScrollTop ?? 0);
   // Identificador de la publicación que se está consultando en detalle.
   const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
+  const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
   const restoredQueryRef = useRef(initialSearchQuery || null);
   const initialStateAppliedRef = useRef(false);
   const didRememberRef = useRef(false);
@@ -278,10 +279,22 @@ export default function SearchResultsView({
     // Congelamos la posición actual antes de mostrar el panel de detalle.
     rememberSearchState();
     setSelectedPostId(post.id);
+    setDetailConversationMode("comentarios");
+  };
+
+  const handleOpenDiscussionShortcut = (post) => {
+    if (!post) {
+      return;
+    }
+
+    rememberSearchState();
+    setSelectedPostId(post.id);
+    setDetailConversationMode("discursion");
   };
 
   const handleClosePostDetail = () => {
     setSelectedPostId(null);
+    setDetailConversationMode("comentarios");
   };
 
   const resultsScrollClassName = [styles.resultsScrollArea];
@@ -321,6 +334,8 @@ export default function SearchResultsView({
       backButtonAriaLabel="Volver a los resultados"
       onOpenProfile={handleProfileOpen}
       visibilityRootRef={contentRegionRef}
+      initialConversationMode={detailConversationMode}
+      autoFocusComposer={detailConversationMode === "discursion"}
     />
   ) : (
     <>
@@ -429,6 +444,7 @@ export default function SearchResultsView({
                   <Post
                     post={post}
                     onSelect={handleSelectPost}
+                    onOpenDiscussion={handleOpenDiscussionShortcut}
                     onOpenProfile={handleProfileOpen}
                   />
                 </li>

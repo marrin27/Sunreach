@@ -24,6 +24,7 @@ export default function AddNewsToListView({
   onBack,
   onOpenProfile,
   onSelectPost,
+  onOpenDiscussion,
 }) {
   const [searchValue, setSearchValue] = useState("");
   const [submittedQuery, setSubmittedQuery] = useState("");
@@ -143,6 +144,7 @@ export default function AddNewsToListView({
                     <Post
                       post={post}
                       onSelect={() => onSelectPost?.(post)}
+                      onOpenDiscussion={() => onOpenDiscussion?.(post)}
                       onOpenProfile={handleOpenProfile}
                     />
                   </li>

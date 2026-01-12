@@ -189,6 +189,7 @@ export default function HomePage({
     modal: createComposerDraft(),
   }));
   const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
+  const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
   const composerTextareaRefs = useRef({ inline: null, modal: null });
   const [linkContext, setLinkContext] = useState("inline");
   const [topicContext, setTopicContext] = useState("inline");
@@ -623,10 +624,18 @@ useEffect(() => {
   const handleSelectPost = (post) => {
     rememberHomeState();
     setSelectedPostId(post?.id ?? null);
+    setDetailConversationMode("comentarios");
+  };
+
+  const handleOpenDiscussionShortcut = (post) => {
+    rememberHomeState();
+    setSelectedPostId(post?.id ?? null);
+    setDetailConversationMode("discursion");
   };
 
   const handleClosePostDetail = () => {
   setSelectedPostId(null);
+  setDetailConversationMode("comentarios");
 
   requestAnimationFrame(() => {
     const node = scrollContainerRef.current;
@@ -1209,6 +1218,8 @@ useEffect(() => {
                   onPostUpdate={handleDetailPostUpdate}
                   onOpenProfile={handleProfileOpen}
                   visibilityRootRef={scrollContainerRef}
+                  initialConversationMode={detailConversationMode}
+                  autoFocusComposer={detailConversationMode === "discursion"}
                 />
               ) : (
                 <>
@@ -1253,6 +1264,7 @@ useEffect(() => {
                             key={post.id}
                             post={post}
                             onSelect={handleSelectPost}
+                            onOpenDiscussion={handleOpenDiscussionShortcut}
                             onOpenProfile={handleProfileOpen}
                           />
                         ))

@@ -85,6 +85,7 @@ export default function HistorialPage({
   const [activeTab, setActiveTab] = useState(initialActiveTab ?? "posts");
   // Identificador de la publicación seleccionada para abrir el detalle.
   const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
+  const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
   // Comentario que debe enfocarse cuando el detalle proviene de la pestaña de comentarios.
   const [selectedCommentId, setSelectedCommentId] = useState(initialSelectedCommentId);
   // Registro local de las reacciones aplicadas sobre cada comentario listado.
@@ -438,6 +439,17 @@ export default function HistorialPage({
 
     setSelectedPostId(post.id);
     setSelectedCommentId(null);
+    setDetailConversationMode("comentarios");
+  };
+
+  const handleOpenDiscussionShortcut = (post) => {
+    if (!post) {
+      return;
+    }
+
+    setSelectedPostId(post.id);
+    setSelectedCommentId(null);
+    setDetailConversationMode("discursion");
   };
 
   const handleSelectComment = (comment) => {
@@ -457,6 +469,7 @@ export default function HistorialPage({
   const handleClosePostDetail = () => {
     setSelectedPostId(null);
     setSelectedCommentId(null);
+    setDetailConversationMode("comentarios");
   };
 
   const handleCommentReaction = (commentId, type) => {
@@ -657,6 +670,8 @@ export default function HistorialPage({
                       initialCommentId: selectedCommentId,
                     }}
                     visibilityRootRef={contentRegionRef}
+                    initialConversationMode={detailConversationMode}
+                    autoFocusComposer={detailConversationMode === "discursion"}
                   />
                 ) : (
                   <>
@@ -703,6 +718,7 @@ export default function HistorialPage({
                                   <Post
                                     post={post}
                                     onSelect={handleSelectPost}
+                                    onOpenDiscussion={handleOpenDiscussionShortcut}
                                     onOpenProfile={handleOpenProfile}
                                   />
                                 </li>

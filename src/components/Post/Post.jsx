@@ -49,6 +49,7 @@ export default function Post({
   renderReactionButtons,
   onReplyTargetSelect,
   postActionsProps,
+  onOpenDiscussion,
 }) {
   const hasPost = Boolean(post);
   const safePost = post ?? {};
@@ -380,6 +381,12 @@ export default function Post({
           replyActive={hasReplied}
           variant={variant}
           {...postActionsProps}
+          {...(onOpenDiscussion
+            ? {
+                showDiscussionShortcut: true,
+                onOpenDiscussion: () => onOpenDiscussion(safePost),
+              }
+            : {})}
         />
         {showComments ? (
           <PostComments
