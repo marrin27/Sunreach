@@ -33,6 +33,7 @@ export default function Post({
   showMedia = true,
   showComments = false,
   showTimestamp = false,
+  showActions = true,
   onOpenReply,
   onOpenProfile,
   selectedCommentId,
@@ -374,20 +375,22 @@ export default function Post({
             <time dateTime={safePost.postedAt}>{formatAbsoluteTime(safePost.postedAt)}</time>
           </div>
         ) : null}
-        <PostActions
-          post={safePost}
-          stats={safePost.stats}
-          onReply={handleOpenReply}
-          replyActive={hasReplied}
-          variant={variant}
-          {...postActionsProps}
-          {...(onOpenDiscussion
-            ? {
-                showDiscussionShortcut: true,
-                onOpenDiscussion: () => onOpenDiscussion(safePost),
-              }
-            : {})}
-        />
+        {showActions ? (
+          <PostActions
+            post={safePost}
+            stats={safePost.stats}
+            onReply={handleOpenReply}
+            replyActive={hasReplied}
+            variant={variant}
+            {...postActionsProps}
+            {...(onOpenDiscussion
+              ? {
+                  showDiscussionShortcut: true,
+                  onOpenDiscussion: () => onOpenDiscussion(safePost),
+                }
+              : {})}
+          />
+        ) : null}
         {showComments ? (
           <PostComments
             comments={orderedComments ?? safePost.comments ?? []}
