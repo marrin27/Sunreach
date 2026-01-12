@@ -8,7 +8,7 @@ const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL = "";
 const DISCUSSION_INTENT_OPTIONS = [
   { id: "aclarar", label: "Aclarar", icon: "fa-regular fa-lightbulb" },
-  { id: "refutar", label: "Refutar", icon: "fa-regular fa-circle-xmark" },
+  { id: "refutar", label: "Refutar", icon: "fa-regular fa-shield-halved" },
 ];
 
 export default function ReplyModal({ isOpen, onClose, onOpenProfile, onSubmit, post }) {
@@ -135,7 +135,7 @@ export default function ReplyModal({ isOpen, onClose, onOpenProfile, onSubmit, p
                     onClick={() => setMode("discursion")}
                     aria-pressed={mode === "discursion"}
                   >
-                    <i className="fa-solid fa-circle-nodes" aria-hidden="true"></i>
+                    <i className="fa-solid fa-pen-nib" aria-hidden="true"></i>
                     <span>Aportación</span>
                   </button>
                 </div>

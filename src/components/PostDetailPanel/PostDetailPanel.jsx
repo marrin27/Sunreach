@@ -24,7 +24,7 @@ const COMMENT_ORDER_TABS = [
 
 const DISCUSSION_INTENT_OPTIONS = [
   { id: "aclarar", label: "Aclarar", icon: "fa-regular fa-lightbulb" },
-  { id: "refutar", label: "Refutar", icon: "fa-regular fa-circle-xmark" },
+  { id: "refutar", label: "Refutar", icon: "fa-regular fa-shield-halved" },
 ];
 
 const formatMention = (handle, displayName) => {
@@ -1030,7 +1030,7 @@ useLayoutEffect(() => {
         >
           <i
             className={`fa-solid ${
-              isDiscussionMode ? "fa-circle-nodes" : "fa-comments"
+              isDiscussionMode ? "fa-pen-nib" : "fa-comments"
             } ${styles.commentModeToggleIcon}`}
             aria-hidden="true"
           ></i>
