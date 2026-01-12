@@ -107,6 +107,7 @@ export function PostDetailPanel({
   };
   const containerRef = useRef(null);
   const inlineComposerRef = useRef(null);
+  const commentComposerRef = useRef(null);
   const [currentPost, setCurrentPost] = useState(post ?? null);
   const [inlineCommentValue, setInlineCommentValue] = useState("");
   const [isSubmittingInlineComment, setIsSubmittingInlineComment] = useState(false);
@@ -124,6 +125,7 @@ export function PostDetailPanel({
   const [commentReactions, setCommentReactions] = useState({});
   const [replyReactions, setReplyReactions] = useState({});
   const [isComposerFocused, setIsComposerFocused] = useState(false);
+  const [isComposerInView, setIsComposerInView] = useState(true);
   const [threadNotice, setThreadNotice] = useState(null);
   const scrollRef = useRef(null);
   const [visibilityRootEl, setVisibilityRootEl] = useState(null);
@@ -230,6 +232,28 @@ useLayoutEffect(() => {
 
   setVisibilityRootMargin(`${-occludedTop}px 0px 0px 0px`);
 }, [currentPost?.id, visibilityRootRef]);
+
+  useEffect(() => {
+    const rootEl = scrollRef.current;
+    const targetEl = commentComposerRef.current;
+    if (!rootEl || !targetEl) return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsComposerInView(entry.isIntersecting);
+      },
+      {
+        root: rootEl,
+        threshold: 0.1,
+      }
+    );
+
+    observer.observe(targetEl);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [currentPost?.id]);
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -1216,7 +1240,11 @@ useLayoutEffect(() => {
       .join(" ");
 
     return (
-      <section className={composerClassName} aria-label="Compositor de comentarios">
+      <section
+        ref={commentComposerRef}
+        className={composerClassName}
+        aria-label="Compositor de comentarios"
+      >
       <div className={styles.commentComposerBody}>
         <div className={styles.commentComposerAvatar}>
           {CURRENT_USER_AVATAR_URL ? (
@@ -1288,6 +1316,15 @@ useLayoutEffect(() => {
             onClick={handleBackClick}
           />
           <span className={styles.postDetailTitle}>{title}</span>
+          {shouldRenderContent && !isComposerInView ? (
+            <button
+              type="button"
+              className={styles.postDetailReplyButton}
+              onClick={handleOpenReplyModal}
+            >
+              Comentar
+            </button>
+          ) : null}
         </header>
       ) : null}
 
@@ -1330,6 +1367,7 @@ useLayoutEffect(() => {
               onOpenReply={focusInlineComposer}
               onOpenProfile={onOpenProfile}
               commentComposerProps={commentComposerProps}
+              showDivider={postPages.length === 0}
               {...resolvedPostComponentProps}
             />
           ) : null}
@@ -1343,6 +1381,8 @@ useLayoutEffect(() => {
                   showTimestamp
                   onOpenProfile={onOpenProfile}
                   showActions={false}
+                  showDivider={false}
+                  showTimestampDivider={false}
                 />
               ))}
             </div>
