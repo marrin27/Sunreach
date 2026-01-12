@@ -7,7 +7,7 @@ import { formatAbsoluteTime, formatRelativeTime } from "../../shared/utils/date"
 import PostComments from "../Post/PostComments/PostComments";
 import { TabsNav } from "../TabsNav";
 import PostActions from "../Post/PostActions/PostActions";
-import ReplyModal from "../Post/ReplyModal";
+import ReplyModal from "../ReplyModal/ReplyModal";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import {
   getMediaValidationMessage,
@@ -1363,6 +1363,7 @@ useLayoutEffect(() => {
             <Post
               post={currentPost}
               showTimestamp
+              showRelativeTime={false}
               onOpenReply={focusInlineComposer}
               onOpenProfile={onOpenProfile}
               commentComposerProps={commentComposerProps}
@@ -1378,6 +1379,7 @@ useLayoutEffect(() => {
                   key={page.id ?? `${currentPost?.id ?? "post"}-page-${index}`}
                   post={page}
                   showTimestamp
+                  showRelativeTime={false}
                   onOpenProfile={onOpenProfile}
                   showActions={false}
                   showDivider

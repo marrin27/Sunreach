@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import PostDetailPanel from "../PostDetailPanel";
-import PostVideoPlayer from "../Post/PostVideoPlayer";
+import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import styles from "./PostMediaViewer.module.css";
 
 function normalizeIndex(index, total) {
