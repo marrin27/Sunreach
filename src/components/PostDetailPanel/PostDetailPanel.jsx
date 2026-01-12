@@ -1011,6 +1011,15 @@ useLayoutEffect(() => {
   const renderReactionButtons = (props) => <CommentReactionButtons {...props} />;
 
   const shouldRenderContent = Boolean(currentPost);
+  const postPages = useMemo(() => {
+    if (Array.isArray(currentPost?.pages)) {
+      return currentPost.pages;
+    }
+    if (Array.isArray(post?.pages)) {
+      return post.pages;
+    }
+    return [];
+  }, [currentPost?.pages, post?.pages]);
   const containerClassName = [
   styles.postDetail,
   isCompact ? styles.postDetailCompact : "",
@@ -1323,6 +1332,20 @@ useLayoutEffect(() => {
               commentComposerProps={commentComposerProps}
               {...resolvedPostComponentProps}
             />
+          ) : null}
+
+          {postPages.length > 0 ? (
+            <div className={styles.postPagesList}>
+              {postPages.map((page, index) => (
+                <Post
+                  key={page.id ?? `${currentPost?.id ?? "post"}-page-${index}`}
+                  post={page}
+                  showTimestamp
+                  onOpenProfile={onOpenProfile}
+                  showActions={false}
+                />
+              ))}
+            </div>
           ) : null}
 
           <div className={styles.postDetailComments}>

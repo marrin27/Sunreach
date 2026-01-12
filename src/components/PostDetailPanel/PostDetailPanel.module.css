@@ -133,6 +133,11 @@
 
 }
 
+.postPagesList {
+  display: flex;
+  flex-direction: column;
+}
+
 
 .postDetailNoHeader {
   --post-detail-header-height: 0px;
