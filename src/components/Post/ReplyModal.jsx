@@ -62,8 +62,14 @@ export default function ReplyModal({ isOpen, onClose, onOpenProfile, onSubmit, p
   const isDiscussionMode = mode === "discursion";
 
   return (
-    <div className={styles.modalBackdrop} role="dialog" aria-modal="true" aria-label="Responder publicación">
-      <div className={styles.replyModalSurface}>
+    <div
+      className={styles.modalBackdrop}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Responder publicación"
+      onClick={(event) => event.stopPropagation()}
+    >
+      <div className={styles.replyModalSurface} onClick={(event) => event.stopPropagation()}>
         <header className={styles.replyModalHeader}>
           <h2 className={styles.replyModalTitle}>Responder</h2>
           <IconButton

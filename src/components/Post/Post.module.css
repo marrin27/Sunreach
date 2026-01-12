@@ -28,6 +28,10 @@
   outline-offset: 2px;
 }
 
+.postCardNoDivider {
+  border-bottom: none;
+}
+
 /* ========================================
    Author avatar
    ======================================== */
@@ -265,6 +269,11 @@
   font-size: 0.88rem;
   color: var(--muted-text, #657786);
   border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+.postTimestampNoDivider {
+  border-bottom: none;
+  padding-bottom: 4px;
 }
 
 .postCardCompact .postTimestamp {
