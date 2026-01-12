@@ -14,6 +14,7 @@ export default function ListDetail({
   list,
   onBack,
   onSelectPost,
+  onOpenDiscussion,
   onOpenProfile,
   onOpenMenu,
   onEditList,
@@ -227,6 +228,7 @@ export default function ListDetail({
                   key={post.id}
                   post={post}
                   onSelect={onSelectPost}
+                  onOpenDiscussion={onOpenDiscussion}
                   onOpenProfile={onOpenProfile}
                 />
               ))}

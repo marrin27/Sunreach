@@ -66,6 +66,7 @@ export default function TrendDetailPage({
   const [activeConversationTab, setActiveConversationTab] = useState("top");
   // Identificador de la publicación seleccionada para mostrarla con comentarios.
   const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
+  const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
   // Referencia al compositor en línea del detalle para poder focalizarlo.
   const inlineComposerRef = useRef(null);
   const contentRegionRef = useRef(null);
@@ -307,12 +308,21 @@ export default function TrendDetailPage({
     rememberTrendState();
     setInlineComposerVisible(true);
     setSelectedPostId(post.id);
+    setDetailConversationMode("comentarios");
+  };
+
+  const handleOpenDiscussionShortcut = (post) => {
+    rememberTrendState();
+    setInlineComposerVisible(true);
+    setSelectedPostId(post.id);
+    setDetailConversationMode("discursion");
   };
 
   // Vuelve al listado de publicaciones ocultando los comentarios.
   const handleClosePostDetail = () => {
     setInlineComposerVisible(true);
     setSelectedPostId(null);
+    setDetailConversationMode("comentarios");
   };
 
   // Permite alternar entre la conversación principal y la vista por orden reciente.
@@ -410,6 +420,7 @@ export default function TrendDetailPage({
                               key={post.id}
                               post={post}
                               onSelect={handleSelectPost}
+                              onOpenDiscussion={handleOpenDiscussionShortcut}
                               onOpenProfile={handleProfileOpen}
                             />
                           ))}
@@ -438,6 +449,8 @@ export default function TrendDetailPage({
                   onComposerVisibilityChange: setInlineComposerVisible,
                 }}
                 visibilityRootRef={contentRegionRef}
+                initialConversationMode={detailConversationMode}
+                autoFocusComposer={detailConversationMode === "discursion"}
               />
             )}
           </div>

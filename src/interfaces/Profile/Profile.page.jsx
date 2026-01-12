@@ -80,6 +80,7 @@ export default function ProfilePage({
   const [searchValue, setSearchValue] = useState("");
   // Identificador de la publicación cuyo detalle se está consultando dentro del perfil.
   const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
+  const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
   // Determina si se ha abierto el panel de detalle para condicionar los efectos
   // del scroll y ocultar el timeline cuando la conversación toma el control.
   const isDetailOpen = selectedPostId != null;
@@ -759,6 +760,22 @@ export default function ProfilePage({
       const currentScroll = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
       rememberProfileState({ scrollTop: currentScroll });
       setSelectedPostId(post.id ?? null);
+      setDetailConversationMode("comentarios");
+    },
+    [rememberProfileState]
+  );
+
+  const handleOpenDiscussionShortcut = useCallback(
+    (post) => {
+      if (!post) {
+        return;
+      }
+
+      const node = scrollContainerRef.current;
+      const currentScroll = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
+      rememberProfileState({ scrollTop: currentScroll });
+      setSelectedPostId(post.id ?? null);
+      setDetailConversationMode("discursion");
     },
     [rememberProfileState]
   );
@@ -768,6 +785,7 @@ export default function ProfilePage({
   // recordado para evitar saltos mientras el detalle está montado.
   const handleClosePostDetail = useCallback(() => {
     setSelectedPostId(null);
+    setDetailConversationMode("comentarios");
   }, []);
 
   const timelineEntries = useMemo(
@@ -869,6 +887,8 @@ export default function ProfilePage({
                   backButtonAriaLabel="Volver al perfil"
                   onOpenProfile={handleProfileOpen}
                   visibilityRootRef={scrollContainerRef}
+                  initialConversationMode={detailConversationMode}
+                  autoFocusComposer={detailConversationMode === "discursion"}
                 />
               ) : (
                 <div className={styles.scrollArea}>
@@ -1160,6 +1180,7 @@ export default function ProfilePage({
                           key={entry.id}
                           post={entry}
                           onSelect={handleSelectPost}
+                          onOpenDiscussion={handleOpenDiscussionShortcut}
                           onOpenProfile={handleProfileOpen}
                         />
                       ))

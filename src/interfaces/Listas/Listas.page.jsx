@@ -66,9 +66,11 @@ export default function ListasPage({
 
   const [activeListId, setActiveListId] = useState(initialActiveListId);
   const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
+  const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
 
   // Detalle de posts cuando estás en "Añadir noticias a lista"
   const [selectedAddNewsPost, setSelectedAddNewsPost] = useState(null);
+  const [addNewsConversationMode, setAddNewsConversationMode] = useState("comentarios");
 
   // Estado del menú contextual
   const [openMenuListId, setOpenMenuListId] = useState(null);
@@ -272,11 +274,20 @@ export default function ListasPage({
   const handleSelectPost = (post) => {
     if (!post) return;
     setSelectedPostId(post.id);
+    setDetailConversationMode("comentarios");
+    rememberSnapshot({ selectedPostId: post.id });
+  };
+
+  const handleOpenDiscussionShortcut = (post) => {
+    if (!post) return;
+    setSelectedPostId(post.id);
+    setDetailConversationMode("discursion");
     rememberSnapshot({ selectedPostId: post.id });
   };
 
   const handleClosePostDetail = () => {
     setSelectedPostId(null);
+    setDetailConversationMode("comentarios");
     rememberSnapshot({ selectedPostId: null });
   };
 
@@ -298,10 +309,18 @@ export default function ListasPage({
     if (!post) return;
     // Igual que en Home: no tocamos scroll, solo cambiamos el contenido del main.
     setSelectedAddNewsPost(post);
+    setAddNewsConversationMode("comentarios");
+  };
+
+  const handleOpenAddNewsDiscussionShortcut = (post) => {
+    if (!post) return;
+    setSelectedAddNewsPost(post);
+    setAddNewsConversationMode("discursion");
   };
 
   const handleCloseAddNewsPostDetail = () => {
     setSelectedAddNewsPost(null);
+    setAddNewsConversationMode("comentarios");
     // No restauramos scroll: nunca lo cambiamos al entrar en el detalle.
   };
 
@@ -588,12 +607,15 @@ export default function ListasPage({
                     backButtonAriaLabel="Volver a los resultados"
                     onOpenProfile={handleOpenProfile}
                     visibilityRootRef={scrollContainerRef}
+                    initialConversationMode={addNewsConversationMode}
+                    autoFocusComposer={addNewsConversationMode === "discursion"}
                   />
                 ) : (
                   <AddNewsToListView
                     targetList={addingNewsForList}
                     onBack={handleCloseAddNewsView}
                     onSelectPost={handleSelectAddNewsPost}
+                    onOpenDiscussion={handleOpenAddNewsDiscussionShortcut}
                     onOpenProfile={handleOpenProfile}
                   />
                 )}
@@ -613,12 +635,15 @@ export default function ListasPage({
                         backButtonAriaLabel="Volver a la lista"
                         onOpenProfile={handleOpenProfile}
                         visibilityRootRef={scrollContainerRef}
+                        initialConversationMode={detailConversationMode}
+                        autoFocusComposer={detailConversationMode === "discursion"}
                       />
                     ) : activeList ? (
                       <ListDetail
                         list={activeList}
                         onBack={handleBackToOverview}
                         onSelectPost={handleSelectPost}
+                        onOpenDiscussion={handleOpenDiscussionShortcut}
                         onOpenProfile={handleOpenProfile}
                         onOpenMenu={handleToggleListMenu}
                         onEditList={handleEditList}
