@@ -84,27 +84,9 @@ export function PostDetailPanel({
 }) {
 
   const isCompact = variant === "compact";
-  const handleOpenDiscussionShortcut = () => {
-    setConversationMode("discursion");
-    setDiscussionError(false);
-    setSelectedCommentId(null);
-    requestAnimationFrame(() => {
-      focusInlineComposer();
-    });
-  };
 
-  const discussionShortcutProps = {
-    showDiscussionShortcut: true,
-    onOpenDiscussion: handleOpenReplyModal,
-  };
-  const resolvedPostComponentProps = {
-    variant: postComponentProps?.variant ?? (isCompact ? "compact" : "default"),
-    ...postComponentProps,
-    postActionsProps: {
-      ...postComponentProps?.postActionsProps,
-      ...discussionShortcutProps,
-    },
-  };
+  
+
   const containerRef = useRef(null);
   const inlineComposerRef = useRef(null);
   const commentComposerRef = useRef(null);
@@ -181,6 +163,21 @@ useLayoutEffect(() => {
     setIsReplyModalOpen(false);
   };
 
+
+  const discussionShortcutProps = {
+    showDiscussionShortcut: true,
+    onOpenDiscussion: handleOpenReplyModal,
+  };
+
+  const resolvedPostComponentProps = {
+    variant: postComponentProps?.variant ?? (isCompact ? "compact" : "default"),
+    ...postComponentProps,
+    postActionsProps: {
+      ...postComponentProps?.postActionsProps,
+      ...discussionShortcutProps,
+    },
+  };
+  
   const handleThreadNoticeVisuals = useCallback(
   ({ docked, progress = 0, dockY = 0, interactive = false }) => {
     // Esto cambia poco: OK en state
