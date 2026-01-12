@@ -53,6 +53,8 @@ export default function PostActions({
   stats,
   onReply,
   showSave = true,
+  showDiscussionShortcut = false,
+  onOpenDiscussion,
   replyActive = false,
   layout = "horizontal",
   variant = "default",
@@ -330,6 +332,20 @@ export default function PostActions({
             layout === "vertical" ? styles.saveActionWrapperVertical : ""
           }`.trim()}
         >
+          {showDiscussionShortcut ? (
+            <button
+              type="button"
+              className={`${styles.postActionButton} ${styles.discussionShortcutButton}`.trim()}
+              aria-label="Ver aportaciones"
+              title="Ver aportaciones"
+              onClick={(event) => {
+                event.stopPropagation();
+                onOpenDiscussion?.();
+              }}
+            >
+              <i className="fa-solid fa-pen-nib" aria-hidden="true"></i>
+            </button>
+          ) : null}
           <button
             type="button"
             className={`${styles.postActionButton} ${styles.saveButton} ${

@@ -104,6 +104,9 @@
 }
 
 .saveActionWrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   position: relative;
   margin-left: auto;
 }
@@ -117,6 +120,11 @@
   padding: 8px 12px;
   border-color: transparent;
   margin-left: auto;
+}
+
+.discussionShortcutButton {
+  padding: 8px 12px;
+  border-color: transparent;
 }
 
 .saveButtonIcon {
