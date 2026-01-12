@@ -95,7 +95,7 @@ export function PostDetailPanel({
 
   const discussionShortcutProps = {
     showDiscussionShortcut: true,
-    onOpenDiscussion: handleOpenDiscussionShortcut,
+    onOpenDiscussion: handleOpenReplyModal,
   };
   const resolvedPostComponentProps = {
     variant: postComponentProps?.variant ?? (isCompact ? "compact" : "default"),
