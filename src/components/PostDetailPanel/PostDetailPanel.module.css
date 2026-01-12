@@ -551,6 +551,11 @@
 }
 
 .discussionSwitchLabel {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.discussionSwitchLabelSrOnly {
   position: absolute;
   width: 1px;
   height: 1px;

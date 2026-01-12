@@ -82,9 +82,26 @@ export function PostDetailPanel({
 }) {
 
   const isCompact = variant === "compact";
+  const handleOpenDiscussionShortcut = () => {
+    setConversationMode("discursion");
+    setDiscussionError(false);
+    setSelectedCommentId(null);
+    requestAnimationFrame(() => {
+      focusInlineComposer();
+    });
+  };
+
+  const discussionShortcutProps = {
+    showDiscussionShortcut: true,
+    onOpenDiscussion: handleOpenDiscussionShortcut,
+  };
   const resolvedPostComponentProps = {
     variant: postComponentProps?.variant ?? (isCompact ? "compact" : "default"),
     ...postComponentProps,
+    postActionsProps: {
+      ...postComponentProps?.postActionsProps,
+      ...discussionShortcutProps,
+    },
   };
   const containerRef = useRef(null);
   const inlineComposerRef = useRef(null);
@@ -1106,6 +1123,7 @@ useLayoutEffect(() => {
               layout={postComponentProps?.postActionsLayout ?? "horizontal"}
               replyActive={false}
               showSave={true}
+              {...discussionShortcutProps}
             />
           </div>
         ) : null}
@@ -1151,7 +1169,15 @@ useLayoutEffect(() => {
                   onClick={() => setDiscussionIntent(option.id)}
                 >
                   <i className={option.icon} aria-hidden="true"></i>
-                  <span className={styles.discussionSwitchLabel}>{option.label}</span>
+                  <span
+                    className={
+                      useMiniPostHeader
+                        ? styles.discussionSwitchLabelSrOnly
+                        : styles.discussionSwitchLabel
+                    }
+                  >
+                    {option.label}
+                  </span>
                 </button>
               );
             })}

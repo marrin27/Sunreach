@@ -48,6 +48,7 @@ export default function Post({
   onReplyDislike,
   renderReactionButtons,
   onReplyTargetSelect,
+  postActionsProps,
 }) {
   const hasPost = Boolean(post);
   const safePost = post ?? {};
@@ -378,6 +379,7 @@ export default function Post({
           onReply={handleOpenReply}
           replyActive={hasReplied}
           variant={variant}
+          {...postActionsProps}
         />
         {showComments ? (
           <PostComments
