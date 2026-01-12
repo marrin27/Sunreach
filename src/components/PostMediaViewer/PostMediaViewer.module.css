@@ -6,7 +6,8 @@
   grid-template-columns: 1fr;
   --comments-column-width: min(420px, 38vw);
   --comments-column-gap: 4px;
-    background: transparent;
+  background: transparent;
+  cursor: default;
   overflow: hidden;
   isolation: isolate; /* ✅ crea un “mundo aparte” de capas */
 

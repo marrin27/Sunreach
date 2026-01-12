@@ -8,6 +8,11 @@ import PostComments from "../Post/PostComments/PostComments";
 import { TabsNav } from "../TabsNav";
 import PostActions from "../Post/PostActions/PostActions";
 import ReplyModal from "../Post/ReplyModal";
+import { useFeedback } from "../../shared/contexts/FeedbackContext";
+import {
+  getMediaValidationMessage,
+  validateMediaFile,
+} from "../../shared/utils/mediaValidation";
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL =
   "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80";
@@ -106,6 +111,7 @@ export function PostDetailPanel({
   const [visibilityRootMargin, setVisibilityRootMargin] = useState("0px 0px 0px 0px");
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
   const [isThreadNoticeDocked, setIsThreadNoticeDocked] = useState(false);
+  const { showFeedback } = useFeedback();
 
   // ✅ En vez de guardar visuals en state (que re-renderiza), los guardamos en refs.
 const threadNoticeBarRef = useRef(null);
@@ -772,14 +778,40 @@ useLayoutEffect(() => {
     }
   };
 
-  const handleDiscussionFilesSelected = (event) => {
+  const handleDiscussionFilesSelected = async (event) => {
     const files = Array.from(event?.target?.files ?? []);
     if (!files.length) return;
 
     const remainingSlots = Math.max(4 - (discussionAttachments.media?.length ?? 0), 0);
     if (remainingSlots <= 0) return;
 
-    const selectedItems = files.slice(0, remainingSlots).map((file, index) => {
+    const validationResults = await Promise.all(
+      files.map(async (file) => {
+        try {
+          const result = await validateMediaFile(file);
+          return { file, ...result };
+        } catch (error) {
+          console.error("No se pudo validar el archivo multimedia", error);
+          return { file, isValid: false, reason: "format" };
+        }
+      })
+    );
+
+    const validFiles = validationResults
+      .filter((result) => result.isValid)
+      .map((result) => result.file)
+      .slice(0, remainingSlots);
+    const invalidFiles = validationResults.filter((result) => !result.isValid);
+
+    if (invalidFiles.length) {
+      invalidFiles.forEach((result) => {
+        showFeedback?.({
+          message: getMediaValidationMessage(result.file, result.reason),
+        });
+      });
+    }
+
+    const selectedItems = validFiles.map((file, index) => {
       const previewUrl = URL.createObjectURL(file);
       const isVideo = file.type?.startsWith("video");
       return {
