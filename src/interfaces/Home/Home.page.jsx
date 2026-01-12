@@ -37,6 +37,11 @@ import {
 } from "../../shared/data/profiles";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import { LIMITS } from "../../shared/config/constants";
+import { useFeedback } from "../../shared/contexts/FeedbackContext";
+import {
+  getMediaValidationMessage,
+  validateMediaFile,
+} from "../../shared/utils/mediaValidation";
 
 
 function SubscriptionBar({
@@ -196,6 +201,7 @@ export default function HomePage({
   const topicInputRefs = useRef({ inline: null, modal: null });
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
+  const { showFeedback } = useFeedback();
   // Referencia al contenedor desplazable principal para recordar la posición de lectura.
   const scrollContainerRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop);
@@ -636,7 +642,7 @@ useEffect(() => {
     target?.click();
   };
 
-  const handleFilesSelected = (context, event) => {
+  const handleFilesSelected = async (context, event) => {
     const files = Array.from(event.target.files || []);
     if (!files.length) return;
 
@@ -649,12 +655,37 @@ useEffect(() => {
       return;
     }
 
+    const validationResults = await Promise.all(
+      acceptedFiles.map(async (file) => {
+        try {
+          const result = await validateMediaFile(file);
+          return { file, ...result };
+        } catch (error) {
+          console.error("No se pudo validar el archivo multimedia", error);
+          return { file, isValid: false, reason: "format" };
+        }
+      })
+    );
+
+    const validFiles = validationResults
+      .filter((result) => result.isValid)
+      .map((result) => result.file);
+    const invalidFiles = validationResults.filter((result) => !result.isValid);
+
+    if (invalidFiles.length) {
+      invalidFiles.forEach((result) => {
+        showFeedback?.({
+          message: getMediaValidationMessage(result.file, result.reason),
+        });
+      });
+    }
+
     updateComposerDraft(context, (draft) => {
       const remainingSlots = Math.max(
         0,
         LIMITS.postMediaMaxItems - draft.mediaItems.length
       );
-      const filesToInclude = acceptedFiles.slice(0, remainingSlots);
+      const filesToInclude = validFiles.slice(0, remainingSlots);
 
       return {
         ...draft,

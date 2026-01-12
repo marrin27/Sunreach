@@ -31,3 +31,41 @@ export const LIMITS = {
 
   tagChipMaxLength: 50,
 };
+
+export const MEDIA_SPECS = {
+  ratioTolerance: 0.03,
+  images: {
+    minSizeBytes: 50 * 1024,
+    maxSizeBytes: 5 * 1024 * 1024,
+    minResolution: { width: 320, height: 320 },
+    maxResolution: { width: 3840, height: 3840 },
+    serviceMaxWidth: 1920,
+    allowedRatios: [
+      { width: 1, height: 1 },
+      { width: 16, height: 9 },
+      { width: 4, height: 5 },
+    ],
+    allowedTypes: ["image/jpeg", "image/png"],
+  },
+  videos: {
+    maxDurationSeconds: 180,
+    minSizeBytes: 1 * 1024 * 1024,
+    maxSizeBytes: 1024 * 1024 * 1024,
+    maxResolution: { width: 3840, height: 2160 },
+    serviceResolution: {
+      horizontal: { width: 1920, height: 1080 },
+      vertical: { width: 1080, height: 1920 },
+    },
+    allowedRatios: [
+      { width: 16, height: 9 },
+      { width: 1, height: 1 },
+      { width: 9, height: 16 },
+    ],
+    minResolutionByRatio: [
+      { ratio: { width: 16, height: 9 }, minResolution: { width: 640, height: 360 } },
+      { ratio: { width: 1, height: 1 }, minResolution: { width: 480, height: 480 } },
+      { ratio: { width: 9, height: 16 }, minResolution: { width: 360, height: 640 } },
+    ],
+    allowedTypes: ["video/mp4"],
+  },
+};

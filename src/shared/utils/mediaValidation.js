@@ -1,0 +1,170 @@
+import { MEDIA_SPECS } from "../config/constants";
+
+const {
+  images: imageSpecs,
+  videos: videoSpecs,
+  ratioTolerance,
+} = MEDIA_SPECS;
+
+const buildRatioValue = (ratio) => ratio.width / ratio.height;
+
+const isRatioWithinTolerance = (value, target, tolerance) =>
+  Math.abs(value / target - 1) <= tolerance;
+
+const findMatchingRatio = (width, height, ratios, tolerance) => {
+  if (!width || !height) return null;
+  const ratioValue = width / height;
+  return (
+    ratios.find((ratio) =>
+      isRatioWithinTolerance(ratioValue, buildRatioValue(ratio), tolerance)
+    ) ?? null
+  );
+};
+
+const loadImageMetadata = (file) =>
+  new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+
+    image.onload = () => {
+      resolve({ width: image.naturalWidth, height: image.naturalHeight });
+      URL.revokeObjectURL(url);
+    };
+
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("No se pudo leer la imagen"));
+    };
+
+    image.src = url;
+  });
+
+const loadVideoMetadata = (file) =>
+  new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const video = document.createElement("video");
+
+    video.preload = "metadata";
+    video.onloadedmetadata = () => {
+      resolve({
+        width: video.videoWidth,
+        height: video.videoHeight,
+        duration: video.duration,
+      });
+      URL.revokeObjectURL(url);
+    };
+
+    video.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("No se pudo leer el video"));
+    };
+
+    video.src = url;
+  });
+
+const validateImageFile = async (file) => {
+  if (!imageSpecs.allowedTypes.includes(file.type)) {
+    return { isValid: false, reason: "format" };
+  }
+
+  if (file.size < imageSpecs.minSizeBytes) {
+    return { isValid: false, reason: "size-min" };
+  }
+
+  if (file.size > imageSpecs.maxSizeBytes) {
+    return { isValid: false, reason: "size-max" };
+  }
+
+  const { width, height } = await loadImageMetadata(file);
+  const ratioMatch = findMatchingRatio(width, height, imageSpecs.allowedRatios, ratioTolerance);
+
+  if (!ratioMatch) {
+    return { isValid: false, reason: "ratio" };
+  }
+
+  if (width < imageSpecs.minResolution.width || height < imageSpecs.minResolution.height) {
+    return { isValid: false, reason: "resolution-min" };
+  }
+
+  return { isValid: true };
+};
+
+const validateVideoFile = async (file) => {
+  if (!videoSpecs.allowedTypes.includes(file.type)) {
+    return { isValid: false, reason: "format" };
+  }
+
+  if (file.size < videoSpecs.minSizeBytes) {
+    return { isValid: false, reason: "size-min" };
+  }
+
+  if (file.size > videoSpecs.maxSizeBytes) {
+    return { isValid: false, reason: "size-max" };
+  }
+
+  const { width, height, duration } = await loadVideoMetadata(file);
+  const ratioMatch = findMatchingRatio(width, height, videoSpecs.allowedRatios, ratioTolerance);
+
+  if (!ratioMatch) {
+    return { isValid: false, reason: "ratio" };
+  }
+
+  if (duration > videoSpecs.maxDurationSeconds) {
+    return { isValid: false, reason: "duration-max" };
+  }
+
+  const minResolution =
+    videoSpecs.minResolutionByRatio.find(
+      (entry) =>
+        isRatioWithinTolerance(
+          width / height,
+          buildRatioValue(entry.ratio),
+          ratioTolerance
+        )
+    )?.minResolution ?? null;
+
+  if (minResolution) {
+    if (width < minResolution.width || height < minResolution.height) {
+      return { isValid: false, reason: "resolution-min" };
+    }
+  }
+
+  return { isValid: true };
+};
+
+export const validateMediaFile = async (file) => {
+  if (!file) return { isValid: false, reason: "format" };
+
+  if (file.type.startsWith("image/")) {
+    return validateImageFile(file);
+  }
+
+  if (file.type.startsWith("video/")) {
+    return validateVideoFile(file);
+  }
+
+  return { isValid: false, reason: "format" };
+};
+
+export const getMediaValidationMessage = (file, reason) => {
+  const name = file?.name ? `“${file.name}”` : "El archivo";
+  const isVideo = file?.type?.startsWith("video/");
+  const mediaLabel = isVideo ? "video" : "imagen";
+
+  switch (reason) {
+    case "format":
+      return `${name} no es un ${mediaLabel} permitido.`;
+    case "size-min":
+      return `${name} está por debajo del peso mínimo.`;
+    case "size-max":
+      return `${name} supera el peso máximo permitido.`;
+    case "ratio":
+      return `${name} no respeta las relaciones de aspecto permitidas.`;
+    case "resolution-min":
+      return `${name} no alcanza la resolución mínima.`;
+    case "duration-max":
+      return `${name} supera la duración máxima.`;
+    default:
+      return `${name} no cumple con los requisitos.`;
+  }
+};
