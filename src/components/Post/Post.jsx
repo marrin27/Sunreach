@@ -33,6 +33,10 @@ export default function Post({
   showMedia = true,
   showComments = false,
   showTimestamp = false,
+  showActions = true,
+  showDivider = true,
+  showTimestampDivider = true,
+  className = "",
   onOpenReply,
   onOpenProfile,
   selectedCommentId,
@@ -231,11 +235,19 @@ export default function Post({
     return null;
   }
 
+  const postCardClassName = [
+    styles.postCard,
+    isInteractive ? styles.postCardInteractive : "",
+    isCompact ? styles.postCardCompact : "",
+    showDivider ? "" : styles.postCardNoDivider,
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
     <article
-      className={`${styles.postCard} ${
-        isInteractive ? styles.postCardInteractive : ""
-      } ${isCompact ? styles.postCardCompact : ""}`.trim()}
+      className={postCardClassName}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       role={isInteractive ? "button" : undefined}
@@ -370,24 +382,30 @@ export default function Post({
           </div>
         ) : null}
         {(showTimestamp || showComments) && safePost.postedAt ? (
-          <div className={styles.postTimestamp}>
+          <div
+            className={`${styles.postTimestamp} ${
+              showTimestampDivider ? "" : styles.postTimestampNoDivider
+            }`.trim()}
+          >
             <time dateTime={safePost.postedAt}>{formatAbsoluteTime(safePost.postedAt)}</time>
           </div>
         ) : null}
-        <PostActions
-          post={safePost}
-          stats={safePost.stats}
-          onReply={handleOpenReply}
-          replyActive={hasReplied}
-          variant={variant}
-          {...postActionsProps}
-          {...(onOpenDiscussion
-            ? {
-                showDiscussionShortcut: true,
-                onOpenDiscussion: () => onOpenDiscussion(safePost),
-              }
-            : {})}
-        />
+        {showActions ? (
+          <PostActions
+            post={safePost}
+            stats={safePost.stats}
+            onReply={handleOpenReply}
+            replyActive={hasReplied}
+            variant={variant}
+            {...postActionsProps}
+            {...(onOpenDiscussion
+              ? {
+                  showDiscussionShortcut: true,
+                  onOpenDiscussion: () => onOpenDiscussion(safePost),
+                }
+              : {})}
+          />
+        ) : null}
         {showComments ? (
           <PostComments
             comments={orderedComments ?? safePost.comments ?? []}

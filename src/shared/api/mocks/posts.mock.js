@@ -22,6 +22,13 @@ export function buildMockPosts(referenceDate = Date.now()) {
     ...post,
     ...hydrateProfileEntry(post),
     comments: Array.isArray(post.comments) ? post.comments.map(hydrateComment) : [],
+    pages: Array.isArray(post.pages)
+      ? post.pages.map((page) => ({
+          ...page,
+          ...hydrateProfileEntry(page),
+          comments: Array.isArray(page.comments) ? page.comments.map(hydrateComment) : [],
+        }))
+      : [],
   });
 
   const posts = [
@@ -210,6 +217,73 @@ export function buildMockPosts(referenceDate = Date.now()) {
               alt: "Comparativa de consumo eléctrico semanal",
             },
           ],
+          links: [],
+        },
+      },
+    ],
+    pages: [
+      {
+        id: "1-p1",
+        displayName: "Agencia Global",
+        handle: "@agenciaglobal",
+        initials: "AG",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
+        tone: "Página",
+        postedAt: minutesAgo(92),
+        text:
+          "Página 1 | Contexto adicional del acuerdo: el texto preliminar deja fuera a las plantas de respaldo y abre un tramo especial para importaciones críticas.",
+        media:
+          "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80",
+        stats: { replies: 0, retweets: 0, likes: 0, dislikes: 0, views: 1240 },
+        comments: [],
+        attachments: {
+          media: [],
+          links: [],
+        },
+      },
+      {
+        id: "1-p2",
+        displayName: "Agencia Global",
+        handle: "@agenciaglobal",
+        initials: "AG",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
+        tone: "Página",
+        postedAt: minutesAgo(88),
+        text:
+          "Página 2 | Los negociadores señalan que el mecanismo se activará con un índice mixto y exige auditorías semestrales en producción.",
+        media: null,
+        stats: { replies: 0, retweets: 0, likes: 0, dislikes: 0, views: 980 },
+        comments: [],
+        attachments: {
+          media: [
+            {
+              id: "1-p2-media-1",
+              type: "image",
+              url: "https://images.unsplash.com/photo-1451186859696-371d9477be93?auto=format&fit=crop&w=1400&q=80",
+              alt: "Mapa de flujo energético regional",
+            },
+          ],
+          links: [],
+        },
+      },
+      {
+        id: "1-p3",
+        displayName: "Agencia Global",
+        handle: "@agenciaglobal",
+        initials: "AG",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
+        tone: "Página",
+        postedAt: minutesAgo(84),
+        text:
+          "Página 3 | Fuentes diplomáticas anticipan que el documento final incluirá un anexo con el calendario de inversión en almacenamiento y metas por región.",
+        media: null,
+        stats: { replies: 0, retweets: 0, likes: 0, dislikes: 0, views: 760 },
+        comments: [],
+        attachments: {
+          media: [],
           links: [],
         },
       },
