@@ -234,17 +234,16 @@ useLayoutEffect(() => {
 }, [currentPost?.id, visibilityRootRef]);
 
   useEffect(() => {
-    const rootEl = scrollRef.current;
     const targetEl = commentComposerRef.current;
-    if (!rootEl || !targetEl) return undefined;
+    if (!targetEl) return undefined;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         setIsComposerInView(entry.isIntersecting);
       },
       {
-        root: rootEl,
-        threshold: 0.1,
+        root: visibilityRootRef?.current ?? null,
+        threshold: 0,
       }
     );
 
@@ -253,7 +252,7 @@ useLayoutEffect(() => {
     return () => {
       observer.disconnect();
     };
-  }, [currentPost?.id]);
+  }, [currentPost?.id, visibilityRootRef]);
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -1367,7 +1366,7 @@ useLayoutEffect(() => {
               onOpenReply={focusInlineComposer}
               onOpenProfile={onOpenProfile}
               commentComposerProps={commentComposerProps}
-              showDivider={postPages.length === 0}
+              showDivider
               {...resolvedPostComponentProps}
             />
           ) : null}
@@ -1381,8 +1380,9 @@ useLayoutEffect(() => {
                   showTimestamp
                   onOpenProfile={onOpenProfile}
                   showActions={false}
-                  showDivider={false}
+                  showDivider
                   showTimestampDivider={false}
+                  showTone={false}
                 />
               ))}
             </div>

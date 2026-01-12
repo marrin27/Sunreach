@@ -36,6 +36,7 @@ export default function Post({
   showActions = true,
   showDivider = true,
   showTimestampDivider = true,
+  showTone = true,
   className = "",
   onOpenReply,
   onOpenProfile,
@@ -284,7 +285,9 @@ export default function Post({
             <span className={styles.handle}>{resolvedHandle}</span>
           </button>
           <span className={styles.time}>· {safePost.time}</span>
-          {safePost.tone ? <TagChip label={safePost.tone} variant="static" /> : null}
+          {showTone && safePost.tone ? (
+            <TagChip label={safePost.tone} variant="static" />
+          ) : null}
         </header>
         <p className={styles.postText}>{safePost.text}</p>
         {showMedia && visibleMediaItems.length ? (
