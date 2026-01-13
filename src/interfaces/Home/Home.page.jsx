@@ -1043,7 +1043,6 @@ useEffect(() => {
     }
     const draft = composerDrafts[variant] ?? createComposerDraft();
     const activeEntry = resolveComposerEntry(draft);
-    const { limitedMediaItems } = evaluateComposerEntry(activeEntry);
     const hasInvalidEntries = getComposerEntries(draft).some((entry) => {
       const { contentIsEmpty, attachmentsAreEmpty } = evaluateComposerEntry(entry);
       return contentIsEmpty || attachmentsAreEmpty;
@@ -1052,7 +1051,13 @@ useEffect(() => {
     const topicButtonTitle = activeEntry.topicValue
       ? "Editar temática (opcional)"
       : "Añadir temática (opcional)";
-    const isMasterActive = draft.activePageIndex == null;
+    const composerEntries = [
+      { entry: draft, pageIndex: null },
+      ...draft.pages.map((page, index) => ({
+        entry: page,
+        pageIndex: index,
+      })),
+    ];
 
     return (
       <form className={composerClassNames.join(" ")} onSubmit={onSubmit}>
@@ -1061,226 +1066,297 @@ useEffect(() => {
             {CURRENT_USER.initials}
           </span>
           <div className={styles.composerFields}>
-            <div className={styles.composerPageTabs} role="tablist">
-              <button
-                type="button"
-                className={`${styles.composerPageTab} ${
-                  isMasterActive ? styles.composerPageTabActive : ""
-                }`.trim()}
-                onClick={() => handleSelectComposerPage(variant, null)}
-                aria-label="Post maestro"
-                aria-pressed={isMasterActive}
-              >
-                <i className="fa-solid fa-layer-group" aria-hidden="true"></i>
-              </button>
-              {draft.pages.map((_, index) => {
-                const isActive = draft.activePageIndex === index;
-                return (
-                  <button
-                    key={`page-tab-${index}`}
-                    type="button"
-                    className={`${styles.composerPageTab} ${
-                      isActive ? styles.composerPageTabActive : ""
-                    }`.trim()}
-                    onClick={() => handleSelectComposerPage(variant, index)}
-                    aria-label={`Página ${index + 1}`}
-                    aria-pressed={isActive}
-                  >
-                    <span className={styles.composerPageIndex} aria-hidden="true">
-                      {index + 1}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-            <label
-              className={`${styles.composerField} ${
-                activeEntry.contentError ? styles.composerFieldError : ""
-              }`.trim()}
-            >
-              <textarea
-                ref={(node) => {
-                  composerTextareaRefs.current[variant] = node ?? null;
-                  if (node) {
-                    adjustTextareaHeight(variant);
-                  }
-                }}
-                className={styles.composerTextarea}
-                placeholder="¿Qué está pasando?"
-                rows={1}
-                maxLength={LIMITS.postContentMaxLength}
-                value={activeEntry.contentValue}
-                onChange={(event) => {
-                  const { value } = event.target;
-                  updateComposerEntry(variant, (previousDraft) => ({
-                    ...previousDraft,
-                    contentValue: value,
-                    contentError: value.trim()
-                      ? false
-                      : previousDraft.contentError,
-                  }));
-                  adjustTextareaHeight(variant);
-                }}
-                onFocus={() => {
-                  setComposerFocusState((previous) => ({
-                    ...previous,
-                    [variant]: true,
-                  }));
-                }}
-                onBlur={() => {
-                  setComposerFocusState((previous) => ({
-                    ...previous,
-                    [variant]: false,
-                  }));
-                }}
-                aria-invalid={activeEntry.contentError || undefined}
-              ></textarea>
-            </label>
-            {activeEntry.contentError ? (
-              <span
-                className={`${styles.composerError} ${styles.composerFieldMessage}`.trim()}
-                role="alert"
-              >
-                Describe la noticia. Este campo no puede quedar vacío.
-              </span>
-            ) : null}
+            {composerEntries.map(({ entry, pageIndex }) => {
+              const isActive = draft.activePageIndex === pageIndex;
+              const { limitedMediaItems } = evaluateComposerEntry(entry);
+              const entryClassName = `${styles.composerEntry} ${
+                !isActive ? styles.composerEntryInactive : ""
+              }`.trim();
+              const handleEntryClick = () => {
+                if (!isActive) {
+                  handleSelectComposerPage(variant, pageIndex);
+                }
+              };
 
-            {/* Centralizamos la visualización/edición de la temática en un único componente reutilizable. */}
-            <TagChip
-              className={styles.composerTopicContainer}
-              label={activeEntry.topicValue}
-              isEditing={activeEntry.isEditingTopic}
-              draftValue={activeEntry.topicDraft}
-              onDraftChange={(value) =>
-                updateComposerEntry(variant, (previousDraft) => ({
-                  ...previousDraft,
-                  topicDraft: value,
-                }))
-              }
-              onConfirm={() => handleConfirmTopic(variant)}
-              onCancel={() => handleCancelTopicEditing(variant)}
-              onRemove={() => handleRemoveTopic(variant)}
-              onEditRequest={() => handleStartTopicEditing(variant)}
-              placeholder="Escribe la temática..."
-              maxLength={LIMITS.tagChipMaxLength}
-              confirmLabel="Guardar"
-              cancelLabel="Cancelar"
-              removeAriaLabel="Quitar temática"
-              chipAriaLabel="Haz clic para editar la temática"
-              inputRef={(node) => {
-                topicInputRefs.current[variant] = node ?? null;
-              }}
-            />
-
-            {activeEntry.isAddingLink ? (
-              <div className={styles.composerLinkForm}>
-                <input
-                  ref={(node) => {
-                    linkInputRefs.current[variant] = node ?? null;
-                  }}
-                  type="url"
-                  value={activeEntry.linkValue}
-                  onChange={(event) =>
-                    updateComposerEntry(variant, (previousDraft) => ({
-                      ...previousDraft,
-                      linkValue: event.target.value,
-                    }))
-                  }
-                  placeholder="Pega aquí el enlace..."
+              return (
+                <div
+                  key={pageIndex ?? "master"}
+                  className={entryClassName}
+                  onClick={handleEntryClick}
+                  role={!isActive ? "button" : undefined}
+                  tabIndex={!isActive ? 0 : undefined}
                   onKeyDown={(event) => {
-                    if (event.key === "Enter") {
+                    if (isActive) {
+                      return;
+                    }
+                    if (event.key === "Enter" || event.key === " ") {
                       event.preventDefault();
-                      handleAddLink(variant);
-                    } else if (event.key === "Escape") {
-                      event.preventDefault();
-                      handleToggleLinkInput(variant);
+                      handleEntryClick();
                     }
                   }}
-                  required
-                />
-                <div className={styles.composerLinkActions}>
-                  <button
-                    type="button"
-                    className={styles.composerLinkCancel}
-                    onClick={() => handleToggleLinkInput(variant)}
-                  >
-                    Cancelar
-                  </button>
-                  <button
-                    type="button"
-                    className={styles.composerLinkConfirm}
-                    onClick={() => handleAddLink(variant)}
-                    disabled={!activeEntry.linkValue.trim()}
-                  >
-                    Añadir
-                  </button>
-                </div>
-              </div>
-            ) : null}
+                >
+                  {isActive ? (
+                    <>
+                      <label
+                        className={`${styles.composerField} ${
+                          entry.contentError ? styles.composerFieldError : ""
+                        }`.trim()}
+                      >
+                        <textarea
+                          ref={(node) => {
+                            composerTextareaRefs.current[variant] = node ?? null;
+                            if (node) {
+                              adjustTextareaHeight(variant);
+                            }
+                          }}
+                          className={styles.composerTextarea}
+                          placeholder="¿Qué está pasando?"
+                          rows={1}
+                          maxLength={LIMITS.postContentMaxLength}
+                          value={entry.contentValue}
+                          onChange={(event) => {
+                            const { value } = event.target;
+                            updateComposerEntry(variant, (previousDraft) => ({
+                              ...previousDraft,
+                              contentValue: value,
+                              contentError: value.trim()
+                                ? false
+                                : previousDraft.contentError,
+                            }));
+                            adjustTextareaHeight(variant);
+                          }}
+                          onFocus={() => {
+                            setComposerFocusState((previous) => ({
+                              ...previous,
+                              [variant]: true,
+                            }));
+                          }}
+                          onBlur={() => {
+                            setComposerFocusState((previous) => ({
+                              ...previous,
+                              [variant]: false,
+                            }));
+                          }}
+                          aria-invalid={entry.contentError || undefined}
+                        ></textarea>
+                      </label>
+                      {entry.contentError ? (
+                        <span
+                          className={`${styles.composerError} ${styles.composerFieldMessage}`.trim()}
+                          role="alert"
+                        >
+                          Describe la noticia. Este campo no puede quedar vacío.
+                        </span>
+                      ) : null}
 
-            {limitedMediaItems.length > 0 ? (
-              <div
-                className={styles.composerMediaGrid}
-                data-count={limitedMediaItems.length}
-              >
-                {limitedMediaItems.map((item) => (
-                  <div key={item.id} className={styles.composerMediaItem}>
-                    {item.type === "video" ? (
-                      <video
-                        src={item.previewUrl}
-                        className={styles.composerMedia}
-                        muted
-                        loop
-                        playsInline
-                      ></video>
-                    ) : (
-                      <img
-                        src={item.previewUrl}
-                        alt={item.name}
-                        className={styles.composerMedia}
-                        loading="lazy"
+                      {/* Centralizamos la visualización/edición de la temática en un único componente reutilizable. */}
+                      <TagChip
+                        className={styles.composerTopicContainer}
+                        label={entry.topicValue}
+                        isEditing={entry.isEditingTopic}
+                        draftValue={entry.topicDraft}
+                        onDraftChange={(value) =>
+                          updateComposerEntry(variant, (previousDraft) => ({
+                            ...previousDraft,
+                            topicDraft: value,
+                          }))
+                        }
+                        onConfirm={() => handleConfirmTopic(variant)}
+                        onCancel={() => handleCancelTopicEditing(variant)}
+                        onRemove={() => handleRemoveTopic(variant)}
+                        onEditRequest={() => handleStartTopicEditing(variant)}
+                        placeholder="Escribe la temática..."
+                        maxLength={LIMITS.tagChipMaxLength}
+                        confirmLabel="Guardar"
+                        cancelLabel="Cancelar"
+                        removeAriaLabel="Quitar temática"
+                        chipAriaLabel="Haz clic para editar la temática"
+                        inputRef={(node) => {
+                          topicInputRefs.current[variant] = node ?? null;
+                        }}
                       />
-                    )}
-                    <button
-                      type="button"
-                      className={styles.composerRemoveAttachment}
-                      onClick={() => handleRemoveAttachment(variant, "media", item.id)}
-                      aria-label="Quitar archivo"
-                    >
-                      <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                    </button>
-                  </div>
-                ))}
-              </div>
-            ) : null}
 
-            {activeEntry.linkItems.length > 0 ? (
-              <ul className={styles.composerLinkList}>
-                {activeEntry.linkItems.map((item) => (
-                  <li key={item.id} className={styles.composerLinkItem}>
-                    <span className={styles.composerLinkIcon} aria-hidden="true">
-                      <i className="fa-solid fa-link"></i>
-                    </span>
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {item.url}
-                    </a>
-                    <button
-                      type="button"
-                      className={styles.composerRemoveLink}
-                      onClick={() => handleRemoveAttachment(variant, "links", item.id)}
-                      aria-label="Quitar enlace"
-                    >
-                      <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
+                      {entry.isAddingLink ? (
+                        <div className={styles.composerLinkForm}>
+                          <input
+                            ref={(node) => {
+                              linkInputRefs.current[variant] = node ?? null;
+                            }}
+                            type="url"
+                            value={entry.linkValue}
+                            onChange={(event) =>
+                              updateComposerEntry(variant, (previousDraft) => ({
+                                ...previousDraft,
+                                linkValue: event.target.value,
+                              }))
+                            }
+                            placeholder="Pega aquí el enlace..."
+                            onKeyDown={(event) => {
+                              if (event.key === "Enter") {
+                                event.preventDefault();
+                                handleAddLink(variant);
+                              } else if (event.key === "Escape") {
+                                event.preventDefault();
+                                handleToggleLinkInput(variant);
+                              }
+                            }}
+                            required
+                          />
+                          <div className={styles.composerLinkActions}>
+                            <button
+                              type="button"
+                              className={styles.composerLinkCancel}
+                              onClick={() => handleToggleLinkInput(variant)}
+                            >
+                              Cancelar
+                            </button>
+                            <button
+                              type="button"
+                              className={styles.composerLinkConfirm}
+                              onClick={() => handleAddLink(variant)}
+                              disabled={!entry.linkValue.trim()}
+                            >
+                              Añadir
+                            </button>
+                          </div>
+                        </div>
+                      ) : null}
 
+                      {limitedMediaItems.length > 0 ? (
+                        <div
+                          className={styles.composerMediaGrid}
+                          data-count={limitedMediaItems.length}
+                        >
+                          {limitedMediaItems.map((item) => (
+                            <div key={item.id} className={styles.composerMediaItem}>
+                              {item.type === "video" ? (
+                                <video
+                                  src={item.previewUrl}
+                                  className={styles.composerMedia}
+                                  muted
+                                  loop
+                                  playsInline
+                                ></video>
+                              ) : (
+                                <img
+                                  src={item.previewUrl}
+                                  alt={item.name}
+                                  className={styles.composerMedia}
+                                  loading="lazy"
+                                />
+                              )}
+                              <button
+                                type="button"
+                                className={styles.composerRemoveAttachment}
+                                onClick={() =>
+                                  handleRemoveAttachment(variant, "media", item.id)
+                                }
+                                aria-label="Quitar archivo"
+                              >
+                                <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      ) : null}
+
+                      {entry.linkItems.length > 0 ? (
+                        <ul className={styles.composerLinkList}>
+                          {entry.linkItems.map((item) => (
+                            <li key={item.id} className={styles.composerLinkItem}>
+                              <span
+                                className={styles.composerLinkIcon}
+                                aria-hidden="true"
+                              >
+                                <i className="fa-solid fa-link"></i>
+                              </span>
+                              <a
+                                href={item.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                {item.url}
+                              </a>
+                              <button
+                                type="button"
+                                className={styles.composerRemoveLink}
+                                onClick={() =>
+                                  handleRemoveAttachment(variant, "links", item.id)
+                                }
+                                aria-label="Quitar enlace"
+                              >
+                                <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
+                    </>
+                  ) : (
+                    <>
+                      {entry.topicValue ? (
+                        <span className={styles.composerTopicStatic}>
+                          {entry.topicValue}
+                        </span>
+                      ) : null}
+                      {entry.contentValue ? (
+                        <p className={styles.composerEntryText}>
+                          {entry.contentValue}
+                        </p>
+                      ) : null}
+                      {limitedMediaItems.length > 0 ? (
+                        <div
+                          className={styles.composerMediaGrid}
+                          data-count={limitedMediaItems.length}
+                        >
+                          {limitedMediaItems.map((item) => (
+                            <div key={item.id} className={styles.composerMediaItem}>
+                              {item.type === "video" ? (
+                                <video
+                                  src={item.previewUrl}
+                                  className={styles.composerMedia}
+                                  muted
+                                  loop
+                                  playsInline
+                                ></video>
+                              ) : (
+                                <img
+                                  src={item.previewUrl}
+                                  alt={item.name}
+                                  className={styles.composerMedia}
+                                  loading="lazy"
+                                />
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      ) : null}
+                      {entry.linkItems.length > 0 ? (
+                        <ul className={styles.composerLinkList}>
+                          {entry.linkItems.map((item) => (
+                            <li key={item.id} className={styles.composerLinkItem}>
+                              <span
+                                className={styles.composerLinkIcon}
+                                aria-hidden="true"
+                              >
+                                <i className="fa-solid fa-link"></i>
+                              </span>
+                              <a
+                                href={item.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                {item.url}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
+                    </>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
 
