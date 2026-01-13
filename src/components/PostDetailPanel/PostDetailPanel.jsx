@@ -9,6 +9,7 @@ import PostComments from "../Post/PostComments/PostComments";
 import { TabsNav } from "../TabsNav";
 import PostActions from "../Post/PostActions/PostActions";
 import ReplyModal from "../ReplyModal/ReplyModal";
+import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import {
   getMediaValidationMessage,
@@ -1038,6 +1039,55 @@ useLayoutEffect(() => {
   const renderReactionButtons = (props) => <CommentReactionButtons {...props} />;
 
   const shouldRenderContent = Boolean(currentPost);
+  const buildInlineMediaItems = useCallback((entry, entryIndex = 0) => {
+    if (!entry) return [];
+
+    const items = [];
+    let localIndex = 0;
+    const entryId = entry?.id ?? `page-${entryIndex}`;
+
+    if (entry.media) {
+      const mediaIsVideo = typeof entry.media === "object" && entry.media.type === "video";
+      const mediaUrl = typeof entry.media === "string" ? entry.media : entry.media.url;
+
+      if (mediaUrl) {
+        items.push({
+          id: entry.id ? `${entry.id}-media-main` : `${entryId}-media-main`,
+          url: mediaUrl,
+          alt: entry.mediaAlt ?? entry.media?.alt ?? "Contenido relacionado con la publicación",
+          type: mediaIsVideo ? "video" : "image",
+          poster:
+            entry.media?.poster ?? entry.media?.previewUrl ?? entry.media?.thumbnail,
+          localIndex,
+        });
+        localIndex += 1;
+      }
+    }
+
+    if (Array.isArray(entry.attachments?.media)) {
+      entry.attachments.media.forEach((item) => {
+        const url =
+          (typeof item === "string" && item) ||
+          item?.url ||
+          item?.previewUrl ||
+          item?.src;
+
+        if (!url) return;
+
+        items.push({
+          id: item?.id ?? `${entryId}-attachment-${localIndex}`,
+          url,
+          alt: item?.alt ?? entry.mediaAlt ?? "Contenido relacionado con la publicación",
+          type: item?.type ?? "image",
+          poster: item?.poster ?? item?.thumbnail ?? item?.previewUrl,
+          localIndex,
+        });
+        localIndex += 1;
+      });
+    }
+
+    return items;
+  }, []);
   const postPages = useMemo(() => {
     if (Array.isArray(currentPost?.pages)) {
       return currentPost.pages;
@@ -1238,6 +1288,83 @@ useLayoutEffect(() => {
     );
   };
 
+  const renderMiniMediaGrid = (entry, entryIndex = 0) => {
+    const mediaItems = buildInlineMediaItems(entry, entryIndex);
+    if (!mediaItems.length) return null;
+
+    if (mediaItems.length === 1) {
+      const item = mediaItems[0];
+      return (
+        <div className={styles.miniPostMedia}>
+          {item.type === "video" ? (
+            <div className={styles.miniPostMediaSingle}>
+              <PostVideoPlayer
+                source={item.url}
+                poster={item.poster}
+                alt={item.alt || "Video de la publicación"}
+                onExpand={() =>
+                  onMediaSelect?.({ mediaId: item.id ?? null, mediaUrl: item.url ?? null })
+                }
+                variant="inline"
+              />
+            </div>
+          ) : (
+            <button
+              type="button"
+              className={`${styles.miniPostMediaButton} ${styles.miniPostMediaSingle}`.trim()}
+              onClick={() =>
+                onMediaSelect?.({ mediaId: item.id ?? null, mediaUrl: item.url ?? null })
+              }
+              aria-label="Abrir imagen ampliada"
+            >
+              <img src={item.url} alt={item.alt || "Contenido visual de la publicación"} />
+            </button>
+          )}
+        </div>
+      );
+    }
+
+    const mediaGridClassName = [
+      styles.miniPostMediaGrid,
+      styles[`miniMediaGridCount${Math.min(mediaItems.length, 4)}`],
+    ]
+      .filter(Boolean)
+      .join(" ");
+
+    return (
+      <div className={styles.miniPostMedia}>
+        <div className={mediaGridClassName}>
+          {mediaItems.slice(0, 4).map((item) => (
+            <div key={item.id ?? item.url} className={styles.miniPostMediaItem}>
+              {item.type === "video" ? (
+                <PostVideoPlayer
+                  source={item.url}
+                  poster={item.poster}
+                  alt={item.alt || "Video de la publicación"}
+                  onExpand={() =>
+                    onMediaSelect?.({ mediaId: item.id ?? null, mediaUrl: item.url ?? null })
+                  }
+                  variant="inline"
+                />
+              ) : (
+                <button
+                  type="button"
+                  className={styles.miniPostMediaButton}
+                  onClick={() =>
+                    onMediaSelect?.({ mediaId: item.id ?? null, mediaUrl: item.url ?? null })
+                  }
+                  aria-label="Abrir imagen ampliada"
+                >
+                  <img src={item.url} alt={item.alt || "Contenido visual de la publicación"} />
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
   const renderDiscussionToolbar = () => (
     <div className={styles.discussionToolbar}>
       <div className={styles.discussionToolbarActions}>
@@ -1430,6 +1557,7 @@ useLayoutEffect(() => {
             ref={isActivePost ? setActiveItemRef : null}
           >
             {useMiniPostHeader ? renderMiniHeader(currentPost ?? post, { pageLabel: "#0" }) : null}
+            {useMiniPostHeader ? renderMiniMediaGrid(currentPost ?? post, 0) : null}
 
             {/* ✅ En mini NO renders el Post normal (evitas sangrías / layout grande) */}
             {!useMiniPostHeader ? (
@@ -1487,6 +1615,7 @@ useLayoutEffect(() => {
                         onMediaSelect={onMediaSelect}
                       />
                     )}
+                    {useMiniPostHeader ? renderMiniMediaGrid(page, index) : null}
                   </div>
                 );
               })}
