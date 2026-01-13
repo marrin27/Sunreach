@@ -472,6 +472,47 @@
   min-width: 0;
 }
 
+.composerEntry {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.composerEntry + .composerEntry {
+  margin-top: 10px;
+}
+
+.composerEntryInactive {
+  opacity: 0.65;
+  filter: grayscale(0.35);
+  cursor: pointer;
+}
+
+.composerEntryInactive:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+  border-radius: 12px;
+}
+
+.composerEntryText {
+  margin: 0;
+  color: var(--secondary-color);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.composerTopicStatic {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: rgba(37, 99, 235, 0.12);
+  color: #2563eb;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
 .composerField {
   padding-bottom: 2px;
 }
@@ -909,6 +950,57 @@
   color: #2563eb; /* Azul corporativo unificado */
 }
 
+.composerAddPage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background-color: #ffffff;
+  color: #2563eb;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.composerRemovePage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background-color: #ffffff;
+  color: #ef4444;
+  margin-left: auto;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.composerRemovePage i {
+  font-size: 1.1rem;
+}
+
+.composerRemovePage:hover,
+.composerRemovePage:focus-visible {
+  border-color: rgba(239, 68, 68, 0.5);
+  background-color: rgba(239, 68, 68, 0.1);
+  outline: none;
+}
+
+.composerAddPage i {
+  font-size: 1.1rem;
+}
+
+.composerAddPage:hover,
+.composerAddPage:focus-visible {
+  border-color: rgba(37, 99, 235, 0.5);
+  background-color: #eff6ff;
+  outline: none;
+}
+
 .hiddenInput {
   display: none;
 }
@@ -923,7 +1015,6 @@
   font-size: 0.95rem;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
-  margin-left: auto;
 }
 
 .composerSubmit:hover,
