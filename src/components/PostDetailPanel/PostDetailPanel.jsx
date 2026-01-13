@@ -86,18 +86,6 @@ export function PostDetailPanel({
 
   const isCompact = variant === "compact";
 
-  const discussionShortcutProps = {
-    showDiscussionShortcut: true,
-    onOpenDiscussion: handleOpenReplyModal,
-  };
-  const resolvedPostComponentProps = {
-    variant: postComponentProps?.variant ?? (isCompact ? "compact" : "default"),
-    ...postComponentProps,
-    postActionsProps: {
-      ...postComponentProps?.postActionsProps,
-      ...discussionShortcutProps,
-    },
-  };
   const containerRef = useRef(null);
   const inlineComposerRef = useRef(null);
   const commentComposerRef = useRef(null);
@@ -175,11 +163,10 @@ useLayoutEffect(() => {
   };
 
 
-  const discussionShortcutProps = {
+   const discussionShortcutProps = {
     showDiscussionShortcut: true,
     onOpenDiscussion: handleOpenReplyModal,
   };
-
   const resolvedPostComponentProps = {
     variant: postComponentProps?.variant ?? (isCompact ? "compact" : "default"),
     ...postComponentProps,
