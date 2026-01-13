@@ -13,6 +13,7 @@ export function PostMediaViewer({
   post,
   mediaItems = [],
   activeIndex = 0,
+  totalMediaCount,
   showComments = false,
   onToggleComments,
   onClose,
@@ -24,6 +25,10 @@ export function PostMediaViewer({
 }) {
   const validMedia = Array.isArray(mediaItems) ? mediaItems : [];
   const totalMedia = validMedia.length;
+  const aggregatedTotal =
+    Number.isFinite(totalMediaCount) && totalMediaCount > 0
+      ? totalMediaCount
+      : totalMedia;
   const currentIndex = useMemo(
     () => normalizeIndex(activeIndex, totalMedia),
     [activeIndex, totalMedia]
@@ -65,7 +70,7 @@ export function PostMediaViewer({
   };
 
   const mediaCounter =
-    totalMedia > 1 ? (
+    aggregatedTotal > 1 ? (
       <div
         className={[
           styles.mediaCounter,
@@ -76,7 +81,7 @@ export function PostMediaViewer({
           .join(" ")}
         aria-live="polite"
       >
-        {currentIndex + 1} / {totalMedia}
+        {currentIndex + 1} / {aggregatedTotal}
       </div>
     ) : null;
 
