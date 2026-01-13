@@ -1104,10 +1104,11 @@ useLayoutEffect(() => {
     </div>
   );
 
-    const renderMiniHeader = () => {
-    const p = currentPost ?? post;
+    const renderMiniHeader = (targetPost, options = {}) => {
+    const p = targetPost ?? currentPost ?? post;
     if (!p) return null;
 
+    const { pageLabel = "#0", showActions = resolvedPostComponentProps?.showActions } = options;
     const displayName = p.displayName ?? p.author?.displayName ?? "";
     const handle = p.handle ?? p.author?.handle ?? "";
     const normalizedHandle = handle ? (handle.startsWith("@") ? handle : `@${handle}`) : "";
@@ -1142,7 +1143,7 @@ useLayoutEffect(() => {
               {normalizedHandle ? (
                 <div className={styles.miniPostHandle}>{normalizedHandle}</div>
               ) : null}
-              <TagChip label="#0" variant="static" />
+              <TagChip label={pageLabel} variant="static" />
             </div>
           </div>
         </div>
@@ -1155,7 +1156,7 @@ useLayoutEffect(() => {
           </div>
         ) : null}
          {/* ✅ PostActions en mini panel (solo si están habilitadas) */}
-        {resolvedPostComponentProps?.showActions ? (
+        {showActions ? (
           <div className={styles.miniPostActionsRow}>
             <PostActions
               post={p}
@@ -1355,7 +1356,7 @@ useLayoutEffect(() => {
         <div ref={scrollRef} className={styles.postDetailScroll}>
 
           {/* ✅ Mini header estilo v1 cuando estamos en columna */}
-          {useMiniPostHeader ? renderMiniHeader() : null}
+          {useMiniPostHeader ? renderMiniHeader(currentPost ?? post, { pageLabel: "#0" }) : null}
 
           {/* ✅ En mini NO renders el Post normal (evitas sangrías / layout grande) */}
           {!useMiniPostHeader ? (
@@ -1375,22 +1376,28 @@ useLayoutEffect(() => {
 
           {postPages.length > 0 ? (
             <div className={styles.postPagesList}>
-              {postPages.map((page, index) => (
-                <Post
-                  key={page.id ?? `${currentPost?.id ?? "post"}-page-${index}`}
-                  post={page}
-                  showTimestamp
-                  showRelativeTime={false}
-                  showPageCountTag={false}
-                  pageTagLabel={`#${index + 1}`}
-                  onOpenProfile={onOpenProfile}
-                  showActions={false}
-                  showDivider
-                  showTimestampDivider={false}
-                  showTone={false}
-                  onMediaSelect={onMediaSelect}
-                />
-              ))}
+              {postPages.map((page, index) =>
+                useMiniPostHeader ? (
+                  <div key={page.id ?? `${currentPost?.id ?? "post"}-page-${index}`}>
+                    {renderMiniHeader(page, { pageLabel: `#${index + 1}`, showActions: false })}
+                  </div>
+                ) : (
+                  <Post
+                    key={page.id ?? `${currentPost?.id ?? "post"}-page-${index}`}
+                    post={page}
+                    showTimestamp
+                    showRelativeTime={false}
+                    showPageCountTag={false}
+                    pageTagLabel={`#${index + 1}`}
+                    onOpenProfile={onOpenProfile}
+                    showActions={false}
+                    showDivider
+                    showTimestampDivider={false}
+                    showTone={false}
+                    onMediaSelect={onMediaSelect}
+                  />
+                )
+              )}
             </div>
           ) : null}
 
