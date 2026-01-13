@@ -38,6 +38,8 @@ export default function Post({
   showTimestampDivider = true,
   showTone = true,
   showRelativeTime = true,
+  showPageCountTag = true,
+  pageTagLabel = null,
   className = "",
   onOpenReply,
   onOpenProfile,
@@ -65,6 +67,7 @@ export default function Post({
   const resolvedHandle = resolvedProfile?.handle ?? safePost.handle;
   const resolvedAvatarUrl = resolvedProfile?.avatarUrl ?? safePost.avatarUrl ?? safePost.avatar;
   const resolvedInitials = resolvedProfile?.initials ?? safePost.initials;
+  const pageCount = Array.isArray(safePost.pages) ? safePost.pages.length : 0;
 
   const isInteractive = typeof onSelect === "function";
   const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
@@ -287,6 +290,10 @@ export default function Post({
           </button>
           {showRelativeTime && safePost.time ? (
             <span className={styles.time}>· {safePost.time}</span>
+          ) : null}
+          {pageTagLabel ? <TagChip label={pageTagLabel} variant="static" /> : null}
+          {showPageCountTag && !pageTagLabel && pageCount > 0 ? (
+            <TagChip label={`+${pageCount}`} variant="static" />
           ) : null}
           {showTone && safePost.tone ? (
             <TagChip label={safePost.tone} variant="static" />

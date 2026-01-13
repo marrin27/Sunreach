@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { Post } from "../Post";
 import IconButton from "../IconButton";
 import styles from "./PostDetailPanel.module.css";
+import TagChip from "../TagChip";
 import CommentReactionButtons from "../Post/CommentReactionButtons";
 import { formatAbsoluteTime, formatRelativeTime } from "../../shared/utils/date";
 import PostComments from "../Post/PostComments/PostComments";
@@ -85,8 +86,18 @@ export function PostDetailPanel({
 
   const isCompact = variant === "compact";
 
-  
-
+  const discussionShortcutProps = {
+    showDiscussionShortcut: true,
+    onOpenDiscussion: handleOpenReplyModal,
+  };
+  const resolvedPostComponentProps = {
+    variant: postComponentProps?.variant ?? (isCompact ? "compact" : "default"),
+    ...postComponentProps,
+    postActionsProps: {
+      ...postComponentProps?.postActionsProps,
+      ...discussionShortcutProps,
+    },
+  };
   const containerRef = useRef(null);
   const inlineComposerRef = useRef(null);
   const commentComposerRef = useRef(null);
@@ -1139,9 +1150,12 @@ useLayoutEffect(() => {
 
           <div className={styles.miniPostIdentity}>
             <div className={styles.miniPostDisplayName}>{displayName}</div>
-            {normalizedHandle ? (
-              <div className={styles.miniPostHandle}>{normalizedHandle}</div>
-            ) : null}
+            <div className={styles.miniPostMetaRow}>
+              {normalizedHandle ? (
+                <div className={styles.miniPostHandle}>{normalizedHandle}</div>
+              ) : null}
+              <TagChip label="#0" variant="static" />
+            </div>
           </div>
         </div>
 
@@ -1361,6 +1375,8 @@ useLayoutEffect(() => {
               post={currentPost}
               showTimestamp
               showRelativeTime={false}
+              showPageCountTag={false}
+              pageTagLabel="#0"
               onOpenReply={focusInlineComposer}
               onOpenProfile={onOpenProfile}
               commentComposerProps={commentComposerProps}
@@ -1377,6 +1393,8 @@ useLayoutEffect(() => {
                   post={page}
                   showTimestamp
                   showRelativeTime={false}
+                  showPageCountTag={false}
+                  pageTagLabel={`#${index + 1}`}
                   onOpenProfile={onOpenProfile}
                   showActions={false}
                   showDivider
