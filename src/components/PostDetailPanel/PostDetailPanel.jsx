@@ -79,6 +79,7 @@ export function PostDetailPanel({
   initialConversationMode = "comentarios",
   autoFocusComposer = false,
   onMediaSelect,
+  activeMediaState = null,
 
   // ✅ NUEVO
   hideHeader = false,
@@ -110,11 +111,18 @@ export function PostDetailPanel({
   const [isComposerInView, setIsComposerInView] = useState(true);
   const [threadNotice, setThreadNotice] = useState(null);
   const scrollRef = useRef(null);
+  const activeItemRef = useRef(null);
+  const activeItemKeyRef = useRef(null);
   const [visibilityRootEl, setVisibilityRootEl] = useState(null);
   const [visibilityRootMargin, setVisibilityRootMargin] = useState("0px 0px 0px 0px");
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
   const [isThreadNoticeDocked, setIsThreadNoticeDocked] = useState(false);
   const { showFeedback } = useFeedback();
+  const setActiveItemRef = useCallback((node) => {
+    if (node) {
+      activeItemRef.current = node;
+    }
+  }, []);
 
   // ✅ En vez de guardar visuals en state (que re-renderiza), los guardamos en refs.
 const threadNoticeBarRef = useRef(null);
@@ -1039,6 +1047,62 @@ useLayoutEffect(() => {
     }
     return [];
   }, [currentPost?.pages, post?.pages]);
+
+  const activeMediaKey = useMemo(() => {
+    if (!activeMediaState?.origin) return null;
+    if (activeMediaState.origin === "post") {
+      return `post:${currentPost?.id ?? post?.id ?? "post"}`;
+    }
+    const pageId = activeMediaState.pageId ?? null;
+    if (pageId) return `page:${pageId}`;
+    if (Number.isFinite(activeMediaState.pageIndex)) {
+      return `page:index:${activeMediaState.pageIndex}`;
+    }
+    return null;
+  }, [activeMediaState?.origin, activeMediaState?.pageId, activeMediaState?.pageIndex, currentPost?.id, post?.id]);
+
+  const isActivePost = activeMediaState?.origin === "post";
+  const isActivePage = useCallback(
+    (page, index) => {
+      if (activeMediaState?.origin !== "page") return false;
+      if (activeMediaState.pageId && page?.id) {
+        return page.id === activeMediaState.pageId;
+      }
+      if (Number.isFinite(activeMediaState.pageIndex)) {
+        return index === activeMediaState.pageIndex;
+      }
+      return false;
+    },
+    [activeMediaState]
+  );
+
+  useEffect(() => {
+    if (!activeMediaKey) {
+      activeItemKeyRef.current = null;
+      return;
+    }
+    if (activeItemKeyRef.current === activeMediaKey) return;
+    activeItemKeyRef.current = activeMediaKey;
+
+    const target = activeItemRef.current;
+    if (!target) return;
+
+    const root = visibilityRootRef?.current ?? scrollRef.current;
+    if (!root) return;
+
+    const rootRect =
+      root === window
+        ? { top: 0, bottom: window.innerHeight }
+        : root.getBoundingClientRect();
+    const targetRect = target.getBoundingClientRect();
+
+    const isFullyVisible =
+      targetRect.top >= rootRect.top && targetRect.bottom <= rootRect.bottom;
+
+    if (!isFullyVisible) {
+      target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }, [activeMediaKey, visibilityRootRef]);
   const containerClassName = [
   styles.postDetail,
   isCompact ? styles.postDetailCompact : "",
@@ -1356,48 +1420,76 @@ useLayoutEffect(() => {
         <div ref={scrollRef} className={styles.postDetailScroll}>
 
           {/* ✅ Mini header estilo v1 cuando estamos en columna */}
-          {useMiniPostHeader ? renderMiniHeader(currentPost ?? post, { pageLabel: "#0" }) : null}
+          <div
+            className={[
+              styles.postDetailItem,
+              isActivePost ? styles.activeMediaItem : "",
+            ]
+              .filter(Boolean)
+              .join(" ")}
+            ref={isActivePost ? setActiveItemRef : null}
+          >
+            {useMiniPostHeader ? renderMiniHeader(currentPost ?? post, { pageLabel: "#0" }) : null}
 
-          {/* ✅ En mini NO renders el Post normal (evitas sangrías / layout grande) */}
-          {!useMiniPostHeader ? (
-            <Post
-              post={currentPost}
-              showTimestamp
-              showRelativeTime={false}
-              showPageCountTag={false}
-              pageTagLabel="#0"
-              onOpenReply={focusInlineComposer}
-              onOpenProfile={onOpenProfile}
-              commentComposerProps={commentComposerProps}
-              showDivider
-              {...resolvedPostComponentProps}
-            />
-          ) : null}
+            {/* ✅ En mini NO renders el Post normal (evitas sangrías / layout grande) */}
+            {!useMiniPostHeader ? (
+              <Post
+                post={currentPost}
+                showTimestamp
+                showRelativeTime={false}
+                showPageCountTag={false}
+                pageTagLabel="#0"
+                onOpenReply={focusInlineComposer}
+                onOpenProfile={onOpenProfile}
+                commentComposerProps={commentComposerProps}
+                showDivider
+                {...resolvedPostComponentProps}
+              />
+            ) : null}
+          </div>
 
           {postPages.length > 0 ? (
             <div className={styles.postPagesList}>
-              {postPages.map((page, index) =>
-                useMiniPostHeader ? (
-                  <div key={page.id ?? `${currentPost?.id ?? "post"}-page-${index}`}>
-                    {renderMiniHeader(page, { pageLabel: `#${index + 1}`, showActions: false })}
+              {postPages.map((page, index) => {
+                const pageKey = page.id ?? `${currentPost?.id ?? "post"}-page-${index}`;
+                const isPageActive = isActivePage(page, index);
+                const pageClassName = [
+                  styles.postDetailItem,
+                  isPageActive ? styles.activeMediaItem : "",
+                  isPageActive ? styles.postPageActive : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ");
+
+                return (
+                  <div
+                    key={pageKey}
+                    className={pageClassName}
+                    ref={isPageActive ? setActiveItemRef : null}
+                  >
+                    {useMiniPostHeader ? (
+                      renderMiniHeader(page, {
+                        pageLabel: `#${index + 1}`,
+                        showActions: false,
+                      })
+                    ) : (
+                      <Post
+                        post={page}
+                        showTimestamp
+                        showRelativeTime={false}
+                        showPageCountTag={false}
+                        pageTagLabel={`#${index + 1}`}
+                        onOpenProfile={onOpenProfile}
+                        showActions={false}
+                        showDivider
+                        showTimestampDivider={false}
+                        showTone={false}
+                        onMediaSelect={onMediaSelect}
+                      />
+                    )}
                   </div>
-                ) : (
-                  <Post
-                    key={page.id ?? `${currentPost?.id ?? "post"}-page-${index}`}
-                    post={page}
-                    showTimestamp
-                    showRelativeTime={false}
-                    showPageCountTag={false}
-                    pageTagLabel={`#${index + 1}`}
-                    onOpenProfile={onOpenProfile}
-                    showActions={false}
-                    showDivider
-                    showTimestampDivider={false}
-                    showTone={false}
-                    onMediaSelect={onMediaSelect}
-                  />
-                )
-              )}
+                );
+              })}
             </div>
           ) : null}
 
