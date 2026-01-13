@@ -111,6 +111,10 @@ export default function Post({
             safePost.media?.poster ??
             safePost.media?.previewUrl ??
             safePost.media?.thumbnail,
+          origin: "post",
+          pageId: null,
+          pageIndex: null,
+          localIndex: items.length,
         });
       }
     }
@@ -131,12 +135,84 @@ export default function Post({
           alt: item?.alt ?? safePost.mediaAlt ?? "Contenido relacionado con la publicación",
           type: item?.type ?? "image",
           poster: item?.poster ?? item?.thumbnail ?? item?.previewUrl,
+          origin: "post",
+          pageId: null,
+          pageIndex: null,
+          localIndex: items.length,
         });
       });
     }
 
     return items;
   }, [safePost.attachments?.media, safePost.id, safePost.media, safePost.mediaAlt]);
+
+  const sharedMediaItems = useMemo(() => {
+    const combined = [...mediaItems];
+
+    if (Array.isArray(safePost.pages)) {
+      safePost.pages.forEach((page, pageIndex) => {
+        let localIndex = 0;
+        const pageId = page?.id ?? `page-${pageIndex}`;
+
+        if (page?.media) {
+          const mediaIsVideo =
+            typeof page.media === "object" && page.media.type === "video";
+          const mediaUrl = typeof page.media === "string" ? page.media : page.media.url;
+
+          if (mediaUrl) {
+            combined.push({
+              id: page.id ? `${page.id}-media-main` : `${pageId}-media-main`,
+              url: mediaUrl,
+              alt:
+                page.mediaAlt ??
+                page.media?.alt ??
+                "Contenido relacionado con la publicación",
+              type: mediaIsVideo ? "video" : "image",
+              poster:
+                page.media?.poster ??
+                page.media?.previewUrl ??
+                page.media?.thumbnail,
+              origin: "page",
+              pageId,
+              pageIndex,
+              localIndex,
+            });
+            localIndex += 1;
+          }
+        }
+
+        if (Array.isArray(page?.attachments?.media)) {
+          page.attachments.media.forEach((item) => {
+            const url =
+              (typeof item === "string" && item) ||
+              item?.url ||
+              item?.previewUrl ||
+              item?.src;
+
+            if (!url) return;
+
+            combined.push({
+              id: item?.id ?? `${pageId}-attachment-${localIndex}`,
+              url,
+              alt:
+                item?.alt ??
+                page.mediaAlt ??
+                "Contenido relacionado con la publicación",
+              type: item?.type ?? "image",
+              poster: item?.poster ?? item?.thumbnail ?? item?.previewUrl,
+              origin: "page",
+              pageId,
+              pageIndex,
+              localIndex,
+            });
+            localIndex += 1;
+          });
+        }
+      });
+    }
+
+    return combined;
+  }, [mediaItems, safePost.pages]);
 
   const handleOpenReply = () => {
     setIsReplyModalOpen(true);
@@ -157,10 +233,18 @@ export default function Post({
 
   const handleMediaClick = (event, targetIndex = 0) => {
     event?.stopPropagation();
-    if (!mediaItems.length) return;
+    if (!mediaItems.length || !sharedMediaItems.length) return;
 
     setShowViewerComments(false);
-    setActiveMediaIndex(Math.min(Math.max(targetIndex, 0), mediaItems.length - 1));
+    const targetItem = mediaItems[targetIndex];
+    const sharedIndex = sharedMediaItems.findIndex(
+      (item) =>
+        (targetItem?.id && item.id === targetItem.id) ||
+        (!targetItem?.id && item.url === targetItem?.url)
+    );
+    const nextIndex =
+      sharedIndex >= 0 ? sharedIndex : Math.min(Math.max(targetIndex, 0), sharedMediaItems.length - 1);
+    setActiveMediaIndex(nextIndex);
     setIsMediaViewerOpen(true);
   };
 
@@ -179,8 +263,9 @@ export default function Post({
 
   const handleNavigateMedia = (direction) => {
     setActiveMediaIndex((current) => {
-      if (!mediaItems.length) return current;
-      const nextIndex = (current + direction + mediaItems.length) % mediaItems.length;
+      if (!sharedMediaItems.length) return current;
+      const nextIndex =
+        (current + direction + sharedMediaItems.length) % sharedMediaItems.length;
       return nextIndex;
     });
   };
@@ -442,8 +527,9 @@ export default function Post({
       {isMediaViewerOpen ? (
         <PostMediaViewer
           post={safePost}
-          mediaItems={mediaItems}
+          mediaItems={sharedMediaItems}
           activeIndex={activeMediaIndex}
+          totalMediaCount={sharedMediaItems.length}
           showComments={showViewerComments}
           onToggleComments={handleToggleViewerComments}
           onClose={handleCloseMediaViewer}
