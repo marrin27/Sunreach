@@ -1222,7 +1222,12 @@ useLayoutEffect(() => {
     const p = targetPost ?? currentPost ?? post;
     if (!p) return null;
 
-    const { pageLabel = "#0", showActions = resolvedPostComponentProps?.showActions, entryIndex = 0 } = options;
+    const {
+      pageLabel = "#0",
+      showActions = resolvedPostComponentProps?.showActions,
+      entryIndex = 0,
+      hideTimestampDivider = false,
+    } = options;
     const displayName = p.displayName ?? p.author?.displayName ?? "";
     const handle = p.handle ?? p.author?.handle ?? "";
     const normalizedHandle = handle ? (handle.startsWith("@") ? handle : `@${handle}`) : "";
@@ -1267,7 +1272,14 @@ useLayoutEffect(() => {
         {p.text ? <p className={styles.miniPostText}>{p.text}</p> : null}
         {mediaItems.length ? renderMiniMediaGrid(mediaItems) : null}
         {timestampLabel ? (
-          <div className={styles.miniPostTimestampInline}>
+          <div
+            className={[
+              styles.miniPostTimestampInline,
+              hideTimestampDivider ? styles.miniPostTimestampInlineNoDivider : "",
+            ]
+              .filter(Boolean)
+              .join(" ")}
+          >
             <time dateTime={p.postedAt}>{timestampLabel}</time>
           </div>
         ) : null}
@@ -1600,6 +1612,7 @@ useLayoutEffect(() => {
                         pageLabel: `#${index + 1}`,
                         showActions: false,
                         entryIndex: index,
+                        hideTimestampDivider: true,
                       })
                     ) : (
                       <Post

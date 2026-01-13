@@ -147,9 +147,82 @@
   box-shadow: 0 0 0 2px #2563eb;
 }
 
-.activeMediaItem :global(.postMedia),
-.activeMediaItem .miniPostMedia {
-  display: none;
+.miniPostMedia {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 16px;
+  background-color: #fff;
+  margin-top: 6px;
+}
+
+.miniPostMediaButton {
+  display: block;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+}
+
+.miniPostMedia img,
+.miniPostMediaButton img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.miniPostMediaGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 6px;
+  height: 100%;
+}
+
+.miniMediaGridCount2 {
+  grid-template-rows: 1fr;
+}
+
+.miniMediaGridCount3 {
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.miniMediaGridCount3 .miniPostMediaItem:last-child {
+  grid-column: span 2;
+}
+
+.miniMediaGridCount4 {
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.miniPostMediaItem {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: #fff;
+}
+
+.miniPostMediaSingle {
+  width: 100%;
+  height: 100%;
+}
+
+.miniPostMediaItem :global(.inlineVariant) {
+  width: 100%;
+  height: 100%;
+}
+
+.miniPostMediaItem :global(.videoWrapper) {
+  height: 100%;
+}
+
+.miniPostMediaItem :global(video) {
+  object-fit: cover;
 }
 
 .miniPostMedia {
@@ -1011,6 +1084,11 @@
   font-size: 0.88rem;
   color: var(--muted-text, #657786);
   border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+.miniPostTimestampInlineNoDivider {
+  border-bottom: none;
+  padding-bottom: 6px;
 }
 
 .miniPostTimestampInline time {
