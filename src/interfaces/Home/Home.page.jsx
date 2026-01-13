@@ -147,9 +147,7 @@ function decoratePost(post, currentNow) {
   };
 }
 
-// Genera el estado base que el compositor utiliza por cada contexto (inline/modal)
-// para que las interacciones del modal no afecten a la vista principal.
-const createComposerDraft = () => ({
+const createComposerEntry = () => ({
   contentValue: "",
   contentError: false,
   mediaItems: [],
@@ -160,6 +158,14 @@ const createComposerDraft = () => ({
   topicValue: "",
   topicDraft: "",
   isEditingTopic: false,
+});
+
+// Genera el estado base que el compositor utiliza por cada contexto (inline/modal)
+// para que las interacciones del modal no afecten a la vista principal.
+const createComposerDraft = () => ({
+  ...createComposerEntry(),
+  pages: [],
+  activePageIndex: null,
   isPublishing: false,
 });
 
@@ -221,8 +227,70 @@ export default function HomePage({
       };
     });
   }, []);
+
+  const updateComposerEntry = useCallback((context, recipe) => {
+    setComposerDrafts((previous) => {
+      const currentDraft = previous[context] ?? createComposerDraft();
+      const activeIndex = currentDraft.activePageIndex;
+
+      if (activeIndex == null) {
+        const nextEntry = recipe({ ...currentDraft });
+        return {
+          ...previous,
+          [context]: {
+            ...currentDraft,
+            ...nextEntry,
+          },
+        };
+      }
+
+      const pages = [...currentDraft.pages];
+      const currentPage = pages[activeIndex] ?? createComposerEntry();
+      const nextPage = recipe({ ...currentPage });
+      pages[activeIndex] = nextPage;
+
+      return {
+        ...previous,
+        [context]: {
+          ...currentDraft,
+          pages,
+        },
+      };
+    });
+  }, []);
+
+  const resolveComposerEntry = useCallback((draft) => {
+    if (draft.activePageIndex == null) {
+      return draft;
+    }
+
+    return draft.pages[draft.activePageIndex] ?? createComposerEntry();
+  }, []);
+
   const inlineDraft = composerDrafts.inline;
   const modalDraft = composerDrafts.modal;
+  const inlineEntry = resolveComposerEntry(inlineDraft);
+  const modalEntry = resolveComposerEntry(modalDraft);
+
+  const getComposerEntries = useCallback(
+    (draft) => [draft, ...(draft.pages ?? [])],
+    []
+  );
+
+  const evaluateComposerEntry = useCallback((entry) => {
+    const limitedMediaItems = entry.mediaItems.slice(0, LIMITS.postMediaMaxItems);
+    const hasAttachments =
+      limitedMediaItems.length > 0 || entry.linkItems.length > 0;
+    const contentIsEmpty = !entry.contentValue.trim();
+    const attachmentsAreEmpty = !hasAttachments;
+
+    return {
+      limitedMediaItems,
+      hasAttachments,
+      contentIsEmpty,
+      attachmentsAreEmpty,
+    };
+  }, []);
 
   const posts = useMemo(
     () => postCollection.map((post) => decoratePost(post, timeReference)),
@@ -519,11 +587,16 @@ useEffect(() => {
 
       setComposerDrafts((previous) => {
         const draftToReset = previous[context] ?? createComposerDraft();
-        draftToReset.mediaItems.forEach((item) => {
-          if (item.previewUrl) {
-            URL.revokeObjectURL(item.previewUrl);
-          }
-        });
+        const revokeEntryMedia = (entry) => {
+          entry.mediaItems.forEach((item) => {
+            if (item.previewUrl) {
+              URL.revokeObjectURL(item.previewUrl);
+            }
+          });
+        };
+
+        revokeEntryMedia(draftToReset);
+        draftToReset.pages.forEach((page) => revokeEntryMedia(page));
 
         return {
           ...previous,
@@ -574,8 +647,8 @@ useEffect(() => {
     onComposerClosed?.(options);
   };
 
-  const inlineIsAddingLink = inlineDraft.isAddingLink;
-  const modalIsAddingLink = modalDraft.isAddingLink;
+  const inlineIsAddingLink = inlineEntry.isAddingLink;
+  const modalIsAddingLink = modalEntry.isAddingLink;
   useEffect(() => {
     if (!linkContext) {
       return;
@@ -594,17 +667,22 @@ useEffect(() => {
 
   useEffect(() => {
     adjustTextareaHeight("inline");
-  }, [adjustTextareaHeight, inlineDraft.contentValue]);
+  }, [adjustTextareaHeight, inlineDraft.activePageIndex, inlineEntry.contentValue]);
 
   useEffect(() => {
     if (!isModalOpen) {
       return;
     }
     adjustTextareaHeight("modal");
-  }, [adjustTextareaHeight, isModalOpen, modalDraft.contentValue]);
+  }, [
+    adjustTextareaHeight,
+    isModalOpen,
+    modalDraft.activePageIndex,
+    modalEntry.contentValue,
+  ]);
 
-  const inlineIsEditingTopic = inlineDraft.isEditingTopic;
-  const modalIsEditingTopic = modalDraft.isEditingTopic;
+  const inlineIsEditingTopic = inlineEntry.isEditingTopic;
+  const modalIsEditingTopic = modalEntry.isEditingTopic;
   useEffect(() => {
     if (!topicContext) {
       return;
@@ -689,7 +767,7 @@ useEffect(() => {
       });
     }
 
-    updateComposerDraft(context, (draft) => {
+    updateComposerEntry(context, (draft) => {
       const remainingSlots = Math.max(
         0,
         LIMITS.postMediaMaxItems - draft.mediaItems.length
@@ -716,7 +794,7 @@ useEffect(() => {
 
   const handleToggleLinkInput = (context = "inline") => {
     setLinkContext(context);
-    updateComposerDraft(context, (draft) => ({
+    updateComposerEntry(context, (draft) => ({
       ...draft,
       isAddingLink: !draft.isAddingLink,
       linkValue: "",
@@ -726,7 +804,7 @@ useEffect(() => {
 
   const handleStartTopicEditing = (context = "inline") => {
     setTopicContext(context);
-    updateComposerDraft(context, (draft) => ({
+    updateComposerEntry(context, (draft) => ({
       ...draft,
       topicDraft: draft.topicValue,
       isEditingTopic: true,
@@ -734,7 +812,7 @@ useEffect(() => {
   };
 
   const handleConfirmTopic = (context = "inline") => {
-    updateComposerDraft(context, (draft) => {
+    updateComposerEntry(context, (draft) => {
       const trimmed = draft.topicDraft.trim();
       return {
         ...draft,
@@ -746,7 +824,7 @@ useEffect(() => {
   };
 
   const handleCancelTopicEditing = (context = "inline") => {
-    updateComposerDraft(context, (draft) => ({
+    updateComposerEntry(context, (draft) => ({
       ...draft,
       topicDraft: draft.topicValue,
       isEditingTopic: false,
@@ -754,7 +832,7 @@ useEffect(() => {
   };
 
   const handleRemoveTopic = (context = "inline") => {
-    updateComposerDraft(context, (draft) => ({
+    updateComposerEntry(context, (draft) => ({
       ...draft,
       topicValue: "",
       topicDraft: "",
@@ -763,7 +841,7 @@ useEffect(() => {
   };
 
   const handleAddLink = (context = "inline") => {
-    updateComposerDraft(context, (draft) => {
+    updateComposerEntry(context, (draft) => {
       const value = draft.linkValue.trim();
       if (!value) {
         return draft;
@@ -786,7 +864,7 @@ useEffect(() => {
   };
 
   const handleRemoveAttachment = (context, collection, id) => {
-    updateComposerDraft(context, (draft) => {
+    updateComposerEntry(context, (draft) => {
       if (collection === "media") {
         const removed = draft.mediaItems.find((item) => item.id === id);
         if (removed?.previewUrl) {
@@ -802,6 +880,24 @@ useEffect(() => {
       return {
         ...draft,
         linkItems: draft.linkItems.filter((item) => item.id !== id),
+      };
+    });
+  };
+
+  const handleSelectComposerPage = (context, pageIndex = null) => {
+    updateComposerDraft(context, (draft) => ({
+      ...draft,
+      activePageIndex: pageIndex,
+    }));
+  };
+
+  const handleAddComposerPage = (context) => {
+    updateComposerDraft(context, (draft) => {
+      const pages = [...draft.pages, createComposerEntry()];
+      return {
+        ...draft,
+        pages,
+        activePageIndex: pages.length - 1,
       };
     });
   };
@@ -832,19 +928,38 @@ useEffect(() => {
 
   const publishComposer = async (context = "inline") => {
     const draft = composerDrafts[context] ?? createComposerDraft();
-    const limitedMediaItems = draft.mediaItems.slice(0, LIMITS.postMediaMaxItems);
-    const hasAttachments =
-      limitedMediaItems.length > 0 || draft.linkItems.length > 0;
-    const contentIsEmpty = !draft.contentValue.trim();
-    const attachmentsAreEmpty = !hasAttachments;
+    const entries = getComposerEntries(draft);
+    let hasErrors = false;
 
-    updateComposerDraft(context, (current) => ({
-      ...current,
-      contentError: contentIsEmpty,
-      attachmentError: attachmentsAreEmpty,
-    }));
+    entries.forEach((entry) => {
+      const { contentIsEmpty, attachmentsAreEmpty } = evaluateComposerEntry(entry);
+      if (contentIsEmpty || attachmentsAreEmpty) {
+        hasErrors = true;
+      }
+    });
 
-    if (contentIsEmpty || attachmentsAreEmpty) {
+    updateComposerDraft(context, (current) => {
+      const nextPages = current.pages.map((page, index) => {
+        const target = entries[index + 1] ?? page;
+        const { contentIsEmpty, attachmentsAreEmpty } = evaluateComposerEntry(target);
+        return {
+          ...page,
+          contentError: contentIsEmpty,
+          attachmentError: attachmentsAreEmpty,
+        };
+      });
+
+      const { contentIsEmpty, attachmentsAreEmpty } = evaluateComposerEntry(current);
+
+      return {
+        ...current,
+        contentError: contentIsEmpty,
+        attachmentError: attachmentsAreEmpty,
+        pages: nextPages,
+      };
+    });
+
+    if (hasErrors) {
       return false;
     }
 
@@ -854,6 +969,7 @@ useEffect(() => {
     }));
 
     const topic = draft.topicValue.trim();
+    const { limitedMediaItems } = evaluateComposerEntry(draft);
 
     const payload = {
       topic: topic || null,
@@ -862,8 +978,25 @@ useEffect(() => {
         id: item.id,
         name: item.name,
         type: item.type,
+        previewUrl: item.previewUrl,
       })),
       links: draft.linkItems.map((item) => item.url),
+      pages: draft.pages.map((page, index) => {
+        const { limitedMediaItems: pageMediaItems } = evaluateComposerEntry(page);
+        const pageTopic = page.topicValue.trim();
+        return {
+          id: `draft-page-${context}-${index}-${Date.now()}`,
+          topic: pageTopic || null,
+          text: page.contentValue.trim(),
+          media: pageMediaItems.map((item) => ({
+            id: item.id,
+            name: item.name,
+            type: item.type,
+            previewUrl: item.previewUrl,
+          })),
+          links: page.linkItems.map((item) => item.url),
+        };
+      }),
     };
 
     try {
@@ -909,13 +1042,17 @@ useEffect(() => {
       composerClassNames.push(styles.composerFocused);
     }
     const draft = composerDrafts[variant] ?? createComposerDraft();
-    const limitedMediaItems = draft.mediaItems.slice(0, LIMITS.postMediaMaxItems);
-    const hasAttachments =
-      limitedMediaItems.length > 0 || draft.linkItems.length > 0;
-    const canPublish = Boolean(draft.contentValue.trim()) && hasAttachments;
-    const topicButtonTitle = draft.topicValue
+    const activeEntry = resolveComposerEntry(draft);
+    const { limitedMediaItems } = evaluateComposerEntry(activeEntry);
+    const hasInvalidEntries = getComposerEntries(draft).some((entry) => {
+      const { contentIsEmpty, attachmentsAreEmpty } = evaluateComposerEntry(entry);
+      return contentIsEmpty || attachmentsAreEmpty;
+    });
+    const canPublish = !hasInvalidEntries;
+    const topicButtonTitle = activeEntry.topicValue
       ? "Editar temática (opcional)"
       : "Añadir temática (opcional)";
+    const isMasterActive = draft.activePageIndex == null;
 
     return (
       <form className={composerClassNames.join(" ")} onSubmit={onSubmit}>
@@ -924,9 +1061,41 @@ useEffect(() => {
             {CURRENT_USER.initials}
           </span>
           <div className={styles.composerFields}>
+            <div className={styles.composerPageTabs} role="tablist">
+              <button
+                type="button"
+                className={`${styles.composerPageTab} ${
+                  isMasterActive ? styles.composerPageTabActive : ""
+                }`.trim()}
+                onClick={() => handleSelectComposerPage(variant, null)}
+                aria-label="Post maestro"
+                aria-pressed={isMasterActive}
+              >
+                <i className="fa-solid fa-layer-group" aria-hidden="true"></i>
+              </button>
+              {draft.pages.map((_, index) => {
+                const isActive = draft.activePageIndex === index;
+                return (
+                  <button
+                    key={`page-tab-${index}`}
+                    type="button"
+                    className={`${styles.composerPageTab} ${
+                      isActive ? styles.composerPageTabActive : ""
+                    }`.trim()}
+                    onClick={() => handleSelectComposerPage(variant, index)}
+                    aria-label={`Página ${index + 1}`}
+                    aria-pressed={isActive}
+                  >
+                    <span className={styles.composerPageIndex} aria-hidden="true">
+                      {index + 1}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
             <label
               className={`${styles.composerField} ${
-                draft.contentError ? styles.composerFieldError : ""
+                activeEntry.contentError ? styles.composerFieldError : ""
               }`.trim()}
             >
               <textarea
@@ -940,10 +1109,10 @@ useEffect(() => {
                 placeholder="¿Qué está pasando?"
                 rows={1}
                 maxLength={LIMITS.postContentMaxLength}
-                value={draft.contentValue}
+                value={activeEntry.contentValue}
                 onChange={(event) => {
                   const { value } = event.target;
-                  updateComposerDraft(variant, (previousDraft) => ({
+                  updateComposerEntry(variant, (previousDraft) => ({
                     ...previousDraft,
                     contentValue: value,
                     contentError: value.trim()
@@ -964,10 +1133,10 @@ useEffect(() => {
                     [variant]: false,
                   }));
                 }}
-                aria-invalid={draft.contentError || undefined}
+                aria-invalid={activeEntry.contentError || undefined}
               ></textarea>
             </label>
-            {draft.contentError ? (
+            {activeEntry.contentError ? (
               <span
                 className={`${styles.composerError} ${styles.composerFieldMessage}`.trim()}
                 role="alert"
@@ -979,11 +1148,11 @@ useEffect(() => {
             {/* Centralizamos la visualización/edición de la temática en un único componente reutilizable. */}
             <TagChip
               className={styles.composerTopicContainer}
-              label={draft.topicValue}
-              isEditing={draft.isEditingTopic}
-              draftValue={draft.topicDraft}
+              label={activeEntry.topicValue}
+              isEditing={activeEntry.isEditingTopic}
+              draftValue={activeEntry.topicDraft}
               onDraftChange={(value) =>
-                updateComposerDraft(variant, (previousDraft) => ({
+                updateComposerEntry(variant, (previousDraft) => ({
                   ...previousDraft,
                   topicDraft: value,
                 }))
@@ -1003,16 +1172,16 @@ useEffect(() => {
               }}
             />
 
-            {draft.isAddingLink ? (
+            {activeEntry.isAddingLink ? (
               <div className={styles.composerLinkForm}>
                 <input
                   ref={(node) => {
                     linkInputRefs.current[variant] = node ?? null;
                   }}
                   type="url"
-                  value={draft.linkValue}
+                  value={activeEntry.linkValue}
                   onChange={(event) =>
-                    updateComposerDraft(variant, (previousDraft) => ({
+                    updateComposerEntry(variant, (previousDraft) => ({
                       ...previousDraft,
                       linkValue: event.target.value,
                     }))
@@ -1041,7 +1210,7 @@ useEffect(() => {
                     type="button"
                     className={styles.composerLinkConfirm}
                     onClick={() => handleAddLink(variant)}
-                    disabled={!draft.linkValue.trim()}
+                    disabled={!activeEntry.linkValue.trim()}
                   >
                     Añadir
                   </button>
@@ -1085,9 +1254,9 @@ useEffect(() => {
               </div>
             ) : null}
 
-            {draft.linkItems.length > 0 ? (
+            {activeEntry.linkItems.length > 0 ? (
               <ul className={styles.composerLinkList}>
-                {draft.linkItems.map((item) => (
+                {activeEntry.linkItems.map((item) => (
                   <li key={item.id} className={styles.composerLinkItem}>
                     <span className={styles.composerLinkIcon} aria-hidden="true">
                       <i className="fa-solid fa-link"></i>
@@ -1143,7 +1312,7 @@ useEffect(() => {
               onClick={() => handleToggleLinkInput(variant)}
               title="Añadir enlace"
               aria-label="Añadir enlace"
-              aria-pressed={draft.isAddingLink}
+              aria-pressed={activeEntry.isAddingLink}
             >
               <i className="fa-solid fa-link" aria-hidden="true"></i>
             </button>
@@ -1151,7 +1320,7 @@ useEffect(() => {
               type="button"
               className={`${styles.composerActionButton} ${styles.composerActionButtonOptional}`.trim()}
               onClick={() => {
-                if (draft.isEditingTopic) {
+                if (activeEntry.isEditingTopic) {
                   topicInputRefs.current[variant]?.focus();
                 } else {
                   handleStartTopicEditing(variant);
@@ -1159,7 +1328,7 @@ useEffect(() => {
               }}
               title={topicButtonTitle}
               aria-label={topicButtonTitle}
-              aria-pressed={draft.isEditingTopic}
+              aria-pressed={activeEntry.isEditingTopic}
             >
               <i className="fa-solid fa-tag" aria-hidden="true"></i>
             </button>
@@ -1168,13 +1337,21 @@ useEffect(() => {
             <span className={styles.composerHelper}>
               Añade al menos un recurso multimedia o un enlace.
             </span>
-            {draft.attachmentError ? (
+            {activeEntry.attachmentError ? (
               <span className={styles.composerError} role="alert">
                 Añade al menos un recurso multimedia o un enlace. Este campo no
                 puede quedar vacío.
               </span>
             ) : null}
           </div>
+          <button
+            type="button"
+            className={styles.composerAddPage}
+            onClick={() => handleAddComposerPage(variant)}
+            aria-label="Añadir página"
+          >
+            <i className="fa-solid fa-file-circle-plus" aria-hidden="true"></i>
+          </button>
           <button
             type="submit"
             className={styles.composerSubmit}
