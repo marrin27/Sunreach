@@ -66,6 +66,31 @@ export async function createPost(payload) {
         media: payload?.media ?? [],
         links: payload?.links ?? [],
       },
+      pages: Array.isArray(payload?.pages)
+        ? payload.pages.map((page, index) => ({
+            id: page.id ?? `mock-post-${Date.now()}-page-${index}`,
+            displayName: CURRENT_USER.displayName,
+            handle: CURRENT_USER.handle,
+            initials: CURRENT_USER.initials,
+            avatarUrl: CURRENT_USER.avatarUrl,
+            tone: page?.topic ?? null,
+            text: page?.text ?? "",
+            postedAt: createdAt,
+            media: null,
+            stats: {
+              replies: 0,
+              retweets: 0,
+              likes: 0,
+              dislikes: 0,
+              views: 0,
+            },
+            comments: [],
+            attachments: {
+              media: page?.media ?? [],
+              links: page?.links ?? [],
+            },
+          }))
+        : [],
     };
 
     return simulateLatency(mockPost);
