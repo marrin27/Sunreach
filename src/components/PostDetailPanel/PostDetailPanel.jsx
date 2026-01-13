@@ -1616,6 +1616,7 @@ useLayoutEffect(() => {
                         onMediaSelect={onMediaSelect}
                       />
                     )}
+                    {useMiniPostHeader ? renderMiniMediaGrid(page, index) : null}
                   </div>
                 );
               })}
