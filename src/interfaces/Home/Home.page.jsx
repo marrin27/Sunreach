@@ -1483,15 +1483,7 @@ useEffect(() => {
           >
             <i className="fa-solid fa-plus" aria-hidden="true"></i>
           </button>
-          <button
-            type="button"
-            className={styles.composerAddPage}
-            onClick={() => handleAddComposerPage(variant)}
-            aria-label="Añadir página"
-          >
-            <i className="fa-solid fa-file-circle-plus" aria-hidden="true"></i>
-          </button>
-          <button
+              <button
             type="submit"
             className={styles.composerSubmit}
             disabled={!canPublish || draft.isPublishing}
