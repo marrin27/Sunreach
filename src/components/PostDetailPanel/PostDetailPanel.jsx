@@ -78,6 +78,7 @@ export function PostDetailPanel({
   variant = "default",
   initialConversationMode = "comentarios",
   autoFocusComposer = false,
+  onMediaSelect,
 
   // ✅ NUEVO
   hideHeader = false,
@@ -1387,6 +1388,7 @@ useLayoutEffect(() => {
                   showDivider
                   showTimestampDivider={false}
                   showTone={false}
+                  onMediaSelect={onMediaSelect}
                 />
               ))}
             </div>
