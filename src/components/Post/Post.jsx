@@ -58,6 +58,7 @@ export default function Post({
   onReplyTargetSelect,
   postActionsProps,
   onOpenDiscussion,
+  onMediaSelect,
 }) {
   const hasPost = Boolean(post);
   const safePost = post ?? {};
@@ -237,6 +238,14 @@ export default function Post({
 
     setShowViewerComments(false);
     const targetItem = mediaItems[targetIndex];
+    if (typeof onMediaSelect === "function") {
+      onMediaSelect({
+        mediaId: targetItem?.id ?? null,
+        mediaIndex: targetIndex,
+        mediaUrl: targetItem?.url ?? null,
+      });
+      return;
+    }
     const sharedIndex = sharedMediaItems.findIndex(
       (item) =>
         (targetItem?.id && item.id === targetItem.id) ||
@@ -272,6 +281,20 @@ export default function Post({
 
   const handleToggleViewerComments = () => {
     setShowViewerComments((current) => !current);
+  };
+
+  const handleSelectViewerMedia = ({ mediaId, mediaUrl } = {}) => {
+    if (!sharedMediaItems.length) return;
+    let nextIndex = -1;
+    if (mediaId) {
+      nextIndex = sharedMediaItems.findIndex((item) => item.id === mediaId);
+    }
+    if (nextIndex < 0 && mediaUrl) {
+      nextIndex = sharedMediaItems.findIndex((item) => item.url === mediaUrl);
+    }
+    if (nextIndex >= 0) {
+      setActiveMediaIndex(nextIndex);
+    }
   };
 
   const updateMediaPlaybackState = (mediaId, payload) => {
@@ -538,6 +561,7 @@ export default function Post({
           onOpenProfile={handleOpenProfile}
           mediaPlaybackState={mediaPlaybackState}
           onMediaPlaybackStateChange={updateMediaPlaybackState}
+          onSelectMedia={handleSelectViewerMedia}
         />
       ) : null}
       <ReplyModal

@@ -22,6 +22,7 @@ export function PostMediaViewer({
   onOpenProfile,
   mediaPlaybackState = {},
   onMediaPlaybackStateChange,
+  onSelectMedia,
 }) {
   const validMedia = Array.isArray(mediaItems) ? mediaItems : [];
   const totalMedia = validMedia.length;
@@ -147,6 +148,11 @@ export function PostMediaViewer({
       return;
     }
     onOpenProfile?.(profile ?? eventOrProfile ?? post);
+  };
+
+  const handleSelectMedia = (payload) => {
+    if (!payload || typeof onSelectMedia !== "function") return;
+    onSelectMedia(payload);
   };
 
   const handleKeyDown = (event) => {
@@ -291,6 +297,7 @@ export function PostMediaViewer({
   useMiniPostHeader
   variant="compact"
   onOpenProfile={handleOpenProfile}
+  onMediaSelect={handleSelectMedia}
   postComponentProps={{
     showMedia: false,
     showActions: true,
