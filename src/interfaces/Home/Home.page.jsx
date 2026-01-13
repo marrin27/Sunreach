@@ -885,10 +885,33 @@ useEffect(() => {
   };
 
   const handleSelectComposerPage = (context, pageIndex = null) => {
-    updateComposerDraft(context, (draft) => ({
-      ...draft,
-      activePageIndex: pageIndex,
-    }));
+    updateComposerDraft(context, (draft) => {
+      const currentIndex = draft.activePageIndex;
+      const hasCurrentPage = currentIndex != null;
+      const currentPage = hasCurrentPage ? draft.pages[currentIndex] : null;
+      const isCurrentPageBlank =
+        hasCurrentPage &&
+        currentPage &&
+        !currentPage.contentValue.trim() &&
+        currentPage.mediaItems.length === 0 &&
+        currentPage.linkItems.length === 0 &&
+        !currentPage.topicValue.trim();
+      const nextPages = isCurrentPageBlank
+        ? draft.pages.filter((_, index) => index !== currentIndex)
+        : draft.pages;
+
+      let nextActiveIndex = pageIndex;
+      if (isCurrentPageBlank && pageIndex != null) {
+        nextActiveIndex =
+          pageIndex > currentIndex ? pageIndex - 1 : pageIndex;
+      }
+
+      return {
+        ...draft,
+        pages: nextPages,
+        activePageIndex: nextActiveIndex,
+      };
+    });
   };
 
   const handleAddComposerPage = (context) => {
@@ -898,6 +921,28 @@ useEffect(() => {
         ...draft,
         pages,
         activePageIndex: pages.length - 1,
+      };
+    });
+  };
+
+  const handleRemoveActiveComposerPage = (context) => {
+    updateComposerDraft(context, (draft) => {
+      const currentIndex = draft.activePageIndex;
+      if (currentIndex == null) {
+        return draft;
+      }
+
+      const pageToRemove = draft.pages[currentIndex];
+      pageToRemove?.mediaItems.forEach((item) => {
+        if (item.previewUrl) {
+          URL.revokeObjectURL(item.previewUrl);
+        }
+      });
+
+      return {
+        ...draft,
+        pages: draft.pages.filter((_, index) => index !== currentIndex),
+        activePageIndex: null,
       };
     });
   };
@@ -1420,6 +1465,24 @@ useEffect(() => {
               </span>
             ) : null}
           </div>
+          {draft.activePageIndex != null ? (
+            <button
+              type="button"
+              className={styles.composerRemovePage}
+              onClick={() => handleRemoveActiveComposerPage(variant)}
+              aria-label="Eliminar página"
+            >
+              <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          ) : null}
+          <button
+            type="button"
+            className={styles.composerAddPage}
+            onClick={() => handleAddComposerPage(variant)}
+            aria-label="Añadir página"
+          >
+            <i className="fa-solid fa-plus" aria-hidden="true"></i>
+          </button>
           <button
             type="button"
             className={styles.composerAddPage}
