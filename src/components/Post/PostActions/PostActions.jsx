@@ -336,8 +336,8 @@ export default function PostActions({
             <button
               type="button"
               className={`${styles.postActionButton} ${styles.discussionShortcutButton}`.trim()}
-              aria-label="Ver aportaciones"
-              title="Ver aportaciones"
+              aria-label="Añadir aportacion"
+              title="Añadir aportacion"
               onClick={(event) => {
                 event.stopPropagation();
                 onOpenDiscussion?.();
