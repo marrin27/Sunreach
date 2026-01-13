@@ -1222,13 +1222,14 @@ useLayoutEffect(() => {
     const p = targetPost ?? currentPost ?? post;
     if (!p) return null;
 
-    const { pageLabel = "#0", showActions = resolvedPostComponentProps?.showActions } = options;
+    const { pageLabel = "#0", showActions = resolvedPostComponentProps?.showActions, entryIndex = 0 } = options;
     const displayName = p.displayName ?? p.author?.displayName ?? "";
     const handle = p.handle ?? p.author?.handle ?? "";
     const normalizedHandle = handle ? (handle.startsWith("@") ? handle : `@${handle}`) : "";
     const avatarUrl = p.avatarUrl ?? p.avatar ?? p.author?.avatarUrl ?? p.author?.avatar ?? "";
     const initials = (displayName || handle || "??").replace("@", "").slice(0, 2).toUpperCase();
     const timestampLabel = formatAbsoluteTime(p.postedAt);
+    const mediaItems = buildInlineMediaItems(p, entryIndex);
 
     return (
       <section className={styles.miniPostBlock} aria-label="Contenido del post">
@@ -1264,6 +1265,7 @@ useLayoutEffect(() => {
 
         {/* ✅ CLAVE: texto debajo de avatar+nombre+handle, sin sangría */}
         {p.text ? <p className={styles.miniPostText}>{p.text}</p> : null}
+        {mediaItems.length ? renderMiniMediaGrid(mediaItems) : null}
         {timestampLabel ? (
           <div className={styles.miniPostTimestampInline}>
             <time dateTime={p.postedAt}>{timestampLabel}</time>
@@ -1288,9 +1290,8 @@ useLayoutEffect(() => {
     );
   };
 
-  const renderMiniMediaGrid = (entry, entryIndex = 0) => {
-    const mediaItems = buildInlineMediaItems(entry, entryIndex);
-    if (!mediaItems.length) return null;
+  const renderMiniMediaGrid = (mediaItems) => {
+    if (!mediaItems?.length) return null;
 
     if (mediaItems.length === 1) {
       const item = mediaItems[0];
@@ -1556,12 +1557,11 @@ useLayoutEffect(() => {
               .join(" ")}
             ref={isActivePost ? setActiveItemRef : null}
           >
-            {useMiniPostHeader ? renderMiniHeader(currentPost ?? post, { pageLabel: "#0" }) : null}
-            {useMiniPostHeader ? renderMiniMediaGrid(currentPost ?? post, 0) : null}
+          {useMiniPostHeader ? renderMiniHeader(currentPost ?? post, { pageLabel: "#0" }) : null}
 
-            {/* ✅ En mini NO renders el Post normal (evitas sangrías / layout grande) */}
-            {!useMiniPostHeader ? (
-              <Post
+          {/* ✅ En mini NO renders el Post normal (evitas sangrías / layout grande) */}
+          {!useMiniPostHeader ? (
+            <Post
                 post={currentPost}
                 showTimestamp
                 showRelativeTime={false}
@@ -1599,6 +1599,7 @@ useLayoutEffect(() => {
                       renderMiniHeader(page, {
                         pageLabel: `#${index + 1}`,
                         showActions: false,
+                        entryIndex: index,
                       })
                     ) : (
                       <Post
