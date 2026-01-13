@@ -138,6 +138,19 @@
   flex-direction: column;
 }
 
+.postDetailItem {
+  position: relative;
+}
+
+.activeMediaItem {
+  border-radius: 16px;
+  box-shadow: 0 0 0 2px #2563eb;
+}
+
+.postPageActive :global(.postMedia) {
+  display: none;
+}
+
 
 .postDetailNoHeader {
   --post-detail-header-height: 0px;

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import PostDetailPanel from "../PostDetailPanel";
 import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import styles from "./PostMediaViewer.module.css";
@@ -37,6 +37,7 @@ export function PostMediaViewer({
   const currentItem = totalMedia ? validMedia[currentIndex] : null;
   const overlayRef = useRef(null);
   const videoElementRef = useRef(null);
+  const [activeMediaState, setActiveMediaState] = useState(null);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -52,6 +53,26 @@ export function PostMediaViewer({
       videoElementRef.current = null;
     }
   }, [currentItem]);
+
+  useEffect(() => {
+    if (!currentItem) {
+      setActiveMediaState(null);
+      return;
+    }
+
+    const derivedOrigin =
+      currentItem.origin ??
+      (currentItem.pageId != null || currentItem.pageIndex != null ? "page" : "post");
+
+    setActiveMediaState({
+      id: currentItem.id ?? currentItem.url ?? null,
+      origin: derivedOrigin,
+      pageId: currentItem.pageId ?? null,
+      pageIndex: Number.isFinite(currentItem.pageIndex) ? currentItem.pageIndex : null,
+      localIndex: Number.isFinite(currentItem.localIndex) ? currentItem.localIndex : null,
+      mediaIndex: currentIndex,
+    });
+  }, [currentItem, currentIndex]);
 
   const getPlaybackState = (mediaId) =>
     (mediaId && mediaPlaybackState?.[mediaId]) || { time: 0, isPlaying: false };
@@ -298,6 +319,7 @@ export function PostMediaViewer({
   variant="compact"
   onOpenProfile={handleOpenProfile}
   onMediaSelect={handleSelectMedia}
+  activeMediaState={activeMediaState}
   postComponentProps={{
     showMedia: false,
     showActions: true,
