@@ -6,8 +6,8 @@ import TagChip from "../TagChip";
 import { formatAbsoluteTime } from "../../shared/utils/date";
 import { getProfileByHandle } from "../../shared/data/profiles";
 import { PostMediaViewer } from "../PostMediaViewer";
-import PostVideoPlayer from "./PostVideoPlayer";
-import ReplyModal from "./ReplyModal";
+import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
+import ReplyModal from "../ReplyModal/ReplyModal";
 
 // Genera un avatar determinista basado en el identificador del perfil cuando no
 // existe una imagen asociada en los datos simulados.
@@ -37,6 +37,9 @@ export default function Post({
   showDivider = true,
   showTimestampDivider = true,
   showTone = true,
+  showRelativeTime = true,
+  showPageCountTag = true,
+  pageTagLabel = null,
   className = "",
   onOpenReply,
   onOpenProfile,
@@ -64,6 +67,7 @@ export default function Post({
   const resolvedHandle = resolvedProfile?.handle ?? safePost.handle;
   const resolvedAvatarUrl = resolvedProfile?.avatarUrl ?? safePost.avatarUrl ?? safePost.avatar;
   const resolvedInitials = resolvedProfile?.initials ?? safePost.initials;
+  const pageCount = Array.isArray(safePost.pages) ? safePost.pages.length : 0;
 
   const isInteractive = typeof onSelect === "function";
   const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
@@ -284,7 +288,13 @@ export default function Post({
             <span className={styles.displayName}>{resolvedDisplayName}</span>
             <span className={styles.handle}>{resolvedHandle}</span>
           </button>
-          <span className={styles.time}>· {safePost.time}</span>
+          {showRelativeTime && safePost.time ? (
+            <span className={styles.time}>· {safePost.time}</span>
+          ) : null}
+          {pageTagLabel ? <TagChip label={pageTagLabel} variant="static" /> : null}
+          {showPageCountTag && !pageTagLabel && pageCount > 0 ? (
+            <TagChip label={`+${pageCount}`} variant="static" />
+          ) : null}
           {showTone && safePost.tone ? (
             <TagChip label={safePost.tone} variant="static" />
           ) : null}
@@ -404,7 +414,7 @@ export default function Post({
             {...(onOpenDiscussion
               ? {
                   showDiscussionShortcut: true,
-                  onOpenDiscussion: () => onOpenDiscussion(safePost),
+                  onOpenDiscussion: handleOpenReply,
                 }
               : {})}
           />

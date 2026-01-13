@@ -869,6 +869,13 @@
   gap: 2px;
 }
 
+.miniPostMetaRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
 .miniPostDisplayName {
   font: inherit;
   font-weight: 700;
