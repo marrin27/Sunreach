@@ -124,6 +124,7 @@ export default function Post({
             safePost.media?.poster ??
             safePost.media?.previewUrl ??
             safePost.media?.thumbnail,
+          aspectRatio: safePost.media?.aspectRatio ?? null,
           origin: "post",
           pageId: null,
           pageIndex: null,
@@ -148,6 +149,7 @@ export default function Post({
           alt: item?.alt ?? safePost.mediaAlt ?? "Contenido relacionado con la publicación",
           type: item?.type ?? "image",
           poster: item?.poster ?? item?.thumbnail ?? item?.previewUrl,
+          aspectRatio: item?.aspectRatio ?? null,
           origin: "post",
           pageId: null,
           pageIndex: null,
@@ -185,6 +187,7 @@ export default function Post({
                 page.media?.poster ??
                 page.media?.previewUrl ??
                 page.media?.thumbnail,
+              aspectRatio: page.media?.aspectRatio ?? null,
               origin: "page",
               pageId,
               pageIndex,
@@ -213,6 +216,7 @@ export default function Post({
                 "Contenido relacionado con la publicación",
               type: item?.type ?? "image",
               poster: item?.poster ?? item?.thumbnail ?? item?.previewUrl,
+              aspectRatio: item?.aspectRatio ?? null,
               origin: "page",
               pageId,
               pageIndex,
@@ -425,6 +429,11 @@ export default function Post({
             className={`${styles.postMedia} ${
               visibleMediaItems.length > 1 ? styles.postMediaGrid : ""
             }`.trim()}
+            style={
+              visibleMediaItems.length === 1 && visibleMediaItems[0].aspectRatio
+                ? { "--media-aspect-ratio": visibleMediaItems[0].aspectRatio }
+                : undefined
+            }
           >
             {visibleMediaItems.length === 1 ? (
               visibleMediaItems[0].type === "video" ? (

@@ -7,6 +7,7 @@ const {
 } = MEDIA_SPECS;
 
 const buildRatioValue = (ratio) => ratio.width / ratio.height;
+const buildRatioLabel = (ratio) => `${ratio.width} / ${ratio.height}`;
 
 const isRatioWithinTolerance = (value, target, tolerance) =>
   Math.abs(value / target - 1) <= tolerance;
@@ -19,6 +20,17 @@ const findMatchingRatio = (width, height, ratios, tolerance) => {
       isRatioWithinTolerance(ratioValue, buildRatioValue(ratio), tolerance)
     ) ?? null
   );
+};
+
+const findClosestRatio = (width, height, ratios) => {
+  if (!width || !height || !ratios?.length) return null;
+  const ratioValue = width / height;
+  return ratios.reduce((closest, ratio) => {
+    if (!closest) return ratio;
+    const currentDiff = Math.abs(ratioValue - buildRatioValue(ratio));
+    const closestDiff = Math.abs(ratioValue - buildRatioValue(closest));
+    return currentDiff < closestDiff ? ratio : closest;
+  }, null);
 };
 
 const loadImageMetadata = (file) =>
@@ -76,17 +88,14 @@ const validateImageFile = async (file) => {
   }
 
   const { width, height } = await loadImageMetadata(file);
-  const ratioMatch = findMatchingRatio(width, height, imageSpecs.allowedRatios, ratioTolerance);
-
-  if (!ratioMatch) {
-    return { isValid: false, reason: "ratio" };
-  }
+  const closestRatio = findClosestRatio(width, height, imageSpecs.allowedRatios);
+  const aspectRatio = closestRatio ? buildRatioLabel(closestRatio) : null;
 
   if (width < imageSpecs.minResolution.width || height < imageSpecs.minResolution.height) {
     return { isValid: false, reason: "resolution-min" };
   }
 
-  return { isValid: true };
+  return { isValid: true, aspectRatio };
 };
 
 const validateVideoFile = async (file) => {
