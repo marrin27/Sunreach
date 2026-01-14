@@ -125,6 +125,7 @@ export function PostMediaViewer({
               source={currentItem.url}
               poster={currentItem.poster}
               alt={currentItem.alt || "Video de la publicación"}
+              objectFit={currentItem.objectFit}
               onExpand={handleClose}
               variant="viewer"
               initialTime={currentPlaybackState.time}

@@ -197,6 +197,8 @@ const resolveComposerMediaItems = (media, attachments = [], prefix = "post") => 
       name,
       type: inferredType,
       previewUrl: url,
+      aspectRatio: source?.aspectRatio ?? null,
+      objectFit: source?.objectFit ?? null,
     });
   };
 
@@ -852,9 +854,7 @@ useEffect(() => {
       })
     );
 
-    const validFiles = validationResults
-      .filter((result) => result.isValid)
-      .map((result) => result.file);
+    const validFiles = validationResults.filter((result) => result.isValid);
     const invalidFiles = validationResults.filter((result) => !result.isValid);
 
     if (invalidFiles.length) {
@@ -876,11 +876,13 @@ useEffect(() => {
         ...draft,
         mediaItems: [
           ...draft.mediaItems,
-          ...filesToInclude.map((file, index) => ({
+          ...filesToInclude.map((result, index) => ({
             id: `${Date.now()}-${context}-${index}`,
-            name: file.name,
-            type: file.type.startsWith("video") ? "video" : "image",
-            previewUrl: URL.createObjectURL(file),
+            name: result.file.name,
+            type: result.file.type.startsWith("video") ? "video" : "image",
+            previewUrl: URL.createObjectURL(result.file),
+            aspectRatio: result.aspectRatio ?? null,
+            objectFit: result.objectFit ?? null,
           })),
         ],
         attachmentError: false,
@@ -1122,6 +1124,8 @@ useEffect(() => {
         name: item.name,
         type: item.type,
         previewUrl: item.previewUrl,
+        aspectRatio: item.aspectRatio ?? null,
+        objectFit: item.objectFit ?? null,
       })),
       links: draft.linkItems.map((item) => item.url),
       pages: draft.pages.map((page, index) => {
@@ -1136,6 +1140,8 @@ useEffect(() => {
             name: item.name,
             type: item.type,
             previewUrl: item.previewUrl,
+            aspectRatio: item.aspectRatio ?? null,
+            objectFit: item.objectFit ?? null,
           })),
           links: page.linkItems.map((item) => item.url),
         };
@@ -1490,11 +1496,24 @@ useEffect(() => {
                           data-count={limitedMediaItems.length}
                         >
                           {limitedMediaItems.map((item) => (
-                            <div key={item.id} className={styles.composerMediaItem}>
+                            <div
+                              key={item.id}
+                              className={styles.composerMediaItem}
+                              style={
+                                item.aspectRatio
+                                  ? { "--media-aspect-ratio": item.aspectRatio }
+                                  : undefined
+                              }
+                            >
                               {item.type === "video" ? (
                                 <video
                                   src={item.previewUrl}
                                   className={styles.composerMedia}
+                                  style={
+                                    item.objectFit
+                                      ? { objectFit: item.objectFit }
+                                      : undefined
+                                  }
                                   muted
                                   loop
                                   playsInline
@@ -1504,6 +1523,11 @@ useEffect(() => {
                                   src={item.previewUrl}
                                   alt={item.name}
                                   className={styles.composerMedia}
+                                  style={
+                                    item.objectFit
+                                      ? { objectFit: item.objectFit }
+                                      : undefined
+                                  }
                                   loading="lazy"
                                 />
                               )}
@@ -1573,11 +1597,24 @@ useEffect(() => {
                           data-count={limitedMediaItems.length}
                         >
                           {limitedMediaItems.map((item) => (
-                            <div key={item.id} className={styles.composerMediaItem}>
+                            <div
+                              key={item.id}
+                              className={styles.composerMediaItem}
+                              style={
+                                item.aspectRatio
+                                  ? { "--media-aspect-ratio": item.aspectRatio }
+                                  : undefined
+                              }
+                            >
                               {item.type === "video" ? (
                                 <video
                                   src={item.previewUrl}
                                   className={styles.composerMedia}
+                                  style={
+                                    item.objectFit
+                                      ? { objectFit: item.objectFit }
+                                      : undefined
+                                  }
                                   muted
                                   loop
                                   playsInline
@@ -1587,6 +1624,11 @@ useEffect(() => {
                                   src={item.previewUrl}
                                   alt={item.name}
                                   className={styles.composerMedia}
+                                  style={
+                                    item.objectFit
+                                      ? { objectFit: item.objectFit }
+                                      : undefined
+                                  }
                                   loading="lazy"
                                 />
                               )}

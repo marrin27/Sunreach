@@ -40,6 +40,7 @@ export const MEDIA_SPECS = {
     minResolution: { width: 320, height: 320 },
     maxResolution: { width: 3840, height: 3840 },
     serviceMaxWidth: 1920,
+    maxCoverCrop: 0.25,
     allowedRatios: [
       { width: 1, height: 1 },
       { width: 16, height: 9 },
@@ -59,12 +60,12 @@ export const MEDIA_SPECS = {
     allowedRatios: [
       { width: 16, height: 9 },
       { width: 1, height: 1 },
-      { width: 9, height: 16 },
+      { width: 4, height: 5 },
     ],
     minResolutionByRatio: [
       { ratio: { width: 16, height: 9 }, minResolution: { width: 640, height: 360 } },
       { ratio: { width: 1, height: 1 }, minResolution: { width: 480, height: 480 } },
-      { ratio: { width: 9, height: 16 }, minResolution: { width: 360, height: 640 } },
+      { ratio: { width: 4, height: 5 }, minResolution: { width: 480, height: 600 } },
     ],
     allowedTypes: ["video/mp4"],
   },

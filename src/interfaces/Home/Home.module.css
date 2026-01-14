@@ -853,7 +853,7 @@
 .composerMediaItem {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: var(--media-aspect-ratio, 16 / 9);
   background-color: #0f172a;
 }
 
