@@ -467,6 +467,8 @@ export default function PostComments({
           alt: comment.media?.alt ?? "Contenido relacionado con el comentario",
           type: comment.media?.type ?? "image",
           poster: comment.media?.poster ?? comment.media?.thumbnail ?? comment.media?.previewUrl,
+          aspectRatio: comment.media?.aspectRatio ?? null,
+          objectFit: comment.media?.objectFit ?? null,
         });
       }
     }
@@ -488,6 +490,8 @@ export default function PostComments({
           alt: item?.alt ?? "Contenido relacionado con el comentario",
           type: item?.type ?? "image",
           poster: item?.poster ?? item?.thumbnail ?? item?.previewUrl,
+          aspectRatio: item?.aspectRatio ?? null,
+          objectFit: item?.objectFit ?? null,
         });
       });
     }
@@ -503,7 +507,12 @@ export default function PostComments({
       const item = mediaItems[0];
       return (
         <div className={styles.commentMedia} data-count="1">
-          <figure className={`${styles.commentMediaItem} ${styles.commentMediaSingle}`.trim()}>
+          <figure
+            className={`${styles.commentMediaItem} ${styles.commentMediaSingle}`.trim()}
+            style={
+              item.aspectRatio ? { "--media-aspect-ratio": item.aspectRatio } : undefined
+            }
+          >
             {item.type === "video" ? (
               <video
                 src={item.url}
@@ -517,6 +526,7 @@ export default function PostComments({
                 src={item.url}
                 alt={item.alt ?? "Contenido relacionado con el comentario"}
                 className={styles.commentMediaVisual}
+                style={item.objectFit ? { objectFit: item.objectFit } : undefined}
                 loading="lazy"
               />
             )}
@@ -532,7 +542,13 @@ export default function PostComments({
       <div className={styles.commentMedia} data-count={mediaItems.length}>
         <div className={gridClassName} data-count={mediaItems.length}>
           {mediaItems.map((item) => (
-            <figure key={item.id ?? item.url} className={styles.commentMediaItem}>
+            <figure
+              key={item.id ?? item.url}
+              className={styles.commentMediaItem}
+              style={
+                item.aspectRatio ? { "--media-aspect-ratio": item.aspectRatio } : undefined
+              }
+            >
               {item.type === "video" ? (
                 <video
                   src={item.url}
@@ -546,6 +562,7 @@ export default function PostComments({
                   src={item.url}
                   alt={item.alt ?? "Contenido relacionado con el comentario"}
                   className={styles.commentMediaVisual}
+                  style={item.objectFit ? { objectFit: item.objectFit } : undefined}
                   loading="lazy"
                 />
               )}

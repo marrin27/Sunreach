@@ -660,6 +660,8 @@ useLayoutEffect(() => {
           alt: comment.media?.alt ?? "Contenido relacionado con el comentario",
           type: comment.media?.type ?? "image",
           poster: comment.media?.poster ?? comment.media?.thumbnail ?? comment.media?.previewUrl,
+          aspectRatio: comment.media?.aspectRatio ?? null,
+          objectFit: comment.media?.objectFit ?? null,
         });
       }
     }
@@ -681,6 +683,8 @@ useLayoutEffect(() => {
           alt: item?.alt ?? "Contenido relacionado con el comentario",
           type: item?.type ?? "image",
           poster: item?.poster ?? item?.thumbnail ?? item?.previewUrl,
+          aspectRatio: item?.aspectRatio ?? null,
+          objectFit: item?.objectFit ?? null,
         });
       });
     }
@@ -867,7 +871,6 @@ useLayoutEffect(() => {
 
     const validFiles = validationResults
       .filter((result) => result.isValid)
-      .map((result) => result.file)
       .slice(0, remainingSlots);
     const invalidFiles = validationResults.filter((result) => !result.isValid);
 
@@ -879,15 +882,17 @@ useLayoutEffect(() => {
       });
     }
 
-    const selectedItems = validFiles.map((file, index) => {
-      const previewUrl = URL.createObjectURL(file);
-      const isVideo = file.type?.startsWith("video");
+    const selectedItems = validFiles.map((result, index) => {
+      const previewUrl = URL.createObjectURL(result.file);
+      const isVideo = result.file.type?.startsWith("video");
       return {
         id: `discussion-media-${Date.now()}-${index}`,
         url: previewUrl,
         previewUrl,
         type: isVideo ? "video" : "image",
-        name: file.name,
+        name: result.file.name,
+        aspectRatio: result.aspectRatio ?? null,
+        objectFit: result.objectFit ?? null,
       };
     });
 
@@ -1071,6 +1076,8 @@ useLayoutEffect(() => {
           type: mediaIsVideo ? "video" : "image",
           poster:
             entry.media?.poster ?? entry.media?.previewUrl ?? entry.media?.thumbnail,
+          aspectRatio: entry.media?.aspectRatio ?? null,
+          objectFit: entry.media?.objectFit ?? null,
           localIndex,
         });
         localIndex += 1;
@@ -1093,6 +1100,8 @@ useLayoutEffect(() => {
           alt: item?.alt ?? entry.mediaAlt ?? "Contenido relacionado con la publicación",
           type: item?.type ?? "image",
           poster: item?.poster ?? item?.thumbnail ?? item?.previewUrl,
+          aspectRatio: item?.aspectRatio ?? null,
+          objectFit: item?.objectFit ?? null,
           localIndex,
         });
         localIndex += 1;
@@ -1321,7 +1330,12 @@ useLayoutEffect(() => {
     if (mediaItems.length === 1) {
       const item = mediaItems[0];
       return (
-        <div className={styles.miniPostMedia}>
+        <div
+          className={styles.miniPostMedia}
+          style={
+            item.aspectRatio ? { "--media-aspect-ratio": item.aspectRatio } : undefined
+          }
+        >
           {item.type === "video" ? (
             <div className={styles.miniPostMediaSingle}>
               <PostVideoPlayer
@@ -1343,7 +1357,11 @@ useLayoutEffect(() => {
               }
               aria-label="Abrir imagen ampliada"
             >
-              <img src={item.url} alt={item.alt || "Contenido visual de la publicación"} />
+              <img
+                src={item.url}
+                alt={item.alt || "Contenido visual de la publicación"}
+                style={item.objectFit ? { objectFit: item.objectFit } : undefined}
+              />
             </button>
           )}
         </div>
@@ -1381,7 +1399,11 @@ useLayoutEffect(() => {
                   }
                   aria-label="Abrir imagen ampliada"
                 >
-                  <img src={item.url} alt={item.alt || "Contenido visual de la publicación"} />
+                  <img
+                    src={item.url}
+                    alt={item.alt || "Contenido visual de la publicación"}
+                    style={item.objectFit ? { objectFit: item.objectFit } : undefined}
+                  />
                 </button>
               )}
             </div>

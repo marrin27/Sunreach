@@ -124,6 +124,8 @@ export default function Post({
             safePost.media?.poster ??
             safePost.media?.previewUrl ??
             safePost.media?.thumbnail,
+          aspectRatio: safePost.media?.aspectRatio ?? null,
+          objectFit: safePost.media?.objectFit ?? null,
           origin: "post",
           pageId: null,
           pageIndex: null,
@@ -148,6 +150,8 @@ export default function Post({
           alt: item?.alt ?? safePost.mediaAlt ?? "Contenido relacionado con la publicación",
           type: item?.type ?? "image",
           poster: item?.poster ?? item?.thumbnail ?? item?.previewUrl,
+          aspectRatio: item?.aspectRatio ?? null,
+          objectFit: item?.objectFit ?? null,
           origin: "post",
           pageId: null,
           pageIndex: null,
@@ -185,6 +189,8 @@ export default function Post({
                 page.media?.poster ??
                 page.media?.previewUrl ??
                 page.media?.thumbnail,
+              aspectRatio: page.media?.aspectRatio ?? null,
+              objectFit: page.media?.objectFit ?? null,
               origin: "page",
               pageId,
               pageIndex,
@@ -213,6 +219,8 @@ export default function Post({
                 "Contenido relacionado con la publicación",
               type: item?.type ?? "image",
               poster: item?.poster ?? item?.thumbnail ?? item?.previewUrl,
+              aspectRatio: item?.aspectRatio ?? null,
+              objectFit: item?.objectFit ?? null,
               origin: "page",
               pageId,
               pageIndex,
@@ -425,6 +433,11 @@ export default function Post({
             className={`${styles.postMedia} ${
               visibleMediaItems.length > 1 ? styles.postMediaGrid : ""
             }`.trim()}
+            style={
+              visibleMediaItems.length === 1 && visibleMediaItems[0].aspectRatio
+                ? { "--media-aspect-ratio": visibleMediaItems[0].aspectRatio }
+                : undefined
+            }
           >
             {visibleMediaItems.length === 1 ? (
               visibleMediaItems[0].type === "video" ? (
@@ -462,6 +475,11 @@ export default function Post({
                     alt={
                       visibleMediaItems[0].alt ||
                       "Contenido relacionado con la publicación"
+                    }
+                    style={
+                      visibleMediaItems[0].objectFit
+                        ? { objectFit: visibleMediaItems[0].objectFit }
+                        : undefined
                     }
                     loading="lazy"
                   />
@@ -503,6 +521,7 @@ export default function Post({
                           <img
                             src={item.url}
                             alt={item.alt || "Contenido relacionado con la publicación"}
+                            style={item.objectFit ? { objectFit: item.objectFit } : undefined}
                             loading="lazy"
                           />
                         </button>

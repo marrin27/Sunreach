@@ -40,6 +40,7 @@ export const MEDIA_SPECS = {
     minResolution: { width: 320, height: 320 },
     maxResolution: { width: 3840, height: 3840 },
     serviceMaxWidth: 1920,
+    maxCoverCrop: 0.25,
     allowedRatios: [
       { width: 1, height: 1 },
       { width: 16, height: 9 },
