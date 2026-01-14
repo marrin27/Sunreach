@@ -15,6 +15,7 @@ import {
   getMediaValidationMessage,
   validateMediaFile,
 } from "../../shared/utils/mediaValidation";
+import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../shared/data/profiles";
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL =
   "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80";
@@ -73,6 +74,7 @@ export function PostDetailPanel({
   post,
   onCreateComment,
   onPostUpdate,
+  onEditPost,
   onOpenProfile,
   postComponentProps = {},
   visibilityRootRef,
@@ -173,10 +175,21 @@ useLayoutEffect(() => {
   };
 
 
-   const discussionShortcutProps = {
-    showDiscussionShortcut: true,
-    onOpenDiscussion: handleOpenReplyModal,
-  };
+  const normalizedCurrentHandle = normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
+  const normalizedPostHandle = normalizeProfileHandle(currentPost?.handle, currentPost?.id);
+  const isCurrentUserPost =
+    normalizedPostHandle && normalizedPostHandle === normalizedCurrentHandle;
+  const shouldShowEditShortcut =
+    isCurrentUserPost && typeof onEditPost === "function";
+  const discussionShortcutProps = shouldShowEditShortcut
+    ? {
+        showEditShortcut: true,
+        onEditPost,
+      }
+    : {
+        showDiscussionShortcut: true,
+        onOpenDiscussion: handleOpenReplyModal,
+      };
   const resolvedPostComponentProps = {
     variant: postComponentProps?.variant ?? (isCompact ? "compact" : "default"),
     ...postComponentProps,

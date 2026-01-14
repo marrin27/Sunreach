@@ -318,6 +318,21 @@ export default function TrendDetailPage({
     setDetailConversationMode("discursion");
   };
 
+  const handleEditPost = (post) => {
+    if (!post) {
+      return;
+    }
+    const snapshot = rememberTrendState();
+    didRememberRef.current = true;
+    onRequestAddNews?.({
+      originView: `trend-${trendId}`,
+      originSection: "Explorar",
+      stateSnapshot: snapshot,
+      originTrendId: trendId,
+      presetPost: post,
+    });
+  };
+
   // Vuelve al listado de publicaciones ocultando los comentarios.
   const handleClosePostDetail = () => {
     setInlineComposerVisible(true);
@@ -421,6 +436,7 @@ export default function TrendDetailPage({
                               post={post}
                               onSelect={handleSelectPost}
                               onOpenDiscussion={handleOpenDiscussionShortcut}
+                              onEditPost={handleEditPost}
                               onOpenProfile={handleProfileOpen}
                             />
                           ))}
@@ -442,6 +458,7 @@ export default function TrendDetailPage({
                 backButtonAriaLabel="Volver a la conversación de la tendencia"
                 showReplyButton={!isInlineComposerVisible}
                 onReply={handleFocusInlineComposer}
+                onEditPost={handleEditPost}
                 onOpenProfile={handleProfileOpen}
                 postComponentProps={{
                   onOpenReply: handleFocusInlineComposer,

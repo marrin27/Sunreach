@@ -292,6 +292,22 @@ export default function SearchResultsView({
     setDetailConversationMode("discursion");
   };
 
+  const handleEditPost = (post) => {
+    if (!post) {
+      return;
+    }
+
+    const snapshot = rememberSearchState();
+    didRememberRef.current = true;
+    onRequestAddNews?.({
+      originView: "explore",
+      originSection: "Explorar",
+      stateSnapshot: snapshot,
+      searchQuery: submittedQuery,
+      presetPost: post,
+    });
+  };
+
   const handleClosePostDetail = () => {
     setSelectedPostId(null);
     setDetailConversationMode("comentarios");
@@ -332,6 +348,7 @@ export default function SearchResultsView({
       className={styles.resultsDetailPanel}
       onBack={handleClosePostDetail}
       backButtonAriaLabel="Volver a los resultados"
+      onEditPost={handleEditPost}
       onOpenProfile={handleProfileOpen}
       visibilityRootRef={contentRegionRef}
       initialConversationMode={detailConversationMode}
@@ -445,6 +462,7 @@ export default function SearchResultsView({
                     post={post}
                     onSelect={handleSelectPost}
                     onOpenDiscussion={handleOpenDiscussionShortcut}
+                    onEditPost={handleEditPost}
                     onOpenProfile={handleProfileOpen}
                   />
                 </li>

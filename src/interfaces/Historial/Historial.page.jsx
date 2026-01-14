@@ -452,6 +452,22 @@ export default function HistorialPage({
     setDetailConversationMode("discursion");
   };
 
+  const handleEditPost = (post) => {
+    if (!post) {
+      return;
+    }
+
+    const snapshot = buildHistorySnapshot();
+    didRememberRef.current = true;
+    onRememberState?.(snapshot);
+    onRequestAddNews?.({
+      originView: "history",
+      originSection: "Historial",
+      stateSnapshot: snapshot,
+      presetPost: post,
+    });
+  };
+
   const handleSelectComment = (comment) => {
     if (!comment) {
       return;
@@ -665,6 +681,7 @@ export default function HistorialPage({
                     post={selectedPost}
                     onBack={handleClosePostDetail}
                     backButtonAriaLabel="Volver al historial"
+                    onEditPost={handleEditPost}
                     onOpenProfile={handleOpenProfile}
                     postComponentProps={{
                       initialCommentId: selectedCommentId,
@@ -719,6 +736,7 @@ export default function HistorialPage({
                                     post={post}
                                     onSelect={handleSelectPost}
                                     onOpenDiscussion={handleOpenDiscussionShortcut}
+                                    onEditPost={handleEditPost}
                                     onOpenProfile={handleOpenProfile}
                                   />
                                 </li>

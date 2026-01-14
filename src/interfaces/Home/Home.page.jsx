@@ -169,6 +169,75 @@ const createComposerDraft = () => ({
   isPublishing: false,
 });
 
+const resolveComposerMediaItems = (media, attachments = [], prefix = "post") => {
+  const items = [];
+  const pushItem = (source, index, isPrimary = false) => {
+    if (!source) return;
+    const url =
+      (typeof source === "string" && source) ||
+      source?.url ||
+      source?.previewUrl ||
+      source?.src;
+    if (!url) return;
+
+    const rawType = source?.type ?? "";
+    const inferredType =
+      typeof rawType === "string" && rawType.startsWith("video")
+        ? "video"
+        : rawType === "video"
+        ? "video"
+        : "image";
+    const name =
+      source?.name ||
+      source?.alt ||
+      `${isPrimary ? "principal" : "media"}-${index + 1}`;
+
+    items.push({
+      id: source?.id ?? `${prefix}-media-${index}`,
+      name,
+      type: inferredType,
+      previewUrl: url,
+    });
+  };
+
+  pushItem(media, 0, true);
+  attachments.forEach((item, index) => pushItem(item, index + 1));
+
+  return items;
+};
+
+const resolveComposerLinkItems = (links = [], prefix = "post") =>
+  links
+    .map((link, index) => {
+      const url = typeof link === "string" ? link : link?.url;
+      if (!url) return null;
+      return {
+        id: `${prefix}-link-${index}`,
+        url,
+      };
+    })
+    .filter(Boolean);
+
+const buildComposerEntryFromPost = (entry, prefix = "post") => ({
+  ...createComposerEntry(),
+  contentValue: entry?.text ?? "",
+  topicValue: entry?.tone ?? "",
+  topicDraft: entry?.tone ?? "",
+  mediaItems: resolveComposerMediaItems(entry?.media, entry?.attachments?.media, prefix),
+  linkItems: resolveComposerLinkItems(entry?.attachments?.links, prefix),
+});
+
+const buildComposerDraftFromPost = (post) => ({
+  ...buildComposerEntryFromPost(post, post?.id ?? "post"),
+  pages: Array.isArray(post?.pages)
+    ? post.pages.map((page, index) =>
+        buildComposerEntryFromPost(page, `${post?.id ?? "post"}-page-${index}`)
+      )
+    : [],
+  activePageIndex: null,
+  isPublishing: false,
+});
+
 export default function HomePage({
   onLogout,
   activeSection = "Inicio",
@@ -183,6 +252,7 @@ export default function HomePage({
   isProfileNavActive = false,
   onSubmitGlobalSearch,
   renderOnlyComposer = false,
+  composerPresetPost = null,
 } = {}) {
   const [postCollection, setPostCollection] = useState([]);
   const [isLoadingPosts, setIsLoadingPosts] = useState(true);
@@ -569,6 +639,21 @@ useEffect(() => {
     setIsModalOpen(true);
   };
 
+  const handleEditPost = useCallback((postToEdit) => {
+    if (!postToEdit) {
+      return;
+    }
+    setComposerDrafts((previous) => ({
+      ...previous,
+      modal: buildComposerDraftFromPost(postToEdit),
+    }));
+    setComposerFocusState((previous) => ({
+      ...previous,
+      modal: false,
+    }));
+    setIsModalOpen(true);
+  }, []);
+
   const adjustTextareaHeight = useCallback((variant) => {
     const textarea = composerTextareaRefs.current[variant];
     if (!textarea) {
@@ -636,10 +721,23 @@ useEffect(() => {
 
   useEffect(() => {
     if (shouldOpenComposer) {
+      if (composerPresetPost) {
+        setComposerDrafts((previous) => ({
+          ...previous,
+          modal: buildComposerDraftFromPost(composerPresetPost),
+        }));
+      } else {
+        resetComposerState("modal");
+      }
       handleOpenModal();
       onComposerIntentHandled?.();
     }
-  }, [shouldOpenComposer, onComposerIntentHandled]);
+  }, [
+    shouldOpenComposer,
+    composerPresetPost,
+    onComposerIntentHandled,
+    resetComposerState,
+  ]);
 
   const handleCloseModal = (options = {}) => {
     setIsModalOpen(false);
@@ -1108,6 +1206,92 @@ useEffect(() => {
         pageIndex: index,
       })),
     ];
+    const renderComposerFooter = () => (
+      <div className={`${styles.composerFooter} ${styles.composerEntryFooter}`.trim()}>
+        <div className={styles.composerToolbar}>
+          <button
+            type="button"
+            className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
+            onClick={() => handleAddMediaClick(variant)}
+            title="Añadir imagen o vídeo"
+            aria-label="Añadir imagen o vídeo"
+          >
+            <i className="fa-regular fa-image" aria-hidden="true"></i>
+          </button>
+          <input
+            ref={(node) => {
+              fileInputRefs.current[variant] = node ?? null;
+            }}
+            type="file"
+            accept="image/*,video/*"
+            multiple
+            className={styles.hiddenInput}
+            onChange={(event) => handleFilesSelected(variant, event)}
+            tabIndex={-1}
+          />
+          <button
+            type="button"
+            className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
+            onClick={() => handleToggleLinkInput(variant)}
+            title="Añadir enlace"
+            aria-label="Añadir enlace"
+            aria-pressed={activeEntry.isAddingLink}
+          >
+            <i className="fa-solid fa-link" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            className={`${styles.composerActionButton} ${styles.composerActionButtonOptional}`.trim()}
+            onClick={() => {
+              if (activeEntry.isEditingTopic) {
+                topicInputRefs.current[variant]?.focus();
+              } else {
+                handleStartTopicEditing(variant);
+              }
+            }}
+            title={topicButtonTitle}
+            aria-label={topicButtonTitle}
+            aria-pressed={activeEntry.isEditingTopic}
+          >
+            <i className="fa-solid fa-tag" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div className={styles.composerAttachmentFeedback}>
+          <span className={styles.composerHelper}>
+            Añade al menos un recurso multimedia o un enlace.
+          </span>
+          {activeEntry.attachmentError ? (
+            <span className={styles.composerError} role="alert">
+              Añade al menos un recurso multimedia o un enlace. Este campo no
+              puede quedar vacío.
+            </span>
+          ) : null}
+        </div>
+        <button
+          type="button"
+          className={styles.composerAddPage}
+          onClick={() => {
+            if (canAddPage) {
+              handleAddComposerPage(variant);
+            }
+          }}
+          title="Añade una nueva página a esta noticia"
+          aria-label="Añadir página"
+          aria-disabled={!canAddPage}
+          disabled={!canAddPage}
+        >
+          <i className="fa-solid fa-plus" aria-hidden="true"></i>
+        </button>
+        <button
+          type="submit"
+          className={styles.composerSubmit}
+          disabled={!canPublish || draft.isPublishing}
+          aria-disabled={!canPublish || draft.isPublishing}
+        >
+          {draft.isPublishing ? "Publicando..." : "Publicar"}
+        </button>
+      </div>
+    );
 
     return (
       <form className={composerClassNames.join(" ")} onSubmit={onSubmit}>
@@ -1369,6 +1553,7 @@ useEffect(() => {
                           ))}
                         </ul>
                       ) : null}
+                      {renderComposerFooter()}
                     </>
                   ) : (
                     <>
@@ -1437,91 +1622,6 @@ useEffect(() => {
             })}
           </div>
         </div>
-
-        <div className={styles.composerFooter}>
-          <div className={styles.composerToolbar}>
-            <button
-              type="button"
-              className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
-              onClick={() => handleAddMediaClick(variant)}
-              title="Añadir imagen o vídeo"
-              aria-label="Añadir imagen o vídeo"
-            >
-              <i className="fa-regular fa-image" aria-hidden="true"></i>
-            </button>
-            <input
-              ref={(node) => {
-                fileInputRefs.current[variant] = node ?? null;
-              }}
-              type="file"
-              accept="image/*,video/*"
-              multiple
-              className={styles.hiddenInput}
-              onChange={(event) => handleFilesSelected(variant, event)}
-              tabIndex={-1}
-            />
-            <button
-              type="button"
-              className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
-              onClick={() => handleToggleLinkInput(variant)}
-              title="Añadir enlace"
-              aria-label="Añadir enlace"
-              aria-pressed={activeEntry.isAddingLink}
-            >
-              <i className="fa-solid fa-link" aria-hidden="true"></i>
-            </button>
-            <button
-              type="button"
-              className={`${styles.composerActionButton} ${styles.composerActionButtonOptional}`.trim()}
-              onClick={() => {
-                if (activeEntry.isEditingTopic) {
-                  topicInputRefs.current[variant]?.focus();
-                } else {
-                  handleStartTopicEditing(variant);
-                }
-              }}
-              title={topicButtonTitle}
-              aria-label={topicButtonTitle}
-              aria-pressed={activeEntry.isEditingTopic}
-            >
-              <i className="fa-solid fa-tag" aria-hidden="true"></i>
-            </button>
-          </div>
-          <div className={styles.composerAttachmentFeedback}>
-            <span className={styles.composerHelper}>
-              Añade al menos un recurso multimedia o un enlace.
-            </span>
-            {activeEntry.attachmentError ? (
-              <span className={styles.composerError} role="alert">
-                Añade al menos un recurso multimedia o un enlace. Este campo no
-                puede quedar vacío.
-              </span>
-            ) : null}
-          </div>
-          <button
-            type="button"
-            className={styles.composerAddPage}
-            onClick={() => {
-              if (canAddPage) {
-                handleAddComposerPage(variant);
-              }
-            }}
-            title="Añade una nueva página a esta noticia"
-            aria-label="Añadir página"
-            aria-disabled={!canAddPage}
-            disabled={!canAddPage}
-          >
-            <i className="fa-solid fa-plus" aria-hidden="true"></i>
-          </button>
-          <button
-            type="submit"
-            className={styles.composerSubmit}
-            disabled={!canPublish || draft.isPublishing}
-            aria-disabled={!canPublish || draft.isPublishing}
-          >
-            {draft.isPublishing ? "Publicando..." : "Publicar"}
-          </button>
-        </div>
       </form>
     );
   };
@@ -1554,6 +1654,7 @@ useEffect(() => {
                   onBack={handleClosePostDetail}
                   onCreateComment={createPostComment}
                   onPostUpdate={handleDetailPostUpdate}
+                  onEditPost={handleEditPost}
                   onOpenProfile={handleProfileOpen}
                   visibilityRootRef={scrollContainerRef}
                   initialConversationMode={detailConversationMode}
@@ -1603,6 +1704,7 @@ useEffect(() => {
                             post={post}
                             onSelect={handleSelectPost}
                             onOpenDiscussion={handleOpenDiscussionShortcut}
+                            onEditPost={handleEditPost}
                             onOpenProfile={handleProfileOpen}
                           />
                         ))

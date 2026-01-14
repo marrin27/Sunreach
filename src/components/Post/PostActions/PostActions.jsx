@@ -55,6 +55,8 @@ export default function PostActions({
   showSave = true,
   showDiscussionShortcut = false,
   onOpenDiscussion,
+  showEditShortcut = false,
+  onEditPost,
   replyActive = false,
   layout = "horizontal",
   variant = "default",
@@ -276,6 +278,10 @@ export default function PostActions({
   ]
     .filter(Boolean)
     .join(" ");
+  const shouldShowEditShortcut =
+    showEditShortcut && typeof onEditPost === "function";
+  const shouldShowDiscussionShortcut =
+    showDiscussionShortcut && !shouldShowEditShortcut;
 
   return (
     <div className={rowClassName}>
@@ -332,7 +338,21 @@ export default function PostActions({
             layout === "vertical" ? styles.saveActionWrapperVertical : ""
           }`.trim()}
         >
-          {showDiscussionShortcut ? (
+          {shouldShowEditShortcut ? (
+            <button
+              type="button"
+              className={`${styles.postActionButton} ${styles.discussionShortcutButton}`.trim()}
+              aria-label="Editar noticia"
+              title="Editar noticia"
+              onClick={(event) => {
+                event.stopPropagation();
+                onEditPost?.(post);
+              }}
+            >
+              <i className="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+            </button>
+          ) : null}
+          {shouldShowDiscussionShortcut ? (
             <button
               type="button"
               className={`${styles.postActionButton} ${styles.discussionShortcutButton}`.trim()}
