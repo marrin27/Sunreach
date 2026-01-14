@@ -3,23 +3,20 @@ import { MEDIA_SPECS } from "../config/constants";
 const {
   images: imageSpecs,
   videos: videoSpecs,
-  ratioTolerance,
 } = MEDIA_SPECS;
 
 const buildRatioValue = (ratio) => ratio.width / ratio.height;
 const buildRatioLabel = (ratio) => `${ratio.width} / ${ratio.height}`;
 
-const isRatioWithinTolerance = (value, target, tolerance) =>
-  Math.abs(value / target - 1) <= tolerance;
-
-const findMatchingRatio = (width, height, ratios, tolerance) => {
-  if (!width || !height) return null;
+const findClosestRatio = (width, height, ratios) => {
+  if (!width || !height || !ratios?.length) return null;
   const ratioValue = width / height;
-  return (
-    ratios.find((ratio) =>
-      isRatioWithinTolerance(ratioValue, buildRatioValue(ratio), tolerance)
-    ) ?? null
-  );
+  return ratios.reduce((closest, ratio) => {
+    if (!closest) return ratio;
+    const currentDiff = Math.abs(ratioValue - buildRatioValue(ratio));
+    const closestDiff = Math.abs(ratioValue - buildRatioValue(closest));
+    return currentDiff < closestDiff ? ratio : closest;
+  }, null);
 };
 
 const findClosestRatio = (width, height, ratios) => {
@@ -121,25 +118,29 @@ const validateVideoFile = async (file) => {
   }
 
   const { width, height, duration } = await loadVideoMetadata(file);
-  const ratioMatch = findMatchingRatio(width, height, videoSpecs.allowedRatios, ratioTolerance);
-
-  if (!ratioMatch) {
-    return { isValid: false, reason: "ratio" };
-  }
+  const originalRatioValue = width / height;
+  const closestRatio = findClosestRatio(width, height, videoSpecs.allowedRatios);
+  const aspectRatio = closestRatio ? buildRatioLabel(closestRatio) : null;
+  const targetRatioValue = closestRatio ? buildRatioValue(closestRatio) : null;
+  const coverCrop = targetRatioValue
+    ? 1 - Math.min(originalRatioValue / targetRatioValue, targetRatioValue / originalRatioValue)
+    : 0;
+  const maxCoverCrop = Number.isFinite(imageSpecs.maxCoverCrop)
+    ? imageSpecs.maxCoverCrop
+    : 0;
+  const objectFit = coverCrop > maxCoverCrop ? "contain" : "cover";
 
   if (duration > videoSpecs.maxDurationSeconds) {
     return { isValid: false, reason: "duration-max" };
   }
 
-  const minResolution =
-    videoSpecs.minResolutionByRatio.find(
-      (entry) =>
-        isRatioWithinTolerance(
-          width / height,
-          buildRatioValue(entry.ratio),
-          ratioTolerance
-        )
-    )?.minResolution ?? null;
+  const minResolution = closestRatio
+    ? videoSpecs.minResolutionByRatio.find(
+        (entry) =>
+          entry.ratio.width === closestRatio.width &&
+          entry.ratio.height === closestRatio.height
+      )?.minResolution ?? null
+    : null;
 
   if (minResolution) {
     if (width < minResolution.width || height < minResolution.height) {
@@ -147,7 +148,7 @@ const validateVideoFile = async (file) => {
     }
   }
 
-  return { isValid: true };
+  return { isValid: true, aspectRatio, objectFit };
 };
 
 export const validateMediaFile = async (file) => {

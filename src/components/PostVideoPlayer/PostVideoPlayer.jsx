@@ -8,6 +8,7 @@ export default function PostVideoPlayer({
   onExpand,
   showExpandButton = true,
   variant = "inline",
+  objectFit,
   initialTime = 0,
   onTimeSync,
   onPlayStateChange,
@@ -456,6 +457,7 @@ export default function PostVideoPlayer({
     isViewer && viewerViewportSize
       ? { width: `${viewerViewportSize.width}px`, height: `${viewerViewportSize.height}px` }
       : undefined;
+  const videoStyle = objectFit ? { objectFit } : undefined;
 
   return (
     <div
@@ -468,20 +470,21 @@ export default function PostVideoPlayer({
     >
       <div className={styles.viewport} ref={viewportRef} style={viewportStyle} data-testid="post-video-viewport">
         <video
-        ref={videoRef}
-        className={videoClassNames}
-        src={source}
-        poster={activePoster}
-        preload="auto"
-        playsInline
-        muted={isMuted}
-        onLoadedMetadata={handleLoadedMetadata}
-        onTimeUpdate={handleTimeUpdate}
-        onPlay={handlePlay}
-        onPause={handlePause}
-        onEnded={handleEnded}
-        aria-label={alt}
-      />
+          ref={videoRef}
+          className={videoClassNames}
+          src={source}
+          poster={activePoster}
+          preload="auto"
+          playsInline
+          muted={isMuted}
+          onLoadedMetadata={handleLoadedMetadata}
+          onTimeUpdate={handleTimeUpdate}
+          onPlay={handlePlay}
+          onPause={handlePause}
+          onEnded={handleEnded}
+          aria-label={alt}
+          style={videoStyle}
+        />
       <div
         data-testid="post-video-controls"
         className={controlBarClassNames}

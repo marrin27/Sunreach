@@ -1342,6 +1342,7 @@ useLayoutEffect(() => {
                 source={item.url}
                 poster={item.poster}
                 alt={item.alt || "Video de la publicación"}
+                objectFit={item.objectFit}
                 onExpand={() =>
                   onMediaSelect?.({ mediaId: item.id ?? null, mediaUrl: item.url ?? null })
                 }
@@ -1385,6 +1386,7 @@ useLayoutEffect(() => {
                   source={item.url}
                   poster={item.poster}
                   alt={item.alt || "Video de la publicación"}
+                  objectFit={item.objectFit}
                   onExpand={() =>
                     onMediaSelect?.({ mediaId: item.id ?? null, mediaUrl: item.url ?? null })
                   }

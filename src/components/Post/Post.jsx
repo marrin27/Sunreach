@@ -449,6 +449,7 @@ export default function Post({
                     alt={
                       visibleMediaItems[0].alt || "Video de la publicación"
                     }
+                    objectFit={visibleMediaItems[0].objectFit}
                     onExpand={(event) => handleMediaClick(event, 0)}
                     variant="inline"
                     initialTime={primaryPlaybackState?.time ?? 0}
@@ -498,6 +499,7 @@ export default function Post({
                           source={item.url}
                           poster={item.poster}
                           alt={item.alt || "Video de la publicación"}
+                          objectFit={item.objectFit}
                           onExpand={(event) => handleMediaClick(event, index)}
                           variant="inline"
                           initialTime={playbackState?.time ?? 0}

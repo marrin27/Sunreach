@@ -517,6 +517,7 @@ export default function PostComments({
               <video
                 src={item.url}
                 className={styles.commentMediaVisual}
+                style={item.objectFit ? { objectFit: item.objectFit } : undefined}
                 controls
                 playsInline
                 muted
@@ -553,6 +554,7 @@ export default function PostComments({
                 <video
                   src={item.url}
                   className={styles.commentMediaVisual}
+                  style={item.objectFit ? { objectFit: item.objectFit } : undefined}
                   controls
                   playsInline
                   muted

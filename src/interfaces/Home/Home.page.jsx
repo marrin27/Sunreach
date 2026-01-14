@@ -1509,6 +1509,11 @@ useEffect(() => {
                                 <video
                                   src={item.previewUrl}
                                   className={styles.composerMedia}
+                                  style={
+                                    item.objectFit
+                                      ? { objectFit: item.objectFit }
+                                      : undefined
+                                  }
                                   muted
                                   loop
                                   playsInline
@@ -1605,6 +1610,11 @@ useEffect(() => {
                                 <video
                                   src={item.previewUrl}
                                   className={styles.composerMedia}
+                                  style={
+                                    item.objectFit
+                                      ? { objectFit: item.objectFit }
+                                      : undefined
+                                  }
                                   muted
                                   loop
                                   playsInline
