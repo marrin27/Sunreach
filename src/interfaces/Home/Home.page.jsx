@@ -1093,6 +1093,11 @@ useEffect(() => {
       return contentIsEmpty || attachmentsAreEmpty;
     });
     const canPublish = !hasInvalidEntries;
+    const { contentIsEmpty, attachmentsAreEmpty } = evaluateComposerEntry(
+      activeEntry
+    );
+    const canAddPage = !contentIsEmpty && !attachmentsAreEmpty;
+    const hasPages = draft.pages.length > 0;
     const topicButtonTitle = activeEntry.topicValue
       ? "Editar temática (opcional)"
       : "Añadir temática (opcional)";
@@ -1114,6 +1119,12 @@ useEffect(() => {
             {composerEntries.map(({ entry, pageIndex }) => {
               const isActive = draft.activePageIndex === pageIndex;
               const { limitedMediaItems } = evaluateComposerEntry(entry);
+              const entryLabel =
+                pageIndex == null ? "#0" : `#${pageIndex + 1}`;
+              const entryBadgeClassName =
+                pageIndex == null
+                  ? styles.composerEntryBadgeMaster
+                  : styles.composerEntryBadgePage;
               const entryClassName = `${styles.composerEntry} ${
                 !isActive ? styles.composerEntryInactive : ""
               }`.trim();
@@ -1140,6 +1151,28 @@ useEffect(() => {
                     }
                   }}
                 >
+                  {hasPages ? (
+                    <div className={styles.composerEntryHeader}>
+                      <span
+                        className={`${styles.composerEntryBadge} ${entryBadgeClassName}`.trim()}
+                      >
+                        {entryLabel}
+                      </span>
+                      {pageIndex != null && isActive ? (
+                        <button
+                          type="button"
+                          className={styles.composerEntryRemovePage}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            handleRemoveActiveComposerPage(variant);
+                          }}
+                          aria-label="Eliminar página"
+                        >
+                          <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                        </button>
+                      ) : null}
+                    </div>
+                  ) : null}
                   {isActive ? (
                     <>
                       <label
@@ -1465,25 +1498,22 @@ useEffect(() => {
               </span>
             ) : null}
           </div>
-          {draft.activePageIndex != null ? (
-            <button
-              type="button"
-              className={styles.composerRemovePage}
-              onClick={() => handleRemoveActiveComposerPage(variant)}
-              aria-label="Eliminar página"
-            >
-              <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-            </button>
-          ) : null}
           <button
             type="button"
             className={styles.composerAddPage}
-            onClick={() => handleAddComposerPage(variant)}
+            onClick={() => {
+              if (canAddPage) {
+                handleAddComposerPage(variant);
+              }
+            }}
+            title="Añade una nueva página a esta noticia"
             aria-label="Añadir página"
+            aria-disabled={!canAddPage}
+            disabled={!canAddPage}
           >
             <i className="fa-solid fa-plus" aria-hidden="true"></i>
           </button>
-              <button
+          <button
             type="submit"
             className={styles.composerSubmit}
             disabled={!canPublish || draft.isPublishing}
