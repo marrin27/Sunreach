@@ -661,6 +661,7 @@ useLayoutEffect(() => {
           type: comment.media?.type ?? "image",
           poster: comment.media?.poster ?? comment.media?.thumbnail ?? comment.media?.previewUrl,
           aspectRatio: comment.media?.aspectRatio ?? null,
+          objectFit: comment.media?.objectFit ?? null,
         });
       }
     }
@@ -683,6 +684,7 @@ useLayoutEffect(() => {
           type: item?.type ?? "image",
           poster: item?.poster ?? item?.thumbnail ?? item?.previewUrl,
           aspectRatio: item?.aspectRatio ?? null,
+          objectFit: item?.objectFit ?? null,
         });
       });
     }
@@ -890,6 +892,7 @@ useLayoutEffect(() => {
         type: isVideo ? "video" : "image",
         name: result.file.name,
         aspectRatio: result.aspectRatio ?? null,
+        objectFit: result.objectFit ?? null,
       };
     });
 
@@ -1074,6 +1077,7 @@ useLayoutEffect(() => {
           poster:
             entry.media?.poster ?? entry.media?.previewUrl ?? entry.media?.thumbnail,
           aspectRatio: entry.media?.aspectRatio ?? null,
+          objectFit: entry.media?.objectFit ?? null,
           localIndex,
         });
         localIndex += 1;
@@ -1097,6 +1101,7 @@ useLayoutEffect(() => {
           type: item?.type ?? "image",
           poster: item?.poster ?? item?.thumbnail ?? item?.previewUrl,
           aspectRatio: item?.aspectRatio ?? null,
+          objectFit: item?.objectFit ?? null,
           localIndex,
         });
         localIndex += 1;
@@ -1352,7 +1357,11 @@ useLayoutEffect(() => {
               }
               aria-label="Abrir imagen ampliada"
             >
-              <img src={item.url} alt={item.alt || "Contenido visual de la publicación"} />
+              <img
+                src={item.url}
+                alt={item.alt || "Contenido visual de la publicación"}
+                style={item.objectFit ? { objectFit: item.objectFit } : undefined}
+              />
             </button>
           )}
         </div>
@@ -1390,7 +1399,11 @@ useLayoutEffect(() => {
                   }
                   aria-label="Abrir imagen ampliada"
                 >
-                  <img src={item.url} alt={item.alt || "Contenido visual de la publicación"} />
+                  <img
+                    src={item.url}
+                    alt={item.alt || "Contenido visual de la publicación"}
+                    style={item.objectFit ? { objectFit: item.objectFit } : undefined}
+                  />
                 </button>
               )}
             </div>

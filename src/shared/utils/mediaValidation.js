@@ -88,14 +88,23 @@ const validateImageFile = async (file) => {
   }
 
   const { width, height } = await loadImageMetadata(file);
+  const originalRatioValue = width / height;
   const closestRatio = findClosestRatio(width, height, imageSpecs.allowedRatios);
   const aspectRatio = closestRatio ? buildRatioLabel(closestRatio) : null;
+  const targetRatioValue = closestRatio ? buildRatioValue(closestRatio) : null;
+  const coverCrop = targetRatioValue
+    ? 1 - Math.min(originalRatioValue / targetRatioValue, targetRatioValue / originalRatioValue)
+    : 0;
+  const maxCoverCrop = Number.isFinite(imageSpecs.maxCoverCrop)
+    ? imageSpecs.maxCoverCrop
+    : 0;
+  const objectFit = coverCrop > maxCoverCrop ? "contain" : "cover";
 
   if (width < imageSpecs.minResolution.width || height < imageSpecs.minResolution.height) {
     return { isValid: false, reason: "resolution-min" };
   }
 
-  return { isValid: true, aspectRatio };
+  return { isValid: true, aspectRatio, objectFit };
 };
 
 const validateVideoFile = async (file) => {

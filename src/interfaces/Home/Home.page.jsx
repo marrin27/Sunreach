@@ -198,6 +198,7 @@ const resolveComposerMediaItems = (media, attachments = [], prefix = "post") => 
       type: inferredType,
       previewUrl: url,
       aspectRatio: source?.aspectRatio ?? null,
+      objectFit: source?.objectFit ?? null,
     });
   };
 
@@ -881,6 +882,7 @@ useEffect(() => {
             type: result.file.type.startsWith("video") ? "video" : "image",
             previewUrl: URL.createObjectURL(result.file),
             aspectRatio: result.aspectRatio ?? null,
+            objectFit: result.objectFit ?? null,
           })),
         ],
         attachmentError: false,
@@ -1123,6 +1125,7 @@ useEffect(() => {
         type: item.type,
         previewUrl: item.previewUrl,
         aspectRatio: item.aspectRatio ?? null,
+        objectFit: item.objectFit ?? null,
       })),
       links: draft.linkItems.map((item) => item.url),
       pages: draft.pages.map((page, index) => {
@@ -1138,6 +1141,7 @@ useEffect(() => {
             type: item.type,
             previewUrl: item.previewUrl,
             aspectRatio: item.aspectRatio ?? null,
+            objectFit: item.objectFit ?? null,
           })),
           links: page.linkItems.map((item) => item.url),
         };
@@ -1514,6 +1518,11 @@ useEffect(() => {
                                   src={item.previewUrl}
                                   alt={item.name}
                                   className={styles.composerMedia}
+                                  style={
+                                    item.objectFit
+                                      ? { objectFit: item.objectFit }
+                                      : undefined
+                                  }
                                   loading="lazy"
                                 />
                               )}
@@ -1605,6 +1614,11 @@ useEffect(() => {
                                   src={item.previewUrl}
                                   alt={item.name}
                                   className={styles.composerMedia}
+                                  style={
+                                    item.objectFit
+                                      ? { objectFit: item.objectFit }
+                                      : undefined
+                                  }
                                   loading="lazy"
                                 />
                               )}

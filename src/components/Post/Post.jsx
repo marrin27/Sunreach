@@ -125,6 +125,7 @@ export default function Post({
             safePost.media?.previewUrl ??
             safePost.media?.thumbnail,
           aspectRatio: safePost.media?.aspectRatio ?? null,
+          objectFit: safePost.media?.objectFit ?? null,
           origin: "post",
           pageId: null,
           pageIndex: null,
@@ -150,6 +151,7 @@ export default function Post({
           type: item?.type ?? "image",
           poster: item?.poster ?? item?.thumbnail ?? item?.previewUrl,
           aspectRatio: item?.aspectRatio ?? null,
+          objectFit: item?.objectFit ?? null,
           origin: "post",
           pageId: null,
           pageIndex: null,
@@ -188,6 +190,7 @@ export default function Post({
                 page.media?.previewUrl ??
                 page.media?.thumbnail,
               aspectRatio: page.media?.aspectRatio ?? null,
+              objectFit: page.media?.objectFit ?? null,
               origin: "page",
               pageId,
               pageIndex,
@@ -217,6 +220,7 @@ export default function Post({
               type: item?.type ?? "image",
               poster: item?.poster ?? item?.thumbnail ?? item?.previewUrl,
               aspectRatio: item?.aspectRatio ?? null,
+              objectFit: item?.objectFit ?? null,
               origin: "page",
               pageId,
               pageIndex,
@@ -472,6 +476,11 @@ export default function Post({
                       visibleMediaItems[0].alt ||
                       "Contenido relacionado con la publicación"
                     }
+                    style={
+                      visibleMediaItems[0].objectFit
+                        ? { objectFit: visibleMediaItems[0].objectFit }
+                        : undefined
+                    }
                     loading="lazy"
                   />
                 </button>
@@ -512,6 +521,7 @@ export default function Post({
                           <img
                             src={item.url}
                             alt={item.alt || "Contenido relacionado con la publicación"}
+                            style={item.objectFit ? { objectFit: item.objectFit } : undefined}
                             loading="lazy"
                           />
                         </button>

@@ -468,6 +468,7 @@ export default function PostComments({
           type: comment.media?.type ?? "image",
           poster: comment.media?.poster ?? comment.media?.thumbnail ?? comment.media?.previewUrl,
           aspectRatio: comment.media?.aspectRatio ?? null,
+          objectFit: comment.media?.objectFit ?? null,
         });
       }
     }
@@ -490,6 +491,7 @@ export default function PostComments({
           type: item?.type ?? "image",
           poster: item?.poster ?? item?.thumbnail ?? item?.previewUrl,
           aspectRatio: item?.aspectRatio ?? null,
+          objectFit: item?.objectFit ?? null,
         });
       });
     }
@@ -524,6 +526,7 @@ export default function PostComments({
                 src={item.url}
                 alt={item.alt ?? "Contenido relacionado con el comentario"}
                 className={styles.commentMediaVisual}
+                style={item.objectFit ? { objectFit: item.objectFit } : undefined}
                 loading="lazy"
               />
             )}
@@ -559,6 +562,7 @@ export default function PostComments({
                   src={item.url}
                   alt={item.alt ?? "Contenido relacionado con el comentario"}
                   className={styles.commentMediaVisual}
+                  style={item.objectFit ? { objectFit: item.objectFit } : undefined}
                   loading="lazy"
                 />
               )}
