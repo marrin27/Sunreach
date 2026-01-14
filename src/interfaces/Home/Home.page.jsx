@@ -1114,6 +1114,12 @@ useEffect(() => {
             {composerEntries.map(({ entry, pageIndex }) => {
               const isActive = draft.activePageIndex === pageIndex;
               const { limitedMediaItems } = evaluateComposerEntry(entry);
+              const entryLabel =
+                pageIndex == null ? "Post principal" : `Página ${pageIndex + 1}`;
+              const entryBadgeClassName =
+                pageIndex == null
+                  ? styles.composerEntryBadgeMaster
+                  : styles.composerEntryBadgePage;
               const entryClassName = `${styles.composerEntry} ${
                 !isActive ? styles.composerEntryInactive : ""
               }`.trim();
@@ -1140,6 +1146,26 @@ useEffect(() => {
                     }
                   }}
                 >
+                  <div className={styles.composerEntryHeader}>
+                    <span
+                      className={`${styles.composerEntryBadge} ${entryBadgeClassName}`.trim()}
+                    >
+                      {entryLabel}
+                    </span>
+                    {pageIndex != null && isActive ? (
+                      <button
+                        type="button"
+                        className={styles.composerEntryRemovePage}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          handleRemoveActiveComposerPage(variant);
+                        }}
+                        aria-label="Eliminar página"
+                      >
+                        <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                      </button>
+                    ) : null}
+                  </div>
                   {isActive ? (
                     <>
                       <label
@@ -1465,25 +1491,16 @@ useEffect(() => {
               </span>
             ) : null}
           </div>
-          {draft.activePageIndex != null ? (
-            <button
-              type="button"
-              className={styles.composerRemovePage}
-              onClick={() => handleRemoveActiveComposerPage(variant)}
-              aria-label="Eliminar página"
-            >
-              <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-            </button>
-          ) : null}
           <button
             type="button"
             className={styles.composerAddPage}
             onClick={() => handleAddComposerPage(variant)}
+            title="Añade una nueva página a esta noticia"
             aria-label="Añadir página"
           >
             <i className="fa-solid fa-plus" aria-hidden="true"></i>
           </button>
-              <button
+          <button
             type="submit"
             className={styles.composerSubmit}
             disabled={!canPublish || draft.isPublishing}
