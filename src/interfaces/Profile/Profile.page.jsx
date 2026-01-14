@@ -780,6 +780,34 @@ export default function ProfilePage({
     [rememberProfileState]
   );
 
+  const handleEditPost = useCallback(
+    (post) => {
+      if (!post) {
+        return;
+      }
+
+      const node = scrollContainerRef.current;
+      const currentScroll = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
+      const snapshot = rememberProfileState({ scrollTop: currentScroll });
+      didRememberRef.current = true;
+      onRequestAddNews?.({
+        originView: `profile:${normalizedHandle}`,
+        originSection: "Perfil",
+        stateSnapshot: snapshot,
+        originProfileHandle: normalizedHandle,
+        originProfileFallback: profile ?? fallbackProfile ?? null,
+        presetPost: post,
+      });
+    },
+    [
+      fallbackProfile,
+      normalizedHandle,
+      onRequestAddNews,
+      profile,
+      rememberProfileState,
+    ]
+  );
+
   // Cierra el panel de detalle y devuelve la vista al timeline original. El
   // reposicionamiento del scroll se delega en los efectos que vigilan el estado
   // recordado para evitar saltos mientras el detalle está montado.
@@ -885,6 +913,7 @@ export default function ProfilePage({
                   post={selectedPost}
                   onBack={handleClosePostDetail}
                   backButtonAriaLabel="Volver al perfil"
+                  onEditPost={handleEditPost}
                   onOpenProfile={handleProfileOpen}
                   visibilityRootRef={scrollContainerRef}
                   initialConversationMode={detailConversationMode}
@@ -1181,6 +1210,7 @@ export default function ProfilePage({
                           post={entry}
                           onSelect={handleSelectPost}
                           onOpenDiscussion={handleOpenDiscussionShortcut}
+                          onEditPost={handleEditPost}
                           onOpenProfile={handleProfileOpen}
                         />
                       ))

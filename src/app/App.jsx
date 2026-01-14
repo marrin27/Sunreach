@@ -43,6 +43,7 @@ export default function App() {
   );
   const [activeSection, setActiveSection] = useState("Inicio");
   const [pendingComposer, setPendingComposer] = useState(false);
+  const [composerPresetPost, setComposerPresetPost] = useState(null);
   // Identificador de la tendencia que se mostrará en la interfaz dedicada.
   const [activeTrendId, setActiveTrendId] = useState(null);
   // Manejador del perfil actualmente abierto en la vista dedicada.
@@ -111,6 +112,7 @@ export default function App() {
     if (!isAuthenticated) {
       setActiveSection("Inicio");
       setPendingComposer(false);
+      setComposerPresetPost(null);
       setActiveTrendId(null);
       setActiveProfileHandle(null);
       setProfileFallbackData(null);
@@ -131,6 +133,7 @@ export default function App() {
     setIsAuthenticated(false);
     setActiveSection("Inicio");
     setPendingComposer(false);
+    setComposerPresetPost(null);
     setActiveTrendId(null);
     setPendingSearchQuery(null);
     setViewStateRegistry({});
@@ -139,6 +142,7 @@ export default function App() {
 
   const handleComposerIntentHandled = useCallback(() => {
     setPendingComposer(false);
+    setComposerPresetPost(null);
   }, []);
 
   const handleNavigateSection = (section) => {
@@ -173,6 +177,7 @@ export default function App() {
         originProfileFallback,
         originTrendId,
         searchQuery,
+        presetPost,
       } = options ?? {};
 
       if (originView && stateSnapshot) {
@@ -224,6 +229,7 @@ export default function App() {
         setComposerReturnInfo(null);
       }
 
+      setComposerPresetPost(presetPost ?? null);
       setPendingComposer(true);
     },
     [activeSection, activeProfileHandle, activeTrendId, rememberViewState]
@@ -239,6 +245,7 @@ export default function App() {
         composerReturnInfo;
 
       setComposerReturnInfo(null);
+      setComposerPresetPost(null);
 
       if (section === "Perfil" && profileHandle) {
         setActiveTrendId(null);
@@ -674,6 +681,7 @@ export default function App() {
     <HomePage
       {...sharedProps}
       shouldOpenComposer={pendingComposer}
+      composerPresetPost={composerPresetPost}
       onComposerIntentHandled={handleComposerIntentHandled}
       onComposerClosed={handleComposerClosed}
       initialScrollTop={homeViewState.scrollTop ?? 0}
@@ -775,6 +783,7 @@ export default function App() {
           {...sharedProps}
           activeSection={activeSection}
           shouldOpenComposer={pendingComposer}
+          composerPresetPost={composerPresetPost}
           onComposerIntentHandled={handleComposerIntentHandled}
           onComposerClosed={handleComposerClosed}
           initialScrollTop={homeViewState.scrollTop ?? 0}

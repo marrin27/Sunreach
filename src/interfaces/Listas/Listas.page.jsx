@@ -285,6 +285,20 @@ export default function ListasPage({
     rememberSnapshot({ selectedPostId: post.id });
   };
 
+  const handleEditPost = (post) => {
+    if (!post) {
+      return;
+    }
+    const snapshot = rememberSnapshot();
+    didRememberRef.current = true;
+    onRequestAddNews?.({
+      originView: "lists",
+      originSection: "Listas",
+      stateSnapshot: snapshot,
+      presetPost: post,
+    });
+  };
+
   const handleClosePostDetail = () => {
     setSelectedPostId(null);
     setDetailConversationMode("comentarios");
@@ -605,6 +619,7 @@ export default function ListasPage({
                     post={selectedAddNewsPost}
                     onBack={handleCloseAddNewsPostDetail}
                     backButtonAriaLabel="Volver a los resultados"
+                    onEditPost={handleEditPost}
                     onOpenProfile={handleOpenProfile}
                     visibilityRootRef={scrollContainerRef}
                     initialConversationMode={addNewsConversationMode}
@@ -616,6 +631,7 @@ export default function ListasPage({
                     onBack={handleCloseAddNewsView}
                     onSelectPost={handleSelectAddNewsPost}
                     onOpenDiscussion={handleOpenAddNewsDiscussionShortcut}
+                    onEditPost={handleEditPost}
                     onOpenProfile={handleOpenProfile}
                   />
                 )}
@@ -633,6 +649,7 @@ export default function ListasPage({
                         post={selectedPost}
                         onBack={handleClosePostDetail}
                         backButtonAriaLabel="Volver a la lista"
+                        onEditPost={handleEditPost}
                         onOpenProfile={handleOpenProfile}
                         visibilityRootRef={scrollContainerRef}
                         initialConversationMode={detailConversationMode}
@@ -644,6 +661,7 @@ export default function ListasPage({
                         onBack={handleBackToOverview}
                         onSelectPost={handleSelectPost}
                         onOpenDiscussion={handleOpenDiscussionShortcut}
+                        onEditPost={handleEditPost}
                         onOpenProfile={handleOpenProfile}
                         onOpenMenu={handleToggleListMenu}
                         onEditList={handleEditList}

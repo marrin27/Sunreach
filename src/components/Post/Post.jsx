@@ -4,7 +4,11 @@ import PostComments from "./PostComments/PostComments";
 import styles from "./Post.module.css";
 import TagChip from "../TagChip";
 import { formatAbsoluteTime } from "../../shared/utils/date";
-import { getProfileByHandle } from "../../shared/data/profiles";
+import {
+  CURRENT_PROFILE_HANDLE,
+  getProfileByHandle,
+  normalizeProfileHandle,
+} from "../../shared/data/profiles";
 import { PostMediaViewer } from "../PostMediaViewer";
 import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import ReplyModal from "../ReplyModal/ReplyModal";
@@ -58,6 +62,7 @@ export default function Post({
   onReplyTargetSelect,
   postActionsProps,
   onOpenDiscussion,
+  onEditPost,
   onMediaSelect,
 }) {
   const hasPost = Boolean(post);
@@ -69,6 +74,13 @@ export default function Post({
   const resolvedAvatarUrl = resolvedProfile?.avatarUrl ?? safePost.avatarUrl ?? safePost.avatar;
   const resolvedInitials = resolvedProfile?.initials ?? safePost.initials;
   const pageCount = Array.isArray(safePost.pages) ? safePost.pages.length : 0;
+  const normalizedPostHandle = normalizeProfileHandle(
+    resolvedHandle,
+    safePost.id
+  );
+  const normalizedCurrentHandle = normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
+  const isCurrentUserPost =
+    normalizedPostHandle && normalizedPostHandle === normalizedCurrentHandle;
 
   const isInteractive = typeof onSelect === "function";
   const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
@@ -518,12 +530,16 @@ export default function Post({
             onReply={handleOpenReply}
             replyActive={hasReplied}
             variant={variant}
+            showEditShortcut={isCurrentUserPost && typeof onEditPost === "function"}
+            onEditPost={onEditPost}
             {...postActionsProps}
             {...(onOpenDiscussion
-              ? {
-                  showDiscussionShortcut: true,
-                  onOpenDiscussion: handleOpenReply,
-                }
+              ? isCurrentUserPost
+                ? {}
+                : {
+                    showDiscussionShortcut: true,
+                    onOpenDiscussion: handleOpenReply,
+                  }
               : {})}
           />
         ) : null}
