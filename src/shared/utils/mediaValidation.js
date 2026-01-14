@@ -19,17 +19,6 @@ const findClosestRatio = (width, height, ratios) => {
   }, null);
 };
 
-const findClosestRatio = (width, height, ratios) => {
-  if (!width || !height || !ratios?.length) return null;
-  const ratioValue = width / height;
-  return ratios.reduce((closest, ratio) => {
-    if (!closest) return ratio;
-    const currentDiff = Math.abs(ratioValue - buildRatioValue(ratio));
-    const closestDiff = Math.abs(ratioValue - buildRatioValue(closest));
-    return currentDiff < closestDiff ? ratio : closest;
-  }, null);
-};
-
 const loadImageMetadata = (file) =>
   new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
