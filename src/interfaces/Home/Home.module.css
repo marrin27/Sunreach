@@ -339,24 +339,6 @@
   overflow-y: auto;
 }
 
-.modal {
-  display: flex;
-  flex-direction: column;
-  width: min(760px, 100%);
-  border-radius: 20px;
-  overflow: hidden;
-  background-color: #fff;
-  box-shadow: 0 30px 60px rgba(15, 23, 42, 0.18);
-}
-
-.modalHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 24px;
-  border-bottom: 1px solid var(--border-color);
-}
-
 .modalClose {
   --icon-button-size: 36px;
   --icon-button-icon-size: 1.2rem;
@@ -512,103 +494,6 @@
   outline: none;
 }
 
-/* ========================================
-   Confirm modal (crop close)
-   ======================================== */
-.confirmOverlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 48px 16px;
-  background-color: rgba(15, 23, 42, 0.55);
-}
-
-.confirmModal {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  width: min(540px, 100%);
-  border-radius: 20px;
-  padding: 28px 32px;
-  background-color: #ffffff;
-  box-shadow: 0 30px 60px rgba(15, 23, 42, 0.18);
-}
-
-.confirmHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.confirmTitle {
-  margin: 0;
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--secondary-color);
-}
-
-.confirmMessage {
-  margin: 0;
-  font-size: 0.98rem;
-  line-height: 1.6;
-  color: var(--secondary-color);
-}
-
-.confirmActions {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 12px;
-}
-
-.confirmSecondaryButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 40px;
-  padding: 0 20px;
-  border-radius: 999px;
-  border: 1px solid rgba(148, 163, 184, 0.6);
-  background-color: transparent;
-  color: var(--secondary-color);
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.confirmSecondaryButton:hover,
-.confirmSecondaryButton:focus-visible {
-  background-color: rgba(37, 99, 235, 0.08);
-  border-color: rgba(37, 99, 235, 0.45);
-  color: #2563eb;
-  outline: none;
-}
-
-.confirmPrimaryButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 44px;
-  padding: 0 24px;
-  border-radius: 999px;
-  border: none;
-  background-color: #2563eb;
-  color: #ffffff;
-  font-weight: 600;
-  font-size: 0.98rem;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.confirmPrimaryButton:hover,
-.confirmPrimaryButton:focus-visible {
-  background-color: #1d4ed8;
-  outline: none;
-}
 
 /* ========================================
    Composer
@@ -632,6 +517,48 @@
   padding-top: 12px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--border-color);
+}
+
+.composerLauncher {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 20px;
+  border: none;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.2s ease;
+}
+
+.composerLauncher:hover,
+.composerLauncher:focus-visible {
+  background-color: rgba(37, 99, 235, 0.04);
+  outline: none;
+}
+
+.composerLauncherAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  object-fit: cover;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb, #2563eb);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.2);
+}
+
+.composerLauncherText {
+  font-size: 1rem;
+  color: var(--secondary-color);
+  opacity: 0.7;
 }
 
 .composerModal {
