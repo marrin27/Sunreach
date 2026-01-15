@@ -220,6 +220,40 @@ const resolveComposerLinkItems = (links = [], prefix = "post") =>
     })
     .filter(Boolean);
 
+const CROP_RATIO_OPTIONS = [
+  {
+    id: "square",
+    label: "Recorte cuadrado (1:1)",
+    aspectLabel: "1 / 1",
+    ratio: 1,
+  },
+  {
+    id: "portrait",
+    label: "Recorte vertical (4:5)",
+    aspectLabel: "4 / 5",
+    ratio: 4 / 5,
+  },
+  {
+    id: "landscape",
+    label: "Recorte horizontal (16:9)",
+    aspectLabel: "16 / 9",
+    ratio: 16 / 9,
+  },
+];
+
+const normalizeRatioLabel = (label) =>
+  typeof label === "string" ? label.replace(/\s+/g, "") : "";
+
+const findCropOptionByAspect = (label) => {
+  if (!label) return null;
+  const normalizedLabel = normalizeRatioLabel(label);
+  return (
+    CROP_RATIO_OPTIONS.find(
+      (option) => normalizeRatioLabel(option.aspectLabel) === normalizedLabel
+    ) ?? null
+  );
+};
+
 const buildComposerEntryFromPost = (entry, prefix = "post") => ({
   ...createComposerEntry(),
   contentValue: entry?.text ?? "",
@@ -275,9 +309,13 @@ export default function HomePage({
     inline: false,
     modal: false,
   });
+  const [cropModalState, setCropModalState] = useState(null);
+  const [cropEditorState, setCropEditorState] = useState(null);
   const fileInputRefs = useRef({ inline: null, modal: null });
   const linkInputRefs = useRef({ inline: null, modal: null });
   const topicInputRefs = useRef({ inline: null, modal: null });
+  const cropContainerRef = useRef(null);
+  const cropDragStateRef = useRef(null);
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
   const { showFeedback } = useFeedback();
@@ -320,6 +358,35 @@ export default function HomePage({
       const currentPage = pages[activeIndex] ?? createComposerEntry();
       const nextPage = recipe({ ...currentPage });
       pages[activeIndex] = nextPage;
+
+      return {
+        ...previous,
+        [context]: {
+          ...currentDraft,
+          pages,
+        },
+      };
+    });
+  }, []);
+
+  const updateComposerEntryByIndex = useCallback((context, pageIndex, recipe) => {
+    setComposerDrafts((previous) => {
+      const currentDraft = previous[context] ?? createComposerDraft();
+
+      if (pageIndex == null) {
+        return {
+          ...previous,
+          [context]: {
+            ...currentDraft,
+            ...recipe({ ...currentDraft }),
+          },
+        };
+      }
+
+      const pages = [...currentDraft.pages];
+      const currentPage = pages[pageIndex] ?? createComposerEntry();
+      const nextPage = recipe({ ...currentPage });
+      pages[pageIndex] = nextPage;
 
       return {
         ...previous,
@@ -822,6 +889,239 @@ useEffect(() => {
     }
   });
 };
+
+  const computeCenteredCrop = useCallback((ratio) => {
+    const rect = cropContainerRef.current?.getBoundingClientRect();
+    if (!rect || !ratio) {
+      return {
+        x: 0,
+        y: 0,
+        width: 1,
+        height: 1,
+      };
+    }
+
+    const containerRatio = rect.width / rect.height;
+    let width = 1;
+    let height = 1;
+
+    if (containerRatio > ratio) {
+      width = ratio / containerRatio;
+      height = 1;
+    } else {
+      width = 1;
+      height = containerRatio / ratio;
+    }
+
+    return {
+      x: (1 - width) / 2,
+      y: (1 - height) / 2,
+      width,
+      height,
+    };
+  }, []);
+
+  const handleOpenCropModal = useCallback(
+    (context, pageIndex, item) => {
+      if (!item || item.type !== "image") {
+        return;
+      }
+
+      const autoOption = findCropOptionByAspect(item.aspectRatio);
+      const defaultCropState = {
+        aspectId: autoOption?.id ?? "original",
+        aspectRatio: autoOption?.ratio ?? null,
+        zoom: 1,
+        rect: {
+          x: 0,
+          y: 0,
+          width: 1,
+          height: 1,
+        },
+      };
+
+      setCropModalState({
+        context,
+        pageIndex,
+        itemId: item.id,
+        previewUrl: item.previewUrl,
+        name: item.name,
+        aspectRatio: item.aspectRatio ?? null,
+        autoOptionId: autoOption?.id ?? null,
+        autoAspectRatio: autoOption?.ratio ?? null,
+      });
+      setCropEditorState(item.crop ? { ...item.crop } : defaultCropState);
+    },
+    []
+  );
+
+  const handleCloseCropModal = useCallback(() => {
+    setCropModalState(null);
+    setCropEditorState(null);
+  }, []);
+
+  const handleConfirmCrop = useCallback(() => {
+    if (!cropModalState || !cropEditorState) {
+      return;
+    }
+
+    updateComposerEntryByIndex(
+      cropModalState.context,
+      cropModalState.pageIndex,
+      (entry) => ({
+        ...entry,
+        mediaItems: entry.mediaItems.map((item) =>
+          item.id === cropModalState.itemId
+            ? {
+                ...item,
+                crop: {
+                  ...cropEditorState,
+                },
+              }
+            : item
+        ),
+      })
+    );
+    handleCloseCropModal();
+  }, [cropEditorState, cropModalState, handleCloseCropModal, updateComposerEntryByIndex]);
+
+  const handleSelectCropRatio = useCallback(
+    (ratioOption) => {
+      if (!ratioOption) {
+        return;
+      }
+
+      setCropEditorState((previous) => {
+        if (!previous) return previous;
+        return {
+          ...previous,
+          aspectId: ratioOption.id,
+          aspectRatio: ratioOption.ratio,
+          rect: computeCenteredCrop(ratioOption.ratio),
+        };
+      });
+    },
+    [computeCenteredCrop]
+  );
+
+  const handleResetCrop = useCallback(() => {
+    if (!cropModalState) {
+      return;
+    }
+
+    setCropEditorState({
+      aspectId: cropModalState.autoOptionId ?? "original",
+      aspectRatio: cropModalState.autoAspectRatio ?? null,
+      zoom: 1,
+      rect: {
+        x: 0,
+        y: 0,
+        width: 1,
+        height: 1,
+      },
+    });
+  }, [cropModalState]);
+
+  const handleCropPointerDown = useCallback(
+    (event) => {
+      if (!cropEditorState) {
+        return;
+      }
+
+      event.preventDefault();
+      const rect = cropContainerRef.current?.getBoundingClientRect();
+      if (!rect) {
+        return;
+      }
+
+      cropDragStateRef.current = {
+        startX: event.clientX,
+        startY: event.clientY,
+        originX: cropEditorState.rect.x,
+        originY: cropEditorState.rect.y,
+        width: cropEditorState.rect.width,
+        height: cropEditorState.rect.height,
+        containerWidth: rect.width,
+        containerHeight: rect.height,
+      };
+      event.currentTarget.setPointerCapture(event.pointerId);
+    },
+    [cropEditorState]
+  );
+
+  const handleCropPointerMove = useCallback((event) => {
+    const dragState = cropDragStateRef.current;
+    if (!dragState) {
+      return;
+    }
+
+    const deltaX = (event.clientX - dragState.startX) / dragState.containerWidth;
+    const deltaY = (event.clientY - dragState.startY) / dragState.containerHeight;
+    const nextX = Math.min(
+      Math.max(dragState.originX + deltaX, 0),
+      1 - dragState.width
+    );
+    const nextY = Math.min(
+      Math.max(dragState.originY + deltaY, 0),
+      1 - dragState.height
+    );
+
+    setCropEditorState((previous) =>
+      previous
+        ? {
+            ...previous,
+            rect: {
+              ...previous.rect,
+              x: nextX,
+              y: nextY,
+            },
+          }
+        : previous
+    );
+  }, []);
+
+  const handleCropPointerUp = useCallback((event) => {
+    if (!cropDragStateRef.current) {
+      return;
+    }
+
+    cropDragStateRef.current = null;
+    event.currentTarget.releasePointerCapture(event.pointerId);
+  }, []);
+
+  useEffect(() => {
+    if (!cropModalState || !cropEditorState?.aspectRatio) {
+      return;
+    }
+
+    if (
+      cropEditorState.rect.width !== 1 ||
+      cropEditorState.rect.height !== 1
+    ) {
+      return;
+    }
+
+    const frame = requestAnimationFrame(() => {
+      setCropEditorState((previous) => {
+        if (!previous?.aspectRatio) {
+          return previous;
+        }
+        if (
+          previous.rect.width !== 1 ||
+          previous.rect.height !== 1
+        ) {
+          return previous;
+        }
+
+        return {
+          ...previous,
+          rect: computeCenteredCrop(previous.aspectRatio),
+        };
+      });
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [cropEditorState, cropModalState, computeCenteredCrop]);
 
 
   const handleAddMediaClick = (context) => {
@@ -1531,6 +1831,23 @@ useEffect(() => {
                                   loading="lazy"
                                 />
                               )}
+                              {item.type === "image" ? (
+                                <button
+                                  type="button"
+                                  className={styles.composerCropAttachment}
+                                  onClick={() =>
+                                    handleOpenCropModal(
+                                      variant,
+                                      draft.activePageIndex,
+                                      item
+                                    )
+                                  }
+                                  aria-label="Seleccionar recorte"
+                                  title="Seleccionar recorte"
+                                >
+                                  <i className="fa-solid fa-crop" aria-hidden="true"></i>
+                                </button>
+                              ) : null}
                               <button
                                 type="button"
                                 className={styles.composerRemoveAttachment}
@@ -1827,10 +2144,129 @@ useEffect(() => {
     </div>
   ) : null;
 
+  const cropModal = cropModalState ? (
+    <div
+      className={styles.modalOverlay}
+      role="presentation"
+      onClick={handleCloseCropModal}
+    >
+      <div
+        className={styles.cropModal}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Seleccionar recorte"
+        onClick={(event) => {
+          event.stopPropagation();
+        }}
+      >
+        <header className={styles.cropModalHeader}>
+          <span className={styles.modalTitle}>Seleccionar recorte</span>
+          <IconButton
+            className={styles.modalClose}
+            icon="fa-solid fa-xmark"
+            label="Cerrar"
+            onClick={handleCloseCropModal}
+          />
+        </header>
+        <div className={styles.cropModalBody}>
+          <div className={styles.cropStage} ref={cropContainerRef}>
+            <img
+              src={cropModalState.previewUrl}
+              alt={cropModalState.name}
+              className={styles.cropImage}
+              style={
+                cropEditorState?.zoom
+                  ? { transform: `scale(${cropEditorState.zoom})` }
+                  : undefined
+              }
+              loading="lazy"
+            />
+            {cropEditorState ? (
+              <div
+                className={styles.cropSelection}
+                style={{
+                  left: `${cropEditorState.rect.x * 100}%`,
+                  top: `${cropEditorState.rect.y * 100}%`,
+                  width: `${cropEditorState.rect.width * 100}%`,
+                  height: `${cropEditorState.rect.height * 100}%`,
+                }}
+                onPointerDown={handleCropPointerDown}
+                onPointerMove={handleCropPointerMove}
+                onPointerUp={handleCropPointerUp}
+              ></div>
+            ) : null}
+          </div>
+          <div className={styles.cropControls}>
+            <div className={styles.cropRatioControls}>
+              {CROP_RATIO_OPTIONS.map((option) => (
+                <button
+                  key={option.id}
+                  type="button"
+                  className={`${styles.cropControlButton} ${
+                    cropEditorState?.aspectId === option.id
+                      ? styles.cropControlButtonActive
+                      : ""
+                  }`.trim()}
+                  onClick={() => handleSelectCropRatio(option)}
+                  title={option.label}
+                  aria-label={option.label}
+                >
+                  <span
+                    className={styles.cropRatioIcon}
+                    data-ratio={option.id}
+                  ></span>
+                </button>
+              ))}
+              <button
+                type="button"
+                className={styles.cropControlButton}
+                onClick={handleResetCrop}
+                title="Restablecer recorte"
+                aria-label="Restablecer recorte"
+              >
+                <i className="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div className={styles.cropZoomControl}>
+              <i className="fa-solid fa-magnifying-glass-minus" aria-hidden="true"></i>
+              <input
+                type="range"
+                min="1"
+                max="2.5"
+                step="0.05"
+                value={cropEditorState?.zoom ?? 1}
+                onChange={(event) =>
+                  setCropEditorState((previous) =>
+                    previous
+                      ? {
+                          ...previous,
+                          zoom: Number(event.target.value),
+                        }
+                      : previous
+                  )
+                }
+                aria-label="Zoom de la imagen"
+              />
+              <i className="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
+            </div>
+            <button
+              type="button"
+              className={styles.cropConfirmButton}
+              onClick={handleConfirmCrop}
+            >
+              Confirmar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  ) : null;
+
   return (
     <>
       {mainLayout}
       {composerModal}
+      {cropModal}
     </>
   );
 }
