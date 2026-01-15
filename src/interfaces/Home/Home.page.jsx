@@ -311,6 +311,7 @@ export default function HomePage({
   });
   const [cropModalState, setCropModalState] = useState(null);
   const [cropEditorState, setCropEditorState] = useState(null);
+  const [isCropCloseConfirmOpen, setIsCropCloseConfirmOpen] = useState(false);
   const fileInputRefs = useRef({ inline: null, modal: null });
   const linkInputRefs = useRef({ inline: null, modal: null });
   const topicInputRefs = useRef({ inline: null, modal: null });
@@ -958,7 +959,23 @@ useEffect(() => {
   const handleCloseCropModal = useCallback(() => {
     setCropModalState(null);
     setCropEditorState(null);
+    setIsCropCloseConfirmOpen(false);
   }, []);
+
+  const handleRequestCloseCropModal = useCallback(() => {
+    if (!cropModalState) {
+      return;
+    }
+    setIsCropCloseConfirmOpen(true);
+  }, [cropModalState]);
+
+  const handleCancelCropClose = useCallback(() => {
+    setIsCropCloseConfirmOpen(false);
+  }, []);
+
+  const handleConfirmCropClose = useCallback(() => {
+    handleCloseCropModal();
+  }, [handleCloseCropModal]);
 
   const handleConfirmCrop = useCallback(() => {
     if (!cropModalState || !cropEditorState) {
@@ -1716,6 +1733,12 @@ useEffect(() => {
                           Describe la noticia. Este campo no puede quedar vacío.
                         </span>
                       ) : null}
+                      <span
+                        className={`${styles.composerDivider} ${
+                          isFocused ? styles.composerDividerVisible : ""
+                        }`.trim()}
+                        aria-hidden="true"
+                      ></span>
 
                       {/* Centralizamos la visualización/edición de la temática en un único componente reutilizable. */}
                       <TagChip
@@ -2148,7 +2171,7 @@ useEffect(() => {
     <div
       className={styles.modalOverlay}
       role="presentation"
-      onClick={handleCloseCropModal}
+      onClick={handleRequestCloseCropModal}
     >
       <div
         className={styles.cropModal}
@@ -2165,7 +2188,7 @@ useEffect(() => {
             className={styles.modalClose}
             icon="fa-solid fa-xmark"
             label="Cerrar"
-            onClick={handleCloseCropModal}
+            onClick={handleRequestCloseCropModal}
           />
         </header>
         <div className={styles.cropModalBody}>
@@ -2262,11 +2285,55 @@ useEffect(() => {
     </div>
   ) : null;
 
+  const cropCloseConfirmModal = isCropCloseConfirmOpen ? (
+    <div className={styles.confirmOverlay} role="presentation">
+      <div
+        className={styles.confirmModal}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="crop-close-confirm-title"
+        aria-describedby="crop-close-confirm-description"
+      >
+        <header className={styles.confirmHeader}>
+          <h2 id="crop-close-confirm-title" className={styles.confirmTitle}>
+            Descartar ajustes
+          </h2>
+          <IconButton
+            className={styles.modalClose}
+            icon="fa-solid fa-xmark"
+            label="Cerrar"
+            onClick={handleCancelCropClose}
+          />
+        </header>
+        <p id="crop-close-confirm-description" className={styles.confirmMessage}>
+          Si cierras ahora, se perderán los cambios del recorte. ¿Quieres continuar?
+        </p>
+        <div className={styles.confirmActions}>
+          <button
+            type="button"
+            className={styles.confirmSecondaryButton}
+            onClick={handleCancelCropClose}
+          >
+            Cancelar
+          </button>
+          <button
+            type="button"
+            className={styles.confirmPrimaryButton}
+            onClick={handleConfirmCropClose}
+          >
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+  ) : null;
+
   return (
     <>
       {mainLayout}
       {composerModal}
       {cropModal}
+      {cropCloseConfirmModal}
     </>
   );
 }

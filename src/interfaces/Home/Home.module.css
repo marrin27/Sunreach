@@ -481,7 +481,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  width: 220px;
+  width: 320px;
   padding: 8px 12px;
   border-radius: 12px;
   background-color: rgba(148, 163, 184, 0.15);
@@ -490,7 +490,7 @@
 
 .cropZoomControl input[type="range"] {
   flex: 1;
-  width: 140px;
+  width: 220px;
   accent-color: #2563eb;
 }
 
@@ -508,6 +508,104 @@
 
 .cropConfirmButton:hover,
 .cropConfirmButton:focus-visible {
+  background-color: #1d4ed8;
+  outline: none;
+}
+
+/* ========================================
+   Confirm modal (crop close)
+   ======================================== */
+.confirmOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+  background-color: rgba(15, 23, 42, 0.55);
+}
+
+.confirmModal {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: min(540px, 100%);
+  border-radius: 20px;
+  padding: 28px 32px;
+  background-color: #ffffff;
+  box-shadow: 0 30px 60px rgba(15, 23, 42, 0.18);
+}
+
+.confirmHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.confirmTitle {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.confirmMessage {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--secondary-color);
+}
+
+.confirmActions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+.confirmSecondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  background-color: transparent;
+  color: var(--secondary-color);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.confirmSecondaryButton:hover,
+.confirmSecondaryButton:focus-visible {
+  background-color: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.45);
+  color: #2563eb;
+  outline: none;
+}
+
+.confirmPrimaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: none;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.98rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.confirmPrimaryButton:hover,
+.confirmPrimaryButton:focus-visible {
   background-color: #1d4ed8;
   outline: none;
 }
@@ -555,7 +653,7 @@
   justify-content: flex-start;
   gap: 12px;
   flex-wrap: wrap;
-  padding: 6px var(--composer-horizontal-padding) 0 var(--composer-footer-offset);
+  padding: 4px var(--composer-horizontal-padding) 0 var(--composer-footer-offset);
   transition: box-shadow 0.2s ease;
   box-shadow: inset 0 1px 0 transparent;
 }
@@ -567,26 +665,8 @@
   padding-right: 0;
 }
 
-.composerFooter::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: var(--composer-footer-offset);
-  right: var(--composer-horizontal-padding);
-  height: 1px;
-  background-color: var(--border-color);
-  border-radius: 1px;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.composerFocused .composerFooter::before {
-  opacity: 1;
-}
-
 .composerFocused .composerFooter {
-  padding-top: 12px;
+  padding-top: 8px;
 }
 
 .composerInline .composerBody {
@@ -628,6 +708,20 @@
   flex-direction: column;
   gap: 6px;
   min-width: 0;
+}
+
+.composerDivider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--border-color);
+  border-radius: 1px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  margin-top: 4px;
+}
+
+.composerDividerVisible {
+  opacity: 1;
 }
 
 .composerEntry {
