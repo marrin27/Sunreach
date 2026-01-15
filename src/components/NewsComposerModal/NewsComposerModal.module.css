@@ -28,6 +28,10 @@
   border-bottom: 1px solid var(--border-color);
 }
 
+.composerModalTitle {
+  font-weight: 600;
+}
+
 .modalTitle {
   margin: 0;
   font-size: 1.05rem;
@@ -112,7 +116,7 @@
   font-weight: 700;
   text-transform: uppercase;
   color: #ffffff;
-  background: linear-gradient(135deg, #2563eb, #2563eb);
+  background: linear-gradient(135deg, #2563eb, #2563eb); /* Azul corporativo unificado */
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.2);
 }
 
@@ -369,71 +373,75 @@
 
 .composerLinkConfirm:hover:not(:disabled),
 .composerLinkConfirm:focus-visible:not(:disabled) {
-  background-color: #1d4ed8;
+  background: #1d4ed8;
   outline: none;
 }
 
 .composerMediaGrid {
   display: grid;
   gap: 8px;
-  grid-template-columns: repeat(1, minmax(0, 1fr));
+  margin-top: 8px;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: rgba(15, 23, 42, 0.06);
 }
 
 .composerMediaGrid[data-count="1"] {
-  grid-template-columns: repeat(1, minmax(0, 1fr));
+  grid-template-columns: 1fr;
 }
 
 .composerMediaGrid[data-count="2"] {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, 1fr);
 }
 
 .composerMediaGrid[data-count="3"] {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, minmax(140px, 1fr));
 }
 
 .composerMediaGrid[data-count="3"] .composerMediaItem:first-child {
-  grid-column: span 2;
+  grid-row: span 2;
 }
 
 .composerMediaGrid[data-count="4"] {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: minmax(140px, 1fr);
 }
 
 .composerMediaItem {
   position: relative;
-  border-radius: 14px;
   overflow: hidden;
-  background-color: #0f172a;
   aspect-ratio: var(--media-aspect-ratio, 16 / 9);
+  background-color: #0f172a;
 }
 
 .composerMedia {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
 }
 
 .composerCropAttachment {
   position: absolute;
   top: 8px;
   left: 8px;
-  width: 30px;
-  height: 30px;
-  border: none;
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.6);
-  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(15, 23, 42, 0.7);
+  color: #ffffff;
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
 
 .composerCropAttachment:hover,
 .composerCropAttachment:focus-visible {
-  background: rgba(15, 23, 42, 0.8);
+  background-color: rgba(37, 99, 235, 0.85);
   outline: none;
 }
 
@@ -441,63 +449,61 @@
   position: absolute;
   top: 8px;
   right: 8px;
-  width: 30px;
-  height: 30px;
-  border: none;
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.6);
-  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(15, 23, 42, 0.7);
+  color: #ffffff;
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
 
 .composerRemoveAttachment:hover,
 .composerRemoveAttachment:focus-visible {
-  background: rgba(15, 23, 42, 0.8);
+  background-color: rgba(220, 38, 38, 0.85);
   outline: none;
 }
 
 .composerLinkList {
-  list-style: none;
-  padding: 0;
-  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 .composerLinkItem {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: 12px;
-  background-color: rgba(226, 232, 240, 0.6);
-  color: var(--secondary-color);
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 16px;
+  background-color: #f8fafc;
 }
 
 .composerLinkIcon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
   background-color: rgba(37, 99, 235, 0.12);
-  color: #2563eb;
+  color: #2563eb; /* Azul corporativo unificado */
+  font-size: 1rem;
 }
 
 .composerLinkItem a {
   flex: 1;
-  min-width: 0;
-  color: inherit;
+  color: #2563eb;
   text-decoration: none;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  word-break: break-all;
 }
 
 .composerLinkItem a:hover,
@@ -507,111 +513,118 @@
 }
 
 .composerRemoveLink {
-  width: 28px;
-  height: 28px;
-  border: none;
-  border-radius: 999px;
-  background: transparent;
-  color: #94a3b8;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted-text);
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .composerRemoveLink:hover,
 .composerRemoveLink:focus-visible {
-  background-color: rgba(148, 163, 184, 0.2);
-  color: #64748b;
+  color: #b91c1c;
+  background-color: rgba(220, 38, 38, 0.12);
   outline: none;
 }
 
 .composerAttachmentFeedback {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  flex: 1;
-  min-width: 200px;
+  gap: 2px;
+  font-size: 0.85rem;
+  flex: 1 1 220px;
+  max-width: 420px;
 }
 
 .composerToolbar {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
 }
 
 .composerActionButton {
-  width: 32px;
-  height: 32px;
-  border-radius: 999px;
-  border: none;
-  background: transparent;
-  color: #64748b;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background-color: rgba(148, 163, 184, 0.12);
+  color: #475569;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .composerActionButton i {
-  font-size: 1rem;
+  font-size: 1.05rem;
 }
 
 .composerActionButton:hover,
 .composerActionButton:focus-visible {
+  color: #2563eb; /* Azul corporativo unificado */
   background-color: rgba(148, 163, 184, 0.2);
-  color: #1d4ed8;
+  border-color: rgba(148, 163, 184, 0.6);
   outline: none;
 }
 
 .composerActionButtonRequired {
-  color: #2563eb;
+  border: 1px solid #2563eb;
+  background-color: #ffffff;
+  color: #2563eb; /* Azul corporativo unificado */
 }
 
 .composerActionButtonRequired:hover,
 .composerActionButtonRequired:focus-visible {
-  background-color: rgba(37, 99, 235, 0.12);
-  color: #1d4ed8;
+  color: #2563eb; /* Azul corporativo unificado */
+  background-color: #eff6ff;
+  border-color: #2563eb;
 }
 
 .composerActionButtonOptional {
+  background-color: rgba(148, 163, 184, 0.08);
   color: #64748b;
 }
 
 .composerActionButtonOptional[aria-pressed="true"] {
-  color: #2563eb;
-  background-color: rgba(37, 99, 235, 0.15);
+  background-color: rgba(148, 163, 184, 0.24);
+  border-color: rgba(148, 163, 184, 0.7);
 }
 
 .composerActionButtonRequired[aria-pressed="true"] {
-  background-color: rgba(37, 99, 235, 0.2);
+  background: rgba(37, 99, 235, 0.36);
+  color: #2563eb; /* Azul corporativo unificado */
 }
 
 .composerAddPage {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 999px;
-  border: 1px solid rgba(148, 163, 184, 0.5);
-  background: transparent;
-  color: #64748b;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background-color: #ffffff;
+  color: #2563eb;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .composerAddPage i {
-  font-size: 0.9rem;
+  font-size: 1.1rem;
 }
 
 .composerAddPage:hover,
 .composerAddPage:focus-visible {
   border-color: rgba(37, 99, 235, 0.5);
-  color: #2563eb;
-  background-color: rgba(37, 99, 235, 0.08);
+  background-color: #eff6ff;
   outline: none;
 }
 
@@ -733,44 +746,40 @@
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: 999px;
-  border: 1px solid rgba(148, 163, 184, 0.5);
-  background-color: #ffffff;
-  color: #64748b;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: #ffffff;
+  color: #0f172a;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.cropControlButtonActive {
-  border-color: rgba(37, 99, 235, 0.6);
-  color: #2563eb;
-  background-color: rgba(37, 99, 235, 0.1);
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .cropControlButton:hover,
 .cropControlButton:focus-visible {
-  outline: none;
-  border-color: rgba(37, 99, 235, 0.5);
+  border-color: rgba(37, 99, 235, 0.6);
   color: #2563eb;
-  background-color: rgba(37, 99, 235, 0.08);
+  outline: none;
+}
+
+.cropControlButtonActive {
+  border-color: #2563eb;
+  color: #2563eb;
 }
 
 .cropRatioIcon {
-  width: 18px;
-  height: 18px;
-  border-radius: 3px;
+  display: inline-block;
   border: 2px solid currentColor;
-  position: relative;
+  border-radius: 4px;
 }
 
 .cropRatioIcon[data-ratio="square"] {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
 }
 
 .cropRatioIcon[data-ratio="portrait"] {
-  width: 14px;
-  height: 18px;
+  width: 12px;
+  height: 16px;
 }
 
 .cropRatioIcon[data-ratio="landscape"] {
@@ -781,12 +790,18 @@
 .cropZoomControl {
   display: flex;
   align-items: center;
-  gap: 8px;
-  color: #475569;
+  gap: 12px;
+  width: 490px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background-color: rgba(148, 163, 184, 0.15);
+  color: #0f172a;
 }
 
-.cropZoomControl input {
-  width: 160px;
+.cropZoomControl input[type="range"] {
+  flex: 1;
+  width: 220px;
+  accent-color: #2563eb;
 }
 
 .cropConfirmButton {

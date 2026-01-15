@@ -1341,7 +1341,7 @@ export default function NewsComposerModal({
           }}
         >
           <header className={styles.modalHeader}>
-            <span className={styles.modalTitle}>{title}</span>
+            <span className={styles.composerModalTitle}>{title}</span>
             <IconButton
               className={styles.modalClose}
               icon="fa-solid fa-xmark"
