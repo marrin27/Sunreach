@@ -10,12 +10,12 @@ import {
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./Listas.module.css";
-import followingStyles from "../Siguiendo/Siguiendo.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
 import AsideSearch from "../../components/AsideSearch";
 import { TrendPanel } from "../../components/TrendPanel";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
+import ConfirmationDialog from "../../components/ConfirmationDialog";
 import { LISTS_FEATURED_SOURCES } from "./Listas.data";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import ListDetail from "./ListDetail";
@@ -718,71 +718,25 @@ export default function ListasPage({
             onConfirm={handleSaveEditedList}
           />
 
-          {/* MODAL CONFIRMAR ELIMINAR */}
-          {deleteConfirmList && (
-            <div className={followingStyles.confirmOverlay}>
-              <div className={followingStyles.confirmModal} role="dialog" aria-modal="true">
-                <header className={followingStyles.confirmHeader}>
-                  <h2 className={followingStyles.confirmTitle}>
-                    Eliminar lista "{deleteConfirmList.name}"
-                  </h2>
-                </header>
+          <ConfirmationDialog
+            isOpen={Boolean(deleteConfirmList)}
+            title={`Eliminar lista "${deleteConfirmList?.name ?? ""}"`}
+            description="Esta acción no se puede deshacer. ¿Quieres eliminar la lista?"
+            confirmLabel="Eliminar"
+            cancelLabel="Cancelar"
+            onCancel={handleCloseAllModals}
+            onConfirm={handleConfirmDelete}
+          />
 
-                <p className={followingStyles.confirmMessage}>
-                  Esta acción no se puede deshacer. ¿Quieres eliminar la lista?
-                </p>
-
-                <div className={followingStyles.confirmActions}>
-                  <button
-                    className={followingStyles.confirmSecondaryButton}
-                    onClick={handleCloseAllModals}
-                  >
-                    Cancelar
-                  </button>
-
-                  <button
-                    className={followingStyles.confirmPrimaryButton}
-                    onClick={handleConfirmDelete}
-                  >
-                    Eliminar
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* MODAL CONFIRMAR QUITAR DE GUARDADAS */}
-          {removeSavedConfirmList && (
-            <div className={followingStyles.confirmOverlay}>
-              <div className={followingStyles.confirmModal} role="dialog" aria-modal="true">
-                <header className={followingStyles.confirmHeader}>
-                  <h2 className={followingStyles.confirmTitle}>
-                    Quitar lista "{removeSavedConfirmList.name}"
-                  </h2>
-                </header>
-
-                <p className={followingStyles.confirmMessage}>
-                  Esta lista dejará de aparecer en tu colección guardada. ¿Seguro que quieres continuar?
-                </p>
-
-                <div className={followingStyles.confirmActions}>
-                  <button
-                    className={followingStyles.confirmSecondaryButton}
-                    onClick={handleCloseAllModals}
-                  >
-                    Cancelar
-                  </button>
-
-                  <button
-                    className={followingStyles.confirmPrimaryButton}
-                    onClick={handleConfirmRemoveSaved}
-                  >
-                    Quitar
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
+          <ConfirmationDialog
+            isOpen={Boolean(removeSavedConfirmList)}
+            title={`Quitar lista "${removeSavedConfirmList?.name ?? ""}"`}
+            description="Esta lista dejará de aparecer en tu colección guardada. ¿Seguro que quieres continuar?"
+            confirmLabel="Quitar"
+            cancelLabel="Cancelar"
+            onCancel={handleCloseAllModals}
+            onConfirm={handleConfirmRemoveSaved}
+          />
         </div>
       </div>
     </div>

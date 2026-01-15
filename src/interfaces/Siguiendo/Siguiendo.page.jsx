@@ -14,6 +14,7 @@ import styles from "./Siguiendo.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import AsideSearch from "../../components/AsideSearch";
 import { TrendPanel } from "../../components/TrendPanel";
+import ConfirmationDialog from "../../components/ConfirmationDialog";
 import { FOLLOWING_PROFILES } from "../../shared/data/following";
 import { FOLLOWING_SUGGESTIONS } from "./Siguiendo.data";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
@@ -621,44 +622,15 @@ export default function SiguiendoPage({
           </aside>
         </div>
       </div>
-      {/* Modal de confirmación específico de Siguiendo para replicar el estilo */}
-      {pendingUnfollowProfile ? (
-        <div className={styles.confirmOverlay} role="presentation">
-          <div
-            className={styles.confirmModal}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="unfollow-confirm-title"
-            aria-describedby="unfollow-confirm-description"
-          >
-            <header className={styles.confirmHeader}>
-              <h2 id="unfollow-confirm-title" className={styles.confirmTitle}>
-                Dejar de seguir a {pendingUnfollowProfile.displayName}
-              </h2>
-            </header>
-            <p id="unfollow-confirm-description" className={styles.confirmMessage}>
-              Esta acción detendrá los avisos y la actividad destacada de este perfil en tu inicio.
-              Podrás volver a seguirlo en cualquier momento desde su ficha.
-            </p>
-            <div className={styles.confirmActions}>
-              <button
-                type="button"
-                className={styles.confirmSecondaryButton}
-                onClick={handleCancelUnfollow}
-              >
-                Cancelar
-              </button>
-              <button
-                type="button"
-                className={styles.confirmPrimaryButton}
-                onClick={handleConfirmUnfollow}
-              >
-                Dejar de seguir
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : null}
+      <ConfirmationDialog
+        isOpen={Boolean(pendingUnfollowProfile)}
+        title={`Dejar de seguir a ${pendingUnfollowProfile?.displayName ?? ""}`}
+        description="Esta acción detendrá los avisos y la actividad destacada de este perfil en tu inicio. Podrás volver a seguirlo en cualquier momento desde su ficha."
+        confirmLabel="Dejar de seguir"
+        cancelLabel="Cancelar"
+        onCancel={handleCancelUnfollow}
+        onConfirm={handleConfirmUnfollow}
+      />
     </div>
   );
 }
