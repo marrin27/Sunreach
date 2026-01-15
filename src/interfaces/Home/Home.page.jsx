@@ -224,19 +224,35 @@ const CROP_RATIO_OPTIONS = [
   {
     id: "square",
     label: "Recorte cuadrado (1:1)",
+    aspectLabel: "1 / 1",
     ratio: 1,
   },
   {
     id: "portrait",
     label: "Recorte vertical (4:5)",
+    aspectLabel: "4 / 5",
     ratio: 4 / 5,
   },
   {
     id: "landscape",
     label: "Recorte horizontal (16:9)",
+    aspectLabel: "16 / 9",
     ratio: 16 / 9,
   },
 ];
+
+const normalizeRatioLabel = (label) =>
+  typeof label === "string" ? label.replace(/\s+/g, "") : "";
+
+const findCropOptionByAspect = (label) => {
+  if (!label) return null;
+  const normalizedLabel = normalizeRatioLabel(label);
+  return (
+    CROP_RATIO_OPTIONS.find(
+      (option) => normalizeRatioLabel(option.aspectLabel) === normalizedLabel
+    ) ?? null
+  );
+};
 
 const buildComposerEntryFromPost = (entry, prefix = "post") => ({
   ...createComposerEntry(),
@@ -911,9 +927,10 @@ useEffect(() => {
         return;
       }
 
+      const autoOption = findCropOptionByAspect(item.aspectRatio);
       const defaultCropState = {
-        aspectId: "original",
-        aspectRatio: item.aspectRatio ?? null,
+        aspectId: autoOption?.id ?? "original",
+        aspectRatio: autoOption?.ratio ?? null,
         zoom: 1,
         rect: {
           x: 0,
@@ -930,6 +947,8 @@ useEffect(() => {
         previewUrl: item.previewUrl,
         name: item.name,
         aspectRatio: item.aspectRatio ?? null,
+        autoOptionId: autoOption?.id ?? null,
+        autoAspectRatio: autoOption?.ratio ?? null,
       });
       setCropEditorState(item.crop ? { ...item.crop } : defaultCropState);
     },
@@ -991,8 +1010,8 @@ useEffect(() => {
     }
 
     setCropEditorState({
-      aspectId: "original",
-      aspectRatio: cropModalState.aspectRatio ?? null,
+      aspectId: cropModalState.autoOptionId ?? "original",
+      aspectRatio: cropModalState.autoAspectRatio ?? null,
       zoom: 1,
       rect: {
         x: 0,
@@ -1069,6 +1088,40 @@ useEffect(() => {
     cropDragStateRef.current = null;
     event.currentTarget.releasePointerCapture(event.pointerId);
   }, []);
+
+  useEffect(() => {
+    if (!cropModalState || !cropEditorState?.aspectRatio) {
+      return;
+    }
+
+    if (
+      cropEditorState.rect.width !== 1 ||
+      cropEditorState.rect.height !== 1
+    ) {
+      return;
+    }
+
+    const frame = requestAnimationFrame(() => {
+      setCropEditorState((previous) => {
+        if (!previous?.aspectRatio) {
+          return previous;
+        }
+        if (
+          previous.rect.width !== 1 ||
+          previous.rect.height !== 1
+        ) {
+          return previous;
+        }
+
+        return {
+          ...previous,
+          rect: computeCenteredCrop(previous.aspectRatio),
+        };
+      });
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [cropEditorState, cropModalState, computeCenteredCrop]);
 
 
   const handleAddMediaClick = (context) => {
@@ -2175,7 +2228,7 @@ useEffect(() => {
               </button>
             </div>
             <div className={styles.cropZoomControl}>
-              <i className="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
+              <i className="fa-solid fa-magnifying-glass-minus" aria-hidden="true"></i>
               <input
                 type="range"
                 min="1"
@@ -2194,6 +2247,7 @@ useEffect(() => {
                 }
                 aria-label="Zoom de la imagen"
               />
+              <i className="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
             </div>
             <button
               type="button"
