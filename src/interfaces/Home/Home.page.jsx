@@ -18,6 +18,7 @@ import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/TrendPanel";
 import TagChip from "../../components/TagChip";
 import IconButton from "../../components/IconButton";
+import NewsComposerModal from "../../components/NewsComposerModal";
 import ConfirmationDialog from "../../components/ConfirmationDialog";
 import { formatRelativeTime } from "../../shared/utils/date";
 import {
@@ -1482,14 +1483,6 @@ useEffect(() => {
     }
   };
 
-  const handleInlineSubmit = async (event) => {
-    event.preventDefault();
-    const published = await publishComposer("inline");
-    if (published) {
-      resetComposerState("inline");
-    }
-  };
-
   const handleModalSubmit = async (event) => {
     event.preventDefault();
     const published = await publishComposer("modal");
@@ -2047,7 +2040,27 @@ useEffect(() => {
                 <>
                   {/* Contenedor desplazable original del feed sin cabeceras añadidas. */}
                   <div className={styles.feedTimeline}>
-                    {renderComposer("inline", handleInlineSubmit)}
+                    <button
+                      type="button"
+                      className={styles.composerLauncher}
+                      onClick={handleOpenModal}
+                      aria-label="Abrir compositor de noticias"
+                    >
+                      {CURRENT_USER?.avatarUrl ? (
+                        <img
+                          src={CURRENT_USER.avatarUrl}
+                          alt={CURRENT_USER.displayName}
+                          className={styles.composerLauncherAvatar}
+                        />
+                      ) : (
+                        <span className={styles.composerLauncherAvatar}>
+                          {CURRENT_USER?.initials ?? "TU"}
+                        </span>
+                      )}
+                      <span className={styles.composerLauncherText}>
+                        ¿Qué hay de nuevo?
+                      </span>
+                    </button>
                     <SubscriptionBar
                       items={subscriptions}
                       activeId={activeSubscriptionId}
@@ -2139,34 +2152,14 @@ useEffect(() => {
     </div>
   ) : null;
 
-  const composerModal = isModalOpen ? (
-    <div
-      className={styles.modalOverlay}
-      role="presentation"
-      onClick={() => handleCloseModal({ published: false })}
+  const composerModal = (
+    <NewsComposerModal
+      isOpen={isModalOpen}
+      onClose={() => handleCloseModal({ published: false })}
     >
-      <div
-        className={styles.modal}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Añadir noticia"
-        onClick={(event) => {
-          event.stopPropagation();
-        }}
-      >
-        <header className={styles.modalHeader}>
-          <span className={styles.modalTitle}>Crear noticia</span>
-          <IconButton
-            className={styles.modalClose}
-            icon="fa-solid fa-xmark"
-            label="Cerrar"
-            onClick={() => handleCloseModal({ published: false })}
-          />
-        </header>
-        {renderComposer("modal", handleModalSubmit)}
-      </div>
-    </div>
-  ) : null;
+      {renderComposer("modal", handleModalSubmit)}
+    </NewsComposerModal>
+  );
 
   const cropModal = cropModalState ? (
     <div

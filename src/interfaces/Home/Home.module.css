@@ -339,24 +339,6 @@
   overflow-y: auto;
 }
 
-.modal {
-  display: flex;
-  flex-direction: column;
-  width: min(760px, 100%);
-  border-radius: 20px;
-  overflow: hidden;
-  background-color: #fff;
-  box-shadow: 0 30px 60px rgba(15, 23, 42, 0.18);
-}
-
-.modalHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 24px;
-  border-bottom: 1px solid var(--border-color);
-}
-
 .modalClose {
   --icon-button-size: 36px;
   --icon-button-icon-size: 1.2rem;
@@ -535,6 +517,48 @@
   padding-top: 12px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--border-color);
+}
+
+.composerLauncher {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 20px;
+  border: none;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.2s ease;
+}
+
+.composerLauncher:hover,
+.composerLauncher:focus-visible {
+  background-color: rgba(37, 99, 235, 0.04);
+  outline: none;
+}
+
+.composerLauncherAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  object-fit: cover;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb, #2563eb);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.2);
+}
+
+.composerLauncherText {
+  font-size: 1rem;
+  color: var(--secondary-color);
+  opacity: 0.7;
 }
 
 .composerModal {
