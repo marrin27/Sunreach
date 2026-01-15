@@ -156,7 +156,7 @@
   aspect-ratio: var(--media-aspect-ratio, 16 / 9);
   overflow: hidden;
   border-radius: 16px;
-  background-color: #fff;
+  background-color: transparent
 }
 
 .postMediaGrid {
