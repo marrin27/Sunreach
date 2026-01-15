@@ -582,7 +582,7 @@ export default function HomePage({
                         </span>
                       )}
                       <span className={styles.composerLauncherText}>
-                        ¿Qué hay de nuevo?
+                        ¿Qué está pasando?
                       </span>
                     </button>
                     <SubscriptionBar
