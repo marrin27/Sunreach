@@ -1587,13 +1587,6 @@ export default function ProfilePage({
                 <footer className={modalStyles.modalFooter}>
                   <button
                     type="button"
-                    className={modalStyles.modalCancelButton}
-                    onClick={handleCloseEditModal}
-                  >
-                    Cancelar
-                  </button>
-                  <button
-                    type="button"
                     className={modalStyles.modalSaveButton}
                     onClick={handleSaveProfileChanges}
                   >
