@@ -19,6 +19,7 @@ import AsideSearch from "../../components/AsideSearch";
 import TagChip from "../../components/TagChip";
 import IconButton from "../../components/IconButton";
 import tagChipStyles from "../../components/TagChip/TagChip.module.css";
+import ConfirmationDialog from "../../components/ConfirmationDialog";
 import { formatNumber } from "../../shared/utils/date";
 import {
   CURRENT_PROFILE_HANDLE,
@@ -134,6 +135,7 @@ export default function ProfilePage({
 
   // Control del modal de edición.
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [isEditCloseConfirmOpen, setIsEditCloseConfirmOpen] = useState(false);
   // Estado local que mantiene una copia editable del perfil incluyendo las
   // previsualizaciones de las imágenes seleccionadas desde disco.
   const [editableProfile, setEditableProfile] = useState(() =>
@@ -218,7 +220,20 @@ export default function ProfilePage({
     setEditingTagIndex(null);
     setTagDraft("");
     setTagInitialValue("");
+    setIsEditCloseConfirmOpen(false);
   }, []);
+
+  const handleRequestCloseEditModal = useCallback(() => {
+    setIsEditCloseConfirmOpen(true);
+  }, []);
+
+  const handleCancelEditClose = useCallback(() => {
+    setIsEditCloseConfirmOpen(false);
+  }, []);
+
+  const handleConfirmEditClose = useCallback(() => {
+    handleCloseEditModal();
+  }, [handleCloseEditModal]);
 
   // Guarda los cambios (de momento solo localmente)
   const handleSaveProfileChanges = useCallback(() => {
@@ -1314,7 +1329,7 @@ export default function ProfilePage({
                     className={modalStyles.modalCloseButton}
                     icon="fa-solid fa-xmark"
                     label="Cerrar editor"
-                    onClick={handleCloseEditModal}
+                    onClick={handleRequestCloseEditModal}
                   />
                 </header>
 
@@ -1591,47 +1606,24 @@ export default function ProfilePage({
           )}
         </div>
       </div>
-      {/* Modal de confirmación coherente con la vista "Siguiendo" para dejar de seguir. */}
-      {isUnfollowConfirmOpen ? (
-        <div className={styles.confirmOverlay} role="presentation">
-          <div
-            className={styles.confirmModal}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="profile-unfollow-title"
-            aria-describedby="profile-unfollow-description"
-          >
-            <header className={styles.confirmHeader}>
-              <h2 id="profile-unfollow-title" className={styles.confirmTitle}>
-                Dejar de seguir a {profileDisplayName}
-              </h2>
-            </header>
-            <p
-              id="profile-unfollow-description"
-              className={styles.confirmMessage}
-            >
-              Esta acción detendrá los avisos y la actividad destacada de este perfil en tu inicio.
-              Podrás volver a seguirlo en cualquier momento desde aquí.
-            </p>
-            <div className={styles.confirmActions}>
-              <button
-                type="button"
-                className={styles.confirmSecondaryButton}
-                onClick={handleCancelUnfollow}
-              >
-                Cancelar
-              </button>
-              <button
-                type="button"
-                className={styles.confirmPrimaryButton}
-                onClick={handleConfirmUnfollow}
-              >
-                Dejar de seguir
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : null}
+      <ConfirmationDialog
+        isOpen={isEditCloseConfirmOpen}
+        title="Descartar cambios"
+        description="Si cierras ahora, se perderán los cambios del perfil. ¿Quieres continuar?"
+        confirmLabel="Cerrar"
+        cancelLabel="Cancelar"
+        onCancel={handleCancelEditClose}
+        onConfirm={handleConfirmEditClose}
+      />
+      <ConfirmationDialog
+        isOpen={isUnfollowConfirmOpen}
+        title={`Dejar de seguir a ${profileDisplayName}`}
+        description="Esta acción detendrá los avisos y la actividad destacada de este perfil en tu inicio. Podrás volver a seguirlo en cualquier momento desde aquí."
+        confirmLabel="Dejar de seguir"
+        cancelLabel="Cancelar"
+        onCancel={handleCancelUnfollow}
+        onConfirm={handleConfirmUnfollow}
+      />
     </div>
   );
 }

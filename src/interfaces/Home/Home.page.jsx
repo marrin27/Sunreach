@@ -18,6 +18,7 @@ import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/TrendPanel";
 import TagChip from "../../components/TagChip";
 import IconButton from "../../components/IconButton";
+import ConfirmationDialog from "../../components/ConfirmationDialog";
 import { formatRelativeTime } from "../../shared/utils/date";
 import {
   createPost,
@@ -2285,48 +2286,19 @@ useEffect(() => {
     </div>
   ) : null;
 
-  const cropCloseConfirmModal = isCropCloseConfirmOpen ? (
-    <div className={styles.confirmOverlay} role="presentation">
-      <div
-        className={styles.confirmModal}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="crop-close-confirm-title"
-        aria-describedby="crop-close-confirm-description"
-      >
-        <header className={styles.confirmHeader}>
-          <h2 id="crop-close-confirm-title" className={styles.confirmTitle}>
-            Descartar ajustes
-          </h2>
-          <IconButton
-            className={styles.modalClose}
-            icon="fa-solid fa-xmark"
-            label="Cerrar"
-            onClick={handleCancelCropClose}
-          />
-        </header>
-        <p id="crop-close-confirm-description" className={styles.confirmMessage}>
-          Si cierras ahora, se perderán los cambios del recorte. ¿Quieres continuar?
-        </p>
-        <div className={styles.confirmActions}>
-          <button
-            type="button"
-            className={styles.confirmSecondaryButton}
-            onClick={handleCancelCropClose}
-          >
-            Cancelar
-          </button>
-          <button
-            type="button"
-            className={styles.confirmPrimaryButton}
-            onClick={handleConfirmCropClose}
-          >
-            Cerrar
-          </button>
-        </div>
-      </div>
-    </div>
-  ) : null;
+  const cropCloseConfirmModal = (
+    <ConfirmationDialog
+      isOpen={isCropCloseConfirmOpen}
+      title="Descartar ajustes"
+      description="Si cierras ahora, se perderán los cambios del recorte. ¿Quieres continuar?"
+      confirmLabel="Cerrar"
+      cancelLabel="Cancelar"
+      closeLabel="Cerrar"
+      onCancel={handleCancelCropClose}
+      onConfirm={handleConfirmCropClose}
+      onClose={handleCancelCropClose}
+    />
+  );
 
   return (
     <>
