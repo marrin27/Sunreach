@@ -81,11 +81,14 @@ export function FeedbackProvider({ children }) {
   );
 
   useEffect(() => {
-    return () => {
-      timersRef.current.forEach((timer) => clearTimeout(timer));
-      timersRef.current.clear();
-    };
-  }, []);
+  const timers = timersRef.current;
+
+  return () => {
+    timers.forEach((timer) => clearTimeout(timer));
+    timers.clear();
+  };
+}, []);
+
 
   const value = useMemo(
     () => ({
