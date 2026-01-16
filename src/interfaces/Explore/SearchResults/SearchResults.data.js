@@ -18,6 +18,10 @@ const baseSearchPosts = [
       "Coordinamos con movilidad la nueva señalización temporal para mantener despejada la vía principal durante la cumbre.",
     media:
       "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80",
+    reputation: {
+      status: "veraz",
+      updatedAt: "2025-11-21T22:30:00.000Z",
+    },
     stats: {
       replies: 12,
       retweets: 48,
@@ -35,6 +39,10 @@ const baseSearchPosts = [
     postedAt: "2025-11-21T22:10:22.248558Z",
     text:
       "Desde la sala de prensa confirman que las delegaciones coordinan traslados sostenibles para minimizar los cortes urbanos.",
+    reputation: {
+      status: "no-verificada",
+      updatedAt: null,
+    },
     stats: {
       replies: 7,
       retweets: 26,
@@ -52,6 +60,10 @@ const baseSearchPosts = [
     postedAt: "2025-11-21T22:02:22.248558Z",
     text:
       "Mapeamos puntos de embarque para que vecindarios puedan anticipar desvíos y servicios especiales esta tarde.",
+    reputation: {
+      status: "dudosa",
+      updatedAt: "2025-11-21T22:22:00.000Z",
+    },
     stats: {
       replies: 9,
       retweets: 32,
@@ -69,6 +81,10 @@ const baseSearchPosts = [
     postedAt: "2025-11-21T21:48:22.248558Z",
     text:
       "Publicamos tablero con tiempos de viaje estimados y capas de transporte compartido para planificar recorridos.",
+    reputation: {
+      status: "falsa",
+      updatedAt: "2025-11-21T22:05:00.000Z",
+    },
     stats: {
       replies: 5,
       retweets: 21,

@@ -100,6 +100,48 @@
   gap: 6px;
 }
 
+.reputationRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.postCardCompact .reputationRow {
+  gap: 6px;
+  font-size: 0.76rem;
+}
+
+.reputationIcon {
+  font-size: 0.9rem;
+}
+
+.reputationLabel {
+  font-weight: 600;
+}
+
+.reputationTime {
+  color: var(--muted-text, #657786);
+  font-weight: 500;
+}
+
+.reputationveraz {
+  color: #16a34a;
+}
+
+.reputationnoverificada {
+  color: #64748b;
+}
+
+.reputationdudosa {
+  color: #d97706;
+}
+
+.reputationfalsa {
+  color: #dc2626;
+}
+
 .postHeader {
   display: flex;
   align-items: baseline;
