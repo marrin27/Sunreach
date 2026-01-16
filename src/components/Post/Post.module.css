@@ -3,14 +3,15 @@
    ======================================== */
 .postCard {
   display: flex;
-  gap: 18px;
+  flex-direction: column;
+  gap: 12px;
   padding: 24px 28px;
   border-bottom: 1px solid var(--border-color, #e5e7eb);
   background-color: #fff;
 }
 
 .postCardCompact {
-  gap: 14px;
+  gap: 10px;
   padding: 16px 18px;
 }
 
@@ -89,6 +90,15 @@
 /* ========================================
    Post content structure
    ======================================== */
+.postBody {
+  display: flex;
+  gap: 18px;
+}
+
+.postCardCompact .postBody {
+  gap: 14px;
+}
+
 .postContent {
   display: flex;
   flex: 1;
@@ -98,6 +108,53 @@
 
 .postCardCompact .postContent {
   gap: 6px;
+}
+
+.reputationRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.postCardCompact .reputationRow {
+  gap: 6px;
+  font-size: 0.88rem;
+}
+
+.reputationIcon {
+  font-size: 1rem;
+}
+
+.reputationLabel {
+  font-weight: 600;
+}
+
+.reputationTime {
+  color: var(--muted-text, #657786);
+  font-weight: 500;
+}
+
+.reputationveraz {
+  color: #16a34a;
+}
+
+.reputationnoverificada {
+  color: #64748b;
+}
+
+.reputationdudosa {
+  color: #d97706;
+}
+
+.reputationfalsa {
+  color: #dc2626;
 }
 
 .postHeader {
