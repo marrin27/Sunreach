@@ -14,10 +14,6 @@
   --reputation-row-offset: calc(0.95rem * 1.2 + 8px);
 }
 
-.postCardHasReputation .avatar {
-  margin-top: var(--reputation-row-offset);
-}
-
 .postCardCompact.postCardHasReputation {
   --reputation-row-offset: calc(0.88rem * 1.2 + 6px);
 }
@@ -118,6 +114,11 @@
   gap: 8px;
 }
 
+.postContentHasReputation {
+  position: relative;
+  padding-top: var(--reputation-row-offset);
+}
+
 .postCardCompact .postContent {
   gap: 6px;
 }
@@ -133,6 +134,12 @@
   padding: 0;
   background: none;
   cursor: pointer;
+}
+
+.postContentHasReputation .reputationRow {
+  position: absolute;
+  top: 0;
+  left: 0;
 }
 
 .postCardCompact .reputationRow {

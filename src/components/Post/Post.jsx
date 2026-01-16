@@ -404,6 +404,12 @@ export default function Post({
   ]
     .filter(Boolean)
     .join(" ");
+  const postContentClassName = [
+    styles.postContent,
+    shouldShowReputation ? styles.postContentHasReputation : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <article
@@ -432,7 +438,7 @@ export default function Post({
           </span>
         )}
       </button>
-      <div className={styles.postContent}>
+      <div className={postContentClassName}>
         {shouldShowReputation ? (
           <button
             type="button"
