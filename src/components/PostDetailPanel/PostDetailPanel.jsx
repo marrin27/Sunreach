@@ -11,6 +11,7 @@ import PostActions from "../Post/PostActions/PostActions";
 import ReplyModal from "../ReplyModal/ReplyModal";
 import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
+import { getReputationState } from "../../shared/utils/reputation";
 import {
   getMediaValidationMessage,
   validateMediaFile,
@@ -1257,6 +1258,19 @@ useLayoutEffect(() => {
     const initials = (displayName || handle || "??").replace("@", "").slice(0, 2).toUpperCase();
     const timestampLabel = formatAbsoluteTime(p.postedAt);
     const mediaItems = buildInlineMediaItems(p, entryIndex);
+    const reputationState = getReputationState(p);
+    const reputationToneClass =
+      styles[`miniPostReputation${reputationState.status.replace("-", "")}`];
+    const reputationIconClassName = [
+      reputationState.icon,
+      styles.miniPostReputationIcon,
+      reputationToneClass,
+    ]
+      .filter(Boolean)
+      .join(" ");
+    const reputationLabelClassName = [styles.miniPostReputationLabel, reputationToneClass]
+      .filter(Boolean)
+      .join(" ");
 
     return (
       <section className={styles.miniPostBlock} aria-label="Contenido del post">
@@ -1280,6 +1294,15 @@ useLayoutEffect(() => {
           </button>
 
           <div className={styles.miniPostIdentity}>
+            <div className={styles.miniPostReputationRow}>
+              <i className={reputationIconClassName} aria-hidden="true"></i>
+              <span className={reputationLabelClassName}>{reputationState.label}</span>
+              {reputationState.updatedLabel ? (
+                <span className={styles.miniPostReputationTime}>
+                  · {reputationState.updatedLabel}
+                </span>
+              ) : null}
+            </div>
             <div className={styles.miniPostDisplayName}>{displayName}</div>
             <div className={styles.miniPostMetaRow}>
               {normalizedHandle ? (
