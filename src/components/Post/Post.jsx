@@ -4,6 +4,7 @@ import PostComments from "./PostComments/PostComments";
 import styles from "./Post.module.css";
 import TagChip from "../TagChip";
 import { formatAbsoluteTime } from "../../shared/utils/date";
+import { getReputationState } from "../../shared/utils/reputation";
 import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
@@ -340,6 +341,18 @@ export default function Post({
     visibleMediaItems.length > 1
       ? styles[`mediaGridCount${Math.min(visibleMediaItems.length, 4)}`]
       : "";
+  const reputationState = getReputationState(safePost);
+  const reputationToneClass = styles[`reputation${reputationState.status.replace("-", "")}`];
+  const reputationIconClassName = [
+    reputationState.icon,
+    styles.reputationIcon,
+    reputationToneClass,
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const reputationLabelClassName = [styles.reputationLabel, reputationToneClass]
+    .filter(Boolean)
+    .join(" ");
 
   const getPlaybackStateForMedia = (mediaId) =>
     mediaId && mediaPlaybackState[mediaId] ? mediaPlaybackState[mediaId] : undefined;
@@ -406,6 +419,13 @@ export default function Post({
         )}
       </button>
       <div className={styles.postContent}>
+        <div className={styles.reputationRow}>
+          <i className={reputationIconClassName} aria-hidden="true"></i>
+          <span className={reputationLabelClassName}>{reputationState.label}</span>
+          {reputationState.updatedLabel ? (
+            <span className={styles.reputationTime}>· {reputationState.updatedLabel}</span>
+          ) : null}
+        </div>
         <header className={styles.postHeader}>
           <button
             type="button"

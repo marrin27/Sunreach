@@ -1031,6 +1031,43 @@
   gap: 2px;
 }
 
+.miniPostReputationRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.miniPostReputationIcon {
+  font-size: 0.82rem;
+}
+
+.miniPostReputationLabel {
+  font-weight: 600;
+}
+
+.miniPostReputationTime {
+  color: var(--muted-text, #657786);
+  font-weight: 500;
+}
+
+.miniPostReputationveraz {
+  color: #16a34a;
+}
+
+.miniPostReputationnoverificada {
+  color: #64748b;
+}
+
+.miniPostReputationdudosa {
+  color: #d97706;
+}
+
+.miniPostReputationfalsa {
+  color: #dc2626;
+}
+
 .miniPostMetaRow {
   display: flex;
   align-items: center;
