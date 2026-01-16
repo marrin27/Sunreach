@@ -625,7 +625,6 @@ export default function Post({
             />
           ) : null}
         </div>
-      </div>
       {isMediaViewerOpen ? (
         <PostMediaViewer
           post={safePost}
