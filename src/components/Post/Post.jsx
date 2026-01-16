@@ -406,7 +406,6 @@ export default function Post({
     .join(" ");
   const postContentClassName = [
     styles.postContent,
-    shouldShowReputation ? styles.postContentHasReputation : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -419,6 +418,24 @@ export default function Post({
       role={isInteractive ? "button" : undefined}
       tabIndex={isInteractive ? 0 : undefined}
     >
+      {shouldShowReputation ? (
+          <div className={styles.reputationContainer}>
+          <button
+            type="button"
+            className={styles.reputationRow}
+            onMouseDown={(event) => event.stopPropagation()}
+            onClick={handleReputationClick}
+            aria-haspopup="dialog"
+          >
+            <i className={reputationIconClassName} aria-hidden="true"></i>
+            <span className={reputationLabelClassName}>{reputationState.label}</span>
+            {reputationState.updatedLabel ? (
+              <span className={styles.reputationTime}>· {reputationState.updatedLabel}</span>
+            ) : null}
+          </button>
+        </div>
+        ) : null}
+       <div className={styles.postBody}>
       <button
         type="button"
         className={`${styles.avatar} ${styles.avatarButton}`.trim()}
@@ -438,22 +455,9 @@ export default function Post({
           </span>
         )}
       </button>
+
       <div className={postContentClassName}>
-        {shouldShowReputation ? (
-          <button
-            type="button"
-            className={styles.reputationRow}
-            onMouseDown={(event) => event.stopPropagation()}
-            onClick={handleReputationClick}
-            aria-haspopup="dialog"
-          >
-            <i className={reputationIconClassName} aria-hidden="true"></i>
-            <span className={reputationLabelClassName}>{reputationState.label}</span>
-            {reputationState.updatedLabel ? (
-              <span className={styles.reputationTime}>· {reputationState.updatedLabel}</span>
-            ) : null}
-          </button>
-        ) : null}
+        
         <header className={styles.postHeader}>
             <button
               type="button"
@@ -631,7 +635,8 @@ export default function Post({
               variant={variant}
             />
           ) : null}
-        </div>
+             </div>
+    </div>
       {isMediaViewerOpen ? (
         <PostMediaViewer
           post={safePost}

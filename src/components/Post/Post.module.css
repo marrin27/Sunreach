@@ -12,6 +12,8 @@
 
 .postCardHasReputation {
   --reputation-row-offset: calc(0.95rem * 1.2 + 8px);
+  padding-top: 8px;   /* antes 24px */
+  gap: 6px;   
 }
 
 .postCardCompact.postCardHasReputation {
@@ -100,7 +102,12 @@
    ======================================== */
 .postBody {
   display: flex;
+  align-items: flex-start;
   gap: 18px;
+}
+
+.reputationContainer {
+  padding-left: 70px; /* 48 avatar + 18 gap */
 }
 
 .postCardCompact .postBody {
