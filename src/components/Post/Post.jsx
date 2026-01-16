@@ -399,6 +399,7 @@ export default function Post({
     isInteractive ? styles.postCardInteractive : "",
     isCompact ? styles.postCardCompact : "",
     showDivider ? "" : styles.postCardNoDivider,
+    shouldShowReputation ? styles.postCardHasReputation : "",
     className,
   ]
     .filter(Boolean)

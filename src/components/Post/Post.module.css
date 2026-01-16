@@ -10,6 +10,18 @@
   background-color: #fff;
 }
 
+.postCardHasReputation {
+  --reputation-row-offset: calc(0.95rem * 1.2 + 8px);
+}
+
+.postCardHasReputation .avatar {
+  margin-top: var(--reputation-row-offset);
+}
+
+.postCardCompact.postCardHasReputation {
+  --reputation-row-offset: calc(0.88rem * 1.2 + 6px);
+}
+
 .postCardCompact {
   gap: 10px;
   padding: 16px 18px;
@@ -116,6 +128,7 @@
   gap: 8px;
   font-size: 0.95rem;
   font-weight: 600;
+  line-height: 1.2;
   border: none;
   padding: 0;
   background: none;
