@@ -4,18 +4,26 @@ const STATUS_CONFIG = {
   veraz: {
     label: "Veraz",
     icon: "fa-solid fa-circle-check",
+    description:
+      "Esta noticia ha sido confirmada por el algoritmo de verificación y cuenta con evidencia consistente.",
   },
   "no-verificada": {
     label: "No verificada",
     icon: "fa-solid fa-circle-question",
+    description:
+      "Esta noticia aún no ha sido verificada por el algoritmo. Su confiabilidad está pendiente de revisión.",
   },
   dudosa: {
     label: "Dudosa",
     icon: "fa-solid fa-circle-exclamation",
+    description:
+      "Esta noticia carece de pruebas sólidas o las evidencias disponibles son de baja calidad.",
   },
   falsa: {
     label: "Falsa",
     icon: "fa-solid fa-circle-xmark",
+    description:
+      "Esta noticia ha sido desmentida por el algoritmo al detectar datos engañosos o falacias.",
   },
 };
 

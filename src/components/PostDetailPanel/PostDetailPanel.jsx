@@ -1686,6 +1686,7 @@ useLayoutEffect(() => {
                         showDivider
                         showTimestampDivider={false}
                         showTone={false}
+                        showReputation={false}
                         onMediaSelect={onMediaSelect}
                       />
                     )}
