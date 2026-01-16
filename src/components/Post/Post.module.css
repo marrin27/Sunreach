@@ -9,6 +9,14 @@
   background-color: #fff;
 }
 
+.postCardHasReputation {
+  --reputation-row-offset: calc(0.95rem * 1.2 + 8px);
+}
+
+.postCardCompact.postCardHasReputation {
+  --reputation-row-offset: calc(0.88rem * 1.2 + 6px);
+}
+
 .postCardCompact {
   gap: 14px;
   padding: 16px 18px;
@@ -96,8 +104,66 @@
   gap: 8px;
 }
 
+.postContentHasReputation {
+  position: relative;
+  padding-top: var(--reputation-row-offset);
+}
+
 .postCardCompact .postContent {
   gap: 6px;
+}
+
+.reputationRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.postContentHasReputation .reputationRow {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.postCardCompact .reputationRow {
+  gap: 6px;
+  font-size: 0.88rem;
+}
+
+.reputationIcon {
+  font-size: 1rem;
+}
+
+.reputationLabel {
+  font-weight: 600;
+}
+
+.reputationTime {
+  color: var(--muted-text, #657786);
+  font-weight: 500;
+}
+
+.reputationveraz {
+  color: #16a34a;
+}
+
+.reputationnoverificada {
+  color: #64748b;
+}
+
+.reputationdudosa {
+  color: #d97706;
+}
+
+.reputationfalsa {
+  color: #dc2626;
 }
 
 .postHeader {
