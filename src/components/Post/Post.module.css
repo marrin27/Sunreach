@@ -120,7 +120,6 @@
   padding: 0;
   background: none;
   cursor: pointer;
-  align-self: flex-start;
 }
 
 .postCardCompact .reputationRow {

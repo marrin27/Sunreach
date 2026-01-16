@@ -412,42 +412,42 @@ export default function Post({
       role={isInteractive ? "button" : undefined}
       tabIndex={isInteractive ? 0 : undefined}
     >
-      {shouldShowReputation ? (
-        <button
-          type="button"
-          className={styles.reputationRow}
-          onClick={handleReputationClick}
-          aria-haspopup="dialog"
-        >
-          <i className={reputationIconClassName} aria-hidden="true"></i>
-          <span className={reputationLabelClassName}>{reputationState.label}</span>
-          {reputationState.updatedLabel ? (
-            <span className={styles.reputationTime}>· {reputationState.updatedLabel}</span>
-          ) : null}
-        </button>
-      ) : null}
-      <div className={styles.postBody}>
-        <button
-          type="button"
-          className={`${styles.avatar} ${styles.avatarButton}`.trim()}
-          onClick={(event) => handleOpenProfile(event, resolvedProfile ?? safePost)}
-          aria-label={`Abrir perfil de ${resolvedDisplayName ?? "la cuenta"}`}
-        >
-          {authorAvatar ? (
-            <img
-              src={authorAvatar}
-              alt={`Avatar de ${resolvedDisplayName ?? resolvedHandle ?? "la cuenta"}`}
-              className={styles.avatarImage}
-              loading="lazy"
-            />
-          ) : (
-            <span className={styles.avatarInitials} aria-hidden="true">
-              {authorInitials}
-            </span>
-          )}
-        </button>
-        <div className={styles.postContent}>
-          <header className={styles.postHeader}>
+      <button
+        type="button"
+        className={`${styles.avatar} ${styles.avatarButton}`.trim()}
+        onClick={(event) => handleOpenProfile(event, resolvedProfile ?? safePost)}
+        aria-label={`Abrir perfil de ${resolvedDisplayName ?? "la cuenta"}`}
+      >
+        {authorAvatar ? (
+          <img
+            src={authorAvatar}
+            alt={`Avatar de ${resolvedDisplayName ?? resolvedHandle ?? "la cuenta"}`}
+            className={styles.avatarImage}
+            loading="lazy"
+          />
+        ) : (
+          <span className={styles.avatarInitials} aria-hidden="true">
+            {authorInitials}
+          </span>
+        )}
+      </button>
+      <div className={styles.postContent}>
+        {shouldShowReputation ? (
+          <button
+            type="button"
+            className={styles.reputationRow}
+            onMouseDown={(event) => event.stopPropagation()}
+            onClick={handleReputationClick}
+            aria-haspopup="dialog"
+          >
+            <i className={reputationIconClassName} aria-hidden="true"></i>
+            <span className={reputationLabelClassName}>{reputationState.label}</span>
+            {reputationState.updatedLabel ? (
+              <span className={styles.reputationTime}>· {reputationState.updatedLabel}</span>
+            ) : null}
+          </button>
+        ) : null}
+        <header className={styles.postHeader}>
             <button
               type="button"
               className={styles.authorButton}
@@ -467,8 +467,8 @@ export default function Post({
             {showTone && safePost.tone ? (
               <TagChip label={safePost.tone} variant="static" />
             ) : null}
-          </header>
-          <p className={styles.postText}>{safePost.text}</p>
+        </header>
+        <p className={styles.postText}>{safePost.text}</p>
         {showMedia && visibleMediaItems.length ? (
           <div
             className={`${styles.postMedia} ${
