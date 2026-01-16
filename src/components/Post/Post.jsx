@@ -592,46 +592,46 @@ export default function Post({
             <time dateTime={safePost.postedAt}>{formatAbsoluteTime(safePost.postedAt)}</time>
           </div>
         ) : null}
-        {showActions ? (
-          <PostActions
-            post={safePost}
-            stats={safePost.stats}
-            onReply={handleOpenReply}
-            replyActive={hasReplied}
-            variant={variant}
-            showEditShortcut={isCurrentUserPost && typeof onEditPost === "function"}
-            onEditPost={onEditPost}
-            {...postActionsProps}
-            {...(onOpenDiscussion
-              ? isCurrentUserPost
-                ? {}
-                : {
-                    showDiscussionShortcut: true,
-                    onOpenDiscussion: handleOpenReply,
-                  }
-              : {})}
-          />
-        ) : null}
-        {showComments ? (
-          <PostComments
-            comments={orderedComments ?? safePost.comments ?? []}
-            selectedCommentId={selectedCommentId}
-            selectedComment={selectedComment}
-            selectedReplies={selectedReplies}
-            onSelectComment={onSelectComment}
-            onReplySelect={onReplyTargetSelect}
-            onOpenProfile={onOpenProfile}
-            commentReactions={commentReactions}
-            replyReactions={replyReactions}
-            onCommentLike={onCommentLike}
-            onCommentDislike={onCommentDislike}
-            onReplyLike={onReplyLike}
-            onReplyDislike={onReplyDislike}
-            renderReactionButtons={renderReactionButtons}
-            variant={variant}
-          />
-        ) : null}
-      </div>
+          {showActions ? (
+            <PostActions
+              post={safePost}
+              stats={safePost.stats}
+              onReply={handleOpenReply}
+              replyActive={hasReplied}
+              variant={variant}
+              showEditShortcut={isCurrentUserPost && typeof onEditPost === "function"}
+              onEditPost={onEditPost}
+              {...postActionsProps}
+              {...(onOpenDiscussion
+                ? isCurrentUserPost
+                  ? {}
+                  : {
+                      showDiscussionShortcut: true,
+                      onOpenDiscussion: handleOpenReply,
+                    }
+                : {})}
+            />
+          ) : null}
+          {showComments ? (
+            <PostComments
+              comments={orderedComments ?? safePost.comments ?? []}
+              selectedCommentId={selectedCommentId}
+              selectedComment={selectedComment}
+              selectedReplies={selectedReplies}
+              onSelectComment={onSelectComment}
+              onReplySelect={onReplyTargetSelect}
+              onOpenProfile={onOpenProfile}
+              commentReactions={commentReactions}
+              replyReactions={replyReactions}
+              onCommentLike={onCommentLike}
+              onCommentDislike={onCommentDislike}
+              onReplyLike={onReplyLike}
+              onReplyDislike={onReplyDislike}
+              renderReactionButtons={renderReactionButtons}
+              variant={variant}
+            />
+          ) : null}
+        </div>
       {isMediaViewerOpen ? (
         <PostMediaViewer
           post={safePost}

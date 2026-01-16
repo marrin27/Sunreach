@@ -45,8 +45,9 @@ export function buildMockPosts(referenceDate = Date.now()) {
     ...hydrateProfileEntry(post),
     comments: Array.isArray(post.comments) ? post.comments.map(hydrateComment) : [],
     pages: Array.isArray(post.pages)
-      ? post.pages.map((page) => ({
+      ? post.pages.map((page, pageIndex) => ({
           ...page,
+          reputation: buildReputation(page, pageIndex),
           ...hydrateProfileEntry(page),
           comments: Array.isArray(page.comments) ? page.comments.map(hydrateComment) : [],
         }))
