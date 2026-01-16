@@ -4,6 +4,7 @@ import PostComments from "./PostComments/PostComments";
 import styles from "./Post.module.css";
 import TagChip from "../TagChip";
 import { formatAbsoluteTime } from "../../shared/utils/date";
+import { getReputationState } from "../../shared/utils/reputation";
 import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
@@ -12,6 +13,7 @@ import {
 import { PostMediaViewer } from "../PostMediaViewer";
 import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import ReplyModal from "../ReplyModal/ReplyModal";
+import ConfirmationDialog from "../ConfirmationDialog";
 
 // Genera un avatar determinista basado en el identificador del perfil cuando no
 // existe una imagen asociada en los datos simulados.
@@ -44,6 +46,7 @@ export default function Post({
   showRelativeTime = true,
   showPageCountTag = true,
   pageTagLabel = null,
+  showReputation = true,
   className = "",
   onOpenReply,
   onOpenProfile,
@@ -89,6 +92,7 @@ export default function Post({
   const [mediaPlaybackState, setMediaPlaybackState] = useState({});
   const [isReplyModalOpen, setIsReplyModalOpen] = useState(false);
   const [hasReplied, setHasReplied] = useState(false);
+  const [isReputationDialogOpen, setIsReputationDialogOpen] = useState(false);
   // Normalizamos el contenido del avatar para que soporte imágenes reales y
   // conserve las iniciales como alternativa accesible.
   const authorInitials =
@@ -290,6 +294,15 @@ export default function Post({
     setHasReplied(true);
   };
 
+  const handleReputationClick = (event) => {
+    event?.stopPropagation();
+    setIsReputationDialogOpen(true);
+  };
+
+  const handleCloseReputationDialog = () => {
+    setIsReputationDialogOpen(false);
+  };
+
   const handleNavigateMedia = (direction) => {
     setActiveMediaIndex((current) => {
       if (!sharedMediaItems.length) return current;
@@ -340,6 +353,19 @@ export default function Post({
     visibleMediaItems.length > 1
       ? styles[`mediaGridCount${Math.min(visibleMediaItems.length, 4)}`]
       : "";
+  const reputationState = getReputationState(safePost);
+  const reputationToneClass = styles[`reputation${reputationState.status.replace("-", "")}`];
+  const shouldShowReputation = showReputation && !safePost?.isPage;
+  const reputationIconClassName = [
+    reputationState.icon,
+    styles.reputationIcon,
+    reputationToneClass,
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const reputationLabelClassName = [styles.reputationLabel, reputationToneClass]
+    .filter(Boolean)
+    .join(" ");
 
   const getPlaybackStateForMedia = (mediaId) =>
     mediaId && mediaPlaybackState[mediaId] ? mediaPlaybackState[mediaId] : undefined;
@@ -373,6 +399,7 @@ export default function Post({
     isInteractive ? styles.postCardInteractive : "",
     isCompact ? styles.postCardCompact : "",
     showDivider ? "" : styles.postCardNoDivider,
+    shouldShowReputation ? styles.postCardHasReputation : "",
     className,
   ]
     .filter(Boolean)
@@ -406,26 +433,41 @@ export default function Post({
         )}
       </button>
       <div className={styles.postContent}>
-        <header className={styles.postHeader}>
+        {shouldShowReputation ? (
           <button
             type="button"
-            className={styles.authorButton}
-            onClick={(event) => handleOpenProfile(event, resolvedProfile ?? safePost)}
-            aria-label={`Abrir perfil de ${resolvedDisplayName ?? resolvedHandle ?? "la cuenta"}`}
+            className={styles.reputationRow}
+            onMouseDown={(event) => event.stopPropagation()}
+            onClick={handleReputationClick}
+            aria-haspopup="dialog"
           >
-            <span className={styles.displayName}>{resolvedDisplayName}</span>
-            <span className={styles.handle}>{resolvedHandle}</span>
+            <i className={reputationIconClassName} aria-hidden="true"></i>
+            <span className={reputationLabelClassName}>{reputationState.label}</span>
+            {reputationState.updatedLabel ? (
+              <span className={styles.reputationTime}>· {reputationState.updatedLabel}</span>
+            ) : null}
           </button>
-          {showRelativeTime && safePost.time ? (
-            <span className={styles.time}>· {safePost.time}</span>
-          ) : null}
-          {pageTagLabel ? <TagChip label={pageTagLabel} variant="static" /> : null}
-          {showPageCountTag && !pageTagLabel && pageCount > 0 ? (
-            <TagChip label={`+${pageCount}`} variant="static" />
-          ) : null}
-          {showTone && safePost.tone ? (
-            <TagChip label={safePost.tone} variant="static" />
-          ) : null}
+        ) : null}
+        <header className={styles.postHeader}>
+            <button
+              type="button"
+              className={styles.authorButton}
+              onClick={(event) => handleOpenProfile(event, resolvedProfile ?? safePost)}
+              aria-label={`Abrir perfil de ${resolvedDisplayName ?? resolvedHandle ?? "la cuenta"}`}
+            >
+              <span className={styles.displayName}>{resolvedDisplayName}</span>
+              <span className={styles.handle}>{resolvedHandle}</span>
+            </button>
+            {showRelativeTime && safePost.time ? (
+              <span className={styles.time}>· {safePost.time}</span>
+            ) : null}
+            {pageTagLabel ? <TagChip label={pageTagLabel} variant="static" /> : null}
+            {showPageCountTag && !pageTagLabel && pageCount > 0 ? (
+              <TagChip label={`+${pageCount}`} variant="static" />
+            ) : null}
+            {showTone && safePost.tone ? (
+              <TagChip label={safePost.tone} variant="static" />
+            ) : null}
         </header>
         <p className={styles.postText}>{safePost.text}</p>
         {showMedia && visibleMediaItems.length ? (
@@ -607,6 +649,13 @@ export default function Post({
         onSubmit={handleReplySubmit}
         onOpenProfile={handleOpenProfile}
         post={safePost}
+      />
+      <ConfirmationDialog
+        isOpen={isReputationDialogOpen}
+        title={`Confiabilidad: ${reputationState.label}`}
+        description={reputationState.description}
+        closeLabel="Cerrar"
+        onClose={handleCloseReputationDialog}
       />
     </article>
   );
