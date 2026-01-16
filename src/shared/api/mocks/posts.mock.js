@@ -6,6 +6,27 @@ export function buildMockPosts(referenceDate = Date.now()) {
   const minutesAgo = (value) => new Date(referenceTime - value * 60 * 1000).toISOString();
   const hoursAgo = (value) => new Date(referenceTime - value * 60 * 60 * 1000).toISOString();
   const daysAgo = (value) => new Date(referenceTime - value * 24 * 60 * 60 * 1000).toISOString();
+  const reputationStates = ["veraz", "no-verificada", "dudosa", "falsa"];
+
+  const buildReputation = (post, index = 0) => {
+    if (!post) return { status: "no-verificada", updatedAt: null };
+
+    const rawStatus =
+      post.reputation?.status ??
+      post.reputationStatus ??
+      post.trustStatus ??
+      reputationStates[index % reputationStates.length];
+    const status = reputationStates.includes(rawStatus) ? rawStatus : "no-verificada";
+    const updatedAt =
+      status === "no-verificada"
+        ? null
+        : post.reputation?.updatedAt ?? post.reputationUpdatedAt ?? hoursAgo(6 + index * 3);
+
+    return {
+      status,
+      updatedAt,
+    };
+  };
 
   const hydrateReply = (reply) => ({
     ...reply,
@@ -18,8 +39,9 @@ export function buildMockPosts(referenceDate = Date.now()) {
     replies: Array.isArray(comment.replies) ? comment.replies.map(hydrateReply) : [],
   });
 
-  const hydratePost = (post) => ({
+  const hydratePost = (post, index = 0) => ({
     ...post,
+    reputation: buildReputation(post, index),
     ...hydrateProfileEntry(post),
     comments: Array.isArray(post.comments) ? post.comments.map(hydrateComment) : [],
     pages: Array.isArray(post.pages)
