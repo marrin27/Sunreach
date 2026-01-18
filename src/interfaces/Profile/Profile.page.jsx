@@ -1141,6 +1141,23 @@ export default function ProfilePage({
                             </ul>
                           </div>
                         ) : null}
+
+                        <div className={styles.reputationSection}>
+                          <span className={styles.reputationLabel}>Reputación</span>
+                          <div className={styles.reputationRow}>
+                            <input
+                              type="range"
+                              min="0"
+                              max="120"
+                              value={reputationValue}
+                              readOnly
+                              aria-label="Nivel de reputación"
+                              aria-readonly="true"
+                              className={styles.reputationBar}
+                            />
+                            <span className={styles.reputationValue}>{reputationValue}</span>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </header>
