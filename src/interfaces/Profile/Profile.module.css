@@ -386,7 +386,8 @@
 
 .reputationButton:hover .reputationLabel,
 .reputationButton:focus-visible .reputationLabel {
-  color: #2563eb;
+  /* Mantiene el label "Reputación" neutro incluso en hover/focus. */
+  color: var(--muted-text, #657786);
 }
 
 .reputationButton:hover .reputationValue,
@@ -426,7 +427,17 @@
   height: 6px;
   border-radius: 999px;
   background-color: rgba(15, 23, 42, 0.12);
-  background-image: linear-gradient(90deg, #f87171 0%, #fbbf24 48%, #22c55e 100%);
+  /*
+   * Degradado más "lento": el verde (mejor reputación) tarda más en aparecer,
+   * haciendo la transición menos brusca.
+   */
+  background-image: linear-gradient(
+    90deg,
+    #f87171 0%,
+    #f87171 28%,
+    #fbbf24 68%,
+    #22c55e 100%
+  );
   background-repeat: no-repeat;
   background-size: var(--reputation-progress, 0%) 100%;
   pointer-events: none;
@@ -440,18 +451,21 @@
 
 .reputationBar::-webkit-slider-thumb {
   appearance: none;
-  width: 4px;
-  height: 14px;
+  /* Thumb circular pequeño y centrado */
+  width: 10px;
+  height: 10px;
   border-radius: 999px;
-  background-color: #1f2937;
+  background-color: #111827;
   box-shadow: 0 3px 6px rgba(15, 23, 42, 0.25);
+  margin-top: -2px; /* Centra el círculo respecto al track de 6px */
 }
 
 .reputationBar::-moz-range-thumb {
-  width: 4px;
-  height: 14px;
+  /* Thumb circular pequeño y centrado */
+  width: 10px;
+  height: 10px;
   border-radius: 999px;
-  background-color: #1f2937;
+  background-color: #111827;
   box-shadow: 0 3px 6px rgba(15, 23, 42, 0.25);
 }
 
@@ -464,7 +478,13 @@
 .reputationBar::-moz-range-progress {
   height: 6px;
   border-radius: 999px;
-  background-image: linear-gradient(90deg, #f87171 0%, #fbbf24 48%, #22c55e 100%);
+  background-image: linear-gradient(
+    90deg,
+    #f87171 0%,
+    #f87171 28%,
+    #fbbf24 68%,
+    #22c55e 100%
+  );
 }
 
 .reputationValue {
