@@ -373,6 +373,23 @@
   gap: 10px;
 }
 
+.reputationButton {
+  border: none;
+  background: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reputationButton:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
 .reputationLabel {
   font-size: 0.8rem;
   font-weight: 600;
@@ -384,40 +401,57 @@
 .reputationRow {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .reputationBar {
   flex: 1;
+  max-width: 280px;
   appearance: none;
-  height: 10px;
+  height: 6px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #f87171 0%, #fbbf24 48%, #22c55e 100%);
+  background-color: rgba(15, 23, 42, 0.12);
+  background-image: linear-gradient(90deg, #f87171 0%, #fbbf24 48%, #22c55e 100%);
+  background-repeat: no-repeat;
+  background-size: var(--reputation-progress, 0%) 100%;
+  pointer-events: none;
+}
+
+.reputationBar::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: inherit;
 }
 
 .reputationBar::-webkit-slider-thumb {
   appearance: none;
-  width: 18px;
-  height: 18px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   border: 2px solid #ffffff;
-  background-color: #0f172a;
-  box-shadow: 0 6px 12px rgba(15, 23, 42, 0.3);
+  background-color: #1f2937;
+  box-shadow: 0 3px 6px rgba(15, 23, 42, 0.25);
 }
 
 .reputationBar::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   border: 2px solid #ffffff;
-  background-color: #0f172a;
-  box-shadow: 0 6px 12px rgba(15, 23, 42, 0.3);
+  background-color: #1f2937;
+  box-shadow: 0 3px 6px rgba(15, 23, 42, 0.25);
 }
 
 .reputationBar::-moz-range-track {
-  height: 10px;
+  height: 6px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #f87171 0%, #fbbf24 48%, #22c55e 100%);
+  background-color: rgba(15, 23, 42, 0.12);
+}
+
+.reputationBar::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background-image: linear-gradient(90deg, #f87171 0%, #fbbf24 48%, #22c55e 100%);
 }
 
 .reputationValue {

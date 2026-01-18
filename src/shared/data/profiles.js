@@ -36,6 +36,7 @@ export const PROFILE_DATASET = {
       "Coordinación de voluntariado para las elecciones municipales 2023",
       "Premio Laboratorio de Periodismo Ciudadano",
     ],
+    tags: ["Guardias verificadas", "Alertas urbanas", "Coberturas ciudadanas"],
     mutualConnections: [
       {
         id: "agenciaglobal",

@@ -114,6 +114,7 @@ export default function ProfilePage({
     120,
     Math.max(0, Number(profile?.reputation ?? 0))
   );
+  const reputationPercent = `${Math.round((reputationValue / 120) * 100)}%`;
 
   // Control del modal de edición.
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -143,6 +144,7 @@ export default function ProfilePage({
   );
   const notificationsPreferenceRef = useRef(profileNotificationsEnabled);
   const [isUnfollowConfirmOpen, setIsUnfollowConfirmOpen] = useState(false);
+  const [isReputationDialogOpen, setIsReputationDialogOpen] = useState(false);
 
   // Alterna el estado de seguir/dejar de seguir con confirmación opcional
   const handleToggleFollow = useCallback(() => {
@@ -171,6 +173,15 @@ export default function ProfilePage({
     if (!isFollowing) return;
     setNotificationsEnabled((prev) => !prev);
   }, [isFollowing]);
+
+  const handleOpenReputationDialog = useCallback((event) => {
+    event?.stopPropagation();
+    setIsReputationDialogOpen(true);
+  }, []);
+
+  const handleCloseReputationDialog = useCallback(() => {
+    setIsReputationDialogOpen(false);
+  }, []);
 
 
   // Referencias ocultas a los inputs file para emular el comportamiento de
@@ -1085,6 +1096,31 @@ export default function ProfilePage({
                           </button>
                         </div>
 
+                        <div className={styles.reputationSection}>
+                          <button
+                            type="button"
+                            className={styles.reputationButton}
+                            onClick={handleOpenReputationDialog}
+                            aria-haspopup="dialog"
+                          >
+                            <span className={styles.reputationLabel}>Reputación</span>
+                            <div className={styles.reputationRow}>
+                              <input
+                                type="range"
+                                min="0"
+                                max="120"
+                                value={reputationValue}
+                                readOnly
+                                aria-label="Nivel de reputación"
+                                aria-readonly="true"
+                                className={styles.reputationBar}
+                                style={{ "--reputation-progress": reputationPercent }}
+                              />
+                              <span className={styles.reputationValue}>{reputationValue}</span>
+                            </div>
+                          </button>
+                        </div>
+
                         {hasProfileTags ? (
                           <div className={styles.tagSection}>
                             <span className={styles.tagSectionLabel}>Coberturas destacadas</span>
@@ -1524,6 +1560,13 @@ export default function ProfilePage({
         cancelLabel="Cancelar"
         onCancel={handleCancelUnfollow}
         onConfirm={handleConfirmUnfollow}
+      />
+      <ConfirmationDialog
+        isOpen={isReputationDialogOpen}
+        title="Reputación del usuario"
+        description="La reputación va de 0 a 120. Un valor bajo indica noticias falsas o de mala calidad, mientras que un valor alto indica noticias fiables y de buena calidad."
+        closeLabel="Cerrar"
+        onClose={handleCloseReputationDialog}
       />
     </div>
   );
