@@ -31,10 +31,12 @@ export const PROFILE_DATASET = {
       posts: 2154,
       highlights: 33,
     },
+    reputation: 92,
     highlights: [
       "Coordinación de voluntariado para las elecciones municipales 2023",
       "Premio Laboratorio de Periodismo Ciudadano",
     ],
+    tags: ["Guardias verificadas", "Alertas urbanas", "Coberturas ciudadanas"],
     mutualConnections: [
       {
         id: "agenciaglobal",
@@ -197,6 +199,7 @@ export const PROFILE_DATASET = {
       posts: 3402,
       highlights: 56,
     },
+    reputation: 108,
     highlights: [
       "Ganadora del premio Redacciones Conectadas 2023",
       "Enlace permanente con 28 corresponsales ciudadanos",
@@ -623,6 +626,7 @@ export const PROFILE_DATASET = {
       posts: 2860,
       highlights: 41,
     },
+    reputation: 78,
     highlights: [
       "Cobertura premiada del Gran Premio de Singapur 2023",
       "Podcast semanal de ingeniería aplicada al deporte",
@@ -737,6 +741,7 @@ export const PROFILE_DATASET = {
       posts: 1234,
       highlights: 12,
     },
+    reputation: 64,
     highlights: [
       "Sistema comunitario de alertas cruzadas con Metro Bilbao",
       "Canal de emergencias vecinales con respuesta media de 6 minutos",
@@ -827,6 +832,7 @@ export const PROFILE_DATASET = {
       posts: 842,
       highlights: 18,
     },
+    reputation: 83,
     highlights: [
       "Mapa accesible premiado por la Junta de Andalucía",
       "Red de informantes ciudadanos en 11 distritos",
@@ -917,6 +923,7 @@ export const PROFILE_DATASET = {
       posts: 1680,
       highlights: 27,
     },
+    reputation: 88,
     highlights: [
       "Cadena solidaria frente al temporal Hortensia",
       "Mapa interactivo de refugios climáticos comunitarios",
@@ -1080,6 +1087,7 @@ export function getProfileByHandle(handle, fallbackProfile = {}) {
       posts: fallbackProfile.stats?.posts ?? 0,
       highlights: fallbackProfile.stats?.highlights ?? 0,
     },
+    reputation: fallbackProfile.reputation ?? 0,
     highlights: fallbackProfile.highlights || [],
     mutualConnections: fallbackProfile.mutualConnections || [],
     recommendedProfiles: fallbackProfile.recommendedProfiles || [],
