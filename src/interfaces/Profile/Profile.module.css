@@ -389,6 +389,11 @@
   color: #2563eb;
 }
 
+.reputationButton:hover .reputationValue,
+.reputationButton:focus-visible .reputationValue {
+  color: #2563eb;
+}
+
 .reputationButton:hover .reputationBar,
 .reputationButton:focus-visible .reputationBar {
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
@@ -435,8 +440,8 @@
 
 .reputationBar::-webkit-slider-thumb {
   appearance: none;
-  width: 14px;
-  height: 6px;
+  width: 6px;
+  height: 14px;
   border-radius: 999px;
   border: 1px solid #ffffff;
   background-color: #1f2937;
@@ -444,8 +449,8 @@
 }
 
 .reputationBar::-moz-range-thumb {
-  width: 14px;
-  height: 6px;
+  width: 6px;
+  height: 14px;
   border-radius: 999px;
   border: 1px solid #ffffff;
   background-color: #1f2937;
