@@ -114,7 +114,15 @@ export default function ProfilePage({
     120,
     Math.max(0, Number(profile?.reputation ?? 0))
   );
-  const reputationPercent = `${Math.round((reputationValue / 120) * 100)}%`;
+  // Reputación normalizada respecto al máximo (120).
+  // Necesitamos:
+  // - un porcentaje (0..100%) para recortar visualmente el tramo pintado.
+  // - una fracción (0..1) para que Firefox pueda mantener el degradado “calibrado” a 0..120
+  //   aunque el ::-moz-range-progress solo mida hasta el thumb (evita que el degradado se comprima).
+  const reputationFrac = Math.min(1, Math.max(0, reputationValue / 120));
+  // Evita divisiones por 0 en CSS (Firefox) cuando el valor es 0.
+  const reputationFracSafe = reputationFrac === 0 ? 0.001 : reputationFrac;
+  const reputationPercent = `${Math.round(reputationFrac * 100)}%`;
 
   // Control del modal de edición.
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -1114,7 +1122,10 @@ export default function ProfilePage({
                                 aria-label="Nivel de reputación"
                                 aria-readonly="true"
                                 className={styles.reputationBar}
-                                style={{ "--reputation-progress": reputationPercent }}
+                                style={{
+                                  "--reputation-progress": reputationPercent,
+                                  "--reputation-frac": reputationFracSafe,
+                                }}
                               />
                               <span className={styles.reputationValue}>{reputationValue}</span>
                             </div>
