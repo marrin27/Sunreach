@@ -143,6 +143,16 @@
   cursor: pointer;
 }
 
+.reputationRow:hover .reputationLabel,
+.reputationRow:focus-visible .reputationLabel {
+  text-decoration: underline;
+}
+
+.reputationRow:hover .reputationTime,
+.reputationRow:focus-visible .reputationTime {
+  text-decoration: underline;
+}
+
 .postContentHasReputation .reputationRow {
   position: absolute;
   top: 0;

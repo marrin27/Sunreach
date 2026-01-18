@@ -13,14 +13,6 @@
   min-height: 0;
 }
 
-.stickyActions {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-
 /* El buscador queda pegado a las tarjetas del panel lateral. */
 .asideSearch {
   margin-bottom: 0;
@@ -95,6 +87,10 @@
 .headerHandle {
   color: var(--muted-text);
   font-size: 0.9rem;
+}
+
+.headerSearchButton {
+  margin-left: auto;
 }
 
 .profileHero {
@@ -371,86 +367,113 @@
   color: var(--muted-text, #657786);
 }
 
-/* Herramientas adheridas justo debajo de la cabecera resumida. */
-.profileTools {
-  /*
-   * La bandeja de herramientas queda inmediatamente después de la barra de
-   * título reutilizando la altura declarada para mantener una separación fija.
-   */
-  top: auto;
-  z-index: 3;
+.reputationSection {
   display: flex;
   flex-direction: column;
-  gap: 0;
-  background-color: rgba(255, 255, 255, 0.97);
-  backdrop-filter: none;
+  gap: 10px;
 }
 
-.searchRow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 16px 24px;
-  border-bottom: 1px solid var(--border-color);
-  position: relative;
-}
-
-.searchField {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 16px;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background-color: rgba(15, 23, 42, 0.06);
-  color: var(--muted-text);
-  min-width: 0;
-  flex: 1;
-  max-width: none;
-  transition: border-color 0.2s ease, background-color 0.2s ease,
-    box-shadow 0.2s ease;
-  
-}
-
-.searchField input {
+.reputationButton {
   border: none;
   background: none;
   padding: 0;
-  color: inherit;
-  font: inherit;
-  width: 100%;
-}
-
-.searchField input:focus {
-  outline: none;
-}
-
-.searchField:focus-within {
-  background-color: #ffffff;
-  border-color: rgba(37, 99, 235, 0.35);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-}
-
-.filterButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 1px solid transparent;
-  background-color: rgba(15, 23, 42, 0.08);
-  color: var(--secondary-color);
+  text-align: left;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease,
-    color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.filterButton:hover,
-.filterButton:focus-visible {
-  background-color: #ffffff; /* Fondo blanco solicitado para los filtros interactivos */
-  border: 1px solid #2563eb; /* Borde azul corporativo que sustituye al contorno translúcido anterior */
-  outline: none;
+.reputationButton:hover .reputationLabel,
+.reputationButton:focus-visible .reputationLabel {
+  color: #2563eb;
+}
+
+.reputationButton:hover .reputationValue,
+.reputationButton:focus-visible .reputationValue {
+  color: #2563eb;
+}
+
+.reputationButton:hover .reputationBar,
+.reputationButton:focus-visible .reputationBar {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.reputationButton:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.reputationLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-text, #657786);
+}
+
+.reputationRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.reputationBar {
+  flex: 1;
+  max-width: 360px;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background-color: rgba(15, 23, 42, 0.12);
+  background-image: linear-gradient(90deg, #f87171 0%, #fbbf24 48%, #22c55e 100%);
+  background-repeat: no-repeat;
+  background-size: var(--reputation-progress, 0%) 100%;
+  pointer-events: none;
+}
+
+.reputationBar::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: inherit;
+}
+
+.reputationBar::-webkit-slider-thumb {
+  appearance: none;
+  width: 6px;
+  height: 14px;
+  border-radius: 999px;
+  border: 1px solid #ffffff;
+  background-color: #1f2937;
+  box-shadow: 0 3px 6px rgba(15, 23, 42, 0.25);
+}
+
+.reputationBar::-moz-range-thumb {
+  width: 6px;
+  height: 14px;
+  border-radius: 999px;
+  border: 1px solid #ffffff;
+  background-color: #1f2937;
+  box-shadow: 0 3px 6px rgba(15, 23, 42, 0.25);
+}
+
+.reputationBar::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background-color: rgba(15, 23, 42, 0.12);
+}
+
+.reputationBar::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background-image: linear-gradient(90deg, #f87171 0%, #fbbf24 48%, #22c55e 100%);
+}
+
+.reputationValue {
+  min-width: 32px;
+  text-align: right;
+  font-weight: 700;
+  color: #0f172a;
 }
 
 .timelineSection {
@@ -635,14 +658,6 @@
 
   .profileSummary {
     padding: 0 20px 24px;
-  }
-
-  .searchRow {
-    padding: 14px 16px;
-  }
-
-  .filterTabs {
-    padding: 0 16px 10px;
   }
 
   .timelineSection {

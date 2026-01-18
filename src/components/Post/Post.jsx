@@ -295,6 +295,7 @@ export default function Post({
   };
 
   const handleReputationClick = (event) => {
+    event?.preventDefault();
     event?.stopPropagation();
     setIsReputationDialogOpen(true);
   };
@@ -425,6 +426,7 @@ export default function Post({
             className={styles.reputationRow}
             onMouseDown={(event) => event.stopPropagation()}
             onClick={handleReputationClick}
+            onKeyDown={(event) => event.stopPropagation()}
             aria-haspopup="dialog"
           >
             <i className={reputationIconClassName} aria-hidden="true"></i>

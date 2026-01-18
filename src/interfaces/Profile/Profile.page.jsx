@@ -78,34 +78,12 @@ export default function ProfilePage({
   const didRestoreScrollRef = useRef(false);
   const didRememberRef = useRef(false);
   const didHydrateSelectedPostRef = useRef(false);
-  const [searchValue, setSearchValue] = useState("");
   // Identificador de la publicación cuyo detalle se está consultando dentro del perfil.
   const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
   const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
   // Determina si se ha abierto el panel de detalle para condicionar los efectos
   // del scroll y ocultar el timeline cuando la conversación toma el control.
   const isDetailOpen = selectedPostId != null;
-  const actionsRef = useRef(null);
-  const [actionsShouldStick, setActionsShouldStick] = useState(false);
-
-  useEffect(() => {
-  const node = actionsRef.current;
-  if (!node) return;
-
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      // Si NO es visible → activamos modo sticky
-      setActionsShouldStick(!entry.isIntersecting);
-    },
-    {
-      root: scrollContainerRef.current,
-      threshold: 0,
-    }
-  );
-
-  observer.observe(node);
-  return () => observer.disconnect();
-}, []);
 
   // Normalizamos el identificador para garantizar que todas las rutas internas
   // utilizan el mismo formato de manejos (con @ y en minúsculas).
@@ -132,6 +110,11 @@ export default function ProfilePage({
   const profileDisplayName = profile?.displayName ?? "este perfil";
   const profileInitialFollowing = profile?.isFollowing ?? false;
   const profileNotificationsEnabled = profile?.notificationsEnabled ?? false;
+  const reputationValue = Math.min(
+    120,
+    Math.max(0, Number(profile?.reputation ?? 0))
+  );
+  const reputationPercent = `${Math.round((reputationValue / 120) * 100)}%`;
 
   // Control del modal de edición.
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -161,6 +144,7 @@ export default function ProfilePage({
   );
   const notificationsPreferenceRef = useRef(profileNotificationsEnabled);
   const [isUnfollowConfirmOpen, setIsUnfollowConfirmOpen] = useState(false);
+  const [isReputationDialogOpen, setIsReputationDialogOpen] = useState(false);
 
   // Alterna el estado de seguir/dejar de seguir con confirmación opcional
   const handleToggleFollow = useCallback(() => {
@@ -189,6 +173,15 @@ export default function ProfilePage({
     if (!isFollowing) return;
     setNotificationsEnabled((prev) => !prev);
   }, [isFollowing]);
+
+  const handleOpenReputationDialog = useCallback((event) => {
+    event?.stopPropagation();
+    setIsReputationDialogOpen(true);
+  }, []);
+
+  const handleCloseReputationDialog = useCallback(() => {
+    setIsReputationDialogOpen(false);
+  }, []);
 
 
   // Referencias ocultas a los inputs file para emular el comportamiento de
@@ -950,70 +943,12 @@ export default function ProfilePage({
                       <span className={styles.headerHandle}>{profile.handle}</span>
                     </div>
 
-                    {actionsShouldStick && (
-                    <div className={styles.stickyActions}>
-                          {isProfileNavActive ? (
-                            <button
-                              type="button"
-                              className={styles.editProfileButton}
-                              onClick={handleOpenEditModal}
-                            >
-                              <i className="fa-solid fa-pen" aria-hidden="true"></i> Editar perfil
-                            </button>
-                          ) : (
-                            <>
-                              <button
-                                type="button"
-                                className={styles.iconButton}
-                                aria-label="Activar notificaciones del perfil"
-                                title="Notificar nuevas publicaciones"
-                                onClick={handleToggleNotifications}
-                                data-active={notificationsEnabled}
-                              >
-                                <i
-                                  className={`fa-solid ${
-                                    notificationsEnabled ? "fa-bell" : "fa-bell-slash"
-                                  }`}
-                                  aria-hidden="true"
-                                ></i>
-                              </button>
-
-                              <button
-                                type="button"
-                                className={styles.followButton}
-                                onClick={handleToggleFollow}
-                                data-following={isFollowing}
-                                aria-label={
-                                  isFollowing
-                                    ? `Dejar de seguir a ${profileDisplayName}`
-                                    : `Seguir a ${profileDisplayName}`
-                                }
-                              >
-                                {/* Etiqueta dinámica que muestra "Siguiendo" por defecto y "Dejar de seguir" al interactuar. */}
-                                <span
-                                  className={styles.followButtonLabelDefault}
-                                  aria-hidden="true"
-                                >
-                                  {isFollowing ? "Siguiendo" : "Seguir"}
-                                </span>
-                                {isFollowing ? (
-                                  <span
-                                    className={styles.followButtonLabelHover}
-                                    aria-hidden="true"
-                                  >
-                                    Dejar de seguir
-                                  </span>
-                                ) : null}
-                                <span className={avatarIndicatorStyles.visuallyHidden}>
-                                  {isFollowing
-                                    ? `Dejar de seguir a ${profileDisplayName}`
-                                    : `Seguir a ${profileDisplayName}`}
-                                </span>
-                              </button>
-                            </>
-                          )}
-                        </div>
-                  )}
+                    <IconButton
+                      className={styles.headerSearchButton}
+                      icon="fa-solid fa-magnifying-glass"
+                      label="Buscar en el perfil"
+                      onClick={() => {}}
+                    />
                   </header>
 
                   <header className={styles.profileHero}>
@@ -1027,7 +962,7 @@ export default function ProfilePage({
                     </div>
 
                     <div className={styles.profileSummary}>
-                      <div className={styles.summaryHeader} ref={actionsRef}>
+                      <div className={styles.summaryHeader}>
                         <div className={styles.avatarContainer}>
                           {profile.avatarUrl ? (
                             <img
@@ -1161,6 +1096,31 @@ export default function ProfilePage({
                           </button>
                         </div>
 
+                        <div className={styles.reputationSection}>
+                          <button
+                            type="button"
+                            className={styles.reputationButton}
+                            onClick={handleOpenReputationDialog}
+                            aria-haspopup="dialog"
+                          >
+                            <span className={styles.reputationLabel}>Reputación</span>
+                            <div className={styles.reputationRow}>
+                              <input
+                                type="range"
+                                min="0"
+                                max="120"
+                                value={reputationValue}
+                                readOnly
+                                aria-label="Nivel de reputación"
+                                aria-readonly="true"
+                                className={styles.reputationBar}
+                                style={{ "--reputation-progress": reputationPercent }}
+                              />
+                              <span className={styles.reputationValue}>{reputationValue}</span>
+                            </div>
+                          </button>
+                        </div>
+
                         {hasProfileTags ? (
                           <div className={styles.tagSection}>
                             <span className={styles.tagSectionLabel}>Coberturas destacadas</span>
@@ -1184,39 +1144,6 @@ export default function ProfilePage({
                       </div>
                     </div>
                   </header>
-
-                  {/*
-                   * Bloque fijo que replica la fila de búsqueda y filtros de Explorar.
-                   * Se mantiene adherido al borde superior para conservar el contexto
-                   * cuando la cronología es extensa.
-                   */}
-                  <div className={styles.profileTools} aria-label="Herramientas del perfil">
-                    <form
-                      className={styles.searchRow}
-                      role="search"
-                      onSubmit={(event) => event.preventDefault()}
-                    >
-                      <button
-                        type="button"
-                        className={styles.filterButton}
-                        aria-label="Abrir filtros avanzados"
-                        title="Filtros (próximamente)"
-                      >
-                        <i className="fa-solid fa-sliders" aria-hidden="true"></i>
-                      </button>
-                      <label className={styles.searchField}>
-                        <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                        <input
-                          type="search"
-                          value={searchValue}
-                          maxLength={LIMITS.searchMaxLength}
-                          onChange={(event) => setSearchValue(event.target.value)}
-                          placeholder="Buscar en las publicaciones"
-                          aria-label="Buscar en las publicaciones de este perfil"
-                        />
-                      </label>
-                    </form>
-                  </div>
                   <div className={styles.timelineSection}>
                     {timelineEntries.length > 0 ? (
                       timelineEntries.map((entry) => (
@@ -1616,6 +1543,13 @@ export default function ProfilePage({
         cancelLabel="Cancelar"
         onCancel={handleCancelUnfollow}
         onConfirm={handleConfirmUnfollow}
+      />
+      <ConfirmationDialog
+        isOpen={isReputationDialogOpen}
+        title="Reputación del usuario"
+        description="La reputación va de 0 a 120. Un valor bajo indica noticias falsas o de mala calidad, mientras que un valor alto indica noticias fiables y de buena calidad."
+        closeLabel="Cerrar"
+        onClose={handleCloseReputationDialog}
       />
     </div>
   );
