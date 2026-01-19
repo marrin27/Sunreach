@@ -205,6 +205,68 @@ replies
 
 ---
 
+# 13. Prevención de Flickering en Tabs y Estado “Hidratado”
+
+Cuando una vista tenga un estado local (por ejemplo `activeTab`) que se “hidrata” desde props o desde estado global (por ejemplo `initialActiveTab`), está prohibido sincronizarlo de forma continua mediante un `useEffect` que invoque `setState` ante cualquier cambio de props. Este patrón puede provocar alternancia intermitente entre vistas (flickering) debido a bucles de re-render.
+
+## Reglas
+
+- **No mezclar control local y control externo sin guardas.**  
+  Si el usuario puede cambiar un tab mediante interacción directa, ese estado debe considerarse local y estable. El estado externo solo puede usarse para inicializar o rehidratar cuando cambia el contexto lógico (por ejemplo, cambio de perfil).
+
+- **Los efectos que llaman a `setState` deben estar acotados por un cambio de identidad.**  
+  Identidades válidas incluyen: `normalizedHandle`, `profileId`, `routeKey`.  
+  Nunca se debe rehidratar `activeTab` únicamente porque cambió `initialActiveTab`.
+
+- **Patrón recomendado: rehidratación solo al cambiar de entidad (guard con `ref`).**  
+  Para cumplir `react-hooks/exhaustive-deps` sin introducir flickering:
+  - Mantener un `prevEntityRef`.
+  - Ejecutar `setActiveTab(initialActiveTab ?? "posts")` solo si `prevEntityRef.current !== entityId`.
+  - Usar dependencias completas en el efecto:  
+    ```js
+    [entityId, initialActiveTab]
+    ```
+
+- **Prohibido:**  
+  ```js
+  useEffect(() => {
+    setActiveTab(initialActiveTab);
+  }, [initialActiveTab]);
+
+Cuando una vista tenga un estado local (ej. activeTab) que se “hidrata” desde props o desde estado global (ej. initialActiveTab), está prohibido sincronizarlo de forma continua con un useEffect que dispare setState ante cualquier cambio de props. Esto puede provocar alternancia intermitente entre vistas (flickering) por bucles de re-render.
+
+Reglas:
+
+No mezclar control local + control externo sin guardas.
+Si el usuario puede cambiar el tab con un click, ese estado debe ser local y estable; el estado externo solo puede inicializarse o rehidratarse cuando cambie el “contexto” (ej. cambiar de perfil).
+
+Los efectos que llaman a setState solo se permiten si están “acotados” por un cambio de identidad.
+Ejemplos de identidad: normalizedHandle, profileId, routeKey.
+Nunca rehidratar activeTab solo porque cambió initialActiveTab.
+
+Patrón recomendado: rehidratar solo al cambiar de entidad (guard con ref).
+Si se necesita cumplir exhaustive-deps sin introducir flicker, se usa un guard:
+
+Mantener un prevIdRef.
+
+Ejecutar setActiveTab(initialActiveTab ?? "posts") únicamente si prevIdRef.current !== entityId.
+
+Dependencias completas en el efecto: [entityId, initialActiveTab].
+
+Prohibido: efecto del tipo
+useEffect(() => setActiveTab(initialActiveTab), [initialActiveTab])
+cuando el tab también se cambia desde UI.
+
+React 18 / StrictMode: asumir que los efectos pueden ejecutarse más de una vez en desarrollo.
+Los efectos de hidratación deben ser idempotentes o estar protegidos por guardas.
+
+Evitar props “inestables” como trigger de hidratación.
+Si una prop puede fluctuar durante renders intermedios (por merge de estado, navegación, o reconstrucción de viewState), no debe usarse para resetear estado local.
+
+Objetivo: el tab cambia por interacción del usuario sin ser “pisado” por renders intermedios; el reset solo ocurre cuando cambia la entidad (perfil/ruta).
+
+---
+
 # Recordatorio adicional
 
 - No añadir etiquetas o textos explicativos nuevos a menos que el usuario lo solicite de forma explícita.
