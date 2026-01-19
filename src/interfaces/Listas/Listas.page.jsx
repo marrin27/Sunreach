@@ -69,6 +69,8 @@ export default function ListasPage({
   const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
   const [listSearchValue, setListSearchValue] = useState("");
   const [isCreatingList, setIsCreatingList] = useState(false);
+  const [isBulkDeleteMode, setIsBulkDeleteMode] = useState(false);
+  const [selectedListIds, setSelectedListIds] = useState(() => new Set());
 
   // Detalle de posts cuando estás en "Añadir noticias a lista"
   const [selectedAddNewsPost, setSelectedAddNewsPost] = useState(null);
@@ -90,6 +92,7 @@ export default function ListasPage({
   // Estado del modal de confirmación
   const [deleteConfirmList, setDeleteConfirmList] = useState(null);
   const [removeSavedConfirmList, setRemoveSavedConfirmList] = useState(null);
+  const [bulkDeleteConfirmOpen, setBulkDeleteConfirmOpen] = useState(false);
 
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const featuredSources = useMemo(() => LISTS_FEATURED_SOURCES, []);
@@ -254,6 +257,9 @@ export default function ListasPage({
   );
 
   const handleOpenList = (listId) => {
+    if (isBulkDeleteMode) {
+      return;
+    }
     setOpenMenuListId(null);
     setActiveListId(listId);
     setSelectedPostId(null);
@@ -392,73 +398,96 @@ export default function ListasPage({
               </div>
 
               <div className={styles.listHeaderActions}>
-                <button
-                  type="button"
-                  className={styles.listEntryMenuButton}
-                  aria-label="Abrir menú de opciones"
-                  aria-expanded={openMenuListId === list.id}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    handleToggleListMenu(list);
-                  }}
-                >
-                  <i className="fa-solid fa-ellipsis-vertical"></i>
-                </button>
+                {isBulkDeleteMode ? (
+                  <label
+                    className={styles.listEntryCheckbox}
+                    onClick={(event) => event.stopPropagation()}
+                  >
+                    <input
+                      type="checkbox"
+                      className={styles.listEntryCheckboxInput}
+                      checked={selectedListIds.has(list.id)}
+                      disabled={isWatchLater}
+                      onChange={() => handleToggleListSelection(list)}
+                      aria-label={
+                        isWatchLater
+                          ? "Lista no disponible para eliminar"
+                          : `Seleccionar ${list.name}`
+                      }
+                    />
+                    <span className={styles.listEntryCheckboxIndicator}></span>
+                  </label>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      className={styles.listEntryMenuButton}
+                      aria-label="Abrir menú de opciones"
+                      aria-expanded={openMenuListId === list.id}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        handleToggleListMenu(list);
+                      }}
+                    >
+                      <i className="fa-solid fa-ellipsis-vertical"></i>
+                    </button>
 
-                {openMenuListId === list.id && (
-                  <div className={styles.contextMenu} role="menu">
-                    {canAddNews && (
-                      <button
-                        type="button"
-                        className={styles.contextMenuItem}
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          handleAddNewsToList(list);
-                        }}
-                      >
-                      <i className="fa-solid fa-circle-plus"></i> Añadir Post
-                      </button>
-                    )}
+                    {openMenuListId === list.id && (
+                      <div className={styles.contextMenu} role="menu">
+                        {canAddNews && (
+                          <button
+                            type="button"
+                            className={styles.contextMenuItem}
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              handleAddNewsToList(list);
+                            }}
+                          >
+                          <i className="fa-solid fa-circle-plus"></i> Añadir Post
+                          </button>
+                        )}
 
-                    {canEdit && (
-                      <button
-                        type="button"
-                        className={styles.contextMenuItem}
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          handleEditList(list);
-                        }}
-                      >
-                        <i className="fa-solid fa-pen"></i> Editar
-                      </button>
-                    )}
+                        {canEdit && (
+                          <button
+                            type="button"
+                            className={styles.contextMenuItem}
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              handleEditList(list);
+                            }}
+                          >
+                            <i className="fa-solid fa-pen"></i> Editar
+                          </button>
+                        )}
 
-                    {canDelete && (
-                      <button
-                        type="button"
-                        className={styles.contextMenuItemDanger}
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          handleDeleteList(list);
-                        }}
-                      >
-                        <i className="fa-solid fa-trash"></i> Eliminar
-                      </button>
-                    )}
+                        {canDelete && (
+                          <button
+                            type="button"
+                            className={styles.contextMenuItemDanger}
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              handleDeleteList(list);
+                            }}
+                          >
+                            <i className="fa-solid fa-trash"></i> Eliminar
+                          </button>
+                        )}
 
-                    {canRemoveSaved && (
-                      <button
-                        type="button"
-                        className={styles.contextMenuItemDanger}
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          handleRemoveSavedList(list);
-                        }}
-                      >
-                        <i className="fa-solid fa-xmark"></i> Quitar de guardadas
-                      </button>
+                        {canRemoveSaved && (
+                          <button
+                            type="button"
+                            className={styles.contextMenuItemDanger}
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              handleRemoveSavedList(list);
+                            }}
+                          >
+                            <i className="fa-solid fa-xmark"></i> Quitar de guardadas
+                          </button>
+                        )}
+                      </div>
                     )}
-                  </div>
+                  </>
                 )}
               </div>
             </div>
@@ -583,6 +612,7 @@ export default function ListasPage({
     setRemoveSavedConfirmList(null);
     setOpenMenuListId(null);
     setIsCreatingList(false);
+    setBulkDeleteConfirmOpen(false);
   };
 
   const handleOpenCreateList = () => {
@@ -617,6 +647,54 @@ export default function ListasPage({
       });
       setEditingList(null);
     }
+  };
+
+  const handleStartBulkDelete = () => {
+    setIsBulkDeleteMode(true);
+    setSelectedListIds(new Set());
+    setOpenMenuListId(null);
+  };
+
+  const handleCancelBulkDelete = () => {
+    setIsBulkDeleteMode(false);
+    setSelectedListIds(new Set());
+    setBulkDeleteConfirmOpen(false);
+  };
+
+  const handleToggleListSelection = (list) => {
+    if (!list || list.id === "ver-mas-tarde") {
+      return;
+    }
+
+    setSelectedListIds((current) => {
+      const next = new Set(current);
+      if (next.has(list.id)) {
+        next.delete(list.id);
+      } else {
+        next.add(list.id);
+      }
+      return next;
+    });
+  };
+
+  const handleConfirmBulkDelete = () => {
+    if (selectedListIds.size === 0) {
+      return;
+    }
+
+    selectedListIds.forEach((listId) => {
+      if (listId === "ver-mas-tarde") {
+        return;
+      }
+      removeList(listId);
+      if (activeListId === listId) {
+        setActiveListId(null);
+        setSelectedPostId(null);
+      }
+    });
+
+    rememberSnapshot({ activeListId: null, selectedPostId: null });
+    handleCancelBulkDelete();
   };
 
   const scrollAreaClassName = [
@@ -731,21 +809,49 @@ export default function ListasPage({
                             />
                           </label>
                           <div className={styles.listsSearchActions}>
-                            <button
-                              type="button"
-                              className={styles.listsActionButton}
-                              aria-label="Crear nueva lista"
-                              onClick={handleOpenCreateList}
-                            >
-                              <i className="fa-solid fa-plus" aria-hidden="true"></i>
-                            </button>
-                            <button
-                              type="button"
-                              className={styles.listsActionButton}
-                              aria-label="Eliminar listas"
-                            >
-                              <i className="fa-solid fa-trash" aria-hidden="true"></i>
-                            </button>
+                            {isBulkDeleteMode ? (
+                              <>
+                                <button
+                                  type="button"
+                                  className={styles.listsActionButton}
+                                  aria-label="Cancelar selección"
+                                  onClick={handleCancelBulkDelete}
+                                >
+                                  <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                                </button>
+                                <button
+                                  type="button"
+                                  className={styles.listsActionButton}
+                                  aria-label="Confirmar selección"
+                                  onClick={() => {
+                                    if (selectedListIds.size > 0) {
+                                      setBulkDeleteConfirmOpen(true);
+                                    }
+                                  }}
+                                >
+                                  <i className="fa-solid fa-check" aria-hidden="true"></i>
+                                </button>
+                              </>
+                            ) : (
+                              <>
+                                <button
+                                  type="button"
+                                  className={styles.listsActionButton}
+                                  aria-label="Crear nueva lista"
+                                  onClick={handleOpenCreateList}
+                                >
+                                  <i className="fa-solid fa-plus" aria-hidden="true"></i>
+                                </button>
+                                <button
+                                  type="button"
+                                  className={styles.listsActionButton}
+                                  aria-label="Eliminar listas"
+                                  onClick={handleStartBulkDelete}
+                                >
+                                  <i className="fa-solid fa-trash" aria-hidden="true"></i>
+                                </button>
+                              </>
+                            )}
                           </div>
                         </div>
                         <div className={styles.listsOverview}>
@@ -814,6 +920,16 @@ export default function ListasPage({
             cancelLabel="Cancelar"
             onCancel={handleCloseAllModals}
             onConfirm={handleConfirmRemoveSaved}
+          />
+
+          <ConfirmationDialog
+            isOpen={bulkDeleteConfirmOpen}
+            title="Eliminar listas seleccionadas"
+            description="¿Quieres continuar?"
+            confirmLabel="Eliminar"
+            cancelLabel="Cancelar"
+            onCancel={() => setBulkDeleteConfirmOpen(false)}
+            onConfirm={handleConfirmBulkDelete}
           />
         </div>
       </div>
