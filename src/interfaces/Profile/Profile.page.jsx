@@ -15,7 +15,6 @@ import styles from "./Profile.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
-import { TabsNav } from "../../components/TabsNav";
 import AsideSearch from "../../components/AsideSearch";
 import TagChip from "../../components/TagChip";
 import IconButton from "../../components/IconButton";
@@ -104,9 +103,17 @@ export default function ProfilePage({
     pendingScrollTopRef.current = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
   }, [initialScrollTop, normalizedHandle]);
 
-  useEffect(() => {
+const prevHandleRef = useRef(normalizedHandle);
+
+useEffect(() => {
+  // Solo rehidratamos el tab cuando CAMBIA el perfil.
+  if (prevHandleRef.current !== normalizedHandle) {
     setActiveTab(initialActiveTab ?? "posts");
-  }, [initialActiveTab, normalizedHandle]);
+    prevHandleRef.current = normalizedHandle;
+  }
+}, [normalizedHandle, initialActiveTab]);
+
+
 
   // Resolvemos el perfil a partir del registro compartido combinando los datos
   // enriquecidos con la información mínima de respaldo recibida de la vista origen.
