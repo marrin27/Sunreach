@@ -1053,41 +1053,44 @@ export default function ProfilePage({
                       </div>
 
                       <div className={styles.summaryInfo}>
-                        <div className={styles.displayRow}>
-                          <h1 className={styles.profileName}>{profile.displayName}</h1>
-                          {profile.isVerified ? (
-                            <i
-                              className={`fa-solid fa-circle-check ${styles.verifiedIcon}`.trim()}
-                              aria-label="Cuenta verificada"
-                            ></i>
-                          ) : null}
-                        </div>
+                        <div className={styles.profileLocationRow}>
+                          <div className={styles.displayRow}>
+                            <h1 className={styles.profileName}>{profile.displayName}</h1>
+                            {profile.isVerified ? (
+                              <i
+                                className={`fa-solid fa-circle-check ${styles.verifiedIcon}`.trim()}
+                                aria-label="Cuenta verificada"
+                              ></i>
+                            ) : null}
+                          </div>
                         <span className={styles.profileHandle}>{profile.handle}</span>
-                        <p className={styles.profileBio}>{profile.bio}</p>
-                        <ul className={styles.metaList}>
-                          <li className={styles.metaItem}>
-                            <i className="fa-solid fa-location-dot" aria-hidden="true"></i>
-                            <span>{profile.location}</span>
-                          </li>
-                          {profile.website ? (
+                        </div>
+                        <div className={styles.profilePronouns}>
+                          <p className={styles.profileBio}>{profile.bio}</p>
+                          <ul className={styles.metaList}>
                             <li className={styles.metaItem}>
-                              <i className="fa-solid fa-link" aria-hidden="true"></i>
-                              <a
-                                className={styles.metaLink}
-                                href={`https://${profile.website.replace(/^https?:\/\//i, "")}`}
-                                target="_blank"
-                                rel="noreferrer"
-                              >
-                                {profile.website}
-                              </a>
+                              <i className="fa-solid fa-location-dot" aria-hidden="true"></i>
+                              <span>{profile.location}</span>
                             </li>
-                          ) : null}
-                          <li className={styles.metaItem}>
-                            <i className="fa-regular fa-calendar" aria-hidden="true"></i>
-                            <span>{profile.joined}</span>
-                          </li>
-                        </ul>
-
+                            {profile.website ? (
+                              <li className={styles.metaItem}>
+                                <i className="fa-solid fa-link" aria-hidden="true"></i>
+                                <a
+                                  className={styles.metaLink}
+                                  href={`https://${profile.website.replace(/^https?:\/\//i, "")}`}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                >
+                                  {profile.website}
+                                </a>
+                              </li>
+                            ) : null}
+                            <li className={styles.metaItem}>
+                              <i className="fa-regular fa-calendar" aria-hidden="true"></i>
+                              <span>{profile.joined}</span>
+                            </li>
+                          </ul>
+                        </div>
                         <div className={styles.statRow}>
                           <button type="button" className={styles.statButton}>
                             <strong>{formatNumber(profile.stats?.posts ?? 0)}</strong>
