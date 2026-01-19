@@ -72,6 +72,7 @@ export default function ProfilePage({
   onRememberState,
   isProfileNavActive = false,
   onRequestAddNews,
+  onPrefillExploreSearch,
   onSubmitGlobalSearch,
 }) {
   // Referencia al contenedor principal desplazable para poder restaurar la
@@ -788,6 +789,29 @@ useEffect(() => {
     ]
   );
 
+  const handleHeaderSearch = useCallback(() => {
+    const profileHandle = profile?.handle ?? normalizedHandle;
+    if (!profileHandle) {
+      return;
+    }
+
+    const snapshot = rememberProfileState();
+    didRememberRef.current = true;
+    onPrefillExploreSearch?.(`\\from: ${profileHandle}`, {
+      originView: `profile:${normalizedHandle}`,
+      originSection: "Perfil",
+      stateSnapshot: snapshot,
+      originProfileHandle: normalizedHandle,
+      originProfileFallback: profile ?? fallbackProfile ?? null,
+    });
+  }, [
+    fallbackProfile,
+    normalizedHandle,
+    onPrefillExploreSearch,
+    profile,
+    rememberProfileState,
+  ]);
+
   // Botón de regreso que devuelve a la sección origen restaurando la posición.
   const handleBackClick = useCallback(() => {
     rememberProfileState();
@@ -1138,7 +1162,7 @@ useEffect(() => {
                       className={styles.headerSearchButton}
                       icon="fa-solid fa-magnifying-glass"
                       label="Buscar en el perfil"
-                      onClick={() => {}}
+                      onClick={handleHeaderSearch}
                     />
                   </header>
 
@@ -1400,7 +1424,11 @@ useEffect(() => {
                         aria-label="Listas del perfil"
                       >
                         {profileLists.length > 0 ? (
-                          profileLists.map((list) => renderListPreview(list))
+                          <div className={styles.profileListsOverview}>
+                            <div className={styles.profileListsGrid}>
+                              {profileLists.map((list) => renderListPreview(list))}
+                            </div>
+                          </div>
                         ) : (
                           <div className={styles.emptyMessage}>
                             Aún no hay listas públicas para mostrar.
