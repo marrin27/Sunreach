@@ -852,14 +852,6 @@ export default function ProfilePage({
     [savedLists]
   );
 
-  const profileTabs = useMemo(
-    () => [
-      { id: "posts", label: "Posts" },
-      { id: "listas", label: "Listas" },
-    ],
-    []
-  );
-
   const profileLists = useMemo(() => {
     if (isOwnProfile) {
       return savedLists.filter((list) => list.createdBy?.isCurrentUser);
@@ -886,15 +878,15 @@ export default function ProfilePage({
 
   const handleTabChange = useCallback(
     (tabId) => {
-      setActiveTab(tabId);
-      rememberProfileState({ activeTab: tabId });
-
-      if (tabId !== "posts") {
-        setSelectedPostId(null);
-        setDetailConversationMode("comentarios");
+      if (tabId === activeTab) {
+        return;
       }
+      setSelectedPostId(null);
+      setDetailConversationMode("comentarios");
+      setActiveTab(tabId);
+      rememberProfileState({ activeTab: tabId, selectedPostId: null });
     },
-    [rememberProfileState]
+    [activeTab, rememberProfileState]
   );
 
   const handleToggleSaveList = useCallback(
@@ -939,7 +931,6 @@ export default function ProfilePage({
         <button
           type="button"
           className={styles.listEntryButton}
-          onClick={() => handleNavigate("Listas")}
           aria-label={`Abrir la lista ${list.name}`}
         >
           <div className={styles.listEntryContent}>
@@ -1347,33 +1338,68 @@ export default function ProfilePage({
                       </div>
                     </div>
                   </header>
-                  <TabsNav
-                    className={styles.profileTabs}
-                    tabs={profileTabs}
-                    activeTab={activeTab}
-                    ariaLabel="Secciones del perfil"
-                    onTabChange={handleTabChange}
-                  />
+                  <div className={styles.profileTablist} role="tablist" aria-label="Secciones del perfil">
+                    {["posts", "listas"].map((tabId) => {
+                      const isActive = activeTab === tabId;
+                      const label = tabId === "posts" ? "Posts" : "Listas";
+
+                      return (
+                        <button
+                          key={tabId}
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
+                          aria-controls={`profile-panel-${tabId}`}
+                          className={`${styles.profileTabButton} ${
+                            isActive ? styles.profileTabButtonActive : ""
+                          }`.trim()}
+                          onClick={() => handleTabChange(tabId)}
+                        >
+                          {label}
+                        </button>
+                      );
+                    })}
+                  </div>
                   <div className={styles.timelineSection}>
                     {activeTab === "posts" ? (
-                      timelineEntries.length > 0 ? (
-                        timelineEntries.map((entry) => (
-                          <Post
-                            key={entry.id}
-                            post={entry}
-                            onSelect={handleSelectPost}
-                            onOpenDiscussion={handleOpenDiscussionShortcut}
-                            onEditPost={handleEditPost}
-                            onOpenProfile={handleProfileOpen}
-                          />
-                        ))
-                      ) : (
-                        <div className={styles.emptyMessage}>
-                          Aún no hay actividad pública para mostrar.
-                        </div>
-                      )
+                      <section
+                        id="profile-panel-posts"
+                        role="tabpanel"
+                        tabIndex={0}
+                        aria-label="Publicaciones del perfil"
+                      >
+                        {timelineEntries.length > 0 ? (
+                          timelineEntries.map((entry) => (
+                            <Post
+                              key={entry.id}
+                              post={entry}
+                              onSelect={handleSelectPost}
+                              onOpenDiscussion={handleOpenDiscussionShortcut}
+                              onEditPost={handleEditPost}
+                              onOpenProfile={handleProfileOpen}
+                            />
+                          ))
+                        ) : (
+                          <div className={styles.emptyMessage}>
+                            Aún no hay actividad pública para mostrar.
+                          </div>
+                        )}
+                      </section>
                     ) : (
-                      profileLists.map((list) => renderListPreview(list))
+                      <section
+                        id="profile-panel-listas"
+                        role="tabpanel"
+                        tabIndex={0}
+                        aria-label="Listas del perfil"
+                      >
+                        {profileLists.length > 0 ? (
+                          profileLists.map((list) => renderListPreview(list))
+                        ) : (
+                          <div className={styles.emptyMessage}>
+                            Aún no hay listas públicas para mostrar.
+                          </div>
+                        )}
+                      </section>
                     )}
                   </div>
                 </div>
