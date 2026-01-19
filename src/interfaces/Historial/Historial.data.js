@@ -2,7 +2,6 @@ import { hydrateProfileEntry } from "../../shared/data/profiles";
 
 export const historyTabs = [
   { id: "posts", label: "Posts" },
-  { id: "comentarios", label: "Comentarios" },
   { id: "directo", label: "Directo" },
   { id: "personas", label: "Personas" },
 ];
@@ -227,68 +226,6 @@ const historyPostsRaw = [
 ];
 
 export const historyPosts = historyPostsRaw.map(hydrateHistoryPost);
-
-const historyCommentsRaw = [
-  {
-    id: "historial-comment-1",
-    displayName: "Lucía Farías",
-    handle: "@LuFarias",
-    initials: "LF",
-    avatarUrl: null,
-    avatarColor: "#f97316",    postedAt: "2024-06-11T19:52:00-03:00",
-    text:
-      "Gracias por actualizar tan rápido el parte. Los cortes en el microcentro nos complicaron ayer y esto nos salva.",
-    likes: 18,
-    dislikes: 0,
-    relatedPostId: "historial-post-1",
-    relatedCommentId: "historial-post-1-comment-1",
-    relatedPost: {
-      authorHandle: "@Metropolitana24h",
-      text:
-        "Actualizamos el mapa interactivo con los desvíos confirmados para el operativo de esta noche. Revisa tu barrio y planificá el regreso a casa.",
-    },
-  },
-  {
-    id: "historial-comment-2",
-    displayName: "Observatorio Vecinal",
-    handle: "@ObservaBarrio",
-    initials: "OV",
-    avatarUrl: null,
-    avatarColor: "#0ea5e9",    postedAt: "2024-06-11T19:28:00-03:00",
-    text:
-      "En la zona sur seguimos con baja presión de agua. ¿Alguna cuadrilla confirmó horario de normalización?",
-    likes: 12,
-    dislikes: 1,
-    relatedPostId: "historial-post-2",
-    relatedCommentId: "historial-post-2-comment-1",
-    relatedPost: {
-      authorHandle: "@Alertaciudad",
-      text:
-        "El cuerpo de bomberos confirma que el incendio de depósito está controlado. Mantendrán una guardia preventiva hasta las 2:00.",
-    },
-  },
-  {
-    id: "historial-comment-3",
-    displayName: "Elián Duarte",
-    handle: "@eliduart",
-    initials: "ED",
-    avatarUrl: null,
-    avatarColor: "#22c55e",    postedAt: "2024-06-10T20:12:00-03:00",
-    text:
-      "El tablero de transporte quedó increíble. Lo sumamos al mural del centro comunitario para que vecinas puedan consultarlo.",
-    likes: 9,
-    dislikes: 0,
-    relatedPostId: "historial-post-3",
-    relatedCommentId: "historial-post-3-comment-1",
-    relatedPost: {
-      authorHandle: "@MovilidadHoy",
-      text:
-        "Los carriles reversibles del corredor norte quedan habilitados desde las 19:00. Personal de tránsito acompaña el operativo para agilizar el egreso.",
-    },
-  },
-];
-
-export const historyComments = historyCommentsRaw.map(hydrateThreadEntry);
 
 const historyPeopleRaw = [
   {

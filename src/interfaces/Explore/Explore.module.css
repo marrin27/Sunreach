@@ -136,17 +136,48 @@
     box-shadow 0.2s ease;
 }
 
-.search input {
+.searchField {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.searchInput {
   border: none;
   background: none;
   padding: 0;
   color: inherit;
   font: inherit;
   width: 100%;
+  position: relative;
+  z-index: 1;
 }
 
-.search input:focus {
+.searchInput:focus {
   outline: none;
+}
+
+.searchInputCommandMode {
+  color: transparent;
+  caret-color: #0f172a;
+}
+
+.searchValueOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  color: inherit;
+  pointer-events: none;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.searchCommandToken {
+  color: #2563eb;
+  font-weight: 600;
 }
 
 .search:focus-within {
