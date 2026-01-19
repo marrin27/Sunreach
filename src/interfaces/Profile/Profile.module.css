@@ -420,8 +420,79 @@
   gap: 10px;
 }
 
+.reputationBarShell {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  max-width: 400px;
+  height: 18px;              /* coincide con el alto del input */
+  display: flex;
+  align-items: center;
+}
+
+/* Track gris (siempre completo 0..120) */
+.reputationBarShell::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 6px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  background-color: rgba(15, 23, 42, 0.12);
+  z-index: 0;
+}
+
+/* Degradado calibrado a 0..120 (siempre ancho completo) */
+.reputationBarShell::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 6px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  background-image: linear-gradient(
+    90deg,
+    #dc2626 0%,
+    #dc2626 25%,
+    #d97706 40%,
+    #d97706 60%,
+    #16a34a 75%,
+    #16a34a 100%
+  );
+
+  /* Recorte: aquí está la clave. NO reescala el degradado, solo lo oculta */
+  clip-path: inset(0 calc(100% - var(--reputation-progress, 0%)) 0 0);
+  z-index: 1;
+}
+
+/* El input queda encima para que se vea el thumb, pero el track real lo pintan ::before/::after */
+.reputationBar {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  appearance: none;
+  height: 18px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.reputationBar::-moz-range-track {
+  background: transparent;
+  height: 6px;
+}
+
+.reputationBar::-moz-range-progress {
+  background: transparent;
+  height: 6px;
+}
+
 .reputationBar {
   flex: 1;
+  width: 100%;
   max-width: 400px;
   appearance: none;
   /*
@@ -436,43 +507,11 @@
 }
 
 .reputationBar::-webkit-slider-runnable-track {
-  position: relative;
+  background: transparent;
   height: 6px;
   border-radius: 999px;
-  background-color: rgba(15, 23, 42, 0.12);
-  /*
-   * Importante:
-   * - El track (lo que “falta” hasta 120) SIEMPRE debe verse.
-   * - Lo pintado (hasta la reputación actual) debe usar un degradado calibrado a 0..120,
-   *   sin reescalarse cuando el valor es menor.
-   *
-   * Para lograrlo en WebKit, dejamos el track gris y dibujamos encima un ::before
-   * con el degradado completo, recortándolo con clip-path hasta --reputation-progress.
-   */
-  /* No recortar el thumb: el recorte lo hace el clip-path del ::before. */
-  overflow: visible;
 }
 
-.reputationBar::-webkit-slider-runnable-track::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background-image: linear-gradient(
-    90deg,
-    /* 0..120 (100%) con transiciones MUY suaves y reparto ~1/3 por color */
-    #dc2626 0%,
-    #dc2626 25%,
-    #d97706 40%,
-    #d97706 60%,
-    #16a34a 75%,
-    #16a34a 100%
-  );
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  /* Recorta sin reescalar el degradado: deja ver el gris “pendiente” a la derecha */
-  clip-path: inset(0 calc(100% - var(--reputation-progress, 0%)) 0 0);
-}
 
 .reputationBar::-webkit-slider-thumb {
   -webkit-appearance: none;

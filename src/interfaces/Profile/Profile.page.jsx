@@ -121,7 +121,6 @@ export default function ProfilePage({
   //   aunque el ::-moz-range-progress solo mida hasta el thumb (evita que el degradado se comprima).
   const reputationFrac = Math.min(1, Math.max(0, reputationValue / 120));
   // Evita divisiones por 0 en CSS (Firefox) cuando el valor es 0.
-  const reputationFracSafe = reputationFrac === 0 ? 0.001 : reputationFrac;
   const reputationPercent = `${Math.round(reputationFrac * 100)}%`;
 
   // Control del modal de edición.
@@ -1113,20 +1112,24 @@ export default function ProfilePage({
                           >
                             <span className={styles.reputationLabel}>Reputación</span>
                             <div className={styles.reputationRow}>
-                              <input
-                                type="range"
-                                min="0"
-                                max="120"
-                                value={reputationValue}
-                                readOnly
-                                aria-label="Nivel de reputación"
-                                aria-readonly="true"
-                                className={styles.reputationBar}
-                                style={{
-                                  "--reputation-progress": reputationPercent,
-                                  "--reputation-frac": reputationFracSafe,
+                              <div
+                                className={styles.reputationBarShell}
+                                style={{ "--reputation-progress": reputationPercent ,
+                                      "--reputation-frac": reputationFrac,
+
                                 }}
-                              />
+                              >
+                                <input
+                                  type="range"
+                                  min="0"
+                                  max="120"
+                                  value={reputationValue}
+                                  readOnly
+                                  aria-label="Nivel de reputación"
+                                  aria-readonly="true"
+                                  className={styles.reputationBar}
+                                />
+                              </div>
                               <span className={styles.reputationValue}>{reputationValue}</span>
                             </div>
                           </button>
