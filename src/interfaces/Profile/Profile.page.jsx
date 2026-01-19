@@ -788,6 +788,29 @@ useEffect(() => {
     ]
   );
 
+  const handleHeaderSearch = useCallback(() => {
+    const profileHandle = profile?.handle ?? normalizedHandle;
+    if (!profileHandle) {
+      return;
+    }
+
+    const snapshot = rememberProfileState();
+    didRememberRef.current = true;
+    onSubmitGlobalSearch?.(`\\from: ${profileHandle}`, {
+      originView: `profile:${normalizedHandle}`,
+      originSection: "Perfil",
+      stateSnapshot: snapshot,
+      originProfileHandle: normalizedHandle,
+      originProfileFallback: profile ?? fallbackProfile ?? null,
+    });
+  }, [
+    fallbackProfile,
+    normalizedHandle,
+    onSubmitGlobalSearch,
+    profile,
+    rememberProfileState,
+  ]);
+
   // Botón de regreso que devuelve a la sección origen restaurando la posición.
   const handleBackClick = useCallback(() => {
     rememberProfileState();
@@ -1138,7 +1161,7 @@ useEffect(() => {
                       className={styles.headerSearchButton}
                       icon="fa-solid fa-magnifying-glass"
                       label="Buscar en el perfil"
-                      onClick={() => {}}
+                      onClick={handleHeaderSearch}
                     />
                   </header>
 

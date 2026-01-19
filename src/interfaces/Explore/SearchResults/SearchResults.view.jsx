@@ -25,6 +25,17 @@ import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
 } from "../../../shared/data/profiles";
+
+const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
+
+const buildSearchSegments = (value = "") =>
+  value
+    .split(COMMAND_TOKEN_REGEX)
+    .filter(Boolean)
+    .map((segment) => ({
+      text: segment,
+      isCommand: segment.startsWith("\\"),
+    }));
 /**
  * Vista dedicada a mostrar resultados ficticios de búsqueda dentro de Explorar.
  * Mantiene la misma estructura de tres columnas y reutiliza el aside editorial
@@ -59,6 +70,11 @@ export default function SearchResultsView({
   const restoredQueryRef = useRef(initialSearchQuery || null);
   const initialStateAppliedRef = useRef(false);
   const didRememberRef = useRef(false);
+  const searchSegments = useMemo(
+    () => buildSearchSegments(searchValue),
+    [searchValue]
+  );
+  const hasCommandTokens = searchSegments.some((segment) => segment.isCommand);
 
   // Recupera el bloque de datos ficticios asociado a la pestaña actual.
   const activeResultSet = useMemo(
@@ -376,14 +392,33 @@ export default function SearchResultsView({
           </button>
           <label className={exploreStyles.search}>
             <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-            <input
-              type="search"
-              placeholder="Buscar noticias"
-              aria-label="Buscar noticias"
-              value={searchValue}
-              maxLength={LIMITS.searchMaxLength}
-              onChange={(event) => onSearchValueChange?.(event.target.value)}
-            />
+            <div className={exploreStyles.searchField}>
+              {hasCommandTokens ? (
+                <span className={exploreStyles.searchValueOverlay} aria-hidden="true">
+                  {searchSegments.map((segment, index) => (
+                    <span
+                      key={`${segment.text}-${index}`}
+                      className={
+                        segment.isCommand ? exploreStyles.searchCommandToken : undefined
+                      }
+                    >
+                      {segment.text}
+                    </span>
+                  ))}
+                </span>
+              ) : null}
+              <input
+                type="search"
+                placeholder="Buscar noticias"
+                aria-label="Buscar noticias"
+                value={searchValue}
+                maxLength={LIMITS.searchMaxLength}
+                onChange={(event) => onSearchValueChange?.(event.target.value)}
+                className={`${exploreStyles.searchInput} ${
+                  hasCommandTokens ? exploreStyles.searchInputCommandMode : ""
+                }`.trim()}
+              />
+            </div>
           </label>
         </form>
       </div>

@@ -30,6 +30,17 @@ import {
 } from "../../shared/data/profiles";
 import { LIMITS } from "../../shared/config/constants";
 
+const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
+
+const buildSearchSegments = (value = "") =>
+  value
+    .split(COMMAND_TOKEN_REGEX)
+    .filter(Boolean)
+    .map((segment) => ({
+      text: segment,
+      isCommand: segment.startsWith("\\"),
+    }));
+
 export default function ExplorePage({
   activeSection,
   onNavigateSection,
@@ -79,6 +90,11 @@ export default function ExplorePage({
   // Referencia al contenedor con scroll para poder guardar y restaurar la
   // posición cuando se abandona la vista hacia un detalle y se regresa después.
   const scrollContainerRef = useRef(null);
+  const searchSegments = useMemo(
+    () => buildSearchSegments(searchInputValue),
+    [searchInputValue]
+  );
+  const hasCommandTokens = searchSegments.some((segment) => segment.isCommand);
 
   // Sincronizamos la pestaña activa si la vista recibe un estado recordado.
   useEffect(() => {
@@ -543,17 +559,39 @@ export default function ExplorePage({
                         className="fa-solid fa-magnifying-glass"
                         aria-hidden="true"
                       ></i>
-                      <input
-                        type="search"
-                        placeholder="Buscar noticias"
-                        aria-label="Buscar noticias"
-                        value={searchInputValue}
-                        maxLength={LIMITS.searchMaxLength}
-                        onChange={(event) => setSearchInputValue(event.target.value)}
-                        onFocus={handleSearchFocus}
-                        onBlur={handleSearchBlur}
-                        onKeyDown={handleSearchKeyDown}
-                      />
+                      <div className={styles.searchField}>
+                        {hasCommandTokens ? (
+                          <span
+                            className={styles.searchValueOverlay}
+                            aria-hidden="true"
+                          >
+                            {searchSegments.map((segment, index) => (
+                              <span
+                                key={`${segment.text}-${index}`}
+                                className={
+                                  segment.isCommand ? styles.searchCommandToken : undefined
+                                }
+                              >
+                                {segment.text}
+                              </span>
+                            ))}
+                          </span>
+                        ) : null}
+                        <input
+                          type="search"
+                          placeholder="Buscar noticias"
+                          aria-label="Buscar noticias"
+                          value={searchInputValue}
+                          maxLength={LIMITS.searchMaxLength}
+                          onChange={(event) => setSearchInputValue(event.target.value)}
+                          onFocus={handleSearchFocus}
+                          onBlur={handleSearchBlur}
+                          onKeyDown={handleSearchKeyDown}
+                          className={`${styles.searchInput} ${
+                            hasCommandTokens ? styles.searchInputCommandMode : ""
+                          }`.trim()}
+                        />
+                      </div>
                     </label>
                     {isSearchFocused && suggestionEntries.length > 0 ? (
                       <div className={styles.searchSuggestions} role="listbox">
