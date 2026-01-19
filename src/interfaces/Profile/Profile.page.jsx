@@ -21,6 +21,9 @@ import IconButton from "../../components/IconButton";
 import tagChipStyles from "../../components/TagChip/TagChip.module.css";
 import ConfirmationDialog from "../../components/ConfirmationDialog";
 import { formatNumber } from "../../shared/utils/date";
+import { useFeedback } from "../../shared/contexts/FeedbackContext";
+import { useUserLists } from "../../shared/contexts/UserListsContext";
+import { LISTS_OVERVIEW } from "../../shared/data/lists";
 import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
@@ -65,6 +68,7 @@ export default function ProfilePage({
   fallbackProfile,
   initialScrollTop = 0,
   initialSelectedPostId = null,
+  initialActiveTab = "posts",
   onRememberState,
   isProfileNavActive = false,
   onRequestAddNews,
@@ -81,6 +85,7 @@ export default function ProfilePage({
   // Identificador de la publicación cuyo detalle se está consultando dentro del perfil.
   const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
   const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
+  const [activeTab, setActiveTab] = useState(initialActiveTab);
   // Determina si se ha abierto el panel de detalle para condicionar los efectos
   // del scroll y ocultar el timeline cuando la conversación toma el control.
   const isDetailOpen = selectedPostId != null;
@@ -98,6 +103,10 @@ export default function ProfilePage({
     pendingScrollTopRef.current = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
   }, [initialScrollTop, normalizedHandle]);
 
+  useEffect(() => {
+    setActiveTab(initialActiveTab ?? "posts");
+  }, [initialActiveTab, normalizedHandle]);
+
   // Resolvemos el perfil a partir del registro compartido combinando los datos
   // enriquecidos con la información mínima de respaldo recibida de la vista origen.
   const profile = useMemo(
@@ -105,9 +114,15 @@ export default function ProfilePage({
     [normalizedHandle, fallbackProfile]
   );
 
+  const { lists: savedLists, saveList, removeList } = useUserLists();
+  const { showFeedback } = useFeedback();
+
   // Valores derivados que se reutilizan en etiquetas accesibles y para
   // restaurar preferencias originales del perfil cuando cambia la vista.
   const profileDisplayName = profile?.displayName ?? "este perfil";
+  const normalizedProfileHandle = normalizedHandle?.toLowerCase();
+  const isOwnProfile =
+    normalizedProfileHandle === CURRENT_PROFILE_HANDLE.toLowerCase();
   const profileInitialFollowing = profile?.isFollowing ?? false;
   const profileNotificationsEnabled = profile?.notificationsEnabled ?? false;
   const reputationValue = Math.min(
@@ -573,6 +588,7 @@ export default function ProfilePage({
       const snapshot = {
         scrollTop: node?.scrollTop ?? latestScrollTopRef.current ?? 0,
         selectedPostId,
+        activeTab,
         ...overrides,
       };
 
@@ -581,7 +597,7 @@ export default function ProfilePage({
       onRememberState?.(snapshot);
       return snapshot;
     },
-    [onRememberState, selectedPostId]
+    [activeTab, onRememberState, selectedPostId]
   );
 
   // Al desmontar la vista notificamos a la aplicación el último estado visible.
@@ -609,6 +625,13 @@ export default function ProfilePage({
     );
     didHydrateSelectedPostRef.current = true;
   }, [initialSelectedPostId]);
+
+  useEffect(() => {
+    if (activeTab !== "posts" && selectedPostId != null) {
+      setSelectedPostId(null);
+      setDetailConversationMode("comentarios");
+    }
+  }, [activeTab, selectedPostId]);
 
   // Seguimos el desplazamiento interno para mantener el valor actualizado.
   useEffect(() => {
@@ -823,6 +846,27 @@ export default function ProfilePage({
     ]
   );
 
+  const savedListIds = useMemo(
+    () => new Set(savedLists.map((list) => list.id)),
+    [savedLists]
+  );
+
+  const profileLists = useMemo(() => {
+    if (isOwnProfile) {
+      return savedLists.filter((list) => list.createdBy?.isCurrentUser);
+    }
+
+    if (!normalizedProfileHandle) {
+      return [];
+    }
+
+    return LISTS_OVERVIEW.filter(
+      (list) =>
+        list.visibility === "public" &&
+        list.createdBy?.handle?.toLowerCase() === normalizedProfileHandle
+    );
+  }, [isOwnProfile, normalizedProfileHandle, savedLists]);
+
   // Cierra el panel de detalle y devuelve la vista al timeline original. El
   // reposicionamiento del scroll se delega en los efectos que vigilan el estado
   // recordado para evitar saltos mientras el detalle está montado.
@@ -830,6 +874,138 @@ export default function ProfilePage({
     setSelectedPostId(null);
     setDetailConversationMode("comentarios");
   }, []);
+
+  const handleTabChange = useCallback(
+    (tabId) => {
+      if (tabId === activeTab) {
+        return;
+      }
+      setSelectedPostId(null);
+      setDetailConversationMode("comentarios");
+      setActiveTab(tabId);
+      rememberProfileState({ activeTab: tabId, selectedPostId: null });
+    },
+    [activeTab, rememberProfileState]
+  );
+
+  const handleToggleSaveList = useCallback(
+    (event, list) => {
+      event?.stopPropagation();
+      if (!list?.id) {
+        return;
+      }
+
+      if (savedListIds.has(list.id)) {
+        removeList(list.id);
+        showFeedback({
+          message: `Lista "${list.name}" quitada de guardadas`,
+        });
+        return;
+      }
+
+      saveList(list);
+      showFeedback({
+        message: `Lista "${list.name}" guardada`,
+      });
+    },
+    [removeList, saveList, savedListIds, showFeedback]
+  );
+
+  const renderListPreview = (list) => {
+    const previewPost = list.posts?.[0] ?? null;
+    const previewText = previewPost?.text ?? "";
+    const previewLineClamp = Math.min(
+      14,
+      Math.max(3, Math.ceil(previewText.length / 70))
+    );
+    const canShowMediaPreview = Boolean(
+      (previewPost?.media || previewPost?.video || previewPost?.links?.length) &&
+        previewText.length < 650
+    );
+    const postCountLabel = `${list.posts?.length ?? 0} posts`;
+    const isSaved = savedListIds.has(list.id);
+
+    return (
+      <article key={list.id} className={styles.listEntry}>
+        <button
+          type="button"
+          className={styles.listEntryButton}
+          aria-label={`Abrir la lista ${list.name}`}
+        >
+          <div className={styles.listEntryContent}>
+            <div className={styles.listHeader}>
+              <div className={styles.listInfo}>
+                <h3 className={styles.listTitle}>{list.name}</h3>
+                <p className={styles.listMeta}>{postCountLabel}</p>
+              </div>
+              {!isOwnProfile ? (
+                <div className={styles.listHeaderActions}>
+                  <button
+                    type="button"
+                    className={styles.listEntryMenuButton}
+                    aria-label={isSaved ? "Quitar lista de guardadas" : "Guardar lista"}
+                    onClick={(event) => handleToggleSaveList(event, list)}
+                  >
+                    <i
+                      className={`${
+                        isSaved ? "fa-solid" : "fa-regular"
+                      } fa-bookmark`}
+                    ></i>
+                  </button>
+                </div>
+              ) : null}
+            </div>
+            <div className={styles.previewFrame}>
+              {previewPost ? (
+                <>
+                  <div className={styles.previewHeadline}>
+                    <span className={styles.previewSource}>{previewPost.displayName}</span>
+                    <span className={styles.previewHandle}>{previewPost.handle}</span>
+                  </div>
+                  <p
+                    className={styles.previewExcerpt}
+                    style={{
+                      WebkitLineClamp: previewLineClamp,
+                    }}
+                  >
+                    {previewPost.text}
+                  </p>
+                  {canShowMediaPreview && (
+                    <div className={styles.previewMedia} aria-hidden>
+                      {previewPost.media && (
+                        <div
+                          className={styles.previewImage}
+                          style={{ backgroundImage: `url(${previewPost.media})` }}
+                        />
+                      )}
+                      {previewPost.video && (
+                        <div className={styles.previewVideoPlaceholder}>
+                          <i className="fa-solid fa-video"></i>
+                          <span>Video</span>
+                        </div>
+                      )}
+                      {Array.isArray(previewPost.links) && previewPost.links.length > 0 && (
+                        <div className={styles.previewLinks}>
+                          {previewPost.links.slice(0, 2).map((link) => (
+                            <span key={link} className={styles.previewLinkItem}>
+                              {link}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                  <span className={styles.previewHint}>Abrir lista completa</span>
+                </>
+              ) : (
+                <span className={styles.previewEmpty}>Aún no hay publicaciones guardadas</span>
+              )}
+            </div>
+          </div>
+        </button>
+      </article>
+    );
+  };
 
   const timelineEntries = useMemo(
     () => profile?.timeline ?? [],
@@ -922,7 +1098,7 @@ export default function ProfilePage({
                * detalle para replicar la experiencia existente en Inicio y otras
                * vistas, manteniendo la consistencia en la lectura de comentarios.
                */}
-              {selectedPost ? (
+              {selectedPost && activeTab === "posts" ? (
                 <PostDetailPanel
                   className={styles.timelineDetail}
                   post={selectedPost}
@@ -1161,22 +1337,68 @@ export default function ProfilePage({
                       </div>
                     </div>
                   </header>
+                  <div className={styles.profileTablist} role="tablist" aria-label="Secciones del perfil">
+                    {["posts", "listas"].map((tabId) => {
+                      const isActive = activeTab === tabId;
+                      const label = tabId === "posts" ? "Posts" : "Listas";
+
+                      return (
+                        <button
+                          key={tabId}
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
+                          aria-controls={`profile-panel-${tabId}`}
+                          className={`${styles.profileTabButton} ${
+                            isActive ? styles.profileTabButtonActive : ""
+                          }`.trim()}
+                          onClick={() => handleTabChange(tabId)}
+                        >
+                          {label}
+                        </button>
+                      );
+                    })}
+                  </div>
                   <div className={styles.timelineSection}>
-                    {timelineEntries.length > 0 ? (
-                      timelineEntries.map((entry) => (
-                        <Post
-                          key={entry.id}
-                          post={entry}
-                          onSelect={handleSelectPost}
-                          onOpenDiscussion={handleOpenDiscussionShortcut}
-                          onEditPost={handleEditPost}
-                          onOpenProfile={handleProfileOpen}
-                        />
-                      ))
+                    {activeTab === "posts" ? (
+                      <section
+                        id="profile-panel-posts"
+                        role="tabpanel"
+                        tabIndex={0}
+                        aria-label="Publicaciones del perfil"
+                      >
+                        {timelineEntries.length > 0 ? (
+                          timelineEntries.map((entry) => (
+                            <Post
+                              key={entry.id}
+                              post={entry}
+                              onSelect={handleSelectPost}
+                              onOpenDiscussion={handleOpenDiscussionShortcut}
+                              onEditPost={handleEditPost}
+                              onOpenProfile={handleProfileOpen}
+                            />
+                          ))
+                        ) : (
+                          <div className={styles.emptyMessage}>
+                            Aún no hay actividad pública para mostrar.
+                          </div>
+                        )}
+                      </section>
                     ) : (
-                      <div className={styles.emptyMessage}>
-                        Aún no hay actividad pública para mostrar.
-                      </div>
+                      <section
+                        id="profile-panel-listas"
+                        role="tabpanel"
+                        tabIndex={0}
+                        aria-label="Listas del perfil"
+                      >
+                        {profileLists.length > 0 ? (
+                          profileLists.map((list) => renderListPreview(list))
+                        ) : (
+                          <div className={styles.emptyMessage}>
+                            Aún no hay listas públicas para mostrar.
+                          </div>
+                        )}
+                      </section>
                     )}
                   </div>
                 </div>
