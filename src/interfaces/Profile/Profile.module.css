@@ -663,6 +663,7 @@
   border-bottom: 1px solid var(--border-color);
   padding: 8px 0 7px;
   overflow: visible;
+  break-inside: avoid;
   width: 100%;
 }
 
@@ -847,6 +848,27 @@
 /* Panel de detalle reutilizado para mantener la separación del timeline original. */
 .timelineDetail {
   margin-top: 8px;
+}
+
+.profileListsOverview {
+  display: flex;
+  flex-direction: column;
+  max-width: 840px;
+  width: 100%;
+  padding-top: 4px;
+}
+
+.profileListsGrid {
+  column-count: 2;
+  column-gap: 12px;
+  border-top: 1px solid var(--border-color);
+  overflow: visible;
+}
+
+@media (max-width: 960px) {
+  .profileListsGrid {
+    column-count: 1;
+  }
 }
 /* Reduce el gap del aside para alinear el buscador con las tarjetas. */
 .profileAside {

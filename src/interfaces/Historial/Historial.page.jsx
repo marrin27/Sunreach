@@ -9,62 +9,15 @@ import { PostDetailPanel } from "../../components/PostDetailPanel";
 import AsideSearch from "../../components/AsideSearch";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/TrendPanel";
-import { formatNumber } from "../../shared/utils/date";
-import {
-  historyTabs,
-  historyPosts,
-  historyComments,
-  historyPeople,
-  historySources,
-} from "./Historial.data";
+import { historyTabs, historyPosts, historyPeople, historySources } from "./Historial.data";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import { LIMITS } from "../../shared/config/constants";
 import { getProfileByHandle } from "../../shared/data/profiles";
 
-function buildCommentReactions(comments = []) {
-  return comments.reduce((accumulator, comment) => {
-    accumulator[comment.id] = {
-      likes: comment.likes ?? 0,
-      dislikes: comment.dislikes ?? 0,
-      liked: false,
-      disliked: false,
-    };
-    return accumulator;
-  }, {});
-}
-
-function normalizeHandle(handle) {
-  if (typeof handle !== "string") {
-    return "";
-  }
-
-  const trimmed = handle.trim();
-  if (!trimmed) {
-    return "";
-  }
-
-  return trimmed.startsWith("@") ? trimmed : `@${trimmed}`;
-}
-
-function buildRelatedPostLabel(comment) {
-  const baseHandle = normalizeHandle(comment?.relatedPost?.authorHandle);
-  const postText = comment?.relatedPost?.text ?? "";
-
-  if (!baseHandle && !postText) {
-    return "Reacción";
-  }
-
-  if (!postText) {
-    return `Reacción a ${baseHandle}`;
-  }
-
-  return `Reacción a ${baseHandle}: ${postText}`;
-}
-
 /**
  * Vista de "Historial" que replica la disposición en tres columnas y el estilo
  * general de los listados de búsqueda, eliminando los controles de filtro.
- * Permite conmutar entre publicaciones, comentarios y perfiles, almacenando el
+ * Permite conmutar entre publicaciones y perfiles, almacenando el
  * estado para restaurarlo al regresar desde otras secciones.
  */
 export default function HistorialPage({
@@ -76,7 +29,6 @@ export default function HistorialPage({
   onRememberState,
   initialActiveTab = "posts",
   initialSelectedPostId = null,
-  initialSelectedCommentId = null,
   initialScrollTop = 0,
   isProfileNavActive = false,
   onSubmitGlobalSearch,
@@ -86,24 +38,13 @@ export default function HistorialPage({
   // Identificador de la publicación seleccionada para abrir el detalle.
   const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
   const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
-  // Comentario que debe enfocarse cuando el detalle proviene de la pestaña de comentarios.
-  const [selectedCommentId, setSelectedCommentId] = useState(initialSelectedCommentId);
-  // Registro local de las reacciones aplicadas sobre cada comentario listado.
   const limitedHistoryPosts = useMemo(
     () => historyPosts.slice(0, LIMITS.historyMaxPosts),
-    []
-  );
-  const limitedHistoryComments = useMemo(
-    () => historyComments.slice(0, LIMITS.historyMaxComments),
     []
   );
   const limitedHistoryPeople = useMemo(
     () => historyPeople.slice(0, LIMITS.historyMaxPeople),
     []
-  );
-
-  const [commentReactions, setCommentReactions] = useState(() =>
-    buildCommentReactions(limitedHistoryComments)
   );
   // Referencia al contenedor desplazable del panel principal.
   const scrollContainerRef = useRef(null);
@@ -115,7 +56,6 @@ export default function HistorialPage({
   const didRememberRef = useRef(false);
   const didHydrateTabRef = useRef(false);
   const didHydrateSelectedPostRef = useRef(false);
-  const didHydrateSelectedCommentRef = useRef(false);
   // Tendencias destacadas reutilizadas desde la portada de Explorar.
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
 
@@ -146,19 +86,6 @@ export default function HistorialPage({
     );
     didHydrateSelectedPostRef.current = true;
   }, [initialSelectedPostId]);
-
-  useEffect(() => {
-    if (didHydrateSelectedCommentRef.current) {
-      return;
-    }
-
-    if (initialSelectedCommentId == null) {
-      return;
-    }
-
-    setSelectedCommentId(initialSelectedCommentId ?? null);
-    didHydrateSelectedCommentRef.current = true;
-  }, [initialSelectedCommentId]);
 
   // Restaura la posición del scroll cuando se monta la vista con historial previo.
   useLayoutEffect(() => {
@@ -231,7 +158,6 @@ export default function HistorialPage({
         activeTab,
         scrollTop: currentScrollTop,
         selectedPostId,
-        selectedCommentId,
         ...overrides,
       };
 
@@ -239,7 +165,7 @@ export default function HistorialPage({
       pendingScrollTopRef.current = snapshot.scrollTop;
       return snapshot;
     },
-    [activeTab, selectedCommentId, selectedPostId]
+    [activeTab, selectedPostId]
   );
 
   // Informa al contenedor global cuando cambia la pestaña activa.
@@ -279,65 +205,10 @@ export default function HistorialPage({
     () => (activeTab === "posts" ? limitedHistoryPosts : []),
     [activeTab, limitedHistoryPosts]
   );
-  const activeComments = useMemo(() => {
-    if (activeTab !== "comentarios") {
-      return [];
-    }
-
-    return limitedHistoryComments.map((comment) => {
-      const relatedPost = comment.relatedPostId
-        ? postsById.get(comment.relatedPostId)
-        : undefined;
-      const relatedComment = relatedPost?.comments?.find(
-        (item) => item.id === comment.relatedCommentId
-      );
-
-      const derivedRelatedPost =
-        comment.relatedPost ||
-        (relatedPost
-          ? {
-              authorHandle: relatedPost.handle,
-              text: relatedPost.text,
-            }
-          : undefined);
-
-      return {
-        ...comment,
-        relatedPost: derivedRelatedPost,
-        relatedPostId: comment.relatedPostId,
-        relatedCommentId: comment.relatedCommentId,
-        relatedReplyCount: relatedComment?.replies?.length ?? 0,
-      };
-    });
-  }, [activeTab, limitedHistoryComments, postsById]);
   const activePeople = useMemo(
     () => (activeTab === "personas" ? limitedHistoryPeople : []),
     [activeTab, limitedHistoryPeople]
   );
-
-  useEffect(() => {
-    setCommentReactions((previous) => {
-      const nextState = { ...previous };
-      activeComments.forEach((comment) => {
-        if (!nextState[comment.id]) {
-          nextState[comment.id] = {
-            likes: comment.likes ?? 0,
-            dislikes: comment.dislikes ?? 0,
-            liked: false,
-            disliked: false,
-          };
-        }
-      });
-
-      Object.keys(nextState).forEach((commentId) => {
-        if (!activeComments.some((comment) => comment.id === commentId)) {
-          delete nextState[commentId];
-        }
-      });
-
-      return nextState;
-    });
-  }, [activeComments]);
 
   // Cambia la pestaña restableciendo la posición de scroll y limpiando el detalle.
   const handleTabChange = (tabId) => {
@@ -347,7 +218,6 @@ export default function HistorialPage({
 
     setActiveTab(tabId);
     setSelectedPostId(null);
-    setSelectedCommentId(null);
 
     const node = scrollContainerRef.current;
     if (node) {
@@ -438,7 +308,6 @@ export default function HistorialPage({
     }
 
     setSelectedPostId(post.id);
-    setSelectedCommentId(null);
     setDetailConversationMode("comentarios");
   };
 
@@ -448,7 +317,6 @@ export default function HistorialPage({
     }
 
     setSelectedPostId(post.id);
-    setSelectedCommentId(null);
     setDetailConversationMode("discursion");
   };
 
@@ -468,192 +336,9 @@ export default function HistorialPage({
     });
   };
 
-  const handleSelectComment = (comment) => {
-    if (!comment) {
-      return;
-    }
-
-    const targetPostId = comment.relatedPostId;
-    if (!targetPostId) {
-      return;
-    }
-
-    setSelectedPostId(targetPostId);
-    setSelectedCommentId(comment.relatedCommentId ?? null);
-  };
-
   const handleClosePostDetail = () => {
     setSelectedPostId(null);
-    setSelectedCommentId(null);
     setDetailConversationMode("comentarios");
-  };
-
-  const handleCommentReaction = (commentId, type) => {
-    setCommentReactions((previous) => {
-      const current = previous[commentId];
-      if (!current) {
-        return previous;
-      }
-
-      const nextState = { ...previous };
-      const nextReaction = { ...current };
-
-      if (type === "likes") {
-        const shouldLike = !nextReaction.liked;
-        nextReaction.likes = Math.max(0, nextReaction.likes + (shouldLike ? 1 : -1));
-        nextReaction.liked = shouldLike;
-        if (shouldLike && nextReaction.disliked) {
-          nextReaction.disliked = false;
-          nextReaction.dislikes = Math.max(0, nextReaction.dislikes - 1);
-        }
-      } else if (type === "dislikes") {
-        const shouldDislike = !nextReaction.disliked;
-        nextReaction.dislikes = Math.max(0, nextReaction.dislikes + (shouldDislike ? 1 : -1));
-        nextReaction.disliked = shouldDislike;
-        if (shouldDislike && nextReaction.liked) {
-          nextReaction.liked = false;
-          nextReaction.likes = Math.max(0, nextReaction.likes - 1);
-        }
-      }
-
-      nextState[commentId] = nextReaction;
-      return nextState;
-    });
-  };
-
-  // Renderiza cada comentario replicando el listado del feed principal sin mostrar subrespuestas.
-  const renderCommentItem = (comment) => {
-    const commentProfile = getProfileByHandle(comment?.handle, comment ?? {});
-    const reaction =
-      commentReactions[comment.id] ?? {
-        likes: comment.likes ?? 0,
-        dislikes: comment.dislikes ?? 0,
-        liked: false,
-        disliked: false,
-      };
-    const relatedLabel = buildRelatedPostLabel(comment);
-    const totalReplies = comment.relatedReplyCount ?? 0;
-
-    const handleItemClick = () => {
-      handleSelectComment(comment);
-    };
-
-    const handleItemKeyDown = (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        handleSelectComment(comment);
-      }
-    };
-
-    return (
-      <li key={comment.id}>
-        <article
-          className={styles.commentItem}
-          role="button"
-          tabIndex={0}
-          onClick={handleItemClick}
-          onKeyDown={handleItemKeyDown}
-        >
-          <button
-            type="button"
-            className={`${styles.commentAvatar} ${styles.commentAvatarButton}`.trim()}
-            style={{ "--avatar-color": commentProfile?.avatarColor ?? comment.avatarColor }}
-            onClick={(event) => {
-              event.stopPropagation();
-              handleOpenProfile(commentProfile ?? comment);
-            }}
-            aria-label={`Abrir perfil de ${commentProfile?.displayName ?? comment.displayName}`}
-          >
-            {commentProfile?.avatarUrl ? (
-              <img
-                src={commentProfile.avatarUrl}
-                alt={`Avatar de ${commentProfile.displayName ?? comment.displayName}`}
-                className={styles.commentAvatarImage}
-                loading="lazy"
-              />
-            ) : (
-              commentProfile?.initials ?? comment.initials
-            )}
-          </button>
-          <div className={styles.commentContent}>
-            <header className={styles.commentHeader}>
-              <button
-                type="button"
-                className={styles.commentNameButton}
-                onClick={(event) => {
-                  event.stopPropagation();
-                  handleOpenProfile(commentProfile ?? comment);
-                }}
-              >
-                {commentProfile?.displayName ?? comment.displayName}
-              </button>
-              <span className={styles.commentHandle}>{commentProfile?.handle ?? comment.handle}</span>
-              <span aria-hidden="true">·</span>
-              <span className={styles.commentTime}>{comment.time}</span>
-            </header>
-            <p className={styles.commentText}>{comment.text}</p>
-            <div className={styles.commentContext}>
-              <span className={styles.commentContextLabel} title={relatedLabel}>
-                {relatedLabel}
-              </span>
-            </div>
-            <div className={styles.commentActionsRow}>
-              <button
-                type="button"
-                className={styles.commentActionButton}
-                aria-label={`Ver conversación (${formatNumber(totalReplies)})`}
-                onClick={(event) => {
-                  event.stopPropagation();
-                  handleSelectComment(comment);
-                }}
-              >
-                <i
-                  className={`fa-regular fa-comment-dots ${styles.commentActionIcon}`}
-                  aria-hidden="true"
-                ></i>
-                <span>{formatNumber(totalReplies)}</span>
-              </button>
-              <button
-                type="button"
-                className={`${styles.commentActionButton} ${
-                  reaction.liked ? styles.commentActionButtonActive : ""
-                }`.trim()}
-                aria-label={`Me gusta (${formatNumber(reaction.likes)})`}
-                aria-pressed={reaction.liked}
-                onClick={(event) => {
-                  event.stopPropagation();
-                  handleCommentReaction(comment.id, "likes");
-                }}
-              >
-                <i
-                  className={`fa-${reaction.liked ? "solid" : "regular"} fa-thumbs-up ${styles.commentActionIcon}`}
-                  aria-hidden="true"
-                ></i>
-                <span>{formatNumber(reaction.likes)}</span>
-              </button>
-              <button
-                type="button"
-                className={`${styles.commentActionButton} ${
-                  reaction.disliked ? styles.commentActionButtonActive : ""
-                }`.trim()}
-                aria-label={`No me gusta (${formatNumber(reaction.dislikes)})`}
-                aria-pressed={reaction.disliked}
-                onClick={(event) => {
-                  event.stopPropagation();
-                  handleCommentReaction(comment.id, "dislikes");
-                }}
-              >
-                <i
-                  className={`fa-${reaction.disliked ? "solid" : "regular"} fa-thumbs-down ${styles.commentActionIcon}`}
-                  aria-hidden="true"
-                ></i>
-                <span>{formatNumber(reaction.dislikes)}</span>
-              </button>
-            </div>
-          </div>
-        </article>
-      </li>
-    );
   };
 
   return (
@@ -683,9 +368,6 @@ export default function HistorialPage({
                     backButtonAriaLabel="Volver al historial"
                     onEditPost={handleEditPost}
                     onOpenProfile={handleOpenProfile}
-                    postComponentProps={{
-                      initialCommentId: selectedCommentId,
-                    }}
                     visibilityRootRef={contentRegionRef}
                     initialConversationMode={detailConversationMode}
                     autoFocusComposer={detailConversationMode === "discursion"}
@@ -745,25 +427,6 @@ export default function HistorialPage({
                           ) : (
                             <p className={styles.emptyState}>
                               Todavía no guardaste publicaciones aquí.
-                            </p>
-                          )}
-                        </section>
-                      ) : null}
-
-                      {activeTab === "comentarios" ? (
-                        <section
-                          id="history-panel-comentarios"
-                          aria-label="Historial de comentarios"
-                          role="tabpanel"
-                          tabIndex={0}
-                        >
-                          {activeComments.length > 0 ? (
-                            <ul className={styles.commentList}>
-                              {activeComments.map((comment) => renderCommentItem(comment))}
-                            </ul>
-                          ) : (
-                            <p className={styles.emptyState}>
-                              No tienes comentarios registrados aún.
                             </p>
                           )}
                         </section>

@@ -1400,7 +1400,11 @@ useEffect(() => {
                         aria-label="Listas del perfil"
                       >
                         {profileLists.length > 0 ? (
-                          profileLists.map((list) => renderListPreview(list))
+                          <div className={styles.profileListsOverview}>
+                            <div className={styles.profileListsGrid}>
+                              {profileLists.map((list) => renderListPreview(list))}
+                            </div>
+                          </div>
                         ) : (
                           <div className={styles.emptyMessage}>
                             Aún no hay listas públicas para mostrar.

@@ -30,7 +30,6 @@ const defaultHistoryState = {
   activeTab: "posts",
   scrollTop: 0,
   selectedPostId: null,
-  selectedCommentId: null,
 };
 const defaultListsState = { scrollTop: 0, activeListId: null, selectedPostId: null };
 // La vista de perfil únicamente necesita recordar la posición del scroll
@@ -748,7 +747,6 @@ export default function App() {
         initialActiveTab={historyViewState.activeTab ?? "posts"}
         initialScrollTop={historyViewState.scrollTop ?? 0}
         initialSelectedPostId={historyViewState.selectedPostId ?? null}
-        initialSelectedCommentId={historyViewState.selectedCommentId ?? null}
         onRememberState={rememberHistoryStateHandler}
       />
     );
