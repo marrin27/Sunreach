@@ -58,6 +58,7 @@ export default function App() {
   // Información necesaria para regresar a la vista de origen tras consultar
   // los resultados globales desde cualquier sidebar.
   const [searchReturnInfo, setSearchReturnInfo] = useState(null);
+  const [pendingExploreSearchInput, setPendingExploreSearchInput] = useState(null);
   // Permite devolver a la persona usuaria a la vista desde la que abrió el
   // modal global del compositor una vez que lo cierra.
   const [composerReturnInfo, setComposerReturnInfo] = useState(null);
@@ -574,10 +575,74 @@ export default function App() {
     ]
   );
 
+  const handlePrefillExploreSearch = useCallback(
+    (query, options = {}) => {
+      const rawQuery = typeof query === "string" ? query : "";
+      const normalizedQuery = rawQuery.trim();
+
+      const {
+        originView,
+        originSection,
+        stateSnapshot,
+        originProfileHandle,
+        originProfileFallback,
+      } = options;
+
+      if (originView && stateSnapshot) {
+        rememberViewState(originView, stateSnapshot);
+      }
+
+      const resolvedSection =
+        typeof originSection === "string" && originSection.trim()
+          ? originSection
+          : activeSection;
+
+      if (originView) {
+        const normalizedOriginProfile =
+          resolvedSection === "Perfil"
+            ? normalizeProfileHandle(
+                originProfileHandle ?? activeProfileHandle ?? CURRENT_PROFILE_HANDLE,
+                CURRENT_PROFILE_HANDLE
+              )
+            : null;
+
+        setSearchReturnInfo({
+          section: resolvedSection,
+          viewId: originView,
+          profileHandle: normalizedOriginProfile,
+          profileFallback:
+            resolvedSection === "Perfil"
+              ? originProfileFallback ?? null
+              : null,
+        });
+      } else {
+        setSearchReturnInfo(null);
+      }
+
+      setPendingExploreSearchInput(normalizedQuery);
+      setPendingSearchQuery(null);
+      setActiveSection("Explorar");
+      setPendingComposer(false);
+      setActiveTrendId(null);
+      setActiveProfileHandle(null);
+      setProfileFallbackData(null);
+      setProfileReturnInfo(null);
+    },
+    [
+      rememberViewState,
+      activeSection,
+      activeProfileHandle,
+    ]
+  );
+
   // Handler estable que marca como atendida la consulta reenviada desde otros
   // paneles de búsqueda sin provocar reejecuciones del efecto en Explorar.
   const handlePendingSearchHandled = useCallback(() => {
     setPendingSearchQuery(null);
+  }, []);
+
+  const handlePendingExploreSearchInputHandled = useCallback(() => {
+    setPendingExploreSearchInput(null);
   }, []);
 
   const handleExploreSearchExit = useCallback(() => {
@@ -626,6 +691,7 @@ export default function App() {
     // las vistas reutilizando el mismo manejador.
     onRequestAddNews: handleRequestAddNews,
     onSubmitGlobalSearch: handleSubmitGlobalSearch,
+    onPrefillExploreSearch: handlePrefillExploreSearch,
   };
 
   const rememberHomeStateHandler = useCallback(
@@ -726,6 +792,8 @@ export default function App() {
           onRememberSearchState={handleRememberExploreSearchState}
           pendingSearchQuery={pendingSearchQuery}
           onPendingSearchHandled={handlePendingSearchHandled}
+          pendingSearchInput={pendingExploreSearchInput}
+          onPendingSearchInputHandled={handlePendingExploreSearchInputHandled}
           onExitSearch={handleExploreSearchExit}
         />
       );

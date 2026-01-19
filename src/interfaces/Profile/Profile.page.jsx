@@ -72,6 +72,7 @@ export default function ProfilePage({
   onRememberState,
   isProfileNavActive = false,
   onRequestAddNews,
+  onPrefillExploreSearch,
   onSubmitGlobalSearch,
 }) {
   // Referencia al contenedor principal desplazable para poder restaurar la
@@ -796,7 +797,7 @@ useEffect(() => {
 
     const snapshot = rememberProfileState();
     didRememberRef.current = true;
-    onSubmitGlobalSearch?.(`\\from: ${profileHandle}`, {
+    onPrefillExploreSearch?.(`\\from: ${profileHandle}`, {
       originView: `profile:${normalizedHandle}`,
       originSection: "Perfil",
       stateSnapshot: snapshot,
@@ -806,7 +807,7 @@ useEffect(() => {
   }, [
     fallbackProfile,
     normalizedHandle,
-    onSubmitGlobalSearch,
+    onPrefillExploreSearch,
     profile,
     rememberProfileState,
   ]);

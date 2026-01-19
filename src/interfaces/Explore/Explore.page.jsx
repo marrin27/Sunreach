@@ -55,7 +55,9 @@ export default function ExplorePage({
   onRememberSearchState,
   isProfileNavActive = false,
   pendingSearchQuery = null,
+  pendingSearchInput = null,
   onPendingSearchHandled,
+  onPendingSearchInputHandled,
   onExitSearch,
 }) {
   // La vista arranca en la pestaña indicada desde la navegación principal para
@@ -432,6 +434,17 @@ export default function ExplorePage({
     rememberExploreState,
     onPendingSearchHandled,
   ]);
+
+  useEffect(() => {
+    if (pendingSearchInput == null) {
+      return;
+    }
+
+    setSearchActive(false);
+    setSearchInputValue(pendingSearchInput);
+    setSubmittedQuery("");
+    onPendingSearchInputHandled?.();
+  }, [pendingSearchInput, onPendingSearchInputHandled]);
 
   // Marca que el campo ha recibido foco y cancela cualquier temporizador que
   // intentara ocultar el panel de sugerencias.
