@@ -35,7 +35,11 @@ const defaultHistoryState = {
 const defaultListsState = { scrollTop: 0, activeListId: null, selectedPostId: null };
 // La vista de perfil únicamente necesita recordar la posición del scroll
 // central para restaurarla cuando se navega desde/hacia otras secciones.
-const defaultProfileState = { scrollTop: 0, selectedPostId: null };
+const defaultProfileState = {
+  scrollTop: 0,
+  selectedPostId: null,
+  activeTab: "posts",
+};
 
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(() =>
@@ -769,6 +773,7 @@ export default function App() {
         fallbackProfile={profileFallbackData}
         initialScrollTop={profileViewState.scrollTop ?? 0}
         initialSelectedPostId={profileViewState.selectedPostId ?? null}
+        initialActiveTab={profileViewState.activeTab ?? "posts"}
         onRememberState={rememberProfileState ?? undefined}
         onCloseProfile={handleCloseProfile}
       />

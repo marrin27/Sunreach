@@ -112,6 +112,19 @@ export function UserListsProvider({ children }) {
     );
   }, []);
 
+  const saveList = useCallback((list) => {
+    if (!list?.id) return;
+
+    setLists((previousLists) => {
+      if (previousLists.some((entry) => entry.id === list.id)) {
+        return previousLists;
+      }
+
+      const normalized = normalizeList(list);
+      return [normalized, ...previousLists].slice(0, LIMITS.listsMaxCount);
+    });
+  }, []);
+
   const removeList = useCallback((listId) => {
     if (!listId) return;
 
@@ -154,6 +167,7 @@ export function UserListsProvider({ children }) {
       addPostToList,
       removePostFromList,
       createList,
+      saveList,
       updateList,
       removeList,
     }),
@@ -166,6 +180,7 @@ export function UserListsProvider({ children }) {
       ownedLists,
       removeList,
       removePostFromList,
+      saveList,
       updateList,
     ]
   );
