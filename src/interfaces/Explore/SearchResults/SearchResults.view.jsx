@@ -426,7 +426,7 @@ export default function SearchResultsView({
       <div className={styles.resultsBody}>
         <header className={styles.resultsHeader}>
           <div className={styles.resultsHeadline}>
-            <h1 className={styles.sectionTitle}>Resultados</h1>
+            <h1 className={styles.resultsTitle}>Resultados</h1>
             <p className={styles.queryLabel}>
               Mostrando coincidencias para{" "}
               <strong>{submittedQuery || "tu búsqueda"}</strong>

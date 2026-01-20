@@ -50,8 +50,10 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  padding-bottom: 16px;
+  padding: 18px 32px 16px; /* top | sides | bottom */
   border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  background-color: #fff; /* opcional pero suele mejorar el “bloque” */
+
 }
 
 .resultsHeadline {
@@ -73,15 +75,22 @@
   display: flex;
   flex-direction: column;
   gap: 32px;
-  padding: 0px;
+  padding: 0 0 32px;
 }
 
 .sectionTitle {
-  padding-left: 26px;
+padding: 0 32px; /* alinea con listas */  
+font-size: 1.1rem;
+font-weight: 700;
+color: var(--primary-color);
+margin: 0 0 16px 0;
+}
+
+.resultsTitle {
   font-size: 1.1rem;
   font-weight: 700;
   color: var(--primary-color);
-  margin-bottom: 16px;
+  margin: 0;
 }
 
 .peopleList {
@@ -89,7 +98,7 @@
   flex-direction: column;
   gap: 16px;
   margin: 0;
-  padding: 0;
+  padding: 0 32px;
   list-style: none;
 }
 
