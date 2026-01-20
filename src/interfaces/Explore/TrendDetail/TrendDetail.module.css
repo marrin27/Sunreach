@@ -163,8 +163,7 @@
 
 .postsList > * {
   border-top: 1px solid var(--border-color);
-  padding-left: 32px;
- padding-right: 32px;
+  padding: 14px 26px;
 }
 
 .postsList > *:first-child {
@@ -335,6 +334,6 @@
   }
 
   .postsList > * {
-    padding: 16px 24px;
+    padding: 16px 26px;
   }
 }
