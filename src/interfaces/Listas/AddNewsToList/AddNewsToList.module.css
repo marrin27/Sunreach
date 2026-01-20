@@ -153,31 +153,6 @@
   margin: 0;
 }
 
-.postsList {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.postsList > li {
-  margin: 0;
-  padding: 0;
-}
-
-/* separador tipo feed, evita “bloques flotantes” */
-.postsList > li + li {
-  border-top: 1px solid var(--border-color);
-}
-
-.postsList > li > * {
-  border-radius: 0;  /* homogeniza la sombra */
-  padding: 14px 26px;
-
-}
-
-
 .emptyState {
   padding: 48px 24px;
   text-align: center;

@@ -155,21 +155,6 @@
   display: flex;
 }
 
-.postsList {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-
-.postsList > * {
-  border-top: 1px solid var(--border-color);
-  padding: 14px 26px;
-}
-
-.postsList > *:first-child {
-  border-top: none;
-}
-
 /* Contenedor para la publicación expandida con comentarios visibles. */
 /* Ajustes para enmarcar el panel reutilizable dentro de la conversación de tendencias. */
 .postDetail {
@@ -333,7 +318,4 @@
     padding: 0 24px;
   }
 
-  .postsList > * {
-    padding: 16px 26px;
-  }
 }

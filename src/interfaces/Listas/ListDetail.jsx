@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 
 import IconButton from "../../components/IconButton";
-import { Post } from "../../components/Post";
+import { PostList } from "../../components/PostList";
 import styles from "./ListDetail.module.css";
 import { LIMITS } from "../../shared/config/constants";
 
@@ -223,18 +223,14 @@ export default function ListDetail({
           </header>
 
           <div className={styles.postsBody}>
-            <div className={styles.postsList}>
-              {sortedPosts.map((post) => (
-                <Post
-                  key={post.id}
-                  post={post}
-                  onSelect={onSelectPost}
-                  onOpenDiscussion={onOpenDiscussion}
-                  onEditPost={onEditPost}
-                  onOpenProfile={onOpenProfile}
-                />
-              ))}
-            </div>
+            <PostList
+              posts={sortedPosts}
+              showEmptyState={false}
+              onSelect={onSelectPost}
+              onOpenDiscussion={onOpenDiscussion}
+              onEditPost={onEditPost}
+              onOpenProfile={onOpenProfile}
+            />
           </div>
         </section>
       ) : (
