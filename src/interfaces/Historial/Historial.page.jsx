@@ -4,7 +4,7 @@ import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./Historial.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
-import { Post } from "../../components/Post";
+import { PostList } from "../../components/PostList";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
 import AsideSearch from "../../components/AsideSearch";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
@@ -410,25 +410,14 @@ export default function HistorialPage({
                           role="tabpanel"
                           tabIndex={0}
                         >
-                          {activePosts.length > 0 ? (
-                            <ul className={styles.postsList}>
-                              {activePosts.map((post) => (
-                                <li key={post.id}>
-                                  <Post
-                                    post={post}
-                                    onSelect={handleSelectPost}
-                                    onOpenDiscussion={handleOpenDiscussionShortcut}
-                                    onEditPost={handleEditPost}
-                                    onOpenProfile={handleOpenProfile}
-                                  />
-                                </li>
-                              ))}
-                            </ul>
-                          ) : (
-                            <p className={styles.emptyState}>
-                              Todavía no guardaste publicaciones aquí.
-                            </p>
-                          )}
+                          <PostList
+                            posts={activePosts}
+                            emptyMessage="Todavía no guardaste publicaciones aquí."
+                            onSelect={handleSelectPost}
+                            onOpenDiscussion={handleOpenDiscussionShortcut}
+                            onEditPost={handleEditPost}
+                            onOpenProfile={handleOpenProfile}
+                          />
                         </section>
                       ) : null}
 

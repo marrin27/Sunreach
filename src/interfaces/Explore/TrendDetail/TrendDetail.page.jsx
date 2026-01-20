@@ -13,7 +13,7 @@ import styles from "./TrendDetail.module.css";
 import { NavigationSidebar } from "../../../components/NavigationSidebar";
 import FeaturedSourcesPanel from "../../../components/FeaturedSourcesPanel";
 import { TabsNav } from "../../../components/TabsNav";
-import { Post } from "../../../components/Post";
+import { PostList } from "../../../components/PostList";
 import { PostDetailPanel } from "../../../components/PostDetailPanel";
 import IconButton from "../../../components/IconButton";
 import {
@@ -429,18 +429,14 @@ export default function TrendDetailPage({
                       </header>
 
                       <div className={styles.postsBody}>
-                        <div className={styles.postsList}>
-                          {orderedPosts.map((post) => (
-                            <Post
-                              key={post.id}
-                              post={post}
-                              onSelect={handleSelectPost}
-                              onOpenDiscussion={handleOpenDiscussionShortcut}
-                              onEditPost={handleEditPost}
-                              onOpenProfile={handleProfileOpen}
-                            />
-                          ))}
-                        </div>
+                        <PostList
+                          posts={orderedPosts}
+                          showEmptyState={false}
+                          onSelect={handleSelectPost}
+                          onOpenDiscussion={handleOpenDiscussionShortcut}
+                          onEditPost={handleEditPost}
+                          onOpenProfile={handleProfileOpen}
+                        />
                       </div>
                     </section>
                   ) : null}

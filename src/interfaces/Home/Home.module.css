@@ -106,22 +106,6 @@
   margin-top: 8px;
 }
 
-.feedList {
-  display: flex;
-  flex-direction: column;
-  padding-bottom: 32px;
-}
-
-.feedStatus {
-  padding: 32px 24px;
-  text-align: center;
-  color: var(--muted-text, #657786);
-  font-weight: 500;
-}
-
-.feedStatusError {
-  color: #b91c1c;
-}
 
 /* ========================================
    Feed header & subscriptions

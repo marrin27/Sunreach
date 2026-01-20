@@ -12,7 +12,7 @@ import layoutStyles from "../../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./SearchResults.module.css";
 import { searchResultDataset, searchResultTabs } from "./SearchResults.data";
-import { Post } from "../../../components/Post";
+import { PostList } from "../../../components/PostList";
 import { PostDetailPanel } from "../../../components/PostDetailPanel";
 import { NavigationSidebar } from "../../../components/NavigationSidebar";
 import { TabsNav } from "../../../components/TabsNav";
@@ -490,19 +490,14 @@ export default function SearchResultsView({
         {activeResultSet.posts.length > 0 ? (
           <section aria-label="Publicaciones relacionadas">
             <h2 className={styles.sectionTitle}>Publicaciones</h2>
-            <ul className={styles.postsList}>
-              {activeResultSet.posts.map((post) => (
-                <li key={post.id}>
-                  <Post
-                    post={post}
-                    onSelect={handleSelectPost}
-                    onOpenDiscussion={handleOpenDiscussionShortcut}
-                    onEditPost={handleEditPost}
-                    onOpenProfile={handleProfileOpen}
-                  />
-                </li>
-              ))}
-            </ul>
+            <PostList
+              posts={activeResultSet.posts}
+              showEmptyState={false}
+              onSelect={handleSelectPost}
+              onOpenDiscussion={handleOpenDiscussionShortcut}
+              onEditPost={handleEditPost}
+              onOpenProfile={handleProfileOpen}
+            />
           </section>
         ) : null}
 

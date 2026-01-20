@@ -136,14 +136,6 @@
   padding: 24px;
 }
 
-.postsList {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
 .peopleList {
 display: flex;
 flex-direction: column;
@@ -153,8 +145,7 @@ padding: 16px 32px 32px; /* top | sides | bottom */
 list-style: none;
 }
 
-.peopleList > li,
-.postsList > li{
+.peopleList > li{
   margin: 0;
   
 }

@@ -192,18 +192,6 @@ margin: 0 0 16px 0;
   outline: none;
 }
 
-.postsList {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.postsList > li {
-  margin: 0;
-}
-
 .emptyState {
   padding: 48px 24px;
   text-align: center;

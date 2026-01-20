@@ -11,7 +11,7 @@ import styles from "./Home.module.css";
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
-import { Post } from "../../components/Post";
+import { PostList } from "../../components/PostList";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
 import AsideSearch from "../../components/AsideSearch";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
@@ -607,35 +607,21 @@ export default function HomePage({
                         </button>
                       </div>
                     ) : null}
-                    <div className={styles.feedList}>
-                      {isLoadingPosts ? (
-                        <div className={styles.feedStatus}>Cargando noticias...</div>
-                      ) : postsError ? (
-                        <div
-                          className={`${styles.feedStatus} ${styles.feedStatusError}`.trim()}
-                          role="alert"
-                        >
-                          {postsError}
-                        </div>
-                      ) : timelinePosts.length > 0 ? (
-                        timelinePosts.map((post) => (
-                          <Post
-                            key={post.id}
-                            post={post}
-                            onSelect={handleSelectPost}
-                            onOpenDiscussion={handleOpenDiscussionShortcut}
-                            onEditPost={handleEditPost}
-                            onOpenProfile={handleProfileOpen}
-                          />
-                        ))
-                      ) : (
-                        <div className={styles.feedStatus}>
-                          {activeSubscription
-                            ? "No hay noticias recientes de esta suscripción."
-                            : "Aún no hay noticias disponibles."}
-                        </div>
-                      )}
-                    </div>
+                    <PostList
+                      posts={timelinePosts}
+                      isLoading={isLoadingPosts}
+                      error={postsError}
+                      loadingMessage="Cargando noticias..."
+                      emptyMessage={
+                        activeSubscription
+                          ? "No hay noticias recientes de esta suscripción."
+                          : "Aún no hay noticias disponibles."
+                      }
+                      onSelect={handleSelectPost}
+                      onOpenDiscussion={handleOpenDiscussionShortcut}
+                      onEditPost={handleEditPost}
+                      onOpenProfile={handleProfileOpen}
+                    />
                   </div>
               </>
               )}
