@@ -12,6 +12,7 @@ import { LIMITS } from "../../../shared/config/constants";
 import { TabsNav } from "../../../components/TabsNav";
 import IconButton from "../../../components/IconButton";
 import { Post } from "../../../components/Post";
+import PostsList from "../../../components/PostsList";
 
 /**
  * Vista de "Añadir noticias a una lista".
@@ -139,19 +140,18 @@ export default function AddNewsToListView({
           {/* LISTADO DE POSTS */}
           {activeResultSet.posts.length > 0 ? (
             <section aria-label="Publicaciones disponibles">
-              <ul className={styles.postsList}>
+              <PostsList>
                 {activeResultSet.posts.map((post) => (
-                  <li key={post.id}>
-                    <Post
-                      post={post}
-                      onSelect={() => onSelectPost?.(post)}
-                      onOpenDiscussion={() => onOpenDiscussion?.(post)}
-                      onEditPost={() => onEditPost?.(post)}
-                      onOpenProfile={handleOpenProfile}
-                    />
-                  </li>
+                  <Post
+                    key={post.id}
+                    post={post}
+                    onSelect={() => onSelectPost?.(post)}
+                    onOpenDiscussion={() => onOpenDiscussion?.(post)}
+                    onEditPost={() => onEditPost?.(post)}
+                    onOpenProfile={handleOpenProfile}
+                  />
                 ))}
-              </ul>
+              </PostsList>
             </section>
           ) : (
             <p className={styles.emptyState}>No hay publicaciones para mostrar todavía.</p>

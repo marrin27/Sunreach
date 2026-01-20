@@ -1,0 +1,7 @@
+.postsList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0 0 32px;
+  list-style: none;
+}

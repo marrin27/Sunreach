@@ -13,6 +13,7 @@ import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css"
 import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
 import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
+import PostsList from "../../components/PostsList";
 import AsideSearch from "../../components/AsideSearch";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/TrendPanel";
@@ -607,7 +608,7 @@ export default function HomePage({
                         </button>
                       </div>
                     ) : null}
-                    <div className={styles.feedList}>
+                    <PostsList>
                       {isLoadingPosts ? (
                         <div className={styles.feedStatus}>Cargando noticias...</div>
                       ) : postsError ? (
@@ -628,14 +629,14 @@ export default function HomePage({
                             onOpenProfile={handleProfileOpen}
                           />
                         ))
-                      ) : (
-                        <div className={styles.feedStatus}>
-                          {activeSubscription
-                            ? "No hay noticias recientes de esta suscripción."
-                            : "Aún no hay noticias disponibles."}
-                        </div>
-                      )}
-                    </div>
+                          ) : (
+                            <div className={styles.feedStatus}>
+                              {activeSubscription
+                                ? "No hay noticias recientes de esta suscripción."
+                                : "Aún no hay noticias disponibles."}
+                            </div>
+                          )}
+                    </PostsList>
                   </div>
               </>
               )}
