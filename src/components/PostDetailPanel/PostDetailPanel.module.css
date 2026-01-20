@@ -545,7 +545,7 @@
   width: 100%;
   background-color: transparent;
   padding: 6px 0 10px;
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: none;
 }
 
 .postDetailCompact .commentComposer {
@@ -627,7 +627,7 @@
   flex-wrap: wrap;
   padding: 6px var(--comment-composer-horizontal-padding) 0 var(--comment-composer-footer-offset);
   transition: box-shadow 0.2s ease;
-  box-shadow: inset 0 1px 0 transparent;
+  box-shadow: none;
 }
 
 .postDetailCompact .commentComposerFooter {
@@ -661,17 +661,17 @@
   border-radius: 1px;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.15s ease
 }
 
-.commentComposer:hover .commentComposerFooter::before,
+/* 👇 solo cuando el composer tiene foco */
 .commentComposerFocused .commentComposerFooter::before {
   opacity: 1;
 }
 
 .commentComposerFocused .commentComposerFooter {
-  box-shadow: inset 0 1px 0 var(--border-color);
-}
+   box-shadow: none; /* aseguramos que NO reaparece */
+ }
 
 .commentComposerActions {
   display: flex;
