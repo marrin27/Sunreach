@@ -45,7 +45,6 @@
   font-size: 1rem;
 }
 
-
 .commentSubmit {
   padding: 8px 22px;
   border: none;
@@ -125,7 +124,7 @@
 .commentList {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
