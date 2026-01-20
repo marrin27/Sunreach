@@ -14,7 +14,6 @@ import styles from "./SearchResults.module.css";
 import { searchResultDataset, searchResultTabs } from "./SearchResults.data";
 import { Post } from "../../../components/Post";
 import { PostDetailPanel } from "../../../components/PostDetailPanel";
-import PostsList from "../../../components/PostsList";
 import { NavigationSidebar } from "../../../components/NavigationSidebar";
 import { TabsNav } from "../../../components/TabsNav";
 import IconButton from "../../../components/IconButton";
@@ -491,18 +490,19 @@ export default function SearchResultsView({
         {activeResultSet.posts.length > 0 ? (
           <section aria-label="Publicaciones relacionadas">
             <h2 className={styles.sectionTitle}>Publicaciones</h2>
-            <PostsList>
+            <ul className={styles.postsList}>
               {activeResultSet.posts.map((post) => (
-                <Post
-                  key={post.id}
-                  post={post}
-                  onSelect={handleSelectPost}
-                  onOpenDiscussion={handleOpenDiscussionShortcut}
-                  onEditPost={handleEditPost}
-                  onOpenProfile={handleProfileOpen}
-                />
+                <li key={post.id}>
+                  <Post
+                    post={post}
+                    onSelect={handleSelectPost}
+                    onOpenDiscussion={handleOpenDiscussionShortcut}
+                    onEditPost={handleEditPost}
+                    onOpenProfile={handleProfileOpen}
+                  />
+                </li>
               ))}
-            </PostsList>
+            </ul>
           </section>
         ) : null}
 
