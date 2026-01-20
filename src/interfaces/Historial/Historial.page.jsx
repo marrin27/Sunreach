@@ -6,7 +6,6 @@ import styles from "./Historial.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
-import PostsList from "../../components/PostsList";
 import AsideSearch from "../../components/AsideSearch";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/TrendPanel";
@@ -412,18 +411,19 @@ export default function HistorialPage({
                           tabIndex={0}
                         >
                           {activePosts.length > 0 ? (
-                            <PostsList>
+                            <ul className={styles.postsList}>
                               {activePosts.map((post) => (
-                                <Post
-                                  key={post.id}
-                                  post={post}
-                                  onSelect={handleSelectPost}
-                                  onOpenDiscussion={handleOpenDiscussionShortcut}
-                                  onEditPost={handleEditPost}
-                                  onOpenProfile={handleOpenProfile}
-                                />
+                                <li key={post.id}>
+                                  <Post
+                                    post={post}
+                                    onSelect={handleSelectPost}
+                                    onOpenDiscussion={handleOpenDiscussionShortcut}
+                                    onEditPost={handleEditPost}
+                                    onOpenProfile={handleOpenProfile}
+                                  />
+                                </li>
                               ))}
-                            </PostsList>
+                            </ul>
                           ) : (
                             <p className={styles.emptyState}>
                               Todavía no guardaste publicaciones aquí.

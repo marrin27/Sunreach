@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 
 import IconButton from "../../components/IconButton";
 import { Post } from "../../components/Post";
-import PostsList from "../../components/PostsList";
 import styles from "./ListDetail.module.css";
 import { LIMITS } from "../../shared/config/constants";
 
@@ -224,7 +223,7 @@ export default function ListDetail({
           </header>
 
           <div className={styles.postsBody}>
-            <PostsList>
+            <div className={styles.postsList}>
               {sortedPosts.map((post) => (
                 <Post
                   key={post.id}
@@ -235,7 +234,7 @@ export default function ListDetail({
                   onOpenProfile={onOpenProfile}
                 />
               ))}
-            </PostsList>
+            </div>
           </div>
         </section>
       ) : (
