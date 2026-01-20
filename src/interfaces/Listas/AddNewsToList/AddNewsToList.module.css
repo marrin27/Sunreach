@@ -30,15 +30,6 @@
   border-bottom: 1px solid var(--border-color);
 }
 
-.searchRow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 16px 24px;
-  border-bottom: 1px solid var(--border-color);
-  position: relative;
-}
-
 .searchHeader {
   display: grid;
   grid-template-columns: auto auto 1fr;
@@ -51,6 +42,15 @@
   --icon-button-icon-size: 1.1rem;
 }
 
+ .searchRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+  }
+
 .filterButton {
   display: inline-flex;
   align-items: center;
@@ -62,14 +62,13 @@
   background-color: rgba(15, 23, 42, 0.08);
   color: var(--secondary-color);
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease,
-    color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .filterButton:hover,
 .filterButton:focus-visible {
   background-color: #ffffff;
-  border: 1px solid #2563eb;
+  border-color: #2563eb;
   outline: none;
 }
 
@@ -84,9 +83,11 @@
   color: var(--muted-text);
   min-width: 0;
   flex: 1;
-  max-width: none;
-  transition: border-color 0.2s ease, background-color 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.searchField i {
+  color: rgba(15, 23, 42, 0.55);
 }
 
 .searchField input {
@@ -105,11 +106,12 @@
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
+
 .resultsBody {
   display: flex;
   flex-direction: column;
-  gap: 32px;
-  padding: 0px;
+  gap: 0;
+  padding: 0 0 32px; /* como Home: aire al final */
 }
 
 .resultsHeader {
@@ -118,8 +120,9 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  padding-bottom: 16px;
+  padding: 18px 32px 16px; /* igual que SearchResults */
   border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  background-color: #fff;
 }
 
 .resultsHeadline {
@@ -136,9 +139,10 @@
   align-self: flex-start;
 }
 
+/* En AddNewsToList este H1 es el "title" del header, así que lo igualamos a ResultsTitle */
 .sectionTitle {
-  font-size: 1.2rem;
-  font-weight: 800;
+  font-size: 1.1rem;
+  font-weight:700;
   color: var(--primary-color);
   margin: 0;
 }
@@ -152,7 +156,6 @@
 .postsList {
   display: flex;
   flex-direction: column;
-  gap: 24px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -160,7 +163,12 @@
 
 .postsList > li {
   margin: 0;
-  padding: 0;   /* evita micro desplazamientos */
+  padding: 0;
+}
+
+/* separador tipo feed, evita “bloques flotantes” */
+.postsList > li + li {
+  border-top: 1px solid var(--border-color);
 }
 
 .postsList > li > * {
