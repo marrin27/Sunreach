@@ -54,13 +54,12 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 18px 24px;
+  padding: 16px 24px 0px;
   /*
    * Reservamos una altura mínima conocida para que el cálculo de desplazamiento
    * de la cabecera de conversación sea estable aunque el título ocupe dos
    * líneas.
    */
-  min-height: var(--detail-header-height, 112px);
   border-bottom: 1px solid var(--border-color);
   background-color: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(10px);
@@ -95,7 +94,7 @@
   display: flex;
   flex-direction: column;
   gap: 18px;
-  padding: 24px 32px;
+  padding: 24px 32px 0px;
   font-size: 1rem;
   line-height: 1.6;
   color: #1f2937;
@@ -106,7 +105,7 @@
 }
 
 .detailBodyFallback {
-  padding: 24px 32px;
+  padding: 24px 32px 0px;
   color: var(--muted-text);
   font-style: italic;
 }
@@ -114,7 +113,7 @@
 .detailPosts {
   display: flex;
   flex-direction: column;
-  padding: 18px 0 32px;
+  padding: 0px 0 32px;
 }
 
 /* Encabezado de la sección de conversación con las pestañas alineadas a la derecha. */
