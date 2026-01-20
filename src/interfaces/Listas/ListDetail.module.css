@@ -52,7 +52,7 @@
 .headerText {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 3px;
   min-width: 0;
   flex: 1;
 }
@@ -159,7 +159,6 @@
 .detailPosts {
   display: flex;
   flex-direction: column;
-  gap: 12px;
   padding: 0 0 24px;
 }
 
@@ -225,7 +224,7 @@
 
 .postsBody {
   display: flex;
-  padding-top: 10px;
+  padding-top: 0px;
 }
 
 .postsList {

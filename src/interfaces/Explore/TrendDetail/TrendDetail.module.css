@@ -74,7 +74,7 @@
 .headerContent {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 3px;
   min-width: 0;
 }
 
@@ -114,8 +114,7 @@
 .detailPosts {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 0 0 32px;
+  padding: 18px 0 32px;
 }
 
 /* Encabezado de la sección de conversación con las pestañas alineadas a la derecha. */
@@ -154,7 +153,6 @@
 
 .postsBody {
   display: flex;
-  padding-top: 12px;
 }
 
 .postsList {
@@ -165,7 +163,7 @@
 
 .postsList > * {
   border-top: 1px solid var(--border-color);
-  padding: 16px 32px;
+  padding: 0px 32px;
 }
 
 .postsList > *:first-child {
