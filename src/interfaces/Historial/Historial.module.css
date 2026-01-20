@@ -156,6 +156,7 @@ list-style: none;
 .peopleList > li,
 .postsList > li{
   margin: 0;
+  
 }
 
 .emptyState {
