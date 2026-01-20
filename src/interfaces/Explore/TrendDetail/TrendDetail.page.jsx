@@ -15,6 +15,7 @@ import FeaturedSourcesPanel from "../../../components/FeaturedSourcesPanel";
 import { TabsNav } from "../../../components/TabsNav";
 import { Post } from "../../../components/Post";
 import { PostDetailPanel } from "../../../components/PostDetailPanel";
+import PostsList from "../../../components/PostsList";
 import IconButton from "../../../components/IconButton";
 import {
   communityVoices,
@@ -429,7 +430,7 @@ export default function TrendDetailPage({
                       </header>
 
                       <div className={styles.postsBody}>
-                        <div className={styles.postsList}>
+                        <PostsList>
                           {orderedPosts.map((post) => (
                             <Post
                               key={post.id}
@@ -440,7 +441,7 @@ export default function TrendDetailPage({
                               onOpenProfile={handleProfileOpen}
                             />
                           ))}
-                        </div>
+                        </PostsList>
                       </div>
                     </section>
                   ) : null}

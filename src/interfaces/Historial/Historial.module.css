@@ -136,7 +136,6 @@
   padding: 24px;
 }
 
-.postsList,
 .commentList,
 .peopleList {
   margin: 0;
@@ -152,7 +151,6 @@
 }
 
 .peopleList > li,
-.postsList > li,
 .commentList > li {
   margin: 0;
 }
