@@ -3,7 +3,7 @@ import { getProfileByHandle, hydrateProfileEntry } from "../../shared/data/profi
 
 export const notificationsTabs = [
   { id: "todos", label: "Todos" },
-  { id: "suscripciones", label: "Suscripciones" },
+  { id: "suscripciones", label: "Siguiendo" },
   { id: "respuestas", label: "Respuestas" },
   { id: "menciones", label: "Menciones" },
   { id: "comunidades", label: "Comunidades" },
@@ -158,8 +158,24 @@ const hydrateNotification = (notification) => ({
   ...hydrateProfileEntry(notification),
 });
 
+const isNotificationValid = (notification) => {
+  if (!notification?.handle || !notification?.contentText) {
+    return false;
+  }
+
+  if (notification.type === "respuestas") {
+    return Boolean(notification.targetPostId && notification.targetCommentId);
+  }
+
+  if (notification.type === "comunidades") {
+    return true;
+  }
+
+  return Boolean(notification.targetPostId);
+};
+
 export const notificationsItems = notificationsRaw
-  .filter((notification) => notification.handle && notification.contentText)
+  .filter(isNotificationValid)
   .map(hydrateNotification);
 
 export const notificationPosts = mockPosts;
