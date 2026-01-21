@@ -56,6 +56,7 @@ export default function NotificacionesPage({
   const [selectedPostId, setSelectedPostId] = useState(null);
   const [selectedCommentId, setSelectedCommentId] = useState(null);
   const [seenNotificationIds, setSeenNotificationIds] = useState(() => new Set());
+  const inViewNotificationIdsRef = useRef(new Set());
   const scrollContainerRef = useRef(null);
   const contentRegionRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop ?? 0);
@@ -308,21 +309,35 @@ export default function NotificacionesPage({
       return undefined;
     }
 
+    inViewNotificationIdsRef.current = new Set();
     const observer = new IntersectionObserver(
       (entries) => {
-        const newlySeen = entries
-          .filter((entry) => entry.isIntersecting)
-          .map((entry) => entry.target.getAttribute("data-notification-id"))
-          .filter(Boolean);
+        const inViewIds = inViewNotificationIdsRef.current;
+        const newlyHidden = [];
 
-        if (!newlySeen.length) {
+        entries.forEach((entry) => {
+          const id = entry.target.getAttribute("data-notification-id");
+          if (!id) return;
+
+          if (entry.isIntersecting) {
+            inViewIds.add(id);
+            return;
+          }
+
+          if (inViewIds.has(id)) {
+            inViewIds.delete(id);
+            newlyHidden.push(id);
+          }
+        });
+
+        if (!newlyHidden.length) {
           return;
         }
 
         setSeenNotificationIds((previous) => {
           const next = new Set(previous);
           let updated = false;
-          newlySeen.forEach((id) => {
+          newlyHidden.forEach((id) => {
             if (!next.has(id)) {
               next.add(id);
               updated = true;
