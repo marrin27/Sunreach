@@ -272,3 +272,7 @@ Objetivo: el tab cambia por interacción del usuario sin ser “pisado” por re
 - No añadir etiquetas o textos explicativos nuevos a menos que el usuario lo solicite de forma explícita.
 - Evitar el uso de estilos de “carta” en modales o composiciones nuevas; mantener superficies lisas y consistentes con el compositor de PostDetailPanel.
 - Al crear compositores (incluidos modales), replica la estructura y comportamiento del compositor de PostDetailPanel: línea separadora pegada al campo, crecimiento automático del textarea y acciones alineadas.
+- En notificaciones, el texto principal debe ser automático y genérico (evento + origen), nunca un resumen interpretativo del contenido.
+- Cada notificación navegable debe apuntar a contenido que ya exista en la app (posts/comentarios reales); no se inventa contenido nuevo solo para notificaciones.
+- Los datos dummy deben ser realistas y variados; si el contenido es largo se muestra solo la primera línea con puntos suspensivos, sin recortar el contenido original para “que quepa”.
+- Las notificaciones de suscripciones o menciones no incluyen fotos ni videos del contenido referenciado.

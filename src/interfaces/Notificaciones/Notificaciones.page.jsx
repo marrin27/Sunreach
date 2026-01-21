@@ -14,7 +14,9 @@ import { NavigationSidebar } from "../../components/NavigationSidebar";
 import AsideSearch from "../../components/AsideSearch";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/TrendPanel";
+import { PostDetailPanel } from "../../components/PostDetailPanel";
 import {
+  notificationPosts,
   notificationsItems,
   notificationsTabs,
   notificationSources,
@@ -22,6 +24,21 @@ import {
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import { formatRelativeTime } from "../../shared/utils/date";
 import { getProfileByHandle } from "../../shared/data/profiles";
+
+const MAX_PREVIEW_LENGTH = 160;
+
+const getPreviewText = (value) => {
+  if (!value) {
+    return "";
+  }
+
+  const firstLine = value.split("\n")[0] ?? "";
+  if (firstLine.length <= MAX_PREVIEW_LENGTH) {
+    return firstLine;
+  }
+
+  return `${firstLine.slice(0, MAX_PREVIEW_LENGTH)}…`;
+};
 
 export default function NotificacionesPage({
   activeSection,
@@ -36,6 +53,8 @@ export default function NotificacionesPage({
   onSubmitGlobalSearch,
 }) {
   const [activeTab, setActiveTab] = useState(initialActiveTab ?? "todos");
+  const [selectedPostId, setSelectedPostId] = useState(null);
+  const [selectedCommentId, setSelectedCommentId] = useState(null);
   const scrollContainerRef = useRef(null);
   const contentRegionRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop ?? 0);
@@ -45,6 +64,14 @@ export default function NotificacionesPage({
   const timeReference = useMemo(() => Date.now(), []);
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
 
+  const postsById = useMemo(() => {
+    const map = new Map();
+    notificationPosts.forEach((post) => {
+      map.set(String(post.id), post);
+    });
+    return map;
+  }, []);
+
   const notifications = useMemo(
     () =>
       notificationsItems.map((notification) => ({
@@ -52,6 +79,7 @@ export default function NotificacionesPage({
         time: formatRelativeTime(notification.postedAt, {
           now: timeReference,
         }),
+        previewText: getPreviewText(notification.contentText),
       })),
     [timeReference]
   );
@@ -166,6 +194,8 @@ export default function NotificacionesPage({
     }
 
     setActiveTab(tabId);
+    setSelectedPostId(null);
+    setSelectedCommentId(null);
 
     const node = scrollContainerRef.current;
     if (node) {
@@ -202,7 +232,8 @@ export default function NotificacionesPage({
     onLogout?.();
   };
 
-  const handleOpenProfile = (profile) => {
+  const handleOpenProfile = (event, profile) => {
+    event?.stopPropagation?.();
     if (!profile) {
       return;
     }
@@ -237,6 +268,40 @@ export default function NotificacionesPage({
     });
   };
 
+  const handleOpenNotification = (notification) => {
+    if (!notification || notification.type === "comunidades") {
+      return;
+    }
+
+    const postId = notification.targetPostId ? String(notification.targetPostId) : null;
+    if (!postId || !postsById.has(postId)) {
+      return;
+    }
+
+    setSelectedPostId(postId);
+    setSelectedCommentId(notification.targetCommentId ?? null);
+  };
+
+  const handleNotificationKeyDown = (event, notification) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      handleOpenNotification(notification);
+    }
+  };
+
+  const selectedPost = useMemo(() => {
+    if (!selectedPostId) {
+      return null;
+    }
+
+    return postsById.get(String(selectedPostId)) ?? null;
+  }, [postsById, selectedPostId]);
+
+  const handleCloseDetail = () => {
+    setSelectedPostId(null);
+    setSelectedCommentId(null);
+  };
+
   return (
     <div className={`${layoutStyles.page} ${styles.notificationsPage}`}>
       <div className={`${layoutStyles.layout} ${styles.notificationsLayout}`}>
@@ -256,117 +321,134 @@ export default function NotificacionesPage({
           <div className={threeColumnStyles.threeColumnMain}>
             <section className={styles.notificationsMain} aria-label="Notificaciones">
               <div className={styles.notificationsScrollArea} ref={scrollContainerRef}>
-                <div className={styles.notificationsSticky}>
-                  <div
-                    className={styles.notificationsTablist}
-                    role="tablist"
-                    aria-label="Categorías de notificaciones"
-                  >
-                    {notificationsTabs.map((tab) => {
-                      const isActive = activeTab === tab.id;
+                {selectedPost ? (
+                  <PostDetailPanel
+                    className={styles.notificationsDetailPanel}
+                    post={selectedPost}
+                    onBack={handleCloseDetail}
+                    backButtonAriaLabel="Volver a notificaciones"
+                    onOpenProfile={(profile) => handleOpenProfile(null, profile)}
+                    visibilityRootRef={contentRegionRef}
+                    initialConversationMode="comentarios"
+                    initialSelectedCommentId={selectedCommentId}
+                  />
+                ) : (
+                  <>
+                    <div className={styles.notificationsSticky}>
+                      <div
+                        className={styles.notificationsTablist}
+                        role="tablist"
+                        aria-label="Categorías de notificaciones"
+                      >
+                        {notificationsTabs.map((tab) => {
+                          const isActive = activeTab === tab.id;
 
-                      return (
-                        <button
-                          key={tab.id}
-                          type="button"
-                          role="tab"
-                          aria-selected={isActive}
-                          aria-controls={`notifications-panel-${tab.id}`}
-                          className={`${styles.notificationsTabButton} ${
-                            isActive ? styles.notificationsTabButtonActive : ""
-                          }`.trim()}
-                          onClick={() => handleTabChange(tab.id)}
-                        >
-                          {tab.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
+                          return (
+                            <button
+                              key={tab.id}
+                              type="button"
+                              role="tab"
+                              aria-selected={isActive}
+                              aria-controls={`notifications-panel-${tab.id}`}
+                              className={`${styles.notificationsTabButton} ${
+                                isActive ? styles.notificationsTabButtonActive : ""
+                              }`.trim()}
+                              onClick={() => handleTabChange(tab.id)}
+                            >
+                              {tab.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
 
-                <div className={styles.notificationsBody}>
-                  <section
-                    id={`notifications-panel-${activeTab}`}
-                    role="tabpanel"
-                    tabIndex={0}
-                    aria-label="Listado de notificaciones"
-                  >
-                    {filteredNotifications.length > 0 ? (
-                      <ul className={styles.notificationsList}>
-                        {filteredNotifications.map((notification) => (
-                          <li key={notification.id}>
-                            <article className={styles.notificationCard}>
-                              <button
-                                type="button"
-                                className={styles.notificationAvatarButton}
-                                onClick={() => handleOpenProfile(notification)}
-                                aria-label={`Abrir perfil de ${notification.displayName}`}
-                              >
-                                {notification.avatarUrl ? (
-                                  <img
-                                    src={notification.avatarUrl}
-                                    alt=""
-                                    className={styles.notificationAvatarImage}
-                                  />
-                                ) : (
-                                  <span
-                                    className={styles.notificationAvatarFallback}
-                                    aria-hidden="true"
-                                  >
-                                    {notification.initials}
-                                  </span>
-                                )}
-                              </button>
-                              <div className={styles.notificationContent}>
-                                <div className={styles.notificationHeader}>
+                    <div className={styles.notificationsBody}>
+                      <section
+                        id={`notifications-panel-${activeTab}`}
+                        role="tabpanel"
+                        tabIndex={0}
+                        aria-label="Listado de notificaciones"
+                      >
+                        {filteredNotifications.length > 0 ? (
+                          <ul className={styles.notificationsList}>
+                            {filteredNotifications.map((notification) => (
+                              <li key={notification.id}>
+                                <article
+                                  className={styles.notificationCard}
+                                  role={
+                                    notification.type === "comunidades"
+                                      ? "group"
+                                      : "button"
+                                  }
+                                  tabIndex={
+                                    notification.type === "comunidades" ? -1 : 0
+                                  }
+                                  onClick={() => handleOpenNotification(notification)}
+                                  onKeyDown={(event) =>
+                                    handleNotificationKeyDown(event, notification)
+                                  }
+                                >
                                   <button
                                     type="button"
-                                    className={styles.notificationNameButton}
-                                    onClick={() => handleOpenProfile(notification)}
+                                    className={styles.notificationAvatarButton}
+                                    onClick={(event) => handleOpenProfile(event, notification)}
+                                    aria-label={`Abrir perfil de ${notification.displayName}`}
                                   >
-                                    <span className={styles.notificationName}>
-                                      {notification.displayName}
-                                    </span>
-                                    <span className={styles.notificationHandle}>
-                                      {notification.handle}
-                                    </span>
+                                    {notification.avatarUrl ? (
+                                      <img
+                                        src={notification.avatarUrl}
+                                        alt=""
+                                        className={styles.notificationAvatarImage}
+                                      />
+                                    ) : (
+                                      <span
+                                        className={styles.notificationAvatarFallback}
+                                        aria-hidden="true"
+                                      >
+                                        {notification.initials}
+                                      </span>
+                                    )}
                                   </button>
-                                  <span className={styles.notificationTime}>
-                                    {notification.time}
-                                  </span>
-                                </div>
-                                <p className={styles.notificationSummary}>
-                                  {notification.summary}
-                                </p>
-                                {notification.context ? (
-                                  <p className={styles.notificationContext}>
-                                    {notification.context}
-                                  </p>
-                                ) : null}
-                                {notification.excerpt ? (
-                                  <p className={styles.notificationExcerpt}>
-                                    “{notification.excerpt}”
-                                  </p>
-                                ) : null}
-                                {notification.media ? (
-                                  <img
-                                    src={notification.media}
-                                    alt={notification.mediaAlt ?? ""}
-                                    className={styles.notificationMedia}
-                                  />
-                                ) : null}
-                              </div>
-                            </article>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p className={styles.emptyState}>
-                        No hay notificaciones en esta categoría por ahora.
-                      </p>
-                    )}
-                  </section>
-                </div>
+                                  <div className={styles.notificationContent}>
+                                    <div className={styles.notificationHeader}>
+                                      <button
+                                        type="button"
+                                        className={styles.notificationNameButton}
+                                        onClick={(event) =>
+                                          handleOpenProfile(event, notification)
+                                        }
+                                      >
+                                        <span className={styles.notificationName}>
+                                          {notification.displayName}
+                                        </span>
+                                        <span className={styles.notificationHandle}>
+                                          {notification.handle}
+                                        </span>
+                                      </button>
+                                      <span className={styles.notificationTime}>
+                                        {notification.time}
+                                      </span>
+                                    </div>
+                                    <p className={styles.notificationSummary}>
+                                      {notification.eventText}
+                                    </p>
+                                    <p className={styles.notificationContext}>
+                                      {notification.previewText}
+                                    </p>
+                                  </div>
+                                </article>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : (
+                          <p className={styles.emptyState}>
+                            No hay notificaciones en esta categoría por ahora.
+                          </p>
+                        )}
+                      </section>
+                    </div>
+                  </>
+                )}
               </div>
             </section>
           </div>
@@ -389,7 +471,7 @@ export default function NotificacionesPage({
               headerActionLabel="Gestionar listas"
               headerActionIcon="fa-solid fa-list-check"
               onHeaderAction={() => handleNavigate("Listas")}
-              onItemClick={handleOpenProfile}
+              onItemClick={(profile) => handleOpenProfile(null, profile)}
             />
           </aside>
         </div>

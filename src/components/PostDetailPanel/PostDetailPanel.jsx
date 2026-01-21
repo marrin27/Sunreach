@@ -81,6 +81,7 @@ export function PostDetailPanel({
   visibilityRootRef,
   variant = "default",
   initialConversationMode = "comentarios",
+  initialSelectedCommentId = null,
   autoFocusComposer = false,
   onMediaSelect,
   activeMediaState = null,
@@ -100,7 +101,9 @@ export function PostDetailPanel({
   const [isSubmittingInlineComment, setIsSubmittingInlineComment] = useState(false);
   const [conversationMode, setConversationMode] = useState(initialConversationMode);
   const [commentOrder, setCommentOrder] = useState("recientes");
-  const [selectedCommentId, setSelectedCommentId] = useState(null);
+  const [selectedCommentId, setSelectedCommentId] = useState(
+    initialSelectedCommentId ?? null
+  );
   // Estado específico de discusiones
   const [discussionIntent, setDiscussionIntent] = useState("aclarar");
   const [discussionAttachments, setDiscussionAttachments] = useState({ media: [], links: [] });
@@ -328,7 +331,7 @@ useLayoutEffect(() => {
     setConversationMode(nextMode);
     setIsSubmittingInlineComment(false);
     setCommentOrder("recientes");
-    setSelectedCommentId(null);
+    setSelectedCommentId(initialSelectedCommentId ?? null);
 
     // reset discusión
     setDiscussionIntent("aclarar");
@@ -347,7 +350,7 @@ useLayoutEffect(() => {
         focusInlineComposer();
       });
     }
-  }, [autoFocusComposer, initialConversationMode, post]);
+  }, [autoFocusComposer, initialConversationMode, initialSelectedCommentId, post]);
 
   useEffect(() => {
     if (!selectedCommentId) {

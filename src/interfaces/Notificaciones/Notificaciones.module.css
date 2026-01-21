@@ -153,6 +153,12 @@
   background-color: rgba(37, 99, 235, 0.06);
 }
 
+.notificationCard[role="button"]:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline-offset: -2px;
+  background-color: rgba(37, 99, 235, 0.08);
+}
+
 .notificationAvatarButton {
   border: none;
   background: none;
@@ -280,4 +286,9 @@
 
 .asideSearch {
   margin-bottom: 0;
+}
+
+.notificationsDetailPanel {
+  flex: 1;
+  min-height: 0;
 }
