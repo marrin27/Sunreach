@@ -149,6 +149,10 @@
   transition: background-color 0.2s ease;
 }
 
+.notificationCardUnseen {
+  background-color: rgba(37, 99, 235, 0.12);
+}
+
 .notificationCard:hover {
   background-color: rgba(37, 99, 235, 0.06);
 }
