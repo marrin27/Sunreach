@@ -23,14 +23,30 @@ export default function ConfirmationDialog({
     return null;
   }
 
+  const stopPropagation = (event) => {
+    event.stopPropagation();
+  };
+
+  const handleCloseClick = (event) => {
+    event.stopPropagation();
+    closeHandler?.(event);
+  };
+
   return (
-    <div className={styles.confirmOverlay} role="presentation">
+    <div
+      className={styles.confirmOverlay}
+      role="presentation"
+      onClick={stopPropagation}
+      onMouseDown={stopPropagation}
+    >
       <div
         className={styles.confirmModal}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={hasDescription ? descriptionId : undefined}
+        onClick={stopPropagation}
+        onMouseDown={stopPropagation}
       >
         <header className={styles.confirmHeader}>
           <h2 id={titleId} className={styles.confirmTitle}>
@@ -41,7 +57,7 @@ export default function ConfirmationDialog({
               className={styles.confirmCloseButton}
               icon="fa-solid fa-xmark"
               label={closeLabel}
-              onClick={closeHandler}
+              onClick={handleCloseClick}
             />
           ) : null}
         </header>
