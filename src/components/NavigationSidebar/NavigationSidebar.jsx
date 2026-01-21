@@ -9,10 +9,18 @@ export function NavigationSidebar({
   onLogout,
   navItems = NAV_ITEMS,
   className,
+  homeHasUpdates = true,
+  unreadNotificationsCount = 3,
 }) {
   const containerClassName = [styles.sidebar, className]
     .filter(Boolean)
     .join(" ");
+  const resolvedUnreadCount =
+    Number.isFinite(unreadNotificationsCount) && unreadNotificationsCount > 0
+      ? unreadNotificationsCount
+      : 0;
+  const formattedUnreadCount =
+    resolvedUnreadCount > 99 ? "99+" : String(resolvedUnreadCount);
 
   return (
     <aside className={containerClassName}>
@@ -30,6 +38,9 @@ export function NavigationSidebar({
               item.label === "Perfil"
                 ? isProfileNavActive
                 : item.label === activeSection;
+            const hasHomeUpdates = item.label === "Inicio" && homeHasUpdates;
+            const hasUnreadNotifications =
+              item.label === "Notificaciones" && resolvedUnreadCount > 0;
             return (
               <li key={item.label}>
                 <button
@@ -42,7 +53,15 @@ export function NavigationSidebar({
                   aria-label={item.label}
                   title={item.label}
                 >
-                  <i className={item.icon} aria-hidden="true"></i>
+                  <span className={styles.navIcon} aria-hidden="true">
+                    <i className={item.icon}></i>
+                    {hasHomeUpdates ? (
+                      <span className={styles.navDot} />
+                    ) : null}
+                    {hasUnreadNotifications ? (
+                      <span className={styles.navBadge}>{formattedUnreadCount}</span>
+                    ) : null}
+                  </span>
                   <span>{item.label}</span>
                 </button>
               </li>

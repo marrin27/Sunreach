@@ -120,6 +120,7 @@ export function PostDetailPanel({
   const scrollRef = useRef(null);
   const activeItemRef = useRef(null);
   const activeItemKeyRef = useRef(null);
+  const lastAutoScrollCommentRef = useRef({ postId: null, commentId: null });
   const [visibilityRootEl, setVisibilityRootEl] = useState(null);
   const [visibilityRootMargin, setVisibilityRootMargin] = useState("0px 0px 0px 0px");
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
@@ -1179,6 +1180,32 @@ useLayoutEffect(() => {
       target.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
   }, [activeMediaKey, visibilityRootRef]);
+
+  useEffect(() => {
+    if (!selectedCommentId) {
+      return;
+    }
+
+    const postId = currentPost?.id ?? post?.id ?? null;
+    const lastScroll = lastAutoScrollCommentRef.current;
+    if (lastScroll.postId === postId && lastScroll.commentId === selectedCommentId) {
+      return;
+    }
+
+    const root = scrollRef.current;
+    if (!root) {
+      return;
+    }
+
+    requestAnimationFrame(() => {
+      const target = root.querySelector(`[data-comment-id="${selectedCommentId}"]`);
+      if (!target) {
+        return;
+      }
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      lastAutoScrollCommentRef.current = { postId, commentId: selectedCommentId };
+    });
+  }, [currentPost?.id, post?.id, selectedCommentId]);
   const containerClassName = [
   styles.postDetail,
   isCompact ? styles.postDetailCompact : "",

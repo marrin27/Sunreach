@@ -55,6 +55,7 @@ export default function NotificacionesPage({
   const [activeTab, setActiveTab] = useState(initialActiveTab ?? "todos");
   const [selectedPostId, setSelectedPostId] = useState(null);
   const [selectedCommentId, setSelectedCommentId] = useState(null);
+  const [seenNotificationIds, setSeenNotificationIds] = useState(() => new Set());
   const scrollContainerRef = useRef(null);
   const contentRegionRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop ?? 0);
@@ -297,6 +298,50 @@ export default function NotificacionesPage({
     return postsById.get(String(selectedPostId)) ?? null;
   }, [postsById, selectedPostId]);
 
+  useEffect(() => {
+    if (selectedPost) {
+      return undefined;
+    }
+
+    const root = scrollContainerRef.current;
+    if (!root) {
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const newlySeen = entries
+          .filter((entry) => entry.isIntersecting)
+          .map((entry) => entry.target.getAttribute("data-notification-id"))
+          .filter(Boolean);
+
+        if (!newlySeen.length) {
+          return;
+        }
+
+        setSeenNotificationIds((previous) => {
+          const next = new Set(previous);
+          let updated = false;
+          newlySeen.forEach((id) => {
+            if (!next.has(id)) {
+              next.add(id);
+              updated = true;
+            }
+          });
+          return updated ? next : previous;
+        });
+      },
+      { root, threshold: 0.6 }
+    );
+
+    const nodes = root.querySelectorAll("[data-notification-id]");
+    nodes.forEach((node) => observer.observe(node));
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [filteredNotifications, selectedPost]);
+
   const handleCloseDetail = () => {
     setSelectedPostId(null);
     setSelectedCommentId(null);
@@ -374,7 +419,11 @@ export default function NotificacionesPage({
                             {filteredNotifications.map((notification) => (
                               <li key={notification.id}>
                                 <article
-                                  className={styles.notificationCard}
+                                  className={`${styles.notificationCard} ${
+                                    seenNotificationIds.has(notification.id)
+                                      ? ""
+                                      : styles.notificationCardUnseen
+                                  }`.trim()}
                                   role={
                                     notification.type === "comunidades"
                                       ? "group"
@@ -387,6 +436,7 @@ export default function NotificacionesPage({
                                   onKeyDown={(event) =>
                                     handleNotificationKeyDown(event, notification)
                                   }
+                                  data-notification-id={notification.id}
                                 >
                                   <button
                                     type="button"
