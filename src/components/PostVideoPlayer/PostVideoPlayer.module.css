@@ -5,6 +5,10 @@
   justify-content: center;
   background: #0f172a;
   --video-radius: 16px;
+
+  transform: translateZ(0);
+  will-change: transform;
+  contain: paint;
 }
 
 .inlineVariant {
@@ -40,6 +44,10 @@
   height: 100%;
   overflow: hidden;
   background: transparent;
+
+  transform: translateZ(0);
+  will-change: transform;
+
 }
 
 .videoElement {
@@ -49,6 +57,9 @@
   background: #0b1220;
   max-width: 100%;
   max-height: 100%;
+
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 .inlineVideo {
