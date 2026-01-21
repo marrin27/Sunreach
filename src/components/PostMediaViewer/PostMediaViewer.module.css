@@ -105,6 +105,8 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
+  contain: paint;
+  transform: translateZ(0);
 }
 
 .mediaStage {
