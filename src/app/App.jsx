@@ -4,6 +4,7 @@ import ExplorePage from "../interfaces/Explore";
 import SiguiendoPage from "../interfaces/Siguiendo";
 import ProfilePage from "../interfaces/Profile";
 import HistorialPage from "../interfaces/Historial";
+import NotificacionesPage from "../interfaces/Notificaciones";
 import ListasPage from "../interfaces/Listas";
 // Importamos la vista de detalle perteneciente a Explorar para mantener la
 // navegación encapsulada dentro de la misma interfaz.
@@ -31,6 +32,7 @@ const defaultHistoryState = {
   scrollTop: 0,
   selectedPostId: null,
 };
+const defaultNotificationsState = { activeTab: "todos", scrollTop: 0 };
 const defaultListsState = { scrollTop: 0, activeListId: null, selectedPostId: null };
 // La vista de perfil únicamente necesita recordar la posición del scroll
 // central para restaurarla cuando se navega desde/hacia otras secciones.
@@ -356,6 +358,10 @@ export default function App() {
           return "history";
         }
 
+        if (resolvedOriginSection === "Notificaciones") {
+          return "notifications";
+        }
+
         if (resolvedOriginSection === "Siguiendo") {
           return "following";
         }
@@ -427,6 +433,8 @@ export default function App() {
                   ? defaultExploreSearchState
                   : returnViewId === "history"
                     ? defaultHistoryState
+                    : returnViewId === "notifications"
+                      ? defaultNotificationsState
                     : returnViewId === "following"
                       ? defaultFollowingState
                       : returnViewId === "lists"
@@ -483,6 +491,13 @@ export default function App() {
 
     if (returnViewId === "history") {
       setActiveSection("Historial");
+      setActiveTrendId(null);
+      setProfileReturnInfo(null);
+      return;
+    }
+
+    if (returnViewId === "notifications") {
+      setActiveSection("Notificaciones");
       setActiveTrendId(null);
       setProfileReturnInfo(null);
       return;
@@ -706,6 +721,10 @@ export default function App() {
     (snapshot) => rememberViewState("history", snapshot),
     [rememberViewState]
   );
+  const rememberNotificationsStateHandler = useCallback(
+    (snapshot) => rememberViewState("notifications", snapshot),
+    [rememberViewState]
+  );
   const rememberListsStateHandler = useCallback(
     (snapshot) => rememberViewState("lists", snapshot),
     [rememberViewState]
@@ -816,6 +835,19 @@ export default function App() {
         initialScrollTop={historyViewState.scrollTop ?? 0}
         initialSelectedPostId={historyViewState.selectedPostId ?? null}
         onRememberState={rememberHistoryStateHandler}
+      />
+    );
+  } else if (activeSection === "Notificaciones") {
+    const notificationsViewState = getViewState(
+      "notifications",
+      defaultNotificationsState
+    );
+    mainView = (
+      <NotificacionesPage
+        {...sharedProps}
+        initialActiveTab={notificationsViewState.activeTab ?? "todos"}
+        initialScrollTop={notificationsViewState.scrollTop ?? 0}
+        onRememberState={rememberNotificationsStateHandler}
       />
     );
   } else if (activeSection === "Listas") {
