@@ -628,6 +628,7 @@
   padding: 6px var(--comment-composer-horizontal-padding) 0 var(--comment-composer-footer-offset);
   transition: box-shadow 0.2s ease;
   box-shadow: none;
+  transform: translateZ(0);
 }
 
 .postDetailCompact .commentComposerFooter {
@@ -970,6 +971,8 @@
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease, opacity 0.2s ease;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 .commentSubmitButton:hover,

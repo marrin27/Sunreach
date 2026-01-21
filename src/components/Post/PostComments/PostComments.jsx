@@ -892,6 +892,7 @@ export default function PostComments({
           role="button"
           tabIndex={0}
           aria-pressed={isThreadActive}
+          data-comment-id={comment.id}
           onClick={() => handleCommentSelect(comment.id)}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {
