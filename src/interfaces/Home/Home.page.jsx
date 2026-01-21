@@ -401,6 +401,7 @@ export default function HomePage({
     "Explorar",
     "Siguiendo",
     "Historial",
+    "Notificaciones",
     "Listas",
   ]);
 
