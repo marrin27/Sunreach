@@ -132,7 +132,7 @@
   gap: 0;
   list-style: none;
   margin: 0;
-  padding: 8px 0 24px;
+  padding: 0 0 24px;
 }
 
 .notificationsList > li {
@@ -142,8 +142,8 @@
 .notificationCard {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 16px;
-  padding: 16px 24px;
+  gap: 10px;
+  padding: 16px 18px;
   border-bottom: 1px solid rgba(15, 23, 42, 0.08);
   background-color: transparent;
   transition: background-color 0.2s ease;
