@@ -276,3 +276,131 @@ Objetivo: el tab cambia por interacción del usuario sin ser “pisado” por re
 - Cada notificación navegable debe apuntar a contenido que ya exista en la app (posts/comentarios reales); no se inventa contenido nuevo solo para notificaciones.
 - Los datos dummy deben ser realistas y variados; si el contenido es largo se muestra solo la primera línea con puntos suspensivos, sin recortar el contenido original para “que quepa”.
 - Las notificaciones de suscripciones o menciones no incluyen fotos ni videos del contenido referenciado.
+
+# 14. Prevención de “Bombeo”, Jitter y Desincronización Visual en Scroll (Nuevo)
+
+El uso incorrecto de propiedades de composición y aislamiento puede provocar **bombeo visual**, **desplazamientos a distinta velocidad** o **jitter** durante el scroll.
+
+Estos fallos:
+- No suelen aparecer en estado estático.
+- Se manifiestan únicamente durante el desplazamiento.
+- Pueden afectar a botones, acciones, bloques completos o media.
+- No dependen del tipo de contenido actual (imagen, vídeo, canvas, blur, etc.).
+- Son especialmente peligrosos porque pueden reaparecer al añadir nuevos tipos de contenido en el futuro.
+
+Por tanto, las siguientes reglas son **preventivas y obligatorias**, independientemente de lo que se renderice hoy.
+
+---
+
+## Principio General
+
+**No fuerces composición ni aislamiento “por prevención”.  
+El compositor solo debe intervenir cuando es estrictamente necesario y en un único nivel.**
+
+Cuantas más capas artificiales se introducen, menos control existe sobre el comportamiento durante el scroll.
+
+---
+
+## Reglas Obligatorias
+
+### ❌ `contain: paint` está prohibido en vistas con scroll
+
+`contain: paint` se considera **alto riesgo** en cualquier vista que tenga desplazamiento vertical u horizontal.
+
+Está prohibido usarlo en:
+- Scroll containers (`overflow: auto | scroll`)
+- Wrappers cercanos al scroll
+- Contenedores que puedan albergar contenido dinámico en el futuro
+- Vistas con overlays, filtros, efectos o media
+
+Motivo:
+`contain: paint` fragmenta el árbol de renderizado y puede provocar recalculado de pintura durante el scroll, generando jitter o bombeo.
+
+Alternativas permitidas:
+- `contain: layout style` (solo si está justificado)
+- No usar `contain` en absoluto
+
+---
+
+### ❌ No forzar composición en elementos interactivos o pequeños
+
+Está prohibido aplicar:
+- `transform: translateZ(0)`
+- `will-change`
+- `backface-visibility`
+
+a:
+- Botones
+- Footers
+- CTAs
+- Acciones de posts
+- Elementos interactivos dentro de un scroller
+
+Motivo:
+Promover sub-elementos crea capas independientes que pueden moverse con timing distinto al resto durante el scroll.
+
+---
+
+### ❌ No promover contenedores grandes “por seguridad”
+
+Está prohibido aplicar composición (`transform`, `will-change`) o aislamiento (`contain`) a:
+- Columnas principales
+- Wrappers de layout
+- Contenedores que engloben media + UI + acciones
+
+Motivo:
+Promover contenedores grandes provoca:
+- Bombeo del post completo
+- Jitter en acciones
+- Diferencias sub-pixel según dirección o velocidad del scroll
+
+---
+
+### ✅ Si se necesita estabilidad, se promueve **un único nivel**
+
+Si existe un problema real de estabilidad durante el scroll:
+
+- Solo **un nivel** puede ser promovido a capa.
+- Ese nivel debe ser:
+  - El scroll container real, **o**
+  - Un wrapper claro y específico del contenido problemático
+
+Nunca:
+- Varios niveles a la vez
+- Padre + hijo
+- Wrapper + elemento interno
+
+---
+
+### ❌ Evitar cadenas de aislamiento/composición
+
+Está prohibido crear cadenas del tipo:
+- Wrapper con `contain`
+- Scroller con `contain`
+- Hijo con `transform`
+
+Cada capa adicional aumenta la probabilidad de desincronización durante el scroll.
+
+---
+
+## Diagnóstico Rápido
+
+Si se observa cualquiera de estos síntomas:
+- Un elemento “respira” o se desplaza al hacer scroll
+- Distintos elementos parecen moverse a velocidades diferentes
+- El contenido está bien en estático pero falla al desplazarse
+- El problema aparece tras añadir estilos “de optimización”
+
+La causa probable es:
+- `contain: paint`
+- `transform` mal ubicado
+- Demasiadas capas compuestas
+
+No es un problema de React, layout ni datos.
+
+---
+
+## Regla de Oro
+
+> **La composición es una herramienta quirúrgica, no decorativa.  
+> Cada `contain` o `transform` debe tener una razón técnica clara y documentada.**
