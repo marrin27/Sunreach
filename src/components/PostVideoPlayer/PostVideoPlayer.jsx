@@ -7,6 +7,7 @@ export default function PostVideoPlayer({
   alt = "Video de la publicación",
   onExpand,
   showExpandButton = true,
+  controlsVariant = "full",
   variant = "inline",
   objectFit,
   initialTime = 0,
@@ -40,6 +41,7 @@ export default function PostVideoPlayer({
   const [videoAspectRatio, setVideoAspectRatio] = useState(16 / 9);
 
   const isViewer = variant === "viewer";
+  const useCompactLabel = controlsVariant === "label";
   const autoPlayWhenVisible = !isViewer;
 
   const computeViewerViewport = useCallback(() => {
@@ -459,6 +461,13 @@ export default function PostVideoPlayer({
       : undefined;
   const videoStyle = objectFit ? { objectFit } : undefined;
 
+  const labelContent = (
+    <>
+      <i className="fa-solid fa-video" aria-hidden="true"></i>
+      <span>video</span>
+    </>
+  );
+
   return (
     <div
       className={wrapperClassName}
@@ -485,120 +494,137 @@ export default function PostVideoPlayer({
           aria-label={alt}
           style={videoStyle}
         />
-      <div
-        data-testid="post-video-controls"
-        className={controlBarClassNames}
-        onClick={(event) => event.stopPropagation()}
-        style={controlsWidth ? { "--control-bar-width": `${controlsWidth}px` } : undefined}
-      >
-        <div className={styles.controlsGroup}>
-          <button
-            type="button"
-            className={styles.controlButton}
-            onClick={() => {
-              if (hasEnded) {
-                if (videoRef.current) {
-                  videoRef.current.currentTime = 0;
-                }
-                requestPlay();
-                return;
-              }
-              handleTogglePlay();
-            }}
-            aria-label={isPlaying ? "Pausar video" : "Reproducir video"}
-          >
-            <i
-              className={`fa-solid ${hasEnded ? "fa-rotate-left" : isPlaying ? "fa-pause" : "fa-play"} ${styles.icon}`}
-              aria-hidden="true"
-            ></i>
-          </button>
-          <div className={styles.timelineWrapper}>
-            <input
-              type="range"
-              min="0"
-              max={duration || 0}
-              step="0.1"
-              value={currentTime}
-              onChange={handleSeek}
-              className={styles.timeline}
-              style={{
-                background: `linear-gradient(90deg, #2563eb 0%, #2563eb ${progress}%, #cbd5e1 ${progress}%, #cbd5e1 100%)`,
-              }}
-              aria-label="Barra de progreso del video"
-            />
-            <div className={styles.timeMarker}>
-              <span className={styles.timeValue}>{formatTime(currentTime)}</span>
-              <span className={styles.separator}>/</span>
-              <span className={styles.timeValue}>{formatTime(duration || 0)}</span>
-            </div>
-          </div>
-        </div>
-        <div className={styles.controlsGroup}>
-          <div
-            className={styles.volumeControl}
-            onMouseEnter={handleVolumeMouseEnter}
-            onMouseLeave={handleVolumeMouseLeave}
-            onFocus={handleVolumeFocus}
-            onBlur={handleVolumeBlur}
-          >
+        {useCompactLabel ? (
+          onExpand ? (
             <button
               type="button"
-              className={styles.controlButton}
-              onClick={handleToggleMute}
-              aria-label={isMuted || volume === 0 ? "Activar sonido" : "Silenciar video"}
-            >
-              <i
-                className={`fa-solid ${
-                  isMuted || volume === 0 ? "fa-volume-xmark" : "fa-volume-high"
-                } ${styles.icon}`}
-                aria-hidden="true"
-              ></i>
-            </button>
-            <div
-              className={`${styles.volumeSliderWrapper} ${
-                isVolumePopoverOpen ? styles.volumeSliderOpen : ""
-              }`.trim()}
-            >
-              <input
-                type="range"
-                min="0"
-                max="1"
-                step="0.01"
-                value={displayedVolume}
-                onChange={handleVolumeSlider}
-                className={styles.volumeSlider}
-                style={{
-                  background: `linear-gradient(90deg, #2563eb 0%, #2563eb ${volumeProgress}%, #cbd5e1 ${volumeProgress}%, #cbd5e1 100%)`,
-                }}
-                aria-label="Control de volumen"
-              />
-              <span className={styles.volumeValue}>{Math.round(displayedVolume * 100)}%</span>
-            </div>
-          </div>
-          <button
-            type="button"
-            className={styles.controlButton}
-            aria-label="Configuración del video (no disponible)"
-            title="Configuración"
-          >
-            <i className={`fa-solid fa-gear ${styles.icon}`} aria-hidden="true"></i>
-          </button>
-          {showExpandButton ? (
-            <button
-              type="button"
-              className={`${styles.controlButton} ${styles.expandButton}`.trim()}
+              className={`${styles.videoLabel} ${styles.videoLabelButton}`.trim()}
               onClick={handleExpand}
-              aria-label={expandLabel}
-              title={expandLabel}
+              aria-label="Abrir video"
             >
-              <i
-                className={`fa-solid ${expandIcon} ${styles.icon}`}
-                aria-hidden="true"
-              ></i>
+              {labelContent}
             </button>
-          ) : null}
-        </div>
-      </div>
+          ) : (
+            <div className={styles.videoLabel} aria-hidden="true">
+              {labelContent}
+            </div>
+          )
+        ) : (
+          <div
+            data-testid="post-video-controls"
+            className={controlBarClassNames}
+            onClick={(event) => event.stopPropagation()}
+            style={controlsWidth ? { "--control-bar-width": `${controlsWidth}px` } : undefined}
+          >
+            <div className={styles.controlsGroup}>
+              <button
+                type="button"
+                className={styles.controlButton}
+                onClick={() => {
+                  if (hasEnded) {
+                    if (videoRef.current) {
+                      videoRef.current.currentTime = 0;
+                    }
+                    requestPlay();
+                    return;
+                  }
+                  handleTogglePlay();
+                }}
+                aria-label={isPlaying ? "Pausar video" : "Reproducir video"}
+              >
+                <i
+                  className={`fa-solid ${hasEnded ? "fa-rotate-left" : isPlaying ? "fa-pause" : "fa-play"} ${styles.icon}`}
+                  aria-hidden="true"
+                ></i>
+              </button>
+              <div className={styles.timelineWrapper}>
+                <input
+                  type="range"
+                  min="0"
+                  max={duration || 0}
+                  step="0.1"
+                  value={currentTime}
+                  onChange={handleSeek}
+                  className={styles.timeline}
+                  style={{
+                    background: `linear-gradient(90deg, #2563eb 0%, #2563eb ${progress}%, #cbd5e1 ${progress}%, #cbd5e1 100%)`,
+                  }}
+                  aria-label="Barra de progreso del video"
+                />
+                <div className={styles.timeMarker}>
+                  <span className={styles.timeValue}>{formatTime(currentTime)}</span>
+                  <span className={styles.separator}>/</span>
+                  <span className={styles.timeValue}>{formatTime(duration || 0)}</span>
+                </div>
+              </div>
+            </div>
+            <div className={styles.controlsGroup}>
+              <div
+                className={styles.volumeControl}
+                onMouseEnter={handleVolumeMouseEnter}
+                onMouseLeave={handleVolumeMouseLeave}
+                onFocus={handleVolumeFocus}
+                onBlur={handleVolumeBlur}
+              >
+                <button
+                  type="button"
+                  className={styles.controlButton}
+                  onClick={handleToggleMute}
+                  aria-label={isMuted || volume === 0 ? "Activar sonido" : "Silenciar video"}
+                >
+                  <i
+                    className={`fa-solid ${
+                      isMuted || volume === 0 ? "fa-volume-xmark" : "fa-volume-high"
+                    } ${styles.icon}`}
+                    aria-hidden="true"
+                  ></i>
+                </button>
+                <div
+                  className={`${styles.volumeSliderWrapper} ${
+                    isVolumePopoverOpen ? styles.volumeSliderOpen : ""
+                  }`.trim()}
+                >
+                  <input
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    value={displayedVolume}
+                    onChange={handleVolumeSlider}
+                    className={styles.volumeSlider}
+                    style={{
+                      background: `linear-gradient(90deg, #2563eb 0%, #2563eb ${volumeProgress}%, #cbd5e1 ${volumeProgress}%, #cbd5e1 100%)`,
+                    }}
+                    aria-label="Control de volumen"
+                  />
+                  <span className={styles.volumeValue}>{Math.round(displayedVolume * 100)}%</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                className={styles.controlButton}
+                aria-label="Configuración del video (no disponible)"
+                title="Configuración"
+              >
+                <i className={`fa-solid fa-gear ${styles.icon}`} aria-hidden="true"></i>
+              </button>
+              {showExpandButton ? (
+                <button
+                  type="button"
+                  className={`${styles.controlButton} ${styles.expandButton}`.trim()}
+                  onClick={handleExpand}
+                  aria-label={expandLabel}
+                  title={expandLabel}
+                >
+                  <i
+                    className={`fa-solid ${expandIcon} ${styles.icon}`}
+                    aria-hidden="true"
+                  ></i>
+                </button>
+              ) : null}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
