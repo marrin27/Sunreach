@@ -33,11 +33,6 @@
   z-index: 1;
 }
 
-.mediaColumn {
-  position: relative;
-  z-index: 1;
-}
-
 .closeButton,
 .controlButton {
   all: unset;
