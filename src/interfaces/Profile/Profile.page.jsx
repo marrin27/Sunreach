@@ -954,7 +954,7 @@ useEffect(() => {
       (previewPost?.media || previewPost?.video || previewPost?.links?.length) &&
         previewText.length < 650
     );
-    const postCountLabel = `${list.posts?.length ?? 0} posts`;
+    const postCountLabel = `${list.posts?.length ?? 0} noticias`;
     const isSaved = savedListIds.has(list.id);
 
     return (
@@ -1372,7 +1372,7 @@ useEffect(() => {
                   <div className={styles.profileTablist} role="tablist" aria-label="Secciones del perfil">
                     {["posts", "listas"].map((tabId) => {
                       const isActive = activeTab === tabId;
-                      const label = tabId === "posts" ? "Posts" : "Listas";
+                      const label = tabId === "posts" ? "Noticias" : "Listas";
 
                       return (
                         <button

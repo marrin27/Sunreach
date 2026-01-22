@@ -1,0 +1,298 @@
+.notificationsPage {
+  overflow-x: hidden;
+}
+
+.notificationsLayout {
+  --layout-gap: 16px;
+}
+
+.contentArea {
+  --three-column-gap: 16px;
+  --three-column-main-gap: 24px;
+  --three-column-aside-gap: 24px;
+  min-height: 0;
+}
+
+.notificationsMain {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-radius: 28px;
+  background-color: #ffffff;
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.08);
+  overflow: visible;
+}
+
+.notificationsScrollArea {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: visible;
+}
+
+.notificationsSticky {
+  position: sticky;
+  top: var(--layout-offset, 0px);
+  z-index: 5;
+  background-color: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.notificationsTablist {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  column-gap: 16px;
+  row-gap: 0;
+  padding: 0 24px 12px;
+  min-height: 56px;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.notificationsTabButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 8px 10px;
+  border: none;
+  background: none;
+  color: var(--muted-text);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.98rem;
+  cursor: pointer;
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.notificationsTabButton::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 4px;
+  border-radius: 999px 999px 0 0;
+  background: transparent;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease, background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.notificationsTabButton:hover {
+  color: var(--secondary-color);
+}
+
+.notificationsTabButton:hover:not(.notificationsTabButtonActive)::after {
+  transform: scaleX(1);
+  background-color: rgba(37, 99, 235, 0.15);
+}
+
+.notificationsTabButton:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 3px;
+}
+
+.notificationsTabButton:focus-visible:not(.notificationsTabButtonActive)::after {
+  transform: scaleX(1);
+  background-color: rgba(37, 99, 235, 0.2);
+}
+
+.notificationsTabButtonActive {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.notificationsTabButtonActive::after {
+  transform: scaleX(1);
+  background: linear-gradient(90deg, #2563eb, #2563eb);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
+}
+
+.notificationsBody {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.notificationsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 24px;
+}
+
+.notificationsList > li {
+  margin: 0;
+}
+
+.notificationCard {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  padding: 16px 18px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  background-color: transparent;
+  transition: background-color 0.2s ease;
+}
+
+.notificationCardUnseen {
+  background-color: rgba(37, 99, 235, 0.12);
+}
+
+.notificationCard:hover {
+  background-color: rgba(37, 99, 235, 0.06);
+}
+
+.notificationCard[role="button"]:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline-offset: -2px;
+  background-color: rgba(37, 99, 235, 0.08);
+}
+
+.notificationAvatarButton {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.notificationAvatarButton:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.25);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+.notificationAvatarFallback,
+.notificationAvatarImage {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2563eb, #2563eb);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.notificationAvatarImage {
+  object-fit: cover;
+  background: none;
+}
+
+.notificationContent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.notificationHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+
+.notificationNameButton {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  min-width: 0;
+  text-align: left;
+}
+
+.notificationNameButton:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.3);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.notificationName {
+  font-weight: 700;
+  color: var(--secondary-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.notificationHandle {
+  color: var(--muted-text);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.notificationTime {
+  color: var(--muted-text);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.notificationSummary {
+  margin: 0;
+  color: var(--secondary-color);
+  font-weight: 600;
+}
+
+.notificationContext {
+  margin: 0;
+  color: var(--muted-text);
+}
+
+.notificationExcerpt {
+  margin: 0;
+  color: var(--secondary-color);
+  font-style: italic;
+}
+
+.notificationMedia {
+  width: 100%;
+  max-width: 260px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.emptyState {
+  margin: 16px 24px 0;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px dashed rgba(15, 23, 42, 0.12);
+  text-align: center;
+  color: var(--muted-text);
+  background-color: rgba(15, 23, 42, 0.015);
+}
+
+.asideRail {
+  --three-column-aside-gap: 4px;
+}
+
+.asideSearch {
+  margin-bottom: 0;
+}
+
+.notificationsDetailPanel {
+  flex: 1;
+  min-height: 0;
+}

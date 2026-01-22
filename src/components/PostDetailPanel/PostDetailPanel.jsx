@@ -81,6 +81,7 @@ export function PostDetailPanel({
   visibilityRootRef,
   variant = "default",
   initialConversationMode = "comentarios",
+  initialSelectedCommentId = null,
   autoFocusComposer = false,
   onMediaSelect,
   activeMediaState = null,
@@ -100,7 +101,9 @@ export function PostDetailPanel({
   const [isSubmittingInlineComment, setIsSubmittingInlineComment] = useState(false);
   const [conversationMode, setConversationMode] = useState(initialConversationMode);
   const [commentOrder, setCommentOrder] = useState("recientes");
-  const [selectedCommentId, setSelectedCommentId] = useState(null);
+  const [selectedCommentId, setSelectedCommentId] = useState(
+    initialSelectedCommentId ?? null
+  );
   // Estado específico de discusiones
   const [discussionIntent, setDiscussionIntent] = useState("aclarar");
   const [discussionAttachments, setDiscussionAttachments] = useState({ media: [], links: [] });
@@ -117,6 +120,7 @@ export function PostDetailPanel({
   const scrollRef = useRef(null);
   const activeItemRef = useRef(null);
   const activeItemKeyRef = useRef(null);
+  const lastAutoScrollCommentRef = useRef({ postId: null, commentId: null });
   const [visibilityRootEl, setVisibilityRootEl] = useState(null);
   const [visibilityRootMargin, setVisibilityRootMargin] = useState("0px 0px 0px 0px");
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
@@ -328,7 +332,7 @@ useLayoutEffect(() => {
     setConversationMode(nextMode);
     setIsSubmittingInlineComment(false);
     setCommentOrder("recientes");
-    setSelectedCommentId(null);
+    setSelectedCommentId(initialSelectedCommentId ?? null);
 
     // reset discusión
     setDiscussionIntent("aclarar");
@@ -347,7 +351,7 @@ useLayoutEffect(() => {
         focusInlineComposer();
       });
     }
-  }, [autoFocusComposer, initialConversationMode, post]);
+  }, [autoFocusComposer, initialConversationMode, initialSelectedCommentId, post]);
 
   useEffect(() => {
     if (!selectedCommentId) {
@@ -1176,6 +1180,32 @@ useLayoutEffect(() => {
       target.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
   }, [activeMediaKey, visibilityRootRef]);
+
+  useEffect(() => {
+    if (!selectedCommentId) {
+      return;
+    }
+
+    const postId = currentPost?.id ?? post?.id ?? null;
+    const lastScroll = lastAutoScrollCommentRef.current;
+    if (lastScroll.postId === postId && lastScroll.commentId === selectedCommentId) {
+      return;
+    }
+
+    const root = scrollRef.current;
+    if (!root) {
+      return;
+    }
+
+    requestAnimationFrame(() => {
+      const target = root.querySelector(`[data-comment-id="${selectedCommentId}"]`);
+      if (!target) {
+        return;
+      }
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      lastAutoScrollCommentRef.current = { postId, commentId: selectedCommentId };
+    });
+  }, [currentPost?.id, post?.id, selectedCommentId]);
   const containerClassName = [
   styles.postDetail,
   isCompact ? styles.postDetailCompact : "",
@@ -1370,6 +1400,7 @@ useLayoutEffect(() => {
                   onMediaSelect?.({ mediaId: item.id ?? null, mediaUrl: item.url ?? null })
                 }
                 variant="inline"
+                controlsVariant={isCompact ? "label" : "full"}
               />
             </div>
           ) : (
@@ -1414,6 +1445,7 @@ useLayoutEffect(() => {
                     onMediaSelect?.({ mediaId: item.id ?? null, mediaUrl: item.url ?? null })
                   }
                   variant="inline"
+                  controlsVariant={isCompact ? "label" : "full"}
                 />
               ) : (
                 <button

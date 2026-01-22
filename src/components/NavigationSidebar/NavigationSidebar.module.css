@@ -50,6 +50,46 @@
   font-size: 1.4rem;
 }
 
+.navIcon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navLabel {
+  display: inline-flex;
+}
+
+.navDot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #2563eb;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+.navBadge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
 .logoutButton {
   width: 100%;
   border: none;
@@ -136,7 +176,7 @@
     padding: 12px;
   }
 
-  .navItem span {
+  .navLabel {
     display: none;
   }
 
@@ -148,11 +188,11 @@
     gap: 0;
   }
 
-  .postButton span {
+  .postButton .navLabel {
     display: none;
   }
 
-  .logoutButton span {
+  .logoutButton .navLabel {
     display: none;
   }
 }
