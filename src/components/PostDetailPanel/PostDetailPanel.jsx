@@ -1400,6 +1400,7 @@ useLayoutEffect(() => {
                   onMediaSelect?.({ mediaId: item.id ?? null, mediaUrl: item.url ?? null })
                 }
                 variant="inline"
+                controlsVariant={isCompact ? "label" : "full"}
               />
             </div>
           ) : (
@@ -1444,6 +1445,7 @@ useLayoutEffect(() => {
                     onMediaSelect?.({ mediaId: item.id ?? null, mediaUrl: item.url ?? null })
                   }
                   variant="inline"
+                  controlsVariant={isCompact ? "label" : "full"}
                 />
               ) : (
                 <button
