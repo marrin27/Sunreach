@@ -374,7 +374,7 @@ export default function ListasPage({
       ? ` ${list.createdBy?.handle} (Tú) ` || "Tú"
       : list.createdBy?.handle || "Autor desconocido";
     const visibilityLabel = list.visibility === "public" ? "Pública" : "Privada";
-    const postCountLabel = `${list.posts?.length ?? 0} posts`;
+    const postCountLabel = `${list.posts?.length ?? 0} noticias`;
     const metaLabel = [creatorLabel, visibilityLabel, postCountLabel].join(" · ");
     const isWatchLater = list.id === "ver-mas-tarde";
     const canEdit = isOwnList || isWatchLater;

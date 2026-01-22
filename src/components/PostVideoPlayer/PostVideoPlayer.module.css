@@ -59,6 +59,43 @@
 
 }
 
+.videoLabel {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
+
+.videoLabel i {
+  font-size: 0.9rem;
+}
+
+.videoOverlayButton,
+.videoOverlayStatic {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 12px;
+  background: transparent;
+  border: none;
+}
+
+.videoOverlayButton {
+  cursor: pointer;
+}
+
 .inlineVideo {
   object-fit: cover;
 }

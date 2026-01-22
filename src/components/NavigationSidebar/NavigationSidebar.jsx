@@ -62,7 +62,7 @@ export function NavigationSidebar({
                       <span className={styles.navBadge}>{formattedUnreadCount}</span>
                     ) : null}
                   </span>
-                  <span>{item.label}</span>
+                  <span className={styles.navLabel}>{item.label}</span>
                 </button>
               </li>
             );
@@ -78,7 +78,7 @@ export function NavigationSidebar({
         title="Añadir noticia"
       >
         <i className="fa-solid fa-pen-to-square" aria-hidden="true"></i>
-        <span>Añadir noticia</span>
+        <span className={styles.navLabel}>Añadir noticia</span>
       </button>
       <button
         type="button"
@@ -88,7 +88,7 @@ export function NavigationSidebar({
         title="Cerrar sesión"
       >
         <i className="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
-        <span>Cerrar sesión</span>
+        <span className={styles.navLabel}>Cerrar sesión</span>
       </button>
     </aside>
   );

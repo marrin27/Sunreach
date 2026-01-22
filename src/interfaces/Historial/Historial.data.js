@@ -1,7 +1,7 @@
 import { hydrateProfileEntry } from "../../shared/data/profiles";
 
 export const historyTabs = [
-  { id: "posts", label: "Posts" },
+  { id: "posts", label: "Noticias" },
   { id: "directo", label: "Directo" },
   { id: "personas", label: "Personas" },
 ];

@@ -46,7 +46,7 @@ export default function ListDetail({
         : [],
     [safeList.posts]
   );
-  const postCountLabel = `${limitedPosts.length} posts`;
+  const postCountLabel = `${limitedPosts.length} noticias`;
   const metaLabel = [creatorLabel, visibilityLabel, postCountLabel].join(" · ");
   const descriptionParagraphs = (safeList.description || "")
     .split(/\n+/)

@@ -435,7 +435,7 @@ export default function NotificacionesPage({
                               <li key={notification.id}>
                                 <article
                                   className={`${styles.notificationCard} ${
-                                    seenNotificationIds.has(notification.id)
+                                    seenNotificationIds.has(String(notification.id))
                                       ? ""
                                       : styles.notificationCardUnseen
                                   }`.trim()}
@@ -451,7 +451,7 @@ export default function NotificacionesPage({
                                   onKeyDown={(event) =>
                                     handleNotificationKeyDown(event, notification)
                                   }
-                                  data-notification-id={notification.id}
+                                  data-notification-id={String(notification.id)}
                                 >
                                   <button
                                     type="button"
