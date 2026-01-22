@@ -42,7 +42,7 @@ export default function PostVideoPlayer({
 
   const isViewer = variant === "viewer";
   const useCompactLabel = controlsVariant === "label";
-  const autoPlayWhenVisible = !isViewer;
+  const autoPlayWhenVisible = !isViewer && !useCompactLabel;
 
   const computeViewerViewport = useCallback(() => {
     const container = containerRef.current;
@@ -462,10 +462,10 @@ export default function PostVideoPlayer({
   const videoStyle = objectFit ? { objectFit } : undefined;
 
   const labelContent = (
-    <>
+    <span className={styles.videoLabel}>
       <i className="fa-solid fa-video" aria-hidden="true"></i>
       <span>video</span>
-    </>
+    </span>
   );
 
   return (
@@ -498,14 +498,14 @@ export default function PostVideoPlayer({
           onExpand ? (
             <button
               type="button"
-              className={`${styles.videoLabel} ${styles.videoLabelButton}`.trim()}
+              className={styles.videoOverlayButton}
               onClick={handleExpand}
               aria-label="Abrir video"
             >
               {labelContent}
             </button>
           ) : (
-            <div className={styles.videoLabel} aria-hidden="true">
+            <div className={styles.videoOverlayStatic} aria-hidden="true">
               {labelContent}
             </div>
           )

@@ -61,8 +61,6 @@
 
 .videoLabel {
   position: absolute;
-  left: 12px;
-  bottom: 12px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -75,14 +73,26 @@
   letter-spacing: 0.02em;
   text-transform: uppercase;
   border: 1px solid rgba(255, 255, 255, 0.25);
-  cursor: default;
+  pointer-events: none;
 }
 
 .videoLabel i {
   font-size: 0.9rem;
 }
 
-.videoLabelButton {
+.videoOverlayButton,
+.videoOverlayStatic {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 12px;
+  background: transparent;
+  border: none;
+}
+
+.videoOverlayButton {
   cursor: pointer;
 }
 
