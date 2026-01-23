@@ -1,0 +1,22 @@
+1- Sistema de reputación de usuarios y visibilidad dinámica
+2- Etiquetado de confiabilidad de fuentes y contexto adicional
+3- Verificación colaborativa gamificada:
+	3.1?- roles especializados.
+	3.2?- Desafíos de Veracidad
+5- Análisis de imágenes y videos para verificar su autenticidad
+
+
+PROPUESTAS MIAS
+
+---------------------------------------------------------------------------------------------------------------------------------------
+
+-Las noticias (también llamado post) deben incluir almenos un elemento multimedia (foto o video) de   o bien un enlace a cualquier sitio que permita verificar que es cierta esa noticia. Actualmente ya implementada.
+
+
+-Las noticias tendrán un mecanismo por el cual los usuarios pueden aportar más info a la noticia, marcar que es cierta o de gran ayuda o bien refutar la noticia y marcar como no cierta. Esta parte tendrá un proposito diferente a los comentarios, ya que permitirá la modificación del contenido de la propia noticia, al contrario que los comentarios. Actualmente solo esta como idea.
+
+
+-Una IA capaz de resumir las noticias más destacadas y ya verificadas a través de las noticias/posts publicados relacionadas con un mismo suceso. El objetivo es transmitir estas noticias de la forma más objetiva posible, eliminando sesgos que los propios usuarios hayan introducido en los posts/noticias de ese suceso; y transmitirlas con un mayor alcance , ya que la propia app web las sugerirá y serán más facil de mostrar y encontrar, permitiendo ver los posts relacionados con dicha noticia que sugerirá la IA. Actualmente queda por implementar dicha IA.
+
+
+
