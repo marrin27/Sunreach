@@ -30,7 +30,7 @@
   border-radius: 0;
   background-color: #ffffff;
   box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
-  --sticky-header-offset: 0px;
+  --sticky-header-offset: 76px;
 }
 
 .scrollArea {
@@ -41,11 +41,17 @@
 }
 
 .forosHeaderBar {
+  position: sticky;
+  top: var(--layout-offset, 0px);
+  z-index: 5;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 16px 24px 8px;
+  gap: 16px;
+  padding: 0px 24px;
+  min-height: 76px;
   border-bottom: 1px solid var(--border-color);
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
 }
 
 .forosHeaderMeta {
@@ -57,10 +63,11 @@
 .forosHeaderTitle {
   font-size: 1.2rem;
   font-weight: 700;
-  color: var(--secondary-color);
+  color: var(--primary-color);
 }
 
 .forosHeaderSearch {
+  margin-left: auto;
   color: var(--secondary-color);
 }
 
