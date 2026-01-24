@@ -40,6 +40,30 @@
   min-height: 0;
 }
 
+.forosHeaderBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px 8px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.forosHeaderMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.forosHeaderTitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.forosHeaderSearch {
+  color: var(--secondary-color);
+}
+
 .stickyRegion {
   position: sticky;
   top: var(--sticky-header-offset, var(--layout-offset, 0px));
@@ -293,28 +317,28 @@
   text-overflow: ellipsis;
 }
 
-.memberList {
+.memberAvatars {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  align-items: center;
+  gap: 0;
+  padding-left: 4px;
 }
 
-.memberButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.memberAvatarButton {
   border: none;
   background: none;
   padding: 0;
+  margin-left: -6px;
   cursor: pointer;
-  text-align: left;
-  color: var(--secondary-color);
-  font-size: 0.9rem;
 }
 
-.memberButton:focus-visible {
+.memberAvatarButton:first-child {
+  margin-left: 0;
+}
+
+.memberAvatarButton:focus-visible {
   outline: 2px solid rgba(37, 99, 235, 0.35);
-  outline-offset: 3px;
+  outline-offset: 2px;
   border-radius: 999px;
 }
 
@@ -324,23 +348,8 @@
   border-radius: 50%;
   object-fit: cover;
   background-color: rgba(15, 23, 42, 0.08);
-  flex-shrink: 0;
-}
-
-.memberInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.memberName {
-  font-weight: 600;
-  font-size: 0.9rem;
-}
-
-.memberRole {
-  font-size: 0.8rem;
-  color: var(--muted-text);
+  border: 2px solid #ffffff;
+  display: block;
 }
 
 .rightRail {
@@ -358,6 +367,10 @@
 @media (max-width: 960px) {
   .forumCard {
     padding: 16px 16px;
+  }
+
+  .forosHeaderBar {
+    padding: 12px 16px 8px;
   }
 
   .searchRow {

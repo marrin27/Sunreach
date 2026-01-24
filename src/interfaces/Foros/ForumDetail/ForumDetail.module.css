@@ -33,11 +33,6 @@
   color: var(--secondary-color);
 }
 
-.headerSubtitle {
-  font-size: 0.9rem;
-  color: var(--muted-text);
-}
-
 .detailBanner {
   width: 100%;
   aspect-ratio: 3 / 1;
@@ -78,26 +73,26 @@
   color: var(--secondary-color);
 }
 
-.detailMembersRow {
+.memberAvatars {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  align-items: center;
+  gap: 0;
+  padding-left: 4px;
 }
 
-.memberButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.memberAvatarButton {
   border: none;
   background: none;
   padding: 0;
   cursor: pointer;
-  text-align: left;
-  color: var(--secondary-color);
-  font-size: 0.9rem;
+  margin-left: -6px;
 }
 
-.memberButton:focus-visible {
+.memberAvatarButton:first-child {
+  margin-left: 0;
+}
+
+.memberAvatarButton:focus-visible {
   outline: 2px solid rgba(37, 99, 235, 0.35);
   outline-offset: 3px;
   border-radius: 999px;
@@ -110,31 +105,17 @@
   object-fit: cover;
   background-color: rgba(15, 23, 42, 0.08);
   flex-shrink: 0;
-}
-
-.memberInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.memberName {
-  font-weight: 600;
-  font-size: 0.9rem;
-}
-
-.memberRole {
-  font-size: 0.8rem;
-  color: var(--muted-text);
+  border: 2px solid #ffffff;
+  display: block;
 }
 
 .tablist {
   display: flex;
   align-items: flex-end;
   gap: 16px;
-  padding: 0 20px 12px;
-  border-top: 1px solid var(--border-color);
+  padding: 8px 20px 12px;
   border-bottom: 1px solid var(--border-color);
+  background-color: rgba(15, 23, 42, 0.03);
 }
 
 .tabButton {
@@ -235,6 +216,16 @@
   flex-direction: column;
   gap: 4px;
   min-width: 0;
+}
+
+.memberName {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.memberRole {
+  font-size: 0.8rem;
+  color: var(--muted-text);
 }
 
 .memberHandle {

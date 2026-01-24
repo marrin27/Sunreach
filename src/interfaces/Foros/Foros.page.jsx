@@ -14,6 +14,7 @@ import { NavigationSidebar } from "../../components/NavigationSidebar";
 import AsideSearch from "../../components/AsideSearch";
 import { TrendPanel } from "../../components/TrendPanel";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
+import { IconButton } from "../../components/IconButton";
 import { exploreTabs, getExploreParaTiTopTrends } from "../../shared/data/explore";
 import {
   FOROS_FEATURED_SOURCES,
@@ -289,6 +290,17 @@ export default function ForosPage({
                   />
                 ) : (
                   <>
+                    <header className={styles.forosHeaderBar}>
+                      <div className={styles.forosHeaderMeta}>
+                        <span className={styles.forosHeaderTitle}>Foros</span>
+                      </div>
+                      <IconButton
+                        icon="fa-solid fa-magnifying-glass"
+                        label="Buscar en foros"
+                        className={styles.forosHeaderSearch}
+                        onClick={(event) => event.preventDefault()}
+                      />
+                    </header>
                     <div className={styles.stickyRegion}>
                       <form className={styles.searchRow} onSubmit={(event) => event.preventDefault()}>
                         <button
@@ -343,7 +355,9 @@ export default function ForosPage({
                     </div>
 
                     <ul className={styles.forumList}>
-                      {filteredForums.map((forum) => (
+                      {filteredForums.map((forum) => {
+                        const avatarMembers = forum.members.slice(0, 5);
+                        return (
                         <li key={forum.id} className={styles.forumCard}>
                           <button
                             type="button"
@@ -361,8 +375,6 @@ export default function ForosPage({
                               <div className={styles.forumTitleBlock}>
                                 <h3 className={styles.forumTitle}>{forum.title}</h3>
                                 <p className={styles.forumMeta}>
-                                  {forum.createdBy?.displayName}
-                                  {" · "}
                                   {forum.memberCount.toLocaleString("es-ES")} miembros
                                   {" · "}
                                   {forum.discussionCount} debates
@@ -371,13 +383,21 @@ export default function ForosPage({
                             </div>
                             <p className={styles.forumDescription}>{forum.description}</p>
                           </button>
-                          <div className={styles.memberList}>
-                            {forum.members.map((member) => (
+                          <div
+                            className={styles.memberAvatars}
+                            role="group"
+                            aria-label={`Miembros destacados: ${avatarMembers
+                              .map((member) => member.profile?.displayName)
+                              .filter(Boolean)
+                              .join(", ")}`}
+                          >
+                            {avatarMembers.map((member, index) => (
                               <button
                                 key={`${forum.id}-${member.handle}`}
                                 type="button"
-                                className={styles.memberButton}
+                                className={styles.memberAvatarButton}
                                 onClick={() => handleOpenProfile(member.profile)}
+                                style={{ "--avatar-index": index }}
                               >
                                 {member.profile?.avatarUrl ? (
                                   <img
@@ -389,17 +409,12 @@ export default function ForosPage({
                                 ) : (
                                   <span className={styles.memberAvatar} aria-hidden="true" />
                                 )}
-                                <span className={styles.memberInfo}>
-                                  <span className={styles.memberName}>
-                                    {member.profile?.displayName}
-                                  </span>
-                                  <span className={styles.memberRole}>{member.role}</span>
-                                </span>
                               </button>
                             ))}
                           </div>
                         </li>
-                      ))}
+                        );
+                      })}
                     </ul>
                   </>
                 )}

@@ -50,7 +50,7 @@ export default function ForumDetailView({
     return null;
   }
 
-  const membersPreview = forum.members.slice(0, 3);
+  const membersPreview = forum.members.slice(0, 5);
 
   return (
     <div className={styles.detailScroll}>
@@ -63,57 +63,56 @@ export default function ForumDetailView({
           />
           <div className={styles.headerMeta}>
             <span className={styles.headerTitle}>{forum.title}</span>
-            <span className={styles.headerSubtitle}>
-              {forum.createdBy?.displayName}
-            </span>
-          </div>
-        </div>
-        <div className={styles.detailBanner}>
-          <img src={forum.bannerUrl} alt={forum.bannerAlt ?? ""} loading="lazy" />
-        </div>
-        <div className={styles.detailBody}>
-          <p className={styles.detailDescription}>{forum.description}</p>
-          <div className={styles.detailStats}>
-            <span>
-              <span className={styles.detailStatValue}>
-                {forum.memberCount.toLocaleString("es-ES")}
-              </span>{" "}
-              miembros
-            </span>
-            <span>
-              <span className={styles.detailStatValue}>{forum.discussionCount}</span>{" "}
-              debates
-            </span>
-          </div>
-          <div className={styles.detailMembersRow}>
-            {membersPreview.map((member) => (
-              <button
-                key={`${forum.id}-${member.handle}`}
-                type="button"
-                className={styles.memberButton}
-                onClick={() => onOpenProfile?.(member.profile)}
-              >
-                {member.profile?.avatarUrl ? (
-                  <img
-                    className={styles.memberAvatar}
-                    src={member.profile.avatarUrl}
-                    alt={member.profile.displayName}
-                    loading="lazy"
-                  />
-                ) : (
-                  <span className={styles.memberAvatar} aria-hidden="true" />
-                )}
-                <span className={styles.memberInfo}>
-                  <span className={styles.memberName}>
-                    {member.profile?.displayName}
-                  </span>
-                  <span className={styles.memberRole}>{member.role}</span>
-                </span>
-              </button>
-            ))}
           </div>
         </div>
       </header>
+      <div className={styles.detailBanner}>
+        <img src={forum.bannerUrl} alt={forum.bannerAlt ?? ""} loading="lazy" />
+      </div>
+      <div className={styles.detailBody}>
+        <p className={styles.detailDescription}>{forum.description}</p>
+        <div className={styles.detailStats}>
+          <span>
+            <span className={styles.detailStatValue}>
+              {forum.memberCount.toLocaleString("es-ES")}
+            </span>{" "}
+            miembros
+          </span>
+          <span>
+            <span className={styles.detailStatValue}>{forum.discussionCount}</span>{" "}
+            debates
+          </span>
+        </div>
+        <div
+          className={styles.memberAvatars}
+          role="group"
+          aria-label={`Miembros destacados: ${membersPreview
+            .map((member) => member.profile?.displayName)
+            .filter(Boolean)
+            .join(", ")}`}
+        >
+          {membersPreview.map((member, index) => (
+            <button
+              key={`${forum.id}-${member.handle}`}
+              type="button"
+              className={styles.memberAvatarButton}
+              onClick={() => onOpenProfile?.(member.profile)}
+              style={{ "--avatar-index": index }}
+            >
+              {member.profile?.avatarUrl ? (
+                <img
+                  className={styles.memberAvatar}
+                  src={member.profile.avatarUrl}
+                  alt={member.profile.displayName}
+                  loading="lazy"
+                />
+              ) : (
+                <span className={styles.memberAvatar} aria-hidden="true" />
+              )}
+            </button>
+          ))}
+        </div>
+      </div>
 
       <div className={styles.tablist} role="tablist" aria-label="Secciones del foro">
         {FORUM_DETAIL_TABS.map((tab) => {
