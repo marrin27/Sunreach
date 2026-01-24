@@ -111,18 +111,11 @@
 
 .tablist {
   display: flex;
-  flex-wrap: nowrap;
   align-items: flex-end;
-  column-gap: 16px;
-  row-gap: 0;
-  padding: 0 24px 12px;
-  min-height: 56px;
-  width: 100%;
-  overflow-x: hidden;
-  border-top: 1px solid var(--border-color);
+  gap: 16px;
+  padding: 8px 20px 12px;
   border-bottom: 1px solid var(--border-color);
-  background-color: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(12px);
+  background-color: rgba(15, 23, 42, 0.03);
 }
 
 .tabButton {
@@ -130,18 +123,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 12px 8px 10px;
+  padding: 10px 8px;
   border: none;
   background: none;
   color: var(--muted-text);
   font: inherit;
   font-weight: 600;
-  font-size: 0.98rem;
   cursor: pointer;
-  flex: 1 1 0;
-  min-width: 0;
-  white-space: nowrap;
   transition: color 0.2s ease;
 }
 
