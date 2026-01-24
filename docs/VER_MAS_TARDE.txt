@@ -1,10 +1,18 @@
 -Añadir funcionalidad que permita hacer directos.
 
+-Forum detail debe incluir en el header el boton de buscar, al igual que ocurre en la interfaz profiles. De momento no tendrá funcionalidad, pero debe estar puesto. 
+
+-El menu tab del forumDetail debe tener exactamente el mismo estilo que tiene el de la interfaz profiles.
+
+-Hacer el menu tab de profiles, forumDetail y explore un componente reutilizable. O tal vez ponerlo en el tabs Nav y que haya lógica que permita alternar entre el estilo original ya implementado y el nuevo que quiero poner.
+
+-Home no debe tener su propia logica de navegación con lo de primarySidebarSections.
+
 -Crop media para fotos de perfil y banner.
 
 -Aportación más valorada de las noticias (si es lo suficientemente valorada) más lo típico de "ver más aportaciones" . El equivalente a esto sería lo de las notas de la comunidad de x.
 
--Añadir info de correo a los perfiles (siendo opcional). 
+-Añadir info de correo a los perfiles (siendo opcional su inclusión). 
 
 -Mejoras que permitan mayor interacción almenos entre usuario-seguidores fuera de la formalidad de las noticias. FOROS DE DEBATE
 
@@ -13,3 +21,5 @@
 -Interfaz de configuración y ajustes. IDIOMAS.
 
 -Reworkear interfaz de listas para permitir guardar otras cosas que no sean listas. Lo que son las listas ahora pasarán a ser una subvista de la nueva interfaz reworkeada.
+
+-Cuando se muestra la cantidad de "algo", no debe ser siempre exacta. Por ejemplo cuando hay 1203, debe poner 1,2K. Es decir, usar los sufijos K,M,etc y usar cifras significativas para expresarlo.
