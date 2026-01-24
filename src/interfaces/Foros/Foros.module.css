@@ -217,11 +217,31 @@
   gap: 12px;
   border-bottom: 1px solid var(--border-color);
   background-color: #ffffff;
-  transition: background-color 0.2s ease;
 }
 
-.forumCard:hover {
+.forumCardButton {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: none;
+  background: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  width: 100%;
+  border-radius: 12px;
+}
+
+.forumCardButton:hover,
+.forumCardButton:focus-visible {
   background-color: rgba(15, 23, 42, 0.02);
+  outline: none;
+}
+
+.forumCardButton:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 4px;
 }
 
 .forumBanner {
@@ -242,16 +262,6 @@
 .forumHeader {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-}
-
-.forumAvatar {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  object-fit: cover;
-  background-color: rgba(15, 23, 42, 0.08);
-  flex-shrink: 0;
 }
 
 .forumTitleBlock {

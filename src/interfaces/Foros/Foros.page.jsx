@@ -15,9 +15,15 @@ import AsideSearch from "../../components/AsideSearch";
 import { TrendPanel } from "../../components/TrendPanel";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import { exploreTabs, getExploreParaTiTopTrends } from "../../shared/data/explore";
-import { FOROS_FEATURED_SOURCES, getForosForTab } from "./Foros.data";
+import {
+  FOROS_FEATURED_SOURCES,
+  getForoById,
+  getForoPosts,
+  getForosForTab,
+} from "./Foros.data";
 import { LIMITS } from "../../shared/config/constants";
 import { getProfileByHandle } from "../../shared/data/profiles";
+import ForumDetailView from "./ForumDetail";
 
 export default function ForosPage({
   activeSection,
@@ -29,6 +35,8 @@ export default function ForosPage({
   isProfileNavActive = false,
   initialScrollTop = 0,
   initialActiveTab = "para-ti",
+  initialActiveForumId = null,
+  initialSelectedPostId = null,
   onSubmitGlobalSearch,
 }) {
   const scrollContainerRef = useRef(null);
@@ -39,10 +47,35 @@ export default function ForosPage({
 
   const [activeTab, setActiveTab] = useState(initialActiveTab);
   const [searchValue, setSearchValue] = useState("");
+  const [activeForumId, setActiveForumId] = useState(initialActiveForumId);
+  const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
 
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const featuredSources = useMemo(() => FOROS_FEATURED_SOURCES, []);
   const forumsForTab = useMemo(() => getForosForTab(activeTab), [activeTab]);
+  const filteredForums = useMemo(() => {
+    const normalizedQuery = searchValue.trim().toLowerCase();
+    if (!normalizedQuery) {
+      return forumsForTab;
+    }
+
+    return forumsForTab.filter((forum) => {
+      const title = forum.title?.toLowerCase() ?? "";
+      const description = forum.description?.toLowerCase() ?? "";
+      return title.includes(normalizedQuery) || description.includes(normalizedQuery);
+    });
+  }, [forumsForTab, searchValue]);
+  const activeForum = useMemo(() => getForoById(activeForumId), [activeForumId]);
+  const activeForumPosts = useMemo(
+    () => getForoPosts(activeForumId),
+    [activeForumId]
+  );
+
+  useEffect(() => {
+    if (activeForumId && !activeForum) {
+      setActiveForumId(null);
+    }
+  }, [activeForum, activeForumId]);
 
   useLayoutEffect(() => {
     const node = scrollContainerRef.current;
@@ -111,6 +144,8 @@ export default function ForosPage({
       const snapshot = {
         scrollTop: currentScrollTop,
         activeTab,
+        activeForumId,
+        selectedPostId,
         ...overrides,
       };
 
@@ -119,7 +154,7 @@ export default function ForosPage({
       onRememberState?.(snapshot);
       return snapshot;
     },
-    [activeTab, onRememberState]
+    [activeForumId, activeTab, onRememberState, selectedPostId]
   );
 
   useEffect(() => {
@@ -188,6 +223,35 @@ export default function ForosPage({
     [onOpenProfile, rememberForosState]
   );
 
+  const handleOpenForumDetail = (forumId) => {
+    if (!forumId) {
+      return;
+    }
+
+    setActiveForumId(forumId);
+    setSelectedPostId(null);
+    rememberForosState({ activeForumId: forumId, selectedPostId: null });
+  };
+
+  const handleCloseForumDetail = () => {
+    setActiveForumId(null);
+    setSelectedPostId(null);
+    rememberForosState({ activeForumId: null, selectedPostId: null });
+  };
+
+  const handleSelectPost = (post) => {
+    if (!post) {
+      return;
+    }
+    setSelectedPostId(post.id);
+    rememberForosState({ selectedPostId: post.id });
+  };
+
+  const handleClosePostDetail = () => {
+    setSelectedPostId(null);
+    rememberForosState({ selectedPostId: null });
+  };
+
   const handleSelectTab = (tabId) => {
     setActiveTab(tabId);
     rememberForosState({ activeTab: tabId });
@@ -212,118 +276,133 @@ export default function ForosPage({
           <div className={threeColumnStyles.threeColumnMain}>
             <section className={styles.forosFeed} aria-label="Foros">
               <div className={styles.scrollArea}>
-                <div className={styles.stickyRegion}>
-                  <form className={styles.searchRow} onSubmit={(event) => event.preventDefault()}>
-                    <button
-                      type="button"
-                      className={styles.filterButton}
-                      aria-label="Abrir filtros de foros"
-                    >
-                      <i className="fa-solid fa-sliders" aria-hidden="true"></i>
-                    </button>
-                    <label className={styles.search}>
-                      <i
-                        className="fa-solid fa-magnifying-glass"
-                        aria-hidden="true"
-                      ></i>
-                      <div className={styles.searchField}>
-                        <input
-                          type="search"
-                          placeholder="Buscar foros"
-                          aria-label="Buscar foros"
-                          value={searchValue}
-                          maxLength={LIMITS.searchMaxLength}
-                          onChange={(event) => setSearchValue(event.target.value)}
-                          className={styles.searchInput}
-                        />
-                      </div>
-                    </label>
-                  </form>
-
-                  <div
-                    className={styles.tablist}
-                    role="tablist"
-                    aria-label="Secciones de foros"
-                  >
-                    {exploreTabs.map((tab) => {
-                      const isActive = tab.id === activeTab;
-                      return (
+                {activeForum ? (
+                  <ForumDetailView
+                    forum={activeForum}
+                    posts={activeForumPosts}
+                    onBack={handleCloseForumDetail}
+                    onOpenProfile={handleOpenProfile}
+                    selectedPostId={selectedPostId}
+                    onSelectPost={handleSelectPost}
+                    onClosePostDetail={handleClosePostDetail}
+                    visibilityRootRef={scrollContainerRef}
+                  />
+                ) : (
+                  <>
+                    <div className={styles.stickyRegion}>
+                      <form className={styles.searchRow} onSubmit={(event) => event.preventDefault()}>
                         <button
-                          key={tab.id}
                           type="button"
-                          role="tab"
-                          aria-selected={isActive}
-                          className={`${styles.tabButton} ${
-                            isActive ? styles.tabButtonActive : ""
-                          }`.trim()}
-                          onClick={() => handleSelectTab(tab.id)}
+                          className={styles.filterButton}
+                          aria-label="Abrir filtros de foros"
                         >
-                          {tab.label}
+                          <i className="fa-solid fa-sliders" aria-hidden="true"></i>
                         </button>
-                      );
-                    })}
-                  </div>
-                </div>
+                        <label className={styles.search}>
+                          <i
+                            className="fa-solid fa-magnifying-glass"
+                            aria-hidden="true"
+                          ></i>
+                          <div className={styles.searchField}>
+                            <input
+                              type="search"
+                              placeholder="Buscar foros"
+                              aria-label="Buscar foros"
+                              value={searchValue}
+                              maxLength={LIMITS.searchMaxLength}
+                              onChange={(event) => setSearchValue(event.target.value)}
+                              className={styles.searchInput}
+                            />
+                          </div>
+                        </label>
+                      </form>
 
-                <ul className={styles.forumList}>
-                  {forumsForTab.map((forum) => (
-                    <li key={forum.id} className={styles.forumCard}>
-                      <div className={styles.forumBanner}>
-                        <img
-                          src={forum.bannerUrl}
-                          alt={forum.bannerAlt ?? ""}
-                          loading="lazy"
-                        />
+                      <div
+                        className={styles.tablist}
+                        role="tablist"
+                        aria-label="Secciones de foros"
+                      >
+                        {exploreTabs.map((tab) => {
+                          const isActive = tab.id === activeTab;
+                          return (
+                            <button
+                              key={tab.id}
+                              type="button"
+                              role="tab"
+                              aria-selected={isActive}
+                              className={`${styles.tabButton} ${
+                                isActive ? styles.tabButtonActive : ""
+                              }`.trim()}
+                              onClick={() => handleSelectTab(tab.id)}
+                            >
+                              {tab.label}
+                            </button>
+                          );
+                        })}
                       </div>
-                      <div className={styles.forumHeader}>
-                        <img
-                          className={styles.forumAvatar}
-                          src={forum.photoUrl}
-                          alt={forum.photoAlt ?? ""}
-                          loading="lazy"
-                        />
-                        <div className={styles.forumTitleBlock}>
-                          <h3 className={styles.forumTitle}>{forum.title}</h3>
-                          <p className={styles.forumMeta}>
-                            {forum.createdBy?.displayName}
-                            {" · "}
-                            {forum.memberCount.toLocaleString("es-ES")} miembros
-                            {" · "}
-                            {forum.discussionCount} debates
-                          </p>
-                        </div>
-                      </div>
-                      <p className={styles.forumDescription}>{forum.description}</p>
-                      <div className={styles.memberList}>
-                        {forum.members.map((member) => (
+                    </div>
+
+                    <ul className={styles.forumList}>
+                      {filteredForums.map((forum) => (
+                        <li key={forum.id} className={styles.forumCard}>
                           <button
-                            key={`${forum.id}-${member.handle}`}
                             type="button"
-                            className={styles.memberButton}
-                            onClick={() => handleOpenProfile(member.profile)}
+                            className={styles.forumCardButton}
+                            onClick={() => handleOpenForumDetail(forum.id)}
                           >
-                            {member.profile?.avatarUrl ? (
+                            <div className={styles.forumBanner}>
                               <img
-                                className={styles.memberAvatar}
-                                src={member.profile.avatarUrl}
-                                alt={member.profile.displayName}
+                                src={forum.bannerUrl}
+                                alt={forum.bannerAlt ?? ""}
                                 loading="lazy"
                               />
-                            ) : (
-                              <span className={styles.memberAvatar} aria-hidden="true" />
-                            )}
-                            <span className={styles.memberInfo}>
-                              <span className={styles.memberName}>
-                                {member.profile?.displayName}
-                              </span>
-                              <span className={styles.memberRole}>{member.role}</span>
-                            </span>
+                            </div>
+                            <div className={styles.forumHeader}>
+                              <div className={styles.forumTitleBlock}>
+                                <h3 className={styles.forumTitle}>{forum.title}</h3>
+                                <p className={styles.forumMeta}>
+                                  {forum.createdBy?.displayName}
+                                  {" · "}
+                                  {forum.memberCount.toLocaleString("es-ES")} miembros
+                                  {" · "}
+                                  {forum.discussionCount} debates
+                                </p>
+                              </div>
+                            </div>
+                            <p className={styles.forumDescription}>{forum.description}</p>
                           </button>
-                        ))}
-                      </div>
-                    </li>
-                  ))}
-                </ul>
+                          <div className={styles.memberList}>
+                            {forum.members.map((member) => (
+                              <button
+                                key={`${forum.id}-${member.handle}`}
+                                type="button"
+                                className={styles.memberButton}
+                                onClick={() => handleOpenProfile(member.profile)}
+                              >
+                                {member.profile?.avatarUrl ? (
+                                  <img
+                                    className={styles.memberAvatar}
+                                    src={member.profile.avatarUrl}
+                                    alt={member.profile.displayName}
+                                    loading="lazy"
+                                  />
+                                ) : (
+                                  <span className={styles.memberAvatar} aria-hidden="true" />
+                                )}
+                                <span className={styles.memberInfo}>
+                                  <span className={styles.memberName}>
+                                    {member.profile?.displayName}
+                                  </span>
+                                  <span className={styles.memberRole}>{member.role}</span>
+                                </span>
+                              </button>
+                            ))}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
               </div>
             </section>
           </div>

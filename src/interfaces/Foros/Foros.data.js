@@ -1,4 +1,5 @@
 import { getProfileByHandle } from "../../shared/data/profiles";
+import { LIMITS } from "../../shared/config/constants";
 
 const FOROS_BASE = [
   {
@@ -9,9 +10,6 @@ const FOROS_BASE = [
     bannerUrl:
       "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1400&q=80",
     bannerAlt: "Panel luminoso de tráfico urbano durante la noche.",
-    photoUrl:
-      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=300&q=80",
-    photoAlt: "Equipo colaborativo revisando alertas en una sala de redacción.",
     createdBy: "@tu_redaccion",
     memberCount: 2840,
     discussionCount: 68,
@@ -30,9 +28,6 @@ const FOROS_BASE = [
     bannerUrl:
       "https://images.unsplash.com/photo-1518459031867-a89b944bffe4?auto=format&fit=crop&w=1400&q=80",
     bannerAlt: "Persona revisando gráficos económicos en una tableta.",
-    photoUrl:
-      "https://images.unsplash.com/photo-1521737604893-ef8e8f0a6c1a?auto=format&fit=crop&w=300&q=80",
-    photoAlt: "Redacción analizando datos financieros en equipo.",
     createdBy: "@agenciaglobal",
     memberCount: 1920,
     discussionCount: 42,
@@ -51,9 +46,6 @@ const FOROS_BASE = [
     bannerUrl:
       "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80",
     bannerAlt: "Nubes de tormenta sobre una ciudad costera.",
-    photoUrl:
-      "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=300&q=80",
-    photoAlt: "Periodista revisando alertas meteorológicas en pantalla.",
     createdBy: "@RadioCosta",
     memberCount: 3210,
     discussionCount: 75,
@@ -72,9 +64,6 @@ const FOROS_BASE = [
     bannerUrl:
       "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1400&q=80",
     bannerAlt: "Cruce urbano con tráfico y señalización luminosa.",
-    photoUrl:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=300&q=80",
-    photoAlt: "Pantallas con mapas de transporte en una mesa de trabajo.",
     createdBy: "@SevillaMueve",
     memberCount: 1675,
     discussionCount: 39,
@@ -93,9 +82,6 @@ const FOROS_BASE = [
     bannerUrl:
       "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1400&q=80",
     bannerAlt: "Sala de conferencias con personas en una mesa redonda.",
-    photoUrl:
-      "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=300&q=80",
-    photoAlt: "Periodistas revisando mapas internacionales en pantallas grandes.",
     createdBy: "@agenciaglobal",
     memberCount: 2450,
     discussionCount: 58,
@@ -114,9 +100,6 @@ const FOROS_BASE = [
     bannerUrl:
       "https://images.unsplash.com/photo-1486308510493-aa64833637b9?auto=format&fit=crop&w=1400&q=80",
     bannerAlt: "Mapa urbano iluminado sobre una mesa de trabajo.",
-    photoUrl:
-      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=300&q=80",
-    photoAlt: "Personas coordinando un mapa comunitario.",
     createdBy: "@BilbaoVigilante",
     memberCount: 980,
     discussionCount: 21,
@@ -135,9 +118,6 @@ const FOROS_BASE = [
     bannerUrl:
       "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=80",
     bannerAlt: "Escenario con luces de evento cultural.",
-    photoUrl:
-      "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=300&q=80",
-    photoAlt: "Equipo revisando la programación cultural en tabletas.",
     createdBy: "@RadioCosta",
     memberCount: 1265,
     discussionCount: 34,
@@ -156,9 +136,6 @@ const FOROS_BASE = [
     bannerUrl:
       "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=80",
     bannerAlt: "Campo deportivo iluminado al atardecer.",
-    photoUrl:
-      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=300&q=80",
-    photoAlt: "Personas organizando cobertura deportiva en una sala de control.",
     createdBy: "@tu_redaccion",
     memberCount: 1540,
     discussionCount: 29,
@@ -177,9 +154,6 @@ const FOROS_BASE = [
     bannerUrl:
       "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80",
     bannerAlt: "Mesa con documentos y portátiles durante una investigación.",
-    photoUrl:
-      "https://images.unsplash.com/photo-1485217988980-11786ced9454?auto=format&fit=crop&w=300&q=80",
-    photoAlt: "Equipo revisando informes impresos en una mesa.",
     createdBy: "@agenciaglobal",
     memberCount: 2110,
     discussionCount: 51,
@@ -198,9 +172,6 @@ const FOROS_BASE = [
     bannerUrl:
       "https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=1400&q=80",
     bannerAlt: "Bloques de viviendas en un barrio urbano.",
-    photoUrl:
-      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=300&q=80",
-    photoAlt: "Personas revisando planos urbanísticos.",
     createdBy: "@BilbaoVigilante",
     memberCount: 1435,
     discussionCount: 26,
@@ -219,9 +190,6 @@ const FOROS_BASE = [
     bannerUrl:
       "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=1400&q=80",
     bannerAlt: "Profesionales de salud en un pasillo hospitalario.",
-    photoUrl:
-      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=300&q=80",
-    photoAlt: "Equipo sanitario revisando reportes.",
     createdBy: "@RadioCosta",
     memberCount: 1750,
     discussionCount: 33,
@@ -240,9 +208,6 @@ const FOROS_BASE = [
     bannerUrl:
       "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=1400&q=80",
     bannerAlt: "Mesa con prototipos tecnológicos y portátiles.",
-    photoUrl:
-      "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=300&q=80",
-    photoAlt: "Personas colaborando en un laboratorio ciudadano.",
     createdBy: "@tu_redaccion",
     memberCount: 1180,
     discussionCount: 19,
@@ -261,9 +226,6 @@ const FOROS_BASE = [
     bannerUrl:
       "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=80",
     bannerAlt: "Estadio iluminado durante una competición.",
-    photoUrl:
-      "https://images.unsplash.com/photo-1521737604893-ef8e8f0a6c1a?auto=format&fit=crop&w=300&q=80",
-    photoAlt: "Analistas deportivos revisando estadísticas.",
     createdBy: "@agenciaglobal",
     memberCount: 2380,
     discussionCount: 47,
@@ -326,6 +288,37 @@ const hydrateForum = (forum) => {
 
 const FOROS_INDEX = new Map(FOROS_BASE.map((forum) => [forum.id, hydrateForum(forum)]));
 
+const getForumMemberHandles = (forum) => {
+  const handles = new Set([forum.createdBy?.handle || forum.createdBy]);
+  forum.members.forEach((member) => {
+    if (member.handle) {
+      handles.add(member.handle);
+    }
+  });
+  return Array.from(handles).filter(Boolean);
+};
+
+const buildForumPosts = (handles, limit = LIMITS.postFeedMaxPosts) => {
+  const entries = [];
+  handles.forEach((handle) => {
+    const profile = getProfileByHandle(handle);
+    if (profile?.timeline?.length) {
+      entries.push(...profile.timeline);
+    }
+  });
+
+  const unique = new Map();
+  entries.forEach((entry) => {
+    if (entry?.id && entry?.postedAt && !unique.has(entry.id)) {
+      unique.set(entry.id, entry);
+    }
+  });
+
+  return Array.from(unique.values())
+    .sort((a, b) => new Date(b.postedAt).getTime() - new Date(a.postedAt).getTime())
+    .slice(0, limit);
+};
+
 export const FOROS_FEATURED_SOURCES = [
   "@tu_redaccion",
   "@agenciaglobal",
@@ -352,4 +345,21 @@ export const getForosForTab = (tabId) => {
   }
 
   return Array.from(FOROS_INDEX.values());
+};
+
+export const getForoById = (forumId) => {
+  if (!forumId) {
+    return null;
+  }
+  return FOROS_INDEX.get(forumId) ?? null;
+};
+
+export const getForoPosts = (forumId) => {
+  const forum = getForoById(forumId);
+  if (!forum) {
+    return [];
+  }
+
+  const handles = getForumMemberHandles(forum);
+  return buildForumPosts(handles);
 };

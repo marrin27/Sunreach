@@ -35,7 +35,12 @@ const defaultHistoryState = {
 };
 const defaultNotificationsState = { activeTab: "todos", scrollTop: 0 };
 const defaultListsState = { scrollTop: 0, activeListId: null, selectedPostId: null };
-const defaultForosState = { activeTab: "para-ti", scrollTop: 0 };
+const defaultForosState = {
+  activeTab: "para-ti",
+  scrollTop: 0,
+  activeForumId: null,
+  selectedPostId: null,
+};
 // La vista de perfil únicamente necesita recordar la posición del scroll
 // central para restaurarla cuando se navega desde/hacia otras secciones.
 const defaultProfileState = {
@@ -874,6 +879,8 @@ export default function App() {
         {...sharedProps}
         initialScrollTop={forosViewState.scrollTop ?? 0}
         initialActiveTab={forosViewState.activeTab ?? "para-ti"}
+        initialActiveForumId={forosViewState.activeForumId ?? null}
+        initialSelectedPostId={forosViewState.selectedPostId ?? null}
         onRememberState={rememberForosStateHandler}
       />
     );
