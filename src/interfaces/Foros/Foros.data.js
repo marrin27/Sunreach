@@ -1,0 +1,365 @@
+import { getProfileByHandle } from "../../shared/data/profiles";
+import { LIMITS } from "../../shared/config/constants";
+
+const FOROS_BASE = [
+  {
+    id: "foro-alertas-urbanas",
+    title: "Alertas urbanas en tiempo real",
+    description:
+      "Red coordinada para reportar cortes de tráfico, incidencias vecinales y servicios esenciales en cada distrito.",
+    bannerUrl:
+      "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1400&q=80",
+    bannerAlt: "Panel luminoso de tráfico urbano durante la noche.",
+    createdBy: "@tu_redaccion",
+    memberCount: 2840,
+    discussionCount: 68,
+    tabs: ["para-ti", "nacional", "sociedad"],
+    members: [
+      { handle: "@tu_redaccion", role: "Coordinación" },
+      { handle: "@BilbaoVigilante", role: "Verificación" },
+      { handle: "@SevillaMueve", role: "Moderación" },
+    ],
+  },
+  {
+    id: "foro-economia-diaria",
+    title: "Economía cotidiana y consumo",
+    description:
+      "Seguimiento compartido de precios, consumo responsable y cambios en tarifas energéticas que afectan al día a día.",
+    bannerUrl:
+      "https://images.unsplash.com/photo-1518459031867-a89b944bffe4?auto=format&fit=crop&w=1400&q=80",
+    bannerAlt: "Persona revisando gráficos económicos en una tableta.",
+    createdBy: "@agenciaglobal",
+    memberCount: 1920,
+    discussionCount: 42,
+    tabs: ["para-ti", "nacional"],
+    members: [
+      { handle: "@agenciaglobal", role: "Coordinación" },
+      { handle: "@RadioCosta", role: "Datos" },
+      { handle: "@tu_redaccion", role: "Moderación" },
+    ],
+  },
+  {
+    id: "foro-clima-alertas",
+    title: "Clima extremo y emergencias",
+    description:
+      "Canal para alertas meteorológicas, rutas seguras y reportes de daños tras tormentas.",
+    bannerUrl:
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80",
+    bannerAlt: "Nubes de tormenta sobre una ciudad costera.",
+    createdBy: "@RadioCosta",
+    memberCount: 3210,
+    discussionCount: 75,
+    tabs: ["para-ti", "sociedad", "internacional"],
+    members: [
+      { handle: "@RadioCosta", role: "Coordinación" },
+      { handle: "@tu_redaccion", role: "Verificación" },
+      { handle: "@agenciaglobal", role: "Moderación" },
+    ],
+  },
+  {
+    id: "foro-movilidad-urbana",
+    title: "Movilidad urbana y transporte",
+    description:
+      "Mesa abierta para analizar cambios en líneas de transporte, cortes y planes de movilidad sostenible.",
+    bannerUrl:
+      "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1400&q=80",
+    bannerAlt: "Cruce urbano con tráfico y señalización luminosa.",
+    createdBy: "@SevillaMueve",
+    memberCount: 1675,
+    discussionCount: 39,
+    tabs: ["nacional", "sociedad"],
+    members: [
+      { handle: "@SevillaMueve", role: "Coordinación" },
+      { handle: "@BilbaoVigilante", role: "Verificación" },
+      { handle: "@tu_redaccion", role: "Moderación" },
+    ],
+  },
+  {
+    id: "foro-internacional-escala",
+    title: "Escala internacional",
+    description:
+      "Cobertura colaborativa de cumbres, acuerdos multilaterales y coyunturas que impactan en Europa.",
+    bannerUrl:
+      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1400&q=80",
+    bannerAlt: "Sala de conferencias con personas en una mesa redonda.",
+    createdBy: "@agenciaglobal",
+    memberCount: 2450,
+    discussionCount: 58,
+    tabs: ["internacional"],
+    members: [
+      { handle: "@agenciaglobal", role: "Coordinación" },
+      { handle: "@tu_redaccion", role: "Contexto" },
+      { handle: "@RadioCosta", role: "Moderación" },
+    ],
+  },
+  {
+    id: "foro-barrios-seguros",
+    title: "Barrios seguros",
+    description:
+      "Mapa colaborativo de incidencias, alertas de seguridad y rutas de apoyo vecinal.",
+    bannerUrl:
+      "https://images.unsplash.com/photo-1486308510493-aa64833637b9?auto=format&fit=crop&w=1400&q=80",
+    bannerAlt: "Mapa urbano iluminado sobre una mesa de trabajo.",
+    createdBy: "@BilbaoVigilante",
+    memberCount: 980,
+    discussionCount: 21,
+    tabs: ["sociedad", "nacional"],
+    members: [
+      { handle: "@BilbaoVigilante", role: "Coordinación" },
+      { handle: "@SevillaMueve", role: "Moderación" },
+      { handle: "@tu_redaccion", role: "Verificación" },
+    ],
+  },
+  {
+    id: "foro-cultura-local",
+    title: "Cultura local y agendas",
+    description:
+      "Agenda compartida de festivales, exposiciones y encuentros culturales con verificación de horarios.",
+    bannerUrl:
+      "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=80",
+    bannerAlt: "Escenario con luces de evento cultural.",
+    createdBy: "@RadioCosta",
+    memberCount: 1265,
+    discussionCount: 34,
+    tabs: ["cultura"],
+    members: [
+      { handle: "@RadioCosta", role: "Coordinación" },
+      { handle: "@agenciaglobal", role: "Moderación" },
+      { handle: "@tu_redaccion", role: "Verificación" },
+    ],
+  },
+  {
+    id: "foro-deporte-comunidad",
+    title: "Deporte comunitario",
+    description:
+      "Seguimiento de ligas locales, clubes de barrio y cobertura de eventos deportivos con participación ciudadana.",
+    bannerUrl:
+      "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=80",
+    bannerAlt: "Campo deportivo iluminado al atardecer.",
+    createdBy: "@tu_redaccion",
+    memberCount: 1540,
+    discussionCount: 29,
+    tabs: ["deportes"],
+    members: [
+      { handle: "@tu_redaccion", role: "Coordinación" },
+      { handle: "@SevillaMueve", role: "Moderación" },
+      { handle: "@BilbaoVigilante", role: "Verificación" },
+    ],
+  },
+  {
+    id: "foro-investigacion-publica",
+    title: "Investigación pública",
+    description:
+      "Espacio para compartir hallazgos, documentos abiertos y procesos de verificación colaborativa.",
+    bannerUrl:
+      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80",
+    bannerAlt: "Mesa con documentos y portátiles durante una investigación.",
+    createdBy: "@agenciaglobal",
+    memberCount: 2110,
+    discussionCount: 51,
+    tabs: ["para-ti", "nacional"],
+    members: [
+      { handle: "@agenciaglobal", role: "Coordinación" },
+      { handle: "@RadioCosta", role: "Documentación" },
+      { handle: "@tu_redaccion", role: "Moderación" },
+    ],
+  },
+  {
+    id: "foro-vivienda-urbana",
+    title: "Vivienda y ciudad",
+    description:
+      "Conversación sobre alquileres, vivienda pública y reportes de nuevas promociones urbanas.",
+    bannerUrl:
+      "https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=1400&q=80",
+    bannerAlt: "Bloques de viviendas en un barrio urbano.",
+    createdBy: "@BilbaoVigilante",
+    memberCount: 1435,
+    discussionCount: 26,
+    tabs: ["sociedad", "nacional"],
+    members: [
+      { handle: "@BilbaoVigilante", role: "Coordinación" },
+      { handle: "@SevillaMueve", role: "Moderación" },
+      { handle: "@tu_redaccion", role: "Verificación" },
+    ],
+  },
+  {
+    id: "foro-salud-publica",
+    title: "Salud pública y bienestar",
+    description:
+      "Resumenes diarios de campañas, alertas sanitarias y recursos comunitarios verificados.",
+    bannerUrl:
+      "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=1400&q=80",
+    bannerAlt: "Profesionales de salud en un pasillo hospitalario.",
+    createdBy: "@RadioCosta",
+    memberCount: 1750,
+    discussionCount: 33,
+    tabs: ["sociedad"],
+    members: [
+      { handle: "@RadioCosta", role: "Coordinación" },
+      { handle: "@agenciaglobal", role: "Moderación" },
+      { handle: "@tu_redaccion", role: "Verificación" },
+    ],
+  },
+  {
+    id: "foro-innovacion-local",
+    title: "Innovación local",
+    description:
+      "Buenas prácticas de innovación cívica, pilotos tecnológicos y laboratorios ciudadanos.",
+    bannerUrl:
+      "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=1400&q=80",
+    bannerAlt: "Mesa con prototipos tecnológicos y portátiles.",
+    createdBy: "@tu_redaccion",
+    memberCount: 1180,
+    discussionCount: 19,
+    tabs: ["cultura", "sociedad"],
+    members: [
+      { handle: "@tu_redaccion", role: "Coordinación" },
+      { handle: "@agenciaglobal", role: "Mentoría" },
+      { handle: "@RadioCosta", role: "Moderación" },
+    ],
+  },
+  {
+    id: "foro-deportes-elite",
+    title: "Deportes de élite",
+    description:
+      "Cobertura cruzada de competiciones internacionales, análisis de rendimiento y agenda de partidos.",
+    bannerUrl:
+      "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=80",
+    bannerAlt: "Estadio iluminado durante una competición.",
+    createdBy: "@agenciaglobal",
+    memberCount: 2380,
+    discussionCount: 47,
+    tabs: ["deportes", "internacional"],
+    members: [
+      { handle: "@agenciaglobal", role: "Coordinación" },
+      { handle: "@tu_redaccion", role: "Moderación" },
+      { handle: "@BilbaoVigilante", role: "Verificación" },
+    ],
+  },
+];
+
+const FOROS_BY_TAB = {
+  "para-ti": [
+    "foro-alertas-urbanas",
+    "foro-economia-diaria",
+    "foro-clima-alertas",
+    "foro-investigacion-publica",
+    "foro-innovacion-local",
+    "foro-deporte-comunidad",
+  ],
+  internacional: ["foro-internacional-escala", "foro-clima-alertas", "foro-deportes-elite"],
+  nacional: [
+    "foro-alertas-urbanas",
+    "foro-economia-diaria",
+    "foro-movilidad-urbana",
+    "foro-barrios-seguros",
+    "foro-vivienda-urbana",
+    "foro-investigacion-publica",
+  ],
+  sociedad: [
+    "foro-alertas-urbanas",
+    "foro-clima-alertas",
+    "foro-movilidad-urbana",
+    "foro-barrios-seguros",
+    "foro-vivienda-urbana",
+    "foro-salud-publica",
+    "foro-innovacion-local",
+  ],
+  cultura: ["foro-cultura-local", "foro-innovacion-local"],
+  deportes: ["foro-deporte-comunidad", "foro-deportes-elite"],
+};
+
+const hydrateForumMember = (member) => {
+  const profile = getProfileByHandle(member.handle);
+  return {
+    ...member,
+    profile,
+  };
+};
+
+const hydrateForum = (forum) => {
+  const createdByProfile = getProfileByHandle(forum.createdBy);
+  return {
+    ...forum,
+    createdBy: createdByProfile,
+    members: forum.members.map(hydrateForumMember),
+  };
+};
+
+const FOROS_INDEX = new Map(FOROS_BASE.map((forum) => [forum.id, hydrateForum(forum)]));
+
+const getForumMemberHandles = (forum) => {
+  const handles = new Set([forum.createdBy?.handle || forum.createdBy]);
+  forum.members.forEach((member) => {
+    if (member.handle) {
+      handles.add(member.handle);
+    }
+  });
+  return Array.from(handles).filter(Boolean);
+};
+
+const buildForumPosts = (handles, limit = LIMITS.postFeedMaxPosts) => {
+  const entries = [];
+  handles.forEach((handle) => {
+    const profile = getProfileByHandle(handle);
+    if (profile?.timeline?.length) {
+      entries.push(...profile.timeline);
+    }
+  });
+
+  const unique = new Map();
+  entries.forEach((entry) => {
+    if (entry?.id && entry?.postedAt && !unique.has(entry.id)) {
+      unique.set(entry.id, entry);
+    }
+  });
+
+  return Array.from(unique.values())
+    .sort((a, b) => new Date(b.postedAt).getTime() - new Date(a.postedAt).getTime())
+    .slice(0, limit);
+};
+
+export const FOROS_FEATURED_SOURCES = [
+  "@tu_redaccion",
+  "@agenciaglobal",
+  "@BilbaoVigilante",
+  "@SevillaMueve",
+  "@RadioCosta",
+]
+  .map((handle) => getProfileByHandle(handle))
+  .filter(Boolean)
+  .map((profile) => ({
+    id: profile.id,
+    displayName: profile.displayName,
+    handle: profile.handle,
+    initials: profile.initials,
+    description: profile.bio,
+    avatarUrl: profile.avatarUrl,
+    avatarColor: profile.avatarColor,
+  }));
+
+export const getForosForTab = (tabId) => {
+  const orderedIds = FOROS_BY_TAB[tabId] ?? [];
+  if (orderedIds.length) {
+    return orderedIds.map((id) => FOROS_INDEX.get(id)).filter(Boolean);
+  }
+
+  return Array.from(FOROS_INDEX.values());
+};
+
+export const getForoById = (forumId) => {
+  if (!forumId) {
+    return null;
+  }
+  return FOROS_INDEX.get(forumId) ?? null;
+};
+
+export const getForoPosts = (forumId) => {
+  const forum = getForoById(forumId);
+  if (!forum) {
+    return [];
+  }
+
+  const handles = getForumMemberHandles(forum);
+  return buildForumPosts(handles);
+};
