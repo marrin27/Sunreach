@@ -6,6 +6,7 @@ import ProfilePage from "../interfaces/Profile";
 import HistorialPage from "../interfaces/Historial";
 import NotificacionesPage from "../interfaces/Notificaciones";
 import ListasPage from "../interfaces/Listas";
+import ForosPage from "../interfaces/Foros";
 // Importamos la vista de detalle perteneciente a Explorar para mantener la
 // navegación encapsulada dentro de la misma interfaz.
 import TrendDetailPage from "../interfaces/Explore/TrendDetail";
@@ -34,6 +35,12 @@ const defaultHistoryState = {
 };
 const defaultNotificationsState = { activeTab: "todos", scrollTop: 0 };
 const defaultListsState = { scrollTop: 0, activeListId: null, selectedPostId: null };
+const defaultForosState = {
+  activeTab: "para-ti",
+  scrollTop: 0,
+  activeForumId: null,
+  selectedPostId: null,
+};
 // La vista de perfil únicamente necesita recordar la posición del scroll
 // central para restaurarla cuando se navega desde/hacia otras secciones.
 const defaultProfileState = {
@@ -729,6 +736,10 @@ export default function App() {
     (snapshot) => rememberViewState("lists", snapshot),
     [rememberViewState]
   );
+  const rememberForosStateHandler = useCallback(
+    (snapshot) => rememberViewState("foros", snapshot),
+    [rememberViewState]
+  );
   const rememberProfileStateHandler = useCallback(
     (profileHandle, snapshot) => {
       if (!profileHandle) {
@@ -859,6 +870,18 @@ export default function App() {
         initialActiveListId={listsViewState.activeListId ?? null}
         initialSelectedPostId={listsViewState.selectedPostId ?? null}
         onRememberState={rememberListsStateHandler}
+      />
+    );
+  } else if (activeSection === "Foros") {
+    const forosViewState = getViewState("foros", defaultForosState);
+    mainView = (
+      <ForosPage
+        {...sharedProps}
+        initialScrollTop={forosViewState.scrollTop ?? 0}
+        initialActiveTab={forosViewState.activeTab ?? "para-ti"}
+        initialActiveForumId={forosViewState.activeForumId ?? null}
+        initialSelectedPostId={forosViewState.selectedPostId ?? null}
+        onRememberState={rememberForosStateHandler}
       />
     );
   } else if (activeSection === "Perfil" && activeProfileHandle) {

@@ -1,0 +1,244 @@
+.detailScroll {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.detailHeaderBar {
+  position: sticky;
+  top: var(--sticky-header-offset, var(--layout-offset, 0px));
+  z-index: 6;
+  background-color: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px 12px;
+}
+
+.headerMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.headerTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.detailBanner {
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  background-color: rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.detailBanner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.detailBody {
+  padding: 16px 20px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detailDescription {
+  margin: 0;
+  font-size: 0.95rem;
+  color: rgba(15, 23, 42, 0.7);
+}
+
+.detailStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.9rem;
+  color: var(--muted-text);
+}
+
+.detailStatValue {
+  font-weight: 600;
+  color: var(--secondary-color);
+}
+
+.memberAvatars {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding-left: 4px;
+}
+
+.memberAvatarButton {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  margin-left: -6px;
+}
+
+.memberAvatarButton:first-child {
+  margin-left: 0;
+}
+
+.memberAvatarButton:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+.memberAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: rgba(15, 23, 42, 0.08);
+  flex-shrink: 0;
+  border: 2px solid #ffffff;
+  display: block;
+}
+
+.tablist {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 8px 20px 12px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: rgba(15, 23, 42, 0.03);
+}
+
+.tabButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 8px;
+  border: none;
+  background: none;
+  color: var(--muted-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.tabButton::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 4px;
+  border-radius: 999px 999px 0 0;
+  background: transparent;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease, background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.tabButton:hover {
+  color: var(--secondary-color);
+}
+
+.tabButton:hover:not(.tabButtonActive)::after {
+  transform: scaleX(1);
+  background-color: rgba(37, 99, 235, 0.15);
+}
+
+.tabButton:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 3px;
+}
+
+.tabButton:focus-visible:not(.tabButtonActive)::after {
+  transform: scaleX(1);
+  background-color: rgba(37, 99, 235, 0.2);
+}
+
+.tabButtonActive {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.tabButtonActive::after {
+  transform: scaleX(1);
+  background: linear-gradient(90deg, #2563eb, #2563eb);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
+}
+
+.detailPanel {
+  padding: 16px 20px 48px;
+}
+
+.memberGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.memberCard {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.memberCard:hover {
+  background-color: rgba(15, 23, 42, 0.02);
+}
+
+.memberCard:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 3px;
+}
+
+.memberCardInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.memberName {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.memberRole {
+  font-size: 0.8rem;
+  color: var(--muted-text);
+}
+
+.memberHandle {
+  font-size: 0.85rem;
+  color: var(--muted-text);
+}
+
+@media (max-width: 960px) {
+  .headerRow,
+  .detailBody,
+  .tablist,
+  .detailPanel {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}

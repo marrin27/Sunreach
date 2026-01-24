@@ -1,0 +1,383 @@
+/* ========================================
+   Foros layout
+   ======================================== */
+.forosLayout {
+  --layout-gap: 16px;
+}
+
+.forosPage {
+  overflow-x: hidden;
+}
+
+.contentArea {
+  --three-column-gap: 16px;
+  --three-column-main-gap: 24px;
+  --three-column-aside-gap: 24px;
+  min-height: 0;
+}
+
+.forosFeed {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  max-width: 840px;
+  width: 100%;
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-top: none;
+  border-bottom: none;
+  border-radius: 0;
+  background-color: #ffffff;
+  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
+  --sticky-header-offset: 0px;
+}
+
+.scrollArea {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.forosHeaderBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px 8px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.forosHeaderMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.forosHeaderTitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.forosHeaderSearch {
+  color: var(--secondary-color);
+}
+
+.stickyRegion {
+  position: sticky;
+  top: var(--sticky-header-offset, var(--layout-offset, 0px));
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background-color: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+}
+
+.searchRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background-color: rgba(15, 23, 42, 0.06);
+  color: var(--muted-text);
+  min-width: 0;
+  flex: 1;
+  max-width: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.searchField {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.searchInput {
+  border: none;
+  background: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  width: 100%;
+}
+
+.searchInput:focus {
+  outline: none;
+}
+
+.search:focus-within {
+  background-color: #ffffff;
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.filterButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background-color: rgba(15, 23, 42, 0.08);
+  color: var(--secondary-color);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.filterButton:hover,
+.filterButton:focus-visible {
+  background-color: #ffffff;
+  border: 1px solid #2563eb;
+  outline: none;
+}
+
+.tablist {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  column-gap: 16px;
+  row-gap: 0;
+  padding: 0 24px 12px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--border-color);
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.tabButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 8px 10px;
+  border: none;
+  background: none;
+  color: var(--muted-text);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.98rem;
+  cursor: pointer;
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.tabButton::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 4px;
+  border-radius: 999px 999px 0 0;
+  background: transparent;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease, background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.tabButton:hover {
+  color: var(--secondary-color);
+}
+
+.tabButton:hover:not(.tabButtonActive)::after {
+  transform: scaleX(1);
+  background-color: rgba(37, 99, 235, 0.15);
+}
+
+.tabButton:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 3px;
+}
+
+.tabButton:focus-visible:not(.tabButtonActive)::after {
+  transform: scaleX(1);
+  background-color: rgba(37, 99, 235, 0.2);
+}
+
+.tabButtonActive {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.tabButtonActive::after {
+  transform: scaleX(1);
+  background: linear-gradient(90deg, #2563eb, #2563eb);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
+}
+
+.forumList {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 48px;
+  display: flex;
+  flex-direction: column;
+}
+
+.forumCard {
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: #ffffff;
+}
+
+.forumCardButton {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: none;
+  background: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  width: 100%;
+  border-radius: 12px;
+}
+
+.forumCardButton:hover,
+.forumCardButton:focus-visible {
+  background-color: rgba(15, 23, 42, 0.02);
+  outline: none;
+}
+
+.forumCardButton:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 4px;
+}
+
+.forumBanner {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: rgba(15, 23, 42, 0.08);
+  aspect-ratio: 3 / 1;
+}
+
+.forumBanner img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.forumHeader {
+  display: flex;
+  align-items: flex-start;
+}
+
+.forumTitleBlock {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.forumTitle {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.forumMeta {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted-text);
+}
+
+.forumDescription {
+  margin: 0;
+  font-size: 0.95rem;
+  color: rgba(15, 23, 42, 0.7);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.memberAvatars {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding-left: 4px;
+}
+
+.memberAvatarButton {
+  border: none;
+  background: none;
+  padding: 0;
+  margin-left: -6px;
+  cursor: pointer;
+}
+
+.memberAvatarButton:first-child {
+  margin-left: 0;
+}
+
+.memberAvatarButton:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+.memberAvatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: rgba(15, 23, 42, 0.08);
+  border: 2px solid #ffffff;
+  display: block;
+}
+
+.rightRail {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .tablist {
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 960px) {
+  .forumCard {
+    padding: 16px 16px;
+  }
+
+  .forosHeaderBar {
+    padding: 12px 16px 8px;
+  }
+
+  .searchRow {
+    padding: 12px 16px;
+  }
+
+  .tablist {
+    padding: 0 16px 12px;
+  }
+}
