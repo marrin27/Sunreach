@@ -399,6 +399,7 @@ export default function HomePage({
   const primarySidebarSections = new Set([
     "Inicio",
     "Explorar",
+    "Foros",
     "Siguiendo",
     "Historial",
     "Notificaciones",
