@@ -1,15 +1,15 @@
--Añadir una interfaz para enviar y recibir mensajes privados. O no
-
 -Añadir funcionalidad que permita hacer directos.
 
 -Crop media para fotos de perfil y banner.
 
 -Aportación más valorada de las noticias (si es lo suficientemente valorada) más lo típico de "ver más aportaciones" . El equivalente a esto sería lo de las notas de la comunidad de x.
 
--Sección de Contactos y enlaces para cada usuario. Mejoras que permitan mayor interacción almenos entre usuario-seguidores fuera de la formalidad de las noticias.
+-Añadir info de correo a los perfiles (siendo opcional). 
+
+-Mejoras que permitan mayor interacción almenos entre usuario-seguidores fuera de la formalidad de las noticias. FOROS DE DEBATE
 
 -Menu de opciones para cada noticia, comentario y perfil. Opciones secundarias.
 
 -Interfaz de configuración y ajustes. IDIOMAS.
 
-
+-Reworkear interfaz de listas para permitir guardar otras cosas que no sean listas. Lo que son las listas ahora pasarán a ser una subvista de la nueva interfaz reworkeada.
