@@ -64,6 +64,12 @@ export default function ForumDetailView({
           <div className={styles.headerMeta}>
             <span className={styles.headerTitle}>{forum.title}</span>
           </div>
+          <IconButton
+            className={styles.headerSearchButton}
+            icon="fa-solid fa-magnifying-glass"
+            label="Buscar en el foro"
+            onClick={() => {}}
+          />
         </div>
       </header>
       <div className={styles.detailBanner}>
