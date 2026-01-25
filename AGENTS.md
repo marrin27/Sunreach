@@ -72,6 +72,7 @@ Reglas adicionales:
 * Los datos simulados deben mezclar posts largos y cortos, con y sin imágenes, para validar el scroll y las miniaturas amplias.
 * Las vistas de Listas deben aprovechar toda la columna principal: márgenes y rellenos al mínimo imprescindible y sin dejar huecos grandes.
 * El encabezado del detalle de listas debe permanecer fijo durante el scroll igual que TrendDetail; evita cualquier overflow o padding extra que lo desancle.
+* Evita añadir padding o márgenes horizontales extra en listados principales (posts, debates, etc.); replica únicamente los insets que existan en la vista de referencia.
 
 
 ---
