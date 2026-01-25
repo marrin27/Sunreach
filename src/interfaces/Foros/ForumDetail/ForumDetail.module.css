@@ -195,7 +195,7 @@
 }
 
 .detailPanel {
-  padding: 16px 20px 48px;
+  padding: 16px 0 48px;
 }
 
 .memberGrid {
@@ -254,7 +254,7 @@
   .detailBody,
   .tablist,
   .detailPanel {
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-left: 0;
+    padding-right: 0;
   }
 }
