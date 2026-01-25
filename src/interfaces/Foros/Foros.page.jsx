@@ -14,7 +14,6 @@ import { NavigationSidebar } from "../../components/NavigationSidebar";
 import AsideSearch from "../../components/AsideSearch";
 import { TrendPanel } from "../../components/TrendPanel";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
-import { IconButton } from "../../components/IconButton";
 import { exploreTabs, getExploreParaTiTopTrends } from "../../shared/data/explore";
 import {
   FOROS_FEATURED_SOURCES,
@@ -290,17 +289,6 @@ export default function ForosPage({
                   />
                 ) : (
                   <>
-                    <header className={styles.forosHeaderBar}>
-                      <div className={styles.forosHeaderMeta}>
-                        <span className={styles.forosHeaderTitle}>Foros</span>
-                      </div>
-                      <IconButton
-                        icon="fa-solid fa-magnifying-glass"
-                        label="Buscar en foros"
-                        className={styles.forosHeaderSearch}
-                        onClick={(event) => event.preventDefault()}
-                      />
-                    </header>
                     <div className={styles.stickyRegion}>
                       <form className={styles.searchRow} onSubmit={(event) => event.preventDefault()}>
                         <button
