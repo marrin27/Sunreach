@@ -9,6 +9,13 @@ export default function DebateDetailPanel({
   onBack,
   onOpenProfile,
   visibilityRootRef,
+  hideHeader = false,
+  useMiniPostHeader = false,
+  variant = "default",
+  postComponentProps = {},
+  onMediaSelect,
+  activeMediaState,
+  className = "",
 }) {
   const mediaItems = useMemo(
     () => (Array.isArray(debate?.media) ? debate.media.filter(Boolean) : []),
@@ -52,6 +59,7 @@ export default function DebateDetailPanel({
       links: debate.links ?? [],
     },
     comments: debate.comments ?? [],
+    debateSource: debate,
     stats: {
       replies: debate.comments?.length ?? 0,
       retweets: 0,
@@ -61,20 +69,45 @@ export default function DebateDetailPanel({
     },
   };
 
+  const panelClassName = [
+    styles.debateDetailPanel,
+    variant === "compact" ? styles.debateDetailPanelCompact : "",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
     <PostDetailPanel
-      className={styles.debateDetailPanel}
+      className={panelClassName}
       title="Debate"
       backButtonAriaLabel="Volver al foro"
       onBack={onBack}
       post={mappedPost}
       onOpenProfile={onOpenProfile}
       visibilityRootRef={visibilityRootRef}
+      hideHeader={hideHeader}
+      useMiniPostHeader={useMiniPostHeader}
+      variant={variant}
+      allowDiscussion={false}
+      showReputation={false}
+      onMediaSelect={onMediaSelect}
+      activeMediaState={activeMediaState}
       postComponentProps={{
+        showActions: true,
         showTone: false,
         showReputation: false,
-        showActions: false,
         showPageCountTag: false,
+        ...postComponentProps,
+        mediaViewerProps: {
+          DetailPanelComponent: DebateDetailPanel,
+          detailPanelProps: {
+            variant: "compact",
+            hideHeader: true,
+            useMiniPostHeader: true,
+          },
+          ...(postComponentProps?.mediaViewerProps ?? {}),
+        },
       }}
     />
   );

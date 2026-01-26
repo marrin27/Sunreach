@@ -46,6 +46,17 @@ export default function ForumDetailView({
     }
   }, [debates, onCloseDebateDetail, selectedDebateId]);
 
+  if (selectedDebate) {
+    return (
+      <DebateDetailPanel
+        debate={selectedDebate}
+        onBack={onCloseDebateDetail}
+        onOpenProfile={onOpenProfile}
+        visibilityRootRef={visibilityRootRef}
+      />
+    );
+  }
+
   if (!forum) {
     return null;
   }
@@ -142,20 +153,11 @@ export default function ForumDetailView({
 
       <div className={styles.detailPanel}>
         {activeTab === "debates" ? (
-          selectedDebate ? (
-            <DebateDetailPanel
-              debate={selectedDebate}
-              onBack={onCloseDebateDetail}
-              onOpenProfile={onOpenProfile}
-              visibilityRootRef={visibilityRootRef}
-            />
-          ) : (
-            <DebateList
-              debates={debates}
-              onSelect={onSelectDebate}
-              onOpenProfile={onOpenProfile}
-            />
-          )
+          <DebateList
+            debates={debates}
+            onSelect={onSelectDebate}
+            onOpenProfile={onOpenProfile}
+          />
         ) : (
           <div className={styles.memberGrid}>
             {forum.members.map((member) => (

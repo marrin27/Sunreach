@@ -89,6 +89,8 @@ export function PostDetailPanel({
   // ✅ NUEVO
   hideHeader = false,
   useMiniPostHeader = false,
+  allowDiscussion = true,
+  showReputation = true,
 }) {
 
   const isCompact = variant === "compact";
@@ -202,6 +204,7 @@ useLayoutEffect(() => {
       ...postComponentProps?.postActionsProps,
       ...discussionShortcutProps,
     },
+    showReputation: postComponentProps?.showReputation ?? showReputation,
   };
   
   const handleThreadNoticeVisuals = useCallback(
@@ -758,11 +761,20 @@ useLayoutEffect(() => {
 
 
   const handleConversationModeToggle = () => {
+    if (!allowDiscussion) {
+      return;
+    }
     setConversationMode((previous) =>
       previous === "discursion" ? "comentarios" : "discursion"
     );
     setDiscussionError(false);
   };
+
+  useEffect(() => {
+    if (!allowDiscussion && conversationMode !== "comentarios") {
+      setConversationMode("comentarios");
+    }
+  }, [allowDiscussion, conversationMode]);
 
   const handleCommentOrderChange = (nextOrder) => {
     setCommentOrder(nextOrder === "top" ? "top" : "recientes");
@@ -785,8 +797,8 @@ useLayoutEffect(() => {
       return;
     }
 
-    const nextMode = conversationMode;
-    const isDiscussion = nextMode === "discursion";
+    const nextMode = allowDiscussion ? conversationMode : "comentarios";
+    const isDiscussion = allowDiscussion && nextMode === "discursion";
     const attachmentPayload = discussionAttachments;
     const intentPayload = discussionIntent;
 
@@ -928,7 +940,7 @@ useLayoutEffect(() => {
     }
   }, [conversationMode, discussionAttachments, discussionError]);
 
-  const isDiscussionMode = conversationMode === "discursion";
+  const isDiscussionMode = allowDiscussion && conversationMode === "discursion";
   const hasDiscussionEvidence = useMemo(() => {
     if (!isDiscussionMode) return true;
 
@@ -954,12 +966,16 @@ useLayoutEffect(() => {
 
   const allComments = useMemo(() => currentPost?.comments ?? [], [currentPost]);
   const filteredComments = useMemo(() => {
+    if (!allowDiscussion) {
+      return allComments;
+    }
+
     if (conversationMode === "discursion") {
       return allComments.filter((comment) => comment.mode === "discursion");
     }
 
     return allComments.filter((comment) => comment.mode !== "discursion");
-  }, [allComments, conversationMode]);
+  }, [allComments, allowDiscussion, conversationMode]);
 
   const orderedComments = useMemo(() => {
     const base = [...filteredComments];
@@ -1243,23 +1259,27 @@ useLayoutEffect(() => {
   const renderConversationHeader = () => (
     <div className={styles.commentsHeader}>
       <div className={styles.commentTitleGroup}>
-        <button
-          type="button"
-          className={`${styles.commentModeToggle} ${
-            isDiscussionMode ? styles.commentModeToggleActive : ""
-          }`.trim()}
-          onClick={handleConversationModeToggle}
-        >
-          <i
-            className={`fa-solid ${
-              isDiscussionMode ? "fa-pen-nib" : "fa-comments"
-            } ${styles.commentModeToggleIcon}`}
-            aria-hidden="true"
-          ></i>
-          <span className={styles.commentModeLabel}>
-            {isDiscussionMode ? "Aportaciones" : "Comentarios"}
-          </span>
-        </button>
+        {allowDiscussion ? (
+          <button
+            type="button"
+            className={`${styles.commentModeToggle} ${
+              isDiscussionMode ? styles.commentModeToggleActive : ""
+            }`.trim()}
+            onClick={handleConversationModeToggle}
+          >
+            <i
+              className={`fa-solid ${
+                isDiscussionMode ? "fa-pen-nib" : "fa-comments"
+              } ${styles.commentModeToggleIcon}`}
+              aria-hidden="true"
+            ></i>
+            <span className={styles.commentModeLabel}>
+              {isDiscussionMode ? "Aportaciones" : "Comentarios"}
+            </span>
+          </button>
+        ) : (
+          <span className={styles.commentModeLabel}>Comentarios</span>
+        )}
       </div>
       <TabsNav
         tabs={COMMENT_ORDER_TABS}
@@ -1288,19 +1308,22 @@ useLayoutEffect(() => {
     const initials = (displayName || handle || "??").replace("@", "").slice(0, 2).toUpperCase();
     const timestampLabel = formatAbsoluteTime(p.postedAt);
     const mediaItems = buildInlineMediaItems(p, entryIndex);
-    const reputationState = getReputationState(p);
-    const reputationToneClass =
-      styles[`miniPostReputation${reputationState.status.replace("-", "")}`];
-    const reputationIconClassName = [
-      reputationState.icon,
-      styles.miniPostReputationIcon,
-      reputationToneClass,
-    ]
-      .filter(Boolean)
-      .join(" ");
-    const reputationLabelClassName = [styles.miniPostReputationLabel, reputationToneClass]
-      .filter(Boolean)
-      .join(" ");
+    const reputationState = showReputation ? getReputationState(p) : null;
+    const reputationToneClass = reputationState
+      ? styles[`miniPostReputation${reputationState.status.replace("-", "")}`]
+      : "";
+    const reputationIconClassName = reputationState
+      ? [
+          reputationState.icon,
+          styles.miniPostReputationIcon,
+          reputationToneClass,
+        ]
+          .filter(Boolean)
+          .join(" ")
+      : "";
+    const reputationLabelClassName = reputationState
+      ? [styles.miniPostReputationLabel, reputationToneClass].filter(Boolean).join(" ")
+      : "";
 
     return (
       <section className={styles.miniPostBlock} aria-label="Contenido del post">
@@ -1324,15 +1347,17 @@ useLayoutEffect(() => {
           </button>
 
           <div className={styles.miniPostIdentity}>
-            <div className={styles.miniPostReputationRow}>
-              <i className={reputationIconClassName} aria-hidden="true"></i>
-              <span className={reputationLabelClassName}>{reputationState.label}</span>
-              {reputationState.updatedLabel ? (
-                <span className={styles.miniPostReputationTime}>
-                  · {reputationState.updatedLabel}
-                </span>
-              ) : null}
-            </div>
+            {showReputation && reputationState ? (
+              <div className={styles.miniPostReputationRow}>
+                <i className={reputationIconClassName} aria-hidden="true"></i>
+                <span className={reputationLabelClassName}>{reputationState.label}</span>
+                {reputationState.updatedLabel ? (
+                  <span className={styles.miniPostReputationTime}>
+                    · {reputationState.updatedLabel}
+                  </span>
+                ) : null}
+              </div>
+            ) : null}
             <div className={styles.miniPostDisplayName}>{displayName}</div>
             <div className={styles.miniPostMetaRow}>
               {normalizedHandle ? (
@@ -1572,7 +1597,7 @@ useLayoutEffect(() => {
       </div>
       <div className={styles.commentComposerFooter}>
         <div className={styles.commentComposerActions}>
-          {isDiscussionMode ? renderDiscussionToolbar() : null}
+          {allowDiscussion && isDiscussionMode ? renderDiscussionToolbar() : null}
           <button
             type="button"
             className={`${styles.commentSubmitButton} ${
