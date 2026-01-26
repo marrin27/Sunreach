@@ -1,0 +1,12 @@
+.debatesList {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  padding: 0 0 32px;
+  list-style: none;
+}
+
+.debatesListItem {
+  margin: 0;
+}
