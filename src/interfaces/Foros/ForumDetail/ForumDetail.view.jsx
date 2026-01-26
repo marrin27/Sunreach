@@ -2,19 +2,18 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import styles from "./ForumDetail.module.css";
 import { IconButton } from "../../../components/IconButton";
-import { PostList } from "../../../components/PostList";
-import { PostDetailPanel } from "../../../components/PostDetailPanel";
+import { DebateList } from "../../../components/DebateList";
+import { DebateDetailPanel } from "../../../components/DebateDetailPanel";
 import { FORUM_DETAIL_TABS } from "./ForumDetail.data";
 
 export default function ForumDetailView({
   forum,
-  posts = [],
+  debates = [],
   onBack,
   onOpenProfile,
-  selectedPostId,
-  onSelectPost,
-  onClosePostDetail,
-  visibilityRootRef,
+  selectedDebateId,
+  onSelectDebate,
+  onCloseDebateDetail,
   initialActiveTab = "debates",
 }) {
   const [activeTab, setActiveTab] = useState(initialActiveTab);
@@ -30,21 +29,21 @@ export default function ForumDetailView({
     prevForumRef.current = forumId;
   }, [forum?.id, initialActiveTab]);
 
-  const selectedPost = useMemo(
-    () => posts.find((entry) => entry.id === selectedPostId) ?? null,
-    [posts, selectedPostId]
+  const selectedDebate = useMemo(
+    () => debates.find((entry) => entry.id === selectedDebateId) ?? null,
+    [debates, selectedDebateId]
   );
 
   useEffect(() => {
-    if (!selectedPostId) {
+    if (!selectedDebateId) {
       return;
     }
 
-    const stillExists = posts.some((entry) => entry.id === selectedPostId);
+    const stillExists = debates.some((entry) => entry.id === selectedDebateId);
     if (!stillExists) {
-      onClosePostDetail?.();
+      onCloseDebateDetail?.();
     }
-  }, [onClosePostDetail, posts, selectedPostId]);
+  }, [debates, onCloseDebateDetail, selectedDebateId]);
 
   if (!forum) {
     return null;
@@ -142,17 +141,18 @@ export default function ForumDetailView({
 
       <div className={styles.detailPanel}>
         {activeTab === "debates" ? (
-          selectedPost ? (
-            <PostDetailPanel
-              post={selectedPost}
-              onBack={onClosePostDetail}
-              backButtonAriaLabel="Volver al foro"
+          selectedDebate ? (
+            <DebateDetailPanel
+              debate={selectedDebate}
+              onBack={onCloseDebateDetail}
               onOpenProfile={onOpenProfile}
-              visibilityRootRef={visibilityRootRef}
-              initialConversationMode="comentarios"
             />
           ) : (
-            <PostList posts={posts} onSelect={onSelectPost} onOpenProfile={onOpenProfile} />
+            <DebateList
+              debates={debates}
+              onSelect={onSelectDebate}
+              onOpenProfile={onOpenProfile}
+            />
           )
         ) : (
           <div className={styles.memberGrid}>
