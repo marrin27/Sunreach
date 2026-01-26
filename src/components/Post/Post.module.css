@@ -10,16 +10,6 @@
   background-color: #fff;
 }
 
-.postCardHasReputation {
-  --reputation-row-offset: calc(0.95rem * 1.2 + 8px);
-  padding-top: 8px;   /* antes 24px */
-  gap: 4px;   
-}
-
-.postCardCompact.postCardHasReputation {
-  --reputation-row-offset: calc(0.88rem * 1.2 + 6px);
-}
-
 .postCardCompact {
   gap: 10px;
   padding: 16px 18px;
@@ -106,10 +96,6 @@
   gap: 10px;
 }
 
-.reputationContainer {
-  padding-left: 62px; /* 48 avatar + 18 gap */
-}
-
 .postCardCompact .postBody {
   gap: 14px;
 }
@@ -119,11 +105,6 @@
   flex: 1;
   flex-direction: column;
   gap: 8px;
-}
-
-.postContentHasReputation {
-  position: relative;
-  padding-top: var(--reputation-row-offset);
 }
 
 .postCardCompact .postContent {
@@ -151,12 +132,6 @@
 .reputationRow:hover .reputationTime,
 .reputationRow:focus-visible .reputationTime {
   text-decoration: underline;
-}
-
-.postContentHasReputation .reputationRow {
-  position: absolute;
-  top: 0;
-  left: 0;
 }
 
 .postCardCompact .reputationRow {
@@ -195,15 +170,25 @@
 
 .postHeader {
   display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-direction: column;
+  gap: 6px;
   font-size: 0.95rem;
 }
 
 .postCardCompact .postHeader {
-  gap: 6px;
+  gap: 4px;
   font-size: 0.9rem;
+}
+
+.postMetaRow {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.postCardCompact .postMetaRow {
+  gap: 6px;
 }
 
 .authorButton {
@@ -216,8 +201,24 @@
   cursor: pointer;
 }
 
+.handleButton {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
 .authorButton:focus-visible {
   outline: 3px solid rgba(37, 99, 235, 0.28);
+  border-radius: 999px;
+  outline-offset: 4px;
+}
+
+.handleButton:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.22);
   border-radius: 999px;
   outline-offset: 4px;
 }
