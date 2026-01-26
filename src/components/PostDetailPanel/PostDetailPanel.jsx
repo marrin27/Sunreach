@@ -2,7 +2,6 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { Post } from "../Post";
 import IconButton from "../IconButton";
 import styles from "./PostDetailPanel.module.css";
-import TagChip from "../TagChip";
 import CommentReactionButtons from "../Post/CommentReactionButtons";
 import { formatAbsoluteTime, formatRelativeTime } from "../../shared/utils/date";
 import PostComments from "../Post/PostComments/PostComments";
@@ -1361,10 +1360,6 @@ useLayoutEffect(() => {
               {normalizedHandle ? (
                 <div className={styles.miniPostHandle}>{normalizedHandle}</div>
               ) : null}
-              {timestampLabel ? (
-                <div className={styles.miniPostTimestamp}>· {timestampLabel}</div>
-              ) : null}
-              {p.tone ? <TagChip label={p.tone} variant="static" /> : null}
             </div>
             <div className={styles.miniPostBottomRow}>
               {shouldShowReputation && reputationState ? (
@@ -1704,7 +1699,9 @@ useLayoutEffect(() => {
               .join(" ")}
             ref={isActivePost ? setActiveItemRef : null}
           >
-          {useMiniPostHeader ? renderMiniHeader(currentPost ?? post) : null}
+          {useMiniPostHeader
+            ? renderMiniHeader(currentPost ?? post, { pageLabel: "Página 1" })
+            : null}
 
           {/* ✅ En mini NO renders el Post normal (evitas sangrías / layout grande) */}
           {!useMiniPostHeader ? (
@@ -1713,7 +1710,7 @@ useLayoutEffect(() => {
                 showTimestamp
                 showRelativeTime={false}
                 showPageCountTag={false}
-                pageTagLabel="#0"
+                pageTagLabel="Página 1"
                 onOpenReply={focusInlineComposer}
                 onOpenProfile={onOpenProfile}
                 commentComposerProps={commentComposerProps}
@@ -1744,7 +1741,7 @@ useLayoutEffect(() => {
                   >
                     {useMiniPostHeader ? (
                       renderMiniHeader(page, {
-                        pageLabel: `#${index + 1}`,
+                        pageLabel: `Página ${index + 2}`,
                         showActions: false,
                         entryIndex: index,
                         hideTimestampDivider: true,
@@ -1756,7 +1753,7 @@ useLayoutEffect(() => {
                         showTimestamp
                         showRelativeTime={false}
                         showPageCountTag={false}
-                        pageTagLabel={`#${index + 1}`}
+                        pageTagLabel={`Página ${index + 2}`}
                         onOpenProfile={onOpenProfile}
                         showActions={false}
                         showDivider

@@ -232,8 +232,8 @@
 }
 
 .pageCount {
-  font-weight: 600;
-  color: inherit;
+  font-weight: 500;
+  color: var(--muted-text, #657786);
 }
 
 
