@@ -11,7 +11,14 @@ const DISCUSSION_INTENT_OPTIONS = [
   { id: "refutar", label: "Refutar", icon: "fa-regular fa-shield-halved" },
 ];
 
-export default function ReplyModal({ isOpen, onClose, onOpenProfile, onSubmit, post }) {
+export default function ReplyModal({
+  isOpen,
+  onClose,
+  onOpenProfile,
+  onSubmit,
+  post,
+  allowDiscussion = true,
+}) {
   const [mode, setMode] = useState("comentarios");
   const [text, setText] = useState("");
   const [discussionIntent, setDiscussionIntent] = useState("aclarar");
@@ -42,6 +49,12 @@ export default function ReplyModal({ isOpen, onClose, onOpenProfile, onSubmit, p
   }, [isOpen]);
 
   useEffect(() => {
+    if (!allowDiscussion && mode !== "comentarios") {
+      setMode("comentarios");
+    }
+  }, [allowDiscussion, mode]);
+
+  useEffect(() => {
     const handleEscape = (event) => {
       if (event.key === "Escape" && isOpen) {
         onClose?.();
@@ -59,7 +72,7 @@ export default function ReplyModal({ isOpen, onClose, onOpenProfile, onSubmit, p
   const postAvatar = resolvedProfile?.avatarUrl ?? post?.avatarUrl;
   const postTime = post?.relativeTime ?? (post?.postedAt ? formatRelativeTime(post.postedAt) : "");
   const composerClassName = `${styles.replyComposer} ${isComposerFocused ? styles.replyComposerFocused : ""}`.trim();
-  const isDiscussionMode = mode === "discursion";
+  const isDiscussionMode = allowDiscussion && mode === "discursion";
 
   return (
     <div
@@ -125,32 +138,34 @@ export default function ReplyModal({ isOpen, onClose, onOpenProfile, onSubmit, p
                 )}
               </div>
               <div className={styles.replyComposerFields}>
-                <div className={styles.replyComposerModes}>
-                  <button
-                    type="button"
-                    className={`${styles.replyModeButton} ${mode === "comentarios" ? styles.replyModeButtonActive : ""}`.trim()}
-                    onClick={() => setMode("comentarios")}
-                    aria-pressed={mode === "comentarios"}
-                  >
-                    <i className="fa-regular fa-comment-dots" aria-hidden="true"></i>
-                    <span>Comentario</span>
-                  </button>
-                  <button
-                    type="button"
-                    className={`${styles.replyModeButton} ${mode === "discursion" ? styles.replyModeButtonActive : ""}`.trim()}
-                    onClick={() => setMode("discursion")}
-                    aria-pressed={mode === "discursion"}
-                  >
-                    <i className="fa-solid fa-pen-nib" aria-hidden="true"></i>
-                    <span>Aportación</span>
-                  </button>
-                </div>
+                {allowDiscussion ? (
+                  <div className={styles.replyComposerModes}>
+                    <button
+                      type="button"
+                      className={`${styles.replyModeButton} ${mode === "comentarios" ? styles.replyModeButtonActive : ""}`.trim()}
+                      onClick={() => setMode("comentarios")}
+                      aria-pressed={mode === "comentarios"}
+                    >
+                      <i className="fa-regular fa-comment-dots" aria-hidden="true"></i>
+                      <span>Comentario</span>
+                    </button>
+                    <button
+                      type="button"
+                      className={`${styles.replyModeButton} ${mode === "discursion" ? styles.replyModeButtonActive : ""}`.trim()}
+                      onClick={() => setMode("discursion")}
+                      aria-pressed={mode === "discursion"}
+                    >
+                      <i className="fa-solid fa-pen-nib" aria-hidden="true"></i>
+                      <span>Aportación</span>
+                    </button>
+                  </div>
+                ) : null}
                 <div className={styles.replyComposerField}>
                   <textarea
                     ref={textareaRef}
                     className={styles.replyComposerTextarea}
                     placeholder={
-                      mode === "discursion"
+                      isDiscussionMode
                         ? "Escribe una aportación pública"
                         : "Escribe un comentario público…"
                     }

@@ -1,0 +1,7 @@
+.debateDetailPanel {
+  min-height: 100%;
+}
+
+.debateDetailPanelCompact {
+  min-height: 0;
+}
