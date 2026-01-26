@@ -1,8 +1,7 @@
-import { useMemo } from "react";
-
 import styles from "./DebateCard.module.css";
 import { formatAbsoluteTime } from "../../shared/utils/date";
 import { formatDebateStatus, formatLinkLabel } from "./DebateCard.data";
+import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 
 export default function DebateCard({
   debate,
@@ -10,19 +9,17 @@ export default function DebateCard({
   onOpenProfile,
   className = "",
 }) {
-  const mediaItems = useMemo(
-    () => (Array.isArray(debate?.media) ? debate.media.filter(Boolean) : []),
-    [debate?.media]
-  );
-
-  const links = useMemo(
-    () => (Array.isArray(debate?.links) ? debate.links.filter(Boolean) : []),
-    [debate?.links]
-  );
-
   if (!debate) {
     return null;
   }
+
+  const mediaItems = Array.isArray(debate.media) ? debate.media.filter(Boolean) : [];
+  const links = Array.isArray(debate.links) ? debate.links.filter(Boolean) : [];
+  const visibleMediaItems = mediaItems.slice(0, 4);
+  const mediaGridClassName =
+    visibleMediaItems.length > 1
+      ? styles[`mediaGridCount${Math.min(visibleMediaItems.length, 4)}`]
+      : "";
 
   const isInteractive = typeof onSelect === "function";
   const createdByProfile = debate.createdBy ?? {};
@@ -123,13 +120,71 @@ export default function DebateCard({
       <div className={styles.body}>
         <h3 className={styles.title}>{debate.title}</h3>
         <p className={styles.context}>{debate.context}</p>
-        {mediaItems.length ? (
-          <div className={styles.mediaPreview}>
-            <img
-              src={mediaItems[0].url}
-              alt={mediaItems[0].alt ?? ""}
-              loading="lazy"
-            />
+        {visibleMediaItems.length ? (
+          <div
+            className={`${styles.debateMedia} ${
+              visibleMediaItems.length > 1 ? styles.debateMediaGrid : ""
+            }`.trim()}
+            style={
+              visibleMediaItems.length === 1 && visibleMediaItems[0].aspectRatio
+                ? { "--media-aspect-ratio": visibleMediaItems[0].aspectRatio }
+                : undefined
+            }
+          >
+            {visibleMediaItems.length === 1 ? (
+              visibleMediaItems[0].type === "video" ? (
+                <div className={styles.singleMedia}>
+                  <PostVideoPlayer
+                    source={visibleMediaItems[0].url}
+                    poster={visibleMediaItems[0].poster}
+                    alt={visibleMediaItems[0].alt || "Video del debate"}
+                    objectFit={visibleMediaItems[0].objectFit}
+                    variant="inline"
+                  />
+                </div>
+              ) : (
+                <div className={styles.singleMedia}>
+                  <img
+                    src={visibleMediaItems[0].url}
+                    alt={visibleMediaItems[0].alt ?? ""}
+                    style={
+                      visibleMediaItems[0].objectFit
+                        ? { objectFit: visibleMediaItems[0].objectFit }
+                        : undefined
+                    }
+                    loading="lazy"
+                  />
+                </div>
+              )
+            ) : (
+              <div className={`${styles.mediaGrid} ${mediaGridClassName}`.trim()}>
+                {visibleMediaItems.map((item, index) => (
+                  <div
+                    key={item.id ?? item.url ?? `${debate.id}-media-${index}`}
+                    className={styles.mediaGridItem}
+                  >
+                    {item.type === "video" ? (
+                      <PostVideoPlayer
+                        source={item.url}
+                        poster={item.poster}
+                        alt={item.alt || "Video del debate"}
+                        objectFit={item.objectFit}
+                        variant="inline"
+                      />
+                    ) : (
+                      <div className={styles.mediaGridButton}>
+                        <img
+                          src={item.url}
+                          alt={item.alt || "Imagen del debate"}
+                          style={item.objectFit ? { objectFit: item.objectFit } : undefined}
+                          loading="lazy"
+                        />
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         ) : null}
         {links.length ? (

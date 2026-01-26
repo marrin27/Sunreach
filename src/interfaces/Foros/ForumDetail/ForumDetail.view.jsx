@@ -14,6 +14,7 @@ export default function ForumDetailView({
   selectedDebateId,
   onSelectDebate,
   onCloseDebateDetail,
+  visibilityRootRef,
   initialActiveTab = "debates",
 }) {
   const [activeTab, setActiveTab] = useState(initialActiveTab);
@@ -146,6 +147,7 @@ export default function ForumDetailView({
               debate={selectedDebate}
               onBack={onCloseDebateDetail}
               onOpenProfile={onOpenProfile}
+              visibilityRootRef={visibilityRootRef}
             />
           ) : (
             <DebateList

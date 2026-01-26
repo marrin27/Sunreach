@@ -285,6 +285,7 @@ export default function ForosPage({
                     selectedDebateId={selectedDebateId}
                     onSelectDebate={handleSelectDebate}
                     onCloseDebateDetail={handleCloseDebateDetail}
+                    visibilityRootRef={scrollContainerRef}
                   />
                 ) : (
                   <>
