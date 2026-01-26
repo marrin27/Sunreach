@@ -68,6 +68,7 @@ export default function Post({
   onEditPost,
   onMediaSelect,
   mediaViewerProps,
+  allowDiscussion = true,
 }) {
   const hasPost = Boolean(post);
   const safePost = post ?? {};
@@ -664,6 +665,7 @@ export default function Post({
         onSubmit={handleReplySubmit}
         onOpenProfile={handleOpenProfile}
         post={safePost}
+        allowDiscussion={allowDiscussion}
       />
       <ConfirmationDialog
         isOpen={isReputationDialogOpen}

@@ -213,11 +213,14 @@
 }
 
 .singleMedia {
+  border: none;
+  padding: 0;
   width: 100%;
   height: 100%;
   border-radius: 12px;
   overflow: hidden;
   background-color: #000;
+  cursor: zoom-in;
 }
 
 .singleMedia img {
@@ -241,6 +244,16 @@
   align-items: center;
   gap: 6px;
   color: inherit;
+  text-decoration: none;
+}
+
+.linkItem:hover,
+.linkItem:focus-visible {
+  text-decoration: underline;
+}
+
+.actionsRow {
+  padding-top: 4px;
 }
 
 .linkItem i {

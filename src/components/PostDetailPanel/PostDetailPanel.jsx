@@ -193,10 +193,12 @@ useLayoutEffect(() => {
         showEditShortcut: true,
         onEditPost,
       }
-    : {
-        showDiscussionShortcut: true,
-        onOpenDiscussion: handleOpenReplyModal,
-      };
+    : allowDiscussion
+      ? {
+          showDiscussionShortcut: true,
+          onOpenDiscussion: handleOpenReplyModal,
+        }
+      : {};
   const resolvedPostComponentProps = {
     variant: postComponentProps?.variant ?? (isCompact ? "compact" : "default"),
     ...postComponentProps,
@@ -205,6 +207,7 @@ useLayoutEffect(() => {
       ...discussionShortcutProps,
     },
     showReputation: postComponentProps?.showReputation ?? showReputation,
+    allowDiscussion: postComponentProps?.allowDiscussion ?? allowDiscussion,
   };
   
   const handleThreadNoticeVisuals = useCallback(

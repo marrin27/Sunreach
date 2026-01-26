@@ -1299,6 +1299,8 @@ const DEBATES_BASE = [
 
 const hydrateDebate = (debate) => {
   const createdByProfile = getProfileByHandle(debate.createdBy);
+  const baseEngagement = Math.max(8, Math.round((debate.participantCount ?? 0) / 6));
+  const views = Math.max(120, Math.round(baseEngagement * 22));
   return {
     ...debate,
     createdBy: createdByProfile,
@@ -1306,6 +1308,13 @@ const hydrateDebate = (debate) => {
       Array.isArray(debate.comments) && debate.comments.length
         ? debate.comments
         : buildDebateComments(debate.id),
+    stats: {
+      replies: Math.max(4, Math.round(baseEngagement / 2)),
+      retweets: Math.max(2, Math.round(baseEngagement / 3)),
+      likes: Math.max(6, Math.round(baseEngagement * 1.6)),
+      dislikes: Math.max(1, Math.round(baseEngagement / 8)),
+      views,
+    },
   };
 };
 
