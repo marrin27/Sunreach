@@ -1330,6 +1330,9 @@ useLayoutEffect(() => {
     const reputationLabelClassName = reputationState
       ? [styles.miniPostReputationLabel, reputationToneClass].filter(Boolean).join(" ")
       : "";
+    const reputationTimeLabel = reputationState?.updatedLabel
+      ? `Revisado hace ${reputationState.updatedLabel}`
+      : null;
 
     return (
       <section className={styles.miniPostBlock} aria-label="Contenido del post">
@@ -1355,29 +1358,29 @@ useLayoutEffect(() => {
           <div className={styles.miniPostIdentity}>
             <div className={styles.miniPostTopRow}>
               <div className={styles.miniPostDisplayName}>{displayName}</div>
+              {normalizedHandle ? (
+                <div className={styles.miniPostHandle}>{normalizedHandle}</div>
+              ) : null}
               {timestampLabel ? (
                 <div className={styles.miniPostTimestamp}>· {timestampLabel}</div>
               ) : null}
               {p.tone ? <TagChip label={p.tone} variant="static" /> : null}
             </div>
             <div className={styles.miniPostBottomRow}>
-              {normalizedHandle ? (
-                <div className={styles.miniPostHandle}>{normalizedHandle}</div>
-              ) : null}
               {shouldShowReputation && reputationState ? (
                 <div className={styles.miniPostReputationRow}>
                   <i className={reputationIconClassName} aria-hidden="true"></i>
                   <span className={reputationLabelClassName}>{reputationState.label}</span>
-                  {reputationState.updatedLabel ? (
+                  {reputationTimeLabel ? (
                     <span className={styles.miniPostReputationTime}>
-                      · {reputationState.updatedLabel}
+                      · {reputationTimeLabel}
                     </span>
                   ) : null}
                 </div>
               ) : null}
-              {pageLabel ? <TagChip label={pageLabel} variant="static" /> : null}
+              {pageLabel ? <span className={styles.miniPostPageCount}>{pageLabel}</span> : null}
               {!pageLabel && totalPages > 1 ? (
-                <TagChip label={`${totalPages} páginas`} variant="static" />
+                <span className={styles.miniPostPageCount}>{totalPages} páginas</span>
               ) : null}
             </div>
           </div>

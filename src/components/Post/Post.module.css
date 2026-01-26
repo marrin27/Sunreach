@@ -90,25 +90,14 @@
 /* ========================================
    Post content structure
    ======================================== */
-.postBody {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.postCardCompact .postBody {
-  gap: 14px;
-}
-
 .postContent {
   display: flex;
-  flex: 1;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .postCardCompact .postContent {
-  gap: 6px;
+  gap: 4px;
 }
 
 .reputationRow {
@@ -170,13 +159,13 @@
 
 .postHeader {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  align-items: flex-start;
+  gap: 12px;
   font-size: 0.95rem;
 }
 
 .postCardCompact .postHeader {
-  gap: 4px;
+  gap: 10px;
   font-size: 0.9rem;
 }
 
@@ -187,8 +176,22 @@
   gap: 8px;
 }
 
+.postMetaRowSecondary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: var(--muted-text, #657786);
+}
+
 .postCardCompact .postMetaRow {
   gap: 6px;
+}
+
+.postCardCompact .postMetaRowSecondary {
+  gap: 8px;
+  font-size: 0.82rem;
 }
 
 .authorButton {
@@ -217,11 +220,6 @@
   outline-offset: 4px;
 }
 
-.handleButton:focus-visible {
-  outline: 3px solid rgba(37, 99, 235, 0.22);
-  border-radius: 999px;
-  outline-offset: 4px;
-}
 
 .displayName {
   color: #0f172a;
@@ -231,6 +229,11 @@
 .handle,
 .time {
   color: var(--muted-text, #657786);
+}
+
+.pageCount {
+  font-weight: 600;
+  color: inherit;
 }
 
 

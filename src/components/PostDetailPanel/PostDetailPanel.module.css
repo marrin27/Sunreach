@@ -1083,6 +1083,8 @@
   flex-wrap: wrap;
   gap: 8px;
   min-width: 0;
+  font-size: 0.85rem;
+  color: var(--muted-text, #657786);
 }
 
 .miniPostDisplayName {
@@ -1117,6 +1119,11 @@
 .miniPostText {
   margin: 10px 0 0;
   font: inherit;
+  color: inherit;
+}
+
+.miniPostPageCount {
+  font-weight: 600;
   color: inherit;
 }
 
