@@ -1069,10 +1069,19 @@
   color: #dc2626;
 }
 
-.miniPostMetaRow {
+.miniPostTopRow {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.miniPostBottomRow {
   display: flex;
   align-items: center;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 8px;
   min-width: 0;
 }
 

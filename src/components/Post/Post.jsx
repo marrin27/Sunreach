@@ -79,6 +79,7 @@ export default function Post({
   const resolvedAvatarUrl = resolvedProfile?.avatarUrl ?? safePost.avatarUrl ?? safePost.avatar;
   const resolvedInitials = resolvedProfile?.initials ?? safePost.initials;
   const pageCount = Array.isArray(safePost.pages) ? safePost.pages.length : 0;
+  const totalPages = pageCount > 0 ? pageCount + 1 : 0;
   const normalizedPostHandle = normalizeProfileHandle(
     resolvedHandle,
     safePost.id
@@ -402,7 +403,6 @@ export default function Post({
     isInteractive ? styles.postCardInteractive : "",
     isCompact ? styles.postCardCompact : "",
     showDivider ? "" : styles.postCardNoDivider,
-    shouldShowReputation ? styles.postCardHasReputation : "",
     className,
   ]
     .filter(Boolean)
@@ -421,25 +421,7 @@ export default function Post({
       role={isInteractive ? "button" : undefined}
       tabIndex={isInteractive ? 0 : undefined}
     >
-      {shouldShowReputation ? (
-          <div className={styles.reputationContainer}>
-          <button
-            type="button"
-            className={styles.reputationRow}
-            onMouseDown={(event) => event.stopPropagation()}
-            onClick={handleReputationClick}
-            onKeyDown={(event) => event.stopPropagation()}
-            aria-haspopup="dialog"
-          >
-            <i className={reputationIconClassName} aria-hidden="true"></i>
-            <span className={reputationLabelClassName}>{reputationState.label}</span>
-            {reputationState.updatedLabel ? (
-              <span className={styles.reputationTime}>· {reputationState.updatedLabel}</span>
-            ) : null}
-          </button>
-        </div>
-        ) : null}
-       <div className={styles.postBody}>
+      <div className={styles.postBody}>
       <button
         type="button"
         className={`${styles.avatar} ${styles.avatarButton}`.trim()}
@@ -463,6 +445,7 @@ export default function Post({
       <div className={postContentClassName}>
         
         <header className={styles.postHeader}>
+          <div className={styles.postMetaRow}>
             <button
               type="button"
               className={styles.authorButton}
@@ -470,18 +453,46 @@ export default function Post({
               aria-label={`Abrir perfil de ${resolvedDisplayName ?? resolvedHandle ?? "la cuenta"}`}
             >
               <span className={styles.displayName}>{resolvedDisplayName}</span>
-              <span className={styles.handle}>{resolvedHandle}</span>
             </button>
             {showRelativeTime && safePost.time ? (
               <span className={styles.time}>· {safePost.time}</span>
             ) : null}
-            {pageTagLabel ? <TagChip label={pageTagLabel} variant="static" /> : null}
-            {showPageCountTag && !pageTagLabel && pageCount > 0 ? (
-              <TagChip label={`+${pageCount}`} variant="static" />
-            ) : null}
             {showTone && safePost.tone ? (
               <TagChip label={safePost.tone} variant="static" />
             ) : null}
+          </div>
+          <div className={styles.postMetaRow}>
+            <button
+              type="button"
+              className={styles.handleButton}
+              onClick={(event) => handleOpenProfile(event, resolvedProfile ?? safePost)}
+              aria-label={`Abrir perfil de ${resolvedDisplayName ?? resolvedHandle ?? "la cuenta"}`}
+            >
+              <span className={styles.handle}>{resolvedHandle}</span>
+            </button>
+            {shouldShowReputation ? (
+              <button
+                type="button"
+                className={styles.reputationRow}
+                onMouseDown={(event) => event.stopPropagation()}
+                onClick={handleReputationClick}
+                onKeyDown={(event) => event.stopPropagation()}
+                aria-haspopup="dialog"
+              >
+                <i className={reputationIconClassName} aria-hidden="true"></i>
+                <span className={reputationLabelClassName}>{reputationState.label}</span>
+                {reputationState.updatedLabel ? (
+                  <span className={styles.reputationTime}>
+                    · {reputationState.updatedLabel}
+                  </span>
+                ) : null}
+              </button>
+            ) : null}
+            {pageTagLabel ? <TagChip label={pageTagLabel} variant="static" /> : null}
+            {showPageCountTag && !pageTagLabel && totalPages > 1 ? (
+              <TagChip label={`${totalPages} páginas`} variant="static" />
+            ) : null}
+          </div>
         </header>
         <p className={styles.postText}>{safePost.text}</p>
         {showMedia && visibleMediaItems.length ? (
