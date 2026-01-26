@@ -2,7 +2,6 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { Post } from "../Post";
 import IconButton from "../IconButton";
 import styles from "./PostDetailPanel.module.css";
-import TagChip from "../TagChip";
 import CommentReactionButtons from "../Post/CommentReactionButtons";
 import { formatAbsoluteTime, formatRelativeTime } from "../../shared/utils/date";
 import PostComments from "../Post/PostComments/PostComments";
@@ -1299,10 +1298,11 @@ useLayoutEffect(() => {
     if (!p) return null;
 
     const {
-      pageLabel = "#0",
+      pageLabel = null,
       showActions = resolvedPostComponentProps?.showActions,
       entryIndex = 0,
       hideTimestampDivider = false,
+      showReputationRow = showReputation,
     } = options;
     const displayName = p.displayName ?? p.author?.displayName ?? "";
     const handle = p.handle ?? p.author?.handle ?? "";
@@ -1311,7 +1311,9 @@ useLayoutEffect(() => {
     const initials = (displayName || handle || "??").replace("@", "").slice(0, 2).toUpperCase();
     const timestampLabel = formatAbsoluteTime(p.postedAt);
     const mediaItems = buildInlineMediaItems(p, entryIndex);
-    const reputationState = showReputation ? getReputationState(p) : null;
+    const totalPages = Array.isArray(p.pages) ? p.pages.length + 1 : 0;
+    const shouldShowReputation = showReputationRow && !p?.isPage;
+    const reputationState = shouldShowReputation ? getReputationState(p) : null;
     const reputationToneClass = reputationState
       ? styles[`miniPostReputation${reputationState.status.replace("-", "")}`]
       : "";
@@ -1327,6 +1329,9 @@ useLayoutEffect(() => {
     const reputationLabelClassName = reputationState
       ? [styles.miniPostReputationLabel, reputationToneClass].filter(Boolean).join(" ")
       : "";
+    const reputationTimeLabel = reputationState?.updatedLabel
+      ? `Revisado hace ${reputationState.updatedLabel}`
+      : null;
 
     return (
       <section className={styles.miniPostBlock} aria-label="Contenido del post">
@@ -1350,23 +1355,28 @@ useLayoutEffect(() => {
           </button>
 
           <div className={styles.miniPostIdentity}>
-            {showReputation && reputationState ? (
-              <div className={styles.miniPostReputationRow}>
-                <i className={reputationIconClassName} aria-hidden="true"></i>
-                <span className={reputationLabelClassName}>{reputationState.label}</span>
-                {reputationState.updatedLabel ? (
-                  <span className={styles.miniPostReputationTime}>
-                    · {reputationState.updatedLabel}
-                  </span>
-                ) : null}
-              </div>
-            ) : null}
-            <div className={styles.miniPostDisplayName}>{displayName}</div>
-            <div className={styles.miniPostMetaRow}>
+            <div className={styles.miniPostTopRow}>
+              <div className={styles.miniPostDisplayName}>{displayName}</div>
               {normalizedHandle ? (
                 <div className={styles.miniPostHandle}>{normalizedHandle}</div>
               ) : null}
-              <TagChip label={pageLabel} variant="static" />
+            </div>
+            <div className={styles.miniPostBottomRow}>
+              {shouldShowReputation && reputationState ? (
+                <div className={styles.miniPostReputationRow}>
+                  <i className={reputationIconClassName} aria-hidden="true"></i>
+                  <span className={reputationLabelClassName}>{reputationState.label}</span>
+                  {reputationTimeLabel ? (
+                    <span className={styles.miniPostReputationTime}>
+                      · {reputationTimeLabel}
+                    </span>
+                  ) : null}
+                </div>
+              ) : null}
+              {pageLabel ? <span className={styles.miniPostPageCount}>{pageLabel}</span> : null}
+              {!pageLabel && totalPages > 1 ? (
+                <span className={styles.miniPostPageCount}>{totalPages} páginas</span>
+              ) : null}
             </div>
           </div>
         </div>
@@ -1689,7 +1699,9 @@ useLayoutEffect(() => {
               .join(" ")}
             ref={isActivePost ? setActiveItemRef : null}
           >
-          {useMiniPostHeader ? renderMiniHeader(currentPost ?? post, { pageLabel: "#0" }) : null}
+          {useMiniPostHeader
+            ? renderMiniHeader(currentPost ?? post, { pageLabel: "Página 1" })
+            : null}
 
           {/* ✅ En mini NO renders el Post normal (evitas sangrías / layout grande) */}
           {!useMiniPostHeader ? (
@@ -1698,7 +1710,7 @@ useLayoutEffect(() => {
                 showTimestamp
                 showRelativeTime={false}
                 showPageCountTag={false}
-                pageTagLabel="#0"
+                pageTagLabel="Página 1"
                 onOpenReply={focusInlineComposer}
                 onOpenProfile={onOpenProfile}
                 commentComposerProps={commentComposerProps}
@@ -1729,10 +1741,11 @@ useLayoutEffect(() => {
                   >
                     {useMiniPostHeader ? (
                       renderMiniHeader(page, {
-                        pageLabel: `#${index + 1}`,
+                        pageLabel: `Página ${index + 2}`,
                         showActions: false,
                         entryIndex: index,
                         hideTimestampDivider: true,
+                        showReputationRow: false,
                       })
                     ) : (
                       <Post
@@ -1740,7 +1753,7 @@ useLayoutEffect(() => {
                         showTimestamp
                         showRelativeTime={false}
                         showPageCountTag={false}
-                        pageTagLabel={`#${index + 1}`}
+                        pageTagLabel={`Página ${index + 2}`}
                         onOpenProfile={onOpenProfile}
                         showActions={false}
                         showDivider

@@ -79,6 +79,7 @@ export default function Post({
   const resolvedAvatarUrl = resolvedProfile?.avatarUrl ?? safePost.avatarUrl ?? safePost.avatar;
   const resolvedInitials = resolvedProfile?.initials ?? safePost.initials;
   const pageCount = Array.isArray(safePost.pages) ? safePost.pages.length : 0;
+  const totalPages = pageCount > 0 ? pageCount + 1 : 0;
   const normalizedPostHandle = normalizeProfileHandle(
     resolvedHandle,
     safePost.id
@@ -369,6 +370,9 @@ export default function Post({
   const reputationLabelClassName = [styles.reputationLabel, reputationToneClass]
     .filter(Boolean)
     .join(" ");
+  const reputationTimeLabel = reputationState?.updatedLabel
+    ? `Revisado hace ${reputationState.updatedLabel}`
+    : null;
 
   const getPlaybackStateForMedia = (mediaId) =>
     mediaId && mediaPlaybackState[mediaId] ? mediaPlaybackState[mediaId] : undefined;
@@ -402,16 +406,11 @@ export default function Post({
     isInteractive ? styles.postCardInteractive : "",
     isCompact ? styles.postCardCompact : "",
     showDivider ? "" : styles.postCardNoDivider,
-    shouldShowReputation ? styles.postCardHasReputation : "",
     className,
   ]
     .filter(Boolean)
     .join(" ");
-  const postContentClassName = [
-    styles.postContent,
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const postContentClassName = [styles.postContent].filter(Boolean).join(" ");
 
   return (
     <article
@@ -421,48 +420,29 @@ export default function Post({
       role={isInteractive ? "button" : undefined}
       tabIndex={isInteractive ? 0 : undefined}
     >
-      {shouldShowReputation ? (
-          <div className={styles.reputationContainer}>
-          <button
-            type="button"
-            className={styles.reputationRow}
-            onMouseDown={(event) => event.stopPropagation()}
-            onClick={handleReputationClick}
-            onKeyDown={(event) => event.stopPropagation()}
-            aria-haspopup="dialog"
-          >
-            <i className={reputationIconClassName} aria-hidden="true"></i>
-            <span className={reputationLabelClassName}>{reputationState.label}</span>
-            {reputationState.updatedLabel ? (
-              <span className={styles.reputationTime}>· {reputationState.updatedLabel}</span>
-            ) : null}
-          </button>
-        </div>
-        ) : null}
-       <div className={styles.postBody}>
-      <button
-        type="button"
-        className={`${styles.avatar} ${styles.avatarButton}`.trim()}
-        onClick={(event) => handleOpenProfile(event, resolvedProfile ?? safePost)}
-        aria-label={`Abrir perfil de ${resolvedDisplayName ?? "la cuenta"}`}
-      >
-        {authorAvatar ? (
-          <img
-            src={authorAvatar}
-            alt={`Avatar de ${resolvedDisplayName ?? resolvedHandle ?? "la cuenta"}`}
-            className={styles.avatarImage}
-            loading="lazy"
-          />
-        ) : (
-          <span className={styles.avatarInitials} aria-hidden="true">
-            {authorInitials}
-          </span>
-        )}
-      </button>
+      <header className={styles.postHeader}>
+        <button
+          type="button"
+          className={`${styles.avatar} ${styles.avatarButton}`.trim()}
+          onClick={(event) => handleOpenProfile(event, resolvedProfile ?? safePost)}
+          aria-label={`Abrir perfil de ${resolvedDisplayName ?? "la cuenta"}`}
+        >
+          {authorAvatar ? (
+            <img
+              src={authorAvatar}
+              alt={`Avatar de ${resolvedDisplayName ?? resolvedHandle ?? "la cuenta"}`}
+              className={styles.avatarImage}
+              loading="lazy"
+            />
+          ) : (
+            <span className={styles.avatarInitials} aria-hidden="true">
+              {authorInitials}
+            </span>
+          )}
+        </button>
 
-      <div className={postContentClassName}>
-        
-        <header className={styles.postHeader}>
+        <div className={postContentClassName}>
+          <div className={styles.postMetaRow}>
             <button
               type="button"
               className={styles.authorButton}
@@ -475,172 +455,187 @@ export default function Post({
             {showRelativeTime && safePost.time ? (
               <span className={styles.time}>· {safePost.time}</span>
             ) : null}
-            {pageTagLabel ? <TagChip label={pageTagLabel} variant="static" /> : null}
-            {showPageCountTag && !pageTagLabel && pageCount > 0 ? (
-              <TagChip label={`+${pageCount}`} variant="static" />
-            ) : null}
             {showTone && safePost.tone ? (
               <TagChip label={safePost.tone} variant="static" />
             ) : null}
-        </header>
-        <p className={styles.postText}>{safePost.text}</p>
-        {showMedia && visibleMediaItems.length ? (
-          <div
-            className={`${styles.postMedia} ${
-              visibleMediaItems.length > 1 ? styles.postMediaGrid : ""
-            }`.trim()}
-            style={
-              visibleMediaItems.length === 1 && visibleMediaItems[0].aspectRatio
-                ? { "--media-aspect-ratio": visibleMediaItems[0].aspectRatio }
-                : undefined
-            }
-          >
-            {visibleMediaItems.length === 1 ? (
-              visibleMediaItems[0].type === "video" ? (
-                <div className={styles.singleMedia}>
-                  <PostVideoPlayer
-                    key={visibleMediaItems[0].id || visibleMediaItems[0].url}
-                    source={visibleMediaItems[0].url}
-                    poster={visibleMediaItems[0].poster}
-                    alt={
-                      visibleMediaItems[0].alt || "Video de la publicación"
-                    }
-                    objectFit={visibleMediaItems[0].objectFit}
-                    onExpand={(event) => handleMediaClick(event, 0)}
-                    variant="inline"
-                    initialTime={primaryPlaybackState?.time ?? 0}
-                    shouldPlay={primaryPlaybackState?.isPlaying}
-                    onTimeSync={(time) =>
-                      updateMediaPlaybackState(primaryMediaId, { time: time ?? 0 })
-                    }
-                    onPlayStateChange={(isPlaying) =>
-                      updateMediaPlaybackState(primaryMediaId, {
-                        isPlaying: !!isPlaying,
-                      })
-                    }
-                  />
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  className={`${styles.postMediaButton} ${styles.singleMedia}`.trim()}
-                  onClick={(event) => handleMediaClick(event, 0)}
-                  aria-label="Abrir imagen ampliada"
-                >
-                  <img
-                    src={visibleMediaItems[0].url}
-                    alt={
-                      visibleMediaItems[0].alt ||
-                      "Contenido relacionado con la publicación"
-                    }
-                    style={
-                      visibleMediaItems[0].objectFit
-                        ? { objectFit: visibleMediaItems[0].objectFit }
-                        : undefined
-                    }
-                    loading="lazy"
-                  />
-                </button>
-              )
-            ) : (
-              <div className={`${styles.mediaGrid} ${mediaGridClassName}`.trim()}>
-                {visibleMediaItems.map((item, index) => {
-                  const mediaId = item.id || item.url || `${safePost.id}-media-${index}`;
-                  const playbackState = getPlaybackStateForMedia(mediaId);
-
-                  return (
-                    <div key={mediaId} className={styles.mediaGridItem}>
-                      {item.type === "video" ? (
-                        <PostVideoPlayer
-                          source={item.url}
-                          poster={item.poster}
-                          alt={item.alt || "Video de la publicación"}
-                          objectFit={item.objectFit}
-                          onExpand={(event) => handleMediaClick(event, index)}
-                          variant="inline"
-                          initialTime={playbackState?.time ?? 0}
-                          shouldPlay={playbackState?.isPlaying}
-                          onTimeSync={(time) =>
-                            updateMediaPlaybackState(mediaId, { time: time ?? 0 })
-                          }
-                          onPlayStateChange={(isPlaying) =>
-                            updateMediaPlaybackState(mediaId, {
-                              isPlaying: !!isPlaying,
-                            })
-                          }
-                        />
-                      ) : (
-                        <button
-                          type="button"
-                          className={`${styles.postMediaButton} ${styles.mediaGridButton}`.trim()}
-                          onClick={(event) => handleMediaClick(event, index)}
-                          aria-label="Abrir imagen ampliada"
-                        >
-                          <img
-                            src={item.url}
-                            alt={item.alt || "Contenido relacionado con la publicación"}
-                            style={item.objectFit ? { objectFit: item.objectFit } : undefined}
-                            loading="lazy"
-                          />
-                        </button>
-                      )}
-                    </div>
-                  );
-                })}
+          </div>
+          <div className={styles.postMetaRowSecondary}>
+            {shouldShowReputation ? (
+              <button
+                type="button"
+                className={styles.reputationRow}
+                onMouseDown={(event) => event.stopPropagation()}
+                onClick={handleReputationClick}
+                onKeyDown={(event) => event.stopPropagation()}
+                aria-haspopup="dialog"
+              >
+                <i className={reputationIconClassName} aria-hidden="true"></i>
+                <span className={reputationLabelClassName}>{reputationState.label}</span>
+                {reputationTimeLabel ? (
+                  <span className={styles.reputationTime}>· {reputationTimeLabel}</span>
+                ) : null}
+              </button>
+            ) : null}
+            {pageTagLabel ? <span className={styles.pageCount}>{pageTagLabel}</span> : null}
+            {showPageCountTag && !pageTagLabel && totalPages > 1 ? (
+              <span className={styles.pageCount}>{totalPages} páginas</span>
+            ) : null}
+          </div>
+        </div>
+      </header>
+      <p className={styles.postText}>{safePost.text}</p>
+      {showMedia && visibleMediaItems.length ? (
+        <div
+          className={`${styles.postMedia} ${
+            visibleMediaItems.length > 1 ? styles.postMediaGrid : ""
+          }`.trim()}
+          style={
+            visibleMediaItems.length === 1 && visibleMediaItems[0].aspectRatio
+              ? { "--media-aspect-ratio": visibleMediaItems[0].aspectRatio }
+              : undefined
+          }
+        >
+          {visibleMediaItems.length === 1 ? (
+            visibleMediaItems[0].type === "video" ? (
+              <div className={styles.singleMedia}>
+                <PostVideoPlayer
+                  key={visibleMediaItems[0].id || visibleMediaItems[0].url}
+                  source={visibleMediaItems[0].url}
+                  poster={visibleMediaItems[0].poster}
+                  alt={visibleMediaItems[0].alt || "Video de la publicación"}
+                  objectFit={visibleMediaItems[0].objectFit}
+                  onExpand={(event) => handleMediaClick(event, 0)}
+                  variant="inline"
+                  initialTime={primaryPlaybackState?.time ?? 0}
+                  shouldPlay={primaryPlaybackState?.isPlaying}
+                  onTimeSync={(time) =>
+                    updateMediaPlaybackState(primaryMediaId, { time: time ?? 0 })
+                  }
+                  onPlayStateChange={(isPlaying) =>
+                    updateMediaPlaybackState(primaryMediaId, {
+                      isPlaying: !!isPlaying,
+                    })
+                  }
+                />
               </div>
-            )}
-          </div>
-        ) : null}
-        {(showTimestamp || showComments) && safePost.postedAt ? (
-          <div
-            className={`${styles.postTimestamp} ${
-              showTimestampDivider ? "" : styles.postTimestampNoDivider
-            }`.trim()}
-          >
-            <time dateTime={safePost.postedAt}>{formatAbsoluteTime(safePost.postedAt)}</time>
-          </div>
-        ) : null}
-          {showActions ? (
-            <PostActions
-              post={safePost}
-              stats={safePost.stats}
-              onReply={handleOpenReply}
-              replyActive={hasReplied}
-              variant={variant}
-              showEditShortcut={isCurrentUserPost && typeof onEditPost === "function"}
-              onEditPost={onEditPost}
-              {...postActionsProps}
-              {...(onOpenDiscussion
-                ? isCurrentUserPost
-                  ? {}
-                  : {
-                      showDiscussionShortcut: true,
-                      onOpenDiscussion: handleOpenReply,
-                    }
-                : {})}
-            />
-          ) : null}
-          {showComments ? (
-            <PostComments
-              comments={orderedComments ?? safePost.comments ?? []}
-              selectedCommentId={selectedCommentId}
-              selectedComment={selectedComment}
-              selectedReplies={selectedReplies}
-              onSelectComment={onSelectComment}
-              onReplySelect={onReplyTargetSelect}
-              onOpenProfile={onOpenProfile}
-              commentReactions={commentReactions}
-              replyReactions={replyReactions}
-              onCommentLike={onCommentLike}
-              onCommentDislike={onCommentDislike}
-              onReplyLike={onReplyLike}
-              onReplyDislike={onReplyDislike}
-              renderReactionButtons={renderReactionButtons}
-              variant={variant}
-            />
-          ) : null}
-             </div>
-    </div>
+            ) : (
+              <button
+                type="button"
+                className={`${styles.postMediaButton} ${styles.singleMedia}`.trim()}
+                onClick={(event) => handleMediaClick(event, 0)}
+                aria-label="Abrir imagen ampliada"
+              >
+                <img
+                  src={visibleMediaItems[0].url}
+                  alt={
+                    visibleMediaItems[0].alt || "Contenido relacionado con la publicación"
+                  }
+                  style={
+                    visibleMediaItems[0].objectFit
+                      ? { objectFit: visibleMediaItems[0].objectFit }
+                      : undefined
+                  }
+                  loading="lazy"
+                />
+              </button>
+            )
+          ) : (
+            <div className={`${styles.mediaGrid} ${mediaGridClassName}`.trim()}>
+              {visibleMediaItems.map((item, index) => {
+                const mediaId = item.id || item.url || `${safePost.id}-media-${index}`;
+                const playbackState = getPlaybackStateForMedia(mediaId);
+
+                return (
+                  <div key={mediaId} className={styles.mediaGridItem}>
+                    {item.type === "video" ? (
+                      <PostVideoPlayer
+                        source={item.url}
+                        poster={item.poster}
+                        alt={item.alt || "Video de la publicación"}
+                        objectFit={item.objectFit}
+                        onExpand={(event) => handleMediaClick(event, index)}
+                        variant="inline"
+                        initialTime={playbackState?.time ?? 0}
+                        shouldPlay={playbackState?.isPlaying}
+                        onTimeSync={(time) =>
+                          updateMediaPlaybackState(mediaId, { time: time ?? 0 })
+                        }
+                        onPlayStateChange={(isPlaying) =>
+                          updateMediaPlaybackState(mediaId, {
+                            isPlaying: !!isPlaying,
+                          })
+                        }
+                      />
+                    ) : (
+                      <button
+                        type="button"
+                        className={`${styles.postMediaButton} ${styles.mediaGridButton}`.trim()}
+                        onClick={(event) => handleMediaClick(event, index)}
+                        aria-label="Abrir imagen ampliada"
+                      >
+                        <img
+                          src={item.url}
+                          alt={item.alt || "Contenido relacionado con la publicación"}
+                          style={item.objectFit ? { objectFit: item.objectFit } : undefined}
+                          loading="lazy"
+                        />
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      ) : null}
+      {(showTimestamp || showComments) && safePost.postedAt ? (
+        <div
+          className={`${styles.postTimestamp} ${
+            showTimestampDivider ? "" : styles.postTimestampNoDivider
+          }`.trim()}
+        >
+          <time dateTime={safePost.postedAt}>{formatAbsoluteTime(safePost.postedAt)}</time>
+        </div>
+      ) : null}
+      {showActions ? (
+        <PostActions
+          post={safePost}
+          stats={safePost.stats}
+          onReply={handleOpenReply}
+          replyActive={hasReplied}
+          variant={variant}
+          showEditShortcut={isCurrentUserPost && typeof onEditPost === "function"}
+          onEditPost={onEditPost}
+          {...postActionsProps}
+          {...(onOpenDiscussion
+            ? isCurrentUserPost
+              ? {}
+              : {
+                  showDiscussionShortcut: true,
+                  onOpenDiscussion: handleOpenReply,
+                }
+            : {})}
+        />
+      ) : null}
+      {showComments ? (
+        <PostComments
+          comments={orderedComments ?? safePost.comments ?? []}
+          selectedCommentId={selectedCommentId}
+          selectedComment={selectedComment}
+          selectedReplies={selectedReplies}
+          onSelectComment={onSelectComment}
+          onReplySelect={onReplyTargetSelect}
+          onOpenProfile={onOpenProfile}
+          commentReactions={commentReactions}
+          replyReactions={replyReactions}
+          onCommentLike={onCommentLike}
+          onCommentDislike={onCommentDislike}
+          onReplyLike={onReplyLike}
+          onReplyDislike={onReplyDislike}
+          renderReactionButtons={renderReactionButtons}
+          variant={variant}
+        />
+      ) : null}
       {isMediaViewerOpen ? (
         <PostMediaViewer
           post={safePost}
