@@ -204,6 +204,16 @@
   cursor: pointer;
 }
 
+.handleButton {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
 .authorButton:focus-visible {
   outline: 3px solid rgba(37, 99, 235, 0.28);
   border-radius: 999px;
