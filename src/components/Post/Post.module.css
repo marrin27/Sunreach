@@ -10,16 +10,6 @@
   background-color: #fff;
 }
 
-.postCardHasReputation {
-  --reputation-row-offset: calc(0.95rem * 1.2 + 8px);
-  padding-top: 8px;   /* antes 24px */
-  gap: 4px;   
-}
-
-.postCardCompact.postCardHasReputation {
-  --reputation-row-offset: calc(0.88rem * 1.2 + 6px);
-}
-
 .postCardCompact {
   gap: 10px;
   padding: 16px 18px;
@@ -100,34 +90,14 @@
 /* ========================================
    Post content structure
    ======================================== */
-.postBody {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.reputationContainer {
-  padding-left: 62px; /* 48 avatar + 18 gap */
-}
-
-.postCardCompact .postBody {
-  gap: 14px;
-}
-
 .postContent {
   display: flex;
-  flex: 1;
   flex-direction: column;
-  gap: 8px;
-}
-
-.postContentHasReputation {
-  position: relative;
-  padding-top: var(--reputation-row-offset);
+  gap: 6px;
 }
 
 .postCardCompact .postContent {
-  gap: 6px;
+  gap: 4px;
 }
 
 .reputationRow {
@@ -151,12 +121,6 @@
 .reputationRow:hover .reputationTime,
 .reputationRow:focus-visible .reputationTime {
   text-decoration: underline;
-}
-
-.postContentHasReputation .reputationRow {
-  position: absolute;
-  top: 0;
-  left: 0;
 }
 
 .postCardCompact .reputationRow {
@@ -195,15 +159,39 @@
 
 .postHeader {
   display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 12px;
   font-size: 0.95rem;
 }
 
 .postCardCompact .postHeader {
-  gap: 6px;
+  gap: 10px;
   font-size: 0.9rem;
+}
+
+.postMetaRow {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.postMetaRowSecondary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: var(--muted-text, #657786);
+}
+
+.postCardCompact .postMetaRow {
+  gap: 6px;
+}
+
+.postCardCompact .postMetaRowSecondary {
+  gap: 8px;
+  font-size: 0.82rem;
 }
 
 .authorButton {
@@ -222,6 +210,7 @@
   outline-offset: 4px;
 }
 
+
 .displayName {
   color: #0f172a;
   font-weight: 700;
@@ -230,6 +219,11 @@
 .handle,
 .time {
   color: var(--muted-text, #657786);
+}
+
+.pageCount {
+  font-weight: 600;
+  color: inherit;
 }
 
 
