@@ -23,6 +23,8 @@ export function PostMediaViewer({
   mediaPlaybackState = {},
   onMediaPlaybackStateChange,
   onSelectMedia,
+  DetailPanelComponent = PostDetailPanel,
+  detailPanelProps = {},
 }) {
   const validMedia = Array.isArray(mediaItems) ? mediaItems : [];
   const totalMedia = validMedia.length;
@@ -234,6 +236,14 @@ export function PostMediaViewer({
     .filter(Boolean)
     .join(" ");
 
+  const DetailPanel = DetailPanelComponent ?? PostDetailPanel;
+  const resolvedDetailProps = {
+    ...detailPanelProps,
+    ...(DetailPanel === PostDetailPanel
+      ? { post }
+      : { debate: detailPanelProps?.debate ?? post?.debateSource ?? null }),
+  };
+
   return (
     <div
       className={styles.overlay}
@@ -312,21 +322,21 @@ export function PostMediaViewer({
             className={styles.commentsColumn}
             aria-label="Detalle y comentarios de la publicación"
           >
-            <PostDetailPanel
-  className={styles.commentsPanel}
-  post={post}
-  hideHeader
-  useMiniPostHeader
-  variant="compact"
-  onOpenProfile={handleOpenProfile}
-  onMediaSelect={handleSelectMedia}
-  activeMediaState={activeMediaState}
-  postComponentProps={{
-    showMedia: false,
-    showActions: true,
-    postActionsLayout: "horizontal",
-  }}
-/>
+            <DetailPanel
+              {...resolvedDetailProps}
+              className={styles.commentsPanel}
+              hideHeader
+              useMiniPostHeader
+              variant="compact"
+              onOpenProfile={handleOpenProfile}
+              onMediaSelect={handleSelectMedia}
+              activeMediaState={activeMediaState}
+              postComponentProps={{
+                showMedia: false,
+                showActions: true,
+                postActionsLayout: "horizontal",
+              }}
+            />
 
           </aside>
         )}

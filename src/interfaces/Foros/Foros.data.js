@@ -1,5 +1,5 @@
 import { getProfileByHandle } from "../../shared/data/profiles";
-import { LIMITS } from "../../shared/config/constants";
+import { getDebatesByForumId } from "../../shared/data/debates";
 
 const FOROS_BASE = [
   {
@@ -288,36 +288,6 @@ const hydrateForum = (forum) => {
 
 const FOROS_INDEX = new Map(FOROS_BASE.map((forum) => [forum.id, hydrateForum(forum)]));
 
-const getForumMemberHandles = (forum) => {
-  const handles = new Set([forum.createdBy?.handle || forum.createdBy]);
-  forum.members.forEach((member) => {
-    if (member.handle) {
-      handles.add(member.handle);
-    }
-  });
-  return Array.from(handles).filter(Boolean);
-};
-
-const buildForumPosts = (handles, limit = LIMITS.postFeedMaxPosts) => {
-  const entries = [];
-  handles.forEach((handle) => {
-    const profile = getProfileByHandle(handle);
-    if (profile?.timeline?.length) {
-      entries.push(...profile.timeline);
-    }
-  });
-
-  const unique = new Map();
-  entries.forEach((entry) => {
-    if (entry?.id && entry?.postedAt && !unique.has(entry.id)) {
-      unique.set(entry.id, entry);
-    }
-  });
-
-  return Array.from(unique.values())
-    .sort((a, b) => new Date(b.postedAt).getTime() - new Date(a.postedAt).getTime())
-    .slice(0, limit);
-};
 
 export const FOROS_FEATURED_SOURCES = [
   "@tu_redaccion",
@@ -354,12 +324,4 @@ export const getForoById = (forumId) => {
   return FOROS_INDEX.get(forumId) ?? null;
 };
 
-export const getForoPosts = (forumId) => {
-  const forum = getForoById(forumId);
-  if (!forum) {
-    return [];
-  }
-
-  const handles = getForumMemberHandles(forum);
-  return buildForumPosts(handles);
-};
+export const getForoDebates = (forumId) => getDebatesByForumId(forumId);

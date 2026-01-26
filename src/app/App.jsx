@@ -39,7 +39,7 @@ const defaultForosState = {
   activeTab: "para-ti",
   scrollTop: 0,
   activeForumId: null,
-  selectedPostId: null,
+  selectedDebateId: null,
 };
 // La vista de perfil únicamente necesita recordar la posición del scroll
 // central para restaurarla cuando se navega desde/hacia otras secciones.
@@ -880,7 +880,7 @@ export default function App() {
         initialScrollTop={forosViewState.scrollTop ?? 0}
         initialActiveTab={forosViewState.activeTab ?? "para-ti"}
         initialActiveForumId={forosViewState.activeForumId ?? null}
-        initialSelectedPostId={forosViewState.selectedPostId ?? null}
+        initialSelectedDebateId={forosViewState.selectedDebateId ?? null}
         onRememberState={rememberForosStateHandler}
       />
     );

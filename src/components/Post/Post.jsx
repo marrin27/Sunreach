@@ -67,6 +67,7 @@ export default function Post({
   onOpenDiscussion,
   onEditPost,
   onMediaSelect,
+  mediaViewerProps,
 }) {
   const hasPost = Boolean(post);
   const safePost = post ?? {};
@@ -654,6 +655,7 @@ export default function Post({
           mediaPlaybackState={mediaPlaybackState}
           onMediaPlaybackStateChange={updateMediaPlaybackState}
           onSelectMedia={handleSelectViewerMedia}
+          {...mediaViewerProps}
         />
       ) : null}
       <ReplyModal
