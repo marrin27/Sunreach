@@ -18,7 +18,7 @@ import { exploreTabs, getExploreParaTiTopTrends } from "../../shared/data/explor
 import {
   FOROS_FEATURED_SOURCES,
   getForoById,
-  getForoPosts,
+  getForoDebates,
   getForosForTab,
 } from "./Foros.data";
 import { LIMITS } from "../../shared/config/constants";
@@ -36,7 +36,7 @@ export default function ForosPage({
   initialScrollTop = 0,
   initialActiveTab = "para-ti",
   initialActiveForumId = null,
-  initialSelectedPostId = null,
+  initialSelectedDebateId = null,
   onSubmitGlobalSearch,
 }) {
   const scrollContainerRef = useRef(null);
@@ -48,7 +48,7 @@ export default function ForosPage({
   const [activeTab, setActiveTab] = useState(initialActiveTab);
   const [searchValue, setSearchValue] = useState("");
   const [activeForumId, setActiveForumId] = useState(initialActiveForumId);
-  const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
+  const [selectedDebateId, setSelectedDebateId] = useState(initialSelectedDebateId);
 
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const featuredSources = useMemo(() => FOROS_FEATURED_SOURCES, []);
@@ -66,8 +66,8 @@ export default function ForosPage({
     });
   }, [forumsForTab, searchValue]);
   const activeForum = useMemo(() => getForoById(activeForumId), [activeForumId]);
-  const activeForumPosts = useMemo(
-    () => getForoPosts(activeForumId),
+  const activeForumDebates = useMemo(
+    () => getForoDebates(activeForumId),
     [activeForumId]
   );
 
@@ -145,7 +145,7 @@ export default function ForosPage({
         scrollTop: currentScrollTop,
         activeTab,
         activeForumId,
-        selectedPostId,
+        selectedDebateId,
         ...overrides,
       };
 
@@ -154,7 +154,7 @@ export default function ForosPage({
       onRememberState?.(snapshot);
       return snapshot;
     },
-    [activeForumId, activeTab, onRememberState, selectedPostId]
+    [activeForumId, activeTab, onRememberState, selectedDebateId]
   );
 
   useEffect(() => {
@@ -229,27 +229,27 @@ export default function ForosPage({
     }
 
     setActiveForumId(forumId);
-    setSelectedPostId(null);
-    rememberForosState({ activeForumId: forumId, selectedPostId: null });
+    setSelectedDebateId(null);
+    rememberForosState({ activeForumId: forumId, selectedDebateId: null });
   };
 
   const handleCloseForumDetail = () => {
     setActiveForumId(null);
-    setSelectedPostId(null);
-    rememberForosState({ activeForumId: null, selectedPostId: null });
+    setSelectedDebateId(null);
+    rememberForosState({ activeForumId: null, selectedDebateId: null });
   };
 
-  const handleSelectPost = (post) => {
-    if (!post) {
+  const handleSelectDebate = (debate) => {
+    if (!debate) {
       return;
     }
-    setSelectedPostId(post.id);
-    rememberForosState({ selectedPostId: post.id });
+    setSelectedDebateId(debate.id);
+    rememberForosState({ selectedDebateId: debate.id });
   };
 
-  const handleClosePostDetail = () => {
-    setSelectedPostId(null);
-    rememberForosState({ selectedPostId: null });
+  const handleCloseDebateDetail = () => {
+    setSelectedDebateId(null);
+    rememberForosState({ selectedDebateId: null });
   };
 
   const handleSelectTab = (tabId) => {
@@ -279,12 +279,12 @@ export default function ForosPage({
                 {activeForum ? (
                   <ForumDetailView
                     forum={activeForum}
-                    posts={activeForumPosts}
+                    debates={activeForumDebates}
                     onBack={handleCloseForumDetail}
                     onOpenProfile={handleOpenProfile}
-                    selectedPostId={selectedPostId}
-                    onSelectPost={handleSelectPost}
-                    onClosePostDetail={handleClosePostDetail}
+                    selectedDebateId={selectedDebateId}
+                    onSelectDebate={handleSelectDebate}
+                    onCloseDebateDetail={handleCloseDebateDetail}
                     visibilityRootRef={scrollContainerRef}
                   />
                 ) : (
