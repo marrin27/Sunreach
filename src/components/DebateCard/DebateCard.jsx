@@ -64,6 +64,12 @@ export default function DebateCard({
     status: debate.status,
     participantCount: debate.participantCount,
   });
+  const primaryMedia = mediaItems[0]
+    ? {
+        ...mediaItems[0],
+        type: mediaItems[0].type ?? "image",
+      }
+    : null;
   const mappedPost = {
     id: debate.id,
     displayName: displayName ?? "",
@@ -73,7 +79,7 @@ export default function DebateCard({
     avatarColor: createdByProfile.avatarColor ?? debate.avatarColor ?? null,
     text: debate.context,
     postedAt: debate.postedAt,
-    media: mediaItems[0] ?? null,
+    media: primaryMedia,
     attachments: {
       media: mediaItems.slice(1),
       links,
