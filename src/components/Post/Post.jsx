@@ -450,6 +450,9 @@ export default function Post({
               aria-label={`Abrir perfil de ${resolvedDisplayName ?? resolvedHandle ?? "la cuenta"}`}
             >
               <span className={styles.displayName}>{resolvedDisplayName}</span>
+               {resolvedHandle ? (
+                  <span className={styles.handle}>{resolvedHandle}</span>
+                ) : null}
             </button>
             {showRelativeTime && safePost.time ? (
               <span className={styles.time}>· {safePost.time}</span>
