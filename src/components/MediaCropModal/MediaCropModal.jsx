@@ -155,6 +155,7 @@ export default function MediaCropModal({
         originY: cropEditorState.rect.y,
         width: cropEditorState.rect.width,
         height: cropEditorState.rect.height,
+        zoom: cropEditorState.zoom ?? 1,
         containerWidth: rect.width,
         containerHeight: rect.height,
       };
@@ -169,15 +170,24 @@ export default function MediaCropModal({
       return;
     }
 
+    const zoomOverflow = Math.max(0, (dragState.zoom - 1) / 2);
+    const minX = -zoomOverflow;
+    const minY = -zoomOverflow;
+    const maxX = 1 + zoomOverflow - dragState.width;
+    const maxY = 1 + zoomOverflow - dragState.height;
+    const boundedMinX = Math.min(minX, maxX);
+    const boundedMaxX = Math.max(minX, maxX);
+    const boundedMinY = Math.min(minY, maxY);
+    const boundedMaxY = Math.max(minY, maxY);
     const deltaX = (event.clientX - dragState.startX) / dragState.containerWidth;
     const deltaY = (event.clientY - dragState.startY) / dragState.containerHeight;
     const nextX = Math.min(
-      Math.max(dragState.originX + deltaX, 0),
-      1 - dragState.width
+      Math.max(dragState.originX + deltaX, boundedMinX),
+      boundedMaxX
     );
     const nextY = Math.min(
-      Math.max(dragState.originY + deltaY, 0),
-      1 - dragState.height
+      Math.max(dragState.originY + deltaY, boundedMinY),
+      boundedMaxY
     );
 
     setCropEditorState((previous) =>
