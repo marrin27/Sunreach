@@ -396,24 +396,8 @@ export default function HomePage({
     };
   }, [shouldRenderFullLayout]);
 
-  const primarySidebarSections = new Set([
-    "Inicio",
-    "Explorar",
-    "Foros",
-    "Siguiendo",
-    "Historial",
-    "Notificaciones",
-    "Listas",
-  ]);
-
   const handleNavClick = (label) => {
     if (!label) {
-      return;
-    }
-
-    if (primarySidebarSections.has(label)) {
-      rememberHomeState();
-      onNavigateSection?.(label);
       return;
     }
 
@@ -426,7 +410,8 @@ export default function HomePage({
       return;
     }
 
-    console.info(`La sección ${label} estará disponible próximamente.`);
+    rememberHomeState();
+    onNavigateSection?.(label);
   };
 
   const handleLogout = () => {

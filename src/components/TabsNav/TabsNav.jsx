@@ -11,8 +11,20 @@ export function TabsNav({
   onTabChange,
   ariaLabel,
   className,
+  variant = "default",
+  flushOnNarrow = false,
 }) {
-  const containerClassName = [styles.tabsNav, className]
+  const isMenuLine = variant === "menu-line";
+  const isMenuPanel = variant === "menu-panel";
+  const isMenuVariant = isMenuLine || isMenuPanel;
+
+  const containerClassName = [
+    isMenuVariant ? styles.tabsMenuBase : styles.tabsNav,
+    isMenuLine ? styles.tabsMenuLine : null,
+    isMenuPanel ? styles.tabsMenuPanel : null,
+    flushOnNarrow ? styles.tabsMenuFlush : null,
+    className,
+  ]
     .filter(Boolean)
     .join(" ");
 
@@ -20,9 +32,12 @@ export function TabsNav({
     <nav className={containerClassName} role="tablist" aria-label={ariaLabel}>
       {tabs.map((tab) => {
         const isActive = tab.id === activeTab;
-        const tabClassName = `${styles.tabButton} ${
-          isActive ? styles.tabButtonActive : ""
-        }`.trim();
+        const baseButtonClass = isMenuVariant ? styles.tabMenuButtonBase : styles.tabButton;
+        const variantButtonClass = isMenuLine ? styles.tabMenuButtonLine : null;
+        const activeButtonClass = isMenuVariant ? styles.tabMenuButtonActive : styles.tabButtonActive;
+        const tabClassName = [baseButtonClass, variantButtonClass, isActive ? activeButtonClass : null]
+          .filter(Boolean)
+          .join(" ");
 
         return (
           <button
@@ -31,6 +46,7 @@ export function TabsNav({
             role="tab"
             aria-selected={isActive}
             aria-current={isActive ? "page" : undefined}
+            aria-controls={tab.ariaControls}
             className={tabClassName}
             onClick={() => {
               tab.onClick?.(tab.id);

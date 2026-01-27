@@ -24,6 +24,7 @@ export const PROFILE_DATASET = {
       "Redacción colaborativa enfocada en coordinar coberturas ciudadanas y verificación de última hora en el área metropolitana.",
     location: "Madrid · Centro",
     website: "noticias247.local/directos",
+    email: "contacto@noticias247.local",
     joined: "Se unió en mayo de 2012",
     stats: {
       following: 402,
@@ -192,6 +193,7 @@ export const PROFILE_DATASET = {
       "Periodismo colaborativo en tiempo real. Cobertura especial de cumbres, alertas urbanas y verificaciones en directo.",
     location: "Bruselas · Madrid",
     website: "agenciaglobal.media/directos",
+    email: "contacto@agenciaglobal.media",
     joined: "Unida en marzo de 2014",
     stats: {
       following: 812,
