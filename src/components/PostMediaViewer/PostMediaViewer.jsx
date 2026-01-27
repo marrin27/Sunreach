@@ -84,6 +84,7 @@ export function PostMediaViewer({
   const currentPlaybackState = currentItem
     ? getPlaybackState(currentItem.id || currentItem.url)
     : { time: 0, isPlaying: false };
+  const isAvatarMedia = currentItem?.mediaRole === "avatar";
 
   const syncPlaybackState = (payload) => {
     if (!currentItem) return;
@@ -149,7 +150,14 @@ export function PostMediaViewer({
     }
 
     return (
-      <div className={styles.mediaFrame}>
+      <div
+        className={[
+          styles.mediaFrame,
+          isAvatarMedia ? styles.mediaFrameAvatar : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
         <div className={styles.mediaContent}>
           <img
             src={currentItem.url}
