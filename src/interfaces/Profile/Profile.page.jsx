@@ -18,6 +18,7 @@ import { PostDetailPanel } from "../../components/PostDetailPanel";
 import AsideSearch from "../../components/AsideSearch";
 import TagChip from "../../components/TagChip";
 import IconButton from "../../components/IconButton";
+import { TabsNav } from "../../components/TabsNav";
 import tagChipStyles from "../../components/TagChip/TagChip.module.css";
 import ConfirmationDialog from "../../components/ConfirmationDialog";
 import { formatNumber } from "../../shared/utils/date";
@@ -45,6 +46,7 @@ const buildEditableProfileSnapshot = (sourceProfile) => {
     bio: baseProfile.bio ?? "",
     location: baseProfile.location ?? "",
     website: baseProfile.website ?? "",
+    email: baseProfile.email ?? "",
     highlights: Array.isArray(baseProfile.highlights) ? [...baseProfile.highlights] : [],
     // Las coberturas destacadas se copian para evitar mutar el perfil original
     // cuando el usuario interactúa con el modal de edición.
@@ -1293,6 +1295,14 @@ useEffect(() => {
                                 </a>
                               </li>
                             ) : null}
+                            {profile.email ? (
+                              <li className={styles.metaItem}>
+                                <i className="fa-regular fa-envelope" aria-hidden="true"></i>
+                                <a className={styles.metaLink} href={`mailto:${profile.email}`}>
+                                  {profile.email}
+                                </a>
+                              </li>
+                            ) : null}
                             <li className={styles.metaItem}>
                               <i className="fa-regular fa-calendar" aria-hidden="true"></i>
                               <span>{profile.joined}</span>
@@ -1369,28 +1379,24 @@ useEffect(() => {
                       </div>
                     </div>
                   </header>
-                  <div className={styles.profileTablist} role="tablist" aria-label="Secciones del perfil">
-                    {["posts", "listas"].map((tabId) => {
-                      const isActive = activeTab === tabId;
-                      const label = tabId === "posts" ? "Noticias" : "Listas";
-
-                      return (
-                        <button
-                          key={tabId}
-                          type="button"
-                          role="tab"
-                          aria-selected={isActive}
-                          aria-controls={`profile-panel-${tabId}`}
-                          className={`${styles.profileTabButton} ${
-                            isActive ? styles.profileTabButtonActive : ""
-                          }`.trim()}
-                          onClick={() => handleTabChange(tabId)}
-                        >
-                          {label}
-                        </button>
-                      );
-                    })}
-                  </div>
+                  <TabsNav
+                    ariaLabel="Secciones del perfil"
+                    variant="menu-panel"
+                    tabs={[
+                      {
+                        id: "posts",
+                        label: "Noticias",
+                        ariaControls: "profile-panel-posts",
+                      },
+                      {
+                        id: "listas",
+                        label: "Listas",
+                        ariaControls: "profile-panel-listas",
+                      },
+                    ]}
+                    activeTab={activeTab}
+                    onTabChange={(tabId) => handleTabChange(tabId)}
+                  />
                   <div className={styles.timelineSection}>
                     {activeTab === "posts" ? (
                       <section
@@ -1670,6 +1676,17 @@ useEffect(() => {
                       value={editableProfile.website}
                       onChange={(e) =>
                         setEditableProfile({ ...editableProfile, website: e.target.value })
+                      }
+                    />
+                  </label>
+
+                  <label className={modalStyles.modalField}>
+                    <span>Correo</span>
+                    <input
+                      type="email"
+                      value={editableProfile.email}
+                      onChange={(e) =>
+                        setEditableProfile({ ...editableProfile, email: e.target.value })
                       }
                     />
                   </label>
