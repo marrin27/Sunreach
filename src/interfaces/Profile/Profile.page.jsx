@@ -18,6 +18,7 @@ import { PostDetailPanel } from "../../components/PostDetailPanel";
 import AsideSearch from "../../components/AsideSearch";
 import TagChip from "../../components/TagChip";
 import IconButton from "../../components/IconButton";
+import { MediaCropModal } from "../../components/MediaCropModal";
 import { TabsNav } from "../../components/TabsNav";
 import tagChipStyles from "../../components/TagChip/TagChip.module.css";
 import ConfirmationDialog from "../../components/ConfirmationDialog";
@@ -34,6 +35,24 @@ import { LIMITS } from "../../shared/config/constants";
 
 const MAX_PROFILE_TAGS = LIMITS.profileHighlightTagsMax; // Número máximo de coberturas destacadas permitidas.
 
+const AVATAR_CROP_OPTIONS = [
+  {
+    id: "square",
+    label: "Recorte cuadrado (1:1)",
+    aspectLabel: "1 / 1",
+    ratio: 1,
+  },
+];
+
+const COVER_CROP_OPTIONS = [
+  {
+    id: "banner",
+    label: "Recorte horizontal (3:1)",
+    aspectLabel: "3 / 1",
+    ratio: 3,
+  },
+];
+
 
 // Genera una fotografía editable del perfil incluyendo campos derivados para
 // previsualizar y subir imágenes desde el selector de archivos.
@@ -47,6 +66,8 @@ const buildEditableProfileSnapshot = (sourceProfile) => {
     location: baseProfile.location ?? "",
     website: baseProfile.website ?? "",
     email: baseProfile.email ?? "",
+    avatarCrop: baseProfile.avatarCrop ?? null,
+    coverCrop: baseProfile.coverCrop ?? null,
     highlights: Array.isArray(baseProfile.highlights) ? [...baseProfile.highlights] : [],
     // Las coberturas destacadas se copian para evitar mutar el perfil original
     // cuando el usuario interactúa con el modal de edición.
@@ -89,6 +110,7 @@ export default function ProfilePage({
   const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
   const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
   const [activeTab, setActiveTab] = useState(initialActiveTab);
+  const [profileCropModal, setProfileCropModal] = useState(null);
   // Determina si se ha abierto el panel de detalle para condicionar los efectos
   // del scroll y ocultar el timeline cuando la conversación toma el control.
   const isDetailOpen = selectedPostId != null;
@@ -99,6 +121,24 @@ export default function ProfilePage({
     () => normalizeProfileHandle(profileHandle, fallbackProfile?.handle ?? CURRENT_PROFILE_HANDLE),
     [profileHandle, fallbackProfile]
   );
+
+  const buildCropImageStyle = useCallback((crop) => {
+    if (!crop?.rect) {
+      return undefined;
+    }
+
+    const centerX = (crop.rect.x + crop.rect.width / 2) * 100;
+    const centerY = (crop.rect.y + crop.rect.height / 2) * 100;
+    const style = {
+      transformOrigin: `${centerX}% ${centerY}%`,
+    };
+
+    if (crop.zoom && crop.zoom !== 1) {
+      style.transform = `scale(${crop.zoom})`;
+    }
+
+    return style;
+  }, []);
 
   useEffect(() => {
     didHydrateSelectedPostRef.current = false;
@@ -438,6 +478,20 @@ useEffect(() => {
     coverFileInputRef.current?.click();
   }, []);
 
+  const handleOpenProfileCropModal = useCallback((type, previewUrl, name) => {
+    const aspectOptions = type === "avatar" ? AVATAR_CROP_OPTIONS : COVER_CROP_OPTIONS;
+    const autoOption = aspectOptions[0] ?? null;
+
+    setProfileCropModal({
+      type,
+      previewUrl,
+      name,
+      aspectOptions,
+      autoOption,
+      initialCrop: null,
+    });
+  }, []);
+
   // Procesa la imagen seleccionada para el avatar generando una vista previa inmediata.
   const handleAvatarFileChange = useCallback((event) => {
     const inputNode = event.target;
@@ -463,11 +517,12 @@ useEffect(() => {
         avatarPreview: reader.result,
         avatarFile: file,
       }));
+      handleOpenProfileCropModal("avatar", reader.result, file.name);
     };
     reader.readAsDataURL(file);
     // Reseteamos el input para permitir volver a elegir el mismo archivo más adelante.
     inputNode.value = "";
-  }, []);
+  }, [handleOpenProfileCropModal]);
 
   // Procesa la imagen seleccionada para el banner y sincroniza la previsualización.
   const handleCoverFileChange = useCallback((event) => {
@@ -494,11 +549,34 @@ useEffect(() => {
         coverPreview: reader.result,
         coverFile: file,
       }));
+      handleOpenProfileCropModal("cover", reader.result, file.name);
     };
     reader.readAsDataURL(file);
     // Reseteamos el input para permitir volver a elegir el mismo archivo más adelante.
     inputNode.value = "";
+  }, [handleOpenProfileCropModal]);
+
+  const handleCloseProfileCropModal = useCallback(() => {
+    setProfileCropModal(null);
   }, []);
+
+  const handleConfirmProfileCrop = useCallback(
+    (nextCrop) => {
+      if (!profileCropModal?.type || !nextCrop) {
+        return;
+      }
+
+      setEditableProfile((currentProfile) => ({
+        ...currentProfile,
+        avatarCrop:
+          profileCropModal.type === "avatar" ? { ...nextCrop } : currentProfile.avatarCrop,
+        coverCrop:
+          profileCropModal.type === "cover" ? { ...nextCrop } : currentProfile.coverCrop,
+      }));
+      setProfileCropModal(null);
+    },
+    [profileCropModal]
+  );
 
   // Cuando el perfil base cambia y el modal está cerrado sincronizamos la
   // instantánea editable para evitar datos obsoletos.
@@ -1174,6 +1252,7 @@ useEffect(() => {
                         className={styles.coverImage}
                         src={profile.coverImage}
                         alt={profile.coverAlt ?? "Imagen de cabecera del perfil"}
+                        style={buildCropImageStyle(profile.coverCrop)}
                         loading="lazy"
                       />
                     </div>
@@ -1186,6 +1265,7 @@ useEffect(() => {
                               className={styles.avatarImage}
                               src={profile.avatarUrl}
                               alt={`Avatar de ${profile.displayName}`}
+                              style={buildCropImageStyle(profile.avatarCrop)}
                               loading="lazy"
                             />
                           ) : (
@@ -1565,6 +1645,7 @@ useEffect(() => {
                               src={currentCoverPreview}
                               alt="Previsualización del banner"
                               className={styles.modalCoverImage}
+                              style={buildCropImageStyle(editableProfile.coverCrop)}
                             />
                           ) : null}
                           <button
@@ -1603,6 +1684,7 @@ useEffect(() => {
                               src={currentAvatarPreview}
                               alt="Previsualización del avatar"
                               className={styles.avatarImage}
+                              style={buildCropImageStyle(editableProfile.avatarCrop)}
                             />
                           ) : (
                             <div className={styles.avatarInitials} aria-hidden="true">
@@ -1818,6 +1900,18 @@ useEffect(() => {
           )}
         </div>
       </div>
+      {profileCropModal ? (
+        <MediaCropModal
+          isOpen={Boolean(profileCropModal)}
+          previewUrl={profileCropModal.previewUrl}
+          name={profileCropModal.name}
+          aspectOptions={profileCropModal.aspectOptions}
+          autoOption={profileCropModal.autoOption}
+          initialCrop={profileCropModal.initialCrop}
+          onConfirm={handleConfirmProfileCrop}
+          onClose={handleCloseProfileCropModal}
+        />
+      ) : null}
       <ConfirmationDialog
         isOpen={isEditCloseConfirmOpen}
         title="Descartar cambios"
