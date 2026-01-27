@@ -6,6 +6,7 @@ import { TabsNav } from "../../../components/TabsNav";
 import { DebateList } from "../../../components/DebateList";
 import { DebateDetailPanel } from "../../../components/DebateDetailPanel";
 import { FORUM_DETAIL_TABS } from "./ForumDetail.data";
+import { formatNumber } from "../../../shared/utils/date";
 
 export default function ForumDetailView({
   forum,
@@ -92,12 +93,14 @@ export default function ForumDetailView({
         <div className={styles.detailStats}>
           <span>
             <span className={styles.detailStatValue}>
-              {forum.memberCount.toLocaleString("es-ES")}
+              {formatNumber(forum.memberCount)}
             </span>{" "}
             miembros
           </span>
           <span>
-            <span className={styles.detailStatValue}>{forum.discussionCount}</span>{" "}
+            <span className={styles.detailStatValue}>
+              {formatNumber(forum.discussionCount)}
+            </span>{" "}
             debates
           </span>
         </div>

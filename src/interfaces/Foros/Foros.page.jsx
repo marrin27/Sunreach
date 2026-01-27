@@ -23,6 +23,7 @@ import {
 } from "./Foros.data";
 import { LIMITS } from "../../shared/config/constants";
 import { getProfileByHandle } from "../../shared/data/profiles";
+import { formatNumber } from "../../shared/utils/date";
 import ForumDetailView from "./ForumDetail";
 
 export default function ForosPage({
@@ -363,9 +364,9 @@ export default function ForosPage({
                               <div className={styles.forumTitleBlock}>
                                 <h3 className={styles.forumTitle}>{forum.title}</h3>
                                 <p className={styles.forumMeta}>
-                                  {forum.memberCount.toLocaleString("es-ES")} miembros
+                                  {formatNumber(forum.memberCount)} miembros
                                   {" · "}
-                                  {forum.discussionCount} debates
+                                  {formatNumber(forum.discussionCount)} debates
                                 </p>
                               </div>
                             </div>
