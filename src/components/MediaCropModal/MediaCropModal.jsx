@@ -388,7 +388,7 @@ export default function MediaCropModal({
                     ? {
                         width: `${state.img.baseW}px`,
                         height: `${state.img.baseH}px`,
-                        transform: `translate(${state.pan.x}px, ${state.pan.y}px) scale(${state.zoom})`,
+                        transform: `translate(-50%, -50%) translate(${state.pan.x}px, ${state.pan.y}px) scale(${state.zoom})`,
                       }
                     : undefined
                 }
