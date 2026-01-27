@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import styles from "./ForumDetail.module.css";
 import { IconButton } from "../../../components/IconButton";
+import { TabsNav } from "../../../components/TabsNav";
 import { DebateList } from "../../../components/DebateList";
 import { DebateDetailPanel } from "../../../components/DebateDetailPanel";
 import { FORUM_DETAIL_TABS } from "./ForumDetail.data";
@@ -131,25 +132,14 @@ export default function ForumDetailView({
         </div>
       </div>
 
-      <div className={styles.tablist} role="tablist" aria-label="Secciones del foro">
-        {FORUM_DETAIL_TABS.map((tab) => {
-          const isActive = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              className={`${styles.tabButton} ${
-                isActive ? styles.tabButtonActive : ""
-              }`.trim()}
-              onClick={() => setActiveTab(tab.id)}
-            >
-              {tab.label}
-            </button>
-          );
-        })}
-      </div>
+      <TabsNav
+        ariaLabel="Secciones del foro"
+        variant="menu-panel"
+        flushOnNarrow
+        tabs={FORUM_DETAIL_TABS}
+        activeTab={activeTab}
+        onTabChange={(tabId) => setActiveTab(tabId)}
+      />
 
       <div className={styles.detailPanel}>
         {activeTab === "debates" ? (
