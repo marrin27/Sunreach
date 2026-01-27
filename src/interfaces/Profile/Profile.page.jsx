@@ -243,6 +243,7 @@ useEffect(() => {
         url: profileMediaViewer.mediaUrl,
         alt: profileMediaViewer.alt,
         objectFit: "cover",
+        maxSize: profileMediaViewer.type === "avatar" ? 400 : undefined,
       },
     ];
   }, [profileMediaViewer]);
