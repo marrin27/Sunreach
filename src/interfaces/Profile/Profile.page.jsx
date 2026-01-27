@@ -478,7 +478,7 @@ useEffect(() => {
     coverFileInputRef.current?.click();
   }, []);
 
-  const handleOpenProfileCropModal = useCallback((type, previewUrl, name) => {
+  const handleOpenProfileCropModal = useCallback((type, previewUrl, name, file) => {
     const aspectOptions = type === "avatar" ? AVATAR_CROP_OPTIONS : COVER_CROP_OPTIONS;
     const autoOption = aspectOptions[0] ?? null;
 
@@ -486,6 +486,7 @@ useEffect(() => {
       type,
       previewUrl,
       name,
+      file,
       aspectOptions,
       autoOption,
       initialCrop: null,
@@ -512,12 +513,7 @@ useEffect(() => {
         return;
       }
 
-      setEditableProfile((currentProfile) => ({
-        ...currentProfile,
-        avatarPreview: reader.result,
-        avatarFile: file,
-      }));
-      handleOpenProfileCropModal("avatar", reader.result, file.name);
+      handleOpenProfileCropModal("avatar", reader.result, file.name, file);
     };
     reader.readAsDataURL(file);
     // Reseteamos el input para permitir volver a elegir el mismo archivo más adelante.
@@ -544,12 +540,7 @@ useEffect(() => {
         return;
       }
 
-      setEditableProfile((currentProfile) => ({
-        ...currentProfile,
-        coverPreview: reader.result,
-        coverFile: file,
-      }));
-      handleOpenProfileCropModal("cover", reader.result, file.name);
+      handleOpenProfileCropModal("cover", reader.result, file.name, file);
     };
     reader.readAsDataURL(file);
     // Reseteamos el input para permitir volver a elegir el mismo archivo más adelante.
@@ -568,8 +559,20 @@ useEffect(() => {
 
       setEditableProfile((currentProfile) => ({
         ...currentProfile,
+        avatarPreview:
+          profileCropModal.type === "avatar"
+            ? profileCropModal.previewUrl
+            : currentProfile.avatarPreview,
+        avatarFile:
+          profileCropModal.type === "avatar" ? profileCropModal.file : currentProfile.avatarFile,
         avatarCrop:
           profileCropModal.type === "avatar" ? { ...nextCrop } : currentProfile.avatarCrop,
+        coverPreview:
+          profileCropModal.type === "cover"
+            ? profileCropModal.previewUrl
+            : currentProfile.coverPreview,
+        coverFile:
+          profileCropModal.type === "cover" ? profileCropModal.file : currentProfile.coverFile,
         coverCrop:
           profileCropModal.type === "cover" ? { ...nextCrop } : currentProfile.coverCrop,
       }));

@@ -658,7 +658,8 @@ export default function NewsComposerModal({
           {composerEntries.map(({ entry, pageIndex }) => {
             const isActive = composerDraft.activePageIndex === pageIndex;
             const { limitedMediaItems } = evaluateComposerEntry(entry);
-            const entryLabel = pageIndex == null ? "#0" : `#${pageIndex + 1}`;
+            const entryLabel =
+              pageIndex == null ? "Página 1" : `Página ${pageIndex + 2}`;
             const entryBadgeClassName =
               pageIndex == null
                 ? styles.composerEntryBadgeMaster
