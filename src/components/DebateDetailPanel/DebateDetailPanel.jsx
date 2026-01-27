@@ -60,7 +60,7 @@ export default function DebateDetailPanel({
     },
     comments: debate.comments ?? [],
     debateSource: debate,
-    stats: {
+    stats: debate.stats ?? {
       replies: debate.comments?.length ?? 0,
       retweets: 0,
       likes: 0,
