@@ -1,9 +1,5 @@
 -Añadir funcionalidad que permita hacer directos.
 
--Forum detail debe incluir en el header el boton de buscar, al igual que ocurre en la interfaz profiles. De momento no tendrá funcionalidad, pero debe estar puesto. 
-
--El menu tab del forumDetail debe tener exactamente el mismo estilo que tiene el de la interfaz profiles.
-
 -Hacer el menu tab de profiles, forumDetail y explore un componente reutilizable. O tal vez ponerlo en el tabs Nav y que haya lógica que permita alternar entre el estilo original ya implementado y el nuevo que quiero poner.
 
 -Home no debe tener su propia logica de navegación con lo de primarySidebarSections.
