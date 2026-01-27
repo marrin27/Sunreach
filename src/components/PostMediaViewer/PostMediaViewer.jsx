@@ -148,18 +148,9 @@ export function PostMediaViewer({
       );
     }
 
-    const mediaContentStyle = currentItem?.maxSize
-      ? {
-          maxWidth: `${currentItem.maxSize}px`,
-          maxHeight: `${currentItem.maxSize}px`,
-          width: "100%",
-          height: "100%",
-        }
-      : undefined;
-
     return (
       <div className={styles.mediaFrame}>
-        <div className={styles.mediaContent} style={mediaContentStyle}>
+        <div className={styles.mediaContent}>
           <img
             src={currentItem.url}
             alt={currentItem.alt || "Contenido visual de la publicación"}
