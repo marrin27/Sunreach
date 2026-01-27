@@ -3,6 +3,31 @@
   gap: 24px;
 }
 
+.tabsMenuBase {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  column-gap: 16px;
+  row-gap: 0;
+  padding: 0 24px 12px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--border-color);
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.tabsMenuPanel {
+  border-top: 1px solid var(--border-color);
+  background-color: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+}
+
+.tabsMenuLine {
+}
+
+.tabsMenuFlush {
+}
+
 .tabButton {
   position: relative;
   display: inline-flex;
@@ -21,6 +46,29 @@
   transition: color 0.2s ease;
 }
 
+.tabMenuButtonBase {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 8px 10px;
+  border: none;
+  background: none;
+  color: var(--muted-text);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.98rem;
+  cursor: pointer;
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.tabMenuButtonLine {
+}
+
 .tabButton::after {
   content: "";
   position: absolute;
@@ -36,7 +84,26 @@
     box-shadow 0.25s ease;
 }
 
+.tabMenuButtonBase::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 4px;
+  border-radius: 999px 999px 0 0;
+  background: transparent;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease, background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
 .tabButton:hover {
+  color: var(--secondary-color);
+}
+
+.tabMenuButtonBase:hover {
   color: var(--secondary-color);
 }
 
@@ -45,9 +112,24 @@
   background-color: rgba(37, 99, 235, 0.12);
 }
 
+.tabMenuButtonBase:hover::after {
+  transform: scaleX(1);
+  background-color: rgba(37, 99, 235, 0.15);
+}
+
 .tabButton:focus-visible {
   outline: 2px solid rgba(37, 99, 235, 0.35);
   outline-offset: 3px;
+}
+
+.tabMenuButtonBase:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 3px;
+}
+
+.tabMenuButtonBase:focus-visible::after {
+  transform: scaleX(1);
+  background-color: rgba(37, 99, 235, 0.2);
 }
 
 .tabButtonActive {
@@ -55,8 +137,43 @@
   font-weight: 700;
 }
 
+.tabMenuButtonActive {
+  color: #2563eb;
+  font-weight: 700;
+}
+
 .tabButtonActive::after {
   transform: scaleX(1);
   background: linear-gradient(90deg, #2563eb, #2563eb); /* Azul corporativo unificado */
   box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
+}
+
+.tabMenuButtonActive::after {
+  transform: scaleX(1);
+  background: linear-gradient(90deg, #2563eb, #2563eb);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
+}
+
+@media (max-width: 960px) {
+  .tabsMenuFlush {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .tabsMenuLine {
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .tabsMenuLine {
+    gap: 16px;
+  }
+
+  .tabMenuButtonLine {
+    padding: 14px 0 12px;
+    font-size: 0.9rem;
+  }
 }

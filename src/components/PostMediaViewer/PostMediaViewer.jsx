@@ -25,6 +25,8 @@ export function PostMediaViewer({
   onSelectMedia,
   DetailPanelComponent = PostDetailPanel,
   detailPanelProps = {},
+  allowNavigation = true,
+  allowCommentsToggle = true,
 }) {
   const validMedia = Array.isArray(mediaItems) ? mediaItems : [];
   const totalMedia = validMedia.length;
@@ -93,8 +95,11 @@ export function PostMediaViewer({
     });
   };
 
+  const canShowCommentsToggle =
+    allowCommentsToggle && typeof onToggleComments === "function";
+
   const mediaCounter =
-    aggregatedTotal > 1 ? (
+    allowNavigation && aggregatedTotal > 1 ? (
       <div
         className={[
           styles.mediaCounter,
@@ -143,9 +148,18 @@ export function PostMediaViewer({
       );
     }
 
+    const mediaContentStyle = currentItem?.maxSize
+      ? {
+          maxWidth: `${currentItem.maxSize}px`,
+          maxHeight: `${currentItem.maxSize}px`,
+          width: "100%",
+          height: "100%",
+        }
+      : undefined;
+
     return (
       <div className={styles.mediaFrame}>
-        <div className={styles.mediaContent}>
+        <div className={styles.mediaContent} style={mediaContentStyle}>
           <img
             src={currentItem.url}
             alt={currentItem.alt || "Contenido visual de la publicación"}
@@ -225,8 +239,8 @@ export function PostMediaViewer({
     }
 
     if (event.key === "Escape") onClose?.();
-    if (event.key === "ArrowLeft") onPrevious?.();
-    if (event.key === "ArrowRight") onNext?.();
+    if (allowNavigation && event.key === "ArrowLeft") onPrevious?.();
+    if (allowNavigation && event.key === "ArrowRight") onNext?.();
   };
 
   const bodyClassName = [
@@ -265,30 +279,32 @@ export function PostMediaViewer({
       </button>
 
       {/* Chevron izquierdo/derecho controlando apertura/cierre de comentarios */}
-      <button
-  type="button"
-  className={[
-    styles.controlButton,
-    showComments ? styles.controlButtonWithComments : "",
-    styles.overlayButtonWithBackground,
-  ]
-    .filter(Boolean)
-    .join(" ")}
-  onClick={onToggleComments}
-  aria-label={showComments ? "Ocultar comentarios" : "Mostrar comentarios"}
-  title={showComments ? "Ocultar comentarios" : "Mostrar"}
->
-  <i
-    className={`fa-solid ${showComments ? "fa-chevron-right" : "fa-chevron-left"}`}
-    aria-hidden="true"
-  />
-</button>
+      {canShowCommentsToggle ? (
+        <button
+          type="button"
+          className={[
+            styles.controlButton,
+            showComments ? styles.controlButtonWithComments : "",
+            styles.overlayButtonWithBackground,
+          ]
+            .filter(Boolean)
+            .join(" ")}
+          onClick={onToggleComments}
+          aria-label={showComments ? "Ocultar comentarios" : "Mostrar comentarios"}
+          title={showComments ? "Ocultar comentarios" : "Mostrar"}
+        >
+          <i
+            className={`fa-solid ${showComments ? "fa-chevron-right" : "fa-chevron-left"}`}
+            aria-hidden="true"
+          />
+        </button>
+      ) : null}
 
 
       <div className={styles.overlayControls}>
         {mediaCounter}
 
-        {totalMedia > 1 && (
+        {allowNavigation && totalMedia > 1 && (
           <>
             <button
               type="button"

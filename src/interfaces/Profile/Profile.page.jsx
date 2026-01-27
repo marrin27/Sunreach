@@ -15,9 +15,12 @@ import styles from "./Profile.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
+import { PostMediaViewer } from "../../components/PostMediaViewer";
 import AsideSearch from "../../components/AsideSearch";
 import TagChip from "../../components/TagChip";
 import IconButton from "../../components/IconButton";
+import { MediaCropModal } from "../../components/MediaCropModal";
+import { TabsNav } from "../../components/TabsNav";
 import tagChipStyles from "../../components/TagChip/TagChip.module.css";
 import ConfirmationDialog from "../../components/ConfirmationDialog";
 import { formatNumber } from "../../shared/utils/date";
@@ -33,6 +36,24 @@ import { LIMITS } from "../../shared/config/constants";
 
 const MAX_PROFILE_TAGS = LIMITS.profileHighlightTagsMax; // Número máximo de coberturas destacadas permitidas.
 
+const AVATAR_CROP_OPTIONS = [
+  {
+    id: "square",
+    label: "Recorte cuadrado (1:1)",
+    aspectLabel: "1 / 1",
+    ratio: 1,
+  },
+];
+
+const COVER_CROP_OPTIONS = [
+  {
+    id: "banner",
+    label: "Recorte horizontal (3:1)",
+    aspectLabel: "3 / 1",
+    ratio: 3,
+  },
+];
+
 
 // Genera una fotografía editable del perfil incluyendo campos derivados para
 // previsualizar y subir imágenes desde el selector de archivos.
@@ -45,6 +66,9 @@ const buildEditableProfileSnapshot = (sourceProfile) => {
     bio: baseProfile.bio ?? "",
     location: baseProfile.location ?? "",
     website: baseProfile.website ?? "",
+    email: baseProfile.email ?? "",
+    avatarCrop: baseProfile.avatarCrop ?? null,
+    coverCrop: baseProfile.coverCrop ?? null,
     highlights: Array.isArray(baseProfile.highlights) ? [...baseProfile.highlights] : [],
     // Las coberturas destacadas se copian para evitar mutar el perfil original
     // cuando el usuario interactúa con el modal de edición.
@@ -87,6 +111,8 @@ export default function ProfilePage({
   const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
   const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
   const [activeTab, setActiveTab] = useState(initialActiveTab);
+  const [profileCropModal, setProfileCropModal] = useState(null);
+  const [profileMediaViewer, setProfileMediaViewer] = useState(null);
   // Determina si se ha abierto el panel de detalle para condicionar los efectos
   // del scroll y ocultar el timeline cuando la conversación toma el control.
   const isDetailOpen = selectedPostId != null;
@@ -97,6 +123,25 @@ export default function ProfilePage({
     () => normalizeProfileHandle(profileHandle, fallbackProfile?.handle ?? CURRENT_PROFILE_HANDLE),
     [profileHandle, fallbackProfile]
   );
+
+  const buildCropImageStyle = useCallback((crop) => {
+    if (!crop?.rect) {
+      return undefined;
+    }
+
+    const centerX = (crop.rect.x + crop.rect.width / 2) * 100;
+    const centerY = (crop.rect.y + crop.rect.height / 2) * 100;
+    const style = {
+      transformOrigin: `${centerX}% ${centerY}%`,
+    };
+
+    if (crop.zoom && crop.zoom !== 1) {
+      style.transform = `scale(${crop.zoom})`;
+    }
+
+    return style;
+  }, []);
+
 
   useEffect(() => {
     didHydrateSelectedPostRef.current = false;
@@ -134,6 +179,74 @@ useEffect(() => {
     normalizedProfileHandle === CURRENT_PROFILE_HANDLE.toLowerCase();
   const profileInitialFollowing = profile?.isFollowing ?? false;
   const profileNotificationsEnabled = profile?.notificationsEnabled ?? false;
+  const handleOpenProfileMediaViewer = useCallback((type) => {
+    if (!profile) {
+      return;
+    }
+
+    const isAvatar = type === "avatar";
+    const mediaUrl = isAvatar ? profile.avatarUrl : profile.coverImage;
+    if (!mediaUrl) {
+      return;
+    }
+
+    setProfileMediaViewer({
+      type,
+      mediaUrl,
+      alt: isAvatar
+        ? `Avatar de ${profile.displayName}`
+        : profile.coverAlt ?? "Imagen de cabecera del perfil",
+    });
+  }, [profile]);
+
+  const handleCloseProfileMediaViewer = useCallback(() => {
+    setProfileMediaViewer(null);
+  }, []);
+  const profileViewerPost = useMemo(() => {
+    if (!profileMediaViewer || !profile) {
+      return null;
+    }
+
+    return {
+      id: profile.id ?? "profile-media",
+      displayName: profile.displayName ?? "",
+      handle: profile.handle ?? "",
+      initials: profile.initials ?? "",
+      avatarUrl: profile.avatarUrl ?? null,
+      avatarColor: profile.avatarColor ?? null,
+      text: "",
+      postedAt: profile.joined ?? "",
+      media: null,
+      attachments: {
+        media: [],
+        links: [],
+      },
+      comments: [],
+      stats: {
+        replies: 0,
+        retweets: 0,
+        likes: 0,
+        dislikes: 0,
+        views: 0,
+      },
+    };
+  }, [profile, profileMediaViewer]);
+  const profileViewerMediaItems = useMemo(() => {
+    if (!profileMediaViewer) {
+      return [];
+    }
+
+    return [
+      {
+        id: `profile-media-${profileMediaViewer.type}`,
+        type: "image",
+        url: profileMediaViewer.mediaUrl,
+        alt: profileMediaViewer.alt,
+        objectFit: "cover",
+        maxSize: profileMediaViewer.type === "avatar" ? 400 : undefined,
+      },
+    ];
+  }, [profileMediaViewer]);
   const reputationValue = Math.min(
     120,
     Math.max(0, Number(profile?.reputation ?? 0))
@@ -436,6 +549,23 @@ useEffect(() => {
     coverFileInputRef.current?.click();
   }, []);
 
+  const handleOpenProfileCropModal = useCallback((type, previewUrl, name, file) => {
+    const aspectOptions = type === "avatar" ? AVATAR_CROP_OPTIONS : COVER_CROP_OPTIONS;
+    const autoOption = aspectOptions[0] ?? null;
+    const selectionShape = type === "avatar" ? "circle" : "rect";
+
+    setProfileCropModal({
+      type,
+      previewUrl,
+      name,
+      file,
+      aspectOptions,
+      autoOption,
+      selectionShape,
+      initialCrop: null,
+    });
+  }, []);
+
   // Procesa la imagen seleccionada para el avatar generando una vista previa inmediata.
   const handleAvatarFileChange = useCallback((event) => {
     const inputNode = event.target;
@@ -456,16 +586,12 @@ useEffect(() => {
         return;
       }
 
-      setEditableProfile((currentProfile) => ({
-        ...currentProfile,
-        avatarPreview: reader.result,
-        avatarFile: file,
-      }));
+      handleOpenProfileCropModal("avatar", reader.result, file.name, file);
     };
     reader.readAsDataURL(file);
     // Reseteamos el input para permitir volver a elegir el mismo archivo más adelante.
     inputNode.value = "";
-  }, []);
+  }, [handleOpenProfileCropModal]);
 
   // Procesa la imagen seleccionada para el banner y sincroniza la previsualización.
   const handleCoverFileChange = useCallback((event) => {
@@ -487,16 +613,46 @@ useEffect(() => {
         return;
       }
 
-      setEditableProfile((currentProfile) => ({
-        ...currentProfile,
-        coverPreview: reader.result,
-        coverFile: file,
-      }));
+      handleOpenProfileCropModal("cover", reader.result, file.name, file);
     };
     reader.readAsDataURL(file);
     // Reseteamos el input para permitir volver a elegir el mismo archivo más adelante.
     inputNode.value = "";
+  }, [handleOpenProfileCropModal]);
+
+  const handleCloseProfileCropModal = useCallback(() => {
+    setProfileCropModal(null);
   }, []);
+
+  const handleConfirmProfileCrop = useCallback(
+    (nextCrop) => {
+      if (!profileCropModal?.type || !nextCrop) {
+        return;
+      }
+
+      setEditableProfile((currentProfile) => ({
+        ...currentProfile,
+        avatarPreview:
+          profileCropModal.type === "avatar"
+            ? profileCropModal.previewUrl
+            : currentProfile.avatarPreview,
+        avatarFile:
+          profileCropModal.type === "avatar" ? profileCropModal.file : currentProfile.avatarFile,
+        avatarCrop:
+          profileCropModal.type === "avatar" ? { ...nextCrop } : currentProfile.avatarCrop,
+        coverPreview:
+          profileCropModal.type === "cover"
+            ? profileCropModal.previewUrl
+            : currentProfile.coverPreview,
+        coverFile:
+          profileCropModal.type === "cover" ? profileCropModal.file : currentProfile.coverFile,
+        coverCrop:
+          profileCropModal.type === "cover" ? { ...nextCrop } : currentProfile.coverCrop,
+      }));
+      setProfileCropModal(null);
+    },
+    [profileCropModal]
+  );
 
   // Cuando el perfil base cambia y el modal está cerrado sincronizamos la
   // instantánea editable para evitar datos obsoletos.
@@ -1168,24 +1324,40 @@ useEffect(() => {
 
                   <header className={styles.profileHero}>
                     <div className={styles.coverWrapper}>
-                      <img
-                        className={styles.coverImage}
-                        src={profile.coverImage}
-                        alt={profile.coverAlt ?? "Imagen de cabecera del perfil"}
-                        loading="lazy"
-                      />
+                      <button
+                        type="button"
+                        className={styles.coverPreviewButton}
+                        onClick={() => handleOpenProfileMediaViewer("cover")}
+                        aria-label="Ver banner en grande"
+                      >
+                        <img
+                          className={styles.coverImage}
+                          src={profile.coverImage}
+                          alt={profile.coverAlt ?? "Imagen de cabecera del perfil"}
+                          style={buildCropImageStyle(profile.coverCrop)}
+                          loading="lazy"
+                        />
+                      </button>
                     </div>
 
                     <div className={styles.profileSummary}>
                       <div className={styles.summaryHeader}>
                         <div className={styles.avatarContainer}>
                           {profile.avatarUrl ? (
-                            <img
-                              className={styles.avatarImage}
-                              src={profile.avatarUrl}
-                              alt={`Avatar de ${profile.displayName}`}
-                              loading="lazy"
-                            />
+                            <button
+                              type="button"
+                              className={styles.avatarPreviewButton}
+                              onClick={() => handleOpenProfileMediaViewer("avatar")}
+                              aria-label={`Ver avatar de ${profile.displayName}`}
+                            >
+                              <img
+                                className={styles.avatarImage}
+                                src={profile.avatarUrl}
+                                alt={`Avatar de ${profile.displayName}`}
+                                style={buildCropImageStyle(profile.avatarCrop)}
+                                loading="lazy"
+                              />
+                            </button>
                           ) : (
                             <div
                               className={styles.avatarInitials}
@@ -1293,6 +1465,14 @@ useEffect(() => {
                                 </a>
                               </li>
                             ) : null}
+                            {profile.email ? (
+                              <li className={styles.metaItem}>
+                                <i className="fa-regular fa-envelope" aria-hidden="true"></i>
+                                <a className={styles.metaLink} href={`mailto:${profile.email}`}>
+                                  {profile.email}
+                                </a>
+                              </li>
+                            ) : null}
                             <li className={styles.metaItem}>
                               <i className="fa-regular fa-calendar" aria-hidden="true"></i>
                               <span>{profile.joined}</span>
@@ -1369,28 +1549,24 @@ useEffect(() => {
                       </div>
                     </div>
                   </header>
-                  <div className={styles.profileTablist} role="tablist" aria-label="Secciones del perfil">
-                    {["posts", "listas"].map((tabId) => {
-                      const isActive = activeTab === tabId;
-                      const label = tabId === "posts" ? "Noticias" : "Listas";
-
-                      return (
-                        <button
-                          key={tabId}
-                          type="button"
-                          role="tab"
-                          aria-selected={isActive}
-                          aria-controls={`profile-panel-${tabId}`}
-                          className={`${styles.profileTabButton} ${
-                            isActive ? styles.profileTabButtonActive : ""
-                          }`.trim()}
-                          onClick={() => handleTabChange(tabId)}
-                        >
-                          {label}
-                        </button>
-                      );
-                    })}
-                  </div>
+                  <TabsNav
+                    ariaLabel="Secciones del perfil"
+                    variant="menu-panel"
+                    tabs={[
+                      {
+                        id: "posts",
+                        label: "Noticias",
+                        ariaControls: "profile-panel-posts",
+                      },
+                      {
+                        id: "listas",
+                        label: "Listas",
+                        ariaControls: "profile-panel-listas",
+                      },
+                    ]}
+                    activeTab={activeTab}
+                    onTabChange={(tabId) => handleTabChange(tabId)}
+                  />
                   <div className={styles.timelineSection}>
                     {activeTab === "posts" ? (
                       <section
@@ -1559,6 +1735,7 @@ useEffect(() => {
                               src={currentCoverPreview}
                               alt="Previsualización del banner"
                               className={styles.modalCoverImage}
+                              style={buildCropImageStyle(editableProfile.coverCrop)}
                             />
                           ) : null}
                           <button
@@ -1597,6 +1774,7 @@ useEffect(() => {
                               src={currentAvatarPreview}
                               alt="Previsualización del avatar"
                               className={styles.avatarImage}
+                              style={buildCropImageStyle(editableProfile.avatarCrop)}
                             />
                           ) : (
                             <div className={styles.avatarInitials} aria-hidden="true">
@@ -1670,6 +1848,17 @@ useEffect(() => {
                       value={editableProfile.website}
                       onChange={(e) =>
                         setEditableProfile({ ...editableProfile, website: e.target.value })
+                      }
+                    />
+                  </label>
+
+                  <label className={modalStyles.modalField}>
+                    <span>Correo</span>
+                    <input
+                      type="email"
+                      value={editableProfile.email}
+                      onChange={(e) =>
+                        setEditableProfile({ ...editableProfile, email: e.target.value })
                       }
                     />
                   </label>
@@ -1801,6 +1990,30 @@ useEffect(() => {
           )}
         </div>
       </div>
+      {profileCropModal ? (
+        <MediaCropModal
+          isOpen={Boolean(profileCropModal)}
+          previewUrl={profileCropModal.previewUrl}
+          name={profileCropModal.name}
+          aspectOptions={profileCropModal.aspectOptions}
+          autoOption={profileCropModal.autoOption}
+          initialCrop={profileCropModal.initialCrop}
+          selectionShape={profileCropModal.selectionShape}
+          onConfirm={handleConfirmProfileCrop}
+          onClose={handleCloseProfileCropModal}
+        />
+      ) : null}
+      {profileMediaViewer && profileViewerPost ? (
+        <PostMediaViewer
+          post={profileViewerPost}
+          mediaItems={profileViewerMediaItems}
+          activeIndex={0}
+          showComments={false}
+          allowNavigation={false}
+          allowCommentsToggle={false}
+          onClose={handleCloseProfileMediaViewer}
+        />
+      ) : null}
       <ConfirmationDialog
         isOpen={isEditCloseConfirmOpen}
         title="Descartar cambios"

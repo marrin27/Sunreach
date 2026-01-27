@@ -12,6 +12,7 @@ import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css"
 import styles from "./Explore.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
+import { TabsNav } from "../../components/TabsNav";
 import SearchResultsView from "./SearchResults";
 import {
   communityVoices,
@@ -669,29 +670,13 @@ export default function ExplorePage({
                     ) : null}
                   </form>
 
-                  <div
-                    className={styles.tablist}
-                    role="tablist"
-                    aria-label="Secciones de exploración"
-                  >
-                    {exploreTabs.map((tab) => {
-                      const isActive = tab.id === activeTab;
-                      return (
-                        <button
-                          key={tab.id}
-                          type="button"
-                          role="tab"
-                          aria-selected={isActive}
-                          className={`${styles.tabButton} ${
-                            isActive ? styles.tabButtonActive : ""
-                          }`.trim()}
-                          onClick={() => handleSelectTab(tab.id)}
-                        >
-                          {tab.label}
-                        </button>
-                      );
-                    })}
-                  </div>
+                  <TabsNav
+                    ariaLabel="Secciones de exploración"
+                    variant="menu-line"
+                    tabs={exploreTabs}
+                    activeTab={activeTab}
+                    onTabChange={(tabId) => handleSelectTab(tabId)}
+                  />
                 </div>
 
                 <div className={styles.timeline}>
