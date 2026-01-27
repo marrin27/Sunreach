@@ -69,6 +69,10 @@
   touch-action: none;
 }
 
+.cropSelectionCircle {
+  border-radius: 50%;
+}
+
 .cropSelection:active {
   cursor: grabbing;
 }

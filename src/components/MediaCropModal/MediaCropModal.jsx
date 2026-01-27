@@ -29,6 +29,7 @@ export default function MediaCropModal({
   aspectOptions = [],
   autoOption = null,
   initialCrop = null,
+  selectionShape = "rect",
   title = "Seleccionar recorte",
   onConfirm,
   onClose,
@@ -264,7 +265,9 @@ export default function MediaCropModal({
               />
               {cropEditorState ? (
                 <div
-                  className={styles.cropSelection}
+                  className={`${styles.cropSelection} ${
+                    selectionShape === "circle" ? styles.cropSelectionCircle : ""
+                  }`.trim()}
                   style={{
                     left: `${cropEditorState.rect.x * 100}%`,
                     top: `${cropEditorState.rect.y * 100}%`,

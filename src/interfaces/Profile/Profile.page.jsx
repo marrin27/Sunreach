@@ -551,6 +551,7 @@ useEffect(() => {
   const handleOpenProfileCropModal = useCallback((type, previewUrl, name, file) => {
     const aspectOptions = type === "avatar" ? AVATAR_CROP_OPTIONS : COVER_CROP_OPTIONS;
     const autoOption = aspectOptions[0] ?? null;
+    const selectionShape = type === "avatar" ? "circle" : "rect";
 
     setProfileCropModal({
       type,
@@ -559,6 +560,7 @@ useEffect(() => {
       file,
       aspectOptions,
       autoOption,
+      selectionShape,
       initialCrop: null,
     });
   }, []);
@@ -1995,6 +1997,7 @@ useEffect(() => {
           aspectOptions={profileCropModal.aspectOptions}
           autoOption={profileCropModal.autoOption}
           initialCrop={profileCropModal.initialCrop}
+          selectionShape={profileCropModal.selectionShape}
           onConfirm={handleConfirmProfileCrop}
           onClose={handleCloseProfileCropModal}
         />
