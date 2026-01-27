@@ -1,26 +1,83 @@
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import IconButton from "../IconButton";
 import ConfirmationDialog from "../ConfirmationDialog";
 import styles from "./MediaCropModal.module.css";
 
-const buildDefaultCropState = ({ autoOption }) => ({
-  aspectId: autoOption?.id ?? "original",
-  aspectRatio: autoOption?.ratio ?? null,
-  zoom: 1,
-  rect: {
-    x: 0,
-    y: 0,
-    width: 1,
-    height: 1,
-  },
-});
+/**
+ * Cropper REAL (estilo Instagram):
+ * - El FRAME (recorte) es fijo.
+ * - Tú mueves (PAN) la imagen por debajo.
+ * - Haces zoom sobre la imagen.
+ * - La imagen SIEMPRE cubre el frame (sin huecos).
+ * - Devuelve crop en píxeles reales (cropPx) de la imagen original.
+ */
+
+function computeFramePx(stageW, stageH, ratio /* width/height o null */) {
+  if (!ratio) return { x: 0, y: 0, w: stageW, h: stageH };
+
+  const stageRatio = stageW / stageH;
+  let w, h;
+
+  if (stageRatio > ratio) {
+    // limitamos por altura
+    h = stageH;
+    w = h * ratio;
+  } else {
+    // limitamos por ancho
+    w = stageW;
+    h = w / ratio;
+  }
+
+  return {
+    x: (stageW - w) / 2,
+    y: (stageH - h) / 2,
+    w,
+    h,
+  };
+}
+
+function computeBaseContainSize(stageW, stageH, naturalW, naturalH) {
+  const scale = Math.min(stageW / naturalW, stageH / naturalH);
+  return {
+    baseW: naturalW * scale,
+    baseH: naturalH * scale,
+  };
+}
+
+function clampPan({ pan, frame, stageW, stageH, baseW, baseH, zoom }) {
+  // Imagen (display) size
+  const dispW = baseW * zoom;
+  const dispH = baseH * zoom;
+
+  // Centro del stage
+  const stageCx = stageW / 2;
+  const stageCy = stageH / 2;
+
+  // Top-left de imagen si pan=0
+  // imgLeft = (centerX - dispW/2) + pan.x
+  // imgTop  = (centerY - dispH/2) + pan.y
+  //
+  // Condición "sin huecos" dentro del frame:
+  // imgLeft <= frame.x
+  // imgRight >= frame.x + frame.w
+  // => pan.x en [minX, maxX]
+  const minX = (frame.x + frame.w) - (stageCx + dispW / 2);
+  const maxX = frame.x - (stageCx - dispW / 2);
+
+  const minY = (frame.y + frame.h) - (stageCy + dispH / 2);
+  const maxY = frame.y - (stageCy - dispH / 2);
+
+  return {
+    x: Math.min(Math.max(pan.x, minX), maxX),
+    y: Math.min(Math.max(pan.y, minY), maxY),
+  };
+}
+
+function computeMinZoom({ frameW, frameH, baseW, baseH }) {
+  // Necesitamos que baseW*zoom >= frameW y baseH*zoom >= frameH
+  return Math.max(frameW / baseW, frameH / baseH, 1);
+}
 
 export default function MediaCropModal({
   isOpen,
@@ -28,189 +85,211 @@ export default function MediaCropModal({
   name,
   aspectOptions = [],
   autoOption = null,
-  initialCrop = null,
+  initialCrop = null, // lo ignoramos a propósito: tu modelo anterior no era un cropper real
   selectionShape = "rect",
   title = "Seleccionar recorte",
   onConfirm,
   onClose,
 }) {
-  const [cropEditorState, setCropEditorState] = useState(null);
   const [isCloseConfirmOpen, setIsCloseConfirmOpen] = useState(false);
-  const cropContainerRef = useRef(null);
-  const cropDragStateRef = useRef(null);
+
+  const stageRef = useRef(null);
+  const imgRef = useRef(null);
+  const dragRef = useRef(null);
 
   const resolvedAutoOption = useMemo(
     () => autoOption ?? aspectOptions[0] ?? null,
     [aspectOptions, autoOption]
   );
 
-  const computeCenteredCrop = useCallback((ratio) => {
-    const rect = cropContainerRef.current?.getBoundingClientRect();
-    if (!rect || !ratio) {
-      return {
-        x: 0,
-        y: 0,
-        width: 1,
-        height: 1,
-      };
-    }
+  // Estado del cropper real
+  const [state, setState] = useState(null);
+  // state = {
+  //   aspectId, aspectRatio,
+  //   stageW, stageH,
+  //   frame: {x,y,w,h}, // px
+  //   img: { naturalW, naturalH, baseW, baseH }, // base=contain a zoom=1
+  //   zoom, minZoom,
+  //   pan: {x,y} // px
+  // }
 
-    const containerRatio = rect.width / rect.height;
-    let width = 1;
-    let height = 1;
+  // Inicializa cuando abre + cuando la imagen carga
+  const init = useCallback(() => {
+    const stageEl = stageRef.current;
+    const imgEl = imgRef.current;
+    if (!stageEl || !imgEl) return;
 
-    if (containerRatio > ratio) {
-      width = ratio / containerRatio;
-      height = 1;
-    } else {
-      width = 1;
-      height = containerRatio / ratio;
-    }
+    const stageRect = stageEl.getBoundingClientRect();
+    const stageW = stageRect.width || 1;
+    const stageH = stageRect.height || 1;
 
-    return {
-      x: (1 - width) / 2,
-      y: (1 - height) / 2,
-      width,
-      height,
-    };
-  }, []);
+    const naturalW = imgEl.naturalWidth || 1;
+    const naturalH = imgEl.naturalHeight || 1;
 
-  useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
+    const ratio = resolvedAutoOption?.ratio ?? null;
+    const frame = computeFramePx(stageW, stageH, ratio);
 
-    const defaultCropState = buildDefaultCropState({ autoOption: resolvedAutoOption });
-    setCropEditorState(initialCrop ? { ...initialCrop } : defaultCropState);
-    setIsCloseConfirmOpen(false);
-  }, [initialCrop, isOpen, resolvedAutoOption]);
+    const { baseW, baseH } = computeBaseContainSize(stageW, stageH, naturalW, naturalH);
 
-  useEffect(() => {
-    if (!isOpen || !cropEditorState?.aspectRatio) {
-      return;
-    }
-
-    if (cropEditorState.rect.width !== 1 || cropEditorState.rect.height !== 1) {
-      return;
-    }
-
-    const frame = requestAnimationFrame(() => {
-      setCropEditorState((previous) => {
-        if (!previous?.aspectRatio) {
-          return previous;
-        }
-        if (previous.rect.width !== 1 || previous.rect.height !== 1) {
-          return previous;
-        }
-
-        return {
-          ...previous,
-          rect: computeCenteredCrop(previous.aspectRatio),
-        };
-      });
+    const minZoom = computeMinZoom({
+      frameW: frame.w,
+      frameH: frame.h,
+      baseW,
+      baseH,
     });
 
-    return () => cancelAnimationFrame(frame);
-  }, [computeCenteredCrop, cropEditorState, isOpen]);
+    // Empezamos centrados (pan=0) pero clamp por si minZoom>1
+    const zoom = minZoom;
+    const pan = clampPan({
+      pan: { x: 0, y: 0 },
+      frame,
+      stageW,
+      stageH,
+      baseW,
+      baseH,
+      zoom,
+    });
+
+    setState({
+      aspectId: resolvedAutoOption?.id ?? "original",
+      aspectRatio: ratio,
+      stageW,
+      stageH,
+      frame,
+      img: { naturalW, naturalH, baseW, baseH },
+      zoom,
+      minZoom,
+      pan,
+    });
+  }, [resolvedAutoOption]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    setIsCloseConfirmOpen(false);
+
+    // Espera a que el DOM pinte el modal (para medir stage)
+    const raf = requestAnimationFrame(() => {
+      // Si la imagen ya está en caché, naturalWidth puede estar listo
+      init();
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [isOpen, init]);
+
+  const handleImageLoad = useCallback(() => {
+    if (!isOpen) return;
+    init();
+  }, [init, isOpen]);
 
   const handleSelectCropRatio = useCallback(
     (ratioOption) => {
-      if (!ratioOption) {
-        return;
-      }
+      if (!ratioOption) return;
 
-      setCropEditorState((previous) => {
-        if (!previous) return previous;
+      setState((prev) => {
+        if (!prev) return prev;
+
+        const frame = computeFramePx(prev.stageW, prev.stageH, ratioOption.ratio);
+        const minZoom = computeMinZoom({
+          frameW: frame.w,
+          frameH: frame.h,
+          baseW: prev.img.baseW,
+          baseH: prev.img.baseH,
+        });
+
+        const zoom = Math.max(prev.zoom, minZoom);
+        const pan = clampPan({
+          pan: prev.pan,
+          frame,
+          stageW: prev.stageW,
+          stageH: prev.stageH,
+          baseW: prev.img.baseW,
+          baseH: prev.img.baseH,
+          zoom,
+        });
+
         return {
-          ...previous,
+          ...prev,
           aspectId: ratioOption.id,
           aspectRatio: ratioOption.ratio,
-          rect: computeCenteredCrop(ratioOption.ratio),
+          frame,
+          minZoom,
+          zoom,
+          pan,
         };
       });
     },
-    [computeCenteredCrop]
+    []
   );
 
   const handleResetCrop = useCallback(() => {
-    setCropEditorState(buildDefaultCropState({ autoOption: resolvedAutoOption }));
-  }, [resolvedAutoOption]);
+    // reset = ratio auto/original + recenter
+    init();
+  }, [init]);
 
-  const handleCropPointerDown = useCallback(
-    (event) => {
-      if (!cropEditorState) {
-        return;
-      }
-
-      event.preventDefault();
-      const rect = cropContainerRef.current?.getBoundingClientRect();
-      if (!rect) {
-        return;
-      }
-
-      cropDragStateRef.current = {
-        startX: event.clientX,
-        startY: event.clientY,
-        originX: cropEditorState.rect.x,
-        originY: cropEditorState.rect.y,
-        width: cropEditorState.rect.width,
-        height: cropEditorState.rect.height,
-        zoom: cropEditorState.zoom ?? 1,
-        containerWidth: rect.width,
-        containerHeight: rect.height,
+  // Drag = PAN de la imagen
+  const onStagePointerDown = useCallback(
+    (e) => {
+      if (!state) return;
+      e.preventDefault();
+      dragRef.current = {
+        startX: e.clientX,
+        startY: e.clientY,
+        originPanX: state.pan.x,
+        originPanY: state.pan.y,
       };
-      event.currentTarget.setPointerCapture(event.pointerId);
+      e.currentTarget.setPointerCapture(e.pointerId);
     },
-    [cropEditorState]
+    [state]
   );
 
-  const handleCropPointerMove = useCallback((event) => {
-    const dragState = cropDragStateRef.current;
-    if (!dragState) {
-      return;
+  const onStagePointerMove = useCallback(
+    (e) => {
+      const d = dragRef.current;
+      if (!d || !state) return;
+
+      const dx = e.clientX - d.startX;
+      const dy = e.clientY - d.startY;
+
+      const nextPan = clampPan({
+        pan: { x: d.originPanX + dx, y: d.originPanY + dy },
+        frame: state.frame,
+        stageW: state.stageW,
+        stageH: state.stageH,
+        baseW: state.img.baseW,
+        baseH: state.img.baseH,
+        zoom: state.zoom,
+      });
+
+      setState((prev) => (prev ? { ...prev, pan: nextPan } : prev));
+    },
+    [state]
+  );
+
+  const onStagePointerUp = useCallback((e) => {
+    dragRef.current = null;
+    try {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    } catch {
+      // ignore
     }
-
-    const zoomOverflow = Math.max(0, (dragState.zoom - 1) / 2);
-    const minX = -zoomOverflow;
-    const minY = -zoomOverflow;
-    const maxX = 1 + zoomOverflow - dragState.width;
-    const maxY = 1 + zoomOverflow - dragState.height;
-    const boundedMinX = Math.min(minX, maxX);
-    const boundedMaxX = Math.max(minX, maxX);
-    const boundedMinY = Math.min(minY, maxY);
-    const boundedMaxY = Math.max(minY, maxY);
-    const deltaX = (event.clientX - dragState.startX) / dragState.containerWidth;
-    const deltaY = (event.clientY - dragState.startY) / dragState.containerHeight;
-    const nextX = Math.min(
-      Math.max(dragState.originX + deltaX, boundedMinX),
-      boundedMaxX
-    );
-    const nextY = Math.min(
-      Math.max(dragState.originY + deltaY, boundedMinY),
-      boundedMaxY
-    );
-
-    setCropEditorState((previous) =>
-      previous
-        ? {
-            ...previous,
-            rect: {
-              ...previous.rect,
-              x: nextX,
-              y: nextY,
-            },
-          }
-        : previous
-    );
   }, []);
 
-  const handleCropPointerUp = useCallback((event) => {
-    if (!cropDragStateRef.current) {
-      return;
-    }
+  const setZoom = useCallback((zoomValue) => {
+    setState((prev) => {
+      if (!prev) return prev;
 
-    cropDragStateRef.current = null;
-    event.currentTarget.releasePointerCapture(event.pointerId);
+      const zoom = Math.max(zoomValue, prev.minZoom);
+      const pan = clampPan({
+        pan: prev.pan,
+        frame: prev.frame,
+        stageW: prev.stageW,
+        stageH: prev.stageH,
+        baseW: prev.img.baseW,
+        baseH: prev.img.baseH,
+        zoom,
+      });
+
+      return { ...prev, zoom, pan };
+    });
   }, []);
 
   const handleRequestClose = useCallback(() => {
@@ -227,17 +306,47 @@ export default function MediaCropModal({
   }, []);
 
   const handleConfirmCrop = useCallback(() => {
-    if (!cropEditorState) {
-      return;
-    }
+    if (!state) return;
 
-    onConfirm?.({ ...cropEditorState });
+    const { frame, pan, zoom, stageW, stageH, img } = state;
+
+    const dispW = img.baseW * zoom;
+    const dispH = img.baseH * zoom;
+
+    const stageCx = stageW / 2;
+    const stageCy = stageH / 2;
+
+    // Top-left de imagen en stage (px)
+    const imgLeft = (stageCx - dispW / 2) + pan.x;
+    const imgTop = (stageCy - dispH / 2) + pan.y;
+
+    // Frame -> coords en "base pixels" (zoom=1)
+    const cropBaseX = (frame.x - imgLeft) / zoom;
+    const cropBaseY = (frame.y - imgTop) / zoom;
+    const cropBaseW = frame.w / zoom;
+    const cropBaseH = frame.h / zoom;
+
+    // base -> natural
+    const scale = img.naturalW / img.baseW; // uniforme (contain)
+    const cropPx = {
+      x: Math.round(cropBaseX * scale),
+      y: Math.round(cropBaseY * scale),
+      width: Math.round(cropBaseW * scale),
+      height: Math.round(cropBaseH * scale),
+    };
+
+    onConfirm?.({
+      aspectId: state.aspectId,
+      aspectRatio: state.aspectRatio,
+      zoom: state.zoom,
+      pan: state.pan,
+      cropPx, // ✅ ESTO es el recorte real en píxeles de la imagen original
+    });
+
     onClose?.();
-  }, [cropEditorState, onConfirm, onClose]);
+  }, [state, onConfirm, onClose]);
 
-  if (!isOpen) {
-    return null;
-  }
+  if (!isOpen) return null;
 
   return (
     <>
@@ -247,9 +356,7 @@ export default function MediaCropModal({
           role="dialog"
           aria-modal="true"
           aria-label={title}
-          onClick={(event) => {
-            event.stopPropagation();
-          }}
+          onClick={(event) => event.stopPropagation()}
         >
           <header className={styles.cropModalHeader}>
             <span className={styles.modalTitle}>{title}</span>
@@ -260,36 +367,49 @@ export default function MediaCropModal({
               onClick={handleRequestClose}
             />
           </header>
+
           <div className={styles.cropModalBody}>
-            <div className={styles.cropStage} ref={cropContainerRef}>
+            <div
+              className={styles.cropStage}
+              ref={stageRef}
+              onPointerDown={onStagePointerDown}
+              onPointerMove={onStagePointerMove}
+              onPointerUp={onStagePointerUp}
+            >
               <img
+                ref={imgRef}
                 src={previewUrl}
                 alt={name}
                 className={styles.cropImage}
+                onLoad={handleImageLoad}
+                draggable={false}
                 style={
-                  cropEditorState?.zoom
-                    ? { transform: `scale(${cropEditorState.zoom})` }
+                  state
+                    ? {
+                        width: `${state.img.baseW}px`,
+                        height: `${state.img.baseH}px`,
+                        transform: `translate(${state.pan.x}px, ${state.pan.y}px) scale(${state.zoom})`,
+                      }
                     : undefined
                 }
-                loading="lazy"
               />
-              {cropEditorState ? (
+
+              {state ? (
                 <div
                   className={`${styles.cropSelection} ${
                     selectionShape === "circle" ? styles.cropSelectionCircle : ""
                   }`.trim()}
                   style={{
-                    left: `${cropEditorState.rect.x * 100}%`,
-                    top: `${cropEditorState.rect.y * 100}%`,
-                    width: `${cropEditorState.rect.width * 100}%`,
-                    height: `${cropEditorState.rect.height * 100}%`,
+                    left: `${state.frame.x}px`,
+                    top: `${state.frame.y}px`,
+                    width: `${state.frame.w}px`,
+                    height: `${state.frame.h}px`,
+                    pointerEvents: "none", // el drag es sobre el stage
                   }}
-                  onPointerDown={handleCropPointerDown}
-                  onPointerMove={handleCropPointerMove}
-                  onPointerUp={handleCropPointerUp}
-                ></div>
+                />
               ) : null}
             </div>
+
             <div className={styles.cropControls}>
               <div className={styles.cropRatioControls}>
                 {aspectOptions.map((option) => (
@@ -297,9 +417,7 @@ export default function MediaCropModal({
                     key={option.id}
                     type="button"
                     className={`${styles.cropControlButton} ${
-                      cropEditorState?.aspectId === option.id
-                        ? styles.cropControlButtonActive
-                        : ""
+                      state?.aspectId === option.id ? styles.cropControlButtonActive : ""
                     }`.trim()}
                     onClick={() => handleSelectCropRatio(option)}
                     title={option.label}
@@ -308,6 +426,7 @@ export default function MediaCropModal({
                     <span className={styles.cropRatioIcon} data-ratio={option.id}></span>
                   </button>
                 ))}
+
                 <button
                   type="button"
                   className={styles.cropControlButton}
@@ -318,28 +437,21 @@ export default function MediaCropModal({
                   <i className="fa-solid fa-rotate-left" aria-hidden="true"></i>
                 </button>
               </div>
+
               <div className={styles.cropZoomControl}>
                 <i className="fa-solid fa-magnifying-glass-minus" aria-hidden="true"></i>
                 <input
                   type="range"
                   min="1"
-                  max="2.5"
-                  step="0.05"
-                  value={cropEditorState?.zoom ?? 1}
-                  onChange={(event) =>
-                    setCropEditorState((previous) =>
-                      previous
-                        ? {
-                            ...previous,
-                            zoom: Number(event.target.value),
-                          }
-                        : previous
-                    )
-                  }
+                  max="3"
+                  step="0.01"
+                  value={state?.zoom ?? 1}
+                  onChange={(event) => setZoom(Number(event.target.value))}
                   aria-label="Zoom de la imagen"
                 />
                 <i className="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
               </div>
+
               <button
                 type="button"
                 className={styles.cropConfirmButton}
@@ -351,6 +463,7 @@ export default function MediaCropModal({
           </div>
         </div>
       </div>
+
       <ConfirmationDialog
         isOpen={isCloseConfirmOpen}
         title="Descartar ajustes"

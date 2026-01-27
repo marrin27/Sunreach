@@ -52,20 +52,27 @@
   overflow: hidden;
   border-radius: 18px;
   background-color: #0f172a;
+
+  touch-action: none;
+  user-select: none;
 }
 
 .cropImage {
-  display: block;
-  width: 100%;
-  height: auto;
+  position: absolute;
+  left: 50%;
+  top: 50%;
   transform-origin: center;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  display: block;
+  max-width: none;
+  max-height: none;
 }
 
 .cropSelection {
   position: absolute;
   border: 2px solid #2563eb;
   border-radius: 12px;
-  cursor: grab;
   touch-action: none;
 }
 
