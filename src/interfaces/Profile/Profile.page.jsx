@@ -15,6 +15,7 @@ import styles from "./Profile.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
+import { PostMediaViewer } from "../../components/PostMediaViewer";
 import AsideSearch from "../../components/AsideSearch";
 import TagChip from "../../components/TagChip";
 import IconButton from "../../components/IconButton";
@@ -111,6 +112,7 @@ export default function ProfilePage({
   const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
   const [activeTab, setActiveTab] = useState(initialActiveTab);
   const [profileCropModal, setProfileCropModal] = useState(null);
+  const [profileMediaViewer, setProfileMediaViewer] = useState(null);
   // Determina si se ha abierto el panel de detalle para condicionar los efectos
   // del scroll y ocultar el timeline cuando la conversación toma el control.
   const isDetailOpen = selectedPostId != null;
@@ -139,6 +141,7 @@ export default function ProfilePage({
 
     return style;
   }, []);
+
 
   useEffect(() => {
     didHydrateSelectedPostRef.current = false;
@@ -176,6 +179,73 @@ useEffect(() => {
     normalizedProfileHandle === CURRENT_PROFILE_HANDLE.toLowerCase();
   const profileInitialFollowing = profile?.isFollowing ?? false;
   const profileNotificationsEnabled = profile?.notificationsEnabled ?? false;
+  const handleOpenProfileMediaViewer = useCallback((type) => {
+    if (!profile) {
+      return;
+    }
+
+    const isAvatar = type === "avatar";
+    const mediaUrl = isAvatar ? profile.avatarUrl : profile.coverImage;
+    if (!mediaUrl) {
+      return;
+    }
+
+    setProfileMediaViewer({
+      type,
+      mediaUrl,
+      alt: isAvatar
+        ? `Avatar de ${profile.displayName}`
+        : profile.coverAlt ?? "Imagen de cabecera del perfil",
+    });
+  }, [profile]);
+
+  const handleCloseProfileMediaViewer = useCallback(() => {
+    setProfileMediaViewer(null);
+  }, []);
+  const profileViewerPost = useMemo(() => {
+    if (!profileMediaViewer || !profile) {
+      return null;
+    }
+
+    return {
+      id: profile.id ?? "profile-media",
+      displayName: profile.displayName ?? "",
+      handle: profile.handle ?? "",
+      initials: profile.initials ?? "",
+      avatarUrl: profile.avatarUrl ?? null,
+      avatarColor: profile.avatarColor ?? null,
+      text: "",
+      postedAt: profile.joined ?? "",
+      media: null,
+      attachments: {
+        media: [],
+        links: [],
+      },
+      comments: [],
+      stats: {
+        replies: 0,
+        retweets: 0,
+        likes: 0,
+        dislikes: 0,
+        views: 0,
+      },
+    };
+  }, [profile, profileMediaViewer]);
+  const profileViewerMediaItems = useMemo(() => {
+    if (!profileMediaViewer) {
+      return [];
+    }
+
+    return [
+      {
+        id: `profile-media-${profileMediaViewer.type}`,
+        type: "image",
+        url: profileMediaViewer.mediaUrl,
+        alt: profileMediaViewer.alt,
+        objectFit: "cover",
+      },
+    ];
+  }, [profileMediaViewer]);
   const reputationValue = Math.min(
     120,
     Math.max(0, Number(profile?.reputation ?? 0))
@@ -1251,26 +1321,40 @@ useEffect(() => {
 
                   <header className={styles.profileHero}>
                     <div className={styles.coverWrapper}>
-                      <img
-                        className={styles.coverImage}
-                        src={profile.coverImage}
-                        alt={profile.coverAlt ?? "Imagen de cabecera del perfil"}
-                        style={buildCropImageStyle(profile.coverCrop)}
-                        loading="lazy"
-                      />
+                      <button
+                        type="button"
+                        className={styles.coverPreviewButton}
+                        onClick={() => handleOpenProfileMediaViewer("cover")}
+                        aria-label="Ver banner en grande"
+                      >
+                        <img
+                          className={styles.coverImage}
+                          src={profile.coverImage}
+                          alt={profile.coverAlt ?? "Imagen de cabecera del perfil"}
+                          style={buildCropImageStyle(profile.coverCrop)}
+                          loading="lazy"
+                        />
+                      </button>
                     </div>
 
                     <div className={styles.profileSummary}>
                       <div className={styles.summaryHeader}>
                         <div className={styles.avatarContainer}>
                           {profile.avatarUrl ? (
-                            <img
-                              className={styles.avatarImage}
-                              src={profile.avatarUrl}
-                              alt={`Avatar de ${profile.displayName}`}
-                              style={buildCropImageStyle(profile.avatarCrop)}
-                              loading="lazy"
-                            />
+                            <button
+                              type="button"
+                              className={styles.avatarPreviewButton}
+                              onClick={() => handleOpenProfileMediaViewer("avatar")}
+                              aria-label={`Ver avatar de ${profile.displayName}`}
+                            >
+                              <img
+                                className={styles.avatarImage}
+                                src={profile.avatarUrl}
+                                alt={`Avatar de ${profile.displayName}`}
+                                style={buildCropImageStyle(profile.avatarCrop)}
+                                loading="lazy"
+                              />
+                            </button>
                           ) : (
                             <div
                               className={styles.avatarInitials}
@@ -1913,6 +1997,17 @@ useEffect(() => {
           initialCrop={profileCropModal.initialCrop}
           onConfirm={handleConfirmProfileCrop}
           onClose={handleCloseProfileCropModal}
+        />
+      ) : null}
+      {profileMediaViewer && profileViewerPost ? (
+        <PostMediaViewer
+          post={profileViewerPost}
+          mediaItems={profileViewerMediaItems}
+          activeIndex={0}
+          showComments={false}
+          allowNavigation={false}
+          allowCommentsToggle={false}
+          onClose={handleCloseProfileMediaViewer}
         />
       ) : null}
       <ConfirmationDialog
