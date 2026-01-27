@@ -22,9 +22,6 @@ const buildDefaultCropState = ({ autoOption }) => ({
   },
 });
 
-const clampValue = (value, minValue, maxValue) =>
-  Math.min(Math.max(value, minValue), maxValue);
-
 export default function MediaCropModal({
   isOpen,
   previewUrl,
@@ -46,27 +43,6 @@ export default function MediaCropModal({
     () => autoOption ?? aspectOptions[0] ?? null,
     [aspectOptions, autoOption]
   );
-
-  const scaleRect = useCallback((rect, scale) => {
-    if (!rect) {
-      return rect;
-    }
-
-    const nextWidth = Math.min(1, rect.width * scale);
-    const nextHeight = Math.min(1, rect.height * scale);
-    const centerX = rect.x + rect.width / 2;
-    const centerY = rect.y + rect.height / 2;
-    const nextX = clampValue(centerX - nextWidth / 2, 0, 1 - nextWidth);
-    const nextY = clampValue(centerY - nextHeight / 2, 0, 1 - nextHeight);
-
-    return {
-      ...rect,
-      x: nextX,
-      y: nextY,
-      width: nextWidth,
-      height: nextHeight,
-    };
-  }, []);
 
   const computeCenteredCrop = useCallback((ratio) => {
     const rect = cropContainerRef.current?.getBoundingClientRect();
@@ -127,17 +103,15 @@ export default function MediaCropModal({
           return previous;
         }
 
-        const zoomScale = previous.zoom ? 1 / previous.zoom : 1;
-        const centeredRect = computeCenteredCrop(previous.aspectRatio);
         return {
           ...previous,
-          rect: scaleRect(centeredRect, zoomScale),
+          rect: computeCenteredCrop(previous.aspectRatio),
         };
       });
     });
 
     return () => cancelAnimationFrame(frame);
-  }, [computeCenteredCrop, cropEditorState, isOpen, scaleRect]);
+  }, [computeCenteredCrop, cropEditorState, isOpen]);
 
   const handleSelectCropRatio = useCallback(
     (ratioOption) => {
@@ -147,17 +121,15 @@ export default function MediaCropModal({
 
       setCropEditorState((previous) => {
         if (!previous) return previous;
-        const zoomScale = previous.zoom ? 1 / previous.zoom : 1;
-        const centeredRect = computeCenteredCrop(ratioOption.ratio);
         return {
           ...previous,
           aspectId: ratioOption.id,
           aspectRatio: ratioOption.ratio,
-          rect: scaleRect(centeredRect, zoomScale),
+          rect: computeCenteredCrop(ratioOption.ratio),
         };
       });
     },
-    [computeCenteredCrop, scaleRect]
+    [computeCenteredCrop]
   );
 
   const handleResetCrop = useCallback(() => {
@@ -347,20 +319,10 @@ export default function MediaCropModal({
                   onChange={(event) =>
                     setCropEditorState((previous) =>
                       previous
-                        ? (() => {
-                            const nextZoom = Number(event.target.value);
-                            if (previous.zoom === nextZoom) {
-                              return previous;
-                            }
-                            const zoomScale = previous.zoom
-                              ? previous.zoom / nextZoom
-                              : 1 / nextZoom;
-                            return {
-                              ...previous,
-                              zoom: nextZoom,
-                              rect: scaleRect(previous.rect, zoomScale),
-                            };
-                          })()
+                        ? {
+                            ...previous,
+                            zoom: Number(event.target.value),
+                          }
                         : previous
                     )
                   }
