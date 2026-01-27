@@ -1,11 +1,11 @@
+import { formatNumber } from "../../shared/utils/date";
+
 export const formatDebateStatus = ({ status, participantCount }) => {
   if (status === "active") {
     const safeCount = Number.isFinite(participantCount) ? participantCount : 0;
     return {
       label: "Activo",
-      detail: safeCount
-        ? `${safeCount.toLocaleString("es-ES")} miembros`
-        : "",
+      detail: safeCount ? `${formatNumber(safeCount)} miembros` : "",
     };
   }
 
