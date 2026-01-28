@@ -95,6 +95,11 @@ const DEBATES_BASE = [
     links: [
       {
         url: "https://www.madrid.es/portal/site/munimadrid",
+        title: "Plan municipal de movilidad 2030",
+        image:
+          "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1400&q=80",
+        imageAlt: "Cruce urbano con semáforos encendidos en la noche.",
+        siteName: "madrid.es",
       },
     ],
   },
@@ -112,6 +117,11 @@ const DEBATES_BASE = [
     links: [
       {
         url: "https://www.un.org/es/waterforlife",
+        title: "Decenio Internacional para la Acción «Agua para la Vida»",
+        image:
+          "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80",
+        imageAlt: "Grifo de agua con gotas en primer plano.",
+        siteName: "un.org",
       },
     ],
   },

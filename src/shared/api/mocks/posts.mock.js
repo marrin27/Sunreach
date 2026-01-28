@@ -315,6 +315,11 @@ export function buildMockPosts(referenceDate = Date.now()) {
       links: [
         {
           url: "https://www.iea.org/reports/world-energy-outlook-2023",
+          title: "World Energy Outlook 2023",
+          image:
+            "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1600&q=80",
+          imageAlt: "Panel solar con cielo al atardecer.",
+          siteName: "iea.org",
         },
       ],
     },
@@ -666,6 +671,11 @@ export function buildMockPosts(referenceDate = Date.now()) {
       links: [
         {
           url: "https://www.ine.es/prensa/cp_vivienda_2024.pdf",
+          title: "Informe de vivienda urbana 2024",
+          image:
+            "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1600&q=80",
+          imageAlt: "Mesa de trabajo con mapas urbanos y reportes.",
+          siteName: "ine.es",
         },
       ],
     },

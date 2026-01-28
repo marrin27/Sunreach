@@ -5,7 +5,7 @@ import styles from "./Post.module.css";
 import TagChip from "../TagChip";
 import { formatAbsoluteTime } from "../../shared/utils/date";
 import { getReputationState } from "../../shared/utils/reputation";
-import { fetchLinkPreviewData, getLinkPreviewData } from "../../shared/utils/links";
+import { getLinkPreviewData } from "../../shared/utils/links";
 import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
@@ -171,44 +171,15 @@ export default function Post({
     return items;
   }, [safePost.attachments?.media, safePost.id, safePost.media, safePost.mediaAlt]);
 
-  const attachmentLinks = useMemo(
-    () => (Array.isArray(safePost.attachments?.links) ? safePost.attachments.links : []),
-    [safePost.attachments?.links]
-  );
-  const [linkPreviews, setLinkPreviews] = useState([]);
+  const linkPreviews = useMemo(() => {
+    if (!Array.isArray(safePost.attachments?.links)) {
+      return [];
+    }
 
-  useEffect(() => {
-    let isActive = true;
-
-    const resolvePreviews = async () => {
-      if (!attachmentLinks.length) {
-        if (isActive) setLinkPreviews([]);
-        return;
-      }
-
-      const results = await Promise.all(
-        attachmentLinks.map(async (link) => {
-          const preview = getLinkPreviewData(link);
-          if (preview?.title || preview?.image) {
-            return preview;
-          }
-          const url = typeof link === "string" ? link : link?.url;
-          if (!url) return null;
-          return fetchLinkPreviewData(url);
-        })
-      );
-
-      if (isActive) {
-        setLinkPreviews(results.filter((item) => item?.title || item?.image));
-      }
-    };
-
-    resolvePreviews();
-
-    return () => {
-      isActive = false;
-    };
-  }, [attachmentLinks]);
+    return safePost.attachments.links
+      .map((link) => getLinkPreviewData(link))
+      .filter(Boolean);
+  }, [safePost.attachments?.links]);
 
   const sharedMediaItems = useMemo(() => {
     const combined = [...mediaItems];
