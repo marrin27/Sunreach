@@ -24,6 +24,7 @@ import { TabsNav } from "../../components/TabsNav";
 import tagChipStyles from "../../components/TagChip/TagChip.module.css";
 import ConfirmationDialog from "../../components/ConfirmationDialog";
 import { formatNumber } from "../../shared/utils/date";
+import { getLinkLabel } from "../../shared/utils/links";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { useUserLists } from "../../shared/contexts/UserListsContext";
 import { LISTS_OVERVIEW } from "../../shared/data/lists";
@@ -1174,11 +1175,14 @@ useEffect(() => {
                       )}
                       {Array.isArray(previewPost.links) && previewPost.links.length > 0 && (
                         <div className={styles.previewLinks}>
-                          {previewPost.links.slice(0, 2).map((link) => (
-                            <span key={link} className={styles.previewLinkItem}>
-                              {link}
-                            </span>
-                          ))}
+                          {previewPost.links.slice(0, 2).map((link) => {
+                            const label = getLinkLabel(link);
+                            return label ? (
+                              <span key={label} className={styles.previewLinkItem}>
+                                {label}
+                              </span>
+                            ) : null;
+                          })}
                         </div>
                       )}
                     </div>
