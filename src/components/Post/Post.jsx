@@ -5,6 +5,7 @@ import styles from "./Post.module.css";
 import TagChip from "../TagChip";
 import { formatAbsoluteTime } from "../../shared/utils/date";
 import { getReputationState } from "../../shared/utils/reputation";
+import { getLinkPreviewData } from "../../shared/utils/links";
 import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
@@ -170,6 +171,16 @@ export default function Post({
     return items;
   }, [safePost.attachments?.media, safePost.id, safePost.media, safePost.mediaAlt]);
 
+  const linkPreviews = useMemo(() => {
+    if (!Array.isArray(safePost.attachments?.links)) {
+      return [];
+    }
+
+    return safePost.attachments.links
+      .map((link) => getLinkPreviewData(link))
+      .filter(Boolean);
+  }, [safePost.attachments?.links]);
+
   const sharedMediaItems = useMemo(() => {
     const combined = [...mediaItems];
 
@@ -282,6 +293,10 @@ export default function Post({
       sharedIndex >= 0 ? sharedIndex : Math.min(Math.max(targetIndex, 0), sharedMediaItems.length - 1);
     setActiveMediaIndex(nextIndex);
     setIsMediaViewerOpen(true);
+  };
+
+  const handleLinkClick = (event) => {
+    event?.stopPropagation();
   };
 
   const handleCloseMediaViewer = () => {
@@ -691,6 +706,34 @@ export default function Post({
               })}
             </div>
           )}
+        </div>
+      ) : null}
+      {linkPreviews.length && !visibleMediaItems.length ? (
+        <div className={styles.linkPreviewList}>
+          {linkPreviews.slice(0, 1).map((link) => (
+            <a
+              key={link.url}
+              href={link.url}
+              className={styles.linkPreviewCard}
+              target="_blank"
+              rel="noreferrer"
+              onClick={handleLinkClick}
+            >
+              {link.image ? (
+                <div className={styles.linkPreviewMedia}>
+                  <img
+                    src={link.image}
+                    alt={link.imageAlt || link.title}
+                    loading="lazy"
+                  />
+                </div>
+              ) : null}
+              <div className={styles.linkPreviewContent}>
+                <span className={styles.linkPreviewDomain}>{link.siteName}</span>
+                <span className={styles.linkPreviewTitle}>{link.title}</span>
+              </div>
+            </a>
+          ))}
         </div>
       ) : null}
       {shouldShowCommunityNote ? (

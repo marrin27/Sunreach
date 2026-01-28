@@ -91,20 +91,15 @@ const DEBATES_BASE = [
     postedAt: "2024-10-05T08:45:00.000Z",
     status: "active",
     participantCount: 186,
-    media: [
-      {
-        url: "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1200&q=80",
-        alt: "Cruce urbano con semáforos encendidos en la noche.",
-      },
-      {
-        url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80",
-        alt: "Tormenta sobre la ciudad con luces de tráfico.",
-      },
-    ],
+    media: [],
     links: [
       {
         url: "https://www.madrid.es/portal/site/munimadrid",
-        label: "Plan municipal de movilidad",
+        title: "Plan municipal de movilidad 2030",
+        image:
+          "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1400&q=80",
+        imageAlt: "Cruce urbano con semáforos encendidos en la noche.",
+        siteName: "madrid.es",
       },
     ],
   },
@@ -118,18 +113,15 @@ const DEBATES_BASE = [
     postedAt: "2024-09-26T13:10:00.000Z",
     status: "inactive",
     participantCount: 0,
-    media: [
-      {
-        type: "video",
-        url: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-        poster:
-          "https://images.unsplash.com/photo-1518459031867-a89b944bffe4?auto=format&fit=crop&w=1200&q=80",
-      },
-    ],
+    media: [],
     links: [
       {
         url: "https://www.un.org/es/waterforlife",
-        label: "Guía de comunicación hídrica",
+        title: "Decenio Internacional para la Acción «Agua para la Vida»",
+        image:
+          "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80",
+        imageAlt: "Grifo de agua con gotas en primer plano.",
+        siteName: "un.org",
       },
     ],
   },

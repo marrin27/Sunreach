@@ -2,11 +2,12 @@ import { useMemo, useState } from "react";
 
 import styles from "./DebateCard.module.css";
 import { formatAbsoluteTime } from "../../shared/utils/date";
-import { formatDebateStatus, formatLinkLabel } from "./DebateCard.data";
+import { formatDebateStatus } from "./DebateCard.data";
 import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import PostActions from "../Post/PostActions/PostActions";
 import { PostMediaViewer } from "../PostMediaViewer";
 import { DebateDetailPanel } from "../DebateDetailPanel";
+import { getLinkPreviewData } from "../../shared/utils/links";
 
 export default function DebateCard({
   debate,
@@ -18,7 +19,14 @@ export default function DebateCard({
     () => (Array.isArray(debate?.media) ? debate.media.filter(Boolean) : []),
     [debate?.media]
   );
-  const links = Array.isArray(debate?.links) ? debate.links.filter(Boolean) : [];
+  const links = useMemo(
+    () => (Array.isArray(debate?.links) ? debate.links.filter(Boolean) : []),
+    [debate?.links]
+  );
+  const linkPreviews = useMemo(
+    () => links.map((link) => getLinkPreviewData(link)).filter(Boolean),
+    [links]
+  );
   const visibleMediaItems = mediaItems.slice(0, 4);
   const mediaGridClassName =
     visibleMediaItems.length > 1
@@ -322,19 +330,30 @@ export default function DebateCard({
             )}
           </div>
         ) : null}
-        {links.length ? (
-          <div className={styles.linkList}>
-            {links.slice(0, 2).map((link) => (
+        {linkPreviews.length && !visibleMediaItems.length ? (
+          <div className={styles.linkPreviewList}>
+            {linkPreviews.slice(0, 1).map((link) => (
               <a
-                key={link.url ?? link.label}
+                key={link.url}
                 href={link.url}
-                className={styles.linkItem}
+                className={styles.linkPreviewCard}
                 target="_blank"
                 rel="noreferrer"
                 onClick={handleLinkClick}
               >
-                <i className="fa-solid fa-link" aria-hidden="true"></i>
-                <span>{formatLinkLabel(link)}</span>
+                {link.image ? (
+                  <div className={styles.linkPreviewMedia}>
+                    <img
+                      src={link.image}
+                      alt={link.imageAlt || link.title}
+                      loading="lazy"
+                    />
+                  </div>
+                ) : null}
+                <div className={styles.linkPreviewContent}>
+                  <span className={styles.linkPreviewDomain}>{link.siteName}</span>
+                  <span className={styles.linkPreviewTitle}>{link.title}</span>
+                </div>
               </a>
             ))}
           </div>
