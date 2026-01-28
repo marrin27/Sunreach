@@ -354,6 +354,71 @@
 }
 
 /* ========================================
+   Community contributions
+   ======================================== */
+.communityNote {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 0 12px;
+  border-top: 1px solid var(--border-color, #e5e7eb);
+}
+
+.communityNoteLabel {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted-text, #657786);
+}
+
+.communityNoteText {
+  margin: 0;
+  color: #0f172a;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.communityNoteAction {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #2563eb;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.communityNoteAction:hover,
+.communityNoteAction:focus-visible {
+  text-decoration: underline;
+}
+
+.communityNoteAction:focus-visible {
+  outline: none;
+}
+
+.communityNoteActionText {
+  color: #2563eb;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.postCardCompact .communityNote {
+  gap: 4px;
+  padding: 8px 0 10px;
+}
+
+.postCardCompact .communityNoteLabel {
+  font-size: 0.68rem;
+}
+
+.postCardCompact .communityNoteText {
+  font-size: 0.9rem;
+}
+
+/* ========================================
    Timestamp & metrics
    ======================================== */
 .postTimestamp {

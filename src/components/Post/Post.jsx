@@ -316,6 +316,17 @@ export default function Post({
     });
   };
 
+  const handleOpenContributions = (event) => {
+    event?.stopPropagation();
+    if (typeof onSelect === "function") {
+      onSelect(safePost);
+      return;
+    }
+    if (typeof onOpenDiscussion === "function") {
+      onOpenDiscussion(safePost);
+    }
+  };
+
   const handleToggleViewerComments = () => {
     setShowViewerComments((current) => !current);
   };
@@ -357,6 +368,20 @@ export default function Post({
     visibleMediaItems.length > 1
       ? styles[`mediaGridCount${Math.min(visibleMediaItems.length, 4)}`]
       : "";
+  const highlightedContribution = useMemo(() => {
+    const comments = Array.isArray(safePost.comments) ? safePost.comments : [];
+    if (!comments.length) return null;
+
+    return comments.reduce((best, comment) => {
+      if (!comment?.text) return best;
+      if (!best) return comment;
+      const bestScore = (best.likes ?? 0) - (best.dislikes ?? 0);
+      const commentScore = (comment.likes ?? 0) - (comment.dislikes ?? 0);
+      return commentScore > bestScore ? comment : best;
+    }, null);
+  }, [safePost.comments]);
+  const canOpenContributions =
+    typeof onSelect === "function" || typeof onOpenDiscussion === "function";
   const reputationState = getReputationState(safePost);
   const reputationToneClass = styles[`reputation${reputationState.status.replace("-", "")}`];
   const shouldShowReputation = showReputation && !safePost?.isPage;
@@ -587,6 +612,23 @@ export default function Post({
                 );
               })}
             </div>
+          )}
+        </div>
+      ) : null}
+      {highlightedContribution ? (
+        <div className={styles.communityNote}>
+          <span className={styles.communityNoteLabel}>Aportación más valorada</span>
+          <p className={styles.communityNoteText}>{highlightedContribution.text}</p>
+          {canOpenContributions ? (
+            <button
+              type="button"
+              className={styles.communityNoteAction}
+              onClick={handleOpenContributions}
+            >
+              Ver más aportaciones
+            </button>
+          ) : (
+            <span className={styles.communityNoteActionText}>Ver más aportaciones</span>
           )}
         </div>
       ) : null}
