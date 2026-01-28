@@ -1,8 +1,24 @@
 import { useEffect } from "react";
 
-const SCROLLABLE_MODES = {
+const SCROLL_MODES = {
   TOP: "top",
+  FREE: "free",
   BOTTOM: "bottom",
+};
+
+const readOffset = (element) => {
+  if (!element) {
+    return 0;
+  }
+
+  const styles = getComputedStyle(element);
+  const directOffset = parseFloat(styles.getPropertyValue("--three-column-aside-offset"));
+  if (Number.isFinite(directOffset)) {
+    return directOffset;
+  }
+
+  const layoutOffset = parseFloat(styles.getPropertyValue("--layout-offset"));
+  return Number.isFinite(layoutOffset) ? layoutOffset : 0;
 };
 
 export default function useParallelAsideScroll({ asideRef, scrollContainerRef }) {
@@ -18,27 +34,70 @@ export default function useParallelAsideScroll({ asideRef, scrollContainerRef })
       return undefined;
     }
 
+    let lastMode = null;
+    let rafId = null;
+
+    const setMode = (mode) => {
+      if (lastMode === mode) {
+        return;
+      }
+      lastMode = mode;
+      aside.dataset.scrollMode = mode;
+    };
+
     const updateScrollMode = () => {
+      const offset = readOffset(aside);
       const availableHeight = scrollRoot.clientHeight;
       const asideHeight = aside.scrollHeight;
-      const nextMode =
-        asideHeight > availableHeight ? SCROLLABLE_MODES.BOTTOM : SCROLLABLE_MODES.TOP;
 
-      if (aside.dataset.scrollMode !== nextMode) {
-        aside.dataset.scrollMode = nextMode;
+      if (asideHeight <= availableHeight) {
+        setMode(SCROLL_MODES.TOP);
+        return;
       }
+
+      const rootRect = scrollRoot.getBoundingClientRect();
+      const asideRect = aside.getBoundingClientRect();
+      const topLimit = rootRect.top + offset;
+      const bottomLimit = rootRect.bottom - offset;
+
+      if (asideRect.bottom <= bottomLimit + 0.5) {
+        setMode(SCROLL_MODES.BOTTOM);
+        return;
+      }
+
+      if (asideRect.top >= topLimit - 0.5) {
+        setMode(SCROLL_MODES.TOP);
+        return;
+      }
+
+      setMode(SCROLL_MODES.FREE);
+    };
+
+    const scheduleUpdate = () => {
+      if (rafId) {
+        return;
+      }
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        updateScrollMode();
+      });
     };
 
     updateScrollMode();
 
-    const resizeObserver = new ResizeObserver(updateScrollMode);
+    const resizeObserver = new ResizeObserver(scheduleUpdate);
     resizeObserver.observe(aside);
     resizeObserver.observe(scrollRoot);
-    window.addEventListener("resize", updateScrollMode);
+    scrollRoot.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
 
     return () => {
       resizeObserver.disconnect();
-      window.removeEventListener("resize", updateScrollMode);
+      scrollRoot.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+      }
     };
   }, [asideRef, scrollContainerRef]);
 }

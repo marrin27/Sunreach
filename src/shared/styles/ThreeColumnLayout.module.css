@@ -39,6 +39,12 @@
   align-self: start;
 }
 
+.threeColumnAside[data-scroll-mode="free"] {
+  position: relative;
+  top: auto;
+  bottom: auto;
+}
+
 .threeColumnAside[data-scroll-mode="bottom"] {
   top: auto;
   bottom: var(--three-column-aside-offset, var(--layout-offset, 8px));
