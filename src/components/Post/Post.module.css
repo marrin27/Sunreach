@@ -359,24 +359,99 @@
 .communityNote {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 10px 0 12px;
-  border-top: 1px solid var(--border-color, #e5e7eb);
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid rgba(37, 99, 235, 0.35);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(219, 234, 254, 0.9), rgba(239, 246, 255, 0.95));
+}
+
+.communityNoteHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.communityNoteIcon {
+  font-size: 1rem;
+  color: #2563eb;
+  margin-top: 2px;
 }
 
 .communityNoteLabel {
-  font-size: 0.74rem;
+  font-size: 0.9rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--muted-text, #657786);
+  color: #1d4ed8;
+  line-height: 1.35;
 }
 
 .communityNoteText {
   margin: 0;
   color: #0f172a;
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   line-height: 1.5;
+}
+
+.communityNoteMedia {
+  display: grid;
+  gap: 8px;
+}
+
+.communityNoteMediaSingle {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.communityNoteMediaGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.communityNoteMediaItem {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+  aspect-ratio: var(--media-aspect-ratio, 16 / 9);
+}
+
+.communityNoteMediaVisual {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.communityNoteLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.communityNoteLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(37, 99, 235, 0.08);
+  color: #1d4ed8;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.communityNoteLink i {
+  font-size: 0.85rem;
+}
+
+.communityNoteLink:hover,
+.communityNoteLink:focus-visible {
+  background: rgba(37, 99, 235, 0.16);
+  text-decoration: underline;
+}
+
+.communityNoteLink:focus-visible {
+  outline: none;
 }
 
 .communityNoteAction {
@@ -385,8 +460,8 @@
   border: none;
   background: none;
   color: #2563eb;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 700;
   cursor: pointer;
 }
 
@@ -401,21 +476,29 @@
 
 .communityNoteActionText {
   color: #2563eb;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 700;
 }
 
 .postCardCompact .communityNote {
-  gap: 4px;
-  padding: 8px 0 10px;
+  gap: 8px;
+  padding: 12px;
 }
 
 .postCardCompact .communityNoteLabel {
-  font-size: 0.68rem;
+  font-size: 0.82rem;
 }
 
 .postCardCompact .communityNoteText {
   font-size: 0.9rem;
+}
+
+.postCardCompact .communityNoteMedia {
+  gap: 6px;
+}
+
+.postCardCompact .communityNoteLink {
+  font-size: 0.82rem;
 }
 
 /* ========================================
