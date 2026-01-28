@@ -307,6 +307,68 @@ export default function Post({
     setIsReputationDialogOpen(false);
   };
 
+  const mapContributionMediaItems = (comment) => {
+    if (!comment) return [];
+
+    const mediaSources = [];
+
+    if (comment.media) {
+      const mediaUrl = typeof comment.media === "string" ? comment.media : comment.media.url;
+      if (mediaUrl) {
+        mediaSources.push({
+          id: `${comment.id ?? "comment"}-media-main`,
+          url: mediaUrl,
+          alt: comment.media?.alt ?? "Contenido relacionado con la aportación",
+          type: comment.media?.type ?? "image",
+          poster: comment.media?.poster ?? comment.media?.thumbnail ?? comment.media?.previewUrl,
+          aspectRatio: comment.media?.aspectRatio ?? null,
+          objectFit: comment.media?.objectFit ?? null,
+        });
+      }
+    }
+
+    if (Array.isArray(comment.attachments?.media)) {
+      comment.attachments.media.forEach((item, index) => {
+        const url =
+          (typeof item === "string" && item) ||
+          item?.url ||
+          item?.previewUrl ||
+          item?.src ||
+          item?.thumbnail;
+
+        if (!url) return;
+
+        mediaSources.push({
+          id: item?.id ?? `${comment.id ?? "comment"}-attachment-${index}`,
+          url,
+          alt: item?.alt ?? "Contenido relacionado con la aportación",
+          type: item?.type ?? "image",
+          poster: item?.poster ?? item?.thumbnail ?? item?.previewUrl,
+          aspectRatio: item?.aspectRatio ?? null,
+          objectFit: item?.objectFit ?? null,
+        });
+      });
+    }
+
+    return mediaSources;
+  };
+
+  const formatContributionLinkLabel = (link) => {
+    if (!link) return "Enlace";
+    if (typeof link === "string") return link;
+    if (link.label) return link.label;
+    if (link.title) return link.title;
+    if (link.url) {
+      try {
+        const url = new URL(link.url);
+        return url.hostname.replace("www.", "");
+      } catch (error) {
+        return link.url;
+      }
+    }
+    return "Enlace";
+  };
+
   const handleNavigateMedia = (direction) => {
     setActiveMediaIndex((current) => {
       if (!sharedMediaItems.length) return current;
@@ -314,6 +376,17 @@ export default function Post({
         (current + direction + sharedMediaItems.length) % sharedMediaItems.length;
       return nextIndex;
     });
+  };
+
+  const handleOpenContributions = (event) => {
+    event?.stopPropagation();
+    if (typeof onOpenDiscussion === "function") {
+      onOpenDiscussion(safePost);
+      return;
+    }
+    if (typeof onSelect === "function") {
+      onSelect(safePost);
+    }
   };
 
   const handleToggleViewerComments = () => {
@@ -357,7 +430,37 @@ export default function Post({
     visibleMediaItems.length > 1
       ? styles[`mediaGridCount${Math.min(visibleMediaItems.length, 4)}`]
       : "";
+  const highlightedContribution = useMemo(() => {
+    const comments = Array.isArray(safePost.comments)
+      ? safePost.comments.filter((comment) => comment?.mode === "discursion")
+      : [];
+    if (!comments.length) return null;
+
+    return comments.reduce((best, comment) => {
+      if (!comment?.text) return best;
+      if (!best) return comment;
+      const bestScore = (best.likes ?? 0) - (best.dislikes ?? 0);
+      const commentScore = (comment.likes ?? 0) - (comment.dislikes ?? 0);
+      return commentScore > bestScore ? comment : best;
+    }, null);
+  }, [safePost.comments]);
+  const highlightedContributionMedia = useMemo(
+    () => mapContributionMediaItems(highlightedContribution),
+    [highlightedContribution]
+  );
+  const highlightedContributionLinks = useMemo(() => {
+    if (!highlightedContribution) return [];
+    if (Array.isArray(highlightedContribution.attachments?.links)) {
+      return highlightedContribution.attachments.links.filter(Boolean);
+    }
+    return [];
+  }, [highlightedContribution]);
+  const canOpenContributions =
+    typeof onSelect === "function" || typeof onOpenDiscussion === "function";
   const reputationState = getReputationState(safePost);
+  const shouldShowCommunityNote =
+    highlightedContribution &&
+    (reputationState.status === "dudosa" || reputationState.status === "falsa");
   const reputationToneClass = styles[`reputation${reputationState.status.replace("-", "")}`];
   const shouldShowReputation = showReputation && !safePost?.isPage;
   const reputationIconClassName = [
@@ -587,6 +690,91 @@ export default function Post({
                 );
               })}
             </div>
+          )}
+        </div>
+      ) : null}
+      {shouldShowCommunityNote ? (
+        <div className={styles.communityNote}>
+          <div className={styles.communityNoteHeader}>
+            <i
+              className={`fa-solid fa-circle-info ${styles.communityNoteIcon}`}
+              aria-hidden="true"
+            ></i>
+            <span className={styles.communityNoteLabel}>
+              Los lectores añadieron contexto que tal vez deberías conocer
+            </span>
+          </div>
+          <p className={styles.communityNoteText}>{highlightedContribution.text}</p>
+          {highlightedContributionMedia.length ? (
+            <div
+              className={`${styles.communityNoteMedia} ${
+                highlightedContributionMedia.length > 1
+                  ? styles.communityNoteMediaGrid
+                  : styles.communityNoteMediaSingle
+              }`.trim()}
+            >
+              {highlightedContributionMedia.map((item) => (
+                <figure
+                  key={item.id ?? item.url}
+                  className={styles.communityNoteMediaItem}
+                  style={
+                    item.aspectRatio
+                      ? { "--media-aspect-ratio": item.aspectRatio }
+                      : undefined
+                  }
+                >
+                  {item.type === "video" ? (
+                    <video
+                      src={item.url}
+                      className={styles.communityNoteMediaVisual}
+                      style={item.objectFit ? { objectFit: item.objectFit } : undefined}
+                      controls
+                      playsInline
+                      muted
+                    ></video>
+                  ) : (
+                    <img
+                      src={item.url}
+                      alt={item.alt ?? "Contenido relacionado con la aportación"}
+                      className={styles.communityNoteMediaVisual}
+                      style={item.objectFit ? { objectFit: item.objectFit } : undefined}
+                      loading="lazy"
+                    />
+                  )}
+                </figure>
+              ))}
+            </div>
+          ) : null}
+          {highlightedContributionLinks.length ? (
+            <div className={styles.communityNoteLinks}>
+              {highlightedContributionLinks.map((link) => {
+                const url = typeof link === "string" ? link : link?.url;
+                if (!url) return null;
+                return (
+                  <a
+                    key={url}
+                    href={url}
+                    className={styles.communityNoteLink}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <i className="fa-solid fa-link" aria-hidden="true"></i>
+                    <span>{formatContributionLinkLabel(link)}</span>
+                  </a>
+                );
+              })}
+            </div>
+          ) : null}
+          {canOpenContributions ? (
+            <button
+              type="button"
+              className={styles.communityNoteAction}
+              onClick={handleOpenContributions}
+            >
+              Ver más aportaciones
+            </button>
+          ) : (
+            <span className={styles.communityNoteActionText}>Ver más aportaciones</span>
           )}
         </div>
       ) : null}
