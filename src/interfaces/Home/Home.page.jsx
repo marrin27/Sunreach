@@ -624,6 +624,10 @@ export default function HomePage({
             className={`${threeColumnStyles.threeColumnAside} ${styles.asideRail}`.trim()}
             aria-label="Panel de contexto"
           >
+            <div
+              className={threeColumnStyles.threeColumnAsideInner}
+              data-aside-inner
+            >
             <AsideSearch
               className={styles.asideSearch}
               onSubmit={handleAsideSearchSubmit}
@@ -647,7 +651,7 @@ export default function HomePage({
                 handleProfileOpen(resolvedProfile ?? item);
               }}
             />
-
+            </div>
           </aside>
         </div>
       </div>
