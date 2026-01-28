@@ -576,55 +576,60 @@ export default function SiguiendoPage({
             className={`${threeColumnStyles.threeColumnAside} ${styles.asideRail}`.trim()}
             aria-label="Contexto de tus suscripciones"
           >
-            <AsideSearch
-              className={styles.asideSearch}
-              onSubmit={handleAsideSearchSubmit}
-            />
-            {/* Panel de tendencias lateral coherente con el diseño original. */}
-            <TrendPanel
-              title="Tendencias relacionadas"
-              titleId="following-trends-title"
-              items={topExploreTrends}
-              onAction={() => handleNavigate("Explorar")}
-            />
+            <div
+              className={threeColumnStyles.threeColumnAsideInner}
+              data-aside-inner
+            >
+              <AsideSearch
+                className={styles.asideSearch}
+                onSubmit={handleAsideSearchSubmit}
+              />
+              {/* Panel de tendencias lateral coherente con el diseño original. */}
+              <TrendPanel
+                title="Tendencias relacionadas"
+                titleId="following-trends-title"
+                items={topExploreTrends}
+                onAction={() => handleNavigate("Explorar")}
+              />
 
-            <section className={styles.insightCard} aria-labelledby="following-suggestions-title">
-              <div className={styles.insightHeader}>
-                <h2 id="following-suggestions-title" className={styles.insightTitle}>
-                  Sugerencias para seguir
-                </h2>
-                <button
-                  type="button"
-                  className={styles.insightLink}
-                  onClick={() => handleNavigate("Explorar")}
-                >
-                  Explorar fuentes
-                  <i className="fa-solid fa-users" aria-hidden="true"></i>
-                </button>
-              </div>
-              <div className={styles.suggestionList}>
-                {FOLLOWING_SUGGESTIONS.map((suggestion) => (
+              <section className={styles.insightCard} aria-labelledby="following-suggestions-title">
+                <div className={styles.insightHeader}>
+                  <h2 id="following-suggestions-title" className={styles.insightTitle}>
+                    Sugerencias para seguir
+                  </h2>
                   <button
-                    key={suggestion.id}
                     type="button"
-                    className={styles.suggestionItem}
-                    onClick={() => handleOpenProfile(suggestion)}
-                    aria-label={`Abrir perfil de ${suggestion.displayName}`}
-                    style={{ "--avatar-color": suggestion.avatarColor }}
+                    className={styles.insightLink}
+                    onClick={() => handleNavigate("Explorar")}
                   >
-                    <span className={styles.suggestionAvatar} aria-hidden="true">
-                      {suggestion.initials}
-                    </span>
-                    <div className={styles.suggestionMeta}>
-                      <span className={styles.suggestionName}>{suggestion.displayName}</span>
-                      <span className={styles.suggestionHandle}>{suggestion.handle}</span>
-                      <span className={styles.suggestionReason}>{suggestion.reason}</span>
-                    </div>
-                    <span className={styles.suggestionAction}>Abrir ficha</span>
+                    Explorar fuentes
+                    <i className="fa-solid fa-users" aria-hidden="true"></i>
                   </button>
-                ))}
-              </div>
-            </section>
+                </div>
+                <div className={styles.suggestionList}>
+                  {FOLLOWING_SUGGESTIONS.map((suggestion) => (
+                    <button
+                      key={suggestion.id}
+                      type="button"
+                      className={styles.suggestionItem}
+                      onClick={() => handleOpenProfile(suggestion)}
+                      aria-label={`Abrir perfil de ${suggestion.displayName}`}
+                      style={{ "--avatar-color": suggestion.avatarColor }}
+                    >
+                      <span className={styles.suggestionAvatar} aria-hidden="true">
+                        {suggestion.initials}
+                      </span>
+                      <div className={styles.suggestionMeta}>
+                        <span className={styles.suggestionName}>{suggestion.displayName}</span>
+                        <span className={styles.suggestionHandle}>{suggestion.handle}</span>
+                        <span className={styles.suggestionReason}>{suggestion.reason}</span>
+                      </div>
+                      <span className={styles.suggestionAction}>Abrir ficha</span>
+                    </button>
+                  ))}
+                </div>
+              </section>
+            </div>
           </aside>
         </div>
       </div>

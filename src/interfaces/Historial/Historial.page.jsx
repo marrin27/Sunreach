@@ -491,23 +491,28 @@ export default function HistorialPage({
             className={`${threeColumnStyles.threeColumnAside} ${styles.asideRail}`.trim()}
             aria-label="Panel de contexto"
           >
-            <AsideSearch className={styles.asideSearch} onSubmit={handleAsideSearchSubmit} />
-            <TrendPanel
-              title="Tendencias que sigues"
-              titleId="history-trends-title"
-              items={topExploreTrends}
-              onAction={() => handleNavigate("Explorar")}
-            />
+            <div
+              className={threeColumnStyles.threeColumnAsideInner}
+              data-aside-inner
+            >
+              <AsideSearch className={styles.asideSearch} onSubmit={handleAsideSearchSubmit} />
+              <TrendPanel
+                title="Tendencias que sigues"
+                titleId="history-trends-title"
+                items={topExploreTrends}
+                onAction={() => handleNavigate("Explorar")}
+              />
 
-            <FeaturedSourcesPanel
-              title="Fuentes que te mantienen al día"
-              titleId="history-featured-sources"
-              items={historySources}
-              headerActionLabel="Gestionar listas"
-              headerActionIcon="fa-solid fa-list-check"
-              onHeaderAction={() => handleNavigate("Listas")}
-              onItemClick={handleOpenProfile}
-            />
+              <FeaturedSourcesPanel
+                title="Fuentes que te mantienen al día"
+                titleId="history-featured-sources"
+                items={historySources}
+                headerActionLabel="Gestionar listas"
+                headerActionIcon="fa-solid fa-list-check"
+                onHeaderAction={() => handleNavigate("Listas")}
+                onItemClick={handleOpenProfile}
+              />
+            </div>
           </aside>
         </div>
       </div>
