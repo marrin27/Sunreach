@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import styles from "./DebateCard.module.css";
 import { formatAbsoluteTime } from "../../shared/utils/date";
@@ -7,7 +7,7 @@ import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import PostActions from "../Post/PostActions/PostActions";
 import { PostMediaViewer } from "../PostMediaViewer";
 import { DebateDetailPanel } from "../DebateDetailPanel";
-import { getLinkPreviewData } from "../../shared/utils/links";
+import { fetchLinkPreviewData, getLinkPreviewData } from "../../shared/utils/links";
 
 export default function DebateCard({
   debate,
@@ -23,10 +23,40 @@ export default function DebateCard({
     () => (Array.isArray(debate?.links) ? debate.links.filter(Boolean) : []),
     [debate?.links]
   );
-  const linkPreviews = useMemo(
-    () => links.map((link) => getLinkPreviewData(link)).filter(Boolean),
-    [links]
-  );
+  const [linkPreviews, setLinkPreviews] = useState([]);
+
+  useEffect(() => {
+    let isActive = true;
+
+    const resolvePreviews = async () => {
+      if (!links.length) {
+        if (isActive) setLinkPreviews([]);
+        return;
+      }
+
+      const results = await Promise.all(
+        links.map(async (link) => {
+          const preview = getLinkPreviewData(link);
+          if (preview?.title || preview?.image) {
+            return preview;
+          }
+          const url = typeof link === "string" ? link : link?.url;
+          if (!url) return null;
+          return fetchLinkPreviewData(url);
+        })
+      );
+
+      if (isActive) {
+        setLinkPreviews(results.filter((item) => item?.title || item?.image));
+      }
+    };
+
+    resolvePreviews();
+
+    return () => {
+      isActive = false;
+    };
+  }, [links]);
   const visibleMediaItems = mediaItems.slice(0, 4);
   const mediaGridClassName =
     visibleMediaItems.length > 1
