@@ -66,8 +66,7 @@ export function buildMockPosts(referenceDate = Date.now()) {
     postedAt: minutesAgo(95),
     text:
       "🚨 Actualización | La cumbre energética en Bruselas termina con un preacuerdo para limitar el precio del gas destinado a generación eléctrica. Los negociadores aseguran que habrá revisión trimestral y cláusula de emergencia para invierno.",
-    media:
-      "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80",
+    media: null,
     stats: { replies: 143, retweets: 321, likes: 1284, dislikes: 37, views: 98200 },
     comments: [
       {
@@ -312,26 +311,11 @@ export function buildMockPosts(referenceDate = Date.now()) {
       },
     ],
     attachments: {
-      media: [
-        {
-          id: "1-img-1",
-          type: "image",
-          url: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80",
-          alt: "Paneles solares al atardecer",
-        },
-        {
-          id: "1-img-2",
-          type: "image",
-          url: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80",
-          alt: "Vista aérea de redes eléctricas",
-        },
-      ],
+      media: [],
       links: [
         {
           url: "https://www.iea.org/reports/world-energy-outlook-2023",
           title: "World Energy Outlook 2023",
-          description:
-            "Análisis global con escenarios de precios energéticos, inversión en renovables y seguridad de suministro.",
           image:
             "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1600&q=80",
           imageAlt: "Panel solar con cielo al atardecer.",
@@ -688,8 +672,6 @@ export function buildMockPosts(referenceDate = Date.now()) {
         {
           url: "https://www.ine.es/prensa/cp_vivienda_2024.pdf",
           title: "Informe de vivienda urbana 2024",
-          description:
-            "Resumen oficial con indicadores de presión turística, licencias y evolución de rentas por distrito.",
           image:
             "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1600&q=80",
           imageAlt: "Mesa de trabajo con mapas urbanos y reportes.",

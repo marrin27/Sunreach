@@ -330,7 +330,7 @@ export default function DebateCard({
             )}
           </div>
         ) : null}
-        {linkPreviews.length ? (
+        {linkPreviews.length && !visibleMediaItems.length ? (
           <div className={styles.linkPreviewList}>
             {linkPreviews.slice(0, 1).map((link) => (
               <a
@@ -353,11 +353,6 @@ export default function DebateCard({
                 <div className={styles.linkPreviewContent}>
                   <span className={styles.linkPreviewDomain}>{link.siteName}</span>
                   <span className={styles.linkPreviewTitle}>{link.title}</span>
-                  {link.description ? (
-                    <span className={styles.linkPreviewDescription}>
-                      {link.description}
-                    </span>
-                  ) : null}
                 </div>
               </a>
             ))}

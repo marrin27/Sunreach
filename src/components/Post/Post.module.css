@@ -566,22 +566,12 @@
   color: #0f172a;
 }
 
-.linkPreviewDescription {
-  font-size: 0.88rem;
-  color: #475569;
-  line-height: 1.35;
-}
-
 .postCardCompact .linkPreviewContent {
   padding: 10px 12px;
 }
 
 .postCardCompact .linkPreviewTitle {
   font-size: 0.9rem;
-}
-
-.postCardCompact .linkPreviewDescription {
-  font-size: 0.82rem;
 }
 
 /* ========================================
