@@ -25,6 +25,7 @@ import { LIMITS } from "../../shared/config/constants";
 import { getProfileByHandle } from "../../shared/data/profiles";
 import { formatNumber } from "../../shared/utils/date";
 import ForumDetailView from "./ForumDetail";
+import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 
 export default function ForosPage({
   activeSection,
@@ -41,10 +42,13 @@ export default function ForosPage({
   onSubmitGlobalSearch,
 }) {
   const scrollContainerRef = useRef(null);
+  const asideRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop ?? 0);
   const pendingScrollTopRef = useRef(initialScrollTop ?? 0);
   const didRestoreScrollRef = useRef(false);
   const didRememberRef = useRef(false);
+
+  useParallelAsideScroll({ asideRef, scrollContainerRef });
 
   const [activeTab, setActiveTab] = useState(initialActiveTab);
   const [searchValue, setSearchValue] = useState("");
@@ -412,6 +416,7 @@ export default function ForosPage({
           </div>
 
           <aside
+            ref={asideRef}
             className={`${threeColumnStyles.threeColumnAside} ${styles.rightRail}`.trim()}
             aria-label="Comunidad"
           >

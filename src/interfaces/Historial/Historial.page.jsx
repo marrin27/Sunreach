@@ -13,6 +13,7 @@ import { historyTabs, historyPosts, historyPeople, historySources } from "./Hist
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import { LIMITS } from "../../shared/config/constants";
 import { getProfileByHandle } from "../../shared/data/profiles";
+import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 
 /**
  * Vista de "Historial" que replica la disposición en tres columnas y el estilo
@@ -49,6 +50,7 @@ export default function HistorialPage({
   // Referencia al contenedor desplazable del panel principal.
   const scrollContainerRef = useRef(null);
   const contentRegionRef = useRef(null);
+  const asideRef = useRef(null);
   // Registro de la última posición de scroll conocida para restaurarla.
   const latestScrollTopRef = useRef(initialScrollTop ?? 0);
   const pendingScrollTopRef = useRef(initialScrollTop ?? 0);
@@ -58,6 +60,8 @@ export default function HistorialPage({
   const didHydrateSelectedPostRef = useRef(false);
   // Tendencias destacadas reutilizadas desde la portada de Explorar.
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
+
+  useParallelAsideScroll({ asideRef, scrollContainerRef: contentRegionRef });
 
   // Sincroniza la pestaña activa si la navegación externa aporta un estado previo.
   useEffect(() => {
@@ -483,6 +487,7 @@ export default function HistorialPage({
           </div>
 
           <aside
+            ref={asideRef}
             className={`${threeColumnStyles.threeColumnAside} ${styles.asideRail}`.trim()}
             aria-label="Panel de contexto"
           >
