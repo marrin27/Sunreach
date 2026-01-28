@@ -1,7 +1,5 @@
 -Añadir funcionalidad que permita hacer directos.
 
--Aportación más valorada de las noticias (si es lo suficientemente valorada) más lo típico de "ver más aportaciones" . El equivalente a esto sería lo de las notas de la comunidad de x.
-
 -Mejoras que permitan mayor interacción almenos entre usuario-seguidores fuera de la formalidad de las noticias. FOROS DE DEBATE
 
 -Menu de opciones para cada noticia, comentario y perfil. Opciones secundarias.
