@@ -420,15 +420,20 @@ export default function ForosPage({
             className={`${threeColumnStyles.threeColumnAside} ${styles.rightRail}`.trim()}
             aria-label="Comunidad"
           >
-            <AsideSearch onSubmit={handleAsideSearchSubmit} />
-            <TrendPanel title="Tendencias" items={topExploreTrends} />
-            <FeaturedSourcesPanel
-              title="Fuentes destacadas"
-              titleId="foros-featured-sources-title"
-              items={featuredSources}
-              headerActionLabel="Ver todas las recomendaciones"
-              onItemClick={(item) => handleOpenProfile(item)}
-            />
+            <div
+              className={threeColumnStyles.threeColumnAsideInner}
+              data-aside-inner
+            >
+              <AsideSearch onSubmit={handleAsideSearchSubmit} />
+              <TrendPanel title="Tendencias" items={topExploreTrends} />
+              <FeaturedSourcesPanel
+                title="Fuentes destacadas"
+                titleId="foros-featured-sources-title"
+                items={featuredSources}
+                headerActionLabel="Ver todas las recomendaciones"
+                onItemClick={(item) => handleOpenProfile(item)}
+              />
+            </div>
           </aside>
         </div>
       </div>

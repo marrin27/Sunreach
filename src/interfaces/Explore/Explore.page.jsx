@@ -790,24 +790,29 @@ export default function ExplorePage({
             className={`${threeColumnStyles.threeColumnAside} ${styles.rightRail}`.trim()}
             aria-label="Comunidad"
           >
-            {/* El aside emplea el nuevo panel de fuentes destacadas para unificar diseño. */}
-            <FeaturedSourcesPanel
-              title="Fuentes destacadas"
-              titleId="explore-featured-sources-title"
-              items={communityVoices.map((voice) => ({
-                id: voice.id,
-                displayName: voice.name,
-                handle: voice.handle,
-                initials: getInitials(voice.name),
-                description: voice.bio,
-                avatarColor: voice.accent,
-              }))}
-              headerActionLabel="Ver todas las recomendaciones"
-              onItemClick={(item) => {
-                const resolvedProfile = getProfileByHandle(item.handle, item);
-                handleProfileOpen(resolvedProfile ?? item);
-              }}
-            />
+            <div
+              className={threeColumnStyles.threeColumnAsideInner}
+              data-aside-inner
+            >
+              {/* El aside emplea el nuevo panel de fuentes destacadas para unificar diseño. */}
+              <FeaturedSourcesPanel
+                title="Fuentes destacadas"
+                titleId="explore-featured-sources-title"
+                items={communityVoices.map((voice) => ({
+                  id: voice.id,
+                  displayName: voice.name,
+                  handle: voice.handle,
+                  initials: getInitials(voice.name),
+                  description: voice.bio,
+                  avatarColor: voice.accent,
+                }))}
+                headerActionLabel="Ver todas las recomendaciones"
+                onItemClick={(item) => {
+                  const resolvedProfile = getProfileByHandle(item.handle, item);
+                  handleProfileOpen(resolvedProfile ?? item);
+                }}
+              />
+            </div>
           </aside>
         </div>
       </div>

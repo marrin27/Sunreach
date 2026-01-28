@@ -527,22 +527,27 @@ export default function NotificacionesPage({
             className={`${threeColumnStyles.threeColumnAside} ${styles.asideRail}`.trim()}
             aria-label="Panel de contexto"
           >
-            <AsideSearch className={styles.asideSearch} onSubmit={handleAsideSearchSubmit} />
-            <TrendPanel
-              title="Tendencias que sigues"
-              titleId="notifications-trends-title"
-              items={topExploreTrends}
-              onAction={() => handleNavigate("Explorar")}
-            />
-            <FeaturedSourcesPanel
-              title="Fuentes que te mantienen al día"
-              titleId="notifications-featured-sources"
-              items={notificationSources}
-              headerActionLabel="Gestionar listas"
-              headerActionIcon="fa-solid fa-list-check"
-              onHeaderAction={() => handleNavigate("Listas")}
-              onItemClick={(profile) => handleOpenProfile(null, profile)}
-            />
+            <div
+              className={threeColumnStyles.threeColumnAsideInner}
+              data-aside-inner
+            >
+              <AsideSearch className={styles.asideSearch} onSubmit={handleAsideSearchSubmit} />
+              <TrendPanel
+                title="Tendencias que sigues"
+                titleId="notifications-trends-title"
+                items={topExploreTrends}
+                onAction={() => handleNavigate("Explorar")}
+              />
+              <FeaturedSourcesPanel
+                title="Fuentes que te mantienen al día"
+                titleId="notifications-featured-sources"
+                items={notificationSources}
+                headerActionLabel="Gestionar listas"
+                headerActionIcon="fa-solid fa-list-check"
+                onHeaderAction={() => handleNavigate("Listas")}
+                onItemClick={(profile) => handleOpenProfile(null, profile)}
+              />
+            </div>
           </aside>
         </div>
       </div>

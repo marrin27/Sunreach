@@ -879,28 +879,33 @@ export default function ListasPage({
             ref={asideRef}
             className={`${threeColumnStyles.threeColumnAside} ${styles.asideRail}`.trim()}
           >
-            <AsideSearch
-              className={styles.asideSearch}
-              activeSection={activeSection}
-              onSubmit={onSubmitGlobalSearch}
-              originView="lists"
-              onRememberState={() => rememberSnapshot()}
-            />
-            <TrendPanel
-              title="Tendencias del vecindario"
-              titleId="lists-trends-title"
-              items={topExploreTrends}
-              onAction={() => handleNavigate("Explorar")}
-            />
-            <FeaturedSourcesPanel
-              title="Fuentes que alimentan tus listas"
-              titleId="lists-featured-sources"
-              items={featuredSources}
-              headerActionLabel="Ir a 'Ver más tarde'"
-              headerActionIcon="fa-solid fa-list-check"
-              onHeaderAction={() => handleOpenList("ver-mas-tarde")}
-              onItemClick={handleOpenProfile}
-            />
+            <div
+              className={threeColumnStyles.threeColumnAsideInner}
+              data-aside-inner
+            >
+              <AsideSearch
+                className={styles.asideSearch}
+                activeSection={activeSection}
+                onSubmit={onSubmitGlobalSearch}
+                originView="lists"
+                onRememberState={() => rememberSnapshot()}
+              />
+              <TrendPanel
+                title="Tendencias del vecindario"
+                titleId="lists-trends-title"
+                items={topExploreTrends}
+                onAction={() => handleNavigate("Explorar")}
+              />
+              <FeaturedSourcesPanel
+                title="Fuentes que alimentan tus listas"
+                titleId="lists-featured-sources"
+                items={featuredSources}
+                headerActionLabel="Ir a 'Ver más tarde'"
+                headerActionIcon="fa-solid fa-list-check"
+                onHeaderAction={() => handleOpenList("ver-mas-tarde")}
+                onItemClick={handleOpenProfile}
+              />
+            </div>
           </aside>
 
           <ListEditorModal
