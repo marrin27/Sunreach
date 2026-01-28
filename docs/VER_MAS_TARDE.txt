@@ -1,6 +1,8 @@
 -Añadir funcionalidad que permita hacer directos.
 
--Mejoras que permitan mayor interacción almenos entre usuario-seguidores fuera de la formalidad de las noticias. FOROS DE DEBATE
+-Mejorar FOROS DE DEBATE
+
+-Mejorar la visualización de enlaces adjuntados en un post/noticia y debate
 
 -Menu de opciones para cada noticia, comentario y perfil. Opciones secundarias.
 
