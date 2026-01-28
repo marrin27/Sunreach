@@ -20,6 +20,7 @@ import { FOLLOWING_SUGGESTIONS } from "./Siguiendo.data";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import { LIMITS } from "../../shared/config/constants";
 import { getProfileByHandle } from "../../shared/data/profiles";
+import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 
 export default function SiguiendoPage({
   activeSection,
@@ -33,6 +34,7 @@ export default function SiguiendoPage({
   onSubmitGlobalSearch,
 }) {
   const scrollContainerRef = useRef(null);
+  const asideRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop ?? 0);
   const pendingScrollTopRef = useRef(initialScrollTop ?? 0);
   const didRestoreScrollRef = useRef(false);
@@ -42,6 +44,8 @@ export default function SiguiendoPage({
   const effectTimeoutsRef = useRef(new Map());
   // Tendencias prioritarias compartidas con la portada de Explorar.
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
+
+  useParallelAsideScroll({ asideRef, scrollContainerRef });
 
   useLayoutEffect(() => {
     const node = scrollContainerRef.current;
@@ -428,10 +432,11 @@ export default function SiguiendoPage({
          * forma consistente.
          */}
         <div
+          ref={scrollContainerRef}
           className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
         >
           <div className={threeColumnStyles.threeColumnMain}>
-            <div className={styles.followingTimeline} ref={scrollContainerRef}>
+            <div className={styles.followingTimeline}>
               <section className={styles.mainPanel} aria-label="Perfiles que sigues">
                 {showFollowLimitNotice ? (
                   <p className={styles.followLimitNotice} role="status">
@@ -567,6 +572,7 @@ export default function SiguiendoPage({
           </div>
 
           <aside
+            ref={asideRef}
             className={`${threeColumnStyles.threeColumnAside} ${styles.asideRail}`.trim()}
             aria-label="Contexto de tus suscripciones"
           >

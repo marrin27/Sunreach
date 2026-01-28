@@ -18,6 +18,7 @@ import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/TrendPanel";
 import NewsComposerModal from "../../components/NewsComposerModal";
 import { formatRelativeTime } from "../../shared/utils/date";
+import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import {
   createPost,
   createPostComment,
@@ -169,9 +170,12 @@ export default function HomePage({
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
   // Referencia al contenedor desplazable principal para recordar la posición de lectura.
   const scrollContainerRef = useRef(null);
+  const asideRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop);
   const didRestoreInitialScrollRef = useRef(false);
   const pendingInitialScrollTopRef = useRef(initialScrollTop ?? 0);
+
+  useParallelAsideScroll({ asideRef, scrollContainerRef });
 
   const posts = useMemo(
     () => postCollection.map((post) => decoratePost(post, timeReference)),
@@ -616,6 +620,7 @@ export default function HomePage({
           </div>
 
           <aside
+            ref={asideRef}
             className={`${threeColumnStyles.threeColumnAside} ${styles.asideRail}`.trim()}
             aria-label="Panel de contexto"
           >

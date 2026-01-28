@@ -25,6 +25,7 @@ import ListEditorModal from "../../components/ListEditorModal";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { useUserLists } from "../../shared/contexts/UserListsContext";
 import { getLinkLabel } from "../../shared/utils/links";
+import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 
 function buildListsIndex(lists = []) {
   return lists.reduce((map, list) => {
@@ -56,10 +57,13 @@ export default function ListasPage({
   onSubmitGlobalSearch,
 }) {
   const scrollContainerRef = useRef(null);
+  const asideRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop ?? 0);
   const pendingScrollTopRef = useRef(initialScrollTop ?? 0);
   const didRestoreScrollRef = useRef(false);
   const didRememberRef = useRef(false);
+
+  useParallelAsideScroll({ asideRef, scrollContainerRef });
 
   const { lists, createList, updateList, removeList } = useUserLists();
   const { showFeedback } = useFeedback();
@@ -871,7 +875,10 @@ export default function ListasPage({
             )}
           </div>
 
-          <aside className={`${threeColumnStyles.threeColumnAside} ${styles.asideRail}`.trim()}>
+          <aside
+            ref={asideRef}
+            className={`${threeColumnStyles.threeColumnAside} ${styles.asideRail}`.trim()}
+          >
             <AsideSearch
               className={styles.asideSearch}
               activeSection={activeSection}

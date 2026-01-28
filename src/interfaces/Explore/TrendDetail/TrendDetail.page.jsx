@@ -33,6 +33,7 @@ import {
   getProfileByHandle,
 } from "../../../shared/data/profiles";
 import { LIMITS } from "../../../shared/config/constants";
+import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
 
 // Tabs disponibles en la conversación del detalle de tendencia. Se mantienen en una
 // constante reutilizable para reflejar la misma estructura que los resultados de búsqueda.
@@ -70,6 +71,7 @@ export default function TrendDetailPage({
   // Referencia al compositor en línea del detalle para poder focalizarlo.
   const inlineComposerRef = useRef(null);
   const contentRegionRef = useRef(null);
+  const asideRef = useRef(null);
   // Seguimiento de la visibilidad del compositor para replicar el botón "Comentar".
   const [isInlineComposerVisible, setInlineComposerVisible] = useState(true);
   // Contenedor desplazable cuya posición debemos recordar al abandonar el detalle.
@@ -78,6 +80,8 @@ export default function TrendDetailPage({
   const pendingInitialScrollTopRef = useRef(initialScrollTop ?? 0);
   const didRestoreScrollRef = useRef(false);
   const didRememberRef = useRef(false);
+
+  useParallelAsideScroll({ asideRef, scrollContainerRef: contentRegionRef });
   const didHydrateSelectionRef = useRef(false);
   const lastTrendIdRef = useRef(null);
 
@@ -469,6 +473,7 @@ export default function TrendDetailPage({
           </div>
 
           <aside
+            ref={asideRef}
             className={`${threeColumnStyles.threeColumnAside} ${styles.rightRail}`.trim()}
             aria-label="Comunidad"
           >

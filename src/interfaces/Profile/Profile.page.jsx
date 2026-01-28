@@ -27,6 +27,7 @@ import { formatNumber } from "../../shared/utils/date";
 import { getLinkLabel } from "../../shared/utils/links";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { useUserLists } from "../../shared/contexts/UserListsContext";
+import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { LISTS_OVERVIEW } from "../../shared/data/lists";
 import {
   CURRENT_PROFILE_HANDLE,
@@ -103,6 +104,7 @@ export default function ProfilePage({
   // Referencia al contenedor principal desplazable para poder restaurar la
   // posición cuando se regresa desde otra vista.
   const scrollContainerRef = useRef(null);
+  const asideRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop);
   const pendingScrollTopRef = useRef(initialScrollTop ?? 0);
   const didRestoreScrollRef = useRef(false);
@@ -117,6 +119,8 @@ export default function ProfilePage({
   // Determina si se ha abierto el panel de detalle para condicionar los efectos
   // del scroll y ocultar el timeline cuando la conversación toma el control.
   const isDetailOpen = selectedPostId != null;
+
+  useParallelAsideScroll({ asideRef, scrollContainerRef });
 
   // Normalizamos el identificador para garantizar que todas las rutas internas
   // utilizan el mismo formato de manejos (con @ y en minúsculas).
@@ -1623,6 +1627,7 @@ useEffect(() => {
           </div>
 
           <aside
+            ref={asideRef}
             className={`${threeColumnStyles.threeColumnAside} ${styles.profileAside}`.trim()}
             aria-label="Contexto del perfil"
           >

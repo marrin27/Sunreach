@@ -24,6 +24,7 @@ import {
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import { formatRelativeTime } from "../../shared/utils/date";
 import { getProfileByHandle } from "../../shared/data/profiles";
+import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 
 const MAX_PREVIEW_LENGTH = 160;
 
@@ -59,12 +60,15 @@ export default function NotificacionesPage({
   const inViewNotificationIdsRef = useRef(new Set());
   const scrollContainerRef = useRef(null);
   const contentRegionRef = useRef(null);
+  const asideRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop ?? 0);
   const pendingScrollTopRef = useRef(initialScrollTop ?? 0);
   const didRestoreScrollRef = useRef(false);
   const didRememberRef = useRef(false);
   const timeReference = useMemo(() => Date.now(), []);
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
+
+  useParallelAsideScroll({ asideRef, scrollContainerRef: contentRegionRef });
 
   const postsById = useMemo(() => {
     const map = new Map();
@@ -519,6 +523,7 @@ export default function NotificacionesPage({
           </div>
 
           <aside
+            ref={asideRef}
             className={`${threeColumnStyles.threeColumnAside} ${styles.asideRail}`.trim()}
             aria-label="Panel de contexto"
           >
