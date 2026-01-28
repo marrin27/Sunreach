@@ -25,6 +25,7 @@ import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
 } from "../../../shared/data/profiles";
+import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
@@ -63,6 +64,7 @@ export default function SearchResultsView({
   // Referencia al contenedor desplazable para recordar la posición actual del listado.
   const resultsScrollRef = useRef(null);
   const contentRegionRef = useRef(null);
+  const asideRef = useRef(null);
   const latestScrollTopRef = useRef(initialScrollTop ?? 0);
   // Identificador de la publicación que se está consultando en detalle.
   const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
@@ -75,6 +77,8 @@ export default function SearchResultsView({
     [searchValue]
   );
   const hasCommandTokens = searchSegments.some((segment) => segment.isCommand);
+
+  useParallelAsideScroll({ asideRef, scrollContainerRef: contentRegionRef });
 
   // Recupera el bloque de datos ficticios asociado a la pestaña actual.
   const activeResultSet = useMemo(
@@ -554,6 +558,7 @@ export default function SearchResultsView({
           </div>
 
           <aside
+            ref={asideRef}
             className={`${threeColumnStyles.threeColumnAside} ${exploreStyles.rightRail}`.trim()}
             aria-label="Comunidad"
           >

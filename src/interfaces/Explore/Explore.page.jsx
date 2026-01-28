@@ -30,6 +30,7 @@ import {
   getProfileByHandle,
 } from "../../shared/data/profiles";
 import { LIMITS } from "../../shared/config/constants";
+import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
@@ -93,11 +94,14 @@ export default function ExplorePage({
   // Referencia al contenedor con scroll para poder guardar y restaurar la
   // posición cuando se abandona la vista hacia un detalle y se regresa después.
   const scrollContainerRef = useRef(null);
+  const asideRef = useRef(null);
   const searchSegments = useMemo(
     () => buildSearchSegments(searchInputValue),
     [searchInputValue]
   );
   const hasCommandTokens = searchSegments.some((segment) => segment.isCommand);
+
+  useParallelAsideScroll({ asideRef, scrollContainerRef });
 
   // Sincronizamos la pestaña activa si la vista recibe un estado recordado.
   useEffect(() => {
@@ -782,6 +786,7 @@ export default function ExplorePage({
           </div>
 
           <aside
+            ref={asideRef}
             className={`${threeColumnStyles.threeColumnAside} ${styles.rightRail}`.trim()}
             aria-label="Comunidad"
           >
