@@ -11,3 +11,9 @@
 -Reworkear interfaz de listas para permitir guardar otras cosas que no sean listas. Lo que son las listas ahora pasarán a ser una subvista de la nueva interfaz reworkeada. 
 
 Este rework viene porque ahora [WORK IN PROGRESS]
+
+-Revisar el aside.
+
+-Arreglar el scroll para un desplazamiento más "paralelo"
+
+-Revisar las notas de la comunidad.
