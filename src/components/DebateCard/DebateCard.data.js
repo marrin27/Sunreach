@@ -14,24 +14,3 @@ export const formatDebateStatus = ({ status, participantCount }) => {
     detail: "",
   };
 };
-
-export const formatLinkLabel = (link) => {
-  if (!link) {
-    return "";
-  }
-
-  if (link.label) {
-    return link.label;
-  }
-
-  if (link.url) {
-    try {
-      const url = new URL(link.url);
-      return url.hostname.replace(/^www\./, "");
-    } catch (error) {
-      return link.url;
-    }
-  }
-
-  return "";
-};

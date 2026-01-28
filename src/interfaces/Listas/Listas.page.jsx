@@ -24,6 +24,7 @@ import AddNewsToListView from "./AddNewsToList";
 import ListEditorModal from "../../components/ListEditorModal";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { useUserLists } from "../../shared/contexts/UserListsContext";
+import { getLinkLabel } from "../../shared/utils/links";
 
 function buildListsIndex(lists = []) {
   return lists.reduce((map, list) => {
@@ -522,11 +523,14 @@ export default function ListasPage({
                       )}
                       {Array.isArray(previewPost.links) && previewPost.links.length > 0 && (
                         <div className={styles.previewLinks}>
-                          {previewPost.links.slice(0, 2).map((link) => (
-                            <span key={link} className={styles.previewLinkItem}>
-                              {link}
-                            </span>
-                          ))}
+                          {previewPost.links.slice(0, 2).map((link) => {
+                            const label = getLinkLabel(link);
+                            return label ? (
+                              <span key={label} className={styles.previewLinkItem}>
+                                {label}
+                              </span>
+                            ) : null;
+                          })}
                         </div>
                       )}
                     </div>
