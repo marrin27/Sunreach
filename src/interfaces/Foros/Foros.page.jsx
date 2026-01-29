@@ -19,7 +19,7 @@ import {
   FOROS_FEATURED_SOURCES,
   getForoById,
   getForoDebates,
-  getForoPublications,
+  getForoNewsItems,
   getForosForTab,
 } from "./Foros.data";
 import { LIMITS } from "../../shared/config/constants";
@@ -40,6 +40,7 @@ export default function ForosPage({
   initialActiveTab = "para-ti",
   initialActiveForumId = null,
   initialSelectedDebateId = null,
+  initialSelectedNewsId = null,
   onSubmitGlobalSearch,
 }) {
   const scrollContainerRef = useRef(null);
@@ -55,6 +56,7 @@ export default function ForosPage({
   const [searchValue, setSearchValue] = useState("");
   const [activeForumId, setActiveForumId] = useState(initialActiveForumId);
   const [selectedDebateId, setSelectedDebateId] = useState(initialSelectedDebateId);
+  const [selectedNewsId, setSelectedNewsId] = useState(initialSelectedNewsId);
 
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const featuredSources = useMemo(() => FOROS_FEATURED_SOURCES, []);
@@ -76,8 +78,8 @@ export default function ForosPage({
     () => getForoDebates(activeForumId),
     [activeForumId]
   );
-  const activeForumPublications = useMemo(
-    () => getForoPublications(activeForumId),
+  const activeForumNews = useMemo(
+    () => getForoNewsItems(activeForumId),
     [activeForumId]
   );
 
@@ -156,6 +158,7 @@ export default function ForosPage({
         activeTab,
         activeForumId,
         selectedDebateId,
+        selectedNewsId,
         ...overrides,
       };
 
@@ -164,7 +167,7 @@ export default function ForosPage({
       onRememberState?.(snapshot);
       return snapshot;
     },
-    [activeForumId, activeTab, onRememberState, selectedDebateId]
+    [activeForumId, activeTab, onRememberState, selectedDebateId, selectedNewsId]
   );
 
   useEffect(() => {
@@ -240,13 +243,23 @@ export default function ForosPage({
 
     setActiveForumId(forumId);
     setSelectedDebateId(null);
-    rememberForosState({ activeForumId: forumId, selectedDebateId: null });
+    setSelectedNewsId(null);
+    rememberForosState({
+      activeForumId: forumId,
+      selectedDebateId: null,
+      selectedNewsId: null,
+    });
   };
 
   const handleCloseForumDetail = () => {
     setActiveForumId(null);
     setSelectedDebateId(null);
-    rememberForosState({ activeForumId: null, selectedDebateId: null });
+    setSelectedNewsId(null);
+    rememberForosState({
+      activeForumId: null,
+      selectedDebateId: null,
+      selectedNewsId: null,
+    });
   };
 
   const handleSelectDebate = (debate) => {
@@ -254,12 +267,27 @@ export default function ForosPage({
       return;
     }
     setSelectedDebateId(debate.id);
-    rememberForosState({ selectedDebateId: debate.id });
+    setSelectedNewsId(null);
+    rememberForosState({ selectedDebateId: debate.id, selectedNewsId: null });
   };
 
   const handleCloseDebateDetail = () => {
     setSelectedDebateId(null);
     rememberForosState({ selectedDebateId: null });
+  };
+
+  const handleSelectNews = (newsItem) => {
+    if (!newsItem) {
+      return;
+    }
+    setSelectedNewsId(newsItem.id);
+    setSelectedDebateId(null);
+    rememberForosState({ selectedNewsId: newsItem.id, selectedDebateId: null });
+  };
+
+  const handleCloseNewsDetail = () => {
+    setSelectedNewsId(null);
+    rememberForosState({ selectedNewsId: null });
   };
 
   const handleSelectTab = (tabId) => {
@@ -290,12 +318,15 @@ export default function ForosPage({
                   <ForumDetailView
                     forum={activeForum}
                     debates={activeForumDebates}
-                    publications={activeForumPublications}
+                    newsItems={activeForumNews}
                     onBack={handleCloseForumDetail}
                     onOpenProfile={handleOpenProfile}
                     selectedDebateId={selectedDebateId}
+                    selectedNewsId={selectedNewsId}
                     onSelectDebate={handleSelectDebate}
                     onCloseDebateDetail={handleCloseDebateDetail}
+                    onSelectNews={handleSelectNews}
+                    onCloseNewsDetail={handleCloseNewsDetail}
                     visibilityRootRef={scrollContainerRef}
                   />
                 ) : (

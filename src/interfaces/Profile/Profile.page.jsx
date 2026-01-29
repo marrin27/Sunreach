@@ -22,6 +22,7 @@ import IconButton from "../../components/IconButton";
 import { MediaCropModal } from "../../components/MediaCropModal";
 import { TabsNav } from "../../components/TabsNav";
 import { DebateList } from "../../components/DebateList";
+import { DebateDetailPanel } from "../../components/DebateDetailPanel";
 import tagChipStyles from "../../components/TagChip/TagChip.module.css";
 import ConfirmationDialog from "../../components/ConfirmationDialog";
 import { formatNumber } from "../../shared/utils/date";
@@ -96,6 +97,7 @@ export default function ProfilePage({
   fallbackProfile,
   initialScrollTop = 0,
   initialSelectedPostId = null,
+  initialSelectedDebateId = null,
   initialActiveTab = "posts",
   onRememberState,
   isProfileNavActive = false,
@@ -112,15 +114,17 @@ export default function ProfilePage({
   const didRestoreScrollRef = useRef(false);
   const didRememberRef = useRef(false);
   const didHydrateSelectedPostRef = useRef(false);
+  const didHydrateSelectedDebateRef = useRef(false);
   // Identificador de la publicación cuyo detalle se está consultando dentro del perfil.
   const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
+  const [selectedDebateId, setSelectedDebateId] = useState(initialSelectedDebateId);
   const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
   const [activeTab, setActiveTab] = useState(initialActiveTab);
   const [profileCropModal, setProfileCropModal] = useState(null);
   const [profileMediaViewer, setProfileMediaViewer] = useState(null);
   // Determina si se ha abierto el panel de detalle para condicionar los efectos
   // del scroll y ocultar el timeline cuando la conversación toma el control.
-  const isDetailOpen = selectedPostId != null;
+  const isDetailOpen = selectedPostId != null || selectedDebateId != null;
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
 
@@ -760,6 +764,7 @@ useEffect(() => {
       const snapshot = {
         scrollTop: node?.scrollTop ?? latestScrollTopRef.current ?? 0,
         selectedPostId,
+        selectedDebateId,
         activeTab,
         ...overrides,
       };
@@ -769,7 +774,7 @@ useEffect(() => {
       onRememberState?.(snapshot);
       return snapshot;
     },
-    [activeTab, onRememberState, selectedPostId]
+    [activeTab, onRememberState, selectedDebateId, selectedPostId]
   );
 
   // Al desmontar la vista notificamos a la aplicación el último estado visible.
@@ -799,11 +804,32 @@ useEffect(() => {
   }, [initialSelectedPostId]);
 
   useEffect(() => {
+    if (didHydrateSelectedDebateRef.current) {
+      return;
+    }
+
+    if (initialSelectedDebateId == null) {
+      return;
+    }
+
+    setSelectedDebateId((current) =>
+      current == null ? initialSelectedDebateId : current
+    );
+    didHydrateSelectedDebateRef.current = true;
+  }, [initialSelectedDebateId]);
+
+  useEffect(() => {
     if (activeTab !== "posts" && selectedPostId != null) {
       setSelectedPostId(null);
       setDetailConversationMode("comentarios");
     }
   }, [activeTab, selectedPostId]);
+
+  useEffect(() => {
+    if (activeTab !== "debates" && selectedDebateId != null) {
+      setSelectedDebateId(null);
+    }
+  }, [activeTab, selectedDebateId]);
 
   // Seguimos el desplazamiento interno para mantener el valor actualizado.
   useEffect(() => {
@@ -998,6 +1024,20 @@ useEffect(() => {
     [rememberProfileState]
   );
 
+  const handleSelectDebate = useCallback(
+    (debate) => {
+      if (!debate) {
+        return;
+      }
+
+      const node = scrollContainerRef.current;
+      const currentScroll = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
+      rememberProfileState({ scrollTop: currentScroll, selectedDebateId: debate.id ?? null });
+      setSelectedDebateId(debate.id ?? null);
+    },
+    [rememberProfileState]
+  );
+
   const handleOpenDiscussionShortcut = useCallback(
     (post) => {
       if (!post) {
@@ -1078,15 +1118,25 @@ useEffect(() => {
     setDetailConversationMode("comentarios");
   }, []);
 
+  const handleCloseDebateDetail = useCallback(() => {
+    setSelectedDebateId(null);
+    rememberProfileState({ selectedDebateId: null });
+  }, [rememberProfileState]);
+
   const handleTabChange = useCallback(
     (tabId) => {
       if (tabId === activeTab) {
         return;
       }
       setSelectedPostId(null);
+      setSelectedDebateId(null);
       setDetailConversationMode("comentarios");
       setActiveTab(tabId);
-      rememberProfileState({ activeTab: tabId, selectedPostId: null });
+      rememberProfileState({
+        activeTab: tabId,
+        selectedPostId: null,
+        selectedDebateId: null,
+      });
     },
     [activeTab, rememberProfileState]
   );
@@ -1226,6 +1276,14 @@ useEffect(() => {
     return timelineEntries.find((entry) => entry.id === selectedPostId) ?? null;
   }, [timelineEntries, selectedPostId]);
 
+  const selectedDebate = useMemo(() => {
+    if (!selectedDebateId) {
+      return null;
+    }
+
+    return profileDebates.find((entry) => entry.id === selectedDebateId) ?? null;
+  }, [profileDebates, selectedDebateId]);
+
   // Si se elimina una publicación del timeline mientras está abierta, cerramos el panel.
   useEffect(() => {
     if (!selectedPostId) {
@@ -1237,6 +1295,17 @@ useEffect(() => {
       setSelectedPostId(null);
     }
   }, [timelineEntries, selectedPostId]);
+
+  useEffect(() => {
+    if (!selectedDebateId) {
+      return;
+    }
+
+    const stillExists = profileDebates.some((entry) => entry.id === selectedDebateId);
+    if (!stillExists) {
+      setSelectedDebateId(null);
+    }
+  }, [profileDebates, selectedDebateId]);
 
   // Etiquetas temáticas asociadas al perfil. Se utilizan para conectar Siguiendo
   // con la ficha detallada sin perder consistencia narrativa.
@@ -1315,6 +1384,13 @@ useEffect(() => {
                   visibilityRootRef={scrollContainerRef}
                   initialConversationMode={detailConversationMode}
                   autoFocusComposer={detailConversationMode === "discursion"}
+                />
+              ) : selectedDebate && activeTab === "debates" ? (
+                <DebateDetailPanel
+                  debate={selectedDebate}
+                  onBack={handleCloseDebateDetail}
+                  onOpenProfile={handleProfileOpen}
+                  visibilityRootRef={scrollContainerRef}
                 />
               ) : (
                 <div className={styles.scrollArea}>
@@ -1623,7 +1699,11 @@ useEffect(() => {
                         aria-label="Debates del perfil"
                       >
                         {profileDebates.length > 0 ? (
-                          <DebateList debates={profileDebates} onOpenProfile={handleProfileOpen} />
+                          <DebateList
+                            debates={profileDebates}
+                            onSelect={handleSelectDebate}
+                            onOpenProfile={handleProfileOpen}
+                          />
                         ) : (
                           <div className={styles.emptyMessage}>
                             Aún no hay actividad pública para mostrar.
