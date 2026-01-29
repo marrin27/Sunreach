@@ -21,6 +21,7 @@ import TagChip from "../../components/TagChip";
 import IconButton from "../../components/IconButton";
 import { MediaCropModal } from "../../components/MediaCropModal";
 import { TabsNav } from "../../components/TabsNav";
+import { DebateList } from "../../components/DebateList";
 import tagChipStyles from "../../components/TagChip/TagChip.module.css";
 import ConfirmationDialog from "../../components/ConfirmationDialog";
 import { formatNumber } from "../../shared/utils/date";
@@ -29,6 +30,7 @@ import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { useUserLists } from "../../shared/contexts/UserListsContext";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { LISTS_OVERVIEW } from "../../shared/data/lists";
+import { getDebatesByProfileHandle } from "../../shared/data/debates";
 import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
@@ -1060,6 +1062,14 @@ useEffect(() => {
     );
   }, [isOwnProfile, normalizedProfileHandle, savedLists]);
 
+  const profileDebates = useMemo(() => {
+    if (!normalizedProfileHandle) {
+      return [];
+    }
+
+    return getDebatesByProfileHandle(normalizedProfileHandle);
+  }, [normalizedProfileHandle]);
+
   // Cierra el panel de detalle y devuelve la vista al timeline original. El
   // reposicionamiento del scroll se delega en los efectos que vigilan el estado
   // recordado para evitar saltos mientras el detalle está montado.
@@ -1567,6 +1577,11 @@ useEffect(() => {
                         ariaControls: "profile-panel-posts",
                       },
                       {
+                        id: "debates",
+                        label: "Debates",
+                        ariaControls: "profile-panel-debates",
+                      },
+                      {
                         id: "listas",
                         label: "Listas",
                         ariaControls: "profile-panel-listas",
@@ -1594,6 +1609,21 @@ useEffect(() => {
                               onOpenProfile={handleProfileOpen}
                             />
                           ))
+                        ) : (
+                          <div className={styles.emptyMessage}>
+                            Aún no hay actividad pública para mostrar.
+                          </div>
+                        )}
+                      </section>
+                    ) : activeTab === "debates" ? (
+                      <section
+                        id="profile-panel-debates"
+                        role="tabpanel"
+                        tabIndex={0}
+                        aria-label="Debates del perfil"
+                      >
+                        {profileDebates.length > 0 ? (
+                          <DebateList debates={profileDebates} onOpenProfile={handleProfileOpen} />
                         ) : (
                           <div className={styles.emptyMessage}>
                             Aún no hay actividad pública para mostrar.

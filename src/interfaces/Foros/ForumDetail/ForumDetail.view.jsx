@@ -5,12 +5,14 @@ import { IconButton } from "../../../components/IconButton";
 import { TabsNav } from "../../../components/TabsNav";
 import { DebateList } from "../../../components/DebateList";
 import { DebateDetailPanel } from "../../../components/DebateDetailPanel";
+import { PostList } from "../../../components/PostList";
 import { FORUM_DETAIL_TABS } from "./ForumDetail.data";
 import { formatNumber } from "../../../shared/utils/date";
 
 export default function ForumDetailView({
   forum,
   debates = [],
+  publications = [],
   onBack,
   onOpenProfile,
   selectedDebateId,
@@ -151,6 +153,8 @@ export default function ForumDetailView({
             onSelect={onSelectDebate}
             onOpenProfile={onOpenProfile}
           />
+        ) : activeTab === "publicaciones" ? (
+          <PostList posts={publications} onOpenProfile={onOpenProfile} />
         ) : (
           <div className={styles.memberGrid}>
             {forum.members.map((member) => (

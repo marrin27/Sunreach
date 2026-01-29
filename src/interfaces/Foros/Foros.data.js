@@ -325,3 +325,27 @@ export const getForoById = (forumId) => {
 };
 
 export const getForoDebates = (forumId) => getDebatesByForumId(forumId);
+
+export const getForoPublications = (forumId) => {
+  const forum = getForoById(forumId);
+  if (!forum) {
+    return [];
+  }
+
+  const publicationsIndex = new Map();
+
+  forum.members.forEach((member) => {
+    const profile = member.profile ?? getProfileByHandle(member.handle);
+    const timeline = Array.isArray(profile?.timeline) ? profile.timeline : [];
+    timeline.forEach((post) => {
+      if (!post?.id || publicationsIndex.has(post.id)) {
+        return;
+      }
+      publicationsIndex.set(post.id, post);
+    });
+  });
+
+  return Array.from(publicationsIndex.values()).sort(
+    (a, b) => new Date(b.postedAt).getTime() - new Date(a.postedAt).getTime()
+  );
+};

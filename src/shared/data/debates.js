@@ -1,4 +1,4 @@
-import { getProfileByHandle } from "./profiles";
+import { getProfileByHandle, normalizeProfileHandle } from "./profiles";
 
 const BASE_DEBATE_COMMENTS = [
   {
@@ -1321,6 +1321,24 @@ export const getDebatesByForumId = (forumId) => {
 
   return Array.from(DEBATES_INDEX.values())
     .filter((debate) => debate.forumId === forumId)
+    .sort((a, b) => new Date(b.postedAt).getTime() - new Date(a.postedAt).getTime());
+};
+
+export const getDebatesByProfileHandle = (profileHandle) => {
+  if (!profileHandle) {
+    return [];
+  }
+
+  const normalizedHandle = normalizeProfileHandle(profileHandle);
+
+  return Array.from(DEBATES_INDEX.values())
+    .filter((debate) => {
+      const debateHandle = normalizeProfileHandle(
+        debate.createdBy?.handle,
+        debate.createdBy?.id
+      );
+      return debateHandle === normalizedHandle;
+    })
     .sort((a, b) => new Date(b.postedAt).getTime() - new Date(a.postedAt).getTime());
 };
 
