@@ -5,3 +5,139 @@
 .debateDetailPanelCompact {
   min-height: 0;
 }
+
+.debateExtras {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 6px 18px 20px;
+}
+
+.debateSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+.debateSection:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.debateSectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.debateSectionTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--secondary-color, #0f172a);
+}
+
+.debateAddButton {
+  border: none;
+  background: none;
+  color: var(--primary-color, #2563eb);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.debateAddButton:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.32);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+.debatePositions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.debatePositionButton {
+  border: 1px solid var(--border-color, #e5e7eb);
+  background-color: #ffffff;
+  color: var(--secondary-color, #0f172a);
+  border-radius: 999px;
+  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.debatePositionButtonActive {
+  border-color: rgba(37, 99, 235, 0.4);
+  background-color: rgba(37, 99, 235, 0.08);
+  color: #1d4ed8;
+}
+
+.debatePositionButton:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.28);
+  outline-offset: 3px;
+}
+
+.debatePositionLabel {
+  font-size: 0.9rem;
+}
+
+.debatePositionCount {
+  font-size: 0.78rem;
+  color: var(--muted-text, #64748b);
+}
+
+.debatePositionForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.debatePositionInput {
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font: inherit;
+}
+
+.debatePositionActions {
+  display: flex;
+  gap: 10px;
+}
+
+.debatePositionSave,
+.debatePositionCancel {
+  border-radius: 999px;
+  padding: 6px 14px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.debatePositionSave {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.debatePositionCancel {
+  background-color: rgba(15, 23, 42, 0.08);
+  color: #0f172a;
+}
+
+.debateConclusionList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--secondary-color, #0f172a);
+  font-size: 0.95rem;
+}
