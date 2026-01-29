@@ -18,12 +18,19 @@ export default function ReplyModal({
   onSubmit,
   post,
   allowDiscussion = true,
+  showComposerAttachments = false,
+  stanceOptions = [],
+  stanceValue = null,
+  onStanceChange,
+  onAddStance,
 }) {
   const [mode, setMode] = useState("comentarios");
   const [text, setText] = useState("");
   const [discussionIntent, setDiscussionIntent] = useState("aclarar");
   const [isAddingLink, setIsAddingLink] = useState(false);
   const [isComposerFocused, setIsComposerFocused] = useState(false);
+  const [isAddingStance, setIsAddingStance] = useState(false);
+  const [stanceDraft, setStanceDraft] = useState("");
   const textareaRef = useRef(null);
 
   const autosizeTextarea = (element) => {
@@ -39,6 +46,8 @@ export default function ReplyModal({
       setIsAddingLink(false);
       setDiscussionIntent("aclarar");
       setIsComposerFocused(false);
+      setIsAddingStance(false);
+      setStanceDraft("");
       setTimeout(() => {
         if (textareaRef.current) {
           autosizeTextarea(textareaRef.current);
@@ -73,6 +82,21 @@ export default function ReplyModal({
   const postTime = post?.relativeTime ?? (post?.postedAt ? formatRelativeTime(post.postedAt) : "");
   const composerClassName = `${styles.replyComposer} ${isComposerFocused ? styles.replyComposerFocused : ""}`.trim();
   const isDiscussionMode = allowDiscussion && mode === "discursion";
+  const hasStanceOptions = stanceOptions.length > 0;
+
+  const handleAddStance = () => {
+    const trimmed = stanceDraft.trim();
+    if (!trimmed || typeof onAddStance !== "function") {
+      return;
+    }
+
+    const newId = onAddStance(trimmed);
+    if (newId) {
+      onStanceChange?.(newId);
+    }
+    setStanceDraft("");
+    setIsAddingStance(false);
+  };
 
   return (
     <div
@@ -138,6 +162,65 @@ export default function ReplyModal({
                 )}
               </div>
               <div className={styles.replyComposerFields}>
+                {hasStanceOptions ? (
+                  <div className={styles.replyComposerStance}>
+                    <div className={styles.replyComposerStanceRow}>
+                      <select
+                        className={styles.replyComposerStanceSelect}
+                        aria-label="Seleccionar postura"
+                        value={stanceValue ?? ""}
+                        onChange={(event) => onStanceChange?.(event.target.value)}
+                      >
+                        {stanceOptions.map((option) => (
+                          <option key={option.id} value={option.id}>
+                            {option.label}
+                          </option>
+                        ))}
+                      </select>
+                      <button
+                        type="button"
+                        className={styles.replyComposerStanceButton}
+                        onClick={() => {
+                          setIsAddingStance((current) => !current);
+                          setStanceDraft("");
+                        }}
+                      >
+                        Nueva postura
+                      </button>
+                    </div>
+                    {isAddingStance ? (
+                      <div className={styles.replyComposerStanceForm}>
+                        <input
+                          type="text"
+                          className={styles.replyComposerStanceInput}
+                          value={stanceDraft}
+                          onChange={(event) => setStanceDraft(event.target.value)}
+                          placeholder="Postura"
+                          maxLength={48}
+                        />
+                        <div className={styles.replyComposerStanceActions}>
+                          <button
+                            type="button"
+                            className={styles.replyComposerStanceSave}
+                            onClick={handleAddStance}
+                          >
+                            Guardar
+                          </button>
+                          <button
+                            type="button"
+                            className={styles.replyComposerStanceCancel}
+                            onClick={() => {
+                              setIsAddingStance(false);
+                              setStanceDraft("");
+                            }}
+                          >
+                            Cancelar
+                          </button>
+                        </div>
+                      </div>
+                    ) : null}
+                  </div>
+                ) : null}
                 {allowDiscussion ? (
                   <div className={styles.replyComposerModes}>
                     <button
@@ -218,6 +301,25 @@ export default function ReplyModal({
                           );
                         })}
                       </div>
+                    </div>
+                  </div>
+                ) : showComposerAttachments ? (
+                  <div className={styles.discussionToolbar}>
+                    <div className={styles.discussionToolbarActions}>
+                      <label className={styles.composerActionButton}>
+                        <input
+                          className={styles.hiddenInput}
+                          type="file"
+                          accept="image/*,video/*"
+                          multiple
+                        />
+                        <i className="fa-regular fa-image" aria-hidden="true"></i>
+                        <span className="sr-only">Adjuntar multimedia</span>
+                      </label>
+                      <button type="button" className={styles.composerActionButton}>
+                        <i className="fa-solid fa-link" aria-hidden="true"></i>
+                        <span className="sr-only">Añadir enlace</span>
+                      </button>
                     </div>
                   </div>
                 ) : null}

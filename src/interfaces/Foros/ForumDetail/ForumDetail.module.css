@@ -117,6 +117,114 @@
   padding: 16px 0 48px;
 }
 
+.newsList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border-color);
+}
+
+.newsList > li {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.newsItemButton {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.newsItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 18px 20px;
+  transition: background-color 0.18s ease;
+}
+
+.newsItem:hover,
+.newsItemButton:focus-visible .newsItem {
+  background-color: rgba(15, 23, 42, 0.04);
+}
+
+.newsItemButton:focus-visible .newsItem {
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline-offset: -2px;
+}
+
+.newsTitle {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--secondary-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.newsCount {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted-text);
+}
+
+.newsDetailPanel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.newsDetailHeader {
+  position: sticky;
+  top: var(--sticky-header-offset, var(--layout-offset, 0px));
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px 12px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+}
+
+.newsBackButton {
+  --icon-button-size: 40px;
+  --icon-button-icon-size: 1.05rem;
+}
+
+.newsDetailMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.newsDetailTitle {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.newsDetailCount {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted-text);
+  font-weight: 600;
+}
+
+.newsDetailPosts {
+  display: flex;
+}
+
 .memberGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -171,7 +279,9 @@
 @media (max-width: 960px) {
   .headerRow,
   .detailBody,
-  .detailPanel {
+  .detailPanel,
+  .newsDetailHeader,
+  .newsItem {
     padding-left: 0;
     padding-right: 0;
   }

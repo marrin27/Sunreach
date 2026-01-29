@@ -12,6 +12,19 @@ const BASE_DEBATE_COMMENTS = [
     postedAt: "2024-10-07T09:10:00.000Z",
     likes: 18,
     dislikes: 1,
+    positionId: "a-favor",
+    attachments: {
+      media: [
+        {
+          url: "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=900&q=80",
+          alt: "Cruce urbano con semáforos encendidos.",
+        },
+        {
+          url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
+          alt: "Grifo de agua con gotas en primer plano.",
+        },
+      ],
+    },
     replies: [
       {
         id: "reply-1",
@@ -24,6 +37,19 @@ const BASE_DEBATE_COMMENTS = [
         postedAt: "2024-10-07T10:02:00.000Z",
         likes: 6,
         dislikes: 0,
+        positionId: "a-favor",
+        attachments: {
+          links: [
+            {
+              url: "https://www.itu.int/en/ITU-D/Emergency-Telecommunications",
+              title: "Protocolos de coordinación en emergencias",
+              image:
+                "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=900&q=80",
+              imageAlt: "Persona revisando informes en una mesa de trabajo.",
+              siteName: "itu.int",
+            },
+          ],
+        },
         replies: [],
       },
     ],
@@ -39,6 +65,19 @@ const BASE_DEBATE_COMMENTS = [
     postedAt: "2024-10-06T18:25:00.000Z",
     likes: 9,
     dislikes: 0,
+    positionId: "en-contra",
+    attachments: {
+      links: [
+        {
+          url: "https://www.who.int/health-topics/emergencies",
+          title: "Gestión de emergencias urbanas",
+          image:
+            "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=80",
+          imageAlt: "Equipo coordinando respuestas en una sala de crisis.",
+          siteName: "who.int",
+        },
+      ],
+    },
     replies: [],
   },
   {
@@ -52,6 +91,27 @@ const BASE_DEBATE_COMMENTS = [
     postedAt: "2024-10-05T07:15:00.000Z",
     likes: 12,
     dislikes: 2,
+    positionId: "neutral",
+    attachments: {
+      media: [
+        {
+          url: "https://images.unsplash.com/photo-1486308510493-aa64833637b9?auto=format&fit=crop&w=900&q=80",
+          alt: "Mapa urbano con marcadores de incidencia.",
+        },
+        {
+          url: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80",
+          alt: "Escenario con luces de evento cultural.",
+        },
+        {
+          url: "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=80",
+          alt: "Campo deportivo iluminado al atardecer.",
+        },
+        {
+          url: "https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=900&q=80",
+          alt: "Bloques de viviendas en un barrio urbano.",
+        },
+      ],
+    },
     replies: [
       {
         id: "reply-2",
@@ -64,10 +124,30 @@ const BASE_DEBATE_COMMENTS = [
         postedAt: "2024-10-05T08:00:00.000Z",
         likes: 4,
         dislikes: 0,
+        positionId: "neutral",
+        attachments: {
+          media: [
+            {
+              url: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80",
+              alt: "Mesa con documentos durante una investigación.",
+            },
+          ],
+        },
         replies: [],
       },
     ],
   },
+];
+
+const DEFAULT_DEBATE_POSITIONS = [
+  { id: "a-favor", label: "A favor" },
+  { id: "en-contra", label: "En contra" },
+  { id: "neutral", label: "Neutral" },
+];
+
+const DEFAULT_DEBATE_CONCLUSIONS = [
+  "Alinear las fuentes antes de publicar.",
+  "Definir responsables por turno para validar incidencias.",
 ];
 
 const buildDebateComments = (debateId) =>
@@ -1293,9 +1373,34 @@ const hydrateDebate = (debate) => {
   const createdByProfile = getProfileByHandle(debate.createdBy);
   const baseEngagement = Math.max(8, Math.round((debate.participantCount ?? 0) / 6));
   const views = Math.max(120, Math.round(baseEngagement * 22));
+  const basePositions =
+    Array.isArray(debate.positions) && debate.positions.length
+      ? debate.positions
+      : DEFAULT_DEBATE_POSITIONS;
+  const totalSupport = Math.max(0, debate.participantCount ?? 0);
+  const supportBase = basePositions.length
+    ? Math.floor(totalSupport / basePositions.length)
+    : 0;
+  const supportRemainder = basePositions.length
+    ? totalSupport % basePositions.length
+    : 0;
+  const resolvedPositions = basePositions.map((position, index) => ({
+    id: position.id ?? `pos-${index + 1}`,
+    label: position.label ?? position.name ?? `Postura ${index + 1}`,
+    supportCount:
+      Number.isFinite(position.supportCount)
+        ? position.supportCount
+        : supportBase + (index < supportRemainder ? 1 : 0),
+  }));
+  const resolvedConclusions =
+    Array.isArray(debate.conclusions) && debate.conclusions.length
+      ? debate.conclusions.filter(Boolean)
+      : DEFAULT_DEBATE_CONCLUSIONS;
   return {
     ...debate,
     createdBy: createdByProfile,
+    positions: resolvedPositions,
+    conclusions: resolvedConclusions,
     comments:
       Array.isArray(debate.comments) && debate.comments.length
         ? debate.comments
