@@ -1301,20 +1301,6 @@ useLayoutEffect(() => {
         )}
       </div>
       <div className={styles.commentsHeaderActions}>
-        {commentFilterOptions.length ? (
-          <select
-            className={styles.commentFilterSelect}
-            aria-label="Filtrar comentarios"
-            value={commentFilterValue}
-            onChange={(event) => onCommentFilterChange?.(event.target.value)}
-          >
-            {commentFilterOptions.map((option) => (
-              <option key={option.id} value={option.id}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        ) : null}
         <TabsNav
           tabs={COMMENT_ORDER_TABS}
           activeTab={commentOrder}
