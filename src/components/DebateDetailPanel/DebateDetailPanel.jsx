@@ -1,8 +1,9 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import styles from "./DebateDetailPanel.module.css";
 import { PostDetailPanel } from "../PostDetailPanel";
 import { buildInitials } from "./DebateDetailPanel.data";
+import { formatNumber } from "../../shared/utils/date";
 
 export default function DebateDetailPanel({
   debate,
@@ -17,14 +18,16 @@ export default function DebateDetailPanel({
   activeMediaState,
   className = "",
 }) {
+  const [selectedPositionId, setSelectedPositionId] = useState(null);
+  const [customPositionValue, setCustomPositionValue] = useState("");
+  const [isAddingPosition, setIsAddingPosition] = useState(false);
+  const [localPositions, setLocalPositions] = useState([]);
+  const lastDebateIdRef = useRef(null);
+
   const mediaItems = useMemo(
     () => (Array.isArray(debate?.media) ? debate.media.filter(Boolean) : []),
     [debate?.media]
   );
-
-  if (!debate) {
-    return null;
-  }
 
   const createdByProfile = debate.createdBy ?? {};
   const displayName = createdByProfile.displayName ?? debate.displayName;
@@ -44,7 +47,66 @@ export default function DebateDetailPanel({
 
   const [primaryMedia, ...attachmentMedia] = normalizedMedia;
 
+  const basePositions = useMemo(() => {
+    if (!Array.isArray(debate?.positions)) {
+      return [];
+    }
+
+    return debate.positions.filter((position) => position?.id && position?.label);
+  }, [debate?.positions]);
+
+  const conclusions = useMemo(() => {
+    if (!Array.isArray(debate?.conclusions)) {
+      return [];
+    }
+
+    return debate.conclusions.filter(Boolean);
+  }, [debate?.conclusions]);
+
+  useEffect(() => {
+    const debateId = debate?.id ?? null;
+    if (!debateId || lastDebateIdRef.current === debateId) {
+      return;
+    }
+
+    setLocalPositions(basePositions);
+    setSelectedPositionId(basePositions[0]?.id ?? null);
+    setCustomPositionValue("");
+    setIsAddingPosition(false);
+    lastDebateIdRef.current = debateId;
+  }, [basePositions, debate?.id]);
+
+  const handleToggleNewPosition = () => {
+    setIsAddingPosition((current) => !current);
+    setCustomPositionValue("");
+  };
+
+  const handleAddPosition = () => {
+    const trimmed = customPositionValue.trim();
+    if (!trimmed) {
+      return;
+    }
+
+    const newPosition = {
+      id: `custom-${trimmed.toLowerCase().replace(/\s+/g, "-")}`,
+      label: trimmed,
+      supportCount: 0,
+    };
+
+    setLocalPositions((current) => [...current, newPosition]);
+    setSelectedPositionId(newPosition.id);
+    setCustomPositionValue("");
+    setIsAddingPosition(false);
+  };
+
+  const displayedPositions = localPositions.length ? localPositions : basePositions;
+
+  if (!debate) {
+    return null;
+  }
+
   const mappedPost = {
+    ...(debate ?? {}),
     id: debate.id,
     displayName: displayName ?? "",
     handle: handle ?? "",
@@ -93,6 +155,89 @@ export default function DebateDetailPanel({
       showReputation={false}
       onMediaSelect={onMediaSelect}
       activeMediaState={activeMediaState}
+      renderAfterPost={
+        displayedPositions.length || conclusions.length
+          ? () => (
+              <div className={styles.debateExtras}>
+                <section className={styles.debateSection}>
+                  <div className={styles.debateSectionHeader}>
+                    <h2 className={styles.debateSectionTitle}>Posturas</h2>
+                    <button
+                      type="button"
+                      className={styles.debateAddButton}
+                      onClick={handleToggleNewPosition}
+                    >
+                      Añadir postura
+                    </button>
+                  </div>
+                  <div className={styles.debatePositions}>
+                    {displayedPositions.map((position) => {
+                      const isActive = position.id === selectedPositionId;
+                      return (
+                        <button
+                          key={position.id}
+                          type="button"
+                          className={`${styles.debatePositionButton} ${
+                            isActive ? styles.debatePositionButtonActive : ""
+                          }`.trim()}
+                          onClick={() => setSelectedPositionId(position.id)}
+                        >
+                          <span className={styles.debatePositionLabel}>
+                            {position.label}
+                          </span>
+                          {Number.isFinite(position.supportCount) ? (
+                            <span className={styles.debatePositionCount}>
+                              {formatNumber(position.supportCount)}
+                            </span>
+                          ) : null}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {isAddingPosition ? (
+                    <div className={styles.debatePositionForm}>
+                      <input
+                        type="text"
+                        className={styles.debatePositionInput}
+                        value={customPositionValue}
+                        onChange={(event) => setCustomPositionValue(event.target.value)}
+                        placeholder="Nueva postura"
+                        maxLength={48}
+                      />
+                      <div className={styles.debatePositionActions}>
+                        <button
+                          type="button"
+                          className={styles.debatePositionSave}
+                          onClick={handleAddPosition}
+                        >
+                          Guardar
+                        </button>
+                        <button
+                          type="button"
+                          className={styles.debatePositionCancel}
+                          onClick={handleToggleNewPosition}
+                        >
+                          Cancelar
+                        </button>
+                      </div>
+                    </div>
+                  ) : null}
+                </section>
+
+                {conclusions.length ? (
+                  <section className={styles.debateSection}>
+                    <h2 className={styles.debateSectionTitle}>Conclusiones</h2>
+                    <ul className={styles.debateConclusionList}>
+                      {conclusions.map((item, index) => (
+                        <li key={`${debate.id}-conclusion-${index}`}>{item}</li>
+                      ))}
+                    </ul>
+                  </section>
+                ) : null}
+              </div>
+            )
+          : null
+      }
       postComponentProps={{
         showActions: true,
         showTone: false,

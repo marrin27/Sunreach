@@ -84,6 +84,7 @@ export function PostDetailPanel({
   autoFocusComposer = false,
   onMediaSelect,
   activeMediaState = null,
+  renderAfterPost = null,
 
   // ✅ NUEVO
   hideHeader = false,
@@ -1719,6 +1720,12 @@ useLayoutEffect(() => {
               />
             ) : null}
           </div>
+
+          {renderAfterPost
+            ? typeof renderAfterPost === "function"
+              ? renderAfterPost({ post: currentPost ?? post })
+              : renderAfterPost
+            : null}
 
           {postPages.length > 0 ? (
             <div className={styles.postPagesList}>

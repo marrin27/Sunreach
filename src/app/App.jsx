@@ -47,6 +47,7 @@ const defaultForosState = {
 const defaultProfileState = {
   scrollTop: 0,
   selectedPostId: null,
+  selectedDebateId: null,
   activeTab: "posts",
 };
 
@@ -896,6 +897,7 @@ export default function App() {
         fallbackProfile={profileFallbackData}
         initialScrollTop={profileViewState.scrollTop ?? 0}
         initialSelectedPostId={profileViewState.selectedPostId ?? null}
+        initialSelectedDebateId={profileViewState.selectedDebateId ?? null}
         initialActiveTab={profileViewState.activeTab ?? "posts"}
         onRememberState={rememberProfileState ?? undefined}
         onCloseProfile={handleCloseProfile}
