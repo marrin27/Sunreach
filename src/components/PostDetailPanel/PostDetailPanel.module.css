@@ -530,6 +530,28 @@
   gap: 12px;
 }
 
+.commentsHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.commentFilterSelect {
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  color: var(--secondary-color, #0f172a);
+  background-color: #ffffff;
+}
+
+.commentFilterSelect:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 2px;
+}
+
 /*
  * Composer y toolbar de discusión
  */
