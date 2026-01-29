@@ -530,6 +530,28 @@
   gap: 12px;
 }
 
+.commentsHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.commentFilterSelect {
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  color: var(--secondary-color, #0f172a);
+  background-color: #ffffff;
+}
+
+.commentFilterSelect:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 2px;
+}
+
 /*
  * Composer y toolbar de discusión
  */
@@ -591,6 +613,80 @@
   flex-direction: column;
   gap: 6px;
   min-width: 0;
+}
+
+.commentComposerStance {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.commentComposerStanceRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.commentComposerStanceSelect {
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: #ffffff;
+  font: inherit;
+  color: var(--secondary-color, #0f172a);
+}
+
+.commentComposerStanceButton {
+  border: none;
+  background: none;
+  color: var(--primary-color, #2563eb);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.commentComposerStanceButton:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.32);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+.commentComposerStanceForm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.commentComposerStanceInput {
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font: inherit;
+}
+
+.commentComposerStanceActions {
+  display: flex;
+  gap: 8px;
+}
+
+.commentComposerStanceSave,
+.commentComposerStanceCancel {
+  border-radius: 999px;
+  padding: 6px 14px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.commentComposerStanceSave {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.commentComposerStanceCancel {
+  background-color: rgba(15, 23, 42, 0.08);
+  color: #0f172a;
 }
 
 .commentComposerField {

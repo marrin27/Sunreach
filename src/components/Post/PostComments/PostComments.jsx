@@ -828,11 +828,14 @@ export default function PostComments({
           >
             <span className={styles.commentHandle}>{resolvedHandle}</span>
           </button>
-          <span aria-hidden="true">·</span>
-          <span className={styles.commentTime}>{resolvedTime}</span>
-        </div>
-      );
-    }
+        <span aria-hidden="true">·</span>
+        <span className={styles.commentTime}>{resolvedTime}</span>
+        {comment.positionLabel ? (
+          <span className={styles.commentPosition}>{comment.positionLabel}</span>
+        ) : null}
+      </div>
+    );
+  }
 
     return (
       <div className={styles.commentMeta}>
@@ -868,6 +871,9 @@ export default function PostComments({
         </button>
         <span aria-hidden="true">·</span>
         <span className={styles.commentTime}>{resolvedTime}</span>
+        {comment.positionLabel ? (
+          <span className={styles.commentPosition}>{comment.positionLabel}</span>
+        ) : null}
       </div>
     );
   };

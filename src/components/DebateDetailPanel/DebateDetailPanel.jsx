@@ -18,25 +18,28 @@ export default function DebateDetailPanel({
   activeMediaState,
   className = "",
 }) {
+  const safeDebate = debate ?? {};
   const [selectedPositionId, setSelectedPositionId] = useState(null);
   const [customPositionValue, setCustomPositionValue] = useState("");
   const [isAddingPosition, setIsAddingPosition] = useState(false);
   const [localPositions, setLocalPositions] = useState([]);
   const lastDebateIdRef = useRef(null);
+  const [activeCommentFilter, setActiveCommentFilter] = useState("todos");
+  const [composerPositionId, setComposerPositionId] = useState(null);
 
   const mediaItems = useMemo(
-    () => (Array.isArray(debate?.media) ? debate.media.filter(Boolean) : []),
-    [debate?.media]
+    () => (Array.isArray(safeDebate.media) ? safeDebate.media.filter(Boolean) : []),
+    [safeDebate.media]
   );
 
-  const createdByProfile = debate.createdBy ?? {};
-  const displayName = createdByProfile.displayName ?? debate.displayName;
-  const handle = createdByProfile.handle ?? debate.handle;
+  const createdByProfile = safeDebate.createdBy ?? {};
+  const displayName = createdByProfile.displayName ?? safeDebate.displayName;
+  const handle = createdByProfile.handle ?? safeDebate.handle;
   const initials =
     createdByProfile.initials ?? buildInitials(displayName, handle) ?? "";
 
   const normalizedMedia = mediaItems.map((item, index) => ({
-    id: item.id ?? `${debate.id}-media-${index}`,
+    id: item.id ?? `${safeDebate.id}-media-${index}`,
     type: item.type ?? "image",
     url: item.url,
     alt: item.alt ?? "Contenido del debate",
@@ -48,33 +51,35 @@ export default function DebateDetailPanel({
   const [primaryMedia, ...attachmentMedia] = normalizedMedia;
 
   const basePositions = useMemo(() => {
-    if (!Array.isArray(debate?.positions)) {
+    if (!Array.isArray(safeDebate.positions)) {
       return [];
     }
 
-    return debate.positions.filter((position) => position?.id && position?.label);
-  }, [debate?.positions]);
+    return safeDebate.positions.filter((position) => position?.id && position?.label);
+  }, [safeDebate.positions]);
 
   const conclusions = useMemo(() => {
-    if (!Array.isArray(debate?.conclusions)) {
+    if (!Array.isArray(safeDebate.conclusions)) {
       return [];
     }
 
-    return debate.conclusions.filter(Boolean);
-  }, [debate?.conclusions]);
+    return safeDebate.conclusions.filter(Boolean);
+  }, [safeDebate.conclusions]);
 
   useEffect(() => {
-    const debateId = debate?.id ?? null;
+    const debateId = safeDebate.id ?? null;
     if (!debateId || lastDebateIdRef.current === debateId) {
       return;
     }
 
     setLocalPositions(basePositions);
     setSelectedPositionId(basePositions[0]?.id ?? null);
+    setComposerPositionId(basePositions[0]?.id ?? null);
+    setActiveCommentFilter("todos");
     setCustomPositionValue("");
     setIsAddingPosition(false);
     lastDebateIdRef.current = debateId;
-  }, [basePositions, debate?.id]);
+  }, [basePositions, safeDebate.id]);
 
   const handleToggleNewPosition = () => {
     setIsAddingPosition((current) => !current);
@@ -95,11 +100,59 @@ export default function DebateDetailPanel({
 
     setLocalPositions((current) => [...current, newPosition]);
     setSelectedPositionId(newPosition.id);
+    setComposerPositionId(newPosition.id);
     setCustomPositionValue("");
     setIsAddingPosition(false);
   };
 
   const displayedPositions = localPositions.length ? localPositions : basePositions;
+
+  const handleAddComposerPosition = (label) => {
+    const trimmed = label.trim();
+    if (!trimmed) {
+      return null;
+    }
+
+    const newPosition = {
+      id: `custom-${trimmed.toLowerCase().replace(/\s+/g, "-")}`,
+      label: trimmed,
+      supportCount: 0,
+    };
+
+    setLocalPositions((current) => [...current, newPosition]);
+    setComposerPositionId(newPosition.id);
+    return newPosition.id;
+  };
+
+  const commentFilterOptions = useMemo(() => {
+    const options = [{ id: "todos", label: "Todos" }];
+    displayedPositions.forEach((position) => {
+      options.push({ id: position.id, label: position.label });
+    });
+    return options;
+  }, [displayedPositions]);
+
+  const positionLabelMap = useMemo(
+    () => new Map(displayedPositions.map((position) => [position.id, position.label])),
+    [displayedPositions]
+  );
+
+  const decorateComments = useMemo(() => {
+    const applyFilter = (entries = []) =>
+      entries
+        .filter((entry) =>
+          activeCommentFilter === "todos"
+            ? true
+            : entry.positionId === activeCommentFilter
+        )
+        .map((entry) => ({
+          ...entry,
+          positionLabel: positionLabelMap.get(entry.positionId) ?? entry.positionLabel,
+          replies: applyFilter(entry.replies ?? []),
+        }));
+
+    return applyFilter(safeDebate.comments ?? []);
+  }, [activeCommentFilter, positionLabelMap, safeDebate.comments]);
 
   if (!debate) {
     return null;
@@ -113,17 +166,17 @@ export default function DebateDetailPanel({
     initials,
     avatarUrl: createdByProfile.avatarUrl ?? debate.avatarUrl ?? null,
     avatarColor: createdByProfile.avatarColor ?? debate.avatarColor ?? null,
-    text: debate.context,
-    postedAt: debate.postedAt,
+    text: safeDebate.context,
+    postedAt: safeDebate.postedAt,
     media: primaryMedia ?? null,
     attachments: {
       media: attachmentMedia,
-      links: debate.links ?? [],
+      links: safeDebate.links ?? [],
     },
-    comments: debate.comments ?? [],
-    debateSource: debate,
-    stats: debate.stats ?? {
-      replies: debate.comments?.length ?? 0,
+    comments: decorateComments,
+    debateSource: safeDebate,
+    stats: safeDebate.stats ?? {
+      replies: safeDebate.comments?.length ?? 0,
       retweets: 0,
       likes: 0,
       dislikes: 0,
@@ -155,6 +208,14 @@ export default function DebateDetailPanel({
       showReputation={false}
       onMediaSelect={onMediaSelect}
       activeMediaState={activeMediaState}
+      showComposerAttachments
+      commentStanceOptions={displayedPositions}
+      commentStanceValue={composerPositionId}
+      onCommentStanceChange={setComposerPositionId}
+      onAddCommentStance={handleAddComposerPosition}
+      commentFilterOptions={commentFilterOptions}
+      commentFilterValue={activeCommentFilter}
+      onCommentFilterChange={setActiveCommentFilter}
       renderAfterPost={
         displayedPositions.length || conclusions.length
           ? () => (

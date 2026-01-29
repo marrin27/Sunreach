@@ -12,6 +12,7 @@ const BASE_DEBATE_COMMENTS = [
     postedAt: "2024-10-07T09:10:00.000Z",
     likes: 18,
     dislikes: 1,
+    positionId: "a-favor",
     attachments: {
       media: [
         {
@@ -36,6 +37,7 @@ const BASE_DEBATE_COMMENTS = [
         postedAt: "2024-10-07T10:02:00.000Z",
         likes: 6,
         dislikes: 0,
+        positionId: "a-favor",
         attachments: {
           links: [
             {
@@ -63,6 +65,7 @@ const BASE_DEBATE_COMMENTS = [
     postedAt: "2024-10-06T18:25:00.000Z",
     likes: 9,
     dislikes: 0,
+    positionId: "en-contra",
     attachments: {
       links: [
         {
@@ -88,6 +91,7 @@ const BASE_DEBATE_COMMENTS = [
     postedAt: "2024-10-05T07:15:00.000Z",
     likes: 12,
     dislikes: 2,
+    positionId: "neutral",
     attachments: {
       media: [
         {
@@ -120,6 +124,7 @@ const BASE_DEBATE_COMMENTS = [
         postedAt: "2024-10-05T08:00:00.000Z",
         likes: 4,
         dislikes: 0,
+        positionId: "neutral",
         attachments: {
           media: [
             {
