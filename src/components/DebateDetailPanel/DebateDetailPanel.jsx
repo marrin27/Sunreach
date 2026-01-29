@@ -19,13 +19,11 @@ export default function DebateDetailPanel({
   className = "",
 }) {
   const safeDebate = debate ?? {};
-  const [selectedPositionId, setSelectedPositionId] = useState(null);
-  const [customPositionValue, setCustomPositionValue] = useState("");
-  const [isAddingPosition, setIsAddingPosition] = useState(false);
   const [localPositions, setLocalPositions] = useState([]);
   const lastDebateIdRef = useRef(null);
   const [activeCommentFilter, setActiveCommentFilter] = useState("todos");
   const [composerPositionId, setComposerPositionId] = useState(null);
+  const [customPositionId, setCustomPositionId] = useState(null);
 
   const mediaItems = useMemo(
     () => (Array.isArray(safeDebate.media) ? safeDebate.media.filter(Boolean) : []),
@@ -73,46 +71,31 @@ export default function DebateDetailPanel({
     }
 
     setLocalPositions(basePositions);
-    setSelectedPositionId(basePositions[0]?.id ?? null);
+    setCustomPositionId(
+      basePositions.find((position) => position.id?.startsWith("custom-"))?.id ?? null
+    );
     setComposerPositionId(basePositions[0]?.id ?? null);
     setActiveCommentFilter("todos");
-    setCustomPositionValue("");
-    setIsAddingPosition(false);
     lastDebateIdRef.current = debateId;
   }, [basePositions, safeDebate.id]);
 
-  const handleToggleNewPosition = () => {
-    setIsAddingPosition((current) => !current);
-    setCustomPositionValue("");
-  };
-
-  const handleAddPosition = () => {
-    const trimmed = customPositionValue.trim();
-    if (!trimmed) {
-      return;
-    }
-
-    const newPosition = {
-      id: `custom-${trimmed.toLowerCase().replace(/\s+/g, "-")}`,
-      label: trimmed,
-      supportCount: 0,
-    };
-
-    setLocalPositions((current) => [...current, newPosition]);
-    setSelectedPositionId(newPosition.id);
-    setComposerPositionId(newPosition.id);
-    setCustomPositionValue("");
-    setIsAddingPosition(false);
-  };
-
   const displayedPositions = localPositions.length ? localPositions : basePositions;
 
-  const handleAddComposerPosition = (label) => {
+  const upsertCustomPosition = (label) => {
     const trimmed = label.trim();
     if (!trimmed) {
       return null;
     }
 
+    if (customPositionId) {
+      setLocalPositions((current) =>
+        current.map((position) =>
+          position.id === customPositionId ? { ...position, label: trimmed } : position
+        )
+      );
+      return customPositionId;
+    }
+
     const newPosition = {
       id: `custom-${trimmed.toLowerCase().replace(/\s+/g, "-")}`,
       label: trimmed,
@@ -120,17 +103,17 @@ export default function DebateDetailPanel({
     };
 
     setLocalPositions((current) => [...current, newPosition]);
-    setComposerPositionId(newPosition.id);
+    setCustomPositionId(newPosition.id);
     return newPosition.id;
   };
 
-  const commentFilterOptions = useMemo(() => {
-    const options = [{ id: "todos", label: "Todos" }];
-    displayedPositions.forEach((position) => {
-      options.push({ id: position.id, label: position.label });
-    });
-    return options;
-  }, [displayedPositions]);
+  const handleAddComposerPosition = (label) => {
+    const newId = upsertCustomPosition(label);
+    if (newId) {
+      setComposerPositionId(newId);
+    }
+    return newId;
+  };
 
   const positionLabelMap = useMemo(
     () => new Map(displayedPositions.map((position) => [position.id, position.label])),
@@ -213,9 +196,6 @@ export default function DebateDetailPanel({
       commentStanceValue={composerPositionId}
       onCommentStanceChange={setComposerPositionId}
       onAddCommentStance={handleAddComposerPosition}
-      commentFilterOptions={commentFilterOptions}
-      commentFilterValue={activeCommentFilter}
-      onCommentFilterChange={setActiveCommentFilter}
       renderAfterPost={
         displayedPositions.length || conclusions.length
           ? () => (
@@ -223,17 +203,21 @@ export default function DebateDetailPanel({
                 <section className={styles.debateSection}>
                   <div className={styles.debateSectionHeader}>
                     <h2 className={styles.debateSectionTitle}>Posturas</h2>
-                    <button
-                      type="button"
-                      className={styles.debateAddButton}
-                      onClick={handleToggleNewPosition}
-                    >
-                      Añadir postura
-                    </button>
                   </div>
                   <div className={styles.debatePositions}>
+                    <button
+                      type="button"
+                      className={`${styles.debatePositionButton} ${
+                        activeCommentFilter === "todos"
+                          ? styles.debatePositionButtonActive
+                          : ""
+                      }`.trim()}
+                      onClick={() => setActiveCommentFilter("todos")}
+                    >
+                      <span className={styles.debatePositionLabel}>Todos</span>
+                    </button>
                     {displayedPositions.map((position) => {
-                      const isActive = position.id === selectedPositionId;
+                      const isActive = position.id === activeCommentFilter;
                       return (
                         <button
                           key={position.id}
@@ -241,7 +225,7 @@ export default function DebateDetailPanel({
                           className={`${styles.debatePositionButton} ${
                             isActive ? styles.debatePositionButtonActive : ""
                           }`.trim()}
-                          onClick={() => setSelectedPositionId(position.id)}
+                          onClick={() => setActiveCommentFilter(position.id)}
                         >
                           <span className={styles.debatePositionLabel}>
                             {position.label}
@@ -255,34 +239,6 @@ export default function DebateDetailPanel({
                       );
                     })}
                   </div>
-                  {isAddingPosition ? (
-                    <div className={styles.debatePositionForm}>
-                      <input
-                        type="text"
-                        className={styles.debatePositionInput}
-                        value={customPositionValue}
-                        onChange={(event) => setCustomPositionValue(event.target.value)}
-                        placeholder="Nueva postura"
-                        maxLength={48}
-                      />
-                      <div className={styles.debatePositionActions}>
-                        <button
-                          type="button"
-                          className={styles.debatePositionSave}
-                          onClick={handleAddPosition}
-                        >
-                          Guardar
-                        </button>
-                        <button
-                          type="button"
-                          className={styles.debatePositionCancel}
-                          onClick={handleToggleNewPosition}
-                        >
-                          Cancelar
-                        </button>
-                      </div>
-                    </div>
-                  ) : null}
                 </section>
 
                 {conclusions.length ? (

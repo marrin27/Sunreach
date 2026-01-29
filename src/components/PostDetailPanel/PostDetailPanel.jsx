@@ -90,9 +90,6 @@ export function PostDetailPanel({
   commentStanceValue = null,
   onCommentStanceChange,
   onAddCommentStance,
-  commentFilterOptions = [],
-  commentFilterValue = "todos",
-  onCommentFilterChange,
 
   // ✅ NUEVO
   hideHeader = false,
@@ -129,6 +126,11 @@ export function PostDetailPanel({
   const [threadNotice, setThreadNotice] = useState(null);
   const [isAddingStance, setIsAddingStance] = useState(false);
   const [stanceDraft, setStanceDraft] = useState("");
+  const customStanceOption = useMemo(
+    () =>
+      commentStanceOptions.find((option) => option?.id?.startsWith("custom-")) ?? null,
+    [commentStanceOptions]
+  );
   const scrollRef = useRef(null);
   const activeItemRef = useRef(null);
   const activeItemKeyRef = useRef(null);
@@ -1602,6 +1604,37 @@ useLayoutEffect(() => {
           <i className="fa-solid fa-link" aria-hidden="true"></i>
           <span className="sr-only">Añadir enlace</span>
         </button>
+        {commentStanceOptions.length ? (
+          <>
+            <select
+              className={styles.commentComposerStanceSelect}
+              aria-label="Seleccionar postura"
+              value={commentStanceValue ?? ""}
+              onChange={(event) => onCommentStanceChange?.(event.target.value)}
+            >
+              {commentStanceOptions.map((option) => (
+                <option key={option.id} value={option.id}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+            {typeof onAddCommentStance === "function" ? (
+              <button
+                type="button"
+                className={styles.commentComposerStanceButton}
+                onClick={() =>
+                  setIsAddingStance((current) => {
+                    const nextState = !current;
+                    setStanceDraft(nextState ? customStanceOption?.label ?? "" : "");
+                    return nextState;
+                  })
+                }
+              >
+                {customStanceOption ? "Editar postura" : "Añadir postura"}
+              </button>
+            ) : null}
+          </>
+        ) : null}
       </div>
     </div>
   );
@@ -1721,7 +1754,37 @@ useLayoutEffect(() => {
               rows={1}
             ></textarea>
           </div>
-
+          {isAddingStance ? (
+            <div className={styles.commentComposerStanceForm}>
+              <input
+                type="text"
+                className={styles.commentComposerStanceInput}
+                value={stanceDraft}
+                onChange={(event) => setStanceDraft(event.target.value)}
+                placeholder="Postura"
+                maxLength={48}
+              />
+              <div className={styles.commentComposerStanceActions}>
+                <button
+                  type="button"
+                  className={styles.commentComposerStanceSave}
+                  onClick={handleAddStance}
+                >
+                  Guardar
+                </button>
+                <button
+                  type="button"
+                  className={styles.commentComposerStanceCancel}
+                  onClick={() => {
+                    setIsAddingStance(false);
+                    setStanceDraft("");
+                  }}
+                >
+                  Cancelar
+                </button>
+              </div>
+            </div>
+          ) : null}
         </div>
       </div>
       <div className={styles.commentComposerFooter}>
