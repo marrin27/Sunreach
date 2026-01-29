@@ -126,10 +126,14 @@ export function PostDetailPanel({
   const [threadNotice, setThreadNotice] = useState(null);
   const [isAddingStance, setIsAddingStance] = useState(false);
   const [stanceDraft, setStanceDraft] = useState("");
+  const resolvedStanceOptions = useMemo(
+    () => (Array.isArray(commentStanceOptions) ? commentStanceOptions : []),
+    [commentStanceOptions]
+  );
   const customStanceOption = useMemo(
     () =>
-      commentStanceOptions.find((option) => option?.id?.startsWith("custom-")) ?? null,
-    [commentStanceOptions]
+      resolvedStanceOptions.find((option) => option?.id?.startsWith("custom-")) ?? null,
+    [resolvedStanceOptions]
   );
   const scrollRef = useRef(null);
   const activeItemRef = useRef(null);
@@ -1604,7 +1608,7 @@ useLayoutEffect(() => {
           <i className="fa-solid fa-link" aria-hidden="true"></i>
           <span className="sr-only">Añadir enlace</span>
         </button>
-        {commentStanceOptions.length ? (
+        {resolvedStanceOptions.length ? (
           <>
             <select
               className={styles.commentComposerStanceSelect}
@@ -1612,7 +1616,7 @@ useLayoutEffect(() => {
               value={commentStanceValue ?? ""}
               onChange={(event) => onCommentStanceChange?.(event.target.value)}
             >
-              {commentStanceOptions.map((option) => (
+              {resolvedStanceOptions.map((option) => (
                 <option key={option.id} value={option.id}>
                   {option.label}
                 </option>
@@ -1975,7 +1979,7 @@ useLayoutEffect(() => {
         onOpenProfile={onOpenProfile}
         post={currentPost}
         showComposerAttachments={showComposerAttachments}
-        stanceOptions={commentStanceOptions}
+        stanceOptions={resolvedStanceOptions}
         stanceValue={commentStanceValue}
         onStanceChange={onCommentStanceChange}
         onAddStance={onAddCommentStance}
