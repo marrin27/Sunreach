@@ -19,6 +19,7 @@ import {
   FOROS_FEATURED_SOURCES,
   getForoById,
   getForoDebates,
+  getForoPublications,
   getForosForTab,
 } from "./Foros.data";
 import { LIMITS } from "../../shared/config/constants";
@@ -73,6 +74,10 @@ export default function ForosPage({
   const activeForum = useMemo(() => getForoById(activeForumId), [activeForumId]);
   const activeForumDebates = useMemo(
     () => getForoDebates(activeForumId),
+    [activeForumId]
+  );
+  const activeForumPublications = useMemo(
+    () => getForoPublications(activeForumId),
     [activeForumId]
   );
 
@@ -285,6 +290,7 @@ export default function ForosPage({
                   <ForumDetailView
                     forum={activeForum}
                     debates={activeForumDebates}
+                    publications={activeForumPublications}
                     onBack={handleCloseForumDetail}
                     onOpenProfile={handleOpenProfile}
                     selectedDebateId={selectedDebateId}
