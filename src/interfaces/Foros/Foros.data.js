@@ -349,3 +349,34 @@ export const getForoPublications = (forumId) => {
     (a, b) => new Date(b.postedAt).getTime() - new Date(a.postedAt).getTime()
   );
 };
+
+const FORO_NEWS_GROUP_SIZE = 2;
+
+const buildForoNewsItems = (forumId, publications = []) => {
+  if (!forumId || publications.length === 0) {
+    return [];
+  }
+
+  const items = [];
+  for (let index = 0; index < publications.length; index += FORO_NEWS_GROUP_SIZE) {
+    const posts = publications.slice(index, index + FORO_NEWS_GROUP_SIZE);
+    if (!posts.length) {
+      continue;
+    }
+
+    const headline = posts[0]?.text ?? "";
+    items.push({
+      id: `${forumId}-news-${index + 1}`,
+      title: headline,
+      posts,
+      postCount: posts.length,
+    });
+  }
+
+  return items;
+};
+
+export const getForoNewsItems = (forumId) => {
+  const publications = getForoPublications(forumId);
+  return buildForoNewsItems(forumId, publications);
+};

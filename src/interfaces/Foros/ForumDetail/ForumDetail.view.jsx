@@ -12,12 +12,15 @@ import { formatNumber } from "../../../shared/utils/date";
 export default function ForumDetailView({
   forum,
   debates = [],
-  publications = [],
+  newsItems = [],
   onBack,
   onOpenProfile,
   selectedDebateId,
+  selectedNewsId,
   onSelectDebate,
   onCloseDebateDetail,
+  onSelectNews,
+  onCloseNewsDetail,
   visibilityRootRef,
   initialActiveTab = "debates",
 }) {
@@ -34,9 +37,19 @@ export default function ForumDetailView({
     prevForumRef.current = forumId;
   }, [forum?.id, initialActiveTab]);
 
+  useEffect(() => {
+    if (selectedNewsId && activeTab !== "noticias") {
+      setActiveTab("noticias");
+    }
+  }, [activeTab, selectedNewsId]);
+
   const selectedDebate = useMemo(
     () => debates.find((entry) => entry.id === selectedDebateId) ?? null,
     [debates, selectedDebateId]
+  );
+  const selectedNews = useMemo(
+    () => newsItems.find((entry) => entry.id === selectedNewsId) ?? null,
+    [newsItems, selectedNewsId]
   );
 
   useEffect(() => {
@@ -50,6 +63,24 @@ export default function ForumDetailView({
     }
   }, [debates, onCloseDebateDetail, selectedDebateId]);
 
+  useEffect(() => {
+    if (!selectedNewsId) {
+      return;
+    }
+
+    const stillExists = newsItems.some((entry) => entry.id === selectedNewsId);
+    if (!stillExists) {
+      onCloseNewsDetail?.();
+    }
+  }, [newsItems, onCloseNewsDetail, selectedNewsId]);
+
+  useEffect(() => {
+    if (activeTab === "noticias" || !selectedNewsId) {
+      return;
+    }
+    onCloseNewsDetail?.();
+  }, [activeTab, onCloseNewsDetail, selectedNewsId]);
+
   if (selectedDebate) {
     return (
       <DebateDetailPanel
@@ -58,6 +89,33 @@ export default function ForumDetailView({
         onOpenProfile={onOpenProfile}
         visibilityRootRef={visibilityRootRef}
       />
+    );
+  }
+
+  if (selectedNews) {
+    return (
+      <section
+        className={styles.newsDetailPanel}
+        aria-label={`Noticias agrupadas: ${selectedNews.title}`}
+      >
+        <header className={styles.newsDetailHeader}>
+          <IconButton
+            className={styles.newsBackButton}
+            icon="fa-solid fa-arrow-left"
+            label="Volver a noticias"
+            onClick={() => onCloseNewsDetail?.()}
+          />
+          <div className={styles.newsDetailMeta}>
+            <h1 className={styles.newsDetailTitle}>{selectedNews.title}</h1>
+            <p className={styles.newsDetailCount}>
+              {formatNumber(selectedNews.postCount)} noticias
+            </p>
+          </div>
+        </header>
+        <div className={styles.newsDetailPosts}>
+          <PostList posts={selectedNews.posts} onOpenProfile={onOpenProfile} />
+        </div>
+      </section>
     );
   }
 
@@ -153,8 +211,25 @@ export default function ForumDetailView({
             onSelect={onSelectDebate}
             onOpenProfile={onOpenProfile}
           />
-        ) : activeTab === "publicaciones" ? (
-          <PostList posts={publications} onOpenProfile={onOpenProfile} />
+        ) : activeTab === "noticias" ? (
+          <ul className={styles.newsList}>
+            {newsItems.map((item) => (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  className={styles.newsItemButton}
+                  onClick={() => onSelectNews?.(item)}
+                >
+                  <div className={styles.newsItem}>
+                    <span className={styles.newsTitle}>{item.title}</span>
+                    <span className={styles.newsCount}>
+                      {formatNumber(item.postCount)} noticias
+                    </span>
+                  </div>
+                </button>
+              </li>
+            ))}
+          </ul>
         ) : (
           <div className={styles.memberGrid}>
             {forum.members.map((member) => (

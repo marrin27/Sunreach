@@ -165,6 +165,80 @@
   min-width: 0;
 }
 
+.replyComposerStance {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.replyComposerStanceRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.replyComposerStanceSelect {
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: #ffffff;
+  font: inherit;
+  color: var(--secondary-color, #0f172a);
+}
+
+.replyComposerStanceButton {
+  border: none;
+  background: none;
+  color: var(--primary-color, #2563eb);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.replyComposerStanceButton:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.32);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+.replyComposerStanceForm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.replyComposerStanceInput {
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font: inherit;
+}
+
+.replyComposerStanceActions {
+  display: flex;
+  gap: 8px;
+}
+
+.replyComposerStanceSave,
+.replyComposerStanceCancel {
+  border-radius: 999px;
+  padding: 6px 14px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.replyComposerStanceSave {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.replyComposerStanceCancel {
+  background-color: rgba(15, 23, 42, 0.08);
+  color: #0f172a;
+}
+
 .replyComposerModes {
   display: inline-flex;
   gap: 8px;

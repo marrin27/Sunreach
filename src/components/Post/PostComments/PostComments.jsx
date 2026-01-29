@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { formatRelativeTime } from "../../../shared/utils/date";
 import { getProfileByHandle } from "../../../shared/data/profiles";
+import { getLinkPreviewData } from "../../../shared/utils/links";
 
 import CommentActionButton from "../CommentActionButton";
 
@@ -496,11 +497,10 @@ export default function PostComments({
       });
     }
 
-    return mediaSources;
+    return mediaSources.slice(0, 4);
   };
 
-  const renderCommentMedia = (comment) => {
-    const mediaItems = comment?.mediaItems ?? mapCommentMediaItems(comment);
+  const renderCommentMedia = (mediaItems = []) => {
     if (!mediaItems.length) return null;
 
     if (mediaItems.length === 1) {
@@ -828,11 +828,14 @@ export default function PostComments({
           >
             <span className={styles.commentHandle}>{resolvedHandle}</span>
           </button>
-          <span aria-hidden="true">·</span>
-          <span className={styles.commentTime}>{resolvedTime}</span>
-        </div>
-      );
-    }
+        <span aria-hidden="true">·</span>
+        <span className={styles.commentTime}>{resolvedTime}</span>
+        {comment.positionLabel ? (
+          <span className={styles.commentPosition}>{comment.positionLabel}</span>
+        ) : null}
+      </div>
+    );
+  }
 
     return (
       <div className={styles.commentMeta}>
@@ -868,7 +871,52 @@ export default function PostComments({
         </button>
         <span aria-hidden="true">·</span>
         <span className={styles.commentTime}>{resolvedTime}</span>
+        {comment.positionLabel ? (
+          <span className={styles.commentPosition}>{comment.positionLabel}</span>
+        ) : null}
       </div>
+    );
+  };
+
+  const renderCommentLink = (comment, mediaItems = []) => {
+    if (!comment || mediaItems.length) {
+      return null;
+    }
+
+    const links = Array.isArray(comment.attachments?.links)
+      ? comment.attachments.links
+      : [];
+    const preview = getLinkPreviewData(links[0]);
+
+    if (!preview) {
+      return null;
+    }
+
+    return (
+      <a
+        className={styles.commentLinkPreview}
+        href={preview.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={(event) => event.stopPropagation()}
+      >
+        {preview.image ? (
+          <span className={styles.commentLinkMedia}>
+            <img
+              src={preview.image}
+              alt={preview.imageAlt || preview.title}
+              loading="lazy"
+            />
+          </span>
+        ) : null}
+        <span className={styles.commentLinkContent}>
+          <span className={styles.commentLinkDomain}>{preview.siteName}</span>
+          <span className={styles.commentLinkTitle}>{preview.title}</span>
+          {preview.description ? (
+            <span className={styles.commentLinkDescription}>{preview.description}</span>
+          ) : null}
+        </span>
+      </a>
     );
   };
 
@@ -884,6 +932,7 @@ export default function PostComments({
 
     const isThreadActive = activeCommentId === comment.id;
     const replies = getRepliesForComment(comment);
+    const mediaItems = comment?.mediaItems ?? mapCommentMediaItems(comment);
 
     return (
       <li key={comment.id} className={styles.commentListItem}>
@@ -923,7 +972,8 @@ export default function PostComments({
           <div className={styles.commentBody}>
             {renderCommentMeta(comment, commentProfile)}
             <p className={styles.commentText}>{comment.text}</p>
-            {renderCommentMedia(comment)}
+            {renderCommentMedia(mediaItems)}
+            {renderCommentLink(comment, mediaItems)}
             <div className={styles.commentFooter}>
               {renderCommentActions(comment, reaction)}
             </div>
@@ -985,6 +1035,8 @@ export default function PostComments({
                   disliked: false,
                 };
 
+              const replyMediaItems = reply?.mediaItems ?? mapCommentMediaItems(reply);
+
               return (
                 <li key={reply.id} className={styles.commentReplyListItem}>
                   <div className={`${styles.commentItem} ${styles.commentReplyItem}`.trim()}>
@@ -1009,7 +1061,8 @@ export default function PostComments({
                     <div className={`${styles.commentBody} ${styles.commentReplyBody}`.trim()}>
                       {renderCommentMeta(reply, replyProfile)}
                       <p className={styles.commentText}>{reply.text}</p>
-                      {renderCommentMedia(reply)}
+                      {renderCommentMedia(replyMediaItems)}
+                      {renderCommentLink(reply, replyMediaItems)}
                       <div className={styles.commentFooter}>
                         {renderReplyActions(comment.id, reply, replyReaction)}
                         {activeReplyTarget?.commentId === comment.id &&
