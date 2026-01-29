@@ -1296,13 +1296,29 @@ useLayoutEffect(() => {
           <span className={styles.commentModeLabel}>Comentarios</span>
         )}
       </div>
-      <TabsNav
-        tabs={COMMENT_ORDER_TABS}
-        activeTab={commentOrder}
-        onTabChange={handleCommentOrderChange}
-        ariaLabel="Ordenar comentarios"
-        className={`${styles.commentsTabs} ${styles.commentModeTabs}`.trim()}
-      />
+      <div className={styles.commentsHeaderActions}>
+        {commentFilterOptions.length ? (
+          <select
+            className={styles.commentFilterSelect}
+            aria-label="Filtrar comentarios"
+            value={commentFilterValue}
+            onChange={(event) => onCommentFilterChange?.(event.target.value)}
+          >
+            {commentFilterOptions.map((option) => (
+              <option key={option.id} value={option.id}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        ) : null}
+        <TabsNav
+          tabs={COMMENT_ORDER_TABS}
+          activeTab={commentOrder}
+          onTabChange={handleCommentOrderChange}
+          ariaLabel="Ordenar comentarios"
+          className={`${styles.commentsTabs} ${styles.commentModeTabs}`.trim()}
+        />
+      </div>
     </div>
   );
 
@@ -1661,6 +1677,65 @@ useLayoutEffect(() => {
           )}
         </div>
         <div className={styles.commentComposerFields}>
+          {commentStanceOptions.length ? (
+            <div className={styles.commentComposerStance}>
+              <div className={styles.commentComposerStanceRow}>
+                <select
+                  className={styles.commentComposerStanceSelect}
+                  aria-label="Seleccionar postura"
+                  value={commentStanceValue ?? ""}
+                  onChange={(event) => onCommentStanceChange?.(event.target.value)}
+                >
+                  {commentStanceOptions.map((option) => (
+                    <option key={option.id} value={option.id}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  className={styles.commentComposerStanceButton}
+                  onClick={() => {
+                    setIsAddingStance((current) => !current);
+                    setStanceDraft("");
+                  }}
+                >
+                  Nueva postura
+                </button>
+              </div>
+              {isAddingStance ? (
+                <div className={styles.commentComposerStanceForm}>
+                  <input
+                    type="text"
+                    className={styles.commentComposerStanceInput}
+                    value={stanceDraft}
+                    onChange={(event) => setStanceDraft(event.target.value)}
+                    placeholder="Postura"
+                    maxLength={48}
+                  />
+                  <div className={styles.commentComposerStanceActions}>
+                    <button
+                      type="button"
+                      className={styles.commentComposerStanceSave}
+                      onClick={handleAddStance}
+                    >
+                      Guardar
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.commentComposerStanceCancel}
+                      onClick={() => {
+                        setIsAddingStance(false);
+                        setStanceDraft("");
+                      }}
+                    >
+                      Cancelar
+                    </button>
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          ) : null}
           <div className={styles.commentComposerField}>
             <textarea
               ref={inlineComposerRef}
