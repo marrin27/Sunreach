@@ -141,3 +141,110 @@
   color: var(--secondary-color, #0f172a);
   font-size: 0.95rem;
 }
+
+.commentComposerToolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.commentComposerToolbarActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.composerActionButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background-color: rgba(148, 163, 184, 0.12);
+  color: #475569;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.composerActionButton i {
+  font-size: 1.05rem;
+}
+
+.composerActionButton:hover,
+.composerActionButton:focus-visible {
+  color: #2563eb;
+  background-color: rgba(148, 163, 184, 0.2);
+  border-color: rgba(148, 163, 184, 0.6);
+  outline: none;
+}
+
+.composerActionButtonBlue {
+  color: #2563eb;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.commentComposerStanceRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.commentComposerStanceSelect {
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: #ffffff;
+  font: inherit;
+  color: var(--secondary-color, #0f172a);
+}
+
+.commentComposerStanceOther {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 999px;
+  padding: 4px 8px 4px 12px;
+  background: #ffffff;
+}
+
+.commentComposerStanceOtherInput {
+  border: none;
+  outline: none;
+  font: inherit;
+  color: var(--secondary-color, #0f172a);
+  width: 160px;
+  background: transparent;
+}
+
+.commentComposerStanceOtherInput::placeholder {
+  color: #94a3b8;
+}
+
+.commentComposerStanceOtherClear {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.commentComposerStanceOtherClear:hover,
+.commentComposerStanceOtherClear:focus-visible {
+  background: rgba(148, 163, 184, 0.2);
+  color: #2563eb;
+  outline: none;
+}
