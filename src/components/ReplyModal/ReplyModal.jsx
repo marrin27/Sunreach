@@ -52,9 +52,7 @@ export default function ReplyModal({
       setIsAddingLink(false);
       setDiscussionIntent("aclarar");
       setIsComposerFocused(false);
-      setIsOtherStanceSelected(
-        (stanceDisplayValue ?? stanceValue) === otherStanceOption.id
-      );
+      setIsOtherStanceSelected(stanceValue === otherStanceOption.id);
       setStanceDraft("");
       setTimeout(() => {
         if (textareaRef.current) {
@@ -63,7 +61,7 @@ export default function ReplyModal({
         }
       }, 50);
     }
-  }, [isOpen, otherStanceOption.id, stanceDisplayValue, stanceValue]);
+  }, [isOpen, otherStanceOption.id, stanceValue]);
 
   useEffect(() => {
     if (!allowDiscussion && mode !== "comentarios") {
@@ -274,11 +272,10 @@ export default function ReplyModal({
                           <select
                             className={styles.replyComposerStanceSelect}
                             aria-label="Seleccionar postura"
-                            disabled={stanceLocked}
                             value={
                               isOtherStanceSelected
                                 ? otherStanceOption.id
-                                : stanceDisplayValue ?? stanceValue ?? ""
+                                : stanceValue ?? ""
                             }
                             onChange={(event) => handleStanceSelectChange(event.target.value)}
                           >
@@ -300,7 +297,6 @@ export default function ReplyModal({
                                 }}
                                 placeholder="Otra"
                                 maxLength={30}
-                                disabled={stanceLocked}
                               />
                               {stanceDraft ? (
                                 <button
@@ -308,7 +304,6 @@ export default function ReplyModal({
                                   className={styles.replyComposerStanceOtherClear}
                                   onClick={() => setStanceDraft("")}
                                   aria-label="Borrar postura"
-                                  disabled={stanceLocked}
                                 >
                                   <i className="fa-solid fa-xmark" aria-hidden="true"></i>
                                 </button>

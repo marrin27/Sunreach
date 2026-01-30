@@ -127,9 +127,6 @@ export function PostDetailPanel({
   const [threadNotice, setThreadNotice] = useState(null);
   const [stanceDraft, setStanceDraft] = useState("");
   const [isOtherStanceSelected, setIsOtherStanceSelected] = useState(false);
-  const [lockedStanceId, setLockedStanceId] = useState(null);
-  const [pendingStanceId, setPendingStanceId] = useState(null);
-  const [isStanceConfirmOpen, setIsStanceConfirmOpen] = useState(false);
   const resolvedStanceOptions = useMemo(
     () => (Array.isArray(commentStanceOptions) ? commentStanceOptions : []),
     [commentStanceOptions]
@@ -377,9 +374,6 @@ useLayoutEffect(() => {
     setThreadNotice(null);
     setIsOtherStanceSelected(false);
     setStanceDraft("");
-    setLockedStanceId(null);
-    setPendingStanceId(null);
-    setIsStanceConfirmOpen(false);
 
     if (autoFocusComposer && nextMode === "discursion") {
       requestAnimationFrame(() => {
@@ -1599,18 +1593,12 @@ useLayoutEffect(() => {
     value.replace(/[^\p{L}\p{N}\s]/gu, "").slice(0, 30);
 
   const handleStanceSelectChange = (nextValue) => {
-    if (lockedStanceId) {
-      return;
-    }
     if (nextValue === otherStanceOption.id) {
       setIsOtherStanceSelected(true);
-      setPendingStanceId(nextValue);
-      setIsStanceConfirmOpen(true);
       return;
     }
     setIsOtherStanceSelected(false);
-    setPendingStanceId(nextValue);
-    setIsStanceConfirmOpen(true);
+    onCommentStanceChange?.(nextValue);
   };
 
   const renderComposerAttachments = () => (
@@ -1634,11 +1622,10 @@ useLayoutEffect(() => {
             <select
               className={styles.commentComposerStanceSelect}
               aria-label="Seleccionar postura"
-              disabled={Boolean(lockedStanceId)}
               value={
                 isOtherStanceSelected
                   ? otherStanceOption.id
-                  : pendingStanceId ?? commentStanceValue ?? ""
+                  : commentStanceValue ?? ""
               }
               onChange={(event) => handleStanceSelectChange(event.target.value)}
             >
@@ -1660,7 +1647,6 @@ useLayoutEffect(() => {
                   }}
                   placeholder="Otra"
                   maxLength={30}
-                  disabled={Boolean(lockedStanceId)}
                 />
                 {stanceDraft ? (
                   <button
@@ -1668,7 +1654,6 @@ useLayoutEffect(() => {
                     className={styles.commentComposerStanceOtherClear}
                     onClick={() => setStanceDraft("")}
                     aria-label="Borrar postura"
-                    disabled={Boolean(lockedStanceId)}
                   >
                     <i className="fa-solid fa-xmark" aria-hidden="true"></i>
                   </button>
@@ -1759,10 +1744,7 @@ useLayoutEffect(() => {
     showComposerAttachments,
     stanceOptions: resolvedStanceOptions,
     stanceValue: commentStanceValue,
-    stanceDisplayValue: pendingStanceId ?? commentStanceValue,
-    stanceLocked: Boolean(lockedStanceId),
     onStanceChange: handleStanceSelectChange,
-    onAddStance: onAddCommentStance,
   };
 
     return (
@@ -1928,10 +1910,7 @@ useLayoutEffect(() => {
         showComposerAttachments={showComposerAttachments}
         stanceOptions={resolvedStanceOptions}
         stanceValue={commentStanceValue}
-        stanceDisplayValue={pendingStanceId ?? commentStanceValue}
-        stanceLocked={Boolean(lockedStanceId)}
         onStanceChange={handleStanceSelectChange}
-        onAddStance={onAddCommentStance}
       />
       <ConfirmationDialog
         isOpen={isStanceConfirmOpen}
