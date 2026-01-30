@@ -21,6 +21,8 @@ export default function ReplyModal({
   showComposerAttachments = false,
   stanceOptions = [],
   stanceValue = null,
+  stanceDisplayValue = null,
+  stanceLocked = false,
   onStanceChange,
 }) {
   const [mode, setMode] = useState("comentarios");

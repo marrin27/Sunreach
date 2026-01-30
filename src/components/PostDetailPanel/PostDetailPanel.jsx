@@ -353,6 +353,8 @@ useLayoutEffect(() => {
     setReplyReactions({});
     setIsComposerFocused(false);
     setThreadNotice(null);
+    setIsOtherStanceSelected(false);
+    setStanceDraft("");
 
     if (autoFocusComposer && nextMode === "discursion") {
       requestAnimationFrame(() => {
@@ -1646,6 +1648,13 @@ useLayoutEffect(() => {
     return null;
   }
 
+  const replyModalProps = {
+    showComposerAttachments,
+    stanceOptions: resolvedStanceOptions,
+    stanceValue: commentStanceValue,
+    onStanceChange: handleStanceSelectChange,
+  };
+
     return (
     <div ref={containerRef} className={`${containerClassName}`.trim()}>
       {/* ✅ Header “Noticia” eliminado COMPLETAMENTE */}
@@ -1723,6 +1732,7 @@ useLayoutEffect(() => {
                 onOpenReply={focusInlineComposer}
                 onOpenProfile={onOpenProfile}
                 commentComposerProps={commentComposerProps}
+                replyModalProps={replyModalProps}
                 showDivider
                 {...resolvedPostComponentProps}
               />
@@ -1770,6 +1780,7 @@ useLayoutEffect(() => {
                         showPageCountTag={false}
                         pageTagLabel={`Página ${index + 2}`}
                         onOpenProfile={onOpenProfile}
+                        replyModalProps={replyModalProps}
                         showActions={false}
                         showDivider
                         showTimestampDivider={false}

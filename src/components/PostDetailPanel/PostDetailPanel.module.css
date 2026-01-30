@@ -809,6 +809,10 @@
   border-color: #2563eb;
 }
 
+.composerActionButtonBlue {
+  color: #2563eb;
+}
+
 .hiddenInput {
   display: none;
 }
