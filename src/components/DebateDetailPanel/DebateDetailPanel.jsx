@@ -22,7 +22,8 @@ export default function DebateDetailPanel({
   const lastDebateIdRef = useRef(null);
   const [activeCommentFilter, setActiveCommentFilter] = useState("todos");
   const [composerPositionId, setComposerPositionId] = useState(null);
-  const [customPositionId, setCustomPositionId] = useState(null);
+  const [isOtherStanceSelected, setIsOtherStanceSelected] = useState(false);
+  const [stanceDraft, setStanceDraft] = useState("");
 
   const mediaItems = useMemo(
     () => (Array.isArray(safeDebate.media) ? safeDebate.media.filter(Boolean) : []),
@@ -70,53 +71,27 @@ export default function DebateDetailPanel({
     }
 
     setLocalPositions(basePositions);
-    setCustomPositionId(
-      basePositions.find((position) => position.id?.startsWith("custom-"))?.id ?? null
-    );
     setComposerPositionId(basePositions[0]?.id ?? null);
     setActiveCommentFilter("todos");
+    setIsOtherStanceSelected(false);
+    setStanceDraft("");
     lastDebateIdRef.current = debateId;
   }, [basePositions, safeDebate.id]);
 
   const displayedPositions = localPositions.length ? localPositions : basePositions;
 
-  const upsertCustomPosition = (label) => {
-    const trimmed = label.trim();
-    if (!trimmed) {
-      return null;
-    }
-
-    if (customPositionId) {
-      setLocalPositions((current) =>
-        current.map((position) =>
-          position.id === customPositionId ? { ...position, label: trimmed } : position
-        )
-      );
-      return customPositionId;
-    }
-
-    const newPosition = {
-      id: `custom-${trimmed.toLowerCase().replace(/\s+/g, "-")}`,
-      label: trimmed,
-      supportCount: 0,
-    };
-
-    setLocalPositions((current) => [...current, newPosition]);
-    setCustomPositionId(newPosition.id);
-    return newPosition.id;
-  };
-
-  const handleAddComposerPosition = (label) => {
-    const newId = upsertCustomPosition(label);
-    if (newId) {
-      setComposerPositionId(newId);
-    }
-    return newId;
-  };
-
   const positionLabelMap = useMemo(
     () => new Map(displayedPositions.map((position) => [position.id, position.label])),
     [displayedPositions]
+  );
+  const otherStanceOption = useMemo(
+    () => ({ id: "__stance-other__", label: "Otra" }),
+    []
+  );
+  const stanceSelectOptions = useMemo(
+    () =>
+      displayedPositions.length ? [...displayedPositions, otherStanceOption] : [],
+    [displayedPositions, otherStanceOption]
   );
 
   const decorateComments = useMemo(() => {
@@ -139,6 +114,84 @@ export default function DebateDetailPanel({
   if (!debate) {
     return null;
   }
+
+  const sanitizeStanceDraft = (value) =>
+    value.replace(/[^\p{L}\p{N}\s]/gu, "").slice(0, 30);
+
+  const handleStanceSelectChange = (nextValue) => {
+    if (nextValue === otherStanceOption.id) {
+      setIsOtherStanceSelected(true);
+      return;
+    }
+
+    setIsOtherStanceSelected(false);
+    setComposerPositionId(nextValue);
+  };
+
+  const renderComposerExtras = () => (
+    <div className={styles.commentComposerToolbar}>
+      <div className={styles.commentComposerToolbarActions}>
+        <label className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()}>
+          <input className={styles.hiddenInput} type="file" accept="image/*,video/*" multiple />
+          <i className="fa-regular fa-image" aria-hidden="true"></i>
+          <span className="sr-only">Adjuntar multimedia</span>
+        </label>
+        <button
+          type="button"
+          className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()}
+          aria-pressed={false}
+        >
+          <i className="fa-solid fa-link" aria-hidden="true"></i>
+          <span className="sr-only">Añadir enlace</span>
+        </button>
+        {stanceSelectOptions.length ? (
+          <div className={styles.commentComposerStanceRow}>
+            <select
+              className={styles.commentComposerStanceSelect}
+              aria-label="Seleccionar postura"
+              value={
+                isOtherStanceSelected
+                  ? otherStanceOption.id
+                  : composerPositionId ?? ""
+              }
+              onChange={(event) => handleStanceSelectChange(event.target.value)}
+            >
+              {stanceSelectOptions.map((option) => (
+                <option key={option.id} value={option.id}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+            {isOtherStanceSelected ? (
+              <div className={styles.commentComposerStanceOther}>
+                <input
+                  type="text"
+                  className={styles.commentComposerStanceOtherInput}
+                  value={stanceDraft}
+                  onChange={(event) => {
+                    const sanitized = sanitizeStanceDraft(event.target.value);
+                    setStanceDraft(sanitized);
+                  }}
+                  placeholder="Otra"
+                  maxLength={30}
+                />
+                {stanceDraft ? (
+                  <button
+                    type="button"
+                    className={styles.commentComposerStanceOtherClear}
+                    onClick={() => setStanceDraft("")}
+                    aria-label="Borrar postura"
+                  >
+                    <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                  </button>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
 
   const mappedPost = {
     ...(debate ?? {}),
@@ -190,11 +243,13 @@ export default function DebateDetailPanel({
       showReputation={false}
       onMediaSelect={onMediaSelect}
       activeMediaState={activeMediaState}
-      showComposerAttachments
-      commentStanceOptions={displayedPositions}
-      commentStanceValue={composerPositionId}
-      onCommentStanceChange={setComposerPositionId}
-      onAddCommentStance={handleAddComposerPosition}
+      commentComposerExtras={renderComposerExtras}
+      replyModalProps={{
+        showComposerAttachments: true,
+        stanceOptions: displayedPositions,
+        stanceValue: isOtherStanceSelected ? otherStanceOption.id : composerPositionId,
+        onStanceChange: handleStanceSelectChange,
+      }}
       renderAfterPost={
         displayedPositions.length || conclusions.length
           ? () => (

@@ -85,11 +85,8 @@ export function PostDetailPanel({
   onMediaSelect,
   activeMediaState = null,
   renderAfterPost = null,
-  showComposerAttachments = false,
-  commentStanceOptions = [],
-  commentStanceValue = null,
-  onCommentStanceChange,
-  onAddCommentStance,
+  commentComposerExtras = null,
+  replyModalProps = null,
 
   // ✅ NUEVO
   hideHeader = false,
@@ -124,21 +121,6 @@ export function PostDetailPanel({
   const [isComposerFocused, setIsComposerFocused] = useState(false);
   const [isComposerInView, setIsComposerInView] = useState(true);
   const [threadNotice, setThreadNotice] = useState(null);
-  const [stanceDraft, setStanceDraft] = useState("");
-  const [isOtherStanceSelected, setIsOtherStanceSelected] = useState(false);
-  const resolvedStanceOptions = useMemo(
-    () => (Array.isArray(commentStanceOptions) ? commentStanceOptions : []),
-    [commentStanceOptions]
-  );
-  const otherStanceOption = useMemo(
-    () => ({ id: "__stance-other__", label: "Otra" }),
-    []
-  );
-  const stanceSelectOptions = useMemo(
-    () =>
-      resolvedStanceOptions.length ? [...resolvedStanceOptions, otherStanceOption] : [],
-    [resolvedStanceOptions, otherStanceOption]
-  );
   const scrollRef = useRef(null);
   const activeItemRef = useRef(null);
   const activeItemKeyRef = useRef(null);
@@ -1588,83 +1570,6 @@ useLayoutEffect(() => {
     </div>
   );
 
-  const sanitizeStanceDraft = (value) =>
-    value.replace(/[^\p{L}\p{N}\s]/gu, "").slice(0, 30);
-
-  const handleStanceSelectChange = (nextValue) => {
-    if (nextValue === otherStanceOption.id) {
-      setIsOtherStanceSelected(true);
-      return;
-    }
-    setIsOtherStanceSelected(false);
-    onCommentStanceChange?.(nextValue);
-  };
-
-  const renderComposerAttachments = () => (
-    <div className={styles.discussionToolbar}>
-      <div className={styles.discussionToolbarActions}>
-        <label className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()}>
-          <input className={styles.hiddenInput} type="file" accept="image/*,video/*" multiple />
-          <i className="fa-regular fa-image" aria-hidden="true"></i>
-          <span className="sr-only">Adjuntar multimedia</span>
-        </label>
-        <button
-          type="button"
-          className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()}
-          aria-pressed={false}
-        >
-          <i className="fa-solid fa-link" aria-hidden="true"></i>
-          <span className="sr-only">Añadir enlace</span>
-        </button>
-        {stanceSelectOptions.length ? (
-          <div className={styles.commentComposerStanceRow}>
-            <select
-              className={styles.commentComposerStanceSelect}
-              aria-label="Seleccionar postura"
-              value={
-                isOtherStanceSelected
-                  ? otherStanceOption.id
-                  : commentStanceValue ?? ""
-              }
-              onChange={(event) => handleStanceSelectChange(event.target.value)}
-            >
-              {stanceSelectOptions.map((option) => (
-                <option key={option.id} value={option.id}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-            {isOtherStanceSelected ? (
-              <div className={styles.commentComposerStanceOther}>
-                <input
-                  type="text"
-                  className={styles.commentComposerStanceOtherInput}
-                  value={stanceDraft}
-                  onChange={(event) => {
-                    const sanitized = sanitizeStanceDraft(event.target.value);
-                    setStanceDraft(sanitized);
-                  }}
-                  placeholder="Otra"
-                  maxLength={30}
-                />
-                {stanceDraft ? (
-                  <button
-                    type="button"
-                    className={styles.commentComposerStanceOtherClear}
-                    onClick={() => setStanceDraft("")}
-                    aria-label="Borrar postura"
-                  >
-                    <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                  </button>
-                ) : null}
-              </div>
-            ) : null}
-          </div>
-        ) : null}
-      </div>
-    </div>
-  );
-
   const renderCommentComposer = () => {
     const composerClassName = [
       styles.commentComposer,
@@ -1712,7 +1617,11 @@ useLayoutEffect(() => {
       <div className={styles.commentComposerFooter}>
         <div className={styles.commentComposerActions}>
           {allowDiscussion && isDiscussionMode ? renderDiscussionToolbar() : null}
-          {!allowDiscussion && showComposerAttachments ? renderComposerAttachments() : null}
+          {commentComposerExtras
+            ? typeof commentComposerExtras === "function"
+              ? commentComposerExtras()
+              : commentComposerExtras
+            : null}
           <button
             type="button"
             className={`${styles.commentSubmitButton} ${
@@ -1906,10 +1815,7 @@ useLayoutEffect(() => {
         onOpenProfile={onOpenProfile}
         post={currentPost}
         allowDiscussion={allowDiscussion}
-        showComposerAttachments={showComposerAttachments}
-        stanceOptions={resolvedStanceOptions}
-        stanceValue={commentStanceValue}
-        onStanceChange={handleStanceSelectChange}
+        {...(replyModalProps ?? {})}
       />
     </div>
   );
