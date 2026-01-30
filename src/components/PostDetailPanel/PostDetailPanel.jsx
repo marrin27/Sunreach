@@ -16,7 +16,6 @@ import {
   validateMediaFile,
 } from "../../shared/utils/mediaValidation";
 import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../shared/data/profiles";
-import ConfirmationDialog from "../ConfirmationDialog";
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL =
   "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80";
@@ -1911,29 +1910,6 @@ useLayoutEffect(() => {
         stanceOptions={resolvedStanceOptions}
         stanceValue={commentStanceValue}
         onStanceChange={handleStanceSelectChange}
-      />
-      <ConfirmationDialog
-        isOpen={isStanceConfirmOpen}
-        title="Confirmar postura"
-        description="Al confirmar, no podrás cambiar de bando en este debate."
-        confirmLabel="Confirmar"
-        cancelLabel="Cancelar"
-        onConfirm={() => {
-          if (!pendingStanceId) {
-            setIsStanceConfirmOpen(false);
-            return;
-          }
-          setIsOtherStanceSelected(pendingStanceId === otherStanceOption.id);
-          onCommentStanceChange?.(pendingStanceId);
-          setLockedStanceId(pendingStanceId);
-          setPendingStanceId(null);
-          setIsStanceConfirmOpen(false);
-        }}
-        onCancel={() => {
-          setIsOtherStanceSelected(commentStanceValue === otherStanceOption.id);
-          setPendingStanceId(null);
-          setIsStanceConfirmOpen(false);
-        }}
       />
     </div>
   );
