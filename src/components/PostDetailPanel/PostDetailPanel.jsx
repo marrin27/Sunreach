@@ -16,6 +16,7 @@ import {
   validateMediaFile,
 } from "../../shared/utils/mediaValidation";
 import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../shared/data/profiles";
+import ConfirmationDialog from "../ConfirmationDialog";
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL =
   "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80";
@@ -124,16 +125,23 @@ export function PostDetailPanel({
   const [isComposerFocused, setIsComposerFocused] = useState(false);
   const [isComposerInView, setIsComposerInView] = useState(true);
   const [threadNotice, setThreadNotice] = useState(null);
-  const [isAddingStance, setIsAddingStance] = useState(false);
   const [stanceDraft, setStanceDraft] = useState("");
+  const [isOtherStanceSelected, setIsOtherStanceSelected] = useState(false);
+  const [lockedStanceId, setLockedStanceId] = useState(null);
+  const [pendingStanceId, setPendingStanceId] = useState(null);
+  const [isStanceConfirmOpen, setIsStanceConfirmOpen] = useState(false);
   const resolvedStanceOptions = useMemo(
     () => (Array.isArray(commentStanceOptions) ? commentStanceOptions : []),
     [commentStanceOptions]
   );
-  const customStanceOption = useMemo(
+  const otherStanceOption = useMemo(
+    () => ({ id: "__stance-other__", label: "Otra" }),
+    []
+  );
+  const stanceSelectOptions = useMemo(
     () =>
-      resolvedStanceOptions.find((option) => option?.id?.startsWith("custom-")) ?? null,
-    [resolvedStanceOptions]
+      resolvedStanceOptions.length ? [...resolvedStanceOptions, otherStanceOption] : [],
+    [resolvedStanceOptions, otherStanceOption]
   );
   const scrollRef = useRef(null);
   const activeItemRef = useRef(null);
@@ -367,6 +375,11 @@ useLayoutEffect(() => {
     setReplyReactions({});
     setIsComposerFocused(false);
     setThreadNotice(null);
+    setIsOtherStanceSelected(false);
+    setStanceDraft("");
+    setLockedStanceId(null);
+    setPendingStanceId(null);
+    setIsStanceConfirmOpen(false);
 
     if (autoFocusComposer && nextMode === "discursion") {
       requestAnimationFrame(() => {
@@ -1582,66 +1595,91 @@ useLayoutEffect(() => {
     </div>
   );
 
+  const sanitizeStanceDraft = (value) =>
+    value.replace(/[^\p{L}\p{N}\s]/gu, "").slice(0, 30);
+
+  const handleStanceSelectChange = (nextValue) => {
+    if (lockedStanceId) {
+      return;
+    }
+    if (nextValue === otherStanceOption.id) {
+      setIsOtherStanceSelected(true);
+      setPendingStanceId(nextValue);
+      setIsStanceConfirmOpen(true);
+      return;
+    }
+    setIsOtherStanceSelected(false);
+    setPendingStanceId(nextValue);
+    setIsStanceConfirmOpen(true);
+  };
+
   const renderComposerAttachments = () => (
     <div className={styles.discussionToolbar}>
       <div className={styles.discussionToolbarActions}>
-        <label className={styles.composerActionButton}>
+        <label className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()}>
           <input className={styles.hiddenInput} type="file" accept="image/*,video/*" multiple />
           <i className="fa-regular fa-image" aria-hidden="true"></i>
           <span className="sr-only">Adjuntar multimedia</span>
         </label>
-        <button type="button" className={styles.composerActionButton} aria-pressed={false}>
+        <button
+          type="button"
+          className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()}
+          aria-pressed={false}
+        >
           <i className="fa-solid fa-link" aria-hidden="true"></i>
           <span className="sr-only">Añadir enlace</span>
         </button>
-        {resolvedStanceOptions.length ? (
-          <>
+        {stanceSelectOptions.length ? (
+          <div className={styles.commentComposerStanceRow}>
             <select
               className={styles.commentComposerStanceSelect}
               aria-label="Seleccionar postura"
-              value={commentStanceValue ?? ""}
-              onChange={(event) => onCommentStanceChange?.(event.target.value)}
+              disabled={Boolean(lockedStanceId)}
+              value={
+                isOtherStanceSelected
+                  ? otherStanceOption.id
+                  : pendingStanceId ?? commentStanceValue ?? ""
+              }
+              onChange={(event) => handleStanceSelectChange(event.target.value)}
             >
-              {resolvedStanceOptions.map((option) => (
+              {stanceSelectOptions.map((option) => (
                 <option key={option.id} value={option.id}>
                   {option.label}
                 </option>
               ))}
             </select>
-            {typeof onAddCommentStance === "function" ? (
-              <button
-                type="button"
-                className={styles.commentComposerStanceButton}
-                onClick={() =>
-                  setIsAddingStance((current) => {
-                    const nextState = !current;
-                    setStanceDraft(nextState ? customStanceOption?.label ?? "" : "");
-                    return nextState;
-                  })
-                }
-              >
-                {customStanceOption ? "Editar postura" : "Nueva postura"}
-              </button>
+            {isOtherStanceSelected ? (
+              <div className={styles.commentComposerStanceOther}>
+                <input
+                  type="text"
+                  className={styles.commentComposerStanceOtherInput}
+                  value={stanceDraft}
+                  onChange={(event) => {
+                    const sanitized = sanitizeStanceDraft(event.target.value);
+                    setStanceDraft(sanitized);
+                  }}
+                  placeholder="Otra"
+                  maxLength={30}
+                  disabled={Boolean(lockedStanceId)}
+                />
+                {stanceDraft ? (
+                  <button
+                    type="button"
+                    className={styles.commentComposerStanceOtherClear}
+                    onClick={() => setStanceDraft("")}
+                    aria-label="Borrar postura"
+                    disabled={Boolean(lockedStanceId)}
+                  >
+                    <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                  </button>
+                ) : null}
+              </div>
             ) : null}
-          </>
+          </div>
         ) : null}
       </div>
     </div>
   );
-
-  const handleAddStance = () => {
-    const trimmed = stanceDraft.trim();
-    if (!trimmed || typeof onAddCommentStance !== "function") {
-      return;
-    }
-
-    const newId = onAddCommentStance(trimmed);
-    if (newId) {
-      onCommentStanceChange?.(newId);
-    }
-    setStanceDraft("");
-    setIsAddingStance(false);
-  };
 
   const renderCommentComposer = () => {
     const composerClassName = [
@@ -1685,37 +1723,6 @@ useLayoutEffect(() => {
               rows={1}
             ></textarea>
           </div>
-          {isAddingStance ? (
-            <div className={styles.commentComposerStanceForm}>
-              <input
-                type="text"
-                className={styles.commentComposerStanceInput}
-                value={stanceDraft}
-                onChange={(event) => setStanceDraft(event.target.value)}
-                placeholder="Postura"
-                maxLength={48}
-              />
-              <div className={styles.commentComposerStanceActions}>
-                <button
-                  type="button"
-                  className={styles.commentComposerStanceSave}
-                  onClick={handleAddStance}
-                >
-                  Guardar
-                </button>
-                <button
-                  type="button"
-                  className={styles.commentComposerStanceCancel}
-                  onClick={() => {
-                    setIsAddingStance(false);
-                    setStanceDraft("");
-                  }}
-                >
-                  Cancelar
-                </button>
-              </div>
-            </div>
-          ) : null}
         </div>
       </div>
       <div className={styles.commentComposerFooter}>
@@ -1747,6 +1754,16 @@ useLayoutEffect(() => {
   if (!shouldRenderContent) {
     return null;
   }
+
+  const replyModalProps = {
+    showComposerAttachments,
+    stanceOptions: resolvedStanceOptions,
+    stanceValue: commentStanceValue,
+    stanceDisplayValue: pendingStanceId ?? commentStanceValue,
+    stanceLocked: Boolean(lockedStanceId),
+    onStanceChange: handleStanceSelectChange,
+    onAddStance: onAddCommentStance,
+  };
 
     return (
     <div ref={containerRef} className={`${containerClassName}`.trim()}>
@@ -1825,6 +1842,7 @@ useLayoutEffect(() => {
                 onOpenReply={focusInlineComposer}
                 onOpenProfile={onOpenProfile}
                 commentComposerProps={commentComposerProps}
+                replyModalProps={replyModalProps}
                 showDivider
                 {...resolvedPostComponentProps}
               />
@@ -1872,6 +1890,7 @@ useLayoutEffect(() => {
                         showPageCountTag={false}
                         pageTagLabel={`Página ${index + 2}`}
                         onOpenProfile={onOpenProfile}
+                        replyModalProps={replyModalProps}
                         showActions={false}
                         showDivider
                         showTimestampDivider={false}
@@ -1905,11 +1924,37 @@ useLayoutEffect(() => {
         onSubmit={handleReplySubmit}
         onOpenProfile={onOpenProfile}
         post={currentPost}
+        allowDiscussion={allowDiscussion}
         showComposerAttachments={showComposerAttachments}
         stanceOptions={resolvedStanceOptions}
         stanceValue={commentStanceValue}
-        onStanceChange={onCommentStanceChange}
+        stanceDisplayValue={pendingStanceId ?? commentStanceValue}
+        stanceLocked={Boolean(lockedStanceId)}
+        onStanceChange={handleStanceSelectChange}
         onAddStance={onAddCommentStance}
+      />
+      <ConfirmationDialog
+        isOpen={isStanceConfirmOpen}
+        title="Confirmar postura"
+        description="Al confirmar, no podrás cambiar de bando en este debate."
+        confirmLabel="Confirmar"
+        cancelLabel="Cancelar"
+        onConfirm={() => {
+          if (!pendingStanceId) {
+            setIsStanceConfirmOpen(false);
+            return;
+          }
+          setIsOtherStanceSelected(pendingStanceId === otherStanceOption.id);
+          onCommentStanceChange?.(pendingStanceId);
+          setLockedStanceId(pendingStanceId);
+          setPendingStanceId(null);
+          setIsStanceConfirmOpen(false);
+        }}
+        onCancel={() => {
+          setIsOtherStanceSelected(commentStanceValue === otherStanceOption.id);
+          setPendingStanceId(null);
+          setIsStanceConfirmOpen(false);
+        }}
       />
     </div>
   );

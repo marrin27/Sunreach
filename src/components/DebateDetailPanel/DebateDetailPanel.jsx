@@ -3,7 +3,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./DebateDetailPanel.module.css";
 import { PostDetailPanel } from "../PostDetailPanel";
 import { buildInitials } from "./DebateDetailPanel.data";
-import { formatNumber } from "../../shared/utils/date";
 
 export default function DebateDetailPanel({
   debate,
@@ -230,11 +229,6 @@ export default function DebateDetailPanel({
                           <span className={styles.debatePositionLabel}>
                             {position.label}
                           </span>
-                          {Number.isFinite(position.supportCount) ? (
-                            <span className={styles.debatePositionCount}>
-                              {formatNumber(position.supportCount)}
-                            </span>
-                          ) : null}
                         </button>
                       );
                     })}
