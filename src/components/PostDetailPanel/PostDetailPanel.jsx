@@ -353,8 +353,6 @@ useLayoutEffect(() => {
     setReplyReactions({});
     setIsComposerFocused(false);
     setThreadNotice(null);
-    setIsOtherStanceSelected(false);
-    setStanceDraft("");
 
     if (autoFocusComposer && nextMode === "discursion") {
       requestAnimationFrame(() => {
@@ -1647,13 +1645,6 @@ useLayoutEffect(() => {
   if (!shouldRenderContent) {
     return null;
   }
-
-  const replyModalProps = {
-    showComposerAttachments,
-    stanceOptions: resolvedStanceOptions,
-    stanceValue: commentStanceValue,
-    onStanceChange: handleStanceSelectChange,
-  };
 
     return (
     <div ref={containerRef} className={`${containerClassName}`.trim()}>
