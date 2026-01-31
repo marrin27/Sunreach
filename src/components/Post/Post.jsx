@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import PostActions from "./PostActions/PostActions";
 import PostComments from "./PostComments/PostComments";
 import styles from "./Post.module.css";
@@ -98,6 +98,9 @@ export default function Post({
   const [isReplyModalOpen, setIsReplyModalOpen] = useState(false);
   const [hasReplied, setHasReplied] = useState(false);
   const [isReputationDialogOpen, setIsReputationDialogOpen] = useState(false);
+  const [isPostMenuOpen, setIsPostMenuOpen] = useState(false);
+  const postMenuRef = useRef(null);
+  const postMenuButtonRef = useRef(null);
   // Normalizamos el contenido del avatar para que soporte imágenes reales y
   // conserve las iniciales como alternativa accesible.
   const authorInitials =
@@ -507,6 +510,35 @@ export default function Post({
     };
   }, [isMediaViewerOpen]);
 
+  useEffect(() => {
+    if (!isPostMenuOpen) return;
+
+  const handleClickOutside = (event) => {
+    const clickedInsideMenu =
+      postMenuRef.current && postMenuRef.current.contains(event.target);
+    const clickedMenuButton =
+      postMenuButtonRef.current && postMenuButtonRef.current.contains(event.target);
+
+    if (!clickedInsideMenu && !clickedMenuButton) {
+      setIsPostMenuOpen(false);
+    }
+  };
+
+  const handleKeyDown = (event) => {
+    if (event.key === "Escape") {
+      setIsPostMenuOpen(false);
+    }
+  };
+
+  document.addEventListener("mousedown", handleClickOutside);
+  document.addEventListener("keydown", handleKeyDown);
+
+  return () => {
+    document.removeEventListener("mousedown", handleClickOutside);
+    document.removeEventListener("keydown", handleKeyDown);
+  };
+  }, [isPostMenuOpen]);
+
   const handleKeyDown = (event) => {
     if (!isInteractive) return;
 
@@ -539,6 +571,110 @@ export default function Post({
       role={isInteractive ? "button" : undefined}
       tabIndex={isInteractive ? 0 : undefined}
     >
+
+      <div
+        className={styles.postMenuWrapper}
+        onMouseDown={(e) => e.stopPropagation()}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          ref={postMenuButtonRef}
+          className={styles.postMenuButton}
+          onClick={() => setIsPostMenuOpen((v) => !v)}
+          aria-haspopup="menu"
+          aria-expanded={isPostMenuOpen}
+          aria-label="Opciones del post"
+        >
+          <i className="fa-solid fa-ellipsis-vertical" aria-hidden="true" />
+        </button>
+
+        {isPostMenuOpen ? (
+          <div ref={postMenuRef} className={styles.postContextMenu} role="menu">
+            <button
+              type="button"
+              className={styles.postContextMenuItem}
+              role="menuitem"
+              onClick={() => setIsPostMenuOpen(false)}
+            >
+              <i className="fa-solid fa-flag menuIcon" aria-hidden="true" />
+              Denunciar / reportar noticia
+            </button>
+
+            <button
+              type="button"
+              className={styles.postContextMenuItem}
+              role="menuitem"
+              onClick={() => setIsPostMenuOpen(false)}
+            >
+              <i className="fa-solid fa-bell-slash menuIcon" aria-hidden="true" />
+              Silenciar noticia
+            </button>
+
+            <button
+              type="button"
+              className={styles.postContextMenuItem}
+              role="menuitem"
+              onClick={() => setIsPostMenuOpen(false)}
+            >
+              <i className="fa-solid fa-eye-slash menuIcon" aria-hidden="true" />
+              No mostrar más esta noticia
+            </button>
+
+            <div className={styles.postContextMenuDivider} role="separator" />
+
+            <button
+              type="button"
+              className={styles.postContextMenuItem}
+              role="menuitem"
+              onClick={() => setIsPostMenuOpen(false)}
+            >
+              <i className="fa-solid fa-user-plus menuIcon" aria-hidden="true" />
+              Suscribirse a {resolvedDisplayName ?? (resolvedHandle ? `@${resolvedHandle}` : "usuario")}
+            </button>
+
+            <button
+              type="button"
+              className={styles.postContextMenuItem}
+              role="menuitem"
+              onClick={() => setIsPostMenuOpen(false)}
+            >
+              <i className="fa-solid fa-layer-group menuIcon" aria-hidden="true" />
+              Ver aportaciones
+            </button>
+
+            <button
+              type="button"
+              className={styles.postContextMenuItem}
+              role="menuitem"
+              onClick={() => setIsPostMenuOpen(false)}
+            >
+              <i className="fa-solid fa-user-slash menuIcon" aria-hidden="true" />
+              Silenciar usuario
+            </button>
+
+            <button
+              type="button"
+              className={styles.postContextMenuItem}
+              role="menuitem"
+              onClick={() => setIsPostMenuOpen(false)}
+            >
+              <i className="fa-solid fa-language menuIcon" aria-hidden="true" />
+              Traducir
+            </button>
+
+            <button
+              type="button"
+              className={styles.postContextMenuItem}
+              role="menuitem"
+              onClick={() => setIsPostMenuOpen(false)}
+            >
+              <i className="fa-solid fa-magnifying-glass menuIcon" aria-hidden="true" />
+              Buscar noticias similares
+            </button>
+          </div>
+        ) : null}
+      </div>
       <header className={styles.postHeader}>
         <button
           type="button"
@@ -562,6 +698,7 @@ export default function Post({
 
         <div className={postContentClassName}>
           <div className={styles.postMetaRow}>
+            <div className={styles.postMetaLeft}>
             <button
               type="button"
               className={styles.authorButton}
@@ -579,6 +716,7 @@ export default function Post({
             {showTone && safePost.tone ? (
               <TagChip label={safePost.tone} variant="static" />
             ) : null}
+          </div>
           </div>
           <div className={styles.postMetaRowSecondary}>
             {shouldShowReputation ? (
