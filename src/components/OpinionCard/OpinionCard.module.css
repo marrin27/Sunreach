@@ -190,13 +190,15 @@
 
 .pollOptionButton {
   width: 100%;
-   display: flex;
-   align-items: center;
-   gap: 10px;
-   padding: 8px 10px;
-   border-radius: 10px;
-   background: #fff;
-   border: 1px solid rgba(148, 163, 184, 0.35);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  position: relative;
+  overflow: hidden;
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -204,8 +206,21 @@
 
 .pollOptionSelected {
   border-color: rgba(37, 99, 235, 0.4);
-  background: rgba(37, 99, 235, 0.08);
- }
+  border-width: 2px;
+}
+
+.pollOptionButton:disabled {
+  cursor: default;
+  opacity: 0.8;
+}
+
+.pollOptionFill {
+  position: absolute;
+  inset: 0;
+  width: 0%;
+  background: rgba(37, 99, 235, 0.12);
+  z-index: 0;
+}
 
 .pollOptionMarker {
   width: 16px;
@@ -224,6 +239,27 @@
   font-size: 0.9rem;
   color: #0f172a;
   font-weight: 500;
+  position: relative;
+  z-index: 1;
+}
+
+.pollOptionMarker,
+.pollOptionPercentage {
+  position: relative;
+  z-index: 1;
+}
+
+.pollOptionPercentage {
+  margin-left: auto;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.pollFooter {
+  font-size: 0.8rem;
+  color: var(--muted-text, #64748b);
+  font-weight: 600;
 }
 
 .opinionMedia {
