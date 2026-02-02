@@ -37,7 +37,7 @@ export default function OpinionCard({
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
   const [showViewerComments, setShowViewerComments] = useState(false);
   const [mediaPlaybackState, setMediaPlaybackState] = useState({});
-
+  const [selectedPollOptions, setSelectedPollOptions] = useState([]);
   const opinionId = opinion?.id ?? "opinion";
   const buildMediaItems = useMemo(
     () =>
@@ -81,9 +81,7 @@ export default function OpinionCard({
   const poll = opinion.poll ?? null;
   const pollOptions =
     poll && Array.isArray(poll.options) ? poll.options.filter(Boolean) : [];
-  const pollLimitLabel = poll?.allowMultiple
-    ? "Respuestas múltiples"
-    : "Respuesta única";
+  
   const mappedPost = {
     id: opinion.id,
     displayName: displayName ?? "",
@@ -154,6 +152,26 @@ export default function OpinionCard({
         (current + direction + buildMediaItems.length) % buildMediaItems.length;
       return nextIndex;
     });
+  };
+
+  const handleTogglePollOption = (event, optionId) => {
+    event?.stopPropagation();
+    event?.preventDefault();
+
+    if (!optionId) {
+      return;
+    }
+
+    if (poll?.allowMultiple) {
+      setSelectedPollOptions((current) =>
+        current.includes(optionId)
+          ? current.filter((id) => id !== optionId)
+          : [...current, optionId]
+      );
+      return;
+    }
+
+    setSelectedPollOptions([optionId]);
   };
 
   const updateMediaPlaybackState = (mediaId, payload) => {
@@ -258,20 +276,28 @@ export default function OpinionCard({
         <h3 className={styles.title}>{opinion.title}</h3>
         <p className={styles.context}>{opinion.context}</p>
         {pollOptions.length ? (
-          <div className={styles.pollSummary}>
-            <div className={styles.pollMeta}>
-              <span className={styles.pollTag}>Encuesta</span>
-              <span className={styles.pollLimit}>{pollLimitLabel}</span>
-            </div>
             <ul className={styles.pollOptions}>
-              {pollOptions.slice(0, 5).map((option) => (
-                <li key={option.id ?? option.label} className={styles.pollOption}>
-                  <span className={styles.pollOptionMarker} aria-hidden="true"></span>
-                  <span className={styles.pollOptionLabel}>{option.label}</span>
-                </li>
-              ))}
+              {pollOptions.slice(0, 5).map((option) => {
+                const optionId = option.id ?? option.label;
+                const isSelected = selectedPollOptions.includes(optionId);
+
+                return (
+                  <li key={optionId} className={styles.pollOption}>
+                    <button
+                      type="button"
+                      className={`${styles.pollOptionButton} ${
+                        isSelected ? styles.pollOptionSelected : ""
+                      }`.trim()}
+                      aria-pressed={isSelected}
+                      onClick={(event) => handleTogglePollOption(event, optionId)}
+                    >
+                      <span className={styles.pollOptionMarker} aria-hidden="true" />
+                      <span className={styles.pollOptionLabel}>{option.label}</span>
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
-          </div>
         ) : null}
         {visibleMediaItems.length ? (
           <div

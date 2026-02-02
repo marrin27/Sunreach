@@ -185,14 +185,27 @@
 }
 
 .pollOption {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: 10px;
-  background: #fff;
-  border: 1px solid rgba(148, 163, 184, 0.35);
+  margin: 0;
 }
+
+.pollOptionButton {
+  width: 100%;
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   padding: 8px 10px;
+   border-radius: 10px;
+   background: #fff;
+   border: 1px solid rgba(148, 163, 184, 0.35);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pollOptionSelected {
+  border-color: rgba(37, 99, 235, 0.4);
+  background: rgba(37, 99, 235, 0.08);
+ }
 
 .pollOptionMarker {
   width: 16px;
@@ -200,6 +213,11 @@
   border-radius: 999px;
   border: 2px solid #94a3b8;
   flex-shrink: 0;
+}
+
+.pollOptionSelected .pollOptionMarker {
+  border-color: #2563eb;
+  background: #2563eb;
 }
 
 .pollOptionLabel {
