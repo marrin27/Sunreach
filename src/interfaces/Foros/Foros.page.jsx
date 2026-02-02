@@ -18,7 +18,7 @@ import { exploreTabs, getExploreParaTiTopTrends } from "../../shared/data/explor
 import {
   FOROS_FEATURED_SOURCES,
   getForoById,
-  getForoDebates,
+  getForoOpinions,
   getForoNewsItems,
   getForosForTab,
 } from "./Foros.data";
@@ -39,7 +39,7 @@ export default function ForosPage({
   initialScrollTop = 0,
   initialActiveTab = "para-ti",
   initialActiveForumId = null,
-  initialSelectedDebateId = null,
+  initialSelectedOpinionId = null,
   initialSelectedNewsId = null,
   onSubmitGlobalSearch,
 }) {
@@ -55,7 +55,7 @@ export default function ForosPage({
   const [activeTab, setActiveTab] = useState(initialActiveTab);
   const [searchValue, setSearchValue] = useState("");
   const [activeForumId, setActiveForumId] = useState(initialActiveForumId);
-  const [selectedDebateId, setSelectedDebateId] = useState(initialSelectedDebateId);
+  const [selectedOpinionId, setSelectedOpinionId] = useState(initialSelectedOpinionId);
   const [selectedNewsId, setSelectedNewsId] = useState(initialSelectedNewsId);
 
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
@@ -74,8 +74,8 @@ export default function ForosPage({
     });
   }, [forumsForTab, searchValue]);
   const activeForum = useMemo(() => getForoById(activeForumId), [activeForumId]);
-  const activeForumDebates = useMemo(
-    () => getForoDebates(activeForumId),
+  const activeForumOpinions = useMemo(
+    () => getForoOpinions(activeForumId),
     [activeForumId]
   );
   const activeForumNews = useMemo(
@@ -157,7 +157,7 @@ export default function ForosPage({
         scrollTop: currentScrollTop,
         activeTab,
         activeForumId,
-        selectedDebateId,
+        selectedOpinionId,
         selectedNewsId,
         ...overrides,
       };
@@ -167,7 +167,7 @@ export default function ForosPage({
       onRememberState?.(snapshot);
       return snapshot;
     },
-    [activeForumId, activeTab, onRememberState, selectedDebateId, selectedNewsId]
+    [activeForumId, activeTab, onRememberState, selectedOpinionId, selectedNewsId]
   );
 
   useEffect(() => {
@@ -242,38 +242,38 @@ export default function ForosPage({
     }
 
     setActiveForumId(forumId);
-    setSelectedDebateId(null);
+    setSelectedOpinionId(null);
     setSelectedNewsId(null);
     rememberForosState({
       activeForumId: forumId,
-      selectedDebateId: null,
+      selectedOpinionId: null,
       selectedNewsId: null,
     });
   };
 
   const handleCloseForumDetail = () => {
     setActiveForumId(null);
-    setSelectedDebateId(null);
+    setSelectedOpinionId(null);
     setSelectedNewsId(null);
     rememberForosState({
       activeForumId: null,
-      selectedDebateId: null,
+      selectedOpinionId: null,
       selectedNewsId: null,
     });
   };
 
-  const handleSelectDebate = (debate) => {
-    if (!debate) {
+  const handleSelectOpinion = (opinion) => {
+    if (!opinion) {
       return;
     }
-    setSelectedDebateId(debate.id);
+    setSelectedOpinionId(opinion.id);
     setSelectedNewsId(null);
-    rememberForosState({ selectedDebateId: debate.id, selectedNewsId: null });
+    rememberForosState({ selectedOpinionId: opinion.id, selectedNewsId: null });
   };
 
-  const handleCloseDebateDetail = () => {
-    setSelectedDebateId(null);
-    rememberForosState({ selectedDebateId: null });
+  const handleCloseOpinionDetail = () => {
+    setSelectedOpinionId(null);
+    rememberForosState({ selectedOpinionId: null });
   };
 
   const handleSelectNews = (newsItem) => {
@@ -281,8 +281,8 @@ export default function ForosPage({
       return;
     }
     setSelectedNewsId(newsItem.id);
-    setSelectedDebateId(null);
-    rememberForosState({ selectedNewsId: newsItem.id, selectedDebateId: null });
+    setSelectedOpinionId(null);
+    rememberForosState({ selectedNewsId: newsItem.id, selectedOpinionId: null });
   };
 
   const handleCloseNewsDetail = () => {
@@ -317,14 +317,14 @@ export default function ForosPage({
                 {activeForum ? (
                   <ForumDetailView
                     forum={activeForum}
-                    debates={activeForumDebates}
+                    opinions={activeForumOpinions}
                     newsItems={activeForumNews}
                     onBack={handleCloseForumDetail}
                     onOpenProfile={handleOpenProfile}
-                    selectedDebateId={selectedDebateId}
+                    selectedOpinionId={selectedOpinionId}
                     selectedNewsId={selectedNewsId}
-                    onSelectDebate={handleSelectDebate}
-                    onCloseDebateDetail={handleCloseDebateDetail}
+                    onSelectOpinion={handleSelectOpinion}
+                    onCloseOpinionDetail={handleCloseOpinionDetail}
                     onSelectNews={handleSelectNews}
                     onCloseNewsDetail={handleCloseNewsDetail}
                     visibilityRootRef={scrollContainerRef}
@@ -407,7 +407,7 @@ export default function ForosPage({
                                 <p className={styles.forumMeta}>
                                   {formatNumber(forum.memberCount)} miembros
                                   {" · "}
-                                  {formatNumber(forum.discussionCount)} debates
+                                  {formatNumber(forum.discussionCount)} opiniones
                                 </p>
                               </div>
                             </div>

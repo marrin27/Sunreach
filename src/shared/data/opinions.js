@@ -1,6 +1,6 @@
 import { getProfileByHandle, normalizeProfileHandle } from "./profiles";
 
-const BASE_DEBATE_COMMENTS = [
+const BASE_OPINION_COMMENTS = [
   {
     id: "comment-1",
     displayName: "Agencia Global",
@@ -139,30 +139,82 @@ const BASE_DEBATE_COMMENTS = [
   },
 ];
 
-const DEFAULT_DEBATE_POSITIONS = [
+const BASE_POLL_COMMENTS = [
+  {
+    id: "comment-1",
+    displayName: "Sevilla Mueve",
+    handle: "@SevillaMueve",
+    initials: "SM",
+    avatarUrl: null,
+    text:
+      "Yo votaría por mantener el resumen diario, porque ayuda a consolidar lo urgente.",
+    postedAt: "2024-10-08T09:10:00.000Z",
+    likes: 14,
+    dislikes: 1,
+    replies: [],
+  },
+  {
+    id: "comment-2",
+    displayName: "Bilbao Vigilante",
+    handle: "@BilbaoVigilante",
+    initials: "BV",
+    avatarUrl: null,
+    text:
+      "Me inclino por la opción semanal, así podemos validar mejor los datos antes de publicar.",
+    postedAt: "2024-10-08T08:30:00.000Z",
+    likes: 9,
+    dislikes: 0,
+    replies: [],
+  },
+  {
+    id: "comment-3",
+    displayName: "RadioCosta",
+    handle: "@RadioCosta",
+    initials: "RC",
+    avatarUrl: null,
+    text:
+      "La opción mixta permitiría reaccionar rápido sin saturar a la audiencia.",
+    postedAt: "2024-10-08T07:55:00.000Z",
+    likes: 6,
+    dislikes: 0,
+    replies: [],
+  },
+];
+
+const DEFAULT_OPINION_POSITIONS = [
   { id: "a-favor", label: "A favor" },
   { id: "en-contra", label: "En contra" },
   { id: "neutral", label: "Neutral" },
 ];
 
-const DEFAULT_DEBATE_CONCLUSIONS = [
+const DEFAULT_OPINION_CONCLUSIONS = [
   "Alinear las fuentes antes de publicar.",
   "Definir responsables por turno para validar incidencias.",
 ];
 
-const buildDebateComments = (debateId) =>
-  BASE_DEBATE_COMMENTS.map((comment) => ({
+const buildOpinionComments = (opinionId) =>
+  BASE_OPINION_COMMENTS.map((comment) => ({
     ...comment,
-    id: `${debateId}-${comment.id}`,
+    id: `${opinionId}-${comment.id}`,
     replies: (comment.replies ?? []).map((reply) => ({
       ...reply,
-      id: `${debateId}-${comment.id}-${reply.id}`,
+      id: `${opinionId}-${comment.id}-${reply.id}`,
     })),
   }));
 
-const DEBATES_BASE = [
+const buildPollComments = (opinionId) =>
+  BASE_POLL_COMMENTS.map((comment) => ({
+    ...comment,
+    id: `${opinionId}-${comment.id}`,
+    replies: (comment.replies ?? []).map((reply) => ({
+      ...reply,
+      id: `${opinionId}-${comment.id}-${reply.id}`,
+    })),
+  }));
+
+const OPINIONS_BASE = [
   {
-    id: "debate-alertas-001",
+    id: "opinion-alertas-001",
     forumId: "foro-alertas-urbanas",
     title: "Semáforos inteligentes en el eje norte",
     context:
@@ -184,7 +236,7 @@ const DEBATES_BASE = [
     ],
   },
   {
-    id: "debate-alertas-002",
+    id: "opinion-alertas-002",
     forumId: "foro-alertas-urbanas",
     title: "Protocolos rápidos para cortes de agua",
     context:
@@ -206,7 +258,7 @@ const DEBATES_BASE = [
     ],
   },
   {
-    id: "debate-alertas-003",
+    id: "opinion-alertas-003",
     forumId: "foro-alertas-urbanas",
     title: "Mapa colaborativo de incidencias nocturnas",
     context:
@@ -230,7 +282,28 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-alertas-004",
+    id: "opinion-alertas-007",
+    forumId: "foro-alertas-urbanas",
+    title: "¿Cómo priorizamos los reportes urgentes?",
+    context:
+      "Necesitamos acordar un criterio único para decidir qué alertas salen primero en el canal principal.",
+    createdBy: "@tu_redaccion",
+    postedAt: "2024-10-08T12:05:00.000Z",
+    status: "active",
+    participantCount: 128,
+    media: [],
+    links: [],
+    poll: {
+      allowMultiple: false,
+      options: [
+        { id: "impacto", label: "Impacto inmediato en servicios" },
+        { id: "poblacion", label: "Número estimado de afectados" },
+        { id: "verificacion", label: "Nivel de verificación disponible" },
+      ],
+    },
+  },
+  {
+    id: "opinion-alertas-004",
     forumId: "foro-alertas-urbanas",
     title: "Verificación de avisos en transporte público",
     context:
@@ -248,7 +321,7 @@ const DEBATES_BASE = [
     ],
   },
   {
-    id: "debate-alertas-005",
+    id: "opinion-alertas-005",
     forumId: "foro-alertas-urbanas",
     title: "Alertas vecinales con criterios mínimos",
     context:
@@ -261,7 +334,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-alertas-006",
+    id: "opinion-alertas-006",
     forumId: "foro-alertas-urbanas",
     title: "Cobertura de emergencias en barrios periféricos",
     context:
@@ -279,7 +352,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-economia-001",
+    id: "opinion-economia-001",
     forumId: "foro-economia-diaria",
     title: "Comparativa de tarifas eléctricas por barrio",
     context:
@@ -306,7 +379,7 @@ const DEBATES_BASE = [
     ],
   },
   {
-    id: "debate-economia-002",
+    id: "opinion-economia-002",
     forumId: "foro-economia-diaria",
     title: "Seguimiento del IPC semanal en supermercados",
     context:
@@ -324,7 +397,7 @@ const DEBATES_BASE = [
     ],
   },
   {
-    id: "debate-economia-003",
+    id: "opinion-economia-003",
     forumId: "foro-economia-diaria",
     title: "Tarjetas de transporte y gasto mensual",
     context:
@@ -337,7 +410,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-economia-004",
+    id: "opinion-economia-004",
     forumId: "foro-economia-diaria",
     title: "Consumo responsable en comunidades escolares",
     context:
@@ -355,7 +428,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-economia-005",
+    id: "opinion-economia-005",
     forumId: "foro-economia-diaria",
     title: "Inventario abierto de precios del gas",
     context:
@@ -373,7 +446,7 @@ const DEBATES_BASE = [
     ],
   },
   {
-    id: "debate-economia-006",
+    id: "opinion-economia-006",
     forumId: "foro-economia-diaria",
     title: "Encuestas rápidas sobre ahorro en barrios",
     context:
@@ -386,7 +459,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-clima-001",
+    id: "opinion-clima-001",
     forumId: "foro-clima-alertas",
     title: "Rutas seguras ante lluvias intensas",
     context:
@@ -413,7 +486,7 @@ const DEBATES_BASE = [
     ],
   },
   {
-    id: "debate-clima-002",
+    id: "opinion-clima-002",
     forumId: "foro-clima-alertas",
     title: "Coordinación de refugios temporales",
     context:
@@ -431,7 +504,7 @@ const DEBATES_BASE = [
     ],
   },
   {
-    id: "debate-clima-003",
+    id: "opinion-clima-003",
     forumId: "foro-clima-alertas",
     title: "Registro de daños en infraestructuras",
     context:
@@ -444,7 +517,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-clima-004",
+    id: "opinion-clima-004",
     forumId: "foro-clima-alertas",
     title: "Sensores ciudadanos de viento",
     context:
@@ -468,7 +541,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-clima-005",
+    id: "opinion-clima-005",
     forumId: "foro-clima-alertas",
     title: "Reportes ciudadanos en apps de emergencia",
     context:
@@ -481,7 +554,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-clima-006",
+    id: "opinion-clima-006",
     forumId: "foro-clima-alertas",
     title: "Monitoreo de ríos y cauces",
     context:
@@ -494,7 +567,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-movilidad-001",
+    id: "opinion-movilidad-001",
     forumId: "foro-movilidad-urbana",
     title: "Carriles temporales para buses en hora punta",
     context:
@@ -512,7 +585,7 @@ const DEBATES_BASE = [
     ],
   },
   {
-    id: "debate-movilidad-002",
+    id: "opinion-movilidad-002",
     forumId: "foro-movilidad-urbana",
     title: "Paradas accesibles para personas mayores",
     context:
@@ -530,7 +603,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-movilidad-003",
+    id: "opinion-movilidad-003",
     forumId: "foro-movilidad-urbana",
     title: "Integración de bicicletas públicas",
     context:
@@ -543,7 +616,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-movilidad-004",
+    id: "opinion-movilidad-004",
     forumId: "foro-movilidad-urbana",
     title: "Plan de desvíos por obras",
     context:
@@ -561,7 +634,7 @@ const DEBATES_BASE = [
     ],
   },
   {
-    id: "debate-movilidad-005",
+    id: "opinion-movilidad-005",
     forumId: "foro-movilidad-urbana",
     title: "Rutas escolares seguras",
     context:
@@ -579,7 +652,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-movilidad-006",
+    id: "opinion-movilidad-006",
     forumId: "foro-movilidad-urbana",
     title: "Impacto del tráfico en contaminación",
     context:
@@ -592,7 +665,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-internacional-001",
+    id: "opinion-internacional-001",
     forumId: "foro-internacional-escala",
     title: "Seguimiento de acuerdos de energía limpia",
     context:
@@ -615,7 +688,7 @@ const DEBATES_BASE = [
     ],
   },
   {
-    id: "debate-internacional-002",
+    id: "opinion-internacional-002",
     forumId: "foro-internacional-escala",
     title: "Cobertura de cumbres multilaterales",
     context:
@@ -628,7 +701,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-internacional-003",
+    id: "opinion-internacional-003",
     forumId: "foro-internacional-escala",
     title: "Fuentes para verificación de datos geopolíticos",
     context:
@@ -646,7 +719,7 @@ const DEBATES_BASE = [
     ],
   },
   {
-    id: "debate-internacional-004",
+    id: "opinion-internacional-004",
     forumId: "foro-internacional-escala",
     title: "Alertas humanitarias coordinadas",
     context:
@@ -664,7 +737,7 @@ const DEBATES_BASE = [
     ],
   },
   {
-    id: "debate-internacional-005",
+    id: "opinion-internacional-005",
     forumId: "foro-internacional-escala",
     title: "Calendario de elecciones internacionales",
     context:
@@ -677,7 +750,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-internacional-006",
+    id: "opinion-internacional-006",
     forumId: "foro-internacional-escala",
     title: "Análisis de impactos en comercio",
     context:
@@ -690,7 +763,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-barrios-001",
+    id: "opinion-barrios-001",
     forumId: "foro-barrios-seguros",
     title: "Coordinación de patrullajes vecinales",
     context:
@@ -703,7 +776,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-barrios-002",
+    id: "opinion-barrios-002",
     forumId: "foro-barrios-seguros",
     title: "Canales de alerta para personas mayores",
     context:
@@ -721,7 +794,7 @@ const DEBATES_BASE = [
     ],
   },
   {
-    id: "debate-barrios-003",
+    id: "opinion-barrios-003",
     forumId: "foro-barrios-seguros",
     title: "Iluminación en parques con poca visibilidad",
     context:
@@ -739,7 +812,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-barrios-004",
+    id: "opinion-barrios-004",
     forumId: "foro-barrios-seguros",
     title: "Rutas seguras para bicicleta",
     context:
@@ -752,7 +825,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-barrios-005",
+    id: "opinion-barrios-005",
     forumId: "foro-barrios-seguros",
     title: "Puntos de apoyo vecinal",
     context:
@@ -765,7 +838,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-barrios-006",
+    id: "opinion-barrios-006",
     forumId: "foro-barrios-seguros",
     title: "Mensajería segura en grupos comunitarios",
     context:
@@ -783,7 +856,7 @@ const DEBATES_BASE = [
     ],
   },
   {
-    id: "debate-cultura-001",
+    id: "opinion-cultura-001",
     forumId: "foro-cultura-local",
     title: "Cartelera cultural con verificación de horarios",
     context:
@@ -801,7 +874,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-cultura-002",
+    id: "opinion-cultura-002",
     forumId: "foro-cultura-local",
     title: "Cobertura de festivales de barrio",
     context:
@@ -814,7 +887,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-cultura-003",
+    id: "opinion-cultura-003",
     forumId: "foro-cultura-local",
     title: "Agenda de exposiciones itinerantes",
     context:
@@ -827,7 +900,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-cultura-004",
+    id: "opinion-cultura-004",
     forumId: "foro-cultura-local",
     title: "Verificación de aforos y accesos",
     context:
@@ -840,7 +913,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-cultura-005",
+    id: "opinion-cultura-005",
     forumId: "foro-cultura-local",
     title: "Directorio de artistas locales",
     context:
@@ -853,7 +926,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-cultura-006",
+    id: "opinion-cultura-006",
     forumId: "foro-cultura-local",
     title: "Circuito de ferias editoriales",
     context:
@@ -866,7 +939,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-deporte-001",
+    id: "opinion-deporte-001",
     forumId: "foro-deporte-comunidad",
     title: "Calendario de ligas locales",
     context:
@@ -888,7 +961,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-deporte-002",
+    id: "opinion-deporte-002",
     forumId: "foro-deporte-comunidad",
     title: "Cobertura de torneos escolares",
     context:
@@ -901,7 +974,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-deporte-003",
+    id: "opinion-deporte-003",
     forumId: "foro-deporte-comunidad",
     title: "Inventario de instalaciones deportivas",
     context:
@@ -914,7 +987,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-deporte-004",
+    id: "opinion-deporte-004",
     forumId: "foro-deporte-comunidad",
     title: "Revisión de protocolos de seguridad",
     context:
@@ -927,7 +1000,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-deporte-005",
+    id: "opinion-deporte-005",
     forumId: "foro-deporte-comunidad",
     title: "Becas deportivas locales",
     context:
@@ -940,7 +1013,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-deporte-006",
+    id: "opinion-deporte-006",
     forumId: "foro-deporte-comunidad",
     title: "Seguimiento de equipos femeninos",
     context:
@@ -953,7 +1026,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-investigacion-001",
+    id: "opinion-investigacion-001",
     forumId: "foro-investigacion-publica",
     title: "Repositorio de documentos abiertos",
     context:
@@ -971,7 +1044,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-investigacion-002",
+    id: "opinion-investigacion-002",
     forumId: "foro-investigacion-publica",
     title: "Checklist de verificación colaborativa",
     context:
@@ -984,7 +1057,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-investigacion-003",
+    id: "opinion-investigacion-003",
     forumId: "foro-investigacion-publica",
     title: "Seguimiento de contrataciones públicas",
     context:
@@ -1002,7 +1075,7 @@ const DEBATES_BASE = [
     ],
   },
   {
-    id: "debate-investigacion-004",
+    id: "opinion-investigacion-004",
     forumId: "foro-investigacion-publica",
     title: "Fuentes para datos abiertos municipales",
     context:
@@ -1015,7 +1088,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-investigacion-005",
+    id: "opinion-investigacion-005",
     forumId: "foro-investigacion-publica",
     title: "Protocolos de protección de fuentes",
     context:
@@ -1028,7 +1101,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-investigacion-006",
+    id: "opinion-investigacion-006",
     forumId: "foro-investigacion-publica",
     title: "Inventario de solicitudes de transparencia",
     context:
@@ -1041,7 +1114,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-vivienda-001",
+    id: "opinion-vivienda-001",
     forumId: "foro-vivienda-urbana",
     title: "Mapa de alquileres por distrito",
     context:
@@ -1059,7 +1132,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-vivienda-002",
+    id: "opinion-vivienda-002",
     forumId: "foro-vivienda-urbana",
     title: "Seguimiento de promociones públicas",
     context:
@@ -1072,7 +1145,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-vivienda-003",
+    id: "opinion-vivienda-003",
     forumId: "foro-vivienda-urbana",
     title: "Protocolos para desalojos",
     context:
@@ -1085,7 +1158,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-vivienda-004",
+    id: "opinion-vivienda-004",
     forumId: "foro-vivienda-urbana",
     title: "Iniciativas de vivienda cooperativa",
     context:
@@ -1098,7 +1171,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-vivienda-005",
+    id: "opinion-vivienda-005",
     forumId: "foro-vivienda-urbana",
     title: "Observatorio de vivienda turística",
     context:
@@ -1111,7 +1184,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-vivienda-006",
+    id: "opinion-vivienda-006",
     forumId: "foro-vivienda-urbana",
     title: "Mediación en conflictos vecinales",
     context:
@@ -1124,7 +1197,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-salud-001",
+    id: "opinion-salud-001",
     forumId: "foro-salud-publica",
     title: "Alertas tempranas de salud comunitaria",
     context:
@@ -1137,7 +1210,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-salud-002",
+    id: "opinion-salud-002",
     forumId: "foro-salud-publica",
     title: "Canales de atención primaria",
     context:
@@ -1150,7 +1223,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-salud-003",
+    id: "opinion-salud-003",
     forumId: "foro-salud-publica",
     title: "Red de voluntariado sanitario",
     context:
@@ -1163,7 +1236,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-salud-004",
+    id: "opinion-salud-004",
     forumId: "foro-salud-publica",
     title: "Inventario de recursos de bienestar",
     context:
@@ -1176,7 +1249,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-salud-005",
+    id: "opinion-salud-005",
     forumId: "foro-salud-publica",
     title: "Centros de apoyo en emergencias",
     context:
@@ -1189,7 +1262,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-salud-006",
+    id: "opinion-salud-006",
     forumId: "foro-salud-publica",
     title: "Seguimiento de campañas de vacunación",
     context:
@@ -1202,7 +1275,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-innovacion-001",
+    id: "opinion-innovacion-001",
     forumId: "foro-innovacion-local",
     title: "Pilotos tecnológicos en barrios",
     context:
@@ -1220,7 +1293,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-innovacion-002",
+    id: "opinion-innovacion-002",
     forumId: "foro-innovacion-local",
     title: "Laboratorios ciudadanos",
     context:
@@ -1233,7 +1306,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-innovacion-003",
+    id: "opinion-innovacion-003",
     forumId: "foro-innovacion-local",
     title: "Mentorías para proyectos cívicos",
     context:
@@ -1246,7 +1319,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-innovacion-004",
+    id: "opinion-innovacion-004",
     forumId: "foro-innovacion-local",
     title: "Eventos de prototipado rápido",
     context:
@@ -1259,7 +1332,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-innovacion-005",
+    id: "opinion-innovacion-005",
     forumId: "foro-innovacion-local",
     title: "Repositorio de casos de éxito",
     context:
@@ -1272,7 +1345,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-innovacion-006",
+    id: "opinion-innovacion-006",
     forumId: "foro-innovacion-local",
     title: "Mapeo de necesidades tecnológicas",
     context:
@@ -1285,7 +1358,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-deportes-elite-001",
+    id: "opinion-deportes-elite-001",
     forumId: "foro-deportes-elite",
     title: "Cobertura de competiciones internacionales",
     context:
@@ -1303,7 +1376,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-deportes-elite-002",
+    id: "opinion-deportes-elite-002",
     forumId: "foro-deportes-elite",
     title: "Seguimiento de rendimiento de atletas",
     context:
@@ -1316,7 +1389,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-deportes-elite-003",
+    id: "opinion-deportes-elite-003",
     forumId: "foro-deportes-elite",
     title: "Agenda de partidos clave",
     context:
@@ -1329,7 +1402,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-deportes-elite-004",
+    id: "opinion-deportes-elite-004",
     forumId: "foro-deportes-elite",
     title: "Protocolos de prensa en competiciones",
     context:
@@ -1342,7 +1415,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-deportes-elite-005",
+    id: "opinion-deportes-elite-005",
     forumId: "foro-deportes-elite",
     title: "Cobertura de deportes emergentes",
     context:
@@ -1355,7 +1428,7 @@ const DEBATES_BASE = [
     links: [],
   },
   {
-    id: "debate-deportes-elite-006",
+    id: "opinion-deportes-elite-006",
     forumId: "foro-deportes-elite",
     title: "Coordinación de entrevistas",
     context:
@@ -1369,15 +1442,18 @@ const DEBATES_BASE = [
   },
 ];
 
-const hydrateDebate = (debate) => {
-  const createdByProfile = getProfileByHandle(debate.createdBy);
-  const baseEngagement = Math.max(8, Math.round((debate.participantCount ?? 0) / 6));
+const hydrateOpinion = (opinion) => {
+  const createdByProfile = getProfileByHandle(opinion.createdBy);
+  const baseEngagement = Math.max(8, Math.round((opinion.participantCount ?? 0) / 6));
   const views = Math.max(120, Math.round(baseEngagement * 22));
+  const hasPoll = Array.isArray(opinion.poll?.options) && opinion.poll.options.length;
   const basePositions =
-    Array.isArray(debate.positions) && debate.positions.length
-      ? debate.positions
-      : DEFAULT_DEBATE_POSITIONS;
-  const totalSupport = Math.max(0, debate.participantCount ?? 0);
+    !hasPoll && Array.isArray(opinion.positions) && opinion.positions.length
+      ? opinion.positions
+      : !hasPoll
+      ? DEFAULT_OPINION_POSITIONS
+      : [];
+  const totalSupport = Math.max(0, opinion.participantCount ?? 0);
   const supportBase = basePositions.length
     ? Math.floor(totalSupport / basePositions.length)
     : 0;
@@ -1393,18 +1469,22 @@ const hydrateDebate = (debate) => {
         : supportBase + (index < supportRemainder ? 1 : 0),
   }));
   const resolvedConclusions =
-    Array.isArray(debate.conclusions) && debate.conclusions.length
-      ? debate.conclusions.filter(Boolean)
-      : DEFAULT_DEBATE_CONCLUSIONS;
+    !hasPoll && Array.isArray(opinion.conclusions) && opinion.conclusions.length
+      ? opinion.conclusions.filter(Boolean)
+      : !hasPoll
+      ? DEFAULT_OPINION_CONCLUSIONS
+      : [];
   return {
-    ...debate,
+    ...opinion,
     createdBy: createdByProfile,
     positions: resolvedPositions,
     conclusions: resolvedConclusions,
     comments:
-      Array.isArray(debate.comments) && debate.comments.length
-        ? debate.comments
-        : buildDebateComments(debate.id),
+      Array.isArray(opinion.comments) && opinion.comments.length
+        ? opinion.comments
+        : hasPoll
+        ? buildPollComments(opinion.id)
+        : buildOpinionComments(opinion.id),
     stats: {
       replies: Math.max(4, Math.round(baseEngagement / 2)),
       retweets: Math.max(2, Math.round(baseEngagement / 3)),
@@ -1415,41 +1495,41 @@ const hydrateDebate = (debate) => {
   };
 };
 
-const DEBATES_INDEX = new Map(
-  DEBATES_BASE.map((debate) => [debate.id, hydrateDebate(debate)])
+const OPINIONS_INDEX = new Map(
+  OPINIONS_BASE.map((opinion) => [opinion.id, hydrateOpinion(opinion)])
 );
 
-export const getDebatesByForumId = (forumId) => {
+export const getOpinionsByForumId = (forumId) => {
   if (!forumId) {
     return [];
   }
 
-  return Array.from(DEBATES_INDEX.values())
-    .filter((debate) => debate.forumId === forumId)
+  return Array.from(OPINIONS_INDEX.values())
+    .filter((opinion) => opinion.forumId === forumId)
     .sort((a, b) => new Date(b.postedAt).getTime() - new Date(a.postedAt).getTime());
 };
 
-export const getDebatesByProfileHandle = (profileHandle) => {
+export const getOpinionsByProfileHandle = (profileHandle) => {
   if (!profileHandle) {
     return [];
   }
 
   const normalizedHandle = normalizeProfileHandle(profileHandle);
 
-  return Array.from(DEBATES_INDEX.values())
-    .filter((debate) => {
-      const debateHandle = normalizeProfileHandle(
-        debate.createdBy?.handle,
-        debate.createdBy?.id
+  return Array.from(OPINIONS_INDEX.values())
+    .filter((opinion) => {
+      const opinionHandle = normalizeProfileHandle(
+        opinion.createdBy?.handle,
+        opinion.createdBy?.id
       );
-      return debateHandle === normalizedHandle;
+      return opinionHandle === normalizedHandle;
     })
     .sort((a, b) => new Date(b.postedAt).getTime() - new Date(a.postedAt).getTime());
 };
 
-export const getDebateById = (debateId) => {
-  if (!debateId) {
+export const getOpinionById = (opinionId) => {
+  if (!opinionId) {
     return null;
   }
-  return DEBATES_INDEX.get(debateId) ?? null;
+  return OPINIONS_INDEX.get(opinionId) ?? null;
 };

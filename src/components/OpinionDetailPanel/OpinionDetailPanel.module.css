@@ -1,19 +1,19 @@
-.debateDetailPanel {
+.opinionDetailPanel {
   min-height: 100%;
 }
 
-.debateDetailPanelCompact {
+.opinionDetailPanelCompact {
   min-height: 0;
 }
 
-.debateExtras {
+.opinionExtras {
   display: flex;
   flex-direction: column;
   gap: 16px;
   padding: 6px 18px 20px;
 }
 
-.debateSection {
+.opinionSection {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -21,26 +21,26 @@
   border-bottom: 1px solid var(--border-color, #e5e7eb);
 }
 
-.debateSection:last-child {
+.opinionSection:last-child {
   border-bottom: none;
   padding-bottom: 0;
 }
 
-.debateSectionHeader {
+.opinionSectionHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
 
-.debateSectionTitle {
+.opinionSectionTitle {
   margin: 0;
   font-size: 1rem;
   font-weight: 700;
   color: var(--secondary-color, #0f172a);
 }
 
-.debateAddButton {
+.opinionAddButton {
   border: none;
   background: none;
   color: var(--primary-color, #2563eb);
@@ -49,19 +49,19 @@
   padding: 0;
 }
 
-.debateAddButton:focus-visible {
+.opinionAddButton:focus-visible {
   outline: 2px solid rgba(37, 99, 235, 0.32);
   outline-offset: 3px;
   border-radius: 999px;
 }
 
-.debatePositions {
+.opinionPositions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
 }
 
-.debatePositionButton {
+.opinionPositionButton {
   border: 1px solid var(--border-color, #e5e7eb);
   background-color: #ffffff;
   color: var(--secondary-color, #0f172a);
@@ -74,46 +74,46 @@
   cursor: pointer;
 }
 
-.debatePositionButtonActive {
+.opinionPositionButtonActive {
   border-color: rgba(37, 99, 235, 0.4);
   background-color: rgba(37, 99, 235, 0.08);
   color: #1d4ed8;
 }
 
-.debatePositionButton:focus-visible {
+.opinionPositionButton:focus-visible {
   outline: 2px solid rgba(37, 99, 235, 0.28);
   outline-offset: 3px;
 }
 
-.debatePositionLabel {
+.opinionPositionLabel {
   font-size: 0.9rem;
 }
 
-.debatePositionCount {
+.opinionPositionCount {
   font-size: 0.78rem;
   color: var(--muted-text, #64748b);
 }
 
-.debatePositionForm {
+.opinionPositionForm {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.debatePositionInput {
+.opinionPositionInput {
   border: 1px solid var(--border-color, #e5e7eb);
   border-radius: 10px;
   padding: 8px 12px;
   font: inherit;
 }
 
-.debatePositionActions {
+.opinionPositionActions {
   display: flex;
   gap: 10px;
 }
 
-.debatePositionSave,
-.debatePositionCancel {
+.opinionPositionSave,
+.opinionPositionCancel {
   border-radius: 999px;
   padding: 6px 14px;
   border: none;
@@ -121,17 +121,17 @@
   font-weight: 600;
 }
 
-.debatePositionSave {
+.opinionPositionSave {
   background-color: #2563eb;
   color: #ffffff;
 }
 
-.debatePositionCancel {
+.opinionPositionCancel {
   background-color: rgba(15, 23, 42, 0.08);
   color: #0f172a;
 }
 
-.debateConclusionList {
+.opinionConclusionList {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -247,4 +247,82 @@
   background: rgba(148, 163, 184, 0.2);
   color: #2563eb;
   outline: none;
+}
+
+.pollPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 10px 18px 20px;
+}
+
+.pollHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pollTag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0f172a;
+}
+
+.pollLimit {
+  font-size: 0.85rem;
+  color: var(--muted-text, #64748b);
+  font-weight: 600;
+}
+
+.pollOptions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.pollOption {
+  margin: 0;
+}
+
+.pollOptionButton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: #ffffff;
+  color: #0f172a;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.pollOptionSelected {
+  border-color: rgba(37, 99, 235, 0.4);
+  background: rgba(37, 99, 235, 0.08);
+}
+
+.pollOptionMarker {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 2px solid #94a3b8;
+  flex-shrink: 0;
+}
+
+.pollOptionSelected .pollOptionMarker {
+  border-color: #2563eb;
+  background: #2563eb;
+}
+
+.pollOptionLabel {
+  font-size: 0.95rem;
+  font-weight: 500;
 }

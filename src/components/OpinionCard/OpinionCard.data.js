@@ -1,6 +1,6 @@
 import { formatNumber } from "../../shared/utils/date";
 
-export const formatDebateStatus = ({ status, participantCount }) => {
+export const formatOpinionStatus = ({ status, participantCount }) => {
   if (status === "active") {
     const safeCount = Number.isFinite(participantCount) ? participantCount : 0;
     return {

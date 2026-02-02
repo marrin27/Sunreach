@@ -3,26 +3,26 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./ForumDetail.module.css";
 import { IconButton } from "../../../components/IconButton";
 import { TabsNav } from "../../../components/TabsNav";
-import { DebateList } from "../../../components/DebateList";
-import { DebateDetailPanel } from "../../../components/DebateDetailPanel";
+import { OpinionList } from "../../../components/OpinionList";
+import { OpinionDetailPanel } from "../../../components/OpinionDetailPanel";
 import { PostList } from "../../../components/PostList";
 import { FORUM_DETAIL_TABS } from "./ForumDetail.data";
 import { formatNumber } from "../../../shared/utils/date";
 
 export default function ForumDetailView({
   forum,
-  debates = [],
+  opinions = [],
   newsItems = [],
   onBack,
   onOpenProfile,
-  selectedDebateId,
+  selectedOpinionId,
   selectedNewsId,
-  onSelectDebate,
-  onCloseDebateDetail,
+  onSelectOpinion,
+  onCloseOpinionDetail,
   onSelectNews,
   onCloseNewsDetail,
   visibilityRootRef,
-  initialActiveTab = "debates",
+  initialActiveTab = "opiniones",
 }) {
   const [activeTab, setActiveTab] = useState(initialActiveTab);
   const prevForumRef = useRef(null);
@@ -33,7 +33,7 @@ export default function ForumDetailView({
       return;
     }
 
-    setActiveTab(initialActiveTab ?? "debates");
+    setActiveTab(initialActiveTab ?? "opiniones");
     prevForumRef.current = forumId;
   }, [forum?.id, initialActiveTab]);
 
@@ -43,9 +43,9 @@ export default function ForumDetailView({
     }
   }, [activeTab, selectedNewsId]);
 
-  const selectedDebate = useMemo(
-    () => debates.find((entry) => entry.id === selectedDebateId) ?? null,
-    [debates, selectedDebateId]
+  const selectedOpinion = useMemo(
+    () => opinions.find((entry) => entry.id === selectedOpinionId) ?? null,
+    [opinions, selectedOpinionId]
   );
   const selectedNews = useMemo(
     () => newsItems.find((entry) => entry.id === selectedNewsId) ?? null,
@@ -53,15 +53,15 @@ export default function ForumDetailView({
   );
 
   useEffect(() => {
-    if (!selectedDebateId) {
+    if (!selectedOpinionId) {
       return;
     }
 
-    const stillExists = debates.some((entry) => entry.id === selectedDebateId);
+    const stillExists = opinions.some((entry) => entry.id === selectedOpinionId);
     if (!stillExists) {
-      onCloseDebateDetail?.();
+      onCloseOpinionDetail?.();
     }
-  }, [debates, onCloseDebateDetail, selectedDebateId]);
+  }, [opinions, onCloseOpinionDetail, selectedOpinionId]);
 
   useEffect(() => {
     if (!selectedNewsId) {
@@ -81,11 +81,11 @@ export default function ForumDetailView({
     onCloseNewsDetail?.();
   }, [activeTab, onCloseNewsDetail, selectedNewsId]);
 
-  if (selectedDebate) {
+  if (selectedOpinion) {
     return (
-      <DebateDetailPanel
-        debate={selectedDebate}
-        onBack={onCloseDebateDetail}
+      <OpinionDetailPanel
+        opinion={selectedOpinion}
+        onBack={onCloseOpinionDetail}
         onOpenProfile={onOpenProfile}
         visibilityRootRef={visibilityRootRef}
       />
@@ -161,7 +161,7 @@ export default function ForumDetailView({
             <span className={styles.detailStatValue}>
               {formatNumber(forum.discussionCount)}
             </span>{" "}
-            debates
+            opiniones
           </span>
         </div>
         <div
@@ -205,10 +205,10 @@ export default function ForumDetailView({
       />
 
       <div className={styles.detailPanel}>
-        {activeTab === "debates" ? (
-          <DebateList
-            debates={debates}
-            onSelect={onSelectDebate}
+        {activeTab === "opiniones" ? (
+          <OpinionList
+            opinions={opinions}
+            onSelect={onSelectOpinion}
             onOpenProfile={onOpenProfile}
           />
         ) : activeTab === "noticias" ? (
