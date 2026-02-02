@@ -85,3 +85,53 @@ export const buildPollInfoLabel = ({
 
   return `${votesLabel} · ${timeLabel}`;
 };
+
+const pollStateStore = new Map();
+const pollListeners = new Map();
+
+const buildPollState = (pollOptions = []) => ({
+  voteState: buildPollVoteState(pollOptions),
+  selectedOptions: [],
+});
+
+export const getPollState = (opinionId, pollOptions = []) => {
+  if (!opinionId) {
+    return buildPollState(pollOptions);
+  }
+
+  if (!pollStateStore.has(opinionId)) {
+    pollStateStore.set(opinionId, buildPollState(pollOptions));
+  }
+
+  return pollStateStore.get(opinionId);
+};
+
+export const updatePollState = (opinionId, updater, pollOptions = []) => {
+  if (!opinionId) {
+    return buildPollState(pollOptions);
+  }
+  const currentState = getPollState(opinionId, pollOptions);
+  const nextState = typeof updater === "function" ? updater(currentState) : currentState;
+
+  pollStateStore.set(opinionId, nextState);
+  const listeners = pollListeners.get(opinionId);
+  if (listeners) {
+    listeners.forEach((listener) => listener());
+  }
+  return nextState;
+};
+
+export const subscribeToPollState = (opinionId, callback) => {
+  if (!opinionId) {
+    return () => {};
+  }
+  const listeners = pollListeners.get(opinionId) ?? new Set();
+  listeners.add(callback);
+  pollListeners.set(opinionId, listeners);
+  return () => {
+    const currentListeners = pollListeners.get(opinionId);
+    if (currentListeners) {
+      currentListeners.delete(callback);
+    }
+  };
+};

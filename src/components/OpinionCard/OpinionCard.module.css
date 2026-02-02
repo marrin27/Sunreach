@@ -206,7 +206,7 @@
 
 .pollOptionSelected {
   border-color: rgba(37, 99, 235, 0.4);
-  background: rgba(37, 99, 235, 0.08);
+  border-width: 2px;
 }
 
 .pollOptionButton:disabled {

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 
 import styles from "./OpinionCard.module.css";
 import { formatAbsoluteTime } from "../../shared/utils/date";
@@ -10,10 +10,12 @@ import { OpinionDetailPanel } from "../OpinionDetailPanel";
 import { getLinkPreviewData } from "../../shared/utils/links";
 import {
   buildPollInfoLabel,
-  buildPollVoteState,
   getPollPercentages,
+  getPollState,
   getPollTimeStatus,
   getPollTotalVotes,
+  subscribeToPollState,
+  updatePollState,
 } from "../../shared/utils/polls";
 
 export default function OpinionCard({
@@ -49,11 +51,6 @@ export default function OpinionCard({
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
   const [showViewerComments, setShowViewerComments] = useState(false);
   const [mediaPlaybackState, setMediaPlaybackState] = useState({});
-  const [selectedPollOptions, setSelectedPollOptions] = useState([]);
-  const [pollVoteState, setPollVoteState] = useState(() =>
-    buildPollVoteState(pollOptions)
-  );
-  const lastOpinionIdRef = useRef(null);
   const opinionId = opinion?.id ?? "opinion";
   const buildMediaItems = useMemo(
     () =>
@@ -73,14 +70,13 @@ export default function OpinionCard({
     [opinionId, mediaItems]
   );
 
-  useEffect(() => {
-    if (!opinionId || lastOpinionIdRef.current === opinionId) {
-      return;
-    }
-    setSelectedPollOptions([]);
-    setPollVoteState(buildPollVoteState(pollOptions));
-    lastOpinionIdRef.current = opinionId;
-  }, [opinionId, pollOptions]);
+  const pollState = useSyncExternalStore(
+    (callback) => subscribeToPollState(opinionId, callback),
+    () => getPollState(opinionId, pollOptions),
+    () => getPollState(opinionId, pollOptions)
+  );
+  const selectedPollOptions = pollState.selectedOptions ?? [];
+  const pollVoteState = pollState.voteState ?? {};
 
   if (!opinion) {
     return null;
@@ -188,41 +184,53 @@ export default function OpinionCard({
       return;
     }
 
-    setSelectedPollOptions((current) => {
-      if (poll?.allowMultiple) {
-        const isCurrentlySelected = current.includes(optionId);
-        setPollVoteState((votesState) => {
-          const currentVotes = Number.isFinite(votesState[optionId])
-            ? votesState[optionId]
+    updatePollState(
+      opinionId,
+      (currentState) => {
+        const currentSelected = currentState.selectedOptions ?? [];
+        const currentVotesState = currentState.voteState ?? {};
+        const nextVotesState = { ...currentVotesState };
+
+        if (poll?.allowMultiple) {
+          const isCurrentlySelected = currentSelected.includes(optionId);
+          const currentVotes = Number.isFinite(nextVotesState[optionId])
+            ? nextVotesState[optionId]
             : 0;
-          const nextVotes = isCurrentlySelected
+          nextVotesState[optionId] = isCurrentlySelected
             ? Math.max(0, currentVotes - 1)
             : currentVotes + 1;
+          const nextSelected = isCurrentlySelected
+            ? currentSelected.filter((id) => id !== optionId)
+            : [...currentSelected, optionId];
           return {
-            ...votesState,
-            [optionId]: nextVotes,
+            ...currentState,
+            selectedOptions: nextSelected,
+            voteState: nextVotesState,
           };
-        });
-        return isCurrentlySelected
-          ? current.filter((id) => id !== optionId)
-          : [...current, optionId];
-      }
+        }
 
-      if (current.length) {
-        return current;
-      }
+        const previousSelection = currentSelected[0];
+        if (previousSelection && previousSelection !== optionId) {
+          const previousVotes = Number.isFinite(nextVotesState[previousSelection])
+            ? nextVotesState[previousSelection]
+            : 0;
+          nextVotesState[previousSelection] = Math.max(0, previousVotes - 1);
+        }
+        if (previousSelection !== optionId) {
+          const currentVotes = Number.isFinite(nextVotesState[optionId])
+            ? nextVotesState[optionId]
+            : 0;
+          nextVotesState[optionId] = currentVotes + 1;
+        }
 
-      setPollVoteState((votesState) => {
-        const currentVotes = Number.isFinite(votesState[optionId])
-          ? votesState[optionId]
-          : 0;
         return {
-          ...votesState,
-          [optionId]: currentVotes + 1,
+          ...currentState,
+          selectedOptions: [optionId],
+          voteState: nextVotesState,
         };
-      });
-      return [optionId];
-    });
+      },
+      pollOptions
+    );
   };
 
   const updateMediaPlaybackState = (mediaId, payload) => {
@@ -277,7 +285,7 @@ export default function OpinionCard({
   );
   const pollPercentages = getPollPercentages(pollOptions, pollVoteState);
   const pollTotalVotes = getPollTotalVotes(pollOptions, pollVoteState);
-  const pollInfoLabel = shouldShowPollResults
+  const pollInfoLabel = pollOptions.length
     ? buildPollInfoLabel({ totalVotes: pollTotalVotes, timeLabel: pollTimeLabel })
     : "";
 
@@ -329,7 +337,9 @@ export default function OpinionCard({
             >
               {status.label}
             </span>
-            {status.detail ? (
+            {pollInfoLabel ? (
+              <span className={styles.participants}>{pollInfoLabel}</span>
+            ) : status.detail ? (
               <span className={styles.participants}>{status.detail}</span>
             ) : null}
           </div>
@@ -345,7 +355,7 @@ export default function OpinionCard({
                 const optionId = option.id ?? option.label;
                 const isSelected = selectedPollOptions.includes(optionId);
                 const percentage = pollPercentages[optionId] ?? 0;
-                const shouldDisable = isPollClosed || (!poll?.allowMultiple && isSelected);
+                const shouldDisable = isPollClosed;
 
                 return (
                   <li key={optionId} className={styles.pollOption}>
@@ -375,9 +385,6 @@ export default function OpinionCard({
                 );
               })}
             </ul>
-            {pollInfoLabel ? (
-              <div className={styles.pollFooter}>{pollInfoLabel}</div>
-            ) : null}
           </>
         ) : null}
         {visibleMediaItems.length ? (

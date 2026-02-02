@@ -1,14 +1,16 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import styles from "./OpinionDetailPanel.module.css";
 import { PostDetailPanel } from "../PostDetailPanel";
 import { buildInitials } from "./OpinionDetailPanel.data";
 import {
   buildPollInfoLabel,
-  buildPollVoteState,
   getPollPercentages,
+  getPollState,
   getPollTimeStatus,
   getPollTotalVotes,
+  subscribeToPollState,
+  updatePollState,
 } from "../../shared/utils/polls";
 
 export default function OpinionDetailPanel({
@@ -31,7 +33,6 @@ export default function OpinionDetailPanel({
   const [composerPositionId, setComposerPositionId] = useState(null);
   const [isOtherStanceSelected, setIsOtherStanceSelected] = useState(false);
   const [stanceDraft, setStanceDraft] = useState("");
-  const [selectedPollOptions, setSelectedPollOptions] = useState([]);
 
   const mediaItems = useMemo(
     () => (Array.isArray(safeOpinion.media) ? safeOpinion.media.filter(Boolean) : []),
@@ -77,9 +78,13 @@ export default function OpinionDetailPanel({
     () => (Array.isArray(poll?.options) ? poll.options.filter(Boolean) : []),
     [poll?.options]
   );
-  const [pollVoteState, setPollVoteState] = useState(() =>
-    buildPollVoteState(pollOptions)
+  const pollState = useSyncExternalStore(
+    (callback) => subscribeToPollState(safeOpinion.id, callback),
+    () => getPollState(safeOpinion.id, pollOptions),
+    () => getPollState(safeOpinion.id, pollOptions)
   );
+  const pollVoteState = pollState.voteState ?? {};
+  const selectedPollOptions = pollState.selectedOptions ?? [];
   const isPoll = pollOptions.length > 0;
   const shouldUseStanceMode = basePositions.length > 0;
   const pollLimitLabel = poll?.allowMultiple ? "Respuestas múltiples" : "Respuesta única";
@@ -95,8 +100,7 @@ export default function OpinionDetailPanel({
     setActiveCommentFilter("todos");
     setIsOtherStanceSelected(false);
     setStanceDraft("");
-    setSelectedPollOptions([]);
-    setPollVoteState(buildPollVoteState(pollOptions));
+    getPollState(safeOpinion.id, pollOptions);
     lastOpinionIdRef.current = opinionId;
   }, [basePositions, pollOptions, safeOpinion.id]);
 
@@ -164,41 +168,53 @@ export default function OpinionDetailPanel({
       return;
     }
 
-    setSelectedPollOptions((current) => {
-      if (poll?.allowMultiple) {
-        const isCurrentlySelected = current.includes(optionId);
-        setPollVoteState((votesState) => {
-          const currentVotes = Number.isFinite(votesState[optionId])
-            ? votesState[optionId]
+    updatePollState(
+      safeOpinion.id,
+      (currentState) => {
+        const currentSelected = currentState.selectedOptions ?? [];
+        const currentVotesState = currentState.voteState ?? {};
+        const nextVotesState = { ...currentVotesState };
+
+        if (poll?.allowMultiple) {
+          const isCurrentlySelected = currentSelected.includes(optionId);
+          const currentVotes = Number.isFinite(nextVotesState[optionId])
+            ? nextVotesState[optionId]
             : 0;
-          const nextVotes = isCurrentlySelected
+          nextVotesState[optionId] = isCurrentlySelected
             ? Math.max(0, currentVotes - 1)
             : currentVotes + 1;
+          const nextSelected = isCurrentlySelected
+            ? currentSelected.filter((id) => id !== optionId)
+            : [...currentSelected, optionId];
           return {
-            ...votesState,
-            [optionId]: nextVotes,
+            ...currentState,
+            selectedOptions: nextSelected,
+            voteState: nextVotesState,
           };
-        });
-        return isCurrentlySelected
-          ? current.filter((id) => id !== optionId)
-          : [...current, optionId];
-      }
+        }
 
-      if (current.length) {
-        return current;
-      }
+        const previousSelection = currentSelected[0];
+        if (previousSelection && previousSelection !== optionId) {
+          const previousVotes = Number.isFinite(nextVotesState[previousSelection])
+            ? nextVotesState[previousSelection]
+            : 0;
+          nextVotesState[previousSelection] = Math.max(0, previousVotes - 1);
+        }
+        if (previousSelection !== optionId) {
+          const currentVotes = Number.isFinite(nextVotesState[optionId])
+            ? nextVotesState[optionId]
+            : 0;
+          nextVotesState[optionId] = currentVotes + 1;
+        }
 
-      setPollVoteState((votesState) => {
-        const currentVotes = Number.isFinite(votesState[optionId])
-          ? votesState[optionId]
-          : 0;
         return {
-          ...votesState,
-          [optionId]: currentVotes + 1,
+          ...currentState,
+          selectedOptions: [optionId],
+          voteState: nextVotesState,
         };
-      });
-      return [optionId];
-    });
+      },
+      pollOptions
+    );
   };
 
   const renderComposerExtras = () => (
@@ -308,7 +324,7 @@ export default function OpinionDetailPanel({
   );
   const pollPercentages = getPollPercentages(pollOptions, pollVoteState);
   const pollTotalVotes = getPollTotalVotes(pollOptions, pollVoteState);
-  const pollInfoLabel = shouldShowPollResults
+  const pollInfoLabel = pollOptions.length
     ? buildPollInfoLabel({ totalVotes: pollTotalVotes, timeLabel: pollTimeLabel })
     : "";
 
@@ -354,8 +370,7 @@ export default function OpinionDetailPanel({
                     const optionId = option.id ?? option.label;
                     const isSelected = selectedPollOptions.includes(optionId);
                     const percentage = pollPercentages[optionId] ?? 0;
-                    const shouldDisable =
-                      isPollClosed || (!poll?.allowMultiple && isSelected);
+                    const shouldDisable = isPollClosed;
                     return (
                       <li key={optionId} className={styles.pollOption}>
                         <button
