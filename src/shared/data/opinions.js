@@ -295,10 +295,11 @@ const OPINIONS_BASE = [
     links: [],
     poll: {
       allowMultiple: false,
+      endsAt: "2026-12-05T12:00:00.000Z",
       options: [
-        { id: "impacto", label: "Impacto inmediato en servicios" },
-        { id: "poblacion", label: "Número estimado de afectados" },
-        { id: "verificacion", label: "Nivel de verificación disponible" },
+        { id: "impacto", label: "Impacto inmediato en servicios", votes: 36 },
+        { id: "poblacion", label: "Número estimado de afectados", votes: 58 },
+        { id: "verificacion", label: "Nivel de verificación disponible", votes: 44 },
       ],
     },
   },

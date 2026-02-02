@@ -302,11 +302,26 @@
   font: inherit;
   cursor: pointer;
   text-align: left;
+  position: relative;
+  overflow: hidden;
 }
 
 .pollOptionSelected {
   border-color: rgba(37, 99, 235, 0.4);
   background: rgba(37, 99, 235, 0.08);
+}
+
+.pollOptionButton:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+
+.pollOptionFill {
+  position: absolute;
+  inset: 0;
+  width: 0%;
+  background: rgba(37, 99, 235, 0.12);
+  z-index: 0;
 }
 
 .pollOptionMarker {
@@ -325,4 +340,24 @@
 .pollOptionLabel {
   font-size: 0.95rem;
   font-weight: 500;
+  position: relative;
+  z-index: 1;
+}
+
+.pollOptionMarker,
+.pollOptionPercentage {
+  position: relative;
+  z-index: 1;
+}
+
+.pollOptionPercentage {
+  margin-left: auto;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.pollFooter {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted-text, #64748b);
 }
