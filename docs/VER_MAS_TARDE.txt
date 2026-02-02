@@ -2,7 +2,7 @@
 
 -Mejorar FOROS DE DEBATE
 
--Mejorar la visualización de enlaces adjuntados en un post/noticia y debate
+-Mejorar la visualización de enlaces adjuntados en un post/noticia y opinion
 
 -Menu de opciones para cada noticia, comentario y perfil. Opciones secundarias.
 

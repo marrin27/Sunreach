@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import styles from "./DebateDetailPanel.module.css";
+import styles from "./OpinionDetailPanel.module.css";
 import { PostDetailPanel } from "../PostDetailPanel";
-import { buildInitials } from "./DebateDetailPanel.data";
+import { buildInitials } from "./OpinionDetailPanel.data";
 
-export default function DebateDetailPanel({
-  debate,
+export default function OpinionDetailPanel({
+  opinion,
   onBack,
   onOpenProfile,
   visibilityRootRef,
@@ -17,30 +17,31 @@ export default function DebateDetailPanel({
   activeMediaState,
   className = "",
 }) {
-  const safeDebate = debate ?? {};
+  const safeOpinion = opinion ?? {};
   const [localPositions, setLocalPositions] = useState([]);
-  const lastDebateIdRef = useRef(null);
+  const lastOpinionIdRef = useRef(null);
   const [activeCommentFilter, setActiveCommentFilter] = useState("todos");
   const [composerPositionId, setComposerPositionId] = useState(null);
   const [isOtherStanceSelected, setIsOtherStanceSelected] = useState(false);
   const [stanceDraft, setStanceDraft] = useState("");
+  const [selectedPollOptions, setSelectedPollOptions] = useState([]);
 
   const mediaItems = useMemo(
-    () => (Array.isArray(safeDebate.media) ? safeDebate.media.filter(Boolean) : []),
-    [safeDebate.media]
+    () => (Array.isArray(safeOpinion.media) ? safeOpinion.media.filter(Boolean) : []),
+    [safeOpinion.media]
   );
 
-  const createdByProfile = safeDebate.createdBy ?? {};
-  const displayName = createdByProfile.displayName ?? safeDebate.displayName;
-  const handle = createdByProfile.handle ?? safeDebate.handle;
+  const createdByProfile = safeOpinion.createdBy ?? {};
+  const displayName = createdByProfile.displayName ?? safeOpinion.displayName;
+  const handle = createdByProfile.handle ?? safeOpinion.handle;
   const initials =
     createdByProfile.initials ?? buildInitials(displayName, handle) ?? "";
 
   const normalizedMedia = mediaItems.map((item, index) => ({
-    id: item.id ?? `${safeDebate.id}-media-${index}`,
+    id: item.id ?? `${safeOpinion.id}-media-${index}`,
     type: item.type ?? "image",
     url: item.url,
-    alt: item.alt ?? "Contenido del debate",
+    alt: item.alt ?? "Contenido de la opinión",
     poster: item.poster ?? item.thumbnail,
     aspectRatio: item.aspectRatio ?? null,
     objectFit: item.objectFit ?? null,
@@ -49,24 +50,33 @@ export default function DebateDetailPanel({
   const [primaryMedia, ...attachmentMedia] = normalizedMedia;
 
   const basePositions = useMemo(() => {
-    if (!Array.isArray(safeDebate.positions)) {
+    if (!Array.isArray(safeOpinion.positions)) {
       return [];
     }
 
-    return safeDebate.positions.filter((position) => position?.id && position?.label);
-  }, [safeDebate.positions]);
+    return safeOpinion.positions.filter((position) => position?.id && position?.label);
+  }, [safeOpinion.positions]);
 
   const conclusions = useMemo(() => {
-    if (!Array.isArray(safeDebate.conclusions)) {
+    if (!Array.isArray(safeOpinion.conclusions)) {
       return [];
     }
 
-    return safeDebate.conclusions.filter(Boolean);
-  }, [safeDebate.conclusions]);
+    return safeOpinion.conclusions.filter(Boolean);
+  }, [safeOpinion.conclusions]);
+
+  const poll = safeOpinion.poll ?? null;
+  const pollOptions = useMemo(
+    () => (Array.isArray(poll?.options) ? poll.options.filter(Boolean) : []),
+    [poll?.options]
+  );
+  const isPoll = pollOptions.length > 0;
+  const shouldUseStanceMode = basePositions.length > 0;
+  const pollLimitLabel = poll?.allowMultiple ? "Respuestas múltiples" : "Respuesta única";
 
   useEffect(() => {
-    const debateId = safeDebate.id ?? null;
-    if (!debateId || lastDebateIdRef.current === debateId) {
+    const opinionId = safeOpinion.id ?? null;
+    if (!opinionId || lastOpinionIdRef.current === opinionId) {
       return;
     }
 
@@ -75,8 +85,9 @@ export default function DebateDetailPanel({
     setActiveCommentFilter("todos");
     setIsOtherStanceSelected(false);
     setStanceDraft("");
-    lastDebateIdRef.current = debateId;
-  }, [basePositions, safeDebate.id]);
+    setSelectedPollOptions([]);
+    lastOpinionIdRef.current = opinionId;
+  }, [basePositions, safeOpinion.id]);
 
   const displayedPositions = localPositions.length ? localPositions : basePositions;
 
@@ -95,6 +106,10 @@ export default function DebateDetailPanel({
   );
 
   const decorateComments = useMemo(() => {
+    if (!shouldUseStanceMode) {
+      return safeOpinion.comments ?? [];
+    }
+
     const applyFilter = (entries = []) =>
       entries
         .filter((entry) =>
@@ -108,10 +123,10 @@ export default function DebateDetailPanel({
           replies: applyFilter(entry.replies ?? []),
         }));
 
-    return applyFilter(safeDebate.comments ?? []);
-  }, [activeCommentFilter, positionLabelMap, safeDebate.comments]);
+    return applyFilter(safeOpinion.comments ?? []);
+  }, [activeCommentFilter, positionLabelMap, safeOpinion.comments, shouldUseStanceMode]);
 
-  if (!debate) {
+  if (!opinion) {
     return null;
   }
 
@@ -126,6 +141,23 @@ export default function DebateDetailPanel({
 
     setIsOtherStanceSelected(false);
     setComposerPositionId(nextValue);
+  };
+
+  const handleTogglePollOption = (optionId) => {
+    if (!optionId) {
+      return;
+    }
+
+    if (poll?.allowMultiple) {
+      setSelectedPollOptions((current) =>
+        current.includes(optionId)
+          ? current.filter((id) => id !== optionId)
+          : [...current, optionId]
+      );
+      return;
+    }
+
+    setSelectedPollOptions([optionId]);
   };
 
   const renderComposerExtras = () => (
@@ -194,24 +226,24 @@ export default function DebateDetailPanel({
   );
 
   const mappedPost = {
-    ...(debate ?? {}),
-    id: debate.id,
+    ...(opinion ?? {}),
+    id: opinion.id,
     displayName: displayName ?? "",
     handle: handle ?? "",
     initials,
-    avatarUrl: createdByProfile.avatarUrl ?? debate.avatarUrl ?? null,
-    avatarColor: createdByProfile.avatarColor ?? debate.avatarColor ?? null,
-    text: safeDebate.context,
-    postedAt: safeDebate.postedAt,
+    avatarUrl: createdByProfile.avatarUrl ?? opinion.avatarUrl ?? null,
+    avatarColor: createdByProfile.avatarColor ?? opinion.avatarColor ?? null,
+    text: safeOpinion.context,
+    postedAt: safeOpinion.postedAt,
     media: primaryMedia ?? null,
     attachments: {
       media: attachmentMedia,
-      links: safeDebate.links ?? [],
+      links: safeOpinion.links ?? [],
     },
     comments: decorateComments,
-    debateSource: safeDebate,
-    stats: safeDebate.stats ?? {
-      replies: safeDebate.comments?.length ?? 0,
+    opinionSource: safeOpinion,
+    stats: safeOpinion.stats ?? {
+      replies: safeOpinion.comments?.length ?? 0,
       retweets: 0,
       likes: 0,
       dislikes: 0,
@@ -220,8 +252,8 @@ export default function DebateDetailPanel({
   };
 
   const panelClassName = [
-    styles.debateDetailPanel,
-    variant === "compact" ? styles.debateDetailPanelCompact : "",
+    styles.opinionDetailPanel,
+    variant === "compact" ? styles.opinionDetailPanelCompact : "",
     className,
   ]
     .filter(Boolean)
@@ -230,7 +262,7 @@ export default function DebateDetailPanel({
   return (
     <PostDetailPanel
       className={panelClassName}
-      title="Debate"
+      title="Opinión"
       backButtonAriaLabel="Volver al foro"
       onBack={onBack}
       post={mappedPost}
@@ -239,36 +271,72 @@ export default function DebateDetailPanel({
       hideHeader={hideHeader}
       useMiniPostHeader={useMiniPostHeader}
       variant={variant}
-      allowDiscussion={false}
+      allowDiscussion={!shouldUseStanceMode}
       showReputation={false}
       onMediaSelect={onMediaSelect}
       activeMediaState={activeMediaState}
-      commentComposerExtras={renderComposerExtras}
-      replyModalProps={{
-        showComposerAttachments: true,
-        stanceOptions: displayedPositions,
-        stanceValue: isOtherStanceSelected ? otherStanceOption.id : composerPositionId,
-        onStanceChange: handleStanceSelectChange,
-      }}
+      commentComposerExtras={shouldUseStanceMode ? renderComposerExtras : null}
+      replyModalProps={
+        shouldUseStanceMode
+          ? {
+              showComposerAttachments: true,
+              stanceOptions: displayedPositions,
+              stanceValue: isOtherStanceSelected
+                ? otherStanceOption.id
+                : composerPositionId,
+              onStanceChange: handleStanceSelectChange,
+            }
+          : null
+      }
       renderAfterPost={
-        displayedPositions.length || conclusions.length
+        isPoll
           ? () => (
-              <div className={styles.debateExtras}>
-                <section className={styles.debateSection}>
-                  <div className={styles.debateSectionHeader}>
-                    <h2 className={styles.debateSectionTitle}>Posturas</h2>
+              <div className={styles.pollPanel}>
+                <div className={styles.pollHeader}>
+                  <span className={styles.pollTag}>Encuesta</span>
+                  <span className={styles.pollLimit}>{pollLimitLabel}</span>
+                </div>
+                <ul className={styles.pollOptions}>
+                  {pollOptions.slice(0, 5).map((option) => {
+                    const optionId = option.id ?? option.label;
+                    const isSelected = selectedPollOptions.includes(optionId);
+                    return (
+                      <li key={optionId} className={styles.pollOption}>
+                        <button
+                          type="button"
+                          className={`${styles.pollOptionButton} ${
+                            isSelected ? styles.pollOptionSelected : ""
+                          }`.trim()}
+                          aria-pressed={isSelected}
+                          onClick={() => handleTogglePollOption(optionId)}
+                        >
+                          <span className={styles.pollOptionMarker} aria-hidden="true" />
+                          <span className={styles.pollOptionLabel}>{option.label}</span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )
+          : displayedPositions.length || conclusions.length
+          ? () => (
+              <div className={styles.opinionExtras}>
+                <section className={styles.opinionSection}>
+                  <div className={styles.opinionSectionHeader}>
+                    <h2 className={styles.opinionSectionTitle}>Posturas</h2>
                   </div>
-                  <div className={styles.debatePositions}>
+                  <div className={styles.opinionPositions}>
                     <button
                       type="button"
-                      className={`${styles.debatePositionButton} ${
+                      className={`${styles.opinionPositionButton} ${
                         activeCommentFilter === "todos"
-                          ? styles.debatePositionButtonActive
+                          ? styles.opinionPositionButtonActive
                           : ""
                       }`.trim()}
                       onClick={() => setActiveCommentFilter("todos")}
                     >
-                      <span className={styles.debatePositionLabel}>Todos</span>
+                      <span className={styles.opinionPositionLabel}>Todos</span>
                     </button>
                     {displayedPositions.map((position) => {
                       const isActive = position.id === activeCommentFilter;
@@ -276,12 +344,12 @@ export default function DebateDetailPanel({
                         <button
                           key={position.id}
                           type="button"
-                          className={`${styles.debatePositionButton} ${
-                            isActive ? styles.debatePositionButtonActive : ""
+                          className={`${styles.opinionPositionButton} ${
+                            isActive ? styles.opinionPositionButtonActive : ""
                           }`.trim()}
                           onClick={() => setActiveCommentFilter(position.id)}
                         >
-                          <span className={styles.debatePositionLabel}>
+                          <span className={styles.opinionPositionLabel}>
                             {position.label}
                           </span>
                         </button>
@@ -291,11 +359,11 @@ export default function DebateDetailPanel({
                 </section>
 
                 {conclusions.length ? (
-                  <section className={styles.debateSection}>
-                    <h2 className={styles.debateSectionTitle}>Conclusiones</h2>
-                    <ul className={styles.debateConclusionList}>
+                  <section className={styles.opinionSection}>
+                    <h2 className={styles.opinionSectionTitle}>Conclusiones</h2>
+                    <ul className={styles.opinionConclusionList}>
                       {conclusions.map((item, index) => (
-                        <li key={`${debate.id}-conclusion-${index}`}>{item}</li>
+                        <li key={`${opinion.id}-conclusion-${index}`}>{item}</li>
                       ))}
                     </ul>
                   </section>
@@ -311,7 +379,7 @@ export default function DebateDetailPanel({
         showPageCountTag: false,
         ...postComponentProps,
         mediaViewerProps: {
-          DetailPanelComponent: DebateDetailPanel,
+          DetailPanelComponent: OpinionDetailPanel,
           detailPanelProps: {
             variant: "compact",
             hideHeader: true,

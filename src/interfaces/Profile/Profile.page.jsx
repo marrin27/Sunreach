@@ -21,8 +21,8 @@ import TagChip from "../../components/TagChip";
 import IconButton from "../../components/IconButton";
 import { MediaCropModal } from "../../components/MediaCropModal";
 import { TabsNav } from "../../components/TabsNav";
-import { DebateList } from "../../components/DebateList";
-import { DebateDetailPanel } from "../../components/DebateDetailPanel";
+import { OpinionList } from "../../components/OpinionList";
+import { OpinionDetailPanel } from "../../components/OpinionDetailPanel";
 import tagChipStyles from "../../components/TagChip/TagChip.module.css";
 import ConfirmationDialog from "../../components/ConfirmationDialog";
 import { formatNumber } from "../../shared/utils/date";
@@ -31,7 +31,7 @@ import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { useUserLists } from "../../shared/contexts/UserListsContext";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { LISTS_OVERVIEW } from "../../shared/data/lists";
-import { getDebatesByProfileHandle } from "../../shared/data/debates";
+import { getOpinionsByProfileHandle } from "../../shared/data/opinions";
 import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
@@ -97,7 +97,7 @@ export default function ProfilePage({
   fallbackProfile,
   initialScrollTop = 0,
   initialSelectedPostId = null,
-  initialSelectedDebateId = null,
+  initialSelectedOpinionId = null,
   initialActiveTab = "posts",
   onRememberState,
   isProfileNavActive = false,
@@ -114,17 +114,17 @@ export default function ProfilePage({
   const didRestoreScrollRef = useRef(false);
   const didRememberRef = useRef(false);
   const didHydrateSelectedPostRef = useRef(false);
-  const didHydrateSelectedDebateRef = useRef(false);
+  const didHydrateSelectedOpinionRef = useRef(false);
   // Identificador de la publicación cuyo detalle se está consultando dentro del perfil.
   const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
-  const [selectedDebateId, setSelectedDebateId] = useState(initialSelectedDebateId);
+  const [selectedOpinionId, setSelectedOpinionId] = useState(initialSelectedOpinionId);
   const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
   const [activeTab, setActiveTab] = useState(initialActiveTab);
   const [profileCropModal, setProfileCropModal] = useState(null);
   const [profileMediaViewer, setProfileMediaViewer] = useState(null);
   // Determina si se ha abierto el panel de detalle para condicionar los efectos
   // del scroll y ocultar el timeline cuando la conversación toma el control.
-  const isDetailOpen = selectedPostId != null || selectedDebateId != null;
+  const isDetailOpen = selectedPostId != null || selectedOpinionId != null;
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
 
@@ -764,7 +764,7 @@ useEffect(() => {
       const snapshot = {
         scrollTop: node?.scrollTop ?? latestScrollTopRef.current ?? 0,
         selectedPostId,
-        selectedDebateId,
+        selectedOpinionId,
         activeTab,
         ...overrides,
       };
@@ -774,7 +774,7 @@ useEffect(() => {
       onRememberState?.(snapshot);
       return snapshot;
     },
-    [activeTab, onRememberState, selectedDebateId, selectedPostId]
+    [activeTab, onRememberState, selectedOpinionId, selectedPostId]
   );
 
   // Al desmontar la vista notificamos a la aplicación el último estado visible.
@@ -804,19 +804,19 @@ useEffect(() => {
   }, [initialSelectedPostId]);
 
   useEffect(() => {
-    if (didHydrateSelectedDebateRef.current) {
+    if (didHydrateSelectedOpinionRef.current) {
       return;
     }
 
-    if (initialSelectedDebateId == null) {
+    if (initialSelectedOpinionId == null) {
       return;
     }
 
-    setSelectedDebateId((current) =>
-      current == null ? initialSelectedDebateId : current
+    setSelectedOpinionId((current) =>
+      current == null ? initialSelectedOpinionId : current
     );
-    didHydrateSelectedDebateRef.current = true;
-  }, [initialSelectedDebateId]);
+    didHydrateSelectedOpinionRef.current = true;
+  }, [initialSelectedOpinionId]);
 
   useEffect(() => {
     if (activeTab !== "posts" && selectedPostId != null) {
@@ -826,10 +826,10 @@ useEffect(() => {
   }, [activeTab, selectedPostId]);
 
   useEffect(() => {
-    if (activeTab !== "debates" && selectedDebateId != null) {
-      setSelectedDebateId(null);
+    if (activeTab !== "opiniones" && selectedOpinionId != null) {
+      setSelectedOpinionId(null);
     }
-  }, [activeTab, selectedDebateId]);
+  }, [activeTab, selectedOpinionId]);
 
   // Seguimos el desplazamiento interno para mantener el valor actualizado.
   useEffect(() => {
@@ -1024,16 +1024,16 @@ useEffect(() => {
     [rememberProfileState]
   );
 
-  const handleSelectDebate = useCallback(
-    (debate) => {
-      if (!debate) {
+  const handleSelectOpinion = useCallback(
+    (opinion) => {
+      if (!opinion) {
         return;
       }
 
       const node = scrollContainerRef.current;
       const currentScroll = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
-      rememberProfileState({ scrollTop: currentScroll, selectedDebateId: debate.id ?? null });
-      setSelectedDebateId(debate.id ?? null);
+      rememberProfileState({ scrollTop: currentScroll, selectedOpinionId: opinion.id ?? null });
+      setSelectedOpinionId(opinion.id ?? null);
     },
     [rememberProfileState]
   );
@@ -1102,12 +1102,12 @@ useEffect(() => {
     );
   }, [isOwnProfile, normalizedProfileHandle, savedLists]);
 
-  const profileDebates = useMemo(() => {
+  const profileOpinions = useMemo(() => {
     if (!normalizedProfileHandle) {
       return [];
     }
 
-    return getDebatesByProfileHandle(normalizedProfileHandle);
+    return getOpinionsByProfileHandle(normalizedProfileHandle);
   }, [normalizedProfileHandle]);
 
   // Cierra el panel de detalle y devuelve la vista al timeline original. El
@@ -1118,9 +1118,9 @@ useEffect(() => {
     setDetailConversationMode("comentarios");
   }, []);
 
-  const handleCloseDebateDetail = useCallback(() => {
-    setSelectedDebateId(null);
-    rememberProfileState({ selectedDebateId: null });
+  const handleCloseOpinionDetail = useCallback(() => {
+    setSelectedOpinionId(null);
+    rememberProfileState({ selectedOpinionId: null });
   }, [rememberProfileState]);
 
   const handleTabChange = useCallback(
@@ -1129,13 +1129,13 @@ useEffect(() => {
         return;
       }
       setSelectedPostId(null);
-      setSelectedDebateId(null);
+      setSelectedOpinionId(null);
       setDetailConversationMode("comentarios");
       setActiveTab(tabId);
       rememberProfileState({
         activeTab: tabId,
         selectedPostId: null,
-        selectedDebateId: null,
+        selectedOpinionId: null,
       });
     },
     [activeTab, rememberProfileState]
@@ -1276,13 +1276,13 @@ useEffect(() => {
     return timelineEntries.find((entry) => entry.id === selectedPostId) ?? null;
   }, [timelineEntries, selectedPostId]);
 
-  const selectedDebate = useMemo(() => {
-    if (!selectedDebateId) {
+  const selectedOpinion = useMemo(() => {
+    if (!selectedOpinionId) {
       return null;
     }
 
-    return profileDebates.find((entry) => entry.id === selectedDebateId) ?? null;
-  }, [profileDebates, selectedDebateId]);
+    return profileOpinions.find((entry) => entry.id === selectedOpinionId) ?? null;
+  }, [profileOpinions, selectedOpinionId]);
 
   // Si se elimina una publicación del timeline mientras está abierta, cerramos el panel.
   useEffect(() => {
@@ -1297,15 +1297,15 @@ useEffect(() => {
   }, [timelineEntries, selectedPostId]);
 
   useEffect(() => {
-    if (!selectedDebateId) {
+    if (!selectedOpinionId) {
       return;
     }
 
-    const stillExists = profileDebates.some((entry) => entry.id === selectedDebateId);
+    const stillExists = profileOpinions.some((entry) => entry.id === selectedOpinionId);
     if (!stillExists) {
-      setSelectedDebateId(null);
+      setSelectedOpinionId(null);
     }
-  }, [profileDebates, selectedDebateId]);
+  }, [profileOpinions, selectedOpinionId]);
 
   // Etiquetas temáticas asociadas al perfil. Se utilizan para conectar Siguiendo
   // con la ficha detallada sin perder consistencia narrativa.
@@ -1385,10 +1385,10 @@ useEffect(() => {
                   initialConversationMode={detailConversationMode}
                   autoFocusComposer={detailConversationMode === "discursion"}
                 />
-              ) : selectedDebate && activeTab === "debates" ? (
-                <DebateDetailPanel
-                  debate={selectedDebate}
-                  onBack={handleCloseDebateDetail}
+              ) : selectedOpinion && activeTab === "opiniones" ? (
+                <OpinionDetailPanel
+                  opinion={selectedOpinion}
+                  onBack={handleCloseOpinionDetail}
                   onOpenProfile={handleProfileOpen}
                   visibilityRootRef={scrollContainerRef}
                 />
@@ -1653,9 +1653,9 @@ useEffect(() => {
                         ariaControls: "profile-panel-posts",
                       },
                       {
-                        id: "debates",
-                        label: "Debates",
-                        ariaControls: "profile-panel-debates",
+                        id: "opiniones",
+                        label: "Opiniones",
+                        ariaControls: "profile-panel-opiniones",
                       },
                       {
                         id: "listas",
@@ -1691,17 +1691,17 @@ useEffect(() => {
                           </div>
                         )}
                       </section>
-                    ) : activeTab === "debates" ? (
+                    ) : activeTab === "opiniones" ? (
                       <section
-                        id="profile-panel-debates"
+                        id="profile-panel-opiniones"
                         role="tabpanel"
                         tabIndex={0}
-                        aria-label="Debates del perfil"
+                        aria-label="Opiniones del perfil"
                       >
-                        {profileDebates.length > 0 ? (
-                          <DebateList
-                            debates={profileDebates}
-                            onSelect={handleSelectDebate}
+                        {profileOpinions.length > 0 ? (
+                          <OpinionList
+                            opinions={profileOpinions}
+                            onSelect={handleSelectOpinion}
                             onOpenProfile={handleProfileOpen}
                           />
                         ) : (

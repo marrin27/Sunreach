@@ -254,7 +254,7 @@ export function PostMediaViewer({
     ...detailPanelProps,
     ...(DetailPanel === PostDetailPanel
       ? { post }
-      : { debate: detailPanelProps?.debate ?? post?.debateSource ?? null }),
+      : { opinion: detailPanelProps?.opinion ?? post?.opinionSource ?? null }),
   };
 
   return (

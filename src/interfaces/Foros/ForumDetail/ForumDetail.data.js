@@ -1,5 +1,5 @@
 export const FORUM_DETAIL_TABS = [
-  { id: "debates", label: "Debates" },
+  { id: "opiniones", label: "Opiniones" },
   { id: "noticias", label: "Noticias" },
   { id: "miembros", label: "Miembros" },
 ];

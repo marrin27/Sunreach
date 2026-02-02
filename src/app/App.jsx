@@ -39,7 +39,7 @@ const defaultForosState = {
   activeTab: "para-ti",
   scrollTop: 0,
   activeForumId: null,
-  selectedDebateId: null,
+  selectedOpinionId: null,
   selectedNewsId: null,
 };
 // La vista de perfil únicamente necesita recordar la posición del scroll
@@ -47,7 +47,7 @@ const defaultForosState = {
 const defaultProfileState = {
   scrollTop: 0,
   selectedPostId: null,
-  selectedDebateId: null,
+  selectedOpinionId: null,
   activeTab: "posts",
 };
 
@@ -882,7 +882,7 @@ export default function App() {
         initialScrollTop={forosViewState.scrollTop ?? 0}
         initialActiveTab={forosViewState.activeTab ?? "para-ti"}
         initialActiveForumId={forosViewState.activeForumId ?? null}
-        initialSelectedDebateId={forosViewState.selectedDebateId ?? null}
+        initialSelectedOpinionId={forosViewState.selectedOpinionId ?? null}
         initialSelectedNewsId={forosViewState.selectedNewsId ?? null}
         onRememberState={rememberForosStateHandler}
       />
@@ -897,7 +897,7 @@ export default function App() {
         fallbackProfile={profileFallbackData}
         initialScrollTop={profileViewState.scrollTop ?? 0}
         initialSelectedPostId={profileViewState.selectedPostId ?? null}
-        initialSelectedDebateId={profileViewState.selectedDebateId ?? null}
+        initialSelectedOpinionId={profileViewState.selectedOpinionId ?? null}
         initialActiveTab={profileViewState.activeTab ?? "posts"}
         onRememberState={rememberProfileState ?? undefined}
         onCloseProfile={handleCloseProfile}

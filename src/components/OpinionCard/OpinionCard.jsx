@@ -1,27 +1,27 @@
 import { useMemo, useState } from "react";
 
-import styles from "./DebateCard.module.css";
+import styles from "./OpinionCard.module.css";
 import { formatAbsoluteTime } from "../../shared/utils/date";
-import { formatDebateStatus } from "./DebateCard.data";
+import { formatOpinionStatus } from "./OpinionCard.data";
 import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import PostActions from "../Post/PostActions/PostActions";
 import { PostMediaViewer } from "../PostMediaViewer";
-import { DebateDetailPanel } from "../DebateDetailPanel";
+import { OpinionDetailPanel } from "../OpinionDetailPanel";
 import { getLinkPreviewData } from "../../shared/utils/links";
 
-export default function DebateCard({
-  debate,
+export default function OpinionCard({
+  opinion,
   onSelect,
   onOpenProfile,
   className = "",
 }) {
   const mediaItems = useMemo(
-    () => (Array.isArray(debate?.media) ? debate.media.filter(Boolean) : []),
-    [debate?.media]
+    () => (Array.isArray(opinion?.media) ? opinion.media.filter(Boolean) : []),
+    [opinion?.media]
   );
   const links = useMemo(
-    () => (Array.isArray(debate?.links) ? debate.links.filter(Boolean) : []),
-    [debate?.links]
+    () => (Array.isArray(opinion?.links) ? opinion.links.filter(Boolean) : []),
+    [opinion?.links]
   );
   const linkPreviews = useMemo(
     () => links.map((link) => getLinkPreviewData(link)).filter(Boolean),
@@ -38,13 +38,13 @@ export default function DebateCard({
   const [showViewerComments, setShowViewerComments] = useState(false);
   const [mediaPlaybackState, setMediaPlaybackState] = useState({});
 
-  const debateId = debate?.id ?? "debate";
+  const opinionId = opinion?.id ?? "opinion";
   const buildMediaItems = useMemo(
     () =>
       mediaItems.map((item, index) => ({
-        id: item.id ?? `${debateId}-media-${index}`,
+        id: item.id ?? `${opinionId}-media-${index}`,
         url: item.url,
-        alt: item.alt ?? "Contenido del debate",
+        alt: item.alt ?? "Contenido de la opinión",
         type: item.type ?? "image",
         poster: item.poster ?? item.thumbnail,
         aspectRatio: item.aspectRatio ?? null,
@@ -54,23 +54,23 @@ export default function DebateCard({
         pageIndex: null,
         localIndex: index,
       })),
-    [debateId, mediaItems]
+    [opinionId, mediaItems]
   );
 
-  if (!debate) {
+  if (!opinion) {
     return null;
   }
 
   const isInteractive = typeof onSelect === "function";
-  const createdByProfile = debate.createdBy ?? {};
-  const displayName = createdByProfile.displayName ?? debate.displayName;
-  const handle = createdByProfile.handle ?? debate.handle;
-  const initials = createdByProfile.initials ?? debate.initials;
-  const avatarUrl = createdByProfile.avatarUrl ?? debate.avatarUrl;
+  const createdByProfile = opinion.createdBy ?? {};
+  const displayName = createdByProfile.displayName ?? opinion.displayName;
+  const handle = createdByProfile.handle ?? opinion.handle;
+  const initials = createdByProfile.initials ?? opinion.initials;
+  const avatarUrl = createdByProfile.avatarUrl ?? opinion.avatarUrl;
   const avatarColor = createdByProfile.avatarColor ?? "#2563eb";
-  const status = formatDebateStatus({
-    status: debate.status,
-    participantCount: debate.participantCount,
+  const status = formatOpinionStatus({
+    status: opinion.status,
+    participantCount: opinion.participantCount,
   });
   const primaryMedia = mediaItems[0]
     ? {
@@ -78,23 +78,29 @@ export default function DebateCard({
         type: mediaItems[0].type ?? "image",
       }
     : null;
+  const poll = opinion.poll ?? null;
+  const pollOptions =
+    poll && Array.isArray(poll.options) ? poll.options.filter(Boolean) : [];
+  const pollLimitLabel = poll?.allowMultiple
+    ? "Respuestas múltiples"
+    : "Respuesta única";
   const mappedPost = {
-    id: debate.id,
+    id: opinion.id,
     displayName: displayName ?? "",
     handle: handle ?? "",
     initials,
-    avatarUrl: createdByProfile.avatarUrl ?? debate.avatarUrl ?? null,
-    avatarColor: createdByProfile.avatarColor ?? debate.avatarColor ?? null,
-    text: debate.context,
-    postedAt: debate.postedAt,
+    avatarUrl: createdByProfile.avatarUrl ?? opinion.avatarUrl ?? null,
+    avatarColor: createdByProfile.avatarColor ?? opinion.avatarColor ?? null,
+    text: opinion.context,
+    postedAt: opinion.postedAt,
     media: primaryMedia,
     attachments: {
       media: mediaItems.slice(1),
       links,
     },
-    comments: debate.comments ?? [],
-    debateSource: debate,
-    stats: debate.stats ?? {
+    comments: opinion.comments ?? [],
+    opinionSource: opinion,
+    stats: opinion.stats ?? {
       replies: 0,
       retweets: 0,
       likes: 0,
@@ -106,7 +112,7 @@ export default function DebateCard({
 
   const handleClick = () => {
     if (isInteractive) {
-      onSelect?.(debate);
+      onSelect?.(opinion);
     }
   };
 
@@ -117,7 +123,7 @@ export default function DebateCard({
 
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      onSelect?.(debate);
+      onSelect?.(opinion);
     }
   };
 
@@ -187,8 +193,8 @@ export default function DebateCard({
   };
 
   const cardClassName = [
-    styles.debateCard,
-    isInteractive ? styles.debateCardInteractive : "",
+    styles.opinionCard,
+    isInteractive ? styles.opinionCardInteractive : "",
     className,
   ]
     .filter(Boolean)
@@ -232,12 +238,12 @@ export default function DebateCard({
           <div className={styles.metaRow}>
             <span className={styles.displayName}>{displayName}</span>
             <span className={styles.handle}>{handle}</span>
-            <span className={styles.time}>· {formatAbsoluteTime(debate.postedAt)}</span>
+            <span className={styles.time}>· {formatAbsoluteTime(opinion.postedAt)}</span>
           </div>
           <div className={styles.statusRow}>
             <span
               className={`${styles.statusBadge} ${
-                debate.status === "active" ? styles.statusActive : styles.statusInactive
+                opinion.status === "active" ? styles.statusActive : styles.statusInactive
               }`.trim()}
             >
               {status.label}
@@ -249,12 +255,28 @@ export default function DebateCard({
         </div>
       </header>
       <div className={styles.body}>
-        <h3 className={styles.title}>{debate.title}</h3>
-        <p className={styles.context}>{debate.context}</p>
+        <h3 className={styles.title}>{opinion.title}</h3>
+        <p className={styles.context}>{opinion.context}</p>
+        {pollOptions.length ? (
+          <div className={styles.pollSummary}>
+            <div className={styles.pollMeta}>
+              <span className={styles.pollTag}>Encuesta</span>
+              <span className={styles.pollLimit}>{pollLimitLabel}</span>
+            </div>
+            <ul className={styles.pollOptions}>
+              {pollOptions.slice(0, 5).map((option) => (
+                <li key={option.id ?? option.label} className={styles.pollOption}>
+                  <span className={styles.pollOptionMarker} aria-hidden="true"></span>
+                  <span className={styles.pollOptionLabel}>{option.label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
         {visibleMediaItems.length ? (
           <div
-            className={`${styles.debateMedia} ${
-              visibleMediaItems.length > 1 ? styles.debateMediaGrid : ""
+            className={`${styles.opinionMedia} ${
+              visibleMediaItems.length > 1 ? styles.opinionMediaGrid : ""
             }`.trim()}
             style={
               visibleMediaItems.length === 1 && visibleMediaItems[0].aspectRatio
@@ -268,7 +290,7 @@ export default function DebateCard({
                   <PostVideoPlayer
                     source={visibleMediaItems[0].url}
                     poster={visibleMediaItems[0].poster}
-                    alt={visibleMediaItems[0].alt || "Video del debate"}
+                    alt={visibleMediaItems[0].alt || "Video de la opinión"}
                     objectFit={visibleMediaItems[0].objectFit}
                     variant="inline"
                     onExpand={(event) => handleMediaClick(event, 0)}
@@ -297,14 +319,14 @@ export default function DebateCard({
               <div className={`${styles.mediaGrid} ${mediaGridClassName}`.trim()}>
                 {visibleMediaItems.map((item, index) => (
                   <div
-                    key={item.id ?? item.url ?? `${debate.id}-media-${index}`}
+                    key={item.id ?? item.url ?? `${opinion.id}-media-${index}`}
                     className={styles.mediaGridItem}
                   >
                     {item.type === "video" ? (
                       <PostVideoPlayer
                         source={item.url}
                         poster={item.poster}
-                        alt={item.alt || "Video del debate"}
+                        alt={item.alt || "Video de la opinión"}
                         objectFit={item.objectFit}
                         variant="inline"
                         onExpand={(event) => handleMediaClick(event, index)}
@@ -318,7 +340,7 @@ export default function DebateCard({
                       >
                         <img
                           src={item.url}
-                          alt={item.alt || "Imagen del debate"}
+                          alt={item.alt || "Imagen de la opinión"}
                           style={item.objectFit ? { objectFit: item.objectFit } : undefined}
                           loading="lazy"
                         />
@@ -362,7 +384,7 @@ export default function DebateCard({
           <PostActions
             post={mappedPost}
             stats={mappedPost.stats}
-            onReply={isInteractive ? () => onSelect?.(debate) : undefined}
+            onReply={isInteractive ? () => onSelect?.(opinion) : undefined}
           />
         </div>
       </div>
@@ -381,8 +403,8 @@ export default function DebateCard({
           mediaPlaybackState={mediaPlaybackState}
           onMediaPlaybackStateChange={updateMediaPlaybackState}
           onSelectMedia={handleSelectViewerMedia}
-          DetailPanelComponent={DebateDetailPanel}
-          detailPanelProps={{ debate }}
+          DetailPanelComponent={OpinionDetailPanel}
+          detailPanelProps={{ opinion }}
         />
       ) : null}
     </article>

@@ -1,5 +1,5 @@
 import { getProfileByHandle } from "../../shared/data/profiles";
-import { getDebatesByForumId } from "../../shared/data/debates";
+import { getOpinionsByForumId } from "../../shared/data/opinions";
 
 const FOROS_BASE = [
   {
@@ -324,7 +324,7 @@ export const getForoById = (forumId) => {
   return FOROS_INDEX.get(forumId) ?? null;
 };
 
-export const getForoDebates = (forumId) => getDebatesByForumId(forumId);
+export const getForoOpinions = (forumId) => getOpinionsByForumId(forumId);
 
 export const getForoPublications = (forumId) => {
   const forum = getForoById(forumId);
