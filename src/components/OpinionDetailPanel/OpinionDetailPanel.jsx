@@ -370,7 +370,7 @@ export default function OpinionDetailPanel({
       variant={variant}
       allowDiscussion={!shouldUseStanceMode && !isPoll}
       showReputation={false}
-      hideConversation={isPoll}
+      hideConversation={false}
       showPageLabel={false}
       onMediaSelect={onMediaSelect}
       activeMediaState={activeMediaState}
