@@ -328,7 +328,10 @@ export default function OpinionDetailPanel({
   const pollPercentages = getPollPercentages(pollOptions, pollVoteState);
   const pollTotalVotes = getPollTotalVotes(pollOptions, pollVoteState);
   const pollInfoLabel = pollOptions.length
-    ? buildPollInfoLabel({ totalVotes: pollTotalVotes })
+    ? buildPollInfoLabel({
+        totalVotes: pollTotalVotes,
+        allowMultiple: poll?.allowMultiple,
+      })
     : "";
   const panelTitle = isPoll
     ? "Encuesta"

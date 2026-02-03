@@ -24,14 +24,52 @@ export const getPollTotalVotes = (pollOptions = [], voteState = {}) =>
 export const getPollPercentages = (pollOptions = [], voteState = {}) => {
   const totalVotes = Math.max(0, getPollTotalVotes(pollOptions, voteState));
 
-  return pollOptions.reduce((acc, option) => {
+  if (!totalVotes) {
+    return pollOptions.reduce((acc, option) => {
+      const optionId = option?.id ?? option?.label;
+      if (!optionId) {
+        return acc;
+      }
+      acc[optionId] = 0;
+      return acc;
+    }, {});
+  }
+
+  const percentages = pollOptions.map((option, index) => {
     const optionId = option?.id ?? option?.label;
-    if (!optionId) {
+    const votes = Number.isFinite(voteState[optionId]) ? voteState[optionId] : 0;
+    const raw = (votes / totalVotes) * 100;
+    const roundedDown = Math.floor(raw);
+    return {
+      optionId,
+      index,
+      roundedDown,
+      remainder: raw - roundedDown,
+    };
+  });
+
+  const totalRounded = percentages.reduce((sum, item) => sum + item.roundedDown, 0);
+  let remaining = Math.max(0, 100 - totalRounded);
+  const sortedByRemainder = [...percentages]
+    .filter((item) => item.optionId)
+    .sort((a, b) => {
+      if (b.remainder !== a.remainder) {
+        return b.remainder - a.remainder;
+      }
+      return a.index - b.index;
+    });
+
+  const bonusMap = new Map();
+  for (let i = 0; i < sortedByRemainder.length && remaining > 0; i += 1) {
+    bonusMap.set(sortedByRemainder[i].optionId, 1);
+    remaining -= 1;
+  }
+
+  return percentages.reduce((acc, item) => {
+    if (!item.optionId) {
       return acc;
     }
-    const votes = Number.isFinite(voteState[optionId]) ? voteState[optionId] : 0;
-    const percentage = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
-    acc[optionId] = percentage;
+    acc[item.optionId] = item.roundedDown + (bonusMap.get(item.optionId) ?? 0);
     return acc;
   }, {});
 };
@@ -77,13 +115,23 @@ export const getPollTimeStatus = (endsAt, { now = Date.now() } = {}) => {
 export const buildPollInfoLabel = ({
   totalVotes = 0,
   timeLabel = "",
+  allowMultiple,
 } = {}) => {
   const votesLabel = `${formatNumber(totalVotes)} votos`;
-  if (!timeLabel) {
-    return votesLabel;
+  const responseLabel =
+    allowMultiple === undefined
+      ? ""
+      : allowMultiple
+      ? "Respuesta múltiple"
+      : "Respuesta única";
+  const parts = [votesLabel];
+  if (responseLabel) {
+    parts.push(responseLabel);
   }
-
-  return `${votesLabel} · ${timeLabel}`;
+  if (timeLabel) {
+    parts.push(timeLabel);
+  }
+  return parts.join(" · ");
 };
 
 const pollStateStore = new Map();
