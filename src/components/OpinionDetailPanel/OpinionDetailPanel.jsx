@@ -88,7 +88,6 @@ export default function OpinionDetailPanel({
   const selectedPollOptions = pollState.selectedOptions ?? [];
   const isPoll = pollOptions.length > 0;
   const shouldUseStanceMode = basePositions.length > 0;
-  const pollLimitLabel = poll?.allowMultiple ? "Respuestas múltiples" : "Respuesta única";
   const opinionStatus = formatOpinionStatus({
     status: safeOpinion.status,
     participantCount: safeOpinion.participantCount,
@@ -391,10 +390,6 @@ export default function OpinionDetailPanel({
         isPoll
           ? () => (
               <div className={styles.pollPanel}>
-                <div className={styles.pollHeader}>
-                  <span className={styles.pollTag}>Encuesta</span>
-                  <span className={styles.pollLimit}>{pollLimitLabel}</span>
-                </div>
                 <ul className={styles.pollOptions}>
                   {pollOptions.slice(0, 5).map((option) => {
                     const optionId = option.id ?? option.label;
@@ -431,9 +426,6 @@ export default function OpinionDetailPanel({
                     );
                   })}
                 </ul>
-                {pollInfoLabel ? (
-                  <div className={styles.pollFooter}>{pollInfoLabel}</div>
-                ) : null}
               </div>
             )
           : displayedPositions.length || conclusions.length
