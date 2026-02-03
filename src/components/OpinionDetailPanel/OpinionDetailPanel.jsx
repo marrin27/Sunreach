@@ -431,6 +431,9 @@ export default function OpinionDetailPanel({
                     );
                   })}
                 </ul>
+                {pollInfoLabel ? (
+                  <div className={styles.pollFooter}>{pollInfoLabel}</div>
+                ) : null}
               </div>
             )
           : displayedPositions.length || conclusions.length
