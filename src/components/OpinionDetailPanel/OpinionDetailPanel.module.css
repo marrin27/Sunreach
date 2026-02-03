@@ -13,6 +13,10 @@
   padding: 6px 18px 20px;
 }
 
+.amaSection {
+  padding: 6px 18px 20px;
+}
+
 .opinionSection {
   display: flex;
   flex-direction: column;
@@ -140,6 +144,74 @@
   gap: 8px;
   color: var(--secondary-color, #0f172a);
   font-size: 0.95rem;
+}
+
+.amaList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.amaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+.amaItem:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.amaQuestionRow,
+.amaAnswerRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.amaIcon {
+  color: #2563eb;
+  width: 22px;
+  display: inline-flex;
+  justify-content: center;
+  padding-top: 2px;
+}
+
+.amaQuestionText,
+.amaAnswerText {
+  margin: 0;
+  color: var(--secondary-color, #0f172a);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.amaAnswerText {
+  color: #1f2937;
+}
+
+.amaReplyButton {
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  background: rgba(148, 163, 184, 0.12);
+  color: #64748b;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: default;
+}
+
+.amaReplyButton i {
+  font-size: 0.9rem;
 }
 
 .commentComposerToolbar {
