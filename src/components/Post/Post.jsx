@@ -48,6 +48,7 @@ export default function Post({
   showPageCountTag = true,
   pageTagLabel = null,
   showReputation = true,
+  secondaryMeta = null,
   className = "",
   onOpenReply,
   onOpenProfile,
@@ -719,26 +720,38 @@ export default function Post({
           </div>
           </div>
           <div className={styles.postMetaRowSecondary}>
-            {shouldShowReputation ? (
-              <button
-                type="button"
-                className={styles.reputationRow}
-                onMouseDown={(event) => event.stopPropagation()}
-                onClick={handleReputationClick}
-                onKeyDown={(event) => event.stopPropagation()}
-                aria-haspopup="dialog"
-              >
-                <i className={reputationIconClassName} aria-hidden="true"></i>
-                <span className={reputationLabelClassName}>{reputationState.label}</span>
-                {reputationTimeLabel ? (
-                  <span className={styles.reputationTime}>· {reputationTimeLabel}</span>
+            {secondaryMeta ? (
+              secondaryMeta
+            ) : (
+              <>
+                {shouldShowReputation ? (
+                  <button
+                    type="button"
+                    className={styles.reputationRow}
+                    onMouseDown={(event) => event.stopPropagation()}
+                    onClick={handleReputationClick}
+                    onKeyDown={(event) => event.stopPropagation()}
+                    aria-haspopup="dialog"
+                  >
+                    <i className={reputationIconClassName} aria-hidden="true"></i>
+                    <span className={reputationLabelClassName}>
+                      {reputationState.label}
+                    </span>
+                    {reputationTimeLabel ? (
+                      <span className={styles.reputationTime}>
+                        · {reputationTimeLabel}
+                      </span>
+                    ) : null}
+                  </button>
                 ) : null}
-              </button>
-            ) : null}
-            {pageTagLabel ? <span className={styles.pageCount}>{pageTagLabel}</span> : null}
-            {showPageCountTag && !pageTagLabel && totalPages > 1 ? (
-              <span className={styles.pageCount}>{totalPages} páginas</span>
-            ) : null}
+                {pageTagLabel ? (
+                  <span className={styles.pageCount}>{pageTagLabel}</span>
+                ) : null}
+                {showPageCountTag && !pageTagLabel && totalPages > 1 ? (
+                  <span className={styles.pageCount}>{totalPages} páginas</span>
+                ) : null}
+              </>
+            )}
           </div>
         </div>
       </header>
