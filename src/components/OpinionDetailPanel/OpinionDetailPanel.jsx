@@ -368,7 +368,7 @@ export default function OpinionDetailPanel({
       hideHeader={hideHeader}
       useMiniPostHeader={useMiniPostHeader}
       variant={variant}
-      allowDiscussion={!shouldUseStanceMode}
+      allowDiscussion={!shouldUseStanceMode && !isPoll}
       showReputation={false}
       hideConversation={false}
       showPageLabel={false}
@@ -431,6 +431,9 @@ export default function OpinionDetailPanel({
                     );
                   })}
                 </ul>
+                {pollInfoLabel ? (
+                  <div className={styles.pollFooter}>{pollInfoLabel}</div>
+                ) : null}
               </div>
             )
           : displayedPositions.length || conclusions.length
