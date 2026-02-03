@@ -93,6 +93,8 @@ export function PostDetailPanel({
   useMiniPostHeader = false,
   allowDiscussion = true,
   showReputation = true,
+  hideConversation = false,
+  showPageLabel = true,
 }) {
 
   const isCompact = variant === "compact";
@@ -1709,7 +1711,9 @@ useLayoutEffect(() => {
             ref={isActivePost ? setActiveItemRef : null}
           >
           {useMiniPostHeader
-            ? renderMiniHeader(currentPost ?? post, { pageLabel: "Página 1" })
+            ? renderMiniHeader(currentPost ?? post, {
+                pageLabel: showPageLabel ? "Página 1" : null,
+              })
             : null}
 
           {/* ✅ En mini NO renders el Post normal (evitas sangrías / layout grande) */}
@@ -1719,7 +1723,7 @@ useLayoutEffect(() => {
                 showTimestamp
                 showRelativeTime={false}
                 showPageCountTag={false}
-                pageTagLabel="Página 1"
+                pageTagLabel={showPageLabel ? "Página 1" : null}
                 onOpenReply={focusInlineComposer}
                 onOpenProfile={onOpenProfile}
                 commentComposerProps={commentComposerProps}
@@ -1757,7 +1761,7 @@ useLayoutEffect(() => {
                   >
                     {useMiniPostHeader ? (
                       renderMiniHeader(page, {
-                        pageLabel: `Página ${index + 2}`,
+                        pageLabel: showPageLabel ? `Página ${index + 2}` : null,
                         showActions: false,
                         entryIndex: index,
                         hideTimestampDivider: true,
@@ -1769,7 +1773,7 @@ useLayoutEffect(() => {
                         showTimestamp
                         showRelativeTime={false}
                         showPageCountTag={false}
-                        pageTagLabel={`Página ${index + 2}`}
+                        pageTagLabel={showPageLabel ? `Página ${index + 2}` : null}
                         onOpenProfile={onOpenProfile}
                         replyModalProps={replyModalProps}
                         showActions={false}
@@ -1787,27 +1791,31 @@ useLayoutEffect(() => {
             </div>
           ) : null}
 
-          <div className={styles.postDetailComments}>
-            {renderConversationHeader()}
-            {renderCommentComposer()}
-            <PostComments
-              {...commentThreadProps}
-              threadNotice={threadNotice}
-              onDismissThreadNotice={handleThreadNoticeDismiss}
-              onThreadNoticeVisuals={handleThreadNoticeVisuals}
-            />
-          </div>
+          {!hideConversation ? (
+            <div className={styles.postDetailComments}>
+              {renderConversationHeader()}
+              {renderCommentComposer()}
+              <PostComments
+                {...commentThreadProps}
+                threadNotice={threadNotice}
+                onDismissThreadNotice={handleThreadNoticeDismiss}
+                onThreadNoticeVisuals={handleThreadNoticeVisuals}
+              />
+            </div>
+          ) : null}
         </div>
       </div>
-      <ReplyModal
-        isOpen={isReplyModalOpen}
-        onClose={handleCloseReplyModal}
-        onSubmit={handleReplySubmit}
-        onOpenProfile={onOpenProfile}
-        post={currentPost}
-        allowDiscussion={allowDiscussion}
-        {...(replyModalProps ?? {})}
-      />
+      {!hideConversation ? (
+        <ReplyModal
+          isOpen={isReplyModalOpen}
+          onClose={handleCloseReplyModal}
+          onSubmit={handleReplySubmit}
+          onOpenProfile={onOpenProfile}
+          post={currentPost}
+          allowDiscussion={allowDiscussion}
+          {...(replyModalProps ?? {})}
+        />
+      ) : null}
     </div>
   );
 

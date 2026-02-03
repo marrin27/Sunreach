@@ -1,8 +1,18 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import styles from "./OpinionDetailPanel.module.css";
 import { PostDetailPanel } from "../PostDetailPanel";
 import { buildInitials } from "./OpinionDetailPanel.data";
+import { formatOpinionStatus } from "../OpinionCard/OpinionCard.data";
+import {
+  buildPollInfoLabel,
+  getPollPercentages,
+  getPollState,
+  getPollTimeStatus,
+  getPollTotalVotes,
+  subscribeToPollState,
+  updatePollState,
+} from "../../shared/utils/polls";
 
 export default function OpinionDetailPanel({
   opinion,
@@ -24,7 +34,6 @@ export default function OpinionDetailPanel({
   const [composerPositionId, setComposerPositionId] = useState(null);
   const [isOtherStanceSelected, setIsOtherStanceSelected] = useState(false);
   const [stanceDraft, setStanceDraft] = useState("");
-  const [selectedPollOptions, setSelectedPollOptions] = useState([]);
 
   const mediaItems = useMemo(
     () => (Array.isArray(safeOpinion.media) ? safeOpinion.media.filter(Boolean) : []),
@@ -70,9 +79,20 @@ export default function OpinionDetailPanel({
     () => (Array.isArray(poll?.options) ? poll.options.filter(Boolean) : []),
     [poll?.options]
   );
+  const pollState = useSyncExternalStore(
+    (callback) => subscribeToPollState(safeOpinion.id, callback),
+    () => getPollState(safeOpinion.id, pollOptions),
+    () => getPollState(safeOpinion.id, pollOptions)
+  );
+  const pollVoteState = pollState.voteState ?? {};
+  const selectedPollOptions = pollState.selectedOptions ?? [];
   const isPoll = pollOptions.length > 0;
   const shouldUseStanceMode = basePositions.length > 0;
   const pollLimitLabel = poll?.allowMultiple ? "Respuestas múltiples" : "Respuesta única";
+  const opinionStatus = formatOpinionStatus({
+    status: safeOpinion.status,
+    participantCount: safeOpinion.participantCount,
+  });
 
   useEffect(() => {
     const opinionId = safeOpinion.id ?? null;
@@ -85,9 +105,9 @@ export default function OpinionDetailPanel({
     setActiveCommentFilter("todos");
     setIsOtherStanceSelected(false);
     setStanceDraft("");
-    setSelectedPollOptions([]);
+    getPollState(safeOpinion.id, pollOptions);
     lastOpinionIdRef.current = opinionId;
-  }, [basePositions, safeOpinion.id]);
+  }, [basePositions, pollOptions, safeOpinion.id]);
 
   const displayedPositions = localPositions.length ? localPositions : basePositions;
 
@@ -148,16 +168,58 @@ export default function OpinionDetailPanel({
       return;
     }
 
-    if (poll?.allowMultiple) {
-      setSelectedPollOptions((current) =>
-        current.includes(optionId)
-          ? current.filter((id) => id !== optionId)
-          : [...current, optionId]
-      );
+    const { isClosed: isPollClosed } = getPollTimeStatus(poll?.endsAt);
+    if (isPollClosed) {
       return;
     }
 
-    setSelectedPollOptions([optionId]);
+    updatePollState(
+      safeOpinion.id,
+      (currentState) => {
+        const currentSelected = currentState.selectedOptions ?? [];
+        const currentVotesState = currentState.voteState ?? {};
+        const nextVotesState = { ...currentVotesState };
+
+        if (poll?.allowMultiple) {
+          const isCurrentlySelected = currentSelected.includes(optionId);
+          const currentVotes = Number.isFinite(nextVotesState[optionId])
+            ? nextVotesState[optionId]
+            : 0;
+          nextVotesState[optionId] = isCurrentlySelected
+            ? Math.max(0, currentVotes - 1)
+            : currentVotes + 1;
+          const nextSelected = isCurrentlySelected
+            ? currentSelected.filter((id) => id !== optionId)
+            : [...currentSelected, optionId];
+          return {
+            ...currentState,
+            selectedOptions: nextSelected,
+            voteState: nextVotesState,
+          };
+        }
+
+        const previousSelection = currentSelected[0];
+        if (previousSelection && previousSelection !== optionId) {
+          const previousVotes = Number.isFinite(nextVotesState[previousSelection])
+            ? nextVotesState[previousSelection]
+            : 0;
+          nextVotesState[previousSelection] = Math.max(0, previousVotes - 1);
+        }
+        if (previousSelection !== optionId) {
+          const currentVotes = Number.isFinite(nextVotesState[optionId])
+            ? nextVotesState[optionId]
+            : 0;
+          nextVotesState[optionId] = currentVotes + 1;
+        }
+
+        return {
+          ...currentState,
+          selectedOptions: [optionId],
+          voteState: nextVotesState,
+        };
+      },
+      pollOptions
+    );
   };
 
   const renderComposerExtras = () => (
@@ -259,10 +321,45 @@ export default function OpinionDetailPanel({
     .filter(Boolean)
     .join(" ");
 
+  const { isClosed: isPollClosed } = getPollTimeStatus(poll?.endsAt);
+  const shouldShowPollResults = Boolean(
+    pollOptions.length && (isPollClosed || selectedPollOptions.length)
+  );
+  const pollPercentages = getPollPercentages(pollOptions, pollVoteState);
+  const pollTotalVotes = getPollTotalVotes(pollOptions, pollVoteState);
+  const pollInfoLabel = pollOptions.length
+    ? buildPollInfoLabel({
+        totalVotes: pollTotalVotes,
+        allowMultiple: poll?.allowMultiple,
+      })
+    : "";
+  const panelTitle = isPoll
+    ? "Encuesta"
+    : shouldUseStanceMode
+    ? "Debate"
+    : "Opinión";
+  const statusDetailLabel = isPoll ? pollInfoLabel : opinionStatus.detail;
+  const statusRow = (
+    <div className={styles.pollStatusRow}>
+      <span
+        className={`${styles.pollStatusBadge} ${
+          safeOpinion.status === "active"
+            ? styles.pollStatusActive
+            : styles.pollStatusInactive
+        }`.trim()}
+      >
+        {opinionStatus.label}
+      </span>
+      {statusDetailLabel ? (
+        <span className={styles.pollStatusDetail}>{statusDetailLabel}</span>
+      ) : null}
+    </div>
+  );
+
   return (
     <PostDetailPanel
       className={panelClassName}
-      title="Opinión"
+      title={panelTitle}
       backButtonAriaLabel="Volver al foro"
       onBack={onBack}
       post={mappedPost}
@@ -273,6 +370,8 @@ export default function OpinionDetailPanel({
       variant={variant}
       allowDiscussion={!shouldUseStanceMode}
       showReputation={false}
+      hideConversation={false}
+      showPageLabel={false}
       onMediaSelect={onMediaSelect}
       activeMediaState={activeMediaState}
       commentComposerExtras={shouldUseStanceMode ? renderComposerExtras : null}
@@ -300,6 +399,8 @@ export default function OpinionDetailPanel({
                   {pollOptions.slice(0, 5).map((option) => {
                     const optionId = option.id ?? option.label;
                     const isSelected = selectedPollOptions.includes(optionId);
+                    const percentage = pollPercentages[optionId] ?? 0;
+                    const shouldDisable = isPollClosed;
                     return (
                       <li key={optionId} className={styles.pollOption}>
                         <button
@@ -308,10 +409,23 @@ export default function OpinionDetailPanel({
                             isSelected ? styles.pollOptionSelected : ""
                           }`.trim()}
                           aria-pressed={isSelected}
+                          disabled={shouldDisable}
                           onClick={() => handleTogglePollOption(optionId)}
                         >
+                          {shouldShowPollResults ? (
+                            <span
+                              className={styles.pollOptionFill}
+                              aria-hidden="true"
+                              style={{ width: `${percentage}%` }}
+                            />
+                          ) : null}
                           <span className={styles.pollOptionMarker} aria-hidden="true" />
                           <span className={styles.pollOptionLabel}>{option.label}</span>
+                          {shouldShowPollResults ? (
+                            <span className={styles.pollOptionPercentage}>
+                              {percentage}%
+                            </span>
+                          ) : null}
                         </button>
                       </li>
                     );
@@ -377,6 +491,8 @@ export default function OpinionDetailPanel({
         showTone: false,
         showReputation: false,
         showPageCountTag: false,
+        pageTagLabel: null,
+        secondaryMeta: statusRow,
         ...postComponentProps,
         mediaViewerProps: {
           DetailPanelComponent: OpinionDetailPanel,
