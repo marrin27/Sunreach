@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import styles from "./OpinionDetailPanel.module.css";
 import { PostDetailPanel } from "../PostDetailPanel";
 import { buildInitials } from "./OpinionDetailPanel.data";
+import { formatOpinionStatus } from "../OpinionCard/OpinionCard.data";
 import {
   buildPollInfoLabel,
   getPollPercentages,
@@ -88,6 +89,10 @@ export default function OpinionDetailPanel({
   const isPoll = pollOptions.length > 0;
   const shouldUseStanceMode = basePositions.length > 0;
   const pollLimitLabel = poll?.allowMultiple ? "Respuestas múltiples" : "Respuesta única";
+  const opinionStatus = formatOpinionStatus({
+    status: safeOpinion.status,
+    participantCount: safeOpinion.participantCount,
+  });
 
   useEffect(() => {
     const opinionId = safeOpinion.id ?? null;
@@ -316,22 +321,42 @@ export default function OpinionDetailPanel({
     .filter(Boolean)
     .join(" ");
 
-  const { isClosed: isPollClosed, label: pollTimeLabel } = getPollTimeStatus(
-    poll?.endsAt
-  );
+  const { isClosed: isPollClosed } = getPollTimeStatus(poll?.endsAt);
   const shouldShowPollResults = Boolean(
     pollOptions.length && (isPollClosed || selectedPollOptions.length)
   );
   const pollPercentages = getPollPercentages(pollOptions, pollVoteState);
   const pollTotalVotes = getPollTotalVotes(pollOptions, pollVoteState);
   const pollInfoLabel = pollOptions.length
-    ? buildPollInfoLabel({ totalVotes: pollTotalVotes, timeLabel: pollTimeLabel })
+    ? buildPollInfoLabel({ totalVotes: pollTotalVotes })
     : "";
+  const panelTitle = isPoll
+    ? "Encuesta"
+    : shouldUseStanceMode
+    ? "Debate"
+    : "Opinión";
+  const statusDetailLabel = isPoll ? pollInfoLabel : opinionStatus.detail;
+  const statusRow = (
+    <div className={styles.pollStatusRow}>
+      <span
+        className={`${styles.pollStatusBadge} ${
+          safeOpinion.status === "active"
+            ? styles.pollStatusActive
+            : styles.pollStatusInactive
+        }`.trim()}
+      >
+        {opinionStatus.label}
+      </span>
+      {statusDetailLabel ? (
+        <span className={styles.pollStatusDetail}>{statusDetailLabel}</span>
+      ) : null}
+    </div>
+  );
 
   return (
     <PostDetailPanel
       className={panelClassName}
-      title="Opinión"
+      title={panelTitle}
       backButtonAriaLabel="Volver al foro"
       onBack={onBack}
       post={mappedPost}
@@ -340,8 +365,10 @@ export default function OpinionDetailPanel({
       hideHeader={hideHeader}
       useMiniPostHeader={useMiniPostHeader}
       variant={variant}
-      allowDiscussion={!shouldUseStanceMode}
+      allowDiscussion={!shouldUseStanceMode && !isPoll}
       showReputation={false}
+      hideConversation={isPoll}
+      showPageLabel={false}
       onMediaSelect={onMediaSelect}
       activeMediaState={activeMediaState}
       commentComposerExtras={shouldUseStanceMode ? renderComposerExtras : null}
@@ -464,6 +491,8 @@ export default function OpinionDetailPanel({
         showTone: false,
         showReputation: false,
         showPageCountTag: false,
+        pageTagLabel: null,
+        secondaryMeta: statusRow,
         ...postComponentProps,
         mediaViewerProps: {
           DetailPanelComponent: OpinionDetailPanel,

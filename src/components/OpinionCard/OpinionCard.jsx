@@ -277,16 +277,14 @@ export default function OpinionCard({
     .filter(Boolean)
     .join(" ");
 
-  const { isClosed: isPollClosed, label: pollTimeLabel } = getPollTimeStatus(
-    poll?.endsAt
-  );
+  const { isClosed: isPollClosed } = getPollTimeStatus(poll?.endsAt);
   const shouldShowPollResults = Boolean(
     pollOptions.length && (isPollClosed || selectedPollOptions.length)
   );
   const pollPercentages = getPollPercentages(pollOptions, pollVoteState);
   const pollTotalVotes = getPollTotalVotes(pollOptions, pollVoteState);
   const pollInfoLabel = pollOptions.length
-    ? buildPollInfoLabel({ totalVotes: pollTotalVotes, timeLabel: pollTimeLabel })
+    ? buildPollInfoLabel({ totalVotes: pollTotalVotes })
     : "";
 
   return (
@@ -346,7 +344,9 @@ export default function OpinionCard({
         </div>
       </header>
       <div className={styles.body}>
-        <h3 className={styles.title}>{opinion.title}</h3>
+        {!pollOptions.length ? (
+          <h3 className={styles.title}>{opinion.title}</h3>
+        ) : null}
         <p className={styles.context}>{opinion.context}</p>
         {pollOptions.length ? (
           <>
