@@ -181,6 +181,61 @@ const BASE_POLL_COMMENTS = [
   },
 ];
 
+const BASE_AMA_COMMENTS = [
+  {
+    id: "question-1",
+    displayName: "Agencia Global",
+    handle: "@agenciaglobal",
+    initials: "AG",
+    avatarUrl: null,
+    text:
+      "¿Qué protocolo vas a usar para validar reportes en tiempo real sin duplicar alertas?",
+    postedAt: "2024-10-09T08:20:00.000Z",
+    likes: 26,
+    dislikes: 1,
+    replies: [],
+  },
+  {
+    id: "question-2",
+    displayName: "Movilidad Sevilla",
+    handle: "@SevillaMueve",
+    initials: "MS",
+    avatarUrl: null,
+    text:
+      "¿Cómo coordinarás los turnos nocturnos cuando haya incidencias simultáneas?",
+    postedAt: "2024-10-09T08:42:00.000Z",
+    likes: 18,
+    dislikes: 0,
+    replies: [],
+  },
+  {
+    id: "question-3",
+    displayName: "Radio Costa Comunitaria",
+    handle: "@RadioCosta",
+    initials: "RC",
+    avatarUrl: null,
+    text:
+      "¿Puedes compartir un ejemplo de flujo ideal para publicar una alerta verificada?",
+    postedAt: "2024-10-09T09:05:00.000Z",
+    likes: 32,
+    dislikes: 2,
+    replies: [],
+  },
+  {
+    id: "question-4",
+    displayName: "Alerta Ciudadana Bilbao",
+    handle: "@BilbaoVigilante",
+    initials: "AB",
+    avatarUrl: null,
+    text:
+      "¿Qué herramientas recomiendas para mapear fuentes locales sin perder calidad?",
+    postedAt: "2024-10-09T09:15:00.000Z",
+    likes: 14,
+    dislikes: 1,
+    replies: [],
+  },
+];
+
 const DEFAULT_OPINION_POSITIONS = [
   { id: "a-favor", label: "A favor" },
   { id: "en-contra", label: "En contra" },
@@ -204,6 +259,16 @@ const buildOpinionComments = (opinionId) =>
 
 const buildPollComments = (opinionId) =>
   BASE_POLL_COMMENTS.map((comment) => ({
+    ...comment,
+    id: `${opinionId}-${comment.id}`,
+    replies: (comment.replies ?? []).map((reply) => ({
+      ...reply,
+      id: `${opinionId}-${comment.id}-${reply.id}`,
+    })),
+  }));
+
+const buildAmaComments = (opinionId) =>
+  BASE_AMA_COMMENTS.map((comment) => ({
     ...comment,
     id: `${opinionId}-${comment.id}`,
     replies: (comment.replies ?? []).map((reply) => ({
@@ -302,6 +367,43 @@ const OPINIONS_BASE = [
         { id: "verificacion", label: "Nivel de verificación disponible", votes: 44 },
       ],
     },
+  },
+  {
+    id: "opinion-alertas-008",
+    forumId: "foro-alertas-urbanas",
+    title: "AMA: Coordinación de alertas metropolitanas",
+    context:
+      "Hoy respondo preguntas sobre cómo estamos organizando las coberturas simultáneas y la verificación de alertas en tiempo real.",
+    createdBy: "@tu_redaccion",
+    postedAt: "2024-10-09T11:45:00.000Z",
+    status: "active",
+    participantCount: 214,
+    media: [
+      {
+        url: "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1200&q=80",
+        alt: "Centro de control urbano con pantallas de monitoreo.",
+      },
+    ],
+    links: [],
+    format: "ama",
+    amaQuestions: [
+      {
+        id: "question-1",
+        answer: {
+          text:
+            "Estamos priorizando un checklist único con verificación cruzada y un tablero compartido para evitar duplicidades antes de publicar.",
+          postedAt: "2024-10-09T12:30:00.000Z",
+        },
+      },
+      {
+        id: "question-3",
+        answer: {
+          text:
+            "El flujo ideal parte de un reporte ciudadano, validación rápida con una fuente oficial y publicación con un hilo de seguimiento visible.",
+          postedAt: "2024-10-09T12:55:00.000Z",
+        },
+      },
+    ],
   },
   {
     id: "opinion-alertas-004",
@@ -1448,10 +1550,14 @@ const hydrateOpinion = (opinion) => {
   const baseEngagement = Math.max(8, Math.round((opinion.participantCount ?? 0) / 6));
   const views = Math.max(120, Math.round(baseEngagement * 22));
   const hasPoll = Array.isArray(opinion.poll?.options) && opinion.poll.options.length;
+  const isAma = opinion.format === "ama";
   const basePositions =
-    !hasPoll && Array.isArray(opinion.positions) && opinion.positions.length
+    !hasPoll &&
+    !isAma &&
+    Array.isArray(opinion.positions) &&
+    opinion.positions.length
       ? opinion.positions
-      : !hasPoll
+      : !hasPoll && !isAma
       ? DEFAULT_OPINION_POSITIONS
       : [];
   const totalSupport = Math.max(0, opinion.participantCount ?? 0);
@@ -1470,21 +1576,41 @@ const hydrateOpinion = (opinion) => {
         : supportBase + (index < supportRemainder ? 1 : 0),
   }));
   const resolvedConclusions =
-    !hasPoll && Array.isArray(opinion.conclusions) && opinion.conclusions.length
+    !hasPoll &&
+    !isAma &&
+    Array.isArray(opinion.conclusions) &&
+    opinion.conclusions.length
       ? opinion.conclusions.filter(Boolean)
-      : !hasPoll
+      : !hasPoll && !isAma
       ? DEFAULT_OPINION_CONCLUSIONS
+      : [];
+  const resolvedAmaQuestions =
+    isAma && Array.isArray(opinion.amaQuestions)
+      ? opinion.amaQuestions.map((question, index) => {
+          const questionId = question?.id ?? `question-${index + 1}`;
+          const fullId = questionId.startsWith(`${opinion.id}-`)
+            ? questionId
+            : `${opinion.id}-${questionId}`;
+          return {
+            ...question,
+            id: fullId,
+            answer: question.answer ?? null,
+          };
+        })
       : [];
   return {
     ...opinion,
     createdBy: createdByProfile,
     positions: resolvedPositions,
     conclusions: resolvedConclusions,
+    amaQuestions: resolvedAmaQuestions,
     comments:
       Array.isArray(opinion.comments) && opinion.comments.length
         ? opinion.comments
         : hasPoll
         ? buildPollComments(opinion.id)
+        : isAma
+        ? buildAmaComments(opinion.id)
         : buildOpinionComments(opinion.id),
     stats: {
       replies: Math.max(4, Math.round(baseEngagement / 2)),

@@ -4,6 +4,7 @@ import styles from "./OpinionDetailPanel.module.css";
 import { PostDetailPanel } from "../PostDetailPanel";
 import { buildInitials } from "./OpinionDetailPanel.data";
 import { formatOpinionStatus } from "../OpinionCard/OpinionCard.data";
+import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../shared/data/profiles";
 import {
   buildPollInfoLabel,
   getPollPercentages,
@@ -88,10 +89,44 @@ export default function OpinionDetailPanel({
   const selectedPollOptions = pollState.selectedOptions ?? [];
   const isPoll = pollOptions.length > 0;
   const shouldUseStanceMode = basePositions.length > 0;
+  const isAma = safeOpinion.format === "ama";
   const opinionStatus = formatOpinionStatus({
     status: safeOpinion.status,
     participantCount: safeOpinion.participantCount,
   });
+  const isOpinionAuthor = useMemo(() => {
+    const createdHandle = normalizeProfileHandle(
+      createdByProfile.handle ?? safeOpinion.handle
+    );
+    const currentHandle = normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
+    return Boolean(createdHandle && currentHandle && createdHandle === currentHandle);
+  }, [createdByProfile.handle, safeOpinion.handle]);
+  const amaQuestions = useMemo(() => {
+    if (!isAma) {
+      return [];
+    }
+    const questions = Array.isArray(safeOpinion.amaQuestions)
+      ? safeOpinion.amaQuestions
+      : [];
+    const commentLookup = new Map(
+      (safeOpinion.comments ?? []).map((comment) => [comment.id, comment])
+    );
+    return questions
+      .map((question) => {
+        const comment = commentLookup.get(question.id);
+        if (!comment) {
+          return null;
+        }
+        if (!question.answer?.text) {
+          return null;
+        }
+        return {
+          ...question,
+          comment,
+        };
+      })
+      .filter(Boolean);
+  }, [isAma, safeOpinion.amaQuestions, safeOpinion.comments]);
 
   useEffect(() => {
     const opinionId = safeOpinion.id ?? null;
@@ -336,6 +371,8 @@ export default function OpinionDetailPanel({
     ? "Encuesta"
     : shouldUseStanceMode
     ? "Debate"
+    : isAma
+    ? "AMA"
     : "Opinión";
   const statusDetailLabel = isPoll ? pollInfoLabel : opinionStatus.detail;
   const statusRow = (
@@ -426,6 +463,50 @@ export default function OpinionDetailPanel({
                     );
                   })}
                 </ul>
+              </div>
+            )
+          : isAma && amaQuestions.length
+          ? () => (
+              <div className={styles.amaSection}>
+                <section className={styles.opinionSection}>
+                  <div className={styles.opinionSectionHeader}>
+                    <h2 className={styles.opinionSectionTitle}>
+                      Preguntas y respuestas
+                    </h2>
+                  </div>
+                  <ul className={styles.amaList}>
+                    {amaQuestions.map((question) => (
+                      <li key={question.id} className={styles.amaItem}>
+                        <div className={styles.amaQuestionRow}>
+                          <span className={styles.amaIcon} aria-hidden="true">
+                            <i className="fa-regular fa-circle-question" />
+                          </span>
+                          <p className={styles.amaQuestionText}>
+                            {question.comment.text}
+                          </p>
+                          {isOpinionAuthor ? (
+                            <button
+                              type="button"
+                              className={styles.amaReplyButton}
+                              disabled
+                              aria-label="Responder pregunta"
+                            >
+                              <i className="fa-solid fa-pen-to-square" aria-hidden="true" />
+                            </button>
+                          ) : null}
+                        </div>
+                        <div className={styles.amaAnswerRow}>
+                          <span className={styles.amaIcon} aria-hidden="true">
+                            <i className="fa-solid fa-reply" />
+                          </span>
+                          <p className={styles.amaAnswerText}>
+                            {question.answer?.text}
+                          </p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
               </div>
             )
           : displayedPositions.length || conclusions.length
