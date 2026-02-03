@@ -105,27 +105,17 @@ export default function OpinionDetailPanel({
     if (!isAma) {
       return [];
     }
-    const questions = Array.isArray(safeOpinion.amaQuestions)
+    const answers = Array.isArray(safeOpinion.amaQuestions)
       ? safeOpinion.amaQuestions
       : [];
-    const commentLookup = new Map(
-      (safeOpinion.comments ?? []).map((comment) => [comment.id, comment])
+    const answerLookup = new Map(
+      answers.map((question) => [question.id, question.answer ?? null])
     );
-    return questions
-      .map((question) => {
-        const comment = commentLookup.get(question.id);
-        if (!comment) {
-          return null;
-        }
-        if (!question.answer?.text) {
-          return null;
-        }
-        return {
-          ...question,
-          comment,
-        };
-      })
-      .filter(Boolean);
+    return (safeOpinion.comments ?? []).map((comment) => ({
+      id: comment.id,
+      comment,
+      answer: answerLookup.get(comment.id) ?? null,
+    }));
   }, [isAma, safeOpinion.amaQuestions, safeOpinion.comments]);
 
   useEffect(() => {
@@ -404,9 +394,9 @@ export default function OpinionDetailPanel({
       hideHeader={hideHeader}
       useMiniPostHeader={useMiniPostHeader}
       variant={variant}
-      allowDiscussion={!shouldUseStanceMode && !isPoll}
+      allowDiscussion={!shouldUseStanceMode && !isPoll && !isAma}
       showReputation={false}
-      hideConversation={false}
+      hideConversation={isAma}
       showPageLabel={false}
       onMediaSelect={onMediaSelect}
       activeMediaState={activeMediaState}
@@ -499,9 +489,47 @@ export default function OpinionDetailPanel({
                           <span className={styles.amaIcon} aria-hidden="true">
                             <i className="fa-solid fa-reply" />
                           </span>
-                          <p className={styles.amaAnswerText}>
-                            {question.answer?.text}
-                          </p>
+                          {question.answer?.text ? (
+                            <div className={styles.amaAnswerContent}>
+                              <p className={styles.amaAnswerText}>
+                                {question.answer.text}
+                              </p>
+                              {question.answer.attachments?.media?.length ? (
+                                <div className={styles.amaMediaGrid}>
+                                  {question.answer.attachments.media.map((media, index) => (
+                                    <div
+                                      key={media.url ?? `${question.id}-media-${index}`}
+                                      className={styles.amaMediaItem}
+                                    >
+                                      <img src={media.url} alt={media.alt ?? ""} loading="lazy" />
+                                    </div>
+                                  ))}
+                                </div>
+                              ) : null}
+                              {question.answer.attachments?.links?.length ? (
+                                <div className={styles.amaLinkList}>
+                                  {question.answer.attachments.links.map((link, index) => (
+                                    <a
+                                      key={link.url ?? `${question.id}-link-${index}`}
+                                      href={link.url}
+                                      className={styles.amaLinkItem}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                    >
+                                      <span className={styles.amaLinkDomain}>
+                                        {link.siteName ?? link.url}
+                                      </span>
+                                      <span className={styles.amaLinkTitle}>
+                                        {link.title ?? link.url}
+                                      </span>
+                                    </a>
+                                  ))}
+                                </div>
+                              ) : null}
+                            </div>
+                          ) : (
+                            <p className={styles.amaAnswerPending}>Sin respuesta todavía.</p>
+                          )}
                         </div>
                       </li>
                     ))}

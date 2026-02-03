@@ -192,8 +192,85 @@
   flex: 1;
 }
 
+.amaQuestionText {
+  font-style: italic;
+  color: #0f172a;
+}
+
 .amaAnswerText {
   color: #1f2937;
+}
+
+.amaAnswerContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.amaAnswerPending {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.amaMediaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.amaMediaItem {
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.amaMediaItem img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.amaLinkList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.amaLinkItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-decoration: none;
+  color: inherit;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.amaLinkItem:hover,
+.amaLinkItem:focus-visible {
+  border-color: rgba(37, 99, 235, 0.4);
+  background: rgba(37, 99, 235, 0.08);
+  outline: none;
+}
+
+.amaLinkDomain {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.amaLinkTitle {
+  font-size: 0.9rem;
+  color: #0f172a;
+  font-weight: 600;
 }
 
 .amaReplyButton {

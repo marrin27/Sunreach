@@ -393,7 +393,23 @@ const OPINIONS_BASE = [
           text:
             "Estamos priorizando un checklist único con verificación cruzada y un tablero compartido para evitar duplicidades antes de publicar.",
           postedAt: "2024-10-09T12:30:00.000Z",
+          attachments: {
+            links: [
+              {
+                url: "https://www.itu.int/en/ITU-D/Emergency-Telecommunications",
+                title: "Protocolos de coordinación en emergencias",
+                image:
+                  "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=900&q=80",
+                imageAlt: "Persona revisando informes en una mesa de trabajo.",
+                siteName: "itu.int",
+              },
+            ],
+          },
         },
+      },
+      {
+        id: "question-2",
+        answer: null,
       },
       {
         id: "question-3",
@@ -401,6 +417,14 @@ const OPINIONS_BASE = [
           text:
             "El flujo ideal parte de un reporte ciudadano, validación rápida con una fuente oficial y publicación con un hilo de seguimiento visible.",
           postedAt: "2024-10-09T12:55:00.000Z",
+          attachments: {
+            media: [
+              {
+                url: "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=900&q=80",
+                alt: "Pantallas de monitoreo en una sala de control.",
+              },
+            ],
+          },
         },
       },
     ],
