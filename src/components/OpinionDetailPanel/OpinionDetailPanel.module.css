@@ -13,6 +13,10 @@
   padding: 6px 18px 20px;
 }
 
+.amaSection {
+  padding: 6px 18px 20px;
+}
+
 .opinionSection {
   display: flex;
   flex-direction: column;
@@ -140,6 +144,151 @@
   gap: 8px;
   color: var(--secondary-color, #0f172a);
   font-size: 0.95rem;
+}
+
+.amaList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.amaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+.amaItem:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.amaQuestionRow,
+.amaAnswerRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.amaIcon {
+  color: #2563eb;
+  width: 22px;
+  display: inline-flex;
+  justify-content: center;
+  padding-top: 2px;
+}
+
+.amaQuestionText,
+.amaAnswerText {
+  margin: 0;
+  color: var(--secondary-color, #0f172a);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.amaQuestionText {
+  font-style: italic;
+  color: #0f172a;
+}
+
+.amaAnswerText {
+  color: #1f2937;
+}
+
+.amaAnswerContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.amaAnswerPending {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.amaMediaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.amaMediaItem {
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.amaMediaItem img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.amaLinkList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.amaLinkItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-decoration: none;
+  color: inherit;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.amaLinkItem:hover,
+.amaLinkItem:focus-visible {
+  border-color: rgba(37, 99, 235, 0.4);
+  background: rgba(37, 99, 235, 0.08);
+  outline: none;
+}
+
+.amaLinkDomain {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.amaLinkTitle {
+  font-size: 0.9rem;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.amaReplyButton {
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  background: rgba(148, 163, 184, 0.12);
+  color: #64748b;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: default;
+}
+
+.amaReplyButton i {
+  font-size: 0.9rem;
 }
 
 .commentComposerToolbar {
