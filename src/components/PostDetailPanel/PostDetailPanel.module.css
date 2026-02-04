@@ -421,6 +421,17 @@
   box-shadow: none;
 }
 
+.commentsEmpty {
+  padding: 12px 0 4px;
+}
+
+.commentsEmptyText {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted-text, #64748b);
+  font-weight: 600;
+}
+
 .postDetailCompact .postDetailComments {
   padding: 10px 16px 16px;
   margin-top: 4px;
