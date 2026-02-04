@@ -430,6 +430,19 @@ const OPINIONS_BASE = [
     ],
   },
   {
+    id: "opinion-alertas-009",
+    forumId: "foro-alertas-urbanas",
+    context:
+      "Centralizamos actualizaciones rápidas sobre incidencias menores para evitar duplicidades en el canal principal.",
+    createdBy: "@agenciaglobal",
+    postedAt: "2024-10-09T13:10:00.000Z",
+    status: "active",
+    participantCount: 73,
+    media: [],
+    links: [],
+    format: "default",
+  },
+  {
     id: "opinion-alertas-004",
     forumId: "foro-alertas-urbanas",
     title: "Verificación de avisos en transporte público",
@@ -1575,13 +1588,15 @@ const hydrateOpinion = (opinion) => {
   const views = Math.max(120, Math.round(baseEngagement * 22));
   const hasPoll = Array.isArray(opinion.poll?.options) && opinion.poll.options.length;
   const isAma = opinion.format === "ama";
+  const isDefaultFormat = opinion.format === "default";
   const basePositions =
     !hasPoll &&
     !isAma &&
+    !isDefaultFormat &&
     Array.isArray(opinion.positions) &&
     opinion.positions.length
       ? opinion.positions
-      : !hasPoll && !isAma
+      : !hasPoll && !isAma && !isDefaultFormat
       ? DEFAULT_OPINION_POSITIONS
       : [];
   const totalSupport = Math.max(0, opinion.participantCount ?? 0);
@@ -1602,10 +1617,11 @@ const hydrateOpinion = (opinion) => {
   const resolvedConclusions =
     !hasPoll &&
     !isAma &&
+    !isDefaultFormat &&
     Array.isArray(opinion.conclusions) &&
     opinion.conclusions.length
       ? opinion.conclusions.filter(Boolean)
-      : !hasPoll && !isAma
+      : !hasPoll && !isAma && !isDefaultFormat
       ? DEFAULT_OPINION_CONCLUSIONS
       : [];
   const resolvedAmaQuestions =

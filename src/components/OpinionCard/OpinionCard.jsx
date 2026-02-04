@@ -347,7 +347,7 @@ export default function OpinionCard({
         </div>
       </header>
       <div className={styles.body}>
-        {!pollOptions.length ? (
+        {!pollOptions.length && opinion.title ? (
           <h3 className={styles.title}>{opinion.title}</h3>
         ) : null}
         <p className={styles.context}>{opinion.context}</p>

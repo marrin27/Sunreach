@@ -364,7 +364,14 @@ export default function OpinionDetailPanel({
     : isAma
     ? "AMA"
     : "Opinión";
-  const statusDetailLabel = isPoll ? pollInfoLabel : opinionStatus.detail;
+  const amaStatusDetail = isAma
+    ? `${amaQuestions.length} preguntas`
+    : "";
+  const statusDetailLabel = isPoll
+    ? pollInfoLabel
+    : isAma
+    ? amaStatusDetail
+    : opinionStatus.detail;
   const statusRow = (
     <div className={styles.pollStatusRow}>
       <span
