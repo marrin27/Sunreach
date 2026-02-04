@@ -41,6 +41,8 @@ export default function NewsComposerModal({
   const { showFeedback } = useFeedback();
   const [composerDraft, setComposerDraft] = useState(() => createComposerDraft());
   const [isFocused, setIsFocused] = useState(false);
+  const [composerMode, setComposerMode] = useState("noticia");
+  const [opinionType, setOpinionType] = useState("default");
   const [cropModalState, setCropModalState] = useState(null);
   const fileInputRef = useRef(null);
   const linkInputRef = useRef(null);
@@ -51,6 +53,8 @@ export default function NewsComposerModal({
     (nextDraft = createComposerDraft()) => {
       setComposerDraft(nextDraft);
       setIsFocused(false);
+      setComposerMode("noticia");
+      setOpinionType("default");
       setCropModalState(null);
 
       if (fileInputRef.current) {
@@ -655,6 +659,48 @@ export default function NewsComposerModal({
           {currentUser?.initials ?? "TU"}
         </span>
         <div className={styles.composerFields}>
+          <div className={styles.composerModes}>
+            <button
+              type="button"
+              className={`${styles.composerModeButton} ${
+                composerMode === "noticia" ? styles.composerModeButtonActive : ""
+              }`.trim()}
+              onClick={() => setComposerMode("noticia")}
+              aria-pressed={composerMode === "noticia"}
+            >
+              <i className="fa-regular fa-newspaper" aria-hidden="true"></i>
+              <span>Noticia</span>
+            </button>
+            <button
+              type="button"
+              className={`${styles.composerModeButton} ${
+                composerMode === "opinion" ? styles.composerModeButtonActive : ""
+              }`.trim()}
+              onClick={() => setComposerMode("opinion")}
+              aria-pressed={composerMode === "opinion"}
+            >
+              <i className="fa-solid fa-pen-nib" aria-hidden="true"></i>
+              <span>Opinión</span>
+            </button>
+          </div>
+          {composerMode === "opinion" ? (
+            <div className={styles.composerOpinionType}>
+              <span className={styles.composerOpinionTypeIcon} aria-hidden="true">
+                <i className="fa-solid fa-rectangle-list" />
+              </span>
+              <select
+                className={styles.composerOpinionTypeSelect}
+                value={opinionType}
+                onChange={(event) => setOpinionType(event.target.value)}
+                aria-label="Seleccionar tipo de opinión"
+              >
+                <option value="default">Opinión</option>
+                <option value="ama">AMA</option>
+                <option value="debate">Debate</option>
+                <option value="encuesta">Encuesta</option>
+              </select>
+            </div>
+          ) : null}
           {composerEntries.map(({ entry, pageIndex }) => {
             const isActive = composerDraft.activePageIndex === pageIndex;
             const { limitedMediaItems } = evaluateComposerEntry(entry);
