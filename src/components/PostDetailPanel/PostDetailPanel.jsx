@@ -1795,12 +1795,22 @@ useLayoutEffect(() => {
             <div className={styles.postDetailComments}>
               {renderConversationHeader()}
               {renderCommentComposer()}
-              <PostComments
-                {...commentThreadProps}
-                threadNotice={threadNotice}
-                onDismissThreadNotice={handleThreadNoticeDismiss}
-                onThreadNoticeVisuals={handleThreadNoticeVisuals}
-              />
+              {preparedComments.length ? (
+                <PostComments
+                  {...commentThreadProps}
+                  threadNotice={threadNotice}
+                  onDismissThreadNotice={handleThreadNoticeDismiss}
+                  onThreadNoticeVisuals={handleThreadNoticeVisuals}
+                />
+              ) : (
+                <div className={styles.commentsEmpty}>
+                  <p className={styles.commentsEmptyText}>
+                    {isDiscussionMode
+                      ? "No hay aportaciones todavía."
+                      : "No hay comentarios todavía."}
+                  </p>
+                </div>
+              )}
             </div>
           ) : null}
         </div>
