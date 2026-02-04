@@ -43,6 +43,8 @@ export default function NewsComposerModal({
   const [isFocused, setIsFocused] = useState(false);
   const [composerMode, setComposerMode] = useState("noticia");
   const [opinionType, setOpinionType] = useState("default");
+  const [pollOptions, setPollOptions] = useState(() => ["", ""]);
+  const [pollAllowsMultiple, setPollAllowsMultiple] = useState(false);
   const [cropModalState, setCropModalState] = useState(null);
   const fileInputRef = useRef(null);
   const linkInputRef = useRef(null);
@@ -55,6 +57,8 @@ export default function NewsComposerModal({
       setIsFocused(false);
       setComposerMode("noticia");
       setOpinionType("default");
+      setPollOptions(["", ""]);
+      setPollAllowsMultiple(false);
       setCropModalState(null);
 
       if (fileInputRef.current) {
@@ -547,14 +551,17 @@ export default function NewsComposerModal({
   if (isFocused) {
     composerClassNames.push(styles.composerFocused);
   }
+  const shouldRequireAttachments = composerMode === "noticia";
   const { contentIsEmpty, attachmentsAreEmpty } = evaluateComposerEntry(activeEntry);
   const hasInvalidEntries = getComposerEntries(composerDraft).some((entry) => {
     const { contentIsEmpty: entryEmpty, attachmentsAreEmpty: entryAttachmentsEmpty } =
       evaluateComposerEntry(entry);
-    return entryEmpty || entryAttachmentsEmpty;
+    return entryEmpty || (shouldRequireAttachments && entryAttachmentsEmpty);
   });
   const canPublish = !hasInvalidEntries;
-  const canAddPage = !contentIsEmpty && !attachmentsAreEmpty;
+  const canAddPage = shouldRequireAttachments
+    ? !contentIsEmpty && !attachmentsAreEmpty
+    : !contentIsEmpty;
   const hasPages = composerDraft.pages.length > 0;
   const topicButtonTitle = activeEntry.topicValue
     ? "Editar temática (opcional)"
@@ -567,7 +574,26 @@ export default function NewsComposerModal({
     })),
   ];
 
-  const renderComposerFooter = () => (
+  const renderComposerFooter = () => {
+    const shouldShowPollOptions = composerMode === "opinion" && opinionType === "poll";
+
+    const handlePollOptionChange = (index, value) => {
+      setPollOptions((current) => {
+        const nextOptions = [...current];
+        nextOptions[index] = value;
+        return nextOptions;
+      });
+    };
+
+    const handleAddPollOption = () => {
+      setPollOptions((current) => [...current, ""]);
+    };
+
+    const handleRemovePollOption = (index) => {
+      setPollOptions((current) => current.filter((_, idx) => idx !== index));
+    };
+
+    return (
     <div className={`${styles.composerFooter} ${styles.composerEntryFooter}`.trim()}>
       <div className={styles.composerToolbar}>
         <button
@@ -615,17 +641,117 @@ export default function NewsComposerModal({
           <i className="fa-solid fa-tag" aria-hidden="true"></i>
         </button>
       </div>
-      <div className={styles.composerAttachmentFeedback}>
-        <span className={styles.composerHelper}>
-          Añade al menos un recurso multimedia o un enlace.
-        </span>
-        {activeEntry.attachmentError ? (
-          <span className={styles.composerError} role="alert">
-            Añade al menos un recurso multimedia o un enlace. Este campo no puede
-            quedar vacío.
+      {shouldRequireAttachments ? (
+        <div className={styles.composerAttachmentFeedback}>
+          <span className={styles.composerHelper}>
+            Añade al menos un recurso multimedia o un enlace.
           </span>
-        ) : null}
-      </div>
+          {activeEntry.attachmentError ? (
+            <span className={styles.composerError} role="alert">
+              Añade al menos un recurso multimedia o un enlace. Este campo no puede
+              quedar vacío.
+            </span>
+          ) : null}
+        </div>
+      ) : null}
+      {composerMode === "opinion" ? (
+        <div className={styles.composerOpinionFooter}>
+          <div className={styles.composerOpinionTypeSelect}>
+            <button
+              type="button"
+              className={`${styles.composerOpinionTypeButton} ${
+                opinionType === "default" ? styles.composerOpinionTypeButtonActive : ""
+              }`.trim()}
+              onClick={() => setOpinionType("default")}
+              aria-pressed={opinionType === "default"}
+            >
+              <i className="fa-regular fa-circle" aria-hidden="true"></i>
+              <span>Sin formato</span>
+            </button>
+            <button
+              type="button"
+              className={`${styles.composerOpinionTypeButton} ${
+                opinionType === "ama" ? styles.composerOpinionTypeButtonActive : ""
+              }`.trim()}
+              onClick={() => setOpinionType("ama")}
+              aria-pressed={opinionType === "ama"}
+            >
+              <i className="fa-regular fa-circle-question" aria-hidden="true"></i>
+              <span>AMA</span>
+            </button>
+            <button
+              type="button"
+              className={`${styles.composerOpinionTypeButton} ${
+                opinionType === "debate" ? styles.composerOpinionTypeButtonActive : ""
+              }`.trim()}
+              onClick={() => setOpinionType("debate")}
+              aria-pressed={opinionType === "debate"}
+            >
+              <i className="fa-solid fa-pen-nib" aria-hidden="true"></i>
+              <span>Debate</span>
+            </button>
+            <button
+              type="button"
+              className={`${styles.composerOpinionTypeButton} ${
+                opinionType === "poll" ? styles.composerOpinionTypeButtonActive : ""
+              }`.trim()}
+              onClick={() => setOpinionType("poll")}
+              aria-pressed={opinionType === "poll"}
+            >
+              <i className="fa-solid fa-chart-column" aria-hidden="true"></i>
+              <span>Encuesta</span>
+            </button>
+          </div>
+          {shouldShowPollOptions ? (
+            <div className={styles.composerPollOptions}>
+              <div className={styles.composerPollHeader}>
+                <span className={styles.composerPollTitle}>Opciones</span>
+                <label className={styles.composerPollToggle}>
+                  <input
+                    type="checkbox"
+                    checked={pollAllowsMultiple}
+                    onChange={(event) => setPollAllowsMultiple(event.target.checked)}
+                  />
+                  <span>Respuestas múltiples</span>
+                </label>
+              </div>
+              <div className={styles.composerPollList}>
+                {pollOptions.map((option, index) => (
+                  <div key={`poll-option-${index}`} className={styles.composerPollRow}>
+                    <input
+                      type="text"
+                      className={styles.composerPollInput}
+                      placeholder={`Opción ${index + 1}`}
+                      value={option}
+                      onChange={(event) =>
+                        handlePollOptionChange(index, event.target.value)
+                      }
+                    />
+                    {pollOptions.length > 2 ? (
+                      <button
+                        type="button"
+                        className={styles.composerPollRemove}
+                        onClick={() => handleRemovePollOption(index)}
+                        aria-label="Eliminar opción"
+                      >
+                        <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                      </button>
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+              <button
+                type="button"
+                className={styles.composerPollAdd}
+                onClick={handleAddPollOption}
+              >
+                <i className="fa-solid fa-plus" aria-hidden="true"></i>
+                <span>Añadir opción</span>
+              </button>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
       <button
         type="button"
         className={styles.composerAddPage}
@@ -650,7 +776,8 @@ export default function NewsComposerModal({
         {composerDraft.isPublishing ? "Publicando..." : "Publicar"}
       </button>
     </div>
-  );
+    );
+  };
 
   const composerForm = (
     <form className={composerClassNames.join(" ")} onSubmit={handleModalSubmit}>
@@ -679,28 +806,15 @@ export default function NewsComposerModal({
               onClick={() => setComposerMode("opinion")}
               aria-pressed={composerMode === "opinion"}
             >
-              <i className="fa-solid fa-pen-nib" aria-hidden="true"></i>
               <span>Opinión</span>
+              {composerMode === "opinion" ? (
+                <i
+                  className={`fa-solid fa-check ${styles.composerModeSelectedIcon}`.trim()}
+                  aria-hidden="true"
+                ></i>
+              ) : null}
             </button>
           </div>
-          {composerMode === "opinion" ? (
-            <div className={styles.composerOpinionType}>
-              <span className={styles.composerOpinionTypeIcon} aria-hidden="true">
-                <i className="fa-solid fa-rectangle-list" />
-              </span>
-              <select
-                className={styles.composerOpinionTypeSelect}
-                value={opinionType}
-                onChange={(event) => setOpinionType(event.target.value)}
-                aria-label="Seleccionar tipo de opinión"
-              >
-                <option value="default">Opinión</option>
-                <option value="ama">AMA</option>
-                <option value="debate">Debate</option>
-                <option value="encuesta">Encuesta</option>
-              </select>
-            </div>
-          ) : null}
           {composerEntries.map(({ entry, pageIndex }) => {
             const isActive = composerDraft.activePageIndex === pageIndex;
             const { limitedMediaItems } = evaluateComposerEntry(entry);
