@@ -289,6 +289,13 @@ export default function OpinionCard({
         allowMultiple: poll?.allowMultiple,
       })
     : "";
+  const isAma = opinion?.format === "ama";
+  const amaQuestionCount = Array.isArray(opinion?.comments)
+    ? opinion.comments.length
+    : Array.isArray(opinion?.amaQuestions)
+    ? opinion.amaQuestions.length
+    : 0;
+  const amaStatusDetail = isAma ? `${amaQuestionCount} preguntas` : "";
 
   return (
     <article
@@ -340,6 +347,8 @@ export default function OpinionCard({
             </span>
             {pollInfoLabel ? (
               <span className={styles.participants}>{pollInfoLabel}</span>
+            ) : amaStatusDetail ? (
+              <span className={styles.participants}>{amaStatusDetail}</span>
             ) : status.detail ? (
               <span className={styles.participants}>{status.detail}</span>
             ) : null}

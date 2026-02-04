@@ -128,6 +128,71 @@
   min-width: 0;
 }
 
+.composerModes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.composerModeButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: rgba(148, 163, 184, 0.12);
+  color: #475569;
+  font-weight: 600;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.composerModeButton i {
+  font-size: 0.95rem;
+}
+
+.composerModeButton:hover,
+.composerModeButton:focus-visible {
+  outline: none;
+  border-color: rgba(37, 99, 235, 0.4);
+  background: rgba(37, 99, 235, 0.08);
+  color: #1d4ed8;
+}
+
+.composerModeButtonActive {
+  border-color: rgba(37, 99, 235, 0.45);
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+}
+
+.composerOpinionType {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  padding: 4px 12px;
+  background: #ffffff;
+  width: fit-content;
+}
+
+.composerOpinionTypeIcon {
+  color: #2563eb;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.composerOpinionTypeSelect {
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: #0f172a;
+  outline: none;
+  cursor: pointer;
+}
+
 .composerDivider {
   width: 100%;
   height: 1px;
