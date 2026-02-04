@@ -403,7 +403,7 @@ export default function OpinionDetailPanel({
       variant={variant}
       allowDiscussion={!shouldUseStanceMode && !isPoll && !isAma}
       showReputation={false}
-      hideConversation={false}
+      hideConversation={isAma}
       showPageLabel={false}
       onMediaSelect={onMediaSelect}
       activeMediaState={activeMediaState}
