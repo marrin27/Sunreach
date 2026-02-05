@@ -686,18 +686,7 @@ export default function NewsComposerModal({
     }
 
     return (
-      <div className={styles.composerPollOptions}>
-        <div className={styles.composerPollHeader}>
-          <span className={styles.composerPollTitle}>Opciones</span>
-          <label className={styles.composerPollToggle}>
-            <input
-              type="checkbox"
-              checked={pollAllowsMultiple}
-              onChange={(event) => setPollAllowsMultiple(event.target.checked)}
-            />
-            <span>Respuestas múltiples</span>
-          </label>
-        </div>
+      <div className={styles.composerPollContainer}>
         <div className={styles.composerPollList}>
           {pollOptions.map((option, index) => (
             <div key={`poll-option-${index}`} className={styles.composerPollRow}>
@@ -728,14 +717,24 @@ export default function NewsComposerModal({
             {pollError}
           </span>
         ) : null}
-        <button
-          type="button"
-          className={styles.composerPollAdd}
-          onClick={handleAddPollOption}
-        >
-          <i className="fa-solid fa-plus" aria-hidden="true"></i>
-          <span>Añadir opción</span>
-        </button>
+ <div className={styles.composerPollFooterRow}>
+          <label className={styles.composerPollToggle}>
+            <input
+              type="checkbox"
+              checked={pollAllowsMultiple}
+              onChange={(event) => setPollAllowsMultiple(event.target.checked)}
+            />
+            <span>Respuesta múltiple</span>
+          </label>
+          <button
+            type="button"
+            className={styles.composerPollAdd}
+            onClick={handleAddPollOption}
+          >
+            <i className="fa-solid fa-plus" aria-hidden="true"></i>
+            <span>Añadir opción</span>
+          </button>
+        </div>
       </div>
     );
   };

@@ -187,6 +187,30 @@
   margin-left: auto;
 }
 
+/* Bloque encuesta: más aire arriba/abajo */
+.composerPollContainer {
+  padding: 10px 0;
+}
+
+/* Fila inferior: toggle izquierda, botón derecha */
+.composerPollFooterRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 0px;
+  padding: 10px 0;
+}
+
+/* Asegura que el toggle no se "pegue" y quede alineado */
+.composerPollToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+
 .composerOpinionTypeSelect {
   position: relative;
   display: flex;
