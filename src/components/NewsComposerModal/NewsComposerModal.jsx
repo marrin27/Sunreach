@@ -849,29 +849,31 @@ export default function NewsComposerModal({
             </div>
           </div>
         ) : null}
-        <button
-          type="button"
-          className={styles.composerAddPage}
-          onClick={() => {
-            if (canAddPage) {
-              handleAddComposerPage();
-            }
-          }}
-          title="Añade una nueva página a esta noticia"
-          aria-label="Añadir página"
-          aria-disabled={!canAddPage}
-          disabled={!canAddPage}
-        >
-          <i className="fa-solid fa-plus" aria-hidden="true"></i>
-        </button>
-        <button
-          type="submit"
-          className={styles.composerSubmit}
-          disabled={!canPublish || composerDraft.isPublishing}
-          aria-disabled={!canPublish || composerDraft.isPublishing}
-        >
-          {composerDraft.isPublishing ? "Publicando..." : "Publicar"}
-        </button>
+        <div className={styles.composerFooterActions}>
+          <button
+            type="button"
+            className={styles.composerAddPage}
+            onClick={() => {
+              if (canAddPage) {
+                handleAddComposerPage();
+              }
+            }}
+            title="Añade una nueva página a esta noticia"
+            aria-label="Añadir página"
+            aria-disabled={!canAddPage}
+            disabled={!canAddPage}
+          >
+            <i className="fa-solid fa-plus" aria-hidden="true"></i>
+          </button>
+          <button
+            type="submit"
+            className={styles.composerSubmit}
+            disabled={!canPublish || composerDraft.isPublishing}
+            aria-disabled={!canPublish || composerDraft.isPublishing}
+          >
+            {composerDraft.isPublishing ? "Publicando..." : "Publicar"}
+          </button>
+        </div>
       </div>
     );
   };
@@ -903,13 +905,8 @@ export default function NewsComposerModal({
               onClick={() => setComposerMode("opinion")}
               aria-pressed={composerMode === "opinion"}
             >
+              <i className="fa-regular fa-comment-dots" aria-hidden="true"></i>
               <span>Opinión</span>
-              {composerMode === "opinion" ? (
-                <i
-                  className={`fa-solid fa-check ${styles.composerModeSelectedIcon}`.trim()}
-                  aria-hidden="true"
-                ></i>
-              ) : null}
             </button>
           </div>
           {composerEntries.map(({ entry, pageIndex }) => {
@@ -1267,7 +1264,9 @@ export default function NewsComposerModal({
     <>
       <div className={styles.modalOverlay} role="presentation" onClick={handleClose}>
         <div
-          className={styles.modal}
+          className={`${styles.modal} ${
+            isOpinionTypeListOpen ? styles.modalOverflowVisible : ""
+          }`.trim()}
           role="dialog"
           aria-modal="true"
           aria-label={ariaLabel}
