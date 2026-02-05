@@ -13,17 +13,20 @@ import { MediaCropModal } from "../MediaCropModal";
 import {
   NEWS_COMPOSER_MODAL_ARIA_LABEL,
   NEWS_COMPOSER_MODAL_TITLE,
+  POLL_DURATION_OPTIONS,
 } from "./NewsComposerModal.data";
 import {
   CROP_RATIO_OPTIONS,
   buildComposerDraftFromPost,
   createComposerDraft,
   createComposerEntry,
+  createPollOption,
   findCropOptionByAspect,
 } from "./NewsComposerModal.js";
 import styles from "./NewsComposerModal.module.css";
 import { LIMITS } from "../../shared/config/constants";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
+import { getPollTimeStatus } from "../../shared/utils/polls";
 import {
   getMediaValidationMessage,
   validateMediaFile,
@@ -42,6 +45,7 @@ export default function NewsComposerModal({
   const [composerDraft, setComposerDraft] = useState(() => createComposerDraft());
   const [isFocused, setIsFocused] = useState(false);
   const [cropModalState, setCropModalState] = useState(null);
+  const [pollPreviewNow, setPollPreviewNow] = useState(() => Date.now());
   const fileInputRef = useRef(null);
   const linkInputRef = useRef(null);
   const topicInputRef = useRef(null);
@@ -147,8 +151,13 @@ export default function NewsComposerModal({
 
   const evaluateComposerEntry = useCallback((entry) => {
     const limitedMediaItems = entry.mediaItems.slice(0, LIMITS.postMediaMaxItems);
+    const pollOptions = Array.isArray(entry.pollOptions) ? entry.pollOptions : [];
+    const pollOptionCount = pollOptions.filter((option) =>
+      option?.label?.trim()
+    ).length;
+    const hasPoll = entry.formatType === "opinion" && pollOptionCount >= 2;
     const hasAttachments =
-      limitedMediaItems.length > 0 || entry.linkItems.length > 0;
+      limitedMediaItems.length > 0 || entry.linkItems.length > 0 || hasPoll;
     const contentIsEmpty = !entry.contentValue.trim();
     const attachmentsAreEmpty = !hasAttachments;
 
@@ -157,6 +166,7 @@ export default function NewsComposerModal({
       hasAttachments,
       contentIsEmpty,
       attachmentsAreEmpty,
+      pollOptionCount,
     };
   }, []);
 
@@ -302,6 +312,99 @@ export default function NewsComposerModal({
       isEditingTopic: false,
     }));
   };
+
+  const ensurePollOptions = useCallback((options = []) => {
+    if (options.length >= 2) {
+      return options;
+    }
+    const nextOptions = [...options];
+    while (nextOptions.length < 2) {
+      nextOptions.push(createPollOption());
+    }
+    return nextOptions;
+  }, []);
+
+  const handleSelectFormat = (formatType) => {
+    updateComposerDraft((current) => ({
+      ...current,
+      formatType,
+      pollOptions:
+        formatType === "opinion"
+          ? ensurePollOptions(current.pollOptions)
+          : current.pollOptions,
+      pollDuration: current.pollDuration,
+    }));
+  };
+
+  const handleAddPollOption = () => {
+    updateComposerDraft((current) => {
+      if (current.pollOptions.length >= 5) {
+        return current;
+      }
+      return {
+        ...current,
+        pollOptions: [...current.pollOptions, createPollOption()],
+      };
+    });
+  };
+
+  const handleRemovePollOption = (optionId) => {
+    updateComposerDraft((current) => {
+      if (current.pollOptions.length <= 2) {
+        return current;
+      }
+      return {
+        ...current,
+        pollOptions: current.pollOptions.filter((option) => option.id !== optionId),
+      };
+    });
+  };
+
+  const handlePollOptionChange = (optionId, value) => {
+    updateComposerDraft((current) => ({
+      ...current,
+      pollOptions: current.pollOptions.map((option) =>
+        option.id === optionId ? { ...option, label: value } : option
+      ),
+    }));
+  };
+
+  const handlePollDurationChange = (value) => {
+    updateComposerDraft((current) => ({
+      ...current,
+      pollDuration: value,
+    }));
+  };
+
+  useEffect(() => {
+    if (!isOpen || composerDraft.formatType !== "opinion") {
+      return;
+    }
+    const interval = setInterval(() => {
+      setPollPreviewNow(Date.now());
+    }, 60000);
+
+    return () => clearInterval(interval);
+  }, [isOpen, composerDraft.formatType]);
+
+  useEffect(() => {
+    if (!isOpen || composerDraft.formatType !== "opinion") {
+      return;
+    }
+    if (composerDraft.pollOptions.length >= 2) {
+      return;
+    }
+    updateComposerDraft((current) => ({
+      ...current,
+      pollOptions: ensurePollOptions(current.pollOptions),
+    }));
+  }, [
+    composerDraft.formatType,
+    composerDraft.pollOptions,
+    ensurePollOptions,
+    isOpen,
+    updateComposerDraft,
+  ]);
 
   const handleAddLink = () => {
     updateComposerEntry((draft) => {
@@ -474,6 +577,29 @@ export default function NewsComposerModal({
 
     const topic = composerDraft.topicValue.trim();
     const { limitedMediaItems } = evaluateComposerEntry(composerDraft);
+    const pollOptions = composerDraft.pollOptions
+      .map((option) => ({
+        id: option.id,
+        label: option.label.trim(),
+      }))
+      .filter((option) => option.label);
+    const shouldIncludePoll =
+      composerDraft.formatType === "opinion" && pollOptions.length >= 2;
+    const pollEndsAt =
+      shouldIncludePoll && pollDurationMs
+        ? new Date(Date.now() + pollDurationMs).toISOString()
+        : null;
+    const pollPayload = shouldIncludePoll
+      ? {
+          allowMultiple: false,
+          endsAt: pollEndsAt,
+          options: pollOptions.map((option, index) => ({
+            id: option.id ?? `poll-option-${Date.now()}-${index}`,
+            label: option.label,
+            votes: 0,
+          })),
+        }
+      : null;
 
     const payload = {
       topic: topic || null,
@@ -507,6 +633,7 @@ export default function NewsComposerModal({
           links: page.linkItems.map((item) => item.url),
         };
       }),
+      poll: pollPayload,
     };
 
     try {
@@ -555,6 +682,19 @@ export default function NewsComposerModal({
   const topicButtonTitle = activeEntry.topicValue
     ? "Editar temática (opcional)"
     : "Añadir temática (opcional)";
+  const isMasterEntry = composerDraft.activePageIndex == null;
+  const isOpinionFormat = composerDraft.formatType === "opinion";
+  const pollDurationOption = POLL_DURATION_OPTIONS.find(
+    (option) => option.id === composerDraft.pollDuration
+  );
+  const pollDurationMs = pollDurationOption?.ms ?? 0;
+  const pollEndsAtPreview =
+    isOpinionFormat && pollDurationMs
+      ? new Date(pollPreviewNow + pollDurationMs).toISOString()
+      : null;
+  const pollTimeStatus = pollEndsAtPreview
+    ? getPollTimeStatus(pollEndsAtPreview, { now: pollPreviewNow })
+    : { label: "", isClosed: false };
   const composerEntries = [
     { entry: composerDraft, pageIndex: null },
     ...composerDraft.pages.map((page, index) => ({
@@ -765,6 +905,111 @@ export default function NewsComposerModal({
                       }`.trim()}
                       aria-hidden="true"
                     ></span>
+
+                    {isMasterEntry ? (
+                      <div className={styles.formatSelector} role="group">
+                        <button
+                          type="button"
+                          className={`${styles.formatOption} ${
+                            !isOpinionFormat ? styles.formatOptionActive : ""
+                          }`.trim()}
+                          onClick={() => handleSelectFormat("news")}
+                          aria-pressed={!isOpinionFormat}
+                        >
+                          Noticia
+                        </button>
+                        <button
+                          type="button"
+                          className={`${styles.formatOption} ${
+                            isOpinionFormat ? styles.formatOptionActive : ""
+                          }`.trim()}
+                          onClick={() => handleSelectFormat("opinion")}
+                          aria-pressed={isOpinionFormat}
+                        >
+                          Opinión
+                        </button>
+                      </div>
+                    ) : null}
+
+                    {isMasterEntry && isOpinionFormat ? (
+                      <div className={styles.pollPanel}>
+                        <div className={styles.pollHeader}>
+                          <span className={styles.pollTitle}>Encuesta</span>
+                          <button
+                            type="button"
+                            className={styles.pollAddOption}
+                            onClick={handleAddPollOption}
+                            disabled={composerDraft.pollOptions.length >= 5}
+                            aria-disabled={composerDraft.pollOptions.length >= 5}
+                          >
+                            Añadir opción
+                          </button>
+                        </div>
+                        <div className={styles.pollOptions}>
+                          {composerDraft.pollOptions.map((option, index) => {
+                            const shouldHideRemove =
+                              composerDraft.pollOptions.length <= 2;
+                            return (
+                              <div key={option.id} className={styles.pollOptionRow}>
+                                <input
+                                  type="text"
+                                  className={styles.pollOptionInput}
+                                  value={option.label}
+                                  onChange={(event) =>
+                                    handlePollOptionChange(
+                                      option.id,
+                                      event.target.value
+                                    )
+                                  }
+                                  placeholder={`Opción ${index + 1}`}
+                                  maxLength={80}
+                                />
+                                <button
+                                  type="button"
+                                  className={`${styles.pollOptionRemove} ${
+                                    shouldHideRemove ? styles.pollOptionRemoveHidden : ""
+                                  }`.trim()}
+                                  onClick={() => handleRemovePollOption(option.id)}
+                                  aria-label="Quitar opción"
+                                  disabled={shouldHideRemove}
+                                  aria-disabled={shouldHideRemove}
+                                >
+                                  <i
+                                    className="fa-solid fa-xmark"
+                                    aria-hidden="true"
+                                  ></i>
+                                </button>
+                              </div>
+                            );
+                          })}
+                        </div>
+                        <div className={styles.pollFooter}>
+                          <label className={styles.pollDuration}>
+                            <span className={styles.pollDurationLabel}>
+                              Tiempo límite
+                            </span>
+                            <select
+                              className={styles.pollDurationSelect}
+                              value={composerDraft.pollDuration}
+                              onChange={(event) =>
+                                handlePollDurationChange(event.target.value)
+                              }
+                            >
+                              {POLL_DURATION_OPTIONS.map((option) => (
+                                <option key={option.id} value={option.id}>
+                                  {option.label}
+                                </option>
+                              ))}
+                            </select>
+                          </label>
+                          {pollTimeStatus.label ? (
+                            <span className={styles.pollTimeStatus}>
+                              {pollTimeStatus.label}
+                            </span>
+                          ) : null}
+                        </div>
+                      </div>
+                    ) : null}
 
                     <TagChip
                       className={styles.composerTopicContainer}

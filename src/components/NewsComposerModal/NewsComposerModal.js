@@ -1,3 +1,12 @@
+import { POLL_DURATION_OPTIONS } from "./NewsComposerModal.data";
+
+const DEFAULT_POLL_DURATION_ID = POLL_DURATION_OPTIONS[0]?.id ?? "1d";
+
+export const createPollOption = (label = "") => ({
+  id: `poll-option-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+  label,
+});
+
 export const createComposerEntry = () => ({
   contentValue: "",
   contentError: false,
@@ -9,6 +18,9 @@ export const createComposerEntry = () => ({
   topicValue: "",
   topicDraft: "",
   isEditingTopic: false,
+  formatType: "news",
+  pollOptions: [],
+  pollDuration: DEFAULT_POLL_DURATION_ID,
 });
 
 export const createComposerDraft = () => ({
@@ -77,6 +89,16 @@ const buildComposerEntryFromPost = (entry, prefix = "post") => ({
   topicDraft: entry?.tone ?? "",
   mediaItems: resolveComposerMediaItems(entry?.media, entry?.attachments?.media, prefix),
   linkItems: resolveComposerLinkItems(entry?.attachments?.links, prefix),
+  formatType: entry?.poll ? "opinion" : "news",
+  pollOptions: Array.isArray(entry?.poll?.options)
+    ? entry.poll.options.map((option) => ({
+        id:
+          option?.id ??
+          `poll-option-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+        label: option?.label ?? "",
+      }))
+    : [],
+  pollDuration: DEFAULT_POLL_DURATION_ID,
 });
 
 export const buildComposerDraftFromPost = (post) => ({
