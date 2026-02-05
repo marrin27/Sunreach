@@ -642,12 +642,13 @@
   line-height: 1.45;
   resize: none;
   min-height: 44px;
-  padding: 4px 0 2px;
+  padding: 4px 0 8px;
 }
 
 .postDetailCompact .commentComposerTextarea {
   font-size: 0.98rem;
   min-height: 38px;
+  padding-bottom: 6px;
 }
 
 .commentComposerTextarea:focus {

@@ -305,7 +305,7 @@
   line-height: 1.45;
   resize: none;
   min-height: 44px;
-  padding: 4px 0 2px;
+  padding: 4px 0 8px;
 }
 
 .replyComposerTextarea:focus-visible {
