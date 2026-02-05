@@ -15,12 +15,25 @@
   flex-direction: column;
   width: min(760px, 100%);
   border-radius: 20px;
-  overflow: hidden;
-  background-color: #fff;
+  overflow: visible;
+  background-color: transparent;
   box-shadow: 0 30px 60px rgba(15, 23, 42, 0.18);
 }
 
 .modalOverflowVisible {
+  overflow: visible;
+}
+
+.modalSurface {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.modalOverflowVisible .modalSurface {
   overflow: visible;
 }
 
@@ -202,6 +215,32 @@
   padding: 10px 0;
 }
 
+.composerPollMetaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 0 8px;
+}
+
+.composerPollDuration {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.composerPollDuration select {
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font: inherit;
+  color: #0f172a;
+  background: #ffffff;
+}
+
 /* Asegura que el toggle no se "pegue" y quede alineado */
 .composerPollToggle {
   display: inline-flex;
@@ -349,6 +388,12 @@
   outline: none;
 }
 
+.composerPollRemoveSpacer {
+  width: 26px;
+  height: 26px;
+  display: inline-block;
+}
+
 .composerPollAdd {
   border: none;
   background: transparent;
@@ -359,6 +404,12 @@
   gap: 6px;
   cursor: pointer;
   padding: 0;
+}
+
+.composerPollAdd:disabled,
+.composerPollAdd[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.45;
 }
 
 .composerDivider {
