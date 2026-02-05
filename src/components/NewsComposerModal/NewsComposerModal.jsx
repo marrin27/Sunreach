@@ -38,12 +38,14 @@ export default function NewsComposerModal({
   presetPost,
   currentUser,
 }) {
+  const pollOptionLimit = 5;
   const { showFeedback } = useFeedback();
   const [composerDraft, setComposerDraft] = useState(() => createComposerDraft());
   const [isFocused, setIsFocused] = useState(false);
   const [composerMode, setComposerMode] = useState("noticia");
   const [opinionType, setOpinionType] = useState("default");
   const [pollOptions, setPollOptions] = useState(() => ["", ""]);
+  const [pollDuration, setPollDuration] = useState("3d");
   const [pollAllowsMultiple, setPollAllowsMultiple] = useState(false);
   const [pollError, setPollError] = useState("");
   const [isOpinionTypeListOpen, setIsOpinionTypeListOpen] = useState(false);
@@ -62,6 +64,7 @@ export default function NewsComposerModal({
       setComposerMode("noticia");
       setOpinionType("default");
       setPollOptions(["", ""]);
+      setPollDuration("3d");
       setPollAllowsMultiple(false);
       setPollError("");
       setIsOpinionTypeListOpen(false);
@@ -80,12 +83,21 @@ export default function NewsComposerModal({
     []
   );
 
-    const opinionTypeOptions = useMemo(
+  const opinionTypeOptions = useMemo(
     () => [
       { value: "default", label: "Sin formato", icon: "fa-regular fa-message" },
       { value: "ama", label: "AMA", icon: "fa-solid fa-microphone-lines" },
       { value: "debate", label: "Debate", icon: "fa-solid fa-scale-balanced" },
       { value: "poll", label: "Encuesta", icon: "fa-solid fa-square-poll-vertical" },
+    ],
+    []
+  );
+
+  const pollDurationOptions = useMemo(
+    () => [
+      { value: "1d", label: "1 día", ms: 24 * 60 * 60 * 1000 },
+      { value: "3d", label: "3 días", ms: 3 * 24 * 60 * 60 * 1000 },
+      { value: "7d", label: "7 días", ms: 7 * 24 * 60 * 60 * 1000 },
     ],
     []
   );
@@ -248,8 +260,13 @@ export default function NewsComposerModal({
   }, []);
 
   const handleAddPollOption = useCallback(() => {
-    setPollOptions((current) => [...current, ""]);
-  }, []);
+    setPollOptions((current) => {
+      if (current.length >= pollOptionLimit) {
+        return current;
+      }
+      return [...current, ""];
+    });
+  }, [pollOptionLimit]);
 
   const handleRemovePollOption = useCallback((index) => {
     setPollOptions((current) => current.filter((_, idx) => idx !== index));
@@ -571,6 +588,13 @@ export default function NewsComposerModal({
     const topic = composerDraft.topicValue.trim();
     const { limitedMediaItems } = evaluateComposerEntry(composerDraft);
 
+    const pollDurationOption =
+      pollDurationOptions.find((option) => option.value === pollDuration) ??
+      pollDurationOptions[0];
+    const pollEndsAt = pollDurationOption
+      ? new Date(Date.now() + pollDurationOption.ms).toISOString()
+      : null;
+
     const payload = {
       mode: composerMode,
       opinion:
@@ -582,6 +606,7 @@ export default function NewsComposerModal({
                   ? {
                       options: pollOptions.map((opt) => opt.trim()).filter(Boolean),
                       allowsMultiple: pollAllowsMultiple,
+                      endsAt: pollEndsAt,
                     }
                   : null,
             }
@@ -664,8 +689,10 @@ export default function NewsComposerModal({
   const filledPollOptionsCount = isPollMode
     ? pollOptions.map((opt) => opt.trim()).filter(Boolean).length
     : 0;
+  const isPollOptionLimitReached = isPollMode && pollOptions.length >= pollOptionLimit;
   const canPublish =
-    !hasInvalidEntries && (!isPollMode || filledPollOptionsCount >= 2);  const canAddPage = shouldRequireAttachments
+    !hasInvalidEntries && (!isPollMode || filledPollOptionsCount >= 2);
+  const canAddPage = shouldRequireAttachments
     ? !contentIsEmpty && !attachmentsAreEmpty
     : !contentIsEmpty;
   const hasPages = composerDraft.pages.length > 0;
@@ -708,7 +735,9 @@ export default function NewsComposerModal({
                 >
                   <i className="fa-solid fa-xmark" aria-hidden="true"></i>
                 </button>
-              ) : null}
+              ) : (
+                <span className={styles.composerPollRemoveSpacer} aria-hidden="true" />
+              )}
             </div>
           ))}
         </div>
@@ -717,7 +746,22 @@ export default function NewsComposerModal({
             {pollError}
           </span>
         ) : null}
- <div className={styles.composerPollFooterRow}>
+        <div className={styles.composerPollMetaRow}>
+          <label className={styles.composerPollDuration}>
+            <span>Duración</span>
+            <select
+              value={pollDuration}
+              onChange={(event) => setPollDuration(event.target.value)}
+            >
+              {pollDurationOptions.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <div className={styles.composerPollFooterRow}>
           <label className={styles.composerPollToggle}>
             <input
               type="checkbox"
@@ -730,6 +774,8 @@ export default function NewsComposerModal({
             type="button"
             className={styles.composerPollAdd}
             onClick={handleAddPollOption}
+            aria-disabled={isPollOptionLimitReached}
+            disabled={isPollOptionLimitReached}
           >
             <i className="fa-solid fa-plus" aria-hidden="true"></i>
             <span>Añadir opción</span>
@@ -1273,16 +1319,18 @@ export default function NewsComposerModal({
             event.stopPropagation();
           }}
         >
-          <header className={styles.modalHeader}>
-            <span className={styles.composerModalTitle}>{title}</span>
-            <IconButton
-              className={styles.modalClose}
-              icon="fa-solid fa-xmark"
-              label="Cerrar"
-              onClick={handleClose}
-            />
-          </header>
-          {composerForm}
+          <div className={styles.modalSurface}>
+            <header className={styles.modalHeader}>
+              <span className={styles.composerModalTitle}>{title}</span>
+              <IconButton
+                className={styles.modalClose}
+                icon="fa-solid fa-xmark"
+                label="Cerrar"
+                onClick={handleClose}
+              />
+            </header>
+            {composerForm}
+          </div>
         </div>
       </div>
       {cropModalState ? (
