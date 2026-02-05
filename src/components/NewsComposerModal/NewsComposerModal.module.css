@@ -554,9 +554,8 @@
   color: var(--secondary-color);
   font-family: inherit;
   font-size: 1.05rem;
-  line-height: 1.45;
+  line-height: 1.5;
   resize: none;
-  min-height: 44px;
   padding: 4px 0 2px;
   overflow-y: hidden;
 }
