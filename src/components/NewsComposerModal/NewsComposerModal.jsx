@@ -748,7 +748,7 @@ export default function NewsComposerModal({
               checked={pollAllowsMultiple}
               onChange={(event) => setPollAllowsMultiple(event.target.checked)}
             />
-            <span>{pollAllowsMultiple ? "Respuesta múltiple" : "Respuesta única"}</span>
+            <span>{"Respuesta múltiple"}</span>
           </label>
           {pollOptions.map((option, index) => (
             <div key={`poll-option-${index}`} className={styles.composerPollRow}>
