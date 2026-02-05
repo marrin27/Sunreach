@@ -45,10 +45,11 @@ export default function NewsComposerModal({
   const [composerMode, setComposerMode] = useState("noticia");
   const [opinionType, setOpinionType] = useState("default");
   const [pollOptions, setPollOptions] = useState(() => ["", ""]);
-  const [pollDuration, setPollDuration] = useState("3d");
+  const [pollDurationDays, setPollDurationDays] = useState(3);
   const [pollAllowsMultiple, setPollAllowsMultiple] = useState(false);
   const [pollError, setPollError] = useState("");
   const [isOpinionTypeListOpen, setIsOpinionTypeListOpen] = useState(false);
+  const [opinionTypeListStyle, setOpinionTypeListStyle] = useState(null);
   const opinionTypeButtonRef = useRef(null);
   const opinionTypeListRef = useRef(null);
   const [cropModalState, setCropModalState] = useState(null);
@@ -64,7 +65,7 @@ export default function NewsComposerModal({
       setComposerMode("noticia");
       setOpinionType("default");
       setPollOptions(["", ""]);
-      setPollDuration("3d");
+      setPollDurationDays(3);
       setPollAllowsMultiple(false);
       setPollError("");
       setIsOpinionTypeListOpen(false);
@@ -108,6 +109,43 @@ export default function NewsComposerModal({
       opinionTypeOptions[0],
     [opinionType, opinionTypeOptions]
   );
+
+  const updateOpinionTypeListPosition = useCallback(() => {
+    const trigger = opinionTypeButtonRef.current;
+    if (!trigger) {
+      return;
+    }
+    const rect = trigger.getBoundingClientRect();
+    setOpinionTypeListStyle({
+      top: rect.bottom + 8,
+      left: rect.left,
+      width: rect.width,
+    });
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!isOpinionTypeListOpen) {
+      return;
+    }
+    updateOpinionTypeListPosition();
+  }, [isOpinionTypeListOpen, updateOpinionTypeListPosition]);
+
+  useEffect(() => {
+    if (!isOpinionTypeListOpen) {
+      return;
+    }
+
+    const handleResize = () => updateOpinionTypeListPosition();
+    const handleScroll = () => updateOpinionTypeListPosition();
+
+    window.addEventListener("resize", handleResize);
+    window.addEventListener("scroll", handleScroll, true);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("scroll", handleScroll, true);
+    };
+  }, [isOpinionTypeListOpen, updateOpinionTypeListPosition]);
 
   useEffect(() => {
     if (!isOpinionTypeListOpen) {
@@ -588,12 +626,10 @@ export default function NewsComposerModal({
     const topic = composerDraft.topicValue.trim();
     const { limitedMediaItems } = evaluateComposerEntry(composerDraft);
 
-    const pollDurationOption =
-      pollDurationOptions.find((option) => option.value === pollDuration) ??
-      pollDurationOptions[0];
-    const pollEndsAt = pollDurationOption
-      ? new Date(Date.now() + pollDurationOption.ms).toISOString()
-      : null;
+    const safePollDurationDays = Math.min(7, Math.max(1, pollDurationDays || 1));
+    const pollEndsAt = new Date(
+      Date.now() + safePollDurationDays * 24 * 60 * 60 * 1000
+    ).toISOString();
 
     const payload = {
       mode: composerMode,
@@ -715,6 +751,14 @@ export default function NewsComposerModal({
     return (
       <div className={styles.composerPollContainer}>
         <div className={styles.composerPollList}>
+          <label className={styles.composerPollToggle}>
+            <input
+              type="checkbox"
+              checked={pollAllowsMultiple}
+              onChange={(event) => setPollAllowsMultiple(event.target.checked)}
+            />
+            <span>{pollAllowsMultiple ? "Respuesta múltiple" : "Respuesta única"}</span>
+          </label>
           {pollOptions.map((option, index) => (
             <div key={`poll-option-${index}`} className={styles.composerPollRow}>
               <input
@@ -746,29 +790,23 @@ export default function NewsComposerModal({
             {pollError}
           </span>
         ) : null}
-        <div className={styles.composerPollMetaRow}>
-          <label className={styles.composerPollDuration}>
-            <span>Duración</span>
-            <select
-              value={pollDuration}
-              onChange={(event) => setPollDuration(event.target.value)}
-            >
-              {pollDurationOptions.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
         <div className={styles.composerPollFooterRow}>
-          <label className={styles.composerPollToggle}>
+          <label className={styles.composerPollDuration}>
+            <span>Duración (días)</span>
             <input
-              type="checkbox"
-              checked={pollAllowsMultiple}
-              onChange={(event) => setPollAllowsMultiple(event.target.checked)}
+              type="number"
+              min={1}
+              max={7}
+              value={pollDurationDays}
+              onChange={(event) => {
+                const nextValue = Number.parseInt(event.target.value, 10);
+                if (Number.isNaN(nextValue)) {
+                  setPollDurationDays(1);
+                  return;
+                }
+                setPollDurationDays(Math.min(7, Math.max(1, nextValue)));
+              }}
             />
-            <span>Respuesta múltiple</span>
           </label>
           <button
             type="button"
@@ -868,6 +906,7 @@ export default function NewsComposerModal({
                   ref={opinionTypeListRef}
                   className={styles.composerOpinionTypeList}
                   aria-label="Formato de opinión"
+                  style={opinionTypeListStyle ?? undefined}
                 >
                   {opinionTypeOptions.map((opt) => (
                     <button
@@ -1309,9 +1348,7 @@ export default function NewsComposerModal({
     <>
       <div className={styles.modalOverlay} role="presentation" onClick={handleClose}>
         <div
-          className={`${styles.modal} ${
-            isOpinionTypeListOpen ? styles.modalOverflowVisible : ""
-          }`.trim()}
+          className={styles.modal}
           role="dialog"
           aria-modal="true"
           aria-label={ariaLabel}
