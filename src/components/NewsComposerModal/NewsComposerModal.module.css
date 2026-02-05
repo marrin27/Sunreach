@@ -332,10 +332,9 @@
 
 .composerPollRemove {
   border: none;
-  background: rgba(148, 163, 184, 0.12);
-  color: #64748b;
-  width: 28px;
-  height: 28px;
+  color: #94a3b8;
+  width: 26px;
+  height: 26px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
@@ -345,9 +344,9 @@
 
 .composerPollRemove:hover,
 .composerPollRemove:focus-visible {
+  color: #64748b;
+  background-color: rgba(148, 163, 184, 0.2);
   outline: none;
-  background: rgba(148, 163, 184, 0.2);
-  color: #1d4ed8;
 }
 
 .composerPollAdd {
