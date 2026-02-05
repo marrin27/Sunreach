@@ -404,6 +404,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  margin-right: 32px; /* Espacio para alinear con el botón de eliminar */
   cursor: pointer;
   padding: 0;
 }
