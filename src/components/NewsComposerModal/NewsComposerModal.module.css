@@ -33,6 +33,10 @@
   background-color: #ffffff;
 }
 
+.modalOverflowVisible .modalSurface {
+  overflow: visible;
+}
+
 .modalHeader {
   display: flex;
   align-items: center;
