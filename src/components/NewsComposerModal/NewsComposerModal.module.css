@@ -29,6 +29,19 @@
   background-color: transparent;
 }
 
+.modalSurface {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.modalOverflowVisible .modalSurface {
+  overflow: visible;
+}
+
 .modalHeader {
   display: flex;
   align-items: center;

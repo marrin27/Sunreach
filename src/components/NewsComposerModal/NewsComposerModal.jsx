@@ -94,6 +94,15 @@ export default function NewsComposerModal({
     []
   );
 
+  const pollDurationOptions = useMemo(
+    () => [
+      { value: "1d", label: "1 día", ms: 24 * 60 * 60 * 1000 },
+      { value: "3d", label: "3 días", ms: 3 * 24 * 60 * 60 * 1000 },
+      { value: "7d", label: "7 días", ms: 7 * 24 * 60 * 60 * 1000 },
+    ],
+    []
+  );
+
   const activeOpinionType = useMemo(
     () =>
       opinionTypeOptions.find((opt) => opt.value === opinionType) ??
