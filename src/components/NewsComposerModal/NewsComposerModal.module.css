@@ -15,7 +15,9 @@
   flex-direction: column;
   width: min(760px, 100%);
   border-radius: 20px;
-  overflow: hidden;
+  max-height: calc(100vh - 96px);
+  overflow-x: hidden;
+  overflow-y: auto;
   background-color: #fff;
   box-shadow: 0 30px 60px rgba(15, 23, 42, 0.18);
 }
@@ -166,8 +168,28 @@
   color: #1d4ed8;
 }
 
-.composerModeSelectedIcon {
-  font-size: 0.8rem;
+.composerModeIndicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  font-size: 0.65rem;
+  line-height: 1;
+}
+
+.composerModeIndicatorActive {
+  background: rgba(37, 99, 235, 0.12);
+  border-color: rgba(37, 99, 235, 0.45);
+  color: #1d4ed8;
+}
+
+.composerModeIndicatorInactive {
+  background: transparent;
+  border-color: rgba(148, 163, 184, 0.55);
+  color: rgba(148, 163, 184, 0.9);
 }
 
 .composerOpinionFooter {
@@ -777,6 +799,14 @@
 .composerActionButtonRequired[aria-pressed="true"] {
   background: rgba(37, 99, 235, 0.36);
   color: #2563eb; /* Azul corporativo unificado */
+}
+
+.composerFooterActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  flex: 0 0 auto;
 }
 
 .composerAddPage {
