@@ -20,6 +20,10 @@
   box-shadow: 0 30px 60px rgba(15, 23, 42, 0.18);
 }
 
+.modalOverflowVisible {
+  overflow: visible;
+}
+
 .modalHeader {
   display: flex;
   align-items: center;
@@ -174,6 +178,13 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.composerFooterActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
 }
 
 .composerOpinionTypeSelect {
