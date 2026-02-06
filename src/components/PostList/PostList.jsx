@@ -37,6 +37,12 @@ export default function PostList({
     (status === POST_LIST_STATUS.empty && showEmptyState) ||
     status === POST_LIST_STATUS.loading ||
     status === POST_LIST_STATUS.error;
+  const handleSelectPost =
+    typeof onSelect === "function"
+      ? onSelect
+      : typeof onOpenDiscussion === "function"
+      ? onOpenDiscussion
+      : () => {};
 
   if (shouldShowStatus) {
     const statusMessage = buildStatusMessage({
@@ -66,7 +72,7 @@ export default function PostList({
         <li key={post.id} className={styles.postsListItem}>
           <Post
             post={post}
-            onSelect={onSelect ? () => onSelect(post) : undefined}
+            onSelect={() => handleSelectPost(post)}
             onOpenDiscussion={onOpenDiscussion ? () => onOpenDiscussion(post) : undefined}
             onEditPost={onEditPost ? () => onEditPost(post) : undefined}
             onOpenProfile={onOpenProfile}

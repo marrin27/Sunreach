@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import styles from "./OpinionDetailPanel.module.css";
 import { PostDetailPanel } from "../PostDetailPanel";
 import { buildInitials } from "./OpinionDetailPanel.data";
-import { formatOpinionStatus } from "../OpinionCard/OpinionCard.data";
+import { formatOpinionFormat, formatOpinionStatus } from "../OpinionCard/OpinionCard.data";
 import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../shared/data/profiles";
 import {
   buildPollInfoLabel,
@@ -94,6 +94,7 @@ export default function OpinionDetailPanel({
     status: safeOpinion.status,
     participantCount: safeOpinion.participantCount,
   });
+  const opinionFormatLabel = formatOpinionFormat(safeOpinion.format);
   const isOpinionAuthor = useMemo(() => {
     const createdHandle = normalizeProfileHandle(
       createdByProfile.handle ?? safeOpinion.handle
@@ -383,6 +384,9 @@ export default function OpinionDetailPanel({
       >
         {opinionStatus.label}
       </span>
+      {opinionFormatLabel ? (
+        <span className={styles.pollStatusDetail}>{opinionFormatLabel}</span>
+      ) : null}
       {statusDetailLabel ? (
         <span className={styles.pollStatusDetail}>{statusDetailLabel}</span>
       ) : null}

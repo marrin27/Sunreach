@@ -14,3 +14,16 @@ export const formatOpinionStatus = ({ status, participantCount }) => {
     detail: "",
   };
 };
+
+export const formatOpinionFormat = (format) => {
+  switch (format) {
+    case "poll":
+      return "Encuesta";
+    case "ama":
+      return "AMA";
+    case "debate":
+      return "Debate";
+    default:
+      return "";
+  }
+};

@@ -6,6 +6,7 @@ import { TabsNav } from "../../../components/TabsNav";
 import { OpinionList } from "../../../components/OpinionList";
 import { OpinionDetailPanel } from "../../../components/OpinionDetailPanel";
 import { PostList } from "../../../components/PostList";
+import { PostDetailPanel } from "../../../components/PostDetailPanel";
 import { FORUM_DETAIL_TABS } from "./ForumDetail.data";
 import { formatNumber } from "../../../shared/utils/date";
 
@@ -25,6 +26,7 @@ export default function ForumDetailView({
   initialActiveTab = "opiniones",
 }) {
   const [activeTab, setActiveTab] = useState(initialActiveTab);
+  const [selectedNewsPostId, setSelectedNewsPostId] = useState(null);
   const prevForumRef = useRef(null);
 
   useEffect(() => {
@@ -50,6 +52,10 @@ export default function ForumDetailView({
   const selectedNews = useMemo(
     () => newsItems.find((entry) => entry.id === selectedNewsId) ?? null,
     [newsItems, selectedNewsId]
+  );
+  const selectedNewsPost = useMemo(
+    () => selectedNews?.posts?.find((entry) => entry.id === selectedNewsPostId) ?? null,
+    [selectedNews, selectedNewsPostId]
   );
 
   useEffect(() => {
@@ -81,11 +87,27 @@ export default function ForumDetailView({
     onCloseNewsDetail?.();
   }, [activeTab, onCloseNewsDetail, selectedNewsId]);
 
+  useEffect(() => {
+    setSelectedNewsPostId(null);
+  }, [selectedNewsId]);
+
   if (selectedOpinion) {
     return (
       <OpinionDetailPanel
         opinion={selectedOpinion}
         onBack={onCloseOpinionDetail}
+        onOpenProfile={onOpenProfile}
+        visibilityRootRef={visibilityRootRef}
+      />
+    );
+  }
+
+  if (selectedNewsPost && selectedNews) {
+    return (
+      <PostDetailPanel
+        title={selectedNews.title}
+        post={selectedNewsPost}
+        onBack={() => setSelectedNewsPostId(null)}
         onOpenProfile={onOpenProfile}
         visibilityRootRef={visibilityRootRef}
       />
@@ -113,7 +135,11 @@ export default function ForumDetailView({
           </div>
         </header>
         <div className={styles.newsDetailPosts}>
-          <PostList posts={selectedNews.posts} onOpenProfile={onOpenProfile} />
+          <PostList
+            posts={selectedNews.posts}
+            onOpenProfile={onOpenProfile}
+            onSelect={(post) => setSelectedNewsPostId(post.id)}
+          />
         </div>
       </section>
     );

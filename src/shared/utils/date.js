@@ -108,3 +108,12 @@ export function formatNumber(value) {
 
   return `${compactFormatter.format(scaledValue)}${unit.suffix}`;
 }
+
+export function formatPostRelativeTimeLabel(value, fallback = "") {
+  const relative = formatRelativeTime(value);
+  if (relative) {
+    return relative;
+  }
+
+  return fallback;
+}

@@ -1,8 +1,8 @@
 import { useMemo, useState, useSyncExternalStore } from "react";
 
 import styles from "./OpinionCard.module.css";
-import { formatRelativeTime } from "../../shared/utils/date";
-import { formatOpinionStatus } from "./OpinionCard.data";
+import { formatPostRelativeTimeLabel } from "../../shared/utils/date";
+import { formatOpinionFormat, formatOpinionStatus } from "./OpinionCard.data";
 import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import PostActions from "../Post/PostActions/PostActions";
 import { PostMediaViewer } from "../PostMediaViewer";
@@ -93,6 +93,8 @@ export default function OpinionCard({
     status: opinion.status,
     participantCount: opinion.participantCount,
   });
+  const opinionFormatLabel = formatOpinionFormat(opinion.format);
+  const relativeTimeLabel = formatPostRelativeTimeLabel(opinion.postedAt);
   const primaryMedia = mediaItems[0]
     ? {
         ...mediaItems[0],
@@ -335,7 +337,7 @@ export default function OpinionCard({
           <div className={styles.metaRow}>
             <span className={styles.displayName}>{displayName}</span>
             <span className={styles.handle}>{handle}</span>
-            <span className={styles.time}>· {formatRelativeTime(opinion.postedAt)}</span>
+            <span className={styles.time}>· {relativeTimeLabel}</span>
           </div>
           <div className={styles.statusRow}>
             <span
@@ -345,6 +347,7 @@ export default function OpinionCard({
             >
               {status.label}
             </span>
+            {opinionFormatLabel ? <span className={styles.participants}>{opinionFormatLabel}</span> : null}
             {pollInfoLabel ? (
               <span className={styles.participants}>{pollInfoLabel}</span>
             ) : amaStatusDetail ? (
