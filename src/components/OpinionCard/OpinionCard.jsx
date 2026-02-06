@@ -1,8 +1,8 @@
 import { useMemo, useState, useSyncExternalStore } from "react";
 
 import styles from "./OpinionCard.module.css";
-import { formatAbsoluteTime } from "../../shared/utils/date";
-import { formatOpinionStatus } from "./OpinionCard.data";
+import { formatPostRelativeTimeLabel } from "../../shared/utils/date";
+import { formatOpinionFormat, formatOpinionStatus } from "./OpinionCard.data";
 import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import PostActions from "../Post/PostActions/PostActions";
 import { PostMediaViewer } from "../PostMediaViewer";
@@ -93,6 +93,8 @@ export default function OpinionCard({
     status: opinion.status,
     participantCount: opinion.participantCount,
   });
+  const opinionFormatLabel = formatOpinionFormat(opinion.format);
+  const relativeTimeLabel = formatPostRelativeTimeLabel(opinion.postedAt);
   const primaryMedia = mediaItems[0]
     ? {
         ...mediaItems[0],
@@ -332,33 +334,31 @@ export default function OpinionCard({
           )}
         </button>
         <div className={styles.meta}>
-          <div className={styles.metaRow}>
+          <div className={styles.metaRowPrimary}>
             <span className={styles.displayName}>{displayName}</span>
             <span className={styles.handle}>{handle}</span>
-            <span className={styles.time}>· {formatAbsoluteTime(opinion.postedAt)}</span>
+            <span className={styles.time}>· {relativeTimeLabel}</span>
           </div>
-          <div className={styles.statusRow}>
+          <div className={styles.metaRowSecondary}>
             <span
-              className={`${styles.statusBadge} ${
+              className={`${styles.metaBadge} ${
                 opinion.status === "active" ? styles.statusActive : styles.statusInactive
               }`.trim()}
             >
               {status.label}
             </span>
+            {opinionFormatLabel ? <span className={styles.metaDetail}>{opinionFormatLabel}</span> : null}
             {pollInfoLabel ? (
-              <span className={styles.participants}>{pollInfoLabel}</span>
+              <span className={styles.metaDetail}>{pollInfoLabel}</span>
             ) : amaStatusDetail ? (
-              <span className={styles.participants}>{amaStatusDetail}</span>
+              <span className={styles.metaDetail}>{amaStatusDetail}</span>
             ) : status.detail ? (
-              <span className={styles.participants}>{status.detail}</span>
+              <span className={styles.metaDetail}>{status.detail}</span>
             ) : null}
           </div>
         </div>
       </header>
       <div className={styles.body}>
-        {!pollOptions.length && opinion.title ? (
-          <h3 className={styles.title}>{opinion.title}</h3>
-        ) : null}
         <p className={styles.context}>{opinion.context}</p>
         {pollOptions.length ? (
           <>

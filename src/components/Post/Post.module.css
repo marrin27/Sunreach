@@ -41,17 +41,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  height: 52px;
   border-radius: 50%;
   overflow: hidden;
   background-color: var(--avatar-color, #2563eb);
+  composes: compactAvatar from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
-.postCardCompact .avatar {
-  width: 44px;
-  height: 44px;
-}
 
 .avatarButton {
   border: none;
@@ -78,28 +73,20 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  font-size: 1rem;
   font-weight: 700;
   color: #fff;
   text-transform: uppercase;
+  composes: compactAvatarInitials from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
-.postCardCompact .avatarInitials {
-  font-size: 0.92rem;
-}
 
 /* ========================================
    Post content structure
    ======================================== */
 .postContent {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  composes: compactContent from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
-.postCardCompact .postContent {
-  gap: 4px;
-}
 
 .reputationRow {
   display: inline-flex;
@@ -159,16 +146,9 @@
 }
 
 .postHeader {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  font-size: 0.95rem;
+  composes: compactHeader from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
-.postCardCompact .postHeader {
-  gap: 10px;
-  font-size: 0.9rem;
-}
 
 .postMetaRow {
   display: flex;
@@ -179,12 +159,8 @@
   position: relative;
 }
 
-.postMetaLeft {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 8px;
-  min-width: 0;
+.metaRowPrimary {
+  composes: compactMetaPrimary from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
 .postMenuWrapper {
@@ -271,23 +247,15 @@
   background-color: rgba(15, 23, 42, 0.12);
   margin: 6px 0;
 }
-.postMetaRowSecondary {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
+.metaRowSecondary {
+  composes: compactMetaSecondary from "../../shared/styles/PostOpinionHeaderBody.module.css";
   gap: 10px;
-  font-size: 0.85rem;
-  color: var(--muted-text, #657786);
 }
 
 .postCardCompact .postMetaRow {
   gap: 6px;
 }
 
-.postCardCompact .postMetaRowSecondary {
-  gap: 8px;
-  font-size: 0.82rem;
-}
 
 .authorButton {
   display: inline-flex;
@@ -317,29 +285,25 @@
 
 
 .displayName {
-  color: #0f172a;
-  font-weight: 700;
+  composes: compactDisplayName from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
-.handle,
+.handle {
+  composes: compactHandle from "../../shared/styles/PostOpinionHeaderBody.module.css";
+}
+
 .time {
-  color: var(--muted-text, #657786);
+  composes: compactTime from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
 .pageCount {
-  font-weight: 500;
-  color: var(--muted-text, #657786);
+  color: inherit;
+  font: inherit;
 }
 
 
 .postText {
-  color: #0f172a;
-  line-height: 1.58;
-}
-
-.postCardCompact .postText {
-  font-size: 0.95rem;
-  line-height: 1.5;
+  composes: compactText from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
 .postMedia {

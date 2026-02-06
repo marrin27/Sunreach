@@ -3,7 +3,7 @@ import PostActions from "./PostActions/PostActions";
 import PostComments from "./PostComments/PostComments";
 import styles from "./Post.module.css";
 import TagChip from "../TagChip";
-import { formatAbsoluteTime } from "../../shared/utils/date";
+import { formatAbsoluteTime, formatPostRelativeTimeLabel } from "../../shared/utils/date";
 import { getReputationState } from "../../shared/utils/reputation";
 import { getLinkPreviewData } from "../../shared/utils/links";
 import {
@@ -83,6 +83,7 @@ export default function Post({
   const resolvedInitials = resolvedProfile?.initials ?? safePost.initials;
   const pageCount = Array.isArray(safePost.pages) ? safePost.pages.length : 0;
   const totalPages = pageCount > 0 ? pageCount + 1 : 0;
+  const relativeTimeLabel = formatPostRelativeTimeLabel(safePost.postedAt, safePost.time ?? "");
   const normalizedPostHandle = normalizeProfileHandle(
     resolvedHandle,
     safePost.id
@@ -493,9 +494,6 @@ export default function Post({
   const reputationLabelClassName = [styles.reputationLabel, reputationToneClass]
     .filter(Boolean)
     .join(" ");
-  const reputationTimeLabel = reputationState?.updatedLabel
-    ? `Revisado hace ${reputationState.updatedLabel}`
-    : null;
 
   const getPlaybackStateForMedia = (mediaId) =>
     mediaId && mediaPlaybackState[mediaId] ? mediaPlaybackState[mediaId] : undefined;
@@ -699,7 +697,7 @@ export default function Post({
 
         <div className={postContentClassName}>
           <div className={styles.postMetaRow}>
-            <div className={styles.postMetaLeft}>
+            <div className={styles.metaRowPrimary}>
             <button
               type="button"
               className={styles.authorButton}
@@ -711,15 +709,15 @@ export default function Post({
                   <span className={styles.handle}>{resolvedHandle}</span>
                 ) : null}
             </button>
-            {showRelativeTime && safePost.time ? (
-              <span className={styles.time}>· {safePost.time}</span>
+            {showRelativeTime && relativeTimeLabel ? (
+              <span className={styles.time}>· {relativeTimeLabel}</span>
             ) : null}
             {showTone && safePost.tone ? (
               <TagChip label={safePost.tone} variant="static" />
             ) : null}
           </div>
           </div>
-          <div className={styles.postMetaRowSecondary}>
+          <div className={styles.metaRowSecondary}>
             {secondaryMeta ? (
               secondaryMeta
             ) : (
@@ -737,11 +735,6 @@ export default function Post({
                     <span className={reputationLabelClassName}>
                       {reputationState.label}
                     </span>
-                    {reputationTimeLabel ? (
-                      <span className={styles.reputationTime}>
-                        · {reputationTimeLabel}
-                      </span>
-                    ) : null}
                   </button>
                 ) : null}
                 {pageTagLabel ? (
