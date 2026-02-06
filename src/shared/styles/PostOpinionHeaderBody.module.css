@@ -33,9 +33,14 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  font-size: 0.78rem;
+  font-weight: 500;
+
+  /* Metadata secundaria: más pequeña y compacta para no competir con el body */
+  font-size: 0.88rem;
+  line-height: 1.25;
   color: var(--muted-text, #657786);
 }
+
 
 .compactBody {
   display: flex;

@@ -92,9 +92,11 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  line-height: 1.2;
+  /* Debe comportarse como metadata secundaria: hereda tamaño/color de .metaRowSecondary */
+  font-size: inherit;
+  color: inherit;
+  font-weight: 500;
+  line-height: 1.25;
   border: none;
   padding: 0;
   background: none;
@@ -117,11 +119,13 @@
 }
 
 .reputationIcon {
-  font-size: 1rem;
+  /* Icono un pelín más pequeño para no “inflar” la fila */
+  font-size: 0.9em;
 }
 
 .reputationLabel {
-  font-weight: 600;
+  /* Reduce el peso visual del label dentro de metadata */
+  font-weight: 500;
 }
 
 .reputationTime {
