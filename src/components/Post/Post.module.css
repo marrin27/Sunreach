@@ -180,11 +180,7 @@
 }
 
 .postMetaLeft {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 8px;
-  min-width: 0;
+  composes: compactMetaPrimary from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
 .postMenuWrapper {
@@ -317,13 +313,15 @@
 
 
 .displayName {
-  color: #0f172a;
-  font-weight: 700;
+  composes: compactDisplayName from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
-.handle,
+.handle {
+  composes: compactHandle from "../../shared/styles/PostOpinionHeaderBody.module.css";
+}
+
 .time {
-  color: var(--muted-text, #657786);
+  composes: compactTime from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
 .pageCount {
