@@ -303,8 +303,13 @@
 
 
 .postText {
+  composes: bodyText from "../../shared/styles/PostOpinionHeaderBody.module.css";
+}
+
+.postTextCompact {
   composes: compactText from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }
+
 
 .postMedia {
   position: relative;

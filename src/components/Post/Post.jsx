@@ -748,7 +748,13 @@ export default function Post({
           </div>
         </div>
       </header>
-      <p className={styles.postText}>{safePost.text}</p>
+      <p
+        className={[styles.postText, isCompact ? styles.postTextCompact : ""]
+          .filter(Boolean)
+          .join(" ")}
+      >
+        {safePost.text}
+      </p>
       {showMedia && visibleMediaItems.length ? (
         <div
           className={`${styles.postMedia} ${
