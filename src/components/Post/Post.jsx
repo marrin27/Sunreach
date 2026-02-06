@@ -494,7 +494,7 @@ export default function Post({
     .filter(Boolean)
     .join(" ");
   const reputationTimeLabel = reputationState?.updatedLabel
-    ? `Revisado hace ${reputationState.updatedLabel}`
+    ? reputationState.updatedLabel
     : null;
 
   const getPlaybackStateForMedia = (mediaId) =>

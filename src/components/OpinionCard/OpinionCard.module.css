@@ -1,8 +1,9 @@
 .opinionCard {
+  composes: cardCompactShell from "../../shared/styles/PostOpinionShared.module.css";
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 22px 18px 18px;
+  gap: 10px;
+  padding: 16px 18px;
   border-bottom: 1px solid var(--border-color, #e5e7eb);
   background-color: #fff;
 }
@@ -22,9 +23,11 @@
 }
 
 .header {
+  composes: headerCompact from "../../shared/styles/PostOpinionShared.module.css";
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: 10px;
+  font-size: 0.9rem;
 }
 
 .avatarButton {
@@ -41,11 +44,12 @@
 }
 
 .avatar {
+  composes: avatarCompact from "../../shared/styles/PostOpinionShared.module.css";
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   overflow: hidden;
   background-color: var(--avatar-color, #2563eb);
@@ -65,27 +69,31 @@
 }
 
 .meta {
+  composes: metaCompact from "../../shared/styles/PostOpinionShared.module.css";
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .metaRow {
+  composes: metaRowCompact from "../../shared/styles/PostOpinionShared.module.css";
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px;
-  font-size: 0.95rem;
+  gap: 8px;
+  font-size: 0.9rem;
 }
 
 .displayName {
-  font-weight: 600;
+  composes: displayNameCompact from "../../shared/styles/PostOpinionShared.module.css";
+  font-weight: 700;
   color: #0f172a;
 }
 
 .handle,
 .time {
-  color: var(--muted-text, #64748b);
+  composes: metaMutedCompact from "../../shared/styles/PostOpinionShared.module.css";
+  color: var(--muted-text, #657786);
   font-weight: 500;
 }
 
@@ -122,22 +130,18 @@
 }
 
 .body {
+  composes: bodyCompact from "../../shared/styles/PostOpinionShared.module.css";
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.title {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: #0f172a;
-  margin: 0;
-}
 
 .context {
+  composes: bodyTextCompact from "../../shared/styles/PostOpinionShared.module.css";
   margin: 0;
-  color: #334155;
-  line-height: 1.55;
+  color: #0f172a;
+  line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   line-clamp: 2;

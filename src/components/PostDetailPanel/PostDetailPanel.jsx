@@ -1337,7 +1337,7 @@ useLayoutEffect(() => {
       ? [styles.miniPostReputationLabel, reputationToneClass].filter(Boolean).join(" ")
       : "";
     const reputationTimeLabel = reputationState?.updatedLabel
-      ? `Revisado hace ${reputationState.updatedLabel}`
+      ? reputationState.updatedLabel
       : null;
 
     return (

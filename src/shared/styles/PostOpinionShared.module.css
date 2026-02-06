@@ -1,0 +1,55 @@
+.cardCompactShell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+  background-color: #fff;
+}
+
+.headerCompact {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.avatarCompact {
+  width: 44px;
+  height: 44px;
+}
+
+.metaCompact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metaRowCompact {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.displayNameCompact {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.metaMutedCompact {
+  color: var(--muted-text, #657786);
+}
+
+.bodyCompact {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bodyTextCompact {
+  color: #0f172a;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}

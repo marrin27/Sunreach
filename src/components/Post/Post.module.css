@@ -12,6 +12,7 @@
 }
 
 .postCardCompact {
+  composes: cardCompactShell from "../../shared/styles/PostOpinionShared.module.css";
   gap: 10px;
   padding: 16px 18px;
 }
@@ -92,6 +93,7 @@
    Post content structure
    ======================================== */
 .postContent {
+  composes: metaCompact from "../../shared/styles/PostOpinionShared.module.css";
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -159,6 +161,7 @@
 }
 
 .postHeader {
+  composes: headerCompact from "../../shared/styles/PostOpinionShared.module.css";
   display: flex;
   align-items: flex-start;
   gap: 12px;
@@ -180,6 +183,7 @@
 }
 
 .postMetaLeft {
+  composes: metaRowCompact from "../../shared/styles/PostOpinionShared.module.css";
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
@@ -317,12 +321,14 @@
 
 
 .displayName {
+  composes: displayNameCompact from "../../shared/styles/PostOpinionShared.module.css";
   color: #0f172a;
   font-weight: 700;
 }
 
 .handle,
 .time {
+  composes: metaMutedCompact from "../../shared/styles/PostOpinionShared.module.css";
   color: var(--muted-text, #657786);
 }
 
@@ -333,6 +339,7 @@
 
 
 .postText {
+  composes: bodyTextCompact from "../../shared/styles/PostOpinionShared.module.css";
   color: #0f172a;
   line-height: 1.58;
 }
