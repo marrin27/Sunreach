@@ -1336,9 +1336,6 @@ useLayoutEffect(() => {
     const reputationLabelClassName = reputationState
       ? [styles.miniPostReputationLabel, reputationToneClass].filter(Boolean).join(" ")
       : "";
-    const reputationTimeLabel = reputationState?.updatedLabel
-      ? `Revisado hace ${reputationState.updatedLabel}`
-      : null;
 
     return (
       <section className={styles.miniPostBlock} aria-label="Contenido del post">
@@ -1373,11 +1370,6 @@ useLayoutEffect(() => {
                 <div className={styles.miniPostReputationRow}>
                   <i className={reputationIconClassName} aria-hidden="true"></i>
                   <span className={reputationLabelClassName}>{reputationState.label}</span>
-                  {reputationTimeLabel ? (
-                    <span className={styles.miniPostReputationTime}>
-                      · {reputationTimeLabel}
-                    </span>
-                  ) : null}
                 </div>
               ) : null}
               {pageLabel ? <span className={styles.miniPostPageCount}>{pageLabel}</span> : null}

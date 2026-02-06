@@ -1,8 +1,8 @@
 .opinionCard {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 22px 18px 18px;
+  gap: 10px;
+  padding: 16px 18px;
   border-bottom: 1px solid var(--border-color, #e5e7eb);
   background-color: #fff;
 }
@@ -22,9 +22,7 @@
 }
 
 .header {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
+  composes: compactHeader from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
 .avatarButton {
@@ -44,12 +42,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 46px;
-  height: 46px;
   border-radius: 50%;
   overflow: hidden;
   background-color: var(--avatar-color, #2563eb);
   color: #fff;
+  composes: compactAvatar from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
 .avatarImage {
@@ -61,37 +58,31 @@
 
 .avatarInitials {
   font-weight: 700;
-  font-size: 0.95rem;
+  composes: compactAvatarInitials from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
 .meta {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  composes: compactContent from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
 .metaRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px;
-  font-size: 0.95rem;
+  composes: compactMetaPrimary from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
 .displayName {
-  font-weight: 600;
-  color: #0f172a;
+  composes: compactDisplayName from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
-.handle,
+.handle {
+  composes: compactHandle from "../../shared/styles/PostOpinionHeaderBody.module.css";
+}
+
 .time {
-  color: var(--muted-text, #64748b);
-  font-weight: 500;
+  composes: compactTime from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
 .statusRow {
-  display: flex;
-  align-items: center;
+  composes: compactMetaSecondary from "../../shared/styles/PostOpinionHeaderBody.module.css";
   gap: 10px;
 }
 
@@ -122,22 +113,12 @@
 }
 
 .body {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.title {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: #0f172a;
-  margin: 0;
+  composes: compactBody from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
 .context {
-  margin: 0;
+  composes: compactText from "../../shared/styles/PostOpinionHeaderBody.module.css";
   color: #334155;
-  line-height: 1.55;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   line-clamp: 2;
