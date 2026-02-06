@@ -1,7 +1,7 @@
 import { useMemo, useState, useSyncExternalStore } from "react";
 
 import styles from "./OpinionCard.module.css";
-import { formatAbsoluteTime } from "../../shared/utils/date";
+import { formatRelativeTime } from "../../shared/utils/date";
 import { formatOpinionStatus } from "./OpinionCard.data";
 import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import PostActions from "../Post/PostActions/PostActions";
@@ -335,7 +335,7 @@ export default function OpinionCard({
           <div className={styles.metaRow}>
             <span className={styles.displayName}>{displayName}</span>
             <span className={styles.handle}>{handle}</span>
-            <span className={styles.time}>· {formatAbsoluteTime(opinion.postedAt)}</span>
+            <span className={styles.time}>· {formatRelativeTime(opinion.postedAt)}</span>
           </div>
           <div className={styles.statusRow}>
             <span
@@ -356,9 +356,6 @@ export default function OpinionCard({
         </div>
       </header>
       <div className={styles.body}>
-        {!pollOptions.length && opinion.title ? (
-          <h3 className={styles.title}>{opinion.title}</h3>
-        ) : null}
         <p className={styles.context}>{opinion.context}</p>
         {pollOptions.length ? (
           <>

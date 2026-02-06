@@ -493,9 +493,6 @@ export default function Post({
   const reputationLabelClassName = [styles.reputationLabel, reputationToneClass]
     .filter(Boolean)
     .join(" ");
-  const reputationTimeLabel = reputationState?.updatedLabel
-    ? `Revisado hace ${reputationState.updatedLabel}`
-    : null;
 
   const getPlaybackStateForMedia = (mediaId) =>
     mediaId && mediaPlaybackState[mediaId] ? mediaPlaybackState[mediaId] : undefined;
@@ -737,11 +734,6 @@ export default function Post({
                     <span className={reputationLabelClassName}>
                       {reputationState.label}
                     </span>
-                    {reputationTimeLabel ? (
-                      <span className={styles.reputationTime}>
-                        · {reputationTimeLabel}
-                      </span>
-                    ) : null}
                   </button>
                 ) : null}
                 {pageTagLabel ? (
