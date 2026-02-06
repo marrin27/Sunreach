@@ -334,26 +334,26 @@ export default function OpinionCard({
           )}
         </button>
         <div className={styles.meta}>
-          <div className={styles.metaRow}>
+          <div className={styles.metaRowPrimary}>
             <span className={styles.displayName}>{displayName}</span>
             <span className={styles.handle}>{handle}</span>
             <span className={styles.time}>· {relativeTimeLabel}</span>
           </div>
-          <div className={styles.statusRow}>
+          <div className={styles.metaRowSecondary}>
             <span
-              className={`${styles.statusBadge} ${
+              className={`${styles.metaBadge} ${
                 opinion.status === "active" ? styles.statusActive : styles.statusInactive
               }`.trim()}
             >
               {status.label}
             </span>
-            {opinionFormatLabel ? <span className={styles.participants}>{opinionFormatLabel}</span> : null}
+            {opinionFormatLabel ? <span className={styles.metaDetail}>{opinionFormatLabel}</span> : null}
             {pollInfoLabel ? (
-              <span className={styles.participants}>{pollInfoLabel}</span>
+              <span className={styles.metaDetail}>{pollInfoLabel}</span>
             ) : amaStatusDetail ? (
-              <span className={styles.participants}>{amaStatusDetail}</span>
+              <span className={styles.metaDetail}>{amaStatusDetail}</span>
             ) : status.detail ? (
-              <span className={styles.participants}>{status.detail}</span>
+              <span className={styles.metaDetail}>{status.detail}</span>
             ) : null}
           </div>
         </div>

@@ -159,7 +159,7 @@
   position: relative;
 }
 
-.postMetaLeft {
+.metaRowPrimary {
   composes: compactMetaPrimary from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
@@ -247,7 +247,7 @@
   background-color: rgba(15, 23, 42, 0.12);
   margin: 6px 0;
 }
-.postMetaRowSecondary {
+.metaRowSecondary {
   composes: compactMetaSecondary from "../../shared/styles/PostOpinionHeaderBody.module.css";
   gap: 10px;
 }
@@ -297,8 +297,8 @@
 }
 
 .pageCount {
-  font-weight: 500;
-  color: var(--muted-text, #657786);
+  color: inherit;
+  font: inherit;
 }
 
 

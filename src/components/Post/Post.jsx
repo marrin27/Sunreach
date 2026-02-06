@@ -697,7 +697,7 @@ export default function Post({
 
         <div className={postContentClassName}>
           <div className={styles.postMetaRow}>
-            <div className={styles.postMetaLeft}>
+            <div className={styles.metaRowPrimary}>
             <button
               type="button"
               className={styles.authorButton}
@@ -717,7 +717,7 @@ export default function Post({
             ) : null}
           </div>
           </div>
-          <div className={styles.postMetaRowSecondary}>
+          <div className={styles.metaRowSecondary}>
             {secondaryMeta ? (
               secondaryMeta
             ) : (

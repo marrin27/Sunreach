@@ -374,9 +374,9 @@ export default function OpinionDetailPanel({
     ? amaStatusDetail
     : opinionStatus.detail;
   const statusRow = (
-    <div className={styles.pollStatusRow}>
+    <div className={styles.metaRowSecondary}>
       <span
-        className={`${styles.pollStatusBadge} ${
+        className={`${styles.metaBadge} ${
           safeOpinion.status === "active"
             ? styles.pollStatusActive
             : styles.pollStatusInactive
@@ -385,10 +385,10 @@ export default function OpinionDetailPanel({
         {opinionStatus.label}
       </span>
       {opinionFormatLabel ? (
-        <span className={styles.pollStatusDetail}>{opinionFormatLabel}</span>
+        <span className={styles.metaDetail}>{opinionFormatLabel}</span>
       ) : null}
       {statusDetailLabel ? (
-        <span className={styles.pollStatusDetail}>{statusDetailLabel}</span>
+        <span className={styles.metaDetail}>{statusDetailLabel}</span>
       ) : null}
     </div>
   );

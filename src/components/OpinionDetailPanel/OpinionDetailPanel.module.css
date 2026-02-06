@@ -412,13 +412,13 @@
   flex-wrap: wrap;
 }
 
-.pollStatusRow {
+.metaRowSecondary {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.pollStatusBadge {
+.metaBadge {
   display: inline-flex;
   align-items: center;
   padding: 2px 10px;
@@ -438,7 +438,7 @@
   color: #475569;
 }
 
-.pollStatusDetail {
+.metaDetail {
   font-size: 0.9rem;
   color: var(--muted-text, #64748b);
   font-weight: 500;
