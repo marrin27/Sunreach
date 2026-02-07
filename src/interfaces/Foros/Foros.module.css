@@ -317,6 +317,25 @@
   text-overflow: ellipsis;
 }
 
+.forumAuxMeta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  color: var(--muted-text);
+  font-size: 0.9rem;
+}
+
+.forumAuxMetaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.forumAuxMetaItem i {
+  color: rgba(15, 23, 42, 0.55);
+}
+
 .memberAvatars {
   display: flex;
   align-items: center;

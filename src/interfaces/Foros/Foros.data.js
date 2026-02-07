@@ -301,6 +301,7 @@ const hydrateForum = (forum) => {
   return {
     ...forum,
     rules,
+    createdAt: forum.createdAt ?? "2024-01-15T09:00:00.000Z",
     createdBy: createdByProfile,
     members: forum.members.map(hydrateForumMember),
   };
@@ -475,4 +476,15 @@ export const getForoOpinionItems = (forumId) => {
 export const getForoRules = (forumId) => {
   const forum = getForoById(forumId);
   return Array.isArray(forum?.rules) ? forum.rules.slice(0, MAX_FORUM_RULES) : [];
+};
+
+
+export const getForosByMemberHandle = (handle) => {
+  if (!handle) {
+    return [];
+  }
+
+  return Array.from(FOROS_INDEX.values()).filter((forum) =>
+    forum.members.some((member) => member.handle === handle)
+  );
 };

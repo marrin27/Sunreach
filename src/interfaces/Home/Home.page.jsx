@@ -38,6 +38,7 @@ import {
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import { LIMITS } from "../../shared/config/constants";
 import {
+  getForosByMemberHandle,
   publishForoDraftOpinion,
   publishForoDraftPublication,
 } from "../Foros/Foros.data";
@@ -248,6 +249,15 @@ export default function HomePage({
   const activeSubscription = useMemo(
     () => subscriptions.find((item) => item.id === activeSubscriptionId) ?? null,
     [subscriptions, activeSubscriptionId]
+  );
+
+  const availableForumTargets = useMemo(
+    () =>
+      getForosByMemberHandle(CURRENT_USER.handle).map((forum) => ({
+        id: forum.id,
+        title: forum.title,
+      })),
+    []
   );
 
   const timelinePosts = useMemo(() => {
@@ -469,7 +479,9 @@ export default function HomePage({
 
   const handlePublishNews = async (payload) => {
     const forumVisibility = payload?.forumVisibility ?? null;
-    const forumId = forumVisibility?.forumId ?? null;
+    const targetForumIds = Array.isArray(forumVisibility?.forumIds)
+      ? forumVisibility.forumIds.filter(Boolean)
+      : [];
     const publishOnlyInForum = forumVisibility?.onlyInForum === true;
 
     if (payload?.mode === "opinion") {
@@ -498,11 +510,13 @@ export default function HomePage({
         links: payload?.links ?? [],
       };
 
-      if (forumId) {
-        publishForoDraftOpinion({
-          forumId,
-          opinion: createdOpinion,
-          forumOnly: publishOnlyInForum,
+      if (targetForumIds.length) {
+        targetForumIds.forEach((forumId) => {
+          publishForoDraftOpinion({
+            forumId,
+            opinion: createdOpinion,
+            forumOnly: publishOnlyInForum,
+          });
         });
         window.dispatchEvent(new CustomEvent("foro-content-published"));
       }
@@ -512,11 +526,13 @@ export default function HomePage({
 
     const newPost = await createPost(payload);
 
-    if (forumId) {
-      publishForoDraftPublication({
-        forumId,
-        post: newPost,
-        forumOnly: publishOnlyInForum,
+    if (targetForumIds.length) {
+      targetForumIds.forEach((forumId) => {
+        publishForoDraftPublication({
+          forumId,
+          post: newPost,
+          forumOnly: publishOnlyInForum,
+        });
       });
       window.dispatchEvent(new CustomEvent("foro-content-published"));
     }
@@ -726,6 +742,7 @@ export default function HomePage({
       presetPost={activeComposerPreset}
       currentUser={CURRENT_USER}
       forumContext={composerForumContext}
+      availableForums={availableForumTargets}
     />
   );
 

@@ -77,6 +77,25 @@
   color: var(--secondary-color);
 }
 
+.detailMetaInfo {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  color: var(--muted-text);
+  font-size: 0.9rem;
+}
+
+.detailMetaInfoItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.detailMetaInfoItem i {
+  color: rgba(15, 23, 42, 0.55);
+}
+
 .memberAvatars {
   display: flex;
   align-items: center;

@@ -8,7 +8,7 @@ import { OpinionDetailPanel } from "../../../components/OpinionDetailPanel";
 import { PostList } from "../../../components/PostList";
 import { PostDetailPanel } from "../../../components/PostDetailPanel";
 import { FORUM_DETAIL_TABS } from "./ForumDetail.data";
-import { formatNumber } from "../../../shared/utils/date";
+import { formatAbsoluteTime, formatNumber } from "../../../shared/utils/date";
 import {
   CURRENT_PROFILE_HANDLE,
   normalizeProfileHandle,
@@ -249,13 +249,17 @@ export default function ForumDetailView({
             </span>{" "}
             miembros
           </span>
-          <span>
-            <span className={styles.detailStatValue}>
-              {formatNumber(forum.discussionCount)}
-            </span>{" "}
-            opiniones
-          </span>
         </div>
+        <p className={styles.detailMetaInfo}>
+          <span className={styles.detailMetaInfoItem}>
+            <i className="fa-regular fa-calendar" aria-hidden="true"></i>
+            {formatAbsoluteTime(forum.createdAt)}
+          </span>
+          <span className={styles.detailMetaInfoItem}>
+            <i className="fa-solid fa-at" aria-hidden="true"></i>
+            {forum.createdBy?.handle}
+          </span>
+        </p>
         <div
           className={styles.memberAvatars}
           role="group"

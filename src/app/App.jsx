@@ -913,6 +913,7 @@ export default function App() {
         initialActiveTab={profileViewState.activeTab ?? "posts"}
         onRememberState={rememberProfileState ?? undefined}
         onCloseProfile={handleCloseProfile}
+        showProfileBackButton={Boolean(profileReturnInfo)}
       />
     );
   }

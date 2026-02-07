@@ -38,6 +38,7 @@ export default function NewsComposerModal({
   presetPost,
   currentUser,
   forumContext = null,
+  availableForums = [],
 }) {
   const pollOptionLimit = 5;
   const { showFeedback } = useFeedback();
@@ -50,6 +51,7 @@ export default function NewsComposerModal({
   const [pollAllowsMultiple, setPollAllowsMultiple] = useState(false);
   const [pollError, setPollError] = useState("");
   const [publishOnlyInForum, setPublishOnlyInForum] = useState(false);
+  const [selectedForumIds, setSelectedForumIds] = useState([]);
   const [isOpinionTypeListOpen, setIsOpinionTypeListOpen] = useState(false);
   const [opinionTypeListStyle, setOpinionTypeListStyle] = useState(null);
   const opinionTypeButtonRef = useRef(null);
@@ -71,6 +73,9 @@ export default function NewsComposerModal({
       setPollAllowsMultiple(false);
       setPollError("");
       setPublishOnlyInForum(false);
+      setSelectedForumIds(() =>
+        forumContext?.forumId ? [forumContext.forumId] : []
+      );
       setIsOpinionTypeListOpen(false);
       setCropModalState(null);
 
@@ -84,7 +89,7 @@ export default function NewsComposerModal({
         composerTextareaRef.current.style.height = "";
       }
     },
-    []
+    [forumContext?.forumId]
   );
 
   const opinionTypeOptions = useMemo(
@@ -653,12 +658,13 @@ export default function NewsComposerModal({
         crop: item.crop ?? null,
       })),
       links: composerDraft.linkItems.map((item) => item.url),
-      forumVisibility: forumContext?.forumId
-        ? {
-            forumId: forumContext.forumId,
-            onlyInForum: publishOnlyInForum,
-          }
-        : null,
+      forumVisibility:
+        selectedForumIds.length > 0
+          ? {
+              forumIds: selectedForumIds,
+              onlyInForum: publishOnlyInForum,
+            }
+          : null,
       pages: composerDraft.pages.map((page, index) => {
         const { limitedMediaItems: pageMediaItems } = evaluateComposerEntry(page);
         const pageTopic = page.topicValue.trim();
@@ -962,6 +968,20 @@ export default function NewsComposerModal({
     );
   };
 
+  const hasAvailableForums = Array.isArray(availableForums) && availableForums.length > 0;
+
+  const handleToggleForumTarget = (forumId) => {
+    if (!forumId) {
+      return;
+    }
+
+    setSelectedForumIds((previous) =>
+      previous.includes(forumId)
+        ? previous.filter((id) => id !== forumId)
+        : [...previous, forumId]
+    );
+  };
+
   const composerForm = (
     <form className={composerClassNames.join(" ")} onSubmit={handleModalSubmit}>
       <div className={styles.composerBody}>
@@ -969,39 +989,55 @@ export default function NewsComposerModal({
           {currentUser?.initials ?? "TU"}
         </span>
         <div className={styles.composerFields}>
-          <div className={styles.composerModes}>
-            <button
-              type="button"
-              className={`${styles.composerModeButton} ${
-                composerMode === "noticia" ? styles.composerModeButtonActive : ""
-              }`.trim()}
-              onClick={() => setComposerMode("noticia")}
-              aria-pressed={composerMode === "noticia"}
-            >
-              <i className="fa-regular fa-newspaper" aria-hidden="true"></i>
-              <span>Noticia</span>
-            </button>
-            <button
-              type="button"
-              className={`${styles.composerModeButton} ${
-                composerMode === "opinion" ? styles.composerModeButtonActive : ""
-              }`.trim()}
-              onClick={() => setComposerMode("opinion")}
-              aria-pressed={composerMode === "opinion"}
-            >
-              <i className="fa-regular fa-comment-dots" aria-hidden="true"></i>
-              <span>Opinión</span>
-            </button>
+          <div className={styles.composerModesRow}>
+            <div className={styles.composerModes}>
+              <button
+                type="button"
+                className={`${styles.composerModeButton} ${
+                  composerMode === "noticia" ? styles.composerModeButtonActive : ""
+                }`.trim()}
+                onClick={() => setComposerMode("noticia")}
+                aria-pressed={composerMode === "noticia"}
+              >
+                <i className="fa-regular fa-newspaper" aria-hidden="true"></i>
+                <span>Noticia</span>
+              </button>
+              <button
+                type="button"
+                className={`${styles.composerModeButton} ${
+                  composerMode === "opinion" ? styles.composerModeButtonActive : ""
+                }`.trim()}
+                onClick={() => setComposerMode("opinion")}
+                aria-pressed={composerMode === "opinion"}
+              >
+                <i className="fa-regular fa-comment-dots" aria-hidden="true"></i>
+                <span>Opinión</span>
+              </button>
+            </div>
+            {hasAvailableForums ? (
+              <label className={styles.composerForumOnlyToggle}>
+                <input
+                  type="checkbox"
+                  checked={publishOnlyInForum}
+                  onChange={(event) => setPublishOnlyInForum(event.target.checked)}
+                />
+                <span>Publicar solo en foro</span>
+              </label>
+            ) : null}
           </div>
-          {forumContext?.forumId ? (
-            <label className={styles.composerForumOnlyToggle}>
-              <input
-                type="checkbox"
-                checked={publishOnlyInForum}
-                onChange={(event) => setPublishOnlyInForum(event.target.checked)}
-              />
-              <span>Publicar solo en foro</span>
-            </label>
+          {hasAvailableForums ? (
+            <div className={styles.composerForumTargets}>
+              {availableForums.map((forum) => (
+                <label key={forum.id} className={styles.composerForumTargetItem}>
+                  <input
+                    type="checkbox"
+                    checked={selectedForumIds.includes(forum.id)}
+                    onChange={() => handleToggleForumTarget(forum.id)}
+                  />
+                  <span>{forum.title}</span>
+                </label>
+              ))}
+            </div>
           ) : null}
           {composerEntries.map(({ entry, pageIndex }) => {
             const isActive = composerDraft.activePageIndex === pageIndex;
