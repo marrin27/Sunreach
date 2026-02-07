@@ -239,6 +239,22 @@ const FOROS_BASE = [
   },
 ];
 
+
+const MAX_FORUM_RULES = 10;
+
+const buildForumRules = (forumTitle) => {
+  const normalizedTitle = forumTitle ?? "el foro";
+  return [
+    `Publica contenido verificable y relacionado con ${normalizedTitle.toLowerCase()}.`,
+    "Usa un lenguaje respetuoso en opiniones y respuestas.",
+    "Evita duplicados; añade contexto nuevo antes de publicar.",
+    "No compartas datos personales ni información sensible.",
+    "Incluye fuentes cuando afirmes cifras o hechos relevantes.",
+    "No utilices títulos engañosos ni fuera de contexto.",
+    "Señala claramente cuando una publicación sea actualización de otra.",
+  ].slice(0, MAX_FORUM_RULES);
+};
+
 const FOROS_BY_TAB = {
   "para-ti": [
     "foro-alertas-urbanas",
@@ -280,8 +296,11 @@ const hydrateForumMember = (member) => {
 
 const hydrateForum = (forum) => {
   const createdByProfile = getProfileByHandle(forum.createdBy);
+  const rawRules = Array.isArray(forum.rules) ? forum.rules : buildForumRules(forum.title);
+  const rules = rawRules.filter(Boolean).slice(0, MAX_FORUM_RULES);
   return {
     ...forum,
+    rules,
     createdBy: createdByProfile,
     members: forum.members.map(hydrateForumMember),
   };
@@ -450,4 +469,10 @@ export const getForoNewsItems = (forumId) => {
 export const getForoOpinionItems = (forumId) => {
   const opinions = getForoOpinions(forumId);
   return buildForoOpinionItems(forumId, opinions);
+};
+
+
+export const getForoRules = (forumId) => {
+  const forum = getForoById(forumId);
+  return Array.isArray(forum?.rules) ? forum.rules.slice(0, MAX_FORUM_RULES) : [];
 };
