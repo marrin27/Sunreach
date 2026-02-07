@@ -160,11 +160,13 @@ margin: 0 0 16px 0;
 }
 
 .personName {
+  composes: compactDisplayName from "../../../shared/styles/PostOpinionHeaderBody.module.css";
   font-weight: 700;
   color: var(--primary-color);
 }
 
 .personHandle {
+  composes: compactHandle from "../../../shared/styles/PostOpinionHeaderBody.module.css";
   font-size: 0.95rem;
   color: var(--muted-text);
 }

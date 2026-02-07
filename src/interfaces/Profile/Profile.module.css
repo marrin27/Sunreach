@@ -310,6 +310,7 @@
 }
 
 .profileHandle {
+  composes: compactHandle from "../../shared/styles/PostOpinionHeaderBody.module.css";
   color: var(--muted-text, #657786);
   font-size: 0.96rem;
 }
@@ -889,6 +890,7 @@
 }
 
 .recommendedName {
+  composes: compactDisplayName from "../../shared/styles/PostOpinionHeaderBody.module.css";
   font-weight: 600;
   color: #0f172a;
   overflow: hidden;
@@ -897,6 +899,7 @@
 }
 
 .recommendedHandle {
+  composes: compactHandle from "../../shared/styles/PostOpinionHeaderBody.module.css";
   color: var(--muted-text, #657786);
   font-size: 0.92rem;
 }
