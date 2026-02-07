@@ -18,7 +18,7 @@ import { exploreTabs, getExploreParaTiTopTrends } from "../../shared/data/explor
 import {
   FOROS_FEATURED_SOURCES,
   getForoById,
-  getForoOpinions,
+  getForoOpinionItems,
   getForoNewsItems,
   getForosForTab,
 } from "./Foros.data";
@@ -57,6 +57,7 @@ export default function ForosPage({
   const [activeForumId, setActiveForumId] = useState(initialActiveForumId);
   const [selectedOpinionId, setSelectedOpinionId] = useState(initialSelectedOpinionId);
   const [selectedNewsId, setSelectedNewsId] = useState(initialSelectedNewsId);
+  const [, setForumContentVersion] = useState(0);
 
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const featuredSources = useMemo(() => FOROS_FEATURED_SOURCES, []);
@@ -74,20 +75,25 @@ export default function ForosPage({
     });
   }, [forumsForTab, searchValue]);
   const activeForum = useMemo(() => getForoById(activeForumId), [activeForumId]);
-  const activeForumOpinions = useMemo(
-    () => getForoOpinions(activeForumId),
-    [activeForumId]
-  );
-  const activeForumNews = useMemo(
-    () => getForoNewsItems(activeForumId),
-    [activeForumId]
-  );
+  const activeForumOpinionItems = getForoOpinionItems(activeForumId);
+  const activeForumNews = getForoNewsItems(activeForumId);
 
   useEffect(() => {
     if (activeForumId && !activeForum) {
       setActiveForumId(null);
     }
   }, [activeForum, activeForumId]);
+
+  useEffect(() => {
+    const handleForumContentPublished = () => {
+      setForumContentVersion((current) => current + 1);
+    };
+
+    window.addEventListener("foro-content-published", handleForumContentPublished);
+    return () => {
+      window.removeEventListener("foro-content-published", handleForumContentPublished);
+    };
+  }, []);
 
   useLayoutEffect(() => {
     const node = scrollContainerRef.current;
@@ -193,6 +199,7 @@ export default function ForosPage({
       originView: "foros",
       originSection: "Foros",
       stateSnapshot: snapshot,
+      forumId: activeForumId,
     });
   };
 
@@ -317,7 +324,7 @@ export default function ForosPage({
                 {activeForum ? (
                   <ForumDetailView
                     forum={activeForum}
-                    opinions={activeForumOpinions}
+                    opinionItems={activeForumOpinionItems}
                     newsItems={activeForumNews}
                     onBack={handleCloseForumDetail}
                     onOpenProfile={handleOpenProfile}

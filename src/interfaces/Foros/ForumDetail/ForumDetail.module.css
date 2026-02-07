@@ -262,6 +262,7 @@
 }
 
 .memberName {
+  composes: compactDisplayName from "../../../shared/styles/PostOpinionHeaderBody.module.css";
   font-weight: 600;
   font-size: 0.9rem;
 }
@@ -272,6 +273,7 @@
 }
 
 .memberHandle {
+  composes: compactHandle from "../../../shared/styles/PostOpinionHeaderBody.module.css";
   font-size: 0.85rem;
   color: var(--muted-text);
 }
@@ -285,4 +287,16 @@
     padding-left: 0;
     padding-right: 0;
   }
+}
+
+
+.newsItemButton[data-restricted="true"] .newsItem {
+  opacity: 0.88;
+}
+
+.accessNotice {
+  margin: 0;
+  padding: 18px 20px;
+  color: var(--muted-text);
+  font-size: 0.92rem;
 }
