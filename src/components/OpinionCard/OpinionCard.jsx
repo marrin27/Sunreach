@@ -94,6 +94,10 @@ export default function OpinionCard({
     participantCount: opinion.participantCount,
   });
   const opinionFormatLabel = formatOpinionFormat(opinion.format);
+  const specialFormatMetaLabel =
+    opinion.format && opinion.format !== "default" && opinionFormatLabel
+      ? `Formato: ${opinionFormatLabel}`
+      : "";
   const relativeTimeLabel = formatPostRelativeTimeLabel(opinion.postedAt);
   const primaryMedia = mediaItems[0]
     ? {
@@ -347,7 +351,9 @@ export default function OpinionCard({
             >
               {status.label}
             </span>
-            {opinionFormatLabel ? <span className={styles.metaDetail}>{opinionFormatLabel}</span> : null}
+            {specialFormatMetaLabel ? (
+              <span className={styles.metaDetail}>{specialFormatMetaLabel}</span>
+            ) : null}
             {pollInfoLabel ? (
               <span className={styles.metaDetail}>{pollInfoLabel}</span>
             ) : amaStatusDetail ? (

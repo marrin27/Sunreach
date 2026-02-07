@@ -73,6 +73,7 @@ export default function App() {
   // Permite devolver a la persona usuaria a la vista desde la que abrió el
   // modal global del compositor una vez que lo cierra.
   const [composerReturnInfo, setComposerReturnInfo] = useState(null);
+  const [composerForumContext, setComposerForumContext] = useState(null);
   // Mantiene el destino al que debe regresar la navegación cuando la persona
   // usuaria cierra un perfil. Se almacena la sección de procedencia para
   // restaurar correctamente el estado recordado.
@@ -133,6 +134,7 @@ export default function App() {
       setProfileFallbackData(null);
       setPendingSearchQuery(null);
       setComposerReturnInfo(null);
+      setComposerForumContext(null);
     }
   }, [isAuthenticated]);
 
@@ -153,6 +155,7 @@ export default function App() {
     setPendingSearchQuery(null);
     setViewStateRegistry({});
     setComposerReturnInfo(null);
+    setComposerForumContext(null);
   };
 
   const handleComposerIntentHandled = useCallback(() => {
@@ -171,6 +174,7 @@ export default function App() {
       setProfileFallbackData(getProfileByHandle(normalizedCurrent));
       setProfileReturnInfo(null);
       setComposerReturnInfo(null);
+      setComposerForumContext(null);
       return;
     }
 
@@ -180,6 +184,7 @@ export default function App() {
     setProfileFallbackData(null);
     setProfileReturnInfo(null);
     setComposerReturnInfo(null);
+    setComposerForumContext(null);
   };
 
   const handleRequestAddNews = useCallback(
@@ -193,6 +198,7 @@ export default function App() {
         originTrendId,
         searchQuery,
         presetPost,
+        forumId,
       } = options ?? {};
 
       if (originView && stateSnapshot) {
@@ -242,9 +248,11 @@ export default function App() {
         });
       } else {
         setComposerReturnInfo(null);
+        setComposerForumContext(null);
       }
 
       setComposerPresetPost(presetPost ?? null);
+      setComposerForumContext(forumId ? { forumId } : null);
       setPendingComposer(true);
     },
     [activeSection, activeProfileHandle, activeTrendId, rememberViewState]
@@ -253,6 +261,8 @@ export default function App() {
   const handleComposerClosed = useCallback(
     (options = {}) => {
       if (!composerReturnInfo) {
+        setComposerForumContext(null);
+        setComposerPresetPost(null);
         return;
       }
 
@@ -260,6 +270,7 @@ export default function App() {
         composerReturnInfo;
 
       setComposerReturnInfo(null);
+      setComposerForumContext(null);
       setComposerPresetPost(null);
 
       if (section === "Perfil" && profileHandle) {
@@ -788,6 +799,7 @@ export default function App() {
       initialScrollTop={homeViewState.scrollTop ?? 0}
       initialSelectedPostId={homeViewState.selectedPostId ?? null}
       onRememberState={rememberHomeStateHandler}
+      composerForumContext={composerForumContext}
     />
   );
 
@@ -919,6 +931,7 @@ export default function App() {
           initialScrollTop={homeViewState.scrollTop ?? 0}
           initialSelectedPostId={homeViewState.selectedPostId ?? null}
           onRememberState={rememberHomeStateHandler}
+          composerForumContext={composerForumContext}
           renderOnlyComposer
         />
       ) : null}
