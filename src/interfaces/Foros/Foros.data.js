@@ -1,4 +1,5 @@
 import { getProfileByHandle } from "../../shared/data/profiles";
+import { formatRelativeTime } from "../../shared/utils/date";
 import { getOpinionsByForumId } from "../../shared/data/opinions";
 
 const FOROS_BASE = [
@@ -324,7 +325,40 @@ export const getForoById = (forumId) => {
   return FOROS_INDEX.get(forumId) ?? null;
 };
 
-export const getForoOpinions = (forumId) => getOpinionsByForumId(forumId);
+const FORO_DRAFT_PUBLICATIONS = [];
+const FORO_DRAFT_OPINIONS = [];
+
+const sortByPostedAtDesc = (a, b) =>
+  new Date(b.postedAt).getTime() - new Date(a.postedAt).getTime();
+
+const annotateRelativeDate = (postedAt) => formatRelativeTime(postedAt) || "";
+
+export const publishForoDraftPublication = ({ forumId, post, forumOnly = false } = {}) => {
+  if (!forumId || !post?.id) {
+    return null;
+  }
+
+  const entry = { ...post, forumId, forumOnly: Boolean(forumOnly) };
+  FORO_DRAFT_PUBLICATIONS.unshift(entry);
+  return entry;
+};
+
+export const publishForoDraftOpinion = ({ forumId, opinion, forumOnly = false } = {}) => {
+  if (!forumId || !opinion?.id) {
+    return null;
+  }
+
+  const entry = { ...opinion, forumId, forumOnly: Boolean(forumOnly) };
+  FORO_DRAFT_OPINIONS.unshift(entry);
+  return entry;
+};
+
+export const getForoOpinions = (forumId) => {
+  const baseOpinions = getOpinionsByForumId(forumId);
+  const draftOpinions = FORO_DRAFT_OPINIONS.filter((entry) => entry.forumId === forumId);
+
+  return [...draftOpinions, ...baseOpinions].sort(sortByPostedAtDesc);
+};
 
 export const getForoPublications = (forumId) => {
   const forum = getForoById(forumId);
@@ -345,9 +379,14 @@ export const getForoPublications = (forumId) => {
     });
   });
 
-  return Array.from(publicationsIndex.values()).sort(
-    (a, b) => new Date(b.postedAt).getTime() - new Date(a.postedAt).getTime()
-  );
+  FORO_DRAFT_PUBLICATIONS.filter((entry) => entry.forumId === forumId).forEach((entry) => {
+    if (!entry?.id || publicationsIndex.has(entry.id)) {
+      return;
+    }
+    publicationsIndex.set(entry.id, entry);
+  });
+
+  return Array.from(publicationsIndex.values()).sort(sortByPostedAtDesc);
 };
 
 const FORO_NEWS_GROUP_SIZE = 2;
@@ -370,6 +409,33 @@ const buildForoNewsItems = (forumId, publications = []) => {
       title: headline,
       posts,
       postCount: posts.length,
+      relativeDateLabel: annotateRelativeDate(posts[0]?.postedAt),
+      forumOnly: posts.every((post) => post.forumOnly),
+    });
+  }
+
+  return items;
+};
+
+const buildForoOpinionItems = (forumId, opinions = []) => {
+  if (!forumId || opinions.length === 0) {
+    return [];
+  }
+
+  const items = [];
+  for (let index = 0; index < opinions.length; index += FORO_NEWS_GROUP_SIZE) {
+    const groupedOpinions = opinions.slice(index, index + FORO_NEWS_GROUP_SIZE);
+    if (!groupedOpinions.length) {
+      continue;
+    }
+
+    items.push({
+      id: `${forumId}-opinion-${index + 1}`,
+      title: groupedOpinions[0]?.context ?? "",
+      opinions: groupedOpinions,
+      opinionCount: groupedOpinions.length,
+      relativeDateLabel: annotateRelativeDate(groupedOpinions[0]?.postedAt),
+      forumOnly: groupedOpinions.every((opinion) => opinion.forumOnly),
     });
   }
 
@@ -379,4 +445,9 @@ const buildForoNewsItems = (forumId, publications = []) => {
 export const getForoNewsItems = (forumId) => {
   const publications = getForoPublications(forumId);
   return buildForoNewsItems(forumId, publications);
+};
+
+export const getForoOpinionItems = (forumId) => {
+  const opinions = getForoOpinions(forumId);
+  return buildForoOpinionItems(forumId, opinions);
 };

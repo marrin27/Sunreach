@@ -37,6 +37,7 @@ export default function NewsComposerModal({
   onPublish,
   presetPost,
   currentUser,
+  forumContext = null,
 }) {
   const pollOptionLimit = 5;
   const { showFeedback } = useFeedback();
@@ -48,6 +49,7 @@ export default function NewsComposerModal({
   const [pollDurationDays, setPollDurationDays] = useState(3);
   const [pollAllowsMultiple, setPollAllowsMultiple] = useState(false);
   const [pollError, setPollError] = useState("");
+  const [publishOnlyInForum, setPublishOnlyInForum] = useState(false);
   const [isOpinionTypeListOpen, setIsOpinionTypeListOpen] = useState(false);
   const [opinionTypeListStyle, setOpinionTypeListStyle] = useState(null);
   const opinionTypeButtonRef = useRef(null);
@@ -68,6 +70,7 @@ export default function NewsComposerModal({
       setPollDurationDays(3);
       setPollAllowsMultiple(false);
       setPollError("");
+      setPublishOnlyInForum(false);
       setIsOpinionTypeListOpen(false);
       setCropModalState(null);
 
@@ -650,6 +653,12 @@ export default function NewsComposerModal({
         crop: item.crop ?? null,
       })),
       links: composerDraft.linkItems.map((item) => item.url),
+      forumVisibility: forumContext?.forumId
+        ? {
+            forumId: forumContext.forumId,
+            onlyInForum: publishOnlyInForum,
+          }
+        : null,
       pages: composerDraft.pages.map((page, index) => {
         const { limitedMediaItems: pageMediaItems } = evaluateComposerEntry(page);
         const pageTopic = page.topicValue.trim();
@@ -984,6 +993,16 @@ export default function NewsComposerModal({
               <span>Opinión</span>
             </button>
           </div>
+          {forumContext?.forumId ? (
+            <label className={styles.composerForumOnlyToggle}>
+              <input
+                type="checkbox"
+                checked={publishOnlyInForum}
+                onChange={(event) => setPublishOnlyInForum(event.target.checked)}
+              />
+              <span>Publicar solo en foro</span>
+            </label>
+          ) : null}
           {composerEntries.map(({ entry, pageIndex }) => {
             const isActive = composerDraft.activePageIndex === pageIndex;
             const { limitedMediaItems } = evaluateComposerEntry(entry);
