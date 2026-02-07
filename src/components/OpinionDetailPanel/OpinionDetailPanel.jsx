@@ -95,6 +95,10 @@ export default function OpinionDetailPanel({
     participantCount: safeOpinion.participantCount,
   });
   const opinionFormatLabel = formatOpinionFormat(safeOpinion.format);
+  const specialFormatMetaLabel =
+    safeOpinion.format && safeOpinion.format !== "default" && opinionFormatLabel
+      ? `Formato: ${opinionFormatLabel}`
+      : "";
   const isOpinionAuthor = useMemo(() => {
     const createdHandle = normalizeProfileHandle(
       createdByProfile.handle ?? safeOpinion.handle
@@ -384,8 +388,8 @@ export default function OpinionDetailPanel({
       >
         {opinionStatus.label}
       </span>
-      {opinionFormatLabel ? (
-        <span className={styles.metaDetail}>{opinionFormatLabel}</span>
+      {specialFormatMetaLabel ? (
+        <span className={styles.metaDetail}>{specialFormatMetaLabel}</span>
       ) : null}
       {statusDetailLabel ? (
         <span className={styles.metaDetail}>{statusDetailLabel}</span>

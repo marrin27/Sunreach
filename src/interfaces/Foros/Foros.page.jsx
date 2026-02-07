@@ -18,13 +18,14 @@ import { exploreTabs, getExploreParaTiTopTrends } from "../../shared/data/explor
 import {
   FOROS_FEATURED_SOURCES,
   getForoById,
-  getForoOpinions,
+  getForoOpinionItems,
   getForoNewsItems,
+  getForoRules,
   getForosForTab,
 } from "./Foros.data";
 import { LIMITS } from "../../shared/config/constants";
 import { getProfileByHandle } from "../../shared/data/profiles";
-import { formatNumber } from "../../shared/utils/date";
+import { formatAbsoluteTime, formatNumber } from "../../shared/utils/date";
 import ForumDetailView from "./ForumDetail";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 
@@ -57,6 +58,8 @@ export default function ForosPage({
   const [activeForumId, setActiveForumId] = useState(initialActiveForumId);
   const [selectedOpinionId, setSelectedOpinionId] = useState(initialSelectedOpinionId);
   const [selectedNewsId, setSelectedNewsId] = useState(initialSelectedNewsId);
+  const [showForumRulesView, setShowForumRulesView] = useState(false);
+  const [, setForumContentVersion] = useState(0);
 
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const featuredSources = useMemo(() => FOROS_FEATURED_SOURCES, []);
@@ -74,20 +77,29 @@ export default function ForosPage({
     });
   }, [forumsForTab, searchValue]);
   const activeForum = useMemo(() => getForoById(activeForumId), [activeForumId]);
-  const activeForumOpinions = useMemo(
-    () => getForoOpinions(activeForumId),
-    [activeForumId]
-  );
-  const activeForumNews = useMemo(
-    () => getForoNewsItems(activeForumId),
-    [activeForumId]
-  );
+  const activeForumOpinionItems = getForoOpinionItems(activeForumId);
+  const activeForumNews = getForoNewsItems(activeForumId);
+  const rulesForum = activeForum ?? filteredForums[0] ?? forumsForTab[0] ?? null;
+  const rulesForumRules = getForoRules(rulesForum?.id);
+  const previewForumRules = rulesForumRules.slice(0, 5);
 
   useEffect(() => {
     if (activeForumId && !activeForum) {
       setActiveForumId(null);
     }
   }, [activeForum, activeForumId]);
+
+
+  useEffect(() => {
+    const handleForumContentPublished = () => {
+      setForumContentVersion((current) => current + 1);
+    };
+
+    window.addEventListener("foro-content-published", handleForumContentPublished);
+    return () => {
+      window.removeEventListener("foro-content-published", handleForumContentPublished);
+    };
+  }, []);
 
   useLayoutEffect(() => {
     const node = scrollContainerRef.current;
@@ -193,6 +205,7 @@ export default function ForosPage({
       originView: "foros",
       originSection: "Foros",
       stateSnapshot: snapshot,
+      forumId: activeForumId,
     });
   };
 
@@ -255,11 +268,36 @@ export default function ForosPage({
     setActiveForumId(null);
     setSelectedOpinionId(null);
     setSelectedNewsId(null);
+    setShowForumRulesView(false);
     rememberForosState({
       activeForumId: null,
       selectedOpinionId: null,
       selectedNewsId: null,
     });
+  };
+
+  const handleOpenForumRulesView = (forumId = null) => {
+    const targetForumId = forumId ?? activeForum?.id;
+    if (!targetForumId) {
+      return;
+    }
+
+    if (targetForumId !== activeForumId) {
+      setActiveForumId(targetForumId);
+      setSelectedOpinionId(null);
+      setSelectedNewsId(null);
+      rememberForosState({
+        activeForumId: targetForumId,
+        selectedOpinionId: null,
+        selectedNewsId: null,
+      });
+    }
+
+    setShowForumRulesView(true);
+  };
+
+  const handleCloseForumRulesView = () => {
+    setShowForumRulesView(false);
   };
 
   const handleSelectOpinion = (opinion) => {
@@ -314,21 +352,44 @@ export default function ForosPage({
           <div className={threeColumnStyles.threeColumnMain}>
             <section className={styles.forosFeed} aria-label="Foros">
               <div className={styles.scrollArea}>
-                {activeForum ? (
-                  <ForumDetailView
-                    forum={activeForum}
-                    opinions={activeForumOpinions}
-                    newsItems={activeForumNews}
-                    onBack={handleCloseForumDetail}
-                    onOpenProfile={handleOpenProfile}
-                    selectedOpinionId={selectedOpinionId}
-                    selectedNewsId={selectedNewsId}
-                    onSelectOpinion={handleSelectOpinion}
-                    onCloseOpinionDetail={handleCloseOpinionDetail}
-                    onSelectNews={handleSelectNews}
-                    onCloseNewsDetail={handleCloseNewsDetail}
-                    visibilityRootRef={scrollContainerRef}
-                  />
+                {showForumRulesView && rulesForum ? (
+                    <section className={styles.forumRulesView} aria-label={`Normas de ${rulesForum?.title ?? "Foro"}`}>
+                      <header className={styles.forumRulesHeader}>
+                        <div className={styles.forumRulesHeaderRow}>
+                          <button
+                            type="button"
+                            className={styles.forumRulesBackButton}
+                            onClick={handleCloseForumRulesView}
+                            aria-label="Volver al foro"
+                          >
+                            <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                          </button>
+                          <div className={styles.forumRulesHeaderMeta}>
+                            <span className={styles.forumRulesHeaderTitle}>{rulesForum?.title ?? ""}</span>
+                          </div>
+                        </div>
+                      </header>
+                      <ol className={styles.forumRulesFullList}>
+                        {rulesForumRules.map((rule, index) => (
+                          <li key={`${rulesForum.id}-rule-full-${index}`}>{rule}</li>
+                        ))}
+                      </ol>
+                    </section>
+                  ) : activeForum ? (
+                    <ForumDetailView
+                      forum={activeForum}
+                      opinionItems={activeForumOpinionItems}
+                      newsItems={activeForumNews}
+                      onBack={handleCloseForumDetail}
+                      onOpenProfile={handleOpenProfile}
+                      selectedOpinionId={selectedOpinionId}
+                      selectedNewsId={selectedNewsId}
+                      onSelectOpinion={handleSelectOpinion}
+                      onCloseOpinionDetail={handleCloseOpinionDetail}
+                      onSelectNews={handleSelectNews}
+                      onCloseNewsDetail={handleCloseNewsDetail}
+                      visibilityRootRef={scrollContainerRef}
+                    />
                 ) : (
                   <>
                     <div className={styles.stickyRegion}>
@@ -406,12 +467,20 @@ export default function ForosPage({
                                 <h3 className={styles.forumTitle}>{forum.title}</h3>
                                 <p className={styles.forumMeta}>
                                   {formatNumber(forum.memberCount)} miembros
-                                  {" · "}
-                                  {formatNumber(forum.discussionCount)} opiniones
                                 </p>
                               </div>
                             </div>
                             <p className={styles.forumDescription}>{forum.description}</p>
+                            <p className={styles.forumAuxMeta}>
+                              <span className={styles.forumAuxMetaItem}>
+                                <i className="fa-regular fa-calendar" aria-hidden="true"></i>
+                                {formatAbsoluteTime(forum.createdAt)}
+                              </span>
+                              <span className={styles.forumAuxMetaItem}>
+                                <i className="fa-solid fa-at" aria-hidden="true"></i>
+                                {forum.createdBy?.handle}
+                              </span>
+                            </p>
                           </button>
                           <div
                             className={styles.memberAvatars}
@@ -470,6 +539,30 @@ export default function ForosPage({
                 headerActionLabel="Ver todas las recomendaciones"
                 onItemClick={(item) => handleOpenProfile(item)}
               />
+              {rulesForum ? (
+                <section className={styles.forumRulesCard} aria-labelledby="foros-rules-title">
+                  <div className={styles.forumRulesCardHeader}>
+                    <h2 id="foros-rules-title" className={styles.forumRulesCardTitle}>
+                      Normas del foro
+                    </h2>
+                  </div>
+                  <ol className={styles.forumRulesList}>
+                    {previewForumRules.map((rule, index) => (
+                      <li key={`${rulesForum.id}-rule-${index}`}>{rule}</li>
+                    ))}
+                  </ol>
+                  {rulesForumRules.length > 5 ? (
+                    <button
+                      type="button"
+                      className={styles.forumRulesCardAction}
+                      onClick={() => handleOpenForumRulesView(rulesForum.id)}
+                    >
+                      Ver más
+                    </button>
+                  ) : null}
+                </section>
+              ) : null}
+
             </div>
           </aside>
         </div>

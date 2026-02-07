@@ -150,6 +150,14 @@
   min-width: 0;
 }
 
+.composerModesRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 .composerModes {
   display: flex;
   flex-wrap: wrap;
@@ -1106,4 +1114,37 @@
 .cropConfirmButton:focus-visible {
   background-color: #1d4ed8;
   outline: none;
+}
+
+.composerForumOnlyToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.composerForumOnlyToggle input {
+  accent-color: #2563eb;
+}
+
+
+.composerForumTargets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.composerForumTargetItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.composerForumTargetItem input {
+  accent-color: #2563eb;
 }

@@ -38,6 +38,7 @@ import {
   normalizeProfileHandle,
 } from "../../shared/data/profiles";
 import { LIMITS } from "../../shared/config/constants";
+import { getForosByMemberHandle } from "../Foros/Foros.data";
 
 const MAX_PROFILE_TAGS = LIMITS.profileHighlightTagsMax; // Número máximo de coberturas destacadas permitidas.
 
@@ -93,6 +94,7 @@ export default function ProfilePage({
   onLogout,
   onOpenProfile,
   onCloseProfile,
+  showProfileBackButton = false,
   profileHandle,
   fallbackProfile,
   initialScrollTop = 0,
@@ -1086,6 +1088,13 @@ useEffect(() => {
     [savedLists]
   );
 
+  const forumMembershipCount = useMemo(() => {
+    if (!profile?.handle) {
+      return 0;
+    }
+    return getForosByMemberHandle(profile.handle).length;
+  }, [profile?.handle]);
+
   const profileLists = useMemo(() => {
     if (isOwnProfile) {
       return savedLists.filter((list) => list.createdBy?.isCurrentUser);
@@ -1395,7 +1404,7 @@ useEffect(() => {
               ) : (
                 <div className={styles.scrollArea}>
                   <header className={styles.profileHeaderBar}>
-                    {!isProfileNavActive && (
+                    {showProfileBackButton && (
                       <IconButton
                         className={styles.backButton}
                         icon="fa-solid fa-arrow-left"
@@ -1570,6 +1579,10 @@ useEffect(() => {
                             <li className={styles.metaItem}>
                               <i className="fa-regular fa-calendar" aria-hidden="true"></i>
                               <span>{profile.joined}</span>
+                            </li>
+                            <li className={styles.metaItem}>
+                              <i className="fa-solid fa-users" aria-hidden="true"></i>
+                              <span>en {forumMembershipCount} foro/s</span>
                             </li>
                           </ul>
                         </div>
