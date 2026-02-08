@@ -153,8 +153,8 @@
 .composerModesRow {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: flex-start;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
@@ -262,6 +262,62 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+
+.composerForumSelect {
+  margin-left: 2px;
+}
+
+.composerForumSelect .composerOpinionTypeButton {
+  min-width: 300px;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.composerForumButtonLabel {
+  font-size: 0.78rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.composerForumButtonValue {
+  color: #0f172a;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.composerForumList {
+  min-width: 340px;
+  max-width: 420px;
+}
+
+.composerForumOption {
+  border-radius: 12px;
+  padding: 6px 8px;
+  gap: 10px;
+}
+
+.composerForumOptionMedia {
+  width: 44px;
+  height: 28px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  object-fit: cover;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(148, 163, 184, 0.2);
+  color: #334155;
+}
+
+.composerForumOptionText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .composerOpinionTypeList {
@@ -473,8 +529,8 @@
 .composerEntryHeader {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: flex-start;
+  gap: 10px;
 }
 
 .composerEntryBadge {
