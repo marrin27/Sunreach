@@ -1112,31 +1112,9 @@ export default function NewsComposerModal({
                     </div>
                   ) : null}
                 </div>
-                <label className={styles.composerForumOnlyToggle}>
-                  <input
-                    type="checkbox"
-                    checked={publishOnlyInForum}
-                    onChange={(event) => setPublishOnlyInForum(event.target.checked)}
-                  />
-                  <span>Publicar solo en foro</span>
-                </label>
               </>
             ) : null}
           </div>
-          {hasAvailableForums ? (
-            <div className={styles.composerForumTargets}>
-              {availableForums.map((forum) => (
-                <label key={forum.id} className={styles.composerForumTargetItem}>
-                  <input
-                    type="checkbox"
-                    checked={selectedForumIds.includes(forum.id)}
-                    onChange={() => handleToggleForumTarget(forum.id)}
-                  />
-                  <span>{forum.title}</span>
-                </label>
-              ))}
-            </div>
-          ) : null}
           {composerEntries.map(({ entry, pageIndex }) => {
             const isActive = composerDraft.activePageIndex === pageIndex;
             const { limitedMediaItems } = evaluateComposerEntry(entry);
