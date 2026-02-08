@@ -38,7 +38,6 @@ import {
   normalizeProfileHandle,
 } from "../../shared/data/profiles";
 import { LIMITS } from "../../shared/config/constants";
-import { getForosByMemberHandle } from "../Foros/Foros.data";
 
 const MAX_PROFILE_TAGS = LIMITS.profileHighlightTagsMax; // Número máximo de coberturas destacadas permitidas.
 
@@ -1088,18 +1087,6 @@ useEffect(() => {
     [savedLists]
   );
 
-  const forumMembershipCount = useMemo(() => {
-    // 1) Preferimos el campo "oficial" del perfil (aunque hoy sea dummy)
-    //    para que el UI sea consistente y no dependa de recalcular relaciones.
-    if (typeof profile?.stats?.forumMemberships === "number") {
-      return profile.stats.forumMemberships;
-    }
-
-    // 2) Fallback: derivamos el número desde el dataset de foros.
-    if (!profile?.handle) return 0;
-    return getForosByMemberHandle(profile.handle).length;
-  }, [profile?.handle, profile?.stats?.forumMemberships]);
-
   const profileLists = useMemo(() => {
     if (isOwnProfile) {
       return savedLists.filter((list) => list.createdBy?.isCurrentUser);
@@ -1601,9 +1588,7 @@ useEffect(() => {
                             <span>{profile.stats?.followers === 1 ? "Seguidor" : "Seguidores"}</span>
                           </button>
                           <button type="button" className={styles.statButton}>
-                            <strong>{formatNumber(profile.stats?.forumMemberships ?? 0)}</strong>
-                             <span>{
-                              profile.stats?.forumMemberships ? "en 1 foro" : `en ${forumMembershipCount} foros`}</span>
+                             <span> En <strong>{formatNumber(profile.stats?.forumMemberships ?? 0)}</strong> Foros</span>
                           </button>
 
                              
