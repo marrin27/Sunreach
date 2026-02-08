@@ -37,6 +37,11 @@ import {
 } from "../../shared/data/profiles";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import { LIMITS } from "../../shared/config/constants";
+import {
+  getForosByMemberHandle,
+  publishForoDraftOpinion,
+  publishForoDraftPublication,
+} from "../Foros/Foros.data";
 
 
 function SubscriptionBar({
@@ -157,6 +162,7 @@ export default function HomePage({
   onSubmitGlobalSearch,
   renderOnlyComposer = false,
   composerPresetPost = null,
+  composerForumContext = null,
 } = {}) {
   const [postCollection, setPostCollection] = useState([]);
   const [isLoadingPosts, setIsLoadingPosts] = useState(true);
@@ -243,6 +249,15 @@ export default function HomePage({
   const activeSubscription = useMemo(
     () => subscriptions.find((item) => item.id === activeSubscriptionId) ?? null,
     [subscriptions, activeSubscriptionId]
+  );
+
+  const availableForumTargets = useMemo(
+    () =>
+      getForosByMemberHandle(CURRENT_USER.handle).map((forum) => ({
+        id: forum.id,
+        title: forum.title,
+      })),
+    []
   );
 
   const timelinePosts = useMemo(() => {
@@ -463,9 +478,70 @@ export default function HomePage({
   };
 
   const handlePublishNews = async (payload) => {
+    const forumVisibility = payload?.forumVisibility ?? null;
+    const targetForumIds = Array.isArray(forumVisibility?.forumIds)
+      ? forumVisibility.forumIds.filter(Boolean)
+      : [];
+    const publishOnlyInForum = forumVisibility?.onlyInForum === true;
+
+    if (payload?.mode === "opinion") {
+      const createdAt = new Date().toISOString();
+      const createdOpinion = {
+        id: `draft-opinion-${Date.now()}`,
+        displayName: CURRENT_USER.displayName,
+        handle: CURRENT_USER.handle,
+        initials: CURRENT_USER.initials,
+        avatarUrl: CURRENT_USER.avatarUrl,
+        avatarColor: CURRENT_USER.avatarColor,
+        context: payload?.text ?? "",
+        postedAt: createdAt,
+        format: payload?.opinion?.type ?? "default",
+        status: "active",
+        participantCount: 0,
+        comments: [],
+        stats: {
+          replies: 0,
+          retweets: 0,
+          likes: 0,
+          dislikes: 0,
+          views: 0,
+        },
+        media: payload?.media ?? [],
+        links: payload?.links ?? [],
+      };
+
+      if (targetForumIds.length) {
+        targetForumIds.forEach((forumId) => {
+          publishForoDraftOpinion({
+            forumId,
+            opinion: createdOpinion,
+            forumOnly: publishOnlyInForum,
+          });
+        });
+        window.dispatchEvent(new CustomEvent("foro-content-published"));
+      }
+
+      return createdOpinion;
+    }
+
     const newPost = await createPost(payload);
-    setPostCollection((previous) => [newPost, ...previous]);
-    setTimeReference(Date.now());
+
+    if (targetForumIds.length) {
+      targetForumIds.forEach((forumId) => {
+        publishForoDraftPublication({
+          forumId,
+          post: newPost,
+          forumOnly: publishOnlyInForum,
+        });
+      });
+      window.dispatchEvent(new CustomEvent("foro-content-published"));
+    }
+
+    if (!publishOnlyInForum) {
+      setPostCollection((previous) => [newPost, ...previous]);
+      setTimeReference(Date.now());
+    }
+
     return newPost;
   };
 
@@ -665,6 +741,8 @@ export default function HomePage({
       onPublish={handlePublishNews}
       presetPost={activeComposerPreset}
       currentUser={CURRENT_USER}
+      forumContext={composerForumContext}
+      availableForums={availableForumTargets}
     />
   );
 

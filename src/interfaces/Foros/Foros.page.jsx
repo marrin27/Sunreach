@@ -18,13 +18,13 @@ import { exploreTabs, getExploreParaTiTopTrends } from "../../shared/data/explor
 import {
   FOROS_FEATURED_SOURCES,
   getForoById,
-  getForoOpinions,
+  getForoOpinionItems,
   getForoNewsItems,
   getForosForTab,
 } from "./Foros.data";
 import { LIMITS } from "../../shared/config/constants";
 import { getProfileByHandle } from "../../shared/data/profiles";
-import { formatNumber } from "../../shared/utils/date";
+import { formatAbsoluteTime, formatNumber } from "../../shared/utils/date";
 import ForumDetailView from "./ForumDetail";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 
@@ -57,6 +57,7 @@ export default function ForosPage({
   const [activeForumId, setActiveForumId] = useState(initialActiveForumId);
   const [selectedOpinionId, setSelectedOpinionId] = useState(initialSelectedOpinionId);
   const [selectedNewsId, setSelectedNewsId] = useState(initialSelectedNewsId);
+  const [, setForumContentVersion] = useState(0);
 
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const featuredSources = useMemo(() => FOROS_FEATURED_SOURCES, []);
@@ -74,20 +75,25 @@ export default function ForosPage({
     });
   }, [forumsForTab, searchValue]);
   const activeForum = useMemo(() => getForoById(activeForumId), [activeForumId]);
-  const activeForumOpinions = useMemo(
-    () => getForoOpinions(activeForumId),
-    [activeForumId]
-  );
-  const activeForumNews = useMemo(
-    () => getForoNewsItems(activeForumId),
-    [activeForumId]
-  );
+  const activeForumOpinionItems = getForoOpinionItems(activeForumId);
+  const activeForumNews = getForoNewsItems(activeForumId);
 
   useEffect(() => {
     if (activeForumId && !activeForum) {
       setActiveForumId(null);
     }
   }, [activeForum, activeForumId]);
+
+  useEffect(() => {
+    const handleForumContentPublished = () => {
+      setForumContentVersion((current) => current + 1);
+    };
+
+    window.addEventListener("foro-content-published", handleForumContentPublished);
+    return () => {
+      window.removeEventListener("foro-content-published", handleForumContentPublished);
+    };
+  }, []);
 
   useLayoutEffect(() => {
     const node = scrollContainerRef.current;
@@ -193,6 +199,7 @@ export default function ForosPage({
       originView: "foros",
       originSection: "Foros",
       stateSnapshot: snapshot,
+      forumId: activeForumId,
     });
   };
 
@@ -315,20 +322,20 @@ export default function ForosPage({
             <section className={styles.forosFeed} aria-label="Foros">
               <div className={styles.scrollArea}>
                 {activeForum ? (
-                  <ForumDetailView
-                    forum={activeForum}
-                    opinions={activeForumOpinions}
-                    newsItems={activeForumNews}
-                    onBack={handleCloseForumDetail}
-                    onOpenProfile={handleOpenProfile}
-                    selectedOpinionId={selectedOpinionId}
-                    selectedNewsId={selectedNewsId}
-                    onSelectOpinion={handleSelectOpinion}
-                    onCloseOpinionDetail={handleCloseOpinionDetail}
-                    onSelectNews={handleSelectNews}
-                    onCloseNewsDetail={handleCloseNewsDetail}
-                    visibilityRootRef={scrollContainerRef}
-                  />
+                    <ForumDetailView
+                      forum={activeForum}
+                      opinionItems={activeForumOpinionItems}
+                      newsItems={activeForumNews}
+                      onBack={handleCloseForumDetail}
+                      onOpenProfile={handleOpenProfile}
+                      selectedOpinionId={selectedOpinionId}
+                      selectedNewsId={selectedNewsId}
+                      onSelectOpinion={handleSelectOpinion}
+                      onCloseOpinionDetail={handleCloseOpinionDetail}
+                      onSelectNews={handleSelectNews}
+                      onCloseNewsDetail={handleCloseNewsDetail}
+                      visibilityRootRef={scrollContainerRef}
+                    />
                 ) : (
                   <>
                     <div className={styles.stickyRegion}>
@@ -406,12 +413,20 @@ export default function ForosPage({
                                 <h3 className={styles.forumTitle}>{forum.title}</h3>
                                 <p className={styles.forumMeta}>
                                   {formatNumber(forum.memberCount)} miembros
-                                  {" · "}
-                                  {formatNumber(forum.discussionCount)} opiniones
                                 </p>
                               </div>
                             </div>
                             <p className={styles.forumDescription}>{forum.description}</p>
+                            <p className={styles.forumAuxMeta}>
+                              <span className={styles.forumAuxMetaItem}>
+                                <i className="fa-regular fa-calendar" aria-hidden="true"></i>
+                                {formatAbsoluteTime(forum.createdAt)}
+                              </span>
+                              <span className={styles.forumAuxMetaItem}>
+                                <i className="fa-solid fa-at" aria-hidden="true"></i>
+                                {forum.createdBy?.handle}
+                              </span>
+                            </p>
                           </button>
                           <div
                             className={styles.memberAvatars}
@@ -470,6 +485,7 @@ export default function ForosPage({
                 headerActionLabel="Ver todas las recomendaciones"
                 onItemClick={(item) => handleOpenProfile(item)}
               />
+
             </div>
           </aside>
         </div>

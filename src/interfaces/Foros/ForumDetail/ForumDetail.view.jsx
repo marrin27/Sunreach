@@ -8,11 +8,15 @@ import { OpinionDetailPanel } from "../../../components/OpinionDetailPanel";
 import { PostList } from "../../../components/PostList";
 import { PostDetailPanel } from "../../../components/PostDetailPanel";
 import { FORUM_DETAIL_TABS } from "./ForumDetail.data";
-import { formatNumber } from "../../../shared/utils/date";
+import { formatAbsoluteTime, formatNumber } from "../../../shared/utils/date";
+import {
+  CURRENT_PROFILE_HANDLE,
+  normalizeProfileHandle,
+} from "../../../shared/data/profiles";
 
 export default function ForumDetailView({
   forum,
-  opinions = [],
+  opinionItems = [],
   newsItems = [],
   onBack,
   onOpenProfile,
@@ -27,6 +31,8 @@ export default function ForumDetailView({
 }) {
   const [activeTab, setActiveTab] = useState(initialActiveTab);
   const [selectedNewsPostId, setSelectedNewsPostId] = useState(null);
+  const [selectedOpinionItemId, setSelectedOpinionItemId] = useState(null);
+  const [isRulesExpanded, setIsRulesExpanded] = useState(false);
   const prevForumRef = useRef(null);
 
   useEffect(() => {
@@ -36,6 +42,8 @@ export default function ForumDetailView({
     }
 
     setActiveTab(initialActiveTab ?? "opiniones");
+    setSelectedOpinionItemId(null);
+    setIsRulesExpanded(false);
     prevForumRef.current = forumId;
   }, [forum?.id, initialActiveTab]);
 
@@ -45,18 +53,43 @@ export default function ForumDetailView({
     }
   }, [activeTab, selectedNewsId]);
 
+  const opinions = useMemo(
+    () => opinionItems.flatMap((item) => item.opinions ?? []),
+    [opinionItems]
+  );
+
+  const selectedOpinionItem = useMemo(
+    () => opinionItems.find((entry) => entry.id === selectedOpinionItemId) ?? null,
+    [opinionItems, selectedOpinionItemId]
+  );
+
   const selectedOpinion = useMemo(
     () => opinions.find((entry) => entry.id === selectedOpinionId) ?? null,
     [opinions, selectedOpinionId]
   );
+
   const selectedNews = useMemo(
     () => newsItems.find((entry) => entry.id === selectedNewsId) ?? null,
     [newsItems, selectedNewsId]
   );
+
   const selectedNewsPost = useMemo(
     () => selectedNews?.posts?.find((entry) => entry.id === selectedNewsPostId) ?? null,
     [selectedNews, selectedNewsPostId]
   );
+
+  const isCurrentUserMember = useMemo(() => {
+    const currentHandle = normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
+    return forum?.members?.some(
+      (member) => normalizeProfileHandle(member.handle) === currentHandle
+    );
+  }, [forum?.members]);
+
+  const forumRules = useMemo(
+    () => (Array.isArray(forum?.rules) ? forum.rules.slice(0, 10) : []),
+    [forum?.rules]
+  );
+  const previewRules = forumRules.slice(0, 5);
 
   useEffect(() => {
     if (!selectedOpinionId) {
@@ -115,6 +148,7 @@ export default function ForumDetailView({
   }
 
   if (selectedNews) {
+    const isRestrictedNews = selectedNews.forumOnly && !isCurrentUserMember;
     return (
       <section
         className={styles.newsDetailPanel}
@@ -135,11 +169,51 @@ export default function ForumDetailView({
           </div>
         </header>
         <div className={styles.newsDetailPosts}>
-          <PostList
-            posts={selectedNews.posts}
-            onOpenProfile={onOpenProfile}
-            onSelect={(post) => setSelectedNewsPostId(post.id)}
+          {isRestrictedNews ? (
+            <p className={styles.accessNotice}>Solo miembros del foro pueden interactuar.</p>
+          ) : (
+            <PostList
+              posts={selectedNews.posts}
+              onOpenProfile={onOpenProfile}
+              onSelect={(post) => setSelectedNewsPostId(post.id)}
+            />
+          )}
+        </div>
+      </section>
+    );
+  }
+
+  if (selectedOpinionItem) {
+    const isRestrictedOpinions = selectedOpinionItem.forumOnly && !isCurrentUserMember;
+    return (
+      <section
+        className={styles.newsDetailPanel}
+        aria-label={`Opiniones agrupadas: ${selectedOpinionItem.title}`}
+      >
+        <header className={styles.newsDetailHeader}>
+          <IconButton
+            className={styles.newsBackButton}
+            icon="fa-solid fa-arrow-left"
+            label="Volver a opiniones"
+            onClick={() => setSelectedOpinionItemId(null)}
           />
+          <div className={styles.newsDetailMeta}>
+            <h1 className={styles.newsDetailTitle}>{selectedOpinionItem.title}</h1>
+            <p className={styles.newsDetailCount}>
+              {formatNumber(selectedOpinionItem.opinionCount)} opiniones
+            </p>
+          </div>
+        </header>
+        <div className={styles.newsDetailPosts}>
+          {isRestrictedOpinions ? (
+            <p className={styles.accessNotice}>Solo miembros del foro pueden interactuar.</p>
+          ) : (
+            <OpinionList
+              opinions={selectedOpinionItem.opinions}
+              onSelect={onSelectOpinion}
+              onOpenProfile={onOpenProfile}
+            />
+          )}
         </div>
       </section>
     );
@@ -183,13 +257,17 @@ export default function ForumDetailView({
             </span>{" "}
             miembros
           </span>
-          <span>
-            <span className={styles.detailStatValue}>
-              {formatNumber(forum.discussionCount)}
-            </span>{" "}
-            opiniones
-          </span>
         </div>
+        <p className={styles.detailMetaInfo}>
+          <span className={styles.detailMetaInfoItem}>
+            <i className="fa-regular fa-calendar" aria-hidden="true"></i>
+            {formatAbsoluteTime(forum.createdAt)}
+          </span>
+          <span className={styles.detailMetaInfoItem}>
+            <i className="fa-solid fa-at" aria-hidden="true"></i>
+            {forum.createdBy?.handle}
+          </span>
+        </p>
         <div
           className={styles.memberAvatars}
           role="group"
@@ -219,6 +297,45 @@ export default function ForumDetailView({
             </button>
           ))}
         </div>
+
+        {isRulesExpanded ? (
+          <section className={styles.rulesSection} aria-label="Normas del foro">
+            <header className={styles.rulesHeader}>
+              <IconButton
+                className={styles.rulesBackButton}
+                icon="fa-solid fa-arrow-left"
+                label="Volver al foro"
+                onClick={() => setIsRulesExpanded(false)}
+              />
+              <h2 className={styles.rulesTitle}>Normas</h2>
+            </header>
+            <ol className={styles.rulesFullList}>
+              {forumRules.map((rule, index) => (
+                <li key={`${forum.id}-rule-full-${index}`}>{rule}</li>
+              ))}
+            </ol>
+          </section>
+        ) : (
+          <section className={styles.rulesSection} aria-label="Normas del foro">
+            <header className={styles.rulesHeaderCompact}>
+              <h2 className={styles.rulesTitle}>Normas</h2>
+            </header>
+            <ol className={styles.rulesPreviewList}>
+              {previewRules.map((rule, index) => (
+                <li key={`${forum.id}-rule-${index}`}>{rule}</li>
+              ))}
+            </ol>
+            {forumRules.length > 5 ? (
+              <button
+                type="button"
+                className={styles.rulesMoreButton}
+                onClick={() => setIsRulesExpanded(true)}
+              >
+                Ver más
+              </button>
+            ) : null}
+          </section>
+        )}
       </div>
 
       <TabsNav
@@ -232,29 +349,50 @@ export default function ForumDetailView({
 
       <div className={styles.detailPanel}>
         {activeTab === "opiniones" ? (
-          <OpinionList
-            opinions={opinions}
-            onSelect={onSelectOpinion}
-            onOpenProfile={onOpenProfile}
-          />
+          <ul className={styles.newsList}>
+            {opinionItems.map((item) => {
+              const isRestricted = item.forumOnly && !isCurrentUserMember;
+              return (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    className={styles.newsItemButton}
+                    onClick={() => setSelectedOpinionItemId(item.id)}
+                    data-restricted={isRestricted ? "true" : "false"}
+                  >
+                    <div className={styles.newsItem}>
+                      <span className={styles.newsTitle}>{item.title}</span>
+                      <span className={styles.newsCount}>
+                        {formatNumber(item.opinionCount)} opiniones · {item.relativeDateLabel}
+                      </span>
+                    </div>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         ) : activeTab === "noticias" ? (
           <ul className={styles.newsList}>
-            {newsItems.map((item) => (
-              <li key={item.id}>
-                <button
-                  type="button"
-                  className={styles.newsItemButton}
-                  onClick={() => onSelectNews?.(item)}
-                >
-                  <div className={styles.newsItem}>
-                    <span className={styles.newsTitle}>{item.title}</span>
-                    <span className={styles.newsCount}>
-                      {formatNumber(item.postCount)} noticias
-                    </span>
-                  </div>
-                </button>
-              </li>
-            ))}
+            {newsItems.map((item) => {
+              const isRestricted = item.forumOnly && !isCurrentUserMember;
+              return (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    className={styles.newsItemButton}
+                    onClick={() => onSelectNews?.(item)}
+                    data-restricted={isRestricted ? "true" : "false"}
+                  >
+                    <div className={styles.newsItem}>
+                      <span className={styles.newsTitle}>{item.title}</span>
+                      <span className={styles.newsCount}>
+                        {formatNumber(item.postCount)} noticias · {item.relativeDateLabel}
+                      </span>
+                    </div>
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         ) : (
           <div className={styles.memberGrid}>
