@@ -423,8 +423,8 @@ export default function ForosPage({
                                 {formatAbsoluteTime(forum.createdAt)}
                               </span>
                               <span className={styles.forumAuxMetaItem}>
-                                <i className="fa-solid fa-at" aria-hidden="true"></i>
-                                {forum.createdBy?.handle}
+                                <i className="fa-solid fa-user" aria-hidden="true"></i>
+            Creado por {forum.createdBy?.handle}
                               </span>
                             </p>
                           </button>
