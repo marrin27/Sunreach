@@ -270,15 +270,11 @@
 }
 
 .composerForumSelect .composerOpinionTypeButton {
-  min-width: 300px;
+  min-width: 0;
+  width: fit-content;
+  max-width: 100%;
   justify-content: space-between;
   gap: 10px;
-}
-
-.composerForumButtonLabel {
-  font-size: 0.78rem;
-  color: #64748b;
-  font-weight: 600;
 }
 
 .composerForumButtonValue {
@@ -318,6 +314,11 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.composerForumSelect .composerForumButtonValue {
+  overflow: visible;
+  text-overflow: clip;
 }
 
 .composerOpinionTypeList {

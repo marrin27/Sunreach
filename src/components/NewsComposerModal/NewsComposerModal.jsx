@@ -1091,7 +1091,6 @@ export default function NewsComposerModal({
                     aria-haspopup="listbox"
                     aria-expanded={isForumListOpen}
                   >
-                    <span className={styles.composerForumButtonLabel}>A quién va dirigido</span>
                     <span className={styles.composerForumButtonValue}>{forumSelectionLabel}</span>
                     <i className="fa-solid fa-chevron-down" aria-hidden="true"></i>
                   </button>
