@@ -32,7 +32,6 @@ export default function ForumDetailView({
   const [activeTab, setActiveTab] = useState(initialActiveTab);
   const [selectedNewsPostId, setSelectedNewsPostId] = useState(null);
   const [selectedOpinionItemId, setSelectedOpinionItemId] = useState(null);
-  const [isRulesExpanded, setIsRulesExpanded] = useState(false);
   const prevForumRef = useRef(null);
 
   useEffect(() => {
@@ -43,7 +42,6 @@ export default function ForumDetailView({
 
     setActiveTab(initialActiveTab ?? "opiniones");
     setSelectedOpinionItemId(null);
-    setIsRulesExpanded(false);
     prevForumRef.current = forumId;
   }, [forum?.id, initialActiveTab]);
 
@@ -89,7 +87,6 @@ export default function ForumDetailView({
     () => (Array.isArray(forum?.rules) ? forum.rules.slice(0, 10) : []),
     [forum?.rules]
   );
-  const previewRules = forumRules.slice(0, 5);
 
   useEffect(() => {
     if (!selectedOpinionId) {
@@ -298,44 +295,14 @@ export default function ForumDetailView({
           ))}
         </div>
 
-        {isRulesExpanded ? (
-          <section className={styles.rulesSection} aria-label="Normas del foro">
-            <header className={styles.rulesHeader}>
-              <IconButton
-                className={styles.rulesBackButton}
-                icon="fa-solid fa-arrow-left"
-                label="Volver al foro"
-                onClick={() => setIsRulesExpanded(false)}
-              />
-              <h2 className={styles.rulesTitle}>Normas</h2>
-            </header>
-            <ol className={styles.rulesFullList}>
-              {forumRules.map((rule, index) => (
-                <li key={`${forum.id}-rule-full-${index}`}>{rule}</li>
-              ))}
-            </ol>
-          </section>
-        ) : (
-          <section className={styles.rulesSection} aria-label="Normas del foro">
-            <header className={styles.rulesHeaderCompact}>
-              <h2 className={styles.rulesTitle}>Normas</h2>
-            </header>
-            <ol className={styles.rulesPreviewList}>
-              {previewRules.map((rule, index) => (
-                <li key={`${forum.id}-rule-${index}`}>{rule}</li>
-              ))}
-            </ol>
-            {forumRules.length > 5 ? (
-              <button
-                type="button"
-                className={styles.rulesMoreButton}
-                onClick={() => setIsRulesExpanded(true)}
-              >
-                Ver más
-              </button>
-            ) : null}
-          </section>
-        )}
+<section className={styles.rulesSection} aria-label="Normas del foro">
+          <h2 className={styles.rulesTitle}>Normas</h2>
+          <ol className={styles.rulesList}>
+            {forumRules.map((rule, index) => (
+              <li key={`${forum.id}-rule-${index}`}>{rule}</li>
+            ))}
+          </ol>
+        </section>
       </div>
 
       <TabsNav

@@ -1580,10 +1580,6 @@ useEffect(() => {
                               <i className="fa-regular fa-calendar" aria-hidden="true"></i>
                               <span>{profile.joined}</span>
                             </li>
-                            <li className={styles.metaItem}>
-                              <i className="fa-solid fa-users" aria-hidden="true"></i>
-                              <span>en {forumMembershipCount} foro/s</span>
-                            </li>
                           </ul>
                         </div>
                         <div className={styles.statRow}>
@@ -1597,8 +1593,15 @@ useEffect(() => {
                           </button>
                           <button type="button" className={styles.statButton}>
                             <strong>{formatNumber(profile.stats?.followers ?? 0)}</strong>
-                            <span>Seguidores</span>
+                            <span>{profile.stats?.followers === 1 ? "Seguidor" : "Seguidores"}</span>
                           </button>
+                          <button type="button" className={styles.statButton}>
+                            <strong>{formatNumber(profile.stats?.forumMemberships ?? 0)}</strong>
+                             <span>{
+                              profile.stats?.forumMemberships ? "en 1 foro" : `en ${forumMembershipCount} foros`}</span>
+                          </button>
+
+                             
                         </div>
 
                         <div className={styles.reputationSection}>
