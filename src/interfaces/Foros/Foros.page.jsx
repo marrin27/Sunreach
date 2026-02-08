@@ -424,7 +424,7 @@ export default function ForosPage({
                               </span>
                               <span className={styles.forumAuxMetaItem}>
                                 <i className="fa-solid fa-user" aria-hidden="true"></i>
-            Creado por {forum.createdBy?.handle}
+                                  Creado por {forum.createdBy?.handle}
                               </span>
                             </p>
                           </button>
