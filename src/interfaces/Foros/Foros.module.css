@@ -326,6 +326,13 @@
   font-size: 0.9rem;
 }
 
+.forumMembersRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
 .forumAuxMetaItem {
   display: inline-flex;
   align-items: center;

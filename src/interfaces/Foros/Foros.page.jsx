@@ -24,7 +24,7 @@ import {
 } from "./Foros.data";
 import { LIMITS } from "../../shared/config/constants";
 import { getProfileByHandle } from "../../shared/data/profiles";
-import { formatAbsoluteTime, formatNumber } from "../../shared/utils/date";
+import {formatNumber } from "../../shared/utils/date";
 import ForumDetailView from "./ForumDetail";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 
@@ -411,52 +411,47 @@ export default function ForosPage({
                             <div className={styles.forumHeader}>
                               <div className={styles.forumTitleBlock}>
                                 <h3 className={styles.forumTitle}>{forum.title}</h3>
-                                <p className={styles.forumMeta}>
-                                  {formatNumber(forum.memberCount)} miembros
-                                </p>
+                                 <div className={styles.forumMembersRow}>
+                                  <p className={styles.forumMeta}>
+                                    {formatNumber(forum.memberCount)} miembros
+                                  </p>
+                                  <div
+                                    className={styles.memberAvatars}
+                                    role="group"
+                                    aria-label={`Miembros destacados: ${avatarMembers
+                                      .map((member) => member.profile?.displayName)
+                                      .filter(Boolean)
+                                      .join(", ")}`}
+                                  >
+                                    {avatarMembers.map((member, index) => (
+                                      <button
+                                        key={`${forum.id}-${member.handle}`}
+                                        type="button"
+                                        className={styles.memberAvatarButton}
+                                        onClick={() => handleOpenProfile(member.profile)}
+                                        style={{ "--avatar-index": index }}
+                                      >
+                                        {member.profile?.avatarUrl ? (
+                                          <img
+                                            className={styles.memberAvatar}
+                                            src={member.profile.avatarUrl}
+                                            alt={member.profile.displayName}
+                                            loading="lazy"
+                                          />
+                                        ) : (
+                                          <span
+                                            className={styles.memberAvatar}
+                                            aria-hidden="true"
+                                          />
+                                        )}
+                                      </button>
+                                    ))}
+                                  </div>
+                                  </div>
                               </div>
                             </div>
                             <p className={styles.forumDescription}>{forum.description}</p>
-                            <p className={styles.forumAuxMeta}>
-                              <span className={styles.forumAuxMetaItem}>
-                                <i className="fa-regular fa-calendar" aria-hidden="true"></i>
-                                {formatAbsoluteTime(forum.createdAt)}
-                              </span>
-                              <span className={styles.forumAuxMetaItem}>
-                                <i className="fa-solid fa-user" aria-hidden="true"></i>
-                                  Creado por {forum.createdBy?.handle}
-                              </span>
-                            </p>
                           </button>
-                          <div
-                            className={styles.memberAvatars}
-                            role="group"
-                            aria-label={`Miembros destacados: ${avatarMembers
-                              .map((member) => member.profile?.displayName)
-                              .filter(Boolean)
-                              .join(", ")}`}
-                          >
-                            {avatarMembers.map((member, index) => (
-                              <button
-                                key={`${forum.id}-${member.handle}`}
-                                type="button"
-                                className={styles.memberAvatarButton}
-                                onClick={() => handleOpenProfile(member.profile)}
-                                style={{ "--avatar-index": index }}
-                              >
-                                {member.profile?.avatarUrl ? (
-                                  <img
-                                    className={styles.memberAvatar}
-                                    src={member.profile.avatarUrl}
-                                    alt={member.profile.displayName}
-                                    loading="lazy"
-                                  />
-                                ) : (
-                                  <span className={styles.memberAvatar} aria-hidden="true" />
-                                )}
-                              </button>
-                            ))}
-                          </div>
                         </li>
                         );
                       })}
