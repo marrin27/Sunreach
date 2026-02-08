@@ -20,7 +20,6 @@ import {
   getForoById,
   getForoOpinionItems,
   getForoNewsItems,
-  getForoRules,
   getForosForTab,
 } from "./Foros.data";
 import { LIMITS } from "../../shared/config/constants";
@@ -263,36 +262,11 @@ export default function ForosPage({
     setActiveForumId(null);
     setSelectedOpinionId(null);
     setSelectedNewsId(null);
-    setShowForumRulesView(false);
     rememberForosState({
       activeForumId: null,
       selectedOpinionId: null,
       selectedNewsId: null,
     });
-  };
-
-  const handleOpenForumRulesView = (forumId = null) => {
-    const targetForumId = forumId ?? activeForum?.id;
-    if (!targetForumId) {
-      return;
-    }
-
-    if (targetForumId !== activeForumId) {
-      setActiveForumId(targetForumId);
-      setSelectedOpinionId(null);
-      setSelectedNewsId(null);
-      rememberForosState({
-        activeForumId: targetForumId,
-        selectedOpinionId: null,
-        selectedNewsId: null,
-      });
-    }
-
-    setShowForumRulesView(true);
-  };
-
-  const handleCloseForumRulesView = () => {
-    setShowForumRulesView(false);
   };
 
   const handleSelectOpinion = (opinion) => {
