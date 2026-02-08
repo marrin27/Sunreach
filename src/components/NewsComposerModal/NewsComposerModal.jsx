@@ -56,6 +56,10 @@ export default function NewsComposerModal({
   const [opinionTypeListStyle, setOpinionTypeListStyle] = useState(null);
   const opinionTypeButtonRef = useRef(null);
   const opinionTypeListRef = useRef(null);
+  const [isForumListOpen, setIsForumListOpen] = useState(false);
+  const [forumListStyle, setForumListStyle] = useState(null);
+  const forumButtonRef = useRef(null);
+  const forumListRef = useRef(null);
   const [cropModalState, setCropModalState] = useState(null);
   const fileInputRef = useRef(null);
   const linkInputRef = useRef(null);
@@ -77,6 +81,7 @@ export default function NewsComposerModal({
         forumContext?.forumId ? [forumContext.forumId] : []
       );
       setIsOpinionTypeListOpen(false);
+      setIsForumListOpen(false);
       setCropModalState(null);
 
       if (fileInputRef.current) {
@@ -109,6 +114,20 @@ export default function NewsComposerModal({
     [opinionType, opinionTypeOptions]
   );
 
+
+  const updateForumListPosition = useCallback(() => {
+    const trigger = forumButtonRef.current;
+    if (!trigger) {
+      return;
+    }
+    const rect = trigger.getBoundingClientRect();
+    setForumListStyle({
+      top: rect.bottom + 8,
+      left: rect.left,
+      width: Math.max(rect.width, 260),
+    });
+  }, []);
+
   const updateOpinionTypeListPosition = useCallback(() => {
     const trigger = opinionTypeButtonRef.current;
     if (!trigger) {
@@ -128,6 +147,31 @@ export default function NewsComposerModal({
     }
     updateOpinionTypeListPosition();
   }, [isOpinionTypeListOpen, updateOpinionTypeListPosition]);
+
+
+  useLayoutEffect(() => {
+    if (!isForumListOpen) {
+      return;
+    }
+    updateForumListPosition();
+  }, [isForumListOpen, updateForumListPosition]);
+
+  useEffect(() => {
+    if (!isForumListOpen) {
+      return;
+    }
+
+    const handleResize = () => updateForumListPosition();
+    const handleScroll = () => updateForumListPosition();
+
+    window.addEventListener("resize", handleResize);
+    window.addEventListener("scroll", handleScroll, true);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("scroll", handleScroll, true);
+    };
+  }, [isForumListOpen, updateForumListPosition]);
 
   useEffect(() => {
     if (!isOpinionTypeListOpen) {
@@ -152,17 +196,27 @@ export default function NewsComposerModal({
     }
 
     const handleOutsidePointerDown = (event) => {
-      const trigger = opinionTypeButtonRef.current;
-      const menu = opinionTypeListRef.current;
-      if (!trigger) return;
-      if (trigger.contains(event.target)) return;
-      if (menu?.contains(event.target)) return;
+      const opinionTrigger = opinionTypeButtonRef.current;
+      const opinionMenu = opinionTypeListRef.current;
+      const forumTrigger = forumButtonRef.current;
+      const forumMenu = forumListRef.current;
+
+      if (opinionTrigger?.contains(event.target) || opinionMenu?.contains(event.target)) {
+        return;
+      }
+
+      if (forumTrigger?.contains(event.target) || forumMenu?.contains(event.target)) {
+        return;
+      }
+
       setIsOpinionTypeListOpen(false);
+      setIsForumListOpen(false);
     };
 
     const handleEscape = (event) => {
       if (event.key === "Escape") {
         setIsOpinionTypeListOpen(false);
+        setIsForumListOpen(false);
         opinionTypeButtonRef.current?.focus();
       }
     };
@@ -969,6 +1023,7 @@ export default function NewsComposerModal({
   };
 
   const hasAvailableForums = Array.isArray(availableForums) && availableForums.length > 0;
+  const selectedForumCount = selectedForumIds.length;
 
   const handleToggleForumTarget = (forumId) => {
     if (!forumId) {
@@ -1015,14 +1070,57 @@ export default function NewsComposerModal({
               </button>
             </div>
             {hasAvailableForums ? (
-              <label className={styles.composerForumOnlyToggle}>
-                <input
-                  type="checkbox"
-                  checked={publishOnlyInForum}
-                  onChange={(event) => setPublishOnlyInForum(event.target.checked)}
-                />
-                <span>Publicar solo en foro</span>
-              </label>
+              <>
+                <div className={styles.composerForumSelect}>
+                  <button
+                    ref={forumButtonRef}
+                    type="button"
+                    className={`${styles.composerOpinionTypeButton} ${styles.composerOpinionTypeButtonActive}`.trim()}
+                    onClick={() => setIsForumListOpen((v) => !v)}
+                    aria-haspopup="listbox"
+                    aria-expanded={isForumListOpen}
+                  >
+                    <i className="fa-solid fa-users" aria-hidden="true"></i>
+                    <span>Foros ({selectedForumCount})</span>
+                    <i className="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                  </button>
+                  {isForumListOpen ? (
+                    <div
+                      role="listbox"
+                      ref={forumListRef}
+                      className={styles.composerOpinionTypeList}
+                      aria-label="Foros destino"
+                      style={forumListStyle ?? undefined}
+                    >
+                      {availableForums.map((forum) => (
+                        <button
+                          key={forum.id}
+                          type="button"
+                          role="option"
+                          aria-selected={selectedForumIds.includes(forum.id)}
+                          className={`${styles.composerOpinionTypeButton} ${
+                            selectedForumIds.includes(forum.id)
+                              ? styles.composerOpinionTypeButtonActive
+                              : ""
+                          }`.trim()}
+                          onClick={() => handleToggleForumTarget(forum.id)}
+                        >
+                          <i className="fa-regular fa-square-check" aria-hidden="true"></i>
+                          <span>{forum.title}</span>
+                        </button>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+                <label className={styles.composerForumOnlyToggle}>
+                  <input
+                    type="checkbox"
+                    checked={publishOnlyInForum}
+                    onChange={(event) => setPublishOnlyInForum(event.target.checked)}
+                  />
+                  <span>Publicar solo en foro</span>
+                </label>
+              </>
             ) : null}
           </div>
           {hasAvailableForums ? (

@@ -58,7 +58,6 @@ export default function ForosPage({
   const [activeForumId, setActiveForumId] = useState(initialActiveForumId);
   const [selectedOpinionId, setSelectedOpinionId] = useState(initialSelectedOpinionId);
   const [selectedNewsId, setSelectedNewsId] = useState(initialSelectedNewsId);
-  const [showForumRulesView, setShowForumRulesView] = useState(false);
   const [, setForumContentVersion] = useState(0);
 
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
@@ -79,16 +78,12 @@ export default function ForosPage({
   const activeForum = useMemo(() => getForoById(activeForumId), [activeForumId]);
   const activeForumOpinionItems = getForoOpinionItems(activeForumId);
   const activeForumNews = getForoNewsItems(activeForumId);
-  const rulesForum = activeForum ?? filteredForums[0] ?? forumsForTab[0] ?? null;
-  const rulesForumRules = getForoRules(rulesForum?.id);
-  const previewForumRules = rulesForumRules.slice(0, 5);
 
   useEffect(() => {
     if (activeForumId && !activeForum) {
       setActiveForumId(null);
     }
   }, [activeForum, activeForumId]);
-
 
   useEffect(() => {
     const handleForumContentPublished = () => {
@@ -352,30 +347,7 @@ export default function ForosPage({
           <div className={threeColumnStyles.threeColumnMain}>
             <section className={styles.forosFeed} aria-label="Foros">
               <div className={styles.scrollArea}>
-                {showForumRulesView && rulesForum ? (
-                    <section className={styles.forumRulesView} aria-label={`Normas de ${rulesForum?.title ?? "Foro"}`}>
-                      <header className={styles.forumRulesHeader}>
-                        <div className={styles.forumRulesHeaderRow}>
-                          <button
-                            type="button"
-                            className={styles.forumRulesBackButton}
-                            onClick={handleCloseForumRulesView}
-                            aria-label="Volver al foro"
-                          >
-                            <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                          </button>
-                          <div className={styles.forumRulesHeaderMeta}>
-                            <span className={styles.forumRulesHeaderTitle}>{rulesForum?.title ?? ""}</span>
-                          </div>
-                        </div>
-                      </header>
-                      <ol className={styles.forumRulesFullList}>
-                        {rulesForumRules.map((rule, index) => (
-                          <li key={`${rulesForum.id}-rule-full-${index}`}>{rule}</li>
-                        ))}
-                      </ol>
-                    </section>
-                  ) : activeForum ? (
+                {activeForum ? (
                     <ForumDetailView
                       forum={activeForum}
                       opinionItems={activeForumOpinionItems}
@@ -539,29 +511,6 @@ export default function ForosPage({
                 headerActionLabel="Ver todas las recomendaciones"
                 onItemClick={(item) => handleOpenProfile(item)}
               />
-              {rulesForum ? (
-                <section className={styles.forumRulesCard} aria-labelledby="foros-rules-title">
-                  <div className={styles.forumRulesCardHeader}>
-                    <h2 id="foros-rules-title" className={styles.forumRulesCardTitle}>
-                      Normas del foro
-                    </h2>
-                  </div>
-                  <ol className={styles.forumRulesList}>
-                    {previewForumRules.map((rule, index) => (
-                      <li key={`${rulesForum.id}-rule-${index}`}>{rule}</li>
-                    ))}
-                  </ol>
-                  {rulesForumRules.length > 5 ? (
-                    <button
-                      type="button"
-                      className={styles.forumRulesCardAction}
-                      onClick={() => handleOpenForumRulesView(rulesForum.id)}
-                    >
-                      Ver más
-                    </button>
-                  ) : null}
-                </section>
-              ) : null}
 
             </div>
           </aside>

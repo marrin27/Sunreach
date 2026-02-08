@@ -319,3 +319,58 @@
   color: var(--muted-text);
   font-size: 0.92rem;
 }
+
+.rulesSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.rulesHeader,
+.rulesHeaderCompact {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rulesTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.rulesPreviewList,
+.rulesFullList {
+  margin: 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--secondary-color);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.rulesMoreButton {
+  align-self: flex-start;
+  border: none;
+  background: none;
+  padding: 0;
+  color: #2563eb;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rulesMoreButton:hover,
+.rulesMoreButton:focus-visible {
+  text-decoration: underline;
+  outline: none;
+}
+
+.rulesBackButton {
+  --icon-button-size: 36px;
+  --icon-button-icon-size: 1rem;
+}
