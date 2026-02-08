@@ -256,6 +256,8 @@ export default function HomePage({
       getForosByMemberHandle(CURRENT_USER.handle).map((forum) => ({
         id: forum.id,
         title: forum.title,
+        bannerUrl: forum.bannerUrl ?? null,
+        bannerAlt: forum.bannerAlt ?? forum.title,
       })),
     []
   );

@@ -50,7 +50,6 @@ export default function NewsComposerModal({
   const [pollDurationDays, setPollDurationDays] = useState(3);
   const [pollAllowsMultiple, setPollAllowsMultiple] = useState(false);
   const [pollError, setPollError] = useState("");
-  const [publishOnlyInForum, setPublishOnlyInForum] = useState(false);
   const [selectedForumIds, setSelectedForumIds] = useState([]);
   const [isOpinionTypeListOpen, setIsOpinionTypeListOpen] = useState(false);
   const [opinionTypeListStyle, setOpinionTypeListStyle] = useState(null);
@@ -76,7 +75,6 @@ export default function NewsComposerModal({
       setPollDurationDays(3);
       setPollAllowsMultiple(false);
       setPollError("");
-      setPublishOnlyInForum(false);
       setSelectedForumIds(() =>
         forumContext?.forumId ? [forumContext.forumId] : []
       );
@@ -124,7 +122,7 @@ export default function NewsComposerModal({
     setForumListStyle({
       top: rect.bottom + 8,
       left: rect.left,
-      width: Math.max(rect.width, 260),
+      width: Math.max(rect.width + 48, 320),
     });
   }, []);
 
@@ -716,7 +714,7 @@ export default function NewsComposerModal({
         selectedForumIds.length > 0
           ? {
               forumIds: selectedForumIds,
-              onlyInForum: publishOnlyInForum,
+              onlyInForum: selectedForumIds.length === 1,
             }
           : null,
       pages: composerDraft.pages.map((page, index) => {
@@ -765,6 +763,34 @@ export default function NewsComposerModal({
   const handleClose = () => {
     onClose?.({ published: false });
   };
+
+  const hasAvailableForums = Array.isArray(availableForums) && availableForums.length > 0;
+  const forumSelectionLabel = useMemo(() => {
+    if (!selectedForumIds.length) {
+      return "Todas";
+    }
+
+    const selectedForum = availableForums.find(
+      (forum) => forum.id === selectedForumIds[0]
+    );
+
+    return selectedForum?.title ?? "Todas";
+  }, [availableForums, selectedForumIds]);
+
+  const handleSelectForumTarget = useCallback((forumId) => {
+    if (forumId === "all") {
+      setSelectedForumIds([]);
+      setIsForumListOpen(false);
+      return;
+    }
+
+    if (!forumId) {
+      return;
+    }
+
+    setSelectedForumIds([forumId]);
+    setIsForumListOpen(false);
+  }, []);
 
   if (!isOpen) {
     return null;
@@ -1022,21 +1048,6 @@ export default function NewsComposerModal({
     );
   };
 
-  const hasAvailableForums = Array.isArray(availableForums) && availableForums.length > 0;
-  const selectedForumCount = selectedForumIds.length;
-
-  const handleToggleForumTarget = (forumId) => {
-    if (!forumId) {
-      return;
-    }
-
-    setSelectedForumIds((previous) =>
-      previous.includes(forumId)
-        ? previous.filter((id) => id !== forumId)
-        : [...previous, forumId]
-    );
-  };
-
   const composerForm = (
     <form className={composerClassNames.join(" ")} onSubmit={handleModalSubmit}>
       <div className={styles.composerBody}>
@@ -1080,33 +1091,60 @@ export default function NewsComposerModal({
                     aria-haspopup="listbox"
                     aria-expanded={isForumListOpen}
                   >
-                    <i className="fa-solid fa-users" aria-hidden="true"></i>
-                    <span>Foros ({selectedForumCount})</span>
+                    <span className={styles.composerForumButtonLabel}>A quién va dirigido</span>
+                    <span className={styles.composerForumButtonValue}>{forumSelectionLabel}</span>
                     <i className="fa-solid fa-chevron-down" aria-hidden="true"></i>
                   </button>
                   {isForumListOpen ? (
                     <div
                       role="listbox"
                       ref={forumListRef}
-                      className={styles.composerOpinionTypeList}
-                      aria-label="Foros destino"
+                      className={`${styles.composerOpinionTypeList} ${styles.composerForumList}`.trim()}
+                      aria-label="A quién va dirigido"
                       style={forumListStyle ?? undefined}
                     >
+                      <button
+                        type="button"
+                        role="option"
+                        aria-selected={selectedForumIds.length === 0}
+                        className={`${styles.composerOpinionTypeButton} ${styles.composerForumOption} ${
+                          selectedForumIds.length === 0
+                            ? styles.composerOpinionTypeButtonActive
+                            : ""
+                        }`.trim()}
+                        onClick={() => handleSelectForumTarget("all")}
+                      >
+                        <span className={styles.composerForumOptionMedia} aria-hidden="true">
+                          <i className="fa-solid fa-globe"></i>
+                        </span>
+                        <span className={styles.composerForumOptionText}>Todas</span>
+                      </button>
                       {availableForums.map((forum) => (
                         <button
                           key={forum.id}
                           type="button"
                           role="option"
-                          aria-selected={selectedForumIds.includes(forum.id)}
-                          className={`${styles.composerOpinionTypeButton} ${
-                            selectedForumIds.includes(forum.id)
+                          aria-selected={selectedForumIds[0] === forum.id}
+                          className={`${styles.composerOpinionTypeButton} ${styles.composerForumOption} ${
+                            selectedForumIds[0] === forum.id
                               ? styles.composerOpinionTypeButtonActive
                               : ""
                           }`.trim()}
-                          onClick={() => handleToggleForumTarget(forum.id)}
+                          onClick={() => handleSelectForumTarget(forum.id)}
                         >
-                          <i className="fa-regular fa-square-check" aria-hidden="true"></i>
-                          <span>{forum.title}</span>
+                          {forum.bannerUrl ? (
+                            <img
+                              src={forum.bannerUrl}
+                              alt={forum.bannerAlt ?? forum.title}
+                              className={styles.composerForumOptionMedia}
+                              loading="lazy"
+                            />
+                          ) : (
+                            <span className={styles.composerForumOptionMedia} aria-hidden="true">
+                              <i className="fa-solid fa-users"></i>
+                            </span>
+                          )}
+                          <span className={styles.composerForumOptionText}>{forum.title}</span>
                         </button>
                       ))}
                     </div>
