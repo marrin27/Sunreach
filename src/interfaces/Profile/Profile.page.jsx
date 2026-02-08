@@ -1089,11 +1089,16 @@ useEffect(() => {
   );
 
   const forumMembershipCount = useMemo(() => {
-    if (!profile?.handle) {
-      return 0;
+    // 1) Preferimos el campo "oficial" del perfil (aunque hoy sea dummy)
+    //    para que el UI sea consistente y no dependa de recalcular relaciones.
+    if (typeof profile?.stats?.forumMemberships === "number") {
+      return profile.stats.forumMemberships;
     }
+
+    // 2) Fallback: derivamos el número desde el dataset de foros.
+    if (!profile?.handle) return 0;
     return getForosByMemberHandle(profile.handle).length;
-  }, [profile?.handle]);
+  }, [profile?.handle, profile?.stats?.forumMemberships]);
 
   const profileLists = useMemo(() => {
     if (isOwnProfile) {
