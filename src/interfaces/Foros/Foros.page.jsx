@@ -123,6 +123,15 @@ export default function ForosPage({
     [currentUserHandle]
   );
 
+    // Foro actualmente “filtrando” en el feed (equivalente al filtro por usuario en Home)
+  const activeForumFeed = useMemo(() => {
+    if (!activeForumFeedId) {
+      return null;
+    }
+
+    return forosHomeForums.find((forum) => forum.id === activeForumFeedId) ?? null;
+  }, [activeForumFeedId, forosHomeForums]);
+
   const feedForumItems = useMemo(
     () =>
       forosHomeForums.map((forum) => ({
@@ -468,7 +477,7 @@ export default function ForosPage({
                           aria-label="Crear foro"
                           disabled
                         >
-                          <i className="fa-solid fa-user-group" aria-hidden="true"></i>
+                         <i className="fa-solid fa-circle-plus" aria-hidden="true"></i>
                         </button>
                       </form>
 
@@ -568,6 +577,27 @@ export default function ForosPage({
                           emptyLabel="Aún no perteneces a foros."
                           mediaVariant="banner"
                         />
+
+                        {activeForumFeed ? (
+                          <div className={styles.forumFilterNotice}>
+                            <span
+                              className={styles.forumFilterNoticeAccent}
+                              aria-hidden="true"
+                            ></span>
+                            <span className={styles.forumFilterNoticeText}>
+                              Mostrando publicaciones de <strong>{activeForumFeed.title}</strong>.
+                            </span>
+                            <button
+                              type="button"
+                              className={styles.forumFilterNoticeAction}
+                              onClick={() => setActiveForumFeedId(null)}
+                              aria-label="Quitar filtro de publicaciones"
+                            >
+                              Quitar filtro
+                            </button>
+                          </div>
+                        ) : null}
+
                         <PostList
                           posts={homeFeedPosts}
                           isLoading={false}
