@@ -9,10 +9,13 @@ export default function EntityFilterBar({
   actionIcon = "fa-solid fa-plus",
   onAction,
   emptyLabel = "",
+  mediaVariant = "avatar",
 }) {
+  const isBannerVariant = mediaVariant === "banner";
+
   if (!items.length) {
     return (
-      <div className={styles.bar}>
+      <div className={`${styles.bar} ${isBannerVariant ? styles.barBanner : ""}`.trim()}>
         <div className={styles.scroll}>
           <span className={styles.empty}>{emptyLabel}</span>
         </div>
@@ -27,18 +30,21 @@ export default function EntityFilterBar({
   }
 
   return (
-    <div className={styles.bar}>
+    <div className={`${styles.bar} ${isBannerVariant ? styles.barBanner : ""}`.trim()}>
       <div className={styles.scroll}>
         {items.map((item) => {
           const isActive = item.id === activeId;
           const avatarStyle = item.avatarColor
             ? { "--avatar-color": item.avatarColor }
             : undefined;
+
           return (
             <button
               key={item.id}
               type="button"
-              className={`${styles.item} ${isActive ? styles.itemActive : ""}`.trim()}
+              className={`${styles.item} ${isActive ? styles.itemActive : ""} ${
+                isBannerVariant ? styles.itemBanner : ""
+              }`.trim()}
               aria-pressed={isActive}
               onClick={() => onToggle?.(item.id)}
             >
@@ -46,7 +52,21 @@ export default function EntityFilterBar({
                 className={`${avatarIndicatorStyles.wrapper} ${styles.avatarWrapper}`.trim()}
                 style={avatarStyle}
               >
-                {item.avatarUrl ? (
+                {isBannerVariant ? (
+                  <span className={styles.bannerFrame}>
+                    {item.avatarUrl ? (
+                      <img
+                        src={item.avatarUrl}
+                        alt={item.displayName}
+                        className={styles.bannerImage}
+                      />
+                    ) : (
+                      <span className={styles.bannerFallback} aria-hidden="true">
+                        {item.initials}
+                      </span>
+                    )}
+                  </span>
+                ) : item.avatarUrl ? (
                   <img
                     src={item.avatarUrl}
                     alt={item.displayName}
@@ -57,7 +77,7 @@ export default function EntityFilterBar({
                     {item.initials}
                   </span>
                 )}
-                {item.hasUnseenContent ? (
+                {!isBannerVariant && item.hasUnseenContent ? (
                   <>
                     <span className={avatarIndicatorStyles.indicator} aria-hidden="true"></span>
                     <span className={avatarIndicatorStyles.visuallyHidden}>

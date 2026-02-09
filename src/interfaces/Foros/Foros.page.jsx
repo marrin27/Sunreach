@@ -42,12 +42,21 @@ const FOROS_MAIN_TABS = [
 ];
 
 const FOROS_TOPIC_FILTERS = [
-  { id: "para-ti", label: "Para ti" },
-  { id: "internacional", label: "Internacional" },
-  { id: "nacional", label: "Nacional" },
-  { id: "sociedad", label: "Sociedad" },
-  { id: "cultura", label: "Cultura" },
-  { id: "deportes", label: "Deportes" },
+  { id: "para-ti", label: "Para ti", sourceTab: "para-ti" },
+  { id: "actualidad-local", label: "Actualidad local", sourceTab: "nacional" },
+  { id: "tecnologia-civica", label: "Tecnología cívica", sourceTab: "cultura" },
+  { id: "economia-vecinal", label: "Economía vecinal", sourceTab: "nacional" },
+  { id: "ciencia-salud", label: "Ciencia y salud", sourceTab: "sociedad" },
+  { id: "medioambiente", label: "Medioambiente", sourceTab: "sociedad" },
+  { id: "movilidad", label: "Movilidad", sourceTab: "nacional" },
+  { id: "educacion", label: "Educación", sourceTab: "sociedad" },
+  { id: "cultura-pop", label: "Cultura y entretenimiento", sourceTab: "cultura" },
+  { id: "deporte-base", label: "Deporte de base", sourceTab: "deportes" },
+  { id: "internacional", label: "Internacional", sourceTab: "internacional" },
+  { id: "nacional", label: "Nacional", sourceTab: "nacional" },
+  { id: "sociedad", label: "Sociedad", sourceTab: "sociedad" },
+  { id: "cultura", label: "Cultura", sourceTab: "cultura" },
+  { id: "deportes", label: "Deportes", sourceTab: "deportes" },
 ];
 
 const normalizeForosTab = (tabId) => {
@@ -155,10 +164,10 @@ export default function ForosPage({
     );
   }, [activeForumFeedId, forosHomeForums]);
 
-  const suggestedForums = useMemo(
-    () => getForosForTab(activeTopicFilter),
-    [activeTopicFilter]
-  );
+  const suggestedForums = useMemo(() => {
+    const selectedTopic = FOROS_TOPIC_FILTERS.find((topic) => topic.id === activeTopicFilter);
+    return getForosForTab(selectedTopic?.sourceTab ?? "para-ti");
+  }, [activeTopicFilter]);
 
   const forumsForSearch = activeTab === "inicio" ? forosHomeForums : suggestedForums;
 
@@ -436,6 +445,13 @@ export default function ForosPage({
                   <>
                     <div className={styles.stickyRegion}>
                       <form className={styles.searchRow} onSubmit={handleSearchSubmit}>
+                        <button
+                          type="button"
+                          className={styles.filterButton}
+                          aria-label="Abrir filtros de foros"
+                        >
+                          <i className="fa-solid fa-sliders" aria-hidden="true"></i>
+                        </button>
                         <label className={styles.search}>
                           <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                           <div className={styles.searchField}>
@@ -456,7 +472,7 @@ export default function ForosPage({
                           aria-label="Crear comunidad"
                           disabled
                         >
-                          Crear comunidad
+                          <i className="fa-solid fa-user-group" aria-hidden="true"></i>
                         </button>
                       </form>
 
@@ -553,7 +569,8 @@ export default function ForosPage({
                           actionLabel="Foros"
                           actionIcon="fa-solid fa-comments"
                           onAction={() => setActiveForumFeedId(null)}
-                          emptyLabel="Aún no perteneces a foros." 
+                          emptyLabel="Aún no perteneces a foros."
+                          mediaVariant="banner"
                         />
                         <PostList
                           posts={homeFeedPosts}
