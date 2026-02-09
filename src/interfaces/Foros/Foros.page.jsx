@@ -506,7 +506,7 @@ export default function ForosPage({
                           aria-label="Crear foro"
                           disabled
                         >
-                         <i className="fa-solid fa-circle-plus" aria-hidden="true"></i>
+                         <i className="fa-solid fa-plus" aria-hidden="true"></i>
                         </button>
                       </form>
 
