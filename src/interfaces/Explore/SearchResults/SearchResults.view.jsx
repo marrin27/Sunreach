@@ -560,7 +560,7 @@ export default function SearchResultsView({
           <aside
             ref={asideRef}
             className={`${threeColumnStyles.threeColumnAside} ${exploreStyles.rightRail}`.trim()}
-            aria-label="Comunidad"
+            aria-label="foro"
           >
             <div
               className={threeColumnStyles.threeColumnAsideInner}

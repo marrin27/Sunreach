@@ -788,7 +788,7 @@ export default function ExplorePage({
           <aside
             ref={asideRef}
             className={`${threeColumnStyles.threeColumnAside} ${styles.rightRail}`.trim()}
-            aria-label="Comunidad"
+            aria-label="foro"
           >
             <div
               className={threeColumnStyles.threeColumnAsideInner}

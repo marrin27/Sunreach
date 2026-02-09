@@ -6,7 +6,7 @@ export const notificationsTabs = [
   { id: "suscripciones", label: "Siguiendo" },
   { id: "respuestas", label: "Respuestas" },
   { id: "menciones", label: "Menciones" },
-  { id: "comunidades", label: "Comunidades" },
+  { id: "foros", label: "foros" },
 ];
 
 const mockPosts = buildMockPosts("2024-10-18T10:15:00.000Z");
@@ -135,19 +135,19 @@ const notificationsRaw = [
   },
   {
     id: "notif-010",
-    type: "comunidades",
+    type: "foros",
     handle: "@SalaSituacion",
     postedAt: postCultura?.postedAt,
-    eventText: "Nueva actualización en tu comunidad",
+    eventText: "Nueva actualización en tu foro",
     contentText: postCultura?.text,
     targetPostId: null,
   },
   {
     id: "notif-011",
-    type: "comunidades",
+    type: "foros",
     handle: "@MonitorCiudad",
     postedAt: postClima?.postedAt,
-    eventText: "Nuevo aviso en tu comunidad",
+    eventText: "Nuevo aviso en tu foro",
     contentText: postClima?.text,
     targetPostId: null,
   },
@@ -167,7 +167,7 @@ const isNotificationValid = (notification) => {
     return Boolean(notification.targetPostId && notification.targetCommentId);
   }
 
-  if (notification.type === "comunidades") {
+  if (notification.type === "foros") {
     return true;
   }
 

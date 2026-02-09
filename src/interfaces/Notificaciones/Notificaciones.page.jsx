@@ -275,7 +275,7 @@ export default function NotificacionesPage({
   };
 
   const handleOpenNotification = (notification) => {
-    if (!notification || notification.type === "comunidades") {
+    if (!notification || notification.type === "foros") {
       return;
     }
 
@@ -444,12 +444,12 @@ export default function NotificacionesPage({
                                       : styles.notificationCardUnseen
                                   }`.trim()}
                                   role={
-                                    notification.type === "comunidades"
+                                    notification.type === "foros"
                                       ? "group"
                                       : "button"
                                   }
                                   tabIndex={
-                                    notification.type === "comunidades" ? -1 : 0
+                                    notification.type === "foros" ? -1 : 0
                                   }
                                   onClick={() => handleOpenNotification(notification)}
                                   onKeyDown={(event) =>

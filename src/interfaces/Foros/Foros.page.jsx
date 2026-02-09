@@ -465,7 +465,7 @@ export default function ForosPage({
                         <button
                           type="button"
                           className={styles.createForumButton}
-                          aria-label="Crear comunidad"
+                          aria-label="Crear foro"
                           disabled
                         >
                           <i className="fa-solid fa-user-group" aria-hidden="true"></i>
@@ -634,7 +634,7 @@ export default function ForosPage({
           <aside
             ref={asideRef}
             className={`${threeColumnStyles.threeColumnAside} ${styles.rightRail}`.trim()}
-            aria-label="Comunidad"
+            aria-label="foro"
           >
             <div className={threeColumnStyles.threeColumnAsideInner} data-aside-inner>
               <AsideSearch onSubmit={handleAsideSearchSubmit} />
