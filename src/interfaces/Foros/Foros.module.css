@@ -75,6 +75,47 @@
   backdrop-filter: blur(12px);
 }
 
+
+.createForumButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(37, 99, 235, 0.35);
+  border-radius: 50%;
+  padding: 0;
+  color: #94a3b8;
+  background: #ffffff;
+  font-size: 0.98rem;
+  cursor: not-allowed;
+}
+
+.topicFilters {
+  display: flex;
+  gap: 8px;
+  padding: 10px 24px 12px;
+  border-bottom: 1px solid var(--border-color);
+  overflow-x: auto;
+}
+
+.topicChip {
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  color: var(--secondary-color);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.topicChipActive {
+  border-color: rgba(37, 99, 235, 0.4);
+  color: #2563eb;
+  background: rgba(37, 99, 235, 0.08);
+}
+
 .searchRow {
   display: flex;
   align-items: center;
