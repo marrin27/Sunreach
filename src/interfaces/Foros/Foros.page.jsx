@@ -14,19 +14,63 @@ import { NavigationSidebar } from "../../components/NavigationSidebar";
 import AsideSearch from "../../components/AsideSearch";
 import { TrendPanel } from "../../components/TrendPanel";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
-import { exploreTabs, getExploreParaTiTopTrends } from "../../shared/data/explore";
+import { PostList } from "../../components/PostList";
+import EntityFilterBar from "../../components/EntityFilterBar";
+import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import {
   FOROS_FEATURED_SOURCES,
   getForoById,
-  getForoOpinionItems,
   getForoNewsItems,
+  getForoOpinionItems,
+  getForoPublications,
+  getForosByMemberHandle,
   getForosForTab,
 } from "./Foros.data";
 import { LIMITS } from "../../shared/config/constants";
-import { getProfileByHandle } from "../../shared/data/profiles";
-import {formatNumber } from "../../shared/utils/date";
+import {
+  CURRENT_PROFILE_HANDLE,
+  getProfileByHandle,
+  normalizeProfileHandle,
+} from "../../shared/data/profiles";
+import { formatNumber, formatRelativeTime } from "../../shared/utils/date";
 import ForumDetailView from "./ForumDetail";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
+
+const FOROS_MAIN_TABS = [
+  { id: "inicio", label: "Inicio" },
+  { id: "sugeridos", label: "Sugeridos" },
+];
+
+const FOROS_TOPIC_FILTERS = [
+  { id: "para-ti", label: "Para ti" },
+  { id: "internacional", label: "Internacional" },
+  { id: "nacional", label: "Nacional" },
+  { id: "sociedad", label: "Sociedad" },
+  { id: "cultura", label: "Cultura" },
+  { id: "deportes", label: "Deportes" },
+];
+
+const normalizeForosTab = (tabId) => {
+  if (tabId === "para-ti") {
+    return "sugeridos";
+  }
+  return tabId === "inicio" || tabId === "sugeridos" ? tabId : "inicio";
+};
+
+const decorateComment = (comment, nowRef) => ({
+  ...comment,
+  time: formatRelativeTime(comment.postedAt, { now: nowRef }),
+  replies: (comment.replies ?? []).map((reply) => ({
+    ...reply,
+    time: formatRelativeTime(reply.postedAt, { now: nowRef }),
+  })),
+});
+
+const decoratePost = (post, nowRef) => ({
+  ...post,
+  time: formatRelativeTime(post.postedAt, { now: nowRef }),
+  comments: (post.comments ?? []).map((comment) => decorateComment(comment, nowRef)),
+});
 
 export default function ForosPage({
   activeSection,
@@ -37,7 +81,7 @@ export default function ForosPage({
   onRememberState,
   isProfileNavActive = false,
   initialScrollTop = 0,
-  initialActiveTab = "para-ti",
+  initialActiveTab = "inicio",
   initialActiveForumId = null,
   initialSelectedOpinionId = null,
   initialSelectedNewsId = null,
@@ -52,8 +96,11 @@ export default function ForosPage({
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
 
-  const [activeTab, setActiveTab] = useState(initialActiveTab);
+  const [activeTab, setActiveTab] = useState(normalizeForosTab(initialActiveTab));
   const [searchValue, setSearchValue] = useState("");
+  const [submittedSearchQuery, setSubmittedSearchQuery] = useState("");
+  const [activeTopicFilter, setActiveTopicFilter] = useState("para-ti");
+  const [activeForumFeedId, setActiveForumFeedId] = useState(null);
   const [activeForumId, setActiveForumId] = useState(initialActiveForumId);
   const [selectedOpinionId, setSelectedOpinionId] = useState(initialSelectedOpinionId);
   const [selectedNewsId, setSelectedNewsId] = useState(initialSelectedNewsId);
@@ -61,19 +108,73 @@ export default function ForosPage({
 
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const featuredSources = useMemo(() => FOROS_FEATURED_SOURCES, []);
-  const forumsForTab = useMemo(() => getForosForTab(activeTab), [activeTab]);
-  const filteredForums = useMemo(() => {
-    const normalizedQuery = searchValue.trim().toLowerCase();
+  const currentUserHandle = useMemo(
+    () => normalizeProfileHandle(CURRENT_PROFILE_HANDLE),
+    []
+  );
+
+  const forosHomeForums = useMemo(
+    () => getForosByMemberHandle(currentUserHandle),
+    [currentUserHandle]
+  );
+
+  const feedForumItems = useMemo(
+    () =>
+      forosHomeForums.map((forum) => ({
+        id: forum.id,
+        displayName: forum.title,
+        initials: forum.title
+          .split(" ")
+          .slice(0, 2)
+          .map((token) => token[0])
+          .join("")
+          .toUpperCase(),
+        avatarUrl: forum.bannerUrl,
+      })),
+    [forosHomeForums]
+  );
+
+  const homeFeedPosts = useMemo(() => {
+    const nowRef = Date.now();
+    const targetForumIds = activeForumFeedId
+      ? [activeForumFeedId]
+      : forosHomeForums.map((forum) => forum.id);
+
+    const index = new Map();
+    targetForumIds.forEach((forumId) => {
+      getForoPublications(forumId).forEach((post) => {
+        if (!post?.id || index.has(post.id)) {
+          return;
+        }
+        index.set(post.id, decoratePost(post, nowRef));
+      });
+    });
+
+    return Array.from(index.values()).sort(
+      (a, b) => new Date(b.postedAt).getTime() - new Date(a.postedAt).getTime()
+    );
+  }, [activeForumFeedId, forosHomeForums]);
+
+  const suggestedForums = useMemo(
+    () => getForosForTab(activeTopicFilter),
+    [activeTopicFilter]
+  );
+
+  const forumsForSearch = activeTab === "inicio" ? forosHomeForums : suggestedForums;
+
+  const searchedForums = useMemo(() => {
+    const normalizedQuery = submittedSearchQuery.trim().toLowerCase();
     if (!normalizedQuery) {
-      return forumsForTab;
+      return [];
     }
 
-    return forumsForTab.filter((forum) => {
+    return forumsForSearch.filter((forum) => {
       const title = forum.title?.toLowerCase() ?? "";
       const description = forum.description?.toLowerCase() ?? "";
       return title.includes(normalizedQuery) || description.includes(normalizedQuery);
     });
-  }, [forumsForTab, searchValue]);
+  }, [forumsForSearch, submittedSearchQuery]);
+
   const activeForum = useMemo(() => getForoById(activeForumId), [activeForumId]);
   const activeForumOpinionItems = getForoOpinionItems(activeForumId);
   const activeForumNews = getForoNewsItems(activeForumId);
@@ -97,11 +198,7 @@ export default function ForosPage({
 
   useLayoutEffect(() => {
     const node = scrollContainerRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    if (didRestoreScrollRef.current) {
+    if (!node || didRestoreScrollRef.current) {
       return undefined;
     }
 
@@ -147,12 +244,9 @@ export default function ForosPage({
   }, []);
 
   useEffect(() => {
-    if (didRestoreScrollRef.current) {
-      return;
+    if (!didRestoreScrollRef.current) {
+      pendingScrollTopRef.current = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
     }
-
-    const nextScrollTop = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
-    pendingScrollTopRef.current = nextScrollTop;
   }, [initialScrollTop]);
 
   const rememberForosState = useCallback(
@@ -176,15 +270,14 @@ export default function ForosPage({
     [activeForumId, activeTab, onRememberState, selectedOpinionId, selectedNewsId]
   );
 
-  useEffect(() => {
-    return () => {
-      if (didRememberRef.current) {
-        return;
+  useEffect(
+    () => () => {
+      if (!didRememberRef.current) {
+        rememberForosState();
       }
-
-      rememberForosState();
-    };
-  }, [rememberForosState]);
+    },
+    [rememberForosState]
+  );
 
   const handleNavigate = (section) => {
     rememberForosState();
@@ -251,22 +344,14 @@ export default function ForosPage({
     setActiveForumId(forumId);
     setSelectedOpinionId(null);
     setSelectedNewsId(null);
-    rememberForosState({
-      activeForumId: forumId,
-      selectedOpinionId: null,
-      selectedNewsId: null,
-    });
+    rememberForosState({ activeForumId: forumId, selectedOpinionId: null, selectedNewsId: null });
   };
 
   const handleCloseForumDetail = () => {
     setActiveForumId(null);
     setSelectedOpinionId(null);
     setSelectedNewsId(null);
-    rememberForosState({
-      activeForumId: null,
-      selectedOpinionId: null,
-      selectedNewsId: null,
-    });
+    rememberForosState({ activeForumId: null, selectedOpinionId: null, selectedNewsId: null });
   };
 
   const handleSelectOpinion = (opinion) => {
@@ -298,8 +383,19 @@ export default function ForosPage({
   };
 
   const handleSelectTab = (tabId) => {
+    if (tabId === activeTab) {
+      return;
+    }
+
     setActiveTab(tabId);
+    setSubmittedSearchQuery("");
+    setSearchValue("");
     rememberForosState({ activeTab: tabId });
+  };
+
+  const handleSearchSubmit = (event) => {
+    event.preventDefault();
+    setSubmittedSearchQuery(searchValue.trim());
   };
 
   return (
@@ -322,36 +418,26 @@ export default function ForosPage({
             <section className={styles.forosFeed} aria-label="Foros">
               <div className={styles.scrollArea}>
                 {activeForum ? (
-                    <ForumDetailView
-                      forum={activeForum}
-                      opinionItems={activeForumOpinionItems}
-                      newsItems={activeForumNews}
-                      onBack={handleCloseForumDetail}
-                      onOpenProfile={handleOpenProfile}
-                      selectedOpinionId={selectedOpinionId}
-                      selectedNewsId={selectedNewsId}
-                      onSelectOpinion={handleSelectOpinion}
-                      onCloseOpinionDetail={handleCloseOpinionDetail}
-                      onSelectNews={handleSelectNews}
-                      onCloseNewsDetail={handleCloseNewsDetail}
-                      visibilityRootRef={scrollContainerRef}
-                    />
+                  <ForumDetailView
+                    forum={activeForum}
+                    opinionItems={activeForumOpinionItems}
+                    newsItems={activeForumNews}
+                    onBack={handleCloseForumDetail}
+                    onOpenProfile={handleOpenProfile}
+                    selectedOpinionId={selectedOpinionId}
+                    selectedNewsId={selectedNewsId}
+                    onSelectOpinion={handleSelectOpinion}
+                    onCloseOpinionDetail={handleCloseOpinionDetail}
+                    onSelectNews={handleSelectNews}
+                    onCloseNewsDetail={handleCloseNewsDetail}
+                    visibilityRootRef={scrollContainerRef}
+                  />
                 ) : (
                   <>
                     <div className={styles.stickyRegion}>
-                      <form className={styles.searchRow} onSubmit={(event) => event.preventDefault()}>
-                        <button
-                          type="button"
-                          className={styles.filterButton}
-                          aria-label="Abrir filtros de foros"
-                        >
-                          <i className="fa-solid fa-sliders" aria-hidden="true"></i>
-                        </button>
+                      <form className={styles.searchRow} onSubmit={handleSearchSubmit}>
                         <label className={styles.search}>
-                          <i
-                            className="fa-solid fa-magnifying-glass"
-                            aria-hidden="true"
-                          ></i>
+                          <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                           <div className={styles.searchField}>
                             <input
                               type="search"
@@ -364,14 +450,18 @@ export default function ForosPage({
                             />
                           </div>
                         </label>
+                        <button
+                          type="button"
+                          className={styles.createForumButton}
+                          aria-label="Crear comunidad"
+                          disabled
+                        >
+                          Crear comunidad
+                        </button>
                       </form>
 
-                      <div
-                        className={styles.tablist}
-                        role="tablist"
-                        aria-label="Secciones de foros"
-                      >
-                        {exploreTabs.map((tab) => {
+                      <div className={styles.tablist} role="tablist" aria-label="Secciones de foros">
+                        {FOROS_MAIN_TABS.map((tab) => {
                           const isActive = tab.id === activeTab;
                           return (
                             <button
@@ -379,9 +469,7 @@ export default function ForosPage({
                               type="button"
                               role="tab"
                               aria-selected={isActive}
-                              className={`${styles.tabButton} ${
-                                isActive ? styles.tabButtonActive : ""
-                              }`.trim()}
+                              className={`${styles.tabButton} ${isActive ? styles.tabButtonActive : ""}`.trim()}
                               onClick={() => handleSelectTab(tab.id)}
                             >
                               {tab.label}
@@ -389,73 +477,141 @@ export default function ForosPage({
                           );
                         })}
                       </div>
+
+                      {activeTab === "sugeridos" ? (
+                        <div className={styles.topicFilters} aria-label="Temáticas sugeridas">
+                          {FOROS_TOPIC_FILTERS.map((topic) => {
+                            const isActive = topic.id === activeTopicFilter;
+                            return (
+                              <button
+                                key={topic.id}
+                                type="button"
+                                className={`${styles.topicChip} ${isActive ? styles.topicChipActive : ""}`.trim()}
+                                onClick={() => setActiveTopicFilter(topic.id)}
+                              >
+                                {topic.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      ) : null}
                     </div>
 
-                    <ul className={styles.forumList}>
-                      {filteredForums.map((forum) => {
-                        const avatarMembers = forum.members.slice(0, 5);
-                        return (
-                        <li key={forum.id} className={styles.forumCard}>
-                          <button
-                            type="button"
-                            className={styles.forumCardButton}
-                            onClick={() => handleOpenForumDetail(forum.id)}
-                          >
-                            <div className={styles.forumBanner}>
-                              <img
-                                src={forum.bannerUrl}
-                                alt={forum.bannerAlt ?? ""}
-                                loading="lazy"
-                              />
-                            </div>
-                            <div className={styles.forumHeader}>
-                              <div className={styles.forumTitleBlock}>
-                                <h3 className={styles.forumTitle}>{forum.title}</h3>
-                                 <div className={styles.forumMembersRow}>
-                                  <p className={styles.forumMeta}>
-                                    {formatNumber(forum.memberCount)} miembros
-                                  </p>
-                                  <div
-                                    className={styles.memberAvatars}
-                                    role="group"
-                                    aria-label={`Miembros destacados: ${avatarMembers
-                                      .map((member) => member.profile?.displayName)
-                                      .filter(Boolean)
-                                      .join(", ")}`}
-                                  >
-                                    {avatarMembers.map((member, index) => (
-                                      <button
-                                        key={`${forum.id}-${member.handle}`}
-                                        type="button"
-                                        className={styles.memberAvatarButton}
-                                        onClick={() => handleOpenProfile(member.profile)}
-                                        style={{ "--avatar-index": index }}
-                                      >
-                                        {member.profile?.avatarUrl ? (
-                                          <img
-                                            className={styles.memberAvatar}
-                                            src={member.profile.avatarUrl}
-                                            alt={member.profile.displayName}
-                                            loading="lazy"
-                                          />
-                                        ) : (
-                                          <span
-                                            className={styles.memberAvatar}
-                                            aria-hidden="true"
-                                          />
-                                        )}
-                                      </button>
-                                    ))}
+                    {submittedSearchQuery ? (
+                      <ul className={styles.forumList}>
+                        {searchedForums.map((forum) => {
+                          const avatarMembers = forum.members.slice(0, 5);
+                          return (
+                            <li key={forum.id} className={styles.forumCard}>
+                              <button
+                                type="button"
+                                className={styles.forumCardButton}
+                                onClick={() => handleOpenForumDetail(forum.id)}
+                              >
+                                <div className={styles.forumBanner}>
+                                  <img src={forum.bannerUrl} alt={forum.bannerAlt ?? ""} loading="lazy" />
+                                </div>
+                                <div className={styles.forumHeader}>
+                                  <div className={styles.forumTitleBlock}>
+                                    <h3 className={styles.forumTitle}>{forum.title}</h3>
+                                    <div className={styles.forumMembersRow}>
+                                      <p className={styles.forumMeta}>{formatNumber(forum.memberCount)} miembros</p>
+                                      <div className={styles.memberAvatars} role="group">
+                                        {avatarMembers.map((member) => (
+                                          <button
+                                            key={`${forum.id}-${member.handle}`}
+                                            type="button"
+                                            className={styles.memberAvatarButton}
+                                            onClick={() => handleOpenProfile(member.profile)}
+                                          >
+                                            <img
+                                              className={styles.memberAvatar}
+                                              src={member.profile?.avatarUrl}
+                                              alt={member.profile?.displayName ?? ""}
+                                              loading="lazy"
+                                            />
+                                          </button>
+                                        ))}
+                                      </div>
+                                    </div>
                                   </div>
+                                </div>
+                                <p className={styles.forumDescription}>{forum.description}</p>
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    ) : activeTab === "inicio" ? (
+                      <>
+                        <EntityFilterBar
+                          items={feedForumItems}
+                          activeId={activeForumFeedId}
+                          onToggle={(forumId) =>
+                            setActiveForumFeedId((current) => (current === forumId ? null : forumId))
+                          }
+                          actionLabel="Foros"
+                          actionIcon="fa-solid fa-comments"
+                          onAction={() => setActiveForumFeedId(null)}
+                          emptyLabel="Aún no perteneces a foros." 
+                        />
+                        <PostList
+                          posts={homeFeedPosts}
+                          isLoading={false}
+                          error={null}
+                          emptyMessage="Aún no hay noticias en tus foros."
+                          onSelect={() => {}}
+                          onOpenDiscussion={() => {}}
+                          onEditPost={() => {}}
+                          onOpenProfile={handleOpenProfile}
+                        />
+                      </>
+                    ) : (
+                      <ul className={styles.forumList}>
+                        {suggestedForums.map((forum) => {
+                          const avatarMembers = forum.members.slice(0, 5);
+                          return (
+                            <li key={forum.id} className={styles.forumCard}>
+                              <button
+                                type="button"
+                                className={styles.forumCardButton}
+                                onClick={() => handleOpenForumDetail(forum.id)}
+                              >
+                                <div className={styles.forumBanner}>
+                                  <img src={forum.bannerUrl} alt={forum.bannerAlt ?? ""} loading="lazy" />
+                                </div>
+                                <div className={styles.forumHeader}>
+                                  <div className={styles.forumTitleBlock}>
+                                    <h3 className={styles.forumTitle}>{forum.title}</h3>
+                                    <div className={styles.forumMembersRow}>
+                                      <p className={styles.forumMeta}>{formatNumber(forum.memberCount)} miembros</p>
+                                      <div className={styles.memberAvatars} role="group">
+                                        {avatarMembers.map((member) => (
+                                          <button
+                                            key={`${forum.id}-${member.handle}`}
+                                            type="button"
+                                            className={styles.memberAvatarButton}
+                                            onClick={() => handleOpenProfile(member.profile)}
+                                          >
+                                            <img
+                                              className={styles.memberAvatar}
+                                              src={member.profile?.avatarUrl}
+                                              alt={member.profile?.displayName ?? ""}
+                                              loading="lazy"
+                                            />
+                                          </button>
+                                        ))}
+                                      </div>
+                                    </div>
                                   </div>
-                              </div>
-                            </div>
-                            <p className={styles.forumDescription}>{forum.description}</p>
-                          </button>
-                        </li>
-                        );
-                      })}
-                    </ul>
+                                </div>
+                                <p className={styles.forumDescription}>{forum.description}</p>
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
                   </>
                 )}
               </div>
@@ -467,10 +623,7 @@ export default function ForosPage({
             className={`${threeColumnStyles.threeColumnAside} ${styles.rightRail}`.trim()}
             aria-label="Comunidad"
           >
-            <div
-              className={threeColumnStyles.threeColumnAsideInner}
-              data-aside-inner
-            >
+            <div className={threeColumnStyles.threeColumnAsideInner} data-aside-inner>
               <AsideSearch onSubmit={handleAsideSearchSubmit} />
               <TrendPanel title="Tendencias" items={topExploreTrends} />
               <FeaturedSourcesPanel
@@ -480,7 +633,6 @@ export default function ForosPage({
                 headerActionLabel="Ver todas las recomendaciones"
                 onItemClick={(item) => handleOpenProfile(item)}
               />
-
             </div>
           </aside>
         </div>
