@@ -350,7 +350,7 @@ export default function ForosPage({
     [onOpenProfile, rememberForosState]
   );
 
-  const handleOpenForumDetail = (forumId) => {
+  const handleOpenForumDetail = useCallback((forumId) => {
     if (!forumId) {
       return;
     }
@@ -359,7 +359,7 @@ export default function ForosPage({
     setSelectedOpinionId(null);
     setSelectedNewsId(null);
     rememberForosState({ activeForumId: forumId, selectedOpinionId: null, selectedNewsId: null });
-  };
+  }, [rememberForosState]);
 
   const handleCloseForumDetail = () => {
     setActiveForumId(null);
@@ -411,6 +411,35 @@ export default function ForosPage({
     event.preventDefault();
     setSubmittedSearchQuery(searchValue.trim());
   };
+
+  // ======================================================
+  // Click en publicaciones del feed "Inicio" (equivalente a Home)
+  // ======================================================
+  // En Home, al hacer click en un post se abre su detalle. En Foros, como el
+  // detalle principal es el propio foro, el click lleva al foro al que pertenece
+  // la publicación para que la interacción se sienta igual de "navegable".
+  const resolveForumIdFromPost = useCallback((post) => {
+    if (!post) return null;
+
+    return (
+      post.forumId ??
+      post.foroId ??
+      post.forum?.id ??
+      post.foro?.id ??
+      post.forum?.forumId ??
+      null
+    );
+  }, []);
+
+  const handleSelectHomeForumPost = useCallback(
+    (post) => {
+      const forumId = resolveForumIdFromPost(post);
+      if (!forumId) return;
+      handleOpenForumDetail(forumId);
+    },
+    [handleOpenForumDetail, resolveForumIdFromPost]
+  );
+
 
   return (
     <div className={`${layoutStyles.page} ${styles.forosPage}`}>
@@ -603,9 +632,9 @@ export default function ForosPage({
                           isLoading={false}
                           error={null}
                           emptyMessage="Aún no hay noticias en tus foros."
-                          onSelect={() => {}}
-                          onOpenDiscussion={() => {}}
-                          onEditPost={() => {}}
+                          onSelect={handleSelectHomeForumPost}
+                          onOpenDiscussion={handleSelectHomeForumPost}
+                          onEditPost={handleSelectHomeForumPost}
                           onOpenProfile={handleOpenProfile}
                         />
                       </>
