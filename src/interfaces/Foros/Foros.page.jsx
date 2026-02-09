@@ -43,19 +43,15 @@ const FOROS_MAIN_TABS = [
 
 const FOROS_TOPIC_FILTERS = [
   { id: "para-ti", label: "Para ti", sourceTab: "para-ti" },
-  { id: "actualidad-local", label: "Actualidad local", sourceTab: "nacional" },
-  { id: "tecnologia-civica", label: "Tecnología cívica", sourceTab: "cultura" },
-  { id: "economia-vecinal", label: "Economía vecinal", sourceTab: "nacional" },
-  { id: "ciencia-salud", label: "Ciencia y salud", sourceTab: "sociedad" },
-  { id: "medioambiente", label: "Medioambiente", sourceTab: "sociedad" },
-  { id: "movilidad", label: "Movilidad", sourceTab: "nacional" },
-  { id: "educacion", label: "Educación", sourceTab: "sociedad" },
-  { id: "cultura-pop", label: "Cultura y entretenimiento", sourceTab: "cultura" },
-  { id: "deporte-base", label: "Deporte de base", sourceTab: "deportes" },
-  { id: "internacional", label: "Internacional", sourceTab: "internacional" },
-  { id: "nacional", label: "Nacional", sourceTab: "nacional" },
-  { id: "sociedad", label: "Sociedad", sourceTab: "sociedad" },
-  { id: "cultura", label: "Cultura", sourceTab: "cultura" },
+  { id: "tecnologia", label: "Tecnología ", sourceTab: "tecnologia" },
+  { id: "economia", label: "Economía ", sourceTab: "economia" },
+  { id: "ciencia", label: "Ciencia", sourceTab: "ciencia" },
+  { id: "medioambiente", label: "Medioambiente", sourceTab: "medioambiente" },
+  { id: "movilidad", label: "Movilidad", sourceTab: "movilidad" },
+  { id: "arte", label: "Arte", sourceTab: "arte" },
+  { id: "politica", label: "Política", sourceTab: "politica" },
+  { id: "entretenimiento", label: "Entretenimiento", sourceTab: "entretenimiento" },
+  { id: "moda", label: "Moda", sourceTab: "moda" },
   { id: "deportes", label: "Deportes", sourceTab: "deportes" },
 ];
 

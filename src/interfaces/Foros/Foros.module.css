@@ -97,6 +97,10 @@
   padding: 10px 24px 12px;
   border-bottom: 1px solid var(--border-color);
   overflow-x: auto;
+  overflow-y: hidden;
+  flex-wrap: nowrap;
+  align-items: center;
+  -webkit-overflow-scrolling: touch;
 }
 
 .topicChip {
@@ -108,6 +112,12 @@
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  line-height: 1;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
 }
 
 .topicChipActive {
