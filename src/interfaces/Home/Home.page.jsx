@@ -10,13 +10,13 @@ import {
 import styles from "./Home.module.css";
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
-import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
 import { PostList } from "../../components/PostList";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
 import AsideSearch from "../../components/AsideSearch";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/TrendPanel";
 import NewsComposerModal from "../../components/NewsComposerModal";
+import EntityFilterBar from "../../components/EntityFilterBar";
 import { formatRelativeTime } from "../../shared/utils/date";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import {
@@ -43,88 +43,6 @@ import {
   publishForoDraftPublication,
 } from "../Foros/Foros.data";
 
-
-function SubscriptionBar({
-  items,
-  activeId,
-  onToggle,
-  onOpenAll,
-}) {
-  if (!items?.length) {
-    return (
-      <div className={styles.subscriptionBar}>
-        <div className={styles.subscriptionScroll}>
-          <span className={styles.subscriptionEmpty}>
-            Aún no sigues a ningún medio.
-          </span>
-        </div>
-        <button
-          type="button"
-          className={styles.subscriptionAllButton}
-          onClick={onOpenAll}
-        >
-          <i className="fa-solid fa-user-check" aria-hidden="true"></i>
-          <span>Siguiendo</span>
-        </button>
-      </div>
-    );
-  }
-
-  return (
-    <div className={styles.subscriptionBar}>
-      <div className={styles.subscriptionScroll}>
-        {items.map((item) => {
-          const isActive = item.id === activeId;
-          const avatarStyle = item.avatarColor
-            ? { "--avatar-color": item.avatarColor }
-            : undefined;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              className={`${styles.subscriptionItem} ${
-                isActive ? styles.subscriptionItemActive : ""
-              }`.trim()}
-              aria-pressed={isActive}
-              onClick={() => onToggle?.(item.id)}
-            >
-              <span
-                className={`${avatarIndicatorStyles.wrapper} ${styles.subscriptionAvatarWrapper}`.trim()}
-                style={avatarStyle}
-              >
-                <span className={styles.subscriptionAvatar} aria-hidden="true">
-                  {item.initials}
-                </span>
-                {item.hasUnseenContent ? (
-                  <>
-                    <span
-                      className={avatarIndicatorStyles.indicator}
-                      aria-hidden="true"
-                    ></span>
-                    <span className={avatarIndicatorStyles.visuallyHidden}>
-                      {`${item.displayName} tiene publicaciones nuevas`}
-                    </span>
-                  </>
-                ) : null}
-              </span>
-              <span className={styles.subscriptionLabel} title={item.displayName}>
-                {item.displayName}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-      <button
-        type="button"
-        className={styles.subscriptionAllButton}
-        onClick={onOpenAll}
-      >
-        <i className="fa-solid fa-user-check" aria-hidden="true"></i>
-        <span>Siguiendo</span>
-      </button>
-    </div>
-  );
-}
 
 function decorateComment(comment, currentNow) {
   return {
@@ -654,11 +572,14 @@ export default function HomePage({
                         ¿Qué está pasando?
                       </span>
                     </button>
-                    <SubscriptionBar
+                    <EntityFilterBar
                       items={subscriptions}
                       activeId={activeSubscriptionId}
                       onToggle={handleToggleSubscription}
-                      onOpenAll={handleOpenSubscriptionsPanel}
+                      actionLabel="Siguiendo"
+                      actionIcon="fa-solid fa-user-check"
+                      onAction={handleOpenSubscriptionsPanel}
+                      emptyLabel="Aún no sigues a ningún medio."
                     />
                     {activeSubscription ? (
                       <div className={styles.subscriptionNotice}>

@@ -36,7 +36,7 @@ const defaultHistoryState = {
 const defaultNotificationsState = { activeTab: "todos", scrollTop: 0 };
 const defaultListsState = { scrollTop: 0, activeListId: null, selectedPostId: null };
 const defaultForosState = {
-  activeTab: "para-ti",
+  activeTab: "inicio",
   scrollTop: 0,
   activeForumId: null,
   selectedOpinionId: null,
@@ -892,7 +892,7 @@ export default function App() {
       <ForosPage
         {...sharedProps}
         initialScrollTop={forosViewState.scrollTop ?? 0}
-        initialActiveTab={forosViewState.activeTab ?? "para-ti"}
+        initialActiveTab={forosViewState.activeTab ?? "inicio"}
         initialActiveForumId={forosViewState.activeForumId ?? null}
         initialSelectedOpinionId={forosViewState.selectedOpinionId ?? null}
         initialSelectedNewsId={forosViewState.selectedNewsId ?? null}

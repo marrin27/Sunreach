@@ -1,0 +1,104 @@
+.bar {
+  --item-padding-inline: 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px 14px 20px;
+  border-bottom: 1px solid var(--border-color);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.02), rgba(37, 99, 235, 0.06));
+}
+
+.scroll {
+  --item-padding-inline: 6px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(64px, 1fr);
+  gap: 4px;
+  flex: 1;
+  overflow-x: auto;
+  padding: 0 12px 0 0;
+  scrollbar-width: thin;
+  border-right: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px var(--item-padding-inline);
+  border: none;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--secondary-color);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.item:hover,
+.item:focus-visible {
+  background: rgba(37, 99, 235, 0.18);
+  outline: none;
+}
+
+.itemActive,
+.itemActive:hover,
+.itemActive:focus-visible {
+  background-color: rgba(37, 99, 235, 0.26);
+}
+
+.avatarWrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar,
+.avatarImage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #fff;
+  background-color: var(--avatar-color, #2563eb);
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.22);
+}
+
+.avatarImage {
+  object-fit: cover;
+}
+
+.label {
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.75rem;
+}
+
+.actionButton {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  min-width: 72px;
+  border: 1.5px solid #2563eb;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #2563eb;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.empty {
+  color: var(--muted-text);
+  font-weight: 500;
+}
