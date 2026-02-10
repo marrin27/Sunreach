@@ -10,7 +10,6 @@ import {
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
-import modalStyles from "../../shared/styles/ModalEditor.module.css";
 import styles from "./Profile.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import { Post } from "../../components/Post";
@@ -20,6 +19,9 @@ import AsideSearch from "../../components/AsideSearch";
 import TagChip from "../../components/TagChip";
 import IconButton from "../../components/IconButton";
 import { MediaCropModal } from "../../components/MediaCropModal";
+import EntityEditorModal from "../../components/EntityEditorModal";
+import editorContentStyles from "../../components/EntityEditorModal/EntityEditorModalContent.module.css";
+import modalStyles from "../../shared/styles/ModalEditor.module.css";
 import { TabsNav } from "../../components/TabsNav";
 import { OpinionList } from "../../components/OpinionList";
 import { OpinionDetailPanel } from "../../components/OpinionDetailPanel";
@@ -274,7 +276,6 @@ useEffect(() => {
 
   // Control del modal de edición.
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-  const [isEditCloseConfirmOpen, setIsEditCloseConfirmOpen] = useState(false);
   // Estado local que mantiene una copia editable del perfil incluyendo las
   // previsualizaciones de las imágenes seleccionadas desde disco.
   const [editableProfile, setEditableProfile] = useState(() =>
@@ -369,20 +370,7 @@ useEffect(() => {
     setEditingTagIndex(null);
     setTagDraft("");
     setTagInitialValue("");
-    setIsEditCloseConfirmOpen(false);
   }, []);
-
-  const handleRequestCloseEditModal = useCallback(() => {
-    setIsEditCloseConfirmOpen(true);
-  }, []);
-
-  const handleCancelEditClose = useCallback(() => {
-    setIsEditCloseConfirmOpen(false);
-  }, []);
-
-  const handleConfirmEditClose = useCallback(() => {
-    handleCloseEditModal();
-  }, [handleCloseEditModal]);
 
   // Guarda los cambios (de momento solo localmente)
   const handleSaveProfileChanges = useCallback(() => {
@@ -1826,58 +1814,49 @@ useEffect(() => {
             </div>
           </aside>
           {isEditModalOpen && (
-            <div className={modalStyles.modalBackdrop}>
-              <div
-                className={modalStyles.modalContent}
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="edit-profile-title"
-              >
-                {/* Cabecera con jerarquía consistente con el resto de modales: título a la izquierda y cierre a la derecha. */}
-                <header className={modalStyles.modalHeader}>
-                  <h2 id="edit-profile-title">Editar perfil</h2>
-                  <IconButton
-                    className={modalStyles.modalCloseButton}
-                    icon="fa-solid fa-xmark"
-                    label="Cerrar editor"
-                    onClick={handleRequestCloseEditModal}
-                  />
-                </header>
-
-                <div className={modalStyles.modalBody}>
+            <EntityEditorModal
+              isOpen={isEditModalOpen}
+              title="Editar perfil"
+              titleId="edit-profile-title"
+              onRequestClose={handleCloseEditModal}
+              onSave={handleSaveProfileChanges}
+              saveLabel="Guardar cambios"
+              closeConfirmTitle="Descartar cambios"
+              closeConfirmDescription="Si cierras ahora, se perderán los cambios del perfil. ¿Quieres continuar?"
+            >
                   {/*
                    * Editor de medios situado al inicio para replicar la jerarquía de Twitter/X
                    * donde la personalización del banner y el avatar es la primera acción visible.
                    */}
                   <section
-                    className={styles.mediaEditor}
+                    className={editorContentStyles.mediaEditor}
                     aria-label="Personaliza las imágenes principales de tu perfil"
                   >
-                    <div className={styles.mediaPreviewStage}>
+                    <div className={editorContentStyles.mediaPreviewStage}>
                       {/*
                        * Contenedor del banner que reutiliza la estructura del hero principal
                        * para mantener la misma proporción y solapado del avatar.
                        */}
                       <div
-                        className={styles.mediaCoverContainer}
+                        className={editorContentStyles.mediaCoverContainer}
                         data-has-image={currentCoverPreview ? "true" : "false"}
                       >
-                        <div className={styles.modalCoverWrapper}>
+                        <div className={editorContentStyles.modalCoverWrapper}>
                           {currentCoverPreview ? (
                             <img
                               src={currentCoverPreview}
                               alt="Previsualización del banner"
-                              className={styles.modalCoverImage}
+                              className={editorContentStyles.modalCoverImage}
                               style={buildCropImageStyle(editableProfile.coverCrop)}
                             />
                           ) : null}
                           <button
                             type="button"
-                            className={styles.coverActionButton}
+                            className={editorContentStyles.coverActionButton}
                             onClick={handleRequestCoverFile}
                             aria-label="Cambiar banner"
                           >
-                            <span className={styles.coverCameraBadge} aria-hidden="true">
+                            <span className={editorContentStyles.coverCameraBadge} aria-hidden="true">
                               <i className="fa-solid fa-camera"></i>
                             </span>
                           </button>
@@ -1886,7 +1865,7 @@ useEffect(() => {
                           ref={coverFileInputRef}
                           type="file"
                           accept="image/*"
-                          className={styles.hiddenFileInput}
+                          className={editorContentStyles.hiddenFileInput}
                           onChange={handleCoverFileChange}
                         />
                       </div>
@@ -1929,7 +1908,7 @@ useEffect(() => {
                           ref={avatarFileInputRef}
                           type="file"
                           accept="image/*"
-                          className={styles.hiddenFileInput}
+                          className={editorContentStyles.hiddenFileInput}
                           onChange={handleAvatarFileChange}
                         />
                       </div>
@@ -1938,7 +1917,7 @@ useEffect(() => {
 
                   {/* Campos de texto que completan la ficha editable del perfil. */}
                   <label
-                    className={`${modalStyles.modalField} ${styles.afterMediaEditorField}`.trim()}
+                    className={`${modalStyles.modalField} ${editorContentStyles.afterMediaEditorField}`.trim()}
                   >
                     <span>Nombre</span>
                     <input
@@ -1998,11 +1977,11 @@ useEffect(() => {
 
                   {/* Gestión individual de los reconocimientos con controles específicos. */}
                   <div className={modalStyles.modalField}>
-                    <div className={styles.fieldLabelRow}>
+                    <div className={editorContentStyles.fieldLabelRow}>
                       <span>Reconocimientos</span>
                       <button
                         type="button"
-                        className={styles.addHighlightButton}
+                        className={editorContentStyles.addItemButton}
                         onClick={handleAddHighlight}
                         disabled={!canAddMoreHighlights}
                         aria-disabled={!canAddMoreHighlights || undefined}
@@ -2015,23 +1994,23 @@ useEffect(() => {
                         <i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir
                       </button>
                     </div>
-                    <ul className={styles.highlightEditorList}>
+                    <ul className={editorContentStyles.editableList}>
                       {(editableProfile.highlights ?? []).length === 0 ? (
-                        <li className={styles.highlightEditorEmpty}>Añade tu primer reconocimiento.</li>
+                        <li className={editorContentStyles.editableEmpty}>Añade tu primer reconocimiento.</li>
                       ) : (
                         editableProfile.highlights.map((highlight, index) => (
-                          <li key={`editable-highlight-${index}`} className={styles.highlightEditorItem}>
+                          <li key={`editable-highlight-${index}`} className={editorContentStyles.editableItem}>
                             <input
                               type="text"
                               value={highlight}
                               onChange={(event) => handleHighlightChange(index, event.target.value)}
                               placeholder="Reconocimiento obtenido"
-                              className={styles.highlightEditorInput}
+                              className={editorContentStyles.editableInput}
                             />
-                            <div className={styles.highlightEditorActions}>
+                            <div className={editorContentStyles.editableActions}>
                               <button
                                 type="button"
-                                className={styles.removeHighlightButton}
+                                className={editorContentStyles.removeItemButton}
                                 onClick={() => handleRemoveHighlight(index)}
                                 aria-label="Eliminar reconocimiento"
                               >
@@ -2046,11 +2025,11 @@ useEffect(() => {
 
                   {/* Gestión de coberturas destacadas */}
                   <div className={modalStyles.modalField}>
-                      <div className={styles.fieldLabelRow}>
+                      <div className={editorContentStyles.fieldLabelRow}>
                         <span>Coberturas destacadas</span>
                         <button
                           type="button"
-                          className={styles.addHighlightButton}
+                          className={editorContentStyles.addItemButton}
                           onClick={handleAddCoverTag}
                           disabled={!canAddMoreCoverTags}
                           aria-disabled={!canAddMoreCoverTags || undefined}
@@ -2067,7 +2046,7 @@ useEffect(() => {
 
                     <div className={styles.coverTagEditor}>
                       {currentCoverTags.length === 0 ? (
-                        <p className={styles.highlightEditorEmpty}>
+                        <p className={editorContentStyles.editableEmpty}>
                           Añade tus coberturas más relevantes.
                         </p>
                       ) : (
@@ -2101,25 +2080,8 @@ useEffect(() => {
                         </ul>
                       )}
                     </div>
-                  </div>
 
-
-                {/*
-                 * Pie del modal que replica las acciones primarias/secundarias del resto de ventanas
-                 * (Cancelar y Guardar cambios) manteniendo la consistencia visual.
-                 */}
-                <footer className={modalStyles.modalFooter}>
-                  <button
-                    type="button"
-                    className={modalStyles.modalSaveButton}
-                    onClick={handleSaveProfileChanges}
-                  >
-                    Guardar cambios
-                  </button>
-                </footer>
-
-              </div>
-            </div>
+            </EntityEditorModal>
           )}
         </div>
       </div>
@@ -2147,15 +2109,6 @@ useEffect(() => {
           onClose={handleCloseProfileMediaViewer}
         />
       ) : null}
-      <ConfirmationDialog
-        isOpen={isEditCloseConfirmOpen}
-        title="Descartar cambios"
-        description="Si cierras ahora, se perderán los cambios del perfil. ¿Quieres continuar?"
-        confirmLabel="Cerrar"
-        cancelLabel="Cancelar"
-        onCancel={handleCancelEditClose}
-        onConfirm={handleConfirmEditClose}
-      />
       <ConfirmationDialog
         isOpen={isUnfollowConfirmOpen}
         title={`Dejar de seguir a ${profileDisplayName}`}
