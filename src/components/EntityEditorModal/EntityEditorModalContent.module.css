@@ -2,8 +2,19 @@
   width: 100%;
 }
 
+.mediaEditorFullBleed {
+  position: relative;
+  margin: 0 -24px 32px;
+}
+
 .afterMediaEditorField {
   margin-top: 40px;
+}
+
+@media (max-width: 640px) {
+  .mediaEditorFullBleed {
+    margin: 0 -16px 24px;
+  }
 }
 
 .mediaPreviewStage {
