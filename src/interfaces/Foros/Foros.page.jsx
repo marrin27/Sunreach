@@ -18,7 +18,7 @@ import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import { PostList } from "../../components/PostList";
 import EntityFilterBar from "../../components/EntityFilterBar";
 import EntityEditorModal from "../../components/EntityEditorModal";
-import editorContentStyles from "../../components/EntityEditorModal/EntityEditorModalContent.module.css";
+import editorContentStyles from "../../shared/styles/EntityEditorPatterns.module.css";
 import { MediaCropModal } from "../../components/MediaCropModal";
 import modalStyles from "../../shared/styles/ModalEditor.module.css";
 import ContextNoticeBar from "../../components/ContextNoticeBar";

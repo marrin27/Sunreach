@@ -2,7 +2,7 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 
 import styles from "./OpinionCard.module.css";
 import { formatPostRelativeTimeLabel } from "../../shared/utils/date";
-import { formatOpinionFormat, formatOpinionStatus } from "./OpinionCard.data";
+import { formatOpinionFormat, formatOpinionStatus } from "../../shared/data/opinionFormatting";
 import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import PostActions from "../Post/PostActions/PostActions";
 import { PostMediaViewer } from "../PostMediaViewer";
