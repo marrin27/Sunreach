@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import styles from "./OpinionDetailPanel.module.css";
 import { PostDetailPanel } from "../PostDetailPanel";
 import { buildInitials } from "./OpinionDetailPanel.data";
-import { formatOpinionFormat, formatOpinionStatus } from "../OpinionCard/OpinionCard.data";
+import { formatOpinionFormat, formatOpinionStatus } from "../../shared/data/opinionFormatting";
 import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../shared/data/profiles";
 import {
   buildPollInfoLabel,
