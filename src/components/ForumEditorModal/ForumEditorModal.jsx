@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import EntityEditorModal from "../EntityEditorModal";
 import { MediaCropModal } from "../MediaCropModal";
+import ConfirmationDialog from "../ConfirmationDialog";
+import modalStyles from "../../shared/styles/ModalEditor.module.css";
 import styles from "./ForumEditorModal.module.css";
 
 const FORUM_BANNER_ASPECTS = [{ id: "banner", label: "Banner" }];
+const MAX_FORUM_RULES = 10;
 
 const buildCropImageStyle = (crop) => {
   if (!crop?.rect) {
@@ -26,24 +29,33 @@ const buildCropImageStyle = (crop) => {
 const DEFAULT_FORUM_DRAFT = {
   title: "",
   description: "",
-  rules: "",
+  rules: [],
   bannerUrl: null,
   bannerPreview: null,
   bannerCrop: null,
 };
 
+const normalizeDraft = (source) => ({
+  ...DEFAULT_FORUM_DRAFT,
+  ...source,
+  rules: Array.isArray(source?.rules) ? source.rules : [],
+});
+
 export default function ForumEditorModal({ isOpen, initialData, onRequestClose, onSave }) {
   const bannerFileInputRef = useRef(null);
-  const [draft, setDraft] = useState(initialData ?? DEFAULT_FORUM_DRAFT);
+  const [draft, setDraft] = useState(normalizeDraft(initialData));
   const [cropState, setCropState] = useState(null);
+  const [isCloseConfirmOpen, setIsCloseConfirmOpen] = useState(false);
 
   const currentBannerPreview = draft.bannerPreview ?? draft.bannerUrl ?? null;
+  const canAddMoreRules = (draft.rules ?? []).length < MAX_FORUM_RULES;
 
   useEffect(() => {
     if (!isOpen) {
       return;
     }
-    setDraft(initialData ?? DEFAULT_FORUM_DRAFT);
+    setDraft(normalizeDraft(initialData));
+    setIsCloseConfirmOpen(false);
   }, [initialData, isOpen]);
 
   const handleRequestBannerFile = () => bannerFileInputRef.current?.click();
@@ -74,12 +86,38 @@ export default function ForumEditorModal({ isOpen, initialData, onRequestClose, 
     setCropState(null);
   };
 
+  const handleAddRule = () => {
+    if (!canAddMoreRules) {
+      return;
+    }
+
+    setDraft((current) => ({
+      ...current,
+      rules: [...(current.rules ?? []), ""],
+    }));
+  };
+
+  const handleRuleChange = (index, value) => {
+    setDraft((current) => {
+      const nextRules = [...(current.rules ?? [])];
+      nextRules[index] = value;
+      return { ...current, rules: nextRules };
+    });
+  };
+
+  const handleRemoveRule = (index) => {
+    setDraft((current) => ({
+      ...current,
+      rules: (current.rules ?? []).filter((_, ruleIndex) => ruleIndex !== index),
+    }));
+  };
+
   const handleSave = () => {
     onSave?.({
       ...draft,
       title: draft.title.trim(),
       description: draft.description.trim(),
-      rules: draft.rules.trim(),
+      rules: (draft.rules ?? []).map((rule) => rule.trim()).filter(Boolean),
     });
   };
 
@@ -89,30 +127,32 @@ export default function ForumEditorModal({ isOpen, initialData, onRequestClose, 
         isOpen={isOpen}
         title="Crear foro"
         titleId="create-forum-title"
-        onRequestClose={onRequestClose}
+        onRequestClose={() => setIsCloseConfirmOpen(true)}
         onSave={handleSave}
         saveLabel="Crear foro"
       >
         <section className={styles.mediaEditor}>
           <div className={styles.mediaCoverContainer} data-has-image={currentBannerPreview ? "true" : "false"}>
-            {currentBannerPreview ? (
-              <img
-                src={currentBannerPreview}
-                alt="Previsualización del banner del foro"
-                className={styles.modalCoverImage}
-                style={buildCropImageStyle(draft.bannerCrop)}
-              />
-            ) : null}
-            <button
-              type="button"
-              className={styles.coverActionButton}
-              onClick={handleRequestBannerFile}
-              aria-label="Cambiar banner del foro"
-            >
-              <span className={styles.coverCameraBadge} aria-hidden="true">
-                <i className="fa-solid fa-camera"></i>
-              </span>
-            </button>
+            <div className={styles.modalCoverWrapper}>
+              {currentBannerPreview ? (
+                <img
+                  src={currentBannerPreview}
+                  alt="Previsualización del banner del foro"
+                  className={styles.modalCoverImage}
+                  style={buildCropImageStyle(draft.bannerCrop)}
+                />
+              ) : null}
+              <button
+                type="button"
+                className={styles.coverActionButton}
+                onClick={handleRequestBannerFile}
+                aria-label="Cambiar banner del foro"
+              >
+                <span className={styles.coverCameraBadge} aria-hidden="true">
+                  <i className="fa-solid fa-camera"></i>
+                </span>
+              </button>
+            </div>
             <input
               ref={bannerFileInputRef}
               type="file"
@@ -123,7 +163,7 @@ export default function ForumEditorModal({ isOpen, initialData, onRequestClose, 
           </div>
         </section>
 
-        <label className={styles.modalField}>
+        <label className={`${modalStyles.modalField} ${styles.afterMediaEditorField}`.trim()}>
           <span>Nombre</span>
           <input
             type="text"
@@ -133,25 +173,56 @@ export default function ForumEditorModal({ isOpen, initialData, onRequestClose, 
           />
         </label>
 
-        <label className={styles.modalField}>
+        <label className={modalStyles.modalField}>
           <span>Descripción</span>
           <textarea
             value={draft.description}
             maxLength={280}
-            onChange={(event) =>
-              setDraft((current) => ({ ...current, description: event.target.value }))
-            }
+            onChange={(event) => setDraft((current) => ({ ...current, description: event.target.value }))}
           />
         </label>
 
-        <label className={styles.modalField}>
-          <span>Normas</span>
-          <textarea
-            value={draft.rules}
-            maxLength={800}
-            onChange={(event) => setDraft((current) => ({ ...current, rules: event.target.value }))}
-          />
-        </label>
+        <div className={modalStyles.modalField}>
+          <div className={styles.fieldLabelRow}>
+            <span>Normas</span>
+            <button
+              type="button"
+              className={styles.addRuleButton}
+              onClick={handleAddRule}
+              disabled={!canAddMoreRules}
+              aria-disabled={!canAddMoreRules || undefined}
+            >
+              <i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir
+            </button>
+          </div>
+          <ul className={styles.ruleEditorList}>
+            {(draft.rules ?? []).length === 0 ? (
+              <li className={styles.ruleEditorEmpty}>Añade la primera norma del foro.</li>
+            ) : (
+              draft.rules.map((rule, index) => (
+                <li key={`forum-rule-${index}`} className={styles.ruleEditorItem}>
+                  <input
+                    type="text"
+                    value={rule}
+                    onChange={(event) => handleRuleChange(index, event.target.value)}
+                    placeholder="Norma del foro"
+                    className={styles.ruleEditorInput}
+                  />
+                  <div className={styles.ruleEditorActions}>
+                    <button
+                      type="button"
+                      className={styles.removeRuleButton}
+                      onClick={() => handleRemoveRule(index)}
+                      aria-label="Eliminar norma"
+                    >
+                      <i className="fa-solid fa-trash" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </li>
+              ))
+            )}
+          </ul>
+        </div>
       </EntityEditorModal>
 
       {cropState ? (
@@ -166,6 +237,19 @@ export default function ForumEditorModal({ isOpen, initialData, onRequestClose, 
           onClose={() => setCropState(null)}
         />
       ) : null}
+
+      <ConfirmationDialog
+        isOpen={isCloseConfirmOpen}
+        title="Descartar cambios"
+        description="Si cierras ahora, se perderán los cambios del foro. ¿Quieres continuar?"
+        confirmLabel="Cerrar"
+        cancelLabel="Cancelar"
+        onCancel={() => setIsCloseConfirmOpen(false)}
+        onConfirm={() => {
+          setIsCloseConfirmOpen(false);
+          onRequestClose?.();
+        }}
+      />
     </>
   );
 }

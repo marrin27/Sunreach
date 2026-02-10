@@ -119,7 +119,7 @@ export default function ForosPage({
   const forumDraft = useMemo(() => ({
     title: "",
     description: "",
-    rules: "",
+    rules: [],
     bannerUrl: null,
     bannerPreview: null,
     bannerCrop: null,
@@ -434,17 +434,12 @@ export default function ForosPage({
   };
 
   const handleSaveForum = (draft) => {
-    const normalizedRules = (draft.rules || "")
-      .split("\n")
-      .map((rule) => rule.trim())
-      .filter(Boolean);
-
     const createdForum = createForum({
       title: draft.title,
       description: draft.description,
       bannerUrl: draft.bannerPreview ?? draft.bannerUrl,
       createdBy: currentUserHandle,
-      rules: normalizedRules,
+      rules: draft.rules,
     });
 
     if (!createdForum) {
