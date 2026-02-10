@@ -1,7 +1,6 @@
 import {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -21,6 +20,7 @@ import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import { LIMITS } from "../../shared/config/constants";
 import { getProfileByHandle } from "../../shared/data/profiles";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
+import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 
 export default function SiguiendoPage({
   activeSection,
@@ -35,9 +35,8 @@ export default function SiguiendoPage({
 }) {
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
-  const latestScrollTopRef = useRef(initialScrollTop ?? 0);
-  const pendingScrollTopRef = useRef(initialScrollTop ?? 0);
-  const didRestoreScrollRef = useRef(false);
+  // Scroll refs are managed by `useScrollRestore` (see below)
+
   const didRememberRef = useRef(false);
   // Temporizadores dedicados a los efectos visuales de los controles de cada
   // perfil. Se limpian manualmente para evitar fugas al desmontar la vista.
@@ -46,82 +45,12 @@ export default function SiguiendoPage({
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
-
-  useLayoutEffect(() => {
-    const node = scrollContainerRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    if (didRestoreScrollRef.current) {
-      return undefined;
-    }
-
-    const targetScrollTop = pendingScrollTopRef.current ?? 0;
-    const currentScrollTop = node.scrollTop ?? 0;
-
-    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
-      latestScrollTopRef.current = currentScrollTop;
-      didRestoreScrollRef.current = true;
-      return undefined;
-    }
-
-    const previousBehavior = node.style.scrollBehavior;
-    node.style.scrollBehavior = "auto";
-    node.scrollTop = targetScrollTop;
-    node.style.scrollBehavior = previousBehavior;
-    latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
-    didRestoreScrollRef.current = true;
-
-    return undefined;
-  }, []);
-
-  useEffect(() => {
-    const node = scrollContainerRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    const handleScroll = () => {
-      const currentScrollTop = node.scrollTop ?? 0;
-      latestScrollTopRef.current = currentScrollTop;
-      pendingScrollTopRef.current = currentScrollTop;
-    };
-
-    node.addEventListener("scroll", handleScroll, { passive: true });
-    const currentScrollTop = node.scrollTop ?? pendingScrollTopRef.current ?? 0;
-    latestScrollTopRef.current = currentScrollTop;
-    pendingScrollTopRef.current = currentScrollTop;
-
-    return () => {
-      node.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (didRestoreScrollRef.current) {
-      return;
-    }
-
-    const nextScrollTop = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
-    pendingScrollTopRef.current = nextScrollTop;
-  }, [initialScrollTop]);
+  // Use shared scroll restore hook
+  const { rememberState } = useScrollRestore({ scrollContainerRef, initialScrollTop, isDetailOpen: false });
 
   const rememberFollowingState = useCallback(
-    (overrides = {}) => {
-      const node = scrollContainerRef.current;
-      const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
-      const snapshot = {
-        scrollTop: currentScrollTop,
-        ...overrides,
-      };
-
-      latestScrollTopRef.current = currentScrollTop;
-      pendingScrollTopRef.current = currentScrollTop;
-      onRememberState?.(snapshot);
-      return snapshot;
-    },
-    [onRememberState]
+    (overrides = {}) => rememberState({ ...overrides }, onRememberState),
+    [rememberState, onRememberState]
   );
 
   useEffect(() => {

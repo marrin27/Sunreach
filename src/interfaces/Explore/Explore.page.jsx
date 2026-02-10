@@ -1,7 +1,6 @@
 import {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -31,6 +30,7 @@ import {
 } from "../../shared/data/profiles";
 import { LIMITS } from "../../shared/config/constants";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
+import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
@@ -81,20 +81,17 @@ export default function ExplorePage({
   // Referencia a un temporizador empleado para retrasar el cierre del panel de
   // sugerencias al perder el foco y permitir seleccionar elementos con clic.
   const blurTimeoutRef = useRef(null);
-  // Conserva la última pestaña y posición del scroll para informar a la aplicación
-  // principal incluso si el componente se desmonta por navegar a otra vista.
-  const latestStateRef = useRef({
-    activeTab: initialActiveTab,
-    scrollTop: initialScrollTop,
-  });
-  const pendingRestoreScrollRef = useRef(initialScrollTop ?? 0);
-  const didRestoreScrollRef = useRef(false);
   const didHydrateTabRef = useRef(false);
-  const didRememberRef = useRef(false);
+  const latestStateRef = useRef({ activeTab: initialActiveTab, scrollTop: initialScrollTop });
   // Referencia al contenedor con scroll para poder guardar y restaurar la
   // posición cuando se abandona la vista hacia un detalle y se regresa después.
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
+  const { rememberState: rememberExploreHook, didRememberRef } = useScrollRestore({
+    scrollContainerRef,
+    initialScrollTop,
+    isDetailOpen: isSearchActive,
+  });
   const searchSegments = useMemo(
     () => buildSearchSegments(searchInputValue),
     [searchInputValue]
@@ -119,28 +116,7 @@ export default function ExplorePage({
     latestStateRef.current.activeTab = activeTab;
   }, [activeTab]);
 
-  // Escuchamos el desplazamiento del listado principal para almacenar la posición actual.
-  useEffect(() => {
-    const node = scrollContainerRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    const handleScroll = () => {
-      const currentScrollTop = node.scrollTop;
-      latestStateRef.current.scrollTop = currentScrollTop;
-      pendingRestoreScrollRef.current = currentScrollTop;
-    };
-
-    node.addEventListener("scroll", handleScroll, { passive: true });
-    const currentScrollTop = node.scrollTop;
-    latestStateRef.current.scrollTop = currentScrollTop;
-    pendingRestoreScrollRef.current = currentScrollTop;
-
-    return () => {
-      node.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+  // `useScrollRestore` observes scroll and restores it; no manual listener needed here.
 
   // Liberamos el temporizador cuando el componente se desmonta para evitar
   // que se intente actualizar el estado una vez destruido.
@@ -157,23 +133,16 @@ export default function ExplorePage({
   // pueda restaurarse al regresar desde un detalle o desde otra sección.
   const rememberExploreState = useCallback(
     (overrides = {}, options = {}) => {
-      const node = scrollContainerRef.current;
-      const currentScrollTop = node?.scrollTop ?? latestStateRef.current.scrollTop ?? 0;
-      const stateSnapshot = {
-        ...latestStateRef.current,
-        scrollTop: currentScrollTop,
+      const payload = {
+        activeTab,
         ...overrides,
       };
-
-      latestStateRef.current = stateSnapshot;
-      pendingRestoreScrollRef.current = stateSnapshot.scrollTop;
       if (options.markRemembered) {
         didRememberRef.current = true;
       }
-      onRememberState?.(stateSnapshot);
-      return stateSnapshot;
+      return rememberExploreHook(payload, onRememberState);
     },
-    [onRememberState]
+    [activeTab, didRememberRef, onRememberState, rememberExploreHook]
   );
 
   // Guardamos el último estado visible justo antes de desmontar la vista.
@@ -185,58 +154,13 @@ export default function ExplorePage({
 
       rememberExploreState();
     };
-  }, [rememberExploreState]);
+  }, [didRememberRef, rememberExploreState]);
 
-  useEffect(() => {
-    if (didRestoreScrollRef.current) {
-      return;
-    }
-
-    const nextScrollTop = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
-    pendingRestoreScrollRef.current = nextScrollTop;
-  }, [initialScrollTop]);
-
-  useEffect(() => {
-    if (isSearchActive) {
-      didRestoreScrollRef.current = false;
-    }
-  }, [isSearchActive]);
+  // initialScrollTop and search state handling delegated to hook (`isDetailOpen`).
 
   // Cuando la vista vuelve a mostrarse aseguramos que el scroll regrese a la
   // posición recordada sin animaciones, evitando saltos perceptibles.
-  useLayoutEffect(() => {
-    if (isSearchActive) {
-      return undefined;
-    }
-
-    const node = scrollContainerRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    if (didRestoreScrollRef.current) {
-      return undefined;
-    }
-
-    const targetScrollTop = pendingRestoreScrollRef.current ?? 0;
-    const currentScrollTop = node.scrollTop ?? 0;
-
-    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
-      latestStateRef.current.scrollTop = currentScrollTop;
-      didRestoreScrollRef.current = true;
-      return undefined;
-    }
-
-    // Aplicar el scroll de forma síncrona evita el efecto rebote al reabrir la vista.
-    const previousBehavior = node.style.scrollBehavior;
-    node.style.scrollBehavior = "auto";
-    node.scrollTop = targetScrollTop;
-    node.style.scrollBehavior = previousBehavior;
-    latestStateRef.current.scrollTop = node.scrollTop ?? targetScrollTop;
-    didRestoreScrollRef.current = true;
-
-    return undefined;
-  }, [isSearchActive]);
+  // Scroll restoration and observe handled by `useScrollRestore`.
 
   // Seleccionamos la línea temporal correspondiente a la pestaña activa.
   const activeTimeline = useMemo(
@@ -325,7 +249,7 @@ export default function ExplorePage({
         stateSnapshot: snapshot,
       });
     },
-    [onOpenProfile, rememberExploreState]
+    [didRememberRef, onOpenProfile, rememberExploreState]
   );
 
   const handleNavigate = (label) => {

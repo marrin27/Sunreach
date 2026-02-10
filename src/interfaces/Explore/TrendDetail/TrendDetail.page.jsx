@@ -1,7 +1,6 @@
 import {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -34,6 +33,7 @@ import {
 } from "../../../shared/data/profiles";
 import { LIMITS } from "../../../shared/config/constants";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
+import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
 
 // Tabs disponibles en la conversación del detalle de tendencia. Se mantienen en una
 // constante reutilizable para reflejar la misma estructura que los resultados de búsqueda.
@@ -76,14 +76,12 @@ export default function TrendDetailPage({
   const [isInlineComposerVisible, setInlineComposerVisible] = useState(true);
   // Contenedor desplazable cuya posición debemos recordar al abandonar el detalle.
   const scrollAreaRef = useRef(null);
-  const latestScrollTopRef = useRef(initialScrollTop);
-  const pendingInitialScrollTopRef = useRef(initialScrollTop ?? 0);
-  const didRestoreScrollRef = useRef(false);
-  const didRememberRef = useRef(false);
 
   useParallelAsideScroll({ asideRef, scrollContainerRef: contentRegionRef });
   const didHydrateSelectionRef = useRef(false);
   const lastTrendIdRef = useRef(null);
+  const didRestoreScrollRef = useRef(false);
+  const pendingInitialScrollTopRef = useRef(0);
 
   const trendContext = useMemo(
     () => findTrendById(exploreTimelines, trendId),
@@ -105,14 +103,28 @@ export default function TrendDetailPage({
     };
   }, [trendContext]);
 
-  const sinceLabel = getTrendSinceLabel(trendContext?.trend, trendContext?.index ?? 0);
-  const activityLabelParts = [sinceLabel, trendContext?.trend.activity].filter(Boolean);
-  const activityLabel = activityLabelParts.join(" · ");
-  const detailNarrative = buildTrendDetailNarrative(resolvedTrend);
+  // Recuperamos la publicación seleccionada para mostrarla con los comentarios expandidos.
   const trendPosts = useMemo(
     () => buildTrendPosts(resolvedTrend).slice(0, LIMITS.trendDetailMaxPosts),
     [resolvedTrend]
   );
+  
+  const selectedPost = useMemo(
+    () => trendPosts.find((post) => post.id === selectedPostId) ?? null,
+    [trendPosts, selectedPostId]
+  );
+
+  const { rememberState: rememberTrendHook, didRememberRef } = useScrollRestore({
+    scrollContainerRef: scrollAreaRef,
+    initialScrollTop,
+    isDetailOpen: !!selectedPost,
+  });
+
+  const sinceLabel = getTrendSinceLabel(trendContext?.trend, trendContext?.index ?? 0);
+  const activityLabelParts = [sinceLabel, trendContext?.trend.activity].filter(Boolean);
+  const activityLabel = activityLabelParts.join(" · ");
+  const detailNarrative = buildTrendDetailNarrative(resolvedTrend);
+
 
   // Reiniciamos el estado de pestañas y selección al cambiar de tendencia.
   useEffect(() => {
@@ -150,38 +162,16 @@ export default function TrendDetailPage({
     return trendPosts;
   }, [trendPosts, activeConversationTab]);
 
-  // Recuperamos la publicación seleccionada para mostrarla con los comentarios expandidos.
-  const selectedPost = useMemo(
-    () => trendPosts.find((post) => post.id === selectedPostId) ?? null,
-    [trendPosts, selectedPostId]
-  );
 
-  useEffect(() => {
-    if (didRestoreScrollRef.current) {
-      return;
-    }
-
-    const nextScrollTop = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
-    pendingInitialScrollTopRef.current = nextScrollTop;
-  }, [initialScrollTop]);
+  // initialScrollTop handled by useScrollRestore
 
   // Construye un snapshot reutilizable con la posición actual del listado.
   const rememberTrendState = useCallback(
     (overrides = {}) => {
-      const node = scrollAreaRef.current;
-      const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
-      const snapshot = {
-        scrollTop: currentScrollTop,
-        selectedPostId,
-        ...overrides,
-      };
-
-      latestScrollTopRef.current = currentScrollTop;
-      pendingInitialScrollTopRef.current = currentScrollTop;
-      onRememberState?.(snapshot);
-      return snapshot;
+      const payload = { selectedPostId, ...overrides };
+      return rememberTrendHook(payload, onRememberState);
     },
-    [onRememberState, selectedPostId]
+    [onRememberState, rememberTrendHook, selectedPostId]
   );
 
   // Guarda la posición actual cuando el detalle se desmonta.
@@ -193,68 +183,9 @@ export default function TrendDetailPage({
 
       rememberTrendState();
     };
-  }, [rememberTrendState]);
+  }, [didRememberRef, rememberTrendState]);
 
-  // Sincroniza el listener de scroll únicamente cuando la cronología está visible.
-  useEffect(() => {
-    if (selectedPost) {
-      return undefined;
-    }
-
-    const node = scrollAreaRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    const handleScroll = () => {
-      latestScrollTopRef.current = node.scrollTop;
-    };
-
-    node.addEventListener("scroll", handleScroll, { passive: true });
-    const currentScrollTop = node.scrollTop ?? latestScrollTopRef.current ?? 0;
-    latestScrollTopRef.current = currentScrollTop;
-    pendingInitialScrollTopRef.current = currentScrollTop;
-
-    return () => {
-      node.removeEventListener("scroll", handleScroll);
-    };
-  }, [selectedPost]);
-
-  // Restaura la posición recordada al volver a mostrar la cronología.
-  useLayoutEffect(() => {
-    if (selectedPost) {
-      didRestoreScrollRef.current = false;
-      return undefined;
-    }
-
-    const node = scrollAreaRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    if (didRestoreScrollRef.current) {
-      return undefined;
-    }
-
-    const targetScrollTop = pendingInitialScrollTopRef.current ?? 0;
-    const currentScrollTop = node.scrollTop ?? 0;
-
-    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
-      latestScrollTopRef.current = currentScrollTop;
-      didRestoreScrollRef.current = true;
-      return undefined;
-    }
-
-    // Forzar la posición antes del repintado evita que el listado rebote al cerrar el detalle.
-    const previousBehavior = node.style.scrollBehavior;
-    node.style.scrollBehavior = "auto";
-    node.scrollTop = targetScrollTop;
-    node.style.scrollBehavior = previousBehavior;
-    latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
-    didRestoreScrollRef.current = true;
-
-    return undefined;
-  }, [selectedPost, trendId]);
+  // useScrollRestore manages observing, restoring and persisting the scroll; no manual listeners required here.
 
   const handleProfileOpen = useCallback(
     (profileData) => {
@@ -270,7 +201,7 @@ export default function TrendDetailPage({
         stateSnapshot: snapshot,
       });
     },
-    [onOpenProfile, rememberTrendState, trendId]
+    [didRememberRef, onOpenProfile, rememberTrendState, trendId]
   );
 
   const handleNavigate = (label) => {

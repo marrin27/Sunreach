@@ -41,6 +41,8 @@ import {
   normalizeProfileHandle,
 } from "../../shared/data/profiles";
 import { LIMITS } from "../../shared/config/constants";
+import { useFollowState } from "../../shared/hooks/useFollowState";
+import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 
 const MAX_PROFILE_TAGS = LIMITS.profileHighlightTagsMax; // Número máximo de coberturas destacadas permitidas.
 
@@ -113,10 +115,6 @@ export default function ProfilePage({
   // posición cuando se regresa desde otra vista.
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
-  const latestScrollTopRef = useRef(initialScrollTop);
-  const pendingScrollTopRef = useRef(initialScrollTop ?? 0);
-  const didRestoreScrollRef = useRef(false);
-  const didRememberRef = useRef(false);
   const didHydrateSelectedPostRef = useRef(false);
   const didHydrateSelectedOpinionRef = useRef(false);
   // Identificador de la publicación cuyo detalle se está consultando dentro del perfil.
@@ -159,10 +157,11 @@ export default function ProfilePage({
 
 
   useEffect(() => {
+    // Reset hydration flags when the profile handle changes. Scroll state is
+    // gestionado por `useScrollRestore`.
     didHydrateSelectedPostRef.current = false;
-    didRestoreScrollRef.current = false;
-    pendingScrollTopRef.current = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
-  }, [initialScrollTop, normalizedHandle]);
+    didHydrateSelectedOpinionRef.current = false;
+  }, [normalizedHandle]);
 
 const prevHandleRef = useRef(normalizedHandle);
 
@@ -173,6 +172,15 @@ useEffect(() => {
     prevHandleRef.current = normalizedHandle;
   }
 }, [normalizedHandle, initialActiveTab]);
+
+  // Scroll persistence and restoration (shared hook)
+  const {
+    latestScrollTopRef,
+    pendingScrollTopRef,
+    didRestoreScrollRef,
+    didRememberRef,
+    rememberState,
+  } = useScrollRestore({ scrollContainerRef, initialScrollTop, isDetailOpen });
 
 
 
@@ -293,45 +301,18 @@ useEffect(() => {
   const canAddMoreHighlights =
     (editableProfile.highlights ?? []).length < LIMITS.profileHighlightsMax;
 
-  // Estado local de seguimiento y notificaciones (mismo patrón que Siguiendo)
-  // Estado local de seguimiento/notificaciones y referencia que memoriza la
-  // última preferencia de avisos para recuperarla al volver a seguir el perfil.
-  const [isFollowing, setIsFollowing] = useState(profileInitialFollowing);
-  const [notificationsEnabled, setNotificationsEnabled] = useState(
-    profileNotificationsEnabled
-  );
-  const notificationsPreferenceRef = useRef(profileNotificationsEnabled);
-  const [isUnfollowConfirmOpen, setIsUnfollowConfirmOpen] = useState(false);
+  // Seguimiento y notificaciones: migrado a hook reutilizable
+  const {
+    isFollowing,
+    notificationsEnabled,
+    isUnfollowConfirmOpen,
+    handleToggleFollow,
+    handleCancelUnfollow,
+    handleConfirmUnfollow,
+    handleToggleNotifications,
+  } = useFollowState(profileInitialFollowing, profileNotificationsEnabled);
+
   const [isReputationDialogOpen, setIsReputationDialogOpen] = useState(false);
-
-  // Alterna el estado de seguir/dejar de seguir con confirmación opcional
-  const handleToggleFollow = useCallback(() => {
-    if (isFollowing) {
-      setIsUnfollowConfirmOpen(true);
-      return;
-    }
-
-    setIsFollowing(true);
-    setNotificationsEnabled(notificationsPreferenceRef.current ?? true);
-  }, [isFollowing]);
-
-  const handleCancelUnfollow = useCallback(() => {
-    setIsUnfollowConfirmOpen(false);
-  }, []);
-
-  const handleConfirmUnfollow = useCallback(() => {
-    notificationsPreferenceRef.current = notificationsEnabled;
-    setIsFollowing(false);
-    setNotificationsEnabled(false);
-    setIsUnfollowConfirmOpen(false);
-  }, [notificationsEnabled]);
-
-  // Alterna las notificaciones (solo si sigues al perfil)
-  const handleToggleNotifications = useCallback(() => {
-    if (!isFollowing) return;
-    setNotificationsEnabled((prev) => !prev);
-  }, [isFollowing]);
-
   const handleOpenReputationDialog = useCallback((event) => {
     event?.stopPropagation();
     setIsReputationDialogOpen(true);
@@ -676,30 +657,7 @@ useEffect(() => {
       avatarPreview: currentProfile.avatarPreview ?? profile?.avatarUrl ?? null,
     }));
   }, [isEditModalOpen, profile]);
-
-  // Memoriza la última preferencia de avisos mientras se sigue al perfil para
-  // poder restaurarla al volver a activar el seguimiento.
-  useEffect(() => {
-    if (isFollowing) {
-      notificationsPreferenceRef.current = notificationsEnabled;
-    }
-  }, [isFollowing, notificationsEnabled, notificationsPreferenceRef]);
-
-  // Sincroniza la preferencia base cuando navegamos a otro perfil.
-  useEffect(() => {
-    notificationsPreferenceRef.current = profileNotificationsEnabled;
-  }, [profileNotificationsEnabled]);
-
-  // Evita estados obsoletos al abrir otro perfil restableciendo los valores
-  // iniciales provenientes de la ficha seleccionada.
-  useEffect(() => {
-    setIsFollowing(profileInitialFollowing);
-  }, [profileInitialFollowing]);
-
-  // Mantiene sincronizada la preferencia de avisos con la ficha abierta.
-  useEffect(() => {
-    setNotificationsEnabled(profileNotificationsEnabled);
-  }, [profileNotificationsEnabled]);
+  
 
   // Focaliza automáticamente el input de la cobertura en edición y limpia el
   // estado si la etiqueta desaparece (por ejemplo, al cancelarla).
@@ -718,24 +676,7 @@ useEffect(() => {
     }
   }, [editableProfile.tags, editingTagIndex]);
 
-  // Permite cerrar el cuadro de confirmación con Escape para mantener la
-  // accesibilidad del flujo de teclado.
-  useEffect(() => {
-    if (!isUnfollowConfirmOpen) {
-      return undefined;
-    }
-
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") {
-        setIsUnfollowConfirmOpen(false);
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isUnfollowConfirmOpen]);
+  
 
   useEffect(() => {
     if (didRestoreScrollRef.current) {
@@ -744,27 +685,17 @@ useEffect(() => {
 
     const nextScrollTop = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
     pendingScrollTopRef.current = nextScrollTop;
-  }, [initialScrollTop]);
+  }, [didRestoreScrollRef, initialScrollTop, pendingScrollTopRef]);
 
   // Guarda la posición actual para que la app pueda restaurarla al volver desde
   // otra sección o desde un perfil distinto.
   const rememberProfileState = useCallback(
-    (overrides = {}) => {
-      const node = scrollContainerRef.current;
-      const snapshot = {
-        scrollTop: node?.scrollTop ?? latestScrollTopRef.current ?? 0,
-        selectedPostId,
-        selectedOpinionId,
-        activeTab,
-        ...overrides,
-      };
-
-      latestScrollTopRef.current = snapshot.scrollTop;
-      pendingScrollTopRef.current = snapshot.scrollTop;
-      onRememberState?.(snapshot);
-      return snapshot;
-    },
-    [activeTab, onRememberState, selectedOpinionId, selectedPostId]
+    (overrides = {}) =>
+      rememberState(
+        { selectedPostId, selectedOpinionId, activeTab, ...overrides },
+        onRememberState
+      ),
+    [rememberState, selectedPostId, selectedOpinionId, activeTab, onRememberState]
   );
 
   // Al desmontar la vista notificamos a la aplicación el último estado visible.
@@ -776,7 +707,7 @@ useEffect(() => {
 
       rememberProfileState();
     };
-  }, [rememberProfileState]);
+  }, [didRememberRef, rememberProfileState]);
 
   useEffect(() => {
     if (didHydrateSelectedPostRef.current) {
@@ -846,7 +777,7 @@ useEffect(() => {
     return () => {
       node.removeEventListener("scroll", handleScroll);
     };
-  }, [isDetailOpen]);
+  }, [isDetailOpen, latestScrollTopRef, pendingScrollTopRef]);
 
   // Restauramos la posición almacenada cada vez que el identificador cambia o
   // la vista vuelve a ser visible.
@@ -882,7 +813,7 @@ useEffect(() => {
     didRestoreScrollRef.current = true;
 
     return undefined;
-  }, [normalizedHandle, isDetailOpen]);
+  }, [normalizedHandle, isDetailOpen, didRestoreScrollRef, pendingScrollTopRef, latestScrollTopRef]);
 
   const handleProfileOpen = useCallback(
     (profileData) => {
@@ -901,7 +832,7 @@ useEffect(() => {
         originProfileHandle: normalizedHandle,
       });
     },
-    [onOpenProfile, rememberProfileState, normalizedHandle]
+    [onOpenProfile, rememberProfileState, didRememberRef, normalizedHandle]
   );
 
   // Replica la navegación lateral respetando la restauración del estado actual y
@@ -923,7 +854,7 @@ useEffect(() => {
       didRememberRef.current = true;
       onNavigateSection?.(label);
     },
-    [handleProfileOpen, rememberProfileState, onNavigateSection, profile]
+    [rememberProfileState, didRememberRef, onNavigateSection, profile, handleProfileOpen]
   );
 
   // Facilita reutilizar el botón global de publicación dentro del sidebar
@@ -938,13 +869,7 @@ useEffect(() => {
       originProfileHandle: normalizedHandle,
       originProfileFallback: profile ?? fallbackProfile ?? null,
     });
-  }, [
-    fallbackProfile,
-    normalizedHandle,
-    onRequestAddNews,
-    profile,
-    rememberProfileState,
-  ]);
+  }, [didRememberRef, fallbackProfile, normalizedHandle, onRequestAddNews, profile, rememberProfileState]);
 
   // Enlaza el buscador del aside con la navegación global de resultados.
   const handleAsideSearchSubmit = useCallback(
@@ -959,13 +884,7 @@ useEffect(() => {
         originProfileFallback: profile ?? fallbackProfile ?? null,
       });
     },
-    [
-      onSubmitGlobalSearch,
-      rememberProfileState,
-      normalizedHandle,
-      profile,
-      fallbackProfile,
-    ]
+    [rememberProfileState, didRememberRef, onSubmitGlobalSearch, normalizedHandle, profile, fallbackProfile]
   );
 
   const handleHeaderSearch = useCallback(() => {
@@ -983,20 +902,14 @@ useEffect(() => {
       originProfileHandle: normalizedHandle,
       originProfileFallback: profile ?? fallbackProfile ?? null,
     });
-  }, [
-    fallbackProfile,
-    normalizedHandle,
-    onPrefillExploreSearch,
-    profile,
-    rememberProfileState,
-  ]);
+  }, [didRememberRef, fallbackProfile, normalizedHandle, onPrefillExploreSearch, profile, rememberProfileState]);
 
   // Botón de regreso que devuelve a la sección origen restaurando la posición.
   const handleBackClick = useCallback(() => {
     rememberProfileState();
     didRememberRef.current = true;
     onCloseProfile?.();
-  }, [rememberProfileState, onCloseProfile]);
+  }, [rememberProfileState, didRememberRef, onCloseProfile]);
 
   // Abre el panel de detalle reutilizando la experiencia compartida de publicaciones.
   const handleSelectPost = useCallback(
@@ -1011,7 +924,7 @@ useEffect(() => {
       setSelectedPostId(post.id ?? null);
       setDetailConversationMode("comentarios");
     },
-    [rememberProfileState]
+    [latestScrollTopRef, rememberProfileState]
   );
 
   const handleSelectOpinion = useCallback(
@@ -1025,7 +938,7 @@ useEffect(() => {
       rememberProfileState({ scrollTop: currentScroll, selectedOpinionId: opinion.id ?? null });
       setSelectedOpinionId(opinion.id ?? null);
     },
-    [rememberProfileState]
+    [latestScrollTopRef, rememberProfileState]
   );
 
   const handleOpenDiscussionShortcut = useCallback(
@@ -1040,7 +953,7 @@ useEffect(() => {
       setSelectedPostId(post.id ?? null);
       setDetailConversationMode("discursion");
     },
-    [rememberProfileState]
+    [latestScrollTopRef, rememberProfileState]
   );
 
   const handleEditPost = useCallback(
@@ -1062,13 +975,7 @@ useEffect(() => {
         presetPost: post,
       });
     },
-    [
-      fallbackProfile,
-      normalizedHandle,
-      onRequestAddNews,
-      profile,
-      rememberProfileState,
-    ]
+    [didRememberRef, fallbackProfile, latestScrollTopRef, normalizedHandle, onRequestAddNews, profile, rememberProfileState]
   );
 
   const savedListIds = useMemo(

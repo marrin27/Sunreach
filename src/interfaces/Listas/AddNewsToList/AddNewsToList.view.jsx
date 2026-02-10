@@ -32,7 +32,6 @@ export default function AddNewsToListView({
   const [activeTab, setActiveTab] = useState("top");
 
   const resultsScrollRef = useRef(null);
-  const latestScrollTopRef = useRef(0);
 
   const defaultDataset = useMemo(() => buildUserDefaultDataset(), []);
   const isSearchMode = submittedQuery.trim().length > 0;
@@ -47,7 +46,6 @@ export default function AddNewsToListView({
   // Reset pestaña al hacer nueva búsqueda
   useEffect(() => {
     setActiveTab("top");
-    latestScrollTopRef.current = 0;
     const node = resultsScrollRef.current;
     if (node) node.scrollTop = 0;
   }, [submittedQuery]);

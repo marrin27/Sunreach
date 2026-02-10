@@ -1,7 +1,6 @@
 import {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -26,6 +25,7 @@ import {
   getProfileByHandle,
 } from "../../../shared/data/profiles";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
+import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
@@ -65,13 +65,17 @@ export default function SearchResultsView({
   const resultsScrollRef = useRef(null);
   const contentRegionRef = useRef(null);
   const asideRef = useRef(null);
-  const latestScrollTopRef = useRef(initialScrollTop ?? 0);
-  // Identificador de la publicación que se está consultando en detalle.
   const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
+
+  const { rememberState: rememberSearchHook, didRememberRef, latestScrollTopRef } = useScrollRestore({
+    scrollContainerRef: resultsScrollRef,
+    initialScrollTop,
+    isDetailOpen: !!selectedPostId,
+  });
+  // Identificador de la publicación que se está consultando en detalle.
   const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
   const restoredQueryRef = useRef(initialSearchQuery || null);
   const initialStateAppliedRef = useRef(false);
-  const didRememberRef = useRef(false);
   const searchSegments = useMemo(
     () => buildSearchSegments(searchValue),
     [searchValue]
@@ -134,28 +138,22 @@ export default function SearchResultsView({
     setSelectedPostId(initialSelectedPostId);
     latestScrollTopRef.current = initialScrollTop ?? 0;
     initialStateAppliedRef.current = true;
-  }, [initialActiveTab, initialScrollTop, initialSelectedPostId]);
+  }, [initialActiveTab, initialScrollTop, initialSelectedPostId, latestScrollTopRef]);
 
   const rememberSearchState = useCallback(
     (overrides = {}, options = {}) => {
-      const node = resultsScrollRef.current;
-      const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
-      const snapshot = {
+      const payload = {
         activeTab,
-        scrollTop: currentScrollTop,
         selectedPostId,
         searchQuery: submittedQuery,
         ...overrides,
       };
-
-      latestScrollTopRef.current = currentScrollTop;
       if (options.markRemembered) {
         didRememberRef.current = true;
       }
-      onRememberState?.(snapshot);
-      return snapshot;
+      return rememberSearchHook(payload, onRememberState);
     },
-    [activeTab, onRememberState, selectedPostId, submittedQuery]
+    [activeTab, didRememberRef, onRememberState, rememberSearchHook, selectedPostId, submittedQuery]
   );
 
   useEffect(() => {
@@ -170,7 +168,7 @@ export default function SearchResultsView({
 
       rememberSearchState();
     };
-  }, [rememberSearchState]);
+  }, [didRememberRef, rememberSearchState]);
 
   useEffect(() => {
     if (!selectedPostId) {
@@ -188,54 +186,7 @@ export default function SearchResultsView({
     }
   }, [selectedPostId, activeTab]);
 
-  useEffect(() => {
-    if (selectedPost) {
-      return undefined;
-    }
-
-    const node = resultsScrollRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    // Guardamos la posición de scroll visible para restaurarla tras cerrar el detalle.
-    const handleScroll = () => {
-      latestScrollTopRef.current = node.scrollTop;
-    };
-
-    node.addEventListener("scroll", handleScroll, { passive: true });
-    latestScrollTopRef.current = node.scrollTop;
-
-    return () => {
-      node.removeEventListener("scroll", handleScroll);
-    };
-  }, [selectedPost]);
-
-  useLayoutEffect(() => {
-    if (selectedPost) {
-      return undefined;
-    }
-
-    const node = resultsScrollRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    const targetScrollTop = latestScrollTopRef.current ?? 0;
-    const currentScrollTop = node.scrollTop ?? 0;
-
-    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
-      return undefined;
-    }
-
-    // Reaplicar el scroll en un efecto de layout evita saltos al volver del detalle.
-    const previousBehavior = node.style.scrollBehavior;
-    node.style.scrollBehavior = "auto";
-    node.scrollTop = targetScrollTop;
-    node.style.scrollBehavior = previousBehavior;
-
-    return undefined;
-  }, [selectedPost]);
+  // useScrollRestore observes and restores the scroll; no manual listeners needed here.
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -261,7 +212,7 @@ export default function SearchResultsView({
         searchQuery: submittedQuery,
       });
     },
-    [onOpenProfile, rememberSearchState, submittedQuery]
+    [didRememberRef, onOpenProfile, rememberSearchState, submittedQuery]
   );
 
   const handleNavigate = (label) => {

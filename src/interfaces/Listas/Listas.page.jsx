@@ -1,7 +1,6 @@
 import {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -25,6 +24,7 @@ import ListEditorModal from "../../components/ListEditorModal";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { useUserLists } from "../../shared/contexts/UserListsContext";
 import { getLinkLabel } from "../../shared/utils/links";
+import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 
 function buildListsIndex(lists = []) {
@@ -58,13 +58,6 @@ export default function ListasPage({
 }) {
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
-  const latestScrollTopRef = useRef(initialScrollTop ?? 0);
-  const pendingScrollTopRef = useRef(initialScrollTop ?? 0);
-  const didRestoreScrollRef = useRef(false);
-  const didRememberRef = useRef(false);
-
-  useParallelAsideScroll({ asideRef, scrollContainerRef });
-
   const { lists, createList, updateList, removeList } = useUserLists();
   const { showFeedback } = useFeedback();
   const listsById = useMemo(() => buildListsIndex(lists), [lists]);
@@ -105,6 +98,14 @@ export default function ListasPage({
   const activeList = activeListId ? listsById.get(activeListId) : null;
   const selectedPost =
     activeList?.posts?.find((post) => post.id === selectedPostId) ?? null;
+
+  const { rememberState: rememberSnapshotHook, didRememberRef } = useScrollRestore({
+    scrollContainerRef,
+    initialScrollTop,
+    isDetailOpen: !!selectedPost || !!selectedAddNewsPost,
+  });
+
+  useParallelAsideScroll({ asideRef, scrollContainerRef });
   const filteredLists = useMemo(() => {
     const normalizedQuery = listSearchValue.trim().toLowerCase();
     if (!normalizedQuery) {
@@ -118,36 +119,21 @@ export default function ListasPage({
     });
   }, [listSearchValue, lists]);
 
-  useEffect(() => {
-    if (didRestoreScrollRef.current) {
-      return;
-    }
-
-    const nextScrollTop = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
-    pendingScrollTopRef.current = nextScrollTop;
-  }, [initialScrollTop]);
-
   // Construye un snapshot reutilizable de la posición y permite almacenarlo en la app.
   const rememberSnapshot = useCallback(
     (overrides = {}) => {
-      const node = scrollContainerRef.current;
-      const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
-      const snapshot = {
-        scrollTop: currentScrollTop,
+      const payload = {
+        scrollTop: undefined,
         activeListId,
         selectedPostId,
         addingNewsForList: addingNewsForList?.id ?? null,
         ...overrides,
       };
 
-      latestScrollTopRef.current = currentScrollTop;
-      pendingScrollTopRef.current = currentScrollTop;
-      if (typeof onRememberState === "function") {
-        onRememberState(snapshot);
-      }
-      return snapshot;
+      // rememberSnapshotHook admite pasar onRememberState como segundo parámetro
+      return rememberSnapshotHook(payload, onRememberState);
     },
-    [activeListId, addingNewsForList, onRememberState, selectedPostId]
+    [activeListId, addingNewsForList, onRememberState, rememberSnapshotHook, selectedPostId]
   );
 
   // Guarda la última posición conocida al desmontar la vista de listas.
@@ -159,68 +145,9 @@ export default function ListasPage({
 
       rememberSnapshot();
     };
-  }, [rememberSnapshot]);
+  }, [didRememberRef, rememberSnapshot]);
 
-  // Observa el desplazamiento mientras no hay ningún detalle abierto.
-  useEffect(() => {
-    const node = scrollContainerRef.current;
-    if (!node) return undefined;
-
-    // Si hay un detalle, no actualizamos la posición almacenada.
-    if (selectedPost || selectedAddNewsPost) {
-      return undefined;
-    }
-
-    const handleScroll = () => {
-      const currentScrollTop = node.scrollTop ?? 0;
-      latestScrollTopRef.current = currentScrollTop;
-      pendingScrollTopRef.current = currentScrollTop;
-    };
-
-    node.addEventListener("scroll", handleScroll, { passive: true });
-    const currentScrollTop = node.scrollTop ?? latestScrollTopRef.current ?? 0;
-    latestScrollTopRef.current = currentScrollTop;
-    pendingScrollTopRef.current = currentScrollTop;
-
-    return () => {
-      node.removeEventListener("scroll", handleScroll);
-    };
-  }, [selectedPost, selectedAddNewsPost]);
-
-  // Restaura la posición almacenada cuando vuelve a estar visible la lista o la vista de AddNews.
-  useLayoutEffect(() => {
-    if (selectedPost || selectedAddNewsPost) {
-      didRestoreScrollRef.current = false;
-      return undefined;
-    }
-
-    const node = scrollContainerRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    if (didRestoreScrollRef.current) {
-      return undefined;
-    }
-
-    const targetScrollTop = pendingScrollTopRef.current ?? 0;
-    const currentScrollTop = node.scrollTop ?? 0;
-
-    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
-      latestScrollTopRef.current = currentScrollTop;
-      didRestoreScrollRef.current = true;
-      return undefined;
-    }
-
-    const previousBehavior = node.style.scrollBehavior;
-    node.style.scrollBehavior = "auto";
-    node.scrollTop = targetScrollTop;
-    node.style.scrollBehavior = previousBehavior;
-    latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
-    didRestoreScrollRef.current = true;
-
-    return undefined;
-  }, [selectedPost, selectedAddNewsPost]);
+  // El hook useScrollRestore se encarga de observar, restaurar y persistir el scroll.
 
   const handleNavigate = (section) => {
     rememberSnapshot();
@@ -258,7 +185,7 @@ export default function ListasPage({
         stateSnapshot: snapshot,
       });
     },
-    [onOpenProfile, rememberSnapshot]
+    [didRememberRef, onOpenProfile, rememberSnapshot]
   );
 
   const handleOpenList = (listId) => {

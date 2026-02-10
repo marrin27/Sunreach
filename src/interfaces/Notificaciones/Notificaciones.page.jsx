@@ -1,11 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
@@ -25,6 +18,7 @@ import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import { formatRelativeTime } from "../../shared/utils/date";
 import { getProfileByHandle } from "../../shared/data/profiles";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
+import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 
 const MAX_PREVIEW_LENGTH = 160;
 
@@ -61,15 +55,6 @@ export default function NotificacionesPage({
   const scrollContainerRef = useRef(null);
   const contentRegionRef = useRef(null);
   const asideRef = useRef(null);
-  const latestScrollTopRef = useRef(initialScrollTop ?? 0);
-  const pendingScrollTopRef = useRef(initialScrollTop ?? 0);
-  const didRestoreScrollRef = useRef(false);
-  const didRememberRef = useRef(false);
-  const timeReference = useMemo(() => Date.now(), []);
-  const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
-
-  useParallelAsideScroll({ asideRef, scrollContainerRef: contentRegionRef });
-
   const postsById = useMemo(() => {
     const map = new Map();
     notificationPosts.forEach((post) => {
@@ -77,6 +62,24 @@ export default function NotificacionesPage({
     });
     return map;
   }, []);
+
+  const selectedPost = useMemo(() => {
+    if (!selectedPostId) {
+      return null;
+    }
+
+    return postsById.get(String(selectedPostId)) ?? null;
+  }, [postsById, selectedPostId]);
+
+  const { rememberState, didRememberRef } = useScrollRestore({
+    scrollContainerRef,
+    initialScrollTop,
+    isDetailOpen: !!selectedPost,
+  });
+  const timeReference = useMemo(() => Date.now(), []);
+  const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
+
+  useParallelAsideScroll({ asideRef, scrollContainerRef: contentRegionRef });
 
   const notifications = useMemo(
     () =>
@@ -97,81 +100,11 @@ export default function NotificacionesPage({
     return notifications.filter((notification) => notification.type === activeTab);
   }, [activeTab, notifications]);
 
-  useLayoutEffect(() => {
-    const node = scrollContainerRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    if (didRestoreScrollRef.current) {
-      return undefined;
-    }
-
-    const targetScrollTop = pendingScrollTopRef.current ?? 0;
-    const currentScrollTop = node.scrollTop ?? 0;
-
-    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
-      latestScrollTopRef.current = currentScrollTop;
-      didRestoreScrollRef.current = true;
-      return undefined;
-    }
-
-    const previousBehavior = node.style.scrollBehavior;
-    node.style.scrollBehavior = "auto";
-    node.scrollTop = targetScrollTop;
-    node.style.scrollBehavior = previousBehavior;
-    latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
-    didRestoreScrollRef.current = true;
-
-    return undefined;
-  }, []);
-
-  useEffect(() => {
-    const node = scrollContainerRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    const handleScroll = () => {
-      const currentScrollTop = node.scrollTop ?? 0;
-      latestScrollTopRef.current = currentScrollTop;
-      pendingScrollTopRef.current = currentScrollTop;
-    };
-
-    node.addEventListener("scroll", handleScroll, { passive: true });
-    const currentScrollTop = node.scrollTop ?? pendingScrollTopRef.current ?? 0;
-    latestScrollTopRef.current = currentScrollTop;
-    pendingScrollTopRef.current = currentScrollTop;
-
-    return () => {
-      node.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (didRestoreScrollRef.current) {
-      return;
-    }
-
-    const nextScrollTop = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
-    pendingScrollTopRef.current = nextScrollTop;
-  }, [initialScrollTop]);
-
   const buildNotificationsSnapshot = useCallback(
     (overrides = {}) => {
-      const node = scrollContainerRef.current;
-      const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
-      const snapshot = {
-        activeTab,
-        scrollTop: currentScrollTop,
-        ...overrides,
-      };
-
-      latestScrollTopRef.current = snapshot.scrollTop;
-      pendingScrollTopRef.current = snapshot.scrollTop;
-      return snapshot;
+      return rememberState({ activeTab, ...overrides });
     },
-    [activeTab]
+    [activeTab, rememberState]
   );
 
   useEffect(() => {
@@ -192,7 +125,7 @@ export default function NotificacionesPage({
         onRememberState(buildNotificationsSnapshot());
       }
     };
-  }, [buildNotificationsSnapshot, onRememberState]);
+  }, [buildNotificationsSnapshot, didRememberRef, onRememberState]);
 
   const handleTabChange = (tabId) => {
     if (tabId === activeTab) {
@@ -209,9 +142,8 @@ export default function NotificacionesPage({
       node.style.scrollBehavior = "auto";
       node.scrollTop = 0;
       node.style.scrollBehavior = previousBehavior;
-      latestScrollTopRef.current = node.scrollTop ?? 0;
     } else {
-      latestScrollTopRef.current = 0;
+      // nothing to persist here, scroll ref handled by useScrollRestore
     }
   };
 
@@ -295,13 +227,7 @@ export default function NotificacionesPage({
     }
   };
 
-  const selectedPost = useMemo(() => {
-    if (!selectedPostId) {
-      return null;
-    }
-
-    return postsById.get(String(selectedPostId)) ?? null;
-  }, [postsById, selectedPostId]);
+  // (moved above to ensure it's defined before use)
 
   useEffect(() => {
     if (selectedPost) {

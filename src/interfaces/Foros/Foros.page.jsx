@@ -1,7 +1,6 @@
 import {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -42,6 +41,7 @@ import {
 import { formatNumber, formatRelativeTime } from "../../shared/utils/date";
 import ForumDetailView from "./ForumDetail";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
+import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 
 const FOROS_MAIN_TABS = [
   { id: "inicio", label: "Inicio" },
@@ -123,10 +123,13 @@ export default function ForosPage({
 }) {
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
-  const latestScrollTopRef = useRef(initialScrollTop ?? 0);
-  const pendingScrollTopRef = useRef(initialScrollTop ?? 0);
-  const didRestoreScrollRef = useRef(false);
-  const didRememberRef = useRef(false);
+  const [selectedOpinionId, setSelectedOpinionId] = useState(initialSelectedOpinionId);
+  const [selectedNewsId, setSelectedNewsId] = useState(initialSelectedNewsId);
+  const { rememberState: rememberForosStateHook, didRememberRef } = useScrollRestore({
+    scrollContainerRef,
+    initialScrollTop,
+    isDetailOpen: !!selectedOpinionId || !!selectedNewsId,
+  });
   const forumBannerFileInputRef = useRef(null);
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
@@ -137,8 +140,6 @@ export default function ForosPage({
   const [activeTopicFilter, setActiveTopicFilter] = useState("para-ti");
   const [activeForumFeedId, setActiveForumFeedId] = useState(null);
   const [activeForumId, setActiveForumId] = useState(initialActiveForumId);
-  const [selectedOpinionId, setSelectedOpinionId] = useState(initialSelectedOpinionId);
-  const [selectedNewsId, setSelectedNewsId] = useState(initialSelectedNewsId);
   const [, setForumContentVersion] = useState(0);
   const [isCreateForumModalOpen, setIsCreateForumModalOpen] = useState(false);
   const [createForumCropState, setCreateForumCropState] = useState(null);
@@ -249,65 +250,11 @@ export default function ForosPage({
     };
   }, []);
 
-  useLayoutEffect(() => {
-    const node = scrollContainerRef.current;
-    if (!node || didRestoreScrollRef.current) {
-      return undefined;
-    }
-
-    const targetScrollTop = pendingScrollTopRef.current ?? 0;
-    const currentScrollTop = node.scrollTop ?? 0;
-
-    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
-      latestScrollTopRef.current = currentScrollTop;
-      didRestoreScrollRef.current = true;
-      return undefined;
-    }
-
-    const previousBehavior = node.style.scrollBehavior;
-    node.style.scrollBehavior = "auto";
-    node.scrollTop = targetScrollTop;
-    node.style.scrollBehavior = previousBehavior;
-    latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
-    didRestoreScrollRef.current = true;
-
-    return undefined;
-  }, []);
-
-  useEffect(() => {
-    const node = scrollContainerRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    const handleScroll = () => {
-      const currentScrollTop = node.scrollTop ?? 0;
-      latestScrollTopRef.current = currentScrollTop;
-      pendingScrollTopRef.current = currentScrollTop;
-    };
-
-    node.addEventListener("scroll", handleScroll, { passive: true });
-    const currentScrollTop = node.scrollTop ?? pendingScrollTopRef.current ?? 0;
-    latestScrollTopRef.current = currentScrollTop;
-    pendingScrollTopRef.current = currentScrollTop;
-
-    return () => {
-      node.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!didRestoreScrollRef.current) {
-      pendingScrollTopRef.current = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
-    }
-  }, [initialScrollTop]);
+  // useScrollRestore maneja la restauración y persistencia del scroll
 
   const rememberForosState = useCallback(
     (overrides = {}) => {
-      const node = scrollContainerRef.current;
-      const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
-      const snapshot = {
-        scrollTop: currentScrollTop,
+      const payload = {
         activeTab,
         activeForumId,
         selectedOpinionId,
@@ -315,12 +262,9 @@ export default function ForosPage({
         ...overrides,
       };
 
-      latestScrollTopRef.current = currentScrollTop;
-      pendingScrollTopRef.current = currentScrollTop;
-      onRememberState?.(snapshot);
-      return snapshot;
+      return rememberForosStateHook(payload, onRememberState);
     },
-    [activeForumId, activeTab, onRememberState, selectedOpinionId, selectedNewsId]
+    [activeForumId, activeTab, onRememberState, rememberForosStateHook, selectedOpinionId, selectedNewsId]
   );
 
   useEffect(
@@ -329,7 +273,7 @@ export default function ForosPage({
         rememberForosState();
       }
     },
-    [rememberForosState]
+    [rememberForosState, didRememberRef]
   );
 
   const handleNavigate = (section) => {
@@ -386,7 +330,7 @@ export default function ForosPage({
         }
       );
     },
-    [onOpenProfile, rememberForosState]
+    [didRememberRef, onOpenProfile, rememberForosState]
   );
 
   const handleOpenForumDetail = useCallback((forumId) => {

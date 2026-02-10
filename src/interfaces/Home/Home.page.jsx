@@ -1,7 +1,6 @@
 import {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -20,6 +19,7 @@ import EntityFilterBar from "../../components/EntityFilterBar";
 import ContextNoticeBar from "../../components/ContextNoticeBar";
 import { formatRelativeTime } from "../../shared/utils/date";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
+import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import {
   createPost,
   createPostComment,
@@ -96,9 +96,11 @@ export default function HomePage({
   // Referencia al contenedor desplazable principal para recordar la posición de lectura.
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
-  const latestScrollTopRef = useRef(initialScrollTop);
-  const didRestoreInitialScrollRef = useRef(false);
-  const pendingInitialScrollTopRef = useRef(initialScrollTop ?? 0);
+  const { rememberState: rememberHomeHook, latestScrollTopRef } = useScrollRestore({
+    scrollContainerRef,
+    initialScrollTop,
+    isDetailOpen: !!selectedPostId,
+  });
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
 
@@ -192,30 +194,18 @@ export default function HomePage({
     });
   }, [posts, activeSubscriptionId]);
 
-  useEffect(() => {
-    // Solo capturamos el initialScrollTop mientras NO hayamos restaurado todavía.
-    if (didRestoreInitialScrollRef.current) return;
-
-    const next = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
-    pendingInitialScrollTopRef.current = next;
-  }, [initialScrollTop]);
+  // initialScrollTop is handled by `useScrollRestore`.
 
   // Construye un snapshot reutilizable de la posición y permite almacenarlo en la app.
   const rememberHomeState = useCallback(
     (overrides = {}) => {
-      const node = scrollContainerRef.current;
-      const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
-      const snapshot = {
-        scrollTop: currentScrollTop,
+      const payload = {
         selectedPostId,
         ...overrides,
       };
-
-      latestScrollTopRef.current = currentScrollTop;
-      onRememberState?.(snapshot);
-      return snapshot;
+      return rememberHomeHook(payload, onRememberState);
     },
-    [onRememberState, selectedPostId]
+    [onRememberState, rememberHomeHook, selectedPostId]
   );
 
   useEffect(() => {
@@ -246,55 +236,9 @@ export default function HomePage({
   // renderizar la parrilla completa para mantener visible la sección de origen.
   const shouldRenderFullLayout = !renderOnlyComposer;
 
-  // Observa el desplazamiento para mantener el registro siempre actualizado.
-  useEffect(() => {
-    if (selectedPost) {
-      return undefined;
-    }
+  // `useScrollRestore` observes scroll and updates its refs; no manual listener needed here.
 
-    const node = scrollContainerRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    const handleScroll = () => {
-      latestScrollTopRef.current = node.scrollTop;
-    };
-
-    node.addEventListener("scroll", handleScroll, { passive: true });
-    latestScrollTopRef.current = node.scrollTop ?? latestScrollTopRef.current ?? 0;
-
-    return () => {
-      node.removeEventListener("scroll", handleScroll);
-    };
-  }, [selectedPost]);
-
-  // Restaura la posición almacenada cada vez que la cronología vuelve a estar visible.
-  useLayoutEffect(() => {
-    if (!shouldRenderFullLayout || selectedPost) return;
-    const node = scrollContainerRef.current;
-    if (!node) return;
-
-    // ✅ Solo restauramos una vez por montaje
-    if (didRestoreInitialScrollRef.current) return;
-
-    const targetScrollTop = pendingInitialScrollTopRef.current ?? 0;
-    const currentScrollTop = node.scrollTop ?? 0;
-
-    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
-      latestScrollTopRef.current = currentScrollTop;
-      didRestoreInitialScrollRef.current = true;
-      return;
-    }
-
-    const previousBehavior = node.style.scrollBehavior;
-    node.style.scrollBehavior = "auto";
-    node.scrollTop = targetScrollTop;
-    node.style.scrollBehavior = previousBehavior;
-
-    latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
-    didRestoreInitialScrollRef.current = true;
-  }, [selectedPost, shouldRenderFullLayout]);
+  // Scroll restoration is handled by `useScrollRestore` hook (it performs layout restore when needed).
 
   useEffect(() => {
     if (!shouldRenderFullLayout) {

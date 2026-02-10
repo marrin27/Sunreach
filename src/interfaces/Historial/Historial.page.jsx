@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
@@ -14,6 +14,7 @@ import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import { LIMITS } from "../../shared/config/constants";
 import { getProfileByHandle } from "../../shared/data/profiles";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
+import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 
 /**
  * Vista de "Historial" que replica la disposición en tres columnas y el estilo
@@ -51,11 +52,11 @@ export default function HistorialPage({
   const scrollContainerRef = useRef(null);
   const contentRegionRef = useRef(null);
   const asideRef = useRef(null);
-  // Registro de la última posición de scroll conocida para restaurarla.
-  const latestScrollTopRef = useRef(initialScrollTop ?? 0);
-  const pendingScrollTopRef = useRef(initialScrollTop ?? 0);
-  const didRestoreScrollRef = useRef(false);
-  const didRememberRef = useRef(false);
+  const { rememberState: rememberSnapshotHook, didRememberRef } = useScrollRestore({
+    scrollContainerRef,
+    initialScrollTop,
+    isDetailOpen: !!selectedPostId,
+  });
   const didHydrateTabRef = useRef(false);
   const didHydrateSelectedPostRef = useRef(false);
   // Tendencias destacadas reutilizadas desde la portada de Explorar.
@@ -91,85 +92,20 @@ export default function HistorialPage({
     didHydrateSelectedPostRef.current = true;
   }, [initialSelectedPostId]);
 
-  // Restaura la posición del scroll cuando se monta la vista con historial previo.
-  useLayoutEffect(() => {
-    const node = scrollContainerRef.current;
-    if (!node) {
-      return undefined;
-    }
 
-    if (didRestoreScrollRef.current) {
-      return undefined;
-    }
-
-    const targetScrollTop = pendingScrollTopRef.current ?? 0;
-    const currentScrollTop = node.scrollTop ?? 0;
-
-    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
-      latestScrollTopRef.current = currentScrollTop;
-      didRestoreScrollRef.current = true;
-      return undefined;
-    }
-
-    const previousBehavior = node.style.scrollBehavior;
-    node.style.scrollBehavior = "auto";
-    node.scrollTop = targetScrollTop;
-    node.style.scrollBehavior = previousBehavior;
-    latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
-    didRestoreScrollRef.current = true;
-
-    return undefined;
-  }, []);
-
-  // Actualiza la posición almacenada cada vez que la persona usuaria desplaza el listado.
-  useEffect(() => {
-    const node = scrollContainerRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    const handleScroll = () => {
-      const currentScrollTop = node.scrollTop ?? 0;
-      latestScrollTopRef.current = currentScrollTop;
-      pendingScrollTopRef.current = currentScrollTop;
-    };
-
-    node.addEventListener("scroll", handleScroll, { passive: true });
-    const currentScrollTop = node.scrollTop ?? pendingScrollTopRef.current ?? 0;
-    latestScrollTopRef.current = currentScrollTop;
-    pendingScrollTopRef.current = currentScrollTop;
-
-    return () => {
-      node.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (didRestoreScrollRef.current) {
-      return;
-    }
-
-    const nextScrollTop = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
-    pendingScrollTopRef.current = nextScrollTop;
-  }, [initialScrollTop]);
+  // El hook useScrollRestore se encarga de restaurar, observar y persistir el scroll.
 
   // Genera una instantánea del estado visible para restaurarlo al volver a la vista.
   const buildHistorySnapshot = useCallback(
     (overrides = {}) => {
-      const node = scrollContainerRef.current;
-      const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
-      const snapshot = {
+      const payload = {
         activeTab,
-        scrollTop: currentScrollTop,
         selectedPostId,
         ...overrides,
       };
-
-      latestScrollTopRef.current = snapshot.scrollTop;
-      pendingScrollTopRef.current = snapshot.scrollTop;
-      return snapshot;
+      return rememberSnapshotHook(payload, onRememberState);
     },
-    [activeTab, selectedPostId]
+    [activeTab, onRememberState, rememberSnapshotHook, selectedPostId]
   );
 
   // Informa al contenedor global cuando cambia la pestaña activa.
@@ -188,11 +124,9 @@ export default function HistorialPage({
         return;
       }
 
-      if (typeof onRememberState === "function") {
-        onRememberState(buildHistorySnapshot());
-      }
+      buildHistorySnapshot();
     };
-  }, [buildHistorySnapshot, onRememberState]);
+  }, [buildHistorySnapshot, didRememberRef]);
 
   // Índice rápido para recuperar publicaciones relacionadas a partir de su identificador.
   const postsById = useMemo(() => {
@@ -229,9 +163,6 @@ export default function HistorialPage({
       node.style.scrollBehavior = "auto";
       node.scrollTop = 0;
       node.style.scrollBehavior = previousBehavior;
-      latestScrollTopRef.current = node.scrollTop ?? 0;
-    } else {
-      latestScrollTopRef.current = 0;
     }
   };
 
