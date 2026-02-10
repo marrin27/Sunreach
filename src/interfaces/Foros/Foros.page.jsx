@@ -10,6 +10,7 @@ import {
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./Foros.module.css";
+import shared from "../../shared/styles/PageScaffold.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import AsideSearch from "../../components/AsideSearch";
 import { TrendPanel } from "../../components/TrendPanel";
@@ -586,8 +587,8 @@ export default function ForosPage({
 
 
   return (
-    <div className={`${layoutStyles.page} ${styles.forosPage}`}>
-      <div className={`${layoutStyles.layout} ${styles.forosLayout}`}>
+    <div className={`${layoutStyles.page} ${shared.page}`}>
+      <div className={`${layoutStyles.layout} ${shared.layout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
           activeSection={activeSection}
@@ -603,7 +604,7 @@ export default function ForosPage({
         >
           <div className={threeColumnStyles.threeColumnMain}>
             <section className={styles.forosFeed} aria-label="Foros">
-              <div className={styles.scrollArea}>
+              <div className={shared.scrollArea}>
                 {activeForum ? (
                   <ForumDetailView
                     forum={activeForum}
@@ -856,23 +857,24 @@ export default function ForosPage({
         closeConfirmTitle="Descartar cambios"
         closeConfirmDescription="Si cierras ahora, se perderán los cambios del foro. ¿Quieres continuar?"
       >
-        <section className={styles.forumEditorMediaEditor}>
-          <div
-            className={styles.forumEditorCoverContainer}
-            data-has-image={createForumDraft.bannerPreview ? "true" : "false"}
-          >
-            <div className={styles.forumEditorCoverWrapper}>
+        <section className={editorContentStyles.mediaEditor}>
+          <div className={editorContentStyles.mediaPreviewStage}>
+            <div
+              className={editorContentStyles.mediaCoverContainer}
+              data-has-image={createForumDraft.bannerPreview ? "true" : "false"}
+            >
+              <div className={editorContentStyles.modalCoverWrapper}>
               {createForumDraft.bannerPreview ? (
                 <img
                   src={createForumDraft.bannerPreview}
                   alt="Previsualización del banner del foro"
-                  className={styles.forumEditorCoverImage}
+                  className={editorContentStyles.modalCoverImage}
                   style={buildCropImageStyle(createForumDraft.bannerCrop)}
                 />
               ) : null}
               <button
                 type="button"
-                className={`${styles.forumEditorCoverActionButton} ${editorContentStyles.coverActionButton}`.trim()}
+                className={editorContentStyles.coverActionButton}
                 onClick={handleRequestForumBannerFile}
                 aria-label="Cambiar banner del foro"
               >
@@ -881,17 +883,18 @@ export default function ForosPage({
                 </span>
               </button>
             </div>
-            <input
-              ref={forumBannerFileInputRef}
-              type="file"
-              accept="image/*"
-              className={styles.forumEditorHiddenFileInput}
-              onChange={handleForumBannerFileChange}
-            />
+              <input
+                ref={forumBannerFileInputRef}
+                type="file"
+                accept="image/*"
+                className={editorContentStyles.hiddenFileInput}
+                onChange={handleForumBannerFileChange}
+              />
+            </div>
           </div>
         </section>
 
-        <label className={`${modalStyles.modalField} ${styles.forumEditorAfterMediaField}`.trim()}>
+        <label className={`${modalStyles.modalField} ${editorContentStyles.afterMediaEditorField}`.trim()}>
           <span>Nombre</span>
           <input
             type="text"
@@ -915,11 +918,11 @@ export default function ForosPage({
         </label>
 
         <div className={modalStyles.modalField}>
-          <div className={styles.forumEditorFieldLabelRow}>
+          <div className={editorContentStyles.fieldLabelRow}>
             <span>Normas</span>
             <button
               type="button"
-              className={styles.forumEditorAddRuleButton}
+              className={editorContentStyles.addItemButton}
               onClick={handleAddForumRule}
               disabled={(createForumDraft.rules ?? []).length >= MAX_FORUM_RULES}
               aria-disabled={(createForumDraft.rules ?? []).length >= MAX_FORUM_RULES || undefined}
@@ -927,23 +930,23 @@ export default function ForosPage({
               <i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir
             </button>
           </div>
-          <ul className={styles.forumEditorRuleList}>
+          <ul className={editorContentStyles.editableList}>
             {(createForumDraft.rules ?? []).length === 0 ? (
-              <li className={styles.forumEditorRuleEmpty}>Añade la primera norma del foro.</li>
+              <li className={editorContentStyles.editableEmpty}>Añade la primera norma del foro.</li>
             ) : (
               createForumDraft.rules.map((rule, index) => (
-                <li key={`forum-rule-${index}`} className={styles.forumEditorRuleItem}>
+                <li key={`forum-rule-${index}`} className={editorContentStyles.editableItem}>
                   <input
                     type="text"
                     value={rule}
                     onChange={(event) => handleForumRuleChange(index, event.target.value)}
                     placeholder="Norma del foro"
-                    className={styles.forumEditorRuleInput}
+                    className={editorContentStyles.editableInput}
                   />
-                  <div className={styles.forumEditorRuleActions}>
+                  <div className={editorContentStyles.editableActions}>
                     <button
                       type="button"
-                      className={styles.forumEditorRemoveRuleButton}
+                      className={editorContentStyles.removeItemButton}
                       onClick={() => handleRemoveForumRule(index)}
                       aria-label="Eliminar norma"
                     >
