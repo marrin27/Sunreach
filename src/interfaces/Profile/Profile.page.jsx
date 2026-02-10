@@ -1829,7 +1829,7 @@ useEffect(() => {
                    * donde la personalización del banner y el avatar es la primera acción visible.
                    */}
                   <section
-                    className={editorContentStyles.mediaEditor}
+                    className={`${editorContentStyles.mediaEditor} ${editorContentStyles.mediaEditorFullBleed}`.trim()}
                     aria-label="Personaliza las imágenes principales de tu perfil"
                   >
                     <div className={editorContentStyles.mediaPreviewStage}>
