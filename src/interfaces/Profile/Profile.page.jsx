@@ -16,23 +16,22 @@ import { NavigationSidebar } from "../../components/NavigationSidebar";
 import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
 import { PostMediaViewer } from "../../components/PostMediaViewer";
-import AsideSearch from "../../components/AsideSearch";
 import TagChip from "../../components/TagChip";
 import IconButton from "../../components/IconButton";
 import { MediaCropModal } from "../../components/MediaCropModal";
 import EntityEditorModal from "../../components/EntityEditorModal";
-import editorContentStyles from "../../shared/styles/EntityEditorPatterns.module.css";
-import modalStyles from "../../shared/styles/ModalEditor.module.css";
 import { TabsNav } from "../../components/TabsNav";
 import { OpinionList } from "../../components/OpinionList";
 import { OpinionDetailPanel } from "../../components/OpinionDetailPanel";
 import tagChipStyles from "../../shared/styles/TagList.module.css";
 import ConfirmationDialog from "../../components/ConfirmationDialog";
 import { formatNumber } from "../../shared/utils/date";
-import { getLinkLabel } from "../../shared/utils/links";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { useUserLists } from "../../shared/contexts/UserListsContext";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
+import { ProfileAside } from "./ProfileAside";
+import { ProfileEditModalContent } from "./ProfileEditModalContent";
+import { ProfileListPreview } from "./ProfileListPreview";
 import { LISTS_OVERVIEW } from "../../shared/data/lists";
 import { getOpinionsByProfileHandle } from "../../shared/data/opinions";
 import {
@@ -1154,105 +1153,6 @@ useEffect(() => {
     [removeList, saveList, savedListIds, showFeedback]
   );
 
-  const renderListPreview = (list) => {
-    const previewPost = list.posts?.[0] ?? null;
-    const previewText = previewPost?.text ?? "";
-    const previewLineClamp = Math.min(
-      14,
-      Math.max(3, Math.ceil(previewText.length / 70))
-    );
-    const canShowMediaPreview = Boolean(
-      (previewPost?.media || previewPost?.video || previewPost?.links?.length) &&
-        previewText.length < 650
-    );
-    const postCountLabel = `${list.posts?.length ?? 0} noticias`;
-    const isSaved = savedListIds.has(list.id);
-
-    return (
-      <article key={list.id} className={styles.listEntry}>
-        <button
-          type="button"
-          className={styles.listEntryButton}
-          aria-label={`Abrir la lista ${list.name}`}
-        >
-          <div className={styles.listEntryContent}>
-            <div className={styles.listHeader}>
-              <div className={styles.listInfo}>
-                <h3 className={styles.listTitle}>{list.name}</h3>
-                <p className={styles.listMeta}>{postCountLabel}</p>
-              </div>
-              {!isOwnProfile ? (
-                <div className={styles.listHeaderActions}>
-                  <button
-                    type="button"
-                    className={styles.listEntryMenuButton}
-                    aria-label={isSaved ? "Quitar lista de guardadas" : "Guardar lista"}
-                    onClick={(event) => handleToggleSaveList(event, list)}
-                  >
-                    <i
-                      className={`${
-                        isSaved ? "fa-solid" : "fa-regular"
-                      } fa-bookmark`}
-                    ></i>
-                  </button>
-                </div>
-              ) : null}
-            </div>
-            <div className={styles.previewFrame}>
-              {previewPost ? (
-                <>
-                  <div className={styles.previewHeadline}>
-                    <span className={styles.previewSource}>{previewPost.displayName}</span>
-                    <span className={styles.previewHandle}>{previewPost.handle}</span>
-                  </div>
-                  <p
-                    className={styles.previewExcerpt}
-                    style={{
-                      WebkitLineClamp: previewLineClamp,
-                    }}
-                  >
-                    {previewPost.text}
-                  </p>
-                  {canShowMediaPreview && (
-                    <div className={styles.previewMedia} aria-hidden>
-                      {previewPost.media && (
-                        <div
-                          className={styles.previewImage}
-                          style={{ backgroundImage: `url(${previewPost.media})` }}
-                        />
-                      )}
-                      {previewPost.video && (
-                        <div className={styles.previewVideoPlaceholder}>
-                          <i className="fa-solid fa-video"></i>
-                          <span>Video</span>
-                        </div>
-                      )}
-                      {Array.isArray(previewPost.links) && previewPost.links.length > 0 && (
-                        <div className={styles.previewLinks}>
-                          {previewPost.links.slice(0, 2).map((link) => {
-                            const label = getLinkLabel(link);
-                            return label ? (
-                              <span key={label} className={styles.previewLinkItem}>
-                                {label}
-                              </span>
-                            ) : null;
-                          })}
-                        </div>
-                      )}
-                    </div>
-                  )}
-                  <span className={styles.previewHint}>Abrir lista completa</span>
-                </>
-              ) : (
-                <span className={styles.previewEmpty}>Aún no hay publicaciones guardadas</span>
-              )}
-            </div>
-          </div>
-        </button>
-      </article>
-    );
-  };
-
   const timelineEntries = useMemo(
     () => profile?.timeline ?? [],
     [profile?.timeline]
@@ -1715,7 +1615,16 @@ useEffect(() => {
                         {profileLists.length > 0 ? (
                           <div className={styles.profileListsOverview}>
                             <div className={styles.profileListsGrid}>
-                              {profileLists.map((list) => renderListPreview(list))}
+                              {profileLists.map((list) => (
+                                <ProfileListPreview
+                                  key={list.id}
+                                  list={list}
+                                  isOwnProfile={isOwnProfile}
+                                  isSaved={savedListIds.has(list.id)}
+                                  onToggleSaveList={handleToggleSaveList}
+                                  styles={styles}
+                                />
+                              ))}
                             </div>
                           </div>
                         ) : (
@@ -1730,90 +1639,13 @@ useEffect(() => {
               )}
             </section>
           </div>
-
-          <aside
-            ref={asideRef}
-            className={`${threeColumnStyles.threeColumnAside} ${styles.profileAside}`.trim()}
-            aria-label="Contexto del perfil"
-          >
-            <div
-              className={threeColumnStyles.threeColumnAsideInner}
-              data-aside-inner
-            >
-              <AsideSearch
-                className={styles.asideSearch}
-                onSubmit={handleAsideSearchSubmit}
-              />
-              {/* Panel lateral que lista los reconocimientos destacados del perfil. */}
-              {profile.highlights?.length ? (
-                <section className={styles.recommendationCard}>
-                  <h2 className={styles.cardTitle}>Reconocimientos</h2>
-                  <ul className={styles.highlightList}>
-                    {profile.highlights.map((item, index) => (
-                      <li
-                        key={`${profile.id}-highlight-${index}`}
-                        className={styles.highlightListItem}
-                      >
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ) : (
-                <section className={styles.recommendationCard}>
-                  <h2 className={styles.cardTitle}>Reconocimientos</h2>
-                  <p className={styles.emptyAsideMessage}>
-                    Este perfil aún no ha compartido logros destacados.
-                  </p>
-                </section>
-              )}
-
-              {profile.recommendedProfiles?.length ? (
-                <section className={styles.recommendationCard}>
-                  <h2 className={styles.cardTitle}>Perfiles relacionados</h2>
-                  <ul className={styles.recommendedList}>
-                    {profile.recommendedProfiles.map((recommended) => (
-                      <li key={recommended.id} className={styles.recommendedItem}>
-                        <button
-                          type="button"
-                          className={styles.recommendedAvatarButton}
-                          onClick={() => {
-                            const resolvedProfile = getProfileByHandle(
-                              recommended.handle,
-                              recommended
-                            );
-                            handleProfileOpen(resolvedProfile ?? recommended);
-                          }}
-                          aria-label={`Abrir perfil de ${recommended.displayName}`}
-                        >
-                          <span className={styles.recommendedAvatar} aria-hidden="true">
-                            {recommended.initials}
-                          </span>
-                        </button>
-                        <div className={styles.recommendedMeta}>
-                          <span className={styles.recommendedName}>{recommended.displayName}</span>
-                          <span className={styles.recommendedHandle}>{recommended.handle}</span>
-                          {recommended.description ? (
-                            <p className={styles.recommendedDescription}>{recommended.description}</p>
-                          ) : null}
-                        </div>
-                        <button type="button" className={styles.recommendedAction}>
-                          Seguir
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ) : (
-                <section className={styles.recommendationCard}>
-                  <h2 className={styles.cardTitle}>Perfiles relacionados</h2>
-                  <p className={styles.emptyAsideMessage}>
-                    Todavía no hay sugerencias relacionadas con esta cuenta.
-                  </p>
-                </section>
-              )}
-            </div>
-          </aside>
+          <ProfileAside
+            asideRef={asideRef}
+            profile={profile}
+            styles={styles}
+            onAsideSearchSubmit={handleAsideSearchSubmit}
+            onProfileOpen={handleProfileOpen}
+          />
           {isEditModalOpen && (
             <EntityEditorModal
               isOpen={isEditModalOpen}
@@ -1825,262 +1657,35 @@ useEffect(() => {
               closeConfirmTitle="Descartar cambios"
               closeConfirmDescription="Si cierras ahora, se perderán los cambios del perfil. ¿Quieres continuar?"
             >
-                  {/*
-                   * Editor de medios situado al inicio para replicar la jerarquía de Twitter/X
-                   * donde la personalización del banner y el avatar es la primera acción visible.
-                   */}
-                  <section
-                    className={`${editorContentStyles.mediaEditor} ${editorContentStyles.mediaEditorFullBleed}`.trim()}
-                    aria-label="Personaliza las imágenes principales de tu perfil"
-                  >
-                    <div className={editorContentStyles.mediaPreviewStage}>
-                      {/*
-                       * Contenedor del banner que reutiliza la estructura del hero principal
-                       * para mantener la misma proporción y solapado del avatar.
-                       */}
-                      <div
-                        className={editorContentStyles.mediaCoverContainer}
-                        data-has-image={currentCoverPreview ? "true" : "false"}
-                      >
-                        <div className={editorContentStyles.modalCoverWrapper}>
-                          {currentCoverPreview ? (
-                            <img
-                              src={currentCoverPreview}
-                              alt="Previsualización del banner"
-                              className={editorContentStyles.modalCoverImage}
-                              style={buildCropImageStyle(editableProfile.coverCrop)}
-                            />
-                          ) : null}
-                          <button
-                            type="button"
-                            className={editorContentStyles.coverActionButton}
-                            onClick={handleRequestCoverFile}
-                            aria-label="Cambiar banner"
-                          >
-                            <span className={editorContentStyles.coverCameraBadge} aria-hidden="true">
-                              <i className="fa-solid fa-camera"></i>
-                            </span>
-                          </button>
-                        </div>
-                        <input
-                          ref={coverFileInputRef}
-                          type="file"
-                          accept="image/*"
-                          className={editorContentStyles.hiddenFileInput}
-                          onChange={handleCoverFileChange}
-                        />
-                      </div>
-
-                      {/*
-                       * Zona del avatar situada sobre el banner, utilizando el mismo estilo del
-                       * perfil público y añadiendo la acción de cámara para sustituir la imagen.
-                       */}
-                      <div
-                        className={styles.avatarEditorWrapper}
-                        data-has-image={currentAvatarPreview ? "true" : "false"}
-                      >
-                        <div
-                          className={`${styles.avatarContainer} ${styles.modalAvatarContainer}`.trim()}
-                        >
-                          {currentAvatarPreview ? (
-                            <img
-                              src={currentAvatarPreview}
-                              alt="Previsualización del avatar"
-                              className={styles.avatarImage}
-                              style={buildCropImageStyle(editableProfile.avatarCrop)}
-                            />
-                          ) : (
-                            <div className={styles.avatarInitials} aria-hidden="true">
-                              <i className="fa-solid fa-camera"></i>
-                            </div>
-                          )}
-                        </div>
-                         <button
-                          type="button"
-                          className={editorContentStyles.avatarActionButton}
-                          onClick={handleRequestAvatarFile}
-                          aria-label="Cambiar avatar"
-                        >
-                          <span className={editorContentStyles.avatarCameraBadge} aria-hidden="true">
-                            <i className="fa-solid fa-camera"></i>
-                          </span>
-                        </button>
-                        <input
-                          ref={avatarFileInputRef}
-                          type="file"
-                          accept="image/*"
-                          className={editorContentStyles.hiddenFileInput}
-                          onChange={handleAvatarFileChange}
-                        />
-                      </div>
-                    </div>
-                  </section>
-
-                  {/* Campos de texto que completan la ficha editable del perfil. */}
-                  <label
-                    className={`${modalStyles.modalField} ${editorContentStyles.afterMediaEditorField}`.trim()}
-                  >
-                    <span>Nombre</span>
-                    <input
-                      type="text"
-                      value={editableProfile.displayName}
-                      maxLength={LIMITS.profileNameMaxLength}
-                      onChange={(e) =>
-                        setEditableProfile({ ...editableProfile, displayName: e.target.value })
-                      }
-                    />
-                  </label>
-
-                  <label className={modalStyles.modalField}>
-                    <span>Biografía</span>
-                    <textarea
-                      value={editableProfile.bio}
-                      maxLength={LIMITS.profileBioMaxLength}
-                      onChange={(e) =>
-                        setEditableProfile({ ...editableProfile, bio: e.target.value })
-                      }
-                    />
-                  </label>
-
-                  <label className={modalStyles.modalField}>
-                    <span>Ubicación</span>
-                    <input
-                      type="text"
-                      value={editableProfile.location}
-                      maxLength={LIMITS.profileLocationMaxLength}
-                      onChange={(e) =>
-                        setEditableProfile({ ...editableProfile, location: e.target.value })
-                      }
-                    />
-                  </label>
-
-                  <label className={modalStyles.modalField}>
-                    <span>Sitio web</span>
-                    <input
-                      type="text"
-                      value={editableProfile.website}
-                      onChange={(e) =>
-                        setEditableProfile({ ...editableProfile, website: e.target.value })
-                      }
-                    />
-                  </label>
-
-                  <label className={modalStyles.modalField}>
-                    <span>Correo</span>
-                    <input
-                      type="email"
-                      value={editableProfile.email}
-                      onChange={(e) =>
-                        setEditableProfile({ ...editableProfile, email: e.target.value })
-                      }
-                    />
-                  </label>
-
-                  {/* Gestión individual de los reconocimientos con controles específicos. */}
-                  <div className={modalStyles.modalField}>
-                    <div className={editorContentStyles.fieldLabelRow}>
-                      <span>Reconocimientos</span>
-                      <button
-                        type="button"
-                        className={editorContentStyles.addItemButton}
-                        onClick={handleAddHighlight}
-                        disabled={!canAddMoreHighlights}
-                        aria-disabled={!canAddMoreHighlights || undefined}
-                        title={
-                          canAddMoreHighlights
-                            ? "Añade un nuevo reconocimiento"
-                            : `Has alcanzado el máximo de ${LIMITS.profileHighlightsMax} reconocimientos`
-                        }
-                      >
-                        <i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir
-                      </button>
-                    </div>
-                    <ul className={editorContentStyles.editableList}>
-                      {(editableProfile.highlights ?? []).length === 0 ? (
-                        <li className={editorContentStyles.editableEmpty}>Añade tu primer reconocimiento.</li>
-                      ) : (
-                        editableProfile.highlights.map((highlight, index) => (
-                          <li key={`editable-highlight-${index}`} className={editorContentStyles.editableItem}>
-                            <input
-                              type="text"
-                              value={highlight}
-                              onChange={(event) => handleHighlightChange(index, event.target.value)}
-                              placeholder="Reconocimiento obtenido"
-                              className={editorContentStyles.editableInput}
-                            />
-                            <div className={editorContentStyles.editableActions}>
-                              <button
-                                type="button"
-                                className={editorContentStyles.removeItemButton}
-                                onClick={() => handleRemoveHighlight(index)}
-                                aria-label="Eliminar reconocimiento"
-                              >
-                                <i className="fa-solid fa-trash" aria-hidden="true"></i>
-                              </button>
-                            </div>
-                          </li>
-                        ))
-                      )}
-                    </ul>
-                  </div>
-
-                  {/* Gestión de coberturas destacadas */}
-                  <div className={modalStyles.modalField}>
-                      <div className={editorContentStyles.fieldLabelRow}>
-                        <span>Coberturas destacadas</span>
-                        <button
-                          type="button"
-                          className={editorContentStyles.addItemButton}
-                          onClick={handleAddCoverTag}
-                          disabled={!canAddMoreCoverTags}
-                          aria-disabled={!canAddMoreCoverTags || undefined}
-                          title={
-                            canAddMoreCoverTags
-                              ? "Añade una cobertura destacada"
-                              : "Has alcanzado el máximo de tres coberturas"
-                          }
-                        >
-                          <i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className={styles.coverTagEditor}>
-                      {currentCoverTags.length === 0 ? (
-                        <p className={editorContentStyles.editableEmpty}>
-                          Añade tus coberturas más relevantes.
-                        </p>
-                      ) : (
-                        <ul className={tagChipStyles.chipList}>
-                          {currentCoverTags.map((tag, index) => {
-                            const isEditingTag = editingTagIndex === index;
-                            const label = tag?.trim() ?? "";
-                            // Cada cobertura utiliza el mismo TagChip reutilizable para conservar las interacciones consistentes.
-                            return (
-                              <li key={`editable-tag-${index}`} className={tagChipStyles.chipListItem}>
-                                <TagChip
-                                  label={label || "Cobertura"}
-                                  isEditing={isEditingTag}
-                                  draftValue={tagDraft}
-                                  onDraftChange={setTagDraft}
-                                  onConfirm={handleConfirmCoverTag}
-                                  onCancel={handleCancelCoverTagEditing}
-                                  onRemove={() => handleRemoveCoverTag(index)}
-                                  onEditRequest={() => handleStartEditingCoverTag(index)}
-                                  placeholder="Cobertura..."
-                                  maxLength={LIMITS.tagChipMaxLength}
-                                  confirmLabel="Guardar"
-                                  cancelLabel="Cancelar"
-                                  removeAriaLabel={`Eliminar cobertura ${label || index + 1}`}
-                                  chipAriaLabel={`Haz clic para editar la cobertura ${label || index + 1}`}
-                                  inputRef={isEditingTag ? coverTagInputRef : undefined}
-                                />
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      )}
-                    </div>
+              <ProfileEditModalContent
+                editableProfile={editableProfile}
+                setEditableProfile={setEditableProfile}
+                currentCoverPreview={currentCoverPreview}
+                currentAvatarPreview={currentAvatarPreview}
+                buildCropImageStyle={buildCropImageStyle}
+                styles={styles}
+                coverFileInputRef={coverFileInputRef}
+                avatarFileInputRef={avatarFileInputRef}
+                handleCoverFileChange={handleCoverFileChange}
+                handleAvatarFileChange={handleAvatarFileChange}
+                handleRequestCoverFile={handleRequestCoverFile}
+                handleRequestAvatarFile={handleRequestAvatarFile}
+                canAddMoreHighlights={canAddMoreHighlights}
+                handleAddHighlight={handleAddHighlight}
+                handleHighlightChange={handleHighlightChange}
+                handleRemoveHighlight={handleRemoveHighlight}
+                canAddMoreCoverTags={canAddMoreCoverTags}
+                handleAddCoverTag={handleAddCoverTag}
+                currentCoverTags={currentCoverTags}
+                editingTagIndex={editingTagIndex}
+                tagDraft={tagDraft}
+                setTagDraft={setTagDraft}
+                handleConfirmCoverTag={handleConfirmCoverTag}
+                handleCancelCoverTagEditing={handleCancelCoverTagEditing}
+                handleRemoveCoverTag={handleRemoveCoverTag}
+                handleStartEditingCoverTag={handleStartEditingCoverTag}
+                coverTagInputRef={coverTagInputRef}
+              />
 
             </EntityEditorModal>
           )}
