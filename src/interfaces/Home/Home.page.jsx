@@ -17,6 +17,7 @@ import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/TrendPanel";
 import NewsComposerModal from "../../components/NewsComposerModal";
 import EntityFilterBar from "../../components/EntityFilterBar";
+import ContextNoticeBar from "../../components/ContextNoticeBar";
 import { formatRelativeTime } from "../../shared/utils/date";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import {
@@ -582,20 +583,16 @@ export default function HomePage({
                       emptyLabel="Aún no sigues a ningún medio."
                     />
                     {activeSubscription ? (
-                      <div className={styles.subscriptionNotice}>
-                        <span className={styles.subscriptionNoticeAccent} aria-hidden="true"></span>
-                        <span className={styles.subscriptionNoticeText}>
-                          Mostrando noticias de <strong>{activeSubscription.displayName}</strong>.
-                        </span>
-                        <button
-                          type="button"
-                          className={styles.subscriptionNoticeAction}
-                          onClick={() => handleToggleSubscription(activeSubscription.id)}
-                          aria-label="Quitar filtro de noticias"
-                        >
-                          Quitar filtro
-                        </button>
-                      </div>
+                      <ContextNoticeBar
+                        text={
+                          <>
+                            Mostrando noticias de <strong>{activeSubscription.displayName}</strong>.
+                          </>
+                        }
+                        actionLabel="Quitar filtro"
+                        actionAriaLabel="Quitar filtro de noticias"
+                        onAction={() => handleToggleSubscription(activeSubscription.id)}
+                      />
                     ) : null}
                     <PostList
                       posts={timelinePosts}

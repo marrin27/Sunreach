@@ -16,6 +16,10 @@ import { TrendPanel } from "../../components/TrendPanel";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import { PostList } from "../../components/PostList";
 import EntityFilterBar from "../../components/EntityFilterBar";
+import EntityEditorModal from "../../components/EntityEditorModal";
+import { MediaCropModal } from "../../components/MediaCropModal";
+import modalStyles from "../../shared/styles/ModalEditor.module.css";
+import ContextNoticeBar from "../../components/ContextNoticeBar";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import {
   FOROS_FEATURED_SOURCES,
@@ -25,6 +29,7 @@ import {
   getForoPublications,
   getForosByMemberHandle,
   getForosForTab,
+  createForum,
 } from "./Foros.data";
 import { LIMITS } from "../../shared/config/constants";
 import {
@@ -54,6 +59,28 @@ const FOROS_TOPIC_FILTERS = [
   { id: "moda", label: "Moda", sourceTab: "moda" },
   { id: "deportes", label: "Deportes", sourceTab: "deportes" },
 ];
+
+
+const FORUM_BANNER_ASPECTS = [{ id: "banner", label: "Banner" }];
+const MAX_FORUM_RULES = 10;
+
+const buildCropImageStyle = (crop) => {
+  if (!crop?.rect) {
+    return undefined;
+  }
+
+  const centerX = (crop.rect.x + crop.rect.width / 2) * 100;
+  const centerY = (crop.rect.y + crop.rect.height / 2) * 100;
+  const style = {
+    objectPosition: `${centerX}% ${centerY}%`,
+  };
+
+  if (crop.zoom && crop.zoom !== 1) {
+    style.transform = `scale(${crop.zoom})`;
+  }
+
+  return style;
+};
 
 const normalizeForosTab = (tabId) => {
   if (tabId === "para-ti") {
@@ -98,6 +125,7 @@ export default function ForosPage({
   const pendingScrollTopRef = useRef(initialScrollTop ?? 0);
   const didRestoreScrollRef = useRef(false);
   const didRememberRef = useRef(false);
+  const forumBannerFileInputRef = useRef(null);
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
 
@@ -110,7 +138,16 @@ export default function ForosPage({
   const [selectedOpinionId, setSelectedOpinionId] = useState(initialSelectedOpinionId);
   const [selectedNewsId, setSelectedNewsId] = useState(initialSelectedNewsId);
   const [, setForumContentVersion] = useState(0);
-
+  const [isCreateForumModalOpen, setIsCreateForumModalOpen] = useState(false);
+  const [createForumCropState, setCreateForumCropState] = useState(null);
+  const [createForumDraft, setCreateForumDraft] = useState({
+    title: "",
+    description: "",
+    rules: [],
+    bannerUrl: null,
+    bannerPreview: null,
+    bannerCrop: null,
+  });
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const featuredSources = useMemo(() => FOROS_FEATURED_SOURCES, []);
   const currentUserHandle = useMemo(
@@ -412,6 +449,112 @@ export default function ForosPage({
     setSubmittedSearchQuery(searchValue.trim());
   };
 
+  const handleOpenCreateForumModal = () => {
+    setCreateForumDraft({
+      title: "",
+      description: "",
+      rules: [],
+      bannerUrl: null,
+      bannerPreview: null,
+      bannerCrop: null,
+    });
+    setCreateForumCropState(null);
+    setIsCreateForumModalOpen(true);
+  };
+
+  const handleCloseCreateForumModal = () => {
+    setIsCreateForumModalOpen(false);
+    setCreateForumCropState(null);
+  };
+
+  const handleRequestForumBannerFile = () => {
+    forumBannerFileInputRef.current?.click();
+  };
+
+  const handleForumBannerFileChange = (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) {
+      return;
+    }
+
+    const previewUrl = URL.createObjectURL(file);
+    setCreateForumCropState({
+      previewUrl,
+      name: file.name,
+      aspectOptions: FORUM_BANNER_ASPECTS,
+      autoOption: "banner",
+      initialCrop: createForumDraft.bannerCrop ?? null,
+    });
+  };
+
+  const handleConfirmForumBannerCrop = (cropResult) => {
+    setCreateForumDraft((current) => ({
+      ...current,
+      bannerPreview: cropResult?.previewUrl ?? current.bannerPreview,
+      bannerCrop: cropResult,
+    }));
+    setCreateForumCropState(null);
+  };
+
+  const handleAddForumRule = () => {
+    setCreateForumDraft((current) => {
+      if ((current.rules ?? []).length >= MAX_FORUM_RULES) {
+        return current;
+      }
+      return {
+        ...current,
+        rules: [...(current.rules ?? []), ""],
+      };
+    });
+  };
+
+  const handleForumRuleChange = (index, value) => {
+    setCreateForumDraft((current) => {
+      const nextRules = [...(current.rules ?? [])];
+      nextRules[index] = value;
+      return { ...current, rules: nextRules };
+    });
+  };
+
+  const handleRemoveForumRule = (index) => {
+    setCreateForumDraft((current) => ({
+      ...current,
+      rules: (current.rules ?? []).filter((_, ruleIndex) => ruleIndex !== index),
+    }));
+  };
+
+  const handleSaveForum = () => {
+    const sanitizedRules = (createForumDraft.rules ?? [])
+      .map((rule) => rule.trim())
+      .filter(Boolean);
+
+    const createdForum = createForum({
+      title: createForumDraft.title.trim(),
+      description: createForumDraft.description.trim(),
+      bannerUrl: createForumDraft.bannerPreview ?? createForumDraft.bannerUrl,
+      createdBy: currentUserHandle,
+      rules: sanitizedRules,
+    });
+
+    if (!createdForum) {
+      return;
+    }
+
+    setForumContentVersion((current) => current + 1);
+    handleCloseCreateForumModal();
+    setActiveForumId(createdForum.id);
+    setSelectedOpinionId(null);
+    setSelectedNewsId(null);
+    setActiveTab("inicio");
+    rememberForosState({
+      activeForumId: createdForum.id,
+      activeTab: "inicio",
+      selectedOpinionId: null,
+      selectedNewsId: null,
+    });
+  };
+
   // ======================================================
   // Click en publicaciones del feed "Inicio" (equivalente a Home)
   // ======================================================
@@ -504,9 +647,9 @@ export default function ForosPage({
                           type="button"
                           className={styles.createForumButton}
                           aria-label="Crear foro"
-                          disabled
+                          onClick={handleOpenCreateForumModal}
                         >
-                         <i className="fa-solid fa-plus" aria-hidden="true"></i>
+                          <i className="fa-solid fa-plus" aria-hidden="true"></i>
                         </button>
                       </form>
 
@@ -608,23 +751,16 @@ export default function ForosPage({
                         />
 
                         {activeForumFeed ? (
-                          <div className={styles.forumFilterNotice}>
-                            <span
-                              className={styles.forumFilterNoticeAccent}
-                              aria-hidden="true"
-                            ></span>
-                            <span className={styles.forumFilterNoticeText}>
-                              Mostrando publicaciones de <strong>{activeForumFeed.title}</strong>.
-                            </span>
-                            <button
-                              type="button"
-                              className={styles.forumFilterNoticeAction}
-                              onClick={() => setActiveForumFeedId(null)}
-                              aria-label="Quitar filtro de publicaciones"
-                            >
-                              Quitar filtro
-                            </button>
-                          </div>
+                          <ContextNoticeBar
+                            text={
+                              <>
+                                Mostrando publicaciones de <strong>{activeForumFeed.title}</strong>.
+                              </>
+                            }
+                            actionLabel="Quitar filtro"
+                            actionAriaLabel="Quitar filtro de publicaciones"
+                            onAction={() => setActiveForumFeedId(null)}
+                          />
                         ) : null}
 
                         <PostList
@@ -709,6 +845,129 @@ export default function ForosPage({
           </aside>
         </div>
       </div>
+      <EntityEditorModal
+        isOpen={isCreateForumModalOpen}
+        title="Crear foro"
+        titleId="create-forum-title"
+        onRequestClose={handleCloseCreateForumModal}
+        onSave={handleSaveForum}
+        saveLabel="Crear foro"
+        closeConfirmTitle="Descartar cambios"
+        closeConfirmDescription="Si cierras ahora, se perderán los cambios del foro. ¿Quieres continuar?"
+      >
+        <section className={styles.forumEditorMediaEditor}>
+          <div
+            className={styles.forumEditorCoverContainer}
+            data-has-image={createForumDraft.bannerPreview ? "true" : "false"}
+          >
+            <div className={styles.forumEditorCoverWrapper}>
+              {createForumDraft.bannerPreview ? (
+                <img
+                  src={createForumDraft.bannerPreview}
+                  alt="Previsualización del banner del foro"
+                  className={styles.forumEditorCoverImage}
+                  style={buildCropImageStyle(createForumDraft.bannerCrop)}
+                />
+              ) : null}
+              <button
+                type="button"
+                className={styles.forumEditorCoverActionButton}
+                onClick={handleRequestForumBannerFile}
+                aria-label="Cambiar banner del foro"
+              >
+                <span className={styles.forumEditorCoverCameraBadge} aria-hidden="true">
+                  <i className="fa-solid fa-camera"></i>
+                </span>
+              </button>
+            </div>
+            <input
+              ref={forumBannerFileInputRef}
+              type="file"
+              accept="image/*"
+              className={styles.forumEditorHiddenFileInput}
+              onChange={handleForumBannerFileChange}
+            />
+          </div>
+        </section>
+
+        <label className={`${modalStyles.modalField} ${styles.forumEditorAfterMediaField}`.trim()}>
+          <span>Nombre</span>
+          <input
+            type="text"
+            value={createForumDraft.title}
+            maxLength={80}
+            onChange={(event) =>
+              setCreateForumDraft((current) => ({ ...current, title: event.target.value }))
+            }
+          />
+        </label>
+
+        <label className={modalStyles.modalField}>
+          <span>Descripción</span>
+          <textarea
+            value={createForumDraft.description}
+            maxLength={280}
+            onChange={(event) =>
+              setCreateForumDraft((current) => ({ ...current, description: event.target.value }))
+            }
+          />
+        </label>
+
+        <div className={modalStyles.modalField}>
+          <div className={styles.forumEditorFieldLabelRow}>
+            <span>Normas</span>
+            <button
+              type="button"
+              className={styles.forumEditorAddRuleButton}
+              onClick={handleAddForumRule}
+              disabled={(createForumDraft.rules ?? []).length >= MAX_FORUM_RULES}
+              aria-disabled={(createForumDraft.rules ?? []).length >= MAX_FORUM_RULES || undefined}
+            >
+              <i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir
+            </button>
+          </div>
+          <ul className={styles.forumEditorRuleList}>
+            {(createForumDraft.rules ?? []).length === 0 ? (
+              <li className={styles.forumEditorRuleEmpty}>Añade la primera norma del foro.</li>
+            ) : (
+              createForumDraft.rules.map((rule, index) => (
+                <li key={`forum-rule-${index}`} className={styles.forumEditorRuleItem}>
+                  <input
+                    type="text"
+                    value={rule}
+                    onChange={(event) => handleForumRuleChange(index, event.target.value)}
+                    placeholder="Norma del foro"
+                    className={styles.forumEditorRuleInput}
+                  />
+                  <div className={styles.forumEditorRuleActions}>
+                    <button
+                      type="button"
+                      className={styles.forumEditorRemoveRuleButton}
+                      onClick={() => handleRemoveForumRule(index)}
+                      aria-label="Eliminar norma"
+                    >
+                      <i className="fa-solid fa-trash" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </li>
+              ))
+            )}
+          </ul>
+        </div>
+      </EntityEditorModal>
+
+      {createForumCropState ? (
+        <MediaCropModal
+          isOpen={Boolean(createForumCropState)}
+          previewUrl={createForumCropState.previewUrl}
+          name={createForumCropState.name}
+          aspectOptions={createForumCropState.aspectOptions}
+          autoOption={createForumCropState.autoOption}
+          initialCrop={createForumCropState.initialCrop}
+          onConfirm={handleConfirmForumBannerCrop}
+          onClose={() => setCreateForumCropState(null)}
+        />
+      ) : null}
     </div>
   );
 }
