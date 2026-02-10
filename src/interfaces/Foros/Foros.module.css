@@ -1,13 +1,7 @@
 /* ========================================
    Foros layout
    ======================================== */
-.forosLayout {
-  --layout-gap: 16px;
-}
 
-.forosPage {
-  overflow-x: hidden;
-}
 
 .contentArea {
   --three-column-gap: 16px;
@@ -33,12 +27,6 @@
   --sticky-header-offset: 0px;
 }
 
-.scrollArea {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-}
 
 .forosHeaderBar {
   display: flex;
@@ -454,9 +442,6 @@
   gap: 8px;
 }
 
-.forumAuxMetaItem i {
-  color: rgba(15, 23, 42, 0.55);
-}
 
 .memberAvatars {
   display: flex;
@@ -568,11 +553,6 @@
   cursor: pointer;
 }
 
-.forumRulesCardAction:hover,
-.forumRulesCardAction:focus-visible {
-  text-decoration: underline;
-  outline: none;
-}
 
 .forumRulesView {
   display: flex;

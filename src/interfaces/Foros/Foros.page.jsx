@@ -10,6 +10,7 @@ import {
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./Foros.module.css";
+import shared from "../../shared/styles/PageScaffold.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import AsideSearch from "../../components/AsideSearch";
 import { TrendPanel } from "../../components/TrendPanel";
@@ -586,8 +587,8 @@ export default function ForosPage({
 
 
   return (
-    <div className={`${layoutStyles.page} ${styles.forosPage}`}>
-      <div className={`${layoutStyles.layout} ${styles.forosLayout}`}>
+    <div className={`${layoutStyles.page} ${shared.page}`}>
+      <div className={`${layoutStyles.layout} ${shared.layout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
           activeSection={activeSection}
@@ -603,7 +604,7 @@ export default function ForosPage({
         >
           <div className={threeColumnStyles.threeColumnMain}>
             <section className={styles.forosFeed} aria-label="Foros">
-              <div className={styles.scrollArea}>
+              <div className={shared.scrollArea}>
                 {activeForum ? (
                   <ForumDetailView
                     forum={activeForum}

@@ -1,10 +1,4 @@
-.profilePage {
-  overflow-x: hidden;
-}
 
-.profileLayout {
-  --layout-gap: 16px;
-}
 
 .contentArea {
   --three-column-gap: 16px;
@@ -37,12 +31,6 @@
   --profile-header-height: 76px;
 }
 
-.scrollArea {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-}
 
 /* Cabecera pegajosa que replica el comportamiento del detalle de tendencias. */
 .profileHeaderBar {
@@ -339,9 +327,6 @@
   font-size: 0.92rem;
 }
 
-.metaItem i {
-  color: rgba(15, 23, 42, 0.55);
-}
 
 .metaLink {
   color: #2563eb;
@@ -349,11 +334,6 @@
   font-weight: 600;
 }
 
-.metaLink:hover,
-.metaLink:focus-visible {
-  text-decoration: underline;
-  outline: none;
-}
 
 .statRow {
   display: flex;
