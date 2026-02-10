@@ -11,6 +11,7 @@ import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
 import styles from "./Profile.module.css";
+import shared from "../../shared/styles/PageScaffold.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
@@ -1303,8 +1304,8 @@ useEffect(() => {
 
   if (!profile) {
     return (
-      <div className={`${layoutStyles.page} ${styles.profilePage}`.trim()}>
-        <div className={`${layoutStyles.layout} ${styles.profileLayout}`.trim()}>
+      <div className={`${layoutStyles.page} ${shared.page}`.trim()}>
+        <div className={`${layoutStyles.layout} ${shared.layout}`.trim()}>
           <NavigationSidebar
             className={layoutStyles.sidebarRail}
             activeSection={activeSection}
@@ -1320,7 +1321,7 @@ useEffect(() => {
           >
             <div className={threeColumnStyles.threeColumnMain}>
               <section className={styles.profileFeed} aria-label="Perfil no disponible">
-                <div className={styles.scrollArea}>
+                <div className={shared.scrollArea}>
                   <div className={styles.emptyMessage}>
                     No se pudo localizar el perfil solicitado.
                   </div>
@@ -1334,8 +1335,8 @@ useEffect(() => {
   }
   
   return (
-    <div className={`${layoutStyles.page} ${styles.profilePage}`.trim()}>
-      <div className={`${layoutStyles.layout} ${styles.profileLayout}`.trim()}>
+    <div className={`${layoutStyles.page} ${shared.page}`.trim()}>
+      <div className={`${layoutStyles.layout} ${shared.layout}`.trim()}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
           activeSection={activeSection}
@@ -1382,7 +1383,7 @@ useEffect(() => {
                   visibilityRootRef={scrollContainerRef}
                 />
               ) : (
-                <div className={styles.scrollArea}>
+                <div className={shared.scrollArea}>
                   <header className={styles.profileHeaderBar}>
                     {showProfileBackButton && (
                       <IconButton
@@ -1532,14 +1533,14 @@ useEffect(() => {
                           <p className={styles.profileBio}>{profile.bio}</p>
                           <ul className={styles.metaList}>
                             <li className={styles.metaItem}>
-                              <i className="fa-solid fa-location-dot" aria-hidden="true"></i>
+                              <i className={`fa-solid fa-location-dot ${shared.metaIcon}`.trim()} aria-hidden="true"></i>
                               <span>{profile.location}</span>
                             </li>
                             {profile.website ? (
                               <li className={styles.metaItem}>
-                                <i className="fa-solid fa-link" aria-hidden="true"></i>
+                                <i className={`fa-solid fa-link ${shared.metaIcon}`.trim()} aria-hidden="true"></i>
                                 <a
-                                  className={styles.metaLink}
+                                  className={`${styles.metaLink} ${shared.actionLink}`.trim()}
                                   href={`https://${profile.website.replace(/^https?:\/\//i, "")}`}
                                   target="_blank"
                                   rel="noreferrer"
@@ -1550,14 +1551,14 @@ useEffect(() => {
                             ) : null}
                             {profile.email ? (
                               <li className={styles.metaItem}>
-                                <i className="fa-regular fa-envelope" aria-hidden="true"></i>
-                                <a className={styles.metaLink} href={`mailto:${profile.email}`}>
+                                <i className={`fa-regular fa-envelope ${shared.metaIcon}`.trim()} aria-hidden="true"></i>
+                                <a className={`${styles.metaLink} ${shared.actionLink}`.trim()} href={`mailto:${profile.email}`}>
                                   {profile.email}
                                 </a>
                               </li>
                             ) : null}
                             <li className={styles.metaItem}>
-                              <i className="fa-regular fa-calendar" aria-hidden="true"></i>
+                              <i className={`fa-regular fa-calendar ${shared.metaIcon}`.trim()} aria-hidden="true"></i>
                               <span>{profile.joined}</span>
                             </li>
                           </ul>
@@ -1829,7 +1830,7 @@ useEffect(() => {
                    * donde la personalización del banner y el avatar es la primera acción visible.
                    */}
                   <section
-                    className={editorContentStyles.mediaEditor}
+                    className={`${editorContentStyles.mediaEditor} ${editorContentStyles.mediaEditorFullBleed}`.trim()}
                     aria-label="Personaliza las imágenes principales de tu perfil"
                   >
                     <div className={editorContentStyles.mediaPreviewStage}>
