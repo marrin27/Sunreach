@@ -21,6 +21,7 @@ import { LIMITS } from "../../shared/config/constants";
 import { getProfileByHandle } from "../../shared/data/profiles";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
+import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 
 export default function SiguiendoPage({
   activeSection,
@@ -234,24 +235,22 @@ export default function SiguiendoPage({
     setPendingUnfollowId(null);
   };
 
-  const handleOpenProfile = (profile) => {
-    if (!profile) {
-      return;
-    }
+  const _openProfile = useProfileNavigation({
+    onOpenProfile,
+    rememberState: rememberFollowingState,
+    originView: "following",
+    originSection: "Siguiendo",
+    markRememberedRef: didRememberRef,
+  });
 
+  const handleOpenProfile = (profile) => {
+    if (!profile) return;
     const resolvedProfile = getProfileByHandle(profile.handle, profile) ?? profile;
-    const snapshot = rememberFollowingState();
-    didRememberRef.current = true;
-    onOpenProfile?.(
+    _openProfile(
       {
         id: resolvedProfile.id ?? resolvedProfile.handle ?? profile.id,
         displayName: resolvedProfile.displayName,
         handle: resolvedProfile.handle,
-      },
-      {
-        originSection: "Siguiendo",
-        originView: "following",
-        stateSnapshot: snapshot,
       }
     );
   };

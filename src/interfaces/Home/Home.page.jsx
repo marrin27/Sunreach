@@ -20,6 +20,7 @@ import ContextNoticeBar from "../../components/ContextNoticeBar";
 import { formatRelativeTime } from "../../shared/utils/date";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
+import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 import {
   createPost,
   createPostComment,
@@ -216,21 +217,12 @@ export default function HomePage({
   }, [initialSelectedPostId]);
 
   // Centraliza la navegación hacia la vista de perfil conservando la posición actual.
-  const handleProfileOpen = useCallback(
-    (profileData) => {
-      if (typeof onOpenProfile !== "function" || !profileData) {
-        return;
-      }
-
-      const snapshot = rememberHomeState();
-      onOpenProfile(profileData, {
-        originView: "home",
-        originSection: "Inicio",
-        stateSnapshot: snapshot,
-      });
-    },
-    [onOpenProfile, rememberHomeState]
-  );
+  const handleProfileOpen = useProfileNavigation({
+    onOpenProfile,
+    rememberState: rememberHomeState,
+    originView: "home",
+    originSection: "Inicio",
+  });
 
   // Cuando la página se usa únicamente como anfitrión del modal global evitamos
   // renderizar la parrilla completa para mantener visible la sección de origen.

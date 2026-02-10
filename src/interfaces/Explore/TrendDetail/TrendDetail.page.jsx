@@ -34,6 +34,7 @@ import {
 import { LIMITS } from "../../../shared/config/constants";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
+import useProfileNavigation from "../../../shared/hooks/useProfileNavigation";
 
 // Tabs disponibles en la conversación del detalle de tendencia. Se mantienen en una
 // constante reutilizable para reflejar la misma estructura que los resultados de búsqueda.
@@ -187,22 +188,13 @@ export default function TrendDetailPage({
 
   // useScrollRestore manages observing, restoring and persisting the scroll; no manual listeners required here.
 
-  const handleProfileOpen = useCallback(
-    (profileData) => {
-      if (typeof onOpenProfile !== "function" || !profileData) {
-        return;
-      }
-
-      const snapshot = rememberTrendState();
-      didRememberRef.current = true;
-      onOpenProfile(profileData, {
-        originView: `trend-${trendId}`,
-        originSection: "Explorar",
-        stateSnapshot: snapshot,
-      });
-    },
-    [didRememberRef, onOpenProfile, rememberTrendState, trendId]
-  );
+  const handleProfileOpen = useProfileNavigation({
+    onOpenProfile,
+    rememberState: rememberTrendState,
+    originView: `trend-${trendId}`,
+    originSection: "Explorar",
+    markRememberedRef: didRememberRef,
+  });
 
   const handleNavigate = (label) => {
     if (label === "Perfil") {

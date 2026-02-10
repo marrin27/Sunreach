@@ -21,11 +21,11 @@ import { communityVoices } from "../../../shared/data/explore";
 import { getInitials } from "../../../shared/utils/trends";
 import { LIMITS } from "../../../shared/config/constants";
 import {
-  CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
 } from "../../../shared/data/profiles";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
+import useProfileNavigation from "../../../shared/hooks/useProfileNavigation";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
@@ -197,28 +197,16 @@ export default function SearchResultsView({
     setActiveTab(tabId);
   };
 
-  const handleProfileOpen = useCallback(
-    (profileData) => {
-      if (typeof onOpenProfile !== "function" || !profileData) {
-        return;
-      }
-
-      const snapshot = rememberSearchState();
-      didRememberRef.current = true;
-      onOpenProfile(profileData, {
-        originView: "explore-search",
-        originSection: "Explorar",
-        stateSnapshot: snapshot,
-        searchQuery: submittedQuery,
-      });
-    },
-    [didRememberRef, onOpenProfile, rememberSearchState, submittedQuery]
-  );
+  const handleProfileOpen = useProfileNavigation({
+    onOpenProfile,
+    rememberState: rememberSearchState,
+    originView: "explore-search",
+    originSection: "Explorar",
+    markRememberedRef: didRememberRef,
+  });
 
   const handleNavigate = (label) => {
-    if (label === "Perfil") {
-      const currentProfile = getProfileByHandle(CURRENT_PROFILE_HANDLE);
-      handleProfileOpen(currentProfile);
+    if (!label) {
       return;
     }
 

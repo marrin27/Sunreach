@@ -43,6 +43,7 @@ import {
 import { LIMITS } from "../../shared/config/constants";
 import { useFollowState } from "../../shared/hooks/useFollowState";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
+import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 
 const MAX_PROFILE_TAGS = LIMITS.profileHighlightTagsMax; // Número máximo de coberturas destacadas permitidas.
 
@@ -815,25 +816,13 @@ useEffect(() => {
     return undefined;
   }, [normalizedHandle, isDetailOpen, didRestoreScrollRef, pendingScrollTopRef, latestScrollTopRef]);
 
-  const handleProfileOpen = useCallback(
-    (profileData) => {
-      if (typeof onOpenProfile !== "function" || !profileData) {
-        return;
-      }
-
-      const snapshot = rememberProfileState();
-      didRememberRef.current = true;
-      onOpenProfile(profileData, {
-        originView: `profile:${normalizedHandle}`,
-        stateSnapshot: snapshot,
-        originSection: "Perfil",
-        // Enviamos el manejador original para que la app pueda restaurar este
-        // mismo perfil cuando se cierre la navegación del perfil relacionado.
-        originProfileHandle: normalizedHandle,
-      });
-    },
-    [onOpenProfile, rememberProfileState, didRememberRef, normalizedHandle]
-  );
+  const handleProfileOpen = useProfileNavigation({
+    onOpenProfile,
+    rememberState: rememberProfileState,
+    originView: `profile:${normalizedHandle}`,
+    originSection: "Perfil",
+    markRememberedRef: didRememberRef,
+  });
 
   // Replica la navegación lateral respetando la restauración del estado actual y
   // permitiendo saltar directamente al perfil autenticado desde esta vista.

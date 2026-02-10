@@ -31,6 +31,7 @@ import {
 import { LIMITS } from "../../shared/config/constants";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
+import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
@@ -235,22 +236,13 @@ export default function ExplorePage({
     [entriesToDisplay, activeTab]
   );
 
-  const handleProfileOpen = useCallback(
-    (profileData) => {
-      if (typeof onOpenProfile !== "function" || !profileData) {
-        return;
-      }
-
-      const snapshot = rememberExploreState();
-      didRememberRef.current = true;
-      onOpenProfile(profileData, {
-        originView: "explore",
-        originSection: "Explorar",
-        stateSnapshot: snapshot,
-      });
-    },
-    [didRememberRef, onOpenProfile, rememberExploreState]
-  );
+  const handleProfileOpen = useProfileNavigation({
+    onOpenProfile,
+    rememberState: rememberExploreState,
+    originView: "explore",
+    originSection: "Explorar",
+    markRememberedRef: didRememberRef,
+  });
 
   const handleNavigate = (label) => {
     if (label === "Perfil") {
