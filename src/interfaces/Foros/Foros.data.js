@@ -309,6 +309,14 @@ const hydrateForum = (forum) => {
 
 const FOROS_INDEX = new Map(FOROS_BASE.map((forum) => [forum.id, hydrateForum(forum)]));
 
+const normalizeForumId = (title = "") =>
+  `foro-${title
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")}-${Date.now()}`;
+
 
 export const FOROS_FEATURED_SOURCES = [
   "@tu_redaccion",
@@ -487,4 +495,37 @@ export const getForosByMemberHandle = (handle) => {
   return Array.from(FOROS_INDEX.values()).filter((forum) =>
     forum.members.some((member) => member.handle === handle)
   );
+};
+
+export const createForum = ({ title, description, bannerUrl, createdBy, rules = [] } = {}) => {
+  if (!title || !createdBy) {
+    return null;
+  }
+
+  const forum = hydrateForum({
+    id: normalizeForumId(title),
+    title,
+    description,
+    bannerUrl:
+      bannerUrl ??
+      "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1400&q=80",
+    bannerAlt: `Banner del foro ${title}`,
+    createdBy,
+    memberCount: 1,
+    discussionCount: 0,
+    tabs: ["para-ti", "nacional"],
+    rules: Array.isArray(rules) ? rules : [],
+    members: [{ handle: createdBy, role: "Coordinación" }],
+    createdAt: new Date().toISOString(),
+  });
+
+  FOROS_INDEX.set(forum.id, forum);
+
+  Object.keys(FOROS_BY_TAB).forEach((tabId) => {
+    if (forum.tabs.includes(tabId)) {
+      FOROS_BY_TAB[tabId] = [forum.id, ...(FOROS_BY_TAB[tabId] ?? [])];
+    }
+  });
+
+  return forum;
 };

@@ -4,6 +4,7 @@ import { getProfileByHandle } from "../../../shared/data/profiles";
 import { getLinkPreviewData } from "../../../shared/utils/links";
 
 import CommentActionButton from "../CommentActionButton";
+import ContextNoticeBar from "../../ContextNoticeBar";
 
 import styles from "./PostComments.module.css";
 
@@ -983,27 +984,26 @@ export default function PostComments({
           </div>
         </div>
         {isThreadActive && threadNotice?.commentId === comment.id ? (
-          <div ref={inlineNoticeRef} className={styles.threadNoticeBarInFlow}>
-            <span className={styles.threadNoticeAccent} aria-hidden="true"></span>
-            <span className={styles.threadNoticeText}>
-              Viendo respuestas de <strong>{threadNotice?.displayName ?? ""}</strong>.
-            </span>
-            <button
-              type="button"
-              className={styles.threadNoticeAction}
-              onClick={(e) => {
-                e.stopPropagation();        // IMPORTANTÍSIMO: no “re-selecciones” el comentario
-                onDismissThreadNotice?.();
-              }}
-              aria-label={
-                threadNotice?.displayName
-                  ? `Cerrar hilo de respuestas de ${threadNotice.displayName}`
-                  : "Cerrar hilo de respuestas"
-              }
-            >
-              Cerrar hilo
-            </button>
-          </div>
+          <ContextNoticeBar
+            ref={inlineNoticeRef}
+            className={styles.threadNoticeBarInFlow}
+            text={
+              <>
+                Viendo respuestas de <strong>{threadNotice?.displayName ?? ""}</strong>.
+              </>
+            }
+            actionLabel="Cerrar hilo"
+            actionAriaLabel={
+              threadNotice?.displayName
+                ? `Cerrar hilo de respuestas de ${threadNotice.displayName}`
+                : "Cerrar hilo de respuestas"
+            }
+            onAction={(e) => {
+              e.stopPropagation();
+              onDismissThreadNotice?.();
+            }}
+            animated
+          />
         ) : null}
         {isThreadActive ? renderInlineReplies(comment, replies) : null}
       </li>

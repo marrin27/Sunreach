@@ -10,7 +10,6 @@ import {
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
-import modalStyles from "../../shared/styles/ModalEditor.module.css";
 import styles from "./Profile.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import { Post } from "../../components/Post";
@@ -20,6 +19,8 @@ import AsideSearch from "../../components/AsideSearch";
 import TagChip from "../../components/TagChip";
 import IconButton from "../../components/IconButton";
 import { MediaCropModal } from "../../components/MediaCropModal";
+import EntityEditorModal from "../../components/EntityEditorModal";
+import modalStyles from "../../shared/styles/ModalEditor.module.css";
 import { TabsNav } from "../../components/TabsNav";
 import { OpinionList } from "../../components/OpinionList";
 import { OpinionDetailPanel } from "../../components/OpinionDetailPanel";
@@ -1826,25 +1827,14 @@ useEffect(() => {
             </div>
           </aside>
           {isEditModalOpen && (
-            <div className={modalStyles.modalBackdrop}>
-              <div
-                className={modalStyles.modalContent}
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="edit-profile-title"
-              >
-                {/* Cabecera con jerarquía consistente con el resto de modales: título a la izquierda y cierre a la derecha. */}
-                <header className={modalStyles.modalHeader}>
-                  <h2 id="edit-profile-title">Editar perfil</h2>
-                  <IconButton
-                    className={modalStyles.modalCloseButton}
-                    icon="fa-solid fa-xmark"
-                    label="Cerrar editor"
-                    onClick={handleRequestCloseEditModal}
-                  />
-                </header>
-
-                <div className={modalStyles.modalBody}>
+            <EntityEditorModal
+              isOpen={isEditModalOpen}
+              title="Editar perfil"
+              titleId="edit-profile-title"
+              onRequestClose={handleRequestCloseEditModal}
+              onSave={handleSaveProfileChanges}
+              saveLabel="Guardar cambios"
+            >
                   {/*
                    * Editor de medios situado al inicio para replicar la jerarquía de Twitter/X
                    * donde la personalización del banner y el avatar es la primera acción visible.
@@ -2101,25 +2091,8 @@ useEffect(() => {
                         </ul>
                       )}
                     </div>
-                  </div>
 
-
-                {/*
-                 * Pie del modal que replica las acciones primarias/secundarias del resto de ventanas
-                 * (Cancelar y Guardar cambios) manteniendo la consistencia visual.
-                 */}
-                <footer className={modalStyles.modalFooter}>
-                  <button
-                    type="button"
-                    className={modalStyles.modalSaveButton}
-                    onClick={handleSaveProfileChanges}
-                  >
-                    Guardar cambios
-                  </button>
-                </footer>
-
-              </div>
-            </div>
+            </EntityEditorModal>
           )}
         </div>
       </div>
