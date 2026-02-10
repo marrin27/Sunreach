@@ -9,6 +9,7 @@ import { TabsNav } from "../TabsNav";
 import PostActions from "../Post/PostActions/PostActions";
 import ReplyModal from "../ReplyModal/ReplyModal";
 import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
+import ContextNoticeBar from "../ContextNoticeBar";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { getReputationState } from "../../shared/utils/reputation";
 import {
@@ -1665,28 +1666,28 @@ useLayoutEffect(() => {
       ) : null}
 
       {threadNotice && isThreadNoticeDocked ? (
-  <div
-    ref={threadNoticeBarRef}
-    className={styles.threadNoticeBar}
-    data-interactive="false"
-    style={{
-      "--thread-notice-progress": 0,
-      "--thread-notice-dock-y": "0px",
-    }}
-  >
-    <span className={styles.threadNoticeAccent} aria-hidden="true"></span>
-    <span className={styles.threadNoticeText}>
-      Viendo respuestas de <strong>{threadNotice.displayName ?? ""}</strong>.
-    </span>
-    <button
-      type="button"
-      className={styles.threadNoticeAction}
-      onClick={handleThreadNoticeDismiss}
-    >
-      Cerrar hilo
-    </button>
-  </div>
-) : null}
+        <ContextNoticeBar
+          ref={threadNoticeBarRef}
+          className={styles.threadNoticeBar}
+          data-interactive="false"
+          style={{
+            "--thread-notice-progress": 0,
+            "--thread-notice-dock-y": "0px",
+          }}
+          text={
+            <>
+              Viendo respuestas de <strong>{threadNotice.displayName ?? ""}</strong>.
+            </>
+          }
+          actionLabel="Cerrar hilo"
+          actionAriaLabel={
+            threadNotice.displayName
+              ? `Cerrar hilo de respuestas de ${threadNotice.displayName}`
+              : "Cerrar hilo de respuestas"
+          }
+          onAction={handleThreadNoticeDismiss}
+        />
+      ) : null}
 
 
       <div className={styles.postDetailContent}>

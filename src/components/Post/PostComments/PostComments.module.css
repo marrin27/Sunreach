@@ -971,54 +971,14 @@
    /* 🔻 por defecto invisible */
   opacity: 0;
   transform: translateY(12px);
-  filter: blur(8px);
   pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .threadNoticeBarInFlow[data-visible="true"] {
   opacity: var(--p);
   transform: translateY(calc((1 - var(--p)) * 12px));
-  filter: blur(calc((1 - var(--p)) * 6px));
   pointer-events: auto;
-}
-
-.threadNoticeAccent {
-  width: 6px;
-  height: 24px;
-  border-radius: 10px;
-  background: #ffffff;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
-  flex-shrink: 0;
-}
-
-.threadNoticeText {
-  flex: 1;
-  display: block;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.threadNoticeAction {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px 10px;
-  font-size: 1rem;
-  font-weight: 600;
-  background-color: #ffffff;
-  color: #2563eb;
-  border: 1.5px solid #ffffff;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-  flex-shrink: 0;
-}
-
-.threadNoticeAction:hover,
-.threadNoticeAction:focus-visible {
-  transform: translateY(-0.5px);
-  outline: none;
 }
 
 /* ========================================
