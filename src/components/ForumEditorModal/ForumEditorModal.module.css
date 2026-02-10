@@ -1,0 +1,74 @@
+.mediaEditor {
+  width: 100%;
+}
+
+.mediaCoverContainer {
+  position: relative;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.08);
+  min-height: 180px;
+}
+
+.modalCoverImage {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transform-origin: center;
+}
+
+.coverActionButton {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.12), rgba(15, 23, 42, 0.28));
+  cursor: pointer;
+}
+
+.coverCameraBadge {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.hiddenFileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.modalField {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modalField > span {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.modalField input,
+.modalField textarea {
+  width: 100%;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font: inherit;
+}
+
+.modalField textarea {
+  min-height: 88px;
+  resize: vertical;
+}

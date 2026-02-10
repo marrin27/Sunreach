@@ -16,6 +16,8 @@ import { TrendPanel } from "../../components/TrendPanel";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import { PostList } from "../../components/PostList";
 import EntityFilterBar from "../../components/EntityFilterBar";
+import ForumEditorModal from "../../components/ForumEditorModal";
+import ContextNoticeBar from "../../components/ContextNoticeBar";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import {
   FOROS_FEATURED_SOURCES,
@@ -25,6 +27,7 @@ import {
   getForoPublications,
   getForosByMemberHandle,
   getForosForTab,
+  createForum,
 } from "./Foros.data";
 import { LIMITS } from "../../shared/config/constants";
 import {
@@ -110,7 +113,17 @@ export default function ForosPage({
   const [selectedOpinionId, setSelectedOpinionId] = useState(initialSelectedOpinionId);
   const [selectedNewsId, setSelectedNewsId] = useState(initialSelectedNewsId);
   const [, setForumContentVersion] = useState(0);
+  const [isCreateForumModalOpen, setIsCreateForumModalOpen] = useState(false);
 
+
+  const forumDraft = useMemo(() => ({
+    title: "",
+    description: "",
+    rules: "",
+    bannerUrl: null,
+    bannerPreview: null,
+    bannerCrop: null,
+  }), []);
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const featuredSources = useMemo(() => FOROS_FEATURED_SOURCES, []);
   const currentUserHandle = useMemo(
@@ -412,6 +425,46 @@ export default function ForosPage({
     setSubmittedSearchQuery(searchValue.trim());
   };
 
+  const handleOpenCreateForumModal = () => {
+    setIsCreateForumModalOpen(true);
+  };
+
+  const handleCloseCreateForumModal = () => {
+    setIsCreateForumModalOpen(false);
+  };
+
+  const handleSaveForum = (draft) => {
+    const normalizedRules = (draft.rules || "")
+      .split("\n")
+      .map((rule) => rule.trim())
+      .filter(Boolean);
+
+    const createdForum = createForum({
+      title: draft.title,
+      description: draft.description,
+      bannerUrl: draft.bannerPreview ?? draft.bannerUrl,
+      createdBy: currentUserHandle,
+      rules: normalizedRules,
+    });
+
+    if (!createdForum) {
+      return;
+    }
+
+    setForumContentVersion((current) => current + 1);
+    setIsCreateForumModalOpen(false);
+    setActiveForumId(createdForum.id);
+    setSelectedOpinionId(null);
+    setSelectedNewsId(null);
+    setActiveTab("inicio");
+    rememberForosState({
+      activeForumId: createdForum.id,
+      activeTab: "inicio",
+      selectedOpinionId: null,
+      selectedNewsId: null,
+    });
+  };
+
   // ======================================================
   // Click en publicaciones del feed "Inicio" (equivalente a Home)
   // ======================================================
@@ -504,9 +557,9 @@ export default function ForosPage({
                           type="button"
                           className={styles.createForumButton}
                           aria-label="Crear foro"
-                          disabled
+                          onClick={handleOpenCreateForumModal}
                         >
-                         <i className="fa-solid fa-plus" aria-hidden="true"></i>
+                          <i className="fa-solid fa-plus" aria-hidden="true"></i>
                         </button>
                       </form>
 
@@ -608,23 +661,16 @@ export default function ForosPage({
                         />
 
                         {activeForumFeed ? (
-                          <div className={styles.forumFilterNotice}>
-                            <span
-                              className={styles.forumFilterNoticeAccent}
-                              aria-hidden="true"
-                            ></span>
-                            <span className={styles.forumFilterNoticeText}>
-                              Mostrando publicaciones de <strong>{activeForumFeed.title}</strong>.
-                            </span>
-                            <button
-                              type="button"
-                              className={styles.forumFilterNoticeAction}
-                              onClick={() => setActiveForumFeedId(null)}
-                              aria-label="Quitar filtro de publicaciones"
-                            >
-                              Quitar filtro
-                            </button>
-                          </div>
+                          <ContextNoticeBar
+                            text={
+                              <>
+                                Mostrando publicaciones de <strong>{activeForumFeed.title}</strong>.
+                              </>
+                            }
+                            actionLabel="Quitar filtro"
+                            actionAriaLabel="Quitar filtro de publicaciones"
+                            onAction={() => setActiveForumFeedId(null)}
+                          />
                         ) : null}
 
                         <PostList
@@ -709,6 +755,12 @@ export default function ForosPage({
           </aside>
         </div>
       </div>
+      <ForumEditorModal
+        isOpen={isCreateForumModalOpen}
+        initialData={forumDraft}
+        onRequestClose={handleCloseCreateForumModal}
+        onSave={handleSaveForum}
+      />
     </div>
   );
 }
