@@ -17,6 +17,7 @@ import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import { PostList } from "../../components/PostList";
 import EntityFilterBar from "../../components/EntityFilterBar";
 import EntityEditorModal from "../../components/EntityEditorModal";
+import editorContentStyles from "../../components/EntityEditorModal/EntityEditorModalContent.module.css";
 import { MediaCropModal } from "../../components/MediaCropModal";
 import modalStyles from "../../shared/styles/ModalEditor.module.css";
 import ContextNoticeBar from "../../components/ContextNoticeBar";
@@ -871,11 +872,11 @@ export default function ForosPage({
               ) : null}
               <button
                 type="button"
-                className={styles.forumEditorCoverActionButton}
+                className={`${styles.forumEditorCoverActionButton} ${editorContentStyles.coverActionButton}`.trim()}
                 onClick={handleRequestForumBannerFile}
                 aria-label="Cambiar banner del foro"
               >
-                <span className={styles.forumEditorCoverCameraBadge} aria-hidden="true">
+                <span className={editorContentStyles.coverCameraBadge} aria-hidden="true">
                   <i className="fa-solid fa-camera"></i>
                 </span>
               </button>

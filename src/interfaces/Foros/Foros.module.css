@@ -681,31 +681,6 @@
   outline-offset: -2px;
 }
 
-.forumEditorCoverCameraBadge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: rgba(15, 20, 25, 0.8);
-  color: #ffffff;
-  font-size: 1.35rem;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  opacity: 0;
-}
-
-.forumEditorCoverContainer[data-has-image="false"] .forumEditorCoverCameraBadge {
-  opacity: 1;
-  transform: none;
-}
-
-.forumEditorCoverActionButton:hover .forumEditorCoverCameraBadge,
-.forumEditorCoverActionButton:focus-visible .forumEditorCoverCameraBadge {
-  opacity: 1;
-  transform: scale(1.05);
-}
-
 .forumEditorHiddenFileInput {
   display: none;
 }

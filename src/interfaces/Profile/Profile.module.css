@@ -1138,43 +1138,6 @@
   font-size: 1.6rem;
 }
 
-.avatarActionButton {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-}
-
-.avatarActionButton:focus-visible {
-  outline: 2px solid #2563eb; /* Azul corporativo unificado */
-  outline-offset: -4px;
-  border-radius: 50%;
-}
-
-.avatarCameraBadge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: rgba(15, 20, 25, 0.82);
-  color: #ffffff;
-  font-size: 1.1rem;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  opacity: 0;
-}
-
-.avatarActionButton:hover .avatarCameraBadge,
-.avatarActionButton:focus-visible .avatarCameraBadge {
-  opacity: 1;
-  transform: scale(1.05);
-}
-
 /* Cabecera de la sección de reconocimientos con acción de añadido. */
 .fieldLabelRow {
   display: flex;

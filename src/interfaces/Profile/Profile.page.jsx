@@ -1894,13 +1894,13 @@ useEffect(() => {
                             </div>
                           )}
                         </div>
-                        <button
+                         <button
                           type="button"
-                          className={styles.avatarActionButton}
+                          className={editorContentStyles.avatarActionButton}
                           onClick={handleRequestAvatarFile}
                           aria-label="Cambiar avatar"
                         >
-                          <span className={styles.avatarCameraBadge} aria-hidden="true">
+                          <span className={editorContentStyles.avatarCameraBadge} aria-hidden="true">
                             <i className="fa-solid fa-camera"></i>
                           </span>
                         </button>
