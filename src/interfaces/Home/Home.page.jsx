@@ -21,6 +21,9 @@ import { formatRelativeTime } from "../../shared/utils/date";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
+import useRememberState from "../../shared/hooks/useRememberState";
+import useDetailSelection from "../../shared/hooks/useDetailSelection";
+import useModalState from "../../shared/hooks/useModalState";
 import {
   createPost,
   createPostComment,
@@ -88,10 +91,20 @@ export default function HomePage({
   const [isLoadingPosts, setIsLoadingPosts] = useState(true);
   const [postsError, setPostsError] = useState(null);
   const [timeReference, setTimeReference] = useState(() => Date.now());
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [activeComposerPreset, setActiveComposerPreset] = useState(null);
-  const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
-  const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
+  const {
+    isOpen: isModalOpen,
+    preset: activeComposerPreset,
+    openModal: openComposerModal,
+    closeModal: closeComposerModal,
+  } = useModalState();
+  const {
+    selectedId: selectedPostId,
+    setSelectedId: setSelectedPostId,
+    detailConversationMode,
+    openDetail,
+    openDiscussion,
+    closeDetail,
+  } = useDetailSelection({ initialSelectedId: initialSelectedPostId });
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
   // Referencia al contenedor desplazable principal para recordar la posición de lectura.
@@ -198,23 +211,20 @@ export default function HomePage({
   // initialScrollTop is handled by `useScrollRestore`.
 
   // Construye un snapshot reutilizable de la posición y permite almacenarlo en la app.
-  const rememberHomeState = useCallback(
-    (overrides = {}) => {
-      const payload = {
-        selectedPostId,
-        ...overrides,
-      };
-      return rememberHomeHook(payload, onRememberState);
-    },
-    [onRememberState, rememberHomeHook, selectedPostId]
-  );
+  const { remember: rememberHomeState } = useRememberState({
+    rememberState: rememberHomeHook,
+    onRememberState,
+    getBasePayload: () => ({
+      selectedPostId,
+    }),
+  });
 
   useEffect(() => {
     if (initialSelectedPostId == null) return;
     setSelectedPostId((current) =>
       current == null ? initialSelectedPostId : current
     );
-  }, [initialSelectedPostId]);
+  }, [initialSelectedPostId, setSelectedPostId]);
 
   // Centraliza la navegación hacia la vista de perfil conservando la posición actual.
   const handleProfileOpen = useProfileNavigation({
@@ -309,28 +319,25 @@ export default function HomePage({
   };
 
   const handleOpenModal = () => {
-    setIsModalOpen(true);
+    openComposerModal();
   };
 
   const handleEditPost = useCallback((postToEdit) => {
     if (!postToEdit) {
       return;
     }
-    setActiveComposerPreset(postToEdit);
-    setIsModalOpen(true);
-  }, []);
+    openComposerModal(postToEdit);
+  }, [openComposerModal]);
 
   useEffect(() => {
     if (shouldOpenComposer) {
-      setActiveComposerPreset(composerPresetPost ?? null);
-      setIsModalOpen(true);
+      openComposerModal(composerPresetPost ?? null);
       onComposerIntentHandled?.();
     }
-  }, [shouldOpenComposer, composerPresetPost, onComposerIntentHandled]);
+  }, [shouldOpenComposer, composerPresetPost, onComposerIntentHandled, openComposerModal]);
 
   const handleCloseModal = (options = {}) => {
-    setIsModalOpen(false);
-    setActiveComposerPreset(null);
+    closeComposerModal();
     onComposerClosed?.(options);
   };
 
@@ -404,19 +411,16 @@ export default function HomePage({
 
   const handleSelectPost = (post) => {
     rememberHomeState();
-    setSelectedPostId(post?.id ?? null);
-    setDetailConversationMode("comentarios");
+    openDetail(post?.id ?? null);
   };
 
   const handleOpenDiscussionShortcut = (post) => {
     rememberHomeState();
-    setSelectedPostId(post?.id ?? null);
-    setDetailConversationMode("discursion");
+    openDiscussion(post?.id ?? null);
   };
 
   const handleClosePostDetail = () => {
-    setSelectedPostId(null);
-    setDetailConversationMode("comentarios");
+    closeDetail();
 
     requestAnimationFrame(() => {
       const node = scrollContainerRef.current;

@@ -1,5 +1,4 @@
 import {
-  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -22,6 +21,7 @@ import { getProfileByHandle } from "../../shared/data/profiles";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
+import useRememberState from "../../shared/hooks/useRememberState";
 
 export default function SiguiendoPage({
   activeSection,
@@ -49,10 +49,11 @@ export default function SiguiendoPage({
   // Use shared scroll restore hook
   const { rememberState } = useScrollRestore({ scrollContainerRef, initialScrollTop, isDetailOpen: false });
 
-  const rememberFollowingState = useCallback(
-    (overrides = {}) => rememberState({ ...overrides }, onRememberState),
-    [rememberState, onRememberState]
-  );
+  const { remember: rememberFollowingState } = useRememberState({
+    rememberState,
+    didRememberRef,
+    onRememberState,
+  });
 
   useEffect(() => {
     return () => {

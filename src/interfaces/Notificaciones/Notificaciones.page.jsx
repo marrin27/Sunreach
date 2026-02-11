@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
@@ -19,6 +19,8 @@ import { formatRelativeTime } from "../../shared/utils/date";
 import { getProfileByHandle } from "../../shared/data/profiles";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
+import useRememberState from "../../shared/hooks/useRememberState";
+import useDetailSelection from "../../shared/hooks/useDetailSelection";
 
 const MAX_PREVIEW_LENGTH = 160;
 
@@ -48,7 +50,12 @@ export default function NotificacionesPage({
   onSubmitGlobalSearch,
 }) {
   const [activeTab, setActiveTab] = useState(initialActiveTab ?? "todos");
-  const [selectedPostId, setSelectedPostId] = useState(null);
+  const {
+    selectedId: selectedPostId,
+    setSelectedId: setSelectedPostId,
+    openDetail,
+    closeDetail,
+  } = useDetailSelection();
   const [selectedCommentId, setSelectedCommentId] = useState(null);
   const [seenNotificationIds, setSeenNotificationIds] = useState(() => new Set());
   const inViewNotificationIdsRef = useRef(new Set());
@@ -100,12 +107,13 @@ export default function NotificacionesPage({
     return notifications.filter((notification) => notification.type === activeTab);
   }, [activeTab, notifications]);
 
-  const buildNotificationsSnapshot = useCallback(
-    (overrides = {}) => {
-      return rememberState({ activeTab, ...overrides });
-    },
-    [activeTab, rememberState]
-  );
+  const { remember: buildNotificationsSnapshot } = useRememberState({
+    rememberState,
+    didRememberRef,
+    getBasePayload: () => ({
+      activeTab,
+    }),
+  });
 
   useEffect(() => {
     if (typeof onRememberState !== "function") {
@@ -216,7 +224,7 @@ export default function NotificacionesPage({
       return;
     }
 
-    setSelectedPostId(postId);
+    openDetail(postId);
     setSelectedCommentId(notification.targetCommentId ?? null);
   };
 
@@ -288,7 +296,7 @@ export default function NotificacionesPage({
   }, [filteredNotifications, selectedPost]);
 
   const handleCloseDetail = () => {
-    setSelectedPostId(null);
+    closeDetail();
     setSelectedCommentId(null);
   };
 

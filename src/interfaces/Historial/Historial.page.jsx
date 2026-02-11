@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
@@ -15,6 +15,7 @@ import { LIMITS } from "../../shared/config/constants";
 import { getProfileByHandle } from "../../shared/data/profiles";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
+import useRememberState from "../../shared/hooks/useRememberState";
 
 /**
  * Vista de "Historial" que replica la disposición en tres columnas y el estilo
@@ -96,17 +97,15 @@ export default function HistorialPage({
   // El hook useScrollRestore se encarga de restaurar, observar y persistir el scroll.
 
   // Genera una instantánea del estado visible para restaurarlo al volver a la vista.
-  const buildHistorySnapshot = useCallback(
-    (overrides = {}) => {
-      const payload = {
-        activeTab,
-        selectedPostId,
-        ...overrides,
-      };
-      return rememberSnapshotHook(payload, onRememberState);
-    },
-    [activeTab, onRememberState, rememberSnapshotHook, selectedPostId]
-  );
+  const { remember: buildHistorySnapshot } = useRememberState({
+    rememberState: rememberSnapshotHook,
+    didRememberRef,
+    onRememberState,
+    getBasePayload: () => ({
+      activeTab,
+      selectedPostId,
+    }),
+  });
 
   // Informa al contenedor global cuando cambia la pestaña activa.
   useEffect(() => {

@@ -32,6 +32,7 @@ import { LIMITS } from "../../shared/config/constants";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
+import useRememberState from "../../shared/hooks/useRememberState";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
@@ -132,19 +133,14 @@ export default function ExplorePage({
 
   // Permite compartir con la aplicación el punto exacto del listado para que
   // pueda restaurarse al regresar desde un detalle o desde otra sección.
-  const rememberExploreState = useCallback(
-    (overrides = {}, options = {}) => {
-      const payload = {
-        activeTab,
-        ...overrides,
-      };
-      if (options.markRemembered) {
-        didRememberRef.current = true;
-      }
-      return rememberExploreHook(payload, onRememberState);
-    },
-    [activeTab, didRememberRef, onRememberState, rememberExploreHook]
-  );
+  const { remember: rememberExploreState } = useRememberState({
+    rememberState: rememberExploreHook,
+    didRememberRef,
+    onRememberState,
+    getBasePayload: () => ({
+      activeTab,
+    }),
+  });
 
   // Guardamos el último estado visible justo antes de desmontar la vista.
   useEffect(() => {
