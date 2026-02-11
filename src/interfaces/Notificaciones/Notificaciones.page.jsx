@@ -20,6 +20,7 @@ import { getProfileByHandle } from "../../shared/data/profiles";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useRememberState from "../../shared/hooks/useRememberState";
+import useDetailSelection from "../../shared/hooks/useDetailSelection";
 
 const MAX_PREVIEW_LENGTH = 160;
 
@@ -49,7 +50,12 @@ export default function NotificacionesPage({
   onSubmitGlobalSearch,
 }) {
   const [activeTab, setActiveTab] = useState(initialActiveTab ?? "todos");
-  const [selectedPostId, setSelectedPostId] = useState(null);
+  const {
+    selectedId: selectedPostId,
+    setSelectedId: setSelectedPostId,
+    openDetail,
+    closeDetail,
+  } = useDetailSelection();
   const [selectedCommentId, setSelectedCommentId] = useState(null);
   const [seenNotificationIds, setSeenNotificationIds] = useState(() => new Set());
   const inViewNotificationIdsRef = useRef(new Set());
@@ -218,7 +224,7 @@ export default function NotificacionesPage({
       return;
     }
 
-    setSelectedPostId(postId);
+    openDetail(postId);
     setSelectedCommentId(notification.targetCommentId ?? null);
   };
 
@@ -290,7 +296,7 @@ export default function NotificacionesPage({
   }, [filteredNotifications, selectedPost]);
 
   const handleCloseDetail = () => {
-    setSelectedPostId(null);
+    closeDetail();
     setSelectedCommentId(null);
   };
 

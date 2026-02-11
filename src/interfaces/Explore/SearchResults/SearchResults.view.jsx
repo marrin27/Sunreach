@@ -26,6 +26,7 @@ import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll
 import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../../shared/hooks/useRememberState";
+import useDetailSelection from "../../../shared/hooks/useDetailSelection";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
@@ -65,7 +66,14 @@ export default function SearchResultsView({
   const resultsScrollRef = useRef(null);
   const contentRegionRef = useRef(null);
   const asideRef = useRef(null);
-  const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
+  const {
+    selectedId: selectedPostId,
+    setSelectedId: setSelectedPostId,
+    detailConversationMode,
+    openDetail,
+    openDiscussion,
+    closeDetail,
+  } = useDetailSelection({ initialSelectedId: initialSelectedPostId });
 
   const { rememberState: rememberSearchHook, didRememberRef, latestScrollTopRef } = useScrollRestore({
     scrollContainerRef: resultsScrollRef,
@@ -73,7 +81,6 @@ export default function SearchResultsView({
     isDetailOpen: !!selectedPostId,
   });
   // Identificador de la publicación que se está consultando en detalle.
-  const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
   const restoredQueryRef = useRef(initialSearchQuery || null);
   const initialStateAppliedRef = useRef(false);
   const searchSegments = useMemo(
@@ -127,7 +134,7 @@ export default function SearchResultsView({
 
     setActiveTab("top");
     setSelectedPostId(null);
-  }, [submittedQuery]);
+  }, [setSelectedPostId, submittedQuery]);
 
   useEffect(() => {
     if (initialStateAppliedRef.current) {
@@ -138,7 +145,7 @@ export default function SearchResultsView({
     setSelectedPostId(initialSelectedPostId);
     latestScrollTopRef.current = initialScrollTop ?? 0;
     initialStateAppliedRef.current = true;
-  }, [initialActiveTab, initialScrollTop, initialSelectedPostId, latestScrollTopRef]);
+  }, [initialActiveTab, initialScrollTop, initialSelectedPostId, latestScrollTopRef, setSelectedPostId]);
 
   const { remember: rememberSearchState } = useRememberState({
     rememberState: rememberSearchHook,
@@ -179,7 +186,7 @@ export default function SearchResultsView({
     if (!stillExists) {
       setSelectedPostId(null);
     }
-  }, [selectedPostId, activeTab]);
+  }, [activeTab, selectedPostId, setSelectedPostId]);
 
   // useScrollRestore observes and restores the scroll; no manual listeners needed here.
 
@@ -232,8 +239,7 @@ export default function SearchResultsView({
 
     // Congelamos la posición actual antes de mostrar el panel de detalle.
     rememberSearchState();
-    setSelectedPostId(post.id);
-    setDetailConversationMode("comentarios");
+    openDetail(post.id);
   };
 
   const handleOpenDiscussionShortcut = (post) => {
@@ -242,8 +248,7 @@ export default function SearchResultsView({
     }
 
     rememberSearchState();
-    setSelectedPostId(post.id);
-    setDetailConversationMode("discursion");
+    openDiscussion(post.id);
   };
 
   const handleEditPost = (post) => {
@@ -263,8 +268,7 @@ export default function SearchResultsView({
   };
 
   const handleClosePostDetail = () => {
-    setSelectedPostId(null);
-    setDetailConversationMode("comentarios");
+    closeDetail();
   };
 
   const resultsScrollClassName = [styles.resultsScrollArea];

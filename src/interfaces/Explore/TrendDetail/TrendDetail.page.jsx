@@ -35,6 +35,7 @@ import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll
 import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../../shared/hooks/useRememberState";
+import useDetailSelection from "../../../shared/hooks/useDetailSelection";
 
 // Tabs disponibles en la conversación del detalle de tendencia. Se mantienen en una
 // constante reutilizable para reflejar la misma estructura que los resultados de búsqueda.
@@ -67,8 +68,14 @@ export default function TrendDetailPage({
   // Estado interno para alternar entre las pestañas "Top" y "Recientes".
   const [activeConversationTab, setActiveConversationTab] = useState("top");
   // Identificador de la publicación seleccionada para mostrarla con comentarios.
-  const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
-  const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
+  const {
+    selectedId: selectedPostId,
+    setSelectedId: setSelectedPostId,
+    detailConversationMode,
+    openDetail,
+    openDiscussion,
+    closeDetail,
+  } = useDetailSelection({ initialSelectedId: initialSelectedPostId });
   // Referencia al compositor en línea del detalle para poder focalizarlo.
   const inlineComposerRef = useRef(null);
   const contentRegionRef = useRef(null);
@@ -152,7 +159,7 @@ export default function TrendDetailPage({
 
     setSelectedPostId((current) => (current == null ? initialSelectedPostId : current));
     didHydrateSelectionRef.current = true;
-  }, [initialScrollTop, initialSelectedPostId, trendId]);
+  }, [initialScrollTop, initialSelectedPostId, setSelectedPostId, trendId]);
 
   // Ordenamos las publicaciones en función de la pestaña activa.
   const orderedPosts = useMemo(() => {
@@ -235,15 +242,13 @@ export default function TrendDetailPage({
   const handleSelectPost = (post) => {
     rememberTrendState();
     setInlineComposerVisible(true);
-    setSelectedPostId(post.id);
-    setDetailConversationMode("comentarios");
+    openDetail(post.id);
   };
 
   const handleOpenDiscussionShortcut = (post) => {
     rememberTrendState();
     setInlineComposerVisible(true);
-    setSelectedPostId(post.id);
-    setDetailConversationMode("discursion");
+    openDiscussion(post.id);
   };
 
   const handleEditPost = (post) => {
@@ -264,8 +269,7 @@ export default function TrendDetailPage({
   // Vuelve al listado de publicaciones ocultando los comentarios.
   const handleClosePostDetail = () => {
     setInlineComposerVisible(true);
-    setSelectedPostId(null);
-    setDetailConversationMode("comentarios");
+    closeDetail();
   };
 
   // Permite alternar entre la conversación principal y la vista por orden reciente.

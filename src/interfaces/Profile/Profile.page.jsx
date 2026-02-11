@@ -45,6 +45,7 @@ import { useFollowState } from "../../shared/hooks/useFollowState";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../shared/hooks/useRememberState";
+import useDetailSelection from "../../shared/hooks/useDetailSelection";
 
 const MAX_PROFILE_TAGS = LIMITS.profileHighlightTagsMax; // Número máximo de coberturas destacadas permitidas.
 
@@ -120,9 +121,15 @@ export default function ProfilePage({
   const didHydrateSelectedPostRef = useRef(false);
   const didHydrateSelectedOpinionRef = useRef(false);
   // Identificador de la publicación cuyo detalle se está consultando dentro del perfil.
-  const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
+  const {
+    selectedId: selectedPostId,
+    setSelectedId: setSelectedPostId,
+    detailConversationMode,
+    openDetail,
+    openDiscussion,
+    closeDetail,
+  } = useDetailSelection({ initialSelectedId: initialSelectedPostId });
   const [selectedOpinionId, setSelectedOpinionId] = useState(initialSelectedOpinionId);
-  const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
   const [activeTab, setActiveTab] = useState(initialActiveTab);
   const [profileCropModal, setProfileCropModal] = useState(null);
   const [profileMediaViewer, setProfileMediaViewer] = useState(null);
@@ -726,7 +733,7 @@ useEffect(() => {
       current == null ? initialSelectedPostId : current
     );
     didHydrateSelectedPostRef.current = true;
-  }, [initialSelectedPostId]);
+  }, [initialSelectedPostId, setSelectedPostId]);
 
   useEffect(() => {
     if (didHydrateSelectedOpinionRef.current) {
@@ -745,10 +752,9 @@ useEffect(() => {
 
   useEffect(() => {
     if (activeTab !== "posts" && selectedPostId != null) {
-      setSelectedPostId(null);
-      setDetailConversationMode("comentarios");
+      closeDetail();
     }
-  }, [activeTab, selectedPostId]);
+  }, [activeTab, closeDetail, selectedPostId]);
 
   useEffect(() => {
     if (activeTab !== "opiniones" && selectedOpinionId != null) {
@@ -913,10 +919,9 @@ useEffect(() => {
       const node = scrollContainerRef.current;
       const currentScroll = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
       rememberProfileState({ scrollTop: currentScroll });
-      setSelectedPostId(post.id ?? null);
-      setDetailConversationMode("comentarios");
+      openDetail(post.id ?? null);
     },
-    [latestScrollTopRef, rememberProfileState]
+    [latestScrollTopRef, openDetail, rememberProfileState]
   );
 
   const handleSelectOpinion = useCallback(
@@ -942,10 +947,9 @@ useEffect(() => {
       const node = scrollContainerRef.current;
       const currentScroll = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
       rememberProfileState({ scrollTop: currentScroll });
-      setSelectedPostId(post.id ?? null);
-      setDetailConversationMode("discursion");
+      openDiscussion(post.id ?? null);
     },
-    [latestScrollTopRef, rememberProfileState]
+    [latestScrollTopRef, openDiscussion, rememberProfileState]
   );
 
   const handleEditPost = useCallback(
@@ -1003,9 +1007,8 @@ useEffect(() => {
   // reposicionamiento del scroll se delega en los efectos que vigilan el estado
   // recordado para evitar saltos mientras el detalle está montado.
   const handleClosePostDetail = useCallback(() => {
-    setSelectedPostId(null);
-    setDetailConversationMode("comentarios");
-  }, []);
+    closeDetail();
+  }, [closeDetail]);
 
   const handleCloseOpinionDetail = useCallback(() => {
     setSelectedOpinionId(null);
@@ -1019,7 +1022,7 @@ useEffect(() => {
       }
       setSelectedPostId(null);
       setSelectedOpinionId(null);
-      setDetailConversationMode("comentarios");
+      closeDetail();
       setActiveTab(tabId);
       rememberProfileState({
         activeTab: tabId,
@@ -1027,7 +1030,7 @@ useEffect(() => {
         selectedOpinionId: null,
       });
     },
-    [activeTab, rememberProfileState]
+    [activeTab, closeDetail, rememberProfileState, setSelectedPostId]
   );
 
   const handleToggleSaveList = useCallback(
@@ -1163,7 +1166,7 @@ useEffect(() => {
     }
 
     return timelineEntries.find((entry) => entry.id === selectedPostId) ?? null;
-  }, [timelineEntries, selectedPostId]);
+  }, [selectedPostId, timelineEntries]);
 
   const selectedOpinion = useMemo(() => {
     if (!selectedOpinionId) {
@@ -1183,7 +1186,7 @@ useEffect(() => {
     if (!stillExists) {
       setSelectedPostId(null);
     }
-  }, [timelineEntries, selectedPostId]);
+  }, [selectedPostId, setSelectedPostId, timelineEntries]);
 
   useEffect(() => {
     if (!selectedOpinionId) {
