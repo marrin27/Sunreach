@@ -46,6 +46,7 @@ import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../shared/hooks/useRememberState";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
+import useModalState from "../../shared/hooks/useModalState";
 
 const MAX_PROFILE_TAGS = LIMITS.profileHighlightTagsMax; // Número máximo de coberturas destacadas permitidas.
 
@@ -131,8 +132,16 @@ export default function ProfilePage({
   } = useDetailSelection({ initialSelectedId: initialSelectedPostId });
   const [selectedOpinionId, setSelectedOpinionId] = useState(initialSelectedOpinionId);
   const [activeTab, setActiveTab] = useState(initialActiveTab);
-  const [profileCropModal, setProfileCropModal] = useState(null);
-  const [profileMediaViewer, setProfileMediaViewer] = useState(null);
+  const {
+    preset: profileCropModal,
+    openModal: openProfileCropModalState,
+    closeModal: closeProfileCropModalState,
+  } = useModalState();
+  const {
+    preset: profileMediaViewer,
+    openModal: openProfileMediaViewerModal,
+    closeModal: closeProfileMediaViewerModal,
+  } = useModalState();
   // Determina si se ha abierto el panel de detalle para condicionar los efectos
   // del scroll y ocultar el timeline cuando la conversación toma el control.
   const isDetailOpen = selectedPostId != null || selectedOpinionId != null;
@@ -222,18 +231,18 @@ useEffect(() => {
       return;
     }
 
-    setProfileMediaViewer({
+    openProfileMediaViewerModal({
       type,
       mediaUrl,
       alt: isAvatar
         ? `Avatar de ${profile.displayName}`
         : profile.coverAlt ?? "Imagen de cabecera del perfil",
     });
-  }, [profile]);
+  }, [openProfileMediaViewerModal, profile]);
 
   const handleCloseProfileMediaViewer = useCallback(() => {
-    setProfileMediaViewer(null);
-  }, []);
+    closeProfileMediaViewerModal();
+  }, [closeProfileMediaViewerModal]);
   const profileViewerPost = useMemo(() => {
     if (!profileMediaViewer || !profile) {
       return null;
@@ -293,7 +302,11 @@ useEffect(() => {
   const reputationPercent = `${Math.round(reputationFrac * 100)}%`;
 
   // Control del modal de edición.
-  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const {
+    isOpen: isEditModalOpen,
+    openModal: openEditModal,
+    closeModal: closeEditModal,
+  } = useModalState();
   // Estado local que mantiene una copia editable del perfil incluyendo las
   // previsualizaciones de las imágenes seleccionadas desde disco.
   const [editableProfile, setEditableProfile] = useState(() =>
@@ -351,17 +364,17 @@ useEffect(() => {
     setEditingTagIndex(null);
     setTagDraft("");
     setTagInitialValue("");
-    setIsEditModalOpen(true);
-  }, [profile]);
+    openEditModal();
+  }, [openEditModal, profile]);
 
 
   // Cierra el modal
   const handleCloseEditModal = useCallback(() => {
-    setIsEditModalOpen(false);
+    closeEditModal();
     setEditingTagIndex(null);
     setTagDraft("");
     setTagInitialValue("");
-  }, []);
+  }, [closeEditModal]);
 
   // Guarda los cambios (de momento solo localmente)
   const handleSaveProfileChanges = useCallback(() => {
@@ -392,8 +405,8 @@ useEffect(() => {
         tags: sanitizedTags,
       })
     );
-    setIsEditModalOpen(false);
-  }, [editableProfile, profile]);
+    closeEditModal();
+  }, [closeEditModal, editableProfile, profile]);
 
   // Permite modificar un reconocimiento concreto manteniendo la inmutabilidad del estado.
   const handleHighlightChange = useCallback((index, value) => {
@@ -545,7 +558,7 @@ useEffect(() => {
     const autoOption = aspectOptions[0] ?? null;
     const selectionShape = type === "avatar" ? "circle" : "rect";
 
-    setProfileCropModal({
+    openProfileCropModalState({
       type,
       previewUrl,
       name,
@@ -555,7 +568,7 @@ useEffect(() => {
       selectionShape,
       initialCrop: null,
     });
-  }, []);
+  }, [openProfileCropModalState]);
 
   // Procesa la imagen seleccionada para el avatar generando una vista previa inmediata.
   const handleAvatarFileChange = useCallback((event) => {
@@ -612,8 +625,8 @@ useEffect(() => {
   }, [handleOpenProfileCropModal]);
 
   const handleCloseProfileCropModal = useCallback(() => {
-    setProfileCropModal(null);
-  }, []);
+    closeProfileCropModalState();
+  }, [closeProfileCropModalState]);
 
   const handleConfirmProfileCrop = useCallback(
     (nextCrop) => {
@@ -640,9 +653,9 @@ useEffect(() => {
         coverCrop:
           profileCropModal.type === "cover" ? { ...nextCrop } : currentProfile.coverCrop,
       }));
-      setProfileCropModal(null);
+      closeProfileCropModalState();
     },
-    [profileCropModal]
+    [closeProfileCropModalState, profileCropModal]
   );
 
   // Cuando el perfil base cambia y el modal está cerrado sincronizamos la

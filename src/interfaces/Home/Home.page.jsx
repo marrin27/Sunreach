@@ -23,6 +23,7 @@ import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../shared/hooks/useRememberState";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
+import useModalState from "../../shared/hooks/useModalState";
 import {
   createPost,
   createPostComment,
@@ -90,8 +91,12 @@ export default function HomePage({
   const [isLoadingPosts, setIsLoadingPosts] = useState(true);
   const [postsError, setPostsError] = useState(null);
   const [timeReference, setTimeReference] = useState(() => Date.now());
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [activeComposerPreset, setActiveComposerPreset] = useState(null);
+  const {
+    isOpen: isModalOpen,
+    preset: activeComposerPreset,
+    openModal: openComposerModal,
+    closeModal: closeComposerModal,
+  } = useModalState();
   const {
     selectedId: selectedPostId,
     setSelectedId: setSelectedPostId,
@@ -314,28 +319,25 @@ export default function HomePage({
   };
 
   const handleOpenModal = () => {
-    setIsModalOpen(true);
+    openComposerModal();
   };
 
   const handleEditPost = useCallback((postToEdit) => {
     if (!postToEdit) {
       return;
     }
-    setActiveComposerPreset(postToEdit);
-    setIsModalOpen(true);
-  }, []);
+    openComposerModal(postToEdit);
+  }, [openComposerModal]);
 
   useEffect(() => {
     if (shouldOpenComposer) {
-      setActiveComposerPreset(composerPresetPost ?? null);
-      setIsModalOpen(true);
+      openComposerModal(composerPresetPost ?? null);
       onComposerIntentHandled?.();
     }
-  }, [shouldOpenComposer, composerPresetPost, onComposerIntentHandled]);
+  }, [shouldOpenComposer, composerPresetPost, onComposerIntentHandled, openComposerModal]);
 
   const handleCloseModal = (options = {}) => {
-    setIsModalOpen(false);
-    setActiveComposerPreset(null);
+    closeComposerModal();
     onComposerClosed?.(options);
   };
 

@@ -28,6 +28,7 @@ import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import useRememberState from "../../shared/hooks/useRememberState";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
+import useModalState from "../../shared/hooks/useModalState";
 
 function buildListsIndex(lists = []) {
   return lists.reduce((map, list) => {
@@ -74,7 +75,6 @@ export default function ListasPage({
     closeDetail,
   } = useDetailSelection({ initialSelectedId: initialSelectedPostId });
   const [listSearchValue, setListSearchValue] = useState("");
-  const [isCreatingList, setIsCreatingList] = useState(false);
   const [isBulkDeleteMode, setIsBulkDeleteMode] = useState(false);
   const [selectedListIds, setSelectedListIds] = useState(() => new Set());
 
@@ -86,7 +86,14 @@ export default function ListasPage({
   const [openMenuListId, setOpenMenuListId] = useState(null);
 
   // Estado del modal de edición
-  const [editingList, setEditingList] = useState(null);
+  const {
+    isOpen: isListEditorOpen,
+    preset: listEditorPreset,
+    openModal: openListEditorModal,
+    closeModal: closeListEditorModal,
+  } = useModalState();
+  const isCreatingList = listEditorPreset?.mode === "create";
+  const editingList = listEditorPreset?.mode === "edit" ? listEditorPreset.list : null;
   const [editValues, setEditValues] = useState({
     name: "",
     description: "",
@@ -484,8 +491,7 @@ export default function ListasPage({
   };
 
   const handleEditList = (list) => {
-    setEditingList(list);
-    setIsCreatingList(false);
+    openListEditorModal({ mode: "edit", list });
     setEditValues({
       name: list.name,
       description: list.description ?? "",
@@ -543,22 +549,20 @@ export default function ListasPage({
   };
 
   const handleCloseAllModals = () => {
-    setEditingList(null);
+    closeListEditorModal();
     setDeleteConfirmList(null);
     setRemoveSavedConfirmList(null);
     setOpenMenuListId(null);
-    setIsCreatingList(false);
     setBulkDeleteConfirmOpen(false);
   };
 
   const handleOpenCreateList = () => {
-    setEditingList(null);
+    openListEditorModal({ mode: "create" });
     setEditValues({
       name: "",
       description: "",
       visibility: "public",
     });
-    setIsCreatingList(true);
   };
 
   const handleSaveList = () => {
@@ -567,8 +571,7 @@ export default function ListasPage({
       showFeedback({
         message: `Lista "${createdList.name}" creada`,
       });
-      setIsCreatingList(false);
-      setEditValues({
+        setEditValues({
         name: "",
         description: "",
         visibility: "public",
@@ -581,7 +584,7 @@ export default function ListasPage({
       showFeedback({
         message: `Lista "${editValues.name}" actualizada`,
       });
-      setEditingList(null);
+      closeListEditorModal();
     }
   };
 
@@ -837,7 +840,7 @@ export default function ListasPage({
           </aside>
 
           <ListEditorModal
-            isOpen={Boolean(editingList) || isCreatingList}
+            isOpen={isListEditorOpen}
             title={editingList ? "Editar lista" : "Nueva lista"}
             confirmLabel={editingList ? "Guardar cambios" : "Crear lista"}
             values={editValues}

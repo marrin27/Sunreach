@@ -8,6 +8,7 @@ import PostComments from "../Post/PostComments/PostComments";
 import { TabsNav } from "../TabsNav";
 import PostActions from "../Post/PostActions/PostActions";
 import ReplyModal from "../ReplyModal/ReplyModal";
+import useModalState from "../../shared/hooks/useModalState";
 import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import ContextNoticeBar from "../ContextNoticeBar";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
@@ -116,7 +117,11 @@ export function PostDetailPanel({
   const [discussionAttachments, setDiscussionAttachments] = useState({ media: [], links: [] });
   const [discussionError, setDiscussionError] = useState(false);
   const [isAddingDiscussionLink, setIsAddingDiscussionLink] = useState(false);
-  const [isReplyModalOpen, setIsReplyModalOpen] = useState(false);
+  const {
+    isOpen: isReplyModalOpen,
+    openModal: openReplyModal,
+    closeModal: closeReplyModal,
+  } = useModalState();
   const [replyDrafts, setReplyDrafts] = useState({});
   const [localReplies, setLocalReplies] = useState({});
   const [commentReactions, setCommentReactions] = useState({});
@@ -175,15 +180,15 @@ useLayoutEffect(() => {
 }, [threadNotice, isThreadNoticeDocked, flushThreadNoticeVisuals]);
 
   const handleOpenReplyModal = () => {
-    setIsReplyModalOpen(true);
+    openReplyModal();
   };
 
   const handleCloseReplyModal = () => {
-    setIsReplyModalOpen(false);
+    closeReplyModal();
   };
 
   const handleReplySubmit = () => {
-    setIsReplyModalOpen(false);
+    closeReplyModal();
   };
 
 
