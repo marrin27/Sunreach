@@ -46,6 +46,7 @@ import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../shared/hooks/useRememberState";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
+import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import useModalState from "../../shared/hooks/useModalState";
 
 const MAX_PROFILE_TAGS = LIMITS.profileHighlightTagsMax; // Número máximo de coberturas destacadas permitidas.
@@ -723,15 +724,10 @@ useEffect(() => {
   });
 
   // Al desmontar la vista notificamos a la aplicación el último estado visible.
-  useEffect(() => {
-    return () => {
-      if (didRememberRef.current) {
-        return;
-      }
-
-      rememberProfileState();
-    };
-  }, [didRememberRef, rememberProfileState]);
+  usePersistOnUnmount({
+    didRememberRef,
+    persist: rememberProfileState,
+  });
 
   useEffect(() => {
     if (didHydrateSelectedPostRef.current) {

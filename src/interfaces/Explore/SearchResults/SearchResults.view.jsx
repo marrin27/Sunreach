@@ -27,6 +27,9 @@ import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../../shared/hooks/useRememberState";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
+import useQueryHydration from "../../../shared/hooks/useQueryHydration";
+import useViewNavigationActions from "../../../shared/hooks/useViewNavigationActions";
+import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
@@ -80,9 +83,13 @@ export default function SearchResultsView({
     initialScrollTop,
     isDetailOpen: !!selectedPostId,
   });
-  // Identificador de la publicación que se está consultando en detalle.
-  const restoredQueryRef = useRef(initialSearchQuery || null);
-  const initialStateAppliedRef = useRef(false);
+  const {
+    hydrateOncePerEntity,
+    shouldSkipSubmittedReset,
+  } = useQueryHydration({
+    entityId: initialSearchQuery || "search-results",
+    restoredQuery: initialSearchQuery,
+  });
   const searchSegments = useMemo(
     () => buildSearchSegments(searchValue),
     [searchValue]
@@ -126,26 +133,28 @@ export default function SearchResultsView({
 
   // Siempre que cambie el texto confirmado volvemos a la pestaña principal.
   useEffect(() => {
-    if (!initialStateAppliedRef.current && restoredQueryRef.current === submittedQuery) {
-      initialStateAppliedRef.current = true;
-      restoredQueryRef.current = null;
+    if (shouldSkipSubmittedReset(submittedQuery)) {
       return;
     }
 
     setActiveTab("top");
     setSelectedPostId(null);
-  }, [setSelectedPostId, submittedQuery]);
+  }, [setSelectedPostId, shouldSkipSubmittedReset, submittedQuery]);
 
   useEffect(() => {
-    if (initialStateAppliedRef.current) {
-      return;
-    }
-
-    setActiveTab(initialActiveTab);
-    setSelectedPostId(initialSelectedPostId);
-    latestScrollTopRef.current = initialScrollTop ?? 0;
-    initialStateAppliedRef.current = true;
-  }, [initialActiveTab, initialScrollTop, initialSelectedPostId, latestScrollTopRef, setSelectedPostId]);
+    hydrateOncePerEntity(() => {
+      setActiveTab(initialActiveTab);
+      setSelectedPostId(initialSelectedPostId);
+      latestScrollTopRef.current = initialScrollTop ?? 0;
+    });
+  }, [
+    hydrateOncePerEntity,
+    initialActiveTab,
+    initialScrollTop,
+    initialSelectedPostId,
+    latestScrollTopRef,
+    setSelectedPostId,
+  ]);
 
   const { remember: rememberSearchState } = useRememberState({
     rememberState: rememberSearchHook,
@@ -162,15 +171,10 @@ export default function SearchResultsView({
     rememberSearchState();
   }, [rememberSearchState]);
 
-  useEffect(() => {
-    return () => {
-      if (didRememberRef.current) {
-        return;
-      }
-
-      rememberSearchState();
-    };
-  }, [didRememberRef, rememberSearchState]);
+  usePersistOnUnmount({
+    didRememberRef,
+    persist: rememberSearchState,
+  });
 
   useEffect(() => {
     if (!selectedPostId) {
@@ -207,30 +211,23 @@ export default function SearchResultsView({
     markRememberedRef: didRememberRef,
   });
 
-  const handleNavigate = (label) => {
-    if (!label) {
-      return;
-    }
-
-    rememberSearchState();
-    didRememberRef.current = true;
-    onNavigateSection?.(label);
-  };
-
-  const handleLogout = () => {
-    onLogout?.();
-  };
-
-  const handleAddNews = () => {
-    const snapshot = rememberSearchState();
-    didRememberRef.current = true;
-    onRequestAddNews?.({
-      originView: "explore",
-      originSection: "Explorar",
-      stateSnapshot: snapshot,
+  const {
+    handleNavigate,
+    handleAddNews,
+    handleLogout,
+  } = useViewNavigationActions({
+    rememberState: rememberSearchState,
+    didRememberRef,
+    onNavigateSection,
+    onRequestAddNews,
+    onLogout,
+    originView: "explore",
+    originSection: "Explorar",
+    markRememberOnLogout: false,
+    getAddNewsPayload: () => ({
       searchQuery: submittedQuery,
-    });
-  };
+    }),
+  });
 
   const handleSelectPost = (post) => {
     if (!post) {

@@ -35,6 +35,7 @@ import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll
 import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../../shared/hooks/useRememberState";
+import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
 
 // Tabs disponibles en la conversación del detalle de tendencia. Se mantienen en una
@@ -184,15 +185,10 @@ export default function TrendDetailPage({
   });
 
   // Guarda la posición actual cuando el detalle se desmonta.
-  useEffect(() => {
-    return () => {
-      if (didRememberRef.current) {
-        return;
-      }
-
-      rememberTrendState();
-    };
-  }, [didRememberRef, rememberTrendState]);
+  usePersistOnUnmount({
+    didRememberRef,
+    persist: rememberTrendState,
+  });
 
   // useScrollRestore manages observing, restoring and persisting the scroll; no manual listeners required here.
 

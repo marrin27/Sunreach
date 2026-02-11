@@ -20,6 +20,8 @@ import { getProfileByHandle } from "../../shared/data/profiles";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useRememberState from "../../shared/hooks/useRememberState";
+import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
+import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
 
 const MAX_PREVIEW_LENGTH = 160;
@@ -123,17 +125,14 @@ export default function NotificacionesPage({
     onRememberState(buildNotificationsSnapshot());
   }, [activeTab, buildNotificationsSnapshot, onRememberState]);
 
-  useEffect(() => {
-    return () => {
-      if (didRememberRef.current) {
-        return;
-      }
-
+  usePersistOnUnmount({
+    didRememberRef,
+    persist: () => {
       if (typeof onRememberState === "function") {
         onRememberState(buildNotificationsSnapshot());
       }
-    };
-  }, [buildNotificationsSnapshot, didRememberRef, onRememberState]);
+    },
+  });
 
   const handleTabChange = (tabId) => {
     if (tabId === activeTab) {
@@ -155,28 +154,22 @@ export default function NotificacionesPage({
     }
   };
 
-  const handleNavigate = (section) => {
-    const snapshot = buildNotificationsSnapshot();
-    didRememberRef.current = true;
-    onRememberState?.(snapshot);
-    onNavigateSection?.(section);
-  };
-
-  const handleAddNews = () => {
-    const snapshot = buildNotificationsSnapshot();
-    didRememberRef.current = true;
-    onRememberState?.(snapshot);
-    onRequestAddNews?.({
-      originView: "notifications",
-      originSection: "Notificaciones",
-      stateSnapshot: snapshot,
-    });
-  };
-
-  const handleLogout = () => {
-    didRememberRef.current = true;
-    onLogout?.();
-  };
+  const {
+    handleNavigate,
+    handleAddNews,
+    handleLogout,
+    handleAsideSearchSubmit,
+    markRemembered,
+  } = useViewNavigationActions({
+    rememberState: buildNotificationsSnapshot,
+    didRememberRef,
+    onNavigateSection,
+    onRequestAddNews,
+    onLogout,
+    onSubmitGlobalSearch,
+    originView: "notifications",
+    originSection: "Notificaciones",
+  });
 
   const handleOpenProfile = (event, profile) => {
     event?.stopPropagation?.();
@@ -186,8 +179,7 @@ export default function NotificacionesPage({
 
     const resolvedProfile = getProfileByHandle(profile.handle, profile) ?? profile;
     const snapshot = buildNotificationsSnapshot();
-    didRememberRef.current = true;
-    onRememberState?.(snapshot);
+    markRemembered();
     onOpenProfile?.(
       {
         id: resolvedProfile.handle ?? resolvedProfile.id ?? resolvedProfile.displayName,
@@ -201,17 +193,6 @@ export default function NotificacionesPage({
         originProfileHandle: resolvedProfile.handle,
       }
     );
-  };
-
-  const handleAsideSearchSubmit = (query) => {
-    const snapshot = buildNotificationsSnapshot();
-    didRememberRef.current = true;
-    onRememberState?.(snapshot);
-    onSubmitGlobalSearch?.(query, {
-      originView: "notifications",
-      originSection: "Notificaciones",
-      stateSnapshot: snapshot,
-    });
   };
 
   const handleOpenNotification = (notification) => {
