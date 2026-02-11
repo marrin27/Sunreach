@@ -130,21 +130,6 @@ export default function SiguiendoPage({
     },
   });
 
-  const {
-    pendingValue: pendingUnfollowId,
-    isOpen: isUnfollowConfirmOpen,
-    requestConfirm: requestUnfollowConfirm,
-    cancelConfirm: cancelUnfollowConfirm,
-    confirmAction: confirmUnfollow,
-  } = useConfirmAction({
-    onConfirm: (profileId) => {
-      if (!profileId) {
-        return;
-      }
-
-      updateFollowingState(profileId, false);
-    },
-  });
 
   // Perfil completo asociado al id pendiente de confirmación. Se recalcula al
   // cambiar la lista para que el modal muestre datos actualizados.
