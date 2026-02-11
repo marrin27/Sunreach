@@ -26,6 +26,8 @@ import { useUserLists } from "../../shared/contexts/UserListsContext";
 import { getLinkLabel } from "../../shared/utils/links";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
+import useRememberState from "../../shared/hooks/useRememberState";
+import useDetailSelection from "../../shared/hooks/useDetailSelection";
 
 function buildListsIndex(lists = []) {
   return lists.reduce((map, list) => {
@@ -63,8 +65,14 @@ export default function ListasPage({
   const listsById = useMemo(() => buildListsIndex(lists), [lists]);
 
   const [activeListId, setActiveListId] = useState(initialActiveListId);
-  const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
-  const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
+  const {
+    selectedId: selectedPostId,
+    setSelectedId: setSelectedPostId,
+    detailConversationMode,
+    openDetail,
+    openDiscussion,
+    closeDetail,
+  } = useDetailSelection({ initialSelectedId: initialSelectedPostId });
   const [listSearchValue, setListSearchValue] = useState("");
   const [isCreatingList, setIsCreatingList] = useState(false);
   const [isBulkDeleteMode, setIsBulkDeleteMode] = useState(false);
@@ -120,21 +128,17 @@ export default function ListasPage({
   }, [listSearchValue, lists]);
 
   // Construye un snapshot reutilizable de la posición y permite almacenarlo en la app.
-  const rememberSnapshot = useCallback(
-    (overrides = {}) => {
-      const payload = {
-        scrollTop: undefined,
-        activeListId,
-        selectedPostId,
-        addingNewsForList: addingNewsForList?.id ?? null,
-        ...overrides,
-      };
-
-      // rememberSnapshotHook admite pasar onRememberState como segundo parámetro
-      return rememberSnapshotHook(payload, onRememberState);
-    },
-    [activeListId, addingNewsForList, onRememberState, rememberSnapshotHook, selectedPostId]
-  );
+  const { remember: rememberSnapshot } = useRememberState({
+    rememberState: rememberSnapshotHook,
+    didRememberRef,
+    onRememberState,
+    getBasePayload: () => ({
+      scrollTop: undefined,
+      activeListId,
+      selectedPostId,
+      addingNewsForList: addingNewsForList?.id ?? null,
+    }),
+  });
 
   // Guarda la última posición conocida al desmontar la vista de listas.
   useEffect(() => {
@@ -225,15 +229,13 @@ export default function ListasPage({
 
   const handleSelectPost = (post) => {
     if (!post) return;
-    setSelectedPostId(post.id);
-    setDetailConversationMode("comentarios");
+    openDetail(post.id);
     rememberSnapshot({ selectedPostId: post.id });
   };
 
   const handleOpenDiscussionShortcut = (post) => {
     if (!post) return;
-    setSelectedPostId(post.id);
-    setDetailConversationMode("discursion");
+    openDiscussion(post.id);
     rememberSnapshot({ selectedPostId: post.id });
   };
 
@@ -252,8 +254,7 @@ export default function ListasPage({
   };
 
   const handleClosePostDetail = () => {
-    setSelectedPostId(null);
-    setDetailConversationMode("comentarios");
+    closeDetail();
     rememberSnapshot({ selectedPostId: null });
   };
 
