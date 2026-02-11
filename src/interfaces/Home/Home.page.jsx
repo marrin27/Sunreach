@@ -23,7 +23,7 @@ import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../shared/hooks/useRememberState";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
-import useModalState from "../../shared/hooks/useModalState";
+import useComposerState from "../../shared/hooks/useComposerState";
 import {
   createPost,
   createPostComment,
@@ -91,12 +91,6 @@ export default function HomePage({
   const [isLoadingPosts, setIsLoadingPosts] = useState(true);
   const [postsError, setPostsError] = useState(null);
   const [timeReference, setTimeReference] = useState(() => Date.now());
-  const {
-    isOpen: isModalOpen,
-    preset: activeComposerPreset,
-    openModal: openComposerModal,
-    closeModal: closeComposerModal,
-  } = useModalState();
   const {
     selectedId: selectedPostId,
     setSelectedId: setSelectedPostId,
@@ -318,29 +312,6 @@ export default function HomePage({
     });
   };
 
-  const handleOpenModal = () => {
-    openComposerModal();
-  };
-
-  const handleEditPost = useCallback((postToEdit) => {
-    if (!postToEdit) {
-      return;
-    }
-    openComposerModal(postToEdit);
-  }, [openComposerModal]);
-
-  useEffect(() => {
-    if (shouldOpenComposer) {
-      openComposerModal(composerPresetPost ?? null);
-      onComposerIntentHandled?.();
-    }
-  }, [shouldOpenComposer, composerPresetPost, onComposerIntentHandled, openComposerModal]);
-
-  const handleCloseModal = (options = {}) => {
-    closeComposerModal();
-    onComposerClosed?.(options);
-  };
-
   const handlePublishNews = async (payload) => {
     const forumVisibility = payload?.forumVisibility ?? null;
     const targetForumIds = Array.isArray(forumVisibility?.forumIds)
@@ -407,6 +378,36 @@ export default function HomePage({
     }
 
     return newPost;
+  };
+
+  const {
+    isOpen: isModalOpen,
+    presetPost: activeComposerPreset,
+    openComposer,
+    openComposerWithPreset,
+    closeComposer,
+    publishComposer,
+  } = useComposerState({
+    shouldOpen: shouldOpenComposer,
+    presetPost: composerPresetPost,
+    onIntentHandled: onComposerIntentHandled,
+    onClosed: onComposerClosed,
+    onPublish: handlePublishNews,
+  });
+
+  const handleOpenModal = () => {
+    openComposer();
+  };
+
+  const handleEditPost = useCallback((postToEdit) => {
+    if (!postToEdit) {
+      return;
+    }
+    openComposerWithPreset(postToEdit);
+  }, [openComposerWithPreset]);
+
+  const handleCloseModal = (options = {}) => {
+    closeComposer(options);
   };
 
   const handleSelectPost = (post) => {
@@ -598,7 +599,7 @@ export default function HomePage({
     <NewsComposerModal
       isOpen={isModalOpen}
       onClose={handleCloseModal}
-      onPublish={handlePublishNews}
+      onPublish={publishComposer}
       presetPost={activeComposerPreset}
       currentUser={CURRENT_USER}
       forumContext={composerForumContext}

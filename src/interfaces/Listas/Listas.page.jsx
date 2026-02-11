@@ -1,6 +1,5 @@
 import {
   useCallback,
-  useEffect,
   useMemo,
   useRef,
   useState,
@@ -29,6 +28,9 @@ import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import useRememberState from "../../shared/hooks/useRememberState";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
 import useModalState from "../../shared/hooks/useModalState";
+import useConfirmAction from "../../shared/hooks/useConfirmAction";
+import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
+import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 
 function buildListsIndex(lists = []) {
   return lists.reduce((map, list) => {
@@ -102,11 +104,6 @@ export default function ListasPage({
 
   const [addingNewsForList, setAddingNewsForList] = useState(null);
 
-  // Estado del modal de confirmación
-  const [deleteConfirmList, setDeleteConfirmList] = useState(null);
-  const [removeSavedConfirmList, setRemoveSavedConfirmList] = useState(null);
-  const [bulkDeleteConfirmOpen, setBulkDeleteConfirmOpen] = useState(false);
-
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const featuredSources = useMemo(() => LISTS_FEATURED_SOURCES, []);
 
@@ -121,6 +118,85 @@ export default function ListasPage({
   });
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
+  const {
+    pendingValue: deleteConfirmList,
+    isOpen: isDeleteConfirmOpen,
+    requestConfirm: requestDeleteConfirm,
+    cancelConfirm: cancelDeleteConfirm,
+    confirmAction: confirmDelete,
+  } = useConfirmAction({
+    onConfirm: (list) => {
+      if (!list) return;
+
+      const id = list.id;
+      removeList(id);
+
+      if (activeListId === id) {
+        setActiveListId(null);
+        setSelectedPostId(null);
+        rememberSnapshot({ activeListId: null, selectedPostId: null });
+      }
+
+      setOpenMenuListId(null);
+      showFeedback({
+        message: `Lista "${list.name}" eliminada`,
+      });
+    },
+  });
+
+  const {
+    pendingValue: removeSavedConfirmList,
+    isOpen: isRemoveSavedConfirmOpen,
+    requestConfirm: requestRemoveSavedConfirm,
+    cancelConfirm: cancelRemoveSavedConfirm,
+    confirmAction: confirmRemoveSaved,
+  } = useConfirmAction({
+    onConfirm: (list) => {
+      if (!list) return;
+
+      const id = list.id;
+      removeList(id);
+
+      if (activeListId === id) {
+        setActiveListId(null);
+        setSelectedPostId(null);
+        rememberSnapshot({ activeListId: null, selectedPostId: null });
+      }
+
+      setOpenMenuListId(null);
+      showFeedback({
+        message: `Lista "${list.name}" quitada de guardadas`,
+      });
+    },
+  });
+
+  const {
+    isOpen: isBulkDeleteConfirmOpen,
+    requestConfirm: openBulkDeleteConfirm,
+    cancelConfirm: closeBulkDeleteConfirm,
+    confirmAction: confirmBulkDelete,
+  } = useConfirmAction({
+    onConfirm: () => {
+      if (selectedListIds.size === 0) {
+        return;
+      }
+
+      selectedListIds.forEach((listId) => {
+        if (listId === "ver-mas-tarde") {
+          return;
+        }
+        removeList(listId);
+        if (activeListId === listId) {
+          setActiveListId(null);
+          setSelectedPostId(null);
+        }
+      });
+
+      rememberSnapshot({ activeListId: null, selectedPostId: null });
+      handleCancelBulkDelete();
+    },
+  });
+
   const filteredLists = useMemo(() => {
     const normalizedQuery = listSearchValue.trim().toLowerCase();
     if (!normalizedQuery) {
@@ -148,39 +224,26 @@ export default function ListasPage({
   });
 
   // Guarda la última posición conocida al desmontar la vista de listas.
-  useEffect(() => {
-    return () => {
-      if (didRememberRef.current) {
-        return;
-      }
-
-      rememberSnapshot();
-    };
-  }, [didRememberRef, rememberSnapshot]);
+  usePersistOnUnmount({
+    didRememberRef,
+    persist: rememberSnapshot,
+  });
 
   // El hook useScrollRestore se encarga de observar, restaurar y persistir el scroll.
 
-  const handleNavigate = (section) => {
-    rememberSnapshot();
-    didRememberRef.current = true;
-    onNavigateSection?.(section);
-  };
-
-  const handleLogout = () => {
-    rememberSnapshot();
-    didRememberRef.current = true;
-    onLogout?.();
-  };
-
-  const handleAddNews = () => {
-    rememberSnapshot();
-    didRememberRef.current = true;
-    onRequestAddNews?.({
-      originView: "lists",
-      originSection: "Listas",
-      stateSnapshot: rememberSnapshot(),
-    });
-  };
+  const {
+    handleNavigate,
+    handleAddNews,
+    handleLogout,
+  } = useViewNavigationActions({
+    rememberState: rememberSnapshot,
+    didRememberRef,
+    onNavigateSection,
+    onRequestAddNews,
+    onLogout,
+    originView: "lists",
+    originSection: "Listas",
+  });
 
   const handleOpenProfile = useCallback(
     (profileData) => {
@@ -501,59 +564,21 @@ export default function ListasPage({
   };
 
   const handleDeleteList = (list) => {
-    setDeleteConfirmList(list);
+    requestDeleteConfirm(list);
     setOpenMenuListId(null);
   };
 
   const handleRemoveSavedList = (list) => {
-    setRemoveSavedConfirmList(list);
+    requestRemoveSavedConfirm(list);
     setOpenMenuListId(null);
-  };
-
-  const handleConfirmDelete = () => {
-    if (!deleteConfirmList) return;
-
-    const id = deleteConfirmList.id;
-    removeList(id);
-
-    if (activeListId === id) {
-      setActiveListId(null);
-      setSelectedPostId(null);
-      rememberSnapshot({ activeListId: null, selectedPostId: null });
-    }
-
-    setOpenMenuListId(null);
-    setDeleteConfirmList(null);
-    showFeedback({
-      message: `Lista "${deleteConfirmList.name}" eliminada`,
-    });
-  };
-
-  const handleConfirmRemoveSaved = () => {
-    if (!removeSavedConfirmList) return;
-
-    const id = removeSavedConfirmList.id;
-    removeList(id);
-
-    if (activeListId === id) {
-      setActiveListId(null);
-      setSelectedPostId(null);
-      rememberSnapshot({ activeListId: null, selectedPostId: null });
-    }
-
-    setOpenMenuListId(null);
-    setRemoveSavedConfirmList(null);
-    showFeedback({
-      message: `Lista "${removeSavedConfirmList.name}" quitada de guardadas`,
-    });
   };
 
   const handleCloseAllModals = () => {
     closeListEditorModal();
-    setDeleteConfirmList(null);
-    setRemoveSavedConfirmList(null);
+    cancelDeleteConfirm();
+    cancelRemoveSavedConfirm();
     setOpenMenuListId(null);
-    setBulkDeleteConfirmOpen(false);
+    closeBulkDeleteConfirm();
   };
 
   const handleOpenCreateList = () => {
@@ -597,7 +622,7 @@ export default function ListasPage({
   const handleCancelBulkDelete = () => {
     setIsBulkDeleteMode(false);
     setSelectedListIds(new Set());
-    setBulkDeleteConfirmOpen(false);
+    closeBulkDeleteConfirm();
   };
 
   const handleToggleListSelection = (list) => {
@@ -614,26 +639,6 @@ export default function ListasPage({
       }
       return next;
     });
-  };
-
-  const handleConfirmBulkDelete = () => {
-    if (selectedListIds.size === 0) {
-      return;
-    }
-
-    selectedListIds.forEach((listId) => {
-      if (listId === "ver-mas-tarde") {
-        return;
-      }
-      removeList(listId);
-      if (activeListId === listId) {
-        setActiveListId(null);
-        setSelectedPostId(null);
-      }
-    });
-
-    rememberSnapshot({ activeListId: null, selectedPostId: null });
-    handleCancelBulkDelete();
   };
 
   const scrollAreaClassName = [
@@ -764,7 +769,7 @@ export default function ListasPage({
                                   aria-label="Confirmar selección"
                                   onClick={() => {
                                     if (selectedListIds.size > 0) {
-                                      setBulkDeleteConfirmOpen(true);
+                                      openBulkDeleteConfirm(true);
                                     }
                                   }}
                                 >
@@ -850,33 +855,33 @@ export default function ListasPage({
           />
 
           <ConfirmationDialog
-            isOpen={Boolean(deleteConfirmList)}
+            isOpen={isDeleteConfirmOpen}
             title={`Eliminar lista "${deleteConfirmList?.name ?? ""}"`}
             description="Esta acción no se puede deshacer. ¿Quieres eliminar la lista?"
             confirmLabel="Eliminar"
             cancelLabel="Cancelar"
-            onCancel={handleCloseAllModals}
-            onConfirm={handleConfirmDelete}
+            onCancel={cancelDeleteConfirm}
+            onConfirm={confirmDelete}
           />
 
           <ConfirmationDialog
-            isOpen={Boolean(removeSavedConfirmList)}
+            isOpen={isRemoveSavedConfirmOpen}
             title={`Quitar lista "${removeSavedConfirmList?.name ?? ""}"`}
             description="Esta lista dejará de aparecer en tu colección guardada. ¿Seguro que quieres continuar?"
             confirmLabel="Quitar"
             cancelLabel="Cancelar"
-            onCancel={handleCloseAllModals}
-            onConfirm={handleConfirmRemoveSaved}
+            onCancel={cancelRemoveSavedConfirm}
+            onConfirm={confirmRemoveSaved}
           />
 
           <ConfirmationDialog
-            isOpen={bulkDeleteConfirmOpen}
+            isOpen={isBulkDeleteConfirmOpen}
             title="Eliminar listas seleccionadas"
             description="¿Quieres continuar?"
             confirmLabel="Eliminar"
             cancelLabel="Cancelar"
-            onCancel={() => setBulkDeleteConfirmOpen(false)}
-            onConfirm={handleConfirmBulkDelete}
+            onCancel={closeBulkDeleteConfirm}
+            onConfirm={confirmBulkDelete}
           />
         </div>
       </div>

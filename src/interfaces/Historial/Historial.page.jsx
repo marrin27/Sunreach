@@ -16,6 +16,7 @@ import { getProfileByHandle } from "../../shared/data/profiles";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useRememberState from "../../shared/hooks/useRememberState";
+import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 
 /**
  * Vista de "Historial" que replica la disposición en tres columnas y el estilo
@@ -117,15 +118,10 @@ export default function HistorialPage({
   }, [activeTab, buildHistorySnapshot, onRememberState]);
 
   // Registra el último estado antes de desmontar la vista.
-  useEffect(() => {
-    return () => {
-      if (didRememberRef.current) {
-        return;
-      }
-
-      buildHistorySnapshot();
-    };
-  }, [buildHistorySnapshot, didRememberRef]);
+  usePersistOnUnmount({
+    didRememberRef,
+    persist: buildHistorySnapshot,
+  });
 
   // Índice rápido para recuperar publicaciones relacionadas a partir de su identificador.
   const postsById = useMemo(() => {
