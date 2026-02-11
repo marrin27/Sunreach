@@ -43,6 +43,7 @@ import ForumDetailView from "./ForumDetail";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useRememberState from "../../shared/hooks/useRememberState";
+import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
 
 const FOROS_MAIN_TABS = [
@@ -280,37 +281,24 @@ export default function ForosPage({
     [rememberForosState, didRememberRef]
   );
 
-  const handleNavigate = (section) => {
-    rememberForosState();
-    didRememberRef.current = true;
-    onNavigateSection?.(section);
-  };
-
-  const handleAddNews = () => {
-    const snapshot = rememberForosState();
-    didRememberRef.current = true;
-    onRequestAddNews?.({
-      originView: "foros",
-      originSection: "Foros",
-      stateSnapshot: snapshot,
+  const {
+    handleNavigate,
+    handleAddNews,
+    handleLogout,
+    handleAsideSearchSubmit,
+  } = useViewNavigationActions({
+    rememberState: rememberForosState,
+    didRememberRef,
+    onNavigateSection,
+    onRequestAddNews,
+    onLogout,
+    onSubmitGlobalSearch,
+    originView: "foros",
+    originSection: "Foros",
+    getAddNewsPayload: () => ({
       forumId: activeForumId,
-    });
-  };
-
-  const handleLogout = () => {
-    didRememberRef.current = true;
-    onLogout?.();
-  };
-
-  const handleAsideSearchSubmit = (query) => {
-    const snapshot = rememberForosState();
-    didRememberRef.current = true;
-    onSubmitGlobalSearch?.(query, {
-      originView: "foros",
-      originSection: "Foros",
-      stateSnapshot: snapshot,
-    });
-  };
+    }),
+  });
 
   const handleOpenProfile = useCallback(
     (profile) => {
