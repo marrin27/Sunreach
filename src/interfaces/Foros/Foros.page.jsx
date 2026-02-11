@@ -42,6 +42,8 @@ import { formatNumber, formatRelativeTime } from "../../shared/utils/date";
 import ForumDetailView from "./ForumDetail";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
+import useRememberState from "../../shared/hooks/useRememberState";
+import useDetailSelection from "../../shared/hooks/useDetailSelection";
 
 const FOROS_MAIN_TABS = [
   { id: "inicio", label: "Inicio" },
@@ -123,7 +125,12 @@ export default function ForosPage({
 }) {
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
-  const [selectedOpinionId, setSelectedOpinionId] = useState(initialSelectedOpinionId);
+  const {
+    selectedId: selectedOpinionId,
+    setSelectedId: setSelectedOpinionId,
+    openDetail: openOpinionDetail,
+    closeDetail: closeOpinionDetail,
+  } = useDetailSelection({ initialSelectedId: initialSelectedOpinionId });
   const [selectedNewsId, setSelectedNewsId] = useState(initialSelectedNewsId);
   const { rememberState: rememberForosStateHook, didRememberRef } = useScrollRestore({
     scrollContainerRef,
@@ -252,20 +259,17 @@ export default function ForosPage({
 
   // useScrollRestore maneja la restauración y persistencia del scroll
 
-  const rememberForosState = useCallback(
-    (overrides = {}) => {
-      const payload = {
-        activeTab,
-        activeForumId,
-        selectedOpinionId,
-        selectedNewsId,
-        ...overrides,
-      };
-
-      return rememberForosStateHook(payload, onRememberState);
-    },
-    [activeForumId, activeTab, onRememberState, rememberForosStateHook, selectedOpinionId, selectedNewsId]
-  );
+  const { remember: rememberForosState } = useRememberState({
+    rememberState: rememberForosStateHook,
+    didRememberRef,
+    onRememberState,
+    getBasePayload: () => ({
+      activeTab,
+      activeForumId,
+      selectedOpinionId,
+      selectedNewsId,
+    }),
+  });
 
   useEffect(
     () => () => {
@@ -342,7 +346,7 @@ export default function ForosPage({
     setSelectedOpinionId(null);
     setSelectedNewsId(null);
     rememberForosState({ activeForumId: forumId, selectedOpinionId: null, selectedNewsId: null });
-  }, [rememberForosState]);
+  }, [rememberForosState, setSelectedOpinionId]);
 
   const handleCloseForumDetail = () => {
     setActiveForumId(null);
@@ -355,13 +359,13 @@ export default function ForosPage({
     if (!opinion) {
       return;
     }
-    setSelectedOpinionId(opinion.id);
+    openOpinionDetail(opinion.id);
     setSelectedNewsId(null);
     rememberForosState({ selectedOpinionId: opinion.id, selectedNewsId: null });
   };
 
   const handleCloseOpinionDetail = () => {
-    setSelectedOpinionId(null);
+    closeOpinionDetail();
     rememberForosState({ selectedOpinionId: null });
   };
 

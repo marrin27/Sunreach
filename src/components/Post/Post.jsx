@@ -14,6 +14,7 @@ import {
 import { PostMediaViewer } from "../PostMediaViewer";
 import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import ReplyModal from "../ReplyModal/ReplyModal";
+import useModalState from "../../shared/hooks/useModalState";
 import ConfirmationDialog from "../ConfirmationDialog";
 
 // Genera un avatar determinista basado en el identificador del perfil cuando no
@@ -97,7 +98,11 @@ export default function Post({
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
   const [showViewerComments, setShowViewerComments] = useState(false);
   const [mediaPlaybackState, setMediaPlaybackState] = useState({});
-  const [isReplyModalOpen, setIsReplyModalOpen] = useState(false);
+  const {
+    isOpen: isReplyModalOpen,
+    openModal: openReplyModal,
+    closeModal: closeReplyModal,
+  } = useModalState();
   const [hasReplied, setHasReplied] = useState(false);
   const [isReputationDialogOpen, setIsReputationDialogOpen] = useState(false);
   const [isPostMenuOpen, setIsPostMenuOpen] = useState(false);
@@ -260,7 +265,7 @@ export default function Post({
   }, [mediaItems, safePost.pages]);
 
   const handleOpenReply = () => {
-    setIsReplyModalOpen(true);
+    openReplyModal();
   };
 
   const handleOpenProfile = (event, profile = safePost) => {
@@ -311,7 +316,7 @@ export default function Post({
   };
 
   const handleCloseReplyModal = () => {
-    setIsReplyModalOpen(false);
+    closeReplyModal();
   };
 
   const handleReplySubmit = () => {
