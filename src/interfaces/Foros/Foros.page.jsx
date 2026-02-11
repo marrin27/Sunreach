@@ -44,6 +44,7 @@ import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useRememberState from "../../shared/hooks/useRememberState";
 import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
+import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
 
 const FOROS_MAIN_TABS = [
@@ -272,14 +273,10 @@ export default function ForosPage({
     }),
   });
 
-  useEffect(
-    () => () => {
-      if (!didRememberRef.current) {
-        rememberForosState();
-      }
-    },
-    [rememberForosState, didRememberRef]
-  );
+  usePersistOnUnmount({
+    didRememberRef,
+    persist: rememberForosState,
+  });
 
   const {
     handleNavigate,

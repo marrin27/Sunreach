@@ -29,6 +29,7 @@ import useRememberState from "../../../shared/hooks/useRememberState";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
 import useQueryHydration from "../../../shared/hooks/useQueryHydration";
 import useViewNavigationActions from "../../../shared/hooks/useViewNavigationActions";
+import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
@@ -170,15 +171,10 @@ export default function SearchResultsView({
     rememberSearchState();
   }, [rememberSearchState]);
 
-  useEffect(() => {
-    return () => {
-      if (didRememberRef.current) {
-        return;
-      }
-
-      rememberSearchState();
-    };
-  }, [didRememberRef, rememberSearchState]);
+  usePersistOnUnmount({
+    didRememberRef,
+    persist: rememberSearchState,
+  });
 
   useEffect(() => {
     if (!selectedPostId) {

@@ -1,6 +1,5 @@
 import {
   useCallback,
-  useEffect,
   useMemo,
   useRef,
   useState,
@@ -31,6 +30,7 @@ import useDetailSelection from "../../shared/hooks/useDetailSelection";
 import useModalState from "../../shared/hooks/useModalState";
 import useConfirmAction from "../../shared/hooks/useConfirmAction";
 import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
+import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 
 function buildListsIndex(lists = []) {
   return lists.reduce((map, list) => {
@@ -224,15 +224,10 @@ export default function ListasPage({
   });
 
   // Guarda la última posición conocida al desmontar la vista de listas.
-  useEffect(() => {
-    return () => {
-      if (didRememberRef.current) {
-        return;
-      }
-
-      rememberSnapshot();
-    };
-  }, [didRememberRef, rememberSnapshot]);
+  usePersistOnUnmount({
+    didRememberRef,
+    persist: rememberSnapshot,
+  });
 
   // El hook useScrollRestore se encarga de observar, restaurar y persistir el scroll.
 

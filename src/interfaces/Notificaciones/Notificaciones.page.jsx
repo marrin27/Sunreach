@@ -21,6 +21,7 @@ import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useRememberState from "../../shared/hooks/useRememberState";
 import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
+import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
 
 const MAX_PREVIEW_LENGTH = 160;
@@ -124,19 +125,14 @@ export default function NotificacionesPage({
     onRememberState(buildNotificationsSnapshot());
   }, [activeTab, buildNotificationsSnapshot, onRememberState]);
 
-  useEffect(() => {
-    const wasRememberedAtMount = didRememberRef.current;
-
-    return () => {
-      if (wasRememberedAtMount) {
-        return;
-      }
-
+  usePersistOnUnmount({
+    didRememberRef,
+    persist: () => {
       if (typeof onRememberState === "function") {
         onRememberState(buildNotificationsSnapshot());
       }
-    };
-  }, [buildNotificationsSnapshot, didRememberRef, onRememberState]);
+    },
+  });
 
   const handleTabChange = (tabId) => {
     if (tabId === activeTab) {

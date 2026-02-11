@@ -25,6 +25,7 @@ import useRememberState from "../../shared/hooks/useRememberState";
 import useConfirmAction from "../../shared/hooks/useConfirmAction";
 import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
 import useTransientFeedback from "../../shared/hooks/useTransientFeedback";
+import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 
 export default function SiguiendoPage({
   activeSection,
@@ -55,17 +56,10 @@ export default function SiguiendoPage({
     onRememberState,
   });
 
-  useEffect(() => {
-    const wasRememberedAtMount = didRememberRef.current;
-
-    return () => {
-      if (wasRememberedAtMount) {
-        return;
-      }
-
-      rememberFollowingState();
-    };
-  }, [didRememberRef, rememberFollowingState]);
+  usePersistOnUnmount({
+    didRememberRef,
+    persist: rememberFollowingState,
+  });
 
   const [profilePreferences, setProfilePreferences] = useState(() => {
     const initial = {};
@@ -129,7 +123,6 @@ export default function SiguiendoPage({
       updateFollowingState(profileId, false);
     },
   });
-
 
   // Perfil completo asociado al id pendiente de confirmación. Se recalcula al
   // cambiar la lista para que el modal muestre datos actualizados.

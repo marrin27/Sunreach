@@ -35,6 +35,7 @@ import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../shared/hooks/useRememberState";
 import useQueryHydration from "../../shared/hooks/useQueryHydration";
 import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
+import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
@@ -145,17 +146,10 @@ export default function ExplorePage({
   });
 
   // Guardamos el último estado visible justo antes de desmontar la vista.
-  useEffect(() => {
-    const wasRememberedAtMount = didRememberRef.current;
-
-    return () => {
-      if (wasRememberedAtMount) {
-        return;
-      }
-
-      rememberExploreState();
-    };
-  }, [didRememberRef, rememberExploreState]);
+  usePersistOnUnmount({
+    didRememberRef,
+    persist: rememberExploreState,
+  });
 
   // initialScrollTop and search state handling delegated to hook (`isDetailOpen`).
 
