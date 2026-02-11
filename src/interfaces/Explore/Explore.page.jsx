@@ -33,6 +33,7 @@ import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../shared/hooks/useRememberState";
+import useQueryHydration from "../../shared/hooks/useQueryHydration";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
@@ -83,8 +84,11 @@ export default function ExplorePage({
   // Referencia a un temporizador empleado para retrasar el cierre del panel de
   // sugerencias al perder el foco y permitir seleccionar elementos con clic.
   const blurTimeoutRef = useRef(null);
-  const didHydrateTabRef = useRef(false);
   const latestStateRef = useRef({ activeTab: initialActiveTab, scrollTop: initialScrollTop });
+  const { hydrateOncePerEntity } = useQueryHydration({
+    entityId: activeSection || "explore",
+    restoredQuery: initialActiveTab,
+  });
   // Referencia al contenedor con scroll para poder guardar y restaurar la
   // posición cuando se abandona la vista hacia un detalle y se regresa después.
   const scrollContainerRef = useRef(null);
@@ -104,14 +108,11 @@ export default function ExplorePage({
 
   // Sincronizamos la pestaña activa si la vista recibe un estado recordado.
   useEffect(() => {
-    if (didHydrateTabRef.current) {
-      return;
-    }
-
-    setActiveTab(initialActiveTab);
-    latestStateRef.current.activeTab = initialActiveTab;
-    didHydrateTabRef.current = true;
-  }, [initialActiveTab]);
+    hydrateOncePerEntity(() => {
+      setActiveTab(initialActiveTab);
+      latestStateRef.current.activeTab = initialActiveTab;
+    });
+  }, [hydrateOncePerEntity, initialActiveTab]);
 
   // Alineamos el registro del scroll cada vez que cambia la pestaña en ejecución.
   useEffect(() => {
