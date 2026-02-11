@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
@@ -19,6 +19,7 @@ import { formatRelativeTime } from "../../shared/utils/date";
 import { getProfileByHandle } from "../../shared/data/profiles";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
+import useRememberState from "../../shared/hooks/useRememberState";
 
 const MAX_PREVIEW_LENGTH = 160;
 
@@ -100,12 +101,13 @@ export default function NotificacionesPage({
     return notifications.filter((notification) => notification.type === activeTab);
   }, [activeTab, notifications]);
 
-  const buildNotificationsSnapshot = useCallback(
-    (overrides = {}) => {
-      return rememberState({ activeTab, ...overrides });
-    },
-    [activeTab, rememberState]
-  );
+  const { remember: buildNotificationsSnapshot } = useRememberState({
+    rememberState,
+    didRememberRef,
+    getBasePayload: () => ({
+      activeTab,
+    }),
+  });
 
   useEffect(() => {
     if (typeof onRememberState !== "function") {

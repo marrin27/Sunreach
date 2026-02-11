@@ -1,5 +1,4 @@
 import {
-  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -26,6 +25,7 @@ import {
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../../shared/hooks/useProfileNavigation";
+import useRememberState from "../../../shared/hooks/useRememberState";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
@@ -140,21 +140,16 @@ export default function SearchResultsView({
     initialStateAppliedRef.current = true;
   }, [initialActiveTab, initialScrollTop, initialSelectedPostId, latestScrollTopRef]);
 
-  const rememberSearchState = useCallback(
-    (overrides = {}, options = {}) => {
-      const payload = {
-        activeTab,
-        selectedPostId,
-        searchQuery: submittedQuery,
-        ...overrides,
-      };
-      if (options.markRemembered) {
-        didRememberRef.current = true;
-      }
-      return rememberSearchHook(payload, onRememberState);
-    },
-    [activeTab, didRememberRef, onRememberState, rememberSearchHook, selectedPostId, submittedQuery]
-  );
+  const { remember: rememberSearchState } = useRememberState({
+    rememberState: rememberSearchHook,
+    didRememberRef,
+    onRememberState,
+    getBasePayload: () => ({
+      activeTab,
+      selectedPostId,
+      searchQuery: submittedQuery,
+    }),
+  });
 
   useEffect(() => {
     rememberSearchState();

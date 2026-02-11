@@ -42,6 +42,7 @@ import { formatNumber, formatRelativeTime } from "../../shared/utils/date";
 import ForumDetailView from "./ForumDetail";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
+import useRememberState from "../../shared/hooks/useRememberState";
 
 const FOROS_MAIN_TABS = [
   { id: "inicio", label: "Inicio" },
@@ -252,20 +253,17 @@ export default function ForosPage({
 
   // useScrollRestore maneja la restauración y persistencia del scroll
 
-  const rememberForosState = useCallback(
-    (overrides = {}) => {
-      const payload = {
-        activeTab,
-        activeForumId,
-        selectedOpinionId,
-        selectedNewsId,
-        ...overrides,
-      };
-
-      return rememberForosStateHook(payload, onRememberState);
-    },
-    [activeForumId, activeTab, onRememberState, rememberForosStateHook, selectedOpinionId, selectedNewsId]
-  );
+  const { remember: rememberForosState } = useRememberState({
+    rememberState: rememberForosStateHook,
+    didRememberRef,
+    onRememberState,
+    getBasePayload: () => ({
+      activeTab,
+      activeForumId,
+      selectedOpinionId,
+      selectedNewsId,
+    }),
+  });
 
   useEffect(
     () => () => {

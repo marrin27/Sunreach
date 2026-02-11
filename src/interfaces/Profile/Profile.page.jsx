@@ -44,6 +44,7 @@ import { LIMITS } from "../../shared/config/constants";
 import { useFollowState } from "../../shared/hooks/useFollowState";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
+import useRememberState from "../../shared/hooks/useRememberState";
 
 const MAX_PROFILE_TAGS = LIMITS.profileHighlightTagsMax; // Número máximo de coberturas destacadas permitidas.
 
@@ -690,14 +691,16 @@ useEffect(() => {
 
   // Guarda la posición actual para que la app pueda restaurarla al volver desde
   // otra sección o desde un perfil distinto.
-  const rememberProfileState = useCallback(
-    (overrides = {}) =>
-      rememberState(
-        { selectedPostId, selectedOpinionId, activeTab, ...overrides },
-        onRememberState
-      ),
-    [rememberState, selectedPostId, selectedOpinionId, activeTab, onRememberState]
-  );
+  const { remember: rememberProfileState } = useRememberState({
+    rememberState,
+    didRememberRef,
+    onRememberState,
+    getBasePayload: () => ({
+      selectedPostId,
+      selectedOpinionId,
+      activeTab,
+    }),
+  });
 
   // Al desmontar la vista notificamos a la aplicación el último estado visible.
   useEffect(() => {
