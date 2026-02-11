@@ -26,6 +26,7 @@ import { useUserLists } from "../../shared/contexts/UserListsContext";
 import { getLinkLabel } from "../../shared/utils/links";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
+import useRememberState from "../../shared/hooks/useRememberState";
 
 function buildListsIndex(lists = []) {
   return lists.reduce((map, list) => {
@@ -120,21 +121,17 @@ export default function ListasPage({
   }, [listSearchValue, lists]);
 
   // Construye un snapshot reutilizable de la posición y permite almacenarlo en la app.
-  const rememberSnapshot = useCallback(
-    (overrides = {}) => {
-      const payload = {
-        scrollTop: undefined,
-        activeListId,
-        selectedPostId,
-        addingNewsForList: addingNewsForList?.id ?? null,
-        ...overrides,
-      };
-
-      // rememberSnapshotHook admite pasar onRememberState como segundo parámetro
-      return rememberSnapshotHook(payload, onRememberState);
-    },
-    [activeListId, addingNewsForList, onRememberState, rememberSnapshotHook, selectedPostId]
-  );
+  const { remember: rememberSnapshot } = useRememberState({
+    rememberState: rememberSnapshotHook,
+    didRememberRef,
+    onRememberState,
+    getBasePayload: () => ({
+      scrollTop: undefined,
+      activeListId,
+      selectedPostId,
+      addingNewsForList: addingNewsForList?.id ?? null,
+    }),
+  });
 
   // Guarda la última posición conocida al desmontar la vista de listas.
   useEffect(() => {

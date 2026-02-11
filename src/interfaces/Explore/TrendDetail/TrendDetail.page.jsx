@@ -1,5 +1,4 @@
 import {
-  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -35,6 +34,7 @@ import { LIMITS } from "../../../shared/config/constants";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../../shared/hooks/useProfileNavigation";
+import useRememberState from "../../../shared/hooks/useRememberState";
 
 // Tabs disponibles en la conversación del detalle de tendencia. Se mantienen en una
 // constante reutilizable para reflejar la misma estructura que los resultados de búsqueda.
@@ -167,13 +167,14 @@ export default function TrendDetailPage({
   // initialScrollTop handled by useScrollRestore
 
   // Construye un snapshot reutilizable con la posición actual del listado.
-  const rememberTrendState = useCallback(
-    (overrides = {}) => {
-      const payload = { selectedPostId, ...overrides };
-      return rememberTrendHook(payload, onRememberState);
-    },
-    [onRememberState, rememberTrendHook, selectedPostId]
-  );
+  const { remember: rememberTrendState } = useRememberState({
+    rememberState: rememberTrendHook,
+    didRememberRef,
+    onRememberState,
+    getBasePayload: () => ({
+      selectedPostId,
+    }),
+  });
 
   // Guarda la posición actual cuando el detalle se desmonta.
   useEffect(() => {

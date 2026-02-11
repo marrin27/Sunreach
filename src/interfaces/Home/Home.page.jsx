@@ -21,6 +21,7 @@ import { formatRelativeTime } from "../../shared/utils/date";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
+import useRememberState from "../../shared/hooks/useRememberState";
 import {
   createPost,
   createPostComment,
@@ -198,16 +199,13 @@ export default function HomePage({
   // initialScrollTop is handled by `useScrollRestore`.
 
   // Construye un snapshot reutilizable de la posición y permite almacenarlo en la app.
-  const rememberHomeState = useCallback(
-    (overrides = {}) => {
-      const payload = {
-        selectedPostId,
-        ...overrides,
-      };
-      return rememberHomeHook(payload, onRememberState);
-    },
-    [onRememberState, rememberHomeHook, selectedPostId]
-  );
+  const { remember: rememberHomeState } = useRememberState({
+    rememberState: rememberHomeHook,
+    onRememberState,
+    getBasePayload: () => ({
+      selectedPostId,
+    }),
+  });
 
   useEffect(() => {
     if (initialSelectedPostId == null) return;
