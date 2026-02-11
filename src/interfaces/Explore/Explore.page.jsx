@@ -33,6 +33,8 @@ import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../shared/hooks/useRememberState";
+import useQueryHydration from "../../shared/hooks/useQueryHydration";
+import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
@@ -83,8 +85,11 @@ export default function ExplorePage({
   // Referencia a un temporizador empleado para retrasar el cierre del panel de
   // sugerencias al perder el foco y permitir seleccionar elementos con clic.
   const blurTimeoutRef = useRef(null);
-  const didHydrateTabRef = useRef(false);
   const latestStateRef = useRef({ activeTab: initialActiveTab, scrollTop: initialScrollTop });
+  const { hydrateOncePerEntity } = useQueryHydration({
+    entityId: activeSection || "explore",
+    restoredQuery: initialActiveTab,
+  });
   // Referencia al contenedor con scroll para poder guardar y restaurar la
   // posición cuando se abandona la vista hacia un detalle y se regresa después.
   const scrollContainerRef = useRef(null);
@@ -104,14 +109,11 @@ export default function ExplorePage({
 
   // Sincronizamos la pestaña activa si la vista recibe un estado recordado.
   useEffect(() => {
-    if (didHydrateTabRef.current) {
-      return;
-    }
-
-    setActiveTab(initialActiveTab);
-    latestStateRef.current.activeTab = initialActiveTab;
-    didHydrateTabRef.current = true;
-  }, [initialActiveTab]);
+    hydrateOncePerEntity(() => {
+      setActiveTab(initialActiveTab);
+      latestStateRef.current.activeTab = initialActiveTab;
+    });
+  }, [hydrateOncePerEntity, initialActiveTab]);
 
   // Alineamos el registro del scroll cada vez que cambia la pestaña en ejecución.
   useEffect(() => {
@@ -144,8 +146,10 @@ export default function ExplorePage({
 
   // Guardamos el último estado visible justo antes de desmontar la vista.
   useEffect(() => {
+    const wasRememberedAtMount = didRememberRef.current;
+
     return () => {
-      if (didRememberRef.current) {
+      if (wasRememberedAtMount) {
         return;
       }
 
@@ -240,6 +244,24 @@ export default function ExplorePage({
     markRememberedRef: didRememberRef,
   });
 
+  const {
+    handleNavigate: handleBaseNavigate,
+    handleAddNews,
+    handleLogout,
+  } = useViewNavigationActions({
+    rememberState: rememberExploreState,
+    didRememberRef,
+    onNavigateSection,
+    onRequestAddNews,
+    onLogout,
+    originView: "explore",
+    originSection: "Explorar",
+    markRememberOnLogout: false,
+    getAddNewsPayload: () => ({
+      ...(isSearchActive ? { searchQuery: submittedQuery } : {}),
+    }),
+  });
+
   const handleNavigate = (label) => {
     if (label === "Perfil") {
       // Forzamos siempre el perfil autenticado para que la barra lateral no
@@ -253,28 +275,7 @@ export default function ExplorePage({
       return;
     }
 
-    rememberExploreState({}, { markRemembered: true });
-    onNavigateSection?.(label);
-  };
-
-  const handleLogout = () => {
-    onLogout?.();
-  };
-
-  const handleAddNews = () => {
-    const snapshot = rememberExploreState();
-    didRememberRef.current = true;
-    const requestOptions = {
-      originView: "explore",
-      originSection: "Explorar",
-      stateSnapshot: snapshot,
-    };
-
-    if (isSearchActive) {
-      requestOptions.searchQuery = submittedQuery;
-    }
-
-    onRequestAddNews?.(requestOptions);
+    handleBaseNavigate(label);
   };
 
   // Construimos las entradas del menú contextual combinando los atajos
