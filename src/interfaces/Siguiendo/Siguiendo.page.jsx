@@ -24,6 +24,7 @@ import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../shared/hooks/useRememberState";
 import useConfirmAction from "../../shared/hooks/useConfirmAction";
 import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
+import useTransientFeedback from "../../shared/hooks/useTransientFeedback";
 
 export default function SiguiendoPage({
   activeSection,
@@ -41,9 +42,6 @@ export default function SiguiendoPage({
   // Scroll refs are managed by `useScrollRestore` (see below)
 
   const didRememberRef = useRef(false);
-  // Temporizadores dedicados a los efectos visuales de los controles de cada
-  // perfil. Se limpian manualmente para evitar fugas al desmontar la vista.
-  const effectTimeoutsRef = useRef(new Map());
   // Tendencias prioritarias compartidas con la portada de Explorar.
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
 
@@ -79,9 +77,6 @@ export default function SiguiendoPage({
     });
     return initial;
   });
-  // Registro en memoria de qué perfiles deben animar su fila o controles tras
-  // un cambio de estado reciente (seguir/notificaciones).
-  const [visualFeedback, setVisualFeedback] = useState({});
   const profileDefaults = useMemo(() => {
     const defaults = new Map();
     FOLLOWING_PROFILES.forEach((profile) => {
@@ -117,6 +112,23 @@ export default function SiguiendoPage({
   );
   const canFollowMore = followingCount < LIMITS.followingMaxProfiles;
   const [showFollowLimitNotice, setShowFollowLimitNotice] = useState(false);
+  const { hasFeedback, triggerFeedback } = useTransientFeedback({ durationMs: 700 });
+
+  const {
+    pendingValue: pendingUnfollowId,
+    isOpen: isUnfollowConfirmOpen,
+    requestConfirm: requestUnfollowConfirm,
+    cancelConfirm: cancelUnfollowConfirm,
+    confirmAction: confirmUnfollow,
+  } = useConfirmAction({
+    onConfirm: (profileId) => {
+      if (!profileId) {
+        return;
+      }
+
+      updateFollowingState(profileId, false);
+    },
+  });
 
   const {
     pendingValue: pendingUnfollowId,
@@ -173,7 +185,7 @@ export default function SiguiendoPage({
         },
       };
     });
-    triggerVisualFeedback(profileId, "notifications");
+    triggerFeedback(profileId, "notifications");
   };
 
   // Aplica el estado de seguimiento indicado conservando las preferencias de
@@ -198,7 +210,7 @@ export default function SiguiendoPage({
         },
       };
     });
-    triggerVisualFeedback(profileId, "following");
+    triggerFeedback(profileId, "following");
   };
 
   // Solicita confirmación si ya se seguía el perfil; en caso contrario activa
@@ -253,55 +265,6 @@ export default function SiguiendoPage({
 
     handleOpenProfile(profile);
   };
-
-  // Marca el perfil indicado para animar la fila o el control solicitado y
-  // programa la limpieza automática del estado transitorio.
-  const triggerVisualFeedback = (profileId, key) => {
-    if (!profileId || !key) {
-      return;
-    }
-
-    setVisualFeedback((previous) => {
-      const next = { ...previous };
-      const entry = { ...(next[profileId] ?? {}) };
-      entry[key] = true;
-      next[profileId] = entry;
-      return next;
-    });
-
-    const mapKey = `${profileId}:${key}`;
-    const existingTimeout = effectTimeoutsRef.current.get(mapKey);
-    if (existingTimeout) {
-      clearTimeout(existingTimeout);
-    }
-
-    const timeoutId = setTimeout(() => {
-      setVisualFeedback((previous) => {
-        const next = { ...previous };
-        const entry = { ...(next[profileId] ?? {}) };
-        delete entry[key];
-        if (Object.keys(entry).length === 0) {
-          delete next[profileId];
-        } else {
-          next[profileId] = entry;
-        }
-        return next;
-      });
-      effectTimeoutsRef.current.delete(mapKey);
-    }, 700);
-
-    effectTimeoutsRef.current.set(mapKey, timeoutId);
-  };
-
-  useEffect(() => {
-    const timeouts = effectTimeoutsRef.current;
-    return () => {
-      timeouts.forEach((timeoutId) => {
-        clearTimeout(timeoutId);
-      });
-      timeouts.clear();
-    };
-  }, []);
 
   useEffect(() => {
     if (canFollowMore) {
@@ -362,7 +325,7 @@ export default function SiguiendoPage({
                       key={profile.id}
                       className={styles.profileItem}
                     data-row-flash={
-                      visualFeedback[profile.id]?.following ? "true" : "false"
+                      hasFeedback(profile.id, "following") ? "true" : "false"
                     }
                     onClick={(event) => handleRowClick(event, profile)}
                   >
@@ -421,7 +384,7 @@ export default function SiguiendoPage({
                         disabled={!profile.isFollowing}
                         data-active={profile.notificationsEnabled}
                         data-flash={
-                          visualFeedback[profile.id]?.notifications
+                          hasFeedback(profile.id, "notifications")
                             ? "true"
                             : "false"
                         }
@@ -445,7 +408,7 @@ export default function SiguiendoPage({
                         onClick={() => handleToggleFollowing(profile.id)}
                         data-following={profile.isFollowing}
                         data-flash={
-                          visualFeedback[profile.id]?.following ? "true" : "false"
+                          hasFeedback(profile.id, "following") ? "true" : "false"
                         }
                         data-following-control="true"
                         disabled={!profile.isFollowing && !canFollowMore}
