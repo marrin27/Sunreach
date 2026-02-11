@@ -30,6 +30,7 @@ import useRememberState from "../../shared/hooks/useRememberState";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
 import useModalState from "../../shared/hooks/useModalState";
 import useConfirmAction from "../../shared/hooks/useConfirmAction";
+import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
 
 function buildListsIndex(lists = []) {
   return lists.reduce((map, list) => {
@@ -235,27 +236,19 @@ export default function ListasPage({
 
   // El hook useScrollRestore se encarga de observar, restaurar y persistir el scroll.
 
-  const handleNavigate = (section) => {
-    rememberSnapshot();
-    didRememberRef.current = true;
-    onNavigateSection?.(section);
-  };
-
-  const handleLogout = () => {
-    rememberSnapshot();
-    didRememberRef.current = true;
-    onLogout?.();
-  };
-
-  const handleAddNews = () => {
-    rememberSnapshot();
-    didRememberRef.current = true;
-    onRequestAddNews?.({
-      originView: "lists",
-      originSection: "Listas",
-      stateSnapshot: rememberSnapshot(),
-    });
-  };
+  const {
+    handleNavigate,
+    handleAddNews,
+    handleLogout,
+  } = useViewNavigationActions({
+    rememberState: rememberSnapshot,
+    didRememberRef,
+    onNavigateSection,
+    onRequestAddNews,
+    onLogout,
+    originView: "lists",
+    originSection: "Listas",
+  });
 
   const handleOpenProfile = useCallback(
     (profileData) => {

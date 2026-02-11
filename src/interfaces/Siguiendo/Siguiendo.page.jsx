@@ -23,6 +23,7 @@ import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../shared/hooks/useRememberState";
 import useConfirmAction from "../../shared/hooks/useConfirmAction";
+import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
 
 export default function SiguiendoPage({
   activeSection,
@@ -57,14 +58,16 @@ export default function SiguiendoPage({
   });
 
   useEffect(() => {
+    const wasRememberedAtMount = didRememberRef.current;
+
     return () => {
-      if (didRememberRef.current) {
+      if (wasRememberedAtMount) {
         return;
       }
 
       rememberFollowingState();
     };
-  }, [rememberFollowingState]);
+  }, [didRememberRef, rememberFollowingState]);
 
   const [profilePreferences, setProfilePreferences] = useState(() => {
     const initial = {};
@@ -138,37 +141,21 @@ export default function SiguiendoPage({
     [pendingUnfollowId, profiles]
   );
 
-  const handleNavigate = (section) => {
-    rememberFollowingState();
-    didRememberRef.current = true;
-    onNavigateSection?.(section);
-  };
-
-  const handleAddNews = () => {
-    const snapshot = rememberFollowingState();
-    didRememberRef.current = true;
-    onRequestAddNews?.({
-      originView: "following",
-      originSection: "Siguiendo",
-      stateSnapshot: snapshot,
-    });
-  };
-
-  const handleLogout = () => {
-    didRememberRef.current = true;
-    onLogout?.();
-  };
-
-  // Propaga el término buscado hacia la navegación central para abrir Explorar.
-  const handleAsideSearchSubmit = (query) => {
-    const snapshot = rememberFollowingState();
-    didRememberRef.current = true;
-    onSubmitGlobalSearch?.(query, {
-      originView: "following",
-      originSection: "Siguiendo",
-      stateSnapshot: snapshot,
-    });
-  };
+  const {
+    handleNavigate,
+    handleAddNews,
+    handleLogout,
+    handleAsideSearchSubmit,
+  } = useViewNavigationActions({
+    rememberState: rememberFollowingState,
+    didRememberRef,
+    onNavigateSection,
+    onRequestAddNews,
+    onLogout,
+    onSubmitGlobalSearch,
+    originView: "following",
+    originSection: "Siguiendo",
+  });
 
   const handleToggleNotifications = (profileId) => {
     setProfilePreferences((previous) => {

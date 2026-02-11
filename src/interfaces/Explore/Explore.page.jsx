@@ -34,6 +34,7 @@ import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../shared/hooks/useRememberState";
 import useQueryHydration from "../../shared/hooks/useQueryHydration";
+import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
@@ -145,8 +146,10 @@ export default function ExplorePage({
 
   // Guardamos el último estado visible justo antes de desmontar la vista.
   useEffect(() => {
+    const wasRememberedAtMount = didRememberRef.current;
+
     return () => {
-      if (didRememberRef.current) {
+      if (wasRememberedAtMount) {
         return;
       }
 
@@ -241,6 +244,24 @@ export default function ExplorePage({
     markRememberedRef: didRememberRef,
   });
 
+  const {
+    handleNavigate: handleBaseNavigate,
+    handleAddNews,
+    handleLogout,
+  } = useViewNavigationActions({
+    rememberState: rememberExploreState,
+    didRememberRef,
+    onNavigateSection,
+    onRequestAddNews,
+    onLogout,
+    originView: "explore",
+    originSection: "Explorar",
+    markRememberOnLogout: false,
+    getAddNewsPayload: () => ({
+      ...(isSearchActive ? { searchQuery: submittedQuery } : {}),
+    }),
+  });
+
   const handleNavigate = (label) => {
     if (label === "Perfil") {
       // Forzamos siempre el perfil autenticado para que la barra lateral no
@@ -254,28 +275,7 @@ export default function ExplorePage({
       return;
     }
 
-    rememberExploreState({}, { markRemembered: true });
-    onNavigateSection?.(label);
-  };
-
-  const handleLogout = () => {
-    onLogout?.();
-  };
-
-  const handleAddNews = () => {
-    const snapshot = rememberExploreState();
-    didRememberRef.current = true;
-    const requestOptions = {
-      originView: "explore",
-      originSection: "Explorar",
-      stateSnapshot: snapshot,
-    };
-
-    if (isSearchActive) {
-      requestOptions.searchQuery = submittedQuery;
-    }
-
-    onRequestAddNews?.(requestOptions);
+    handleBaseNavigate(label);
   };
 
   // Construimos las entradas del menú contextual combinando los atajos

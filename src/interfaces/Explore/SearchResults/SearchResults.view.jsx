@@ -28,6 +28,7 @@ import useProfileNavigation from "../../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../../shared/hooks/useRememberState";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
 import useQueryHydration from "../../../shared/hooks/useQueryHydration";
+import useViewNavigationActions from "../../../shared/hooks/useViewNavigationActions";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
@@ -214,30 +215,23 @@ export default function SearchResultsView({
     markRememberedRef: didRememberRef,
   });
 
-  const handleNavigate = (label) => {
-    if (!label) {
-      return;
-    }
-
-    rememberSearchState();
-    didRememberRef.current = true;
-    onNavigateSection?.(label);
-  };
-
-  const handleLogout = () => {
-    onLogout?.();
-  };
-
-  const handleAddNews = () => {
-    const snapshot = rememberSearchState();
-    didRememberRef.current = true;
-    onRequestAddNews?.({
-      originView: "explore",
-      originSection: "Explorar",
-      stateSnapshot: snapshot,
+  const {
+    handleNavigate,
+    handleAddNews,
+    handleLogout,
+  } = useViewNavigationActions({
+    rememberState: rememberSearchState,
+    didRememberRef,
+    onNavigateSection,
+    onRequestAddNews,
+    onLogout,
+    originView: "explore",
+    originSection: "Explorar",
+    markRememberOnLogout: false,
+    getAddNewsPayload: () => ({
       searchQuery: submittedQuery,
-    });
-  };
+    }),
+  });
 
   const handleSelectPost = (post) => {
     if (!post) {
