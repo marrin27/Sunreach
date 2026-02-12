@@ -248,7 +248,7 @@ export default function ForumDetailView({
             ) : null}
           </div>
           <div className={styles.headerActionsWrap}>
-            <EntityHeaderActions
+            <ProfileActionGroup
               notificationsEnabled={notificationsEnabled}
               onToggleNotifications={() => setNotificationsEnabled((current) => !current)}
               notificationsAriaLabel="Activar notificaciones del foro"
