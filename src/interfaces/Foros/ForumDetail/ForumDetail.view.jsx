@@ -243,6 +243,28 @@ export default function ForumDetailView({
           />
           <div className={styles.headerMeta}>
             <span className={styles.headerTitle}>{forum.title}</span>
+            {currentMemberRole ? (
+              <TagChip label={currentMemberRole} variant="static" className={styles.headerRoleChip} />
+            ) : null}
+          </div>
+          <div className={styles.headerActionsWrap}>
+            <EntityHeaderActions
+              notificationsEnabled={notificationsEnabled}
+              onToggleNotifications={() => setNotificationsEnabled((current) => !current)}
+              notificationsAriaLabel="Activar notificaciones del foro"
+              onOpenMenu={() => setIsForumMenuOpen((current) => !current)}
+              menuAriaLabel="Opciones del foro"
+              primaryLabel={isCurrentUserMember ? "Abandonar" : "Unirme"}
+              onPrimaryAction={() => onToggleMembership?.(forum.id)}
+              primaryActive={isCurrentUserMember}
+              primaryAriaLabel={isCurrentUserMember ? "Abandonar foro" : "Unirme al foro"}
+            />
+            {isForumMenuOpen ? (
+              <div className={styles.headerMenu} role="menu">
+                <button type="button" role="menuitem" className={styles.headerMenuItem}>Compartir foro</button>
+                <button type="button" role="menuitem" className={styles.headerMenuItem}>Silenciar foro</button>
+              </div>
+            ) : null}
           </div>
         </div>
       </header>
