@@ -28,10 +28,15 @@ export default function ForumDetailView({
   onCloseNewsDetail,
   visibilityRootRef,
   initialActiveTab = "opiniones",
+  onToggleMembership,
 }) {
   const [activeTab, setActiveTab] = useState(initialActiveTab);
   const [selectedNewsPostId, setSelectedNewsPostId] = useState(null);
   const [selectedOpinionItemId, setSelectedOpinionItemId] = useState(null);
+
+  const [notificationsEnabled, setNotificationsEnabled] = useState(false);
+  const [isForumMenuOpen, setIsForumMenuOpen] = useState(false);
+
   const prevForumRef = useRef(null);
 
   useEffect(() => {
@@ -221,6 +226,9 @@ export default function ForumDetailView({
   }
 
   const membersPreview = forum.members.slice(0, 5);
+  const currentMemberRole = forum.members.find((member) =>
+    normalizeProfileHandle(member.handle) === normalizeProfileHandle(CURRENT_PROFILE_HANDLE)
+  )?.role;
 
   return (
     <div className={styles.detailScroll}>
@@ -233,13 +241,42 @@ export default function ForumDetailView({
           />
           <div className={styles.headerMeta}>
             <span className={styles.headerTitle}>{forum.title}</span>
+            {currentMemberRole ? <span className={styles.headerRoleChip}>{currentMemberRole}</span> : null}
           </div>
-          <IconButton
-            className={styles.headerSearchButton}
-            icon="fa-solid fa-magnifying-glass"
-            label="Buscar en el foro"
-            onClick={() => {}}
-          />
+          <div className={styles.headerActions}>
+            <button
+              type="button"
+              className={styles.membershipButton}
+              onClick={() => onToggleMembership?.(forum.id)}
+            >
+              {isCurrentUserMember ? "Abandonar" : "Unirme"}
+            </button>
+            <button
+              type="button"
+              className={styles.headerIconButton}
+              aria-label="Activar notificaciones del foro"
+              onClick={() => setNotificationsEnabled((current) => !current)}
+              data-active={notificationsEnabled ? "true" : "false"}
+            >
+              <i className={`fa-solid ${notificationsEnabled ? "fa-bell" : "fa-bell-slash"}`} aria-hidden="true"></i>
+            </button>
+            <div className={styles.headerMenuWrap}>
+              <button
+                type="button"
+                className={styles.headerIconButton}
+                aria-label="Opciones del foro"
+                onClick={() => setIsForumMenuOpen((current) => !current)}
+              >
+                <i className="fa-solid fa-ellipsis" aria-hidden="true"></i>
+              </button>
+              {isForumMenuOpen ? (
+                <div className={styles.headerMenu} role="menu">
+                  <button type="button" role="menuitem" className={styles.headerMenuItem}>Compartir foro</button>
+                  <button type="button" role="menuitem" className={styles.headerMenuItem}>Silenciar foro</button>
+                </div>
+              ) : null}
+            </div>
+          </div>
         </div>
       </header>
       <div className={styles.detailBanner}>

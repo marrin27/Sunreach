@@ -1,6 +1,18 @@
-import { getProfileByHandle } from "../../shared/data/profiles";
+import {
+  CURRENT_PROFILE_HANDLE,
+  getProfileByHandle,
+  normalizeProfileHandle,
+} from "../../shared/data/profiles";
 import { formatRelativeTime } from "../../shared/utils/date";
 import { getOpinionsByForumId } from "../../shared/data/opinions";
+
+const FORUM_MEMBER_LIMIT = 20;
+
+const FORUM_ROLE = {
+  ADMIN: "admin",
+  MODERATOR: "moderador",
+  MEMBER: "miembro",
+};
 
 const FOROS_BASE = [
   {
@@ -16,9 +28,9 @@ const FOROS_BASE = [
     discussionCount: 68,
     tabs: ["para-ti", "nacional", "sociedad"],
     members: [
-      { handle: "@tu_redaccion", role: "Coordinación" },
-      { handle: "@BilbaoVigilante", role: "Verificación" },
-      { handle: "@SevillaMueve", role: "Moderación" },
+      { handle: "@tu_redaccion", role: FORUM_ROLE.ADMIN },
+      { handle: "@BilbaoVigilante", role: FORUM_ROLE.MODERATOR },
+      { handle: "@SevillaMueve", role: FORUM_ROLE.MEMBER },
     ],
   },
   {
@@ -34,9 +46,9 @@ const FOROS_BASE = [
     discussionCount: 42,
     tabs: ["para-ti", "nacional"],
     members: [
-      { handle: "@agenciaglobal", role: "Coordinación" },
-      { handle: "@RadioCosta", role: "Datos" },
-      { handle: "@tu_redaccion", role: "Moderación" },
+      { handle: "@agenciaglobal", role: FORUM_ROLE.ADMIN },
+      { handle: "@RadioCosta", role: FORUM_ROLE.MODERATOR },
+      { handle: "@tu_redaccion", role: FORUM_ROLE.MEMBER },
     ],
   },
   {
@@ -52,9 +64,9 @@ const FOROS_BASE = [
     discussionCount: 75,
     tabs: ["para-ti", "sociedad", "internacional"],
     members: [
-      { handle: "@RadioCosta", role: "Coordinación" },
-      { handle: "@tu_redaccion", role: "Verificación" },
-      { handle: "@agenciaglobal", role: "Moderación" },
+      { handle: "@RadioCosta", role: FORUM_ROLE.ADMIN },
+      { handle: "@tu_redaccion", role: FORUM_ROLE.MODERATOR },
+      { handle: "@agenciaglobal", role: FORUM_ROLE.MEMBER },
     ],
   },
   {
@@ -70,9 +82,9 @@ const FOROS_BASE = [
     discussionCount: 39,
     tabs: ["nacional", "sociedad"],
     members: [
-      { handle: "@SevillaMueve", role: "Coordinación" },
-      { handle: "@BilbaoVigilante", role: "Verificación" },
-      { handle: "@tu_redaccion", role: "Moderación" },
+      { handle: "@SevillaMueve", role: FORUM_ROLE.ADMIN },
+      { handle: "@BilbaoVigilante", role: FORUM_ROLE.MODERATOR },
+      { handle: "@tu_redaccion", role: FORUM_ROLE.MEMBER },
     ],
   },
   {
@@ -88,9 +100,9 @@ const FOROS_BASE = [
     discussionCount: 58,
     tabs: ["internacional"],
     members: [
-      { handle: "@agenciaglobal", role: "Coordinación" },
-      { handle: "@tu_redaccion", role: "Contexto" },
-      { handle: "@RadioCosta", role: "Moderación" },
+      { handle: "@agenciaglobal", role: FORUM_ROLE.ADMIN },
+      { handle: "@tu_redaccion", role: FORUM_ROLE.MODERATOR },
+      { handle: "@RadioCosta", role: FORUM_ROLE.MEMBER },
     ],
   },
   {
@@ -106,9 +118,9 @@ const FOROS_BASE = [
     discussionCount: 21,
     tabs: ["sociedad", "nacional"],
     members: [
-      { handle: "@BilbaoVigilante", role: "Coordinación" },
-      { handle: "@SevillaMueve", role: "Moderación" },
-      { handle: "@tu_redaccion", role: "Verificación" },
+      { handle: "@BilbaoVigilante", role: FORUM_ROLE.ADMIN },
+      { handle: "@SevillaMueve", role: FORUM_ROLE.MODERATOR },
+      { handle: "@tu_redaccion", role: FORUM_ROLE.MEMBER },
     ],
   },
   {
@@ -124,9 +136,9 @@ const FOROS_BASE = [
     discussionCount: 34,
     tabs: ["cultura"],
     members: [
-      { handle: "@RadioCosta", role: "Coordinación" },
-      { handle: "@agenciaglobal", role: "Moderación" },
-      { handle: "@tu_redaccion", role: "Verificación" },
+      { handle: "@RadioCosta", role: FORUM_ROLE.ADMIN },
+      { handle: "@agenciaglobal", role: FORUM_ROLE.MODERATOR },
+      { handle: "@tu_redaccion", role: FORUM_ROLE.MEMBER },
     ],
   },
   {
@@ -142,9 +154,9 @@ const FOROS_BASE = [
     discussionCount: 29,
     tabs: ["deportes"],
     members: [
-      { handle: "@tu_redaccion", role: "Coordinación" },
-      { handle: "@SevillaMueve", role: "Moderación" },
-      { handle: "@BilbaoVigilante", role: "Verificación" },
+      { handle: "@tu_redaccion", role: FORUM_ROLE.ADMIN },
+      { handle: "@SevillaMueve", role: FORUM_ROLE.MODERATOR },
+      { handle: "@BilbaoVigilante", role: FORUM_ROLE.MEMBER },
     ],
   },
   {
@@ -160,9 +172,9 @@ const FOROS_BASE = [
     discussionCount: 51,
     tabs: ["para-ti", "nacional"],
     members: [
-      { handle: "@agenciaglobal", role: "Coordinación" },
-      { handle: "@RadioCosta", role: "Documentación" },
-      { handle: "@tu_redaccion", role: "Moderación" },
+      { handle: "@agenciaglobal", role: FORUM_ROLE.ADMIN },
+      { handle: "@RadioCosta", role: FORUM_ROLE.MODERATOR },
+      { handle: "@tu_redaccion", role: FORUM_ROLE.MEMBER },
     ],
   },
   {
@@ -178,9 +190,9 @@ const FOROS_BASE = [
     discussionCount: 26,
     tabs: ["sociedad", "nacional"],
     members: [
-      { handle: "@BilbaoVigilante", role: "Coordinación" },
-      { handle: "@SevillaMueve", role: "Moderación" },
-      { handle: "@tu_redaccion", role: "Verificación" },
+      { handle: "@BilbaoVigilante", role: FORUM_ROLE.ADMIN },
+      { handle: "@SevillaMueve", role: FORUM_ROLE.MODERATOR },
+      { handle: "@tu_redaccion", role: FORUM_ROLE.MEMBER },
     ],
   },
   {
@@ -196,9 +208,9 @@ const FOROS_BASE = [
     discussionCount: 33,
     tabs: ["sociedad"],
     members: [
-      { handle: "@RadioCosta", role: "Coordinación" },
-      { handle: "@agenciaglobal", role: "Moderación" },
-      { handle: "@tu_redaccion", role: "Verificación" },
+      { handle: "@RadioCosta", role: FORUM_ROLE.ADMIN },
+      { handle: "@agenciaglobal", role: FORUM_ROLE.MODERATOR },
+      { handle: "@tu_redaccion", role: FORUM_ROLE.MEMBER },
     ],
   },
   {
@@ -214,9 +226,9 @@ const FOROS_BASE = [
     discussionCount: 19,
     tabs: ["cultura", "sociedad"],
     members: [
-      { handle: "@tu_redaccion", role: "Coordinación" },
-      { handle: "@agenciaglobal", role: "Mentoría" },
-      { handle: "@RadioCosta", role: "Moderación" },
+      { handle: "@tu_redaccion", role: FORUM_ROLE.ADMIN },
+      { handle: "@agenciaglobal", role: FORUM_ROLE.MODERATOR },
+      { handle: "@RadioCosta", role: FORUM_ROLE.MEMBER },
     ],
   },
   {
@@ -232,9 +244,9 @@ const FOROS_BASE = [
     discussionCount: 47,
     tabs: ["deportes", "internacional"],
     members: [
-      { handle: "@agenciaglobal", role: "Coordinación" },
-      { handle: "@tu_redaccion", role: "Moderación" },
-      { handle: "@BilbaoVigilante", role: "Verificación" },
+      { handle: "@agenciaglobal", role: FORUM_ROLE.ADMIN },
+      { handle: "@tu_redaccion", role: FORUM_ROLE.MODERATOR },
+      { handle: "@BilbaoVigilante", role: FORUM_ROLE.MEMBER },
     ],
   },
 ];
@@ -291,6 +303,49 @@ const hydrateForumMember = (member) => {
   return {
     ...member,
     profile,
+  };
+};
+
+const getForumMemberRoleMap = (forum) => {
+  const roleMap = new Map();
+  (forum?.members ?? []).forEach((member) => {
+    const normalizedHandle = normalizeProfileHandle(member.handle);
+    if (!normalizedHandle || roleMap.has(normalizedHandle)) {
+      return;
+    }
+    roleMap.set(normalizedHandle, member.role ?? FORUM_ROLE.MEMBER);
+  });
+  return roleMap;
+};
+
+const annotateCommentWithRole = (comment, roleMap) => {
+  const normalizedHandle = normalizeProfileHandle(comment?.handle);
+  const authorForumRole = normalizedHandle ? roleMap.get(normalizedHandle) ?? null : null;
+  return {
+    ...comment,
+    authorForumRole,
+    replies: (comment?.replies ?? []).map((reply) => annotateCommentWithRole(reply, roleMap)),
+  };
+};
+
+const annotatePostWithRole = (post, roleMap) => {
+  const normalizedHandle = normalizeProfileHandle(post?.handle);
+  const authorForumRole = normalizedHandle ? roleMap.get(normalizedHandle) ?? null : null;
+  return {
+    ...post,
+    authorForumRole,
+    comments: (post?.comments ?? []).map((comment) => annotateCommentWithRole(comment, roleMap)),
+  };
+};
+
+const annotateOpinionWithRole = (opinion, roleMap) => {
+  const handle = opinion?.createdBy?.handle ?? opinion?.handle;
+  const normalizedHandle = normalizeProfileHandle(handle);
+  const authorForumRole = normalizedHandle ? roleMap.get(normalizedHandle) ?? null : null;
+  return {
+    ...opinion,
+    authorForumRole,
+    comments: (opinion?.comments ?? []).map((comment) => annotateCommentWithRole(comment, roleMap)),
   };
 };
 
@@ -382,10 +437,14 @@ export const publishForoDraftOpinion = ({ forumId, opinion, forumOnly = false } 
 };
 
 export const getForoOpinions = (forumId) => {
+  const forum = getForoById(forumId);
+  const roleMap = getForumMemberRoleMap(forum);
   const baseOpinions = getOpinionsByForumId(forumId);
   const draftOpinions = FORO_DRAFT_OPINIONS.filter((entry) => entry.forumId === forumId);
 
-  return [...draftOpinions, ...baseOpinions].sort(sortByPostedAtDesc);
+  return [...draftOpinions, ...baseOpinions]
+    .map((opinion) => annotateOpinionWithRole(opinion, roleMap))
+    .sort(sortByPostedAtDesc);
 };
 
 export const getForoPublications = (forumId) => {
@@ -395,6 +454,7 @@ export const getForoPublications = (forumId) => {
   }
 
   const publicationsIndex = new Map();
+  const roleMap = getForumMemberRoleMap(forum);
 
   forum.members.forEach((member) => {
     const profile = member.profile ?? getProfileByHandle(member.handle);
@@ -403,7 +463,7 @@ export const getForoPublications = (forumId) => {
       if (!post?.id || publicationsIndex.has(post.id)) {
         return;
       }
-      publicationsIndex.set(post.id, post);
+      publicationsIndex.set(post.id, annotatePostWithRole(post, roleMap));
     });
   });
 
@@ -411,7 +471,7 @@ export const getForoPublications = (forumId) => {
     if (!entry?.id || publicationsIndex.has(entry.id)) {
       return;
     }
-    publicationsIndex.set(entry.id, entry);
+    publicationsIndex.set(entry.id, annotatePostWithRole(entry, roleMap));
   });
 
   return Array.from(publicationsIndex.values()).sort(sortByPostedAtDesc);
@@ -497,8 +557,45 @@ export const getForosByMemberHandle = (handle) => {
   );
 };
 
+export const getForumMemberLimit = () => FORUM_MEMBER_LIMIT;
+
+export const canCreateOrJoinMoreForums = (handle = CURRENT_PROFILE_HANDLE) =>
+  getForosByMemberHandle(handle).length < FORUM_MEMBER_LIMIT;
+
+export const toggleForumMembership = ({ forumId, handle = CURRENT_PROFILE_HANDLE } = {}) => {
+  const forum = getForoById(forumId);
+  const normalizedHandle = normalizeProfileHandle(handle);
+  if (!forum || !normalizedHandle) {
+    return { success: false, reason: "invalid" };
+  }
+
+  const isMember = forum.members.some(
+    (member) => normalizeProfileHandle(member.handle) === normalizedHandle
+  );
+
+  if (isMember) {
+    forum.members = forum.members.filter(
+      (member) => normalizeProfileHandle(member.handle) !== normalizedHandle
+    );
+    forum.memberCount = Math.max(0, forum.memberCount - 1);
+    return { success: true, status: "left", forum };
+  }
+
+  if (!canCreateOrJoinMoreForums(normalizedHandle)) {
+    return { success: false, reason: "limit", limit: FORUM_MEMBER_LIMIT, forum };
+  }
+
+  forum.members = [...forum.members, { handle: normalizedHandle, role: FORUM_ROLE.MEMBER, profile: getProfileByHandle(normalizedHandle) }];
+  forum.memberCount += 1;
+  return { success: true, status: "joined", forum };
+};
+
 export const createForum = ({ title, description, bannerUrl, createdBy, rules = [] } = {}) => {
   if (!title || !createdBy) {
+    return null;
+  }
+
+  if (!canCreateOrJoinMoreForums(createdBy)) {
     return null;
   }
 
@@ -515,7 +612,7 @@ export const createForum = ({ title, description, bannerUrl, createdBy, rules = 
     discussionCount: 0,
     tabs: ["para-ti", "nacional"],
     rules: Array.isArray(rules) ? rules : [],
-    members: [{ handle: createdBy, role: "Coordinación" }],
+    members: [{ handle: createdBy, role: FORUM_ROLE.ADMIN }],
     createdAt: new Date().toISOString(),
   });
 

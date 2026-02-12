@@ -85,6 +85,7 @@ export default function Post({
   const pageCount = Array.isArray(safePost.pages) ? safePost.pages.length : 0;
   const totalPages = pageCount > 0 ? pageCount + 1 : 0;
   const relativeTimeLabel = formatPostRelativeTimeLabel(safePost.postedAt, safePost.time ?? "");
+  const authorForumRole = safePost.authorForumRole ?? null;
   const normalizedPostHandle = normalizeProfileHandle(
     resolvedHandle,
     safePost.id
@@ -710,6 +711,9 @@ export default function Post({
               aria-label={`Abrir perfil de ${resolvedDisplayName ?? resolvedHandle ?? "la cuenta"}`}
             >
               <span className={styles.displayName}>{resolvedDisplayName}</span>
+              {authorForumRole ? (
+                <span className={styles.forumRoleBadge}>{authorForumRole}</span>
+              ) : null}
                {resolvedHandle ? (
                   <span className={styles.handle}>{resolvedHandle}</span>
                 ) : null}

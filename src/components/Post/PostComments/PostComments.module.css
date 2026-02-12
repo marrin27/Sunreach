@@ -226,6 +226,19 @@
   font-weight: 700;
 }
 
+
+.commentRoleBadge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(37, 99, 235, 0.35);
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #2563eb;
+  text-transform: capitalize;
+}
+
 .commentDisplayNameButton,
 .commentHandleButton {
   display: inline-flex;
