@@ -90,11 +90,6 @@ export default function ForumDetailView({
     );
   }, [forum?.members]);
 
-  const forumRules = useMemo(
-    () => (Array.isArray(forum?.rules) ? forum.rules.slice(0, 10) : []),
-    [forum?.rules]
-  );
-
   useEffect(() => {
     if (!selectedOpinionId) {
       return;
@@ -250,57 +245,54 @@ export default function ForumDetailView({
         <img src={forum.bannerUrl} alt={forum.bannerAlt ?? ""} loading="lazy" />
       </div>
       <div className={styles.detailBody}>
-        <div className={styles.detailTopRow}>
-
-        <div className={styles.entityProfile}>
-          <div className={styles.headerActionsWrap}>
-            <ProfileActionGroup
-              notificationsEnabled={notificationsEnabled}
-              onToggleNotifications={() => setNotificationsEnabled((current) => !current)}
-              notificationsAriaLabel="Activar notificaciones del foro"
-              onOpenMenu={() => setIsForumMenuOpen((current) => !current)}
-              menuAriaLabel="Opciones del foro"
-              primaryLabel={isCurrentUserMember ? "Abandonar" : "Unirme"}
-              onPrimaryAction={() => onToggleMembership?.(forum.id)}
-              primaryActive={isCurrentUserMember}
-              primaryAriaLabel={isCurrentUserMember ? "Abandonar foro" : "Unirme al foro"}
-            />
-            {isForumMenuOpen ? (
-              <div className={styles.headerMenu} role="menu">
-                <button type="button" role="menuitem" className={styles.headerMenuItem}>
-                  Compartir foro
-                </button>
-                <button type="button" role="menuitem" className={styles.headerMenuItem}>
-                  Silenciar foro
-                </button>
-              </div>
-            ) : null}
+        <div className={styles.infoPanel}>
+          <div className={styles.detailTopRow}>
+            {currentMemberRole ? <TagChip label={currentMemberRole} variant="static" /> : null}
+          </div>
+          <div className={styles.detailIdentityRow}>
+            <h1 className={styles.detailName}>{forum.title}</h1>
+          </div>
+          <p className={styles.detailDescription}>{forum.description}</p>
+          <p className={styles.detailMetaInfo}>
+            <span className={styles.detailMetaInfoItem}>
+              <i className="fa-regular fa-calendar" aria-hidden="true"></i>
+              {formatAbsoluteTime(forum.createdAt)}
+            </span>
+            <span className={styles.detailMetaInfoItem}>
+              <i className="fa-solid fa-users" aria-hidden="true"></i>
+              {formatNumber(forum.memberCount)} miembros
+            </span>
+            <span className={styles.detailMetaInfoItem}>
+              <i className="fa-solid fa-user" aria-hidden="true"></i>
+              {forum.createdBy?.handle}
+            </span>
+          </p>
+          <div className={styles.entityProfile}>
+            <div className={styles.headerActionsWrap}>
+              <ProfileActionGroup
+                notificationsEnabled={notificationsEnabled}
+                onToggleNotifications={() => setNotificationsEnabled((current) => !current)}
+                notificationsAriaLabel="Activar notificaciones del foro"
+                onOpenMenu={() => setIsForumMenuOpen((current) => !current)}
+                menuAriaLabel="Opciones del foro"
+                primaryLabel={isCurrentUserMember ? "Abandonar" : "Unirme"}
+                onPrimaryAction={() => onToggleMembership?.(forum.id)}
+                primaryActive={isCurrentUserMember}
+                primaryAriaLabel={isCurrentUserMember ? "Abandonar foro" : "Unirme al foro"}
+              />
+              {isForumMenuOpen ? (
+                <div className={styles.headerMenu} role="menu">
+                  <button type="button" role="menuitem" className={styles.headerMenuItem}>
+                    Compartir foro
+                  </button>
+                  <button type="button" role="menuitem" className={styles.headerMenuItem}>
+                    Silenciar foro
+                  </button>
+                </div>
+              ) : null}
+            </div>
           </div>
         </div>
-          {currentMemberRole ? <TagChip label={currentMemberRole} variant="static" /> : null}
-        </div>
-        <div className={styles.detailIdentityRow}>
-          <h1 className={styles.detailName}>{forum.title}</h1>
-        </div>
-        <p className={styles.detailDescription}>{forum.description}</p>
-        <div className={styles.detailStats}>
-          <span>
-            <span className={styles.detailStatValue}>
-              {formatNumber(forum.memberCount)}
-            </span>{" "}
-            miembros
-          </span>
-        </div>
-        <p className={styles.detailMetaInfo}>
-          <span className={styles.detailMetaInfoItem}>
-            <i className="fa-regular fa-calendar" aria-hidden="true"></i>
-            {formatAbsoluteTime(forum.createdAt)}
-          </span>
-          <span className={styles.detailMetaInfoItem}>
-            <i className="fa-solid fa-user" aria-hidden="true"></i>
-            Creado por {forum.createdBy?.handle}
-          </span>
-        </p>
         <div
           className={styles.memberAvatars}
           role="group"
@@ -331,14 +323,6 @@ export default function ForumDetailView({
           ))}
         </div>
 
-<section className={styles.rulesSection} aria-label="Normas del foro">
-          <h2 className={styles.rulesTitle}>Normas</h2>
-          <ol className={styles.rulesList}>
-            {forumRules.map((rule, index) => (
-              <li key={`${forum.id}-rule-${index}`}>{rule}</li>
-            ))}
-          </ol>
-        </section>
       </div>
 
       <TabsNav
