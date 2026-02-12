@@ -3,6 +3,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./ForumDetail.module.css";
 import { IconButton } from "../../../components/IconButton";
 import { TabsNav } from "../../../components/TabsNav";
+import TagChip from "../../../components/TagChip";
+import ProfileActionGroup from "../../../components/ProfileActionGroup";
 import { OpinionList } from "../../../components/OpinionList";
 import { OpinionDetailPanel } from "../../../components/OpinionDetailPanel";
 import { PostList } from "../../../components/PostList";
@@ -28,10 +30,15 @@ export default function ForumDetailView({
   onCloseNewsDetail,
   visibilityRootRef,
   initialActiveTab = "opiniones",
+  onToggleMembership,
 }) {
   const [activeTab, setActiveTab] = useState(initialActiveTab);
   const [selectedNewsPostId, setSelectedNewsPostId] = useState(null);
   const [selectedOpinionItemId, setSelectedOpinionItemId] = useState(null);
+
+  const [notificationsEnabled, setNotificationsEnabled] = useState(false);
+  const [isForumMenuOpen, setIsForumMenuOpen] = useState(false);
+
   const prevForumRef = useRef(null);
 
   useEffect(() => {
@@ -221,6 +228,9 @@ export default function ForumDetailView({
   }
 
   const membersPreview = forum.members.slice(0, 5);
+  const currentMemberRole = forum.members.find((member) =>
+    normalizeProfileHandle(member.handle) === normalizeProfileHandle(CURRENT_PROFILE_HANDLE)
+  )?.role;
 
   return (
     <div className={styles.detailScroll}>
@@ -234,18 +244,37 @@ export default function ForumDetailView({
           <div className={styles.headerMeta}>
             <span className={styles.headerTitle}>{forum.title}</span>
           </div>
-          <IconButton
-            className={styles.headerSearchButton}
-            icon="fa-solid fa-magnifying-glass"
-            label="Buscar en el foro"
-            onClick={() => {}}
-          />
         </div>
       </header>
       <div className={styles.detailBanner}>
         <img src={forum.bannerUrl} alt={forum.bannerAlt ?? ""} loading="lazy" />
       </div>
       <div className={styles.detailBody}>
+        <div className={styles.detailTopRow}>
+          <div className={styles.headerActionsWrap}>
+            <ProfileActionGroup
+              notificationsEnabled={notificationsEnabled}
+              onToggleNotifications={() => setNotificationsEnabled((current) => !current)}
+              notificationsAriaLabel="Activar notificaciones del foro"
+              onOpenMenu={() => setIsForumMenuOpen((current) => !current)}
+              menuAriaLabel="Opciones del foro"
+              primaryLabel={isCurrentUserMember ? "Abandonar" : "Unirme"}
+              onPrimaryAction={() => onToggleMembership?.(forum.id)}
+              primaryActive={isCurrentUserMember}
+              primaryAriaLabel={isCurrentUserMember ? "Abandonar foro" : "Unirme al foro"}
+            />
+            {isForumMenuOpen ? (
+              <div className={styles.headerMenu} role="menu">
+                <button type="button" role="menuitem" className={styles.headerMenuItem}>Compartir foro</button>
+                <button type="button" role="menuitem" className={styles.headerMenuItem}>Silenciar foro</button>
+              </div>
+            ) : null}
+          </div>
+          {currentMemberRole ? <TagChip label={currentMemberRole} variant="static" /> : null}
+        </div>
+        <div className={styles.detailIdentityRow}>
+          <h1 className={styles.detailName}>{forum.title}</h1>
+        </div>
         <p className={styles.detailDescription}>{forum.description}</p>
         <div className={styles.detailStats}>
           <span>

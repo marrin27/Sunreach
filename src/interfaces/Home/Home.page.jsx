@@ -291,6 +291,10 @@ export default function HomePage({
     }
 
     rememberHomeState();
+    if (label === "Foros") {
+      onNavigateSection?.(label, { initialActiveTab: "mis-foros" });
+      return;
+    }
     onNavigateSection?.(label);
   };
 

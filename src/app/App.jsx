@@ -163,7 +163,7 @@ export default function App() {
     setComposerPresetPost(null);
   }, []);
 
-  const handleNavigateSection = (section) => {
+  const handleNavigateSection = (section, options = {}) => {
     if (section === "Perfil") {
       // Al acceder desde la barra lateral recuperamos siempre el perfil propio
       // para impedir que se conserve otra cuenta abierta de visitas previas.
@@ -176,6 +176,14 @@ export default function App() {
       setComposerReturnInfo(null);
       setComposerForumContext(null);
       return;
+    }
+
+
+    if (section === "Foros" && options?.initialActiveTab) {
+      rememberViewState("foros", {
+        ...defaultForosState,
+        activeTab: options.initialActiveTab,
+      });
     }
 
     setActiveSection(section);

@@ -398,6 +398,14 @@
   gap: 4px;
 }
 
+
+.forumTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
 .forumTitle {
   margin: 0;
   font-size: 1.05rem;

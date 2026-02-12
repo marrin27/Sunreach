@@ -14,6 +14,7 @@ import { NavigationSidebar } from "../../components/NavigationSidebar";
 import AsideSearch from "../../components/AsideSearch";
 import { TrendPanel } from "../../components/TrendPanel";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
+import TagChip from "../../components/TagChip";
 import { PostList } from "../../components/PostList";
 import EntityFilterBar from "../../components/EntityFilterBar";
 import EntityEditorModal from "../../components/EntityEditorModal";
@@ -30,6 +31,9 @@ import {
   getForoPublications,
   getForosByMemberHandle,
   getForosForTab,
+  getForumMemberLimit,
+  canCreateOrJoinMoreForums,
+  toggleForumMembership,
   createForum,
 } from "./Foros.data";
 import { LIMITS } from "../../shared/config/constants";
@@ -49,6 +53,7 @@ import useDetailSelection from "../../shared/hooks/useDetailSelection";
 
 const FOROS_MAIN_TABS = [
   { id: "inicio", label: "Inicio" },
+  { id: "mis-foros", label: "Mis foros" },
   { id: "sugeridos", label: "Sugeridos" },
 ];
 
@@ -92,7 +97,7 @@ const normalizeForosTab = (tabId) => {
   if (tabId === "para-ti") {
     return "sugeridos";
   }
-  return tabId === "inicio" || tabId === "sugeridos" ? tabId : "inicio";
+  return tabId === "inicio" || tabId === "sugeridos" || tabId === "mis-foros" ? tabId : "inicio";
 };
 
 const decorateComment = (comment, nowRef) => ({
@@ -151,6 +156,7 @@ export default function ForosPage({
   const [activeForumId, setActiveForumId] = useState(initialActiveForumId);
   const [, setForumContentVersion] = useState(0);
   const [isCreateForumModalOpen, setIsCreateForumModalOpen] = useState(false);
+  const [forumLimitNotice, setForumLimitNotice] = useState("");
   const [createForumCropState, setCreateForumCropState] = useState(null);
   const [createForumDraft, setCreateForumDraft] = useState({
     title: "",
@@ -223,7 +229,7 @@ export default function ForosPage({
     return getForosForTab(selectedTopic?.sourceTab ?? "para-ti");
   }, [activeTopicFilter]);
 
-  const forumsForSearch = activeTab === "inicio" ? forosHomeForums : suggestedForums;
+  const forumsForSearch = activeTab === "inicio" || activeTab === "mis-foros" ? forosHomeForums : suggestedForums;
 
   const searchedForums = useMemo(() => {
     const normalizedQuery = submittedSearchQuery.trim().toLowerCase();
@@ -333,6 +339,20 @@ export default function ForosPage({
     rememberForosState({ activeForumId: forumId, selectedOpinionId: null, selectedNewsId: null });
   }, [rememberForosState, setSelectedOpinionId]);
 
+
+  const handleToggleForumMembership = useCallback((forumId) => {
+    const result = toggleForumMembership({ forumId, handle: currentUserHandle });
+    if (!result?.success && result?.reason === "limit") {
+      setForumLimitNotice(`Has alcanzado el límite de ${result.limit} foros.`);
+      return result;
+    }
+    if (result?.success) {
+      setForumContentVersion((current) => current + 1);
+      setForumLimitNotice("");
+    }
+    return result;
+  }, [currentUserHandle]);
+
   const handleCloseForumDetail = () => {
     setActiveForumId(null);
     setSelectedOpinionId(null);
@@ -385,6 +405,11 @@ export default function ForosPage({
   };
 
   const handleOpenCreateForumModal = () => {
+    if (!canCreateOrJoinMoreForums(currentUserHandle)) {
+      setForumLimitNotice(`Has alcanzado el límite de ${getForumMemberLimit()} foros.`);
+      return;
+    }
+
     setCreateForumDraft({
       title: "",
       description: "",
@@ -473,6 +498,7 @@ export default function ForosPage({
     });
 
     if (!createdForum) {
+      setForumLimitNotice(`Has alcanzado el límite de ${getForumMemberLimit()} foros.`);
       return;
     }
 
@@ -518,6 +544,68 @@ export default function ForosPage({
     [handleOpenForumDetail, resolveForumIdFromPost]
   );
 
+  const getCurrentRoleLabel = useCallback((forum) => {
+    const role = forum?.members?.find((member) => member.handle === currentUserHandle)?.role;
+    if (!role) {
+      return null;
+    }
+    return role.charAt(0).toUpperCase() + role.slice(1);
+  }, [currentUserHandle]);
+
+  const renderForumList = useCallback((forums, { showRoleChip = false } = {}) => (
+    <ul className={styles.forumList}>
+      {forums.map((forum) => {
+        const avatarMembers = forum.members.slice(0, 5);
+        const roleLabel = showRoleChip ? getCurrentRoleLabel(forum) : null;
+        return (
+          <li key={forum.id} className={styles.forumCard}>
+            <button
+              type="button"
+              className={styles.forumCardButton}
+              onClick={() => handleOpenForumDetail(forum.id)}
+            >
+              <div className={styles.forumBanner}>
+                <img src={forum.bannerUrl} alt={forum.bannerAlt ?? ""} loading="lazy" />
+              </div>
+              <div className={styles.forumHeader}>
+                <div className={styles.forumTitleBlock}>
+                  <div className={styles.forumTitleRow}>
+                    <h3 className={styles.forumTitle}>{forum.title}</h3>
+                    {roleLabel ? <TagChip label={roleLabel} variant="static" /> : null}
+                  </div>
+                  <div className={styles.forumMembersRow}>
+                    <p className={styles.forumMeta}>{formatNumber(forum.memberCount)} miembros</p>
+                    <div className={styles.memberAvatars} role="group">
+                      {avatarMembers.map((member) => (
+                        <button
+                          key={`${forum.id}-${member.handle}`}
+                          type="button"
+                          className={styles.memberAvatarButton}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            handleOpenProfile(member.profile);
+                          }}
+                        >
+                          <img
+                            className={styles.memberAvatar}
+                            src={member.profile?.avatarUrl}
+                            alt={member.profile?.displayName ?? ""}
+                            loading="lazy"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p className={styles.forumDescription}>{forum.description}</p>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  ), [getCurrentRoleLabel, handleOpenForumDetail, handleOpenProfile]);
+
 
   return (
     <div className={`${layoutStyles.page} ${shared.page}`}>
@@ -552,6 +640,7 @@ export default function ForosPage({
                     onSelectNews={handleSelectNews}
                     onCloseNewsDetail={handleCloseNewsDetail}
                     visibilityRootRef={scrollContainerRef}
+                    onToggleMembership={handleToggleForumMembership}
                   />
                 ) : (
                   <>
@@ -625,136 +714,61 @@ export default function ForosPage({
                       ) : null}
                     </div>
 
-                    {submittedSearchQuery ? (
-                      <ul className={styles.forumList}>
-                        {searchedForums.map((forum) => {
-                          const avatarMembers = forum.members.slice(0, 5);
-                          return (
-                            <li key={forum.id} className={styles.forumCard}>
-                              <button
-                                type="button"
-                                className={styles.forumCardButton}
-                                onClick={() => handleOpenForumDetail(forum.id)}
-                              >
-                                <div className={styles.forumBanner}>
-                                  <img src={forum.bannerUrl} alt={forum.bannerAlt ?? ""} loading="lazy" />
-                                </div>
-                                <div className={styles.forumHeader}>
-                                  <div className={styles.forumTitleBlock}>
-                                    <h3 className={styles.forumTitle}>{forum.title}</h3>
-                                    <div className={styles.forumMembersRow}>
-                                      <p className={styles.forumMeta}>{formatNumber(forum.memberCount)} miembros</p>
-                                      <div className={styles.memberAvatars} role="group">
-                                        {avatarMembers.map((member) => (
-                                          <button
-                                            key={`${forum.id}-${member.handle}`}
-                                            type="button"
-                                            className={styles.memberAvatarButton}
-                                            onClick={() => handleOpenProfile(member.profile)}
-                                          >
-                                            <img
-                                              className={styles.memberAvatar}
-                                              src={member.profile?.avatarUrl}
-                                              alt={member.profile?.displayName ?? ""}
-                                              loading="lazy"
-                                            />
-                                          </button>
-                                        ))}
-                                      </div>
-                                    </div>
-                                  </div>
-                                </div>
-                                <p className={styles.forumDescription}>{forum.description}</p>
-                              </button>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    ) : activeTab === "inicio" ? (
-                      <>
-                        <EntityFilterBar
-                          items={feedForumItems}
-                          activeId={activeForumFeedId}
-                          onToggle={(forumId) =>
-                            setActiveForumFeedId((current) => (current === forumId ? null : forumId))
-                          }
-                          actionLabel="Foros"
-                          actionIcon="fa-solid fa-comments"
-                          onAction={() => setActiveForumFeedId(null)}
-                          emptyLabel="Aún no perteneces a foros."
-                          mediaVariant="banner"
-                        />
+                    {forumLimitNotice ? (
+                      <ContextNoticeBar
+                        text={forumLimitNotice}
+                        actionLabel="Cerrar"
+                        actionAriaLabel="Cerrar aviso"
+                        onAction={() => setForumLimitNotice("")}
+                      />
+                    ) : null}
 
-                        {activeForumFeed ? (
-                          <ContextNoticeBar
-                            text={
-                              <>
-                                Mostrando publicaciones de <strong>{activeForumFeed.title}</strong>.
-                              </>
-                            }
-                            actionLabel="Quitar filtro"
-                            actionAriaLabel="Quitar filtro de publicaciones"
-                            onAction={() => setActiveForumFeedId(null)}
-                          />
-                        ) : null}
+                    {submittedSearchQuery
+                      ? renderForumList(searchedForums, { showRoleChip: activeTab !== "sugeridos" })
+                      : activeTab === "inicio"
+                        ? (
+                          <>
+                            <EntityFilterBar
+                              items={feedForumItems}
+                              activeId={activeForumFeedId}
+                              onToggle={(forumId) =>
+                                setActiveForumFeedId((current) => (current === forumId ? null : forumId))
+                              }
+                              actionLabel="Foros"
+                              actionIcon="fa-solid fa-comments"
+                              onAction={() => setActiveForumFeedId(null)}
+                              emptyLabel="Aún no perteneces a foros."
+                              mediaVariant="banner"
+                            />
 
-                        <PostList
-                          posts={homeFeedPosts}
-                          isLoading={false}
-                          error={null}
-                          emptyMessage="Aún no hay noticias en tus foros."
-                          onSelect={handleSelectHomeForumPost}
-                          onOpenDiscussion={handleSelectHomeForumPost}
-                          onEditPost={handleSelectHomeForumPost}
-                          onOpenProfile={handleOpenProfile}
-                        />
-                      </>
-                    ) : (
-                      <ul className={styles.forumList}>
-                        {suggestedForums.map((forum) => {
-                          const avatarMembers = forum.members.slice(0, 5);
-                          return (
-                            <li key={forum.id} className={styles.forumCard}>
-                              <button
-                                type="button"
-                                className={styles.forumCardButton}
-                                onClick={() => handleOpenForumDetail(forum.id)}
-                              >
-                                <div className={styles.forumBanner}>
-                                  <img src={forum.bannerUrl} alt={forum.bannerAlt ?? ""} loading="lazy" />
-                                </div>
-                                <div className={styles.forumHeader}>
-                                  <div className={styles.forumTitleBlock}>
-                                    <h3 className={styles.forumTitle}>{forum.title}</h3>
-                                    <div className={styles.forumMembersRow}>
-                                      <p className={styles.forumMeta}>{formatNumber(forum.memberCount)} miembros</p>
-                                      <div className={styles.memberAvatars} role="group">
-                                        {avatarMembers.map((member) => (
-                                          <button
-                                            key={`${forum.id}-${member.handle}`}
-                                            type="button"
-                                            className={styles.memberAvatarButton}
-                                            onClick={() => handleOpenProfile(member.profile)}
-                                          >
-                                            <img
-                                              className={styles.memberAvatar}
-                                              src={member.profile?.avatarUrl}
-                                              alt={member.profile?.displayName ?? ""}
-                                              loading="lazy"
-                                            />
-                                          </button>
-                                        ))}
-                                      </div>
-                                    </div>
-                                  </div>
-                                </div>
-                                <p className={styles.forumDescription}>{forum.description}</p>
-                              </button>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    )}
+                            {activeForumFeed ? (
+                              <ContextNoticeBar
+                                text={
+                                  <>
+                                    Mostrando publicaciones de <strong>{activeForumFeed.title}</strong>.
+                                  </>
+                                }
+                                actionLabel="Quitar filtro"
+                                actionAriaLabel="Quitar filtro de publicaciones"
+                                onAction={() => setActiveForumFeedId(null)}
+                              />
+                            ) : null}
+
+                            <PostList
+                              posts={homeFeedPosts}
+                              isLoading={false}
+                              error={null}
+                              emptyMessage="Aún no hay noticias en tus foros."
+                              onSelect={handleSelectHomeForumPost}
+                              onOpenDiscussion={handleSelectHomeForumPost}
+                              onEditPost={handleSelectHomeForumPost}
+                              onOpenProfile={handleOpenProfile}
+                            />
+                          </>
+                        )
+                        : activeTab === "mis-foros"
+                          ? renderForumList(forosHomeForums, { showRoleChip: true })
+                          : renderForumList(suggestedForums)}
                   </>
                 )}
               </div>
