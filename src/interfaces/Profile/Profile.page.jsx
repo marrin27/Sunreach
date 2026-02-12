@@ -1392,6 +1392,15 @@ useEffect(() => {
 
                               <button
                                 type="button"
+                                className={styles.iconButton}
+                                aria-label="Abrir menú del perfil"
+                                title="Más opciones"
+                              >
+                                <i className="fa-solid fa-ellipsis" aria-hidden="true"></i>
+                              </button>
+
+                              <button
+                                type="button"
                                 className={styles.followButton}
                                 onClick={handleToggleFollow}
                                 data-following={isFollowing}

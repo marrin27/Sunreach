@@ -811,6 +811,9 @@ export default function PostComments({
             <span className={styles.commentDisplayName}>
               {commentProfile?.displayName ?? comment.displayName}
             </span>
+            {comment.authorForumRole ? (
+              <span className={styles.commentRoleBadge}>{comment.authorForumRole}</span>
+            ) : null}
           </button>
           {comment.isVerified ? (
             <i
@@ -852,6 +855,9 @@ export default function PostComments({
           <span className={styles.commentDisplayName}>
             {commentProfile?.displayName ?? comment.displayName}
           </span>
+          {comment.authorForumRole ? (
+            <span className={styles.commentRoleBadge}>{comment.authorForumRole}</span>
+          ) : null}
         </button>
         {comment.isVerified ? (
           <i
