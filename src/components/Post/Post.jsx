@@ -73,6 +73,8 @@ export default function Post({
   mediaViewerProps,
   allowDiscussion = true,
   replyModalProps = {},
+  onReportToForum,
+  canModerateForumContent = false,
 }) {
   const hasPost = Boolean(post);
   const safePost = post ?? {};
@@ -94,7 +96,15 @@ export default function Post({
   const isCurrentUserPost =
     normalizedPostHandle && normalizedPostHandle === normalizedCurrentHandle;
 
-  const isInteractive = typeof onSelect === "function";
+  const handlePrimarySelect =
+    typeof onSelect === "function"
+      ? onSelect
+      : typeof onOpenDiscussion === "function"
+      ? onOpenDiscussion
+      : typeof onEditPost === "function"
+      ? onEditPost
+      : null;
+  const isInteractive = typeof handlePrimarySelect === "function";
   const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
   const [showViewerComments, setShowViewerComments] = useState(false);
@@ -278,7 +288,7 @@ export default function Post({
 
   const handleClick = () => {
     if (isInteractive) {
-      onSelect(safePost);
+      handlePrimarySelect(safePost);
     }
   };
 
@@ -412,7 +422,7 @@ export default function Post({
       return;
     }
     if (typeof onSelect === "function") {
-      onSelect(safePost);
+      handlePrimarySelect(safePost);
     }
   };
 
@@ -549,7 +559,7 @@ export default function Post({
 
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      onSelect(safePost);
+      handlePrimarySelect(safePost);
     }
   };
 
@@ -605,6 +615,33 @@ export default function Post({
               <i className="fa-solid fa-flag menuIcon" aria-hidden="true" />
               Denunciar / reportar noticia
             </button>
+
+            {typeof onReportToForum === "function" ? (
+              <button
+                type="button"
+                className={styles.postContextMenuItem}
+                role="menuitem"
+                onClick={() => {
+                  onReportToForum(safePost);
+                  setIsPostMenuOpen(false);
+                }}
+              >
+                <i className="fa-solid fa-triangle-exclamation menuIcon" aria-hidden="true" />
+                Avisar infracción de normas del foro
+              </button>
+            ) : null}
+
+            {canModerateForumContent ? (
+              <button
+                type="button"
+                className={styles.postContextMenuItem}
+                role="menuitem"
+                onClick={() => setIsPostMenuOpen(false)}
+              >
+                <i className="fa-solid fa-gavel menuIcon" aria-hidden="true" />
+                Aplicar medida de moderación
+              </button>
+            ) : null}
 
             <button
               type="button"

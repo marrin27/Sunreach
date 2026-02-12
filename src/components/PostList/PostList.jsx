@@ -31,6 +31,8 @@ export default function PostList({
   onOpenDiscussion,
   onEditPost,
   onOpenProfile,
+  onReportToForum,
+  canModerateForumContent = false,
 }) {
   const status = resolvePostListStatus({ posts, isLoading, error });
   const shouldShowStatus =
@@ -76,6 +78,8 @@ export default function PostList({
             onOpenDiscussion={onOpenDiscussion ? () => onOpenDiscussion(post) : undefined}
             onEditPost={onEditPost ? () => onEditPost(post) : undefined}
             onOpenProfile={onOpenProfile}
+            onReportToForum={onReportToForum ? () => onReportToForum(post) : undefined}
+            canModerateForumContent={canModerateForumContent}
           />
         </li>
       ))}

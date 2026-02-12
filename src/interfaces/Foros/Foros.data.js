@@ -8,7 +8,7 @@ import { getOpinionsByForumId } from "../../shared/data/opinions";
 
 const FORUM_MEMBER_LIMIT = 20;
 
-const FORUM_ROLE = {
+export const FORUM_ROLE = {
   ADMIN: "admin",
   MODERATOR: "moderador",
   MEMBER: "miembro",
@@ -254,6 +254,8 @@ const FOROS_BASE = [
 
 const MAX_FORUM_RULES = 10;
 
+const nowIso = () => new Date().toISOString();
+
 const buildForumRules = (forumTitle) => {
   const normalizedTitle = forumTitle ?? "el foro";
   return [
@@ -358,7 +360,11 @@ const hydrateForum = (forum) => {
     rules,
     createdAt: forum.createdAt ?? "2024-01-15T09:00:00.000Z",
     createdBy: createdByProfile,
-    members: forum.members.map(hydrateForumMember),
+    bannedHandles: Array.isArray(forum.bannedHandles) ? forum.bannedHandles : [],
+    members: forum.members.map((member) => hydrateForumMember({
+      ...member,
+      memberSince: member.memberSince ?? forum.createdAt ?? nowIso(),
+    })),
   };
 };
 
@@ -547,6 +553,123 @@ export const getForoRules = (forumId) => {
 };
 
 
+export const getForumRoleForHandle = (forumId, handle = CURRENT_PROFILE_HANDLE) => {
+  const forum = getForoById(forumId);
+  const normalizedHandle = normalizeProfileHandle(handle);
+  if (!forum || !normalizedHandle) return null;
+  return forum.members.find((member) => normalizeProfileHandle(member.handle) === normalizedHandle)?.role ?? null;
+};
+
+const getEligibleAdminReplacement = (forum) => {
+  const members = [...(forum?.members ?? [])];
+  const moderators = members
+    .filter((member) => member.role === FORUM_ROLE.MODERATOR)
+    .sort((a, b) => new Date(a.memberSince).getTime() - new Date(b.memberSince).getTime());
+  if (moderators.length) return moderators[0];
+  const regularMembers = members
+    .filter((member) => member.role === FORUM_ROLE.MEMBER)
+    .sort((a, b) => new Date(a.memberSince).getTime() - new Date(b.memberSince).getTime());
+  return regularMembers[0] ?? null;
+};
+
+export const setForumMemberRole = ({ forumId, actorHandle = CURRENT_PROFILE_HANDLE, targetHandle, nextRole } = {}) => {
+  const forum = getForoById(forumId);
+  const actorRole = getForumRoleForHandle(forumId, actorHandle);
+  const normalizedTarget = normalizeProfileHandle(targetHandle);
+  if (!forum || actorRole !== FORUM_ROLE.ADMIN || !normalizedTarget) return { success: false, reason: "forbidden" };
+
+  const member = forum.members.find((entry) => normalizeProfileHandle(entry.handle) === normalizedTarget);
+  if (!member || member.role === FORUM_ROLE.ADMIN || ![FORUM_ROLE.MODERATOR, FORUM_ROLE.MEMBER].includes(nextRole)) {
+    return { success: false, reason: "invalid" };
+  }
+
+  member.role = nextRole;
+  return { success: true, forum };
+};
+
+export const transferForumAdmin = ({ forumId, actorHandle = CURRENT_PROFILE_HANDLE, targetHandle } = {}) => {
+  const forum = getForoById(forumId);
+  const actorRole = getForumRoleForHandle(forumId, actorHandle);
+  const normalizedActor = normalizeProfileHandle(actorHandle);
+  const normalizedTarget = normalizeProfileHandle(targetHandle);
+  if (!forum || actorRole !== FORUM_ROLE.ADMIN || !normalizedTarget) return { success: false, reason: "forbidden" };
+
+  const actorMember = forum.members.find((entry) => normalizeProfileHandle(entry.handle) === normalizedActor);
+  const targetMember = forum.members.find((entry) => normalizeProfileHandle(entry.handle) === normalizedTarget);
+  if (!actorMember || !targetMember || targetMember.role !== FORUM_ROLE.MODERATOR) {
+    return { success: false, reason: "invalid" };
+  }
+
+  actorMember.role = FORUM_ROLE.MODERATOR;
+  targetMember.role = FORUM_ROLE.ADMIN;
+  return { success: true, forum };
+};
+
+export const moderateForumMember = ({ forumId, actorHandle = CURRENT_PROFILE_HANDLE, targetHandle, action = "expel" } = {}) => {
+  const forum = getForoById(forumId);
+  const actorRole = getForumRoleForHandle(forumId, actorHandle);
+  const targetRole = getForumRoleForHandle(forumId, targetHandle);
+  const normalizedTarget = normalizeProfileHandle(targetHandle);
+  if (!forum || !normalizedTarget || ![FORUM_ROLE.ADMIN, FORUM_ROLE.MODERATOR].includes(actorRole)) {
+    return { success: false, reason: "forbidden" };
+  }
+  if (!targetRole || targetRole === FORUM_ROLE.ADMIN) {
+    return { success: false, reason: "invalid-target" };
+  }
+
+  forum.members = forum.members.filter((member) => normalizeProfileHandle(member.handle) !== normalizedTarget);
+  forum.memberCount = Math.max(0, forum.memberCount - 1);
+  if (action === "ban") {
+    forum.bannedHandles = Array.from(new Set([...(forum.bannedHandles ?? []), normalizedTarget]));
+  }
+  return { success: true, forum };
+};
+
+const FORO_DRAFT_COMMUNICATIONS = [];
+
+export const publishForoCommunication = ({ forumId, actorHandle = CURRENT_PROFILE_HANDLE, context } = {}) => {
+  const forum = getForoById(forumId);
+  const actorRole = getForumRoleForHandle(forumId, actorHandle);
+  const author = getProfileByHandle(actorHandle);
+  if (!forum || !author || ![FORUM_ROLE.ADMIN, FORUM_ROLE.MODERATOR].includes(actorRole)) {
+    return null;
+  }
+
+  const entry = {
+    id: `${forumId}-communication-${Date.now()}`,
+    context: context?.trim() || `Comunicación oficial de ${forum.title}.`,
+    postedAt: nowIso(),
+    status: "active",
+    format: "default",
+    createdBy: author,
+    displayName: author.displayName,
+    handle: author.handle,
+    initials: author.initials,
+    avatarUrl: author.avatarUrl,
+    stats: { replies: 0, retweets: 0, likes: 0, dislikes: 0, views: 0 },
+    comments: [],
+    forumId,
+    forumOnly: true,
+  };
+
+  FORO_DRAFT_COMMUNICATIONS.unshift(entry);
+  return entry;
+};
+
+export const getForoCommunicationItems = (forumId) => {
+  const forum = getForoById(forumId);
+  const roleMap = getForumMemberRoleMap(forum);
+  const entries = FORO_DRAFT_COMMUNICATIONS
+    .filter((entry) => entry.forumId === forumId)
+    .map((entry) => annotateOpinionWithRole(entry, roleMap));
+  return buildForoOpinionItems(forumId ? `${forumId}-communication` : "", entries);
+};
+
+export const reportForumContent = ({ forumId, contentId, contentType = "noticia", reporterHandle = CURRENT_PROFILE_HANDLE } = {}) => {
+  if (!forumId || !contentId || !reporterHandle) return { success: false };
+  return { success: true, reportId: `${forumId}-${contentType}-${contentId}-${Date.now()}` };
+};
+
 export const getForosByMemberHandle = (handle) => {
   if (!handle) {
     return [];
@@ -569,15 +692,29 @@ export const toggleForumMembership = ({ forumId, handle = CURRENT_PROFILE_HANDLE
     return { success: false, reason: "invalid" };
   }
 
+  const isBanned = (forum.bannedHandles ?? []).some((entry) => normalizeProfileHandle(entry) === normalizedHandle);
+  if (isBanned) {
+    return { success: false, reason: "banned", forum };
+  }
+
   const isMember = forum.members.some(
     (member) => normalizeProfileHandle(member.handle) === normalizedHandle
   );
 
   if (isMember) {
+    const leavingMember = forum.members.find((member) => normalizeProfileHandle(member.handle) === normalizedHandle);
     forum.members = forum.members.filter(
       (member) => normalizeProfileHandle(member.handle) !== normalizedHandle
     );
     forum.memberCount = Math.max(0, forum.memberCount - 1);
+
+    if (leavingMember?.role === FORUM_ROLE.ADMIN && forum.members.length > 0) {
+      const replacement = getEligibleAdminReplacement(forum);
+      if (replacement) {
+        replacement.role = FORUM_ROLE.ADMIN;
+      }
+    }
+
     return { success: true, status: "left", forum };
   }
 
@@ -585,7 +722,7 @@ export const toggleForumMembership = ({ forumId, handle = CURRENT_PROFILE_HANDLE
     return { success: false, reason: "limit", limit: FORUM_MEMBER_LIMIT, forum };
   }
 
-  forum.members = [...forum.members, { handle: normalizedHandle, role: FORUM_ROLE.MEMBER, profile: getProfileByHandle(normalizedHandle) }];
+  forum.members = [...forum.members, { handle: normalizedHandle, role: FORUM_ROLE.MEMBER, profile: getProfileByHandle(normalizedHandle), memberSince: nowIso() }];
   forum.memberCount += 1;
   return { success: true, status: "joined", forum };
 };
@@ -612,8 +749,9 @@ export const createForum = ({ title, description, bannerUrl, createdBy, rules = 
     discussionCount: 0,
     tabs: ["para-ti", "nacional"],
     rules: Array.isArray(rules) ? rules : [],
-    members: [{ handle: createdBy, role: FORUM_ROLE.ADMIN }],
-    createdAt: new Date().toISOString(),
+    members: [{ handle: createdBy, role: FORUM_ROLE.ADMIN, memberSince: nowIso() }],
+    bannedHandles: [],
+    createdAt: nowIso(),
   });
 
   FOROS_INDEX.set(forum.id, forum);
