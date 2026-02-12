@@ -291,6 +291,7 @@
   composes: compactDisplayName from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
+
 .handle {
   composes: compactHandle from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }

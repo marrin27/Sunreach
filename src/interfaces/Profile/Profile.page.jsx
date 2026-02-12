@@ -9,7 +9,6 @@ import {
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
-import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
 import styles from "./Profile.module.css";
 import shared from "../../shared/styles/PageScaffold.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
@@ -19,6 +18,7 @@ import { PostMediaViewer } from "../../components/PostMediaViewer";
 import AsideSearch from "../../components/AsideSearch";
 import TagChip from "../../components/TagChip";
 import IconButton from "../../components/IconButton";
+import EntityHeaderActions from "../../components/EntityHeaderActions";
 import { MediaCropModal } from "../../components/MediaCropModal";
 import EntityEditorModal from "../../components/EntityEditorModal";
 import editorContentStyles from "../../shared/styles/EntityEditorPatterns.module.css";
@@ -1374,54 +1374,21 @@ useEffect(() => {
                             </button>
                           ) : (
                             <>
-                              <button
-                                type="button"
-                                className={styles.iconButton}
-                                aria-label="Activar notificaciones del perfil"
-                                title="Notificar nuevas publicaciones"
-                                onClick={handleToggleNotifications}
-                                data-active={notificationsEnabled}
-                              >
-                                <i
-                                  className={`fa-solid ${
-                                    notificationsEnabled ? "fa-bell" : "fa-bell-slash"
-                                  }`}
-                                  aria-hidden="true"
-                                ></i>
-                              </button>
-
-                              <button
-                                type="button"
-                                className={styles.followButton}
-                                onClick={handleToggleFollow}
-                                data-following={isFollowing}
-                                aria-label={
+                              <EntityHeaderActions
+                                notificationsEnabled={notificationsEnabled}
+                                onToggleNotifications={handleToggleNotifications}
+                                notificationsAriaLabel="Activar notificaciones del perfil"
+                                onOpenMenu={() => {}}
+                                menuAriaLabel="Abrir menú del perfil"
+                                primaryLabel={isFollowing ? "Siguiendo" : "Seguir"}
+                                onPrimaryAction={handleToggleFollow}
+                                primaryActive={isFollowing}
+                                primaryAriaLabel={
                                   isFollowing
                                     ? `Dejar de seguir a ${profileDisplayName}`
                                     : `Seguir a ${profileDisplayName}`
                                 }
-                              >
-                                {/* Etiqueta dinámica que muestra "Siguiendo" por defecto y "Dejar de seguir" al interactuar. */}
-                                <span
-                                  className={styles.followButtonLabelDefault}
-                                  aria-hidden="true"
-                                >
-                                  {isFollowing ? "Siguiendo" : "Seguir"}
-                                </span>
-                                {isFollowing ? (
-                                  <span
-                                    className={styles.followButtonLabelHover}
-                                    aria-hidden="true"
-                                  >
-                                    Dejar de seguir
-                                  </span>
-                                ) : null}
-                                <span className={avatarIndicatorStyles.visuallyHidden}>
-                                  {isFollowing
-                                    ? `Dejar de seguir a ${profileDisplayName}`
-                                    : `Seguir a ${profileDisplayName}`}
-                                </span>
-                              </button>
+                              />
                             </>
                           )}
                         </div>
