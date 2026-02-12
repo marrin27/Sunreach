@@ -292,17 +292,6 @@
 }
 
 
-.forumRoleBadge {
-  display: inline-flex;
-  align-items: center;
-  border: 1px solid rgba(37, 99, 235, 0.38);
-  border-radius: 999px;
-  padding: 1px 8px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #2563eb;
-  text-transform: capitalize;
-}
 .handle {
   composes: compactHandle from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }

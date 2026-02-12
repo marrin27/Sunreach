@@ -14,6 +14,7 @@ import { NavigationSidebar } from "../../components/NavigationSidebar";
 import AsideSearch from "../../components/AsideSearch";
 import { TrendPanel } from "../../components/TrendPanel";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
+import TagChip from "../../components/TagChip";
 import { PostList } from "../../components/PostList";
 import EntityFilterBar from "../../components/EntityFilterBar";
 import EntityEditorModal from "../../components/EntityEditorModal";
@@ -570,7 +571,7 @@ export default function ForosPage({
                 <div className={styles.forumTitleBlock}>
                   <div className={styles.forumTitleRow}>
                     <h3 className={styles.forumTitle}>{forum.title}</h3>
-                    {roleLabel ? <span className={styles.forumRoleChip}>{roleLabel}</span> : null}
+                    {roleLabel ? <TagChip label={roleLabel} variant="static" className={styles.forumRoleChip} /> : null}
                   </div>
                   <div className={styles.forumMembersRow}>
                     <p className={styles.forumMeta}>{formatNumber(forum.memberCount)} miembros</p>

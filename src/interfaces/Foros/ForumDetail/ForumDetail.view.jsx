@@ -3,6 +3,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./ForumDetail.module.css";
 import { IconButton } from "../../../components/IconButton";
 import { TabsNav } from "../../../components/TabsNav";
+import TagChip from "../../../components/TagChip";
+import EntityHeaderActions from "../../../components/EntityHeaderActions";
 import { OpinionList } from "../../../components/OpinionList";
 import { OpinionDetailPanel } from "../../../components/OpinionDetailPanel";
 import { PostList } from "../../../components/PostList";
@@ -241,41 +243,28 @@ export default function ForumDetailView({
           />
           <div className={styles.headerMeta}>
             <span className={styles.headerTitle}>{forum.title}</span>
-            {currentMemberRole ? <span className={styles.headerRoleChip}>{currentMemberRole}</span> : null}
+            {currentMemberRole ? (
+              <TagChip label={currentMemberRole} variant="static" className={styles.headerRoleChip} />
+            ) : null}
           </div>
-          <div className={styles.headerActions}>
-            <button
-              type="button"
-              className={styles.membershipButton}
-              onClick={() => onToggleMembership?.(forum.id)}
-            >
-              {isCurrentUserMember ? "Abandonar" : "Unirme"}
-            </button>
-            <button
-              type="button"
-              className={styles.headerIconButton}
-              aria-label="Activar notificaciones del foro"
-              onClick={() => setNotificationsEnabled((current) => !current)}
-              data-active={notificationsEnabled ? "true" : "false"}
-            >
-              <i className={`fa-solid ${notificationsEnabled ? "fa-bell" : "fa-bell-slash"}`} aria-hidden="true"></i>
-            </button>
-            <div className={styles.headerMenuWrap}>
-              <button
-                type="button"
-                className={styles.headerIconButton}
-                aria-label="Opciones del foro"
-                onClick={() => setIsForumMenuOpen((current) => !current)}
-              >
-                <i className="fa-solid fa-ellipsis" aria-hidden="true"></i>
-              </button>
-              {isForumMenuOpen ? (
-                <div className={styles.headerMenu} role="menu">
-                  <button type="button" role="menuitem" className={styles.headerMenuItem}>Compartir foro</button>
-                  <button type="button" role="menuitem" className={styles.headerMenuItem}>Silenciar foro</button>
-                </div>
-              ) : null}
-            </div>
+          <div className={styles.headerActionsWrap}>
+            <EntityHeaderActions
+              notificationsEnabled={notificationsEnabled}
+              onToggleNotifications={() => setNotificationsEnabled((current) => !current)}
+              notificationsAriaLabel="Activar notificaciones del foro"
+              onOpenMenu={() => setIsForumMenuOpen((current) => !current)}
+              menuAriaLabel="Opciones del foro"
+              primaryLabel={isCurrentUserMember ? "Abandonar" : "Unirme"}
+              onPrimaryAction={() => onToggleMembership?.(forum.id)}
+              primaryActive={isCurrentUserMember}
+              primaryAriaLabel={isCurrentUserMember ? "Abandonar foro" : "Unirme al foro"}
+            />
+            {isForumMenuOpen ? (
+              <div className={styles.headerMenu} role="menu">
+                <button type="button" role="menuitem" className={styles.headerMenuItem}>Compartir foro</button>
+                <button type="button" role="menuitem" className={styles.headerMenuItem}>Silenciar foro</button>
+              </div>
+            ) : null}
           </div>
         </div>
       </header>
@@ -283,6 +272,10 @@ export default function ForumDetailView({
         <img src={forum.bannerUrl} alt={forum.bannerAlt ?? ""} loading="lazy" />
       </div>
       <div className={styles.detailBody}>
+        <div className={styles.detailIdentityRow}>
+          <h1 className={styles.detailName}>{forum.title}</h1>
+          <span className={styles.detailHandle}>/{forum.id}</span>
+        </div>
         <p className={styles.detailDescription}>{forum.description}</p>
         <div className={styles.detailStats}>
           <span>
