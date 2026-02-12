@@ -571,7 +571,7 @@ export default function ForosPage({
                 <div className={styles.forumTitleBlock}>
                   <div className={styles.forumTitleRow}>
                     <h3 className={styles.forumTitle}>{forum.title}</h3>
-                    {roleLabel ? <TagChip label={roleLabel} variant="static" className={styles.forumRoleChip} /> : null}
+                    {roleLabel ? <TagChip label={roleLabel} variant="static" /> : null}
                   </div>
                   <div className={styles.forumMembersRow}>
                     <p className={styles.forumMeta}>{formatNumber(forum.memberCount)} miembros</p>

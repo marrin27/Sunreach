@@ -18,7 +18,7 @@ import { PostMediaViewer } from "../../components/PostMediaViewer";
 import AsideSearch from "../../components/AsideSearch";
 import TagChip from "../../components/TagChip";
 import IconButton from "../../components/IconButton";
-import EntityHeaderActions from "../../components/EntityHeaderActions";
+import ProfileActionGroup from "../../components/ProfileActionGroup";
 import { MediaCropModal } from "../../components/MediaCropModal";
 import EntityEditorModal from "../../components/EntityEditorModal";
 import editorContentStyles from "../../shared/styles/EntityEditorPatterns.module.css";
@@ -1374,7 +1374,7 @@ useEffect(() => {
                             </button>
                           ) : (
                             <>
-                              <EntityHeaderActions
+                              <ProfileActionGroup
                                 notificationsEnabled={notificationsEnabled}
                                 onToggleNotifications={handleToggleNotifications}
                                 notificationsAriaLabel="Activar notificaciones del perfil"

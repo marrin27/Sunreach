@@ -406,19 +406,6 @@
   min-width: 0;
 }
 
-.forumRoleChip {
-  display: inline-flex;
-  align-items: center;
-  border: 1px solid rgba(37, 99, 235, 0.38);
-  border-radius: 999px;
-  padding: 2px 8px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: #2563eb;
-  text-transform: capitalize;
-  flex-shrink: 0;
-}
-
 .forumTitle {
   margin: 0;
   font-size: 1.05rem;
