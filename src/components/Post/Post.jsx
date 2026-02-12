@@ -94,7 +94,15 @@ export default function Post({
   const isCurrentUserPost =
     normalizedPostHandle && normalizedPostHandle === normalizedCurrentHandle;
 
-  const isInteractive = typeof onSelect === "function";
+  const handlePrimarySelect =
+    typeof onSelect === "function"
+      ? onSelect
+      : typeof onOpenDiscussion === "function"
+      ? onOpenDiscussion
+      : typeof onEditPost === "function"
+      ? onEditPost
+      : null;
+  const isInteractive = typeof handlePrimarySelect === "function";
   const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
   const [showViewerComments, setShowViewerComments] = useState(false);
@@ -278,7 +286,7 @@ export default function Post({
 
   const handleClick = () => {
     if (isInteractive) {
-      onSelect(safePost);
+      handlePrimarySelect(safePost);
     }
   };
 
@@ -412,7 +420,7 @@ export default function Post({
       return;
     }
     if (typeof onSelect === "function") {
-      onSelect(safePost);
+      handlePrimarySelect(safePost);
     }
   };
 
@@ -549,7 +557,7 @@ export default function Post({
 
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      onSelect(safePost);
+      handlePrimarySelect(safePost);
     }
   };
 

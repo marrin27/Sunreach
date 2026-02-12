@@ -247,6 +247,10 @@ export default function ForosPage({
   const activeForum = useMemo(() => getForoById(activeForumId), [activeForumId]);
   const activeForumOpinionItems = getForoOpinionItems(activeForumId);
   const activeForumNews = getForoNewsItems(activeForumId);
+  const activeForumRules = useMemo(
+    () => (Array.isArray(activeForum?.rules) ? activeForum.rules.slice(0, 10) : []),
+    [activeForum?.rules]
+  );
 
   useEffect(() => {
     if (activeForumId && !activeForum) {
@@ -736,7 +740,10 @@ export default function ForosPage({
                               }
                               actionLabel="Foros"
                               actionIcon="fa-solid fa-comments"
-                              onAction={() => setActiveForumFeedId(null)}
+                              onAction={() => {
+                                setActiveForumFeedId(null);
+                                handleSelectTab("mis-foros");
+                              }}
                               emptyLabel="Aún no perteneces a foros."
                               mediaVariant="banner"
                             />
@@ -782,6 +789,18 @@ export default function ForosPage({
           >
             <div className={threeColumnStyles.threeColumnAsideInner} data-aside-inner>
               <AsideSearch onSubmit={handleAsideSearchSubmit} />
+              {activeForumRules.length ? (
+                <section className={styles.forumRulesCard} aria-label="Normas del foro">
+                  <div className={styles.forumRulesCardHeader}>
+                    <h2 className={styles.forumRulesCardTitle}>Normas</h2>
+                  </div>
+                  <ol className={styles.forumRulesList}>
+                    {activeForumRules.map((rule, index) => (
+                      <li key={`${activeForum.id}-aside-rule-${index}`}>{rule}</li>
+                    ))}
+                  </ol>
+                </section>
+              ) : null}
               <TrendPanel title="Tendencias" items={topExploreTrends} />
               <FeaturedSourcesPanel
                 title="Fuentes destacadas"
