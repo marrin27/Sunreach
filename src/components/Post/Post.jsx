@@ -73,6 +73,8 @@ export default function Post({
   mediaViewerProps,
   allowDiscussion = true,
   replyModalProps = {},
+  onReportToForum,
+  canModerateForumContent = false,
 }) {
   const hasPost = Boolean(post);
   const safePost = post ?? {};
@@ -613,6 +615,33 @@ export default function Post({
               <i className="fa-solid fa-flag menuIcon" aria-hidden="true" />
               Denunciar / reportar noticia
             </button>
+
+            {typeof onReportToForum === "function" ? (
+              <button
+                type="button"
+                className={styles.postContextMenuItem}
+                role="menuitem"
+                onClick={() => {
+                  onReportToForum(safePost);
+                  setIsPostMenuOpen(false);
+                }}
+              >
+                <i className="fa-solid fa-triangle-exclamation menuIcon" aria-hidden="true" />
+                Avisar infracción de normas del foro
+              </button>
+            ) : null}
+
+            {canModerateForumContent ? (
+              <button
+                type="button"
+                className={styles.postContextMenuItem}
+                role="menuitem"
+                onClick={() => setIsPostMenuOpen(false)}
+              >
+                <i className="fa-solid fa-gavel menuIcon" aria-hidden="true" />
+                Aplicar medida de moderación
+              </button>
+            ) : null}
 
             <button
               type="button"

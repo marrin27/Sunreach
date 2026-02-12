@@ -35,6 +35,12 @@ import {
   canCreateOrJoinMoreForums,
   toggleForumMembership,
   createForum,
+  getForumRoleForHandle,
+  setForumMemberRole,
+  transferForumAdmin,
+  moderateForumMember,
+  getForoCommunicationItems,
+  publishForoCommunication,
 } from "./Foros.data";
 import { LIMITS } from "../../shared/config/constants";
 import {
@@ -247,6 +253,8 @@ export default function ForosPage({
   const activeForum = useMemo(() => getForoById(activeForumId), [activeForumId]);
   const activeForumOpinionItems = getForoOpinionItems(activeForumId);
   const activeForumNews = getForoNewsItems(activeForumId);
+  const activeForumCommunications = getForoCommunicationItems(activeForumId);
+  const currentForumRole = getForumRoleForHandle(activeForumId, currentUserHandle);
   const activeForumRules = useMemo(
     () => (Array.isArray(activeForum?.rules) ? activeForum.rules.slice(0, 10) : []),
     [activeForum?.rules]
@@ -353,6 +361,56 @@ export default function ForosPage({
     if (result?.success) {
       setForumContentVersion((current) => current + 1);
       setForumLimitNotice("");
+    }
+    return result;
+  }, [currentUserHandle]);
+
+  const handleUpdateMemberRole = useCallback(({ forumId, targetHandle, nextRole }) => {
+    const result = setForumMemberRole({
+      forumId,
+      actorHandle: currentUserHandle,
+      targetHandle,
+      nextRole,
+    });
+    if (result?.success) {
+      setForumContentVersion((current) => current + 1);
+    }
+    return result;
+  }, [currentUserHandle]);
+
+  const handleTransferAdmin = useCallback(({ forumId, targetHandle }) => {
+    const result = transferForumAdmin({
+      forumId,
+      actorHandle: currentUserHandle,
+      targetHandle,
+    });
+    if (result?.success) {
+      setForumContentVersion((current) => current + 1);
+    }
+    return result;
+  }, [currentUserHandle]);
+
+  const handleModerateMember = useCallback(({ forumId, targetHandle, action }) => {
+    const result = moderateForumMember({
+      forumId,
+      actorHandle: currentUserHandle,
+      targetHandle,
+      action,
+    });
+    if (result?.success) {
+      setForumContentVersion((current) => current + 1);
+    }
+    return result;
+  }, [currentUserHandle]);
+
+  const handlePublishCommunication = useCallback((forumId) => {
+    const result = publishForoCommunication({
+      forumId,
+      actorHandle: currentUserHandle,
+      context: "Comunicación interna del equipo de moderación.",
+    });
+    if (result) {
+      setForumContentVersion((current) => current + 1);
     }
     return result;
   }, [currentUserHandle]);
@@ -635,6 +693,8 @@ export default function ForosPage({
                     forum={activeForum}
                     opinionItems={activeForumOpinionItems}
                     newsItems={activeForumNews}
+                    communicationItems={activeForumCommunications}
+                    currentUserForumRole={currentForumRole}
                     onBack={handleCloseForumDetail}
                     onOpenProfile={handleOpenProfile}
                     selectedOpinionId={selectedOpinionId}
@@ -645,6 +705,10 @@ export default function ForosPage({
                     onCloseNewsDetail={handleCloseNewsDetail}
                     visibilityRootRef={scrollContainerRef}
                     onToggleMembership={handleToggleForumMembership}
+                    onPublishCommunication={handlePublishCommunication}
+                    onUpdateMemberRole={handleUpdateMemberRole}
+                    onTransferAdmin={handleTransferAdmin}
+                    onModerateMember={handleModerateMember}
                   />
                 ) : (
                   <>

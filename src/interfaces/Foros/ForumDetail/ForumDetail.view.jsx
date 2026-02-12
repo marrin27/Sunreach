@@ -10,6 +10,7 @@ import { OpinionDetailPanel } from "../../../components/OpinionDetailPanel";
 import { PostList } from "../../../components/PostList";
 import { PostDetailPanel } from "../../../components/PostDetailPanel";
 import { FORUM_DETAIL_TABS } from "./ForumDetail.data";
+import { FORUM_ROLE, reportForumContent } from "../Foros.data";
 import { formatAbsoluteTime, formatNumber } from "../../../shared/utils/date";
 import {
   CURRENT_PROFILE_HANDLE,
@@ -20,6 +21,8 @@ export default function ForumDetailView({
   forum,
   opinionItems = [],
   newsItems = [],
+  communicationItems = [],
+  currentUserForumRole = null,
   onBack,
   onOpenProfile,
   selectedOpinionId,
@@ -31,10 +34,15 @@ export default function ForumDetailView({
   visibilityRootRef,
   initialActiveTab = "opiniones",
   onToggleMembership,
+  onPublishCommunication,
+  onUpdateMemberRole,
+  onTransferAdmin,
+  onModerateMember,
 }) {
   const [activeTab, setActiveTab] = useState(initialActiveTab);
   const [selectedNewsPostId, setSelectedNewsPostId] = useState(null);
   const [selectedOpinionItemId, setSelectedOpinionItemId] = useState(null);
+  const [selectedCommunicationItemId, setSelectedCommunicationItemId] = useState(null);
 
   const [notificationsEnabled, setNotificationsEnabled] = useState(false);
   const [isForumMenuOpen, setIsForumMenuOpen] = useState(false);
@@ -49,6 +57,7 @@ export default function ForumDetailView({
 
     setActiveTab(initialActiveTab ?? "opiniones");
     setSelectedOpinionItemId(null);
+    setSelectedCommunicationItemId(null);
     prevForumRef.current = forumId;
   }, [forum?.id, initialActiveTab]);
 
@@ -68,9 +77,19 @@ export default function ForumDetailView({
     [opinionItems, selectedOpinionItemId]
   );
 
+  const selectedCommunicationItem = useMemo(
+    () => communicationItems.find((entry) => entry.id === selectedCommunicationItemId) ?? null,
+    [communicationItems, selectedCommunicationItemId]
+  );
+
+  const communicationOpinions = useMemo(
+    () => communicationItems.flatMap((item) => item.opinions ?? []),
+    [communicationItems]
+  );
+
   const selectedOpinion = useMemo(
-    () => opinions.find((entry) => entry.id === selectedOpinionId) ?? null,
-    [opinions, selectedOpinionId]
+    () => [...opinions, ...communicationOpinions].find((entry) => entry.id === selectedOpinionId) ?? null,
+    [opinions, communicationOpinions, selectedOpinionId]
   );
 
   const selectedNews = useMemo(
@@ -90,16 +109,23 @@ export default function ForumDetailView({
     );
   }, [forum?.members]);
 
+  const currentMemberRole = currentUserForumRole ?? forum?.members?.find((member) =>
+    normalizeProfileHandle(member.handle) === normalizeProfileHandle(CURRENT_PROFILE_HANDLE)
+  )?.role;
+  const canManageForum = currentMemberRole === FORUM_ROLE.ADMIN;
+  const canModerateForum =
+    currentMemberRole === FORUM_ROLE.ADMIN || currentMemberRole === FORUM_ROLE.MODERATOR;
+
   useEffect(() => {
     if (!selectedOpinionId) {
       return;
     }
 
-    const stillExists = opinions.some((entry) => entry.id === selectedOpinionId);
+    const stillExists = [...opinions, ...communicationOpinions].some((entry) => entry.id === selectedOpinionId);
     if (!stillExists) {
       onCloseOpinionDetail?.();
     }
-  }, [opinions, onCloseOpinionDetail, selectedOpinionId]);
+  }, [communicationOpinions, opinions, onCloseOpinionDetail, selectedOpinionId]);
 
   useEffect(() => {
     if (!selectedNewsId) {
@@ -175,6 +201,10 @@ export default function ForumDetailView({
               posts={selectedNews.posts}
               onOpenProfile={onOpenProfile}
               onSelect={(post) => setSelectedNewsPostId(post.id)}
+              onReportToForum={(post) =>
+                reportForumContent({ forumId: forum.id, contentId: post.id, contentType: "noticia" })
+              }
+              canModerateForumContent={canModerateForum}
             />
           )}
         </div>
@@ -211,8 +241,48 @@ export default function ForumDetailView({
               opinions={selectedOpinionItem.opinions}
               onSelect={onSelectOpinion}
               onOpenProfile={onOpenProfile}
+              onReportToForum={(opinion) =>
+                reportForumContent({ forumId: forum.id, contentId: opinion.id, contentType: "opinion" })
+              }
+              canModerateForumContent={canModerateForum}
             />
           )}
+        </div>
+      </section>
+    );
+  }
+
+
+  if (selectedCommunicationItem) {
+    return (
+      <section
+        className={styles.newsDetailPanel}
+        aria-label={`Comunicaciones agrupadas: ${selectedCommunicationItem.title}`}
+      >
+        <header className={styles.newsDetailHeader}>
+          <IconButton
+            className={styles.newsBackButton}
+            icon="fa-solid fa-arrow-left"
+            label="Volver a comunicaciones"
+            onClick={() => setSelectedCommunicationItemId(null)}
+          />
+          <div className={styles.newsDetailMeta}>
+            <h1 className={styles.newsDetailTitle}>{selectedCommunicationItem.title}</h1>
+            <p className={styles.newsDetailCount}>
+              {formatNumber(selectedCommunicationItem.opinionCount)} comunicaciones
+            </p>
+          </div>
+        </header>
+        <div className={styles.newsDetailPosts}>
+          <OpinionList
+            opinions={selectedCommunicationItem.opinions}
+            onSelect={onSelectOpinion}
+            onOpenProfile={onOpenProfile}
+            onReportToForum={(opinion) =>
+              reportForumContent({ forumId: forum.id, contentId: opinion.id, contentType: "opinion" })
+            }
+            canModerateForumContent={canModerateForum}
+          />
         </div>
       </section>
     );
@@ -223,10 +293,6 @@ export default function ForumDetailView({
   }
 
   const membersPreview = forum.members.slice(0, 5);
-  const currentMemberRole = forum.members.find((member) =>
-    normalizeProfileHandle(member.handle) === normalizeProfileHandle(CURRENT_PROFILE_HANDLE)
-  )?.role;
-
   return (
     <div className={styles.detailScroll}>
       <header className={styles.detailHeaderBar}>
@@ -288,6 +354,11 @@ export default function ForumDetailView({
                   <button type="button" role="menuitem" className={styles.headerMenuItem}>
                     Silenciar foro
                   </button>
+                  {canManageForum ? (
+                    <button type="button" role="menuitem" className={styles.headerMenuItem}>
+                      Editar foro
+                    </button>
+                  ) : null}
                 </div>
               ) : null}
             </div>
@@ -333,6 +404,18 @@ export default function ForumDetailView({
         activeTab={activeTab}
         onTabChange={(tabId) => setActiveTab(tabId)}
       />
+
+      {activeTab === "comunicaciones" && canModerateForum ? (
+        <div className={styles.communicationActions}>
+          <button
+            type="button"
+            className={styles.publishCommunicationButton}
+            onClick={() => onPublishCommunication?.(forum.id)}
+          >
+            Publicar comunicación
+          </button>
+        </div>
+      ) : null}
 
       <div className={styles.detailPanel}>
         {activeTab === "opiniones" ? (
@@ -381,6 +464,25 @@ export default function ForumDetailView({
               );
             })}
           </ul>
+        ) : activeTab === "comunicaciones" ? (
+          <ul className={styles.newsList}>
+            {communicationItems.map((item) => (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  className={styles.newsItemButton}
+                  onClick={() => setSelectedCommunicationItemId(item.id)}
+                >
+                  <div className={styles.newsItem}>
+                    <span className={styles.newsTitle}>{item.title}</span>
+                    <span className={styles.newsCount}>
+                      {formatNumber(item.opinionCount)} comunicaciones · {item.relativeDateLabel}
+                    </span>
+                  </div>
+                </button>
+              </li>
+            ))}
+          </ul>
         ) : (
           <div className={styles.memberGrid}>
             {forum.members.map((member) => (
@@ -404,6 +506,73 @@ export default function ForumDetailView({
                   <span className={styles.memberName}>{member.profile?.displayName}</span>
                   <span className={styles.memberRole}>{member.role}</span>
                   <span className={styles.memberHandle}>{member.profile?.handle}</span>
+                  {canManageForum && member.role !== FORUM_ROLE.ADMIN ? (
+                    <div className={styles.memberRoleActions}>
+                      <button
+                        type="button"
+                        className={styles.memberActionButton}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          onUpdateMemberRole?.({
+                            forumId: forum.id,
+                            targetHandle: member.handle,
+                            nextRole:
+                              member.role === FORUM_ROLE.MODERATOR
+                                ? FORUM_ROLE.MEMBER
+                                : FORUM_ROLE.MODERATOR,
+                          });
+                        }}
+                      >
+                        {member.role === FORUM_ROLE.MODERATOR
+                          ? "Quitar moderador"
+                          : "Nombrar moderador"}
+                      </button>
+                      {member.role === FORUM_ROLE.MODERATOR ? (
+                        <button
+                          type="button"
+                          className={styles.memberActionButton}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            onTransferAdmin?.({ forumId: forum.id, targetHandle: member.handle });
+                          }}
+                        >
+                          Nombrar admin
+                        </button>
+                      ) : null}
+                    </div>
+                  ) : null}
+                  {canModerateForum && member.role !== FORUM_ROLE.ADMIN ? (
+                    <div className={styles.memberModerationActions}>
+                      <button
+                        type="button"
+                        className={styles.memberActionButton}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          onModerateMember?.({
+                            forumId: forum.id,
+                            targetHandle: member.handle,
+                            action: "expel",
+                          });
+                        }}
+                      >
+                        Expulsar
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.memberActionButton}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          onModerateMember?.({
+                            forumId: forum.id,
+                            targetHandle: member.handle,
+                            action: "ban",
+                          });
+                        }}
+                      >
+                        Banear
+                      </button>
+                    </div>
+                  ) : null}
                 </div>
               </button>
             ))}
