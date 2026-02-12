@@ -251,6 +251,8 @@ export default function ForumDetailView({
       </div>
       <div className={styles.detailBody}>
         <div className={styles.detailTopRow}>
+
+        <div className={styles.entityProfile}>
           <div className={styles.headerActionsWrap}>
             <ProfileActionGroup
               notificationsEnabled={notificationsEnabled}
@@ -265,11 +267,16 @@ export default function ForumDetailView({
             />
             {isForumMenuOpen ? (
               <div className={styles.headerMenu} role="menu">
-                <button type="button" role="menuitem" className={styles.headerMenuItem}>Compartir foro</button>
-                <button type="button" role="menuitem" className={styles.headerMenuItem}>Silenciar foro</button>
+                <button type="button" role="menuitem" className={styles.headerMenuItem}>
+                  Compartir foro
+                </button>
+                <button type="button" role="menuitem" className={styles.headerMenuItem}>
+                  Silenciar foro
+                </button>
               </div>
             ) : null}
           </div>
+        </div>
           {currentMemberRole ? <TagChip label={currentMemberRole} variant="static" /> : null}
         </div>
         <div className={styles.detailIdentityRow}>

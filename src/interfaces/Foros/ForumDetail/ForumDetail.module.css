@@ -105,15 +105,16 @@
 
 .detailName {
   margin: 0;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--secondary-color);
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  font-weight: 800;
+  color: #0f172a;
 }
 
 .detailDescription {
   margin: 0;
-  font-size: 0.95rem;
-  color: rgba(15, 23, 42, 0.7);
+  font-size: 1rem;
+  line-height: 1.68;
+  color: #0f172a;
 }
 
 .detailStats {
@@ -133,19 +134,27 @@
   margin: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 18px;
-  color: var(--muted-text);
-  font-size: 0.9rem;
+  gap: 0px 24px;
+  color: var(--muted-text, #657786);
+  font-size: 0.92rem;
 }
 
 .detailMetaInfoItem {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  padding-top: 2px;
 }
 
 .detailMetaInfoItem i {
   color: rgba(15, 23, 42, 0.55);
+}
+
+
+/* Acciones del foro (unirse/notificaciones/menú) en la esquina inferior derecha del panel de info */
+.entityProfile {
+  align-self: flex-end;
+  margin-top: 4px;
 }
 
 .memberAvatars {
