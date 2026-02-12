@@ -541,7 +541,7 @@ export default function ForumDetailView({
                       ) : null}
                     </div>
                   ) : null}
-                  {canModerateForum && member.role !== FORUM_ROLE.ADMIN ? (
+                  {canModerateForum && (member.role !== FORUM_ROLE.ADMIN || member.role !== FORUM_ROLE.MODERATOR) ? (
                     <div className={styles.memberModerationActions}>
                       <button
                         type="button"
