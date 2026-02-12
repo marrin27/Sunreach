@@ -99,6 +99,7 @@ export default function OpinionCard({
       ? `Formato: ${opinionFormatLabel}`
       : "";
   const relativeTimeLabel = formatPostRelativeTimeLabel(opinion.postedAt);
+  const authorForumRole = opinion.authorForumRole ?? null;
   const primaryMedia = mediaItems[0]
     ? {
         ...mediaItems[0],
@@ -340,6 +341,7 @@ export default function OpinionCard({
         <div className={styles.meta}>
           <div className={styles.metaRowPrimary}>
             <span className={styles.displayName}>{displayName}</span>
+            {authorForumRole ? <span className={styles.forumRoleBadge}>{authorForumRole}</span> : null}
             <span className={styles.handle}>{handle}</span>
             <span className={styles.time}>· {relativeTimeLabel}</span>
           </div>
