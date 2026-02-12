@@ -613,7 +613,7 @@ export const moderateForumMember = ({ forumId, actorHandle = CURRENT_PROFILE_HAN
   if (!forum || !normalizedTarget || ![FORUM_ROLE.ADMIN, FORUM_ROLE.MODERATOR].includes(actorRole)) {
     return { success: false, reason: "forbidden" };
   }
-  if (!targetRole || targetRole === FORUM_ROLE.ADMIN) {
+  if (!targetRole || targetRole === FORUM_ROLE.ADMIN || actorRole === targetRole || (actorRole === FORUM_ROLE.MODERATOR && targetRole === FORUM_ROLE.MODERATOR)) {
     return { success: false, reason: "invalid-target" };
   }
 
