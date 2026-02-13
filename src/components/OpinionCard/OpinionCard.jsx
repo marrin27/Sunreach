@@ -1,4 +1,4 @@
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import styles from "./OpinionCard.module.css";
 import { formatPostRelativeTimeLabel } from "../../shared/utils/date";
@@ -17,11 +17,14 @@ import {
   subscribeToPollState,
   updatePollState,
 } from "../../shared/utils/polls";
+import { POST_SECONDARY_MENU_ITEMS } from "../../shared/constants/postSecondaryMenu";
 
 export default function OpinionCard({
   opinion,
   onSelect,
   onOpenProfile,
+  onReportToForum,
+  canModerateForumContent = false,
   className = "",
 }) {
   const mediaItems = useMemo(
@@ -51,6 +54,8 @@ export default function OpinionCard({
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
   const [showViewerComments, setShowViewerComments] = useState(false);
   const [mediaPlaybackState, setMediaPlaybackState] = useState({});
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuRef = useRef(null);
   const opinionId = opinion?.id ?? "opinion";
   const buildMediaItems = useMemo(
     () =>
@@ -77,6 +82,21 @@ export default function OpinionCard({
   );
   const selectedPollOptions = pollState.selectedOptions ?? [];
   const pollVoteState = pollState.voteState ?? {};
+
+  useEffect(() => {
+    if (!isMenuOpen) {
+      return undefined;
+    }
+
+    const handleOutside = (event) => {
+      if (menuRef.current && !menuRef.current.contains(event.target)) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, [isMenuOpen]);
 
   if (!opinion) {
     return null;
@@ -276,6 +296,7 @@ export default function OpinionCard({
     event?.stopPropagation();
   };
 
+
   const cardClassName = [
     styles.opinionCard,
     isInteractive ? styles.opinionCardInteractive : "",
@@ -313,6 +334,67 @@ export default function OpinionCard({
       tabIndex={isInteractive ? 0 : undefined}
     >
       <header className={styles.header}>
+        <div className={styles.opinionMenuWrapper} ref={menuRef} onClick={(event) => event.stopPropagation()}>
+          <button
+            type="button"
+            className={styles.opinionMenuButton}
+            aria-label="Opciones de la opinión"
+            onClick={() => setIsMenuOpen((current) => !current)}
+          >
+            <i className="fa-solid fa-ellipsis-vertical" aria-hidden="true" />
+          </button>
+          {isMenuOpen ? (
+            <div className={styles.opinionContextMenu} role="menu">
+              <button
+                type="button"
+                className={styles.opinionContextMenuItem}
+                role="menuitem"
+                onClick={() => {
+                  onReportToForum?.();
+                  setIsMenuOpen(false);
+                }}
+              >
+                <i className="fa-solid fa-triangle-exclamation menuIcon" aria-hidden="true" />
+                Avisar infracción de normas del foro
+              </button>
+              {canModerateForumContent ? (
+                <button
+                  type="button"
+                  className={styles.opinionContextMenuItem}
+                  role="menuitem"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  <i className="fa-solid fa-gavel menuIcon" aria-hidden="true" />
+                  Aplicar medida de moderación
+                </button>
+              ) : null}
+
+              {POST_SECONDARY_MENU_ITEMS.map((item) => {
+                if (item.type === "divider") {
+                  return <div key={item.id} className={styles.opinionContextMenuDivider} role="separator" />;
+                }
+
+                const resolvedLabel =
+                  item.id === "suscribirse-autor"
+                    ? `Suscribirse a ${displayName ?? (handle ? `@${handle}` : "usuario")}`
+                    : item.label;
+
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={styles.opinionContextMenuItem}
+                    role="menuitem"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    <i className={`${item.icon} menuIcon`} aria-hidden="true" />
+                    {resolvedLabel}
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
+        </div>
         <button
           type="button"
           className={styles.avatarButton}

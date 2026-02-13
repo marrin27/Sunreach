@@ -89,13 +89,18 @@
   gap: 12px;
 }
 
-.detailTopRow {
+.infoPanel {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
   gap: 12px;
 }
 
+.detailTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+}
 
 .detailIdentityRow {
   display: flex;
@@ -134,7 +139,7 @@
   margin: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0px 24px;
+  gap: 0 20px;
   color: var(--muted-text, #657786);
   font-size: 0.92rem;
 }
@@ -152,9 +157,18 @@
 
 
 /* Acciones del foro (unirse/notificaciones/menú) en la esquina inferior derecha del panel de info */
+.memberSummaryRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .entityProfile {
-  align-self: flex-end;
-  margin-top: 4px;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0;
+  margin-left: auto;
 }
 
 .memberAvatars {
@@ -162,6 +176,18 @@
   align-items: center;
   gap: 0;
   padding-left: 4px;
+}
+
+.memberCountInline {
+  margin-left: 12px;
+  color: var(--muted-text);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.memberCountInline strong {
+  color: var(--secondary-color);
+  font-weight: 700;
 }
 
 .memberAvatarButton {
@@ -367,6 +393,10 @@
     padding-left: 0;
     padding-right: 0;
   }
+
+  .memberSummaryRow {
+    align-items: flex-start;
+  }
 }
 
 
@@ -381,27 +411,45 @@
   font-size: 0.92rem;
 }
 
-.rulesSection {
+
+.communicationActions {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding-top: 4px;
+  justify-content: flex-end;
+  padding: 8px 20px 0;
 }
 
-.rulesTitle {
-  margin: 0;
-  font-size: 1rem;
+.publishCommunicationButton {
+  border: 1px solid rgba(37, 99, 235, 0.3);
+  background: rgba(37, 99, 235, 0.08);
+  color: #1d4ed8;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
   font-weight: 700;
-  color: var(--secondary-color);
+  cursor: pointer;
 }
 
-.rulesList {
-  margin: 0;
-  padding-left: 22px;
+.memberRoleActions,
+.memberModerationActions {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: 8px;
+  margin-top: 6px;
+}
+
+.memberActionButton {
+  border: 1px solid var(--border-color);
+  background: #fff;
   color: var(--secondary-color);
-  font-size: 0.92rem;
-  line-height: 1.45;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.memberActionButton:hover,
+.memberActionButton:focus-visible {
+  background: rgba(15, 23, 42, 0.05);
+  outline: none;
 }

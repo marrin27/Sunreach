@@ -16,6 +16,7 @@ import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import ReplyModal from "../ReplyModal/ReplyModal";
 import useModalState from "../../shared/hooks/useModalState";
 import ConfirmationDialog from "../ConfirmationDialog";
+import { POST_SECONDARY_MENU_ITEMS } from "../../shared/constants/postSecondaryMenu";
 
 // Genera un avatar determinista basado en el identificador del perfil cuando no
 // existe una imagen asociada en los datos simulados.
@@ -73,6 +74,8 @@ export default function Post({
   mediaViewerProps,
   allowDiscussion = true,
   replyModalProps = {},
+  onReportToForum,
+  canModerateForumContent = false,
 }) {
   const hasPost = Boolean(post);
   const safePost = post ?? {};
@@ -94,7 +97,15 @@ export default function Post({
   const isCurrentUserPost =
     normalizedPostHandle && normalizedPostHandle === normalizedCurrentHandle;
 
-  const isInteractive = typeof onSelect === "function";
+  const handlePrimarySelect =
+    typeof onSelect === "function"
+      ? onSelect
+      : typeof onOpenDiscussion === "function"
+      ? onOpenDiscussion
+      : typeof onEditPost === "function"
+      ? onEditPost
+      : null;
+  const isInteractive = typeof handlePrimarySelect === "function";
   const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
   const [showViewerComments, setShowViewerComments] = useState(false);
@@ -278,7 +289,7 @@ export default function Post({
 
   const handleClick = () => {
     if (isInteractive) {
-      onSelect(safePost);
+      handlePrimarySelect(safePost);
     }
   };
 
@@ -412,7 +423,7 @@ export default function Post({
       return;
     }
     if (typeof onSelect === "function") {
-      onSelect(safePost);
+      handlePrimarySelect(safePost);
     }
   };
 
@@ -549,7 +560,7 @@ export default function Post({
 
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      onSelect(safePost);
+      handlePrimarySelect(safePost);
     }
   };
 
@@ -606,77 +617,57 @@ export default function Post({
               Denunciar / reportar noticia
             </button>
 
-            <button
-              type="button"
-              className={styles.postContextMenuItem}
-              role="menuitem"
-              onClick={() => setIsPostMenuOpen(false)}
-            >
-              <i className="fa-solid fa-bell-slash menuIcon" aria-hidden="true" />
-              Silenciar noticia
-            </button>
+            {typeof onReportToForum === "function" ? (
+              <button
+                type="button"
+                className={styles.postContextMenuItem}
+                role="menuitem"
+                onClick={() => {
+                  onReportToForum(safePost);
+                  setIsPostMenuOpen(false);
+                }}
+              >
+                <i className="fa-solid fa-triangle-exclamation menuIcon" aria-hidden="true" />
+                Avisar infracción de normas del foro
+              </button>
+            ) : null}
 
-            <button
-              type="button"
-              className={styles.postContextMenuItem}
-              role="menuitem"
-              onClick={() => setIsPostMenuOpen(false)}
-            >
-              <i className="fa-solid fa-eye-slash menuIcon" aria-hidden="true" />
-              No mostrar más esta noticia
-            </button>
+            {canModerateForumContent ? (
+              <button
+                type="button"
+                className={styles.postContextMenuItem}
+                role="menuitem"
+                onClick={() => setIsPostMenuOpen(false)}
+              >
+                <i className="fa-solid fa-gavel menuIcon" aria-hidden="true" />
+                Aplicar medida de moderación
+              </button>
+            ) : null}
 
-            <div className={styles.postContextMenuDivider} role="separator" />
+            {POST_SECONDARY_MENU_ITEMS.map((item) => {
+              if (item.type === "divider") {
+                return <div key={item.id} className={styles.postContextMenuDivider} role="separator" />;
+              }
 
-            <button
-              type="button"
-              className={styles.postContextMenuItem}
-              role="menuitem"
-              onClick={() => setIsPostMenuOpen(false)}
-            >
-              <i className="fa-solid fa-user-plus menuIcon" aria-hidden="true" />
-              Suscribirse a {resolvedDisplayName ?? (resolvedHandle ? `@${resolvedHandle}` : "usuario")}
-            </button>
+              const resolvedLabel =
+                item.id === "suscribirse-autor"
+                  ? `Suscribirse a ${resolvedDisplayName ?? (resolvedHandle ? `@${resolvedHandle}` : "usuario")}`
+                  : item.label;
 
-            <button
-              type="button"
-              className={styles.postContextMenuItem}
-              role="menuitem"
-              onClick={() => setIsPostMenuOpen(false)}
-            >
-              <i className="fa-solid fa-layer-group menuIcon" aria-hidden="true" />
-              Ver aportaciones
-            </button>
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={styles.postContextMenuItem}
+                  role="menuitem"
+                  onClick={() => setIsPostMenuOpen(false)}
+                >
+                  <i className={`${item.icon} menuIcon`} aria-hidden="true" />
+                  {resolvedLabel}
+                </button>
+              );
+            })}
 
-            <button
-              type="button"
-              className={styles.postContextMenuItem}
-              role="menuitem"
-              onClick={() => setIsPostMenuOpen(false)}
-            >
-              <i className="fa-solid fa-user-slash menuIcon" aria-hidden="true" />
-              Silenciar usuario
-            </button>
-
-            <button
-              type="button"
-              className={styles.postContextMenuItem}
-              role="menuitem"
-              onClick={() => setIsPostMenuOpen(false)}
-            >
-              <i className="fa-solid fa-language menuIcon" aria-hidden="true" />
-              Traducir
-            </button>
-
-            <button
-              type="button"
-              className={styles.postContextMenuItem}
-              role="menuitem"
-              onClick={() => setIsPostMenuOpen(false)}
-            >
-              <i className="fa-solid fa-magnifying-glass menuIcon" aria-hidden="true" />
-              Buscar noticias similares
-            </button>
           </div>
         ) : null}
       </div>

@@ -7,6 +7,8 @@ export default function OpinionList({
   className = "",
   onSelect,
   onOpenProfile,
+  onReportToForum,
+  canModerateForumContent = false,
 }) {
   const normalizedOpinions = normalizeOpinions(opinions);
 
@@ -22,6 +24,8 @@ export default function OpinionList({
             opinion={opinion}
             onSelect={onSelect ? () => onSelect(opinion) : undefined}
             onOpenProfile={onOpenProfile}
+            onReportToForum={onReportToForum ? () => onReportToForum(opinion) : undefined}
+            canModerateForumContent={canModerateForumContent}
           />
         </li>
       ))}

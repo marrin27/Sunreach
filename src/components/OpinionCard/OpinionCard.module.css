@@ -1,4 +1,5 @@
 .opinionCard {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -23,6 +24,74 @@
 
 .header {
   composes: compactHeader from "../../shared/styles/PostOpinionHeaderBody.module.css";
+}
+
+.opinionMenuWrapper {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 30;
+}
+
+.opinionMenuButton {
+  border: none;
+  background: none;
+  color: var(--muted-text, #64748b);
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.opinionMenuButton:hover,
+.opinionMenuButton:focus-visible {
+  background: rgba(15, 23, 42, 0.08);
+  outline: none;
+}
+
+.opinionContextMenu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 220px;
+  background: #fff;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 12px;
+  padding: 6px;
+  z-index: 90;
+}
+
+.opinionContextMenuItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  background: none;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--secondary-color);
+  font: inherit;
+  cursor: pointer;
+}
+
+.opinionContextMenuItem:hover,
+.opinionContextMenuItem:focus-visible {
+  background: rgba(15, 23, 42, 0.06);
+  outline: none;
+}
+
+.opinionContextMenuDivider {
+  height: 1px;
+  background: rgba(15, 23, 42, 0.12);
+  margin: 6px 0;
+}
+
+.opinionContextMenu :global(.menuIcon) {
+  width: 18px;
+  text-align: center;
+  color: rgba(15, 23, 42, 0.72);
 }
 
 .avatarButton {
