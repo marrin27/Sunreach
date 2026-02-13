@@ -624,8 +624,6 @@ export default function ForumDetailView({
                         <div className={styles.memberRowActions}>
                           <SecondaryOptionsMenu
                             className={styles.memberOptionsWrap}
-                            buttonClassName={styles.memberOptionsButton}
-                            menuClassName={styles.memberOptionsMenu}
                             buttonAriaLabel={`Opciones de ${member.profile?.displayName ?? member.handle}`}
                             items={getMemberMenuItems(member)}
                           />

@@ -414,8 +414,6 @@ export default function OpinionCard({
     >
       <SecondaryOptionsMenu
         className={styles.opinionMenuWrapper}
-        buttonClassName={styles.opinionMenuButton}
-        menuClassName={styles.opinionContextMenu}
         buttonAriaLabel="Opciones de la opinión"
         items={opinionMenuItems}
       />
