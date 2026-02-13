@@ -644,6 +644,60 @@ export default function Post({
               </button>
             ) : null}
 
+            <button
+              type="button"
+              className={styles.postContextMenuItem}
+              role="menuitem"
+              onClick={() => setIsPostMenuOpen(false)}
+            >
+              <i className="fa-solid fa-bell-slash menuIcon" aria-hidden="true" />
+              Silenciar noticia
+            </button>
+
+            <button
+              type="button"
+              className={styles.postContextMenuItem}
+              role="menuitem"
+              onClick={() => setIsPostMenuOpen(false)}
+            >
+              <i className="fa-solid fa-eye-slash menuIcon" aria-hidden="true" />
+              No mostrar más esta noticia
+            </button>
+
+            <div className={styles.postContextMenuDivider} role="separator" />
+
+            <button
+              type="button"
+              className={styles.postContextMenuItem}
+              role="menuitem"
+              onClick={() => setIsPostMenuOpen(false)}
+            >
+              <i className="fa-solid fa-user-plus menuIcon" aria-hidden="true" />
+              Suscribirse a {resolvedDisplayName ?? (resolvedHandle ? `@${resolvedHandle}` : "usuario")}
+            </button>
+
+            <button
+              type="button"
+              className={styles.postContextMenuItem}
+              role="menuitem"
+              onClick={() => setIsPostMenuOpen(false)}
+            >
+              <i className="fa-solid fa-layer-group menuIcon" aria-hidden="true" />
+              Ver aportaciones
+            </button>
+
+            {canModerateForumContent ? (
+              <button
+                type="button"
+                className={styles.postContextMenuItem}
+                role="menuitem"
+                onClick={() => setIsPostMenuOpen(false)}
+              >
+                <i className="fa-solid fa-gavel menuIcon" aria-hidden="true" />
+                Aplicar medida de moderación
+              </button>
+            ) : null}
+
             {POST_SECONDARY_MENU_ITEMS.map((item) => {
               if (item.type === "divider") {
                 return <div key={item.id} className={styles.postContextMenuDivider} role="separator" />;
