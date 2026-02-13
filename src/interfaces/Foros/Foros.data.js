@@ -634,40 +634,7 @@ export const moderateForumMember = ({ forumId, actorHandle = CURRENT_PROFILE_HAN
   return { success: true, forum };
 };
 
-const FORO_DRAFT_COMMUNICATIONS = [
-  {
-    id: "foro-alertas-urbanas-communication-seed-1",
-    context: "Comunicado: desde hoy consolidamos reportes de movilidad en un solo hilo diario.",
-    postedAt: "2026-01-08T09:30:00.000Z",
-    status: "active",
-    format: "default",
-    createdBy: getProfileByHandle("@BilbaoVigilante"),
-    displayName: getProfileByHandle("@BilbaoVigilante")?.displayName,
-    handle: "@BilbaoVigilante",
-    initials: getProfileByHandle("@BilbaoVigilante")?.initials,
-    avatarUrl: getProfileByHandle("@BilbaoVigilante")?.avatarUrl,
-    stats: { replies: 2, retweets: 1, likes: 14, dislikes: 0, views: 220 },
-    comments: [],
-    forumId: "foro-alertas-urbanas",
-    forumOnly: true,
-  },
-  {
-    id: "foro-economia-diaria-communication-seed-1",
-    context: "Comunicado de moderación: dejamos fijado el resumen semanal de precios para evitar duplicados.",
-    postedAt: "2026-01-06T11:15:00.000Z",
-    status: "active",
-    format: "default",
-    createdBy: getProfileByHandle("@RadioCosta"),
-    displayName: getProfileByHandle("@RadioCosta")?.displayName,
-    handle: "@RadioCosta",
-    initials: getProfileByHandle("@RadioCosta")?.initials,
-    avatarUrl: getProfileByHandle("@RadioCosta")?.avatarUrl,
-    stats: { replies: 1, retweets: 0, likes: 9, dislikes: 0, views: 156 },
-    comments: [],
-    forumId: "foro-economia-diaria",
-    forumOnly: true,
-  },
-];
+const FORO_DRAFT_COMMUNICATIONS = [];
 
 export const publishForoCommunication = ({ forumId, actorHandle = CURRENT_PROFILE_HANDLE, context } = {}) => {
   const forum = getForoById(forumId);

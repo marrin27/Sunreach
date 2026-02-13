@@ -27,7 +27,9 @@
 }
 
 .menu {
-  position: fixed;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
   min-width: 220px;
   background-color: #fff;
   border: 1px solid rgba(15, 23, 42, 0.12);

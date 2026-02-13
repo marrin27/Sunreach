@@ -1,6 +1,4 @@
-import { useMemo, useState } from "react";
 import { Post } from "../Post";
-import { PostDetailPanel } from "../PostDetailPanel";
 import styles from "./PostList.module.css";
 import {
   DEFAULT_POST_LIST_MESSAGES,
@@ -46,24 +44,7 @@ export default function PostList({
       ? onSelect
       : typeof onOpenDiscussion === "function"
       ? onOpenDiscussion
-      : null;
-
-  const [localSelectedPostId, setLocalSelectedPostId] = useState(null);
-
-  const localSelectedPost = useMemo(
-    () => posts.find((entry) => entry.id === localSelectedPostId) ?? null,
-    [localSelectedPostId, posts]
-  );
-
-  if (localSelectedPost) {
-    return (
-      <PostDetailPanel
-        post={localSelectedPost}
-        onBack={() => setLocalSelectedPostId(null)}
-        onOpenProfile={onOpenProfile}
-      />
-    );
-  }
+      : () => {};
 
   if (shouldShowStatus) {
     const statusMessage = buildStatusMessage({
@@ -93,14 +74,7 @@ export default function PostList({
         <li key={post.id} className={styles.postsListItem}>
           <Post
             post={post}
-            onSelect={() => {
-              if (handleSelectPost) {
-                handleSelectPost(post);
-                return;
-              }
-
-              setLocalSelectedPostId(post.id);
-            }}
+            onSelect={() => handleSelectPost(post)}
             onOpenDiscussion={onOpenDiscussion ? () => onOpenDiscussion(post) : undefined}
             onEditPost={onEditPost ? () => onEditPost(post) : undefined}
             onOpenProfile={onOpenProfile}
