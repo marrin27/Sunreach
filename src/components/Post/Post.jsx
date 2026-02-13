@@ -743,8 +743,6 @@ export default function Post({
 
         <SecondaryOptionsMenu
           className={styles.postMenuWrapper}
-          buttonClassName={styles.postMenuButton}
-          menuClassName={styles.postContextMenu}
           buttonAriaLabel="Opciones del post"
           items={postMenuItems}
         />
