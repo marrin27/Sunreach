@@ -412,14 +412,14 @@ export default function OpinionCard({
       role={isInteractive ? "button" : undefined}
       tabIndex={isInteractive ? 0 : undefined}
     >
+      <SecondaryOptionsMenu
+        className={styles.opinionMenuWrapper}
+        buttonClassName={styles.opinionMenuButton}
+        menuClassName={styles.opinionContextMenu}
+        buttonAriaLabel="Opciones de la opinión"
+        items={opinionMenuItems}
+      />
       <header className={styles.header}>
-        <SecondaryOptionsMenu
-          className={styles.opinionMenuWrapper}
-          buttonClassName={styles.opinionMenuButton}
-          menuClassName={styles.opinionContextMenu}
-          buttonAriaLabel="Opciones de la opinión"
-          items={opinionMenuItems}
-        />
         <button
           type="button"
           className={styles.avatarButton}

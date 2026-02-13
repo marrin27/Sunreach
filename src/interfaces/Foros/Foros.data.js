@@ -634,7 +634,59 @@ export const moderateForumMember = ({ forumId, actorHandle = CURRENT_PROFILE_HAN
   return { success: true, forum };
 };
 
-const FORO_DRAFT_COMMUNICATIONS = [];
+const FORO_DRAFT_COMMUNICATIONS = [
+  {
+    id: "foro-alertas-urbanas-communication-seed-1",
+    context:
+      "Comunicado de moderación: durante la alerta de tráfico priorizaremos incidencias verificadas con ubicación exacta para evitar duplicados.",
+    postedAt: "2026-01-12T08:30:00.000Z",
+    status: "active",
+    format: "default",
+    createdBy: getProfileByHandle("@BilbaoVigilante"),
+    displayName: getProfileByHandle("@BilbaoVigilante")?.displayName,
+    handle: getProfileByHandle("@BilbaoVigilante")?.handle,
+    initials: getProfileByHandle("@BilbaoVigilante")?.initials,
+    avatarUrl: getProfileByHandle("@BilbaoVigilante")?.avatarUrl,
+    stats: { replies: 6, retweets: 2, likes: 18, dislikes: 1, views: 243 },
+    comments: [],
+    forumId: "foro-alertas-urbanas",
+    forumOnly: true,
+  },
+  {
+    id: "foro-economia-diaria-communication-seed-1",
+    context:
+      "Comunicado oficial: el hilo de tarifas energéticas se centraliza en una sola publicación para consolidar fuentes y actualizaciones horarias.",
+    postedAt: "2026-01-11T16:10:00.000Z",
+    status: "active",
+    format: "default",
+    createdBy: getProfileByHandle("@agenciaglobal"),
+    displayName: getProfileByHandle("@agenciaglobal")?.displayName,
+    handle: getProfileByHandle("@agenciaglobal")?.handle,
+    initials: getProfileByHandle("@agenciaglobal")?.initials,
+    avatarUrl: getProfileByHandle("@agenciaglobal")?.avatarUrl,
+    stats: { replies: 9, retweets: 4, likes: 27, dislikes: 0, views: 512 },
+    comments: [],
+    forumId: "foro-economia-diaria",
+    forumOnly: true,
+  },
+  {
+    id: "foro-clima-alertas-communication-seed-1",
+    context:
+      "Comunicación de moderación: en episodios de viento fuerte marcad si la vía está cortada o solo parcialmente afectada para mejorar el mapa compartido.",
+    postedAt: "2026-01-10T11:45:00.000Z",
+    status: "active",
+    format: "default",
+    createdBy: getProfileByHandle("@tu_redaccion"),
+    displayName: getProfileByHandle("@tu_redaccion")?.displayName,
+    handle: getProfileByHandle("@tu_redaccion")?.handle,
+    initials: getProfileByHandle("@tu_redaccion")?.initials,
+    avatarUrl: getProfileByHandle("@tu_redaccion")?.avatarUrl,
+    stats: { replies: 4, retweets: 1, likes: 14, dislikes: 0, views: 188 },
+    comments: [],
+    forumId: "foro-clima-alertas",
+    forumOnly: true,
+  },
+];
 
 export const publishForoCommunication = ({ forumId, actorHandle = CURRENT_PROFILE_HANDLE, context } = {}) => {
   const forum = getForoById(forumId);
