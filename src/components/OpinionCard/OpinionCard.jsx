@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 
 import styles from "./OpinionCard.module.css";
 import { formatPostRelativeTimeLabel } from "../../shared/utils/date";
@@ -7,6 +7,7 @@ import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import PostActions from "../Post/PostActions/PostActions";
 import { PostMediaViewer } from "../PostMediaViewer";
 import { OpinionDetailPanel } from "../OpinionDetailPanel";
+import { SecondaryOptionsMenu } from "../SecondaryOptionsMenu";
 import { getLinkPreviewData } from "../../shared/utils/links";
 import {
   buildPollInfoLabel,
@@ -17,6 +18,8 @@ import {
   subscribeToPollState,
   updatePollState,
 } from "../../shared/utils/polls";
+import { buildSecondaryMenuItems } from "../../shared/data/secondaryMenuOptions";
+import { useFeedback } from "../../shared/contexts/FeedbackContext";
 
 export default function OpinionCard({
   opinion,
@@ -53,8 +56,11 @@ export default function OpinionCard({
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
   const [showViewerComments, setShowViewerComments] = useState(false);
   const [mediaPlaybackState, setMediaPlaybackState] = useState({});
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const menuRef = useRef(null);
+  const [isOpinionMuted, setIsOpinionMuted] = useState(false);
+  const [isOpinionHidden, setIsOpinionHidden] = useState(false);
+  const [isAuthorSubscribed, setIsAuthorSubscribed] = useState(false);
+  const [isAuthorMuted, setIsAuthorMuted] = useState(false);
+  const { showFeedback } = useFeedback();
   const opinionId = opinion?.id ?? "opinion";
   const buildMediaItems = useMemo(
     () =>
@@ -82,20 +88,6 @@ export default function OpinionCard({
   const selectedPollOptions = pollState.selectedOptions ?? [];
   const pollVoteState = pollState.voteState ?? {};
 
-  useEffect(() => {
-    if (!isMenuOpen) {
-      return undefined;
-    }
-
-    const handleOutside = (event) => {
-      if (menuRef.current && !menuRef.current.contains(event.target)) {
-        setIsMenuOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleOutside);
-    return () => document.removeEventListener("mousedown", handleOutside);
-  }, [isMenuOpen]);
 
   if (!opinion) {
     return null;
@@ -324,6 +316,94 @@ export default function OpinionCard({
     : 0;
   const amaStatusDetail = isAma ? `${amaQuestionCount} preguntas` : "";
 
+  const authorLabel = displayName ?? handle ?? "usuario";
+  const opinionMenuItems = [
+    {
+      id: "report-opinion",
+      icon: "fa-solid fa-flag",
+      label: "Denunciar / reportar opinión",
+      onClick: () => showFeedback?.({ message: "Reporte enviado para revisión." }),
+    },
+    ...(typeof onReportToForum === "function"
+      ? [
+          {
+            id: "forum-report-opinion",
+            icon: "fa-solid fa-triangle-exclamation",
+            label: "Avisar infracción de normas",
+            onClick: () => onReportToForum(opinion),
+          },
+        ]
+      : []),
+    ...(canModerateForumContent
+      ? [
+          {
+            id: "moderate-opinion",
+            icon: "fa-solid fa-gavel",
+            label: "Aplicar medida de moderación",
+            onClick: () => showFeedback?.({ message: "Se abrió moderación para revisión." }),
+          },
+        ]
+      : []),
+    ...buildSecondaryMenuItems({
+      contentLabel: "opinión",
+      authorLabel,
+      onClose: () => {},
+    }).map((item) => {
+      if (item.id === "mute-content") {
+        return {
+          ...item,
+          label: isOpinionMuted ? "Dejar de silenciar opinión" : item.label,
+          onClick: () => {
+            const nextValue = !isOpinionMuted;
+            setIsOpinionMuted(nextValue);
+            showFeedback?.({ message: nextValue ? "Opinión silenciada." : "Silenciado retirado en opinión." });
+          },
+        };
+      }
+
+      if (item.id === "hide-content") {
+        return {
+          ...item,
+          label: isOpinionHidden ? "Volver a mostrar opinión" : item.label,
+          onClick: () => {
+            const nextValue = !isOpinionHidden;
+            setIsOpinionHidden(nextValue);
+            showFeedback?.({ message: nextValue ? "Opinión ocultada del feed." : "Opinión restaurada en feed." });
+          },
+        };
+      }
+
+      if (item.id === "subscribe-author") {
+        return {
+          ...item,
+          label: isAuthorSubscribed ? `Dejar de suscribirse a ${authorLabel}` : item.label,
+          onClick: () => {
+            const nextValue = !isAuthorSubscribed;
+            setIsAuthorSubscribed(nextValue);
+            showFeedback?.({ message: nextValue ? "Suscripción activada." : "Suscripción cancelada." });
+          },
+        };
+      }
+
+      if (item.id === "mute-author") {
+        return {
+          ...item,
+          label: isAuthorMuted ? "Dejar de silenciar usuario" : item.label,
+          onClick: () => {
+            const nextValue = !isAuthorMuted;
+            setIsAuthorMuted(nextValue);
+            showFeedback?.({ message: nextValue ? "Usuario silenciado." : "Silenciado retirado del usuario." });
+          },
+        };
+      }
+
+      return {
+        ...item,
+        onClick: () => showFeedback?.({ message: `${item.label}.` }),
+      };
+    }),
+  ];
+
   return (
     <article
       className={cardClassName}
@@ -333,41 +413,13 @@ export default function OpinionCard({
       tabIndex={isInteractive ? 0 : undefined}
     >
       <header className={styles.header}>
-        <div className={styles.opinionMenuWrapper} ref={menuRef} onClick={(event) => event.stopPropagation()}>
-          <button
-            type="button"
-            className={styles.opinionMenuButton}
-            aria-label="Opciones de la opinión"
-            onClick={() => setIsMenuOpen((current) => !current)}
-          >
-            <i className="fa-solid fa-ellipsis-vertical" aria-hidden="true" />
-          </button>
-          {isMenuOpen ? (
-            <div className={styles.opinionContextMenu} role="menu">
-              <button
-                type="button"
-                className={styles.opinionContextMenuItem}
-                role="menuitem"
-                onClick={() => {
-                  onReportToForum?.();
-                  setIsMenuOpen(false);
-                }}
-              >
-                Avisar infracción de normas
-              </button>
-              {canModerateForumContent ? (
-                <button
-                  type="button"
-                  className={styles.opinionContextMenuItem}
-                  role="menuitem"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  Aplicar medida de moderación
-                </button>
-              ) : null}
-            </div>
-          ) : null}
-        </div>
+        <SecondaryOptionsMenu
+          className={styles.opinionMenuWrapper}
+          buttonClassName={styles.opinionMenuButton}
+          menuClassName={styles.opinionContextMenu}
+          buttonAriaLabel="Opciones de la opinión"
+          items={opinionMenuItems}
+        />
         <button
           type="button"
           className={styles.avatarButton}

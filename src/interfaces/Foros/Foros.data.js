@@ -469,7 +469,16 @@ export const getForoPublications = (forumId) => {
       if (!post?.id || publicationsIndex.has(post.id)) {
         return;
       }
-      publicationsIndex.set(post.id, annotatePostWithRole(post, roleMap));
+      publicationsIndex.set(
+        post.id,
+        annotatePostWithRole(
+          {
+            ...post,
+            forumId,
+          },
+          roleMap
+        )
+      );
     });
   });
 
@@ -763,4 +772,31 @@ export const createForum = ({ title, description, bannerUrl, createdBy, rules = 
   });
 
   return forum;
+};
+
+export const updateForum = ({ forumId, actorHandle = CURRENT_PROFILE_HANDLE, patch = {} } = {}) => {
+  const forum = getForoById(forumId);
+  const actorRole = getForumRoleForHandle(forumId, actorHandle);
+  if (!forum || actorRole !== FORUM_ROLE.ADMIN) {
+    return { success: false, reason: "forbidden" };
+  }
+
+  const nextTitle = typeof patch.title === "string" ? patch.title.trim() : forum.title;
+  if (!nextTitle) {
+    return { success: false, reason: "validation", field: "title" };
+  }
+
+  const nextDescription =
+    typeof patch.description === "string" ? patch.description.trim() : forum.description;
+  const nextRules = Array.isArray(patch.rules)
+    ? patch.rules.map((rule) => rule.trim()).filter(Boolean).slice(0, MAX_FORUM_RULES)
+    : forum.rules;
+
+  forum.title = nextTitle;
+  forum.description = nextDescription;
+  forum.rules = nextRules;
+  forum.bannerUrl = patch.bannerUrl ?? forum.bannerUrl;
+  forum.bannerAlt = patch.bannerAlt ?? forum.bannerAlt;
+
+  return { success: true, forum };
 };
