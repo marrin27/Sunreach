@@ -9,6 +9,7 @@ import { OpinionList } from "../../../components/OpinionList";
 import { OpinionDetailPanel } from "../../../components/OpinionDetailPanel";
 import { PostList } from "../../../components/PostList";
 import { PostDetailPanel } from "../../../components/PostDetailPanel";
+import { SecondaryOptionsMenu } from "../../../components/SecondaryOptionsMenu";
 import { FORUM_DETAIL_TABS } from "./ForumDetail.data";
 import { FORUM_ROLE, reportForumContent } from "../Foros.data";
 import { formatCreatedMonthYear, formatNumber } from "../../../shared/utils/date";
@@ -128,6 +129,107 @@ export default function ForumDetailView({
 
     return memberRole !== FORUM_ROLE.ADMIN;
   };
+  const memberSections = useMemo(() => {
+    const members = Array.isArray(forum?.members) ? forum.members : [];
+    const byRole = {
+      [FORUM_ROLE.ADMIN]: [],
+      [FORUM_ROLE.MODERATOR]: [],
+      [FORUM_ROLE.MEMBER]: [],
+    };
+
+    members.forEach((member) => {
+      if (byRole[member.role]) {
+        byRole[member.role].push(member);
+      } else {
+        byRole[FORUM_ROLE.MEMBER].push(member);
+      }
+    });
+
+    return [
+      { id: FORUM_ROLE.ADMIN, label: "Admin", items: byRole[FORUM_ROLE.ADMIN] },
+      { id: FORUM_ROLE.MODERATOR, label: "Moderadores", items: byRole[FORUM_ROLE.MODERATOR] },
+      { id: FORUM_ROLE.MEMBER, label: "Miembros", items: byRole[FORUM_ROLE.MEMBER] },
+    ].filter((section) => section.items.length > 0);
+  }, [forum?.members]);
+
+  const getMemberMenuItems = (member) => {
+    const normalizedTarget = normalizeProfileHandle(member?.handle);
+    const normalizedCurrent = normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
+    const isSelf = normalizedTarget && normalizedTarget === normalizedCurrent;
+
+    const baseItems = [
+      {
+        id: `${member.handle}-open-profile`,
+        icon: "fa-regular fa-user",
+        label: "Ver perfil",
+        onClick: () => onOpenProfile?.(member.profile),
+      },
+    ];
+
+    if (isSelf) {
+      return baseItems;
+    }
+
+    const roleItems = [];
+
+    if (canManageForum && member.role !== FORUM_ROLE.ADMIN) {
+      roleItems.push({
+        id: `${member.handle}-toggle-mod`,
+        icon: member.role === FORUM_ROLE.MODERATOR ? "fa-solid fa-user-minus" : "fa-solid fa-user-plus",
+        label: member.role === FORUM_ROLE.MODERATOR ? "Quitar moderador" : "Nombrar moderador",
+        onClick: () =>
+          onUpdateMemberRole?.({
+            forumId: forum.id,
+            targetHandle: member.handle,
+            nextRole:
+              member.role === FORUM_ROLE.MODERATOR ? FORUM_ROLE.MEMBER : FORUM_ROLE.MODERATOR,
+          }),
+      });
+
+      if (member.role === FORUM_ROLE.MODERATOR) {
+        roleItems.push({
+          id: `${member.handle}-make-admin`,
+          icon: "fa-solid fa-shield",
+          label: "Nombrar admin",
+          onClick: () => onTransferAdmin?.({ forumId: forum.id, targetHandle: member.handle }),
+        });
+      }
+    }
+
+    const moderationItems = canModerateMember(member.role)
+      ? [
+          {
+            id: `${member.handle}-expel`,
+            icon: "fa-solid fa-user-xmark",
+            label: "Expulsar",
+            onClick: () =>
+              onModerateMember?.({
+                forumId: forum.id,
+                targetHandle: member.handle,
+                action: "expel",
+              }),
+          },
+          {
+            id: `${member.handle}-ban`,
+            icon: "fa-solid fa-ban",
+            label: "Banear",
+            onClick: () =>
+              onModerateMember?.({
+                forumId: forum.id,
+                targetHandle: member.handle,
+                action: "ban",
+              }),
+          },
+        ]
+      : [];
+
+    if (roleItems.length || moderationItems.length) {
+      baseItems.push({ id: `${member.handle}-divider`, type: "divider" });
+    }
+
+    return [...baseItems, ...roleItems, ...moderationItems];
+  };
+
 
   useEffect(() => {
     if (!selectedOpinionId) {
@@ -490,97 +592,48 @@ export default function ForumDetailView({
             ))}
           </ul>
         ) : (
-          <div className={styles.memberGrid}>
-            {forum.members.map((member) => (
-              <button
-                key={`${forum.id}-${member.handle}-card`}
-                type="button"
-                className={styles.memberCard}
-                onClick={() => onOpenProfile?.(member.profile)}
-              >
-                {member.profile?.avatarUrl ? (
-                  <img
-                    className={styles.memberAvatar}
-                    src={member.profile.avatarUrl}
-                    alt={member.profile.displayName}
-                    loading="lazy"
-                  />
-                ) : (
-                  <span className={styles.memberAvatar} aria-hidden="true" />
-                )}
-                <div className={styles.memberCardInfo}>
-                  <span className={styles.memberName}>{member.profile?.displayName}</span>
-                  <span className={styles.memberRole}>{member.role}</span>
-                  <span className={styles.memberHandle}>{member.profile?.handle}</span>
-                  {canManageForum && member.role !== FORUM_ROLE.ADMIN ? (
-                    <div className={styles.memberRoleActions}>
-                      <button
-                        type="button"
-                        className={styles.memberActionButton}
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          onUpdateMemberRole?.({
-                            forumId: forum.id,
-                            targetHandle: member.handle,
-                            nextRole:
-                              member.role === FORUM_ROLE.MODERATOR
-                                ? FORUM_ROLE.MEMBER
-                                : FORUM_ROLE.MODERATOR,
-                          });
-                        }}
-                      >
-                        {member.role === FORUM_ROLE.MODERATOR
-                          ? "Quitar moderador"
-                          : "Nombrar moderador"}
-                      </button>
-                      {member.role === FORUM_ROLE.MODERATOR ? (
+          <div className={styles.memberPanel}>
+            {memberSections.map((section) => (
+              <section key={section.id} className={styles.memberSection} aria-label={section.label}>
+                <h2 className={styles.memberSectionTitle}>{section.label}</h2>
+                <ul className={styles.memberList}>
+                  {section.items.map((member) => (
+                    <li key={`${forum.id}-${member.handle}-row`} className={styles.memberListItem}>
+                      <div className={styles.memberRow}>
                         <button
                           type="button"
-                          className={styles.memberActionButton}
-                          onClick={(event) => {
-                            event.stopPropagation();
-                            onTransferAdmin?.({ forumId: forum.id, targetHandle: member.handle });
-                          }}
+                          className={styles.memberIdentityButton}
+                          onClick={() => onOpenProfile?.(member.profile)}
                         >
-                          Nombrar admin
+                          {member.profile?.avatarUrl ? (
+                            <img
+                              className={styles.memberAvatar}
+                              src={member.profile.avatarUrl}
+                              alt={member.profile.displayName}
+                              loading="lazy"
+                            />
+                          ) : (
+                            <span className={styles.memberAvatar} aria-hidden="true" />
+                          )}
+                          <span className={styles.memberText}>
+                            <span className={styles.memberName}>{member.profile?.displayName}</span>
+                            <span className={styles.memberHandle}>{member.profile?.handle}</span>
+                          </span>
                         </button>
-                      ) : null}
-                    </div>
-                  ) : null}
-                  {canModerateMember(member.role) ? (
-                    <div className={styles.memberModerationActions}>
-                      <button
-                        type="button"
-                        className={styles.memberActionButton}
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          onModerateMember?.({
-                            forumId: forum.id,
-                            targetHandle: member.handle,
-                            action: "expel",
-                          });
-                        }}
-                      >
-                        Expulsar
-                      </button>
-                      <button
-                        type="button"
-                        className={styles.memberActionButton}
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          onModerateMember?.({
-                            forumId: forum.id,
-                            targetHandle: member.handle,
-                            action: "ban",
-                          });
-                        }}
-                      >
-                        Banear
-                      </button>
-                    </div>
-                  ) : null}
-                </div>
-              </button>
+                        <div className={styles.memberRowActions}>
+                          <SecondaryOptionsMenu
+                            className={styles.memberOptionsWrap}
+                            buttonClassName={styles.memberOptionsButton}
+                            menuClassName={styles.memberOptionsMenu}
+                            buttonAriaLabel={`Opciones de ${member.profile?.displayName ?? member.handle}`}
+                            items={getMemberMenuItems(member)}
+                          />
+                        </div>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             ))}
           </div>
         )}

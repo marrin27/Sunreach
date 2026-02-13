@@ -338,57 +338,105 @@
   display: flex;
 }
 
-.memberGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-}
-
-.memberCard {
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  padding: 12px 14px;
-  background-color: #ffffff;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  cursor: pointer;
-  text-align: left;
-  width: 100%;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.memberCard:hover {
-  background-color: rgba(15, 23, 42, 0.02);
-}
-
-.memberCard:focus-visible {
-  outline: 2px solid rgba(37, 99, 235, 0.35);
-  outline-offset: 3px;
-}
-
-.memberCardInfo {
+.memberPanel {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  border-top: 1px solid var(--border-color);
+}
+
+.memberSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.memberSection + .memberSection {
+  border-top: 1px solid var(--border-color);
+}
+
+.memberSectionTitle {
+  margin: 0;
+  padding: 12px 20px 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--muted-text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.memberList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.memberListItem {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.memberRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 20px;
+}
+
+.memberIdentityButton {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  border: none;
+  background: none;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+.memberIdentityButton:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 4px;
+}
+
+.memberText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
   min-width: 0;
 }
 
 .memberName {
   composes: compactDisplayName from "../../../shared/styles/PostOpinionHeaderBody.module.css";
-  font-weight: 600;
-  font-size: 0.9rem;
-}
-
-.memberRole {
-  font-size: 0.8rem;
-  color: var(--muted-text);
+  font-weight: 700;
+  font-size: 0.95rem;
 }
 
 .memberHandle {
   composes: compactHandle from "../../../shared/styles/PostOpinionHeaderBody.module.css";
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   color: var(--muted-text);
+}
+
+.memberRowActions {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+}
+
+.memberOptionsWrap {
+  position: relative;
+}
+
+.memberOptionsButton {
+  width: 34px;
+  height: 34px;
+  color: var(--muted-text, #64748b);
+}
+
+.memberOptionsMenu {
+  z-index: 130;
 }
 
 @media (max-width: 960px) {
@@ -405,6 +453,12 @@
     flex-direction: column;
     align-items: flex-start;
   }
+
+  .memberSectionTitle,
+  .memberRow {
+    padding-left: 0;
+    padding-right: 0;
+  }
 }
 
 
@@ -420,44 +474,3 @@
 }
 
 
-.communicationActions {
-  display: flex;
-  justify-content: flex-end;
-  padding: 8px 20px 0;
-}
-
-.publishCommunicationButton {
-  border: 1px solid rgba(37, 99, 235, 0.3);
-  background: rgba(37, 99, 235, 0.08);
-  color: #1d4ed8;
-  border-radius: 999px;
-  padding: 6px 12px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.memberRoleActions,
-.memberModerationActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 6px;
-}
-
-.memberActionButton {
-  border: 1px solid var(--border-color);
-  background: #fff;
-  color: var(--secondary-color);
-  border-radius: 999px;
-  padding: 4px 10px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.memberActionButton:hover,
-.memberActionButton:focus-visible {
-  background: rgba(15, 23, 42, 0.05);
-  outline: none;
-}
