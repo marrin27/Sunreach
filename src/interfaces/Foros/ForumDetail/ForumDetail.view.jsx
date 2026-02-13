@@ -118,6 +118,7 @@ export default function ForumDetailView({
   const canManageForum = currentMemberRole === FORUM_ROLE.ADMIN;
   const canModerateForum =
     currentMemberRole === FORUM_ROLE.ADMIN || currentMemberRole === FORUM_ROLE.MODERATOR;
+  const canPublishCommunication = canModerateForum;
   const canModerateMember = (memberRole) => {
     if (!canModerateForum) {
       return false;
@@ -497,15 +498,15 @@ export default function ForumDetailView({
                   <button type="button" role="menuitem" className={styles.headerMenuItem} onClick={() => { onShowFeedback?.({ message: "Notificaciones del foro silenciadas." }); setIsForumMenuOpen(false); }}>
                     Silenciar foro
                   </button>
+                  {canPublishCommunication ? (
+                    <button type="button" role="menuitem" className={styles.headerMenuItem} onClick={() => { onRequestForumCommunication?.(forum.id); setIsForumMenuOpen(false); }}>
+                      Publicar comunicación
+                    </button>
+                  ) : null}
                   {canManageForum ? (
-                    <>
-                      <button type="button" role="menuitem" className={styles.headerMenuItem} onClick={() => { onRequestForumCommunication?.(forum.id); setIsForumMenuOpen(false); }}>
-                        Publicar comunicación
-                      </button>
-                      <button type="button" role="menuitem" className={styles.headerMenuItem} onClick={() => { onRequestEditForum?.(forum.id); setIsForumMenuOpen(false); }}>
-                        Editar foro
-                      </button>
-                    </>
+                    <button type="button" role="menuitem" className={styles.headerMenuItem} onClick={() => { onRequestEditForum?.(forum.id); setIsForumMenuOpen(false); }}>
+                      Editar foro
+                    </button>
                   ) : null}
                 </div>
               ) : null}

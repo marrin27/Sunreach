@@ -1,6 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 import styles from "./SecondaryOptionsMenu.module.css";
+
+const VIEWPORT_MARGIN = 8;
 
 export default function SecondaryOptionsMenu({
   buttonAriaLabel,
@@ -10,7 +13,64 @@ export default function SecondaryOptionsMenu({
   buttonClassName = "",
 }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [menuPosition, setMenuPosition] = useState({ top: 0, left: 0, maxHeight: 0 });
+  const wrapperRef = useRef(null);
+  const buttonRef = useRef(null);
   const menuRef = useRef(null);
+
+  useLayoutEffect(() => {
+    if (!isMenuOpen) {
+      return undefined;
+    }
+
+    const updateMenuPosition = () => {
+      const buttonElement = buttonRef.current;
+      const menuElement = menuRef.current;
+
+      if (!buttonElement || !menuElement) {
+        return;
+      }
+
+      const buttonRect = buttonElement.getBoundingClientRect();
+      const menuRect = menuElement.getBoundingClientRect();
+      const viewportWidth = window.innerWidth;
+      const viewportHeight = window.innerHeight;
+
+      const availableBottom = viewportHeight - buttonRect.bottom - VIEWPORT_MARGIN;
+      const availableTop = buttonRect.top - VIEWPORT_MARGIN;
+
+      const openUp = availableBottom < menuRect.height && availableTop > availableBottom;
+      const nextTop = openUp
+        ? Math.max(VIEWPORT_MARGIN, buttonRect.top - menuRect.height - 8)
+        : Math.min(viewportHeight - menuRect.height - VIEWPORT_MARGIN, buttonRect.bottom + 8);
+
+      const preferredLeft = buttonRect.right - menuRect.width;
+      const nextLeft = Math.min(
+        Math.max(VIEWPORT_MARGIN, preferredLeft),
+        viewportWidth - menuRect.width - VIEWPORT_MARGIN
+      );
+
+      const maxHeight = Math.max(
+        120,
+        openUp ? availableTop - 8 : availableBottom - 8
+      );
+
+      setMenuPosition({
+        top: nextTop,
+        left: nextLeft,
+        maxHeight,
+      });
+    };
+
+    updateMenuPosition();
+    window.addEventListener("resize", updateMenuPosition);
+    window.addEventListener("scroll", updateMenuPosition, true);
+
+    return () => {
+      window.removeEventListener("resize", updateMenuPosition);
+      window.removeEventListener("scroll", updateMenuPosition, true);
+    };
+  }, [isMenuOpen]);
 
   useEffect(() => {
     if (!isMenuOpen) {
@@ -18,23 +78,36 @@ export default function SecondaryOptionsMenu({
     }
 
     const handleOutside = (event) => {
-      if (menuRef.current && !menuRef.current.contains(event.target)) {
+      if (wrapperRef.current?.contains(event.target) || menuRef.current?.contains(event.target)) {
+        return;
+      }
+      setIsMenuOpen(false);
+    };
+
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
         setIsMenuOpen(false);
       }
     };
 
-    document.addEventListener("mousedown", handleOutside);
-    return () => document.removeEventListener("mousedown", handleOutside);
+    document.addEventListener("pointerdown", handleOutside, true);
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("pointerdown", handleOutside, true);
+      document.removeEventListener("keydown", handleEscape);
+    };
   }, [isMenuOpen]);
 
   return (
     <div
-      ref={menuRef}
+      ref={wrapperRef}
       className={[styles.wrapper, className].filter(Boolean).join(" ")}
       onMouseDown={(event) => event.stopPropagation()}
       onClick={(event) => event.stopPropagation()}
     >
       <button
+        ref={buttonRef}
         type="button"
         className={[styles.button, buttonClassName].filter(Boolean).join(" ")}
         onClick={() => setIsMenuOpen((current) => !current)}
@@ -45,31 +118,43 @@ export default function SecondaryOptionsMenu({
         <i className="fa-solid fa-ellipsis-vertical" aria-hidden="true" />
       </button>
 
-      {isMenuOpen ? (
-        <div className={[styles.menu, menuClassName].filter(Boolean).join(" ")} role="menu">
-          {items.map((item) => {
-            if (item.type === "divider") {
-              return <div key={item.id} className={styles.divider} role="separator" />;
-            }
+      {isMenuOpen
+        ? createPortal(
+            <div
+              ref={menuRef}
+              className={[styles.menu, menuClassName].filter(Boolean).join(" ")}
+              role="menu"
+              style={{
+                top: `${menuPosition.top}px`,
+                left: `${menuPosition.left}px`,
+                maxHeight: `${menuPosition.maxHeight}px`,
+              }}
+            >
+              {items.map((item) => {
+                if (item.type === "divider") {
+                  return <div key={item.id} className={styles.divider} role="separator" />;
+                }
 
-            return (
-              <button
-                key={item.id}
-                type="button"
-                className={styles.menuItem}
-                role="menuitem"
-                onClick={() => {
-                  item.onClick?.();
-                  setIsMenuOpen(false);
-                }}
-              >
-                {item.icon ? <i className={`${item.icon} menuIcon`} aria-hidden="true" /> : null}
-                {item.label}
-              </button>
-            );
-          })}
-        </div>
-      ) : null}
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={styles.menuItem}
+                    role="menuitem"
+                    onClick={() => {
+                      item.onClick?.();
+                      setIsMenuOpen(false);
+                    }}
+                  >
+                    {item.icon ? <i className={`${item.icon} menuIcon`} aria-hidden="true" /> : null}
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>,
+            document.body
+          )
+        : null}
     </div>
   );
 }
