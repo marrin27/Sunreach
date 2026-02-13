@@ -17,6 +17,7 @@ import {
   subscribeToPollState,
   updatePollState,
 } from "../../shared/utils/polls";
+import { POST_SECONDARY_MENU_ITEMS } from "../../shared/constants/postSecondaryMenu";
 
 export default function OpinionCard({
   opinion,
@@ -353,7 +354,8 @@ export default function OpinionCard({
                   setIsMenuOpen(false);
                 }}
               >
-                Avisar infracción de normas
+                <i className="fa-solid fa-triangle-exclamation menuIcon" aria-hidden="true" />
+                Avisar infracción de normas del foro
               </button>
               {canModerateForumContent ? (
                 <button
@@ -362,9 +364,34 @@ export default function OpinionCard({
                   role="menuitem"
                   onClick={() => setIsMenuOpen(false)}
                 >
+                  <i className="fa-solid fa-gavel menuIcon" aria-hidden="true" />
                   Aplicar medida de moderación
                 </button>
               ) : null}
+
+              {POST_SECONDARY_MENU_ITEMS.map((item) => {
+                if (item.type === "divider") {
+                  return <div key={item.id} className={styles.opinionContextMenuDivider} role="separator" />;
+                }
+
+                const resolvedLabel =
+                  item.id === "suscribirse-autor"
+                    ? `Suscribirse a ${displayName ?? (handle ? `@${handle}` : "usuario")}`
+                    : item.label;
+
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={styles.opinionContextMenuItem}
+                    role="menuitem"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    <i className={`${item.icon} menuIcon`} aria-hidden="true" />
+                    {resolvedLabel}
+                  </button>
+                );
+              })}
             </div>
           ) : null}
         </div>

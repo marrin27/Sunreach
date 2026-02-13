@@ -16,6 +16,7 @@ import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import ReplyModal from "../ReplyModal/ReplyModal";
 import useModalState from "../../shared/hooks/useModalState";
 import ConfirmationDialog from "../ConfirmationDialog";
+import { POST_SECONDARY_MENU_ITEMS } from "../../shared/constants/postSecondaryMenu";
 
 // Genera un avatar determinista basado en el identificador del perfil cuando no
 // existe una imagen asociada en los datos simulados.
@@ -685,35 +686,42 @@ export default function Post({
               Ver aportaciones
             </button>
 
-            <button
-              type="button"
-              className={styles.postContextMenuItem}
-              role="menuitem"
-              onClick={() => setIsPostMenuOpen(false)}
-            >
-              <i className="fa-solid fa-user-slash menuIcon" aria-hidden="true" />
-              Silenciar usuario
-            </button>
+            {canModerateForumContent ? (
+              <button
+                type="button"
+                className={styles.postContextMenuItem}
+                role="menuitem"
+                onClick={() => setIsPostMenuOpen(false)}
+              >
+                <i className="fa-solid fa-gavel menuIcon" aria-hidden="true" />
+                Aplicar medida de moderación
+              </button>
+            ) : null}
 
-            <button
-              type="button"
-              className={styles.postContextMenuItem}
-              role="menuitem"
-              onClick={() => setIsPostMenuOpen(false)}
-            >
-              <i className="fa-solid fa-language menuIcon" aria-hidden="true" />
-              Traducir
-            </button>
+            {POST_SECONDARY_MENU_ITEMS.map((item) => {
+              if (item.type === "divider") {
+                return <div key={item.id} className={styles.postContextMenuDivider} role="separator" />;
+              }
 
-            <button
-              type="button"
-              className={styles.postContextMenuItem}
-              role="menuitem"
-              onClick={() => setIsPostMenuOpen(false)}
-            >
-              <i className="fa-solid fa-magnifying-glass menuIcon" aria-hidden="true" />
-              Buscar noticias similares
-            </button>
+              const resolvedLabel =
+                item.id === "suscribirse-autor"
+                  ? `Suscribirse a ${resolvedDisplayName ?? (resolvedHandle ? `@${resolvedHandle}` : "usuario")}`
+                  : item.label;
+
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={styles.postContextMenuItem}
+                  role="menuitem"
+                  onClick={() => setIsPostMenuOpen(false)}
+                >
+                  <i className={`${item.icon} menuIcon`} aria-hidden="true" />
+                  {resolvedLabel}
+                </button>
+              );
+            })}
+
           </div>
         ) : null}
       </div>
