@@ -1,4 +1,5 @@
 import {
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -37,6 +38,7 @@ import useProfileNavigation from "../../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../../shared/hooks/useRememberState";
 import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
+import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
 
 // Tabs disponibles en la conversación del detalle de tendencia. Se mantienen en una
 // constante reutilizable para reflejar la misma estructura que los resultados de búsqueda.
@@ -77,6 +79,7 @@ export default function TrendDetailPage({
     openDiscussion,
     closeDetail,
   } = useDetailSelection({ initialSelectedId: initialSelectedPostId });
+  const { registerInteractionHandlers } = usePostInteraction();
   // Referencia al compositor en línea del detalle para poder focalizarlo.
   const inlineComposerRef = useRef(null);
   const contentRegionRef = useRef(null);
@@ -235,11 +238,20 @@ export default function TrendDetailPage({
   };
 
   // Abre la publicación seleccionada dentro del propio detalle de tendencia.
-  const handleSelectPost = (post) => {
+  const handleSelectPost = useCallback((post) => {
     rememberTrendState();
     setInlineComposerVisible(true);
     openDetail(post.id);
-  };
+  }, [openDetail, rememberTrendState]);
+
+  useEffect(() => {
+    return registerInteractionHandlers({
+      openPostDetail: (post) => {
+        if (!post?.id) return;
+        handleSelectPost(post);
+      },
+    });
+  }, [handleSelectPost, registerInteractionHandlers]);
 
   const handleOpenDiscussionShortcut = (post) => {
     rememberTrendState();
@@ -360,7 +372,6 @@ export default function TrendDetailPage({
                         <PostList
                           posts={orderedPosts}
                           showEmptyState={false}
-                          onSelect={handleSelectPost}
                           onOpenDiscussion={handleOpenDiscussionShortcut}
                           onEditPost={handleEditPost}
                           onOpenProfile={handleProfileOpen}
