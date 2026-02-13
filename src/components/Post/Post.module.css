@@ -169,14 +169,10 @@
 
 .postMenuWrapper {
   position: absolute;
-  top: 26px;
-  right: 18px;
+  top: 14px;
+  right: 14px;
   width: 32px;
   height: 32px;
-}
-
-.postCardCompact .postMenuWrapper {
-  top: 16px;
 }
 
 

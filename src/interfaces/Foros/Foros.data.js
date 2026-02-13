@@ -469,7 +469,16 @@ export const getForoPublications = (forumId) => {
       if (!post?.id || publicationsIndex.has(post.id)) {
         return;
       }
-      publicationsIndex.set(post.id, annotatePostWithRole(post, roleMap));
+      publicationsIndex.set(
+        post.id,
+        annotatePostWithRole(
+          {
+            ...post,
+            forumId,
+          },
+          roleMap
+        )
+      );
     });
   });
 
@@ -625,7 +634,40 @@ export const moderateForumMember = ({ forumId, actorHandle = CURRENT_PROFILE_HAN
   return { success: true, forum };
 };
 
-const FORO_DRAFT_COMMUNICATIONS = [];
+const FORO_DRAFT_COMMUNICATIONS = [
+  {
+    id: "foro-alertas-urbanas-communication-seed-1",
+    context: "Comunicado: desde hoy consolidamos reportes de movilidad en un solo hilo diario.",
+    postedAt: "2026-01-08T09:30:00.000Z",
+    status: "active",
+    format: "default",
+    createdBy: getProfileByHandle("@BilbaoVigilante"),
+    displayName: getProfileByHandle("@BilbaoVigilante")?.displayName,
+    handle: "@BilbaoVigilante",
+    initials: getProfileByHandle("@BilbaoVigilante")?.initials,
+    avatarUrl: getProfileByHandle("@BilbaoVigilante")?.avatarUrl,
+    stats: { replies: 2, retweets: 1, likes: 14, dislikes: 0, views: 220 },
+    comments: [],
+    forumId: "foro-alertas-urbanas",
+    forumOnly: true,
+  },
+  {
+    id: "foro-economia-diaria-communication-seed-1",
+    context: "Comunicado de moderación: dejamos fijado el resumen semanal de precios para evitar duplicados.",
+    postedAt: "2026-01-06T11:15:00.000Z",
+    status: "active",
+    format: "default",
+    createdBy: getProfileByHandle("@RadioCosta"),
+    displayName: getProfileByHandle("@RadioCosta")?.displayName,
+    handle: "@RadioCosta",
+    initials: getProfileByHandle("@RadioCosta")?.initials,
+    avatarUrl: getProfileByHandle("@RadioCosta")?.avatarUrl,
+    stats: { replies: 1, retweets: 0, likes: 9, dislikes: 0, views: 156 },
+    comments: [],
+    forumId: "foro-economia-diaria",
+    forumOnly: true,
+  },
+];
 
 export const publishForoCommunication = ({ forumId, actorHandle = CURRENT_PROFILE_HANDLE, context } = {}) => {
   const forum = getForoById(forumId);
@@ -763,4 +805,31 @@ export const createForum = ({ title, description, bannerUrl, createdBy, rules = 
   });
 
   return forum;
+};
+
+export const updateForum = ({ forumId, actorHandle = CURRENT_PROFILE_HANDLE, patch = {} } = {}) => {
+  const forum = getForoById(forumId);
+  const actorRole = getForumRoleForHandle(forumId, actorHandle);
+  if (!forum || actorRole !== FORUM_ROLE.ADMIN) {
+    return { success: false, reason: "forbidden" };
+  }
+
+  const nextTitle = typeof patch.title === "string" ? patch.title.trim() : forum.title;
+  if (!nextTitle) {
+    return { success: false, reason: "validation", field: "title" };
+  }
+
+  const nextDescription =
+    typeof patch.description === "string" ? patch.description.trim() : forum.description;
+  const nextRules = Array.isArray(patch.rules)
+    ? patch.rules.map((rule) => rule.trim()).filter(Boolean).slice(0, MAX_FORUM_RULES)
+    : forum.rules;
+
+  forum.title = nextTitle;
+  forum.description = nextDescription;
+  forum.rules = nextRules;
+  forum.bannerUrl = patch.bannerUrl ?? forum.bannerUrl;
+  forum.bannerAlt = patch.bannerAlt ?? forum.bannerAlt;
+
+  return { success: true, forum };
 };
