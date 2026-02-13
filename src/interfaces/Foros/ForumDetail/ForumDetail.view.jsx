@@ -11,7 +11,7 @@ import { PostList } from "../../../components/PostList";
 import { PostDetailPanel } from "../../../components/PostDetailPanel";
 import { FORUM_DETAIL_TABS } from "./ForumDetail.data";
 import { FORUM_ROLE, reportForumContent } from "../Foros.data";
-import { formatAbsoluteTime, formatNumber } from "../../../shared/utils/date";
+import { formatCreatedMonthYear, formatNumber } from "../../../shared/utils/date";
 import {
   CURRENT_PROFILE_HANDLE,
   normalizeProfileHandle,
@@ -115,6 +115,17 @@ export default function ForumDetailView({
   const canManageForum = currentMemberRole === FORUM_ROLE.ADMIN;
   const canModerateForum =
     currentMemberRole === FORUM_ROLE.ADMIN || currentMemberRole === FORUM_ROLE.MODERATOR;
+  const canModerateMember = (memberRole) => {
+    if (!canModerateForum) {
+      return false;
+    }
+
+    if (currentMemberRole === FORUM_ROLE.MODERATOR) {
+      return memberRole === FORUM_ROLE.MEMBER;
+    }
+
+    return memberRole !== FORUM_ROLE.ADMIN;
+  };
 
   useEffect(() => {
     if (!selectedOpinionId) {
@@ -312,28 +323,56 @@ export default function ForumDetailView({
       </div>
       <div className={styles.detailBody}>
         <div className={styles.infoPanel}>
-          <div className={styles.detailTopRow}>
-            {currentMemberRole ? <TagChip label={currentMemberRole} variant="static" /> : null}
-          </div>
           <div className={styles.detailIdentityRow}>
             <h1 className={styles.detailName}>{forum.title}</h1>
+            {currentMemberRole ? <TagChip label={currentMemberRole} variant="static" /> : null}
           </div>
           <p className={styles.detailDescription}>{forum.description}</p>
           <p className={styles.detailMetaInfo}>
             <span className={styles.detailMetaInfoItem}>
               <i className="fa-regular fa-calendar" aria-hidden="true"></i>
-              {formatAbsoluteTime(forum.createdAt)}
-            </span>
-            <span className={styles.detailMetaInfoItem}>
-              <i className="fa-solid fa-users" aria-hidden="true"></i>
-              {formatNumber(forum.memberCount)} miembros
+              {formatCreatedMonthYear(forum.createdAt)}
             </span>
             <span className={styles.detailMetaInfoItem}>
               <i className="fa-solid fa-user" aria-hidden="true"></i>
               {forum.createdBy?.handle}
             </span>
           </p>
-          <div className={styles.entityProfile}>
+          <div className={styles.headerActionsRow}>
+            <div
+              className={styles.memberAvatars}
+              role="group"
+              aria-label={`Miembros destacados: ${membersPreview
+                .map((member) => member.profile?.displayName)
+                .filter(Boolean)
+                .join(", ")}`}
+            >
+              {membersPreview.map((member, index) => (
+                <button
+                  key={`${forum.id}-${member.handle}`}
+                  type="button"
+                  className={styles.memberAvatarButton}
+                  onClick={() => onOpenProfile?.(member.profile)}
+                  style={{ "--avatar-index": index }}
+                >
+                  {member.profile?.avatarUrl ? (
+                    <img
+                      className={styles.memberAvatar}
+                      src={member.profile.avatarUrl}
+                      alt={member.profile.displayName}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <span className={styles.memberAvatar} aria-hidden="true" />
+                  )}
+                </button>
+              ))}
+              <span className={styles.memberCountButton}>
+                <strong>{formatNumber(forum.memberCount)}</strong>
+                <span>miembros</span>
+              </span>
+            </div>
+            <div className={styles.entityProfile}>
             <div className={styles.headerActionsWrap}>
               <ProfileActionGroup
                 notificationsEnabled={notificationsEnabled}
@@ -362,36 +401,8 @@ export default function ForumDetailView({
                 </div>
               ) : null}
             </div>
+            </div>
           </div>
-        </div>
-        <div
-          className={styles.memberAvatars}
-          role="group"
-          aria-label={`Miembros destacados: ${membersPreview
-            .map((member) => member.profile?.displayName)
-            .filter(Boolean)
-            .join(", ")}`}
-        >
-          {membersPreview.map((member, index) => (
-            <button
-              key={`${forum.id}-${member.handle}`}
-              type="button"
-              className={styles.memberAvatarButton}
-              onClick={() => onOpenProfile?.(member.profile)}
-              style={{ "--avatar-index": index }}
-            >
-              {member.profile?.avatarUrl ? (
-                <img
-                  className={styles.memberAvatar}
-                  src={member.profile.avatarUrl}
-                  alt={member.profile.displayName}
-                  loading="lazy"
-                />
-              ) : (
-                <span className={styles.memberAvatar} aria-hidden="true" />
-              )}
-            </button>
-          ))}
         </div>
 
       </div>
@@ -541,7 +552,7 @@ export default function ForumDetailView({
                       ) : null}
                     </div>
                   ) : null}
-                  {canModerateForum && (member.role !== FORUM_ROLE.ADMIN || member.role !== FORUM_ROLE.MODERATOR) ? (
+                  {canModerateMember(member.role) ? (
                     <div className={styles.memberModerationActions}>
                       <button
                         type="button"
