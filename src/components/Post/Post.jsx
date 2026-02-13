@@ -659,15 +659,14 @@ export default function Post({
       role={isInteractive ? "button" : undefined}
       tabIndex={isInteractive ? 0 : undefined}
     >
-
-      <SecondaryOptionsMenu
-        className={styles.postMenuWrapper}
-        buttonClassName={styles.postMenuButton}
-        menuClassName={styles.postContextMenu}
-        buttonAriaLabel="Opciones del post"
-        items={postMenuItems}
-      />
       <header className={styles.postHeader}>
+        <SecondaryOptionsMenu
+          className={styles.postMenuWrapper}
+          buttonClassName={styles.postMenuButton}
+          menuClassName={styles.postContextMenu}
+          buttonAriaLabel="Opciones del post"
+          items={postMenuItems}
+        />
         <button
           type="button"
           className={`${styles.avatar} ${styles.avatarButton}`.trim()}
