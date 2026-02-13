@@ -363,17 +363,6 @@ export default function ForumDetailView({
               ) : null}
             </div>
           </div>
-          <p className={styles.detailDescription}>{forum.description}</p>
-          <p className={styles.detailMetaInfo}>
-            <span className={styles.detailMetaInfoItem}>
-              <i className="fa-regular fa-calendar" aria-hidden="true"></i>
-              {createdMonthLabel}
-            </span>
-            <span className={styles.detailMetaInfoItem}>
-              <i className="fa-solid fa-user" aria-hidden="true"></i>
-              {forum.createdBy?.handle}
-            </span>
-          </p>
         </div>
         <div
           className={styles.memberAvatars}
