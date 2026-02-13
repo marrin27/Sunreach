@@ -34,7 +34,9 @@ export default function ForumDetailView({
   visibilityRootRef,
   initialActiveTab = "opiniones",
   onToggleMembership,
-  onPublishCommunication,
+  onRequestForumCommunication,
+  onRequestEditForum,
+  onShowFeedback,
   onUpdateMemberRole,
   onTransferAdmin,
   onModerateMember,
@@ -387,16 +389,21 @@ export default function ForumDetailView({
               />
               {isForumMenuOpen ? (
                 <div className={styles.headerMenu} role="menu">
-                  <button type="button" role="menuitem" className={styles.headerMenuItem}>
+                  <button type="button" role="menuitem" className={styles.headerMenuItem} onClick={() => { onShowFeedback?.({ message: "Enlace de foro copiado." }); setIsForumMenuOpen(false); }}>
                     Compartir foro
                   </button>
-                  <button type="button" role="menuitem" className={styles.headerMenuItem}>
+                  <button type="button" role="menuitem" className={styles.headerMenuItem} onClick={() => { onShowFeedback?.({ message: "Notificaciones del foro silenciadas." }); setIsForumMenuOpen(false); }}>
                     Silenciar foro
                   </button>
                   {canManageForum ? (
-                    <button type="button" role="menuitem" className={styles.headerMenuItem}>
-                      Editar foro
-                    </button>
+                    <>
+                      <button type="button" role="menuitem" className={styles.headerMenuItem} onClick={() => { onRequestForumCommunication?.(forum.id); setIsForumMenuOpen(false); }}>
+                        Publicar comunicación
+                      </button>
+                      <button type="button" role="menuitem" className={styles.headerMenuItem} onClick={() => { onRequestEditForum?.(forum.id); setIsForumMenuOpen(false); }}>
+                        Editar foro
+                      </button>
+                    </>
                   ) : null}
                 </div>
               ) : null}
@@ -415,18 +422,6 @@ export default function ForumDetailView({
         activeTab={activeTab}
         onTabChange={(tabId) => setActiveTab(tabId)}
       />
-
-      {activeTab === "comunicaciones" && canModerateForum ? (
-        <div className={styles.communicationActions}>
-          <button
-            type="button"
-            className={styles.publishCommunicationButton}
-            onClick={() => onPublishCommunication?.(forum.id)}
-          >
-            Publicar comunicación
-          </button>
-        </div>
-      ) : null}
 
       <div className={styles.detailPanel}>
         {activeTab === "opiniones" ? (

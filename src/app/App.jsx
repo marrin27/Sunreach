@@ -207,6 +207,9 @@ export default function App() {
         searchQuery,
         presetPost,
         forumId,
+        composerMode,
+        lockComposerMode,
+        lockForumAudience,
       } = options ?? {};
 
       if (originView && stateSnapshot) {
@@ -260,7 +263,16 @@ export default function App() {
       }
 
       setComposerPresetPost(presetPost ?? null);
-      setComposerForumContext(forumId ? { forumId } : null);
+      setComposerForumContext(
+        forumId
+          ? {
+              forumId,
+              composerMode: composerMode ?? null,
+              lockComposerMode: Boolean(lockComposerMode),
+              lockForumAudience: Boolean(lockForumAudience),
+            }
+          : null
+      );
       setPendingComposer(true);
     },
     [activeSection, activeProfileHandle, activeTrendId, rememberViewState]

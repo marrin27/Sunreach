@@ -18,6 +18,7 @@ import useModalState from "../../shared/hooks/useModalState";
 import ConfirmationDialog from "../ConfirmationDialog";
 import { SecondaryOptionsMenu } from "../SecondaryOptionsMenu";
 import { buildSecondaryMenuItems } from "../../shared/data/secondaryMenuOptions";
+import { useFeedback } from "../../shared/contexts/FeedbackContext";
 
 // Genera un avatar determinista basado en el identificador del perfil cuando no
 // existe una imagen asociada en los datos simulados.
@@ -118,6 +119,11 @@ export default function Post({
   } = useModalState();
   const [hasReplied, setHasReplied] = useState(false);
   const [isReputationDialogOpen, setIsReputationDialogOpen] = useState(false);
+  const [isPostMuted, setIsPostMuted] = useState(false);
+  const [isPostHidden, setIsPostHidden] = useState(false);
+  const [isAuthorSubscribed, setIsAuthorSubscribed] = useState(false);
+  const [isAuthorMuted, setIsAuthorMuted] = useState(false);
+  const { showFeedback } = useFeedback();
   // Normalizamos el contenido del avatar para que soporte imágenes reales y
   // conserve las iniciales como alternativa accesible.
   const authorInitials =
@@ -555,7 +561,7 @@ export default function Post({
       id: "report-post",
       icon: "fa-solid fa-flag",
       label: "Denunciar / reportar noticia",
-      onClick: () => {},
+      onClick: () => showFeedback?.({ message: "Reporte enviado para revisión." }),
     },
     ...(typeof onReportToForum === "function"
       ? [
@@ -573,13 +579,75 @@ export default function Post({
             id: "moderate",
             icon: "fa-solid fa-gavel",
             label: "Aplicar medida de moderación",
-            onClick: () => {},
+            onClick: () => showFeedback?.({ message: "Se abrió moderación para revisión." }),
           },
         ]
       : []),
     ...buildSecondaryMenuItems({
       contentLabel: "noticia",
       authorLabel,
+      onClose: () => {},
+    }).map((item) => {
+      if (item.id === "mute-content") {
+        return {
+          ...item,
+          label: isPostMuted ? "Dejar de silenciar noticia" : item.label,
+          onClick: () => {
+            const nextValue = !isPostMuted;
+            setIsPostMuted(nextValue);
+            showFeedback?.({
+              message: nextValue ? "Noticia silenciada." : "Silenciado retirado en noticia.",
+            });
+          },
+        };
+      }
+
+      if (item.id === "hide-content") {
+        return {
+          ...item,
+          label: isPostHidden ? "Volver a mostrar noticia" : item.label,
+          onClick: () => {
+            const nextValue = !isPostHidden;
+            setIsPostHidden(nextValue);
+            showFeedback?.({
+              message: nextValue ? "Noticia ocultada del feed." : "Noticia restaurada en feed.",
+            });
+          },
+        };
+      }
+
+      if (item.id === "subscribe-author") {
+        return {
+          ...item,
+          label: isAuthorSubscribed ? `Dejar de suscribirse a ${authorLabel}` : item.label,
+          onClick: () => {
+            const nextValue = !isAuthorSubscribed;
+            setIsAuthorSubscribed(nextValue);
+            showFeedback?.({
+              message: nextValue ? "Suscripción activada." : "Suscripción cancelada.",
+            });
+          },
+        };
+      }
+
+      if (item.id === "mute-author") {
+        return {
+          ...item,
+          label: isAuthorMuted ? "Dejar de silenciar usuario" : item.label,
+          onClick: () => {
+            const nextValue = !isAuthorMuted;
+            setIsAuthorMuted(nextValue);
+            showFeedback?.({
+              message: nextValue ? "Usuario silenciado." : "Silenciado retirado del usuario.",
+            });
+          },
+        };
+      }
+
+      return {
+        ...item,
+        onClick: () => showFeedback?.({ message: `${item.label}.` }),
+      };
     }),
   ];
 

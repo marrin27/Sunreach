@@ -40,7 +40,7 @@ import {
   transferForumAdmin,
   moderateForumMember,
   getForoCommunicationItems,
-  publishForoCommunication,
+  updateForum,
 } from "./Foros.data";
 import { LIMITS } from "../../shared/config/constants";
 import {
@@ -56,6 +56,7 @@ import useRememberState from "../../shared/hooks/useRememberState";
 import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
+import { useFeedback } from "../../shared/contexts/FeedbackContext";
 
 const FOROS_MAIN_TABS = [
   { id: "inicio", label: "Inicio" },
@@ -161,7 +162,9 @@ export default function ForosPage({
   const [activeForumFeedId, setActiveForumFeedId] = useState(null);
   const [activeForumId, setActiveForumId] = useState(initialActiveForumId);
   const [, setForumContentVersion] = useState(0);
-  const [isCreateForumModalOpen, setIsCreateForumModalOpen] = useState(false);
+  const [forumEditorMode, setForumEditorMode] = useState("create");
+  const [editingForumId, setEditingForumId] = useState(null);
+  const [isForumEditorModalOpen, setIsForumEditorModalOpen] = useState(false);
   const [forumLimitNotice, setForumLimitNotice] = useState("");
   const [createForumCropState, setCreateForumCropState] = useState(null);
   const [createForumDraft, setCreateForumDraft] = useState({
@@ -172,6 +175,7 @@ export default function ForosPage({
     bannerPreview: null,
     bannerCrop: null,
   });
+  const { showFeedback } = useFeedback();
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const featuredSources = useMemo(() => FOROS_FEATURED_SOURCES, []);
   const currentUserHandle = useMemo(
@@ -403,17 +407,6 @@ export default function ForosPage({
     return result;
   }, [currentUserHandle]);
 
-  const handlePublishCommunication = useCallback((forumId) => {
-    const result = publishForoCommunication({
-      forumId,
-      actorHandle: currentUserHandle,
-      context: "Comunicación interna del equipo de moderación.",
-    });
-    if (result) {
-      setForumContentVersion((current) => current + 1);
-    }
-    return result;
-  }, [currentUserHandle]);
 
   const handleCloseForumDetail = () => {
     setActiveForumId(null);
@@ -467,6 +460,8 @@ export default function ForosPage({
   };
 
   const handleOpenCreateForumModal = () => {
+    setForumEditorMode("create");
+    setEditingForumId(null);
     if (!canCreateOrJoinMoreForums(currentUserHandle)) {
       setForumLimitNotice(`Has alcanzado el límite de ${getForumMemberLimit()} foros.`);
       return;
@@ -481,11 +476,12 @@ export default function ForosPage({
       bannerCrop: null,
     });
     setCreateForumCropState(null);
-    setIsCreateForumModalOpen(true);
+    setIsForumEditorModalOpen(true);
   };
 
-  const handleCloseCreateForumModal = () => {
-    setIsCreateForumModalOpen(false);
+  const handleCloseForumEditorModal = () => {
+    setIsForumEditorModalOpen(false);
+    setEditingForumId(null);
     setCreateForumCropState(null);
   };
 
@@ -547,12 +543,41 @@ export default function ForosPage({
   };
 
   const handleSaveForum = () => {
+    const sanitizedTitle = createForumDraft.title.trim();
     const sanitizedRules = (createForumDraft.rules ?? [])
       .map((rule) => rule.trim())
       .filter(Boolean);
 
+    if (!sanitizedTitle) {
+      showFeedback?.({ message: "El nombre del foro no puede estar vacío." });
+      return;
+    }
+
+    if (forumEditorMode === "edit" && editingForumId) {
+      const result = updateForum({
+        forumId: editingForumId,
+        actorHandle: currentUserHandle,
+        patch: {
+          title: sanitizedTitle,
+          description: createForumDraft.description.trim(),
+          bannerUrl: createForumDraft.bannerPreview ?? createForumDraft.bannerUrl,
+          rules: sanitizedRules,
+        },
+      });
+
+      if (!result?.success) {
+        showFeedback?.({ message: "No se pudo editar el foro." });
+        return;
+      }
+
+      setForumContentVersion((current) => current + 1);
+      handleCloseForumEditorModal();
+      showFeedback?.({ message: "Foro actualizado." });
+      return;
+    }
+
     const createdForum = createForum({
-      title: createForumDraft.title.trim(),
+      title: sanitizedTitle,
       description: createForumDraft.description.trim(),
       bannerUrl: createForumDraft.bannerPreview ?? createForumDraft.bannerUrl,
       createdBy: currentUserHandle,
@@ -565,7 +590,7 @@ export default function ForosPage({
     }
 
     setForumContentVersion((current) => current + 1);
-    handleCloseCreateForumModal();
+    handleCloseForumEditorModal();
     setActiveForumId(createdForum.id);
     setSelectedOpinionId(null);
     setSelectedNewsId(null);
@@ -577,6 +602,44 @@ export default function ForosPage({
       selectedNewsId: null,
     });
   };
+
+  const handleOpenForumEditModal = useCallback((forumId) => {
+    const forum = getForoById(forumId);
+    if (!forum) {
+      showFeedback?.({ message: "No se encontró el foro." });
+      return;
+    }
+
+    setForumEditorMode("edit");
+    setEditingForumId(forum.id);
+    setCreateForumDraft({
+      title: forum.title ?? "",
+      description: forum.description ?? "",
+      rules: Array.isArray(forum.rules) ? forum.rules.slice(0, MAX_FORUM_RULES) : [],
+      bannerUrl: forum.bannerUrl ?? null,
+      bannerPreview: forum.bannerUrl ?? null,
+      bannerCrop: null,
+    });
+    setForumLimitNotice("");
+    setIsForumEditorModalOpen(true);
+  }, [showFeedback]);
+
+  const handleRequestForumCommunication = useCallback((forumId) => {
+    if (!forumId) {
+      return;
+    }
+
+    onRequestAddNews?.({
+      originView: "foros",
+      originSection: "Foros",
+      stateSnapshot: rememberForosState(),
+      forumId,
+      composerMode: "opinion",
+      lockComposerMode: true,
+      lockForumAudience: true,
+    });
+  }, [onRequestAddNews, rememberForosState]);
+
 
   // ======================================================
   // Click en publicaciones del feed "Inicio" (equivalente a Home)
@@ -705,7 +768,9 @@ export default function ForosPage({
                     onCloseNewsDetail={handleCloseNewsDetail}
                     visibilityRootRef={scrollContainerRef}
                     onToggleMembership={handleToggleForumMembership}
-                    onPublishCommunication={handlePublishCommunication}
+                    onRequestForumCommunication={handleRequestForumCommunication}
+                    onRequestEditForum={handleOpenForumEditModal}
+                    onShowFeedback={showFeedback}
                     onUpdateMemberRole={handleUpdateMemberRole}
                     onTransferAdmin={handleTransferAdmin}
                     onModerateMember={handleModerateMember}
@@ -878,12 +943,12 @@ export default function ForosPage({
         </div>
       </div>
       <EntityEditorModal
-        isOpen={isCreateForumModalOpen}
-        title="Crear foro"
+        isOpen={isForumEditorModalOpen}
+        title={forumEditorMode === "edit" ? "Editar foro" : "Crear foro"}
         titleId="create-forum-title"
-        onRequestClose={handleCloseCreateForumModal}
+        onRequestClose={handleCloseForumEditorModal}
         onSave={handleSaveForum}
-        saveLabel="Crear foro"
+        saveLabel={forumEditorMode === "edit" ? "Guardar cambios" : "Crear foro"}
         closeConfirmTitle="Descartar cambios"
         closeConfirmDescription="Si cierras ahora, se perderán los cambios del foro. ¿Quieres continuar?"
       >

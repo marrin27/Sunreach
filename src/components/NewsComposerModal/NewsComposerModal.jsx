@@ -65,11 +65,18 @@ export default function NewsComposerModal({
   const topicInputRef = useRef(null);
   const composerTextareaRef = useRef(null);
 
+  const forcedComposerMode =
+    forumContext?.composerMode === "opinion" || forumContext?.composerMode === "noticia"
+      ? forumContext.composerMode
+      : null;
+  const isComposerModeLocked = Boolean(forumContext?.lockComposerMode && forcedComposerMode);
+  const isForumAudienceLocked = Boolean(forumContext?.lockForumAudience && forumContext?.forumId);
+
   const resetComposerState = useCallback(
     (nextDraft = createComposerDraft()) => {
       setComposerDraft(nextDraft);
       setIsFocused(false);
-      setComposerMode("noticia");
+      setComposerMode(forcedComposerMode ?? "noticia");
       setOpinionType("default");
       setPollOptions(["", ""]);
       setPollDurationDays(3);
@@ -92,9 +99,23 @@ export default function NewsComposerModal({
         composerTextareaRef.current.style.height = "";
       }
     },
-    [forumContext?.forumId]
+    [forcedComposerMode, forumContext?.forumId]
   );
 
+
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
+    if (forcedComposerMode) {
+      setComposerMode(forcedComposerMode);
+    }
+
+    if (forumContext?.forumId && isForumAudienceLocked) {
+      setSelectedForumIds([forumContext.forumId]);
+    }
+  }, [forcedComposerMode, forumContext?.forumId, isForumAudienceLocked, isOpen]);
   const opinionTypeOptions = useMemo(
     () => [
       { value: "default", label: "Sin formato", icon: "fa-regular fa-message" },
@@ -778,6 +799,10 @@ export default function NewsComposerModal({
   }, [availableForums, selectedForumIds]);
 
   const handleSelectForumTarget = useCallback((forumId) => {
+    if (isForumAudienceLocked) {
+      return;
+    }
+
     if (forumId === "all") {
       setSelectedForumIds([]);
       setIsForumListOpen(false);
@@ -790,7 +815,7 @@ export default function NewsComposerModal({
 
     setSelectedForumIds([forumId]);
     setIsForumListOpen(false);
-  }, []);
+  }, [isForumAudienceLocked]);
 
   if (!isOpen) {
     return null;
@@ -1063,6 +1088,8 @@ export default function NewsComposerModal({
                   composerMode === "noticia" ? styles.composerModeButtonActive : ""
                 }`.trim()}
                 onClick={() => setComposerMode("noticia")}
+                disabled={isComposerModeLocked}
+                aria-disabled={isComposerModeLocked}
                 aria-pressed={composerMode === "noticia"}
               >
                 <i className="fa-regular fa-newspaper" aria-hidden="true"></i>
@@ -1074,6 +1101,8 @@ export default function NewsComposerModal({
                   composerMode === "opinion" ? styles.composerModeButtonActive : ""
                 }`.trim()}
                 onClick={() => setComposerMode("opinion")}
+                disabled={isComposerModeLocked}
+                aria-disabled={isComposerModeLocked}
                 aria-pressed={composerMode === "opinion"}
               >
                 <i className="fa-regular fa-comment-dots" aria-hidden="true"></i>
@@ -1088,6 +1117,8 @@ export default function NewsComposerModal({
                     type="button"
                     className={`${styles.composerOpinionTypeButton} ${styles.composerOpinionTypeButtonActive}`.trim()}
                     onClick={() => setIsForumListOpen((v) => !v)}
+                    disabled={isForumAudienceLocked}
+                    aria-disabled={isForumAudienceLocked}
                     aria-haspopup="listbox"
                     aria-expanded={isForumListOpen}
                   >
@@ -1102,22 +1133,24 @@ export default function NewsComposerModal({
                       aria-label="A quién va dirigido"
                       style={forumListStyle ?? undefined}
                     >
-                      <button
-                        type="button"
-                        role="option"
-                        aria-selected={selectedForumIds.length === 0}
-                        className={`${styles.composerOpinionTypeButton} ${styles.composerForumOption} ${
-                          selectedForumIds.length === 0
-                            ? styles.composerOpinionTypeButtonActive
-                            : ""
-                        }`.trim()}
-                        onClick={() => handleSelectForumTarget("all")}
-                      >
-                        <span className={styles.composerForumOptionMedia} aria-hidden="true">
-                          <i className="fa-solid fa-globe"></i>
-                        </span>
-                        <span className={styles.composerForumOptionText}>Todas</span>
-                      </button>
+                      {!isForumAudienceLocked ? (
+                        <button
+                          type="button"
+                          role="option"
+                          aria-selected={selectedForumIds.length === 0}
+                          className={`${styles.composerOpinionTypeButton} ${styles.composerForumOption} ${
+                            selectedForumIds.length === 0
+                              ? styles.composerOpinionTypeButtonActive
+                              : ""
+                          }`.trim()}
+                          onClick={() => handleSelectForumTarget("all")}
+                        >
+                          <span className={styles.composerForumOptionMedia} aria-hidden="true">
+                            <i className="fa-solid fa-globe"></i>
+                          </span>
+                          <span className={styles.composerForumOptionText}>Todas</span>
+                        </button>
+                      ) : null}
                       {availableForums.map((forum) => (
                         <button
                           key={forum.id}

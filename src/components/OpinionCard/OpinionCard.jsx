@@ -19,6 +19,7 @@ import {
   updatePollState,
 } from "../../shared/utils/polls";
 import { buildSecondaryMenuItems } from "../../shared/data/secondaryMenuOptions";
+import { useFeedback } from "../../shared/contexts/FeedbackContext";
 
 export default function OpinionCard({
   opinion,
@@ -55,6 +56,11 @@ export default function OpinionCard({
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
   const [showViewerComments, setShowViewerComments] = useState(false);
   const [mediaPlaybackState, setMediaPlaybackState] = useState({});
+  const [isOpinionMuted, setIsOpinionMuted] = useState(false);
+  const [isOpinionHidden, setIsOpinionHidden] = useState(false);
+  const [isAuthorSubscribed, setIsAuthorSubscribed] = useState(false);
+  const [isAuthorMuted, setIsAuthorMuted] = useState(false);
+  const { showFeedback } = useFeedback();
   const opinionId = opinion?.id ?? "opinion";
   const buildMediaItems = useMemo(
     () =>
@@ -316,7 +322,7 @@ export default function OpinionCard({
       id: "report-opinion",
       icon: "fa-solid fa-flag",
       label: "Denunciar / reportar opinión",
-      onClick: () => {},
+      onClick: () => showFeedback?.({ message: "Reporte enviado para revisión." }),
     },
     ...(typeof onReportToForum === "function"
       ? [
@@ -334,13 +340,67 @@ export default function OpinionCard({
             id: "moderate-opinion",
             icon: "fa-solid fa-gavel",
             label: "Aplicar medida de moderación",
-            onClick: () => {},
+            onClick: () => showFeedback?.({ message: "Se abrió moderación para revisión." }),
           },
         ]
       : []),
     ...buildSecondaryMenuItems({
       contentLabel: "opinión",
       authorLabel,
+      onClose: () => {},
+    }).map((item) => {
+      if (item.id === "mute-content") {
+        return {
+          ...item,
+          label: isOpinionMuted ? "Dejar de silenciar opinión" : item.label,
+          onClick: () => {
+            const nextValue = !isOpinionMuted;
+            setIsOpinionMuted(nextValue);
+            showFeedback?.({ message: nextValue ? "Opinión silenciada." : "Silenciado retirado en opinión." });
+          },
+        };
+      }
+
+      if (item.id === "hide-content") {
+        return {
+          ...item,
+          label: isOpinionHidden ? "Volver a mostrar opinión" : item.label,
+          onClick: () => {
+            const nextValue = !isOpinionHidden;
+            setIsOpinionHidden(nextValue);
+            showFeedback?.({ message: nextValue ? "Opinión ocultada del feed." : "Opinión restaurada en feed." });
+          },
+        };
+      }
+
+      if (item.id === "subscribe-author") {
+        return {
+          ...item,
+          label: isAuthorSubscribed ? `Dejar de suscribirse a ${authorLabel}` : item.label,
+          onClick: () => {
+            const nextValue = !isAuthorSubscribed;
+            setIsAuthorSubscribed(nextValue);
+            showFeedback?.({ message: nextValue ? "Suscripción activada." : "Suscripción cancelada." });
+          },
+        };
+      }
+
+      if (item.id === "mute-author") {
+        return {
+          ...item,
+          label: isAuthorMuted ? "Dejar de silenciar usuario" : item.label,
+          onClick: () => {
+            const nextValue = !isAuthorMuted;
+            setIsAuthorMuted(nextValue);
+            showFeedback?.({ message: nextValue ? "Usuario silenciado." : "Silenciado retirado del usuario." });
+          },
+        };
+      }
+
+      return {
+        ...item,
+        onClick: () => showFeedback?.({ message: `${item.label}.` }),
+      };
     }),
   ];
 
