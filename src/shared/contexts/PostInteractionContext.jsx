@@ -1,11 +1,11 @@
-import { createContext, useContext, useMemo } from "react";
+import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
 
 const noop = () => {};
 
 const PostInteractionContext = createContext({
   openPostDetail: null,
   openOpinionDetail: null,
-  setInteractionHandlers: noop,
+  registerInteractionHandlers: () => noop,
 });
 
 export function PostInteractionProvider({
@@ -13,13 +13,80 @@ export function PostInteractionProvider({
   openPostDetail = null,
   openOpinionDetail = null,
 }) {
+  const handlersRegistryRef = useRef(new Map());
+  const [activeHandlers, setActiveHandlers] = useState({
+    openPostDetail: null,
+    openOpinionDetail: null,
+  });
+
+  const syncActiveHandlers = useCallback(() => {
+    let nextPostHandler = null;
+    let nextOpinionHandler = null;
+
+    handlersRegistryRef.current.forEach((handlers) => {
+      if (typeof handlers?.openPostDetail === "function") {
+        nextPostHandler = handlers.openPostDetail;
+      }
+      if (typeof handlers?.openOpinionDetail === "function") {
+        nextOpinionHandler = handlers.openOpinionDetail;
+      }
+    });
+
+    setActiveHandlers({
+      openPostDetail: nextPostHandler,
+      openOpinionDetail: nextOpinionHandler,
+    });
+  }, []);
+
+  const registerInteractionHandlers = useCallback(
+    (handlers = {}) => {
+      const token = Symbol("post-interaction-handler");
+      handlersRegistryRef.current.set(token, handlers);
+      syncActiveHandlers();
+
+      return () => {
+        handlersRegistryRef.current.delete(token);
+        syncActiveHandlers();
+      };
+    },
+    [syncActiveHandlers]
+  );
+
+  const handleOpenPostDetail = useCallback(
+    (post) => {
+      if (typeof activeHandlers.openPostDetail === "function") {
+        activeHandlers.openPostDetail(post);
+        return;
+      }
+
+      if (typeof openPostDetail === "function") {
+        openPostDetail(post);
+      }
+    },
+    [activeHandlers, openPostDetail]
+  );
+
+  const handleOpenOpinionDetail = useCallback(
+    (opinion) => {
+      if (typeof activeHandlers.openOpinionDetail === "function") {
+        activeHandlers.openOpinionDetail(opinion);
+        return;
+      }
+
+      if (typeof openOpinionDetail === "function") {
+        openOpinionDetail(opinion);
+      }
+    },
+    [activeHandlers, openOpinionDetail]
+  );
+
   const value = useMemo(
     () => ({
-      openPostDetail,
-      openOpinionDetail,
-      setInteractionHandlers: noop,
+      openPostDetail: handleOpenPostDetail,
+      openOpinionDetail: handleOpenOpinionDetail,
+      registerInteractionHandlers,
     }),
-    [openOpinionDetail, openPostDetail]
+    [handleOpenOpinionDetail, handleOpenPostDetail, registerInteractionHandlers]
   );
 
   return (

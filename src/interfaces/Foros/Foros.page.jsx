@@ -57,6 +57,7 @@ import useViewNavigationActions from "../../shared/hooks/useViewNavigationAction
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
+import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 
 const FOROS_MAIN_TABS = [
   { id: "inicio", label: "Inicio" },
@@ -176,6 +177,7 @@ export default function ForosPage({
     bannerCrop: null,
   });
   const { showFeedback } = useFeedback();
+  const { registerInteractionHandlers } = usePostInteraction();
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const featuredSources = useMemo(() => FOROS_FEATURED_SOURCES, []);
   const currentUserHandle = useMemo(
@@ -415,14 +417,23 @@ export default function ForosPage({
     rememberForosState({ activeForumId: null, selectedOpinionId: null, selectedNewsId: null });
   };
 
-  const handleSelectOpinion = (opinion) => {
+  const handleSelectOpinion = useCallback((opinion) => {
     if (!opinion) {
       return;
     }
     openOpinionDetail(opinion.id);
     setSelectedNewsId(null);
     rememberForosState({ selectedOpinionId: opinion.id, selectedNewsId: null });
-  };
+  }, [openOpinionDetail, rememberForosState]);
+
+  useEffect(() => {
+    return registerInteractionHandlers({
+      openOpinionDetail: (opinion) => {
+        if (!opinion?.id) return;
+        handleSelectOpinion(opinion);
+      },
+    });
+  }, [handleSelectOpinion, registerInteractionHandlers]);
 
   const handleCloseOpinionDetail = () => {
     closeOpinionDetail();
