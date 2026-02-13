@@ -11,8 +11,6 @@ export default function OpinionList({
   canModerateForumContent = false,
 }) {
   const normalizedOpinions = normalizeOpinions(opinions);
-  const handleSelectOpinion = typeof onSelect === "function" ? onSelect : () => {};
-
   if (!normalizedOpinions.length) {
     return null;
   }
@@ -23,9 +21,9 @@ export default function OpinionList({
         <li key={opinion.id} className={styles.opinionsListItem}>
           <OpinionCard
             opinion={opinion}
-            onSelect={() => handleSelectOpinion(opinion)}
+            onSelect={onSelect}
             onOpenProfile={onOpenProfile}
-            onReportToForum={onReportToForum ? () => onReportToForum(opinion) : undefined}
+            onReportToForum={onReportToForum}
             canModerateForumContent={canModerateForumContent}
           />
         </li>

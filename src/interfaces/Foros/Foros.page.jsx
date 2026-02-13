@@ -57,6 +57,7 @@ import useViewNavigationActions from "../../shared/hooks/useViewNavigationAction
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
+import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 
 const FOROS_MAIN_TABS = [
   { id: "inicio", label: "Inicio" },
@@ -176,6 +177,7 @@ export default function ForosPage({
     bannerCrop: null,
   });
   const { showFeedback } = useFeedback();
+  const { registerInteractionHandlers } = usePostInteraction();
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const featuredSources = useMemo(() => FOROS_FEATURED_SOURCES, []);
   const currentUserHandle = useMemo(
@@ -415,14 +417,23 @@ export default function ForosPage({
     rememberForosState({ activeForumId: null, selectedOpinionId: null, selectedNewsId: null });
   };
 
-  const handleSelectOpinion = (opinion) => {
+  const handleSelectOpinion = useCallback((opinion) => {
     if (!opinion) {
       return;
     }
     openOpinionDetail(opinion.id);
     setSelectedNewsId(null);
     rememberForosState({ selectedOpinionId: opinion.id, selectedNewsId: null });
-  };
+  }, [openOpinionDetail, rememberForosState]);
+
+  useEffect(() => {
+    return registerInteractionHandlers({
+      openOpinionDetail: (opinion) => {
+        if (!opinion?.id) return;
+        handleSelectOpinion(opinion);
+      },
+    });
+  }, [handleSelectOpinion, registerInteractionHandlers]);
 
   const handleCloseOpinionDetail = () => {
     closeOpinionDetail();
@@ -641,33 +652,6 @@ export default function ForosPage({
   }, [onRequestAddNews, rememberForosState]);
 
 
-  // ======================================================
-  // Click en publicaciones del feed "Inicio" (equivalente a Home)
-  // ======================================================
-  // En Home, al hacer click en un post se abre su detalle. En Foros, como el
-  // detalle principal es el propio foro, el click lleva al foro al que pertenece
-  // la publicación para que la interacción se sienta igual de "navegable".
-  const resolveForumIdFromPost = useCallback((post) => {
-    if (!post) return null;
-
-    return (
-      post.forumId ??
-      post.foroId ??
-      post.forum?.id ??
-      post.foro?.id ??
-      post.forum?.forumId ??
-      null
-    );
-  }, []);
-
-  const handleSelectHomeForumPost = useCallback(
-    (post) => {
-      const forumId = resolveForumIdFromPost(post);
-      if (!forumId) return;
-      handleOpenForumDetail(forumId);
-    },
-    [handleOpenForumDetail, resolveForumIdFromPost]
-  );
 
   const getCurrentRoleLabel = useCallback((forum) => {
     const role = forum?.members?.find((member) => member.handle === currentUserHandle)?.role;
@@ -895,9 +879,6 @@ export default function ForosPage({
                               isLoading={false}
                               error={null}
                               emptyMessage="Aún no hay noticias en tus foros."
-                              onSelect={handleSelectHomeForumPost}
-                              onOpenDiscussion={handleSelectHomeForumPost}
-                              onEditPost={handleSelectHomeForumPost}
                               onOpenProfile={handleOpenProfile}
                             />
                           </>
