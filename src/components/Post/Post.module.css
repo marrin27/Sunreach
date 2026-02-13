@@ -151,8 +151,18 @@
 
 .postHeader {
   composes: compactHeader from "../../shared/styles/PostOpinionHeaderBody.module.css";
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
 }
 
+.postHeaderMain {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+}
 
 .postMetaRow {
   display: flex;
@@ -168,9 +178,6 @@
 }
 
 .postMenuWrapper {
-  position: absolute;
-  top: 14px;
-  right: 14px;
   width: 32px;
   height: 32px;
 }

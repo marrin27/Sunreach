@@ -660,14 +660,9 @@ export default function Post({
       tabIndex={isInteractive ? 0 : undefined}
     >
 
-      <SecondaryOptionsMenu
-        className={styles.postMenuWrapper}
-        buttonClassName={styles.postMenuButton}
-        menuClassName={styles.postContextMenu}
-        buttonAriaLabel="Opciones del post"
-        items={postMenuItems}
-      />
       <header className={styles.postHeader}>
+
+        <div className={styles.postHeaderMain}>
         <button
           type="button"
           className={`${styles.avatar} ${styles.avatarButton}`.trim()}
@@ -743,6 +738,16 @@ export default function Post({
             )}
           </div>
         </div>
+        
+        </div>
+
+        <SecondaryOptionsMenu
+          className={styles.postMenuWrapper}
+          buttonClassName={styles.postMenuButton}
+          menuClassName={styles.postContextMenu}
+          buttonAriaLabel="Opciones del post"
+          items={postMenuItems}
+        />
       </header>
       <p
         className={[styles.postText, isCompact ? styles.postTextCompact : ""]
