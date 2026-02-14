@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
@@ -17,6 +17,7 @@ import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useRememberState from "../../shared/hooks/useRememberState";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
+import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 
 /**
  * Vista de "Historial" que replica la disposición en tres columnas y el estilo
@@ -42,6 +43,7 @@ export default function HistorialPage({
   // Identificador de la publicación seleccionada para abrir el detalle.
   const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
   const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
+  const { registerInteractionHandlers } = usePostInteraction();
   const limitedHistoryPosts = useMemo(
     () => historyPosts.slice(0, LIMITS.historyMaxPosts),
     []
@@ -232,14 +234,23 @@ export default function HistorialPage({
     return postsById.get(selectedPostId) ?? null;
   }, [postsById, selectedPostId]);
 
-  const handleSelectPost = (post) => {
+  const handleSelectPost = useCallback((post) => {
     if (!post) {
       return;
     }
 
     setSelectedPostId(post.id);
     setDetailConversationMode("comentarios");
-  };
+  }, [setDetailConversationMode, setSelectedPostId]);
+
+  useEffect(() => {
+    return registerInteractionHandlers({
+      openPostDetail: (post) => {
+        if (!post?.id) return;
+        handleSelectPost(post);
+      },
+    });
+  }, [handleSelectPost, registerInteractionHandlers]);
 
   const handleOpenDiscussionShortcut = (post) => {
     if (!post) {
@@ -343,7 +354,6 @@ export default function HistorialPage({
                           <PostList
                             posts={activePosts}
                             emptyMessage="Todavía no guardaste publicaciones aquí."
-                            onSelect={handleSelectPost}
                             onOpenDiscussion={handleOpenDiscussionShortcut}
                             onEditPost={handleEditPost}
                             onOpenProfile={handleOpenProfile}
