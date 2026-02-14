@@ -1,4 +1,5 @@
 import {
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -27,6 +28,7 @@ import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../../shared/hooks/useRememberState";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
+import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
 import useQueryHydration from "../../../shared/hooks/useQueryHydration";
 import useViewNavigationActions from "../../../shared/hooks/useViewNavigationActions";
 import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
@@ -77,6 +79,7 @@ export default function SearchResultsView({
     openDiscussion,
     closeDetail,
   } = useDetailSelection({ initialSelectedId: initialSelectedPostId });
+  const { registerInteractionHandlers } = usePostInteraction();
 
   const { rememberState: rememberSearchHook, didRememberRef, latestScrollTopRef } = useScrollRestore({
     scrollContainerRef: resultsScrollRef,
@@ -229,7 +232,7 @@ export default function SearchResultsView({
     }),
   });
 
-  const handleSelectPost = (post) => {
+  const handleSelectPost = useCallback((post) => {
     if (!post) {
       return;
     }
@@ -237,7 +240,16 @@ export default function SearchResultsView({
     // Congelamos la posición actual antes de mostrar el panel de detalle.
     rememberSearchState();
     openDetail(post.id);
-  };
+  }, [openDetail, rememberSearchState]);
+
+  useEffect(() => {
+    return registerInteractionHandlers({
+      openPostDetail: (post) => {
+        if (!post?.id) return;
+        handleSelectPost(post);
+      },
+    });
+  }, [handleSelectPost, registerInteractionHandlers]);
 
   const handleOpenDiscussionShortcut = (post) => {
     if (!post) {
@@ -432,7 +444,6 @@ export default function SearchResultsView({
             <PostList
               posts={activeResultSet.posts}
               showEmptyState={false}
-              onSelect={handleSelectPost}
               onOpenDiscussion={handleOpenDiscussionShortcut}
               onEditPost={handleEditPost}
               onOpenProfile={handleProfileOpen}

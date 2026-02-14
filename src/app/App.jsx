@@ -11,6 +11,7 @@ import ForosPage from "../interfaces/Foros";
 // navegación encapsulada dentro de la misma interfaz.
 import TrendDetailPage from "../interfaces/Explore/TrendDetail";
 import LoginPage from "../interfaces/Login";
+import { PostInteractionProvider } from "../shared/contexts/PostInteractionContext";
 import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
@@ -41,6 +42,7 @@ const defaultForosState = {
   activeForumId: null,
   selectedOpinionId: null,
   selectedNewsId: null,
+  selectedPostId: null,
 };
 // La vista de perfil únicamente necesita recordar la posición del scroll
 // central para restaurarla cuando se navega desde/hacia otras secciones.
@@ -749,6 +751,67 @@ export default function App() {
     onPrefillExploreSearch: handlePrefillExploreSearch,
   };
 
+  const handleInteractionOpenPostDetail = useCallback(
+    (post) => {
+      const postId = post?.id ?? null;
+      if (!postId) {
+        return;
+      }
+
+      if (activeSection === "Explorar" && activeTrendId) {
+        rememberViewState(`trend-${activeTrendId}`, { selectedPostId: postId });
+        return;
+      }
+
+      if (activeSection === "Explorar") {
+        rememberViewState("explore-search", { selectedPostId: postId });
+        return;
+      }
+
+      if (activeSection === "Historial") {
+        rememberViewState("history", { selectedPostId: postId });
+        return;
+      }
+
+      if (activeSection === "Listas") {
+        rememberViewState("lists", { selectedPostId: postId });
+        return;
+      }
+
+      if (activeSection === "Perfil" && activeProfileHandle) {
+        rememberViewState(`profile:${activeProfileHandle}`, { selectedPostId: postId });
+        return;
+      }
+
+      if (activeSection === "Foros") {
+        rememberViewState("foros", { selectedPostId: postId, selectedOpinionId: null, selectedNewsId: null });
+        return;
+      }
+
+      rememberViewState("home", { selectedPostId: postId });
+    },
+    [activeProfileHandle, activeSection, activeTrendId, rememberViewState]
+  );
+
+  const handleInteractionOpenOpinionDetail = useCallback(
+    (opinion) => {
+      const opinionId = opinion?.id ?? null;
+      if (!opinionId) {
+        return;
+      }
+
+      if (activeSection === "Foros") {
+        rememberViewState("foros", { selectedOpinionId: opinionId, selectedNewsId: null });
+        return;
+      }
+
+      if (activeSection === "Perfil" && activeProfileHandle) {
+        rememberViewState(`profile:${activeProfileHandle}`, { selectedOpinionId: opinionId });
+      }
+    },
+    [activeProfileHandle, activeSection, rememberViewState]
+  );
+
   const rememberHomeStateHandler = useCallback(
     (snapshot) => rememberViewState("home", snapshot),
     [rememberViewState]
@@ -916,6 +979,7 @@ export default function App() {
         initialActiveForumId={forosViewState.activeForumId ?? null}
         initialSelectedOpinionId={forosViewState.selectedOpinionId ?? null}
         initialSelectedNewsId={forosViewState.selectedNewsId ?? null}
+        initialSelectedPostId={forosViewState.selectedPostId ?? null}
         onRememberState={rememberForosStateHandler}
       />
     );
@@ -939,23 +1003,28 @@ export default function App() {
   }
 
   return (
-    <>
-      {mainView}
-      {shouldRenderComposerHost && activeSection !== "Inicio" ? (
-        <HomePage
-          {...sharedProps}
-          activeSection={activeSection}
-          shouldOpenComposer={pendingComposer}
-          composerPresetPost={composerPresetPost}
-          onComposerIntentHandled={handleComposerIntentHandled}
-          onComposerClosed={handleComposerClosed}
-          initialScrollTop={homeViewState.scrollTop ?? 0}
-          initialSelectedPostId={homeViewState.selectedPostId ?? null}
-          onRememberState={rememberHomeStateHandler}
-          composerForumContext={composerForumContext}
-          renderOnlyComposer
-        />
-      ) : null}
-    </>
+    <PostInteractionProvider
+      openPostDetail={handleInteractionOpenPostDetail}
+      openOpinionDetail={handleInteractionOpenOpinionDetail}
+    >
+      <>
+        {mainView}
+        {shouldRenderComposerHost && activeSection !== "Inicio" ? (
+          <HomePage
+            {...sharedProps}
+            activeSection={activeSection}
+            shouldOpenComposer={pendingComposer}
+            composerPresetPost={composerPresetPost}
+            onComposerIntentHandled={handleComposerIntentHandled}
+            onComposerClosed={handleComposerClosed}
+            initialScrollTop={homeViewState.scrollTop ?? 0}
+            initialSelectedPostId={homeViewState.selectedPostId ?? null}
+            onRememberState={rememberHomeStateHandler}
+            composerForumContext={composerForumContext}
+            renderOnlyComposer
+          />
+        ) : null}
+      </>
+    </PostInteractionProvider>
   );
 }

@@ -1,5 +1,6 @@
 import {
   useCallback,
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -22,6 +23,7 @@ import AddNewsToListView from "./AddNewsToList";
 import ListEditorModal from "../../components/ListEditorModal";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { useUserLists } from "../../shared/contexts/UserListsContext";
+import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 import { getLinkLabel } from "../../shared/utils/links";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
@@ -65,6 +67,7 @@ export default function ListasPage({
   const asideRef = useRef(null);
   const { lists, createList, updateList, removeList } = useUserLists();
   const { showFeedback } = useFeedback();
+  const { registerInteractionHandlers } = usePostInteraction();
   const listsById = useMemo(() => buildListsIndex(lists), [lists]);
 
   const [activeListId, setActiveListId] = useState(initialActiveListId);
@@ -297,11 +300,20 @@ export default function ListasPage({
     });
   };
 
-  const handleSelectPost = (post) => {
+  const handleSelectPost = useCallback((post) => {
     if (!post) return;
     openDetail(post.id);
     rememberSnapshot({ selectedPostId: post.id });
-  };
+  }, [openDetail, rememberSnapshot]);
+
+  useEffect(() => {
+    return registerInteractionHandlers({
+      openPostDetail: (post) => {
+        if (!post?.id) return;
+        handleSelectPost(post);
+      },
+    });
+  }, [handleSelectPost, registerInteractionHandlers]);
 
   const handleOpenDiscussionShortcut = (post) => {
     if (!post) return;

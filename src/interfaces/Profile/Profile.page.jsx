@@ -46,6 +46,7 @@ import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../shared/hooks/useRememberState";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
+import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import useModalState from "../../shared/hooks/useModalState";
 
@@ -132,6 +133,7 @@ export default function ProfilePage({
     closeDetail,
   } = useDetailSelection({ initialSelectedId: initialSelectedPostId });
   const [selectedOpinionId, setSelectedOpinionId] = useState(initialSelectedOpinionId);
+  const { registerInteractionHandlers } = usePostInteraction();
   const [activeTab, setActiveTab] = useState(initialActiveTab);
   const {
     preset: profileCropModal,
@@ -1019,6 +1021,19 @@ useEffect(() => {
     closeDetail();
   }, [closeDetail]);
 
+  useEffect(() => {
+    return registerInteractionHandlers({
+      openPostDetail: (post) => {
+        if (!post?.id) return;
+        handleSelectPost(post);
+      },
+      openOpinionDetail: (opinion) => {
+        if (!opinion?.id) return;
+        handleSelectOpinion(opinion);
+      },
+    });
+  }, [handleSelectOpinion, handleSelectPost, registerInteractionHandlers]);
+
   const handleCloseOpinionDetail = useCallback(() => {
     setSelectedOpinionId(null);
     rememberProfileState({ selectedOpinionId: null });
@@ -1552,7 +1567,6 @@ useEffect(() => {
                             <Post
                               key={entry.id}
                               post={entry}
-                              onSelect={handleSelectPost}
                               onOpenDiscussion={handleOpenDiscussionShortcut}
                               onEditPost={handleEditPost}
                               onOpenProfile={handleProfileOpen}
@@ -1574,7 +1588,6 @@ useEffect(() => {
                         {profileOpinions.length > 0 ? (
                           <OpinionList
                             opinions={profileOpinions}
-                            onSelect={handleSelectOpinion}
                             onOpenProfile={handleProfileOpen}
                           />
                         ) : (

@@ -20,6 +20,7 @@ import {
 } from "../../shared/utils/polls";
 import { buildSecondaryMenuItems } from "../../shared/data/secondaryMenuOptions";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
+import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 
 export default function OpinionCard({
   opinion,
@@ -87,13 +88,19 @@ export default function OpinionCard({
   );
   const selectedPollOptions = pollState.selectedOptions ?? [];
   const pollVoteState = pollState.voteState ?? {};
-
+  const { openOpinionDetail } = usePostInteraction();
 
   if (!opinion) {
     return null;
   }
 
-  const isInteractive = typeof onSelect === "function";
+  const handlePrimarySelect =
+    typeof onSelect === "function"
+      ? onSelect
+      : typeof openOpinionDetail === "function"
+      ? openOpinionDetail
+      : null;
+  const isInteractive = typeof handlePrimarySelect === "function";
   const createdByProfile = opinion.createdBy ?? {};
   const displayName = createdByProfile.displayName ?? opinion.displayName;
   const handle = createdByProfile.handle ?? opinion.handle;
@@ -145,7 +152,7 @@ export default function OpinionCard({
 
   const handleClick = () => {
     if (isInteractive) {
-      onSelect?.(opinion);
+      handlePrimarySelect(opinion);
     }
   };
 
@@ -156,7 +163,7 @@ export default function OpinionCard({
 
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      onSelect?.(opinion);
+      handlePrimarySelect(opinion);
     }
   };
 
@@ -623,7 +630,7 @@ export default function OpinionCard({
           <PostActions
             post={mappedPost}
             stats={mappedPost.stats}
-            onReply={isInteractive ? () => onSelect?.(opinion) : undefined}
+            onReply={isInteractive ? () => handlePrimarySelect(opinion) : undefined}
           />
         </div>
       </div>

@@ -19,6 +19,7 @@ import ConfirmationDialog from "../ConfirmationDialog";
 import { SecondaryOptionsMenu } from "../SecondaryOptionsMenu";
 import { buildSecondaryMenuItems } from "../../shared/data/secondaryMenuOptions";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
+import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 
 // Genera un avatar determinista basado en el identificador del perfil cuando no
 // existe una imagen asociada en los datos simulados.
@@ -98,10 +99,13 @@ export default function Post({
   const normalizedCurrentHandle = normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
   const isCurrentUserPost =
     normalizedPostHandle && normalizedPostHandle === normalizedCurrentHandle;
+  const { openPostDetail } = usePostInteraction();
 
   const handlePrimarySelect =
     typeof onSelect === "function"
       ? onSelect
+      : typeof openPostDetail === "function"
+      ? openPostDetail
       : typeof onOpenDiscussion === "function"
       ? onOpenDiscussion
       : typeof onEditPost === "function"
@@ -498,7 +502,7 @@ export default function Post({
     return [];
   }, [highlightedContribution]);
   const canOpenContributions =
-    typeof onSelect === "function" || typeof onOpenDiscussion === "function";
+    typeof handlePrimarySelect === "function" || typeof onOpenDiscussion === "function";
   const reputationState = getReputationState(safePost);
   const shouldShowCommunityNote =
     highlightedContribution &&

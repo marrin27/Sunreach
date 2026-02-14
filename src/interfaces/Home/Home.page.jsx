@@ -24,6 +24,7 @@ import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../shared/hooks/useRememberState";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
 import useComposerState from "../../shared/hooks/useComposerState";
+import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 import {
   createPost,
   createPostComment,
@@ -99,6 +100,7 @@ export default function HomePage({
     openDiscussion,
     closeDetail,
   } = useDetailSelection({ initialSelectedId: initialSelectedPostId });
+  const { registerInteractionHandlers } = usePostInteraction();
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
   // Referencia al contenedor desplazable principal para recordar la posición de lectura.
@@ -231,6 +233,20 @@ export default function HomePage({
   // Cuando la página se usa únicamente como anfitrión del modal global evitamos
   // renderizar la parrilla completa para mantener visible la sección de origen.
   const shouldRenderFullLayout = !renderOnlyComposer;
+
+  useEffect(() => {
+    if (!shouldRenderFullLayout) {
+      return undefined;
+    }
+
+    return registerInteractionHandlers({
+      openPostDetail: (post) => {
+        if (!post?.id) return;
+        rememberHomeState();
+        openDetail(post.id);
+      },
+    });
+  }, [openDetail, registerInteractionHandlers, rememberHomeState, shouldRenderFullLayout]);
 
   // `useScrollRestore` observes scroll and updates its refs; no manual listener needed here.
 
@@ -414,11 +430,6 @@ export default function HomePage({
     closeComposer(options);
   };
 
-  const handleSelectPost = (post) => {
-    rememberHomeState();
-    openDetail(post?.id ?? null);
-  };
-
   const handleOpenDiscussionShortcut = (post) => {
     rememberHomeState();
     openDiscussion(post?.id ?? null);
@@ -549,7 +560,6 @@ export default function HomePage({
                           ? "No hay noticias recientes de esta suscripción."
                           : "Aún no hay noticias disponibles."
                       }
-                      onSelect={handleSelectPost}
                       onOpenDiscussion={handleOpenDiscussionShortcut}
                       onEditPost={handleEditPost}
                       onOpenProfile={handleProfileOpen}
