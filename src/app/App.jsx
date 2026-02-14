@@ -42,6 +42,7 @@ const defaultForosState = {
   activeForumId: null,
   selectedOpinionId: null,
   selectedNewsId: null,
+  selectedPostId: null,
 };
 // La vista de perfil únicamente necesita recordar la posición del scroll
 // central para restaurarla cuando se navega desde/hacia otras secciones.
@@ -782,6 +783,11 @@ export default function App() {
         return;
       }
 
+      if (activeSection === "Foros") {
+        rememberViewState("foros", { selectedPostId: postId, selectedOpinionId: null, selectedNewsId: null });
+        return;
+      }
+
       rememberViewState("home", { selectedPostId: postId });
     },
     [activeProfileHandle, activeSection, activeTrendId, rememberViewState]
@@ -973,6 +979,7 @@ export default function App() {
         initialActiveForumId={forosViewState.activeForumId ?? null}
         initialSelectedOpinionId={forosViewState.selectedOpinionId ?? null}
         initialSelectedNewsId={forosViewState.selectedNewsId ?? null}
+        initialSelectedPostId={forosViewState.selectedPostId ?? null}
         onRememberState={rememberForosStateHandler}
       />
     );

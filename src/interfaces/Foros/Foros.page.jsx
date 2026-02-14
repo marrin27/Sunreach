@@ -16,6 +16,7 @@ import { TrendPanel } from "../../components/TrendPanel";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import TagChip from "../../components/TagChip";
 import { PostList } from "../../components/PostList";
+import { PostDetailPanel } from "../../components/PostDetailPanel";
 import EntityFilterBar from "../../components/EntityFilterBar";
 import EntityEditorModal from "../../components/EntityEditorModal";
 import editorContentStyles from "../../shared/styles/EntityEditorPatterns.module.css";
@@ -136,6 +137,7 @@ export default function ForosPage({
   initialActiveForumId = null,
   initialSelectedOpinionId = null,
   initialSelectedNewsId = null,
+  initialSelectedPostId = null,
   onSubmitGlobalSearch,
 }) {
   const scrollContainerRef = useRef(null);
@@ -146,11 +148,17 @@ export default function ForosPage({
     openDetail: openOpinionDetail,
     closeDetail: closeOpinionDetail,
   } = useDetailSelection({ initialSelectedId: initialSelectedOpinionId });
+  const {
+    selectedId: selectedPostId,
+    detailConversationMode: postDetailConversationMode,
+    openDetail: openPostDetail,
+    closeDetail: closePostDetail,
+  } = useDetailSelection({ initialSelectedId: initialSelectedPostId });
   const [selectedNewsId, setSelectedNewsId] = useState(initialSelectedNewsId);
   const { rememberState: rememberForosStateHook, didRememberRef } = useScrollRestore({
     scrollContainerRef,
     initialScrollTop,
-    isDetailOpen: !!selectedOpinionId || !!selectedNewsId,
+    isDetailOpen: !!selectedPostId || !!selectedOpinionId || !!selectedNewsId,
   });
   const forumBannerFileInputRef = useRef(null);
 
@@ -236,6 +244,11 @@ export default function ForosPage({
     );
   }, [activeForumFeedId, forosHomeForums]);
 
+  const selectedHomePost = useMemo(
+    () => homeFeedPosts.find((post) => post.id === selectedPostId) ?? null,
+    [homeFeedPosts, selectedPostId]
+  );
+
   const suggestedForums = useMemo(() => {
     const selectedTopic = FOROS_TOPIC_FILTERS.find((topic) => topic.id === activeTopicFilter);
     return getForosForTab(selectedTopic?.sourceTab ?? "para-ti");
@@ -292,6 +305,7 @@ export default function ForosPage({
     getBasePayload: () => ({
       activeTab,
       activeForumId,
+      selectedPostId,
       selectedOpinionId,
       selectedNewsId,
     }),
@@ -354,7 +368,7 @@ export default function ForosPage({
     setActiveForumId(forumId);
     setSelectedOpinionId(null);
     setSelectedNewsId(null);
-    rememberForosState({ activeForumId: forumId, selectedOpinionId: null, selectedNewsId: null });
+    rememberForosState({ activeForumId: forumId, selectedPostId: null, selectedOpinionId: null, selectedNewsId: null });
   }, [rememberForosState, setSelectedOpinionId]);
 
 
@@ -414,7 +428,7 @@ export default function ForosPage({
     setActiveForumId(null);
     setSelectedOpinionId(null);
     setSelectedNewsId(null);
-    rememberForosState({ activeForumId: null, selectedOpinionId: null, selectedNewsId: null });
+    rememberForosState({ activeForumId: null, selectedPostId: null, selectedOpinionId: null, selectedNewsId: null });
   };
 
   const handleSelectOpinion = useCallback((opinion) => {
@@ -423,7 +437,7 @@ export default function ForosPage({
     }
     openOpinionDetail(opinion.id);
     setSelectedNewsId(null);
-    rememberForosState({ selectedOpinionId: opinion.id, selectedNewsId: null });
+    rememberForosState({ selectedPostId: null, selectedOpinionId: opinion.id, selectedNewsId: null });
   }, [openOpinionDetail, rememberForosState]);
 
   useEffect(() => {
@@ -434,6 +448,33 @@ export default function ForosPage({
       },
     });
   }, [handleSelectOpinion, registerInteractionHandlers]);
+
+  const handleSelectHomeFeedPost = useCallback((post) => {
+    if (!post?.id) {
+      return;
+    }
+    openPostDetail(post.id);
+    rememberForosState({ selectedPostId: post.id, selectedOpinionId: null, selectedNewsId: null });
+  }, [openPostDetail, rememberForosState]);
+
+
+  const handleCloseHomeFeedPostDetail = useCallback(() => {
+    closePostDetail();
+    rememberForosState({ selectedPostId: null });
+  }, [closePostDetail, rememberForosState]);
+
+  useEffect(() => {
+    if (activeForum || activeTab !== "inicio") {
+      return undefined;
+    }
+
+    return registerInteractionHandlers({
+      openPostDetail: (post) => {
+        if (!post?.id) return;
+        handleSelectHomeFeedPost(post);
+      },
+    });
+  }, [activeForum, activeTab, handleSelectHomeFeedPost, registerInteractionHandlers]);
 
   const handleCloseOpinionDetail = () => {
     closeOpinionDetail();
@@ -446,7 +487,7 @@ export default function ForosPage({
     }
     setSelectedNewsId(newsItem.id);
     setSelectedOpinionId(null);
-    rememberForosState({ selectedNewsId: newsItem.id, selectedOpinionId: null });
+    rememberForosState({ selectedPostId: null, selectedNewsId: newsItem.id, selectedOpinionId: null });
   };
 
   const handleCloseNewsDetail = () => {
@@ -609,6 +650,7 @@ export default function ForosPage({
     rememberForosState({
       activeForumId: createdForum.id,
       activeTab: "inicio",
+      selectedPostId: null,
       selectedOpinionId: null,
       selectedNewsId: null,
     });
@@ -874,13 +916,25 @@ export default function ForosPage({
                               />
                             ) : null}
 
-                            <PostList
-                              posts={homeFeedPosts}
-                              isLoading={false}
-                              error={null}
-                              emptyMessage="Aún no hay noticias en tus foros."
-                              onOpenProfile={handleOpenProfile}
-                            />
+                            {selectedHomePost ? (
+                              <PostDetailPanel
+                                post={selectedHomePost}
+                                backButtonAriaLabel="Volver al inicio de foros"
+                                onBack={handleCloseHomeFeedPostDetail}
+                                onOpenProfile={handleOpenProfile}
+                                visibilityRootRef={scrollContainerRef}
+                                initialConversationMode={postDetailConversationMode}
+                                autoFocusComposer={postDetailConversationMode === "discursion"}
+                              />
+                            ) : (
+                              <PostList
+                                posts={homeFeedPosts}
+                                isLoading={false}
+                                error={null}
+                                emptyMessage="Aún no hay noticias en tus foros."
+                                onOpenProfile={handleOpenProfile}
+                              />
+                            )}
                           </>
                         )
                         : activeTab === "mis-foros"
