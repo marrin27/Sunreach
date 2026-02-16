@@ -60,6 +60,7 @@ import useDetailSelection from "../../shared/hooks/useDetailSelection";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 import { ForumProfileProvider } from "../../shared/contexts/ForumProfileContext";
+import { ForumDetailProvider } from "../../shared/contexts/ForumDetailContext";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 
 const FOROS_MAIN_TABS = [
@@ -695,6 +696,30 @@ export default function ForosPage({
     });
   }, [onRequestAddNews, rememberForosState]);
 
+  const forumDetailContextValue = activeForum
+    ? {
+        opinionItems: activeForumOpinionItems,
+        newsItems: activeForumNews,
+        communicationItems: activeForumCommunications,
+        currentUserForumRole: currentForumRole,
+        onBack: handleCloseForumDetail,
+        selectedOpinionId,
+        selectedNewsId,
+        onSelectOpinion: handleSelectOpinion,
+        onCloseOpinionDetail: handleCloseOpinionDetail,
+        onSelectNews: handleSelectNews,
+        onCloseNewsDetail: handleCloseNewsDetail,
+        visibilityRootRef: scrollContainerRef,
+        onToggleMembership: handleToggleForumMembership,
+        onRequestForumCommunication: handleRequestForumCommunication,
+        onRequestEditForum: handleOpenForumEditModal,
+        onShowFeedback: showFeedback,
+        onUpdateMemberRole: handleUpdateMemberRole,
+        onTransferAdmin: handleTransferAdmin,
+        onModerateMember: handleModerateMember,
+      }
+    : null;
+
 
 
   const getCurrentRoleLabel = useCallback((forum) => {
@@ -779,28 +804,9 @@ export default function ForosPage({
             <section className={styles.forosFeed} aria-label="Foros">
               <div className={shared.scrollArea}>
                 {activeForum ? (
-                  <ForumDetailView
-                    forum={activeForum}
-                    opinionItems={activeForumOpinionItems}
-                    newsItems={activeForumNews}
-                    communicationItems={activeForumCommunications}
-                    currentUserForumRole={currentForumRole}
-                    onBack={handleCloseForumDetail}
-                    selectedOpinionId={selectedOpinionId}
-                    selectedNewsId={selectedNewsId}
-                    onSelectOpinion={handleSelectOpinion}
-                    onCloseOpinionDetail={handleCloseOpinionDetail}
-                    onSelectNews={handleSelectNews}
-                    onCloseNewsDetail={handleCloseNewsDetail}
-                    visibilityRootRef={scrollContainerRef}
-                    onToggleMembership={handleToggleForumMembership}
-                    onRequestForumCommunication={handleRequestForumCommunication}
-                    onRequestEditForum={handleOpenForumEditModal}
-                    onShowFeedback={showFeedback}
-                    onUpdateMemberRole={handleUpdateMemberRole}
-                    onTransferAdmin={handleTransferAdmin}
-                    onModerateMember={handleModerateMember}
-                  />
+                  <ForumDetailProvider value={forumDetailContextValue}>
+                    <ForumDetailView forum={activeForum} />
+                  </ForumDetailProvider>
                 ) : (
                   selectedHomePost ? (
                     <PostDetailPanel

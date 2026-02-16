@@ -14,6 +14,7 @@ import { FORUM_DETAIL_TABS } from "./ForumDetail.data";
 import { FORUM_ROLE, reportForumContent } from "../Foros.data";
 import { formatCreatedMonthYear, formatNumber } from "../../../shared/utils/date";
 import { useForumProfileAction } from "../../../shared/contexts/ForumProfileContext";
+import { useForumDetailContext } from "../../../shared/contexts/ForumDetailContext";
 import { PostProfileProvider } from "../../../shared/contexts/PostProfileContext";
 import { OpinionProfileProvider } from "../../../shared/contexts/OpinionProfileContext";
 import {
@@ -23,27 +24,29 @@ import {
 
 export default function ForumDetailView({
   forum,
-  opinionItems = [],
-  newsItems = [],
-  communicationItems = [],
-  currentUserForumRole = null,
-  onBack,
-  selectedOpinionId,
-  selectedNewsId,
-  onSelectOpinion,
-  onCloseOpinionDetail,
-  onSelectNews,
-  onCloseNewsDetail,
-  visibilityRootRef,
   initialActiveTab = "opiniones",
-  onToggleMembership,
-  onRequestForumCommunication,
-  onRequestEditForum,
-  onShowFeedback,
-  onUpdateMemberRole,
-  onTransferAdmin,
-  onModerateMember,
 }) {
+  const {
+    opinionItems = [],
+    newsItems = [],
+    communicationItems = [],
+    currentUserForumRole = null,
+    onBack,
+    selectedOpinionId,
+    selectedNewsId,
+    onSelectOpinion,
+    onCloseOpinionDetail,
+    onSelectNews,
+    onCloseNewsDetail,
+    visibilityRootRef,
+    onToggleMembership,
+    onRequestForumCommunication,
+    onRequestEditForum,
+    onShowFeedback,
+    onUpdateMemberRole,
+    onTransferAdmin,
+    onModerateMember,
+  } = useForumDetailContext();
   const [activeTab, setActiveTab] = useState(initialActiveTab);
   const [selectedNewsPostId, setSelectedNewsPostId] = useState(null);
   const [selectedOpinionItemId, setSelectedOpinionItemId] = useState(null);
