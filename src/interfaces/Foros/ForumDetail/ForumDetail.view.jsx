@@ -14,6 +14,8 @@ import { FORUM_DETAIL_TABS } from "./ForumDetail.data";
 import { FORUM_ROLE, reportForumContent } from "../Foros.data";
 import { formatCreatedMonthYear, formatNumber } from "../../../shared/utils/date";
 import { useForumProfileAction } from "../../../shared/contexts/ForumProfileContext";
+import { PostProfileProvider } from "../../../shared/contexts/PostProfileContext";
+import { OpinionProfileProvider } from "../../../shared/contexts/OpinionProfileContext";
 import {
   CURRENT_PROFILE_HANDLE,
   normalizeProfileHandle,
@@ -303,24 +305,26 @@ export default function ForumDetailView({
 
   if (selectedOpinion) {
     return (
-      <OpinionDetailPanel
-        opinion={selectedOpinion}
-        onBack={onCloseOpinionDetail}
-        onOpenProfile={resolvedOpenProfile}
-        visibilityRootRef={visibilityRootRef}
-      />
+      <OpinionProfileProvider onOpenProfile={resolvedOpenProfile}>
+        <OpinionDetailPanel
+          opinion={selectedOpinion}
+          onBack={onCloseOpinionDetail}
+          visibilityRootRef={visibilityRootRef}
+        />
+      </OpinionProfileProvider>
     );
   }
 
   if (selectedNewsPost && selectedNews) {
     return (
-      <PostDetailPanel
-        title={selectedNews.title}
-        post={selectedNewsPost}
-        onBack={() => setSelectedNewsPostId(null)}
-        onOpenProfile={resolvedOpenProfile}
-        visibilityRootRef={visibilityRootRef}
-      />
+      <PostProfileProvider onOpenProfile={resolvedOpenProfile}>
+        <PostDetailPanel
+          title={selectedNews.title}
+          post={selectedNewsPost}
+          onBack={() => setSelectedNewsPostId(null)}
+          visibilityRootRef={visibilityRootRef}
+        />
+      </PostProfileProvider>
     );
   }
 
@@ -388,15 +392,16 @@ export default function ForumDetailView({
           {isRestrictedOpinions ? (
             <p className={styles.accessNotice}>Solo miembros del foro pueden interactuar.</p>
           ) : (
-            <OpinionList
-              opinions={selectedOpinionItem.opinions}
-              onSelect={onSelectOpinion}
-              onOpenProfile={resolvedOpenProfile}
-              onReportToForum={(opinion) =>
-                reportForumContent({ forumId: forum.id, contentId: opinion.id, contentType: "opinion" })
-              }
-              canModerateForumContent={canModerateForum}
-            />
+            <OpinionProfileProvider onOpenProfile={resolvedOpenProfile}>
+              <OpinionList
+                opinions={selectedOpinionItem.opinions}
+                onSelect={onSelectOpinion}
+                onReportToForum={(opinion) =>
+                  reportForumContent({ forumId: forum.id, contentId: opinion.id, contentType: "opinion" })
+                }
+                canModerateForumContent={canModerateForum}
+              />
+            </OpinionProfileProvider>
           )}
         </div>
       </section>
@@ -425,15 +430,16 @@ export default function ForumDetailView({
           </div>
         </header>
         <div className={styles.newsDetailPosts}>
-          <OpinionList
-            opinions={selectedCommunicationItem.opinions}
-            onSelect={onSelectOpinion}
-            onOpenProfile={resolvedOpenProfile}
-            onReportToForum={(opinion) =>
-              reportForumContent({ forumId: forum.id, contentId: opinion.id, contentType: "opinion" })
-            }
-            canModerateForumContent={canModerateForum}
-          />
+          <OpinionProfileProvider onOpenProfile={resolvedOpenProfile}>
+            <OpinionList
+              opinions={selectedCommunicationItem.opinions}
+              onSelect={onSelectOpinion}
+              onReportToForum={(opinion) =>
+                reportForumContent({ forumId: forum.id, contentId: opinion.id, contentType: "opinion" })
+              }
+              canModerateForumContent={canModerateForum}
+            />
+          </OpinionProfileProvider>
         </div>
       </section>
     );

@@ -12,7 +12,7 @@ import useModalState from "../../shared/hooks/useModalState";
 import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import ContextNoticeBar from "../ContextNoticeBar";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
-import { usePostProfileAction } from "../../shared/contexts/PostProfileContext";
+import { PostProfileProvider, usePostProfileAction } from "../../shared/contexts/PostProfileContext";
 import { getReputationState } from "../../shared/utils/reputation";
 import {
   getMediaValidationMessage,
@@ -1255,7 +1255,7 @@ useLayoutEffect(() => {
         selectedReplies,
         onSelectComment: handleCommentSelect,
         onReplySelect: handleReplyTargetSelect,
-        onOpenProfile,
+        onOpenProfile: resolvedOpenProfile,
         commentReactions,
         replyReactions,
         onCommentLike: (commentId) => toggleCommentReaction(commentId, "like"),
@@ -1649,8 +1649,9 @@ useLayoutEffect(() => {
     return null;
   }
 
-    return (
-    <div ref={containerRef} className={`${containerClassName}`.trim()}>
+  return (
+    <PostProfileProvider onOpenProfile={resolvedOpenProfile}>
+      <div ref={containerRef} className={`${containerClassName}`.trim()}>
       {/* ✅ Header “Noticia” eliminado COMPLETAMENTE */}
       {!hideHeader ? (
         <header className={styles.postDetailHeader}>
@@ -1726,7 +1727,6 @@ useLayoutEffect(() => {
                 showPageCountTag={false}
                 pageTagLabel={showPageLabel ? "Página 1" : null}
                 onOpenReply={focusInlineComposer}
-                onOpenProfile={resolvedOpenProfile}
                 commentComposerProps={commentComposerProps}
                 replyModalProps={replyModalProps}
                 showDivider
@@ -1775,8 +1775,7 @@ useLayoutEffect(() => {
                         showRelativeTime={false}
                         showPageCountTag={false}
                         pageTagLabel={showPageLabel ? `Página ${index + 2}` : null}
-                        onOpenProfile={resolvedOpenProfile}
-                        replyModalProps={replyModalProps}
+                                replyModalProps={replyModalProps}
                         showActions={false}
                         showDivider
                         showTimestampDivider={false}
@@ -1821,13 +1820,13 @@ useLayoutEffect(() => {
           isOpen={isReplyModalOpen}
           onClose={handleCloseReplyModal}
           onSubmit={handleReplySubmit}
-          onOpenProfile={resolvedOpenProfile}
           post={currentPost}
           allowDiscussion={allowDiscussion}
           {...(replyModalProps ?? {})}
         />
       ) : null}
-    </div>
+      </div>
+    </PostProfileProvider>
   );
 
 }
