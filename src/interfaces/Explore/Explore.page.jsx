@@ -37,6 +37,10 @@ import useQueryHydration from "../../shared/hooks/useQueryHydration";
 import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
+import {
+  useViewStateScope,
+  ViewStateScopeProvider,
+} from "../../shared/contexts/ViewStateScopeContext";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
@@ -51,9 +55,9 @@ const buildSearchSegments = (value = "") =>
 
 export default function ExplorePage({
   onOpenTrend,
-  initialActiveTab = "para-ti",
-  initialScrollTop = 0,
-  initialSearchState = null,
+  initialActiveTab,
+  initialScrollTop,
+  initialSearchState,
   onRememberState,
   onRememberSearchState,
   pendingSearchQuery = null,
@@ -62,6 +66,17 @@ export default function ExplorePage({
   onPendingSearchInputHandled,
   onExitSearch,
 }) {
+  const viewStateScope = useViewStateScope();
+  const resolvedInitialActiveTab =
+    initialActiveTab ?? viewStateScope?.initialActiveTab ?? "para-ti";
+  const resolvedInitialScrollTop =
+    initialScrollTop ?? viewStateScope?.initialScrollTop ?? 0;
+  const resolvedInitialSearchState =
+    initialSearchState ?? viewStateScope?.initialSearchState ?? null;
+  const resolvedRememberState =
+    onRememberState ?? viewStateScope?.onRememberState;
+  const resolvedRememberSearchState =
+    onRememberSearchState ?? viewStateScope?.onRememberSearchState;
   const {
     activeSection,
     onNavigateSection,
@@ -71,7 +86,7 @@ export default function ExplorePage({
   } = useAppShell();
   // La vista arranca en la pestaña indicada desde la navegación principal para
   // recuperar el contexto previo cuando se regresa desde un detalle.
-  const [activeTab, setActiveTab] = useState(initialActiveTab);
+  const [activeTab, setActiveTab] = useState(resolvedInitialActiveTab);
   // Controla si se está mostrando la nueva interfaz de resultados de búsqueda.
   const [isSearchActive, setSearchActive] = useState(false);
   // Valor actual del campo de búsqueda para permitir reenviar consultas.
@@ -88,10 +103,13 @@ export default function ExplorePage({
   // Referencia a un temporizador empleado para retrasar el cierre del panel de
   // sugerencias al perder el foco y permitir seleccionar elementos con clic.
   const blurTimeoutRef = useRef(null);
-  const latestStateRef = useRef({ activeTab: initialActiveTab, scrollTop: initialScrollTop });
+  const latestStateRef = useRef({
+    activeTab: resolvedInitialActiveTab,
+    scrollTop: resolvedInitialScrollTop,
+  });
   const { hydrateOncePerEntity } = useQueryHydration({
     entityId: activeSection || "explore",
-    restoredQuery: initialActiveTab,
+    restoredQuery: resolvedInitialActiveTab,
   });
   // Referencia al contenedor con scroll para poder guardar y restaurar la
   // posición cuando se abandona la vista hacia un detalle y se regresa después.
@@ -99,7 +117,7 @@ export default function ExplorePage({
   const asideRef = useRef(null);
   const { rememberState: rememberExploreHook, didRememberRef } = useScrollRestore({
     scrollContainerRef,
-    initialScrollTop,
+    initialScrollTop: resolvedInitialScrollTop,
     isDetailOpen: isSearchActive,
   });
   const searchSegments = useMemo(
@@ -113,10 +131,10 @@ export default function ExplorePage({
   // Sincronizamos la pestaña activa si la vista recibe un estado recordado.
   useEffect(() => {
     hydrateOncePerEntity(() => {
-      setActiveTab(initialActiveTab);
-      latestStateRef.current.activeTab = initialActiveTab;
+      setActiveTab(resolvedInitialActiveTab);
+      latestStateRef.current.activeTab = resolvedInitialActiveTab;
     });
-  }, [hydrateOncePerEntity, initialActiveTab]);
+  }, [hydrateOncePerEntity, resolvedInitialActiveTab]);
 
   // Alineamos el registro del scroll cada vez que cambia la pestaña en ejecución.
   useEffect(() => {
@@ -141,7 +159,7 @@ export default function ExplorePage({
   const { remember: rememberExploreState } = useRememberState({
     rememberState: rememberExploreHook,
     didRememberRef,
-    onRememberState,
+    onRememberState: resolvedRememberState,
     getBasePayload: () => ({
       activeTab,
     }),
@@ -426,23 +444,23 @@ export default function ExplorePage({
 
   if (isSearchActive) {
     return (
+      <ViewStateScopeProvider
+        value={{
+          initialActiveTab: resolvedInitialSearchState?.activeTab,
+          initialScrollTop: resolvedInitialSearchState?.scrollTop,
+          initialSelectedPostId: resolvedInitialSearchState?.selectedPostId,
+          initialSearchQuery: resolvedInitialSearchState?.searchQuery,
+          onRememberState: resolvedRememberSearchState,
+        }}
+      >
       <SearchResultsView
-        activeSection={activeSection}
         searchValue={searchInputValue}
         submittedQuery={submittedQuery}
-        initialActiveTab={initialSearchState?.activeTab}
-        initialScrollTop={initialSearchState?.scrollTop}
-        initialSelectedPostId={initialSearchState?.selectedPostId}
-        initialSearchQuery={initialSearchState?.searchQuery}
-        onRememberState={onRememberSearchState}
         onSearchValueChange={setSearchInputValue}
         onSubmitSearch={handleSearchSubmit}
         onBack={handleCloseSearch}
-        onNavigateSection={handleNavigate}
-        onLogout={handleLogout}
-        onRequestAddNews={handleAddNews}
-        onOpenProfile={handleProfileOpen}
       />
+      </ViewStateScopeProvider>
     );
   }
 

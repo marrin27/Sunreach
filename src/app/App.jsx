@@ -683,99 +683,126 @@ export default function App() {
 
     if (activeTrendId) {
       const trendViewState = getViewState(trendStateId, defaultTrendState);
+      const trendScopeValue = {
+        initialScrollTop: trendViewState.scrollTop ?? 0,
+        initialSelectedPostId: trendViewState.selectedPostId ?? null,
+        onRememberState: rememberTrendStateHandler ?? undefined,
+      };
       mainView = (
-        <TrendDetailPage
-          trendId={activeTrendId}
-          onCloseTrend={handleCloseTrend}
-          initialScrollTop={trendViewState.scrollTop ?? 0}
-          initialSelectedPostId={trendViewState.selectedPostId ?? null}
-          onRememberState={rememberTrendStateHandler ?? undefined}
-        />
+        <ViewStateScopeProvider value={trendScopeValue}>
+          <TrendDetailPage
+            trendId={activeTrendId}
+            onCloseTrend={handleCloseTrend}
+          />
+        </ViewStateScopeProvider>
       );
     } else {
+      const exploreScopeValue = {
+        initialActiveTab: exploreViewState.activeTab,
+        initialScrollTop: exploreViewState.scrollTop,
+        initialSearchState: exploreSearchViewState,
+        onRememberState: handleRememberExploreState,
+        onRememberSearchState: handleRememberExploreSearchState,
+      };
       mainView = (
-        <ExplorePage
-          onOpenTrend={handleOpenTrend}
-          initialActiveTab={exploreViewState.activeTab}
-          initialScrollTop={exploreViewState.scrollTop}
-          initialSearchState={exploreSearchViewState}
-          onRememberState={handleRememberExploreState}
-          onRememberSearchState={handleRememberExploreSearchState}
-          pendingSearchQuery={pendingSearchQuery}
-          onPendingSearchHandled={handlePendingSearchHandled}
-          pendingSearchInput={pendingExploreSearchInput}
-          onPendingSearchInputHandled={handlePendingExploreSearchInputHandled}
-          onExitSearch={handleExploreSearchExit}
-        />
+        <ViewStateScopeProvider value={exploreScopeValue}>
+          <ExplorePage
+            onOpenTrend={handleOpenTrend}
+            pendingSearchQuery={pendingSearchQuery}
+            onPendingSearchHandled={handlePendingSearchHandled}
+            pendingSearchInput={pendingExploreSearchInput}
+            onPendingSearchInputHandled={handlePendingExploreSearchInputHandled}
+            onExitSearch={handleExploreSearchExit}
+          />
+        </ViewStateScopeProvider>
       );
     }
   } else if (activeSection === "Siguiendo") {
     const followingViewState = getViewState("following", defaultFollowingState);
+    const followingScopeValue = {
+      initialScrollTop: followingViewState.scrollTop ?? 0,
+      onRememberState: rememberFollowingStateHandler,
+    };
     mainView = (
-      <SiguiendoPage
-        initialScrollTop={followingViewState.scrollTop ?? 0}
-        onRememberState={rememberFollowingStateHandler}
-      />
+      <ViewStateScopeProvider value={followingScopeValue}>
+        <SiguiendoPage />
+      </ViewStateScopeProvider>
     );
   } else if (activeSection === "Historial") {
     const historyViewState = getViewState("history", defaultHistoryState);
+    const historyScopeValue = {
+      initialActiveTab: historyViewState.activeTab ?? "posts",
+      initialScrollTop: historyViewState.scrollTop ?? 0,
+      initialSelectedPostId: historyViewState.selectedPostId ?? null,
+      onRememberState: rememberHistoryStateHandler,
+    };
     mainView = (
-      <HistorialPage
-        initialActiveTab={historyViewState.activeTab ?? "posts"}
-        initialScrollTop={historyViewState.scrollTop ?? 0}
-        initialSelectedPostId={historyViewState.selectedPostId ?? null}
-        onRememberState={rememberHistoryStateHandler}
-      />
+      <ViewStateScopeProvider value={historyScopeValue}>
+        <HistorialPage />
+      </ViewStateScopeProvider>
     );
   } else if (activeSection === "Notificaciones") {
     const notificationsViewState = getViewState(
       "notifications",
       defaultNotificationsState
     );
+    const notificationsScopeValue = {
+      initialActiveTab: notificationsViewState.activeTab ?? "todos",
+      initialScrollTop: notificationsViewState.scrollTop ?? 0,
+      onRememberState: rememberNotificationsStateHandler,
+    };
     mainView = (
-      <NotificacionesPage
-        initialActiveTab={notificationsViewState.activeTab ?? "todos"}
-        initialScrollTop={notificationsViewState.scrollTop ?? 0}
-        onRememberState={rememberNotificationsStateHandler}
-      />
+      <ViewStateScopeProvider value={notificationsScopeValue}>
+        <NotificacionesPage />
+      </ViewStateScopeProvider>
     );
   } else if (activeSection === "Listas") {
     const listsViewState = getViewState("lists", defaultListsState);
+    const listsScopeValue = {
+      initialScrollTop: listsViewState.scrollTop ?? 0,
+      initialActiveListId: listsViewState.activeListId ?? null,
+      initialSelectedPostId: listsViewState.selectedPostId ?? null,
+      onRememberState: rememberListsStateHandler,
+    };
     mainView = (
-      <ListasPage
-        initialScrollTop={listsViewState.scrollTop ?? 0}
-        initialActiveListId={listsViewState.activeListId ?? null}
-        initialSelectedPostId={listsViewState.selectedPostId ?? null}
-        onRememberState={rememberListsStateHandler}
-      />
+      <ViewStateScopeProvider value={listsScopeValue}>
+        <ListasPage />
+      </ViewStateScopeProvider>
     );
   } else if (activeSection === "Foros") {
     const forosViewState = getViewState("foros", defaultForosState);
+    const forosScopeValue = {
+      initialScrollTop: forosViewState.scrollTop ?? 0,
+      initialActiveTab: forosViewState.activeTab ?? "inicio",
+      initialActiveForumId: forosViewState.activeForumId ?? null,
+      initialSelectedOpinionId: forosViewState.selectedOpinionId ?? null,
+      initialSelectedNewsId: forosViewState.selectedNewsId ?? null,
+      initialSelectedPostId: forosViewState.selectedPostId ?? null,
+      onRememberState: rememberForosStateHandler,
+    };
     mainView = (
-      <ForosPage
-        initialScrollTop={forosViewState.scrollTop ?? 0}
-        initialActiveTab={forosViewState.activeTab ?? "inicio"}
-        initialActiveForumId={forosViewState.activeForumId ?? null}
-        initialSelectedOpinionId={forosViewState.selectedOpinionId ?? null}
-        initialSelectedNewsId={forosViewState.selectedNewsId ?? null}
-        initialSelectedPostId={forosViewState.selectedPostId ?? null}
-        onRememberState={rememberForosStateHandler}
-      />
+      <ViewStateScopeProvider value={forosScopeValue}>
+        <ForosPage />
+      </ViewStateScopeProvider>
     );
   } else if (activeSection === "Perfil" && activeProfileHandle) {
     const profileStateId = `profile:${activeProfileHandle}`;
     const profileViewState = getViewState(profileStateId, defaultProfileState);
+    const profileScopeValue = {
+      initialScrollTop: profileViewState.scrollTop ?? 0,
+      initialSelectedPostId: profileViewState.selectedPostId ?? null,
+      initialSelectedOpinionId: profileViewState.selectedOpinionId ?? null,
+      initialActiveTab: profileViewState.activeTab ?? "posts",
+      onRememberState: rememberProfileState ?? undefined,
+    };
     mainView = (
-      <ProfilePage
-        profileHandle={activeProfileHandle}
-        fallbackProfile={profileFallbackData}
-        initialScrollTop={profileViewState.scrollTop ?? 0}
-        initialSelectedPostId={profileViewState.selectedPostId ?? null}
-        initialSelectedOpinionId={profileViewState.selectedOpinionId ?? null}
-        initialActiveTab={profileViewState.activeTab ?? "posts"}
-        onRememberState={rememberProfileState ?? undefined}
-        showProfileBackButton={Boolean(profileReturnInfo)}
-      />
+      <ViewStateScopeProvider value={profileScopeValue}>
+        <ProfilePage
+          profileHandle={activeProfileHandle}
+          fallbackProfile={profileFallbackData}
+          showProfileBackButton={Boolean(profileReturnInfo)}
+        />
+      </ViewStateScopeProvider>
     );
   }
 

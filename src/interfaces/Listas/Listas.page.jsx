@@ -26,6 +26,7 @@ import { useUserLists } from "../../shared/contexts/UserListsContext";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 import { ListDetailProvider } from "../../shared/contexts/ListDetailContext";
+import { AddNewsToListProvider } from "../../shared/contexts/AddNewsToListContext";
 import { getLinkLabel } from "../../shared/utils/links";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
@@ -679,6 +680,14 @@ export default function ListasPage({
     openMenuListId,
   };
 
+  const addNewsToListContextValue = {
+    onBack: handleCloseAddNewsView,
+    onSelectPost: handleSelectAddNewsPost,
+    onOpenDiscussion: handleOpenAddNewsDiscussionShortcut,
+    onEditPost: handleEditPost,
+    onOpenProfile: handleOpenProfile,
+  };
+
   return (
     <div className={`${layoutStyles.page} ${styles.listsPage}`}>
       <div className={`${layoutStyles.layout} ${styles.listsLayout}`}>
@@ -711,14 +720,11 @@ export default function ListasPage({
                     autoFocusComposer={addNewsConversationMode === "discursion"}
                   />
                 ) : (
-                  <AddNewsToListView
-                    targetList={addingNewsForList}
-                    onBack={handleCloseAddNewsView}
-                    onSelectPost={handleSelectAddNewsPost}
-                    onOpenDiscussion={handleOpenAddNewsDiscussionShortcut}
-                    onEditPost={handleEditPost}
-                    onOpenProfile={handleOpenProfile}
-                  />
+                  <AddNewsToListProvider value={addNewsToListContextValue}>
+                    <AddNewsToListView
+                      targetList={addingNewsForList}
+                    />
+                  </AddNewsToListProvider>
                 )}
               </section>
             ) : (
