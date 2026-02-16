@@ -12,6 +12,8 @@ import ForosPage from "../interfaces/Foros";
 import TrendDetailPage from "../interfaces/Explore/TrendDetail";
 import LoginPage from "../interfaces/Login";
 import { PostInteractionProvider } from "../shared/contexts/PostInteractionContext";
+import { AppShellProvider } from "../shared/contexts/AppShellContext";
+import { useViewStateRegistry } from "../shared/contexts/ViewStateContext";
 import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
@@ -80,42 +82,7 @@ export default function App() {
   // usuaria cierra un perfil. Se almacena la sección de procedencia para
   // restaurar correctamente el estado recordado.
   const [profileReturnInfo, setProfileReturnInfo] = useState(null);
-  // Registro general de estados recordados por vista (scroll, pestañas, filtros…).
-  const [viewStateRegistry, setViewStateRegistry] = useState({});
-
-  // Permite que cualquier interfaz almacene su posición de scroll, pestañas u
-  // otros filtros antes de navegar a otra vista para que se restauren al volver.
-  const rememberViewState = useCallback((viewId, snapshot) => {
-    if (!viewId || !snapshot) {
-      return;
-    }
-
-    setViewStateRegistry((previous) => {
-      const previousState = previous[viewId] ?? {};
-      const nextState = { ...previousState, ...snapshot };
-      const hasChanged =
-        Object.keys(nextState).length !== Object.keys(previousState).length ||
-        Object.entries(nextState).some(([key, value]) => previousState[key] !== value);
-
-      if (!hasChanged) {
-        return previous;
-      }
-
-      return {
-        ...previous,
-        [viewId]: nextState,
-      };
-    });
-  }, []);
-
-  // Recupera el estado guardado de la vista indicada o devuelve el valor por
-  // defecto cuando todavía no existe ningún registro.
-  const getViewState = useCallback(
-    (viewId, fallback = {}) => {
-      return viewStateRegistry[viewId] ?? fallback;
-    },
-    [viewStateRegistry]
-  );
+  const { rememberViewState, getViewState, resetViewStateRegistry } = useViewStateRegistry();
 
   useEffect(() => {
     function handleStorage() {
@@ -155,7 +122,7 @@ export default function App() {
     setComposerPresetPost(null);
     setActiveTrendId(null);
     setPendingSearchQuery(null);
-    setViewStateRegistry({});
+    resetViewStateRegistry();
     setComposerReturnInfo(null);
     setComposerForumContext(null);
   };
@@ -737,7 +704,7 @@ export default function App() {
     normalizeProfileHandle(activeProfileHandle, CURRENT_PROFILE_HANDLE) ===
       normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
 
-  const sharedProps = {
+  const appShellValue = {
     activeSection,
     onNavigateSection: handleNavigateSection,
     onLogout: handleLogout,
@@ -874,7 +841,6 @@ export default function App() {
 
   let mainView = (
     <HomePage
-      {...sharedProps}
       shouldOpenComposer={pendingComposer}
       composerPresetPost={composerPresetPost}
       onComposerIntentHandled={handleComposerIntentHandled}
@@ -897,9 +863,7 @@ export default function App() {
       const trendViewState = getViewState(trendStateId, defaultTrendState);
       mainView = (
         <TrendDetailPage
-          {...sharedProps}
           trendId={activeTrendId}
-          onRequestAddNews={handleRequestAddNews}
           onCloseTrend={handleCloseTrend}
           initialScrollTop={trendViewState.scrollTop ?? 0}
           initialSelectedPostId={trendViewState.selectedPostId ?? null}
@@ -909,8 +873,6 @@ export default function App() {
     } else {
       mainView = (
         <ExplorePage
-          {...sharedProps}
-          onRequestAddNews={handleRequestAddNews}
           onOpenTrend={handleOpenTrend}
           initialActiveTab={exploreViewState.activeTab}
           initialScrollTop={exploreViewState.scrollTop}
@@ -929,7 +891,6 @@ export default function App() {
     const followingViewState = getViewState("following", defaultFollowingState);
     mainView = (
       <SiguiendoPage
-        {...sharedProps}
         initialScrollTop={followingViewState.scrollTop ?? 0}
         onRememberState={rememberFollowingStateHandler}
       />
@@ -938,7 +899,6 @@ export default function App() {
     const historyViewState = getViewState("history", defaultHistoryState);
     mainView = (
       <HistorialPage
-        {...sharedProps}
         initialActiveTab={historyViewState.activeTab ?? "posts"}
         initialScrollTop={historyViewState.scrollTop ?? 0}
         initialSelectedPostId={historyViewState.selectedPostId ?? null}
@@ -952,7 +912,6 @@ export default function App() {
     );
     mainView = (
       <NotificacionesPage
-        {...sharedProps}
         initialActiveTab={notificationsViewState.activeTab ?? "todos"}
         initialScrollTop={notificationsViewState.scrollTop ?? 0}
         onRememberState={rememberNotificationsStateHandler}
@@ -962,7 +921,6 @@ export default function App() {
     const listsViewState = getViewState("lists", defaultListsState);
     mainView = (
       <ListasPage
-        {...sharedProps}
         initialScrollTop={listsViewState.scrollTop ?? 0}
         initialActiveListId={listsViewState.activeListId ?? null}
         initialSelectedPostId={listsViewState.selectedPostId ?? null}
@@ -973,7 +931,6 @@ export default function App() {
     const forosViewState = getViewState("foros", defaultForosState);
     mainView = (
       <ForosPage
-        {...sharedProps}
         initialScrollTop={forosViewState.scrollTop ?? 0}
         initialActiveTab={forosViewState.activeTab ?? "inicio"}
         initialActiveForumId={forosViewState.activeForumId ?? null}
@@ -988,7 +945,6 @@ export default function App() {
     const profileViewState = getViewState(profileStateId, defaultProfileState);
     mainView = (
       <ProfilePage
-        {...sharedProps}
         profileHandle={activeProfileHandle}
         fallbackProfile={profileFallbackData}
         initialScrollTop={profileViewState.scrollTop ?? 0}
@@ -996,35 +952,34 @@ export default function App() {
         initialSelectedOpinionId={profileViewState.selectedOpinionId ?? null}
         initialActiveTab={profileViewState.activeTab ?? "posts"}
         onRememberState={rememberProfileState ?? undefined}
-        onCloseProfile={handleCloseProfile}
         showProfileBackButton={Boolean(profileReturnInfo)}
       />
     );
   }
 
   return (
-    <PostInteractionProvider
-      openPostDetail={handleInteractionOpenPostDetail}
-      openOpinionDetail={handleInteractionOpenOpinionDetail}
-    >
-      <>
-        {mainView}
-        {shouldRenderComposerHost && activeSection !== "Inicio" ? (
-          <HomePage
-            {...sharedProps}
-            activeSection={activeSection}
-            shouldOpenComposer={pendingComposer}
-            composerPresetPost={composerPresetPost}
-            onComposerIntentHandled={handleComposerIntentHandled}
-            onComposerClosed={handleComposerClosed}
-            initialScrollTop={homeViewState.scrollTop ?? 0}
-            initialSelectedPostId={homeViewState.selectedPostId ?? null}
-            onRememberState={rememberHomeStateHandler}
-            composerForumContext={composerForumContext}
-            renderOnlyComposer
-          />
-        ) : null}
-      </>
-    </PostInteractionProvider>
+    <AppShellProvider value={appShellValue}>
+      <PostInteractionProvider
+        openPostDetail={handleInteractionOpenPostDetail}
+        openOpinionDetail={handleInteractionOpenOpinionDetail}
+      >
+        <>
+          {mainView}
+          {shouldRenderComposerHost && activeSection !== "Inicio" ? (
+            <HomePage
+              shouldOpenComposer={pendingComposer}
+              composerPresetPost={composerPresetPost}
+              onComposerIntentHandled={handleComposerIntentHandled}
+              onComposerClosed={handleComposerClosed}
+              initialScrollTop={homeViewState.scrollTop ?? 0}
+              initialSelectedPostId={homeViewState.selectedPostId ?? null}
+              onRememberState={rememberHomeStateHandler}
+              composerForumContext={composerForumContext}
+              renderOnlyComposer
+            />
+          ) : null}
+        </>
+      </PostInteractionProvider>
+    </AppShellProvider>
   );
 }

@@ -29,6 +29,7 @@ import useProfileNavigation from "../../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../../shared/hooks/useRememberState";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
 import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
+import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import useQueryHydration from "../../../shared/hooks/useQueryHydration";
 import useViewNavigationActions from "../../../shared/hooks/useViewNavigationActions";
 import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
@@ -49,7 +50,6 @@ const buildSearchSegments = (value = "") =>
  * existente, simulando la disposición observada en la captura de referencia.
  */
 export default function SearchResultsView({
-  activeSection,
   searchValue,
   submittedQuery,
   initialActiveTab = "top",
@@ -60,11 +60,14 @@ export default function SearchResultsView({
   onSearchValueChange,
   onSubmitSearch,
   onBack,
-  onNavigateSection,
-  onLogout,
-  onRequestAddNews,
-  onOpenProfile,
 }) {
+  const {
+    activeSection,
+    onNavigateSection,
+    onLogout,
+    onRequestAddNews,
+    onOpenProfile,
+  } = useAppShell();
   // Controla qué pestaña de resultados está activa (Top, Recientes o Personas).
   const [activeTab, setActiveTab] = useState(initialActiveTab);
   // Referencia al contenedor desplazable para recordar la posición actual del listado.
