@@ -63,7 +63,6 @@ export default function ListasPage({
     onLogout,
     onRequestAddNews,
     onOpenProfile,
-    isProfileNavActive,
     onSubmitGlobalSearch,
   } = useAppShell();
   const scrollContainerRef = useRef(null);
@@ -670,8 +669,6 @@ export default function ListasPage({
       <div className={`${layoutStyles.layout} ${styles.listsLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          activeSection={activeSection}
-          isProfileNavActive={isProfileNavActive}
           onNavigate={handleNavigate}
           onAddNews={handleAddNews}
           onLogout={handleLogout}

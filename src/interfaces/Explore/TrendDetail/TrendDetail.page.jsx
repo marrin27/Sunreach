@@ -64,12 +64,10 @@ export default function TrendDetailPage({
   onRememberState,
 }) {
   const {
-    activeSection,
     onNavigateSection,
     onLogout,
     onRequestAddNews,
     onOpenProfile,
-    isProfileNavActive,
   } = useAppShell();
   // Estado interno para alternar entre las pestañas "Top" y "Recientes".
   const [activeConversationTab, setActiveConversationTab] = useState("top");
@@ -298,9 +296,6 @@ export default function TrendDetailPage({
       <div className={`${layoutStyles.layout} ${styles.detailLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          activeSection={activeSection}
-          // Solo se resalta el botón de perfil cuando se consulta el perfil propio.
-          isProfileNavActive={isProfileNavActive}
           onNavigate={handleNavigate}
           onAddNews={handleAddNews}
           onLogout={handleLogout}

@@ -33,12 +33,10 @@ export default function HistorialPage({
   initialScrollTop = 0,
 }) {
   const {
-    activeSection,
     onNavigateSection,
     onLogout,
     onRequestAddNews,
     onOpenProfile,
-    isProfileNavActive,
     onSubmitGlobalSearch,
   } = useAppShell();
   // Pestaña actualmente seleccionada en el historial.
@@ -290,8 +288,6 @@ export default function HistorialPage({
       <div className={`${layoutStyles.layout} ${styles.historyLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          activeSection={activeSection}
-          isProfileNavActive={isProfileNavActive}
           onNavigate={handleNavigate}
           onAddNews={handleAddNews}
           onLogout={handleLogout}

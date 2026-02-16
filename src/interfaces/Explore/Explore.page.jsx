@@ -68,7 +68,6 @@ export default function ExplorePage({
     onLogout,
     onRequestAddNews,
     onOpenProfile,
-    isProfileNavActive,
   } = useAppShell();
   // La vista arranca en la pestaña indicada desde la navegación principal para
   // recuperar el contexto previo cuando se regresa desde un detalle.
@@ -452,10 +451,6 @@ export default function ExplorePage({
       <div className={`${layoutStyles.layout} ${styles.exploreLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          activeSection={activeSection}
-          // Evitamos marcar el botón de perfil salvo que la vista corresponda
-          // al perfil propio abierto desde esta interfaz.
-          isProfileNavActive={isProfileNavActive}
           onNavigate={handleNavigate}
           onAddNews={handleAddNews}
           onLogout={handleLogout}
