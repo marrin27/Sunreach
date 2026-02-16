@@ -26,6 +26,7 @@ import useDetailSelection from "../../shared/hooks/useDetailSelection";
 import useComposerState from "../../shared/hooks/useComposerState";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
+import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
 import {
   createPost,
   createPostComment,
@@ -76,13 +77,20 @@ export default function HomePage({
   shouldOpenComposer = false,
   onComposerIntentHandled,
   onComposerClosed,
-  initialScrollTop = 0,
-  initialSelectedPostId = null,
+  initialScrollTop,
+  initialSelectedPostId,
   onRememberState,
   renderOnlyComposer = false,
   composerPresetPost = null,
   composerForumContext = null,
 } = {}) {
+  const viewStateScope = useViewStateScope();
+  const resolvedInitialScrollTop =
+    initialScrollTop ?? viewStateScope?.initialScrollTop ?? 0;
+  const resolvedInitialSelectedPostId =
+    initialSelectedPostId ?? viewStateScope?.initialSelectedPostId ?? null;
+  const resolvedRememberState =
+    onRememberState ?? viewStateScope?.onRememberState;
   const {
     onNavigateSection,
     onLogout,
@@ -101,7 +109,7 @@ export default function HomePage({
     openDetail,
     openDiscussion,
     closeDetail,
-  } = useDetailSelection({ initialSelectedId: initialSelectedPostId });
+  } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedPostId });
   const { registerInteractionHandlers } = usePostInteraction();
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
@@ -110,7 +118,7 @@ export default function HomePage({
   const asideRef = useRef(null);
   const { rememberState: rememberHomeHook, latestScrollTopRef } = useScrollRestore({
     scrollContainerRef,
-    initialScrollTop,
+    initialScrollTop: resolvedInitialScrollTop,
     isDetailOpen: !!selectedPostId,
   });
 
@@ -211,18 +219,18 @@ export default function HomePage({
   // Construye un snapshot reutilizable de la posición y permite almacenarlo en la app.
   const { remember: rememberHomeState } = useRememberState({
     rememberState: rememberHomeHook,
-    onRememberState,
+    onRememberState: resolvedRememberState,
     getBasePayload: () => ({
       selectedPostId,
     }),
   });
 
   useEffect(() => {
-    if (initialSelectedPostId == null) return;
+    if (resolvedInitialSelectedPostId == null) return;
     setSelectedPostId((current) =>
-      current == null ? initialSelectedPostId : current
+      current == null ? resolvedInitialSelectedPostId : current
     );
-  }, [initialSelectedPostId, setSelectedPostId]);
+  }, [resolvedInitialSelectedPostId, setSelectedPostId]);
 
   // Centraliza la navegación hacia la vista de perfil conservando la posición actual.
   const handleProfileOpen = useProfileNavigation({
