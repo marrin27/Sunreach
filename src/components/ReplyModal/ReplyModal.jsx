@@ -3,6 +3,7 @@ import IconButton from "../IconButton";
 import styles from "./ReplyModal.module.css";
 import { formatRelativeTime } from "../../shared/utils/date";
 import { getProfileByHandle } from "../../shared/data/profiles";
+import { usePostProfileAction } from "../../shared/contexts/PostProfileContext";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL = "";
@@ -32,6 +33,8 @@ export default function ReplyModal({
   const [isComposerFocused, setIsComposerFocused] = useState(false);
   const [isOtherStanceSelected, setIsOtherStanceSelected] = useState(false);
   const [stanceDraft, setStanceDraft] = useState("");
+  const contextOpenProfile = usePostProfileAction();
+  const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
   const textareaRef = useRef(null);
   const otherStanceOption = useMemo(() => ({ id: "__stance-other__", label: "Otra" }), []);
   const stanceSelectOptions = useMemo(
@@ -126,7 +129,7 @@ export default function ReplyModal({
               className={`${styles.replyPreviewAvatar} ${styles.replyPreviewAvatarButton}`.trim()}
               onClick={(event) => {
                 event.stopPropagation();
-                onOpenProfile?.(resolvedProfile ?? post);
+                resolvedOpenProfile?.(resolvedProfile ?? post);
               }}
               aria-label={`Abrir perfil de ${postAuthor}`}
             >
