@@ -12,6 +12,7 @@ import { LIMITS } from "../../../shared/config/constants";
 import { TabsNav } from "../../../components/TabsNav";
 import IconButton from "../../../components/IconButton";
 import { PostList } from "../../../components/PostList";
+import { useAddNewsToListContext } from "../../../shared/contexts/AddNewsToListContext";
 
 /**
  * Vista de "Añadir noticias a una lista".
@@ -21,12 +22,14 @@ import { PostList } from "../../../components/PostList";
  */
 export default function AddNewsToListView({
   targetList,
-  onBack,
-  onOpenProfile,
-  onSelectPost,
-  onOpenDiscussion,
-  onEditPost,
 }) {
+  const {
+    onBack,
+    onOpenProfile,
+    onSelectPost,
+    onOpenDiscussion,
+    onEditPost,
+  } = useAddNewsToListContext();
   const [searchValue, setSearchValue] = useState("");
   const [submittedQuery, setSubmittedQuery] = useState("");
   const [activeTab, setActiveTab] = useState("top");

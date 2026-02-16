@@ -30,6 +30,7 @@ import useRememberState from "../../../shared/hooks/useRememberState";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
 import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
+import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
 import useQueryHydration from "../../../shared/hooks/useQueryHydration";
 import useViewNavigationActions from "../../../shared/hooks/useViewNavigationActions";
 import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
@@ -52,24 +53,34 @@ const buildSearchSegments = (value = "") =>
 export default function SearchResultsView({
   searchValue,
   submittedQuery,
-  initialActiveTab = "top",
-  initialScrollTop = 0,
-  initialSelectedPostId = null,
-  initialSearchQuery = "",
+  initialActiveTab,
+  initialScrollTop,
+  initialSelectedPostId,
+  initialSearchQuery,
   onRememberState,
   onSearchValueChange,
   onSubmitSearch,
   onBack,
 }) {
+  const viewStateScope = useViewStateScope();
+  const resolvedInitialActiveTab =
+    initialActiveTab ?? viewStateScope?.initialActiveTab ?? "top";
+  const resolvedInitialScrollTop =
+    initialScrollTop ?? viewStateScope?.initialScrollTop ?? 0;
+  const resolvedInitialSelectedPostId =
+    initialSelectedPostId ?? viewStateScope?.initialSelectedPostId ?? null;
+  const resolvedInitialSearchQuery =
+    initialSearchQuery ?? viewStateScope?.initialSearchQuery ?? "";
+  const resolvedRememberState =
+    onRememberState ?? viewStateScope?.onRememberState;
   const {
-    activeSection,
     onNavigateSection,
     onLogout,
     onRequestAddNews,
     onOpenProfile,
   } = useAppShell();
   // Controla qué pestaña de resultados está activa (Top, Recientes o Personas).
-  const [activeTab, setActiveTab] = useState(initialActiveTab);
+  const [activeTab, setActiveTab] = useState(resolvedInitialActiveTab);
   // Referencia al contenedor desplazable para recordar la posición actual del listado.
   const resultsScrollRef = useRef(null);
   const contentRegionRef = useRef(null);
@@ -81,20 +92,20 @@ export default function SearchResultsView({
     openDetail,
     openDiscussion,
     closeDetail,
-  } = useDetailSelection({ initialSelectedId: initialSelectedPostId });
+  } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedPostId });
   const { registerInteractionHandlers } = usePostInteraction();
 
   const { rememberState: rememberSearchHook, didRememberRef, latestScrollTopRef } = useScrollRestore({
     scrollContainerRef: resultsScrollRef,
-    initialScrollTop,
+    initialScrollTop: resolvedInitialScrollTop,
     isDetailOpen: !!selectedPostId,
   });
   const {
     hydrateOncePerEntity,
     shouldSkipSubmittedReset,
   } = useQueryHydration({
-    entityId: initialSearchQuery || "search-results",
-    restoredQuery: initialSearchQuery,
+    entityId: resolvedInitialSearchQuery || "search-results",
+    restoredQuery: resolvedInitialSearchQuery,
   });
   const searchSegments = useMemo(
     () => buildSearchSegments(searchValue),
@@ -149,15 +160,15 @@ export default function SearchResultsView({
 
   useEffect(() => {
     hydrateOncePerEntity(() => {
-      setActiveTab(initialActiveTab);
-      setSelectedPostId(initialSelectedPostId);
-      latestScrollTopRef.current = initialScrollTop ?? 0;
+      setActiveTab(resolvedInitialActiveTab);
+      setSelectedPostId(resolvedInitialSelectedPostId);
+      latestScrollTopRef.current = resolvedInitialScrollTop ?? 0;
     });
   }, [
     hydrateOncePerEntity,
-    initialActiveTab,
-    initialScrollTop,
-    initialSelectedPostId,
+    resolvedInitialActiveTab,
+    resolvedInitialScrollTop,
+    resolvedInitialSelectedPostId,
     latestScrollTopRef,
     setSelectedPostId,
   ]);
@@ -165,7 +176,7 @@ export default function SearchResultsView({
   const { remember: rememberSearchState } = useRememberState({
     rememberState: rememberSearchHook,
     didRememberRef,
-    onRememberState,
+    onRememberState: resolvedRememberState,
     getBasePayload: () => ({
       activeTab,
       selectedPostId,
@@ -293,7 +304,6 @@ export default function SearchResultsView({
       <div className={`${layoutStyles.layout} ${exploreStyles.exploreLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          activeSection={activeSection}
           onNavigate={handleNavigate}
           onAddNews={handleAddNews}
           onLogout={handleLogout}
