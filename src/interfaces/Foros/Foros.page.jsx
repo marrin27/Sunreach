@@ -170,7 +170,7 @@ export default function ForosPage({
   const [activeTopicFilter, setActiveTopicFilter] = useState("para-ti");
   const [activeForumFeedId, setActiveForumFeedId] = useState(null);
   const [activeForumId, setActiveForumId] = useState(initialActiveForumId);
-  const [, setForumContentVersion] = useState(0);
+  const [forumContentVersion, setForumContentVersion] = useState(0);
   const [forumEditorMode, setForumEditorMode] = useState("create");
   const [editingForumId, setEditingForumId] = useState(null);
   const [isForumEditorModalOpen, setIsForumEditorModalOpen] = useState(false);
@@ -193,10 +193,10 @@ export default function ForosPage({
     []
   );
 
-  const forosHomeForums = useMemo(
-    () => getForosByMemberHandle(currentUserHandle),
-    [currentUserHandle]
-  );
+  const forosHomeForums = useMemo(() => {
+    void forumContentVersion;
+    return getForosByMemberHandle(currentUserHandle);
+  }, [currentUserHandle, forumContentVersion]);
 
     // Foro actualmente “filtrando” en el feed (equivalente al filtro por usuario en Home)
   const activeForumFeed = useMemo(() => {

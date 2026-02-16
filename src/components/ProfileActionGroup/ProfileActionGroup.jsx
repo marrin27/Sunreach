@@ -1,10 +1,11 @@
 import styles from "./ProfileActionGroup.module.css";
+import { SecondaryOptionsMenu } from "../SecondaryOptionsMenu";
 
 export default function ProfileActionGroup({
   notificationsEnabled = false,
   onToggleNotifications,
   notificationsAriaLabel,
-  onOpenMenu,
+  menuItems = [],
   menuAriaLabel,
   primaryLabel,
   onPrimaryAction,
@@ -13,15 +14,12 @@ export default function ProfileActionGroup({
 }) {
   return (
     <div className={styles.actions}>
-      <button
-        type="button"
-        className={styles.iconButton}
-        aria-label={menuAriaLabel}
-        title="Más opciones"
-        onClick={onOpenMenu}
-      >
-        <i className="fa-solid fa-ellipsis" aria-hidden="true"></i>
-      </button>
+      <SecondaryOptionsMenu
+        className={styles.menuWrapper}
+        buttonClassName={styles.iconButton}
+        buttonAriaLabel={menuAriaLabel}
+        items={menuItems}
+      />
 
       <button
         type="button"

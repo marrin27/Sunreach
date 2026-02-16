@@ -48,7 +48,6 @@ export default function ForumDetailView({
   const [selectedCommunicationItemId, setSelectedCommunicationItemId] = useState(null);
 
   const [notificationsEnabled, setNotificationsEnabled] = useState(false);
-  const [isForumMenuOpen, setIsForumMenuOpen] = useState(false);
 
   const prevForumRef = useRef(null);
 
@@ -130,6 +129,40 @@ export default function ForumDetailView({
 
     return memberRole !== FORUM_ROLE.ADMIN;
   };
+  const forumMenuItems = useMemo(
+    () => [
+      {
+        id: "share-forum",
+        label: "Compartir foro",
+        onClick: () => onShowFeedback?.({ message: "Enlace de foro copiado." }),
+      },
+      {
+        id: "mute-forum",
+        label: "Silenciar foro",
+        onClick: () => onShowFeedback?.({ message: "Notificaciones del foro silenciadas." }),
+      },
+      ...(canPublishCommunication
+        ? [
+            {
+              id: "publish-communication",
+              label: "Publicar comunicación",
+              onClick: () => onRequestForumCommunication?.(forum.id),
+            },
+          ]
+        : []),
+      ...(canManageForum
+        ? [
+            {
+              id: "edit-forum",
+              label: "Editar foro",
+              onClick: () => onRequestEditForum?.(forum.id),
+            },
+          ]
+        : []),
+    ],
+    [canManageForum, canPublishCommunication, forum?.id, onRequestEditForum, onRequestForumCommunication, onShowFeedback]
+  );
+
   const memberSections = useMemo(() => {
     const members = Array.isArray(forum?.members) ? forum.members : [];
     const byRole = {
@@ -468,7 +501,7 @@ export default function ForumDetailView({
                       loading="lazy"
                     />
                   ) : (
-                    <span className={styles.memberAvatar} aria-hidden="true" />
+                    <span className={styles.memberListAvatar} aria-hidden="true" />
                   )}
                 </button>
               ))}
@@ -483,33 +516,13 @@ export default function ForumDetailView({
                 notificationsEnabled={notificationsEnabled}
                 onToggleNotifications={() => setNotificationsEnabled((current) => !current)}
                 notificationsAriaLabel="Activar notificaciones del foro"
-                onOpenMenu={() => setIsForumMenuOpen((current) => !current)}
+                menuItems={forumMenuItems}
                 menuAriaLabel="Opciones del foro"
                 primaryLabel={isCurrentUserMember ? "Abandonar" : "Unirme"}
                 onPrimaryAction={() => onToggleMembership?.(forum.id)}
                 primaryActive={isCurrentUserMember}
                 primaryAriaLabel={isCurrentUserMember ? "Abandonar foro" : "Unirme al foro"}
               />
-              {isForumMenuOpen ? (
-                <div className={styles.headerMenu} role="menu">
-                  <button type="button" role="menuitem" className={styles.headerMenuItem} onClick={() => { onShowFeedback?.({ message: "Enlace de foro copiado." }); setIsForumMenuOpen(false); }}>
-                    Compartir foro
-                  </button>
-                  <button type="button" role="menuitem" className={styles.headerMenuItem} onClick={() => { onShowFeedback?.({ message: "Notificaciones del foro silenciadas." }); setIsForumMenuOpen(false); }}>
-                    Silenciar foro
-                  </button>
-                  {canPublishCommunication ? (
-                    <button type="button" role="menuitem" className={styles.headerMenuItem} onClick={() => { onRequestForumCommunication?.(forum.id); setIsForumMenuOpen(false); }}>
-                      Publicar comunicación
-                    </button>
-                  ) : null}
-                  {canManageForum ? (
-                    <button type="button" role="menuitem" className={styles.headerMenuItem} onClick={() => { onRequestEditForum?.(forum.id); setIsForumMenuOpen(false); }}>
-                      Editar foro
-                    </button>
-                  ) : null}
-                </div>
-              ) : null}
             </div>
             </div>
           </div>
@@ -608,13 +621,13 @@ export default function ForumDetailView({
                         >
                           {member.profile?.avatarUrl ? (
                             <img
-                              className={styles.memberAvatar}
+                              className={styles.memberListAvatar}
                               src={member.profile.avatarUrl}
                               alt={member.profile.displayName}
                               loading="lazy"
                             />
                           ) : (
-                            <span className={styles.memberAvatar} aria-hidden="true" />
+                            <span className={styles.memberListAvatar} aria-hidden="true" />
                           )}
                           <span className={styles.memberText}>
                             <span className={styles.memberName}>{member.profile?.displayName}</span>
