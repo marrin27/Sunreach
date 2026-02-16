@@ -36,6 +36,7 @@ import useRememberState from "../../shared/hooks/useRememberState";
 import useQueryHydration from "../../shared/hooks/useQueryHydration";
 import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
+import { useAppShell } from "../../shared/contexts/AppShellContext";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
@@ -49,24 +50,26 @@ const buildSearchSegments = (value = "") =>
     }));
 
 export default function ExplorePage({
-  activeSection,
-  onNavigateSection,
-  onLogout,
-  onRequestAddNews,
   onOpenTrend,
-  onOpenProfile,
   initialActiveTab = "para-ti",
   initialScrollTop = 0,
   initialSearchState = null,
   onRememberState,
   onRememberSearchState,
-  isProfileNavActive = false,
   pendingSearchQuery = null,
   pendingSearchInput = null,
   onPendingSearchHandled,
   onPendingSearchInputHandled,
   onExitSearch,
 }) {
+  const {
+    activeSection,
+    onNavigateSection,
+    onLogout,
+    onRequestAddNews,
+    onOpenProfile,
+    isProfileNavActive,
+  } = useAppShell();
   // La vista arranca en la pestaña indicada desde la navegación principal para
   // recuperar el contexto previo cuando se regresa desde un detalle.
   const [activeTab, setActiveTab] = useState(initialActiveTab);

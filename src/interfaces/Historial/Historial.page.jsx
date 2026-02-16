@@ -18,6 +18,7 @@ import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useRememberState from "../../shared/hooks/useRememberState";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
+import { useAppShell } from "../../shared/contexts/AppShellContext";
 
 /**
  * Vista de "Historial" que replica la disposición en tres columnas y el estilo
@@ -26,18 +27,20 @@ import { usePostInteraction } from "../../shared/contexts/PostInteractionContext
  * estado para restaurarlo al regresar desde otras secciones.
  */
 export default function HistorialPage({
-  activeSection,
-  onNavigateSection,
-  onLogout,
-  onRequestAddNews,
-  onOpenProfile,
   onRememberState,
   initialActiveTab = "posts",
   initialSelectedPostId = null,
   initialScrollTop = 0,
-  isProfileNavActive = false,
-  onSubmitGlobalSearch,
 }) {
+  const {
+    activeSection,
+    onNavigateSection,
+    onLogout,
+    onRequestAddNews,
+    onOpenProfile,
+    isProfileNavActive,
+    onSubmitGlobalSearch,
+  } = useAppShell();
   // Pestaña actualmente seleccionada en el historial.
   const [activeTab, setActiveTab] = useState(initialActiveTab ?? "posts");
   // Identificador de la publicación seleccionada para abrir el detalle.

@@ -26,18 +26,21 @@ import useConfirmAction from "../../shared/hooks/useConfirmAction";
 import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
 import useTransientFeedback from "../../shared/hooks/useTransientFeedback";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
+import { useAppShell } from "../../shared/contexts/AppShellContext";
 
 export default function SiguiendoPage({
-  activeSection,
-  onNavigateSection,
-  onLogout,
-  onRequestAddNews,
-  onOpenProfile,
   onRememberState,
-  isProfileNavActive = false,
   initialScrollTop = 0,
-  onSubmitGlobalSearch,
 }) {
+  const {
+    activeSection,
+    onNavigateSection,
+    onLogout,
+    onRequestAddNews,
+    onOpenProfile,
+    isProfileNavActive,
+    onSubmitGlobalSearch,
+  } = useAppShell();
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
   // Scroll refs are managed by `useScrollRestore` (see below)
