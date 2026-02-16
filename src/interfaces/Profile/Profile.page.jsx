@@ -46,8 +46,10 @@ import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../shared/hooks/useRememberState";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
+import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import useModalState from "../../shared/hooks/useModalState";
+import { buildSecondaryMenuItems } from "../../shared/data/secondaryMenuOptions";
 
 const MAX_PROFILE_TAGS = LIMITS.profileHighlightTagsMax; // Número máximo de coberturas destacadas permitidas.
 
@@ -132,6 +134,7 @@ export default function ProfilePage({
     closeDetail,
   } = useDetailSelection({ initialSelectedId: initialSelectedPostId });
   const [selectedOpinionId, setSelectedOpinionId] = useState(initialSelectedOpinionId);
+  const { registerInteractionHandlers } = usePostInteraction();
   const [activeTab, setActiveTab] = useState(initialActiveTab);
   const {
     preset: profileCropModal,
@@ -334,6 +337,19 @@ useEffect(() => {
     handleConfirmUnfollow,
     handleToggleNotifications,
   } = useFollowState(profileInitialFollowing, profileNotificationsEnabled);
+
+  const profileMenuItems = useMemo(
+    () =>
+      buildSecondaryMenuItems({
+        contentLabel: "perfil",
+        authorLabel: profileDisplayName,
+        onClose: () => {},
+      }).map((item) => ({
+        ...item,
+        onClick: () => showFeedback({ message: `${item.label}.` }),
+      })),
+    [profileDisplayName, showFeedback]
+  );
 
   const [isReputationDialogOpen, setIsReputationDialogOpen] = useState(false);
   const handleOpenReputationDialog = useCallback((event) => {
@@ -1019,6 +1035,19 @@ useEffect(() => {
     closeDetail();
   }, [closeDetail]);
 
+  useEffect(() => {
+    return registerInteractionHandlers({
+      openPostDetail: (post) => {
+        if (!post?.id) return;
+        handleSelectPost(post);
+      },
+      openOpinionDetail: (opinion) => {
+        if (!opinion?.id) return;
+        handleSelectOpinion(opinion);
+      },
+    });
+  }, [handleSelectOpinion, handleSelectPost, registerInteractionHandlers]);
+
   const handleCloseOpinionDetail = useCallback(() => {
     setSelectedOpinionId(null);
     rememberProfileState({ selectedOpinionId: null });
@@ -1378,7 +1407,7 @@ useEffect(() => {
                                 notificationsEnabled={notificationsEnabled}
                                 onToggleNotifications={handleToggleNotifications}
                                 notificationsAriaLabel="Activar notificaciones del perfil"
-                                onOpenMenu={() => {}}
+                                menuItems={profileMenuItems}
                                 menuAriaLabel="Abrir menú del perfil"
                                 primaryLabel={isFollowing ? "Siguiendo" : "Seguir"}
                                 onPrimaryAction={handleToggleFollow}
@@ -1552,7 +1581,6 @@ useEffect(() => {
                             <Post
                               key={entry.id}
                               post={entry}
-                              onSelect={handleSelectPost}
                               onOpenDiscussion={handleOpenDiscussionShortcut}
                               onEditPost={handleEditPost}
                               onOpenProfile={handleProfileOpen}
@@ -1574,7 +1602,6 @@ useEffect(() => {
                         {profileOpinions.length > 0 ? (
                           <OpinionList
                             opinions={profileOpinions}
-                            onSelect={handleSelectOpinion}
                             onOpenProfile={handleProfileOpen}
                           />
                         ) : (

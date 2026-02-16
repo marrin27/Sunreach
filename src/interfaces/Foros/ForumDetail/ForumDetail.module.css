@@ -400,6 +400,16 @@
   outline-offset: 4px;
 }
 
+.memberListAvatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: rgba(15, 23, 42, 0.08);
+  display: block;
+}
+
+
 .memberText {
   display: flex;
   flex-direction: column;
