@@ -351,7 +351,6 @@ export default function ForumDetailView({
           ) : (
             <PostList
               posts={selectedNews.posts}
-              onOpenProfile={resolvedOpenProfile}
               onSelect={(post) => setSelectedNewsPostId(post.id)}
               onReportToForum={(post) =>
                 reportForumContent({ forumId: forum.id, contentId: post.id, contentType: "noticia" })
