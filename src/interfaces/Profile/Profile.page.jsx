@@ -111,7 +111,6 @@ export default function ProfilePage({
   onRememberState,
 }) {
   const {
-    activeSection,
     onNavigateSection,
     onLogout,
     onOpenProfile,
@@ -1251,9 +1250,6 @@ useEffect(() => {
         <div className={`${layoutStyles.layout} ${shared.layout}`.trim()}>
           <NavigationSidebar
             className={layoutStyles.sidebarRail}
-            activeSection={activeSection}
-            // Se marca como activo únicamente cuando se consulta el perfil propio.
-            isProfileNavActive={isProfileNavActive}
             onNavigate={handleNavigate}
             onAddNews={handleAddNews}
             onLogout={onLogout}
@@ -1282,9 +1278,6 @@ useEffect(() => {
       <div className={`${layoutStyles.layout} ${shared.layout}`.trim()}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          activeSection={activeSection}
-          // Se marca como activo únicamente cuando se consulta el perfil propio.
-          isProfileNavActive={isProfileNavActive}
           onNavigate={handleNavigate}
           onAddNews={handleAddNews}
           onLogout={onLogout}

@@ -136,12 +136,10 @@ export default function ForosPage({
   initialSelectedPostId = null,
 }) {
   const {
-    activeSection,
     onNavigateSection,
     onLogout,
     onRequestAddNews,
     onOpenProfile,
-    isProfileNavActive,
     onSubmitGlobalSearch,
   } = useAppShell();
   const scrollContainerRef = useRef(null);
@@ -767,8 +765,6 @@ export default function ForosPage({
       <div className={`${layoutStyles.layout} ${shared.layout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          activeSection={activeSection}
-          isProfileNavActive={isProfileNavActive}
           onNavigate={handleNavigate}
           onAddNews={handleAddNews}
           onLogout={handleLogout}

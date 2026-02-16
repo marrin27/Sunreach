@@ -13,6 +13,7 @@ import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import ContextNoticeBar from "../ContextNoticeBar";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { PostProfileProvider, usePostProfileAction } from "../../shared/contexts/PostProfileContext";
+import { PostThreadProvider } from "../../shared/contexts/PostThreadContext";
 import { getReputationState } from "../../shared/utils/reputation";
 import {
   getMediaValidationMessage,
@@ -1247,22 +1248,9 @@ useLayoutEffect(() => {
   .filter(Boolean)
   .join(" ");
 
-  const commentThreadProps = shouldRenderContent
+  const commentThreadVisibilityProps = shouldRenderContent
     ? {
-        comments: preparedComments,
-        selectedCommentId,
-        selectedComment,
-        selectedReplies,
-        onSelectComment: handleCommentSelect,
-        onReplySelect: handleReplyTargetSelect,
         onOpenProfile: resolvedOpenProfile,
-        commentReactions,
-        replyReactions,
-        onCommentLike: (commentId) => toggleCommentReaction(commentId, "like"),
-        onCommentDislike: (commentId) => toggleCommentReaction(commentId, "dislike"),
-        onReplyLike: (commentId, replyId) => toggleReplyReaction(commentId, replyId, "like"),
-        onReplyDislike: (commentId, replyId) => toggleReplyReaction(commentId, replyId, "dislike"),
-        renderReactionButtons,
         visibilityRoot: visibilityRootEl,
         visibilityRootRef: visibilityRootRef ?? scrollRef,
         visibilityRootMargin,
@@ -1270,7 +1258,23 @@ useLayoutEffect(() => {
       }
     : {};
 
-  const commentComposerProps = commentThreadProps;
+  const postThreadContextValue = {
+    selectedCommentId,
+    selectedComment,
+    selectedReplies,
+    onSelectComment: handleCommentSelect,
+    onReplySelect: handleReplyTargetSelect,
+    commentReactions,
+    replyReactions,
+    onCommentLike: (commentId) => toggleCommentReaction(commentId, "like"),
+    onCommentDislike: (commentId) => toggleCommentReaction(commentId, "dislike"),
+    onReplyLike: (commentId, replyId) => toggleReplyReaction(commentId, replyId, "like"),
+    onReplyDislike: (commentId, replyId) =>
+      toggleReplyReaction(commentId, replyId, "dislike"),
+    renderReactionButtons,
+  };
+
+  const commentComposerProps = commentThreadVisibilityProps;
 
   const renderConversationHeader = () => (
     <div className={styles.commentsHeader}>
@@ -1651,6 +1655,7 @@ useLayoutEffect(() => {
 
   return (
     <PostProfileProvider onOpenProfile={resolvedOpenProfile}>
+      <PostThreadProvider value={postThreadContextValue}>
       <div ref={containerRef} className={`${containerClassName}`.trim()}>
       {/* ✅ Header “Noticia” eliminado COMPLETAMENTE */}
       {!hideHeader ? (
@@ -1797,7 +1802,8 @@ useLayoutEffect(() => {
               {renderCommentComposer()}
               {preparedComments.length ? (
                 <PostComments
-                  {...commentThreadProps}
+                  comments={preparedComments}
+                  {...commentThreadVisibilityProps}
                   threadNotice={threadNotice}
                   onDismissThreadNotice={handleThreadNoticeDismiss}
                   onThreadNoticeVisuals={handleThreadNoticeVisuals}
@@ -1826,6 +1832,7 @@ useLayoutEffect(() => {
         />
       ) : null}
       </div>
+      </PostThreadProvider>
     </PostProfileProvider>
   );
 

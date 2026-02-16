@@ -21,6 +21,7 @@ import { buildSecondaryMenuItems } from "../../shared/data/secondaryMenuOptions"
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 import { usePostProfileAction } from "../../shared/contexts/PostProfileContext";
+import { PostThreadProvider } from "../../shared/contexts/PostThreadContext";
 
 // Genera un avatar determinista basado en el identificador del perfil cuando no
 // existe una imagen asociada en los datos simulados.
@@ -214,6 +215,37 @@ export default function Post({
       .map((link) => getLinkPreviewData(link))
       .filter(Boolean);
   }, [safePost.attachments?.links]);
+
+  const postThreadContextValue = useMemo(
+    () => ({
+      selectedCommentId,
+      selectedComment,
+      selectedReplies,
+      onSelectComment,
+      onReplySelect: onReplyTargetSelect,
+      commentReactions,
+      replyReactions,
+      onCommentLike,
+      onCommentDislike,
+      onReplyLike,
+      onReplyDislike,
+      renderReactionButtons,
+    }),
+    [
+      selectedCommentId,
+      selectedComment,
+      selectedReplies,
+      onSelectComment,
+      onReplyTargetSelect,
+      commentReactions,
+      replyReactions,
+      onCommentLike,
+      onCommentDislike,
+      onReplyLike,
+      onReplyDislike,
+      renderReactionButtons,
+    ]
+  );
 
   const sharedMediaItems = useMemo(() => {
     const combined = [...mediaItems];
@@ -1008,22 +1040,12 @@ export default function Post({
         />
       ) : null}
       {showComments ? (
-        <PostComments
-          comments={orderedComments ?? safePost.comments ?? []}
-          selectedCommentId={selectedCommentId}
-          selectedComment={selectedComment}
-          selectedReplies={selectedReplies}
-          onSelectComment={onSelectComment}
-          onReplySelect={onReplyTargetSelect}
-          commentReactions={commentReactions}
-          replyReactions={replyReactions}
-          onCommentLike={onCommentLike}
-          onCommentDislike={onCommentDislike}
-          onReplyLike={onReplyLike}
-          onReplyDislike={onReplyDislike}
-          renderReactionButtons={renderReactionButtons}
-          variant={variant}
-        />
+        <PostThreadProvider value={postThreadContextValue}>
+          <PostComments
+            comments={orderedComments ?? safePost.comments ?? []}
+            variant={variant}
+          />
+        </PostThreadProvider>
       ) : null}
       {isMediaViewerOpen ? (
         <PostMediaViewer

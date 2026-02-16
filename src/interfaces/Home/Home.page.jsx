@@ -84,11 +84,9 @@ export default function HomePage({
   composerForumContext = null,
 } = {}) {
   const {
-    activeSection,
     onNavigateSection,
     onLogout,
     onOpenProfile,
-    isProfileNavActive,
     onSubmitGlobalSearch,
   } = useAppShell();
 
@@ -479,10 +477,6 @@ export default function HomePage({
       <div className={`${layoutStyles.layout} ${styles.homeLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          activeSection={activeSection}
-          // Indicamos si el botón de perfil debe mostrarse activo. Solo ocurre
-          // cuando la vista abierta corresponde al perfil de la redacción actual.
-          isProfileNavActive={isProfileNavActive}
           onNavigate={handleNavClick}
           onAddNews={handleOpenModal}
           onLogout={handleLogout}
