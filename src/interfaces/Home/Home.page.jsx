@@ -25,6 +25,7 @@ import useRememberState from "../../shared/hooks/useRememberState";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
 import useComposerState from "../../shared/hooks/useComposerState";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
+import { useAppShell } from "../../shared/contexts/AppShellContext";
 import {
   createPost,
   createPostComment,
@@ -72,22 +73,25 @@ function decoratePost(post, currentNow) {
 }
 
 export default function HomePage({
-  onLogout,
-  activeSection = "Inicio",
-  onNavigateSection,
   shouldOpenComposer = false,
   onComposerIntentHandled,
   onComposerClosed,
   initialScrollTop = 0,
   initialSelectedPostId = null,
   onRememberState,
-  onOpenProfile,
-  isProfileNavActive = false,
-  onSubmitGlobalSearch,
   renderOnlyComposer = false,
   composerPresetPost = null,
   composerForumContext = null,
 } = {}) {
+  const {
+    activeSection,
+    onNavigateSection,
+    onLogout,
+    onOpenProfile,
+    isProfileNavActive,
+    onSubmitGlobalSearch,
+  } = useAppShell();
+
   const [postCollection, setPostCollection] = useState([]);
   const [isLoadingPosts, setIsLoadingPosts] = useState(true);
   const [postsError, setPostsError] = useState(null);

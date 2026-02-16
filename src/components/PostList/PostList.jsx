@@ -1,4 +1,5 @@
 import { Post } from "../Post";
+import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
 import styles from "./PostList.module.css";
 import {
   DEFAULT_POST_LIST_MESSAGES,
@@ -62,20 +63,21 @@ export default function PostList({
   }
 
   return (
-    <ul className={`${styles.postsList} ${className}`.trim()}>
-      {posts.map((post) => (
-        <li key={post.id} className={styles.postsListItem}>
-          <Post
-            post={post}
-            onSelect={onSelect}
-            onOpenDiscussion={onOpenDiscussion}
-            onEditPost={onEditPost}
-            onOpenProfile={onOpenProfile}
-            onReportToForum={onReportToForum}
-            canModerateForumContent={canModerateForumContent}
-          />
-        </li>
-      ))}
-    </ul>
+    <PostProfileProvider onOpenProfile={onOpenProfile}>
+      <ul className={`${styles.postsList} ${className}`.trim()}>
+        {posts.map((post) => (
+          <li key={post.id} className={styles.postsListItem}>
+            <Post
+              post={post}
+              onSelect={onSelect}
+              onOpenDiscussion={onOpenDiscussion}
+              onEditPost={onEditPost}
+              onReportToForum={onReportToForum}
+              canModerateForumContent={canModerateForumContent}
+            />
+          </li>
+        ))}
+      </ul>
+    </PostProfileProvider>
   );
 }

@@ -12,6 +12,7 @@ import useModalState from "../../shared/hooks/useModalState";
 import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import ContextNoticeBar from "../ContextNoticeBar";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
+import { usePostProfileAction } from "../../shared/contexts/PostProfileContext";
 import { getReputationState } from "../../shared/utils/reputation";
 import {
   getMediaValidationMessage,
@@ -138,6 +139,8 @@ export function PostDetailPanel({
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
   const [isThreadNoticeDocked, setIsThreadNoticeDocked] = useState(false);
   const { showFeedback } = useFeedback();
+  const contextOpenProfile = usePostProfileAction();
+  const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
   const setActiveItemRef = useCallback((node) => {
     if (node) {
       activeItemRef.current = node;
@@ -1351,7 +1354,7 @@ useLayoutEffect(() => {
             className={styles.miniPostAvatarButton}
             onClick={(e) => {
               e.stopPropagation();
-              onOpenProfile?.(p);
+              resolvedOpenProfile?.(p);
             }}
             aria-label={`Abrir perfil de ${displayName || handle || "la cuenta"}`}
           >
@@ -1723,7 +1726,7 @@ useLayoutEffect(() => {
                 showPageCountTag={false}
                 pageTagLabel={showPageLabel ? "Página 1" : null}
                 onOpenReply={focusInlineComposer}
-                onOpenProfile={onOpenProfile}
+                onOpenProfile={resolvedOpenProfile}
                 commentComposerProps={commentComposerProps}
                 replyModalProps={replyModalProps}
                 showDivider
@@ -1772,7 +1775,7 @@ useLayoutEffect(() => {
                         showRelativeTime={false}
                         showPageCountTag={false}
                         pageTagLabel={showPageLabel ? `Página ${index + 2}` : null}
-                        onOpenProfile={onOpenProfile}
+                        onOpenProfile={resolvedOpenProfile}
                         replyModalProps={replyModalProps}
                         showActions={false}
                         showDivider
@@ -1818,7 +1821,7 @@ useLayoutEffect(() => {
           isOpen={isReplyModalOpen}
           onClose={handleCloseReplyModal}
           onSubmit={handleReplySubmit}
-          onOpenProfile={onOpenProfile}
+          onOpenProfile={resolvedOpenProfile}
           post={currentPost}
           allowDiscussion={allowDiscussion}
           {...(replyModalProps ?? {})}
