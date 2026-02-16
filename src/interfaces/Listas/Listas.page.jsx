@@ -25,6 +25,7 @@ import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { useUserLists } from "../../shared/contexts/UserListsContext";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
+import { ListDetailProvider } from "../../shared/contexts/ListDetailContext";
 import { getLinkLabel } from "../../shared/utils/links";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
@@ -664,6 +665,20 @@ export default function ListasPage({
     .filter(Boolean)
     .join(" ");
 
+  const listDetailContextValue = {
+    onBack: handleBackToOverview,
+    onSelectPost: handleSelectPost,
+    onOpenDiscussion: handleOpenDiscussionShortcut,
+    onEditPost: handleEditPost,
+    onOpenProfile: handleOpenProfile,
+    onOpenMenu: handleToggleListMenu,
+    onEditList: handleEditList,
+    onDeleteList: handleDeleteList,
+    onRemoveSavedList: handleRemoveSavedList,
+    onAddNewsToList: handleAddNewsToList,
+    openMenuListId,
+  };
+
   return (
     <div className={`${layoutStyles.page} ${styles.listsPage}`}>
       <div className={`${layoutStyles.layout} ${styles.listsLayout}`}>
@@ -726,20 +741,9 @@ export default function ListasPage({
                         autoFocusComposer={detailConversationMode === "discursion"}
                       />
                     ) : activeList ? (
-                      <ListDetail
-                        list={activeList}
-                        onBack={handleBackToOverview}
-                        onSelectPost={handleSelectPost}
-                        onOpenDiscussion={handleOpenDiscussionShortcut}
-                        onEditPost={handleEditPost}
-                        onOpenProfile={handleOpenProfile}
-                        onOpenMenu={handleToggleListMenu}
-                        onEditList={handleEditList}
-                        onDeleteList={handleDeleteList}
-                        onRemoveSavedList={handleRemoveSavedList}
-                        onAddNewsToList={handleAddNewsToList}
-                        openMenuListId={openMenuListId}
-                      />
+                      <ListDetailProvider value={listDetailContextValue}>
+                        <ListDetail list={activeList} />
+                      </ListDetailProvider>
                     ) : (
                       <>
                         <div className={styles.listsSearchRow}>
