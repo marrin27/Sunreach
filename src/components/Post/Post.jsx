@@ -20,6 +20,7 @@ import { SecondaryOptionsMenu } from "../SecondaryOptionsMenu";
 import { buildSecondaryMenuItems } from "../../shared/data/secondaryMenuOptions";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
+import { usePostProfileAction } from "../../shared/contexts/PostProfileContext";
 
 // Genera un avatar determinista basado en el identificador del perfil cuando no
 // existe una imagen asociada en los datos simulados.
@@ -100,6 +101,8 @@ export default function Post({
   const isCurrentUserPost =
     normalizedPostHandle && normalizedPostHandle === normalizedCurrentHandle;
   const { openPostDetail } = usePostInteraction();
+  const contextOpenProfile = usePostProfileAction();
+  const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
 
   const handlePrimarySelect =
     typeof onSelect === "function"
@@ -290,8 +293,8 @@ export default function Post({
 
   const handleOpenProfile = (event, profile = safePost) => {
     event?.stopPropagation();
-    if (typeof onOpenProfile === "function" && profile) {
-      onOpenProfile(profile);
+    if (typeof resolvedOpenProfile === "function" && profile) {
+      resolvedOpenProfile(profile);
     }
   };
 
@@ -1012,7 +1015,6 @@ export default function Post({
           selectedReplies={selectedReplies}
           onSelectComment={onSelectComment}
           onReplySelect={onReplyTargetSelect}
-          onOpenProfile={onOpenProfile}
           commentReactions={commentReactions}
           replyReactions={replyReactions}
           onCommentLike={onCommentLike}

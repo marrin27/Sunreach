@@ -47,6 +47,7 @@ import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../shared/hooks/useRememberState";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
+import { useAppShell } from "../../shared/contexts/AppShellContext";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import useModalState from "../../shared/hooks/useModalState";
 import { buildSecondaryMenuItems } from "../../shared/data/secondaryMenuOptions";
@@ -100,11 +101,6 @@ const buildEditableProfileSnapshot = (sourceProfile) => {
 };
 
 export default function ProfilePage({
-  activeSection,
-  onNavigateSection,
-  onLogout,
-  onOpenProfile,
-  onCloseProfile,
   showProfileBackButton = false,
   profileHandle,
   fallbackProfile,
@@ -113,11 +109,18 @@ export default function ProfilePage({
   initialSelectedOpinionId = null,
   initialActiveTab = "posts",
   onRememberState,
-  isProfileNavActive = false,
-  onRequestAddNews,
-  onPrefillExploreSearch,
-  onSubmitGlobalSearch,
 }) {
+  const {
+    activeSection,
+    onNavigateSection,
+    onLogout,
+    onOpenProfile,
+    onCloseProfile,
+    isProfileNavActive,
+    onRequestAddNews,
+    onPrefillExploreSearch,
+    onSubmitGlobalSearch,
+  } = useAppShell();
   // Referencia al contenedor principal desplazable para poder restaurar la
   // posición cuando se regresa desde otra vista.
   const scrollContainerRef = useRef(null);
