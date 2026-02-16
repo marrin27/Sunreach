@@ -46,12 +46,10 @@ export default function NotificacionesPage({
   initialScrollTop = 0,
 }) {
   const {
-    activeSection,
     onNavigateSection,
     onLogout,
     onRequestAddNews,
     onOpenProfile,
-    isProfileNavActive,
     onSubmitGlobalSearch,
   } = useAppShell();
   const [activeTab, setActiveTab] = useState(initialActiveTab ?? "todos");
@@ -289,8 +287,6 @@ export default function NotificacionesPage({
       <div className={`${layoutStyles.layout} ${styles.notificationsLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          activeSection={activeSection}
-          isProfileNavActive={isProfileNavActive}
           onNavigate={handleNavigate}
           onAddNews={handleAddNews}
           onLogout={handleLogout}
