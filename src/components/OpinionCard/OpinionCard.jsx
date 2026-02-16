@@ -21,6 +21,7 @@ import {
 import { buildSecondaryMenuItems } from "../../shared/data/secondaryMenuOptions";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
+import { useOpinionProfileAction } from "../../shared/contexts/OpinionProfileContext";
 
 export default function OpinionCard({
   opinion,
@@ -34,6 +35,9 @@ export default function OpinionCard({
     () => (Array.isArray(opinion?.media) ? opinion.media.filter(Boolean) : []),
     [opinion?.media]
   );
+  const contextOpenProfile = useOpinionProfileAction();
+  const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
+
   const links = useMemo(
     () => (Array.isArray(opinion?.links) ? opinion.links.filter(Boolean) : []),
     [opinion?.links]
@@ -169,7 +173,7 @@ export default function OpinionCard({
 
   const handleOpenProfileClick = (event) => {
     event?.stopPropagation();
-    onOpenProfile?.(createdByProfile);
+    resolvedOpenProfile?.(createdByProfile);
   };
 
   const handleMediaClick = (event, index = 0) => {
@@ -645,7 +649,7 @@ export default function OpinionCard({
           onClose={handleCloseMediaViewer}
           onNext={() => handleNavigateMedia(1)}
           onPrevious={() => handleNavigateMedia(-1)}
-          onOpenProfile={onOpenProfile}
+          onOpenProfile={resolvedOpenProfile}
           mediaPlaybackState={mediaPlaybackState}
           onMediaPlaybackStateChange={updateMediaPlaybackState}
           onSelectMedia={handleSelectViewerMedia}

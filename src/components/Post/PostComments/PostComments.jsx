@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { formatRelativeTime } from "../../../shared/utils/date";
 import { getProfileByHandle } from "../../../shared/data/profiles";
+import { usePostProfileAction } from "../../../shared/contexts/PostProfileContext";
 import { getLinkPreviewData } from "../../../shared/utils/links";
 
 import CommentActionButton from "../CommentActionButton";
@@ -161,6 +162,8 @@ export default function PostComments({
   const threadSentinelRef = useRef(null);
   const noticeStateRef = useRef("hide");
   const inlineNoticeRef = useRef(null);
+  const contextOpenProfile = usePostProfileAction();
+  const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
 
   const normalizeReplies = useCallback(
     (replyList = []) =>
@@ -804,7 +807,7 @@ export default function PostComments({
             className={styles.commentDisplayNameButton}
             onClick={(event) => {
               event.stopPropagation();
-              onOpenProfile?.(commentProfile ?? comment);
+              resolvedOpenProfile?.(commentProfile ?? comment);
             }}
             aria-label={`Abrir perfil de ${commentProfile?.displayName ?? comment.displayName}`}
           >
@@ -826,7 +829,7 @@ export default function PostComments({
             className={styles.commentHandleButton}
             onClick={(event) => {
               event.stopPropagation();
-              onOpenProfile?.(commentProfile ?? comment);
+              resolvedOpenProfile?.(commentProfile ?? comment);
             }}
             aria-label={`Abrir perfil de ${commentProfile?.displayName ?? comment.displayName}`}
           >
@@ -848,7 +851,7 @@ export default function PostComments({
           className={styles.commentDisplayNameButton}
           onClick={(event) => {
             event.stopPropagation();
-            onOpenProfile?.(commentProfile ?? comment);
+            resolvedOpenProfile?.(commentProfile ?? comment);
           }}
           aria-label={`Abrir perfil de ${commentProfile?.displayName ?? comment.displayName}`}
         >
@@ -870,7 +873,7 @@ export default function PostComments({
           className={styles.commentHandleButton}
           onClick={(event) => {
             event.stopPropagation();
-            onOpenProfile?.(commentProfile ?? comment);
+            resolvedOpenProfile?.(commentProfile ?? comment);
           }}
           aria-label={`Abrir perfil de ${commentProfile?.displayName ?? comment.displayName}`}
         >
@@ -963,7 +966,7 @@ export default function PostComments({
             className={`${styles.commentAvatar} ${styles.commentAvatarButton}`.trim()}
             onClick={(event) => {
               event.stopPropagation();
-              onOpenProfile?.(commentProfile ?? comment);
+              resolvedOpenProfile?.(commentProfile ?? comment);
             }}
             aria-label={`Abrir perfil de ${
               commentProfile?.displayName ?? comment.displayName ?? comment.handle ?? "la cuenta"
@@ -1051,7 +1054,7 @@ export default function PostComments({
                       className={`${styles.commentAvatar} ${styles.commentReplyAvatar} ${styles.commentAvatarButton}`.trim()}
                       onClick={(event) => {
                         event.stopPropagation();
-                        onOpenProfile?.(replyProfile ?? reply);
+                        resolvedOpenProfile?.(replyProfile ?? reply);
                       }}
                       aria-label={`Abrir perfil de ${
                         replyProfile?.displayName ?? reply.displayName ?? reply.handle ?? "la cuenta"

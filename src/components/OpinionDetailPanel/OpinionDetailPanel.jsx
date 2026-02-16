@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 
 import styles from "./OpinionDetailPanel.module.css";
 import { PostDetailPanel } from "../PostDetailPanel";
+import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
+import { useOpinionProfileAction } from "../../shared/contexts/OpinionProfileContext";
 import { buildInitials } from "./OpinionDetailPanel.data";
 import { formatOpinionFormat, formatOpinionStatus } from "../../shared/data/opinionFormatting";
 import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../shared/data/profiles";
@@ -29,6 +31,8 @@ export default function OpinionDetailPanel({
   className = "",
 }) {
   const safeOpinion = opinion ?? {};
+  const contextOpenProfile = useOpinionProfileAction();
+  const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
   const [localPositions, setLocalPositions] = useState([]);
   const lastOpinionIdRef = useRef(null);
   const [activeCommentFilter, setActiveCommentFilter] = useState("todos");
@@ -398,13 +402,13 @@ export default function OpinionDetailPanel({
   );
 
   return (
-    <PostDetailPanel
+    <PostProfileProvider onOpenProfile={resolvedOpenProfile}>
+      <PostDetailPanel
       className={panelClassName}
       title={panelTitle}
       backButtonAriaLabel="Volver al foro"
       onBack={onBack}
       post={mappedPost}
-      onOpenProfile={onOpenProfile}
       visibilityRootRef={visibilityRootRef}
       hideHeader={hideHeader}
       useMiniPostHeader={useMiniPostHeader}
@@ -623,6 +627,7 @@ export default function OpinionDetailPanel({
           ...(postComponentProps?.mediaViewerProps ?? {}),
         },
       }}
-    />
+      />
+    </PostProfileProvider>
   );
 }

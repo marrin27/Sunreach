@@ -39,6 +39,7 @@ import useRememberState from "../../../shared/hooks/useRememberState";
 import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
 import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
+import { useAppShell } from "../../../shared/contexts/AppShellContext";
 
 // Tabs disponibles en la conversación del detalle de tendencia. Se mantienen en una
 // constante reutilizable para reflejar la misma estructura que los resultados de búsqueda.
@@ -56,18 +57,20 @@ const conversationTabs = [
  * mantiene todo el contexto editorial sin mezclarse con la portada de Inicio.
  */
 export default function TrendDetailPage({
-  activeSection,
   trendId,
-  onNavigateSection,
-  onLogout,
-  onRequestAddNews,
   onCloseTrend,
   initialSelectedPostId = null,
   initialScrollTop = 0,
   onRememberState,
-  onOpenProfile,
-  isProfileNavActive = false,
 }) {
+  const {
+    activeSection,
+    onNavigateSection,
+    onLogout,
+    onRequestAddNews,
+    onOpenProfile,
+    isProfileNavActive,
+  } = useAppShell();
   // Estado interno para alternar entre las pestañas "Top" y "Recientes".
   const [activeConversationTab, setActiveConversationTab] = useState("top");
   // Identificador de la publicación seleccionada para mostrarla con comentarios.

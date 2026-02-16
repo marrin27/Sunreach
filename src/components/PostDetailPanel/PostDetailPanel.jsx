@@ -12,6 +12,7 @@ import useModalState from "../../shared/hooks/useModalState";
 import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import ContextNoticeBar from "../ContextNoticeBar";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
+import { PostProfileProvider, usePostProfileAction } from "../../shared/contexts/PostProfileContext";
 import { getReputationState } from "../../shared/utils/reputation";
 import {
   getMediaValidationMessage,
@@ -138,6 +139,8 @@ export function PostDetailPanel({
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
   const [isThreadNoticeDocked, setIsThreadNoticeDocked] = useState(false);
   const { showFeedback } = useFeedback();
+  const contextOpenProfile = usePostProfileAction();
+  const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
   const setActiveItemRef = useCallback((node) => {
     if (node) {
       activeItemRef.current = node;
@@ -1252,7 +1255,7 @@ useLayoutEffect(() => {
         selectedReplies,
         onSelectComment: handleCommentSelect,
         onReplySelect: handleReplyTargetSelect,
-        onOpenProfile,
+        onOpenProfile: resolvedOpenProfile,
         commentReactions,
         replyReactions,
         onCommentLike: (commentId) => toggleCommentReaction(commentId, "like"),
@@ -1351,7 +1354,7 @@ useLayoutEffect(() => {
             className={styles.miniPostAvatarButton}
             onClick={(e) => {
               e.stopPropagation();
-              onOpenProfile?.(p);
+              resolvedOpenProfile?.(p);
             }}
             aria-label={`Abrir perfil de ${displayName || handle || "la cuenta"}`}
           >
@@ -1646,8 +1649,9 @@ useLayoutEffect(() => {
     return null;
   }
 
-    return (
-    <div ref={containerRef} className={`${containerClassName}`.trim()}>
+  return (
+    <PostProfileProvider onOpenProfile={resolvedOpenProfile}>
+      <div ref={containerRef} className={`${containerClassName}`.trim()}>
       {/* ✅ Header “Noticia” eliminado COMPLETAMENTE */}
       {!hideHeader ? (
         <header className={styles.postDetailHeader}>
@@ -1723,7 +1727,6 @@ useLayoutEffect(() => {
                 showPageCountTag={false}
                 pageTagLabel={showPageLabel ? "Página 1" : null}
                 onOpenReply={focusInlineComposer}
-                onOpenProfile={onOpenProfile}
                 commentComposerProps={commentComposerProps}
                 replyModalProps={replyModalProps}
                 showDivider
@@ -1772,8 +1775,7 @@ useLayoutEffect(() => {
                         showRelativeTime={false}
                         showPageCountTag={false}
                         pageTagLabel={showPageLabel ? `Página ${index + 2}` : null}
-                        onOpenProfile={onOpenProfile}
-                        replyModalProps={replyModalProps}
+                                replyModalProps={replyModalProps}
                         showActions={false}
                         showDivider
                         showTimestampDivider={false}
@@ -1818,13 +1820,13 @@ useLayoutEffect(() => {
           isOpen={isReplyModalOpen}
           onClose={handleCloseReplyModal}
           onSubmit={handleReplySubmit}
-          onOpenProfile={onOpenProfile}
           post={currentPost}
           allowDiscussion={allowDiscussion}
           {...(replyModalProps ?? {})}
         />
       ) : null}
-    </div>
+      </div>
+    </PostProfileProvider>
   );
 
 }

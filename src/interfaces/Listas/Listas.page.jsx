@@ -24,6 +24,7 @@ import ListEditorModal from "../../components/ListEditorModal";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { useUserLists } from "../../shared/contexts/UserListsContext";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
+import { useAppShell } from "../../shared/contexts/AppShellContext";
 import { getLinkLabel } from "../../shared/utils/links";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
@@ -51,18 +52,20 @@ function buildListsIndex(lists = []) {
  * publicaciones y detalle usado en el resto de interfaces.
  */
 export default function ListasPage({
-  activeSection,
-  onNavigateSection,
-  onLogout,
-  onRequestAddNews,
-  onOpenProfile,
   onRememberState,
   initialScrollTop = 0,
   initialActiveListId = null,
   initialSelectedPostId = null,
-  isProfileNavActive = false,
-  onSubmitGlobalSearch,
 }) {
+  const {
+    activeSection,
+    onNavigateSection,
+    onLogout,
+    onRequestAddNews,
+    onOpenProfile,
+    isProfileNavActive,
+    onSubmitGlobalSearch,
+  } = useAppShell();
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
   const { lists, createList, updateList, removeList } = useUserLists();

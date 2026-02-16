@@ -59,6 +59,8 @@ import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
+import { ForumProfileProvider } from "../../shared/contexts/ForumProfileContext";
+import { useAppShell } from "../../shared/contexts/AppShellContext";
 
 const FOROS_MAIN_TABS = [
   { id: "inicio", label: "Inicio" },
@@ -125,21 +127,23 @@ const decoratePost = (post, nowRef) => ({
 });
 
 export default function ForosPage({
-  activeSection,
-  onNavigateSection,
-  onLogout,
-  onRequestAddNews,
-  onOpenProfile,
   onRememberState,
-  isProfileNavActive = false,
   initialScrollTop = 0,
   initialActiveTab = "inicio",
   initialActiveForumId = null,
   initialSelectedOpinionId = null,
   initialSelectedNewsId = null,
   initialSelectedPostId = null,
-  onSubmitGlobalSearch,
 }) {
+  const {
+    activeSection,
+    onNavigateSection,
+    onLogout,
+    onRequestAddNews,
+    onOpenProfile,
+    isProfileNavActive,
+    onSubmitGlobalSearch,
+  } = useAppShell();
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
   const {
@@ -770,10 +774,11 @@ export default function ForosPage({
           onLogout={handleLogout}
         />
 
-        <div
-          ref={scrollContainerRef}
-          className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
-        >
+        <ForumProfileProvider onOpenProfile={handleOpenProfile}>
+          <div
+            ref={scrollContainerRef}
+            className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
+          >
           <div className={threeColumnStyles.threeColumnMain}>
             <section className={styles.forosFeed} aria-label="Foros">
               <div className={shared.scrollArea}>
@@ -785,7 +790,6 @@ export default function ForosPage({
                     communicationItems={activeForumCommunications}
                     currentUserForumRole={currentForumRole}
                     onBack={handleCloseForumDetail}
-                    onOpenProfile={handleOpenProfile}
                     selectedOpinionId={selectedOpinionId}
                     selectedNewsId={selectedNewsId}
                     onSelectOpinion={handleSelectOpinion}
@@ -807,8 +811,7 @@ export default function ForosPage({
                       post={selectedHomePost}
                       backButtonAriaLabel="Volver al inicio de foros"
                       onBack={handleCloseHomeFeedPostDetail}
-                      onOpenProfile={handleOpenProfile}
-                      visibilityRootRef={scrollContainerRef}
+                        visibilityRootRef={scrollContainerRef}
                       initialConversationMode={postDetailConversationMode}
                       autoFocusComposer={postDetailConversationMode === "discursion"}
                     />
@@ -932,8 +935,7 @@ export default function ForosPage({
                                 isLoading={false}
                                 error={null}
                                 emptyMessage="Aún no hay noticias en tus foros."
-                                onOpenProfile={handleOpenProfile}
-                              />
+                                          />
                             </>
                           )
                           : activeTab === "mis-foros"
@@ -975,7 +977,8 @@ export default function ForosPage({
               />
             </div>
           </aside>
-        </div>
+          </div>
+        </ForumProfileProvider>
       </div>
       <EntityEditorModal
         isOpen={isForumEditorModalOpen}

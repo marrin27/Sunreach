@@ -22,6 +22,7 @@ import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useRememberState from "../../shared/hooks/useRememberState";
 import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
+import { useAppShell } from "../../shared/contexts/AppShellContext";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
 
 const MAX_PREVIEW_LENGTH = 160;
@@ -40,17 +41,19 @@ const getPreviewText = (value) => {
 };
 
 export default function NotificacionesPage({
-  activeSection,
-  onNavigateSection,
-  onLogout,
-  onRequestAddNews,
-  onOpenProfile,
   onRememberState,
   initialActiveTab = "todos",
   initialScrollTop = 0,
-  isProfileNavActive = false,
-  onSubmitGlobalSearch,
 }) {
+  const {
+    activeSection,
+    onNavigateSection,
+    onLogout,
+    onRequestAddNews,
+    onOpenProfile,
+    isProfileNavActive,
+    onSubmitGlobalSearch,
+  } = useAppShell();
   const [activeTab, setActiveTab] = useState(initialActiveTab ?? "todos");
   const {
     selectedId: selectedPostId,

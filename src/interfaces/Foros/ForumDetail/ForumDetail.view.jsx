@@ -13,6 +13,9 @@ import { SecondaryOptionsMenu } from "../../../components/SecondaryOptionsMenu";
 import { FORUM_DETAIL_TABS } from "./ForumDetail.data";
 import { FORUM_ROLE, reportForumContent } from "../Foros.data";
 import { formatCreatedMonthYear, formatNumber } from "../../../shared/utils/date";
+import { useForumProfileAction } from "../../../shared/contexts/ForumProfileContext";
+import { PostProfileProvider } from "../../../shared/contexts/PostProfileContext";
+import { OpinionProfileProvider } from "../../../shared/contexts/OpinionProfileContext";
 import {
   CURRENT_PROFILE_HANDLE,
   normalizeProfileHandle,
@@ -25,7 +28,6 @@ export default function ForumDetailView({
   communicationItems = [],
   currentUserForumRole = null,
   onBack,
-  onOpenProfile,
   selectedOpinionId,
   selectedNewsId,
   onSelectOpinion,
@@ -48,6 +50,9 @@ export default function ForumDetailView({
   const [selectedCommunicationItemId, setSelectedCommunicationItemId] = useState(null);
 
   const [notificationsEnabled, setNotificationsEnabled] = useState(false);
+
+  const contextOpenProfile = useForumProfileAction();
+  const resolvedOpenProfile = contextOpenProfile;
 
   const prevForumRef = useRef(null);
 
@@ -196,7 +201,7 @@ export default function ForumDetailView({
         id: `${member.handle}-open-profile`,
         icon: "fa-regular fa-user",
         label: "Ver perfil",
-        onClick: () => onOpenProfile?.(member.profile),
+        onClick: () => resolvedOpenProfile?.(member.profile),
       },
     ];
 
@@ -300,24 +305,26 @@ export default function ForumDetailView({
 
   if (selectedOpinion) {
     return (
-      <OpinionDetailPanel
-        opinion={selectedOpinion}
-        onBack={onCloseOpinionDetail}
-        onOpenProfile={onOpenProfile}
-        visibilityRootRef={visibilityRootRef}
-      />
+      <OpinionProfileProvider onOpenProfile={resolvedOpenProfile}>
+        <OpinionDetailPanel
+          opinion={selectedOpinion}
+          onBack={onCloseOpinionDetail}
+          visibilityRootRef={visibilityRootRef}
+        />
+      </OpinionProfileProvider>
     );
   }
 
   if (selectedNewsPost && selectedNews) {
     return (
-      <PostDetailPanel
-        title={selectedNews.title}
-        post={selectedNewsPost}
-        onBack={() => setSelectedNewsPostId(null)}
-        onOpenProfile={onOpenProfile}
-        visibilityRootRef={visibilityRootRef}
-      />
+      <PostProfileProvider onOpenProfile={resolvedOpenProfile}>
+        <PostDetailPanel
+          title={selectedNews.title}
+          post={selectedNewsPost}
+          onBack={() => setSelectedNewsPostId(null)}
+          visibilityRootRef={visibilityRootRef}
+        />
+      </PostProfileProvider>
     );
   }
 
@@ -348,7 +355,6 @@ export default function ForumDetailView({
           ) : (
             <PostList
               posts={selectedNews.posts}
-              onOpenProfile={onOpenProfile}
               onSelect={(post) => setSelectedNewsPostId(post.id)}
               onReportToForum={(post) =>
                 reportForumContent({ forumId: forum.id, contentId: post.id, contentType: "noticia" })
@@ -386,15 +392,16 @@ export default function ForumDetailView({
           {isRestrictedOpinions ? (
             <p className={styles.accessNotice}>Solo miembros del foro pueden interactuar.</p>
           ) : (
-            <OpinionList
-              opinions={selectedOpinionItem.opinions}
-              onSelect={onSelectOpinion}
-              onOpenProfile={onOpenProfile}
-              onReportToForum={(opinion) =>
-                reportForumContent({ forumId: forum.id, contentId: opinion.id, contentType: "opinion" })
-              }
-              canModerateForumContent={canModerateForum}
-            />
+            <OpinionProfileProvider onOpenProfile={resolvedOpenProfile}>
+              <OpinionList
+                opinions={selectedOpinionItem.opinions}
+                onSelect={onSelectOpinion}
+                onReportToForum={(opinion) =>
+                  reportForumContent({ forumId: forum.id, contentId: opinion.id, contentType: "opinion" })
+                }
+                canModerateForumContent={canModerateForum}
+              />
+            </OpinionProfileProvider>
           )}
         </div>
       </section>
@@ -423,15 +430,16 @@ export default function ForumDetailView({
           </div>
         </header>
         <div className={styles.newsDetailPosts}>
-          <OpinionList
-            opinions={selectedCommunicationItem.opinions}
-            onSelect={onSelectOpinion}
-            onOpenProfile={onOpenProfile}
-            onReportToForum={(opinion) =>
-              reportForumContent({ forumId: forum.id, contentId: opinion.id, contentType: "opinion" })
-            }
-            canModerateForumContent={canModerateForum}
-          />
+          <OpinionProfileProvider onOpenProfile={resolvedOpenProfile}>
+            <OpinionList
+              opinions={selectedCommunicationItem.opinions}
+              onSelect={onSelectOpinion}
+              onReportToForum={(opinion) =>
+                reportForumContent({ forumId: forum.id, contentId: opinion.id, contentType: "opinion" })
+              }
+              canModerateForumContent={canModerateForum}
+            />
+          </OpinionProfileProvider>
         </div>
       </section>
     );
@@ -490,7 +498,7 @@ export default function ForumDetailView({
                   key={`${forum.id}-${member.handle}`}
                   type="button"
                   className={styles.memberAvatarButton}
-                  onClick={() => onOpenProfile?.(member.profile)}
+                  onClick={() => resolvedOpenProfile?.(member.profile)}
                   style={{ "--avatar-index": index }}
                 >
                   {member.profile?.avatarUrl ? (
@@ -617,7 +625,7 @@ export default function ForumDetailView({
                         <button
                           type="button"
                           className={styles.memberIdentityButton}
-                          onClick={() => onOpenProfile?.(member.profile)}
+                          onClick={() => resolvedOpenProfile?.(member.profile)}
                         >
                           {member.profile?.avatarUrl ? (
                             <img

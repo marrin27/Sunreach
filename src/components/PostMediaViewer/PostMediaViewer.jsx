@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import PostDetailPanel from "../PostDetailPanel";
 import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import styles from "./PostMediaViewer.module.css";
+import { usePostProfileAction } from "../../shared/contexts/PostProfileContext";
 
 function normalizeIndex(index, total) {
   if (!total) return 0;
@@ -40,6 +41,8 @@ export function PostMediaViewer({
   );
   const currentItem = totalMedia ? validMedia[currentIndex] : null;
   const overlayRef = useRef(null);
+  const contextOpenProfile = usePostProfileAction();
+  const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
   const videoElementRef = useRef(null);
   const [activeMediaState, setActiveMediaState] = useState(null);
 
@@ -181,10 +184,10 @@ export function PostMediaViewer({
   const handleOpenProfile = (eventOrProfile, profile) => {
     if (eventOrProfile && typeof eventOrProfile.stopPropagation === "function") {
       eventOrProfile.stopPropagation();
-      onOpenProfile?.(profile ?? post);
+      resolvedOpenProfile?.(profile ?? post);
       return;
     }
-    onOpenProfile?.(profile ?? eventOrProfile ?? post);
+    resolvedOpenProfile?.(profile ?? eventOrProfile ?? post);
   };
 
   const handleSelectMedia = (payload) => {
