@@ -13,6 +13,7 @@ import TrendDetailPage from "../interfaces/Explore/TrendDetail";
 import LoginPage from "../interfaces/Login";
 import { PostInteractionProvider } from "../shared/contexts/PostInteractionContext";
 import { AppShellProvider } from "../shared/contexts/AppShellContext";
+import { ViewStateScopeProvider } from "../shared/contexts/ViewStateScopeContext";
 import { useViewStateRegistry } from "../shared/contexts/ViewStateContext";
 import {
   ProfileNavigationProvider,
@@ -654,19 +655,23 @@ export default function App() {
   }
 
   const homeViewState = getViewState("home", defaultHomeState);
+  const homeScopeValue = {
+    initialScrollTop: homeViewState.scrollTop ?? 0,
+    initialSelectedPostId: homeViewState.selectedPostId ?? null,
+    onRememberState: rememberHomeStateHandler,
+  };
   const shouldRenderComposerHost = pendingComposer || Boolean(composerReturnInfo);
 
   let mainView = (
-    <HomePage
-      shouldOpenComposer={pendingComposer}
-      composerPresetPost={composerPresetPost}
-      onComposerIntentHandled={handleComposerIntentHandled}
-      onComposerClosed={handleComposerClosed}
-      initialScrollTop={homeViewState.scrollTop ?? 0}
-      initialSelectedPostId={homeViewState.selectedPostId ?? null}
-      onRememberState={rememberHomeStateHandler}
-      composerForumContext={composerForumContext}
-    />
+    <ViewStateScopeProvider value={homeScopeValue}>
+      <HomePage
+        shouldOpenComposer={pendingComposer}
+        composerPresetPost={composerPresetPost}
+        onComposerIntentHandled={handleComposerIntentHandled}
+        onComposerClosed={handleComposerClosed}
+        composerForumContext={composerForumContext}
+      />
+    </ViewStateScopeProvider>
   );
 
   if (activeSection === "Explorar") {
@@ -792,17 +797,16 @@ export default function App() {
         <>
           {mainView}
           {shouldRenderComposerHost && activeSection !== "Inicio" ? (
-            <HomePage
-              shouldOpenComposer={pendingComposer}
-              composerPresetPost={composerPresetPost}
-              onComposerIntentHandled={handleComposerIntentHandled}
-              onComposerClosed={handleComposerClosed}
-              initialScrollTop={homeViewState.scrollTop ?? 0}
-              initialSelectedPostId={homeViewState.selectedPostId ?? null}
-              onRememberState={rememberHomeStateHandler}
-              composerForumContext={composerForumContext}
-              renderOnlyComposer
-            />
+            <ViewStateScopeProvider value={homeScopeValue}>
+              <HomePage
+                shouldOpenComposer={pendingComposer}
+                composerPresetPost={composerPresetPost}
+                onComposerIntentHandled={handleComposerIntentHandled}
+                onComposerClosed={handleComposerClosed}
+                composerForumContext={composerForumContext}
+                renderOnlyComposer
+              />
+            </ViewStateScopeProvider>
           ) : null}
         </>
       </PostInteractionProvider>

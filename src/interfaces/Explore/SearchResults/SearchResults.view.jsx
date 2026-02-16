@@ -62,7 +62,6 @@ export default function SearchResultsView({
   onBack,
 }) {
   const {
-    activeSection,
     onNavigateSection,
     onLogout,
     onRequestAddNews,
@@ -293,7 +292,6 @@ export default function SearchResultsView({
       <div className={`${layoutStyles.layout} ${exploreStyles.exploreLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          activeSection={activeSection}
           onNavigate={handleNavigate}
           onAddNews={handleAddNews}
           onLogout={handleLogout}
