@@ -13,6 +13,7 @@ import TrendDetailPage from "../interfaces/Explore/TrendDetail";
 import LoginPage from "../interfaces/Login";
 import { PostInteractionProvider } from "../shared/contexts/PostInteractionContext";
 import { AppShellProvider } from "../shared/contexts/AppShellContext";
+import { useViewStateRegistry } from "../shared/contexts/ViewStateContext";
 import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
@@ -81,42 +82,7 @@ export default function App() {
   // usuaria cierra un perfil. Se almacena la sección de procedencia para
   // restaurar correctamente el estado recordado.
   const [profileReturnInfo, setProfileReturnInfo] = useState(null);
-  // Registro general de estados recordados por vista (scroll, pestañas, filtros…).
-  const [viewStateRegistry, setViewStateRegistry] = useState({});
-
-  // Permite que cualquier interfaz almacene su posición de scroll, pestañas u
-  // otros filtros antes de navegar a otra vista para que se restauren al volver.
-  const rememberViewState = useCallback((viewId, snapshot) => {
-    if (!viewId || !snapshot) {
-      return;
-    }
-
-    setViewStateRegistry((previous) => {
-      const previousState = previous[viewId] ?? {};
-      const nextState = { ...previousState, ...snapshot };
-      const hasChanged =
-        Object.keys(nextState).length !== Object.keys(previousState).length ||
-        Object.entries(nextState).some(([key, value]) => previousState[key] !== value);
-
-      if (!hasChanged) {
-        return previous;
-      }
-
-      return {
-        ...previous,
-        [viewId]: nextState,
-      };
-    });
-  }, []);
-
-  // Recupera el estado guardado de la vista indicada o devuelve el valor por
-  // defecto cuando todavía no existe ningún registro.
-  const getViewState = useCallback(
-    (viewId, fallback = {}) => {
-      return viewStateRegistry[viewId] ?? fallback;
-    },
-    [viewStateRegistry]
-  );
+  const { rememberViewState, getViewState, resetViewStateRegistry } = useViewStateRegistry();
 
   useEffect(() => {
     function handleStorage() {
@@ -156,7 +122,7 @@ export default function App() {
     setComposerPresetPost(null);
     setActiveTrendId(null);
     setPendingSearchQuery(null);
-    setViewStateRegistry({});
+    resetViewStateRegistry();
     setComposerReturnInfo(null);
     setComposerForumContext(null);
   };
