@@ -59,6 +59,7 @@ import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
+import { useAppShell } from "../../shared/contexts/AppShellContext";
 
 const FOROS_MAIN_TABS = [
   { id: "inicio", label: "Inicio" },
@@ -125,21 +126,23 @@ const decoratePost = (post, nowRef) => ({
 });
 
 export default function ForosPage({
-  activeSection,
-  onNavigateSection,
-  onLogout,
-  onRequestAddNews,
-  onOpenProfile,
   onRememberState,
-  isProfileNavActive = false,
   initialScrollTop = 0,
   initialActiveTab = "inicio",
   initialActiveForumId = null,
   initialSelectedOpinionId = null,
   initialSelectedNewsId = null,
   initialSelectedPostId = null,
-  onSubmitGlobalSearch,
 }) {
+  const {
+    activeSection,
+    onNavigateSection,
+    onLogout,
+    onRequestAddNews,
+    onOpenProfile,
+    isProfileNavActive,
+    onSubmitGlobalSearch,
+  } = useAppShell();
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
   const {
