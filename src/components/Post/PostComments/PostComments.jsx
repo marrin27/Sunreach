@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { formatRelativeTime } from "../../../shared/utils/date";
 import { getProfileByHandle } from "../../../shared/data/profiles";
 import { usePostProfileAction } from "../../../shared/contexts/PostProfileContext";
+import { usePostThread } from "../../../shared/contexts/PostThreadContext";
 import { getLinkPreviewData } from "../../../shared/utils/links";
 
 import CommentActionButton from "../CommentActionButton";
@@ -11,6 +12,7 @@ import styles from "./PostComments.module.css";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL = "";
+const EMPTY_REPLIES = [];
 
 
 function combineClassNames(...classes) {
@@ -130,19 +132,19 @@ function resolveRelativeTimestamp(entry) {
 
 export default function PostComments({
   comments = [],
-  selectedCommentId,
-  selectedComment,
-  selectedReplies = [],
-  onSelectComment,
-  onReplySelect,
+  selectedCommentId: selectedCommentIdProp,
+  selectedComment: selectedCommentProp,
+  selectedReplies: selectedRepliesProp = [],
+  onSelectComment: onSelectCommentProp,
+  onReplySelect: onReplySelectProp,
   onOpenProfile,
-  commentReactions,
-  replyReactions,
-  onCommentLike,
-  onCommentDislike,
-  onReplyLike,
-  onReplyDislike,
-  renderReactionButtons,
+  commentReactions: commentReactionsProp,
+  replyReactions: replyReactionsProp,
+  onCommentLike: onCommentLikeProp,
+  onCommentDislike: onCommentDislikeProp,
+  onReplyLike: onReplyLikeProp,
+  onReplyDislike: onReplyDislikeProp,
+  renderReactionButtons: renderReactionButtonsProp,
   onThreadNoticeChange,
   onThreadNoticeVisuals,
   threadNotice,
@@ -152,6 +154,21 @@ export default function PostComments({
   visibilityRootMargin = "-72px 0px 0px 0px",
   variant = "default",
 }) {
+  const threadContext = usePostThread();
+  const selectedCommentId = selectedCommentIdProp ?? threadContext?.selectedCommentId;
+  const selectedComment = selectedCommentProp ?? threadContext?.selectedComment;
+  const selectedReplies =
+    selectedRepliesProp ?? threadContext?.selectedReplies ?? EMPTY_REPLIES;
+  const onSelectComment = onSelectCommentProp ?? threadContext?.onSelectComment;
+  const onReplySelect = onReplySelectProp ?? threadContext?.onReplySelect;
+  const commentReactions = commentReactionsProp ?? threadContext?.commentReactions;
+  const replyReactions = replyReactionsProp ?? threadContext?.replyReactions;
+  const onCommentLike = onCommentLikeProp ?? threadContext?.onCommentLike;
+  const onCommentDislike = onCommentDislikeProp ?? threadContext?.onCommentDislike;
+  const onReplyLike = onReplyLikeProp ?? threadContext?.onReplyLike;
+  const onReplyDislike = onReplyDislikeProp ?? threadContext?.onReplyDislike;
+  const renderReactionButtons =
+    renderReactionButtonsProp ?? threadContext?.renderReactionButtons;
   const resolvedCommentReactions = commentReactions ?? {};
   const resolvedReplyReactions = replyReactions ?? {};
   const [activeReplyTarget, setActiveReplyTarget] = useState(null);
