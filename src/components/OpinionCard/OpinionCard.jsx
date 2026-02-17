@@ -22,6 +22,7 @@ import { buildSecondaryMenuItems } from "../../shared/data/secondaryMenuOptions"
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 import { useOpinionProfileAction } from "../../shared/contexts/OpinionProfileContext";
+import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
 
 export default function OpinionCard({
   opinion,
@@ -416,7 +417,8 @@ export default function OpinionCard({
   ];
 
   return (
-    <article
+    <PostProfileProvider onOpenProfile={resolvedOpenProfile}>
+      <article
       className={cardClassName}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
@@ -649,7 +651,6 @@ export default function OpinionCard({
           onClose={handleCloseMediaViewer}
           onNext={() => handleNavigateMedia(1)}
           onPrevious={() => handleNavigateMedia(-1)}
-          onOpenProfile={resolvedOpenProfile}
           mediaPlaybackState={mediaPlaybackState}
           onMediaPlaybackStateChange={updateMediaPlaybackState}
           onSelectMedia={handleSelectViewerMedia}
@@ -658,5 +659,6 @@ export default function OpinionCard({
         />
       ) : null}
     </article>
+    </PostProfileProvider>
   );
 }
