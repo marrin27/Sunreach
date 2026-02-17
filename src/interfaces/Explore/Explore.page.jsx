@@ -41,6 +41,7 @@ import {
   useViewStateScope,
   ViewStateScopeProvider,
 } from "../../shared/contexts/ViewStateScopeContext";
+import { ExploreSearchProvider } from "../../shared/contexts/ExploreSearchContext";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
@@ -55,34 +56,29 @@ const buildSearchSegments = (value = "") =>
 
 export default function ExplorePage({
   onOpenTrend,
-  initialActiveTab,
-  initialScrollTop,
-  initialSearchState,
-  onRememberState,
-  onRememberSearchState,
-  pendingSearchQuery = null,
-  pendingSearchInput = null,
-  onPendingSearchHandled,
-  onPendingSearchInputHandled,
-  onExitSearch,
 }) {
   const viewStateScope = useViewStateScope();
   const resolvedInitialActiveTab =
-    initialActiveTab ?? viewStateScope?.initialActiveTab ?? "para-ti";
+    viewStateScope?.initialActiveTab ?? "para-ti";
   const resolvedInitialScrollTop =
-    initialScrollTop ?? viewStateScope?.initialScrollTop ?? 0;
+    viewStateScope?.initialScrollTop ?? 0;
   const resolvedInitialSearchState =
-    initialSearchState ?? viewStateScope?.initialSearchState ?? null;
+    viewStateScope?.initialSearchState ?? null;
   const resolvedRememberState =
-    onRememberState ?? viewStateScope?.onRememberState;
+    viewStateScope?.onRememberState;
   const resolvedRememberSearchState =
-    onRememberSearchState ?? viewStateScope?.onRememberSearchState;
+    viewStateScope?.onRememberSearchState;
   const {
     activeSection,
     onNavigateSection,
     onLogout,
     onRequestAddNews,
     onOpenProfile,
+    pendingSearchQuery,
+    pendingSearchInput,
+    onPendingSearchHandled,
+    onPendingSearchInputHandled,
+    onExitExploreSearch,
   } = useAppShell();
   // La vista arranca en la pestaña indicada desde la navegación principal para
   // recuperar el contexto previo cuando se regresa desde un detalle.
@@ -439,28 +435,32 @@ export default function ExplorePage({
     setSearchInputValue("");
     setSubmittedQuery("");
     setSearchFocused(false);
-    onExitSearch?.();
+    onExitExploreSearch?.();
   };
 
   if (isSearchActive) {
     return (
-      <ViewStateScopeProvider
+      <ExploreSearchProvider
         value={{
-          initialActiveTab: resolvedInitialSearchState?.activeTab,
-          initialScrollTop: resolvedInitialSearchState?.scrollTop,
-          initialSelectedPostId: resolvedInitialSearchState?.selectedPostId,
-          initialSearchQuery: resolvedInitialSearchState?.searchQuery,
-          onRememberState: resolvedRememberSearchState,
+          searchValue: searchInputValue,
+          submittedQuery,
+          onSearchValueChange: setSearchInputValue,
+          onSubmitSearch: handleSearchSubmit,
+          onBack: handleCloseSearch,
         }}
       >
-      <SearchResultsView
-        searchValue={searchInputValue}
-        submittedQuery={submittedQuery}
-        onSearchValueChange={setSearchInputValue}
-        onSubmitSearch={handleSearchSubmit}
-        onBack={handleCloseSearch}
-      />
-      </ViewStateScopeProvider>
+        <ViewStateScopeProvider
+          value={{
+            initialActiveTab: resolvedInitialSearchState?.activeTab,
+            initialScrollTop: resolvedInitialSearchState?.scrollTop,
+            initialSelectedPostId: resolvedInitialSearchState?.selectedPostId,
+            initialSearchQuery: resolvedInitialSearchState?.searchQuery,
+            onRememberState: resolvedRememberSearchState,
+          }}
+        >
+          <SearchResultsView />
+        </ViewStateScopeProvider>
+      </ExploreSearchProvider>
     );
   }
 

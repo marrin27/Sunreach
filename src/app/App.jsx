@@ -534,6 +534,11 @@ export default function App() {
     onRequestAddNews: handleRequestAddNews,
     onSubmitGlobalSearch: handleSubmitGlobalSearch,
     onPrefillExploreSearch: handlePrefillExploreSearch,
+    pendingSearchQuery,
+    pendingSearchInput: pendingExploreSearchInput,
+    onPendingSearchHandled: handlePendingSearchHandled,
+    onPendingSearchInputHandled: handlePendingExploreSearchInputHandled,
+    onExitExploreSearch: handleExploreSearchExit,
   };
 
   const handleInteractionOpenPostDetail = useCallback(
@@ -708,11 +713,6 @@ export default function App() {
         <ViewStateScopeProvider value={exploreScopeValue}>
           <ExplorePage
             onOpenTrend={handleOpenTrend}
-            pendingSearchQuery={pendingSearchQuery}
-            onPendingSearchHandled={handlePendingSearchHandled}
-            pendingSearchInput={pendingExploreSearchInput}
-            onPendingSearchInputHandled={handlePendingExploreSearchInputHandled}
-            onExitSearch={handleExploreSearchExit}
           />
         </ViewStateScopeProvider>
       );
