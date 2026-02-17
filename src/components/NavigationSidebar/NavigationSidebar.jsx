@@ -1,9 +1,11 @@
+import { useContext } from "react";
 import { NAV_ITEMS } from "../../shared/constants/navigation";
+import AppShellContext from "../../shared/contexts/AppShellContext";
 import styles from "./NavigationSidebar.module.css";
 
 export function NavigationSidebar({
   activeSection,
-  isProfileNavActive = false,
+  isProfileNavActive,
   onNavigate,
   onAddNews,
   onLogout,
@@ -12,6 +14,13 @@ export function NavigationSidebar({
   homeHasUpdates = true,
   unreadNotificationsCount = 3,
 }) {
+  const appShellContext = useContext(AppShellContext);
+  const resolvedActiveSection = activeSection ?? appShellContext?.activeSection;
+  const resolvedIsProfileNavActive =
+    isProfileNavActive ?? appShellContext?.isProfileNavActive ?? false;
+  const resolvedOnNavigate = onNavigate ?? appShellContext?.onNavigateSection;
+  const resolvedOnAddNews = onAddNews ?? appShellContext?.onRequestAddNews;
+  const resolvedOnLogout = onLogout ?? appShellContext?.onLogout;
   const containerClassName = [styles.sidebar, className]
     .filter(Boolean)
     .join(" ");
@@ -36,8 +45,8 @@ export function NavigationSidebar({
             // visualizando el perfil asociado a la cuenta autenticada.
             const isActive =
               item.label === "Perfil"
-                ? isProfileNavActive
-                : item.label === activeSection;
+                ? resolvedIsProfileNavActive
+                : item.label === resolvedActiveSection;
             const hasHomeUpdates = item.label === "Inicio" && homeHasUpdates;
             const hasUnreadNotifications =
               item.label === "Notificaciones" && resolvedUnreadCount > 0;
@@ -48,7 +57,7 @@ export function NavigationSidebar({
                   className={`${styles.navItem} ${
                     isActive ? styles.navItemActive : ""
                   }`.trim()}
-                  onClick={() => onNavigate?.(item.label)}
+                  onClick={() => resolvedOnNavigate?.(item.label)}
                   aria-current={isActive ? "page" : undefined}
                   aria-label={item.label}
                   title={item.label}
@@ -73,7 +82,7 @@ export function NavigationSidebar({
       <button
         type="button"
         className={styles.postButton}
-        onClick={() => onAddNews?.()}
+        onClick={() => resolvedOnAddNews?.()}
         aria-label="Añadir noticia"
         title="Añadir noticia"
       >
@@ -83,7 +92,7 @@ export function NavigationSidebar({
       <button
         type="button"
         className={`${styles.navItem} ${styles.logoutButton}`.trim()}
-        onClick={() => onLogout?.()}
+        onClick={() => resolvedOnLogout?.()}
         aria-label="Cerrar sesión"
         title="Cerrar sesión"
       >
