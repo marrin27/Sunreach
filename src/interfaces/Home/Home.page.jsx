@@ -27,6 +27,7 @@ import useComposerState from "../../shared/hooks/useComposerState";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
+import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
 import {
   createPost,
   createPostComment,
@@ -481,7 +482,8 @@ export default function HomePage({
   }, []);
 
   const mainLayout = shouldRenderFullLayout ? (
-    <div className={`${layoutStyles.page} ${styles.homePage}`}>
+    <PostProfileProvider onOpenProfile={handleProfileOpen}>
+      <div className={`${layoutStyles.page} ${styles.homePage}`}>
       <div className={`${layoutStyles.layout} ${styles.homeLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
@@ -505,7 +507,6 @@ export default function HomePage({
                   onCreateComment={createPostComment}
                   onPostUpdate={handleDetailPostUpdate}
                   onEditPost={handleEditPost}
-                  onOpenProfile={handleProfileOpen}
                   visibilityRootRef={scrollContainerRef}
                   initialConversationMode={detailConversationMode}
                   autoFocusComposer={detailConversationMode === "discursion"}
@@ -568,7 +569,6 @@ export default function HomePage({
                       }
                       onOpenDiscussion={handleOpenDiscussionShortcut}
                       onEditPost={handleEditPost}
-                      onOpenProfile={handleProfileOpen}
                     />
                   </div>
               </>
@@ -612,7 +612,8 @@ export default function HomePage({
           </aside>
         </div>
       </div>
-    </div>
+      </div>
+    </PostProfileProvider>
   ) : null;
 
   const composerModal = (
