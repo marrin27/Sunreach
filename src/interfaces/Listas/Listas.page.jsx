@@ -22,6 +22,7 @@ import { LIMITS } from "../../shared/config/constants";
 import AddNewsToListView from "./AddNewsToList";
 import ListEditorModal from "../../components/ListEditorModal";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
+import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
 import { useUserLists } from "../../shared/contexts/UserListsContext";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
@@ -689,7 +690,8 @@ export default function ListasPage({
   };
 
   return (
-    <div className={`${layoutStyles.page} ${styles.listsPage}`}>
+    <PostProfileProvider onOpenProfile={handleOpenProfile}>
+      <div className={`${layoutStyles.page} ${styles.listsPage}`}>
       <div className={`${layoutStyles.layout} ${styles.listsLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
@@ -714,7 +716,6 @@ export default function ListasPage({
                     onBack={handleCloseAddNewsPostDetail}
                     backButtonAriaLabel="Volver a los resultados"
                     onEditPost={handleEditPost}
-                    onOpenProfile={handleOpenProfile}
                     visibilityRootRef={scrollContainerRef}
                     initialConversationMode={addNewsConversationMode}
                     autoFocusComposer={addNewsConversationMode === "discursion"}
@@ -741,7 +742,6 @@ export default function ListasPage({
                         onBack={handleClosePostDetail}
                         backButtonAriaLabel="Volver a la lista"
                         onEditPost={handleEditPost}
-                        onOpenProfile={handleOpenProfile}
                         visibilityRootRef={scrollContainerRef}
                         initialConversationMode={detailConversationMode}
                         autoFocusComposer={detailConversationMode === "discursion"}
@@ -907,6 +907,7 @@ export default function ListasPage({
           />
         </div>
       </div>
-    </div>
+      </div>
+    </PostProfileProvider>
   );
 }

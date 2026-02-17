@@ -2,7 +2,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import PostDetailPanel from "../PostDetailPanel";
 import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import styles from "./PostMediaViewer.module.css";
-import { usePostProfileAction } from "../../shared/contexts/PostProfileContext";
+import {
+  PostProfileProvider,
+  usePostProfileAction,
+} from "../../shared/contexts/PostProfileContext";
+import { OpinionProfileProvider } from "../../shared/contexts/OpinionProfileContext";
 
 function normalizeIndex(index, total) {
   if (!total) return 0;
@@ -340,22 +344,24 @@ export function PostMediaViewer({
             className={styles.commentsColumn}
             aria-label="Detalle y comentarios de la publicación"
           >
-            <DetailPanel
-              {...resolvedDetailProps}
-              className={styles.commentsPanel}
-              hideHeader
-              useMiniPostHeader
-              variant="compact"
-              onOpenProfile={handleOpenProfile}
-              onMediaSelect={handleSelectMedia}
-              activeMediaState={activeMediaState}
-              postComponentProps={{
-                showMedia: false,
-                showActions: true,
-                postActionsLayout: "horizontal",
-              }}
-            />
-
+            <PostProfileProvider onOpenProfile={handleOpenProfile}>
+              <OpinionProfileProvider onOpenProfile={handleOpenProfile}>
+                <DetailPanel
+                  {...resolvedDetailProps}
+                  className={styles.commentsPanel}
+                  hideHeader
+                  useMiniPostHeader
+                  variant="compact"
+                  onMediaSelect={handleSelectMedia}
+                  activeMediaState={activeMediaState}
+                  postComponentProps={{
+                    showMedia: false,
+                    showActions: true,
+                    postActionsLayout: "horizontal",
+                  }}
+                />
+              </OpinionProfileProvider>
+            </PostProfileProvider>
           </aside>
         )}
       </div>

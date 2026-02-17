@@ -23,6 +23,7 @@ import useRememberState from "../../shared/hooks/useRememberState";
 import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
+import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
 
 const MAX_PREVIEW_LENGTH = 160;
@@ -283,7 +284,8 @@ export default function NotificacionesPage({
   };
 
   return (
-    <div className={`${layoutStyles.page} ${styles.notificationsPage}`}>
+    <PostProfileProvider onOpenProfile={(profile) => handleOpenProfile(null, profile)}>
+      <div className={`${layoutStyles.page} ${styles.notificationsPage}`}>
       <div className={`${layoutStyles.layout} ${styles.notificationsLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
@@ -305,7 +307,6 @@ export default function NotificacionesPage({
                     post={selectedPost}
                     onBack={handleCloseDetail}
                     backButtonAriaLabel="Volver a notificaciones"
-                    onOpenProfile={(profile) => handleOpenProfile(null, profile)}
                     visibilityRootRef={contentRegionRef}
                     initialConversationMode="comentarios"
                     initialSelectedCommentId={selectedCommentId}
@@ -465,6 +466,7 @@ export default function NotificacionesPage({
           </aside>
         </div>
       </div>
-    </div>
+      </div>
+    </PostProfileProvider>
   );
 }

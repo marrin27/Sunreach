@@ -32,6 +32,8 @@ import { formatNumber } from "../../shared/utils/date";
 import { getLinkLabel } from "../../shared/utils/links";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { useUserLists } from "../../shared/contexts/UserListsContext";
+import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
+import { OpinionProfileProvider } from "../../shared/contexts/OpinionProfileContext";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { LISTS_OVERVIEW } from "../../shared/data/lists";
 import { getOpinionsByProfileHandle } from "../../shared/data/opinions";
@@ -1274,7 +1276,9 @@ useEffect(() => {
   }
   
   return (
-    <div className={`${layoutStyles.page} ${shared.page}`.trim()}>
+    <PostProfileProvider onOpenProfile={handleProfileOpen}>
+      <OpinionProfileProvider onOpenProfile={handleProfileOpen}>
+        <div className={`${layoutStyles.page} ${shared.page}`.trim()}>
       <div className={`${layoutStyles.layout} ${shared.layout}`.trim()}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
@@ -1306,7 +1310,6 @@ useEffect(() => {
                   onBack={handleClosePostDetail}
                   backButtonAriaLabel="Volver al perfil"
                   onEditPost={handleEditPost}
-                  onOpenProfile={handleProfileOpen}
                   visibilityRootRef={scrollContainerRef}
                   initialConversationMode={detailConversationMode}
                   autoFocusComposer={detailConversationMode === "discursion"}
@@ -1315,7 +1318,6 @@ useEffect(() => {
                 <OpinionDetailPanel
                   opinion={selectedOpinion}
                   onBack={handleCloseOpinionDetail}
-                  onOpenProfile={handleProfileOpen}
                   visibilityRootRef={scrollContainerRef}
                 />
               ) : (
@@ -1579,7 +1581,6 @@ useEffect(() => {
                               post={entry}
                               onOpenDiscussion={handleOpenDiscussionShortcut}
                               onEditPost={handleEditPost}
-                              onOpenProfile={handleProfileOpen}
                             />
                           ))
                         ) : (
@@ -1598,7 +1599,6 @@ useEffect(() => {
                         {profileOpinions.length > 0 ? (
                           <OpinionList
                             opinions={profileOpinions}
-                            onOpenProfile={handleProfileOpen}
                           />
                         ) : (
                           <div className={styles.emptyMessage}>
@@ -2027,6 +2027,8 @@ useEffect(() => {
         closeLabel="Cerrar"
         onClose={handleCloseReputationDialog}
       />
-    </div>
+        </div>
+      </OpinionProfileProvider>
+    </PostProfileProvider>
   );
 }
