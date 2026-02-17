@@ -56,23 +56,18 @@ const buildSearchSegments = (value = "") =>
 
 export default function ExplorePage({
   onOpenTrend,
-  initialActiveTab,
-  initialScrollTop,
-  initialSearchState,
-  onRememberState,
-  onRememberSearchState,
 }) {
   const viewStateScope = useViewStateScope();
   const resolvedInitialActiveTab =
-    initialActiveTab ?? viewStateScope?.initialActiveTab ?? "para-ti";
+    viewStateScope?.initialActiveTab ?? "para-ti";
   const resolvedInitialScrollTop =
-    initialScrollTop ?? viewStateScope?.initialScrollTop ?? 0;
+    viewStateScope?.initialScrollTop ?? 0;
   const resolvedInitialSearchState =
-    initialSearchState ?? viewStateScope?.initialSearchState ?? null;
+    viewStateScope?.initialSearchState ?? null;
   const resolvedRememberState =
-    onRememberState ?? viewStateScope?.onRememberState;
+    viewStateScope?.onRememberState;
   const resolvedRememberSearchState =
-    onRememberSearchState ?? viewStateScope?.onRememberSearchState;
+    viewStateScope?.onRememberSearchState;
   const {
     activeSection,
     onNavigateSection,

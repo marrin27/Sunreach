@@ -51,13 +51,7 @@ const buildSearchSegments = (value = "") =>
  * Mantiene la misma estructura de tres columnas y reutiliza el aside editorial
  * existente, simulando la disposición observada en la captura de referencia.
  */
-export default function SearchResultsView({
-  initialActiveTab,
-  initialScrollTop,
-  initialSelectedPostId,
-  initialSearchQuery,
-  onRememberState,
-} = {}) {
+export default function SearchResultsView() {
   const {
     searchValue,
     submittedQuery,
@@ -67,15 +61,15 @@ export default function SearchResultsView({
   } = useExploreSearchContext();
   const viewStateScope = useViewStateScope();
   const resolvedInitialActiveTab =
-    initialActiveTab ?? viewStateScope?.initialActiveTab ?? "top";
+    viewStateScope?.initialActiveTab ?? "top";
   const resolvedInitialScrollTop =
-    initialScrollTop ?? viewStateScope?.initialScrollTop ?? 0;
+    viewStateScope?.initialScrollTop ?? 0;
   const resolvedInitialSelectedPostId =
-    initialSelectedPostId ?? viewStateScope?.initialSelectedPostId ?? null;
+    viewStateScope?.initialSelectedPostId ?? null;
   const resolvedInitialSearchQuery =
-    initialSearchQuery ?? viewStateScope?.initialSearchQuery ?? "";
+    viewStateScope?.initialSearchQuery ?? "";
   const resolvedRememberState =
-    onRememberState ?? viewStateScope?.onRememberState;
+    viewStateScope?.onRememberState;
   const {
     onNavigateSection,
     onLogout,
