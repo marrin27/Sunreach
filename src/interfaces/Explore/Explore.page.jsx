@@ -41,6 +41,7 @@ import {
   useViewStateScope,
   ViewStateScopeProvider,
 } from "../../shared/contexts/ViewStateScopeContext";
+import { ExploreSearchProvider } from "../../shared/contexts/ExploreSearchContext";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
@@ -60,11 +61,6 @@ export default function ExplorePage({
   initialSearchState,
   onRememberState,
   onRememberSearchState,
-  pendingSearchQuery = null,
-  pendingSearchInput = null,
-  onPendingSearchHandled,
-  onPendingSearchInputHandled,
-  onExitSearch,
 }) {
   const viewStateScope = useViewStateScope();
   const resolvedInitialActiveTab =
@@ -83,6 +79,11 @@ export default function ExplorePage({
     onLogout,
     onRequestAddNews,
     onOpenProfile,
+    pendingSearchQuery,
+    pendingSearchInput,
+    onPendingSearchHandled,
+    onPendingSearchInputHandled,
+    onExitExploreSearch,
   } = useAppShell();
   // La vista arranca en la pestaña indicada desde la navegación principal para
   // recuperar el contexto previo cuando se regresa desde un detalle.
@@ -439,28 +440,32 @@ export default function ExplorePage({
     setSearchInputValue("");
     setSubmittedQuery("");
     setSearchFocused(false);
-    onExitSearch?.();
+    onExitExploreSearch?.();
   };
 
   if (isSearchActive) {
     return (
-      <ViewStateScopeProvider
+      <ExploreSearchProvider
         value={{
-          initialActiveTab: resolvedInitialSearchState?.activeTab,
-          initialScrollTop: resolvedInitialSearchState?.scrollTop,
-          initialSelectedPostId: resolvedInitialSearchState?.selectedPostId,
-          initialSearchQuery: resolvedInitialSearchState?.searchQuery,
-          onRememberState: resolvedRememberSearchState,
+          searchValue: searchInputValue,
+          submittedQuery,
+          onSearchValueChange: setSearchInputValue,
+          onSubmitSearch: handleSearchSubmit,
+          onBack: handleCloseSearch,
         }}
       >
-      <SearchResultsView
-        searchValue={searchInputValue}
-        submittedQuery={submittedQuery}
-        onSearchValueChange={setSearchInputValue}
-        onSubmitSearch={handleSearchSubmit}
-        onBack={handleCloseSearch}
-      />
-      </ViewStateScopeProvider>
+        <ViewStateScopeProvider
+          value={{
+            initialActiveTab: resolvedInitialSearchState?.activeTab,
+            initialScrollTop: resolvedInitialSearchState?.scrollTop,
+            initialSelectedPostId: resolvedInitialSearchState?.selectedPostId,
+            initialSearchQuery: resolvedInitialSearchState?.searchQuery,
+            onRememberState: resolvedRememberSearchState,
+          }}
+        >
+          <SearchResultsView />
+        </ViewStateScopeProvider>
+      </ExploreSearchProvider>
     );
   }
 

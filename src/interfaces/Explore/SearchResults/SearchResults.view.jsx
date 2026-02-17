@@ -31,6 +31,7 @@ import useDetailSelection from "../../../shared/hooks/useDetailSelection";
 import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
+import { useExploreSearchContext } from "../../../shared/contexts/ExploreSearchContext";
 import useQueryHydration from "../../../shared/hooks/useQueryHydration";
 import useViewNavigationActions from "../../../shared/hooks/useViewNavigationActions";
 import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
@@ -51,17 +52,19 @@ const buildSearchSegments = (value = "") =>
  * existente, simulando la disposición observada en la captura de referencia.
  */
 export default function SearchResultsView({
-  searchValue,
-  submittedQuery,
   initialActiveTab,
   initialScrollTop,
   initialSelectedPostId,
   initialSearchQuery,
   onRememberState,
-  onSearchValueChange,
-  onSubmitSearch,
-  onBack,
-}) {
+} = {}) {
+  const {
+    searchValue,
+    submittedQuery,
+    onSearchValueChange,
+    onSubmitSearch,
+    onBack,
+  } = useExploreSearchContext();
   const viewStateScope = useViewStateScope();
   const resolvedInitialActiveTab =
     initialActiveTab ?? viewStateScope?.initialActiveTab ?? "top";
