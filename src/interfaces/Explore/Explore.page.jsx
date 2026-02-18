@@ -37,6 +37,7 @@ import useQueryHydration from "../../shared/hooks/useQueryHydration";
 import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
+import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import {
   useViewStateScope,
   ViewStateScopeProvider,
@@ -465,13 +466,17 @@ export default function ExplorePage({
   }
 
   return (
-    <div className={`${layoutStyles.page} ${styles.explorePage}`}>
+    <SidebarActionsProvider
+      value={{
+        onNavigate: handleNavigate,
+        onAddNews: handleAddNews,
+        onLogout: handleLogout,
+      }}
+    >
+      <div className={`${layoutStyles.page} ${styles.explorePage}`}>
       <div className={`${layoutStyles.layout} ${styles.exploreLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          onNavigate={handleNavigate}
-          onAddNews={handleAddNews}
-          onLogout={handleLogout}
         />
 
         <div
@@ -739,6 +744,7 @@ export default function ExplorePage({
           </aside>
         </div>
       </div>
-    </div>
+      </div>
+    </SidebarActionsProvider>
   );
 }

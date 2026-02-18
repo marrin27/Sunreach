@@ -62,6 +62,7 @@ import { usePostInteraction } from "../../shared/contexts/PostInteractionContext
 import { ForumProfileProvider } from "../../shared/contexts/ForumProfileContext";
 import { ForumDetailProvider } from "../../shared/contexts/ForumDetailContext";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
+import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 
 const FOROS_MAIN_TABS = [
   { id: "inicio", label: "Inicio" },
@@ -786,13 +787,17 @@ export default function ForosPage({
 
 
   return (
-    <div className={`${layoutStyles.page} ${shared.page}`}>
+    <SidebarActionsProvider
+      value={{
+        onNavigate: handleNavigate,
+        onAddNews: handleAddNews,
+        onLogout: handleLogout,
+      }}
+    >
+      <div className={`${layoutStyles.page} ${shared.page}`}>
       <div className={`${layoutStyles.layout} ${shared.layout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          onNavigate={handleNavigate}
-          onAddNews={handleAddNews}
-          onLogout={handleLogout}
         />
 
         <ForumProfileProvider onOpenProfile={handleOpenProfile}>
@@ -1108,5 +1113,6 @@ export default function ForosPage({
         />
       ) : null}
     </div>
+    </SidebarActionsProvider>
   );
 }

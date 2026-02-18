@@ -30,6 +30,7 @@ import useRememberState from "../../../shared/hooks/useRememberState";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
 import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
+import { SidebarActionsProvider } from "../../../shared/contexts/SidebarActionsContext";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
 import { useExploreSearchContext } from "../../../shared/contexts/ExploreSearchContext";
 import { PostProfileProvider } from "../../../shared/contexts/PostProfileContext";
@@ -298,14 +299,18 @@ export default function SearchResultsView() {
   }
 
   return (
-    <PostProfileProvider onOpenProfile={handleProfileOpen}>
+    <SidebarActionsProvider
+      value={{
+        onNavigate: handleNavigate,
+        onAddNews: handleAddNews,
+        onLogout: handleLogout,
+      }}
+    >
+      <PostProfileProvider onOpenProfile={handleProfileOpen}>
       <div className={`${layoutStyles.page} ${exploreStyles.explorePage}`}>
       <div className={`${layoutStyles.layout} ${exploreStyles.exploreLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          onNavigate={handleNavigate}
-          onAddNews={handleAddNews}
-          onLogout={handleLogout}
         />
 
         <div
@@ -546,5 +551,6 @@ export default function SearchResultsView() {
       </div>
       </div>
     </PostProfileProvider>
+    </SidebarActionsProvider>
   );
 }
