@@ -22,6 +22,7 @@ import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 import { usePostProfileAction } from "../../shared/contexts/PostProfileContext";
 import { PostThreadProvider } from "../../shared/contexts/PostThreadContext";
+import { usePostItemActionsContext } from "../../shared/contexts/PostItemActionsContext";
 
 // Genera un avatar determinista basado en el identificador del perfil cuando no
 // existe una imagen asociada en los datos simulados.
@@ -103,17 +104,26 @@ export default function Post({
     normalizedPostHandle && normalizedPostHandle === normalizedCurrentHandle;
   const { openPostDetail } = usePostInteraction();
   const contextOpenProfile = usePostProfileAction();
+  const postItemActionsContext = usePostItemActionsContext();
+  const resolvedOnSelect = onSelect ?? postItemActionsContext?.onSelect;
+  const resolvedOnOpenDiscussion =
+    onOpenDiscussion ?? postItemActionsContext?.onOpenDiscussion;
+  const resolvedOnEditPost = onEditPost ?? postItemActionsContext?.onEditPost;
+  const resolvedOnReportToForum =
+    onReportToForum ?? postItemActionsContext?.onReportToForum;
+  const resolvedCanModerateForumContent =
+    canModerateForumContent || postItemActionsContext?.canModerateForumContent === true;
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
 
   const handlePrimarySelect =
-    typeof onSelect === "function"
-      ? onSelect
+    typeof resolvedOnSelect === "function"
+      ? resolvedOnSelect
       : typeof openPostDetail === "function"
       ? openPostDetail
-      : typeof onOpenDiscussion === "function"
-      ? onOpenDiscussion
-      : typeof onEditPost === "function"
-      ? onEditPost
+      : typeof resolvedOnOpenDiscussion === "function"
+      ? resolvedOnOpenDiscussion
+      : typeof resolvedOnEditPost === "function"
+      ? resolvedOnEditPost
       : null;
   const isInteractive = typeof handlePrimarySelect === "function";
   const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
@@ -461,8 +471,8 @@ export default function Post({
 
   const handleOpenContributions = (event) => {
     event?.stopPropagation();
-    if (typeof onOpenDiscussion === "function") {
-      onOpenDiscussion(safePost);
+    if (typeof resolvedOnOpenDiscussion === "function") {
+      resolvedOnOpenDiscussion(safePost);
       return;
     }
     if (typeof onSelect === "function") {
@@ -537,7 +547,8 @@ export default function Post({
     return [];
   }, [highlightedContribution]);
   const canOpenContributions =
-    typeof handlePrimarySelect === "function" || typeof onOpenDiscussion === "function";
+    typeof handlePrimarySelect === "function" ||
+    typeof resolvedOnOpenDiscussion === "function";
   const reputationState = getReputationState(safePost);
   const shouldShowCommunityNote =
     highlightedContribution &&
@@ -602,17 +613,17 @@ export default function Post({
       label: "Denunciar / reportar noticia",
       onClick: () => showFeedback?.({ message: "Reporte enviado para revisión." }),
     },
-    ...(typeof onReportToForum === "function"
+    ...(typeof resolvedOnReportToForum === "function"
       ? [
           {
             id: "forum-report",
             icon: "fa-solid fa-triangle-exclamation",
             label: "Avisar infracción de normas del foro",
-            onClick: () => onReportToForum(safePost),
+            onClick: () => resolvedOnReportToForum(safePost),
           },
         ]
       : []),
-    ...(canModerateForumContent
+    ...(resolvedCanModerateForumContent
       ? [
           {
             id: "moderate",
@@ -1026,10 +1037,10 @@ export default function Post({
           onReply={handleOpenReply}
           replyActive={hasReplied}
           variant={variant}
-          showEditShortcut={isCurrentUserPost && typeof onEditPost === "function"}
-          onEditPost={onEditPost}
+          showEditShortcut={isCurrentUserPost && typeof resolvedOnEditPost === "function"}
+          onEditPost={resolvedOnEditPost}
           {...postActionsProps}
-          {...(onOpenDiscussion
+          {...(resolvedOnOpenDiscussion
             ? isCurrentUserPost
               ? {}
               : {

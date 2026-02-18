@@ -1,5 +1,7 @@
+import { useMemo } from "react";
 import { Post } from "../Post";
 import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
+import { PostItemActionsProvider } from "../../shared/contexts/PostItemActionsContext";
 import styles from "./PostList.module.css";
 import {
   DEFAULT_POST_LIST_MESSAGES,
@@ -34,6 +36,22 @@ export default function PostList({
   onReportToForum,
   canModerateForumContent = false,
 }) {
+  const postItemActionsValue = useMemo(
+    () => ({
+      onSelect,
+      onOpenDiscussion,
+      onEditPost,
+      onReportToForum,
+      canModerateForumContent,
+    }),
+    [
+      onSelect,
+      onOpenDiscussion,
+      onEditPost,
+      onReportToForum,
+      canModerateForumContent,
+    ]
+  );
   const status = resolvePostListStatus({ posts, isLoading, error });
   const shouldShowStatus =
     (status === POST_LIST_STATUS.empty && showEmptyState) ||
@@ -63,20 +81,15 @@ export default function PostList({
 
   return (
     <PostProfileProvider>
-      <ul className={`${styles.postsList} ${className}`.trim()}>
-        {posts.map((post) => (
-          <li key={post.id} className={styles.postsListItem}>
-            <Post
-              post={post}
-              onSelect={onSelect}
-              onOpenDiscussion={onOpenDiscussion}
-              onEditPost={onEditPost}
-              onReportToForum={onReportToForum}
-              canModerateForumContent={canModerateForumContent}
-            />
-          </li>
-        ))}
-      </ul>
+      <PostItemActionsProvider value={postItemActionsValue}>
+        <ul className={`${styles.postsList} ${className}`.trim()}>
+          {posts.map((post) => (
+            <li key={post.id} className={styles.postsListItem}>
+              <Post post={post} />
+            </li>
+          ))}
+        </ul>
+      </PostItemActionsProvider>
     </PostProfileProvider>
   );
 }
