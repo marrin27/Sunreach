@@ -27,6 +27,7 @@ import useViewNavigationActions from "../../shared/hooks/useViewNavigationAction
 import useTransientFeedback from "../../shared/hooks/useTransientFeedback";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
+import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 
 export default function SiguiendoPage({
   onRememberState,
@@ -270,13 +271,17 @@ export default function SiguiendoPage({
   }, [cancelUnfollowConfirm, pendingUnfollowId]);
 
   return (
-    <div className={`${layoutStyles.page} ${styles.followingPage}`}>
+    <SidebarActionsProvider
+      value={{
+        onNavigate: handleNavigate,
+        onAddNews: handleAddNews,
+        onLogout: handleLogout,
+      }}
+    >
+      <div className={`${layoutStyles.page} ${styles.followingPage}`}>
       <div className={`${layoutStyles.layout} ${styles.followingLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          onNavigate={handleNavigate}
-          onAddNews={handleAddNews}
-          onLogout={handleLogout}
         />
 
         {/*
@@ -496,5 +501,6 @@ export default function SiguiendoPage({
         onConfirm={confirmUnfollow}
       />
     </div>
+    </SidebarActionsProvider>
   );
 }

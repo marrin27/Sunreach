@@ -31,7 +31,6 @@ export default function PostList({
   onSelect,
   onOpenDiscussion,
   onEditPost,
-  onOpenProfile,
   onReportToForum,
   canModerateForumContent = false,
 }) {
@@ -63,7 +62,7 @@ export default function PostList({
   }
 
   return (
-    <PostProfileProvider onOpenProfile={onOpenProfile}>
+    <PostProfileProvider>
       <ul className={`${styles.postsList} ${className}`.trim()}>
         {posts.map((post) => (
           <li key={post.id} className={styles.postsListItem}>
