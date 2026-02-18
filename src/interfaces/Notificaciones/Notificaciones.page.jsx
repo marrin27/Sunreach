@@ -23,6 +23,7 @@ import useRememberState from "../../shared/hooks/useRememberState";
 import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
+import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
 
@@ -284,14 +285,18 @@ export default function NotificacionesPage({
   };
 
   return (
-    <PostProfileProvider onOpenProfile={(profile) => handleOpenProfile(null, profile)}>
+    <SidebarActionsProvider
+      value={{
+        onNavigate: handleNavigate,
+        onAddNews: handleAddNews,
+        onLogout: handleLogout,
+      }}
+    >
+      <PostProfileProvider onOpenProfile={(profile) => handleOpenProfile(null, profile)}>
       <div className={`${layoutStyles.page} ${styles.notificationsPage}`}>
       <div className={`${layoutStyles.layout} ${styles.notificationsLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          onNavigate={handleNavigate}
-          onAddNews={handleAddNews}
-          onLogout={handleLogout}
         />
 
         <div
@@ -468,5 +473,6 @@ export default function NotificacionesPage({
       </div>
       </div>
     </PostProfileProvider>
+    </SidebarActionsProvider>
   );
 }

@@ -19,6 +19,7 @@ import useRememberState from "../../shared/hooks/useRememberState";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
+import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
 
 /**
@@ -285,14 +286,18 @@ export default function HistorialPage({
   };
 
   return (
-    <PostProfileProvider onOpenProfile={handleOpenProfile}>
+    <SidebarActionsProvider
+      value={{
+        onNavigate: handleNavigate,
+        onAddNews: handleAddNews,
+        onLogout: handleLogout,
+      }}
+    >
+      <PostProfileProvider onOpenProfile={handleOpenProfile}>
       <div className={`${layoutStyles.page} ${styles.historyPage}`}>
       <div className={`${layoutStyles.layout} ${styles.historyLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          onNavigate={handleNavigate}
-          onAddNews={handleAddNews}
-          onLogout={handleLogout}
         />
 
         <div
@@ -453,5 +458,6 @@ export default function HistorialPage({
       </div>
       </div>
     </PostProfileProvider>
+    </SidebarActionsProvider>
   );
 }
