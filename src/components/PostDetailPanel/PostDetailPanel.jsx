@@ -1250,7 +1250,6 @@ useLayoutEffect(() => {
 
   const commentThreadVisibilityProps = shouldRenderContent
     ? {
-        onOpenProfile: resolvedOpenProfile,
         visibilityRoot: visibilityRootEl,
         visibilityRootRef: visibilityRootRef ?? scrollRef,
         visibilityRootMargin,

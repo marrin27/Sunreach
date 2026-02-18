@@ -31,6 +31,8 @@ import useDetailSelection from "../../../shared/hooks/useDetailSelection";
 import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
+import { useExploreSearchContext } from "../../../shared/contexts/ExploreSearchContext";
+import { PostProfileProvider } from "../../../shared/contexts/PostProfileContext";
 import useQueryHydration from "../../../shared/hooks/useQueryHydration";
 import useViewNavigationActions from "../../../shared/hooks/useViewNavigationActions";
 import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
@@ -50,29 +52,25 @@ const buildSearchSegments = (value = "") =>
  * Mantiene la misma estructura de tres columnas y reutiliza el aside editorial
  * existente, simulando la disposición observada en la captura de referencia.
  */
-export default function SearchResultsView({
-  searchValue,
-  submittedQuery,
-  initialActiveTab,
-  initialScrollTop,
-  initialSelectedPostId,
-  initialSearchQuery,
-  onRememberState,
-  onSearchValueChange,
-  onSubmitSearch,
-  onBack,
-}) {
+export default function SearchResultsView() {
+  const {
+    searchValue,
+    submittedQuery,
+    onSearchValueChange,
+    onSubmitSearch,
+    onBack,
+  } = useExploreSearchContext();
   const viewStateScope = useViewStateScope();
   const resolvedInitialActiveTab =
-    initialActiveTab ?? viewStateScope?.initialActiveTab ?? "top";
+    viewStateScope?.initialActiveTab ?? "top";
   const resolvedInitialScrollTop =
-    initialScrollTop ?? viewStateScope?.initialScrollTop ?? 0;
+    viewStateScope?.initialScrollTop ?? 0;
   const resolvedInitialSelectedPostId =
-    initialSelectedPostId ?? viewStateScope?.initialSelectedPostId ?? null;
+    viewStateScope?.initialSelectedPostId ?? null;
   const resolvedInitialSearchQuery =
-    initialSearchQuery ?? viewStateScope?.initialSearchQuery ?? "";
+    viewStateScope?.initialSearchQuery ?? "";
   const resolvedRememberState =
-    onRememberState ?? viewStateScope?.onRememberState;
+    viewStateScope?.onRememberState;
   const {
     onNavigateSection,
     onLogout,
@@ -300,7 +298,8 @@ export default function SearchResultsView({
   }
 
   return (
-    <div className={`${layoutStyles.page} ${exploreStyles.explorePage}`}>
+    <PostProfileProvider onOpenProfile={handleProfileOpen}>
+      <div className={`${layoutStyles.page} ${exploreStyles.explorePage}`}>
       <div className={`${layoutStyles.layout} ${exploreStyles.exploreLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
@@ -329,7 +328,6 @@ export default function SearchResultsView({
       onBack={handleClosePostDetail}
       backButtonAriaLabel="Volver a los resultados"
       onEditPost={handleEditPost}
-      onOpenProfile={handleProfileOpen}
       visibilityRootRef={contentRegionRef}
       initialConversationMode={detailConversationMode}
       autoFocusComposer={detailConversationMode === "discursion"}
@@ -459,7 +457,6 @@ export default function SearchResultsView({
               showEmptyState={false}
               onOpenDiscussion={handleOpenDiscussionShortcut}
               onEditPost={handleEditPost}
-              onOpenProfile={handleProfileOpen}
             />
           </section>
         ) : null}
@@ -547,6 +544,7 @@ export default function SearchResultsView({
           </aside>
         </div>
       </div>
-    </div>
+      </div>
+    </PostProfileProvider>
   );
 }

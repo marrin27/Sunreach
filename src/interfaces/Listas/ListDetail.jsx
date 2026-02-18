@@ -19,7 +19,6 @@ export default function ListDetail({
     onSelectPost,
     onOpenDiscussion,
     onEditPost,
-    onOpenProfile,
     onOpenMenu,
     onEditList,
     onDeleteList,
@@ -232,7 +231,6 @@ export default function ListDetail({
               onSelect={onSelectPost}
               onOpenDiscussion={onOpenDiscussion}
               onEditPost={onEditPost}
-              onOpenProfile={onOpenProfile}
             />
           </div>
         </section>
