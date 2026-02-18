@@ -28,11 +28,9 @@ import useTransientFeedback from "../../shared/hooks/useTransientFeedback";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
+import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
 
-export default function SiguiendoPage({
-  onRememberState,
-  initialScrollTop = 0,
-}) {
+export default function SiguiendoPage() {
   const {
     onNavigateSection,
     onLogout,
@@ -40,6 +38,9 @@ export default function SiguiendoPage({
     onOpenProfile,
     onSubmitGlobalSearch,
   } = useAppShell();
+  const viewStateScope = useViewStateScope();
+  const resolvedInitialScrollTop = viewStateScope?.initialScrollTop ?? 0;
+  const resolvedRememberState = viewStateScope?.onRememberState;
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
   // Scroll refs are managed by `useScrollRestore` (see below)
@@ -50,12 +51,12 @@ export default function SiguiendoPage({
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
   // Use shared scroll restore hook
-  const { rememberState } = useScrollRestore({ scrollContainerRef, initialScrollTop, isDetailOpen: false });
+  const { rememberState } = useScrollRestore({ scrollContainerRef, initialScrollTop: resolvedInitialScrollTop, isDetailOpen: false });
 
   const { remember: rememberFollowingState } = useRememberState({
     rememberState,
     didRememberRef,
-    onRememberState,
+    onRememberState: resolvedRememberState,
   });
 
   usePersistOnUnmount({

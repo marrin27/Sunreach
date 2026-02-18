@@ -25,6 +25,7 @@ import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
+import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
 
 const MAX_PREVIEW_LENGTH = 160;
@@ -42,11 +43,7 @@ const getPreviewText = (value) => {
   return `${firstLine.slice(0, MAX_PREVIEW_LENGTH)}…`;
 };
 
-export default function NotificacionesPage({
-  onRememberState,
-  initialActiveTab = "todos",
-  initialScrollTop = 0,
-}) {
+export default function NotificacionesPage() {
   const {
     onNavigateSection,
     onLogout,
@@ -54,7 +51,11 @@ export default function NotificacionesPage({
     onOpenProfile,
     onSubmitGlobalSearch,
   } = useAppShell();
-  const [activeTab, setActiveTab] = useState(initialActiveTab ?? "todos");
+  const viewStateScope = useViewStateScope();
+  const resolvedInitialActiveTab = viewStateScope?.initialActiveTab ?? "todos";
+  const resolvedInitialScrollTop = viewStateScope?.initialScrollTop ?? 0;
+  const resolvedRememberState = viewStateScope?.onRememberState;
+  const [activeTab, setActiveTab] = useState(resolvedInitialActiveTab);
   const {
     selectedId: selectedPostId,
     setSelectedId: setSelectedPostId,
@@ -85,7 +86,7 @@ export default function NotificacionesPage({
 
   const { rememberState, didRememberRef } = useScrollRestore({
     scrollContainerRef,
-    initialScrollTop,
+    initialScrollTop: resolvedInitialScrollTop,
     isDetailOpen: !!selectedPost,
   });
   const timeReference = useMemo(() => Date.now(), []);
@@ -121,18 +122,18 @@ export default function NotificacionesPage({
   });
 
   useEffect(() => {
-    if (typeof onRememberState !== "function") {
+    if (typeof resolvedRememberState !== "function") {
       return;
     }
 
-    onRememberState(buildNotificationsSnapshot());
-  }, [activeTab, buildNotificationsSnapshot, onRememberState]);
+    resolvedRememberState(buildNotificationsSnapshot());
+  }, [activeTab, buildNotificationsSnapshot, resolvedRememberState]);
 
   usePersistOnUnmount({
     didRememberRef,
     persist: () => {
-      if (typeof onRememberState === "function") {
-        onRememberState(buildNotificationsSnapshot());
+      if (typeof resolvedRememberState === "function") {
+        resolvedRememberState(buildNotificationsSnapshot());
       }
     },
   });
