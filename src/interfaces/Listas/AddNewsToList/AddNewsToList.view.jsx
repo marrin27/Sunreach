@@ -1,5 +1,4 @@
 import {
-  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -25,7 +24,6 @@ export default function AddNewsToListView({
 }) {
   const {
     onBack,
-    onOpenProfile,
     onSelectPost,
     onOpenDiscussion,
     onEditPost,
@@ -65,13 +63,6 @@ export default function AddNewsToListView({
     setSubmittedQuery(searchValue.trim());
   };
 
-  const handleOpenProfile = useCallback(
-    (profileData) => {
-      if (!onOpenProfile || !profileData) return;
-      onOpenProfile(profileData);
-    },
-    [onOpenProfile]
-  );
 
   const scrollClasses = [styles.resultsScrollArea].join(" ");
 
@@ -146,7 +137,6 @@ export default function AddNewsToListView({
                 onSelect={onSelectPost}
                 onOpenDiscussion={onOpenDiscussion}
                 onEditPost={onEditPost}
-                onOpenProfile={handleOpenProfile}
               />
             </section>
           ) : (
