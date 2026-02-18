@@ -1,34 +1,6 @@
-import { OpinionCard } from "../OpinionCard";
-import { OpinionProfileProvider } from "../../shared/contexts/OpinionProfileContext";
-import styles from "./OpinionList.module.css";
-import { normalizeOpinions } from "./OpinionList.data";
+import { FeedItemList } from "../FeedItemList";
+import { FEED_ITEM_TYPE } from "../FeedItemCard";
 
-export default function OpinionList({
-  opinions = [],
-  className = "",
-  onSelect,
-  onReportToForum,
-  canModerateForumContent = false,
-}) {
-  const normalizedOpinions = normalizeOpinions(opinions);
-  if (!normalizedOpinions.length) {
-    return null;
-  }
-
-  return (
-    <OpinionProfileProvider>
-      <ul className={`${styles.opinionsList} ${className}`.trim()}>
-        {normalizedOpinions.map((opinion) => (
-          <li key={opinion.id} className={styles.opinionsListItem}>
-            <OpinionCard
-              opinion={opinion}
-              onSelect={onSelect}
-              onReportToForum={onReportToForum}
-              canModerateForumContent={canModerateForumContent}
-            />
-          </li>
-        ))}
-      </ul>
-    </OpinionProfileProvider>
-  );
+export default function OpinionList(props) {
+  return <FeedItemList type={FEED_ITEM_TYPE.opinion} items={props.opinions} {...props} />;
 }
