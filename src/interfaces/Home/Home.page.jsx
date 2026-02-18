@@ -28,6 +28,7 @@ import { usePostInteraction } from "../../shared/contexts/PostInteractionContext
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
 import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
+import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import {
   createPost,
   createPostComment,
@@ -482,14 +483,18 @@ export default function HomePage({
   }, []);
 
   const mainLayout = shouldRenderFullLayout ? (
-    <PostProfileProvider onOpenProfile={handleProfileOpen}>
-      <div className={`${layoutStyles.page} ${styles.homePage}`}>
+    <SidebarActionsProvider
+      value={{
+        onNavigate: handleNavClick,
+        onAddNews: handleOpenModal,
+        onLogout: handleLogout,
+      }}
+    >
+      <PostProfileProvider onOpenProfile={handleProfileOpen}>
+        <div className={`${layoutStyles.page} ${styles.homePage}`}>
       <div className={`${layoutStyles.layout} ${styles.homeLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          onNavigate={handleNavClick}
-          onAddNews={handleOpenModal}
-          onLogout={handleLogout}
         />
 
         <div
@@ -613,7 +618,8 @@ export default function HomePage({
         </div>
       </div>
       </div>
-    </PostProfileProvider>
+      </PostProfileProvider>
+    </SidebarActionsProvider>
   ) : null;
 
   const composerModal = (

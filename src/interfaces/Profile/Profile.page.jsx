@@ -34,6 +34,7 @@ import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { useUserLists } from "../../shared/contexts/UserListsContext";
 import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
 import { OpinionProfileProvider } from "../../shared/contexts/OpinionProfileContext";
+import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { LISTS_OVERVIEW } from "../../shared/data/lists";
 import { getOpinionsByProfileHandle } from "../../shared/data/opinions";
@@ -1248,14 +1249,18 @@ useEffect(() => {
 
   if (!profile) {
     return (
-      <div className={`${layoutStyles.page} ${shared.page}`.trim()}>
-        <div className={`${layoutStyles.layout} ${shared.layout}`.trim()}>
-          <NavigationSidebar
-            className={layoutStyles.sidebarRail}
-            onNavigate={handleNavigate}
-            onAddNews={handleAddNews}
-            onLogout={onLogout}
-          />
+      <SidebarActionsProvider
+        value={{
+          onNavigate: handleNavigate,
+          onAddNews: handleAddNews,
+          onLogout,
+        }}
+      >
+        <div className={`${layoutStyles.page} ${shared.page}`.trim()}>
+          <div className={`${layoutStyles.layout} ${shared.layout}`.trim()}>
+            <NavigationSidebar
+              className={layoutStyles.sidebarRail}
+            />
           <div
             ref={scrollContainerRef}
             className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
@@ -1270,21 +1275,26 @@ useEffect(() => {
               </section>
             </div>
           </div>
+          </div>
         </div>
-      </div>
+      </SidebarActionsProvider>
     );
   }
   
   return (
-    <PostProfileProvider onOpenProfile={handleProfileOpen}>
-      <OpinionProfileProvider onOpenProfile={handleProfileOpen}>
-        <div className={`${layoutStyles.page} ${shared.page}`.trim()}>
+    <SidebarActionsProvider
+      value={{
+        onNavigate: handleNavigate,
+        onAddNews: handleAddNews,
+        onLogout,
+      }}
+    >
+      <PostProfileProvider onOpenProfile={handleProfileOpen}>
+        <OpinionProfileProvider onOpenProfile={handleProfileOpen}>
+          <div className={`${layoutStyles.page} ${shared.page}`.trim()}>
       <div className={`${layoutStyles.layout} ${shared.layout}`.trim()}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          onNavigate={handleNavigate}
-          onAddNews={handleAddNews}
-          onLogout={onLogout}
         />
 
         <div
@@ -2027,8 +2037,9 @@ useEffect(() => {
         closeLabel="Cerrar"
         onClose={handleCloseReputationDialog}
       />
-        </div>
-      </OpinionProfileProvider>
-    </PostProfileProvider>
+          </div>
+        </OpinionProfileProvider>
+      </PostProfileProvider>
+    </SidebarActionsProvider>
   );
 }
