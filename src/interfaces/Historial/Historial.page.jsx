@@ -19,6 +19,9 @@ import useRememberState from "../../shared/hooks/useRememberState";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
+import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
+import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
+import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
 
 /**
  * Vista de "Historial" que replica la disposición en tres columnas y el estilo
@@ -26,12 +29,7 @@ import { useAppShell } from "../../shared/contexts/AppShellContext";
  * Permite conmutar entre publicaciones y perfiles, almacenando el
  * estado para restaurarlo al regresar desde otras secciones.
  */
-export default function HistorialPage({
-  onRememberState,
-  initialActiveTab = "posts",
-  initialSelectedPostId = null,
-  initialScrollTop = 0,
-}) {
+export default function HistorialPage() {
   const {
     onNavigateSection,
     onLogout,
@@ -39,10 +37,15 @@ export default function HistorialPage({
     onOpenProfile,
     onSubmitGlobalSearch,
   } = useAppShell();
+  const viewStateScope = useViewStateScope();
+  const resolvedInitialActiveTab = viewStateScope?.initialActiveTab ?? "posts";
+  const resolvedInitialSelectedPostId = viewStateScope?.initialSelectedPostId ?? null;
+  const resolvedInitialScrollTop = viewStateScope?.initialScrollTop ?? 0;
+  const resolvedRememberState = viewStateScope?.onRememberState;
   // Pestaña actualmente seleccionada en el historial.
-  const [activeTab, setActiveTab] = useState(initialActiveTab ?? "posts");
+  const [activeTab, setActiveTab] = useState(resolvedInitialActiveTab);
   // Identificador de la publicación seleccionada para abrir el detalle.
-  const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
+  const [selectedPostId, setSelectedPostId] = useState(resolvedInitialSelectedPostId);
   const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
   const { registerInteractionHandlers } = usePostInteraction();
   const limitedHistoryPosts = useMemo(
@@ -59,7 +62,7 @@ export default function HistorialPage({
   const asideRef = useRef(null);
   const { rememberState: rememberSnapshotHook, didRememberRef } = useScrollRestore({
     scrollContainerRef,
-    initialScrollTop,
+    initialScrollTop: resolvedInitialScrollTop,
     isDetailOpen: !!selectedPostId,
   });
   const didHydrateTabRef = useRef(false);
@@ -75,27 +78,27 @@ export default function HistorialPage({
       return;
     }
 
-    const normalizedInitialTab = initialActiveTab ?? "posts";
+    const normalizedInitialTab = resolvedInitialActiveTab ?? "posts";
     setActiveTab((previousTab) =>
       previousTab === normalizedInitialTab ? previousTab : normalizedInitialTab
     );
     didHydrateTabRef.current = true;
-  }, [initialActiveTab]);
+  }, [resolvedInitialActiveTab]);
 
   useEffect(() => {
     if (didHydrateSelectedPostRef.current) {
       return;
     }
 
-    if (initialSelectedPostId == null) {
+    if (resolvedInitialSelectedPostId == null) {
       return;
     }
 
     setSelectedPostId((current) =>
-      current == null ? initialSelectedPostId : current
+      current == null ? resolvedInitialSelectedPostId : current
     );
     didHydrateSelectedPostRef.current = true;
-  }, [initialSelectedPostId]);
+  }, [resolvedInitialSelectedPostId]);
 
 
   // El hook useScrollRestore se encarga de restaurar, observar y persistir el scroll.
@@ -104,7 +107,7 @@ export default function HistorialPage({
   const { remember: buildHistorySnapshot } = useRememberState({
     rememberState: rememberSnapshotHook,
     didRememberRef,
-    onRememberState,
+    onRememberState: resolvedRememberState,
     getBasePayload: () => ({
       activeTab,
       selectedPostId,
@@ -113,12 +116,12 @@ export default function HistorialPage({
 
   // Informa al contenedor global cuando cambia la pestaña activa.
   useEffect(() => {
-    if (typeof onRememberState !== "function") {
+    if (typeof resolvedRememberState !== "function") {
       return;
     }
 
-    onRememberState(buildHistorySnapshot());
-  }, [activeTab, buildHistorySnapshot, onRememberState]);
+    resolvedRememberState(buildHistorySnapshot());
+  }, [activeTab, buildHistorySnapshot, resolvedRememberState]);
 
   // Registra el último estado antes de desmontar la vista.
   usePersistOnUnmount({
@@ -168,7 +171,7 @@ export default function HistorialPage({
   const handleNavigate = (section) => {
     const snapshot = buildHistorySnapshot();
     didRememberRef.current = true;
-    onRememberState?.(snapshot);
+    resolvedRememberState?.(snapshot);
     onNavigateSection?.(section);
   };
 
@@ -176,7 +179,7 @@ export default function HistorialPage({
   const handleAddNews = () => {
     const snapshot = buildHistorySnapshot();
     didRememberRef.current = true;
-    onRememberState?.(snapshot);
+    resolvedRememberState?.(snapshot);
     onRequestAddNews?.({
       originView: "history",
       originSection: "Historial",
@@ -198,7 +201,7 @@ export default function HistorialPage({
     const resolvedProfile = getProfileByHandle(profile.handle, profile) ?? profile;
     const snapshot = buildHistorySnapshot();
     didRememberRef.current = true;
-    onRememberState?.(snapshot);
+    resolvedRememberState?.(snapshot);
     onOpenProfile?.(
       {
         id: resolvedProfile.handle ?? resolvedProfile.id ?? resolvedProfile.displayName,
@@ -218,7 +221,7 @@ export default function HistorialPage({
   const handleAsideSearchSubmit = (query) => {
     const snapshot = buildHistorySnapshot();
     didRememberRef.current = true;
-    onRememberState?.(snapshot);
+    resolvedRememberState?.(snapshot);
     onSubmitGlobalSearch?.(query, {
       originView: "history",
       originSection: "Historial",
@@ -269,7 +272,7 @@ export default function HistorialPage({
 
     const snapshot = buildHistorySnapshot();
     didRememberRef.current = true;
-    onRememberState?.(snapshot);
+    resolvedRememberState?.(snapshot);
     onRequestAddNews?.({
       originView: "history",
       originSection: "Historial",
@@ -284,13 +287,18 @@ export default function HistorialPage({
   };
 
   return (
-    <div className={`${layoutStyles.page} ${styles.historyPage}`}>
+    <SidebarActionsProvider
+      value={{
+        onNavigate: handleNavigate,
+        onAddNews: handleAddNews,
+        onLogout: handleLogout,
+      }}
+    >
+      <PostProfileProvider onOpenProfile={handleOpenProfile}>
+      <div className={`${layoutStyles.page} ${styles.historyPage}`}>
       <div className={`${layoutStyles.layout} ${styles.historyLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          onNavigate={handleNavigate}
-          onAddNews={handleAddNews}
-          onLogout={handleLogout}
         />
 
         <div
@@ -307,7 +315,6 @@ export default function HistorialPage({
                     onBack={handleClosePostDetail}
                     backButtonAriaLabel="Volver al historial"
                     onEditPost={handleEditPost}
-                    onOpenProfile={handleOpenProfile}
                     visibilityRootRef={contentRegionRef}
                     initialConversationMode={detailConversationMode}
                     autoFocusComposer={detailConversationMode === "discursion"}
@@ -355,7 +362,6 @@ export default function HistorialPage({
                             emptyMessage="Todavía no guardaste publicaciones aquí."
                             onOpenDiscussion={handleOpenDiscussionShortcut}
                             onEditPost={handleEditPost}
-                            onOpenProfile={handleOpenProfile}
                           />
                         </section>
                       ) : null}
@@ -451,6 +457,8 @@ export default function HistorialPage({
           </aside>
         </div>
       </div>
-    </div>
+      </div>
+    </PostProfileProvider>
+    </SidebarActionsProvider>
   );
 }

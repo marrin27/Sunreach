@@ -1058,7 +1058,6 @@ export default function Post({
           onClose={handleCloseMediaViewer}
           onNext={() => handleNavigateMedia(1)}
           onPrevious={() => handleNavigateMedia(-1)}
-          onOpenProfile={handleOpenProfile}
           mediaPlaybackState={mediaPlaybackState}
           onMediaPlaybackStateChange={updateMediaPlaybackState}
           onSelectMedia={handleSelectViewerMedia}
@@ -1069,7 +1068,6 @@ export default function Post({
         isOpen={isReplyModalOpen}
         onClose={handleCloseReplyModal}
         onSubmit={handleReplySubmit}
-        onOpenProfile={handleOpenProfile}
         post={safePost}
         allowDiscussion={allowDiscussion}
         {...replyModalProps}

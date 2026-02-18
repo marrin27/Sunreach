@@ -22,9 +22,11 @@ import { LIMITS } from "../../shared/config/constants";
 import AddNewsToListView from "./AddNewsToList";
 import ListEditorModal from "../../components/ListEditorModal";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
+import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
 import { useUserLists } from "../../shared/contexts/UserListsContext";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
+import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { ListDetailProvider } from "../../shared/contexts/ListDetailContext";
 import { AddNewsToListProvider } from "../../shared/contexts/AddNewsToListContext";
 import { getLinkLabel } from "../../shared/utils/links";
@@ -36,6 +38,7 @@ import useModalState from "../../shared/hooks/useModalState";
 import useConfirmAction from "../../shared/hooks/useConfirmAction";
 import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
+import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
 
 function buildListsIndex(lists = []) {
   return lists.reduce((map, list) => {
@@ -53,12 +56,7 @@ function buildListsIndex(lists = []) {
  * listas disponibles y abrir cada una de ellas con el mismo diseño de
  * publicaciones y detalle usado en el resto de interfaces.
  */
-export default function ListasPage({
-  onRememberState,
-  initialScrollTop = 0,
-  initialActiveListId = null,
-  initialSelectedPostId = null,
-}) {
+export default function ListasPage() {
   const {
     activeSection,
     onNavigateSection,
@@ -67,6 +65,11 @@ export default function ListasPage({
     onOpenProfile,
     onSubmitGlobalSearch,
   } = useAppShell();
+  const viewStateScope = useViewStateScope();
+  const resolvedInitialScrollTop = viewStateScope?.initialScrollTop ?? 0;
+  const resolvedInitialActiveListId = viewStateScope?.initialActiveListId ?? null;
+  const resolvedInitialSelectedPostId = viewStateScope?.initialSelectedPostId ?? null;
+  const resolvedRememberState = viewStateScope?.onRememberState;
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
   const { lists, createList, updateList, removeList } = useUserLists();
@@ -74,7 +77,7 @@ export default function ListasPage({
   const { registerInteractionHandlers } = usePostInteraction();
   const listsById = useMemo(() => buildListsIndex(lists), [lists]);
 
-  const [activeListId, setActiveListId] = useState(initialActiveListId);
+  const [activeListId, setActiveListId] = useState(resolvedInitialActiveListId);
   const {
     selectedId: selectedPostId,
     setSelectedId: setSelectedPostId,
@@ -82,7 +85,7 @@ export default function ListasPage({
     openDetail,
     openDiscussion,
     closeDetail,
-  } = useDetailSelection({ initialSelectedId: initialSelectedPostId });
+  } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedPostId });
   const [listSearchValue, setListSearchValue] = useState("");
   const [isBulkDeleteMode, setIsBulkDeleteMode] = useState(false);
   const [selectedListIds, setSelectedListIds] = useState(() => new Set());
@@ -120,7 +123,7 @@ export default function ListasPage({
 
   const { rememberState: rememberSnapshotHook, didRememberRef } = useScrollRestore({
     scrollContainerRef,
-    initialScrollTop,
+    initialScrollTop: resolvedInitialScrollTop,
     isDetailOpen: !!selectedPost || !!selectedAddNewsPost,
   });
 
@@ -221,7 +224,7 @@ export default function ListasPage({
   const { remember: rememberSnapshot } = useRememberState({
     rememberState: rememberSnapshotHook,
     didRememberRef,
-    onRememberState,
+    onRememberState: resolvedRememberState,
     getBasePayload: () => ({
       scrollTop: undefined,
       activeListId,
@@ -689,13 +692,18 @@ export default function ListasPage({
   };
 
   return (
-    <div className={`${layoutStyles.page} ${styles.listsPage}`}>
+    <SidebarActionsProvider
+      value={{
+        onNavigate: handleNavigate,
+        onAddNews: handleAddNews,
+        onLogout: handleLogout,
+      }}
+    >
+      <PostProfileProvider onOpenProfile={handleOpenProfile}>
+      <div className={`${layoutStyles.page} ${styles.listsPage}`}>
       <div className={`${layoutStyles.layout} ${styles.listsLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          onNavigate={handleNavigate}
-          onAddNews={handleAddNews}
-          onLogout={handleLogout}
         />
 
         <div
@@ -714,7 +722,6 @@ export default function ListasPage({
                     onBack={handleCloseAddNewsPostDetail}
                     backButtonAriaLabel="Volver a los resultados"
                     onEditPost={handleEditPost}
-                    onOpenProfile={handleOpenProfile}
                     visibilityRootRef={scrollContainerRef}
                     initialConversationMode={addNewsConversationMode}
                     autoFocusComposer={addNewsConversationMode === "discursion"}
@@ -741,7 +748,6 @@ export default function ListasPage({
                         onBack={handleClosePostDetail}
                         backButtonAriaLabel="Volver a la lista"
                         onEditPost={handleEditPost}
-                        onOpenProfile={handleOpenProfile}
                         visibilityRootRef={scrollContainerRef}
                         initialConversationMode={detailConversationMode}
                         autoFocusComposer={detailConversationMode === "discursion"}
@@ -907,6 +913,8 @@ export default function ListasPage({
           />
         </div>
       </div>
-    </div>
+      </div>
+    </PostProfileProvider>
+    </SidebarActionsProvider>
   );
 }

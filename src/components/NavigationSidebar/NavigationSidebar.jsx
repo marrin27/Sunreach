@@ -1,6 +1,7 @@
 import { useContext } from "react";
 import { NAV_ITEMS } from "../../shared/constants/navigation";
 import AppShellContext from "../../shared/contexts/AppShellContext";
+import { useSidebarActions } from "../../shared/contexts/SidebarActionsContext";
 import styles from "./NavigationSidebar.module.css";
 
 export function NavigationSidebar({
@@ -15,12 +16,16 @@ export function NavigationSidebar({
   unreadNotificationsCount = 3,
 }) {
   const appShellContext = useContext(AppShellContext);
+  const sidebarActions = useSidebarActions();
   const resolvedActiveSection = activeSection ?? appShellContext?.activeSection;
   const resolvedIsProfileNavActive =
     isProfileNavActive ?? appShellContext?.isProfileNavActive ?? false;
-  const resolvedOnNavigate = onNavigate ?? appShellContext?.onNavigateSection;
-  const resolvedOnAddNews = onAddNews ?? appShellContext?.onRequestAddNews;
-  const resolvedOnLogout = onLogout ?? appShellContext?.onLogout;
+  const resolvedOnNavigate =
+    onNavigate ?? sidebarActions?.onNavigate ?? appShellContext?.onNavigateSection;
+  const resolvedOnAddNews =
+    onAddNews ?? sidebarActions?.onAddNews ?? appShellContext?.onRequestAddNews;
+  const resolvedOnLogout =
+    onLogout ?? sidebarActions?.onLogout ?? appShellContext?.onLogout;
   const containerClassName = [styles.sidebar, className]
     .filter(Boolean)
     .join(" ");

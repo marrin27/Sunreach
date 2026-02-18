@@ -7,7 +7,6 @@ export default function OpinionList({
   opinions = [],
   className = "",
   onSelect,
-  onOpenProfile,
   onReportToForum,
   canModerateForumContent = false,
 }) {
@@ -17,7 +16,7 @@ export default function OpinionList({
   }
 
   return (
-    <OpinionProfileProvider onOpenProfile={onOpenProfile}>
+    <OpinionProfileProvider>
       <ul className={`${styles.opinionsList} ${className}`.trim()}>
         {normalizedOpinions.map((opinion) => (
           <li key={opinion.id} className={styles.opinionsListItem}>

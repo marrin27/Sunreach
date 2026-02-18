@@ -40,6 +40,8 @@ import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
 import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
+import { SidebarActionsProvider } from "../../../shared/contexts/SidebarActionsContext";
+import { PostProfileProvider } from "../../../shared/contexts/PostProfileContext";
 
 // Tabs disponibles en la conversación del detalle de tendencia. Se mantienen en una
 // constante reutilizable para reflejar la misma estructura que los resultados de búsqueda.
@@ -292,13 +294,18 @@ export default function TrendDetailPage({
   };
 
   return (
-    <div className={`${layoutStyles.page} ${styles.detailPage}`}>
+    <SidebarActionsProvider
+      value={{
+        onNavigate: handleNavigate,
+        onAddNews: handleAddNews,
+        onLogout: handleLogout,
+      }}
+    >
+      <PostProfileProvider onOpenProfile={handleProfileOpen}>
+      <div className={`${layoutStyles.page} ${styles.detailPage}`}>
       <div className={`${layoutStyles.layout} ${styles.detailLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          onNavigate={handleNavigate}
-          onAddNews={handleAddNews}
-          onLogout={handleLogout}
         />
 
         <div
@@ -372,7 +379,6 @@ export default function TrendDetailPage({
                           showEmptyState={false}
                           onOpenDiscussion={handleOpenDiscussionShortcut}
                           onEditPost={handleEditPost}
-                          onOpenProfile={handleProfileOpen}
                         />
                       </div>
                     </section>
@@ -392,7 +398,6 @@ export default function TrendDetailPage({
                 showReplyButton={!isInlineComposerVisible}
                 onReply={handleFocusInlineComposer}
                 onEditPost={handleEditPost}
-                onOpenProfile={handleProfileOpen}
                 postComponentProps={{
                   onOpenReply: handleFocusInlineComposer,
                   inlineComposerRef,
@@ -436,6 +441,8 @@ export default function TrendDetailPage({
           </aside>
         </div>
       </div>
-    </div>
+      </div>
+    </PostProfileProvider>
+    </SidebarActionsProvider>
   );
 }
