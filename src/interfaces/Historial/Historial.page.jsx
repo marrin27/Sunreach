@@ -4,8 +4,8 @@ import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./Historial.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
-import { PostList } from "../../components/PostList";
-import { PostDetailPanel } from "../../components/PostDetailPanel";
+import { FeedList } from "../../components/FeedList";
+import { FeedItemDetail } from "../../components/FeedItemDetail";
 import AsideSearch from "../../components/AsideSearch";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/TrendPanel";
@@ -309,9 +309,10 @@ export default function HistorialPage() {
             <section className={styles.historyMain} aria-label="Actividad reciente">
               <div className={styles.historyScrollArea} ref={scrollContainerRef}>
                 {selectedPost ? (
-                  <PostDetailPanel
+                  <FeedItemDetail
                     className={styles.historyDetailPanel}
-                    post={selectedPost}
+                    type="post"
+                    item={selectedPost}
                     onBack={handleClosePostDetail}
                     backButtonAriaLabel="Volver al historial"
                     onEditPost={handleEditPost}
@@ -357,8 +358,9 @@ export default function HistorialPage() {
                           role="tabpanel"
                           tabIndex={0}
                         >
-                          <PostList
-                            posts={activePosts}
+                          <FeedList
+                            type="post"
+              items={activePosts}
                             emptyMessage="Todavía no guardaste publicaciones aquí."
                             onOpenDiscussion={handleOpenDiscussionShortcut}
                             onEditPost={handleEditPost}

@@ -9,8 +9,8 @@ import {
 import styles from "./Home.module.css";
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
-import { PostList } from "../../components/PostList";
-import { PostDetailPanel } from "../../components/PostDetailPanel";
+import { FeedList } from "../../components/FeedList";
+import { FeedItemDetail } from "../../components/FeedItemDetail";
 import AsideSearch from "../../components/AsideSearch";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/TrendPanel";
@@ -504,9 +504,10 @@ export default function HomePage({
           <div className={threeColumnStyles.threeColumnMain}>
             <section className={styles.feed} aria-label="Noticias más recientes">
               {selectedPost ? (
-                <PostDetailPanel
+                <FeedItemDetail
                   className={styles.feedDetail}
-                  post={selectedPost}
+                  type="post"
+                    item={selectedPost}
                   backButtonAriaLabel="Volver al inicio"
                   onBack={handleClosePostDetail}
                   onCreateComment={createPostComment}
@@ -562,8 +563,9 @@ export default function HomePage({
                         onAction={() => handleToggleSubscription(activeSubscription.id)}
                       />
                     ) : null}
-                    <PostList
-                      posts={timelinePosts}
+                    <FeedList
+                      type="post"
+              items={timelinePosts}
                       isLoading={isLoadingPosts}
                       error={postsError}
                       loadingMessage="Cargando noticias..."

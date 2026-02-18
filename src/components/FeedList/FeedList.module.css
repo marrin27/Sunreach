@@ -1,4 +1,4 @@
-.postsList {
+.itemsList {
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -7,7 +7,7 @@
   list-style: none;
 }
 
-.postsListItem {
+.itemsListItem {
   margin: 0;
 }
 

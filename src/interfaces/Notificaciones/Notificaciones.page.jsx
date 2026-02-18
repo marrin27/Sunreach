@@ -7,7 +7,7 @@ import { NavigationSidebar } from "../../components/NavigationSidebar";
 import AsideSearch from "../../components/AsideSearch";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/TrendPanel";
-import { PostDetailPanel } from "../../components/PostDetailPanel";
+import { FeedItemDetail } from "../../components/FeedItemDetail";
 import {
   notificationPosts,
   notificationsItems,
@@ -308,9 +308,10 @@ export default function NotificacionesPage() {
             <section className={styles.notificationsMain} aria-label="Notificaciones">
               <div className={styles.notificationsScrollArea} ref={scrollContainerRef}>
                 {selectedPost ? (
-                  <PostDetailPanel
+                  <FeedItemDetail
                     className={styles.notificationsDetailPanel}
-                    post={selectedPost}
+                    type="post"
+                    item={selectedPost}
                     onBack={handleCloseDetail}
                     backButtonAriaLabel="Volver a notificaciones"
                     visibilityRootRef={contentRegionRef}

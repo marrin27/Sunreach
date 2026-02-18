@@ -5,10 +5,8 @@ import { IconButton } from "../../../components/IconButton";
 import { TabsNav } from "../../../components/TabsNav";
 import TagChip from "../../../components/TagChip";
 import ProfileActionGroup from "../../../components/ProfileActionGroup";
-import { OpinionList } from "../../../components/OpinionList";
-import { OpinionDetailPanel } from "../../../components/OpinionDetailPanel";
-import { PostList } from "../../../components/PostList";
-import { PostDetailPanel } from "../../../components/PostDetailPanel";
+import { FeedList } from "../../../components/FeedList";
+import { FeedItemDetail } from "../../../components/FeedItemDetail";
 import { SecondaryOptionsMenu } from "../../../components/SecondaryOptionsMenu";
 import { FORUM_DETAIL_TABS } from "./ForumDetail.data";
 import { FORUM_ROLE, reportForumContent } from "../Foros.data";
@@ -309,8 +307,9 @@ export default function ForumDetailView({
   if (selectedOpinion) {
     return (
       <OpinionProfileProvider onOpenProfile={resolvedOpenProfile}>
-        <OpinionDetailPanel
-          opinion={selectedOpinion}
+        <FeedItemDetail
+          type="opinion"
+                    item={selectedOpinion}
           onBack={onCloseOpinionDetail}
           visibilityRootRef={visibilityRootRef}
         />
@@ -321,9 +320,10 @@ export default function ForumDetailView({
   if (selectedNewsPost && selectedNews) {
     return (
       <PostProfileProvider onOpenProfile={resolvedOpenProfile}>
-        <PostDetailPanel
+        <FeedItemDetail
           title={selectedNews.title}
-          post={selectedNewsPost}
+          type="post"
+                    item={selectedNewsPost}
           onBack={() => setSelectedNewsPostId(null)}
           visibilityRootRef={visibilityRootRef}
         />
@@ -356,8 +356,9 @@ export default function ForumDetailView({
           {isRestrictedNews ? (
             <p className={styles.accessNotice}>Solo miembros del foro pueden interactuar.</p>
           ) : (
-            <PostList
-              posts={selectedNews.posts}
+            <FeedList
+              type="post"
+              items={selectedNews.posts}
               onSelect={(post) => setSelectedNewsPostId(post.id)}
               onReportToForum={(post) =>
                 reportForumContent({ forumId: forum.id, contentId: post.id, contentType: "noticia" })
@@ -396,8 +397,9 @@ export default function ForumDetailView({
             <p className={styles.accessNotice}>Solo miembros del foro pueden interactuar.</p>
           ) : (
             <OpinionProfileProvider onOpenProfile={resolvedOpenProfile}>
-              <OpinionList
-                opinions={selectedOpinionItem.opinions}
+              <FeedList
+                type="opinion"
+                items={selectedOpinionItem.opinions}
                 onSelect={onSelectOpinion}
                 onReportToForum={(opinion) =>
                   reportForumContent({ forumId: forum.id, contentId: opinion.id, contentType: "opinion" })
@@ -434,8 +436,9 @@ export default function ForumDetailView({
         </header>
         <div className={styles.newsDetailPosts}>
           <OpinionProfileProvider onOpenProfile={resolvedOpenProfile}>
-            <OpinionList
-              opinions={selectedCommunicationItem.opinions}
+            <FeedList
+              type="opinion"
+                items={selectedCommunicationItem.opinions}
               onSelect={onSelectOpinion}
               onReportToForum={(opinion) =>
                 reportForumContent({ forumId: forum.id, contentId: opinion.id, contentType: "opinion" })

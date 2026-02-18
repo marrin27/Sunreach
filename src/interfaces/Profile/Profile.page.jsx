@@ -13,7 +13,7 @@ import styles from "./Profile.module.css";
 import shared from "../../shared/styles/PageScaffold.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import { Post } from "../../components/Post";
-import { PostDetailPanel } from "../../components/PostDetailPanel";
+import { FeedItemDetail } from "../../components/FeedItemDetail";
 import { PostMediaViewer } from "../../components/PostMediaViewer";
 import AsideSearch from "../../components/AsideSearch";
 import TagChip from "../../components/TagChip";
@@ -24,8 +24,7 @@ import EntityEditorModal from "../../components/EntityEditorModal";
 import editorContentStyles from "../../shared/styles/EntityEditorPatterns.module.css";
 import modalStyles from "../../shared/styles/ModalEditor.module.css";
 import { TabsNav } from "../../components/TabsNav";
-import { OpinionList } from "../../components/OpinionList";
-import { OpinionDetailPanel } from "../../components/OpinionDetailPanel";
+import { FeedList } from "../../components/FeedList";
 import tagChipStyles from "../../shared/styles/TagList.module.css";
 import ConfirmationDialog from "../../components/ConfirmationDialog";
 import { formatNumber } from "../../shared/utils/date";
@@ -1314,9 +1313,10 @@ useEffect(() => {
                * vistas, manteniendo la consistencia en la lectura de comentarios.
                */}
               {selectedPost && activeTab === "posts" ? (
-                <PostDetailPanel
+                <FeedItemDetail
                   className={styles.timelineDetail}
-                  post={selectedPost}
+                  type="post"
+                    item={selectedPost}
                   onBack={handleClosePostDetail}
                   backButtonAriaLabel="Volver al perfil"
                   onEditPost={handleEditPost}
@@ -1325,8 +1325,9 @@ useEffect(() => {
                   autoFocusComposer={detailConversationMode === "discursion"}
                 />
               ) : selectedOpinion && activeTab === "opiniones" ? (
-                <OpinionDetailPanel
-                  opinion={selectedOpinion}
+                <FeedItemDetail
+                  type="opinion"
+                    item={selectedOpinion}
                   onBack={handleCloseOpinionDetail}
                   visibilityRootRef={scrollContainerRef}
                 />
@@ -1588,7 +1589,8 @@ useEffect(() => {
                           timelineEntries.map((entry) => (
                             <Post
                               key={entry.id}
-                              post={entry}
+                              type="post"
+                    item={entry}
                               onOpenDiscussion={handleOpenDiscussionShortcut}
                               onEditPost={handleEditPost}
                             />
@@ -1607,8 +1609,9 @@ useEffect(() => {
                         aria-label="Opiniones del perfil"
                       >
                         {profileOpinions.length > 0 ? (
-                          <OpinionList
-                            opinions={profileOpinions}
+                          <FeedList
+                            type="opinion"
+                items={profileOpinions}
                           />
                         ) : (
                           <div className={styles.emptyMessage}>
@@ -2012,7 +2015,8 @@ useEffect(() => {
       ) : null}
       {profileMediaViewer && profileViewerPost ? (
         <PostMediaViewer
-          post={profileViewerPost}
+          type="post"
+                    item={profileViewerPost}
           mediaItems={profileViewerMediaItems}
           activeIndex={0}
           showComments={false}

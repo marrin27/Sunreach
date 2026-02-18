@@ -11,8 +11,8 @@ import layoutStyles from "../../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./SearchResults.module.css";
 import { searchResultDataset, searchResultTabs } from "./SearchResults.data";
-import { PostList } from "../../../components/PostList";
-import { PostDetailPanel } from "../../../components/PostDetailPanel";
+import { FeedList } from "../../../components/FeedList";
+import { FeedItemDetail } from "../../../components/FeedItemDetail";
 import { NavigationSidebar } from "../../../components/NavigationSidebar";
 import { TabsNav } from "../../../components/TabsNav";
 import IconButton from "../../../components/IconButton";
@@ -327,8 +327,9 @@ export default function SearchResultsView() {
   ref={resultsScrollRef}
 >
   {selectedPost ? (
-    <PostDetailPanel
-      post={selectedPost}
+    <FeedItemDetail
+      type="post"
+                    item={selectedPost}
       className={styles.resultsDetailPanel}
       onBack={handleClosePostDetail}
       backButtonAriaLabel="Volver a los resultados"
@@ -457,8 +458,9 @@ export default function SearchResultsView() {
         {activeResultSet.posts.length > 0 ? (
           <section aria-label="Publicaciones relacionadas">
             <h2 className={styles.sectionTitle}>Publicaciones</h2>
-            <PostList
-              posts={activeResultSet.posts}
+            <FeedList
+              type="post"
+              items={activeResultSet.posts}
               showEmptyState={false}
               onOpenDiscussion={handleOpenDiscussionShortcut}
               onEditPost={handleEditPost}

@@ -10,7 +10,7 @@ import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./Listas.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
-import { PostDetailPanel } from "../../components/PostDetailPanel";
+import { FeedItemDetail } from "../../components/FeedItemDetail";
 import AsideSearch from "../../components/AsideSearch";
 import { TrendPanel } from "../../components/TrendPanel";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
@@ -717,8 +717,9 @@ export default function ListasPage() {
               // ============================
               <section className={styles.addNewsMain} aria-label="Añadir noticias a una lista">
                 {selectedAddNewsPost ? (
-                  <PostDetailPanel
-                    post={selectedAddNewsPost}
+                  <FeedItemDetail
+                    type="post"
+                    item={selectedAddNewsPost}
                     onBack={handleCloseAddNewsPostDetail}
                     backButtonAriaLabel="Volver a los resultados"
                     onEditPost={handleEditPost}
@@ -742,9 +743,10 @@ export default function ListasPage() {
                 <div className={styles.listsColumn}>
                   <div className={scrollAreaClassName}>
                     {selectedPost ? (
-                      <PostDetailPanel
+                      <FeedItemDetail
                         className={styles.postDetailPanel}
-                        post={selectedPost}
+                        type="post"
+                    item={selectedPost}
                         onBack={handleClosePostDetail}
                         backButtonAriaLabel="Volver a la lista"
                         onEditPost={handleEditPost}

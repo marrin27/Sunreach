@@ -12,8 +12,8 @@ import styles from "./TrendDetail.module.css";
 import { NavigationSidebar } from "../../../components/NavigationSidebar";
 import FeaturedSourcesPanel from "../../../components/FeaturedSourcesPanel";
 import { TabsNav } from "../../../components/TabsNav";
-import { PostList } from "../../../components/PostList";
-import { PostDetailPanel } from "../../../components/PostDetailPanel";
+import { FeedList } from "../../../components/FeedList";
+import { FeedItemDetail } from "../../../components/FeedItemDetail";
 import IconButton from "../../../components/IconButton";
 import {
   communityVoices,
@@ -374,8 +374,9 @@ export default function TrendDetailPage({
                       </header>
 
                       <div className={styles.postsBody}>
-                        <PostList
-                          posts={orderedPosts}
+                        <FeedList
+                          type="post"
+              items={orderedPosts}
                           showEmptyState={false}
                           onOpenDiscussion={handleOpenDiscussionShortcut}
                           onEditPost={handleEditPost}
@@ -386,12 +387,13 @@ export default function TrendDetailPage({
                 </div>
               </section>
             ) : (
-              <PostDetailPanel
+              <FeedItemDetail
                 /*
                  * Cuando se abre una publicación sustituimos completamente la columna
                  * principal para replicar la experiencia de Inicio al leer un post.
                  */
-                post={selectedPost}
+                type="post"
+                    item={selectedPost}
                 title="Noticia"
                 onBack={handleClosePostDetail}
                 backButtonAriaLabel="Volver a la conversación de la tendencia"
