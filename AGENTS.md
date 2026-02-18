@@ -405,3 +405,18 @@ No es un problema de React, layout ni datos.
 
 > **La composición es una herramienta quirúrgica, no decorativa.  
 > Cada `contain` o `transform` debe tener una razón técnica clara y documentada.**
+
+---
+
+# 15. Prevención de Prop Drilling (Nuevo)
+
+Para evitar regresiones en nuevas vistas/componentes/interfaces, se establece como regla global:
+
+- **Evitar pasar props en cadena** (abuelo → padre → hijo → nieto) cuando el dato o acción no sea exclusivo del nivel intermedio.
+- Si un dato o handler se consume en múltiples ramas o a más de un nivel de profundidad, moverlo a **Context/Provider** en `shared/contexts`.
+- Los componentes intermedios no deben reenviar callbacks que no usan directamente; en su lugar, el consumidor final debe leer desde contexto.
+- Mantener **compatibilidad progresiva**: en refactors, permitir fallback por props solo durante transición, priorizando contexto en nuevas implementaciones.
+- Al crear nuevas interfaces, definir desde el inicio su capa de estado compartido con Provider local de vista (o contexto compartido en `shared/`) si existen acciones transversales.
+- Antes de cerrar una tarea, revisar explícitamente rutas largas de props en componentes clave (listas, paneles de detalle, modales y sidebars).
+
+Objetivo: evitar acoplamiento innecesario, simplificar mantenimiento y prevenir reintroducción de prop drilling.
