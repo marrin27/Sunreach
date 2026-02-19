@@ -2,6 +2,7 @@
    Post card layout
    ======================================== */
 .postCard {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -37,26 +38,12 @@
    Author avatar
    ======================================== */
 .avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  overflow: hidden;
-  background-color: var(--avatar-color, #2563eb);
+  composes: avatar from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
-.postCardCompact .avatar {
-  width: 44px;
-  height: 44px;
-}
 
 .avatarButton {
-  border: none;
-  padding: 0;
-  background: none;
-  cursor: pointer;
+  composes: avatarButton from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .avatarButton:focus-visible {
@@ -65,48 +52,31 @@
 }
 
 .avatarImage {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  composes: avatarImage from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .avatarInitials {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  font-size: 1rem;
-  font-weight: 700;
-  color: #fff;
-  text-transform: uppercase;
+  composes: avatarInitials from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
-.postCardCompact .avatarInitials {
-  font-size: 0.92rem;
-}
 
 /* ========================================
    Post content structure
    ======================================== */
 .postContent {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  composes: compactContent from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
-.postCardCompact .postContent {
-  gap: 4px;
-}
 
 .reputationRow {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  line-height: 1.2;
+  /* Debe comportarse como metadata secundaria: hereda tamaño/color de .metaRowSecondary */
+  font-size: inherit;
+  color: inherit;
+  font-weight: 500;
+  line-height: 1.25;
   border: none;
   padding: 0;
   background: none;
@@ -129,11 +99,13 @@
 }
 
 .reputationIcon {
-  font-size: 1rem;
+  /* Icono un pelín más pequeño para no “inflar” la fila */
+  font-size: 0.9em;
 }
 
 .reputationLabel {
-  font-weight: 600;
+  /* Reduce el peso visual del label dentro de metadata */
+  font-weight: 500;
 }
 
 .reputationTime {
@@ -158,41 +130,117 @@
 }
 
 .postHeader {
+  composes: compactHeader from "../../shared/styles/PostOpinionHeaderBody.module.css";
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.postHeaderMain {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: 0.95rem;
-}
-
-.postCardCompact .postHeader {
-  gap: 10px;
-  font-size: 0.9rem;
+  flex: 1;
 }
 
 .postMetaRow {
   display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: nowrap;
   gap: 8px;
+  position: relative;
 }
 
-.postMetaRowSecondary {
+.metaRowPrimary {
+  composes: metaRowPrimary from "../feeds/feedCard/FeedItemCard.module.css";
+}
+
+.postMenuWrapper {
+  width: 32px;
+  height: 32px;
+}
+
+
+.postMenuButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.postMenuButton:hover {
+  background: rgba(15, 23, 42, 0.06);
+}
+
+
+.postMenuButton:hover {
+  background-color: rgba(15, 23, 42, 0.06);
+}
+
+.postMenuButton:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 2px;
+}
+
+.postContextMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 220px;
+  background-color: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+  overflow: hidden;
+}
+
+
+.postContextMenuItem {
+  width: 100%;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
   gap: 10px;
-  font-size: 0.85rem;
-  color: var(--muted-text, #657786);
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  text-align: left;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+
+.postContextMenuItem:hover {
+  background: rgba(15, 23, 42, 0.06);
+}
+
+.postContextMenuItem:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.28);
+  outline-offset: -3px;
+}
+
+.postContextMenuDivider {
+  height: 1px;
+  background-color: rgba(15, 23, 42, 0.12);
+  margin: 6px 0;
+}
+.metaRowSecondary {
+  composes: metaRowSecondary from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .postCardCompact .postMetaRow {
   gap: 6px;
 }
 
-.postCardCompact .postMetaRowSecondary {
-  gap: 8px;
-  font-size: 0.82rem;
-}
 
 .authorButton {
   display: inline-flex;
@@ -222,30 +270,32 @@
 
 
 .displayName {
-  color: #0f172a;
-  font-weight: 700;
+  composes: displayName from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
-.handle,
+
+.handle {
+  composes: handle from "../feeds/feedCard/FeedItemCard.module.css";
+}
+
 .time {
-  color: var(--muted-text, #657786);
+  composes: time from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .pageCount {
-  font-weight: 500;
-  color: var(--muted-text, #657786);
+  color: inherit;
+  font: inherit;
 }
 
 
 .postText {
-  color: #0f172a;
-  line-height: 1.58;
+  composes: bodyText from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
-.postCardCompact .postText {
-  font-size: 0.95rem;
-  line-height: 1.5;
+.postTextCompact {
+  composes: compactText from "../../shared/styles/PostOpinionHeaderBody.module.css";
 }
+
 
 .postMedia {
   position: relative;
@@ -277,19 +327,15 @@
 }
 
 .mediaGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
-  gap: 4px;
-  height: 100%;
+  composes: mediaGrid from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .mediaGridCount2 {
-  grid-template-rows: 1fr;
+  composes: mediaGridCount2 from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .mediaGridCount3 {
-  grid-template-rows: repeat(2, minmax(0, 1fr));
+  composes: mediaGridCount3 from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .mediaGridCount3 .mediaGridItem:last-child {
@@ -297,19 +343,15 @@
 }
 
 .mediaGridCount4 {
-  grid-template-rows: repeat(2, minmax(0, 1fr));
+  composes: mediaGridCount4 from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .mediaGridItem {
-  position: relative;
-  overflow: hidden;
-  border-radius: 12px;
-  background-color: #fff;
+  composes: mediaGridItem from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .mediaGridButton {
-  height: 100%;
-  width: 100%;
+  composes: mediaGridButton from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .mediaGridItem img {
@@ -332,11 +374,7 @@
 }
 
 .singleMedia {
-  width: 100%;
-  height: 100%;
-  border-radius: 12px;
-  overflow: hidden;
-  background-color: #000;
+  composes: singleMedia from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .singleMedia img {
@@ -505,21 +543,11 @@
    Link previews
    ======================================== */
 .linkPreviewList {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  composes: linkPreviewList from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .linkPreviewCard {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--border-color, #e5e7eb);
-  border-radius: 16px;
-  overflow: hidden;
-  text-decoration: none;
-  color: inherit;
-  background-color: #fff;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  composes: linkPreviewCard from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .linkPreviewCard:hover {
@@ -532,10 +560,7 @@
 }
 
 .linkPreviewMedia {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background-color: #f1f5f9;
-  overflow: hidden;
+  composes: linkPreviewMedia from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .linkPreviewMedia img {
@@ -546,24 +571,15 @@
 }
 
 .linkPreviewContent {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 12px 14px;
+  composes: linkPreviewContent from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .linkPreviewDomain {
-  font-size: 0.78rem;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  color: var(--muted-text, #64748b);
-  font-weight: 600;
+  composes: linkPreviewDomain from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .linkPreviewTitle {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #0f172a;
+  composes: linkPreviewTitle from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .postCardCompact .linkPreviewContent {
@@ -608,4 +624,20 @@
 .postTimestampMetric {
   color: #0f172a;
   font-weight: 500;
+}
+
+
+.postContextMenu :global(.menuIcon) {
+  width: 18px;
+  text-align: center;
+}
+
+.postContextMenuItem:active {
+  background: rgba(15, 23, 42, 0.09);
+}
+
+.postContextMenuItem :global(i) {
+  width: 18px;
+  display: inline-flex;
+  justify-content: center;
 }

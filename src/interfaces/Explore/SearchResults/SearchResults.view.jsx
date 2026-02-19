@@ -1,7 +1,6 @@
 import {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -22,10 +21,22 @@ import { communityVoices } from "../../../shared/data/explore";
 import { getInitials } from "../../../shared/utils/trends";
 import { LIMITS } from "../../../shared/config/constants";
 import {
-  CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
 } from "../../../shared/data/profiles";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
+import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
+import useProfileNavigation from "../../../shared/hooks/useProfileNavigation";
+import useRememberState from "../../../shared/hooks/useRememberState";
+import useDetailSelection from "../../../shared/hooks/useDetailSelection";
+import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
+import { useAppShell } from "../../../shared/contexts/AppShellContext";
+import { SidebarActionsProvider } from "../../../shared/contexts/SidebarActionsContext";
+import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
+import { useExploreSearchContext } from "../../../shared/contexts/ExploreSearchContext";
+import { PostProfileProvider } from "../../../shared/contexts/PostProfileContext";
+import useQueryHydration from "../../../shared/hooks/useQueryHydration";
+import useViewNavigationActions from "../../../shared/hooks/useViewNavigationActions";
+import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
@@ -42,36 +53,59 @@ const buildSearchSegments = (value = "") =>
  * Mantiene la misma estructura de tres columnas y reutiliza el aside editorial
  * existente, simulando la disposición observada en la captura de referencia.
  */
-export default function SearchResultsView({
-  activeSection,
-  searchValue,
-  submittedQuery,
-  initialActiveTab = "top",
-  initialScrollTop = 0,
-  initialSelectedPostId = null,
-  initialSearchQuery = "",
-  onRememberState,
-  onSearchValueChange,
-  onSubmitSearch,
-  onBack,
-  onNavigateSection,
-  onLogout,
-  onRequestAddNews,
-  onOpenProfile,
-}) {
+export default function SearchResultsView() {
+  const {
+    searchValue,
+    submittedQuery,
+    onSearchValueChange,
+    onSubmitSearch,
+    onBack,
+  } = useExploreSearchContext();
+  const viewStateScope = useViewStateScope();
+  const resolvedInitialActiveTab =
+    viewStateScope?.initialActiveTab ?? "top";
+  const resolvedInitialScrollTop =
+    viewStateScope?.initialScrollTop ?? 0;
+  const resolvedInitialSelectedPostId =
+    viewStateScope?.initialSelectedPostId ?? null;
+  const resolvedInitialSearchQuery =
+    viewStateScope?.initialSearchQuery ?? "";
+  const resolvedRememberState =
+    viewStateScope?.onRememberState;
+  const {
+    onNavigateSection,
+    onLogout,
+    onRequestAddNews,
+    onOpenProfile,
+  } = useAppShell();
   // Controla qué pestaña de resultados está activa (Top, Recientes o Personas).
-  const [activeTab, setActiveTab] = useState(initialActiveTab);
+  const [activeTab, setActiveTab] = useState(resolvedInitialActiveTab);
   // Referencia al contenedor desplazable para recordar la posición actual del listado.
   const resultsScrollRef = useRef(null);
   const contentRegionRef = useRef(null);
   const asideRef = useRef(null);
-  const latestScrollTopRef = useRef(initialScrollTop ?? 0);
-  // Identificador de la publicación que se está consultando en detalle.
-  const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
-  const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
-  const restoredQueryRef = useRef(initialSearchQuery || null);
-  const initialStateAppliedRef = useRef(false);
-  const didRememberRef = useRef(false);
+  const {
+    selectedId: selectedPostId,
+    setSelectedId: setSelectedPostId,
+    detailConversationMode,
+    openDetail,
+    openDiscussion,
+    closeDetail,
+  } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedPostId });
+  const { registerInteractionHandlers } = usePostInteraction();
+
+  const { rememberState: rememberSearchHook, didRememberRef, latestScrollTopRef } = useScrollRestore({
+    scrollContainerRef: resultsScrollRef,
+    initialScrollTop: resolvedInitialScrollTop,
+    isDetailOpen: !!selectedPostId,
+  });
+  const {
+    hydrateOncePerEntity,
+    shouldSkipSubmittedReset,
+  } = useQueryHydration({
+    entityId: resolvedInitialSearchQuery || "search-results",
+    restoredQuery: resolvedInitialSearchQuery,
+  });
   const searchSegments = useMemo(
     () => buildSearchSegments(searchValue),
     [searchValue]
@@ -115,62 +149,48 @@ export default function SearchResultsView({
 
   // Siempre que cambie el texto confirmado volvemos a la pestaña principal.
   useEffect(() => {
-    if (!initialStateAppliedRef.current && restoredQueryRef.current === submittedQuery) {
-      initialStateAppliedRef.current = true;
-      restoredQueryRef.current = null;
+    if (shouldSkipSubmittedReset(submittedQuery)) {
       return;
     }
 
     setActiveTab("top");
     setSelectedPostId(null);
-  }, [submittedQuery]);
+  }, [setSelectedPostId, shouldSkipSubmittedReset, submittedQuery]);
 
   useEffect(() => {
-    if (initialStateAppliedRef.current) {
-      return;
-    }
+    hydrateOncePerEntity(() => {
+      setActiveTab(resolvedInitialActiveTab);
+      setSelectedPostId(resolvedInitialSelectedPostId);
+      latestScrollTopRef.current = resolvedInitialScrollTop ?? 0;
+    });
+  }, [
+    hydrateOncePerEntity,
+    resolvedInitialActiveTab,
+    resolvedInitialScrollTop,
+    resolvedInitialSelectedPostId,
+    latestScrollTopRef,
+    setSelectedPostId,
+  ]);
 
-    setActiveTab(initialActiveTab);
-    setSelectedPostId(initialSelectedPostId);
-    latestScrollTopRef.current = initialScrollTop ?? 0;
-    initialStateAppliedRef.current = true;
-  }, [initialActiveTab, initialScrollTop, initialSelectedPostId]);
-
-  const rememberSearchState = useCallback(
-    (overrides = {}, options = {}) => {
-      const node = resultsScrollRef.current;
-      const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
-      const snapshot = {
-        activeTab,
-        scrollTop: currentScrollTop,
-        selectedPostId,
-        searchQuery: submittedQuery,
-        ...overrides,
-      };
-
-      latestScrollTopRef.current = currentScrollTop;
-      if (options.markRemembered) {
-        didRememberRef.current = true;
-      }
-      onRememberState?.(snapshot);
-      return snapshot;
-    },
-    [activeTab, onRememberState, selectedPostId, submittedQuery]
-  );
+  const { remember: rememberSearchState } = useRememberState({
+    rememberState: rememberSearchHook,
+    didRememberRef,
+    onRememberState: resolvedRememberState,
+    getBasePayload: () => ({
+      activeTab,
+      selectedPostId,
+      searchQuery: submittedQuery,
+    }),
+  });
 
   useEffect(() => {
     rememberSearchState();
   }, [rememberSearchState]);
 
-  useEffect(() => {
-    return () => {
-      if (didRememberRef.current) {
-        return;
-      }
-
-      rememberSearchState();
-    };
-  }, [rememberSearchState]);
+  usePersistOnUnmount({
+    didRememberRef,
+    persist: rememberSearchState,
+  });
 
   useEffect(() => {
     if (!selectedPostId) {
@@ -186,56 +206,9 @@ export default function SearchResultsView({
     if (!stillExists) {
       setSelectedPostId(null);
     }
-  }, [selectedPostId, activeTab]);
+  }, [activeTab, selectedPostId, setSelectedPostId]);
 
-  useEffect(() => {
-    if (selectedPost) {
-      return undefined;
-    }
-
-    const node = resultsScrollRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    // Guardamos la posición de scroll visible para restaurarla tras cerrar el detalle.
-    const handleScroll = () => {
-      latestScrollTopRef.current = node.scrollTop;
-    };
-
-    node.addEventListener("scroll", handleScroll, { passive: true });
-    latestScrollTopRef.current = node.scrollTop;
-
-    return () => {
-      node.removeEventListener("scroll", handleScroll);
-    };
-  }, [selectedPost]);
-
-  useLayoutEffect(() => {
-    if (selectedPost) {
-      return undefined;
-    }
-
-    const node = resultsScrollRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    const targetScrollTop = latestScrollTopRef.current ?? 0;
-    const currentScrollTop = node.scrollTop ?? 0;
-
-    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
-      return undefined;
-    }
-
-    // Reaplicar el scroll en un efecto de layout evita saltos al volver del detalle.
-    const previousBehavior = node.style.scrollBehavior;
-    node.style.scrollBehavior = "auto";
-    node.scrollTop = targetScrollTop;
-    node.style.scrollBehavior = previousBehavior;
-
-    return undefined;
-  }, [selectedPost]);
+  // useScrollRestore observes and restores the scroll; no manual listeners needed here.
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -246,61 +219,50 @@ export default function SearchResultsView({
     setActiveTab(tabId);
   };
 
-  const handleProfileOpen = useCallback(
-    (profileData) => {
-      if (typeof onOpenProfile !== "function" || !profileData) {
-        return;
-      }
+  const handleProfileOpen = useProfileNavigation({
+    onOpenProfile,
+    rememberState: rememberSearchState,
+    originView: "explore-search",
+    originSection: "Explorar",
+    markRememberedRef: didRememberRef,
+  });
 
-      const snapshot = rememberSearchState();
-      didRememberRef.current = true;
-      onOpenProfile(profileData, {
-        originView: "explore-search",
-        originSection: "Explorar",
-        stateSnapshot: snapshot,
-        searchQuery: submittedQuery,
-      });
-    },
-    [onOpenProfile, rememberSearchState, submittedQuery]
-  );
-
-  const handleNavigate = (label) => {
-    if (label === "Perfil") {
-      const currentProfile = getProfileByHandle(CURRENT_PROFILE_HANDLE);
-      handleProfileOpen(currentProfile);
-      return;
-    }
-
-    rememberSearchState();
-    didRememberRef.current = true;
-    onNavigateSection?.(label);
-  };
-
-  const handleLogout = () => {
-    onLogout?.();
-  };
-
-  const handleAddNews = () => {
-    const snapshot = rememberSearchState();
-    didRememberRef.current = true;
-    onRequestAddNews?.({
-      originView: "explore",
-      originSection: "Explorar",
-      stateSnapshot: snapshot,
+  const {
+    handleNavigate,
+    handleAddNews,
+    handleLogout,
+  } = useViewNavigationActions({
+    rememberState: rememberSearchState,
+    didRememberRef,
+    onNavigateSection,
+    onRequestAddNews,
+    onLogout,
+    originView: "explore",
+    originSection: "Explorar",
+    markRememberOnLogout: false,
+    getAddNewsPayload: () => ({
       searchQuery: submittedQuery,
-    });
-  };
+    }),
+  });
 
-  const handleSelectPost = (post) => {
+  const handleSelectPost = useCallback((post) => {
     if (!post) {
       return;
     }
 
     // Congelamos la posición actual antes de mostrar el panel de detalle.
     rememberSearchState();
-    setSelectedPostId(post.id);
-    setDetailConversationMode("comentarios");
-  };
+    openDetail(post.id);
+  }, [openDetail, rememberSearchState]);
+
+  useEffect(() => {
+    return registerInteractionHandlers({
+      openPostDetail: (post) => {
+        if (!post?.id) return;
+        handleSelectPost(post);
+      },
+    });
+  }, [handleSelectPost, registerInteractionHandlers]);
 
   const handleOpenDiscussionShortcut = (post) => {
     if (!post) {
@@ -308,8 +270,7 @@ export default function SearchResultsView({
     }
 
     rememberSearchState();
-    setSelectedPostId(post.id);
-    setDetailConversationMode("discursion");
+    openDiscussion(post.id);
   };
 
   const handleEditPost = (post) => {
@@ -329,8 +290,7 @@ export default function SearchResultsView({
   };
 
   const handleClosePostDetail = () => {
-    setSelectedPostId(null);
-    setDetailConversationMode("comentarios");
+    closeDetail();
   };
 
   const resultsScrollClassName = [styles.resultsScrollArea];
@@ -339,14 +299,18 @@ export default function SearchResultsView({
   }
 
   return (
-    <div className={`${layoutStyles.page} ${exploreStyles.explorePage}`}>
+    <SidebarActionsProvider
+      value={{
+        onNavigate: handleNavigate,
+        onAddNews: handleAddNews,
+        onLogout: handleLogout,
+      }}
+    >
+      <PostProfileProvider onOpenProfile={handleProfileOpen}>
+      <div className={`${layoutStyles.page} ${exploreStyles.explorePage}`}>
       <div className={`${layoutStyles.layout} ${exploreStyles.exploreLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          activeSection={activeSection}
-          onNavigate={handleNavigate}
-          onAddNews={handleAddNews}
-          onLogout={handleLogout}
         />
 
         <div
@@ -369,7 +333,6 @@ export default function SearchResultsView({
       onBack={handleClosePostDetail}
       backButtonAriaLabel="Volver a los resultados"
       onEditPost={handleEditPost}
-      onOpenProfile={handleProfileOpen}
       visibilityRootRef={contentRegionRef}
       initialConversationMode={detailConversationMode}
       autoFocusComposer={detailConversationMode === "discursion"}
@@ -497,10 +460,8 @@ export default function SearchResultsView({
             <PostList
               posts={activeResultSet.posts}
               showEmptyState={false}
-              onSelect={handleSelectPost}
               onOpenDiscussion={handleOpenDiscussionShortcut}
               onEditPost={handleEditPost}
-              onOpenProfile={handleProfileOpen}
             />
           </section>
         ) : null}
@@ -560,7 +521,7 @@ export default function SearchResultsView({
           <aside
             ref={asideRef}
             className={`${threeColumnStyles.threeColumnAside} ${exploreStyles.rightRail}`.trim()}
-            aria-label="Comunidad"
+            aria-label="foro"
           >
             <div
               className={threeColumnStyles.threeColumnAsideInner}
@@ -588,6 +549,8 @@ export default function SearchResultsView({
           </aside>
         </div>
       </div>
-    </div>
+      </div>
+    </PostProfileProvider>
+    </SidebarActionsProvider>
   );
 }

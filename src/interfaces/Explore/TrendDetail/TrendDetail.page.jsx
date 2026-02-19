@@ -1,7 +1,6 @@
 import {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -34,6 +33,15 @@ import {
 } from "../../../shared/data/profiles";
 import { LIMITS } from "../../../shared/config/constants";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
+import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
+import useProfileNavigation from "../../../shared/hooks/useProfileNavigation";
+import useRememberState from "../../../shared/hooks/useRememberState";
+import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
+import useDetailSelection from "../../../shared/hooks/useDetailSelection";
+import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
+import { useAppShell } from "../../../shared/contexts/AppShellContext";
+import { SidebarActionsProvider } from "../../../shared/contexts/SidebarActionsContext";
+import { PostProfileProvider } from "../../../shared/contexts/PostProfileContext";
 
 // Tabs disponibles en la conversación del detalle de tendencia. Se mantienen en una
 // constante reutilizable para reflejar la misma estructura que los resultados de búsqueda.
@@ -51,23 +59,30 @@ const conversationTabs = [
  * mantiene todo el contexto editorial sin mezclarse con la portada de Inicio.
  */
 export default function TrendDetailPage({
-  activeSection,
   trendId,
-  onNavigateSection,
-  onLogout,
-  onRequestAddNews,
   onCloseTrend,
   initialSelectedPostId = null,
   initialScrollTop = 0,
   onRememberState,
-  onOpenProfile,
-  isProfileNavActive = false,
 }) {
+  const {
+    onNavigateSection,
+    onLogout,
+    onRequestAddNews,
+    onOpenProfile,
+  } = useAppShell();
   // Estado interno para alternar entre las pestañas "Top" y "Recientes".
   const [activeConversationTab, setActiveConversationTab] = useState("top");
   // Identificador de la publicación seleccionada para mostrarla con comentarios.
-  const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
-  const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
+  const {
+    selectedId: selectedPostId,
+    setSelectedId: setSelectedPostId,
+    detailConversationMode,
+    openDetail,
+    openDiscussion,
+    closeDetail,
+  } = useDetailSelection({ initialSelectedId: initialSelectedPostId });
+  const { registerInteractionHandlers } = usePostInteraction();
   // Referencia al compositor en línea del detalle para poder focalizarlo.
   const inlineComposerRef = useRef(null);
   const contentRegionRef = useRef(null);
@@ -76,14 +91,12 @@ export default function TrendDetailPage({
   const [isInlineComposerVisible, setInlineComposerVisible] = useState(true);
   // Contenedor desplazable cuya posición debemos recordar al abandonar el detalle.
   const scrollAreaRef = useRef(null);
-  const latestScrollTopRef = useRef(initialScrollTop);
-  const pendingInitialScrollTopRef = useRef(initialScrollTop ?? 0);
-  const didRestoreScrollRef = useRef(false);
-  const didRememberRef = useRef(false);
 
   useParallelAsideScroll({ asideRef, scrollContainerRef: contentRegionRef });
   const didHydrateSelectionRef = useRef(false);
   const lastTrendIdRef = useRef(null);
+  const didRestoreScrollRef = useRef(false);
+  const pendingInitialScrollTopRef = useRef(0);
 
   const trendContext = useMemo(
     () => findTrendById(exploreTimelines, trendId),
@@ -105,14 +118,28 @@ export default function TrendDetailPage({
     };
   }, [trendContext]);
 
-  const sinceLabel = getTrendSinceLabel(trendContext?.trend, trendContext?.index ?? 0);
-  const activityLabelParts = [sinceLabel, trendContext?.trend.activity].filter(Boolean);
-  const activityLabel = activityLabelParts.join(" · ");
-  const detailNarrative = buildTrendDetailNarrative(resolvedTrend);
+  // Recuperamos la publicación seleccionada para mostrarla con los comentarios expandidos.
   const trendPosts = useMemo(
     () => buildTrendPosts(resolvedTrend).slice(0, LIMITS.trendDetailMaxPosts),
     [resolvedTrend]
   );
+  
+  const selectedPost = useMemo(
+    () => trendPosts.find((post) => post.id === selectedPostId) ?? null,
+    [trendPosts, selectedPostId]
+  );
+
+  const { rememberState: rememberTrendHook, didRememberRef } = useScrollRestore({
+    scrollContainerRef: scrollAreaRef,
+    initialScrollTop,
+    isDetailOpen: !!selectedPost,
+  });
+
+  const sinceLabel = getTrendSinceLabel(trendContext?.trend, trendContext?.index ?? 0);
+  const activityLabelParts = [sinceLabel, trendContext?.trend.activity].filter(Boolean);
+  const activityLabel = activityLabelParts.join(" · ");
+  const detailNarrative = buildTrendDetailNarrative(resolvedTrend);
+
 
   // Reiniciamos el estado de pestañas y selección al cambiar de tendencia.
   useEffect(() => {
@@ -139,7 +166,7 @@ export default function TrendDetailPage({
 
     setSelectedPostId((current) => (current == null ? initialSelectedPostId : current));
     didHydrateSelectionRef.current = true;
-  }, [initialScrollTop, initialSelectedPostId, trendId]);
+  }, [initialScrollTop, initialSelectedPostId, setSelectedPostId, trendId]);
 
   // Ordenamos las publicaciones en función de la pestaña activa.
   const orderedPosts = useMemo(() => {
@@ -150,128 +177,34 @@ export default function TrendDetailPage({
     return trendPosts;
   }, [trendPosts, activeConversationTab]);
 
-  // Recuperamos la publicación seleccionada para mostrarla con los comentarios expandidos.
-  const selectedPost = useMemo(
-    () => trendPosts.find((post) => post.id === selectedPostId) ?? null,
-    [trendPosts, selectedPostId]
-  );
 
-  useEffect(() => {
-    if (didRestoreScrollRef.current) {
-      return;
-    }
-
-    const nextScrollTop = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
-    pendingInitialScrollTopRef.current = nextScrollTop;
-  }, [initialScrollTop]);
+  // initialScrollTop handled by useScrollRestore
 
   // Construye un snapshot reutilizable con la posición actual del listado.
-  const rememberTrendState = useCallback(
-    (overrides = {}) => {
-      const node = scrollAreaRef.current;
-      const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
-      const snapshot = {
-        scrollTop: currentScrollTop,
-        selectedPostId,
-        ...overrides,
-      };
-
-      latestScrollTopRef.current = currentScrollTop;
-      pendingInitialScrollTopRef.current = currentScrollTop;
-      onRememberState?.(snapshot);
-      return snapshot;
-    },
-    [onRememberState, selectedPostId]
-  );
+  const { remember: rememberTrendState } = useRememberState({
+    rememberState: rememberTrendHook,
+    didRememberRef,
+    onRememberState,
+    getBasePayload: () => ({
+      selectedPostId,
+    }),
+  });
 
   // Guarda la posición actual cuando el detalle se desmonta.
-  useEffect(() => {
-    return () => {
-      if (didRememberRef.current) {
-        return;
-      }
+  usePersistOnUnmount({
+    didRememberRef,
+    persist: rememberTrendState,
+  });
 
-      rememberTrendState();
-    };
-  }, [rememberTrendState]);
+  // useScrollRestore manages observing, restoring and persisting the scroll; no manual listeners required here.
 
-  // Sincroniza el listener de scroll únicamente cuando la cronología está visible.
-  useEffect(() => {
-    if (selectedPost) {
-      return undefined;
-    }
-
-    const node = scrollAreaRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    const handleScroll = () => {
-      latestScrollTopRef.current = node.scrollTop;
-    };
-
-    node.addEventListener("scroll", handleScroll, { passive: true });
-    const currentScrollTop = node.scrollTop ?? latestScrollTopRef.current ?? 0;
-    latestScrollTopRef.current = currentScrollTop;
-    pendingInitialScrollTopRef.current = currentScrollTop;
-
-    return () => {
-      node.removeEventListener("scroll", handleScroll);
-    };
-  }, [selectedPost]);
-
-  // Restaura la posición recordada al volver a mostrar la cronología.
-  useLayoutEffect(() => {
-    if (selectedPost) {
-      didRestoreScrollRef.current = false;
-      return undefined;
-    }
-
-    const node = scrollAreaRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    if (didRestoreScrollRef.current) {
-      return undefined;
-    }
-
-    const targetScrollTop = pendingInitialScrollTopRef.current ?? 0;
-    const currentScrollTop = node.scrollTop ?? 0;
-
-    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
-      latestScrollTopRef.current = currentScrollTop;
-      didRestoreScrollRef.current = true;
-      return undefined;
-    }
-
-    // Forzar la posición antes del repintado evita que el listado rebote al cerrar el detalle.
-    const previousBehavior = node.style.scrollBehavior;
-    node.style.scrollBehavior = "auto";
-    node.scrollTop = targetScrollTop;
-    node.style.scrollBehavior = previousBehavior;
-    latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
-    didRestoreScrollRef.current = true;
-
-    return undefined;
-  }, [selectedPost, trendId]);
-
-  const handleProfileOpen = useCallback(
-    (profileData) => {
-      if (typeof onOpenProfile !== "function" || !profileData) {
-        return;
-      }
-
-      const snapshot = rememberTrendState();
-      didRememberRef.current = true;
-      onOpenProfile(profileData, {
-        originView: `trend-${trendId}`,
-        originSection: "Explorar",
-        stateSnapshot: snapshot,
-      });
-    },
-    [onOpenProfile, rememberTrendState, trendId]
-  );
+  const handleProfileOpen = useProfileNavigation({
+    onOpenProfile,
+    rememberState: rememberTrendState,
+    originView: `trend-${trendId}`,
+    originSection: "Explorar",
+    markRememberedRef: didRememberRef,
+  });
 
   const handleNavigate = (label) => {
     if (label === "Perfil") {
@@ -308,18 +241,25 @@ export default function TrendDetailPage({
   };
 
   // Abre la publicación seleccionada dentro del propio detalle de tendencia.
-  const handleSelectPost = (post) => {
+  const handleSelectPost = useCallback((post) => {
     rememberTrendState();
     setInlineComposerVisible(true);
-    setSelectedPostId(post.id);
-    setDetailConversationMode("comentarios");
-  };
+    openDetail(post.id);
+  }, [openDetail, rememberTrendState]);
+
+  useEffect(() => {
+    return registerInteractionHandlers({
+      openPostDetail: (post) => {
+        if (!post?.id) return;
+        handleSelectPost(post);
+      },
+    });
+  }, [handleSelectPost, registerInteractionHandlers]);
 
   const handleOpenDiscussionShortcut = (post) => {
     rememberTrendState();
     setInlineComposerVisible(true);
-    setSelectedPostId(post.id);
-    setDetailConversationMode("discursion");
+    openDiscussion(post.id);
   };
 
   const handleEditPost = (post) => {
@@ -340,8 +280,7 @@ export default function TrendDetailPage({
   // Vuelve al listado de publicaciones ocultando los comentarios.
   const handleClosePostDetail = () => {
     setInlineComposerVisible(true);
-    setSelectedPostId(null);
-    setDetailConversationMode("comentarios");
+    closeDetail();
   };
 
   // Permite alternar entre la conversación principal y la vista por orden reciente.
@@ -355,16 +294,18 @@ export default function TrendDetailPage({
   };
 
   return (
-    <div className={`${layoutStyles.page} ${styles.detailPage}`}>
+    <SidebarActionsProvider
+      value={{
+        onNavigate: handleNavigate,
+        onAddNews: handleAddNews,
+        onLogout: handleLogout,
+      }}
+    >
+      <PostProfileProvider onOpenProfile={handleProfileOpen}>
+      <div className={`${layoutStyles.page} ${styles.detailPage}`}>
       <div className={`${layoutStyles.layout} ${styles.detailLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          activeSection={activeSection}
-          // Solo se resalta el botón de perfil cuando se consulta el perfil propio.
-          isProfileNavActive={isProfileNavActive}
-          onNavigate={handleNavigate}
-          onAddNews={handleAddNews}
-          onLogout={handleLogout}
         />
 
         <div
@@ -436,10 +377,8 @@ export default function TrendDetailPage({
                         <PostList
                           posts={orderedPosts}
                           showEmptyState={false}
-                          onSelect={handleSelectPost}
                           onOpenDiscussion={handleOpenDiscussionShortcut}
                           onEditPost={handleEditPost}
-                          onOpenProfile={handleProfileOpen}
                         />
                       </div>
                     </section>
@@ -459,7 +398,6 @@ export default function TrendDetailPage({
                 showReplyButton={!isInlineComposerVisible}
                 onReply={handleFocusInlineComposer}
                 onEditPost={handleEditPost}
-                onOpenProfile={handleProfileOpen}
                 postComponentProps={{
                   onOpenReply: handleFocusInlineComposer,
                   inlineComposerRef,
@@ -475,7 +413,7 @@ export default function TrendDetailPage({
           <aside
             ref={asideRef}
             className={`${threeColumnStyles.threeColumnAside} ${styles.rightRail}`.trim()}
-            aria-label="Comunidad"
+            aria-label="foro"
           >
             <div
               className={threeColumnStyles.threeColumnAsideInner}
@@ -503,6 +441,8 @@ export default function TrendDetailPage({
           </aside>
         </div>
       </div>
-    </div>
+      </div>
+    </PostProfileProvider>
+    </SidebarActionsProvider>
   );
 }

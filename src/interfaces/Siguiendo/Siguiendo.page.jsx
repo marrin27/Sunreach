@@ -1,7 +1,5 @@
 import {
-  useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -21,118 +19,50 @@ import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import { LIMITS } from "../../shared/config/constants";
 import { getProfileByHandle } from "../../shared/data/profiles";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
+import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
+import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
+import useRememberState from "../../shared/hooks/useRememberState";
+import useConfirmAction from "../../shared/hooks/useConfirmAction";
+import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
+import useTransientFeedback from "../../shared/hooks/useTransientFeedback";
+import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
+import { useAppShell } from "../../shared/contexts/AppShellContext";
+import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
+import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
 
-export default function SiguiendoPage({
-  activeSection,
-  onNavigateSection,
-  onLogout,
-  onRequestAddNews,
-  onOpenProfile,
-  onRememberState,
-  isProfileNavActive = false,
-  initialScrollTop = 0,
-  onSubmitGlobalSearch,
-}) {
+export default function SiguiendoPage() {
+  const {
+    onNavigateSection,
+    onLogout,
+    onRequestAddNews,
+    onOpenProfile,
+    onSubmitGlobalSearch,
+  } = useAppShell();
+  const viewStateScope = useViewStateScope();
+  const resolvedInitialScrollTop = viewStateScope?.initialScrollTop ?? 0;
+  const resolvedRememberState = viewStateScope?.onRememberState;
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
-  const latestScrollTopRef = useRef(initialScrollTop ?? 0);
-  const pendingScrollTopRef = useRef(initialScrollTop ?? 0);
-  const didRestoreScrollRef = useRef(false);
+  // Scroll refs are managed by `useScrollRestore` (see below)
+
   const didRememberRef = useRef(false);
-  // Temporizadores dedicados a los efectos visuales de los controles de cada
-  // perfil. Se limpian manualmente para evitar fugas al desmontar la vista.
-  const effectTimeoutsRef = useRef(new Map());
   // Tendencias prioritarias compartidas con la portada de Explorar.
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
+  // Use shared scroll restore hook
+  const { rememberState } = useScrollRestore({ scrollContainerRef, initialScrollTop: resolvedInitialScrollTop, isDetailOpen: false });
 
-  useLayoutEffect(() => {
-    const node = scrollContainerRef.current;
-    if (!node) {
-      return undefined;
-    }
+  const { remember: rememberFollowingState } = useRememberState({
+    rememberState,
+    didRememberRef,
+    onRememberState: resolvedRememberState,
+  });
 
-    if (didRestoreScrollRef.current) {
-      return undefined;
-    }
-
-    const targetScrollTop = pendingScrollTopRef.current ?? 0;
-    const currentScrollTop = node.scrollTop ?? 0;
-
-    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
-      latestScrollTopRef.current = currentScrollTop;
-      didRestoreScrollRef.current = true;
-      return undefined;
-    }
-
-    const previousBehavior = node.style.scrollBehavior;
-    node.style.scrollBehavior = "auto";
-    node.scrollTop = targetScrollTop;
-    node.style.scrollBehavior = previousBehavior;
-    latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
-    didRestoreScrollRef.current = true;
-
-    return undefined;
-  }, []);
-
-  useEffect(() => {
-    const node = scrollContainerRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    const handleScroll = () => {
-      const currentScrollTop = node.scrollTop ?? 0;
-      latestScrollTopRef.current = currentScrollTop;
-      pendingScrollTopRef.current = currentScrollTop;
-    };
-
-    node.addEventListener("scroll", handleScroll, { passive: true });
-    const currentScrollTop = node.scrollTop ?? pendingScrollTopRef.current ?? 0;
-    latestScrollTopRef.current = currentScrollTop;
-    pendingScrollTopRef.current = currentScrollTop;
-
-    return () => {
-      node.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (didRestoreScrollRef.current) {
-      return;
-    }
-
-    const nextScrollTop = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
-    pendingScrollTopRef.current = nextScrollTop;
-  }, [initialScrollTop]);
-
-  const rememberFollowingState = useCallback(
-    (overrides = {}) => {
-      const node = scrollContainerRef.current;
-      const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
-      const snapshot = {
-        scrollTop: currentScrollTop,
-        ...overrides,
-      };
-
-      latestScrollTopRef.current = currentScrollTop;
-      pendingScrollTopRef.current = currentScrollTop;
-      onRememberState?.(snapshot);
-      return snapshot;
-    },
-    [onRememberState]
-  );
-
-  useEffect(() => {
-    return () => {
-      if (didRememberRef.current) {
-        return;
-      }
-
-      rememberFollowingState();
-    };
-  }, [rememberFollowingState]);
+  usePersistOnUnmount({
+    didRememberRef,
+    persist: rememberFollowingState,
+  });
 
   const [profilePreferences, setProfilePreferences] = useState(() => {
     const initial = {};
@@ -144,14 +74,6 @@ export default function SiguiendoPage({
     });
     return initial;
   });
-  // Registro en memoria de qué perfiles deben animar su fila o controles tras
-  // un cambio de estado reciente (seguir/notificaciones).
-  const [visualFeedback, setVisualFeedback] = useState({});
-  // Identificador del perfil para el que se está solicitando confirmación al
-  // dejar de seguirlo. Mantener solo el id evita desincronizaciones si cambian
-  // otros datos del perfil mientras el modal está abierto.
-  const [pendingUnfollowId, setPendingUnfollowId] = useState(null);
-
   const profileDefaults = useMemo(() => {
     const defaults = new Map();
     FOLLOWING_PROFILES.forEach((profile) => {
@@ -187,6 +109,23 @@ export default function SiguiendoPage({
   );
   const canFollowMore = followingCount < LIMITS.followingMaxProfiles;
   const [showFollowLimitNotice, setShowFollowLimitNotice] = useState(false);
+  const { hasFeedback, triggerFeedback } = useTransientFeedback({ durationMs: 700 });
+
+  const {
+    pendingValue: pendingUnfollowId,
+    isOpen: isUnfollowConfirmOpen,
+    requestConfirm: requestUnfollowConfirm,
+    cancelConfirm: cancelUnfollowConfirm,
+    confirmAction: confirmUnfollow,
+  } = useConfirmAction({
+    onConfirm: (profileId) => {
+      if (!profileId) {
+        return;
+      }
+
+      updateFollowingState(profileId, false);
+    },
+  });
 
   // Perfil completo asociado al id pendiente de confirmación. Se recalcula al
   // cambiar la lista para que el modal muestre datos actualizados.
@@ -195,37 +134,21 @@ export default function SiguiendoPage({
     [pendingUnfollowId, profiles]
   );
 
-  const handleNavigate = (section) => {
-    rememberFollowingState();
-    didRememberRef.current = true;
-    onNavigateSection?.(section);
-  };
-
-  const handleAddNews = () => {
-    const snapshot = rememberFollowingState();
-    didRememberRef.current = true;
-    onRequestAddNews?.({
-      originView: "following",
-      originSection: "Siguiendo",
-      stateSnapshot: snapshot,
-    });
-  };
-
-  const handleLogout = () => {
-    didRememberRef.current = true;
-    onLogout?.();
-  };
-
-  // Propaga el término buscado hacia la navegación central para abrir Explorar.
-  const handleAsideSearchSubmit = (query) => {
-    const snapshot = rememberFollowingState();
-    didRememberRef.current = true;
-    onSubmitGlobalSearch?.(query, {
-      originView: "following",
-      originSection: "Siguiendo",
-      stateSnapshot: snapshot,
-    });
-  };
+  const {
+    handleNavigate,
+    handleAddNews,
+    handleLogout,
+    handleAsideSearchSubmit,
+  } = useViewNavigationActions({
+    rememberState: rememberFollowingState,
+    didRememberRef,
+    onNavigateSection,
+    onRequestAddNews,
+    onLogout,
+    onSubmitGlobalSearch,
+    originView: "following",
+    originSection: "Siguiendo",
+  });
 
   const handleToggleNotifications = (profileId) => {
     setProfilePreferences((previous) => {
@@ -243,7 +166,7 @@ export default function SiguiendoPage({
         },
       };
     });
-    triggerVisualFeedback(profileId, "notifications");
+    triggerFeedback(profileId, "notifications");
   };
 
   // Aplica el estado de seguimiento indicado conservando las preferencias de
@@ -268,7 +191,7 @@ export default function SiguiendoPage({
         },
       };
     });
-    triggerVisualFeedback(profileId, "following");
+    triggerFeedback(profileId, "following");
   };
 
   // Solicita confirmación si ya se seguía el perfil; en caso contrario activa
@@ -283,46 +206,29 @@ export default function SiguiendoPage({
     }
 
     if (isCurrentlyFollowing) {
-      setPendingUnfollowId(profileId);
+      requestUnfollowConfirm(profileId);
       return;
     }
 
     updateFollowingState(profileId, true);
   };
 
-  // Cancela el cuadro de confirmación y mantiene el estado original.
-  const handleCancelUnfollow = () => {
-    setPendingUnfollowId(null);
-  };
-
-  // Confirma la acción pendiente y aplica el cambio de estado solicitado.
-  const handleConfirmUnfollow = () => {
-    if (!pendingUnfollowId) {
-      return;
-    }
-
-    updateFollowingState(pendingUnfollowId, false);
-    setPendingUnfollowId(null);
-  };
+  const _openProfile = useProfileNavigation({
+    onOpenProfile,
+    rememberState: rememberFollowingState,
+    originView: "following",
+    originSection: "Siguiendo",
+    markRememberedRef: didRememberRef,
+  });
 
   const handleOpenProfile = (profile) => {
-    if (!profile) {
-      return;
-    }
-
+    if (!profile) return;
     const resolvedProfile = getProfileByHandle(profile.handle, profile) ?? profile;
-    const snapshot = rememberFollowingState();
-    didRememberRef.current = true;
-    onOpenProfile?.(
+    _openProfile(
       {
         id: resolvedProfile.id ?? resolvedProfile.handle ?? profile.id,
         displayName: resolvedProfile.displayName,
         handle: resolvedProfile.handle,
-      },
-      {
-        originSection: "Siguiendo",
-        originView: "following",
-        stateSnapshot: snapshot,
       }
     );
   };
@@ -341,55 +247,6 @@ export default function SiguiendoPage({
     handleOpenProfile(profile);
   };
 
-  // Marca el perfil indicado para animar la fila o el control solicitado y
-  // programa la limpieza automática del estado transitorio.
-  const triggerVisualFeedback = (profileId, key) => {
-    if (!profileId || !key) {
-      return;
-    }
-
-    setVisualFeedback((previous) => {
-      const next = { ...previous };
-      const entry = { ...(next[profileId] ?? {}) };
-      entry[key] = true;
-      next[profileId] = entry;
-      return next;
-    });
-
-    const mapKey = `${profileId}:${key}`;
-    const existingTimeout = effectTimeoutsRef.current.get(mapKey);
-    if (existingTimeout) {
-      clearTimeout(existingTimeout);
-    }
-
-    const timeoutId = setTimeout(() => {
-      setVisualFeedback((previous) => {
-        const next = { ...previous };
-        const entry = { ...(next[profileId] ?? {}) };
-        delete entry[key];
-        if (Object.keys(entry).length === 0) {
-          delete next[profileId];
-        } else {
-          next[profileId] = entry;
-        }
-        return next;
-      });
-      effectTimeoutsRef.current.delete(mapKey);
-    }, 700);
-
-    effectTimeoutsRef.current.set(mapKey, timeoutId);
-  };
-
-  useEffect(() => {
-    const timeouts = effectTimeoutsRef.current;
-    return () => {
-      timeouts.forEach((timeoutId) => {
-        clearTimeout(timeoutId);
-      });
-      timeouts.clear();
-    };
-  }, []);
-
   useEffect(() => {
     if (canFollowMore) {
       setShowFollowLimitNotice(false);
@@ -404,7 +261,7 @@ export default function SiguiendoPage({
 
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
-        setPendingUnfollowId(null);
+        cancelUnfollowConfirm();
       }
     };
 
@@ -412,18 +269,20 @@ export default function SiguiendoPage({
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [pendingUnfollowId]);
+  }, [cancelUnfollowConfirm, pendingUnfollowId]);
 
   return (
-    <div className={`${layoutStyles.page} ${styles.followingPage}`}>
+    <SidebarActionsProvider
+      value={{
+        onNavigate: handleNavigate,
+        onAddNews: handleAddNews,
+        onLogout: handleLogout,
+      }}
+    >
+      <div className={`${layoutStyles.page} ${styles.followingPage}`}>
       <div className={`${layoutStyles.layout} ${styles.followingLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          activeSection={activeSection}
-          isProfileNavActive={isProfileNavActive}
-          onNavigate={handleNavigate}
-          onAddNews={handleAddNews}
-          onLogout={handleLogout}
         />
 
         {/*
@@ -449,7 +308,7 @@ export default function SiguiendoPage({
                       key={profile.id}
                       className={styles.profileItem}
                     data-row-flash={
-                      visualFeedback[profile.id]?.following ? "true" : "false"
+                      hasFeedback(profile.id, "following") ? "true" : "false"
                     }
                     onClick={(event) => handleRowClick(event, profile)}
                   >
@@ -508,7 +367,7 @@ export default function SiguiendoPage({
                         disabled={!profile.isFollowing}
                         data-active={profile.notificationsEnabled}
                         data-flash={
-                          visualFeedback[profile.id]?.notifications
+                          hasFeedback(profile.id, "notifications")
                             ? "true"
                             : "false"
                         }
@@ -532,7 +391,7 @@ export default function SiguiendoPage({
                         onClick={() => handleToggleFollowing(profile.id)}
                         data-following={profile.isFollowing}
                         data-flash={
-                          visualFeedback[profile.id]?.following ? "true" : "false"
+                          hasFeedback(profile.id, "following") ? "true" : "false"
                         }
                         data-following-control="true"
                         disabled={!profile.isFollowing && !canFollowMore}
@@ -634,14 +493,15 @@ export default function SiguiendoPage({
         </div>
       </div>
       <ConfirmationDialog
-        isOpen={Boolean(pendingUnfollowProfile)}
+        isOpen={isUnfollowConfirmOpen}
         title={`Dejar de seguir a ${pendingUnfollowProfile?.displayName ?? ""}`}
         description="Esta acción detendrá los avisos y la actividad destacada de este perfil en tu inicio. Podrás volver a seguirlo en cualquier momento desde su ficha."
         confirmLabel="Dejar de seguir"
         cancelLabel="Cancelar"
-        onCancel={handleCancelUnfollow}
-        onConfirm={handleConfirmUnfollow}
+        onCancel={cancelUnfollowConfirm}
+        onConfirm={confirmUnfollow}
       />
     </div>
+    </SidebarActionsProvider>
   );
 }

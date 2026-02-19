@@ -2,6 +2,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import PostDetailPanel from "../PostDetailPanel";
 import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import styles from "./PostMediaViewer.module.css";
+import {
+  PostProfileProvider,
+  usePostProfileAction,
+} from "../../shared/contexts/PostProfileContext";
+import { OpinionProfileProvider } from "../../shared/contexts/OpinionProfileContext";
 
 function normalizeIndex(index, total) {
   if (!total) return 0;
@@ -40,6 +45,8 @@ export function PostMediaViewer({
   );
   const currentItem = totalMedia ? validMedia[currentIndex] : null;
   const overlayRef = useRef(null);
+  const contextOpenProfile = usePostProfileAction();
+  const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
   const videoElementRef = useRef(null);
   const [activeMediaState, setActiveMediaState] = useState(null);
 
@@ -181,10 +188,10 @@ export function PostMediaViewer({
   const handleOpenProfile = (eventOrProfile, profile) => {
     if (eventOrProfile && typeof eventOrProfile.stopPropagation === "function") {
       eventOrProfile.stopPropagation();
-      onOpenProfile?.(profile ?? post);
+      resolvedOpenProfile?.(profile ?? post);
       return;
     }
-    onOpenProfile?.(profile ?? eventOrProfile ?? post);
+    resolvedOpenProfile?.(profile ?? eventOrProfile ?? post);
   };
 
   const handleSelectMedia = (payload) => {
@@ -254,7 +261,7 @@ export function PostMediaViewer({
     ...detailPanelProps,
     ...(DetailPanel === PostDetailPanel
       ? { post }
-      : { debate: detailPanelProps?.debate ?? post?.debateSource ?? null }),
+      : { opinion: detailPanelProps?.opinion ?? post?.opinionSource ?? null }),
   };
 
   return (
@@ -337,22 +344,24 @@ export function PostMediaViewer({
             className={styles.commentsColumn}
             aria-label="Detalle y comentarios de la publicación"
           >
-            <DetailPanel
-              {...resolvedDetailProps}
-              className={styles.commentsPanel}
-              hideHeader
-              useMiniPostHeader
-              variant="compact"
-              onOpenProfile={handleOpenProfile}
-              onMediaSelect={handleSelectMedia}
-              activeMediaState={activeMediaState}
-              postComponentProps={{
-                showMedia: false,
-                showActions: true,
-                postActionsLayout: "horizontal",
-              }}
-            />
-
+            <PostProfileProvider onOpenProfile={handleOpenProfile}>
+              <OpinionProfileProvider onOpenProfile={handleOpenProfile}>
+                <DetailPanel
+                  {...resolvedDetailProps}
+                  className={styles.commentsPanel}
+                  hideHeader
+                  useMiniPostHeader
+                  variant="compact"
+                  onMediaSelect={handleSelectMedia}
+                  activeMediaState={activeMediaState}
+                  postComponentProps={{
+                    showMedia: false,
+                    showActions: true,
+                    postActionsLayout: "horizontal",
+                  }}
+                />
+              </OpinionProfileProvider>
+            </PostProfileProvider>
           </aside>
         )}
       </div>

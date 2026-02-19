@@ -1,10 +1,4 @@
-.profilePage {
-  overflow-x: hidden;
-}
 
-.profileLayout {
-  --layout-gap: 16px;
-}
 
 .contentArea {
   --three-column-gap: 16px;
@@ -37,12 +31,6 @@
   --profile-header-height: 76px;
 }
 
-.scrollArea {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-}
 
 /* Cabecera pegajosa que replica el comportamiento del detalle de tendencias. */
 .profileHeaderBar {
@@ -310,6 +298,7 @@
 }
 
 .profileHandle {
+  composes: compactHandle from "../../shared/styles/PostOpinionHeaderBody.module.css";
   color: var(--muted-text, #657786);
   font-size: 0.96rem;
 }
@@ -338,9 +327,6 @@
   font-size: 0.92rem;
 }
 
-.metaItem i {
-  color: rgba(15, 23, 42, 0.55);
-}
 
 .metaLink {
   color: #2563eb;
@@ -348,11 +334,6 @@
   font-weight: 600;
 }
 
-.metaLink:hover,
-.metaLink:focus-visible {
-  text-decoration: underline;
-  outline: none;
-}
 
 .statRow {
   display: flex;
@@ -889,6 +870,7 @@
 }
 
 .recommendedName {
+  composes: compactDisplayName from "../../shared/styles/PostOpinionHeaderBody.module.css";
   font-weight: 600;
   color: #0f172a;
   overflow: hidden;
@@ -897,6 +879,7 @@
 }
 
 .recommendedHandle {
+  composes: compactHandle from "../../shared/styles/PostOpinionHeaderBody.module.css";
   color: var(--muted-text, #657786);
   font-size: 0.92rem;
 }
@@ -1020,88 +1003,6 @@
   background-color: #1d4ed8;
 }
 
-/* Editor de medios del modal con el banner tocando los bordes laterales. */
-.mediaEditor {
-  position: relative;
-  margin: 0 -24px 32px;
-}
-
-.afterMediaEditorField {
-  margin-top: 40px;
-}
-
-/* Escenario que agrupa el banner y el avatar replicando el hero público. */
-.mediaPreviewStage {
-  position: relative;
-}
-
-.mediaCoverContainer {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 3 / 1;
-  min-height: 180px;
-  background-color: #e7e9ea;
-  overflow: hidden;
-}
-
-.modalCoverWrapper {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-.modalCoverImage {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.coverActionButton {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-}
-
-.coverActionButton:focus-visible {
-  outline: 2px solid #2563eb; /* Azul corporativo unificado */
-  outline-offset: -2px;
-}
-
-.coverCameraBadge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: rgba(15, 20, 25, 0.8);
-  color: #ffffff;
-  font-size: 1.35rem;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  opacity: 0;
-}
-
-.mediaCoverContainer[data-has-image="false"] .coverCameraBadge {
-  opacity: 1;
-  transform: none;
-}
-
-.coverActionButton:hover .coverCameraBadge,
-.coverActionButton:focus-visible .coverCameraBadge {
-  opacity: 1;
-  transform: scale(1.05);
-}
-
-.hiddenFileInput {
-  display: none;
-}
-
-
 .avatarEditorWrapper {
   position: absolute;
   left: 32px;
@@ -1135,144 +1036,6 @@
   font-size: 1.6rem;
 }
 
-.avatarActionButton {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-}
-
-.avatarActionButton:focus-visible {
-  outline: 2px solid #2563eb; /* Azul corporativo unificado */
-  outline-offset: -4px;
-  border-radius: 50%;
-}
-
-.avatarCameraBadge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: rgba(15, 20, 25, 0.82);
-  color: #ffffff;
-  font-size: 1.1rem;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  opacity: 0;
-}
-
-.avatarActionButton:hover .avatarCameraBadge,
-.avatarActionButton:focus-visible .avatarCameraBadge {
-  opacity: 1;
-  transform: scale(1.05);
-}
-
-/* Cabecera de la sección de reconocimientos con acción de añadido. */
-.fieldLabelRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 12px;
-  margin-top: 12px;
-  border-top: 1px solid var(--border-color);
-}    
-
-.addHighlightButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 1.5px solid #2563eb; /* Borde azul corporativo constante en la acción de añadir */
-  border-radius: 999px;
-  padding: 6px 14px;
-  background-color: #ffffff; /* Fondo blanco solicitado para los botones secundarios del modal */
-  color: #2563eb; /* Azul corporativo unificado */
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.addHighlightButton:hover,
-.addHighlightButton:focus-visible {
-  background-color: rgba(37, 99, 235, 0.08);
-  border-color: #2563eb; /* Conserva el borde azul corporativo en hover/focus */
-  outline: none;
-}
-
-/* Lista editable de reconocimientos dentro del modal. */
-.highlightEditorList {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.highlightEditorItem {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 12px;
-  align-items: center;
-}
-
-.highlightEditorInput {
-  border: 1px solid #cfd9de;
-  border-radius: 12px;
-  padding: 10px 14px;
-  font-size: 0.95rem;
-  background-color: #f8fafc;
-  color: #0f172a;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.highlightEditorInput:focus-visible {
-  border-color: #2563eb; /* Azul corporativo unificado */
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); /* Azul corporativo unificado */
-  outline: none;
-}
-
-.highlightEditorActions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.removeHighlightButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border: 1.5px solid #2563eb; /* Borde azul corporativo alineado con el botón de añadir */
-  border-radius: 999px;
-  background-color: #ffffff; /* Fondo blanco solicitado para igualar el comportamiento del botón de añadir */
-  color: #2563eb; /* Azul corporativo unificado */
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.removeHighlightButton:hover,
-.removeHighlightButton:focus-visible {
-  background-color: #eff6ff;
-  border-color: #2563eb; /* Resalta el contorno azul durante la interacción */
-  outline: none;
-}
-
-
-.highlightEditorEmpty {
-  padding: 12px 14px;
-  border-radius: 12px;
-  background-color: rgba(15, 23, 42, 0.05);
-  color: var(--muted-text, #657786);
-  font-size: 0.92rem;
-}
-
 /* === Estilo de coberturas destacadas basado en el componente TagChip === */
 
 .coverTagEditor {
@@ -1283,8 +1046,4 @@
 
 
 
-@media (max-width: 640px) {
-  .mediaEditor {
-    margin: 0 -16px 24px;
-  }
-}
+

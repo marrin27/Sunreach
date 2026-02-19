@@ -1,31 +1,33 @@
-import CommentActionButton from "./CommentActionButton";
-import { formatNumber } from "../../shared/utils/date";
+import FeedItemCommentActionButton from "../feeds/comments/FeedItemCommentActionButton";
 
-export function CommentReactionButtons({ reaction, onLike, onDislike }) {
-  if (!reaction) {
-    return null;
-  }
-
+export default function CommentReactionButtons({
+  likes = 0,
+  dislikes = 0,
+  onLike,
+  onDislike,
+  isLiked = false,
+  isDisliked = false,
+}) {
   return (
     <>
-      <CommentActionButton
-        isActive={reaction.liked}
+      <FeedItemCommentActionButton
+        label="Me gusta"
+        title="Me gusta"
         icon="fa-regular fa-thumbs-up"
         activeIcon="fa-solid fa-thumbs-up"
-        label={`Me gusta (${formatNumber(reaction.likes ?? 0)})`}
-        count={reaction.likes ?? 0}
+        count={likes}
+        isActive={isLiked}
         onClick={onLike}
       />
-      <CommentActionButton
-        isActive={reaction.disliked}
+      <FeedItemCommentActionButton
+        label="No me gusta"
+        title="No me gusta"
         icon="fa-regular fa-thumbs-down"
         activeIcon="fa-solid fa-thumbs-down"
-        label={`No me gusta (${formatNumber(reaction.dislikes ?? 0)})`}
-        count={reaction.dislikes ?? 0}
+        count={dislikes}
+        isActive={isDisliked}
         onClick={onDislike}
       />
     </>
   );
 }
-
-export default CommentReactionButtons;

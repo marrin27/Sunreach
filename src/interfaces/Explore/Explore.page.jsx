@@ -1,7 +1,6 @@
 import {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -31,6 +30,19 @@ import {
 } from "../../shared/data/profiles";
 import { LIMITS } from "../../shared/config/constants";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
+import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
+import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
+import useRememberState from "../../shared/hooks/useRememberState";
+import useQueryHydration from "../../shared/hooks/useQueryHydration";
+import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
+import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
+import { useAppShell } from "../../shared/contexts/AppShellContext";
+import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
+import {
+  useViewStateScope,
+  ViewStateScopeProvider,
+} from "../../shared/contexts/ViewStateScopeContext";
+import { ExploreSearchProvider } from "../../shared/contexts/ExploreSearchContext";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
@@ -44,27 +56,34 @@ const buildSearchSegments = (value = "") =>
     }));
 
 export default function ExplorePage({
-  activeSection,
-  onNavigateSection,
-  onLogout,
-  onRequestAddNews,
   onOpenTrend,
-  onOpenProfile,
-  initialActiveTab = "para-ti",
-  initialScrollTop = 0,
-  initialSearchState = null,
-  onRememberState,
-  onRememberSearchState,
-  isProfileNavActive = false,
-  pendingSearchQuery = null,
-  pendingSearchInput = null,
-  onPendingSearchHandled,
-  onPendingSearchInputHandled,
-  onExitSearch,
 }) {
+  const viewStateScope = useViewStateScope();
+  const resolvedInitialActiveTab =
+    viewStateScope?.initialActiveTab ?? "para-ti";
+  const resolvedInitialScrollTop =
+    viewStateScope?.initialScrollTop ?? 0;
+  const resolvedInitialSearchState =
+    viewStateScope?.initialSearchState ?? null;
+  const resolvedRememberState =
+    viewStateScope?.onRememberState;
+  const resolvedRememberSearchState =
+    viewStateScope?.onRememberSearchState;
+  const {
+    activeSection,
+    onNavigateSection,
+    onLogout,
+    onRequestAddNews,
+    onOpenProfile,
+    pendingSearchQuery,
+    pendingSearchInput,
+    onPendingSearchHandled,
+    onPendingSearchInputHandled,
+    onExitExploreSearch,
+  } = useAppShell();
   // La vista arranca en la pestaña indicada desde la navegación principal para
   // recuperar el contexto previo cuando se regresa desde un detalle.
-  const [activeTab, setActiveTab] = useState(initialActiveTab);
+  const [activeTab, setActiveTab] = useState(resolvedInitialActiveTab);
   // Controla si se está mostrando la nueva interfaz de resultados de búsqueda.
   const [isSearchActive, setSearchActive] = useState(false);
   // Valor actual del campo de búsqueda para permitir reenviar consultas.
@@ -81,20 +100,23 @@ export default function ExplorePage({
   // Referencia a un temporizador empleado para retrasar el cierre del panel de
   // sugerencias al perder el foco y permitir seleccionar elementos con clic.
   const blurTimeoutRef = useRef(null);
-  // Conserva la última pestaña y posición del scroll para informar a la aplicación
-  // principal incluso si el componente se desmonta por navegar a otra vista.
   const latestStateRef = useRef({
-    activeTab: initialActiveTab,
-    scrollTop: initialScrollTop,
+    activeTab: resolvedInitialActiveTab,
+    scrollTop: resolvedInitialScrollTop,
   });
-  const pendingRestoreScrollRef = useRef(initialScrollTop ?? 0);
-  const didRestoreScrollRef = useRef(false);
-  const didHydrateTabRef = useRef(false);
-  const didRememberRef = useRef(false);
+  const { hydrateOncePerEntity } = useQueryHydration({
+    entityId: activeSection || "explore",
+    restoredQuery: resolvedInitialActiveTab,
+  });
   // Referencia al contenedor con scroll para poder guardar y restaurar la
   // posición cuando se abandona la vista hacia un detalle y se regresa después.
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
+  const { rememberState: rememberExploreHook, didRememberRef } = useScrollRestore({
+    scrollContainerRef,
+    initialScrollTop: resolvedInitialScrollTop,
+    isDetailOpen: isSearchActive,
+  });
   const searchSegments = useMemo(
     () => buildSearchSegments(searchInputValue),
     [searchInputValue]
@@ -105,42 +127,18 @@ export default function ExplorePage({
 
   // Sincronizamos la pestaña activa si la vista recibe un estado recordado.
   useEffect(() => {
-    if (didHydrateTabRef.current) {
-      return;
-    }
-
-    setActiveTab(initialActiveTab);
-    latestStateRef.current.activeTab = initialActiveTab;
-    didHydrateTabRef.current = true;
-  }, [initialActiveTab]);
+    hydrateOncePerEntity(() => {
+      setActiveTab(resolvedInitialActiveTab);
+      latestStateRef.current.activeTab = resolvedInitialActiveTab;
+    });
+  }, [hydrateOncePerEntity, resolvedInitialActiveTab]);
 
   // Alineamos el registro del scroll cada vez que cambia la pestaña en ejecución.
   useEffect(() => {
     latestStateRef.current.activeTab = activeTab;
   }, [activeTab]);
 
-  // Escuchamos el desplazamiento del listado principal para almacenar la posición actual.
-  useEffect(() => {
-    const node = scrollContainerRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    const handleScroll = () => {
-      const currentScrollTop = node.scrollTop;
-      latestStateRef.current.scrollTop = currentScrollTop;
-      pendingRestoreScrollRef.current = currentScrollTop;
-    };
-
-    node.addEventListener("scroll", handleScroll, { passive: true });
-    const currentScrollTop = node.scrollTop;
-    latestStateRef.current.scrollTop = currentScrollTop;
-    pendingRestoreScrollRef.current = currentScrollTop;
-
-    return () => {
-      node.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+  // `useScrollRestore` observes scroll and restores it; no manual listener needed here.
 
   // Liberamos el temporizador cuando el componente se desmonta para evitar
   // que se intente actualizar el estado una vez destruido.
@@ -155,88 +153,26 @@ export default function ExplorePage({
 
   // Permite compartir con la aplicación el punto exacto del listado para que
   // pueda restaurarse al regresar desde un detalle o desde otra sección.
-  const rememberExploreState = useCallback(
-    (overrides = {}, options = {}) => {
-      const node = scrollContainerRef.current;
-      const currentScrollTop = node?.scrollTop ?? latestStateRef.current.scrollTop ?? 0;
-      const stateSnapshot = {
-        ...latestStateRef.current,
-        scrollTop: currentScrollTop,
-        ...overrides,
-      };
-
-      latestStateRef.current = stateSnapshot;
-      pendingRestoreScrollRef.current = stateSnapshot.scrollTop;
-      if (options.markRemembered) {
-        didRememberRef.current = true;
-      }
-      onRememberState?.(stateSnapshot);
-      return stateSnapshot;
-    },
-    [onRememberState]
-  );
+  const { remember: rememberExploreState } = useRememberState({
+    rememberState: rememberExploreHook,
+    didRememberRef,
+    onRememberState: resolvedRememberState,
+    getBasePayload: () => ({
+      activeTab,
+    }),
+  });
 
   // Guardamos el último estado visible justo antes de desmontar la vista.
-  useEffect(() => {
-    return () => {
-      if (didRememberRef.current) {
-        return;
-      }
+  usePersistOnUnmount({
+    didRememberRef,
+    persist: rememberExploreState,
+  });
 
-      rememberExploreState();
-    };
-  }, [rememberExploreState]);
-
-  useEffect(() => {
-    if (didRestoreScrollRef.current) {
-      return;
-    }
-
-    const nextScrollTop = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
-    pendingRestoreScrollRef.current = nextScrollTop;
-  }, [initialScrollTop]);
-
-  useEffect(() => {
-    if (isSearchActive) {
-      didRestoreScrollRef.current = false;
-    }
-  }, [isSearchActive]);
+  // initialScrollTop and search state handling delegated to hook (`isDetailOpen`).
 
   // Cuando la vista vuelve a mostrarse aseguramos que el scroll regrese a la
   // posición recordada sin animaciones, evitando saltos perceptibles.
-  useLayoutEffect(() => {
-    if (isSearchActive) {
-      return undefined;
-    }
-
-    const node = scrollContainerRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    if (didRestoreScrollRef.current) {
-      return undefined;
-    }
-
-    const targetScrollTop = pendingRestoreScrollRef.current ?? 0;
-    const currentScrollTop = node.scrollTop ?? 0;
-
-    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
-      latestStateRef.current.scrollTop = currentScrollTop;
-      didRestoreScrollRef.current = true;
-      return undefined;
-    }
-
-    // Aplicar el scroll de forma síncrona evita el efecto rebote al reabrir la vista.
-    const previousBehavior = node.style.scrollBehavior;
-    node.style.scrollBehavior = "auto";
-    node.scrollTop = targetScrollTop;
-    node.style.scrollBehavior = previousBehavior;
-    latestStateRef.current.scrollTop = node.scrollTop ?? targetScrollTop;
-    didRestoreScrollRef.current = true;
-
-    return undefined;
-  }, [isSearchActive]);
+  // Scroll restoration and observe handled by `useScrollRestore`.
 
   // Seleccionamos la línea temporal correspondiente a la pestaña activa.
   const activeTimeline = useMemo(
@@ -311,22 +247,31 @@ export default function ExplorePage({
     [entriesToDisplay, activeTab]
   );
 
-  const handleProfileOpen = useCallback(
-    (profileData) => {
-      if (typeof onOpenProfile !== "function" || !profileData) {
-        return;
-      }
+  const handleProfileOpen = useProfileNavigation({
+    onOpenProfile,
+    rememberState: rememberExploreState,
+    originView: "explore",
+    originSection: "Explorar",
+    markRememberedRef: didRememberRef,
+  });
 
-      const snapshot = rememberExploreState();
-      didRememberRef.current = true;
-      onOpenProfile(profileData, {
-        originView: "explore",
-        originSection: "Explorar",
-        stateSnapshot: snapshot,
-      });
-    },
-    [onOpenProfile, rememberExploreState]
-  );
+  const {
+    handleNavigate: handleBaseNavigate,
+    handleAddNews,
+    handleLogout,
+  } = useViewNavigationActions({
+    rememberState: rememberExploreState,
+    didRememberRef,
+    onNavigateSection,
+    onRequestAddNews,
+    onLogout,
+    originView: "explore",
+    originSection: "Explorar",
+    markRememberOnLogout: false,
+    getAddNewsPayload: () => ({
+      ...(isSearchActive ? { searchQuery: submittedQuery } : {}),
+    }),
+  });
 
   const handleNavigate = (label) => {
     if (label === "Perfil") {
@@ -341,28 +286,7 @@ export default function ExplorePage({
       return;
     }
 
-    rememberExploreState({}, { markRemembered: true });
-    onNavigateSection?.(label);
-  };
-
-  const handleLogout = () => {
-    onLogout?.();
-  };
-
-  const handleAddNews = () => {
-    const snapshot = rememberExploreState();
-    didRememberRef.current = true;
-    const requestOptions = {
-      originView: "explore",
-      originSection: "Explorar",
-      stateSnapshot: snapshot,
-    };
-
-    if (isSearchActive) {
-      requestOptions.searchQuery = submittedQuery;
-    }
-
-    onRequestAddNews?.(requestOptions);
+    handleBaseNavigate(label);
   };
 
   // Construimos las entradas del menú contextual combinando los atajos
@@ -512,43 +436,47 @@ export default function ExplorePage({
     setSearchInputValue("");
     setSubmittedQuery("");
     setSearchFocused(false);
-    onExitSearch?.();
+    onExitExploreSearch?.();
   };
 
   if (isSearchActive) {
     return (
-      <SearchResultsView
-        activeSection={activeSection}
-        searchValue={searchInputValue}
-        submittedQuery={submittedQuery}
-        initialActiveTab={initialSearchState?.activeTab}
-        initialScrollTop={initialSearchState?.scrollTop}
-        initialSelectedPostId={initialSearchState?.selectedPostId}
-        initialSearchQuery={initialSearchState?.searchQuery}
-        onRememberState={onRememberSearchState}
-        onSearchValueChange={setSearchInputValue}
-        onSubmitSearch={handleSearchSubmit}
-        onBack={handleCloseSearch}
-        onNavigateSection={handleNavigate}
-        onLogout={handleLogout}
-        onRequestAddNews={handleAddNews}
-        onOpenProfile={handleProfileOpen}
-      />
+      <ExploreSearchProvider
+        value={{
+          searchValue: searchInputValue,
+          submittedQuery,
+          onSearchValueChange: setSearchInputValue,
+          onSubmitSearch: handleSearchSubmit,
+          onBack: handleCloseSearch,
+        }}
+      >
+        <ViewStateScopeProvider
+          value={{
+            initialActiveTab: resolvedInitialSearchState?.activeTab,
+            initialScrollTop: resolvedInitialSearchState?.scrollTop,
+            initialSelectedPostId: resolvedInitialSearchState?.selectedPostId,
+            initialSearchQuery: resolvedInitialSearchState?.searchQuery,
+            onRememberState: resolvedRememberSearchState,
+          }}
+        >
+          <SearchResultsView />
+        </ViewStateScopeProvider>
+      </ExploreSearchProvider>
     );
   }
 
   return (
-    <div className={`${layoutStyles.page} ${styles.explorePage}`}>
+    <SidebarActionsProvider
+      value={{
+        onNavigate: handleNavigate,
+        onAddNews: handleAddNews,
+        onLogout: handleLogout,
+      }}
+    >
+      <div className={`${layoutStyles.page} ${styles.explorePage}`}>
       <div className={`${layoutStyles.layout} ${styles.exploreLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          activeSection={activeSection}
-          // Evitamos marcar el botón de perfil salvo que la vista corresponda
-          // al perfil propio abierto desde esta interfaz.
-          isProfileNavActive={isProfileNavActive}
-          onNavigate={handleNavigate}
-          onAddNews={handleAddNews}
-          onLogout={handleLogout}
         />
 
         <div
@@ -788,7 +716,7 @@ export default function ExplorePage({
           <aside
             ref={asideRef}
             className={`${threeColumnStyles.threeColumnAside} ${styles.rightRail}`.trim()}
-            aria-label="Comunidad"
+            aria-label="foro"
           >
             <div
               className={threeColumnStyles.threeColumnAsideInner}
@@ -816,6 +744,7 @@ export default function ExplorePage({
           </aside>
         </div>
       </div>
-    </div>
+      </div>
+    </SidebarActionsProvider>
   );
 }

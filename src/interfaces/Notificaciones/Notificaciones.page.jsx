@@ -1,11 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
@@ -25,6 +18,15 @@ import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import { formatRelativeTime } from "../../shared/utils/date";
 import { getProfileByHandle } from "../../shared/data/profiles";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
+import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
+import useRememberState from "../../shared/hooks/useRememberState";
+import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
+import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
+import { useAppShell } from "../../shared/contexts/AppShellContext";
+import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
+import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
+import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
+import useDetailSelection from "../../shared/hooks/useDetailSelection";
 
 const MAX_PREVIEW_LENGTH = 160;
 
@@ -41,35 +43,31 @@ const getPreviewText = (value) => {
   return `${firstLine.slice(0, MAX_PREVIEW_LENGTH)}…`;
 };
 
-export default function NotificacionesPage({
-  activeSection,
-  onNavigateSection,
-  onLogout,
-  onRequestAddNews,
-  onOpenProfile,
-  onRememberState,
-  initialActiveTab = "todos",
-  initialScrollTop = 0,
-  isProfileNavActive = false,
-  onSubmitGlobalSearch,
-}) {
-  const [activeTab, setActiveTab] = useState(initialActiveTab ?? "todos");
-  const [selectedPostId, setSelectedPostId] = useState(null);
+export default function NotificacionesPage() {
+  const {
+    onNavigateSection,
+    onLogout,
+    onRequestAddNews,
+    onOpenProfile,
+    onSubmitGlobalSearch,
+  } = useAppShell();
+  const viewStateScope = useViewStateScope();
+  const resolvedInitialActiveTab = viewStateScope?.initialActiveTab ?? "todos";
+  const resolvedInitialScrollTop = viewStateScope?.initialScrollTop ?? 0;
+  const resolvedRememberState = viewStateScope?.onRememberState;
+  const [activeTab, setActiveTab] = useState(resolvedInitialActiveTab);
+  const {
+    selectedId: selectedPostId,
+    setSelectedId: setSelectedPostId,
+    openDetail,
+    closeDetail,
+  } = useDetailSelection();
   const [selectedCommentId, setSelectedCommentId] = useState(null);
   const [seenNotificationIds, setSeenNotificationIds] = useState(() => new Set());
   const inViewNotificationIdsRef = useRef(new Set());
   const scrollContainerRef = useRef(null);
   const contentRegionRef = useRef(null);
   const asideRef = useRef(null);
-  const latestScrollTopRef = useRef(initialScrollTop ?? 0);
-  const pendingScrollTopRef = useRef(initialScrollTop ?? 0);
-  const didRestoreScrollRef = useRef(false);
-  const didRememberRef = useRef(false);
-  const timeReference = useMemo(() => Date.now(), []);
-  const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
-
-  useParallelAsideScroll({ asideRef, scrollContainerRef: contentRegionRef });
-
   const postsById = useMemo(() => {
     const map = new Map();
     notificationPosts.forEach((post) => {
@@ -77,6 +75,24 @@ export default function NotificacionesPage({
     });
     return map;
   }, []);
+
+  const selectedPost = useMemo(() => {
+    if (!selectedPostId) {
+      return null;
+    }
+
+    return postsById.get(String(selectedPostId)) ?? null;
+  }, [postsById, selectedPostId]);
+
+  const { rememberState, didRememberRef } = useScrollRestore({
+    scrollContainerRef,
+    initialScrollTop: resolvedInitialScrollTop,
+    isDetailOpen: !!selectedPost,
+  });
+  const timeReference = useMemo(() => Date.now(), []);
+  const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
+
+  useParallelAsideScroll({ asideRef, scrollContainerRef: contentRegionRef });
 
   const notifications = useMemo(
     () =>
@@ -97,102 +113,30 @@ export default function NotificacionesPage({
     return notifications.filter((notification) => notification.type === activeTab);
   }, [activeTab, notifications]);
 
-  useLayoutEffect(() => {
-    const node = scrollContainerRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    if (didRestoreScrollRef.current) {
-      return undefined;
-    }
-
-    const targetScrollTop = pendingScrollTopRef.current ?? 0;
-    const currentScrollTop = node.scrollTop ?? 0;
-
-    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
-      latestScrollTopRef.current = currentScrollTop;
-      didRestoreScrollRef.current = true;
-      return undefined;
-    }
-
-    const previousBehavior = node.style.scrollBehavior;
-    node.style.scrollBehavior = "auto";
-    node.scrollTop = targetScrollTop;
-    node.style.scrollBehavior = previousBehavior;
-    latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
-    didRestoreScrollRef.current = true;
-
-    return undefined;
-  }, []);
+  const { remember: buildNotificationsSnapshot } = useRememberState({
+    rememberState,
+    didRememberRef,
+    getBasePayload: () => ({
+      activeTab,
+    }),
+  });
 
   useEffect(() => {
-    const node = scrollContainerRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    const handleScroll = () => {
-      const currentScrollTop = node.scrollTop ?? 0;
-      latestScrollTopRef.current = currentScrollTop;
-      pendingScrollTopRef.current = currentScrollTop;
-    };
-
-    node.addEventListener("scroll", handleScroll, { passive: true });
-    const currentScrollTop = node.scrollTop ?? pendingScrollTopRef.current ?? 0;
-    latestScrollTopRef.current = currentScrollTop;
-    pendingScrollTopRef.current = currentScrollTop;
-
-    return () => {
-      node.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (didRestoreScrollRef.current) {
+    if (typeof resolvedRememberState !== "function") {
       return;
     }
 
-    const nextScrollTop = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
-    pendingScrollTopRef.current = nextScrollTop;
-  }, [initialScrollTop]);
+    resolvedRememberState(buildNotificationsSnapshot());
+  }, [activeTab, buildNotificationsSnapshot, resolvedRememberState]);
 
-  const buildNotificationsSnapshot = useCallback(
-    (overrides = {}) => {
-      const node = scrollContainerRef.current;
-      const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
-      const snapshot = {
-        activeTab,
-        scrollTop: currentScrollTop,
-        ...overrides,
-      };
-
-      latestScrollTopRef.current = snapshot.scrollTop;
-      pendingScrollTopRef.current = snapshot.scrollTop;
-      return snapshot;
+  usePersistOnUnmount({
+    didRememberRef,
+    persist: () => {
+      if (typeof resolvedRememberState === "function") {
+        resolvedRememberState(buildNotificationsSnapshot());
+      }
     },
-    [activeTab]
-  );
-
-  useEffect(() => {
-    if (typeof onRememberState !== "function") {
-      return;
-    }
-
-    onRememberState(buildNotificationsSnapshot());
-  }, [activeTab, buildNotificationsSnapshot, onRememberState]);
-
-  useEffect(() => {
-    return () => {
-      if (didRememberRef.current) {
-        return;
-      }
-
-      if (typeof onRememberState === "function") {
-        onRememberState(buildNotificationsSnapshot());
-      }
-    };
-  }, [buildNotificationsSnapshot, onRememberState]);
+  });
 
   const handleTabChange = (tabId) => {
     if (tabId === activeTab) {
@@ -209,34 +153,27 @@ export default function NotificacionesPage({
       node.style.scrollBehavior = "auto";
       node.scrollTop = 0;
       node.style.scrollBehavior = previousBehavior;
-      latestScrollTopRef.current = node.scrollTop ?? 0;
     } else {
-      latestScrollTopRef.current = 0;
+      // nothing to persist here, scroll ref handled by useScrollRestore
     }
   };
 
-  const handleNavigate = (section) => {
-    const snapshot = buildNotificationsSnapshot();
-    didRememberRef.current = true;
-    onRememberState?.(snapshot);
-    onNavigateSection?.(section);
-  };
-
-  const handleAddNews = () => {
-    const snapshot = buildNotificationsSnapshot();
-    didRememberRef.current = true;
-    onRememberState?.(snapshot);
-    onRequestAddNews?.({
-      originView: "notifications",
-      originSection: "Notificaciones",
-      stateSnapshot: snapshot,
-    });
-  };
-
-  const handleLogout = () => {
-    didRememberRef.current = true;
-    onLogout?.();
-  };
+  const {
+    handleNavigate,
+    handleAddNews,
+    handleLogout,
+    handleAsideSearchSubmit,
+    markRemembered,
+  } = useViewNavigationActions({
+    rememberState: buildNotificationsSnapshot,
+    didRememberRef,
+    onNavigateSection,
+    onRequestAddNews,
+    onLogout,
+    onSubmitGlobalSearch,
+    originView: "notifications",
+    originSection: "Notificaciones",
+  });
 
   const handleOpenProfile = (event, profile) => {
     event?.stopPropagation?.();
@@ -246,8 +183,7 @@ export default function NotificacionesPage({
 
     const resolvedProfile = getProfileByHandle(profile.handle, profile) ?? profile;
     const snapshot = buildNotificationsSnapshot();
-    didRememberRef.current = true;
-    onRememberState?.(snapshot);
+    markRemembered();
     onOpenProfile?.(
       {
         id: resolvedProfile.handle ?? resolvedProfile.id ?? resolvedProfile.displayName,
@@ -263,19 +199,8 @@ export default function NotificacionesPage({
     );
   };
 
-  const handleAsideSearchSubmit = (query) => {
-    const snapshot = buildNotificationsSnapshot();
-    didRememberRef.current = true;
-    onRememberState?.(snapshot);
-    onSubmitGlobalSearch?.(query, {
-      originView: "notifications",
-      originSection: "Notificaciones",
-      stateSnapshot: snapshot,
-    });
-  };
-
   const handleOpenNotification = (notification) => {
-    if (!notification || notification.type === "comunidades") {
+    if (!notification || notification.type === "foros") {
       return;
     }
 
@@ -284,7 +209,7 @@ export default function NotificacionesPage({
       return;
     }
 
-    setSelectedPostId(postId);
+    openDetail(postId);
     setSelectedCommentId(notification.targetCommentId ?? null);
   };
 
@@ -295,13 +220,7 @@ export default function NotificacionesPage({
     }
   };
 
-  const selectedPost = useMemo(() => {
-    if (!selectedPostId) {
-      return null;
-    }
-
-    return postsById.get(String(selectedPostId)) ?? null;
-  }, [postsById, selectedPostId]);
+  // (moved above to ensure it's defined before use)
 
   useEffect(() => {
     if (selectedPost) {
@@ -362,20 +281,23 @@ export default function NotificacionesPage({
   }, [filteredNotifications, selectedPost]);
 
   const handleCloseDetail = () => {
-    setSelectedPostId(null);
+    closeDetail();
     setSelectedCommentId(null);
   };
 
   return (
-    <div className={`${layoutStyles.page} ${styles.notificationsPage}`}>
+    <SidebarActionsProvider
+      value={{
+        onNavigate: handleNavigate,
+        onAddNews: handleAddNews,
+        onLogout: handleLogout,
+      }}
+    >
+      <PostProfileProvider onOpenProfile={(profile) => handleOpenProfile(null, profile)}>
+      <div className={`${layoutStyles.page} ${styles.notificationsPage}`}>
       <div className={`${layoutStyles.layout} ${styles.notificationsLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          activeSection={activeSection}
-          isProfileNavActive={isProfileNavActive}
-          onNavigate={handleNavigate}
-          onAddNews={handleAddNews}
-          onLogout={handleLogout}
         />
 
         <div
@@ -391,7 +313,6 @@ export default function NotificacionesPage({
                     post={selectedPost}
                     onBack={handleCloseDetail}
                     backButtonAriaLabel="Volver a notificaciones"
-                    onOpenProfile={(profile) => handleOpenProfile(null, profile)}
                     visibilityRootRef={contentRegionRef}
                     initialConversationMode="comentarios"
                     initialSelectedCommentId={selectedCommentId}
@@ -444,12 +365,12 @@ export default function NotificacionesPage({
                                       : styles.notificationCardUnseen
                                   }`.trim()}
                                   role={
-                                    notification.type === "comunidades"
+                                    notification.type === "foros"
                                       ? "group"
                                       : "button"
                                   }
                                   tabIndex={
-                                    notification.type === "comunidades" ? -1 : 0
+                                    notification.type === "foros" ? -1 : 0
                                   }
                                   onClick={() => handleOpenNotification(notification)}
                                   onKeyDown={(event) =>
@@ -551,6 +472,8 @@ export default function NotificacionesPage({
           </aside>
         </div>
       </div>
-    </div>
+      </div>
+    </PostProfileProvider>
+    </SidebarActionsProvider>
   );
 }

@@ -1,13 +1,7 @@
 /* ========================================
    Foros layout
    ======================================== */
-.forosLayout {
-  --layout-gap: 16px;
-}
 
-.forosPage {
-  overflow-x: hidden;
-}
 
 .contentArea {
   --three-column-gap: 16px;
@@ -33,12 +27,6 @@
   --sticky-header-offset: 0px;
 }
 
-.scrollArea {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-}
 
 .forosHeaderBar {
   display: flex;
@@ -73,6 +61,121 @@
   gap: 0;
   background-color: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(12px);
+}
+
+
+.createForumButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(37, 99, 235, 0.35);
+  border-radius: 50%;
+  padding: 0;
+  color: #2563eb;
+  background: #ffffff;
+  font-size: 0.98rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.createForumButton:hover,
+.createForumButton:focus-visible {
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.55);
+  color: #1d4ed8;
+  outline: none;
+}
+
+.topicFilters {
+  display: flex;
+  gap: 8px;
+  padding: 10px 24px 12px;
+  border-bottom: 1px solid var(--border-color);
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-wrap: nowrap;
+  align-items: center;
+  -webkit-overflow-scrolling: touch;
+}
+
+.topicChip {
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  color: var(--secondary-color);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  line-height: 1;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.topicChipActive {
+  border-color: rgba(37, 99, 235, 0.4);
+  color: #2563eb;
+  background: rgba(37, 99, 235, 0.08);
+}
+
+
+/* ========================================
+   Barra de aviso: filtro activo (replica Home)
+   ======================================== */
+.forumFilterNotice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  background: var(--button-primary-gradient, #2563eb);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 0;
+}
+
+.forumFilterNoticeAccent {
+  width: 6px;
+  height: 24px;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+}
+
+.forumFilterNoticeText {
+  flex: 1;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.forumFilterNoticeAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: #ffffff;
+  color: #2563eb;
+  border: 1.5px solid #ffffff;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.forumFilterNoticeAction:hover,
+.forumFilterNoticeAction:focus-visible {
+  transform: translateY(-0.5px);
+  outline: none;
 }
 
 .searchRow {
@@ -295,6 +398,14 @@
   gap: 4px;
 }
 
+
+.forumTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
 .forumTitle {
   margin: 0;
   font-size: 1.05rem;
@@ -316,6 +427,29 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+.forumAuxMeta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  color: var(--muted-text);
+  font-size: 0.9rem;
+}
+
+.forumMembersRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.forumAuxMetaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 
 .memberAvatars {
   display: flex;
@@ -380,4 +514,112 @@
   .tablist {
     padding: 0 16px 12px;
   }
+}
+
+.forumRulesCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background-color: #ffffff;
+}
+
+.forumRulesCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.forumRulesCardTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.forumRulesList {
+  margin: 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--secondary-color);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.forumRulesCardAction {
+  align-self: flex-start;
+  border: none;
+  background: none;
+  padding: 0;
+  color: #2563eb;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+
+.forumRulesView {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.forumRulesHeader {
+  position: sticky;
+  top: var(--sticky-header-offset, var(--layout-offset, 0px));
+  z-index: 6;
+  background-color: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.forumRulesHeaderRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px 12px;
+}
+
+.forumRulesBackButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--secondary-color);
+  cursor: pointer;
+}
+
+.forumRulesBackButton:hover,
+.forumRulesBackButton:focus-visible {
+  background-color: rgba(15, 23, 42, 0.06);
+  outline: none;
+}
+
+.forumRulesHeaderMeta {
+  min-width: 0;
+}
+
+.forumRulesHeaderTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.forumRulesFullList {
+  margin: 0;
+  padding: 16px 20px 32px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--secondary-color);
+  font-size: 0.96rem;
+  line-height: 1.5;
 }

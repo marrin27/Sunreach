@@ -1,7 +1,6 @@
 import {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -10,15 +9,26 @@ import {
 import styles from "./Home.module.css";
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
-import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
 import { PostList } from "../../components/PostList";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
 import AsideSearch from "../../components/AsideSearch";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/TrendPanel";
 import NewsComposerModal from "../../components/NewsComposerModal";
+import EntityFilterBar from "../../components/EntityFilterBar";
+import ContextNoticeBar from "../../components/ContextNoticeBar";
 import { formatRelativeTime } from "../../shared/utils/date";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
+import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
+import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
+import useRememberState from "../../shared/hooks/useRememberState";
+import useDetailSelection from "../../shared/hooks/useDetailSelection";
+import useComposerState from "../../shared/hooks/useComposerState";
+import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
+import { useAppShell } from "../../shared/contexts/AppShellContext";
+import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
+import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
+import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import {
   createPost,
   createPostComment,
@@ -37,89 +47,12 @@ import {
 } from "../../shared/data/profiles";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import { LIMITS } from "../../shared/config/constants";
+import {
+  getForosByMemberHandle,
+  publishForoDraftOpinion,
+  publishForoDraftPublication,
+} from "../Foros/Foros.data";
 
-
-function SubscriptionBar({
-  items,
-  activeId,
-  onToggle,
-  onOpenAll,
-}) {
-  if (!items?.length) {
-    return (
-      <div className={styles.subscriptionBar}>
-        <div className={styles.subscriptionScroll}>
-          <span className={styles.subscriptionEmpty}>
-            Aún no sigues a ningún medio.
-          </span>
-        </div>
-        <button
-          type="button"
-          className={styles.subscriptionAllButton}
-          onClick={onOpenAll}
-        >
-          <i className="fa-solid fa-user-check" aria-hidden="true"></i>
-          <span>Siguiendo</span>
-        </button>
-      </div>
-    );
-  }
-
-  return (
-    <div className={styles.subscriptionBar}>
-      <div className={styles.subscriptionScroll}>
-        {items.map((item) => {
-          const isActive = item.id === activeId;
-          const avatarStyle = item.avatarColor
-            ? { "--avatar-color": item.avatarColor }
-            : undefined;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              className={`${styles.subscriptionItem} ${
-                isActive ? styles.subscriptionItemActive : ""
-              }`.trim()}
-              aria-pressed={isActive}
-              onClick={() => onToggle?.(item.id)}
-            >
-              <span
-                className={`${avatarIndicatorStyles.wrapper} ${styles.subscriptionAvatarWrapper}`.trim()}
-                style={avatarStyle}
-              >
-                <span className={styles.subscriptionAvatar} aria-hidden="true">
-                  {item.initials}
-                </span>
-                {item.hasUnseenContent ? (
-                  <>
-                    <span
-                      className={avatarIndicatorStyles.indicator}
-                      aria-hidden="true"
-                    ></span>
-                    <span className={avatarIndicatorStyles.visuallyHidden}>
-                      {`${item.displayName} tiene publicaciones nuevas`}
-                    </span>
-                  </>
-                ) : null}
-              </span>
-              <span className={styles.subscriptionLabel} title={item.displayName}>
-                {item.displayName}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-      <button
-        type="button"
-        className={styles.subscriptionAllButton}
-        onClick={onOpenAll}
-      >
-        <i className="fa-solid fa-user-check" aria-hidden="true"></i>
-        <span>Siguiendo</span>
-      </button>
-    </div>
-  );
-}
 
 function decorateComment(comment, currentNow) {
   return {
@@ -143,37 +76,53 @@ function decoratePost(post, currentNow) {
 }
 
 export default function HomePage({
-  onLogout,
-  activeSection = "Inicio",
-  onNavigateSection,
   shouldOpenComposer = false,
   onComposerIntentHandled,
   onComposerClosed,
-  initialScrollTop = 0,
-  initialSelectedPostId = null,
+  initialScrollTop,
+  initialSelectedPostId,
   onRememberState,
-  onOpenProfile,
-  isProfileNavActive = false,
-  onSubmitGlobalSearch,
   renderOnlyComposer = false,
   composerPresetPost = null,
+  composerForumContext = null,
 } = {}) {
+  const viewStateScope = useViewStateScope();
+  const resolvedInitialScrollTop =
+    initialScrollTop ?? viewStateScope?.initialScrollTop ?? 0;
+  const resolvedInitialSelectedPostId =
+    initialSelectedPostId ?? viewStateScope?.initialSelectedPostId ?? null;
+  const resolvedRememberState =
+    onRememberState ?? viewStateScope?.onRememberState;
+  const {
+    onNavigateSection,
+    onLogout,
+    onOpenProfile,
+    onSubmitGlobalSearch,
+  } = useAppShell();
+
   const [postCollection, setPostCollection] = useState([]);
   const [isLoadingPosts, setIsLoadingPosts] = useState(true);
   const [postsError, setPostsError] = useState(null);
   const [timeReference, setTimeReference] = useState(() => Date.now());
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [activeComposerPreset, setActiveComposerPreset] = useState(null);
-  const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
-  const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
+  const {
+    selectedId: selectedPostId,
+    setSelectedId: setSelectedPostId,
+    detailConversationMode,
+    openDetail,
+    openDiscussion,
+    closeDetail,
+  } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedPostId });
+  const { registerInteractionHandlers } = usePostInteraction();
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
   // Referencia al contenedor desplazable principal para recordar la posición de lectura.
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
-  const latestScrollTopRef = useRef(initialScrollTop);
-  const didRestoreInitialScrollRef = useRef(false);
-  const pendingInitialScrollTopRef = useRef(initialScrollTop ?? 0);
+  const { rememberState: rememberHomeHook, latestScrollTopRef } = useScrollRestore({
+    scrollContainerRef,
+    initialScrollTop: resolvedInitialScrollTop,
+    isDetailOpen: !!selectedPostId,
+  });
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
 
@@ -245,6 +194,17 @@ export default function HomePage({
     [subscriptions, activeSubscriptionId]
   );
 
+  const availableForumTargets = useMemo(
+    () =>
+      getForosByMemberHandle(CURRENT_USER.handle).map((forum) => ({
+        id: forum.id,
+        title: forum.title,
+        bannerUrl: forum.bannerUrl ?? null,
+        bannerAlt: forum.bannerAlt ?? forum.title,
+      })),
+    []
+  );
+
   const timelinePosts = useMemo(() => {
     if (!activeSubscriptionId) {
       return posts;
@@ -256,109 +216,53 @@ export default function HomePage({
     });
   }, [posts, activeSubscriptionId]);
 
-  useEffect(() => {
-    // Solo capturamos el initialScrollTop mientras NO hayamos restaurado todavía.
-    if (didRestoreInitialScrollRef.current) return;
-
-    const next = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
-    pendingInitialScrollTopRef.current = next;
-  }, [initialScrollTop]);
+  // initialScrollTop is handled by `useScrollRestore`.
 
   // Construye un snapshot reutilizable de la posición y permite almacenarlo en la app.
-  const rememberHomeState = useCallback(
-    (overrides = {}) => {
-      const node = scrollContainerRef.current;
-      const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
-      const snapshot = {
-        scrollTop: currentScrollTop,
-        selectedPostId,
-        ...overrides,
-      };
-
-      latestScrollTopRef.current = currentScrollTop;
-      onRememberState?.(snapshot);
-      return snapshot;
-    },
-    [onRememberState, selectedPostId]
-  );
+  const { remember: rememberHomeState } = useRememberState({
+    rememberState: rememberHomeHook,
+    onRememberState: resolvedRememberState,
+    getBasePayload: () => ({
+      selectedPostId,
+    }),
+  });
 
   useEffect(() => {
-    if (initialSelectedPostId == null) return;
+    if (resolvedInitialSelectedPostId == null) return;
     setSelectedPostId((current) =>
-      current == null ? initialSelectedPostId : current
+      current == null ? resolvedInitialSelectedPostId : current
     );
-  }, [initialSelectedPostId]);
+  }, [resolvedInitialSelectedPostId, setSelectedPostId]);
 
   // Centraliza la navegación hacia la vista de perfil conservando la posición actual.
-  const handleProfileOpen = useCallback(
-    (profileData) => {
-      if (typeof onOpenProfile !== "function" || !profileData) {
-        return;
-      }
-
-      const snapshot = rememberHomeState();
-      onOpenProfile(profileData, {
-        originView: "home",
-        originSection: "Inicio",
-        stateSnapshot: snapshot,
-      });
-    },
-    [onOpenProfile, rememberHomeState]
-  );
+  const handleProfileOpen = useProfileNavigation({
+    onOpenProfile,
+    rememberState: rememberHomeState,
+    originView: "home",
+    originSection: "Inicio",
+  });
 
   // Cuando la página se usa únicamente como anfitrión del modal global evitamos
   // renderizar la parrilla completa para mantener visible la sección de origen.
   const shouldRenderFullLayout = !renderOnlyComposer;
 
-  // Observa el desplazamiento para mantener el registro siempre actualizado.
   useEffect(() => {
-    if (selectedPost) {
+    if (!shouldRenderFullLayout) {
       return undefined;
     }
 
-    const node = scrollContainerRef.current;
-    if (!node) {
-      return undefined;
-    }
+    return registerInteractionHandlers({
+      openPostDetail: (post) => {
+        if (!post?.id) return;
+        rememberHomeState();
+        openDetail(post.id);
+      },
+    });
+  }, [openDetail, registerInteractionHandlers, rememberHomeState, shouldRenderFullLayout]);
 
-    const handleScroll = () => {
-      latestScrollTopRef.current = node.scrollTop;
-    };
+  // `useScrollRestore` observes scroll and updates its refs; no manual listener needed here.
 
-    node.addEventListener("scroll", handleScroll, { passive: true });
-    latestScrollTopRef.current = node.scrollTop ?? latestScrollTopRef.current ?? 0;
-
-    return () => {
-      node.removeEventListener("scroll", handleScroll);
-    };
-  }, [selectedPost]);
-
-  // Restaura la posición almacenada cada vez que la cronología vuelve a estar visible.
-  useLayoutEffect(() => {
-    if (!shouldRenderFullLayout || selectedPost) return;
-    const node = scrollContainerRef.current;
-    if (!node) return;
-
-    // ✅ Solo restauramos una vez por montaje
-    if (didRestoreInitialScrollRef.current) return;
-
-    const targetScrollTop = pendingInitialScrollTopRef.current ?? 0;
-    const currentScrollTop = node.scrollTop ?? 0;
-
-    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
-      latestScrollTopRef.current = currentScrollTop;
-      didRestoreInitialScrollRef.current = true;
-      return;
-    }
-
-    const previousBehavior = node.style.scrollBehavior;
-    node.style.scrollBehavior = "auto";
-    node.scrollTop = targetScrollTop;
-    node.style.scrollBehavior = previousBehavior;
-
-    latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
-    didRestoreInitialScrollRef.current = true;
-  }, [selectedPost, shouldRenderFullLayout]);
+  // Scroll restoration is handled by `useScrollRestore` hook (it performs layout restore when needed).
 
   useEffect(() => {
     if (!shouldRenderFullLayout) {
@@ -415,6 +319,10 @@ export default function HomePage({
     }
 
     rememberHomeState();
+    if (label === "Foros") {
+      onNavigateSection?.(label, { initialActiveTab: "mis-foros" });
+      return;
+    }
     onNavigateSection?.(label);
   };
 
@@ -436,54 +344,111 @@ export default function HomePage({
     });
   };
 
+  const handlePublishNews = async (payload) => {
+    const forumVisibility = payload?.forumVisibility ?? null;
+    const targetForumIds = Array.isArray(forumVisibility?.forumIds)
+      ? forumVisibility.forumIds.filter(Boolean)
+      : [];
+    const publishOnlyInForum = forumVisibility?.onlyInForum === true;
+
+    if (payload?.mode === "opinion") {
+      const createdAt = new Date().toISOString();
+      const createdOpinion = {
+        id: `draft-opinion-${Date.now()}`,
+        displayName: CURRENT_USER.displayName,
+        handle: CURRENT_USER.handle,
+        initials: CURRENT_USER.initials,
+        avatarUrl: CURRENT_USER.avatarUrl,
+        avatarColor: CURRENT_USER.avatarColor,
+        context: payload?.text ?? "",
+        postedAt: createdAt,
+        format: payload?.opinion?.type ?? "default",
+        status: "active",
+        participantCount: 0,
+        comments: [],
+        stats: {
+          replies: 0,
+          retweets: 0,
+          likes: 0,
+          dislikes: 0,
+          views: 0,
+        },
+        media: payload?.media ?? [],
+        links: payload?.links ?? [],
+      };
+
+      if (targetForumIds.length) {
+        targetForumIds.forEach((forumId) => {
+          publishForoDraftOpinion({
+            forumId,
+            opinion: createdOpinion,
+            forumOnly: publishOnlyInForum,
+          });
+        });
+        window.dispatchEvent(new CustomEvent("foro-content-published"));
+      }
+
+      return createdOpinion;
+    }
+
+    const newPost = await createPost(payload);
+
+    if (targetForumIds.length) {
+      targetForumIds.forEach((forumId) => {
+        publishForoDraftPublication({
+          forumId,
+          post: newPost,
+          forumOnly: publishOnlyInForum,
+        });
+      });
+      window.dispatchEvent(new CustomEvent("foro-content-published"));
+    }
+
+    if (!publishOnlyInForum) {
+      setPostCollection((previous) => [newPost, ...previous]);
+      setTimeReference(Date.now());
+    }
+
+    return newPost;
+  };
+
+  const {
+    isOpen: isModalOpen,
+    presetPost: activeComposerPreset,
+    openComposer,
+    openComposerWithPreset,
+    closeComposer,
+    publishComposer,
+  } = useComposerState({
+    shouldOpen: shouldOpenComposer,
+    presetPost: composerPresetPost,
+    onIntentHandled: onComposerIntentHandled,
+    onClosed: onComposerClosed,
+    onPublish: handlePublishNews,
+  });
+
   const handleOpenModal = () => {
-    setIsModalOpen(true);
+    openComposer();
   };
 
   const handleEditPost = useCallback((postToEdit) => {
     if (!postToEdit) {
       return;
     }
-    setActiveComposerPreset(postToEdit);
-    setIsModalOpen(true);
-  }, []);
-
-  useEffect(() => {
-    if (shouldOpenComposer) {
-      setActiveComposerPreset(composerPresetPost ?? null);
-      setIsModalOpen(true);
-      onComposerIntentHandled?.();
-    }
-  }, [shouldOpenComposer, composerPresetPost, onComposerIntentHandled]);
+    openComposerWithPreset(postToEdit);
+  }, [openComposerWithPreset]);
 
   const handleCloseModal = (options = {}) => {
-    setIsModalOpen(false);
-    setActiveComposerPreset(null);
-    onComposerClosed?.(options);
-  };
-
-  const handlePublishNews = async (payload) => {
-    const newPost = await createPost(payload);
-    setPostCollection((previous) => [newPost, ...previous]);
-    setTimeReference(Date.now());
-    return newPost;
-  };
-
-  const handleSelectPost = (post) => {
-    rememberHomeState();
-    setSelectedPostId(post?.id ?? null);
-    setDetailConversationMode("comentarios");
+    closeComposer(options);
   };
 
   const handleOpenDiscussionShortcut = (post) => {
     rememberHomeState();
-    setSelectedPostId(post?.id ?? null);
-    setDetailConversationMode("discursion");
+    openDiscussion(post?.id ?? null);
   };
 
   const handleClosePostDetail = () => {
-    setSelectedPostId(null);
-    setDetailConversationMode("comentarios");
+    closeDetail();
 
     requestAnimationFrame(() => {
       const node = scrollContainerRef.current;
@@ -518,17 +483,18 @@ export default function HomePage({
   }, []);
 
   const mainLayout = shouldRenderFullLayout ? (
-    <div className={`${layoutStyles.page} ${styles.homePage}`}>
+    <SidebarActionsProvider
+      value={{
+        onNavigate: handleNavClick,
+        onAddNews: handleOpenModal,
+        onLogout: handleLogout,
+      }}
+    >
+      <PostProfileProvider onOpenProfile={handleProfileOpen}>
+        <div className={`${layoutStyles.page} ${styles.homePage}`}>
       <div className={`${layoutStyles.layout} ${styles.homeLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          activeSection={activeSection}
-          // Indicamos si el botón de perfil debe mostrarse activo. Solo ocurre
-          // cuando la vista abierta corresponde al perfil de la redacción actual.
-          isProfileNavActive={isProfileNavActive}
-          onNavigate={handleNavClick}
-          onAddNews={handleOpenModal}
-          onLogout={handleLogout}
         />
 
         <div
@@ -546,7 +512,6 @@ export default function HomePage({
                   onCreateComment={createPostComment}
                   onPostUpdate={handleDetailPostUpdate}
                   onEditPost={handleEditPost}
-                  onOpenProfile={handleProfileOpen}
                   visibilityRootRef={scrollContainerRef}
                   initialConversationMode={detailConversationMode}
                   autoFocusComposer={detailConversationMode === "discursion"}
@@ -576,27 +541,26 @@ export default function HomePage({
                         ¿Qué está pasando?
                       </span>
                     </button>
-                    <SubscriptionBar
+                    <EntityFilterBar
                       items={subscriptions}
                       activeId={activeSubscriptionId}
                       onToggle={handleToggleSubscription}
-                      onOpenAll={handleOpenSubscriptionsPanel}
+                      actionLabel="Siguiendo"
+                      actionIcon="fa-solid fa-user-check"
+                      onAction={handleOpenSubscriptionsPanel}
+                      emptyLabel="Aún no sigues a ningún medio."
                     />
                     {activeSubscription ? (
-                      <div className={styles.subscriptionNotice}>
-                        <span className={styles.subscriptionNoticeAccent} aria-hidden="true"></span>
-                        <span className={styles.subscriptionNoticeText}>
-                          Mostrando noticias de <strong>{activeSubscription.displayName}</strong>.
-                        </span>
-                        <button
-                          type="button"
-                          className={styles.subscriptionNoticeAction}
-                          onClick={() => handleToggleSubscription(activeSubscription.id)}
-                          aria-label="Quitar filtro de noticias"
-                        >
-                          Quitar filtro
-                        </button>
-                      </div>
+                      <ContextNoticeBar
+                        text={
+                          <>
+                            Mostrando noticias de <strong>{activeSubscription.displayName}</strong>.
+                          </>
+                        }
+                        actionLabel="Quitar filtro"
+                        actionAriaLabel="Quitar filtro de noticias"
+                        onAction={() => handleToggleSubscription(activeSubscription.id)}
+                      />
                     ) : null}
                     <PostList
                       posts={timelinePosts}
@@ -608,10 +572,8 @@ export default function HomePage({
                           ? "No hay noticias recientes de esta suscripción."
                           : "Aún no hay noticias disponibles."
                       }
-                      onSelect={handleSelectPost}
                       onOpenDiscussion={handleOpenDiscussionShortcut}
                       onEditPost={handleEditPost}
-                      onOpenProfile={handleProfileOpen}
                     />
                   </div>
               </>
@@ -655,16 +617,20 @@ export default function HomePage({
           </aside>
         </div>
       </div>
-    </div>
+      </div>
+      </PostProfileProvider>
+    </SidebarActionsProvider>
   ) : null;
 
   const composerModal = (
     <NewsComposerModal
       isOpen={isModalOpen}
       onClose={handleCloseModal}
-      onPublish={handlePublishNews}
+      onPublish={publishComposer}
       presetPost={activeComposerPreset}
       currentUser={CURRENT_USER}
+      forumContext={composerForumContext}
+      availableForums={availableForumTargets}
     />
   );
 

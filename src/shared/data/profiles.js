@@ -1370,3 +1370,30 @@ export function getProfileByHandle(handle, fallbackProfile = {}) {
   "@rescatecostero": { id: "rescatecostero", displayName: "Rescate Costero", handle: "@rescatecostero", initials: "RC", avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80", bio: "", stats: {following:0, followers:0, posts:0, highlights:0}, timeline: [] },
 };
 }
+// --- Normalización de datos -------------------------------------------------
+// Muchos perfiles del dataset usan `stats` para almacenar contadores (posts,
+// followers, etc.). Queremos que `stats.forumMemberships` exista siempre para
+// poder pintarlo en el "stat row" sin depender del dataset de foros.
+//
+// Importante: hoy este valor es *dummy* (no viene del backend). Aun así, lo
+// hacemos determinista para que no cambie entre recargas.
+
+const hashToRange = (input, maxExclusive) => {
+  let hash = 0;
+  for (let i = 0; i < input.length; i += 1) {
+    hash = (hash * 31 + input.charCodeAt(i)) >>> 0;
+  }
+  return maxExclusive === 0 ? 0 : hash % maxExclusive;
+};
+
+Object.values(PROFILE_DATASET).forEach((profile) => {
+  if (!profile.stats) {
+    profile.stats = { following: 0, followers: 0, posts: 0, highlights: 0 };
+  }
+
+  if (typeof profile.stats.forumMemberships !== "number") {
+    // Dummy estable: 0..6 (7 valores) en función del handle.
+    profile.stats.forumMemberships = hashToRange(profile.handle ?? "", 7);
+  }
+});
+

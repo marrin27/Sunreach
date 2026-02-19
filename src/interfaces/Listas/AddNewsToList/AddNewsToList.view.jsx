@@ -1,5 +1,4 @@
 import {
-  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -12,6 +11,7 @@ import { LIMITS } from "../../../shared/config/constants";
 import { TabsNav } from "../../../components/TabsNav";
 import IconButton from "../../../components/IconButton";
 import { PostList } from "../../../components/PostList";
+import { useAddNewsToListContext } from "../../../shared/contexts/AddNewsToListContext";
 
 /**
  * Vista de "Añadir noticias a una lista".
@@ -21,18 +21,18 @@ import { PostList } from "../../../components/PostList";
  */
 export default function AddNewsToListView({
   targetList,
-  onBack,
-  onOpenProfile,
-  onSelectPost,
-  onOpenDiscussion,
-  onEditPost,
 }) {
+  const {
+    onBack,
+    onSelectPost,
+    onOpenDiscussion,
+    onEditPost,
+  } = useAddNewsToListContext();
   const [searchValue, setSearchValue] = useState("");
   const [submittedQuery, setSubmittedQuery] = useState("");
   const [activeTab, setActiveTab] = useState("top");
 
   const resultsScrollRef = useRef(null);
-  const latestScrollTopRef = useRef(0);
 
   const defaultDataset = useMemo(() => buildUserDefaultDataset(), []);
   const isSearchMode = submittedQuery.trim().length > 0;
@@ -47,7 +47,6 @@ export default function AddNewsToListView({
   // Reset pestaña al hacer nueva búsqueda
   useEffect(() => {
     setActiveTab("top");
-    latestScrollTopRef.current = 0;
     const node = resultsScrollRef.current;
     if (node) node.scrollTop = 0;
   }, [submittedQuery]);
@@ -64,13 +63,6 @@ export default function AddNewsToListView({
     setSubmittedQuery(searchValue.trim());
   };
 
-  const handleOpenProfile = useCallback(
-    (profileData) => {
-      if (!onOpenProfile || !profileData) return;
-      onOpenProfile(profileData);
-    },
-    [onOpenProfile]
-  );
 
   const scrollClasses = [styles.resultsScrollArea].join(" ");
 
@@ -145,7 +137,6 @@ export default function AddNewsToListView({
                 onSelect={onSelectPost}
                 onOpenDiscussion={onOpenDiscussion}
                 onEditPost={onEditPost}
-                onOpenProfile={handleOpenProfile}
               />
             </section>
           ) : (

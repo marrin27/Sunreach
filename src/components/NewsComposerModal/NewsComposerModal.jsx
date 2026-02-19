@@ -37,20 +37,56 @@ export default function NewsComposerModal({
   onPublish,
   presetPost,
   currentUser,
+  forumContext = null,
+  availableForums = [],
 }) {
+  const pollOptionLimit = 5;
   const { showFeedback } = useFeedback();
   const [composerDraft, setComposerDraft] = useState(() => createComposerDraft());
   const [isFocused, setIsFocused] = useState(false);
+  const [composerMode, setComposerMode] = useState("noticia");
+  const [opinionType, setOpinionType] = useState("default");
+  const [pollOptions, setPollOptions] = useState(() => ["", ""]);
+  const [pollDurationDays, setPollDurationDays] = useState(3);
+  const [pollAllowsMultiple, setPollAllowsMultiple] = useState(false);
+  const [pollError, setPollError] = useState("");
+  const [selectedForumIds, setSelectedForumIds] = useState([]);
+  const [isOpinionTypeListOpen, setIsOpinionTypeListOpen] = useState(false);
+  const [opinionTypeListStyle, setOpinionTypeListStyle] = useState(null);
+  const opinionTypeButtonRef = useRef(null);
+  const opinionTypeListRef = useRef(null);
+  const [isForumListOpen, setIsForumListOpen] = useState(false);
+  const [forumListStyle, setForumListStyle] = useState(null);
+  const forumButtonRef = useRef(null);
+  const forumListRef = useRef(null);
   const [cropModalState, setCropModalState] = useState(null);
   const fileInputRef = useRef(null);
   const linkInputRef = useRef(null);
   const topicInputRef = useRef(null);
   const composerTextareaRef = useRef(null);
 
+  const forcedComposerMode =
+    forumContext?.composerMode === "opinion" || forumContext?.composerMode === "noticia"
+      ? forumContext.composerMode
+      : null;
+  const isComposerModeLocked = Boolean(forumContext?.lockComposerMode && forcedComposerMode);
+  const isForumAudienceLocked = Boolean(forumContext?.lockForumAudience && forumContext?.forumId);
+
   const resetComposerState = useCallback(
     (nextDraft = createComposerDraft()) => {
       setComposerDraft(nextDraft);
       setIsFocused(false);
+      setComposerMode(forcedComposerMode ?? "noticia");
+      setOpinionType("default");
+      setPollOptions(["", ""]);
+      setPollDurationDays(3);
+      setPollAllowsMultiple(false);
+      setPollError("");
+      setSelectedForumIds(() =>
+        forumContext?.forumId ? [forumContext.forumId] : []
+      );
+      setIsOpinionTypeListOpen(false);
+      setIsForumListOpen(false);
       setCropModalState(null);
 
       if (fileInputRef.current) {
@@ -63,8 +99,160 @@ export default function NewsComposerModal({
         composerTextareaRef.current.style.height = "";
       }
     },
+    [forcedComposerMode, forumContext?.forumId]
+  );
+
+
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
+    if (forcedComposerMode) {
+      setComposerMode(forcedComposerMode);
+    }
+
+    if (forumContext?.forumId && isForumAudienceLocked) {
+      setSelectedForumIds([forumContext.forumId]);
+    }
+  }, [forcedComposerMode, forumContext?.forumId, isForumAudienceLocked, isOpen]);
+  const opinionTypeOptions = useMemo(
+    () => [
+      { value: "default", label: "Sin formato", icon: "fa-regular fa-message" },
+      { value: "ama", label: "AMA", icon: "fa-solid fa-microphone-lines" },
+      { value: "debate", label: "Debate", icon: "fa-solid fa-scale-balanced" },
+      { value: "poll", label: "Encuesta", icon: "fa-solid fa-square-poll-vertical" },
+    ],
     []
   );
+
+  const activeOpinionType = useMemo(
+    () =>
+      opinionTypeOptions.find((opt) => opt.value === opinionType) ??
+      opinionTypeOptions[0],
+    [opinionType, opinionTypeOptions]
+  );
+
+
+  const updateForumListPosition = useCallback(() => {
+    const trigger = forumButtonRef.current;
+    if (!trigger) {
+      return;
+    }
+    const rect = trigger.getBoundingClientRect();
+    setForumListStyle({
+      top: rect.bottom + 8,
+      left: rect.left,
+      width: Math.max(rect.width + 48, 320),
+    });
+  }, []);
+
+  const updateOpinionTypeListPosition = useCallback(() => {
+    const trigger = opinionTypeButtonRef.current;
+    if (!trigger) {
+      return;
+    }
+    const rect = trigger.getBoundingClientRect();
+    setOpinionTypeListStyle({
+      top: rect.bottom + 8,
+      left: rect.left,
+      width: rect.width,
+    });
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!isOpinionTypeListOpen) {
+      return;
+    }
+    updateOpinionTypeListPosition();
+  }, [isOpinionTypeListOpen, updateOpinionTypeListPosition]);
+
+
+  useLayoutEffect(() => {
+    if (!isForumListOpen) {
+      return;
+    }
+    updateForumListPosition();
+  }, [isForumListOpen, updateForumListPosition]);
+
+  useEffect(() => {
+    if (!isForumListOpen) {
+      return;
+    }
+
+    const handleResize = () => updateForumListPosition();
+    const handleScroll = () => updateForumListPosition();
+
+    window.addEventListener("resize", handleResize);
+    window.addEventListener("scroll", handleScroll, true);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("scroll", handleScroll, true);
+    };
+  }, [isForumListOpen, updateForumListPosition]);
+
+  useEffect(() => {
+    if (!isOpinionTypeListOpen) {
+      return;
+    }
+
+    const handleResize = () => updateOpinionTypeListPosition();
+    const handleScroll = () => updateOpinionTypeListPosition();
+
+    window.addEventListener("resize", handleResize);
+    window.addEventListener("scroll", handleScroll, true);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("scroll", handleScroll, true);
+    };
+  }, [isOpinionTypeListOpen, updateOpinionTypeListPosition]);
+
+  useEffect(() => {
+    if (!isOpinionTypeListOpen) {
+      return;
+    }
+
+    const handleOutsidePointerDown = (event) => {
+      const opinionTrigger = opinionTypeButtonRef.current;
+      const opinionMenu = opinionTypeListRef.current;
+      const forumTrigger = forumButtonRef.current;
+      const forumMenu = forumListRef.current;
+
+      if (opinionTrigger?.contains(event.target) || opinionMenu?.contains(event.target)) {
+        return;
+      }
+
+      if (forumTrigger?.contains(event.target) || forumMenu?.contains(event.target)) {
+        return;
+      }
+
+      setIsOpinionTypeListOpen(false);
+      setIsForumListOpen(false);
+    };
+
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        setIsOpinionTypeListOpen(false);
+        setIsForumListOpen(false);
+        opinionTypeButtonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("pointerdown", handleOutsidePointerDown);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("pointerdown", handleOutsidePointerDown);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [isOpinionTypeListOpen]);
+
+  useEffect(() => {
+    // Al cambiar de modo o tipo, limpiamos errores específicos.
+    setPollError("");
+  }, [composerMode, opinionType]);
+
 
   useEffect(() => {
     if (!isOpen) {
@@ -169,6 +357,30 @@ export default function NewsComposerModal({
     textarea.style.height = "";
     const nextHeight = Math.max(44, textarea.scrollHeight);
     textarea.style.height = `${nextHeight}px`;
+  }, []);
+
+  // Poll option handlers must be declared at the top level, not inside any conditional code
+  const handlePollOptionChange = useCallback((index, value) => {
+    setPollOptions((current) => {
+      const nextOptions = [...current];
+      nextOptions[index] = value;
+      return nextOptions;
+    });
+    setPollError("");
+  }, []);
+
+  const handleAddPollOption = useCallback(() => {
+    setPollOptions((current) => {
+      if (current.length >= pollOptionLimit) {
+        return current;
+      }
+      return [...current, ""];
+    });
+  }, [pollOptionLimit]);
+
+  const handleRemovePollOption = useCallback((index) => {
+    setPollOptions((current) => current.filter((_, idx) => idx !== index));
+    setPollError("");
   }, []);
 
   useLayoutEffect(() => {
@@ -437,10 +649,21 @@ export default function NewsComposerModal({
 
     entries.forEach((entry) => {
       const { contentIsEmpty, attachmentsAreEmpty } = evaluateComposerEntry(entry);
-      if (contentIsEmpty || attachmentsAreEmpty) {
+      if (contentIsEmpty || (shouldRequireAttachments && attachmentsAreEmpty)) {
         hasErrors = true;
       }
     });
+
+    if (composerMode === "opinion" && opinionType === "poll") {
+      const filledOptions = pollOptions.map((opt) => opt.trim()).filter(Boolean);
+      if (filledOptions.length < 2) {
+        const message =
+          "Rellena al menos 2 opciones para poder publicar la encuesta.";
+        setPollError(message);
+        showFeedback?.(message, { type: "error" });
+        return false;
+      }
+    }
 
     updateComposerDraft((current) => {
       const nextPages = current.pages.map((page, index) => {
@@ -449,7 +672,7 @@ export default function NewsComposerModal({
         return {
           ...page,
           contentError: contentIsEmpty,
-          attachmentError: attachmentsAreEmpty,
+          attachmentError: shouldRequireAttachments ? attachmentsAreEmpty : false,
         };
       });
 
@@ -458,7 +681,7 @@ export default function NewsComposerModal({
       return {
         ...current,
         contentError: contentIsEmpty,
-        attachmentError: attachmentsAreEmpty,
+        attachmentError: shouldRequireAttachments ? attachmentsAreEmpty : false,
         pages: nextPages,
       };
     });
@@ -475,7 +698,27 @@ export default function NewsComposerModal({
     const topic = composerDraft.topicValue.trim();
     const { limitedMediaItems } = evaluateComposerEntry(composerDraft);
 
+    const safePollDurationDays = Math.min(7, Math.max(1, pollDurationDays || 1));
+    const pollEndsAt = new Date(
+      Date.now() + safePollDurationDays * 24 * 60 * 60 * 1000
+    ).toISOString();
+
     const payload = {
+      mode: composerMode,
+      opinion:
+        composerMode === "opinion"
+          ? {
+              type: opinionType,
+              poll:
+                opinionType === "poll"
+                  ? {
+                      options: pollOptions.map((opt) => opt.trim()).filter(Boolean),
+                      allowsMultiple: pollAllowsMultiple,
+                      endsAt: pollEndsAt,
+                    }
+                  : null,
+            }
+          : null,
       topic: topic || null,
       text: composerDraft.contentValue.trim(),
       media: limitedMediaItems.map((item) => ({
@@ -488,6 +731,13 @@ export default function NewsComposerModal({
         crop: item.crop ?? null,
       })),
       links: composerDraft.linkItems.map((item) => item.url),
+      forumVisibility:
+        selectedForumIds.length > 0
+          ? {
+              forumIds: selectedForumIds,
+              onlyInForum: selectedForumIds.length === 1,
+            }
+          : null,
       pages: composerDraft.pages.map((page, index) => {
         const { limitedMediaItems: pageMediaItems } = evaluateComposerEntry(page);
         const pageTopic = page.topicValue.trim();
@@ -535,6 +785,38 @@ export default function NewsComposerModal({
     onClose?.({ published: false });
   };
 
+  const hasAvailableForums = Array.isArray(availableForums) && availableForums.length > 0;
+  const forumSelectionLabel = useMemo(() => {
+    if (!selectedForumIds.length) {
+      return "Todas";
+    }
+
+    const selectedForum = availableForums.find(
+      (forum) => forum.id === selectedForumIds[0]
+    );
+
+    return selectedForum?.title ?? "Todas";
+  }, [availableForums, selectedForumIds]);
+
+  const handleSelectForumTarget = useCallback((forumId) => {
+    if (isForumAudienceLocked) {
+      return;
+    }
+
+    if (forumId === "all") {
+      setSelectedForumIds([]);
+      setIsForumListOpen(false);
+      return;
+    }
+
+    if (!forumId) {
+      return;
+    }
+
+    setSelectedForumIds([forumId]);
+    setIsForumListOpen(false);
+  }, [isForumAudienceLocked]);
+
   if (!isOpen) {
     return null;
   }
@@ -543,14 +825,23 @@ export default function NewsComposerModal({
   if (isFocused) {
     composerClassNames.push(styles.composerFocused);
   }
+  const shouldRequireAttachments = composerMode === "noticia";
   const { contentIsEmpty, attachmentsAreEmpty } = evaluateComposerEntry(activeEntry);
   const hasInvalidEntries = getComposerEntries(composerDraft).some((entry) => {
     const { contentIsEmpty: entryEmpty, attachmentsAreEmpty: entryAttachmentsEmpty } =
       evaluateComposerEntry(entry);
-    return entryEmpty || entryAttachmentsEmpty;
+    return entryEmpty || (shouldRequireAttachments && entryAttachmentsEmpty);
   });
-  const canPublish = !hasInvalidEntries;
-  const canAddPage = !contentIsEmpty && !attachmentsAreEmpty;
+  const isPollMode = composerMode === "opinion" && opinionType === "poll";
+  const filledPollOptionsCount = isPollMode
+    ? pollOptions.map((opt) => opt.trim()).filter(Boolean).length
+    : 0;
+  const isPollOptionLimitReached = isPollMode && pollOptions.length >= pollOptionLimit;
+  const canPublish =
+    !hasInvalidEntries && (!isPollMode || filledPollOptionsCount >= 2);
+  const canAddPage = shouldRequireAttachments
+    ? !contentIsEmpty && !attachmentsAreEmpty
+    : !contentIsEmpty;
   const hasPages = composerDraft.pages.length > 0;
   const topicButtonTitle = activeEntry.topicValue
     ? "Editar temática (opcional)"
@@ -563,90 +854,224 @@ export default function NewsComposerModal({
     })),
   ];
 
-  const renderComposerFooter = () => (
-    <div className={`${styles.composerFooter} ${styles.composerEntryFooter}`.trim()}>
-      <div className={styles.composerToolbar}>
-        <button
-          type="button"
-          className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
-          onClick={handleAddMediaClick}
-          title="Añadir imagen o vídeo"
-          aria-label="Añadir imagen o vídeo"
-        >
-          <i className="fa-regular fa-image" aria-hidden="true"></i>
-        </button>
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept="image/*,video/*"
-          multiple
-          className={styles.hiddenInput}
-          onChange={handleFilesSelected}
-          tabIndex={-1}
-        />
-        <button
-          type="button"
-          className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
-          onClick={handleToggleLinkInput}
-          title="Añadir enlace"
-          aria-label="Añadir enlace"
-          aria-pressed={activeEntry.isAddingLink}
-        >
-          <i className="fa-solid fa-link" aria-hidden="true"></i>
-        </button>
-        <button
-          type="button"
-          className={`${styles.composerActionButton} ${styles.composerActionButtonOptional}`.trim()}
-          onClick={() => {
-            if (activeEntry.isEditingTopic) {
-              topicInputRef.current?.focus();
-            } else {
-              handleStartTopicEditing();
-            }
-          }}
-          title={topicButtonTitle}
-          aria-label={topicButtonTitle}
-          aria-pressed={activeEntry.isEditingTopic}
-        >
-          <i className="fa-solid fa-tag" aria-hidden="true"></i>
-        </button>
-      </div>
-      <div className={styles.composerAttachmentFeedback}>
-        <span className={styles.composerHelper}>
-          Añade al menos un recurso multimedia o un enlace.
-        </span>
-        {activeEntry.attachmentError ? (
+  const renderPollOptions = () => {
+    if (!(composerMode === "opinion" && opinionType === "poll")) {
+      return null;
+    }
+
+    return (
+      <div className={styles.composerPollContainer}>
+        <div className={styles.composerPollList}>
+          <label className={styles.composerPollToggle}>
+            <input
+              type="checkbox"
+              checked={pollAllowsMultiple}
+              onChange={(event) => setPollAllowsMultiple(event.target.checked)}
+            />
+            <span>{"Respuesta múltiple"}</span>
+          </label>
+          {pollOptions.map((option, index) => (
+            <div key={`poll-option-${index}`} className={styles.composerPollRow}>
+              <input
+                type="text"
+                className={styles.composerPollInput}
+                placeholder={`Opción ${index + 1}`}
+                value={option}
+                onChange={(event) =>
+                  handlePollOptionChange(index, event.target.value)
+                }
+              />
+              {pollOptions.length > 2 ? (
+                <button
+                  type="button"
+                  className={styles.composerPollRemove}
+                  onClick={() => handleRemovePollOption(index)}
+                  aria-label="Eliminar opción"
+                >
+                  <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+              ) : (
+                <span className={styles.composerPollRemoveSpacer} aria-hidden="true" />
+              )}
+            </div>
+          ))}
+        </div>
+        {pollError ? (
           <span className={styles.composerError} role="alert">
-            Añade al menos un recurso multimedia o un enlace. Este campo no puede
-            quedar vacío.
+            {pollError}
           </span>
         ) : null}
+        <div className={styles.composerPollFooterRow}>
+          <label className={styles.composerPollDuration}>
+            <span>Duración (días)</span>
+            <input
+              type="number"
+              min={1}
+              max={7}
+              value={pollDurationDays}
+              onChange={(event) => {
+                const nextValue = Number.parseInt(event.target.value, 10);
+                if (Number.isNaN(nextValue)) {
+                  setPollDurationDays(1);
+                  return;
+                }
+                setPollDurationDays(Math.min(7, Math.max(1, nextValue)));
+              }}
+            />
+          </label>
+          <button
+            type="button"
+            className={styles.composerPollAdd}
+            onClick={handleAddPollOption}
+            aria-disabled={isPollOptionLimitReached}
+            disabled={isPollOptionLimitReached}
+          >
+            <i className="fa-solid fa-plus" aria-hidden="true"></i>
+            <span>Añadir opción</span>
+          </button>
+        </div>
       </div>
-      <button
-        type="button"
-        className={styles.composerAddPage}
-        onClick={() => {
-          if (canAddPage) {
-            handleAddComposerPage();
-          }
-        }}
-        title="Añade una nueva página a esta noticia"
-        aria-label="Añadir página"
-        aria-disabled={!canAddPage}
-        disabled={!canAddPage}
-      >
-        <i className="fa-solid fa-plus" aria-hidden="true"></i>
-      </button>
-      <button
-        type="submit"
-        className={styles.composerSubmit}
-        disabled={!canPublish || composerDraft.isPublishing}
-        aria-disabled={!canPublish || composerDraft.isPublishing}
-      >
-        {composerDraft.isPublishing ? "Publicando..." : "Publicar"}
-      </button>
-    </div>
-  );
+    );
+  };
+
+  const renderComposerFooter = () => {
+    return (
+      <div className={`${styles.composerFooter} ${styles.composerEntryFooter}`.trim()}>
+        <div className={styles.composerToolbar}>
+          <button
+            type="button"
+            className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
+            onClick={handleAddMediaClick}
+            title="Añadir imagen o vídeo"
+            aria-label="Añadir imagen o vídeo"
+          >
+            <i className="fa-regular fa-image" aria-hidden="true"></i>
+          </button>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*,video/*"
+            multiple
+            className={styles.hiddenInput}
+            onChange={handleFilesSelected}
+            tabIndex={-1}
+          />
+          <button
+            type="button"
+            className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
+            onClick={handleToggleLinkInput}
+            title="Añadir enlace"
+            aria-label="Añadir enlace"
+            aria-pressed={activeEntry.isAddingLink}
+          >
+            <i className="fa-solid fa-link" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            className={`${styles.composerActionButton} ${styles.composerActionButtonOptional}`.trim()}
+            onClick={() => {
+              if (activeEntry.isEditingTopic) {
+                topicInputRef.current?.focus();
+              } else {
+                handleStartTopicEditing();
+              }
+            }}
+            title={topicButtonTitle}
+            aria-label={topicButtonTitle}
+            aria-pressed={activeEntry.isEditingTopic}
+          >
+            <i className="fa-solid fa-tag" aria-hidden="true"></i>
+          </button>
+        </div>
+        {shouldRequireAttachments ? (
+          <div className={styles.composerAttachmentFeedback}>
+            <span className={styles.composerHelper}>
+              Añade al menos un recurso multimedia o un enlace.
+            </span>
+            {activeEntry.attachmentError ? (
+              <span className={styles.composerError} role="alert">
+                Añade al menos un recurso multimedia o un enlace. Este campo no puede
+                quedar vacío.
+              </span>
+            ) : null}
+          </div>
+        ) : null}
+        {composerMode === "opinion" ? (
+          <div className={styles.composerOpinionFooter}>
+            <div className={styles.composerOpinionTypeSelect}>
+              <button
+                ref={opinionTypeButtonRef}
+                type="button"
+                className={`${styles.composerOpinionTypeButton} ${styles.composerOpinionTypeButtonActive}`.trim()}
+                onClick={() => setIsOpinionTypeListOpen((v) => !v)}
+                aria-haspopup="listbox"
+                aria-expanded={isOpinionTypeListOpen}
+              >
+                <i className={activeOpinionType.icon} aria-hidden="true"></i>
+                <span>{activeOpinionType.label}</span>
+                <i className="fa-solid fa-chevron-down" aria-hidden="true"></i>
+              </button>
+              {isOpinionTypeListOpen ? (
+                <div
+                  role="listbox"
+                  ref={opinionTypeListRef}
+                  className={styles.composerOpinionTypeList}
+                  aria-label="Formato de opinión"
+                  style={opinionTypeListStyle ?? undefined}
+                >
+                  {opinionTypeOptions.map((opt) => (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      role="option"
+                      aria-selected={opt.value === opinionType}
+                      className={`${styles.composerOpinionTypeButton} ${
+                        opt.value === opinionType
+                          ? styles.composerOpinionTypeButtonActive
+                          : ""
+                      }`.trim()}
+                      onClick={() => {
+                        setOpinionType(opt.value);
+                        setIsOpinionTypeListOpen(false);
+                      }}
+                    >
+                      <i className={opt.icon} aria-hidden="true"></i>
+                      <span>{opt.label}</span>
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
+        <div className={styles.composerFooterActions}>
+          <button
+            type="button"
+            className={styles.composerAddPage}
+            onClick={() => {
+              if (canAddPage) {
+                handleAddComposerPage();
+              }
+            }}
+            title="Añade una nueva página a esta noticia"
+            aria-label="Añadir página"
+            aria-disabled={!canAddPage}
+            disabled={!canAddPage}
+          >
+            <i className="fa-solid fa-plus" aria-hidden="true"></i>
+          </button>
+          <button
+            type="submit"
+            className={styles.composerSubmit}
+            disabled={!canPublish || composerDraft.isPublishing}
+            aria-disabled={!canPublish || composerDraft.isPublishing}
+          >
+            {composerDraft.isPublishing ? "Publicando..." : "Publicar"}
+          </button>
+        </div>
+      </div>
+    );
+  };
 
   const composerForm = (
     <form className={composerClassNames.join(" ")} onSubmit={handleModalSubmit}>
@@ -655,6 +1080,111 @@ export default function NewsComposerModal({
           {currentUser?.initials ?? "TU"}
         </span>
         <div className={styles.composerFields}>
+          <div className={styles.composerModesRow}>
+            <div className={styles.composerModes}>
+              <button
+                type="button"
+                className={`${styles.composerModeButton} ${
+                  composerMode === "noticia" ? styles.composerModeButtonActive : ""
+                }`.trim()}
+                onClick={() => setComposerMode("noticia")}
+                disabled={isComposerModeLocked}
+                aria-disabled={isComposerModeLocked}
+                aria-pressed={composerMode === "noticia"}
+              >
+                <i className="fa-regular fa-newspaper" aria-hidden="true"></i>
+                <span>Noticia</span>
+              </button>
+              <button
+                type="button"
+                className={`${styles.composerModeButton} ${
+                  composerMode === "opinion" ? styles.composerModeButtonActive : ""
+                }`.trim()}
+                onClick={() => setComposerMode("opinion")}
+                disabled={isComposerModeLocked}
+                aria-disabled={isComposerModeLocked}
+                aria-pressed={composerMode === "opinion"}
+              >
+                <i className="fa-regular fa-comment-dots" aria-hidden="true"></i>
+                <span>Opinión</span>
+              </button>
+            </div>
+            {hasAvailableForums ? (
+              <>
+                <div className={styles.composerForumSelect}>
+                  <button
+                    ref={forumButtonRef}
+                    type="button"
+                    className={`${styles.composerOpinionTypeButton} ${styles.composerOpinionTypeButtonActive}`.trim()}
+                    onClick={() => setIsForumListOpen((v) => !v)}
+                    disabled={isForumAudienceLocked}
+                    aria-disabled={isForumAudienceLocked}
+                    aria-haspopup="listbox"
+                    aria-expanded={isForumListOpen}
+                  >
+                    <span className={styles.composerForumButtonValue}>{forumSelectionLabel}</span>
+                    <i className="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                  </button>
+                  {isForumListOpen ? (
+                    <div
+                      role="listbox"
+                      ref={forumListRef}
+                      className={`${styles.composerOpinionTypeList} ${styles.composerForumList}`.trim()}
+                      aria-label="A quién va dirigido"
+                      style={forumListStyle ?? undefined}
+                    >
+                      {!isForumAudienceLocked ? (
+                        <button
+                          type="button"
+                          role="option"
+                          aria-selected={selectedForumIds.length === 0}
+                          className={`${styles.composerOpinionTypeButton} ${styles.composerForumOption} ${
+                            selectedForumIds.length === 0
+                              ? styles.composerOpinionTypeButtonActive
+                              : ""
+                          }`.trim()}
+                          onClick={() => handleSelectForumTarget("all")}
+                        >
+                          <span className={styles.composerForumOptionMedia} aria-hidden="true">
+                            <i className="fa-solid fa-globe"></i>
+                          </span>
+                          <span className={styles.composerForumOptionText}>Todas</span>
+                        </button>
+                      ) : null}
+                      {availableForums.map((forum) => (
+                        <button
+                          key={forum.id}
+                          type="button"
+                          role="option"
+                          aria-selected={selectedForumIds[0] === forum.id}
+                          className={`${styles.composerOpinionTypeButton} ${styles.composerForumOption} ${
+                            selectedForumIds[0] === forum.id
+                              ? styles.composerOpinionTypeButtonActive
+                              : ""
+                          }`.trim()}
+                          onClick={() => handleSelectForumTarget(forum.id)}
+                        >
+                          {forum.bannerUrl ? (
+                            <img
+                              src={forum.bannerUrl}
+                              alt={forum.bannerAlt ?? forum.title}
+                              className={styles.composerForumOptionMedia}
+                              loading="lazy"
+                            />
+                          ) : (
+                            <span className={styles.composerForumOptionMedia} aria-hidden="true">
+                              <i className="fa-solid fa-users"></i>
+                            </span>
+                          )}
+                          <span className={styles.composerForumOptionText}>{forum.title}</span>
+                        </button>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              </>
+            ) : null}
+          </div>
           {composerEntries.map(({ entry, pageIndex }) => {
             const isActive = composerDraft.activePageIndex === pageIndex;
             const { limitedMediaItems } = evaluateComposerEntry(entry);
@@ -926,7 +1456,8 @@ export default function NewsComposerModal({
                         ))}
                       </ul>
                     ) : null}
-                    {renderComposerFooter()}
+                     {renderPollOptions()}
+                     {renderComposerFooter()}
                   </>
                 ) : (
                   <>
@@ -1017,16 +1548,18 @@ export default function NewsComposerModal({
             event.stopPropagation();
           }}
         >
-          <header className={styles.modalHeader}>
-            <span className={styles.composerModalTitle}>{title}</span>
-            <IconButton
-              className={styles.modalClose}
-              icon="fa-solid fa-xmark"
-              label="Cerrar"
-              onClick={handleClose}
-            />
-          </header>
-          {composerForm}
+          <div className={styles.modalSurface}>
+            <header className={styles.modalHeader}>
+              <span className={styles.composerModalTitle}>{title}</span>
+              <IconButton
+                className={styles.modalClose}
+                icon="fa-solid fa-xmark"
+                label="Cerrar"
+                onClick={handleClose}
+              />
+            </header>
+            {composerForm}
+          </div>
         </div>
       </div>
       {cropModalState ? (

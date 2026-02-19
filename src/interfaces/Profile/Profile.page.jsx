@@ -9,9 +9,8 @@ import {
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
-import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
-import modalStyles from "../../shared/styles/ModalEditor.module.css";
 import styles from "./Profile.module.css";
+import shared from "../../shared/styles/PageScaffold.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import { Post } from "../../components/Post";
 import { PostDetailPanel } from "../../components/PostDetailPanel";
@@ -19,24 +18,42 @@ import { PostMediaViewer } from "../../components/PostMediaViewer";
 import AsideSearch from "../../components/AsideSearch";
 import TagChip from "../../components/TagChip";
 import IconButton from "../../components/IconButton";
+import ProfileActionGroup from "../../components/ProfileActionGroup";
 import { MediaCropModal } from "../../components/MediaCropModal";
+import EntityEditorModal from "../../components/EntityEditorModal";
+import editorContentStyles from "../../shared/styles/EntityEditorPatterns.module.css";
+import modalStyles from "../../shared/styles/ModalEditor.module.css";
 import { TabsNav } from "../../components/TabsNav";
-import { DebateList } from "../../components/DebateList";
-import tagChipStyles from "../../components/TagChip/TagChip.module.css";
+import { OpinionList } from "../../components/OpinionList";
+import { OpinionDetailPanel } from "../../components/OpinionDetailPanel";
+import tagChipStyles from "../../shared/styles/TagList.module.css";
 import ConfirmationDialog from "../../components/ConfirmationDialog";
 import { formatNumber } from "../../shared/utils/date";
 import { getLinkLabel } from "../../shared/utils/links";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { useUserLists } from "../../shared/contexts/UserListsContext";
+import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
+import { OpinionProfileProvider } from "../../shared/contexts/OpinionProfileContext";
+import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { LISTS_OVERVIEW } from "../../shared/data/lists";
-import { getDebatesByProfileHandle } from "../../shared/data/debates";
+import { getOpinionsByProfileHandle } from "../../shared/data/opinions";
 import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
   normalizeProfileHandle,
 } from "../../shared/data/profiles";
 import { LIMITS } from "../../shared/config/constants";
+import { useFollowState } from "../../shared/hooks/useFollowState";
+import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
+import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
+import useRememberState from "../../shared/hooks/useRememberState";
+import useDetailSelection from "../../shared/hooks/useDetailSelection";
+import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
+import { useAppShell } from "../../shared/contexts/AppShellContext";
+import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
+import useModalState from "../../shared/hooks/useModalState";
+import { buildSecondaryMenuItems } from "../../shared/data/secondaryMenuOptions";
 
 const MAX_PROFILE_TAGS = LIMITS.profileHighlightTagsMax; // Número máximo de coberturas destacadas permitidas.
 
@@ -87,40 +104,56 @@ const buildEditableProfileSnapshot = (sourceProfile) => {
 };
 
 export default function ProfilePage({
-  activeSection,
-  onNavigateSection,
-  onLogout,
-  onOpenProfile,
-  onCloseProfile,
+  showProfileBackButton = false,
   profileHandle,
   fallbackProfile,
   initialScrollTop = 0,
   initialSelectedPostId = null,
+  initialSelectedOpinionId = null,
   initialActiveTab = "posts",
   onRememberState,
-  isProfileNavActive = false,
-  onRequestAddNews,
-  onPrefillExploreSearch,
-  onSubmitGlobalSearch,
 }) {
+  const {
+    onNavigateSection,
+    onLogout,
+    onOpenProfile,
+    onCloseProfile,
+    isProfileNavActive,
+    onRequestAddNews,
+    onPrefillExploreSearch,
+    onSubmitGlobalSearch,
+  } = useAppShell();
   // Referencia al contenedor principal desplazable para poder restaurar la
   // posición cuando se regresa desde otra vista.
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
-  const latestScrollTopRef = useRef(initialScrollTop);
-  const pendingScrollTopRef = useRef(initialScrollTop ?? 0);
-  const didRestoreScrollRef = useRef(false);
-  const didRememberRef = useRef(false);
   const didHydrateSelectedPostRef = useRef(false);
+  const didHydrateSelectedOpinionRef = useRef(false);
   // Identificador de la publicación cuyo detalle se está consultando dentro del perfil.
-  const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
-  const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
+  const {
+    selectedId: selectedPostId,
+    setSelectedId: setSelectedPostId,
+    detailConversationMode,
+    openDetail,
+    openDiscussion,
+    closeDetail,
+  } = useDetailSelection({ initialSelectedId: initialSelectedPostId });
+  const [selectedOpinionId, setSelectedOpinionId] = useState(initialSelectedOpinionId);
+  const { registerInteractionHandlers } = usePostInteraction();
   const [activeTab, setActiveTab] = useState(initialActiveTab);
-  const [profileCropModal, setProfileCropModal] = useState(null);
-  const [profileMediaViewer, setProfileMediaViewer] = useState(null);
+  const {
+    preset: profileCropModal,
+    openModal: openProfileCropModalState,
+    closeModal: closeProfileCropModalState,
+  } = useModalState();
+  const {
+    preset: profileMediaViewer,
+    openModal: openProfileMediaViewerModal,
+    closeModal: closeProfileMediaViewerModal,
+  } = useModalState();
   // Determina si se ha abierto el panel de detalle para condicionar los efectos
   // del scroll y ocultar el timeline cuando la conversación toma el control.
-  const isDetailOpen = selectedPostId != null;
+  const isDetailOpen = selectedPostId != null || selectedOpinionId != null;
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
 
@@ -151,10 +184,11 @@ export default function ProfilePage({
 
 
   useEffect(() => {
+    // Reset hydration flags when the profile handle changes. Scroll state is
+    // gestionado por `useScrollRestore`.
     didHydrateSelectedPostRef.current = false;
-    didRestoreScrollRef.current = false;
-    pendingScrollTopRef.current = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
-  }, [initialScrollTop, normalizedHandle]);
+    didHydrateSelectedOpinionRef.current = false;
+  }, [normalizedHandle]);
 
 const prevHandleRef = useRef(normalizedHandle);
 
@@ -165,6 +199,15 @@ useEffect(() => {
     prevHandleRef.current = normalizedHandle;
   }
 }, [normalizedHandle, initialActiveTab]);
+
+  // Scroll persistence and restoration (shared hook)
+  const {
+    latestScrollTopRef,
+    pendingScrollTopRef,
+    didRestoreScrollRef,
+    didRememberRef,
+    rememberState,
+  } = useScrollRestore({ scrollContainerRef, initialScrollTop, isDetailOpen });
 
 
 
@@ -197,18 +240,18 @@ useEffect(() => {
       return;
     }
 
-    setProfileMediaViewer({
+    openProfileMediaViewerModal({
       type,
       mediaUrl,
       alt: isAvatar
         ? `Avatar de ${profile.displayName}`
         : profile.coverAlt ?? "Imagen de cabecera del perfil",
     });
-  }, [profile]);
+  }, [openProfileMediaViewerModal, profile]);
 
   const handleCloseProfileMediaViewer = useCallback(() => {
-    setProfileMediaViewer(null);
-  }, []);
+    closeProfileMediaViewerModal();
+  }, [closeProfileMediaViewerModal]);
   const profileViewerPost = useMemo(() => {
     if (!profileMediaViewer || !profile) {
       return null;
@@ -268,8 +311,11 @@ useEffect(() => {
   const reputationPercent = `${Math.round(reputationFrac * 100)}%`;
 
   // Control del modal de edición.
-  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-  const [isEditCloseConfirmOpen, setIsEditCloseConfirmOpen] = useState(false);
+  const {
+    isOpen: isEditModalOpen,
+    openModal: openEditModal,
+    closeModal: closeEditModal,
+  } = useModalState();
   // Estado local que mantiene una copia editable del perfil incluyendo las
   // previsualizaciones de las imágenes seleccionadas desde disco.
   const [editableProfile, setEditableProfile] = useState(() =>
@@ -286,45 +332,31 @@ useEffect(() => {
   const canAddMoreHighlights =
     (editableProfile.highlights ?? []).length < LIMITS.profileHighlightsMax;
 
-  // Estado local de seguimiento y notificaciones (mismo patrón que Siguiendo)
-  // Estado local de seguimiento/notificaciones y referencia que memoriza la
-  // última preferencia de avisos para recuperarla al volver a seguir el perfil.
-  const [isFollowing, setIsFollowing] = useState(profileInitialFollowing);
-  const [notificationsEnabled, setNotificationsEnabled] = useState(
-    profileNotificationsEnabled
+  // Seguimiento y notificaciones: migrado a hook reutilizable
+  const {
+    isFollowing,
+    notificationsEnabled,
+    isUnfollowConfirmOpen,
+    handleToggleFollow,
+    handleCancelUnfollow,
+    handleConfirmUnfollow,
+    handleToggleNotifications,
+  } = useFollowState(profileInitialFollowing, profileNotificationsEnabled);
+
+  const profileMenuItems = useMemo(
+    () =>
+      buildSecondaryMenuItems({
+        contentLabel: "perfil",
+        authorLabel: profileDisplayName,
+        onClose: () => {},
+      }).map((item) => ({
+        ...item,
+        onClick: () => showFeedback({ message: `${item.label}.` }),
+      })),
+    [profileDisplayName, showFeedback]
   );
-  const notificationsPreferenceRef = useRef(profileNotificationsEnabled);
-  const [isUnfollowConfirmOpen, setIsUnfollowConfirmOpen] = useState(false);
+
   const [isReputationDialogOpen, setIsReputationDialogOpen] = useState(false);
-
-  // Alterna el estado de seguir/dejar de seguir con confirmación opcional
-  const handleToggleFollow = useCallback(() => {
-    if (isFollowing) {
-      setIsUnfollowConfirmOpen(true);
-      return;
-    }
-
-    setIsFollowing(true);
-    setNotificationsEnabled(notificationsPreferenceRef.current ?? true);
-  }, [isFollowing]);
-
-  const handleCancelUnfollow = useCallback(() => {
-    setIsUnfollowConfirmOpen(false);
-  }, []);
-
-  const handleConfirmUnfollow = useCallback(() => {
-    notificationsPreferenceRef.current = notificationsEnabled;
-    setIsFollowing(false);
-    setNotificationsEnabled(false);
-    setIsUnfollowConfirmOpen(false);
-  }, [notificationsEnabled]);
-
-  // Alterna las notificaciones (solo si sigues al perfil)
-  const handleToggleNotifications = useCallback(() => {
-    if (!isFollowing) return;
-    setNotificationsEnabled((prev) => !prev);
-  }, [isFollowing]);
-
   const handleOpenReputationDialog = useCallback((event) => {
     event?.stopPropagation();
     setIsReputationDialogOpen(true);
@@ -354,30 +386,17 @@ useEffect(() => {
     setEditingTagIndex(null);
     setTagDraft("");
     setTagInitialValue("");
-    setIsEditModalOpen(true);
-  }, [profile]);
+    openEditModal();
+  }, [openEditModal, profile]);
 
 
   // Cierra el modal
   const handleCloseEditModal = useCallback(() => {
-    setIsEditModalOpen(false);
+    closeEditModal();
     setEditingTagIndex(null);
     setTagDraft("");
     setTagInitialValue("");
-    setIsEditCloseConfirmOpen(false);
-  }, []);
-
-  const handleRequestCloseEditModal = useCallback(() => {
-    setIsEditCloseConfirmOpen(true);
-  }, []);
-
-  const handleCancelEditClose = useCallback(() => {
-    setIsEditCloseConfirmOpen(false);
-  }, []);
-
-  const handleConfirmEditClose = useCallback(() => {
-    handleCloseEditModal();
-  }, [handleCloseEditModal]);
+  }, [closeEditModal]);
 
   // Guarda los cambios (de momento solo localmente)
   const handleSaveProfileChanges = useCallback(() => {
@@ -408,8 +427,8 @@ useEffect(() => {
         tags: sanitizedTags,
       })
     );
-    setIsEditModalOpen(false);
-  }, [editableProfile, profile]);
+    closeEditModal();
+  }, [closeEditModal, editableProfile, profile]);
 
   // Permite modificar un reconocimiento concreto manteniendo la inmutabilidad del estado.
   const handleHighlightChange = useCallback((index, value) => {
@@ -561,7 +580,7 @@ useEffect(() => {
     const autoOption = aspectOptions[0] ?? null;
     const selectionShape = type === "avatar" ? "circle" : "rect";
 
-    setProfileCropModal({
+    openProfileCropModalState({
       type,
       previewUrl,
       name,
@@ -571,7 +590,7 @@ useEffect(() => {
       selectionShape,
       initialCrop: null,
     });
-  }, []);
+  }, [openProfileCropModalState]);
 
   // Procesa la imagen seleccionada para el avatar generando una vista previa inmediata.
   const handleAvatarFileChange = useCallback((event) => {
@@ -628,8 +647,8 @@ useEffect(() => {
   }, [handleOpenProfileCropModal]);
 
   const handleCloseProfileCropModal = useCallback(() => {
-    setProfileCropModal(null);
-  }, []);
+    closeProfileCropModalState();
+  }, [closeProfileCropModalState]);
 
   const handleConfirmProfileCrop = useCallback(
     (nextCrop) => {
@@ -656,9 +675,9 @@ useEffect(() => {
         coverCrop:
           profileCropModal.type === "cover" ? { ...nextCrop } : currentProfile.coverCrop,
       }));
-      setProfileCropModal(null);
+      closeProfileCropModalState();
     },
-    [profileCropModal]
+    [closeProfileCropModalState, profileCropModal]
   );
 
   // Cuando el perfil base cambia y el modal está cerrado sincronizamos la
@@ -682,30 +701,7 @@ useEffect(() => {
       avatarPreview: currentProfile.avatarPreview ?? profile?.avatarUrl ?? null,
     }));
   }, [isEditModalOpen, profile]);
-
-  // Memoriza la última preferencia de avisos mientras se sigue al perfil para
-  // poder restaurarla al volver a activar el seguimiento.
-  useEffect(() => {
-    if (isFollowing) {
-      notificationsPreferenceRef.current = notificationsEnabled;
-    }
-  }, [isFollowing, notificationsEnabled, notificationsPreferenceRef]);
-
-  // Sincroniza la preferencia base cuando navegamos a otro perfil.
-  useEffect(() => {
-    notificationsPreferenceRef.current = profileNotificationsEnabled;
-  }, [profileNotificationsEnabled]);
-
-  // Evita estados obsoletos al abrir otro perfil restableciendo los valores
-  // iniciales provenientes de la ficha seleccionada.
-  useEffect(() => {
-    setIsFollowing(profileInitialFollowing);
-  }, [profileInitialFollowing]);
-
-  // Mantiene sincronizada la preferencia de avisos con la ficha abierta.
-  useEffect(() => {
-    setNotificationsEnabled(profileNotificationsEnabled);
-  }, [profileNotificationsEnabled]);
+  
 
   // Focaliza automáticamente el input de la cobertura en edición y limpia el
   // estado si la etiqueta desaparece (por ejemplo, al cancelarla).
@@ -724,24 +720,7 @@ useEffect(() => {
     }
   }, [editableProfile.tags, editingTagIndex]);
 
-  // Permite cerrar el cuadro de confirmación con Escape para mantener la
-  // accesibilidad del flujo de teclado.
-  useEffect(() => {
-    if (!isUnfollowConfirmOpen) {
-      return undefined;
-    }
-
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") {
-        setIsUnfollowConfirmOpen(false);
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isUnfollowConfirmOpen]);
+  
 
   useEffect(() => {
     if (didRestoreScrollRef.current) {
@@ -750,38 +729,26 @@ useEffect(() => {
 
     const nextScrollTop = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
     pendingScrollTopRef.current = nextScrollTop;
-  }, [initialScrollTop]);
+  }, [didRestoreScrollRef, initialScrollTop, pendingScrollTopRef]);
 
   // Guarda la posición actual para que la app pueda restaurarla al volver desde
   // otra sección o desde un perfil distinto.
-  const rememberProfileState = useCallback(
-    (overrides = {}) => {
-      const node = scrollContainerRef.current;
-      const snapshot = {
-        scrollTop: node?.scrollTop ?? latestScrollTopRef.current ?? 0,
-        selectedPostId,
-        activeTab,
-        ...overrides,
-      };
-
-      latestScrollTopRef.current = snapshot.scrollTop;
-      pendingScrollTopRef.current = snapshot.scrollTop;
-      onRememberState?.(snapshot);
-      return snapshot;
-    },
-    [activeTab, onRememberState, selectedPostId]
-  );
+  const { remember: rememberProfileState } = useRememberState({
+    rememberState,
+    didRememberRef,
+    onRememberState,
+    getBasePayload: () => ({
+      selectedPostId,
+      selectedOpinionId,
+      activeTab,
+    }),
+  });
 
   // Al desmontar la vista notificamos a la aplicación el último estado visible.
-  useEffect(() => {
-    return () => {
-      if (didRememberRef.current) {
-        return;
-      }
-
-      rememberProfileState();
-    };
-  }, [rememberProfileState]);
+  usePersistOnUnmount({
+    didRememberRef,
+    persist: rememberProfileState,
+  });
 
   useEffect(() => {
     if (didHydrateSelectedPostRef.current) {
@@ -796,14 +763,34 @@ useEffect(() => {
       current == null ? initialSelectedPostId : current
     );
     didHydrateSelectedPostRef.current = true;
-  }, [initialSelectedPostId]);
+  }, [initialSelectedPostId, setSelectedPostId]);
+
+  useEffect(() => {
+    if (didHydrateSelectedOpinionRef.current) {
+      return;
+    }
+
+    if (initialSelectedOpinionId == null) {
+      return;
+    }
+
+    setSelectedOpinionId((current) =>
+      current == null ? initialSelectedOpinionId : current
+    );
+    didHydrateSelectedOpinionRef.current = true;
+  }, [initialSelectedOpinionId]);
 
   useEffect(() => {
     if (activeTab !== "posts" && selectedPostId != null) {
-      setSelectedPostId(null);
-      setDetailConversationMode("comentarios");
+      closeDetail();
     }
-  }, [activeTab, selectedPostId]);
+  }, [activeTab, closeDetail, selectedPostId]);
+
+  useEffect(() => {
+    if (activeTab !== "opiniones" && selectedOpinionId != null) {
+      setSelectedOpinionId(null);
+    }
+  }, [activeTab, selectedOpinionId]);
 
   // Seguimos el desplazamiento interno para mantener el valor actualizado.
   useEffect(() => {
@@ -830,7 +817,7 @@ useEffect(() => {
     return () => {
       node.removeEventListener("scroll", handleScroll);
     };
-  }, [isDetailOpen]);
+  }, [isDetailOpen, latestScrollTopRef, pendingScrollTopRef]);
 
   // Restauramos la posición almacenada cada vez que el identificador cambia o
   // la vista vuelve a ser visible.
@@ -866,27 +853,15 @@ useEffect(() => {
     didRestoreScrollRef.current = true;
 
     return undefined;
-  }, [normalizedHandle, isDetailOpen]);
+  }, [normalizedHandle, isDetailOpen, didRestoreScrollRef, pendingScrollTopRef, latestScrollTopRef]);
 
-  const handleProfileOpen = useCallback(
-    (profileData) => {
-      if (typeof onOpenProfile !== "function" || !profileData) {
-        return;
-      }
-
-      const snapshot = rememberProfileState();
-      didRememberRef.current = true;
-      onOpenProfile(profileData, {
-        originView: `profile:${normalizedHandle}`,
-        stateSnapshot: snapshot,
-        originSection: "Perfil",
-        // Enviamos el manejador original para que la app pueda restaurar este
-        // mismo perfil cuando se cierre la navegación del perfil relacionado.
-        originProfileHandle: normalizedHandle,
-      });
-    },
-    [onOpenProfile, rememberProfileState, normalizedHandle]
-  );
+  const handleProfileOpen = useProfileNavigation({
+    onOpenProfile,
+    rememberState: rememberProfileState,
+    originView: `profile:${normalizedHandle}`,
+    originSection: "Perfil",
+    markRememberedRef: didRememberRef,
+  });
 
   // Replica la navegación lateral respetando la restauración del estado actual y
   // permitiendo saltar directamente al perfil autenticado desde esta vista.
@@ -907,7 +882,7 @@ useEffect(() => {
       didRememberRef.current = true;
       onNavigateSection?.(label);
     },
-    [handleProfileOpen, rememberProfileState, onNavigateSection, profile]
+    [rememberProfileState, didRememberRef, onNavigateSection, profile, handleProfileOpen]
   );
 
   // Facilita reutilizar el botón global de publicación dentro del sidebar
@@ -922,13 +897,7 @@ useEffect(() => {
       originProfileHandle: normalizedHandle,
       originProfileFallback: profile ?? fallbackProfile ?? null,
     });
-  }, [
-    fallbackProfile,
-    normalizedHandle,
-    onRequestAddNews,
-    profile,
-    rememberProfileState,
-  ]);
+  }, [didRememberRef, fallbackProfile, normalizedHandle, onRequestAddNews, profile, rememberProfileState]);
 
   // Enlaza el buscador del aside con la navegación global de resultados.
   const handleAsideSearchSubmit = useCallback(
@@ -943,13 +912,7 @@ useEffect(() => {
         originProfileFallback: profile ?? fallbackProfile ?? null,
       });
     },
-    [
-      onSubmitGlobalSearch,
-      rememberProfileState,
-      normalizedHandle,
-      profile,
-      fallbackProfile,
-    ]
+    [rememberProfileState, didRememberRef, onSubmitGlobalSearch, normalizedHandle, profile, fallbackProfile]
   );
 
   const handleHeaderSearch = useCallback(() => {
@@ -967,20 +930,14 @@ useEffect(() => {
       originProfileHandle: normalizedHandle,
       originProfileFallback: profile ?? fallbackProfile ?? null,
     });
-  }, [
-    fallbackProfile,
-    normalizedHandle,
-    onPrefillExploreSearch,
-    profile,
-    rememberProfileState,
-  ]);
+  }, [didRememberRef, fallbackProfile, normalizedHandle, onPrefillExploreSearch, profile, rememberProfileState]);
 
   // Botón de regreso que devuelve a la sección origen restaurando la posición.
   const handleBackClick = useCallback(() => {
     rememberProfileState();
     didRememberRef.current = true;
     onCloseProfile?.();
-  }, [rememberProfileState, onCloseProfile]);
+  }, [rememberProfileState, didRememberRef, onCloseProfile]);
 
   // Abre el panel de detalle reutilizando la experiencia compartida de publicaciones.
   const handleSelectPost = useCallback(
@@ -992,10 +949,23 @@ useEffect(() => {
       const node = scrollContainerRef.current;
       const currentScroll = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
       rememberProfileState({ scrollTop: currentScroll });
-      setSelectedPostId(post.id ?? null);
-      setDetailConversationMode("comentarios");
+      openDetail(post.id ?? null);
     },
-    [rememberProfileState]
+    [latestScrollTopRef, openDetail, rememberProfileState]
+  );
+
+  const handleSelectOpinion = useCallback(
+    (opinion) => {
+      if (!opinion) {
+        return;
+      }
+
+      const node = scrollContainerRef.current;
+      const currentScroll = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
+      rememberProfileState({ scrollTop: currentScroll, selectedOpinionId: opinion.id ?? null });
+      setSelectedOpinionId(opinion.id ?? null);
+    },
+    [latestScrollTopRef, rememberProfileState]
   );
 
   const handleOpenDiscussionShortcut = useCallback(
@@ -1007,10 +977,9 @@ useEffect(() => {
       const node = scrollContainerRef.current;
       const currentScroll = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
       rememberProfileState({ scrollTop: currentScroll });
-      setSelectedPostId(post.id ?? null);
-      setDetailConversationMode("discursion");
+      openDiscussion(post.id ?? null);
     },
-    [rememberProfileState]
+    [latestScrollTopRef, openDiscussion, rememberProfileState]
   );
 
   const handleEditPost = useCallback(
@@ -1032,13 +1001,7 @@ useEffect(() => {
         presetPost: post,
       });
     },
-    [
-      fallbackProfile,
-      normalizedHandle,
-      onRequestAddNews,
-      profile,
-      rememberProfileState,
-    ]
+    [didRememberRef, fallbackProfile, latestScrollTopRef, normalizedHandle, onRequestAddNews, profile, rememberProfileState]
   );
 
   const savedListIds = useMemo(
@@ -1062,21 +1025,38 @@ useEffect(() => {
     );
   }, [isOwnProfile, normalizedProfileHandle, savedLists]);
 
-  const profileDebates = useMemo(() => {
+  const profileOpinions = useMemo(() => {
     if (!normalizedProfileHandle) {
       return [];
     }
 
-    return getDebatesByProfileHandle(normalizedProfileHandle);
+    return getOpinionsByProfileHandle(normalizedProfileHandle);
   }, [normalizedProfileHandle]);
 
   // Cierra el panel de detalle y devuelve la vista al timeline original. El
   // reposicionamiento del scroll se delega en los efectos que vigilan el estado
   // recordado para evitar saltos mientras el detalle está montado.
   const handleClosePostDetail = useCallback(() => {
-    setSelectedPostId(null);
-    setDetailConversationMode("comentarios");
-  }, []);
+    closeDetail();
+  }, [closeDetail]);
+
+  useEffect(() => {
+    return registerInteractionHandlers({
+      openPostDetail: (post) => {
+        if (!post?.id) return;
+        handleSelectPost(post);
+      },
+      openOpinionDetail: (opinion) => {
+        if (!opinion?.id) return;
+        handleSelectOpinion(opinion);
+      },
+    });
+  }, [handleSelectOpinion, handleSelectPost, registerInteractionHandlers]);
+
+  const handleCloseOpinionDetail = useCallback(() => {
+    setSelectedOpinionId(null);
+    rememberProfileState({ selectedOpinionId: null });
+  }, [rememberProfileState]);
 
   const handleTabChange = useCallback(
     (tabId) => {
@@ -1084,11 +1064,16 @@ useEffect(() => {
         return;
       }
       setSelectedPostId(null);
-      setDetailConversationMode("comentarios");
+      setSelectedOpinionId(null);
+      closeDetail();
       setActiveTab(tabId);
-      rememberProfileState({ activeTab: tabId, selectedPostId: null });
+      rememberProfileState({
+        activeTab: tabId,
+        selectedPostId: null,
+        selectedOpinionId: null,
+      });
     },
-    [activeTab, rememberProfileState]
+    [activeTab, closeDetail, rememberProfileState, setSelectedPostId]
   );
 
   const handleToggleSaveList = useCallback(
@@ -1224,7 +1209,15 @@ useEffect(() => {
     }
 
     return timelineEntries.find((entry) => entry.id === selectedPostId) ?? null;
-  }, [timelineEntries, selectedPostId]);
+  }, [selectedPostId, timelineEntries]);
+
+  const selectedOpinion = useMemo(() => {
+    if (!selectedOpinionId) {
+      return null;
+    }
+
+    return profileOpinions.find((entry) => entry.id === selectedOpinionId) ?? null;
+  }, [profileOpinions, selectedOpinionId]);
 
   // Si se elimina una publicación del timeline mientras está abierta, cerramos el panel.
   useEffect(() => {
@@ -1236,7 +1229,18 @@ useEffect(() => {
     if (!stillExists) {
       setSelectedPostId(null);
     }
-  }, [timelineEntries, selectedPostId]);
+  }, [selectedPostId, setSelectedPostId, timelineEntries]);
+
+  useEffect(() => {
+    if (!selectedOpinionId) {
+      return;
+    }
+
+    const stillExists = profileOpinions.some((entry) => entry.id === selectedOpinionId);
+    if (!stillExists) {
+      setSelectedOpinionId(null);
+    }
+  }, [profileOpinions, selectedOpinionId]);
 
   // Etiquetas temáticas asociadas al perfil. Se utilizan para conectar Siguiendo
   // con la ficha detallada sin perder consistencia narrativa.
@@ -1245,24 +1249,25 @@ useEffect(() => {
 
   if (!profile) {
     return (
-      <div className={`${layoutStyles.page} ${styles.profilePage}`.trim()}>
-        <div className={`${layoutStyles.layout} ${styles.profileLayout}`.trim()}>
-          <NavigationSidebar
-            className={layoutStyles.sidebarRail}
-            activeSection={activeSection}
-            // Se marca como activo únicamente cuando se consulta el perfil propio.
-            isProfileNavActive={isProfileNavActive}
-            onNavigate={handleNavigate}
-            onAddNews={handleAddNews}
-            onLogout={onLogout}
-          />
+      <SidebarActionsProvider
+        value={{
+          onNavigate: handleNavigate,
+          onAddNews: handleAddNews,
+          onLogout,
+        }}
+      >
+        <div className={`${layoutStyles.page} ${shared.page}`.trim()}>
+          <div className={`${layoutStyles.layout} ${shared.layout}`.trim()}>
+            <NavigationSidebar
+              className={layoutStyles.sidebarRail}
+            />
           <div
             ref={scrollContainerRef}
             className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
           >
             <div className={threeColumnStyles.threeColumnMain}>
               <section className={styles.profileFeed} aria-label="Perfil no disponible">
-                <div className={styles.scrollArea}>
+                <div className={shared.scrollArea}>
                   <div className={styles.emptyMessage}>
                     No se pudo localizar el perfil solicitado.
                   </div>
@@ -1270,22 +1275,26 @@ useEffect(() => {
               </section>
             </div>
           </div>
+          </div>
         </div>
-      </div>
+      </SidebarActionsProvider>
     );
   }
   
   return (
-    <div className={`${layoutStyles.page} ${styles.profilePage}`.trim()}>
-      <div className={`${layoutStyles.layout} ${styles.profileLayout}`.trim()}>
+    <SidebarActionsProvider
+      value={{
+        onNavigate: handleNavigate,
+        onAddNews: handleAddNews,
+        onLogout,
+      }}
+    >
+      <PostProfileProvider onOpenProfile={handleProfileOpen}>
+        <OpinionProfileProvider onOpenProfile={handleProfileOpen}>
+          <div className={`${layoutStyles.page} ${shared.page}`.trim()}>
+      <div className={`${layoutStyles.layout} ${shared.layout}`.trim()}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          activeSection={activeSection}
-          // Se marca como activo únicamente cuando se consulta el perfil propio.
-          isProfileNavActive={isProfileNavActive}
-          onNavigate={handleNavigate}
-          onAddNews={handleAddNews}
-          onLogout={onLogout}
         />
 
         <div
@@ -1311,15 +1320,20 @@ useEffect(() => {
                   onBack={handleClosePostDetail}
                   backButtonAriaLabel="Volver al perfil"
                   onEditPost={handleEditPost}
-                  onOpenProfile={handleProfileOpen}
                   visibilityRootRef={scrollContainerRef}
                   initialConversationMode={detailConversationMode}
                   autoFocusComposer={detailConversationMode === "discursion"}
                 />
+              ) : selectedOpinion && activeTab === "opiniones" ? (
+                <OpinionDetailPanel
+                  opinion={selectedOpinion}
+                  onBack={handleCloseOpinionDetail}
+                  visibilityRootRef={scrollContainerRef}
+                />
               ) : (
-                <div className={styles.scrollArea}>
+                <div className={shared.scrollArea}>
                   <header className={styles.profileHeaderBar}>
-                    {!isProfileNavActive && (
+                    {showProfileBackButton && (
                       <IconButton
                         className={styles.backButton}
                         icon="fa-solid fa-arrow-left"
@@ -1397,54 +1411,21 @@ useEffect(() => {
                             </button>
                           ) : (
                             <>
-                              <button
-                                type="button"
-                                className={styles.iconButton}
-                                aria-label="Activar notificaciones del perfil"
-                                title="Notificar nuevas publicaciones"
-                                onClick={handleToggleNotifications}
-                                data-active={notificationsEnabled}
-                              >
-                                <i
-                                  className={`fa-solid ${
-                                    notificationsEnabled ? "fa-bell" : "fa-bell-slash"
-                                  }`}
-                                  aria-hidden="true"
-                                ></i>
-                              </button>
-
-                              <button
-                                type="button"
-                                className={styles.followButton}
-                                onClick={handleToggleFollow}
-                                data-following={isFollowing}
-                                aria-label={
+                              <ProfileActionGroup
+                                notificationsEnabled={notificationsEnabled}
+                                onToggleNotifications={handleToggleNotifications}
+                                notificationsAriaLabel="Activar notificaciones del perfil"
+                                menuItems={profileMenuItems}
+                                menuAriaLabel="Abrir menú del perfil"
+                                primaryLabel={isFollowing ? "Siguiendo" : "Seguir"}
+                                onPrimaryAction={handleToggleFollow}
+                                primaryActive={isFollowing}
+                                primaryAriaLabel={
                                   isFollowing
                                     ? `Dejar de seguir a ${profileDisplayName}`
                                     : `Seguir a ${profileDisplayName}`
                                 }
-                              >
-                                {/* Etiqueta dinámica que muestra "Siguiendo" por defecto y "Dejar de seguir" al interactuar. */}
-                                <span
-                                  className={styles.followButtonLabelDefault}
-                                  aria-hidden="true"
-                                >
-                                  {isFollowing ? "Siguiendo" : "Seguir"}
-                                </span>
-                                {isFollowing ? (
-                                  <span
-                                    className={styles.followButtonLabelHover}
-                                    aria-hidden="true"
-                                  >
-                                    Dejar de seguir
-                                  </span>
-                                ) : null}
-                                <span className={avatarIndicatorStyles.visuallyHidden}>
-                                  {isFollowing
-                                    ? `Dejar de seguir a ${profileDisplayName}`
-                                    : `Seguir a ${profileDisplayName}`}
-                                </span>
-                              </button>
+                              />
                             </>
                           )}
                         </div>
@@ -1467,14 +1448,14 @@ useEffect(() => {
                           <p className={styles.profileBio}>{profile.bio}</p>
                           <ul className={styles.metaList}>
                             <li className={styles.metaItem}>
-                              <i className="fa-solid fa-location-dot" aria-hidden="true"></i>
+                              <i className={`fa-solid fa-location-dot ${shared.metaIcon}`.trim()} aria-hidden="true"></i>
                               <span>{profile.location}</span>
                             </li>
                             {profile.website ? (
                               <li className={styles.metaItem}>
-                                <i className="fa-solid fa-link" aria-hidden="true"></i>
+                                <i className={`fa-solid fa-link ${shared.metaIcon}`.trim()} aria-hidden="true"></i>
                                 <a
-                                  className={styles.metaLink}
+                                  className={`${styles.metaLink} ${shared.actionLink}`.trim()}
                                   href={`https://${profile.website.replace(/^https?:\/\//i, "")}`}
                                   target="_blank"
                                   rel="noreferrer"
@@ -1485,14 +1466,14 @@ useEffect(() => {
                             ) : null}
                             {profile.email ? (
                               <li className={styles.metaItem}>
-                                <i className="fa-regular fa-envelope" aria-hidden="true"></i>
-                                <a className={styles.metaLink} href={`mailto:${profile.email}`}>
+                                <i className={`fa-regular fa-envelope ${shared.metaIcon}`.trim()} aria-hidden="true"></i>
+                                <a className={`${styles.metaLink} ${shared.actionLink}`.trim()} href={`mailto:${profile.email}`}>
                                   {profile.email}
                                 </a>
                               </li>
                             ) : null}
                             <li className={styles.metaItem}>
-                              <i className="fa-regular fa-calendar" aria-hidden="true"></i>
+                              <i className={`fa-regular fa-calendar ${shared.metaIcon}`.trim()} aria-hidden="true"></i>
                               <span>{profile.joined}</span>
                             </li>
                           </ul>
@@ -1508,8 +1489,13 @@ useEffect(() => {
                           </button>
                           <button type="button" className={styles.statButton}>
                             <strong>{formatNumber(profile.stats?.followers ?? 0)}</strong>
-                            <span>Seguidores</span>
+                            <span>{profile.stats?.followers === 1 ? "Seguidor" : "Seguidores"}</span>
                           </button>
+                          <button type="button" className={styles.statButton}>
+                             <span> En <strong>{formatNumber(profile.stats?.forumMemberships ?? 0)}</strong> Foros</span>
+                          </button>
+
+                             
                         </div>
 
                         <div className={styles.reputationSection}>
@@ -1577,9 +1563,9 @@ useEffect(() => {
                         ariaControls: "profile-panel-posts",
                       },
                       {
-                        id: "debates",
-                        label: "Debates",
-                        ariaControls: "profile-panel-debates",
+                        id: "opiniones",
+                        label: "Opiniones",
+                        ariaControls: "profile-panel-opiniones",
                       },
                       {
                         id: "listas",
@@ -1603,10 +1589,8 @@ useEffect(() => {
                             <Post
                               key={entry.id}
                               post={entry}
-                              onSelect={handleSelectPost}
                               onOpenDiscussion={handleOpenDiscussionShortcut}
                               onEditPost={handleEditPost}
-                              onOpenProfile={handleProfileOpen}
                             />
                           ))
                         ) : (
@@ -1615,15 +1599,17 @@ useEffect(() => {
                           </div>
                         )}
                       </section>
-                    ) : activeTab === "debates" ? (
+                    ) : activeTab === "opiniones" ? (
                       <section
-                        id="profile-panel-debates"
+                        id="profile-panel-opiniones"
                         role="tabpanel"
                         tabIndex={0}
-                        aria-label="Debates del perfil"
+                        aria-label="Opiniones del perfil"
                       >
-                        {profileDebates.length > 0 ? (
-                          <DebateList debates={profileDebates} onOpenProfile={handleProfileOpen} />
+                        {profileOpinions.length > 0 ? (
+                          <OpinionList
+                            opinions={profileOpinions}
+                          />
                         ) : (
                           <div className={styles.emptyMessage}>
                             Aún no hay actividad pública para mostrar.
@@ -1740,58 +1726,49 @@ useEffect(() => {
             </div>
           </aside>
           {isEditModalOpen && (
-            <div className={modalStyles.modalBackdrop}>
-              <div
-                className={modalStyles.modalContent}
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="edit-profile-title"
-              >
-                {/* Cabecera con jerarquía consistente con el resto de modales: título a la izquierda y cierre a la derecha. */}
-                <header className={modalStyles.modalHeader}>
-                  <h2 id="edit-profile-title">Editar perfil</h2>
-                  <IconButton
-                    className={modalStyles.modalCloseButton}
-                    icon="fa-solid fa-xmark"
-                    label="Cerrar editor"
-                    onClick={handleRequestCloseEditModal}
-                  />
-                </header>
-
-                <div className={modalStyles.modalBody}>
+            <EntityEditorModal
+              isOpen={isEditModalOpen}
+              title="Editar perfil"
+              titleId="edit-profile-title"
+              onRequestClose={handleCloseEditModal}
+              onSave={handleSaveProfileChanges}
+              saveLabel="Guardar cambios"
+              closeConfirmTitle="Descartar cambios"
+              closeConfirmDescription="Si cierras ahora, se perderán los cambios del perfil. ¿Quieres continuar?"
+            >
                   {/*
                    * Editor de medios situado al inicio para replicar la jerarquía de Twitter/X
                    * donde la personalización del banner y el avatar es la primera acción visible.
                    */}
                   <section
-                    className={styles.mediaEditor}
+                    className={`${editorContentStyles.mediaEditor} ${editorContentStyles.mediaEditorFullBleed}`.trim()}
                     aria-label="Personaliza las imágenes principales de tu perfil"
                   >
-                    <div className={styles.mediaPreviewStage}>
+                    <div className={editorContentStyles.mediaPreviewStage}>
                       {/*
                        * Contenedor del banner que reutiliza la estructura del hero principal
                        * para mantener la misma proporción y solapado del avatar.
                        */}
                       <div
-                        className={styles.mediaCoverContainer}
+                        className={editorContentStyles.mediaCoverContainer}
                         data-has-image={currentCoverPreview ? "true" : "false"}
                       >
-                        <div className={styles.modalCoverWrapper}>
+                        <div className={editorContentStyles.modalCoverWrapper}>
                           {currentCoverPreview ? (
                             <img
                               src={currentCoverPreview}
                               alt="Previsualización del banner"
-                              className={styles.modalCoverImage}
+                              className={editorContentStyles.modalCoverImage}
                               style={buildCropImageStyle(editableProfile.coverCrop)}
                             />
                           ) : null}
                           <button
                             type="button"
-                            className={styles.coverActionButton}
+                            className={editorContentStyles.coverActionButton}
                             onClick={handleRequestCoverFile}
                             aria-label="Cambiar banner"
                           >
-                            <span className={styles.coverCameraBadge} aria-hidden="true">
+                            <span className={editorContentStyles.coverCameraBadge} aria-hidden="true">
                               <i className="fa-solid fa-camera"></i>
                             </span>
                           </button>
@@ -1800,7 +1777,7 @@ useEffect(() => {
                           ref={coverFileInputRef}
                           type="file"
                           accept="image/*"
-                          className={styles.hiddenFileInput}
+                          className={editorContentStyles.hiddenFileInput}
                           onChange={handleCoverFileChange}
                         />
                       </div>
@@ -1829,13 +1806,13 @@ useEffect(() => {
                             </div>
                           )}
                         </div>
-                        <button
+                         <button
                           type="button"
-                          className={styles.avatarActionButton}
+                          className={editorContentStyles.avatarActionButton}
                           onClick={handleRequestAvatarFile}
                           aria-label="Cambiar avatar"
                         >
-                          <span className={styles.avatarCameraBadge} aria-hidden="true">
+                          <span className={editorContentStyles.avatarCameraBadge} aria-hidden="true">
                             <i className="fa-solid fa-camera"></i>
                           </span>
                         </button>
@@ -1843,7 +1820,7 @@ useEffect(() => {
                           ref={avatarFileInputRef}
                           type="file"
                           accept="image/*"
-                          className={styles.hiddenFileInput}
+                          className={editorContentStyles.hiddenFileInput}
                           onChange={handleAvatarFileChange}
                         />
                       </div>
@@ -1852,7 +1829,7 @@ useEffect(() => {
 
                   {/* Campos de texto que completan la ficha editable del perfil. */}
                   <label
-                    className={`${modalStyles.modalField} ${styles.afterMediaEditorField}`.trim()}
+                    className={`${modalStyles.modalField} ${editorContentStyles.afterMediaEditorField}`.trim()}
                   >
                     <span>Nombre</span>
                     <input
@@ -1912,11 +1889,11 @@ useEffect(() => {
 
                   {/* Gestión individual de los reconocimientos con controles específicos. */}
                   <div className={modalStyles.modalField}>
-                    <div className={styles.fieldLabelRow}>
+                    <div className={editorContentStyles.fieldLabelRow}>
                       <span>Reconocimientos</span>
                       <button
                         type="button"
-                        className={styles.addHighlightButton}
+                        className={editorContentStyles.addItemButton}
                         onClick={handleAddHighlight}
                         disabled={!canAddMoreHighlights}
                         aria-disabled={!canAddMoreHighlights || undefined}
@@ -1929,23 +1906,23 @@ useEffect(() => {
                         <i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir
                       </button>
                     </div>
-                    <ul className={styles.highlightEditorList}>
+                    <ul className={editorContentStyles.editableList}>
                       {(editableProfile.highlights ?? []).length === 0 ? (
-                        <li className={styles.highlightEditorEmpty}>Añade tu primer reconocimiento.</li>
+                        <li className={editorContentStyles.editableEmpty}>Añade tu primer reconocimiento.</li>
                       ) : (
                         editableProfile.highlights.map((highlight, index) => (
-                          <li key={`editable-highlight-${index}`} className={styles.highlightEditorItem}>
+                          <li key={`editable-highlight-${index}`} className={editorContentStyles.editableItem}>
                             <input
                               type="text"
                               value={highlight}
                               onChange={(event) => handleHighlightChange(index, event.target.value)}
                               placeholder="Reconocimiento obtenido"
-                              className={styles.highlightEditorInput}
+                              className={editorContentStyles.editableInput}
                             />
-                            <div className={styles.highlightEditorActions}>
+                            <div className={editorContentStyles.editableActions}>
                               <button
                                 type="button"
-                                className={styles.removeHighlightButton}
+                                className={editorContentStyles.removeItemButton}
                                 onClick={() => handleRemoveHighlight(index)}
                                 aria-label="Eliminar reconocimiento"
                               >
@@ -1960,11 +1937,11 @@ useEffect(() => {
 
                   {/* Gestión de coberturas destacadas */}
                   <div className={modalStyles.modalField}>
-                      <div className={styles.fieldLabelRow}>
+                      <div className={editorContentStyles.fieldLabelRow}>
                         <span>Coberturas destacadas</span>
                         <button
                           type="button"
-                          className={styles.addHighlightButton}
+                          className={editorContentStyles.addItemButton}
                           onClick={handleAddCoverTag}
                           disabled={!canAddMoreCoverTags}
                           aria-disabled={!canAddMoreCoverTags || undefined}
@@ -1981,7 +1958,7 @@ useEffect(() => {
 
                     <div className={styles.coverTagEditor}>
                       {currentCoverTags.length === 0 ? (
-                        <p className={styles.highlightEditorEmpty}>
+                        <p className={editorContentStyles.editableEmpty}>
                           Añade tus coberturas más relevantes.
                         </p>
                       ) : (
@@ -2015,25 +1992,8 @@ useEffect(() => {
                         </ul>
                       )}
                     </div>
-                  </div>
 
-
-                {/*
-                 * Pie del modal que replica las acciones primarias/secundarias del resto de ventanas
-                 * (Cancelar y Guardar cambios) manteniendo la consistencia visual.
-                 */}
-                <footer className={modalStyles.modalFooter}>
-                  <button
-                    type="button"
-                    className={modalStyles.modalSaveButton}
-                    onClick={handleSaveProfileChanges}
-                  >
-                    Guardar cambios
-                  </button>
-                </footer>
-
-              </div>
-            </div>
+            </EntityEditorModal>
           )}
         </div>
       </div>
@@ -2062,15 +2022,6 @@ useEffect(() => {
         />
       ) : null}
       <ConfirmationDialog
-        isOpen={isEditCloseConfirmOpen}
-        title="Descartar cambios"
-        description="Si cierras ahora, se perderán los cambios del perfil. ¿Quieres continuar?"
-        confirmLabel="Cerrar"
-        cancelLabel="Cancelar"
-        onCancel={handleCancelEditClose}
-        onConfirm={handleConfirmEditClose}
-      />
-      <ConfirmationDialog
         isOpen={isUnfollowConfirmOpen}
         title={`Dejar de seguir a ${profileDisplayName}`}
         description="Esta acción detendrá los avisos y la actividad destacada de este perfil en tu inicio. Podrás volver a seguirlo en cualquier momento desde aquí."
@@ -2086,6 +2037,9 @@ useEffect(() => {
         closeLabel="Cerrar"
         onClose={handleCloseReputationDialog}
       />
-    </div>
+          </div>
+        </OpinionProfileProvider>
+      </PostProfileProvider>
+    </SidebarActionsProvider>
   );
 }

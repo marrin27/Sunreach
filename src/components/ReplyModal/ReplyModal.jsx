@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import IconButton from "../IconButton";
 import styles from "./ReplyModal.module.css";
 import { formatRelativeTime } from "../../shared/utils/date";
 import { getProfileByHandle } from "../../shared/data/profiles";
+import { usePostProfileAction } from "../../shared/contexts/PostProfileContext";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL = "";
@@ -18,13 +19,28 @@ export default function ReplyModal({
   onSubmit,
   post,
   allowDiscussion = true,
+  showComposerAttachments = false,
+  stanceOptions = [],
+  stanceValue = null,
+  stanceDisplayValue = null,
+  stanceLocked = false,
+  onStanceChange,
 }) {
   const [mode, setMode] = useState("comentarios");
   const [text, setText] = useState("");
   const [discussionIntent, setDiscussionIntent] = useState("aclarar");
   const [isAddingLink, setIsAddingLink] = useState(false);
   const [isComposerFocused, setIsComposerFocused] = useState(false);
+  const [isOtherStanceSelected, setIsOtherStanceSelected] = useState(false);
+  const [stanceDraft, setStanceDraft] = useState("");
+  const contextOpenProfile = usePostProfileAction();
+  const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
   const textareaRef = useRef(null);
+  const otherStanceOption = useMemo(() => ({ id: "__stance-other__", label: "Otra" }), []);
+  const stanceSelectOptions = useMemo(
+    () => (stanceOptions.length ? [...stanceOptions, otherStanceOption] : []),
+    [stanceOptions, otherStanceOption]
+  );
 
   const autosizeTextarea = (element) => {
     if (!element) return;
@@ -39,6 +55,8 @@ export default function ReplyModal({
       setIsAddingLink(false);
       setDiscussionIntent("aclarar");
       setIsComposerFocused(false);
+      setIsOtherStanceSelected(stanceValue === otherStanceOption.id);
+      setStanceDraft("");
       setTimeout(() => {
         if (textareaRef.current) {
           autosizeTextarea(textareaRef.current);
@@ -46,7 +64,7 @@ export default function ReplyModal({
         }
       }, 50);
     }
-  }, [isOpen]);
+  }, [isOpen, otherStanceOption.id, stanceValue]);
 
   useEffect(() => {
     if (!allowDiscussion && mode !== "comentarios") {
@@ -73,6 +91,18 @@ export default function ReplyModal({
   const postTime = post?.relativeTime ?? (post?.postedAt ? formatRelativeTime(post.postedAt) : "");
   const composerClassName = `${styles.replyComposer} ${isComposerFocused ? styles.replyComposerFocused : ""}`.trim();
   const isDiscussionMode = allowDiscussion && mode === "discursion";
+  const hasStanceOptions = stanceSelectOptions.length > 0;
+  const sanitizeStanceDraft = (value) =>
+    value.replace(/[^\p{L}\p{N}\s]/gu, "").slice(0, 30);
+  const handleStanceSelectChange = (nextValue) => {
+    if (nextValue === otherStanceOption.id) {
+      setIsOtherStanceSelected(true);
+      onStanceChange?.(nextValue);
+      return;
+    }
+    setIsOtherStanceSelected(false);
+    onStanceChange?.(nextValue);
+  };
 
   return (
     <div
@@ -99,7 +129,7 @@ export default function ReplyModal({
               className={`${styles.replyPreviewAvatar} ${styles.replyPreviewAvatarButton}`.trim()}
               onClick={(event) => {
                 event.stopPropagation();
-                onOpenProfile?.(resolvedProfile ?? post);
+                resolvedOpenProfile?.(resolvedProfile ?? post);
               }}
               aria-label={`Abrir perfil de ${postAuthor}`}
             >
@@ -218,6 +248,73 @@ export default function ReplyModal({
                           );
                         })}
                       </div>
+                    </div>
+                  </div>
+                ) : showComposerAttachments ? (
+                  <div className={styles.discussionToolbar}>
+                    <div className={styles.discussionToolbarActions}>
+                      <label className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()}>
+                        <input
+                          className={styles.hiddenInput}
+                          type="file"
+                          accept="image/*,video/*"
+                          multiple
+                        />
+                        <i className="fa-regular fa-image" aria-hidden="true"></i>
+                        <span className="sr-only">Adjuntar multimedia</span>
+                      </label>
+                      <button
+                        type="button"
+                        className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()}
+                      >
+                        <i className="fa-solid fa-link" aria-hidden="true"></i>
+                        <span className="sr-only">Añadir enlace</span>
+                      </button>
+                      {hasStanceOptions ? (
+                        <div className={styles.replyComposerStanceRow}>
+                          <select
+                            className={styles.replyComposerStanceSelect}
+                            aria-label="Seleccionar postura"
+                            value={
+                              isOtherStanceSelected
+                                ? otherStanceOption.id
+                                : stanceValue ?? ""
+                            }
+                            onChange={(event) => handleStanceSelectChange(event.target.value)}
+                          >
+                            {stanceSelectOptions.map((option) => (
+                              <option key={option.id} value={option.id}>
+                                {option.label}
+                              </option>
+                            ))}
+                          </select>
+                          {isOtherStanceSelected ? (
+                            <div className={styles.replyComposerStanceOther}>
+                              <input
+                                type="text"
+                                className={styles.replyComposerStanceOtherInput}
+                                value={stanceDraft}
+                                onChange={(event) => {
+                                  const sanitized = sanitizeStanceDraft(event.target.value);
+                                  setStanceDraft(sanitized);
+                                }}
+                                placeholder="Otra"
+                                maxLength={30}
+                              />
+                              {stanceDraft ? (
+                                <button
+                                  type="button"
+                                  className={styles.replyComposerStanceOtherClear}
+                                  onClick={() => setStanceDraft("")}
+                                  aria-label="Borrar postura"
+                                >
+                                  <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                                </button>
+                              ) : null}
+                            </div>
+                          ) : null}
+                        </div>
+                      ) : null}
                     </div>
                   </div>
                 ) : null}

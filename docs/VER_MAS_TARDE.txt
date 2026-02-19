@@ -1,19 +1,38 @@
--Añadir funcionalidad que permita hacer directos.
+-Añadir funcionalidad que permita hacer directos (tras backend).
 
--Mejorar FOROS DE DEBATE
+*Mejorar FOROS DE DEBATE (falta botones de forumDetails, limites de foros, opciones de administrador de foros para admins y modders, "mis foros" )
 
--Mejorar la visualización de enlaces adjuntados en un post/noticia y debate
+-Mejorar la visualización de enlaces adjuntados en un post/noticia y opinion (tras backend)
 
--Menu de opciones para cada noticia, comentario y perfil. Opciones secundarias.
+-Menu de opciones para cada noticia, comentario, perfil y foro. Opciones secundarias.
 
 -Interfaz de configuración y ajustes. IDIOMAS.
 
--Reworkear interfaz de listas para permitir guardar otras cosas que no sean listas. Lo que son las listas ahora pasarán a ser una subvista de la nueva interfaz reworkeada. 
+-Reworkear interfaz de listas para permitir guardar otras cosas que no sean listas. Lo que son las listas ahora pasarán a ser una subvista de la nueva interfaz reworkeada. Tal vez no haga falta
 
-Este rework viene porque ahora [WORK IN PROGRESS]
-
--Revisar el aside.
-
--Arreglar el scroll para un desplazamiento más "paralelo"
+-Mejorar el aside. Botones funcionales, revisar contenido que mostrará
 
 -Revisar las notas de la comunidad.
+
+-Filtro "secundario" en home y foros: Filtros por noticias, opiniones, no vistos, etc...
+
+-Replicar identicamente la interfaz de inicio de foros en home y añadir tabs Nav. Pero no de copiar y pegar, sino "reutilizar" lo que ya hay hecho.
+
+-Pensarme lo de quitar la interfaz de siguiendo. No completamente, sino dejara de ser accesible desde el menú 
+
+
+------------------------------------------------------------------------------------------------------------------------------
+
+HOOKS EXTRAIBLES
+
+Te digo donde he encontrado donde se puede extraer pero tal vez me haya dejado alguno que haga lo mismo pero con el nombre cambiado, etc. Tenlo en consideración
+
+
+**useConfirmAction: maneja pendingXId, handleConfirm, handleCancel y texto/props del diálogo de confirmación. (Falta Profile)
+
+**useQueryHydration: encapsula initialStateAppliedRef, restoredQueryRef y la rehidratación segura de tabs/inputs (SearchResults, Explore)
+
+
+useEscToClose: Para dialogs/modales pendientes (ya aparece al menos en Siguiendo y en useFollowState).
+
+useNotificationSeenOnScroll (específico, pero reusable si hay más listas de “seen on leave viewport”): La lógica de IntersectionObserver + set de vistos en Notificaciones está bastante autocontenida.

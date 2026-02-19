@@ -4,6 +4,7 @@ import IconButton from "../../components/IconButton";
 import { PostList } from "../../components/PostList";
 import styles from "./ListDetail.module.css";
 import { LIMITS } from "../../shared/config/constants";
+import { useListDetailContext } from "../../shared/contexts/ListDetailContext";
 
 /**
  * Encapsula la vista detallada de una lista reutilizando la disposición
@@ -12,18 +13,19 @@ import { LIMITS } from "../../shared/config/constants";
  */
 export default function ListDetail({
   list,
-  onBack,
-  onSelectPost,
-  onOpenDiscussion,
-  onEditPost,
-  onOpenProfile,
-  onOpenMenu,
-  onEditList,
-  onDeleteList,
-  onRemoveSavedList,
-  onAddNewsToList,
-  openMenuListId,
 }) {
+  const {
+    onBack,
+    onSelectPost,
+    onOpenDiscussion,
+    onEditPost,
+    onOpenMenu,
+    onEditList,
+    onDeleteList,
+    onRemoveSavedList,
+    onAddNewsToList,
+    openMenuListId,
+  } = useListDetailContext();
   const hasList = Boolean(list);
   const safeList = list ?? {
     id: "",
@@ -229,7 +231,6 @@ export default function ListDetail({
               onSelect={onSelectPost}
               onOpenDiscussion={onOpenDiscussion}
               onEditPost={onEditPost}
-              onOpenProfile={onOpenProfile}
             />
           </div>
         </section>

@@ -1,7 +1,6 @@
 import {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -23,9 +22,23 @@ import { LIMITS } from "../../shared/config/constants";
 import AddNewsToListView from "./AddNewsToList";
 import ListEditorModal from "../../components/ListEditorModal";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
+import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
 import { useUserLists } from "../../shared/contexts/UserListsContext";
+import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
+import { useAppShell } from "../../shared/contexts/AppShellContext";
+import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
+import { ListDetailProvider } from "../../shared/contexts/ListDetailContext";
+import { AddNewsToListProvider } from "../../shared/contexts/AddNewsToListContext";
 import { getLinkLabel } from "../../shared/utils/links";
+import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
+import useRememberState from "../../shared/hooks/useRememberState";
+import useDetailSelection from "../../shared/hooks/useDetailSelection";
+import useModalState from "../../shared/hooks/useModalState";
+import useConfirmAction from "../../shared/hooks/useConfirmAction";
+import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
+import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
+import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
 
 function buildListsIndex(lists = []) {
   return lists.reduce((map, list) => {
@@ -43,37 +56,37 @@ function buildListsIndex(lists = []) {
  * listas disponibles y abrir cada una de ellas con el mismo diseño de
  * publicaciones y detalle usado en el resto de interfaces.
  */
-export default function ListasPage({
-  activeSection,
-  onNavigateSection,
-  onLogout,
-  onRequestAddNews,
-  onOpenProfile,
-  onRememberState,
-  initialScrollTop = 0,
-  initialActiveListId = null,
-  initialSelectedPostId = null,
-  isProfileNavActive = false,
-  onSubmitGlobalSearch,
-}) {
+export default function ListasPage() {
+  const {
+    activeSection,
+    onNavigateSection,
+    onLogout,
+    onRequestAddNews,
+    onOpenProfile,
+    onSubmitGlobalSearch,
+  } = useAppShell();
+  const viewStateScope = useViewStateScope();
+  const resolvedInitialScrollTop = viewStateScope?.initialScrollTop ?? 0;
+  const resolvedInitialActiveListId = viewStateScope?.initialActiveListId ?? null;
+  const resolvedInitialSelectedPostId = viewStateScope?.initialSelectedPostId ?? null;
+  const resolvedRememberState = viewStateScope?.onRememberState;
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
-  const latestScrollTopRef = useRef(initialScrollTop ?? 0);
-  const pendingScrollTopRef = useRef(initialScrollTop ?? 0);
-  const didRestoreScrollRef = useRef(false);
-  const didRememberRef = useRef(false);
-
-  useParallelAsideScroll({ asideRef, scrollContainerRef });
-
   const { lists, createList, updateList, removeList } = useUserLists();
   const { showFeedback } = useFeedback();
+  const { registerInteractionHandlers } = usePostInteraction();
   const listsById = useMemo(() => buildListsIndex(lists), [lists]);
 
-  const [activeListId, setActiveListId] = useState(initialActiveListId);
-  const [selectedPostId, setSelectedPostId] = useState(initialSelectedPostId);
-  const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
+  const [activeListId, setActiveListId] = useState(resolvedInitialActiveListId);
+  const {
+    selectedId: selectedPostId,
+    setSelectedId: setSelectedPostId,
+    detailConversationMode,
+    openDetail,
+    openDiscussion,
+    closeDetail,
+  } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedPostId });
   const [listSearchValue, setListSearchValue] = useState("");
-  const [isCreatingList, setIsCreatingList] = useState(false);
   const [isBulkDeleteMode, setIsBulkDeleteMode] = useState(false);
   const [selectedListIds, setSelectedListIds] = useState(() => new Set());
 
@@ -85,7 +98,14 @@ export default function ListasPage({
   const [openMenuListId, setOpenMenuListId] = useState(null);
 
   // Estado del modal de edición
-  const [editingList, setEditingList] = useState(null);
+  const {
+    isOpen: isListEditorOpen,
+    preset: listEditorPreset,
+    openModal: openListEditorModal,
+    closeModal: closeListEditorModal,
+  } = useModalState();
+  const isCreatingList = listEditorPreset?.mode === "create";
+  const editingList = listEditorPreset?.mode === "edit" ? listEditorPreset.list : null;
   const [editValues, setEditValues] = useState({
     name: "",
     description: "",
@@ -94,17 +114,99 @@ export default function ListasPage({
 
   const [addingNewsForList, setAddingNewsForList] = useState(null);
 
-  // Estado del modal de confirmación
-  const [deleteConfirmList, setDeleteConfirmList] = useState(null);
-  const [removeSavedConfirmList, setRemoveSavedConfirmList] = useState(null);
-  const [bulkDeleteConfirmOpen, setBulkDeleteConfirmOpen] = useState(false);
-
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const featuredSources = useMemo(() => LISTS_FEATURED_SOURCES, []);
 
   const activeList = activeListId ? listsById.get(activeListId) : null;
   const selectedPost =
     activeList?.posts?.find((post) => post.id === selectedPostId) ?? null;
+
+  const { rememberState: rememberSnapshotHook, didRememberRef } = useScrollRestore({
+    scrollContainerRef,
+    initialScrollTop: resolvedInitialScrollTop,
+    isDetailOpen: !!selectedPost || !!selectedAddNewsPost,
+  });
+
+  useParallelAsideScroll({ asideRef, scrollContainerRef });
+  const {
+    pendingValue: deleteConfirmList,
+    isOpen: isDeleteConfirmOpen,
+    requestConfirm: requestDeleteConfirm,
+    cancelConfirm: cancelDeleteConfirm,
+    confirmAction: confirmDelete,
+  } = useConfirmAction({
+    onConfirm: (list) => {
+      if (!list) return;
+
+      const id = list.id;
+      removeList(id);
+
+      if (activeListId === id) {
+        setActiveListId(null);
+        setSelectedPostId(null);
+        rememberSnapshot({ activeListId: null, selectedPostId: null });
+      }
+
+      setOpenMenuListId(null);
+      showFeedback({
+        message: `Lista "${list.name}" eliminada`,
+      });
+    },
+  });
+
+  const {
+    pendingValue: removeSavedConfirmList,
+    isOpen: isRemoveSavedConfirmOpen,
+    requestConfirm: requestRemoveSavedConfirm,
+    cancelConfirm: cancelRemoveSavedConfirm,
+    confirmAction: confirmRemoveSaved,
+  } = useConfirmAction({
+    onConfirm: (list) => {
+      if (!list) return;
+
+      const id = list.id;
+      removeList(id);
+
+      if (activeListId === id) {
+        setActiveListId(null);
+        setSelectedPostId(null);
+        rememberSnapshot({ activeListId: null, selectedPostId: null });
+      }
+
+      setOpenMenuListId(null);
+      showFeedback({
+        message: `Lista "${list.name}" quitada de guardadas`,
+      });
+    },
+  });
+
+  const {
+    isOpen: isBulkDeleteConfirmOpen,
+    requestConfirm: openBulkDeleteConfirm,
+    cancelConfirm: closeBulkDeleteConfirm,
+    confirmAction: confirmBulkDelete,
+  } = useConfirmAction({
+    onConfirm: () => {
+      if (selectedListIds.size === 0) {
+        return;
+      }
+
+      selectedListIds.forEach((listId) => {
+        if (listId === "ver-mas-tarde") {
+          return;
+        }
+        removeList(listId);
+        if (activeListId === listId) {
+          setActiveListId(null);
+          setSelectedPostId(null);
+        }
+      });
+
+      rememberSnapshot({ activeListId: null, selectedPostId: null });
+      handleCancelBulkDelete();
+    },
+  });
+
   const filteredLists = useMemo(() => {
     const normalizedQuery = listSearchValue.trim().toLowerCase();
     if (!normalizedQuery) {
@@ -118,131 +220,40 @@ export default function ListasPage({
     });
   }, [listSearchValue, lists]);
 
-  useEffect(() => {
-    if (didRestoreScrollRef.current) {
-      return;
-    }
-
-    const nextScrollTop = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
-    pendingScrollTopRef.current = nextScrollTop;
-  }, [initialScrollTop]);
-
   // Construye un snapshot reutilizable de la posición y permite almacenarlo en la app.
-  const rememberSnapshot = useCallback(
-    (overrides = {}) => {
-      const node = scrollContainerRef.current;
-      const currentScrollTop = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
-      const snapshot = {
-        scrollTop: currentScrollTop,
-        activeListId,
-        selectedPostId,
-        addingNewsForList: addingNewsForList?.id ?? null,
-        ...overrides,
-      };
-
-      latestScrollTopRef.current = currentScrollTop;
-      pendingScrollTopRef.current = currentScrollTop;
-      if (typeof onRememberState === "function") {
-        onRememberState(snapshot);
-      }
-      return snapshot;
-    },
-    [activeListId, addingNewsForList, onRememberState, selectedPostId]
-  );
+  const { remember: rememberSnapshot } = useRememberState({
+    rememberState: rememberSnapshotHook,
+    didRememberRef,
+    onRememberState: resolvedRememberState,
+    getBasePayload: () => ({
+      scrollTop: undefined,
+      activeListId,
+      selectedPostId,
+      addingNewsForList: addingNewsForList?.id ?? null,
+    }),
+  });
 
   // Guarda la última posición conocida al desmontar la vista de listas.
-  useEffect(() => {
-    return () => {
-      if (didRememberRef.current) {
-        return;
-      }
+  usePersistOnUnmount({
+    didRememberRef,
+    persist: rememberSnapshot,
+  });
 
-      rememberSnapshot();
-    };
-  }, [rememberSnapshot]);
+  // El hook useScrollRestore se encarga de observar, restaurar y persistir el scroll.
 
-  // Observa el desplazamiento mientras no hay ningún detalle abierto.
-  useEffect(() => {
-    const node = scrollContainerRef.current;
-    if (!node) return undefined;
-
-    // Si hay un detalle, no actualizamos la posición almacenada.
-    if (selectedPost || selectedAddNewsPost) {
-      return undefined;
-    }
-
-    const handleScroll = () => {
-      const currentScrollTop = node.scrollTop ?? 0;
-      latestScrollTopRef.current = currentScrollTop;
-      pendingScrollTopRef.current = currentScrollTop;
-    };
-
-    node.addEventListener("scroll", handleScroll, { passive: true });
-    const currentScrollTop = node.scrollTop ?? latestScrollTopRef.current ?? 0;
-    latestScrollTopRef.current = currentScrollTop;
-    pendingScrollTopRef.current = currentScrollTop;
-
-    return () => {
-      node.removeEventListener("scroll", handleScroll);
-    };
-  }, [selectedPost, selectedAddNewsPost]);
-
-  // Restaura la posición almacenada cuando vuelve a estar visible la lista o la vista de AddNews.
-  useLayoutEffect(() => {
-    if (selectedPost || selectedAddNewsPost) {
-      didRestoreScrollRef.current = false;
-      return undefined;
-    }
-
-    const node = scrollContainerRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    if (didRestoreScrollRef.current) {
-      return undefined;
-    }
-
-    const targetScrollTop = pendingScrollTopRef.current ?? 0;
-    const currentScrollTop = node.scrollTop ?? 0;
-
-    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
-      latestScrollTopRef.current = currentScrollTop;
-      didRestoreScrollRef.current = true;
-      return undefined;
-    }
-
-    const previousBehavior = node.style.scrollBehavior;
-    node.style.scrollBehavior = "auto";
-    node.scrollTop = targetScrollTop;
-    node.style.scrollBehavior = previousBehavior;
-    latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
-    didRestoreScrollRef.current = true;
-
-    return undefined;
-  }, [selectedPost, selectedAddNewsPost]);
-
-  const handleNavigate = (section) => {
-    rememberSnapshot();
-    didRememberRef.current = true;
-    onNavigateSection?.(section);
-  };
-
-  const handleLogout = () => {
-    rememberSnapshot();
-    didRememberRef.current = true;
-    onLogout?.();
-  };
-
-  const handleAddNews = () => {
-    rememberSnapshot();
-    didRememberRef.current = true;
-    onRequestAddNews?.({
-      originView: "lists",
-      originSection: "Listas",
-      stateSnapshot: rememberSnapshot(),
-    });
-  };
+  const {
+    handleNavigate,
+    handleAddNews,
+    handleLogout,
+  } = useViewNavigationActions({
+    rememberState: rememberSnapshot,
+    didRememberRef,
+    onNavigateSection,
+    onRequestAddNews,
+    onLogout,
+    originView: "lists",
+    originSection: "Listas",
+  });
 
   const handleOpenProfile = useCallback(
     (profileData) => {
@@ -258,7 +269,7 @@ export default function ListasPage({
         stateSnapshot: snapshot,
       });
     },
-    [onOpenProfile, rememberSnapshot]
+    [didRememberRef, onOpenProfile, rememberSnapshot]
   );
 
   const handleOpenList = (listId) => {
@@ -296,17 +307,24 @@ export default function ListasPage({
     });
   };
 
-  const handleSelectPost = (post) => {
+  const handleSelectPost = useCallback((post) => {
     if (!post) return;
-    setSelectedPostId(post.id);
-    setDetailConversationMode("comentarios");
+    openDetail(post.id);
     rememberSnapshot({ selectedPostId: post.id });
-  };
+  }, [openDetail, rememberSnapshot]);
+
+  useEffect(() => {
+    return registerInteractionHandlers({
+      openPostDetail: (post) => {
+        if (!post?.id) return;
+        handleSelectPost(post);
+      },
+    });
+  }, [handleSelectPost, registerInteractionHandlers]);
 
   const handleOpenDiscussionShortcut = (post) => {
     if (!post) return;
-    setSelectedPostId(post.id);
-    setDetailConversationMode("discursion");
+    openDiscussion(post.id);
     rememberSnapshot({ selectedPostId: post.id });
   };
 
@@ -325,8 +343,7 @@ export default function ListasPage({
   };
 
   const handleClosePostDetail = () => {
-    setSelectedPostId(null);
-    setDetailConversationMode("comentarios");
+    closeDetail();
     rememberSnapshot({ selectedPostId: null });
   };
 
@@ -556,8 +573,7 @@ export default function ListasPage({
   };
 
   const handleEditList = (list) => {
-    setEditingList(list);
-    setIsCreatingList(false);
+    openListEditorModal({ mode: "edit", list });
     setEditValues({
       name: list.name,
       description: list.description ?? "",
@@ -567,70 +583,30 @@ export default function ListasPage({
   };
 
   const handleDeleteList = (list) => {
-    setDeleteConfirmList(list);
+    requestDeleteConfirm(list);
     setOpenMenuListId(null);
   };
 
   const handleRemoveSavedList = (list) => {
-    setRemoveSavedConfirmList(list);
+    requestRemoveSavedConfirm(list);
     setOpenMenuListId(null);
-  };
-
-  const handleConfirmDelete = () => {
-    if (!deleteConfirmList) return;
-
-    const id = deleteConfirmList.id;
-    removeList(id);
-
-    if (activeListId === id) {
-      setActiveListId(null);
-      setSelectedPostId(null);
-      rememberSnapshot({ activeListId: null, selectedPostId: null });
-    }
-
-    setOpenMenuListId(null);
-    setDeleteConfirmList(null);
-    showFeedback({
-      message: `Lista "${deleteConfirmList.name}" eliminada`,
-    });
-  };
-
-  const handleConfirmRemoveSaved = () => {
-    if (!removeSavedConfirmList) return;
-
-    const id = removeSavedConfirmList.id;
-    removeList(id);
-
-    if (activeListId === id) {
-      setActiveListId(null);
-      setSelectedPostId(null);
-      rememberSnapshot({ activeListId: null, selectedPostId: null });
-    }
-
-    setOpenMenuListId(null);
-    setRemoveSavedConfirmList(null);
-    showFeedback({
-      message: `Lista "${removeSavedConfirmList.name}" quitada de guardadas`,
-    });
   };
 
   const handleCloseAllModals = () => {
-    setEditingList(null);
-    setDeleteConfirmList(null);
-    setRemoveSavedConfirmList(null);
+    closeListEditorModal();
+    cancelDeleteConfirm();
+    cancelRemoveSavedConfirm();
     setOpenMenuListId(null);
-    setIsCreatingList(false);
-    setBulkDeleteConfirmOpen(false);
+    closeBulkDeleteConfirm();
   };
 
   const handleOpenCreateList = () => {
-    setEditingList(null);
+    openListEditorModal({ mode: "create" });
     setEditValues({
       name: "",
       description: "",
       visibility: "public",
     });
-    setIsCreatingList(true);
   };
 
   const handleSaveList = () => {
@@ -639,8 +615,7 @@ export default function ListasPage({
       showFeedback({
         message: `Lista "${createdList.name}" creada`,
       });
-      setIsCreatingList(false);
-      setEditValues({
+        setEditValues({
         name: "",
         description: "",
         visibility: "public",
@@ -653,7 +628,7 @@ export default function ListasPage({
       showFeedback({
         message: `Lista "${editValues.name}" actualizada`,
       });
-      setEditingList(null);
+      closeListEditorModal();
     }
   };
 
@@ -666,7 +641,7 @@ export default function ListasPage({
   const handleCancelBulkDelete = () => {
     setIsBulkDeleteMode(false);
     setSelectedListIds(new Set());
-    setBulkDeleteConfirmOpen(false);
+    closeBulkDeleteConfirm();
   };
 
   const handleToggleListSelection = (list) => {
@@ -685,26 +660,6 @@ export default function ListasPage({
     });
   };
 
-  const handleConfirmBulkDelete = () => {
-    if (selectedListIds.size === 0) {
-      return;
-    }
-
-    selectedListIds.forEach((listId) => {
-      if (listId === "ver-mas-tarde") {
-        return;
-      }
-      removeList(listId);
-      if (activeListId === listId) {
-        setActiveListId(null);
-        setSelectedPostId(null);
-      }
-    });
-
-    rememberSnapshot({ activeListId: null, selectedPostId: null });
-    handleCancelBulkDelete();
-  };
-
   const scrollAreaClassName = [
     styles.listsScrollArea,
     !activeList && !selectedPost ? styles.overviewScrollArea : "",
@@ -714,16 +669,41 @@ export default function ListasPage({
     .filter(Boolean)
     .join(" ");
 
+  const listDetailContextValue = {
+    onBack: handleBackToOverview,
+    onSelectPost: handleSelectPost,
+    onOpenDiscussion: handleOpenDiscussionShortcut,
+    onEditPost: handleEditPost,
+    onOpenProfile: handleOpenProfile,
+    onOpenMenu: handleToggleListMenu,
+    onEditList: handleEditList,
+    onDeleteList: handleDeleteList,
+    onRemoveSavedList: handleRemoveSavedList,
+    onAddNewsToList: handleAddNewsToList,
+    openMenuListId,
+  };
+
+  const addNewsToListContextValue = {
+    onBack: handleCloseAddNewsView,
+    onSelectPost: handleSelectAddNewsPost,
+    onOpenDiscussion: handleOpenAddNewsDiscussionShortcut,
+    onEditPost: handleEditPost,
+    onOpenProfile: handleOpenProfile,
+  };
+
   return (
-    <div className={`${layoutStyles.page} ${styles.listsPage}`}>
+    <SidebarActionsProvider
+      value={{
+        onNavigate: handleNavigate,
+        onAddNews: handleAddNews,
+        onLogout: handleLogout,
+      }}
+    >
+      <PostProfileProvider onOpenProfile={handleOpenProfile}>
+      <div className={`${layoutStyles.page} ${styles.listsPage}`}>
       <div className={`${layoutStyles.layout} ${styles.listsLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
-          activeSection={activeSection}
-          isProfileNavActive={isProfileNavActive}
-          onNavigate={handleNavigate}
-          onAddNews={handleAddNews}
-          onLogout={handleLogout}
         />
 
         <div
@@ -742,20 +722,16 @@ export default function ListasPage({
                     onBack={handleCloseAddNewsPostDetail}
                     backButtonAriaLabel="Volver a los resultados"
                     onEditPost={handleEditPost}
-                    onOpenProfile={handleOpenProfile}
                     visibilityRootRef={scrollContainerRef}
                     initialConversationMode={addNewsConversationMode}
                     autoFocusComposer={addNewsConversationMode === "discursion"}
                   />
                 ) : (
-                  <AddNewsToListView
-                    targetList={addingNewsForList}
-                    onBack={handleCloseAddNewsView}
-                    onSelectPost={handleSelectAddNewsPost}
-                    onOpenDiscussion={handleOpenAddNewsDiscussionShortcut}
-                    onEditPost={handleEditPost}
-                    onOpenProfile={handleOpenProfile}
-                  />
+                  <AddNewsToListProvider value={addNewsToListContextValue}>
+                    <AddNewsToListView
+                      targetList={addingNewsForList}
+                    />
+                  </AddNewsToListProvider>
                 )}
               </section>
             ) : (
@@ -772,26 +748,14 @@ export default function ListasPage({
                         onBack={handleClosePostDetail}
                         backButtonAriaLabel="Volver a la lista"
                         onEditPost={handleEditPost}
-                        onOpenProfile={handleOpenProfile}
                         visibilityRootRef={scrollContainerRef}
                         initialConversationMode={detailConversationMode}
                         autoFocusComposer={detailConversationMode === "discursion"}
                       />
                     ) : activeList ? (
-                      <ListDetail
-                        list={activeList}
-                        onBack={handleBackToOverview}
-                        onSelectPost={handleSelectPost}
-                        onOpenDiscussion={handleOpenDiscussionShortcut}
-                        onEditPost={handleEditPost}
-                        onOpenProfile={handleOpenProfile}
-                        onOpenMenu={handleToggleListMenu}
-                        onEditList={handleEditList}
-                        onDeleteList={handleDeleteList}
-                        onRemoveSavedList={handleRemoveSavedList}
-                        onAddNewsToList={handleAddNewsToList}
-                        openMenuListId={openMenuListId}
-                      />
+                      <ListDetailProvider value={listDetailContextValue}>
+                        <ListDetail list={activeList} />
+                      </ListDetailProvider>
                     ) : (
                       <>
                         <div className={styles.listsSearchRow}>
@@ -833,7 +797,7 @@ export default function ListasPage({
                                   aria-label="Confirmar selección"
                                   onClick={() => {
                                     if (selectedListIds.size > 0) {
-                                      setBulkDeleteConfirmOpen(true);
+                                      openBulkDeleteConfirm(true);
                                     }
                                   }}
                                 >
@@ -909,7 +873,7 @@ export default function ListasPage({
           </aside>
 
           <ListEditorModal
-            isOpen={Boolean(editingList) || isCreatingList}
+            isOpen={isListEditorOpen}
             title={editingList ? "Editar lista" : "Nueva lista"}
             confirmLabel={editingList ? "Guardar cambios" : "Crear lista"}
             values={editValues}
@@ -919,36 +883,38 @@ export default function ListasPage({
           />
 
           <ConfirmationDialog
-            isOpen={Boolean(deleteConfirmList)}
+            isOpen={isDeleteConfirmOpen}
             title={`Eliminar lista "${deleteConfirmList?.name ?? ""}"`}
             description="Esta acción no se puede deshacer. ¿Quieres eliminar la lista?"
             confirmLabel="Eliminar"
             cancelLabel="Cancelar"
-            onCancel={handleCloseAllModals}
-            onConfirm={handleConfirmDelete}
+            onCancel={cancelDeleteConfirm}
+            onConfirm={confirmDelete}
           />
 
           <ConfirmationDialog
-            isOpen={Boolean(removeSavedConfirmList)}
+            isOpen={isRemoveSavedConfirmOpen}
             title={`Quitar lista "${removeSavedConfirmList?.name ?? ""}"`}
             description="Esta lista dejará de aparecer en tu colección guardada. ¿Seguro que quieres continuar?"
             confirmLabel="Quitar"
             cancelLabel="Cancelar"
-            onCancel={handleCloseAllModals}
-            onConfirm={handleConfirmRemoveSaved}
+            onCancel={cancelRemoveSavedConfirm}
+            onConfirm={confirmRemoveSaved}
           />
 
           <ConfirmationDialog
-            isOpen={bulkDeleteConfirmOpen}
+            isOpen={isBulkDeleteConfirmOpen}
             title="Eliminar listas seleccionadas"
             description="¿Quieres continuar?"
             confirmLabel="Eliminar"
             cancelLabel="Cancelar"
-            onCancel={() => setBulkDeleteConfirmOpen(false)}
-            onConfirm={handleConfirmBulkDelete}
+            onCancel={closeBulkDeleteConfirm}
+            onConfirm={confirmBulkDelete}
           />
         </div>
       </div>
-    </div>
+      </div>
+    </PostProfileProvider>
+    </SidebarActionsProvider>
   );
 }

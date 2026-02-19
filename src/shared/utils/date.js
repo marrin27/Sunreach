@@ -108,3 +108,26 @@ export function formatNumber(value) {
 
   return `${compactFormatter.format(scaledValue)}${unit.suffix}`;
 }
+
+export function formatPostRelativeTimeLabel(value, fallback = "") {
+  const relative = formatRelativeTime(value);
+  if (relative) {
+    return relative;
+  }
+
+  return fallback;
+}
+
+export function formatCreatedMonthYear(value) {
+  const date = ensureDateInstance(value);
+  if (!date) {
+    return "";
+  }
+
+  const formatter = new Intl.DateTimeFormat("es-ES", {
+    month: "long",
+    year: "numeric",
+  });
+
+  return `Se creó en ${formatter.format(date)}`;
+}
