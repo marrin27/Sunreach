@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import styles from "./OpinionDetailPanel.module.css";
-import { PostDetailPanel } from "../PostDetailPanel";
+import { FeedItemDetailPanel } from "../FeedItemDetailPanel";
 import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
 import { useOpinionProfileAction } from "../../shared/contexts/OpinionProfileContext";
 import { buildInitials } from "./OpinionDetailPanel.data";
 import { formatOpinionFormat, formatOpinionStatus } from "../../shared/data/opinionFormatting";
 import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../shared/data/profiles";
+import { buildOpinionDetailConfig } from "../FeedItemDetailPanel/feedItemDetailConfig";
 import {
   buildPollInfoLabel,
   getPollPercentages,
@@ -401,232 +402,175 @@ export default function OpinionDetailPanel({
     </div>
   );
 
+  const renderAfterPost =
+    isPoll
+      ? () => (
+          <div className={styles.pollPanel}>
+            <ul className={styles.pollOptions}>
+              {pollOptions.slice(0, 5).map((option) => {
+                const optionId = option.id ?? option.label;
+                const isSelected = selectedPollOptions.includes(optionId);
+                const percentage = pollPercentages[optionId] ?? 0;
+                const shouldDisable = isPollClosed;
+                return (
+                  <li key={optionId} className={styles.pollOption}>
+                    <button
+                      type="button"
+                      className={`${styles.pollOptionButton} ${
+                        isSelected ? styles.pollOptionSelected : ""
+                      }`.trim()}
+                      aria-pressed={isSelected}
+                      disabled={shouldDisable}
+                      onClick={() => handleTogglePollOption(optionId)}
+                    >
+                      {shouldShowPollResults ? (
+                        <span
+                          className={styles.pollOptionFill}
+                          aria-hidden="true"
+                          style={{ width: `${percentage}%` }}
+                        />
+                      ) : null}
+                      <span className={styles.pollOptionMarker} aria-hidden="true" />
+                      <span className={styles.pollOptionLabel}>{option.label}</span>
+                      {shouldShowPollResults ? (
+                        <span className={styles.pollOptionPercentage}>{percentage}%</span>
+                      ) : null}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )
+      : isAma && amaQuestions.length
+      ? () => (
+          <div className={styles.amaSection}>
+            <section className={styles.opinionSection}>
+              <div className={styles.opinionSectionHeader}>
+                <h2 className={styles.opinionSectionTitle}>Preguntas y respuestas</h2>
+              </div>
+              <ul className={styles.amaList}>
+                {amaQuestions.map((question) => (
+                  <li key={question.id} className={styles.amaItem}>
+                    <div className={styles.amaQuestionRow}>
+                      <span className={styles.amaIcon} aria-hidden="true">
+                        <i className="fa-regular fa-circle-question" />
+                      </span>
+                      <p className={styles.amaQuestionText}>{question.comment.text}</p>
+                      {isOpinionAuthor ? (
+                        <button
+                          type="button"
+                          className={styles.amaReplyButton}
+                          disabled
+                          aria-label="Responder pregunta"
+                        >
+                          <i className="fa-solid fa-pen-to-square" aria-hidden="true" />
+                        </button>
+                      ) : null}
+                    </div>
+                    <div className={styles.amaAnswerRow}>
+                      <span className={styles.amaIcon} aria-hidden="true">
+                        <i className="fa-solid fa-reply" />
+                      </span>
+                      {question.answer?.text ? (
+                        <div className={styles.amaAnswerContent}>
+                          <p className={styles.amaAnswerText}>{question.answer.text}</p>
+                        </div>
+                      ) : (
+                        <p className={styles.amaAnswerPending}>Sin respuesta todavía.</p>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        )
+      : displayedPositions.length || conclusions.length
+      ? () => (
+          <div className={styles.opinionExtras}>
+            <section className={styles.opinionSection}>
+              <div className={styles.opinionSectionHeader}>
+                <h2 className={styles.opinionSectionTitle}>Posturas</h2>
+              </div>
+              <div className={styles.opinionPositions}>
+                <button
+                  type="button"
+                  className={`${styles.opinionPositionButton} ${
+                    activeCommentFilter === "todos" ? styles.opinionPositionButtonActive : ""
+                  }`.trim()}
+                  onClick={() => setActiveCommentFilter("todos")}
+                >
+                  <span className={styles.opinionPositionLabel}>Todos</span>
+                </button>
+                {displayedPositions.map((position) => {
+                  const isActive = position.id === activeCommentFilter;
+                  return (
+                    <button
+                      key={position.id}
+                      type="button"
+                      className={`${styles.opinionPositionButton} ${
+                        isActive ? styles.opinionPositionButtonActive : ""
+                      }`.trim()}
+                      onClick={() => setActiveCommentFilter(position.id)}
+                    >
+                      <span className={styles.opinionPositionLabel}>{position.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+
+            {conclusions.length ? (
+              <section className={styles.opinionSection}>
+                <h2 className={styles.opinionSectionTitle}>Conclusiones</h2>
+                <ul className={styles.opinionConclusionList}>
+                  {conclusions.map((item, index) => (
+                    <li key={`${opinion.id}-conclusion-${index}`}>{item}</li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+          </div>
+        )
+      : null;
+
+  const detailConfig = buildOpinionDetailConfig({
+    panelTitle,
+    statusRow,
+    shouldUseStanceMode,
+    isPoll,
+    isAma,
+    renderComposerExtras,
+    replyModalProps: {
+      showComposerAttachments: true,
+      stanceOptions: displayedPositions,
+      stanceValue: isOtherStanceSelected ? otherStanceOption.id : composerPositionId,
+      onStanceChange: handleStanceSelectChange,
+    },
+    renderAfterPost,
+    postComponentProps: {
+      ...postComponentProps,
+      mediaViewerProps: {
+        ...(postComponentProps?.mediaViewerProps ?? {}),
+        DetailPanelComponent: OpinionDetailPanel,
+      },
+    },
+  });
+
   return (
     <PostProfileProvider onOpenProfile={resolvedOpenProfile}>
-      <PostDetailPanel
+      <FeedItemDetailPanel
       className={panelClassName}
-      title={panelTitle}
-      backButtonAriaLabel="Volver al foro"
       onBack={onBack}
-      post={mappedPost}
+      item={mappedPost}
+      config={detailConfig}
       visibilityRootRef={visibilityRootRef}
       hideHeader={hideHeader}
       useMiniPostHeader={useMiniPostHeader}
       variant={variant}
-      allowDiscussion={!shouldUseStanceMode && !isPoll && !isAma}
-      showReputation={false}
-      hideConversation={isAma}
-      showPageLabel={false}
       onMediaSelect={onMediaSelect}
       activeMediaState={activeMediaState}
-      commentComposerExtras={shouldUseStanceMode ? renderComposerExtras : null}
-      replyModalProps={
-        shouldUseStanceMode
-          ? {
-              showComposerAttachments: true,
-              stanceOptions: displayedPositions,
-              stanceValue: isOtherStanceSelected
-                ? otherStanceOption.id
-                : composerPositionId,
-              onStanceChange: handleStanceSelectChange,
-            }
-          : null
-      }
-      renderAfterPost={
-        isPoll
-          ? () => (
-              <div className={styles.pollPanel}>
-                <ul className={styles.pollOptions}>
-                  {pollOptions.slice(0, 5).map((option) => {
-                    const optionId = option.id ?? option.label;
-                    const isSelected = selectedPollOptions.includes(optionId);
-                    const percentage = pollPercentages[optionId] ?? 0;
-                    const shouldDisable = isPollClosed;
-                    return (
-                      <li key={optionId} className={styles.pollOption}>
-                        <button
-                          type="button"
-                          className={`${styles.pollOptionButton} ${
-                            isSelected ? styles.pollOptionSelected : ""
-                          }`.trim()}
-                          aria-pressed={isSelected}
-                          disabled={shouldDisable}
-                          onClick={() => handleTogglePollOption(optionId)}
-                        >
-                          {shouldShowPollResults ? (
-                            <span
-                              className={styles.pollOptionFill}
-                              aria-hidden="true"
-                              style={{ width: `${percentage}%` }}
-                            />
-                          ) : null}
-                          <span className={styles.pollOptionMarker} aria-hidden="true" />
-                          <span className={styles.pollOptionLabel}>{option.label}</span>
-                          {shouldShowPollResults ? (
-                            <span className={styles.pollOptionPercentage}>
-                              {percentage}%
-                            </span>
-                          ) : null}
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            )
-          : isAma && amaQuestions.length
-          ? () => (
-              <div className={styles.amaSection}>
-                <section className={styles.opinionSection}>
-                  <div className={styles.opinionSectionHeader}>
-                    <h2 className={styles.opinionSectionTitle}>
-                      Preguntas y respuestas
-                    </h2>
-                  </div>
-                  <ul className={styles.amaList}>
-                    {amaQuestions.map((question) => (
-                      <li key={question.id} className={styles.amaItem}>
-                        <div className={styles.amaQuestionRow}>
-                          <span className={styles.amaIcon} aria-hidden="true">
-                            <i className="fa-regular fa-circle-question" />
-                          </span>
-                          <p className={styles.amaQuestionText}>
-                            {question.comment.text}
-                          </p>
-                          {isOpinionAuthor ? (
-                            <button
-                              type="button"
-                              className={styles.amaReplyButton}
-                              disabled
-                              aria-label="Responder pregunta"
-                            >
-                              <i className="fa-solid fa-pen-to-square" aria-hidden="true" />
-                            </button>
-                          ) : null}
-                        </div>
-                        <div className={styles.amaAnswerRow}>
-                          <span className={styles.amaIcon} aria-hidden="true">
-                            <i className="fa-solid fa-reply" />
-                          </span>
-                          {question.answer?.text ? (
-                            <div className={styles.amaAnswerContent}>
-                              <p className={styles.amaAnswerText}>
-                                {question.answer.text}
-                              </p>
-                              {question.answer.attachments?.media?.length ? (
-                                <div className={styles.amaMediaGrid}>
-                                  {question.answer.attachments.media.map((media, index) => (
-                                    <div
-                                      key={media.url ?? `${question.id}-media-${index}`}
-                                      className={styles.amaMediaItem}
-                                    >
-                                      <img src={media.url} alt={media.alt ?? ""} loading="lazy" />
-                                    </div>
-                                  ))}
-                                </div>
-                              ) : null}
-                              {question.answer.attachments?.links?.length ? (
-                                <div className={styles.amaLinkList}>
-                                  {question.answer.attachments.links.map((link, index) => (
-                                    <a
-                                      key={link.url ?? `${question.id}-link-${index}`}
-                                      href={link.url}
-                                      className={styles.amaLinkItem}
-                                      target="_blank"
-                                      rel="noreferrer"
-                                    >
-                                      <span className={styles.amaLinkDomain}>
-                                        {link.siteName ?? link.url}
-                                      </span>
-                                      <span className={styles.amaLinkTitle}>
-                                        {link.title ?? link.url}
-                                      </span>
-                                    </a>
-                                  ))}
-                                </div>
-                              ) : null}
-                            </div>
-                          ) : (
-                            <p className={styles.amaAnswerPending}>Sin respuesta todavía.</p>
-                          )}
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              </div>
-            )
-          : displayedPositions.length || conclusions.length
-          ? () => (
-              <div className={styles.opinionExtras}>
-                <section className={styles.opinionSection}>
-                  <div className={styles.opinionSectionHeader}>
-                    <h2 className={styles.opinionSectionTitle}>Posturas</h2>
-                  </div>
-                  <div className={styles.opinionPositions}>
-                    <button
-                      type="button"
-                      className={`${styles.opinionPositionButton} ${
-                        activeCommentFilter === "todos"
-                          ? styles.opinionPositionButtonActive
-                          : ""
-                      }`.trim()}
-                      onClick={() => setActiveCommentFilter("todos")}
-                    >
-                      <span className={styles.opinionPositionLabel}>Todos</span>
-                    </button>
-                    {displayedPositions.map((position) => {
-                      const isActive = position.id === activeCommentFilter;
-                      return (
-                        <button
-                          key={position.id}
-                          type="button"
-                          className={`${styles.opinionPositionButton} ${
-                            isActive ? styles.opinionPositionButtonActive : ""
-                          }`.trim()}
-                          onClick={() => setActiveCommentFilter(position.id)}
-                        >
-                          <span className={styles.opinionPositionLabel}>
-                            {position.label}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </section>
-
-                {conclusions.length ? (
-                  <section className={styles.opinionSection}>
-                    <h2 className={styles.opinionSectionTitle}>Conclusiones</h2>
-                    <ul className={styles.opinionConclusionList}>
-                      {conclusions.map((item, index) => (
-                        <li key={`${opinion.id}-conclusion-${index}`}>{item}</li>
-                      ))}
-                    </ul>
-                  </section>
-                ) : null}
-              </div>
-            )
-          : null
-      }
-      postComponentProps={{
-        showActions: true,
-        showTone: false,
-        showReputation: false,
-        showPageCountTag: false,
-        pageTagLabel: null,
-        secondaryMeta: statusRow,
-        ...postComponentProps,
-        mediaViewerProps: {
-          DetailPanelComponent: OpinionDetailPanel,
-          detailPanelProps: {
-            variant: "compact",
-            hideHeader: true,
-            useMiniPostHeader: true,
-          },
-          ...(postComponentProps?.mediaViewerProps ?? {}),
-        },
-      }}
       />
     </PostProfileProvider>
   );

@@ -16,13 +16,13 @@ import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import ReplyModal from "../ReplyModal/ReplyModal";
 import useModalState from "../../shared/hooks/useModalState";
 import ConfirmationDialog from "../ConfirmationDialog";
-import { SecondaryOptionsMenu } from "../SecondaryOptionsMenu";
-import { buildSecondaryMenuItems } from "../../shared/data/secondaryMenuOptions";
-import { useFeedback } from "../../shared/contexts/FeedbackContext";
+import FeedItemSecondaryMenu from "../feedItem/FeedItemSecondaryMenu";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 import { usePostProfileAction } from "../../shared/contexts/PostProfileContext";
 import { PostThreadProvider } from "../../shared/contexts/PostThreadContext";
 import { usePostItemActionsContext } from "../../shared/contexts/PostItemActionsContext";
+import { adaptPostToFeedItem } from "../feedItem/adapters";
+import { useFeedItemMediaViewer } from "../feedItem/useFeedItemMediaViewer";
 
 // Genera un avatar determinista basado en el identificador del perfil cuando no
 // existe una imagen asociada en los datos simulados.
@@ -85,6 +85,7 @@ export default function Post({
 }) {
   const hasPost = Boolean(post);
   const safePost = post ?? {};
+  const normalizedFeedItem = useMemo(() => adaptPostToFeedItem(post ?? {}), [post]);
   const isCompact = variant === "compact";
   const resolvedProfile = getProfileByHandle(safePost.handle, safePost);
   const resolvedDisplayName = resolvedProfile?.displayName ?? safePost.displayName;
@@ -126,10 +127,6 @@ export default function Post({
       ? resolvedOnEditPost
       : null;
   const isInteractive = typeof handlePrimarySelect === "function";
-  const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
-  const [activeMediaIndex, setActiveMediaIndex] = useState(0);
-  const [showViewerComments, setShowViewerComments] = useState(false);
-  const [mediaPlaybackState, setMediaPlaybackState] = useState({});
   const {
     isOpen: isReplyModalOpen,
     openModal: openReplyModal,
@@ -137,11 +134,6 @@ export default function Post({
   } = useModalState();
   const [hasReplied, setHasReplied] = useState(false);
   const [isReputationDialogOpen, setIsReputationDialogOpen] = useState(false);
-  const [isPostMuted, setIsPostMuted] = useState(false);
-  const [isPostHidden, setIsPostHidden] = useState(false);
-  const [isAuthorSubscribed, setIsAuthorSubscribed] = useState(false);
-  const [isAuthorMuted, setIsAuthorMuted] = useState(false);
-  const { showFeedback } = useFeedback();
   // Normalizamos el contenido del avatar para que soporte imágenes reales y
   // conserve las iniciales como alternativa accesible.
   const authorInitials =
@@ -329,6 +321,8 @@ export default function Post({
     return combined;
   }, [mediaItems, safePost.pages]);
 
+  const mediaViewer = useFeedItemMediaViewer(sharedMediaItems);
+
   const handleOpenReply = () => {
     openReplyModal();
   };
@@ -350,7 +344,6 @@ export default function Post({
     event?.stopPropagation();
     if (!mediaItems.length || !sharedMediaItems.length) return;
 
-    setShowViewerComments(false);
     const targetItem = mediaItems[targetIndex];
     if (typeof onMediaSelect === "function") {
       onMediaSelect({
@@ -367,8 +360,7 @@ export default function Post({
     );
     const nextIndex =
       sharedIndex >= 0 ? sharedIndex : Math.min(Math.max(targetIndex, 0), sharedMediaItems.length - 1);
-    setActiveMediaIndex(nextIndex);
-    setIsMediaViewerOpen(true);
+    mediaViewer.openMediaViewer(nextIndex);
   };
 
   const handleLinkClick = (event) => {
@@ -376,8 +368,7 @@ export default function Post({
   };
 
   const handleCloseMediaViewer = () => {
-    setIsMediaViewerOpen(false);
-    setShowViewerComments(false);
+    mediaViewer.closeMediaViewer();
   };
 
   const handleCloseReplyModal = () => {
@@ -460,14 +451,7 @@ export default function Post({
     return "Enlace";
   };
 
-  const handleNavigateMedia = (direction) => {
-    setActiveMediaIndex((current) => {
-      if (!sharedMediaItems.length) return current;
-      const nextIndex =
-        (current + direction + sharedMediaItems.length) % sharedMediaItems.length;
-      return nextIndex;
-    });
-  };
+  const handleNavigateMedia = mediaViewer.navigateMedia;
 
   const handleOpenContributions = (event) => {
     event?.stopPropagation();
@@ -480,41 +464,15 @@ export default function Post({
     }
   };
 
-  const handleToggleViewerComments = () => {
-    setShowViewerComments((current) => !current);
-  };
+  const handleToggleViewerComments = mediaViewer.toggleViewerComments;
 
-  const handleSelectViewerMedia = ({ mediaId, mediaUrl } = {}) => {
-    if (!sharedMediaItems.length) return;
-    let nextIndex = -1;
-    if (mediaId) {
-      nextIndex = sharedMediaItems.findIndex((item) => item.id === mediaId);
-    }
-    if (nextIndex < 0 && mediaUrl) {
-      nextIndex = sharedMediaItems.findIndex((item) => item.url === mediaUrl);
-    }
-    if (nextIndex >= 0) {
-      setActiveMediaIndex(nextIndex);
-    }
-  };
+  const handleSelectViewerMedia = mediaViewer.selectViewerMedia;
 
-  const updateMediaPlaybackState = (mediaId, payload) => {
-    if (!mediaId) return;
-    setMediaPlaybackState((previous) => {
-      const previousState = previous[mediaId] || { time: 0, isPlaying: false };
-      return {
-        ...previous,
-        [mediaId]: {
-          ...previousState,
-          ...payload,
-        },
-      };
-    });
-  };
+  const updateMediaPlaybackState = mediaViewer.updateMediaPlaybackState;
 
   const primaryMediaId = mediaItems[0]?.id || mediaItems[0]?.url;
   const primaryPlaybackState = primaryMediaId
-    ? mediaPlaybackState[primaryMediaId]
+    ? mediaViewer.mediaPlaybackState[primaryMediaId]
     : undefined;
   const visibleMediaItems = mediaItems.slice(0, 4);
   const mediaGridClassName =
@@ -567,10 +525,12 @@ export default function Post({
     .join(" ");
 
   const getPlaybackStateForMedia = (mediaId) =>
-    mediaId && mediaPlaybackState[mediaId] ? mediaPlaybackState[mediaId] : undefined;
+    mediaId && mediaViewer.mediaPlaybackState[mediaId]
+      ? mediaViewer.mediaPlaybackState[mediaId]
+      : undefined;
 
   useEffect(() => {
-    if (!isMediaViewerOpen) return undefined;
+    if (!mediaViewer.isMediaViewerOpen) return undefined;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -578,7 +538,7 @@ export default function Post({
     return () => {
       document.body.style.overflow = previousOverflow;
     };
-  }, [isMediaViewerOpen]);
+  }, [mediaViewer.isMediaViewerOpen]);
 
 
   const handleKeyDown = (event) => {
@@ -605,102 +565,6 @@ export default function Post({
     .join(" ");
   const postContentClassName = [styles.postContent].filter(Boolean).join(" ");
 
-  const authorLabel = resolvedDisplayName ?? (resolvedHandle ? `@${resolvedHandle}` : "usuario");
-  const postMenuItems = [
-    {
-      id: "report-post",
-      icon: "fa-solid fa-flag",
-      label: "Denunciar / reportar noticia",
-      onClick: () => showFeedback?.({ message: "Reporte enviado para revisión." }),
-    },
-    ...(typeof resolvedOnReportToForum === "function"
-      ? [
-          {
-            id: "forum-report",
-            icon: "fa-solid fa-triangle-exclamation",
-            label: "Avisar infracción de normas del foro",
-            onClick: () => resolvedOnReportToForum(safePost),
-          },
-        ]
-      : []),
-    ...(resolvedCanModerateForumContent
-      ? [
-          {
-            id: "moderate",
-            icon: "fa-solid fa-gavel",
-            label: "Aplicar medida de moderación",
-            onClick: () => showFeedback?.({ message: "Se abrió moderación para revisión." }),
-          },
-        ]
-      : []),
-    ...buildSecondaryMenuItems({
-      contentLabel: "noticia",
-      authorLabel,
-      onClose: () => {},
-    }).map((item) => {
-      if (item.id === "mute-content") {
-        return {
-          ...item,
-          label: isPostMuted ? "Dejar de silenciar noticia" : item.label,
-          onClick: () => {
-            const nextValue = !isPostMuted;
-            setIsPostMuted(nextValue);
-            showFeedback?.({
-              message: nextValue ? "Noticia silenciada." : "Silenciado retirado en noticia.",
-            });
-          },
-        };
-      }
-
-      if (item.id === "hide-content") {
-        return {
-          ...item,
-          label: isPostHidden ? "Volver a mostrar noticia" : item.label,
-          onClick: () => {
-            const nextValue = !isPostHidden;
-            setIsPostHidden(nextValue);
-            showFeedback?.({
-              message: nextValue ? "Noticia ocultada del feed." : "Noticia restaurada en feed.",
-            });
-          },
-        };
-      }
-
-      if (item.id === "subscribe-author") {
-        return {
-          ...item,
-          label: isAuthorSubscribed ? `Dejar de suscribirse a ${authorLabel}` : item.label,
-          onClick: () => {
-            const nextValue = !isAuthorSubscribed;
-            setIsAuthorSubscribed(nextValue);
-            showFeedback?.({
-              message: nextValue ? "Suscripción activada." : "Suscripción cancelada.",
-            });
-          },
-        };
-      }
-
-      if (item.id === "mute-author") {
-        return {
-          ...item,
-          label: isAuthorMuted ? "Dejar de silenciar usuario" : item.label,
-          onClick: () => {
-            const nextValue = !isAuthorMuted;
-            setIsAuthorMuted(nextValue);
-            showFeedback?.({
-              message: nextValue ? "Usuario silenciado." : "Silenciado retirado del usuario.",
-            });
-          },
-        };
-      }
-
-      return {
-        ...item,
-        onClick: () => showFeedback?.({ message: `${item.label}.` }),
-      };
-    }),
-  ];
-
   return (
     <article
       className={postCardClassName}
@@ -711,6 +575,13 @@ export default function Post({
     >
 
       <header className={styles.postHeader}>
+
+        <FeedItemSecondaryMenu
+          type="post"
+          item={normalizedFeedItem.author}
+          onReportToForum={resolvedOnReportToForum}
+          canModerateForumContent={resolvedCanModerateForumContent}
+        />
 
         <div className={styles.postHeaderMain}>
         <button
@@ -791,11 +662,6 @@ export default function Post({
         
         </div>
 
-        <SecondaryOptionsMenu
-          className={styles.postMenuWrapper}
-          buttonAriaLabel="Opciones del post"
-          items={postMenuItems}
-        />
       </header>
       <p
         className={[styles.postText, isCompact ? styles.postTextCompact : ""]
@@ -1058,18 +924,18 @@ export default function Post({
           />
         </PostThreadProvider>
       ) : null}
-      {isMediaViewerOpen ? (
+      {mediaViewer.isMediaViewerOpen ? (
         <PostMediaViewer
           post={safePost}
           mediaItems={sharedMediaItems}
-          activeIndex={activeMediaIndex}
+          activeIndex={mediaViewer.activeMediaIndex}
           totalMediaCount={sharedMediaItems.length}
-          showComments={showViewerComments}
+          showComments={mediaViewer.showViewerComments}
           onToggleComments={handleToggleViewerComments}
           onClose={handleCloseMediaViewer}
           onNext={() => handleNavigateMedia(1)}
           onPrevious={() => handleNavigateMedia(-1)}
-          mediaPlaybackState={mediaPlaybackState}
+          mediaPlaybackState={mediaViewer.mediaPlaybackState}
           onMediaPlaybackStateChange={updateMediaPlaybackState}
           onSelectMedia={handleSelectViewerMedia}
           {...mediaViewerProps}

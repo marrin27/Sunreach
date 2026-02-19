@@ -1,4 +1,4 @@
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 
 import styles from "./OpinionCard.module.css";
 import { formatPostRelativeTimeLabel } from "../../shared/utils/date";
@@ -7,7 +7,7 @@ import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import PostActions from "../Post/PostActions/PostActions";
 import { PostMediaViewer } from "../PostMediaViewer";
 import { OpinionDetailPanel } from "../OpinionDetailPanel";
-import { SecondaryOptionsMenu } from "../SecondaryOptionsMenu";
+import FeedItemSecondaryMenu from "../feedItem/FeedItemSecondaryMenu";
 import { getLinkPreviewData } from "../../shared/utils/links";
 import {
   buildPollInfoLabel,
@@ -18,8 +18,8 @@ import {
   subscribeToPollState,
   updatePollState,
 } from "../../shared/utils/polls";
-import { buildSecondaryMenuItems } from "../../shared/data/secondaryMenuOptions";
-import { useFeedback } from "../../shared/contexts/FeedbackContext";
+import { adaptOpinionToFeedItem } from "../feedItem/adapters";
+import { useFeedItemMediaViewer } from "../feedItem/useFeedItemMediaViewer";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 import { useOpinionProfileAction } from "../../shared/contexts/OpinionProfileContext";
 import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
@@ -43,9 +43,10 @@ export default function OpinionCard({
     () => (Array.isArray(opinion?.links) ? opinion.links.filter(Boolean) : []),
     [opinion?.links]
   );
+  const normalizedFeedItem = useMemo(() => adaptOpinionToFeedItem(opinion), [opinion]);
   const linkPreviews = useMemo(
-    () => links.map((link) => getLinkPreviewData(link)).filter(Boolean),
-    [links]
+    () => normalizedFeedItem.links.map((link) => getLinkPreviewData(link)).filter(Boolean),
+    [normalizedFeedItem.links]
   );
   const visibleMediaItems = mediaItems.slice(0, 4);
   const mediaGridClassName =
@@ -58,19 +59,10 @@ export default function OpinionCard({
     [poll?.options]
   );
 
-  const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
-  const [activeMediaIndex, setActiveMediaIndex] = useState(0);
-  const [showViewerComments, setShowViewerComments] = useState(false);
-  const [mediaPlaybackState, setMediaPlaybackState] = useState({});
-  const [isOpinionMuted, setIsOpinionMuted] = useState(false);
-  const [isOpinionHidden, setIsOpinionHidden] = useState(false);
-  const [isAuthorSubscribed, setIsAuthorSubscribed] = useState(false);
-  const [isAuthorMuted, setIsAuthorMuted] = useState(false);
-  const { showFeedback } = useFeedback();
   const opinionId = opinion?.id ?? "opinion";
   const buildMediaItems = useMemo(
     () =>
-      mediaItems.map((item, index) => ({
+      normalizedFeedItem.media.map((item, index) => ({
         id: item.id ?? `${opinionId}-media-${index}`,
         url: item.url,
         alt: item.alt ?? "Contenido de la opinión",
@@ -83,8 +75,10 @@ export default function OpinionCard({
         pageIndex: null,
         localIndex: index,
       })),
-    [opinionId, mediaItems]
+    [opinionId, normalizedFeedItem.media]
   );
+
+  const mediaViewer = useFeedItemMediaViewer(buildMediaItems);
 
   const pollState = useSyncExternalStore(
     (callback) => subscribeToPollState(opinionId, callback),
@@ -182,24 +176,12 @@ export default function OpinionCard({
     if (!buildMediaItems.length) {
       return;
     }
-    setShowViewerComments(false);
-    setActiveMediaIndex(index);
-    setIsMediaViewerOpen(true);
+    mediaViewer.openMediaViewer(index);
   };
 
-  const handleCloseMediaViewer = () => {
-    setIsMediaViewerOpen(false);
-    setShowViewerComments(false);
-  };
+  const handleCloseMediaViewer = mediaViewer.closeMediaViewer;
 
-  const handleNavigateMedia = (direction) => {
-    setActiveMediaIndex((current) => {
-      if (!buildMediaItems.length) return current;
-      const nextIndex =
-        (current + direction + buildMediaItems.length) % buildMediaItems.length;
-      return nextIndex;
-    });
-  };
+  const handleNavigateMedia = mediaViewer.navigateMedia;
 
   const handleTogglePollOption = (event, optionId) => {
     event?.stopPropagation();
@@ -263,37 +245,11 @@ export default function OpinionCard({
     );
   };
 
-  const updateMediaPlaybackState = (mediaId, payload) => {
-    if (!mediaId) return;
-    setMediaPlaybackState((previous) => {
-      const previousState = previous[mediaId] || { time: 0, isPlaying: false };
-      return {
-        ...previous,
-        [mediaId]: {
-          ...previousState,
-          ...payload,
-        },
-      };
-    });
-  };
+  const updateMediaPlaybackState = mediaViewer.updateMediaPlaybackState;
 
-  const handleToggleViewerComments = () => {
-    setShowViewerComments((current) => !current);
-  };
+  const handleToggleViewerComments = mediaViewer.toggleViewerComments;
 
-  const handleSelectViewerMedia = ({ mediaId, mediaUrl } = {}) => {
-    if (!buildMediaItems.length) return;
-    let nextIndex = -1;
-    if (mediaId) {
-      nextIndex = buildMediaItems.findIndex((item) => item.id === mediaId);
-    }
-    if (nextIndex < 0 && mediaUrl) {
-      nextIndex = buildMediaItems.findIndex((item) => item.url === mediaUrl);
-    }
-    if (nextIndex >= 0) {
-      setActiveMediaIndex(nextIndex);
-    }
-  };
+  const handleSelectViewerMedia = mediaViewer.selectViewerMedia;
 
   const handleLinkClick = (event) => {
     event?.stopPropagation();
@@ -328,94 +284,6 @@ export default function OpinionCard({
     : 0;
   const amaStatusDetail = isAma ? `${amaQuestionCount} preguntas` : "";
 
-  const authorLabel = displayName ?? handle ?? "usuario";
-  const opinionMenuItems = [
-    {
-      id: "report-opinion",
-      icon: "fa-solid fa-flag",
-      label: "Denunciar / reportar opinión",
-      onClick: () => showFeedback?.({ message: "Reporte enviado para revisión." }),
-    },
-    ...(typeof onReportToForum === "function"
-      ? [
-          {
-            id: "forum-report-opinion",
-            icon: "fa-solid fa-triangle-exclamation",
-            label: "Avisar infracción de normas",
-            onClick: () => onReportToForum(opinion),
-          },
-        ]
-      : []),
-    ...(canModerateForumContent
-      ? [
-          {
-            id: "moderate-opinion",
-            icon: "fa-solid fa-gavel",
-            label: "Aplicar medida de moderación",
-            onClick: () => showFeedback?.({ message: "Se abrió moderación para revisión." }),
-          },
-        ]
-      : []),
-    ...buildSecondaryMenuItems({
-      contentLabel: "opinión",
-      authorLabel,
-      onClose: () => {},
-    }).map((item) => {
-      if (item.id === "mute-content") {
-        return {
-          ...item,
-          label: isOpinionMuted ? "Dejar de silenciar opinión" : item.label,
-          onClick: () => {
-            const nextValue = !isOpinionMuted;
-            setIsOpinionMuted(nextValue);
-            showFeedback?.({ message: nextValue ? "Opinión silenciada." : "Silenciado retirado en opinión." });
-          },
-        };
-      }
-
-      if (item.id === "hide-content") {
-        return {
-          ...item,
-          label: isOpinionHidden ? "Volver a mostrar opinión" : item.label,
-          onClick: () => {
-            const nextValue = !isOpinionHidden;
-            setIsOpinionHidden(nextValue);
-            showFeedback?.({ message: nextValue ? "Opinión ocultada del feed." : "Opinión restaurada en feed." });
-          },
-        };
-      }
-
-      if (item.id === "subscribe-author") {
-        return {
-          ...item,
-          label: isAuthorSubscribed ? `Dejar de suscribirse a ${authorLabel}` : item.label,
-          onClick: () => {
-            const nextValue = !isAuthorSubscribed;
-            setIsAuthorSubscribed(nextValue);
-            showFeedback?.({ message: nextValue ? "Suscripción activada." : "Suscripción cancelada." });
-          },
-        };
-      }
-
-      if (item.id === "mute-author") {
-        return {
-          ...item,
-          label: isAuthorMuted ? "Dejar de silenciar usuario" : item.label,
-          onClick: () => {
-            const nextValue = !isAuthorMuted;
-            setIsAuthorMuted(nextValue);
-            showFeedback?.({ message: nextValue ? "Usuario silenciado." : "Silenciado retirado del usuario." });
-          },
-        };
-      }
-
-      return {
-        ...item,
-        onClick: () => showFeedback?.({ message: `${item.label}.` }),
-      };
-    }),
-  ];
-
   return (
     <PostProfileProvider onOpenProfile={resolvedOpenProfile}>
       <article
@@ -425,11 +293,14 @@ export default function OpinionCard({
       role={isInteractive ? "button" : undefined}
       tabIndex={isInteractive ? 0 : undefined}
     >
-      <SecondaryOptionsMenu
-        className={styles.opinionMenuWrapper}
-        buttonAriaLabel="Opciones de la opinión"
-        items={opinionMenuItems}
-      />
+      <div className={styles.opinionMenuWrapper}>
+        <FeedItemSecondaryMenu
+          type="opinion"
+          item={normalizedFeedItem.author}
+          onReportToForum={onReportToForum ? () => onReportToForum(opinion) : null}
+          canModerateForumContent={canModerateForumContent}
+        />
+      </div>
       <header className={styles.header}>
         <button
           type="button"
@@ -640,18 +511,18 @@ export default function OpinionCard({
           />
         </div>
       </div>
-      {isMediaViewerOpen ? (
+      {mediaViewer.isMediaViewerOpen ? (
         <PostMediaViewer
           post={mappedPost}
           mediaItems={buildMediaItems}
-          activeIndex={activeMediaIndex}
+          activeIndex={mediaViewer.activeMediaIndex}
           totalMediaCount={buildMediaItems.length}
-          showComments={showViewerComments}
+          showComments={mediaViewer.showViewerComments}
           onToggleComments={handleToggleViewerComments}
           onClose={handleCloseMediaViewer}
           onNext={() => handleNavigateMedia(1)}
           onPrevious={() => handleNavigateMedia(-1)}
-          mediaPlaybackState={mediaPlaybackState}
+          mediaPlaybackState={mediaViewer.mediaPlaybackState}
           onMediaPlaybackStateChange={updateMediaPlaybackState}
           onSelectMedia={handleSelectViewerMedia}
           DetailPanelComponent={OpinionDetailPanel}
