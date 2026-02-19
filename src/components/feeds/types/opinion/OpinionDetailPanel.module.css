@@ -1,0 +1,538 @@
+.opinionDetailPanel {
+  min-height: 100%;
+}
+
+.opinionDetailPanelCompact {
+  min-height: 0;
+}
+
+.opinionExtras {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 6px 18px 20px;
+}
+
+.amaSection {
+  padding: 6px 18px 20px;
+}
+
+.opinionSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+.opinionSection:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.opinionSectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.opinionSectionTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--secondary-color, #0f172a);
+}
+
+.opinionAddButton {
+  border: none;
+  background: none;
+  color: var(--primary-color, #2563eb);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.opinionAddButton:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.32);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+.opinionPositions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.opinionPositionButton {
+  border: 1px solid var(--border-color, #e5e7eb);
+  background-color: #ffffff;
+  color: var(--secondary-color, #0f172a);
+  border-radius: 999px;
+  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.opinionPositionButtonActive {
+  border-color: rgba(37, 99, 235, 0.4);
+  background-color: rgba(37, 99, 235, 0.08);
+  color: #1d4ed8;
+}
+
+.opinionPositionButton:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.28);
+  outline-offset: 3px;
+}
+
+.opinionPositionLabel {
+  font-size: 0.9rem;
+}
+
+.opinionPositionCount {
+  font-size: 0.78rem;
+  color: var(--muted-text, #64748b);
+}
+
+.opinionPositionForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opinionPositionInput {
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font: inherit;
+}
+
+.opinionPositionActions {
+  display: flex;
+  gap: 10px;
+}
+
+.opinionPositionSave,
+.opinionPositionCancel {
+  border-radius: 999px;
+  padding: 6px 14px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.opinionPositionSave {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.opinionPositionCancel {
+  background-color: rgba(15, 23, 42, 0.08);
+  color: #0f172a;
+}
+
+.opinionConclusionList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--secondary-color, #0f172a);
+  font-size: 0.95rem;
+}
+
+.amaList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.amaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+.amaItem:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.amaQuestionRow,
+.amaAnswerRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.amaIcon {
+  color: #2563eb;
+  width: 22px;
+  display: inline-flex;
+  justify-content: center;
+  padding-top: 2px;
+}
+
+.amaQuestionText,
+.amaAnswerText {
+  margin: 0;
+  color: var(--secondary-color, #0f172a);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.amaQuestionText {
+  font-style: italic;
+  color: #0f172a;
+}
+
+.amaAnswerText {
+  color: #1f2937;
+}
+
+.amaAnswerContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.amaAnswerPending {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.amaMediaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.amaMediaItem {
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.amaMediaItem img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.amaLinkList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.amaLinkItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-decoration: none;
+  color: inherit;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.amaLinkItem:hover,
+.amaLinkItem:focus-visible {
+  border-color: rgba(37, 99, 235, 0.4);
+  background: rgba(37, 99, 235, 0.08);
+  outline: none;
+}
+
+.amaLinkDomain {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.amaLinkTitle {
+  font-size: 0.9rem;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.amaReplyButton {
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  background: rgba(148, 163, 184, 0.12);
+  color: #64748b;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: default;
+}
+
+.amaReplyButton i {
+  font-size: 0.9rem;
+}
+
+.commentComposerToolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.commentComposerToolbarActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.composerActionButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background-color: rgba(148, 163, 184, 0.12);
+  color: #475569;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.composerActionButton i {
+  font-size: 1.05rem;
+}
+
+.composerActionButton:hover,
+.composerActionButton:focus-visible {
+  color: #2563eb;
+  background-color: rgba(148, 163, 184, 0.2);
+  border-color: rgba(148, 163, 184, 0.6);
+  outline: none;
+}
+
+.composerActionButtonBlue {
+  color: #2563eb;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.commentComposerStanceRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.commentComposerStanceSelect {
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: #ffffff;
+  font: inherit;
+  color: var(--secondary-color, #0f172a);
+}
+
+.commentComposerStanceOther {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 999px;
+  padding: 4px 8px 4px 12px;
+  background: #ffffff;
+}
+
+.commentComposerStanceOtherInput {
+  border: none;
+  outline: none;
+  font: inherit;
+  color: var(--secondary-color, #0f172a);
+  width: 160px;
+  background: transparent;
+}
+
+.commentComposerStanceOtherInput::placeholder {
+  color: #94a3b8;
+}
+
+.commentComposerStanceOtherClear {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.commentComposerStanceOtherClear:hover,
+.commentComposerStanceOtherClear:focus-visible {
+  background: rgba(148, 163, 184, 0.2);
+  color: #2563eb;
+  outline: none;
+}
+
+.pollPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 10px 18px 20px;
+}
+
+.pollHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.metaRowSecondary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.metaBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.pollStatusActive {
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+}
+
+.pollStatusInactive {
+  background: rgba(148, 163, 184, 0.2);
+  color: #475569;
+}
+
+.metaDetail {
+  font-size: 0.9rem;
+  color: var(--muted-text, #64748b);
+  font-weight: 500;
+}
+
+.pollTag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0f172a;
+}
+
+.pollLimit {
+  font-size: 0.85rem;
+  color: var(--muted-text, #64748b);
+  font-weight: 600;
+}
+
+.pollOptions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.pollOption {
+  margin: 0;
+}
+
+.pollOptionButton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: #ffffff;
+  color: #0f172a;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+
+.pollOptionSelected {
+  border-color: rgba(37, 99, 235, 0.4);
+  border-width: 2px;
+}
+
+.pollOptionButton:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+
+.pollOptionFill {
+  position: absolute;
+  inset: 0;
+  width: 0%;
+  background: rgba(37, 99, 235, 0.12);
+  z-index: 0;
+}
+
+.pollOptionMarker {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 2px solid #94a3b8;
+  flex-shrink: 0;
+}
+
+.pollOptionSelected .pollOptionMarker {
+  border-color: #2563eb;
+  background: #2563eb;
+}
+
+.pollOptionLabel {
+  font-size: 0.95rem;
+  font-weight: 500;
+  position: relative;
+  z-index: 1;
+}
+
+.pollOptionMarker,
+.pollOptionPercentage {
+  position: relative;
+  z-index: 1;
+}
+
+.pollOptionPercentage {
+  margin-left: auto;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
