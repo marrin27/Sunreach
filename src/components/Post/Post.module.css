@@ -38,12 +38,12 @@
    Author avatar
    ======================================== */
 .avatar {
-  composes: avatar from "../feedItem/FeedItemCard.module.css";
+  composes: avatar from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 
 .avatarButton {
-  composes: avatarButton from "../feedItem/FeedItemCard.module.css";
+  composes: avatarButton from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .avatarButton:focus-visible {
@@ -52,11 +52,11 @@
 }
 
 .avatarImage {
-  composes: avatarImage from "../feedItem/FeedItemCard.module.css";
+  composes: avatarImage from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .avatarInitials {
-  composes: avatarInitials from "../feedItem/FeedItemCard.module.css";
+  composes: avatarInitials from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 
@@ -154,7 +154,7 @@
 }
 
 .metaRowPrimary {
-  composes: metaRowPrimary from "../feedItem/FeedItemCard.module.css";
+  composes: metaRowPrimary from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .postMenuWrapper {
@@ -234,7 +234,7 @@
   margin: 6px 0;
 }
 .metaRowSecondary {
-  composes: metaRowSecondary from "../feedItem/FeedItemCard.module.css";
+  composes: metaRowSecondary from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .postCardCompact .postMetaRow {
@@ -270,16 +270,16 @@
 
 
 .displayName {
-  composes: displayName from "../feedItem/FeedItemCard.module.css";
+  composes: displayName from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 
 .handle {
-  composes: handle from "../feedItem/FeedItemCard.module.css";
+  composes: handle from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .time {
-  composes: time from "../feedItem/FeedItemCard.module.css";
+  composes: time from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .pageCount {
@@ -327,15 +327,15 @@
 }
 
 .mediaGrid {
-  composes: mediaGrid from "../feedItem/FeedItemCard.module.css";
+  composes: mediaGrid from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .mediaGridCount2 {
-  composes: mediaGridCount2 from "../feedItem/FeedItemCard.module.css";
+  composes: mediaGridCount2 from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .mediaGridCount3 {
-  composes: mediaGridCount3 from "../feedItem/FeedItemCard.module.css";
+  composes: mediaGridCount3 from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .mediaGridCount3 .mediaGridItem:last-child {
@@ -343,15 +343,15 @@
 }
 
 .mediaGridCount4 {
-  composes: mediaGridCount4 from "../feedItem/FeedItemCard.module.css";
+  composes: mediaGridCount4 from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .mediaGridItem {
-  composes: mediaGridItem from "../feedItem/FeedItemCard.module.css";
+  composes: mediaGridItem from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .mediaGridButton {
-  composes: mediaGridButton from "../feedItem/FeedItemCard.module.css";
+  composes: mediaGridButton from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .mediaGridItem img {
@@ -374,7 +374,7 @@
 }
 
 .singleMedia {
-  composes: singleMedia from "../feedItem/FeedItemCard.module.css";
+  composes: singleMedia from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .singleMedia img {
@@ -543,11 +543,11 @@
    Link previews
    ======================================== */
 .linkPreviewList {
-  composes: linkPreviewList from "../feedItem/FeedItemCard.module.css";
+  composes: linkPreviewList from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .linkPreviewCard {
-  composes: linkPreviewCard from "../feedItem/FeedItemCard.module.css";
+  composes: linkPreviewCard from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .linkPreviewCard:hover {
@@ -560,7 +560,7 @@
 }
 
 .linkPreviewMedia {
-  composes: linkPreviewMedia from "../feedItem/FeedItemCard.module.css";
+  composes: linkPreviewMedia from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .linkPreviewMedia img {
@@ -571,15 +571,15 @@
 }
 
 .linkPreviewContent {
-  composes: linkPreviewContent from "../feedItem/FeedItemCard.module.css";
+  composes: linkPreviewContent from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .linkPreviewDomain {
-  composes: linkPreviewDomain from "../feedItem/FeedItemCard.module.css";
+  composes: linkPreviewDomain from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .linkPreviewTitle {
-  composes: linkPreviewTitle from "../feedItem/FeedItemCard.module.css";
+  composes: linkPreviewTitle from "../feeds/feedCard/FeedItemCard.module.css";
 }
 
 .postCardCompact .linkPreviewContent {

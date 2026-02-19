@@ -1,12 +1,4 @@
-export const postDetailConfig = {
-  mapItemToPost: (item) => item,
-  getPanelProps: () => ({
-    title: "Noticia",
-    backButtonAriaLabel: "Volver a la vista anterior",
-  }),
-};
-
-export const buildOpinionDetailConfig = ({
+const buildOpinionDetailConfig = ({
   panelTitle,
   statusRow,
   shouldUseStanceMode,
@@ -48,3 +40,5 @@ export const buildOpinionDetailConfig = ({
     },
   }),
 });
+
+export default buildOpinionDetailConfig;

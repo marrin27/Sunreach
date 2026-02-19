@@ -1,26 +1,26 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Post } from "../Post";
-import IconButton from "../IconButton";
+import { Post } from "../../Post";
+import IconButton from "../../IconButton";
 import styles from "./FeedDetailPanel.module.css";
-import CommentReactionButtons from "../Post/CommentReactionButtons";
-import { formatAbsoluteTime, formatRelativeTime } from "../../shared/utils/date";
-import FeedItemComments from "./comments/FeedItemComments";
-import { TabsNav } from "../TabsNav";
-import FeedItemActions from "./actions/FeedItemActionsBar";
-import { buildFeedItemActions } from "./actions/actionFactories";
-import ReplyModal from "../ReplyModal/ReplyModal";
-import useModalState from "../../shared/hooks/useModalState";
-import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
-import ContextNoticeBar from "../ContextNoticeBar";
-import { useFeedback } from "../../shared/contexts/FeedbackContext";
-import { PostProfileProvider, usePostProfileAction } from "../../shared/contexts/PostProfileContext";
-import { PostThreadProvider } from "../../shared/contexts/PostThreadContext";
-import { getReputationState } from "../../shared/utils/reputation";
+import CommentReactionButtons from "../../Post/CommentReactionButtons";
+import { formatAbsoluteTime, formatRelativeTime } from "../../../shared/utils/date";
+import FeedItemComments from "../comments/FeedItemComments";
+import { TabsNav } from "../../TabsNav";
+import FeedItemActions from "../actions/FeedItemActionsBar";
+import { buildFeedItemActions } from "../actions/actionsFactory";
+import ReplyModal from "../../ReplyModal/ReplyModal";
+import useModalState from "../../../shared/hooks/useModalState";
+import PostVideoPlayer from "../../PostVideoPlayer/PostVideoPlayer";
+import ContextNoticeBar from "../../ContextNoticeBar";
+import { useFeedback } from "../../../shared/contexts/FeedbackContext";
+import { PostProfileProvider, usePostProfileAction } from "../../../shared/contexts/PostProfileContext";
+import { PostThreadProvider } from "../../../shared/contexts/PostThreadContext";
+import { getReputationState } from "../../../shared/utils/reputation";
 import {
   getMediaValidationMessage,
   validateMediaFile,
-} from "../../shared/utils/mediaValidation";
-import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../shared/data/profiles";
+} from "../../../shared/utils/mediaValidation";
+import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../../shared/data/profiles";
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL =
   "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80";

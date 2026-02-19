@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { FeedItemCard, FEED_ITEM_TYPE } from "../FeedItemCard";
+import FeedItemCard, { FEED_ITEM_TYPE } from "../feeds/feedCard/FeedItemCard";
 import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
 import { PostItemActionsProvider } from "../../shared/contexts/PostItemActionsContext";
 import { OpinionProfileProvider } from "../../shared/contexts/OpinionProfileContext";

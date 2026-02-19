@@ -1,5 +1,5 @@
-import { Post } from "../Post";
-import { OpinionCard } from "../OpinionCard";
+import PostCard from "../types/post/PostCard";
+import OpinionCard from "../types/opinion/OpinionCard";
 
 const ITEM_TYPE = {
   post: "post",
@@ -15,7 +15,7 @@ export default function FeedItemCard({ type = ITEM_TYPE.post, item, ...props }) 
     return <OpinionCard opinion={item} {...props} />;
   }
 
-  return <Post post={item} {...props} />;
+  return <PostCard post={item} {...props} />;
 }
 
 export { ITEM_TYPE as FEED_ITEM_TYPE };

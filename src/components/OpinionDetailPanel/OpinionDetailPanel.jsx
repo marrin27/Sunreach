@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import styles from "./OpinionDetailPanel.module.css";
-import { FeedItemDetailPanel } from "../FeedItemDetailPanel";
+import FeedDetailPanel from "../feeds/detailPanel/FeedDetailPanel";
 import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
 import { useOpinionProfileAction } from "../../shared/contexts/OpinionProfileContext";
 import { buildInitials } from "./OpinionDetailPanel.data";
 import { formatOpinionFormat, formatOpinionStatus } from "../../shared/data/opinionFormatting";
 import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../shared/data/profiles";
-import { buildOpinionDetailConfig } from "../FeedItemDetailPanel/feedItemDetailConfig";
+import buildOpinionDetailConfig from "../feeds/config/opinion.config";
 import {
   buildPollInfoLabel,
   getPollPercentages,
@@ -560,7 +560,7 @@ export default function OpinionDetailPanel({
 
   return (
     <PostProfileProvider onOpenProfile={resolvedOpenProfile}>
-      <FeedItemDetailPanel
+      <FeedDetailPanel
       className={panelClassName}
       onBack={onBack}
       item={mappedPost}
