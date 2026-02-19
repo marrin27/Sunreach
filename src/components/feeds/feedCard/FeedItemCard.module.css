@@ -38,17 +38,6 @@
   font-weight: 700;
   color: #fff;
   text-transform: uppercase;
-<<<<<<< HEAD
-  composes: compactAvatarInitials from "../../shared/styles/PostOpinionHeaderBody.module.css";
-}
-
-.metaRowPrimary {
-  composes: compactMetaPrimary from "../../shared/styles/PostOpinionHeaderBody.module.css";
-}
-
-.metaRowSecondary {
-  composes: compactMetaSecondary from "../../shared/styles/PostOpinionHeaderBody.module.css";
-=======
   composes: compactAvatarInitials from "../../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
@@ -58,22 +47,10 @@
 
 .metaRowSecondary {
   composes: compactMetaSecondary from "../../../shared/styles/PostOpinionHeaderBody.module.css";
->>>>>>> general-minor-changes
   gap: 10px;
 }
 
 .displayName {
-<<<<<<< HEAD
-  composes: compactDisplayName from "../../shared/styles/PostOpinionHeaderBody.module.css";
-}
-
-.handle {
-  composes: compactHandle from "../../shared/styles/PostOpinionHeaderBody.module.css";
-}
-
-.time {
-  composes: compactTime from "../../shared/styles/PostOpinionHeaderBody.module.css";
-=======
   composes: compactDisplayName from "../../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
@@ -83,7 +60,6 @@
 
 .time {
   composes: compactTime from "../../../shared/styles/PostOpinionHeaderBody.module.css";
->>>>>>> general-minor-changes
 }
 
 .mediaGrid {

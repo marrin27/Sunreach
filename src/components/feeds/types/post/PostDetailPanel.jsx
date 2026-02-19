@@ -1,1 +1,1 @@
-export { PostDetailPanel as default } from "../../../PostDetailPanel";
+export { FeedDetailPanel as default } from "../../detailPanel/FeedDetailPanel";
