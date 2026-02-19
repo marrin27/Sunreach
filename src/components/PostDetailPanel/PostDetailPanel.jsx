@@ -4,9 +4,9 @@ import IconButton from "../IconButton";
 import styles from "./PostDetailPanel.module.css";
 import CommentReactionButtons from "../Post/CommentReactionButtons";
 import { formatAbsoluteTime, formatRelativeTime } from "../../shared/utils/date";
-import PostComments from "../Post/PostComments/PostComments";
+import FeedItemComments from "../feedItem/FeedItemComments";
 import { TabsNav } from "../TabsNav";
-import PostActions from "../Post/PostActions/PostActions";
+import FeedItemActions from "../feedItem/FeedItemActions";
 import ReplyModal from "../ReplyModal/ReplyModal";
 import useModalState from "../../shared/hooks/useModalState";
 import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
@@ -1410,7 +1410,7 @@ useLayoutEffect(() => {
          {/* ✅ PostActions en mini panel (solo si están habilitadas) */}
         {showActions ? (
           <div className={styles.miniPostActionsRow}>
-            <PostActions
+            <FeedItemActions
               post={p}
               stats={p.stats}
               onReply={handleOpenReplyModal}
@@ -1800,7 +1800,7 @@ useLayoutEffect(() => {
               {renderConversationHeader()}
               {renderCommentComposer()}
               {preparedComments.length ? (
-                <PostComments
+                <FeedItemComments
                   comments={preparedComments}
                   {...commentThreadVisibilityProps}
                   threadNotice={threadNotice}
