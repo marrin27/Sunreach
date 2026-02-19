@@ -3,7 +3,7 @@ import Post from "../post/Post";
 import IconButton from "../ui/IconButton";
 import styles from "./FeedDetailPanel.module.css";
 import CommentReactionButtons from "../post/CommentReactionButtons";
-import { formatAbsoluteTime, formatRelativeTime } from "../../../shared/utils/date";
+import { formatAbsoluteTime, formatRelativeTime } from "../shared/formatters";
 import FeedItemComments from "../comments/FeedItemComments";
 import { TabsNav } from "../ui/TabsNav";
 import FeedItemActions from "../actions/FeedItemActionsBar";
