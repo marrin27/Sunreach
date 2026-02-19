@@ -1,4 +1,4 @@
-import { FeedDetailPanel } from "../feedItem/FeedDetailPanel";
+import { FeedDetailPanel } from "../feeds/detailPanel/FeedDetailPanel";
 
 export function PostDetailPanel(props) {
   return <FeedDetailPanel {...props} />;

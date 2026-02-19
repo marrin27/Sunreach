@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import FeedItemActions from "../feedItem/actions/FeedItemActionsBar";
-import FeedItemComments from "../feedItem/comments/FeedItemComments";
+import FeedItemActions from "../feeds/actions/FeedItemActionsBar";
+import FeedItemComments from "../feeds/comments/FeedItemComments";
 import styles from "./Post.module.css";
 import TagChip from "../TagChip";
 import { formatAbsoluteTime, formatPostRelativeTimeLabel } from "../../shared/utils/date";
@@ -15,16 +15,16 @@ import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
 import ReplyModal from "../ReplyModal/ReplyModal";
 import useModalState from "../../shared/hooks/useModalState";
 import ConfirmationDialog from "../ConfirmationDialog";
-import FeedItemSecondaryMenu from "../feedItem/FeedItemSecondaryMenu";
+import FeedItemSecondaryMenu from "../feeds/feedCard/parts/FeedItemSecondaryMenu";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 import { usePostProfileAction } from "../../shared/contexts/PostProfileContext";
 import { usePostItemActionsContext } from "../../shared/contexts/PostItemActionsContext";
-import { adaptPostToFeedItem } from "../feedItem/adapters";
-import { useFeedItemMediaViewer } from "../feedItem/useFeedItemMediaViewer";
-import FeedItemMediaGrid from "../feedItem/FeedItemMediaGrid";
-import FeedItemLinkPreviews from "../feedItem/FeedItemLinkPreviews";
-import FeedItemHeader from "../feedItem/FeedItemHeader";
-import { buildFeedItemActions } from "../feedItem/actions/actionFactories";
+import { adaptPostToFeedItem } from "../feeds/adapters/adaptPostToFeedItem";
+import { useFeedItemMediaViewer } from "../feeds/feedCard/hooks/useFeedItemMediaViewer";
+import FeedItemMediaGrid from "../feeds/feedCard/parts/FeedItemMediaGrid";
+import FeedItemLinkPreviews from "../feeds/feedCard/parts/FeedItemLinkPreviews";
+import FeedItemHeader from "../feeds/feedCard/parts/FeedItemHeader";
+import { buildFeedItemActions } from "../feeds/actions/actionsFactory";
 
 // Genera un avatar determinista basado en el identificador del perfil cuando no
 // existe una imagen asociada en los datos simulados.

@@ -1,4 +1,4 @@
-import FeedItemCommentActionButton from "../feedItem/comments/FeedItemCommentActionButton";
+import FeedItemCommentActionButton from "../feeds/comments/FeedItemCommentActionButton";
 
 export default function CommentReactionButtons({
   likes = 0,

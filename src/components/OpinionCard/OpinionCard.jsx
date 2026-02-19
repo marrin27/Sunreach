@@ -4,14 +4,14 @@ import styles from "./OpinionCard.module.css";
 import { formatPostRelativeTimeLabel } from "../../shared/utils/date";
 import { formatOpinionFormat, formatOpinionStatus } from "../../shared/data/opinionFormatting";
 import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
-import FeedItemActions from "../feedItem/actions/FeedItemActionsBar";
+import FeedItemActions from "../feeds/actions/FeedItemActionsBar";
 import { PostMediaViewer } from "../PostMediaViewer";
 import { OpinionDetailPanel } from "../OpinionDetailPanel";
-import FeedItemSecondaryMenu from "../feedItem/FeedItemSecondaryMenu";
-import FeedItemMediaGrid from "../feedItem/FeedItemMediaGrid";
-import FeedItemLinkPreviews from "../feedItem/FeedItemLinkPreviews";
-import FeedItemHeader from "../feedItem/FeedItemHeader";
-import { buildFeedItemActions } from "../feedItem/actions/actionFactories";
+import FeedItemSecondaryMenu from "../feeds/feedCard/parts/FeedItemSecondaryMenu";
+import FeedItemMediaGrid from "../feeds/feedCard/parts/FeedItemMediaGrid";
+import FeedItemLinkPreviews from "../feeds/feedCard/parts/FeedItemLinkPreviews";
+import FeedItemHeader from "../feeds/feedCard/parts/FeedItemHeader";
+import { buildFeedItemActions } from "../feeds/actions/actionsFactory";
 import {
   buildPollInfoLabel,
   getPollPercentages,
@@ -21,8 +21,8 @@ import {
   subscribeToPollState,
   updatePollState,
 } from "../../shared/utils/polls";
-import { adaptOpinionToFeedItem } from "../feedItem/adapters";
-import { useFeedItemMediaViewer } from "../feedItem/useFeedItemMediaViewer";
+import { adaptOpinionToFeedItem } from "../feeds/adapters/adaptOpinionToFeedItem";
+import { useFeedItemMediaViewer } from "../feeds/feedCard/hooks/useFeedItemMediaViewer";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 import { useOpinionProfileAction } from "../../shared/contexts/OpinionProfileContext";
 import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
