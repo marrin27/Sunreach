@@ -1,0 +1,24 @@
+name: Feeds restricted imports
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  feeds-restricted-imports:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate feeds imports with rg
+        run: |
+          pattern="(from|import\\()\\s*['\"]((src/components/(Post|Opinion|FeedItem)[^'\"]*)|((\\.\\./){2,}(Post|Opinion|FeedItem)[^'\"]*))['\"]"
+          if rg -n -P --glob 'src/components/feeds/**/*.{js,jsx,ts,tsx}' "$pattern" src/components/feeds; then
+            echo "❌ Found forbidden legacy imports in src/components/feeds"
+            exit 1
+          fi
+          echo "✅ No forbidden legacy imports in src/components/feeds"

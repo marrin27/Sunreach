@@ -17,12 +17,59 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "check:feeds-restricted-imports": "./scripts/check_feeds_restricted_imports.sh"
   },
   "eslintConfig": {
     "extends": [
       "react-app",
       "react-app/jest"
+    ],
+    "overrides": [
+      {
+        "files": [
+          "src/components/feeds/**/*.{js,jsx,ts,tsx}"
+        ],
+        "rules": {
+          "no-restricted-imports": [
+            "error",
+            {
+              "patterns": [
+                {
+                  "group": [
+                    "**/src/components/Post*",
+                    "**/components/Post*",
+                    "../Post*",
+                    "../../Post*",
+                    "../../../Post*"
+                  ],
+                  "message": "Usa componentes en src/components/feeds/** en lugar de legacy Post*."
+                },
+                {
+                  "group": [
+                    "**/src/components/Opinion*",
+                    "**/components/Opinion*",
+                    "../Opinion*",
+                    "../../Opinion*",
+                    "../../../Opinion*"
+                  ],
+                  "message": "Usa componentes en src/components/feeds/** en lugar de legacy Opinion*."
+                },
+                {
+                  "group": [
+                    "**/src/components/FeedItem*",
+                    "**/components/FeedItem*",
+                    "../FeedItem*",
+                    "../../FeedItem*",
+                    "../../../FeedItem*"
+                  ],
+                  "message": "Usa componentes en src/components/feeds/** en lugar de legacy FeedItem*."
+                }
+              ]
+            }
+          ]
+        }
+      }
     ]
   },
   "browserslist": {
