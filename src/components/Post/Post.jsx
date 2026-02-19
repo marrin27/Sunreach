@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import PostActions from "./PostActions/PostActions";
-import PostComments from "./PostComments/PostComments";
+import FeedItemActions from "../feedItem/FeedItemActions";
+import FeedItemComments from "../feedItem/FeedItemComments";
 import styles from "./Post.module.css";
 import TagChip from "../TagChip";
 import { formatAbsoluteTime, formatPostRelativeTimeLabel } from "../../shared/utils/date";
@@ -18,7 +18,6 @@ import ConfirmationDialog from "../ConfirmationDialog";
 import FeedItemSecondaryMenu from "../feedItem/FeedItemSecondaryMenu";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 import { usePostProfileAction } from "../../shared/contexts/PostProfileContext";
-import { PostThreadProvider } from "../../shared/contexts/PostThreadContext";
 import { usePostItemActionsContext } from "../../shared/contexts/PostItemActionsContext";
 import { adaptPostToFeedItem } from "../feedItem/adapters";
 import { useFeedItemMediaViewer } from "../feedItem/useFeedItemMediaViewer";
@@ -790,8 +789,8 @@ export default function Post({
         </div>
       ) : null}
       {showActions ? (
-        <PostActions
-          post={safePost}
+        <FeedItemActions
+          item={safePost}
           stats={safePost.stats}
           onReply={handleOpenReply}
           replyActive={hasReplied}
@@ -810,12 +809,12 @@ export default function Post({
         />
       ) : null}
       {showComments ? (
-        <PostThreadProvider value={postThreadContextValue}>
-          <PostComments
-            comments={orderedComments ?? safePost.comments ?? []}
-            variant={variant}
-          />
-        </PostThreadProvider>
+        <FeedItemComments
+          comments={orderedComments ?? safePost.comments ?? []}
+          variant={variant}
+          useThreadProvider
+          threadContextValue={postThreadContextValue}
+        />
       ) : null}
       {mediaViewer.isMediaViewerOpen ? (
         <PostMediaViewer

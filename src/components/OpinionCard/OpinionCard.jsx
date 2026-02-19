@@ -4,7 +4,7 @@ import styles from "./OpinionCard.module.css";
 import { formatPostRelativeTimeLabel } from "../../shared/utils/date";
 import { formatOpinionFormat, formatOpinionStatus } from "../../shared/data/opinionFormatting";
 import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
-import PostActions from "../Post/PostActions/PostActions";
+import FeedItemActions from "../feedItem/FeedItemActions";
 import { PostMediaViewer } from "../PostMediaViewer";
 import { OpinionDetailPanel } from "../OpinionDetailPanel";
 import FeedItemSecondaryMenu from "../feedItem/FeedItemSecondaryMenu";
@@ -440,8 +440,8 @@ export default function OpinionCard({
           />
         ) : null}
         <div className={styles.actionsRow}>
-          <PostActions
-            post={mappedPost}
+          <FeedItemActions
+            item={mappedPost}
             stats={mappedPost.stats}
             onReply={isInteractive ? () => handlePrimarySelect(opinion) : undefined}
           />
