@@ -10,7 +10,7 @@ import {
   getProfileByHandle,
   normalizeProfileHandle,
 } from "../../../shared/data/profiles";
-import { PostMediaViewer } from "../../PostMediaViewer";
+import { PostMediaViewer } from "../media/PostMediaViewer";
 import PostVideoPlayer from "../media/PostVideoPlayer";
 import ReplyModal from "../ui/ReplyModal";
 import useModalState from "../../../shared/hooks/useModalState";

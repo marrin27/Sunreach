@@ -5,7 +5,7 @@ import { formatPostRelativeTimeLabel } from "../../../../shared/utils/date";
 import { formatOpinionFormat, formatOpinionStatus } from "../../../../shared/data/opinionFormatting";
 import PostVideoPlayer from "../../media/PostVideoPlayer";
 import FeedItemActions from "../../actions/FeedItemActionsBar";
-import { PostMediaViewer } from "../../../PostMediaViewer";
+import { PostMediaViewer } from "../../media/PostMediaViewer";
 import OpinionDetailPanel from "./OpinionDetailPanel";
 import FeedItemSecondaryMenu from "../../feedCard/parts/FeedItemSecondaryMenu";
 import FeedItemMediaGrid from "../../feedCard/parts/FeedItemMediaGrid";
