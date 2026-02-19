@@ -8,7 +8,9 @@ import PostActions from "../Post/PostActions/PostActions";
 import { PostMediaViewer } from "../PostMediaViewer";
 import { OpinionDetailPanel } from "../OpinionDetailPanel";
 import FeedItemSecondaryMenu from "../feedItem/FeedItemSecondaryMenu";
-import { getLinkPreviewData } from "../../shared/utils/links";
+import FeedItemMediaGrid from "../feedItem/FeedItemMediaGrid";
+import FeedItemLinkPreviews from "../feedItem/FeedItemLinkPreviews";
+import FeedItemHeader from "../feedItem/FeedItemHeader";
 import {
   buildPollInfoLabel,
   getPollPercentages,
@@ -44,15 +46,7 @@ export default function OpinionCard({
     [opinion?.links]
   );
   const normalizedFeedItem = useMemo(() => adaptOpinionToFeedItem(opinion), [opinion]);
-  const linkPreviews = useMemo(
-    () => normalizedFeedItem.links.map((link) => getLinkPreviewData(link)).filter(Boolean),
-    [normalizedFeedItem.links]
-  );
   const visibleMediaItems = mediaItems.slice(0, 4);
-  const mediaGridClassName =
-    visibleMediaItems.length > 1
-      ? styles[`mediaGridCount${Math.min(visibleMediaItems.length, 4)}`]
-      : "";
   const poll = opinion?.poll ?? null;
   const pollOptions = useMemo(
     () => (Array.isArray(poll?.options) ? poll.options.filter(Boolean) : []),
@@ -166,9 +160,9 @@ export default function OpinionCard({
     }
   };
 
-  const handleOpenProfileClick = (event) => {
+  const handleOpenProfile = (event, profile = createdByProfile) => {
     event?.stopPropagation();
-    resolvedOpenProfile?.(createdByProfile);
+    resolvedOpenProfile?.(profile);
   };
 
   const handleMediaClick = (event, index = 0) => {
@@ -301,59 +295,68 @@ export default function OpinionCard({
           canModerateForumContent={canModerateForumContent}
         />
       </div>
-      <header className={styles.header}>
-        <button
-          type="button"
-          className={styles.avatarButton}
-          onClick={handleOpenProfileClick}
-          aria-label={`Abrir perfil de ${displayName ?? ""}`.trim()}
-        >
-          {avatarUrl ? (
-            <span className={styles.avatar}>
-              <img
-                className={styles.avatarImage}
-                src={avatarUrl}
-                alt={displayName ?? ""}
-                loading="lazy"
-              />
-            </span>
-          ) : (
-            <span
-              className={styles.avatar}
-              aria-hidden="true"
-              style={{ backgroundColor: avatarColor }}
-            >
-              <span className={styles.avatarInitials}>{initials}</span>
-            </span>
+      <header>
+        <FeedItemHeader
+          classes={{
+            container: styles.header,
+            avatarButton: styles.avatarButton,
+            metaWrapper: styles.meta,
+            primaryRow: styles.metaRowPrimary,
+            displayName: styles.displayName,
+            forumRoleBadge: styles.forumRoleBadge,
+            handle: styles.handle,
+            time: styles.time,
+            secondaryRow: styles.metaRowSecondary,
+          }}
+          onOpenProfile={handleOpenProfile}
+          profile={createdByProfile}
+          profileAriaLabel={`Abrir perfil de ${displayName ?? ""}`.trim()}
+          displayName={displayName}
+          handle={handle}
+          forumRole={authorForumRole}
+          timeLabel={relativeTimeLabel}
+          renderAvatar={() =>
+            avatarUrl ? (
+              <span className={styles.avatar}>
+                <img
+                  className={styles.avatarImage}
+                  src={avatarUrl}
+                  alt={displayName ?? ""}
+                  loading="lazy"
+                />
+              </span>
+            ) : (
+              <span
+                className={styles.avatar}
+                aria-hidden="true"
+                style={{ backgroundColor: avatarColor }}
+              >
+                <span className={styles.avatarInitials}>{initials}</span>
+              </span>
+            )
+          }
+          renderSecondary={() => (
+            <>
+              <span
+                className={`${styles.metaBadge} ${
+                  opinion.status === "active" ? styles.statusActive : styles.statusInactive
+                }`.trim()}
+              >
+                {status.label}
+              </span>
+              {specialFormatMetaLabel ? (
+                <span className={styles.metaDetail}>{specialFormatMetaLabel}</span>
+              ) : null}
+              {pollInfoLabel ? (
+                <span className={styles.metaDetail}>{pollInfoLabel}</span>
+              ) : amaStatusDetail ? (
+                <span className={styles.metaDetail}>{amaStatusDetail}</span>
+              ) : status.detail ? (
+                <span className={styles.metaDetail}>{status.detail}</span>
+              ) : null}
+            </>
           )}
-        </button>
-        <div className={styles.meta}>
-          <div className={styles.metaRowPrimary}>
-            <span className={styles.displayName}>{displayName}</span>
-            {authorForumRole ? <span className={styles.forumRoleBadge}>{authorForumRole}</span> : null}
-            <span className={styles.handle}>{handle}</span>
-            <span className={styles.time}>· {relativeTimeLabel}</span>
-          </div>
-          <div className={styles.metaRowSecondary}>
-            <span
-              className={`${styles.metaBadge} ${
-                opinion.status === "active" ? styles.statusActive : styles.statusInactive
-              }`.trim()}
-            >
-              {status.label}
-            </span>
-            {specialFormatMetaLabel ? (
-              <span className={styles.metaDetail}>{specialFormatMetaLabel}</span>
-            ) : null}
-            {pollInfoLabel ? (
-              <span className={styles.metaDetail}>{pollInfoLabel}</span>
-            ) : amaStatusDetail ? (
-              <span className={styles.metaDetail}>{amaStatusDetail}</span>
-            ) : status.detail ? (
-              <span className={styles.metaDetail}>{status.detail}</span>
-            ) : null}
-          </div>
-        </div>
+        />
       </header>
       <div className={styles.body}>
         <p className={styles.context}>{opinion.context}</p>
@@ -396,112 +399,45 @@ export default function OpinionCard({
             </ul>
           </>
         ) : null}
-        {visibleMediaItems.length ? (
-          <div
-            className={`${styles.opinionMedia} ${
-              visibleMediaItems.length > 1 ? styles.opinionMediaGrid : ""
-            }`.trim()}
-            style={
-              visibleMediaItems.length === 1 && visibleMediaItems[0].aspectRatio
-                ? { "--media-aspect-ratio": visibleMediaItems[0].aspectRatio }
-                : undefined
-            }
-          >
-            {visibleMediaItems.length === 1 ? (
-              visibleMediaItems[0].type === "video" ? (
-                <div className={styles.singleMedia}>
-                  <PostVideoPlayer
-                    source={visibleMediaItems[0].url}
-                    poster={visibleMediaItems[0].poster}
-                    alt={visibleMediaItems[0].alt || "Video de la opinión"}
-                    objectFit={visibleMediaItems[0].objectFit}
-                    variant="inline"
-                    onExpand={(event) => handleMediaClick(event, 0)}
-                  />
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  className={styles.singleMedia}
-                  onClick={(event) => handleMediaClick(event, 0)}
-                  aria-label="Abrir imagen ampliada"
-                >
-                  <img
-                    src={visibleMediaItems[0].url}
-                    alt={visibleMediaItems[0].alt ?? ""}
-                    style={
-                      visibleMediaItems[0].objectFit
-                        ? { objectFit: visibleMediaItems[0].objectFit }
-                        : undefined
-                    }
-                    loading="lazy"
-                  />
-                </button>
-              )
-            ) : (
-              <div className={`${styles.mediaGrid} ${mediaGridClassName}`.trim()}>
-                {visibleMediaItems.map((item, index) => (
-                  <div
-                    key={item.id ?? item.url ?? `${opinion.id}-media-${index}`}
-                    className={styles.mediaGridItem}
-                  >
-                    {item.type === "video" ? (
-                      <PostVideoPlayer
-                        source={item.url}
-                        poster={item.poster}
-                        alt={item.alt || "Video de la opinión"}
-                        objectFit={item.objectFit}
-                        variant="inline"
-                        onExpand={(event) => handleMediaClick(event, index)}
-                      />
-                    ) : (
-                      <button
-                        type="button"
-                        className={styles.mediaGridButton}
-                        onClick={(event) => handleMediaClick(event, index)}
-                        aria-label="Abrir imagen ampliada"
-                      >
-                        <img
-                          src={item.url}
-                          alt={item.alt || "Imagen de la opinión"}
-                          style={item.objectFit ? { objectFit: item.objectFit } : undefined}
-                          loading="lazy"
-                        />
-                      </button>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        ) : null}
-        {linkPreviews.length && !visibleMediaItems.length ? (
-          <div className={styles.linkPreviewList}>
-            {linkPreviews.slice(0, 1).map((link) => (
-              <a
-                key={link.url}
-                href={link.url}
-                className={styles.linkPreviewCard}
-                target="_blank"
-                rel="noreferrer"
-                onClick={handleLinkClick}
-              >
-                {link.image ? (
-                  <div className={styles.linkPreviewMedia}>
-                    <img
-                      src={link.image}
-                      alt={link.imageAlt || link.title}
-                      loading="lazy"
-                    />
-                  </div>
-                ) : null}
-                <div className={styles.linkPreviewContent}>
-                  <span className={styles.linkPreviewDomain}>{link.siteName}</span>
-                  <span className={styles.linkPreviewTitle}>{link.title}</span>
-                </div>
-              </a>
-            ))}
-          </div>
+        <FeedItemMediaGrid
+          mediaItems={mediaItems}
+          onMediaSelect={handleMediaClick}
+          classes={{
+            container: styles.opinionMedia,
+            containerGrid: styles.opinionMediaGrid,
+            singleMedia: styles.singleMedia,
+            mediaGrid: styles.mediaGrid,
+            mediaGridItem: styles.mediaGridItem,
+            mediaGridButton: styles.mediaGridButton,
+            mediaGridCountClass: (count) => styles[`mediaGridCount${count}`],
+          }}
+          imageAriaLabel="Abrir imagen ampliada"
+          getItemKey={(item, index) => item.id ?? item.url ?? `${opinion.id}-media-${index}`}
+          renderVideo={(item, index) => (
+            <PostVideoPlayer
+              source={item.url}
+              poster={item.poster}
+              alt={item.alt || "Video de la opinión"}
+              objectFit={item.objectFit}
+              variant="inline"
+              onExpand={(event) => handleMediaClick(event, index)}
+            />
+          )}
+        />
+        {!visibleMediaItems.length ? (
+          <FeedItemLinkPreviews
+            links={normalizedFeedItem.links}
+            classes={{
+              list: styles.linkPreviewList,
+              card: styles.linkPreviewCard,
+              media: styles.linkPreviewMedia,
+              content: styles.linkPreviewContent,
+              domain: styles.linkPreviewDomain,
+              title: styles.linkPreviewTitle,
+            }}
+            onLinkClick={handleLinkClick}
+            maxItems={1}
+          />
         ) : null}
         <div className={styles.actionsRow}>
           <PostActions

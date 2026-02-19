@@ -5,7 +5,6 @@ import styles from "./Post.module.css";
 import TagChip from "../TagChip";
 import { formatAbsoluteTime, formatPostRelativeTimeLabel } from "../../shared/utils/date";
 import { getReputationState } from "../../shared/utils/reputation";
-import { getLinkPreviewData } from "../../shared/utils/links";
 import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
@@ -23,6 +22,9 @@ import { PostThreadProvider } from "../../shared/contexts/PostThreadContext";
 import { usePostItemActionsContext } from "../../shared/contexts/PostItemActionsContext";
 import { adaptPostToFeedItem } from "../feedItem/adapters";
 import { useFeedItemMediaViewer } from "../feedItem/useFeedItemMediaViewer";
+import FeedItemMediaGrid from "../feedItem/FeedItemMediaGrid";
+import FeedItemLinkPreviews from "../feedItem/FeedItemLinkPreviews";
+import FeedItemHeader from "../feedItem/FeedItemHeader";
 
 // Genera un avatar determinista basado en el identificador del perfil cuando no
 // existe una imagen asociada en los datos simulados.
@@ -207,16 +209,6 @@ export default function Post({
 
     return items;
   }, [safePost.attachments?.media, safePost.id, safePost.media, safePost.mediaAlt]);
-
-  const linkPreviews = useMemo(() => {
-    if (!Array.isArray(safePost.attachments?.links)) {
-      return [];
-    }
-
-    return safePost.attachments.links
-      .map((link) => getLinkPreviewData(link))
-      .filter(Boolean);
-  }, [safePost.attachments?.links]);
 
   const postThreadContextValue = useMemo(
     () => ({
@@ -470,15 +462,7 @@ export default function Post({
 
   const updateMediaPlaybackState = mediaViewer.updateMediaPlaybackState;
 
-  const primaryMediaId = mediaItems[0]?.id || mediaItems[0]?.url;
-  const primaryPlaybackState = primaryMediaId
-    ? mediaViewer.mediaPlaybackState[primaryMediaId]
-    : undefined;
   const visibleMediaItems = mediaItems.slice(0, 4);
-  const mediaGridClassName =
-    visibleMediaItems.length > 1
-      ? styles[`mediaGridCount${Math.min(visibleMediaItems.length, 4)}`]
-      : "";
   const highlightedContribution = useMemo(() => {
     const comments = Array.isArray(safePost.comments)
       ? safePost.comments.filter((comment) => comment?.mode === "discursion")
@@ -583,54 +567,47 @@ export default function Post({
           canModerateForumContent={resolvedCanModerateForumContent}
         />
 
-        <div className={styles.postHeaderMain}>
-        <button
-          type="button"
-          className={`${styles.avatar} ${styles.avatarButton}`.trim()}
-          onClick={(event) => handleOpenProfile(event, resolvedProfile ?? safePost)}
-          aria-label={`Abrir perfil de ${resolvedDisplayName ?? "la cuenta"}`}
-        >
-          {authorAvatar ? (
-            <img
-              src={authorAvatar}
-              alt={`Avatar de ${resolvedDisplayName ?? resolvedHandle ?? "la cuenta"}`}
-              className={styles.avatarImage}
-              loading="lazy"
-            />
-          ) : (
-            <span className={styles.avatarInitials} aria-hidden="true">
-              {authorInitials}
-            </span>
-          )}
-        </button>
-
-        <div className={postContentClassName}>
-          <div className={styles.postMetaRow}>
-            <div className={styles.metaRowPrimary}>
-            <button
-              type="button"
-              className={styles.authorButton}
-              onClick={(event) => handleOpenProfile(event, resolvedProfile ?? safePost)}
-              aria-label={`Abrir perfil de ${resolvedDisplayName ?? resolvedHandle ?? "la cuenta"}`}
-            >
-              <span className={styles.displayName}>{resolvedDisplayName}</span>
-              {authorForumRole ? (
-                <span className={styles.forumRoleBadge}>{authorForumRole}</span>
-              ) : null}
-               {resolvedHandle ? (
-                  <span className={styles.handle}>{resolvedHandle}</span>
-                ) : null}
-            </button>
-            {showRelativeTime && relativeTimeLabel ? (
-              <span className={styles.time}>· {relativeTimeLabel}</span>
-            ) : null}
-            {showTone && safePost.tone ? (
-              <TagChip label={safePost.tone} variant="static" />
-            ) : null}
-          </div>
-          </div>
-          <div className={styles.metaRowSecondary}>
-            {secondaryMeta ? (
+        <FeedItemHeader
+          classes={{
+            container: styles.postHeaderMain,
+            avatarButton: `${styles.avatar} ${styles.avatarButton}`.trim(),
+            metaWrapper: postContentClassName,
+            primaryRow: `${styles.postMetaRow} ${styles.metaRowPrimary}`.trim(),
+            authorButton: styles.authorButton,
+            displayName: styles.displayName,
+            forumRoleBadge: styles.forumRoleBadge,
+            handle: styles.handle,
+            time: styles.time,
+            secondaryRow: styles.metaRowSecondary,
+          }}
+          onOpenProfile={handleOpenProfile}
+          profile={resolvedProfile ?? safePost}
+          profileAriaLabel={`Abrir perfil de ${resolvedDisplayName ?? "la cuenta"}`}
+          displayName={resolvedDisplayName}
+          handle={resolvedHandle}
+          forumRole={authorForumRole}
+          timeLabel={relativeTimeLabel}
+          showTime={showRelativeTime}
+          clickableAuthor
+          renderAvatar={() =>
+            authorAvatar ? (
+              <img
+                src={authorAvatar}
+                alt={`Avatar de ${resolvedDisplayName ?? resolvedHandle ?? "la cuenta"}`}
+                className={styles.avatarImage}
+                loading="lazy"
+              />
+            ) : (
+              <span className={styles.avatarInitials} aria-hidden="true">
+                {authorInitials}
+              </span>
+            )
+          }
+          renderPrimaryExtra={() =>
+            showTone && safePost.tone ? <TagChip label={safePost.tone} variant="static" /> : null
+          }
+          renderSecondary={() =>
+            secondaryMeta ? (
               secondaryMeta
             ) : (
               <>
@@ -644,23 +621,17 @@ export default function Post({
                     aria-haspopup="dialog"
                   >
                     <i className={reputationIconClassName} aria-hidden="true"></i>
-                    <span className={reputationLabelClassName}>
-                      {reputationState.label}
-                    </span>
+                    <span className={reputationLabelClassName}>{reputationState.label}</span>
                   </button>
                 ) : null}
-                {pageTagLabel ? (
-                  <span className={styles.pageCount}>{pageTagLabel}</span>
-                ) : null}
+                {pageTagLabel ? <span className={styles.pageCount}>{pageTagLabel}</span> : null}
                 {showPageCountTag && !pageTagLabel && totalPages > 1 ? (
                   <span className={styles.pageCount}>{totalPages} páginas</span>
                 ) : null}
               </>
-            )}
-          </div>
-        </div>
-        
-        </div>
+            )
+          }
+        />
 
       </header>
       <p
@@ -670,137 +641,59 @@ export default function Post({
       >
         {safePost.text}
       </p>
-      {showMedia && visibleMediaItems.length ? (
-        <div
-          className={`${styles.postMedia} ${
-            visibleMediaItems.length > 1 ? styles.postMediaGrid : ""
-          }`.trim()}
-          style={
-            visibleMediaItems.length === 1 && visibleMediaItems[0].aspectRatio
-              ? { "--media-aspect-ratio": visibleMediaItems[0].aspectRatio }
-              : undefined
-          }
-        >
-          {visibleMediaItems.length === 1 ? (
-            visibleMediaItems[0].type === "video" ? (
-              <div className={styles.singleMedia}>
-                <PostVideoPlayer
-                  key={visibleMediaItems[0].id || visibleMediaItems[0].url}
-                  source={visibleMediaItems[0].url}
-                  poster={visibleMediaItems[0].poster}
-                  alt={visibleMediaItems[0].alt || "Video de la publicación"}
-                  objectFit={visibleMediaItems[0].objectFit}
-                  onExpand={(event) => handleMediaClick(event, 0)}
-                  variant="inline"
-                  initialTime={primaryPlaybackState?.time ?? 0}
-                  shouldPlay={primaryPlaybackState?.isPlaying}
-                  onTimeSync={(time) =>
-                    updateMediaPlaybackState(primaryMediaId, { time: time ?? 0 })
-                  }
-                  onPlayStateChange={(isPlaying) =>
-                    updateMediaPlaybackState(primaryMediaId, {
-                      isPlaying: !!isPlaying,
-                    })
-                  }
-                />
-              </div>
-            ) : (
-              <button
-                type="button"
-                className={`${styles.postMediaButton} ${styles.singleMedia}`.trim()}
-                onClick={(event) => handleMediaClick(event, 0)}
-                aria-label="Abrir imagen ampliada"
-              >
-                <img
-                  src={visibleMediaItems[0].url}
-                  alt={
-                    visibleMediaItems[0].alt || "Contenido relacionado con la publicación"
-                  }
-                  style={
-                    visibleMediaItems[0].objectFit
-                      ? { objectFit: visibleMediaItems[0].objectFit }
-                      : undefined
-                  }
-                  loading="lazy"
-                />
-              </button>
-            )
-          ) : (
-            <div className={`${styles.mediaGrid} ${mediaGridClassName}`.trim()}>
-              {visibleMediaItems.map((item, index) => {
-                const mediaId = item.id || item.url || `${safePost.id}-media-${index}`;
-                const playbackState = getPlaybackStateForMedia(mediaId);
-
-                return (
-                  <div key={mediaId} className={styles.mediaGridItem}>
-                    {item.type === "video" ? (
-                      <PostVideoPlayer
-                        source={item.url}
-                        poster={item.poster}
-                        alt={item.alt || "Video de la publicación"}
-                        objectFit={item.objectFit}
-                        onExpand={(event) => handleMediaClick(event, index)}
-                        variant="inline"
-                        initialTime={playbackState?.time ?? 0}
-                        shouldPlay={playbackState?.isPlaying}
-                        onTimeSync={(time) =>
-                          updateMediaPlaybackState(mediaId, { time: time ?? 0 })
-                        }
-                        onPlayStateChange={(isPlaying) =>
-                          updateMediaPlaybackState(mediaId, {
-                            isPlaying: !!isPlaying,
-                          })
-                        }
-                      />
-                    ) : (
-                      <button
-                        type="button"
-                        className={`${styles.postMediaButton} ${styles.mediaGridButton}`.trim()}
-                        onClick={(event) => handleMediaClick(event, index)}
-                        aria-label="Abrir imagen ampliada"
-                      >
-                        <img
-                          src={item.url}
-                          alt={item.alt || "Contenido relacionado con la publicación"}
-                          style={item.objectFit ? { objectFit: item.objectFit } : undefined}
-                          loading="lazy"
-                        />
-                      </button>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
+      {showMedia ? (
+        <FeedItemMediaGrid
+          mediaItems={mediaItems}
+          onMediaSelect={handleMediaClick}
+          classes={{
+            container: styles.postMedia,
+            containerGrid: styles.postMediaGrid,
+            singleMedia: `${styles.postMediaButton} ${styles.singleMedia}`.trim(),
+            mediaGrid: styles.mediaGrid,
+            mediaGridItem: styles.mediaGridItem,
+            mediaGridButton: `${styles.postMediaButton} ${styles.mediaGridButton}`.trim(),
+            mediaGridCountClass: (count) => styles[`mediaGridCount${count}`],
+          }}
+          imageAriaLabel="Abrir imagen ampliada"
+          getItemKey={(item, index) => item.id || item.url || `${safePost.id}-media-${index}`}
+          renderVideo={(item, index) => {
+            const mediaId = item.id || item.url || `${safePost.id}-media-${index}`;
+            const playbackState = getPlaybackStateForMedia(mediaId);
+            return (
+              <PostVideoPlayer
+                source={item.url}
+                poster={item.poster}
+                alt={item.alt || "Video de la publicación"}
+                objectFit={item.objectFit}
+                onExpand={(event) => handleMediaClick(event, index)}
+                variant="inline"
+                initialTime={playbackState?.time ?? 0}
+                shouldPlay={playbackState?.isPlaying}
+                onTimeSync={(time) =>
+                  updateMediaPlaybackState(mediaId, { time: time ?? 0 })
+                }
+                onPlayStateChange={(isPlaying) =>
+                  updateMediaPlaybackState(mediaId, { isPlaying: !!isPlaying })
+                }
+              />
+            );
+          }}
+        />
       ) : null}
-      {linkPreviews.length && !visibleMediaItems.length ? (
-        <div className={styles.linkPreviewList}>
-          {linkPreviews.slice(0, 1).map((link) => (
-            <a
-              key={link.url}
-              href={link.url}
-              className={styles.linkPreviewCard}
-              target="_blank"
-              rel="noreferrer"
-              onClick={handleLinkClick}
-            >
-              {link.image ? (
-                <div className={styles.linkPreviewMedia}>
-                  <img
-                    src={link.image}
-                    alt={link.imageAlt || link.title}
-                    loading="lazy"
-                  />
-                </div>
-              ) : null}
-              <div className={styles.linkPreviewContent}>
-                <span className={styles.linkPreviewDomain}>{link.siteName}</span>
-                <span className={styles.linkPreviewTitle}>{link.title}</span>
-              </div>
-            </a>
-          ))}
-        </div>
+      {!visibleMediaItems.length ? (
+        <FeedItemLinkPreviews
+          links={normalizedFeedItem.links}
+          classes={{
+            list: styles.linkPreviewList,
+            card: styles.linkPreviewCard,
+            media: styles.linkPreviewMedia,
+            content: styles.linkPreviewContent,
+            domain: styles.linkPreviewDomain,
+            title: styles.linkPreviewTitle,
+          }}
+          onLinkClick={handleLinkClick}
+          maxItems={1}
+        />
       ) : null}
       {shouldShowCommunityNote ? (
         <div className={styles.communityNote}>
