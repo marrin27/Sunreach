@@ -6,16 +6,20 @@ const ITEM_TYPE = {
   opinion: "opinion",
 };
 
+const CARD_COMPONENT_BY_TYPE = {
+  [ITEM_TYPE.post]: PostCard,
+  [ITEM_TYPE.opinion]: OpinionCard,
+};
+
 export default function FeedItemCard({ type = ITEM_TYPE.post, item, ...props }) {
   if (!item) {
     return null;
   }
 
-  if (type === ITEM_TYPE.opinion) {
-    return <OpinionCard opinion={item} {...props} />;
-  }
+  const CardComponent = CARD_COMPONENT_BY_TYPE[type] ?? PostCard;
+  const itemPropName = type === ITEM_TYPE.opinion ? "opinion" : "post";
 
-  return <PostCard post={item} {...props} />;
+  return <CardComponent {...{ [itemPropName]: item }} {...props} />;
 }
 
 export { ITEM_TYPE as FEED_ITEM_TYPE };
