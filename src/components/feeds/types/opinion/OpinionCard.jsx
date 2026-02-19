@@ -1,1 +1,3 @@
-export { OpinionCard as default } from "../../../OpinionCard";
+import { OpinionCard } from "../../../OpinionCard";
+
+export default OpinionCard;

@@ -1,1 +1,9 @@
-export { postDetailConfig as default } from "../../FeedItemDetailPanel/feedItemDetailConfig";
+const postConfig = {
+  mapItemToPost: (item) => item,
+  getPanelProps: () => ({
+    title: "Noticia",
+    backButtonAriaLabel: "Volver a la vista anterior",
+  }),
+};
+
+export default postConfig;
