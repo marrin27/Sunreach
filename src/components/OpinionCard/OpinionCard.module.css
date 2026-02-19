@@ -43,10 +43,7 @@
 }
 
 .avatarButton {
-  border: none;
-  padding: 0;
-  background: none;
-  cursor: pointer;
+  composes: avatarButton from "../feedItem/FeedItemCard.module.css";
 }
 
 .avatarButton:focus-visible {
@@ -56,26 +53,15 @@
 }
 
 .avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  overflow: hidden;
-  background-color: var(--avatar-color, #2563eb);
-  color: #fff;
-  composes: compactAvatar from "../../shared/styles/PostOpinionHeaderBody.module.css";
+  composes: avatar from "../feedItem/FeedItemCard.module.css";
 }
 
 .avatarImage {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+  composes: avatarImage from "../feedItem/FeedItemCard.module.css";
 }
 
 .avatarInitials {
-  font-weight: 700;
-  composes: compactAvatarInitials from "../../shared/styles/PostOpinionHeaderBody.module.css";
+  composes: avatarInitials from "../feedItem/FeedItemCard.module.css";
 }
 
 .meta {
@@ -83,25 +69,24 @@
 }
 
 .metaRowPrimary {
-  composes: compactMetaPrimary from "../../shared/styles/PostOpinionHeaderBody.module.css";
+  composes: metaRowPrimary from "../feedItem/FeedItemCard.module.css";
 }
 
 .displayName {
-  composes: compactDisplayName from "../../shared/styles/PostOpinionHeaderBody.module.css";
+  composes: displayName from "../feedItem/FeedItemCard.module.css";
 }
 
 
 .handle {
-  composes: compactHandle from "../../shared/styles/PostOpinionHeaderBody.module.css";
+  composes: handle from "../feedItem/FeedItemCard.module.css";
 }
 
 .time {
-  composes: compactTime from "../../shared/styles/PostOpinionHeaderBody.module.css";
+  composes: time from "../feedItem/FeedItemCard.module.css";
 }
 
 .metaRowSecondary {
-  composes: compactMetaSecondary from "../../shared/styles/PostOpinionHeaderBody.module.css";
-  gap: 10px;
+  composes: metaRowSecondary from "../feedItem/FeedItemCard.module.css";
 }
 
 .metaBadge {
@@ -275,19 +260,15 @@
 }
 
 .mediaGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
-  gap: 4px;
-  height: 100%;
+  composes: mediaGrid from "../feedItem/FeedItemCard.module.css";
 }
 
 .mediaGridCount2 {
-  grid-template-rows: 1fr;
+  composes: mediaGridCount2 from "../feedItem/FeedItemCard.module.css";
 }
 
 .mediaGridCount3 {
-  grid-template-rows: repeat(2, minmax(0, 1fr));
+  composes: mediaGridCount3 from "../feedItem/FeedItemCard.module.css";
 }
 
 .mediaGridCount3 .mediaGridItem:last-child {
@@ -295,23 +276,15 @@
 }
 
 .mediaGridCount4 {
-  grid-template-rows: repeat(2, minmax(0, 1fr));
+  composes: mediaGridCount4 from "../feedItem/FeedItemCard.module.css";
 }
 
 .mediaGridItem {
-  position: relative;
-  overflow: hidden;
-  border-radius: 12px;
-  background-color: transparent;
+  composes: mediaGridItem from "../feedItem/FeedItemCard.module.css";
 }
 
 .mediaGridButton {
-  height: 100%;
-  width: 100%;
-  border: none;
-  padding: 0;
-  background: none;
-  cursor: zoom-in;
+  composes: mediaGridButton from "../feedItem/FeedItemCard.module.css";
 }
 
 .mediaGridItem img {
@@ -334,14 +307,7 @@
 }
 
 .singleMedia {
-  border: none;
-  padding: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 12px;
-  overflow: hidden;
-  background-color: transparent;
-  cursor: zoom-in;
+  composes: singleMedia from "../feedItem/FeedItemCard.module.css";
 }
 
 .singleMedia img {
@@ -352,21 +318,11 @@
 }
 
 .linkPreviewList {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  composes: linkPreviewList from "../feedItem/FeedItemCard.module.css";
 }
 
 .linkPreviewCard {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--border-color, #e5e7eb);
-  border-radius: 16px;
-  overflow: hidden;
-  text-decoration: none;
-  color: inherit;
-  background-color: #fff;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  composes: linkPreviewCard from "../feedItem/FeedItemCard.module.css";
 }
 
 .linkPreviewCard:hover {
@@ -379,10 +335,7 @@
 }
 
 .linkPreviewMedia {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background-color: #f1f5f9;
-  overflow: hidden;
+  composes: linkPreviewMedia from "../feedItem/FeedItemCard.module.css";
 }
 
 .linkPreviewMedia img {
@@ -393,24 +346,15 @@
 }
 
 .linkPreviewContent {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 12px 14px;
+  composes: linkPreviewContent from "../feedItem/FeedItemCard.module.css";
 }
 
 .linkPreviewDomain {
-  font-size: 0.78rem;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  color: var(--muted-text, #64748b);
-  font-weight: 600;
+  composes: linkPreviewDomain from "../feedItem/FeedItemCard.module.css";
 }
 
 .linkPreviewTitle {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #0f172a;
+  composes: linkPreviewTitle from "../feedItem/FeedItemCard.module.css";
 }
 
 .actionsRow {
