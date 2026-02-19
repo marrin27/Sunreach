@@ -1,19 +1,35 @@
 import { PostDetailPanel } from "../PostDetailPanel";
-import { OpinionDetailPanel } from "../OpinionDetailPanel";
 import { FEED_ITEM_TYPE } from "../FeedItemCard";
+import { postDetailConfig } from "./feedItemDetailConfig";
 
 export default function FeedItemDetailPanel({
   type = FEED_ITEM_TYPE.post,
   item,
+  post,
+  config,
+  className = "",
   ...props
 }) {
-  if (!item) {
-    return null;
-  }
+  const resolvedItem = item ?? post;
+  if (!resolvedItem) return null;
 
-  if (type === FEED_ITEM_TYPE.opinion) {
-    return <OpinionDetailPanel opinion={item} {...props} />;
-  }
+  const fallbackConfig = type === FEED_ITEM_TYPE.post ? postDetailConfig : null;
+  const resolvedConfig = config ?? fallbackConfig ?? {};
+  const mappedPost =
+    typeof resolvedConfig.mapItemToPost === "function"
+      ? resolvedConfig.mapItemToPost(resolvedItem)
+      : resolvedItem;
+  const panelProps =
+    typeof resolvedConfig.getPanelProps === "function"
+      ? resolvedConfig.getPanelProps({ item: resolvedItem, props })
+      : {};
 
-  return <PostDetailPanel post={item} {...props} />;
+  return (
+    <PostDetailPanel
+      {...props}
+      {...panelProps}
+      className={[className, panelProps.className].filter(Boolean).join(" ")}
+      post={mappedPost}
+    />
+  );
 }
