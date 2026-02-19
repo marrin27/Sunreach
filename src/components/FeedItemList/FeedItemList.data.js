@@ -1,4 +1,4 @@
-import { FEED_ITEM_TYPE } from "../FeedItemCard";
+import { FEED_ITEM_TYPE } from "../feeds/feedCard/FeedItemCard";
 
 export const FEED_ITEM_LIST_STATUS = {
   loading: "loading",
