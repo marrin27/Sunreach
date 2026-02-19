@@ -1,14 +1,17 @@
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 
 import styles from "./OpinionCard.module.css";
 import { formatPostRelativeTimeLabel } from "../../shared/utils/date";
 import { formatOpinionFormat, formatOpinionStatus } from "../../shared/data/opinionFormatting";
 import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
-import PostActions from "../Post/PostActions/PostActions";
+import FeedItemActions from "../feedItem/actions/FeedItemActionsBar";
 import { PostMediaViewer } from "../PostMediaViewer";
 import { OpinionDetailPanel } from "../OpinionDetailPanel";
-import { SecondaryOptionsMenu } from "../SecondaryOptionsMenu";
-import { getLinkPreviewData } from "../../shared/utils/links";
+import FeedItemSecondaryMenu from "../feedItem/FeedItemSecondaryMenu";
+import FeedItemMediaGrid from "../feedItem/FeedItemMediaGrid";
+import FeedItemLinkPreviews from "../feedItem/FeedItemLinkPreviews";
+import FeedItemHeader from "../feedItem/FeedItemHeader";
+import { buildFeedItemActions } from "../feedItem/actions/actionFactories";
 import {
   buildPollInfoLabel,
   getPollPercentages,
@@ -18,8 +21,8 @@ import {
   subscribeToPollState,
   updatePollState,
 } from "../../shared/utils/polls";
-import { buildSecondaryMenuItems } from "../../shared/data/secondaryMenuOptions";
-import { useFeedback } from "../../shared/contexts/FeedbackContext";
+import { adaptOpinionToFeedItem } from "../feedItem/adapters";
+import { useFeedItemMediaViewer } from "../feedItem/useFeedItemMediaViewer";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 import { useOpinionProfileAction } from "../../shared/contexts/OpinionProfileContext";
 import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
@@ -43,34 +46,18 @@ export default function OpinionCard({
     () => (Array.isArray(opinion?.links) ? opinion.links.filter(Boolean) : []),
     [opinion?.links]
   );
-  const linkPreviews = useMemo(
-    () => links.map((link) => getLinkPreviewData(link)).filter(Boolean),
-    [links]
-  );
+  const normalizedFeedItem = useMemo(() => adaptOpinionToFeedItem(opinion), [opinion]);
   const visibleMediaItems = mediaItems.slice(0, 4);
-  const mediaGridClassName =
-    visibleMediaItems.length > 1
-      ? styles[`mediaGridCount${Math.min(visibleMediaItems.length, 4)}`]
-      : "";
   const poll = opinion?.poll ?? null;
   const pollOptions = useMemo(
     () => (Array.isArray(poll?.options) ? poll.options.filter(Boolean) : []),
     [poll?.options]
   );
 
-  const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
-  const [activeMediaIndex, setActiveMediaIndex] = useState(0);
-  const [showViewerComments, setShowViewerComments] = useState(false);
-  const [mediaPlaybackState, setMediaPlaybackState] = useState({});
-  const [isOpinionMuted, setIsOpinionMuted] = useState(false);
-  const [isOpinionHidden, setIsOpinionHidden] = useState(false);
-  const [isAuthorSubscribed, setIsAuthorSubscribed] = useState(false);
-  const [isAuthorMuted, setIsAuthorMuted] = useState(false);
-  const { showFeedback } = useFeedback();
   const opinionId = opinion?.id ?? "opinion";
   const buildMediaItems = useMemo(
     () =>
-      mediaItems.map((item, index) => ({
+      normalizedFeedItem.media.map((item, index) => ({
         id: item.id ?? `${opinionId}-media-${index}`,
         url: item.url,
         alt: item.alt ?? "Contenido de la opinión",
@@ -83,8 +70,10 @@ export default function OpinionCard({
         pageIndex: null,
         localIndex: index,
       })),
-    [opinionId, mediaItems]
+    [opinionId, normalizedFeedItem.media]
   );
+
+  const mediaViewer = useFeedItemMediaViewer(buildMediaItems);
 
   const pollState = useSyncExternalStore(
     (callback) => subscribeToPollState(opinionId, callback),
@@ -172,9 +161,9 @@ export default function OpinionCard({
     }
   };
 
-  const handleOpenProfileClick = (event) => {
+  const handleOpenProfile = (event, profile = createdByProfile) => {
     event?.stopPropagation();
-    resolvedOpenProfile?.(createdByProfile);
+    resolvedOpenProfile?.(profile);
   };
 
   const handleMediaClick = (event, index = 0) => {
@@ -182,24 +171,12 @@ export default function OpinionCard({
     if (!buildMediaItems.length) {
       return;
     }
-    setShowViewerComments(false);
-    setActiveMediaIndex(index);
-    setIsMediaViewerOpen(true);
+    mediaViewer.openMediaViewer(index);
   };
 
-  const handleCloseMediaViewer = () => {
-    setIsMediaViewerOpen(false);
-    setShowViewerComments(false);
-  };
+  const handleCloseMediaViewer = mediaViewer.closeMediaViewer;
 
-  const handleNavigateMedia = (direction) => {
-    setActiveMediaIndex((current) => {
-      if (!buildMediaItems.length) return current;
-      const nextIndex =
-        (current + direction + buildMediaItems.length) % buildMediaItems.length;
-      return nextIndex;
-    });
-  };
+  const handleNavigateMedia = mediaViewer.navigateMedia;
 
   const handleTogglePollOption = (event, optionId) => {
     event?.stopPropagation();
@@ -263,37 +240,11 @@ export default function OpinionCard({
     );
   };
 
-  const updateMediaPlaybackState = (mediaId, payload) => {
-    if (!mediaId) return;
-    setMediaPlaybackState((previous) => {
-      const previousState = previous[mediaId] || { time: 0, isPlaying: false };
-      return {
-        ...previous,
-        [mediaId]: {
-          ...previousState,
-          ...payload,
-        },
-      };
-    });
-  };
+  const updateMediaPlaybackState = mediaViewer.updateMediaPlaybackState;
 
-  const handleToggleViewerComments = () => {
-    setShowViewerComments((current) => !current);
-  };
+  const handleToggleViewerComments = mediaViewer.toggleViewerComments;
 
-  const handleSelectViewerMedia = ({ mediaId, mediaUrl } = {}) => {
-    if (!buildMediaItems.length) return;
-    let nextIndex = -1;
-    if (mediaId) {
-      nextIndex = buildMediaItems.findIndex((item) => item.id === mediaId);
-    }
-    if (nextIndex < 0 && mediaUrl) {
-      nextIndex = buildMediaItems.findIndex((item) => item.url === mediaUrl);
-    }
-    if (nextIndex >= 0) {
-      setActiveMediaIndex(nextIndex);
-    }
-  };
+  const handleSelectViewerMedia = mediaViewer.selectViewerMedia;
 
   const handleLinkClick = (event) => {
     event?.stopPropagation();
@@ -328,94 +279,6 @@ export default function OpinionCard({
     : 0;
   const amaStatusDetail = isAma ? `${amaQuestionCount} preguntas` : "";
 
-  const authorLabel = displayName ?? handle ?? "usuario";
-  const opinionMenuItems = [
-    {
-      id: "report-opinion",
-      icon: "fa-solid fa-flag",
-      label: "Denunciar / reportar opinión",
-      onClick: () => showFeedback?.({ message: "Reporte enviado para revisión." }),
-    },
-    ...(typeof onReportToForum === "function"
-      ? [
-          {
-            id: "forum-report-opinion",
-            icon: "fa-solid fa-triangle-exclamation",
-            label: "Avisar infracción de normas",
-            onClick: () => onReportToForum(opinion),
-          },
-        ]
-      : []),
-    ...(canModerateForumContent
-      ? [
-          {
-            id: "moderate-opinion",
-            icon: "fa-solid fa-gavel",
-            label: "Aplicar medida de moderación",
-            onClick: () => showFeedback?.({ message: "Se abrió moderación para revisión." }),
-          },
-        ]
-      : []),
-    ...buildSecondaryMenuItems({
-      contentLabel: "opinión",
-      authorLabel,
-      onClose: () => {},
-    }).map((item) => {
-      if (item.id === "mute-content") {
-        return {
-          ...item,
-          label: isOpinionMuted ? "Dejar de silenciar opinión" : item.label,
-          onClick: () => {
-            const nextValue = !isOpinionMuted;
-            setIsOpinionMuted(nextValue);
-            showFeedback?.({ message: nextValue ? "Opinión silenciada." : "Silenciado retirado en opinión." });
-          },
-        };
-      }
-
-      if (item.id === "hide-content") {
-        return {
-          ...item,
-          label: isOpinionHidden ? "Volver a mostrar opinión" : item.label,
-          onClick: () => {
-            const nextValue = !isOpinionHidden;
-            setIsOpinionHidden(nextValue);
-            showFeedback?.({ message: nextValue ? "Opinión ocultada del feed." : "Opinión restaurada en feed." });
-          },
-        };
-      }
-
-      if (item.id === "subscribe-author") {
-        return {
-          ...item,
-          label: isAuthorSubscribed ? `Dejar de suscribirse a ${authorLabel}` : item.label,
-          onClick: () => {
-            const nextValue = !isAuthorSubscribed;
-            setIsAuthorSubscribed(nextValue);
-            showFeedback?.({ message: nextValue ? "Suscripción activada." : "Suscripción cancelada." });
-          },
-        };
-      }
-
-      if (item.id === "mute-author") {
-        return {
-          ...item,
-          label: isAuthorMuted ? "Dejar de silenciar usuario" : item.label,
-          onClick: () => {
-            const nextValue = !isAuthorMuted;
-            setIsAuthorMuted(nextValue);
-            showFeedback?.({ message: nextValue ? "Usuario silenciado." : "Silenciado retirado del usuario." });
-          },
-        };
-      }
-
-      return {
-        ...item,
-        onClick: () => showFeedback?.({ message: `${item.label}.` }),
-      };
-    }),
-  ];
-
   return (
     <PostProfileProvider onOpenProfile={resolvedOpenProfile}>
       <article
@@ -425,64 +288,76 @@ export default function OpinionCard({
       role={isInteractive ? "button" : undefined}
       tabIndex={isInteractive ? 0 : undefined}
     >
-      <SecondaryOptionsMenu
-        className={styles.opinionMenuWrapper}
-        buttonAriaLabel="Opciones de la opinión"
-        items={opinionMenuItems}
-      />
-      <header className={styles.header}>
-        <button
-          type="button"
-          className={styles.avatarButton}
-          onClick={handleOpenProfileClick}
-          aria-label={`Abrir perfil de ${displayName ?? ""}`.trim()}
-        >
-          {avatarUrl ? (
-            <span className={styles.avatar}>
-              <img
-                className={styles.avatarImage}
-                src={avatarUrl}
-                alt={displayName ?? ""}
-                loading="lazy"
-              />
-            </span>
-          ) : (
-            <span
-              className={styles.avatar}
-              aria-hidden="true"
-              style={{ backgroundColor: avatarColor }}
-            >
-              <span className={styles.avatarInitials}>{initials}</span>
-            </span>
+      <div className={styles.opinionMenuWrapper}>
+        <FeedItemSecondaryMenu
+          type="opinion"
+          item={normalizedFeedItem.author}
+          onReportToForum={onReportToForum ? () => onReportToForum(opinion) : null}
+          canModerateForumContent={canModerateForumContent}
+        />
+      </div>
+      <header>
+        <FeedItemHeader
+          classes={{
+            container: styles.header,
+            avatarButton: styles.avatarButton,
+            metaWrapper: styles.meta,
+            primaryRow: styles.metaRowPrimary,
+            displayName: styles.displayName,
+            forumRoleBadge: styles.forumRoleBadge,
+            handle: styles.handle,
+            time: styles.time,
+            secondaryRow: styles.metaRowSecondary,
+          }}
+          onOpenProfile={handleOpenProfile}
+          profile={createdByProfile}
+          profileAriaLabel={`Abrir perfil de ${displayName ?? ""}`.trim()}
+          displayName={displayName}
+          handle={handle}
+          forumRole={authorForumRole}
+          timeLabel={relativeTimeLabel}
+          renderAvatar={() =>
+            avatarUrl ? (
+              <span className={styles.avatar}>
+                <img
+                  className={styles.avatarImage}
+                  src={avatarUrl}
+                  alt={displayName ?? ""}
+                  loading="lazy"
+                />
+              </span>
+            ) : (
+              <span
+                className={styles.avatar}
+                aria-hidden="true"
+                style={{ backgroundColor: avatarColor }}
+              >
+                <span className={styles.avatarInitials}>{initials}</span>
+              </span>
+            )
+          }
+          renderSecondary={() => (
+            <>
+              <span
+                className={`${styles.metaBadge} ${
+                  opinion.status === "active" ? styles.statusActive : styles.statusInactive
+                }`.trim()}
+              >
+                {status.label}
+              </span>
+              {specialFormatMetaLabel ? (
+                <span className={styles.metaDetail}>{specialFormatMetaLabel}</span>
+              ) : null}
+              {pollInfoLabel ? (
+                <span className={styles.metaDetail}>{pollInfoLabel}</span>
+              ) : amaStatusDetail ? (
+                <span className={styles.metaDetail}>{amaStatusDetail}</span>
+              ) : status.detail ? (
+                <span className={styles.metaDetail}>{status.detail}</span>
+              ) : null}
+            </>
           )}
-        </button>
-        <div className={styles.meta}>
-          <div className={styles.metaRowPrimary}>
-            <span className={styles.displayName}>{displayName}</span>
-            {authorForumRole ? <span className={styles.forumRoleBadge}>{authorForumRole}</span> : null}
-            <span className={styles.handle}>{handle}</span>
-            <span className={styles.time}>· {relativeTimeLabel}</span>
-          </div>
-          <div className={styles.metaRowSecondary}>
-            <span
-              className={`${styles.metaBadge} ${
-                opinion.status === "active" ? styles.statusActive : styles.statusInactive
-              }`.trim()}
-            >
-              {status.label}
-            </span>
-            {specialFormatMetaLabel ? (
-              <span className={styles.metaDetail}>{specialFormatMetaLabel}</span>
-            ) : null}
-            {pollInfoLabel ? (
-              <span className={styles.metaDetail}>{pollInfoLabel}</span>
-            ) : amaStatusDetail ? (
-              <span className={styles.metaDetail}>{amaStatusDetail}</span>
-            ) : status.detail ? (
-              <span className={styles.metaDetail}>{status.detail}</span>
-            ) : null}
-          </div>
-        </div>
+        />
       </header>
       <div className={styles.body}>
         <p className={styles.context}>{opinion.context}</p>
@@ -525,133 +400,67 @@ export default function OpinionCard({
             </ul>
           </>
         ) : null}
-        {visibleMediaItems.length ? (
-          <div
-            className={`${styles.opinionMedia} ${
-              visibleMediaItems.length > 1 ? styles.opinionMediaGrid : ""
-            }`.trim()}
-            style={
-              visibleMediaItems.length === 1 && visibleMediaItems[0].aspectRatio
-                ? { "--media-aspect-ratio": visibleMediaItems[0].aspectRatio }
-                : undefined
-            }
-          >
-            {visibleMediaItems.length === 1 ? (
-              visibleMediaItems[0].type === "video" ? (
-                <div className={styles.singleMedia}>
-                  <PostVideoPlayer
-                    source={visibleMediaItems[0].url}
-                    poster={visibleMediaItems[0].poster}
-                    alt={visibleMediaItems[0].alt || "Video de la opinión"}
-                    objectFit={visibleMediaItems[0].objectFit}
-                    variant="inline"
-                    onExpand={(event) => handleMediaClick(event, 0)}
-                  />
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  className={styles.singleMedia}
-                  onClick={(event) => handleMediaClick(event, 0)}
-                  aria-label="Abrir imagen ampliada"
-                >
-                  <img
-                    src={visibleMediaItems[0].url}
-                    alt={visibleMediaItems[0].alt ?? ""}
-                    style={
-                      visibleMediaItems[0].objectFit
-                        ? { objectFit: visibleMediaItems[0].objectFit }
-                        : undefined
-                    }
-                    loading="lazy"
-                  />
-                </button>
-              )
-            ) : (
-              <div className={`${styles.mediaGrid} ${mediaGridClassName}`.trim()}>
-                {visibleMediaItems.map((item, index) => (
-                  <div
-                    key={item.id ?? item.url ?? `${opinion.id}-media-${index}`}
-                    className={styles.mediaGridItem}
-                  >
-                    {item.type === "video" ? (
-                      <PostVideoPlayer
-                        source={item.url}
-                        poster={item.poster}
-                        alt={item.alt || "Video de la opinión"}
-                        objectFit={item.objectFit}
-                        variant="inline"
-                        onExpand={(event) => handleMediaClick(event, index)}
-                      />
-                    ) : (
-                      <button
-                        type="button"
-                        className={styles.mediaGridButton}
-                        onClick={(event) => handleMediaClick(event, index)}
-                        aria-label="Abrir imagen ampliada"
-                      >
-                        <img
-                          src={item.url}
-                          alt={item.alt || "Imagen de la opinión"}
-                          style={item.objectFit ? { objectFit: item.objectFit } : undefined}
-                          loading="lazy"
-                        />
-                      </button>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        ) : null}
-        {linkPreviews.length && !visibleMediaItems.length ? (
-          <div className={styles.linkPreviewList}>
-            {linkPreviews.slice(0, 1).map((link) => (
-              <a
-                key={link.url}
-                href={link.url}
-                className={styles.linkPreviewCard}
-                target="_blank"
-                rel="noreferrer"
-                onClick={handleLinkClick}
-              >
-                {link.image ? (
-                  <div className={styles.linkPreviewMedia}>
-                    <img
-                      src={link.image}
-                      alt={link.imageAlt || link.title}
-                      loading="lazy"
-                    />
-                  </div>
-                ) : null}
-                <div className={styles.linkPreviewContent}>
-                  <span className={styles.linkPreviewDomain}>{link.siteName}</span>
-                  <span className={styles.linkPreviewTitle}>{link.title}</span>
-                </div>
-              </a>
-            ))}
-          </div>
+        <FeedItemMediaGrid
+          mediaItems={mediaItems}
+          onMediaSelect={handleMediaClick}
+          classes={{
+            container: styles.opinionMedia,
+            containerGrid: styles.opinionMediaGrid,
+            singleMedia: styles.singleMedia,
+            mediaGrid: styles.mediaGrid,
+            mediaGridItem: styles.mediaGridItem,
+            mediaGridButton: styles.mediaGridButton,
+            mediaGridCountClass: (count) => styles[`mediaGridCount${count}`],
+          }}
+          imageAriaLabel="Abrir imagen ampliada"
+          getItemKey={(item, index) => item.id ?? item.url ?? `${opinion.id}-media-${index}`}
+          renderVideo={(item, index) => (
+            <PostVideoPlayer
+              source={item.url}
+              poster={item.poster}
+              alt={item.alt || "Video de la opinión"}
+              objectFit={item.objectFit}
+              variant="inline"
+              onExpand={(event) => handleMediaClick(event, index)}
+            />
+          )}
+        />
+        {!visibleMediaItems.length ? (
+          <FeedItemLinkPreviews
+            links={normalizedFeedItem.links}
+            classes={{
+              list: styles.linkPreviewList,
+              card: styles.linkPreviewCard,
+              media: styles.linkPreviewMedia,
+              content: styles.linkPreviewContent,
+              domain: styles.linkPreviewDomain,
+              title: styles.linkPreviewTitle,
+            }}
+            onLinkClick={handleLinkClick}
+            maxItems={1}
+          />
         ) : null}
         <div className={styles.actionsRow}>
-          <PostActions
-            post={mappedPost}
+          <FeedItemActions
+            item={mappedPost}
+            actionItems={buildFeedItemActions("opinion")}
             stats={mappedPost.stats}
             onReply={isInteractive ? () => handlePrimarySelect(opinion) : undefined}
           />
         </div>
       </div>
-      {isMediaViewerOpen ? (
+      {mediaViewer.isMediaViewerOpen ? (
         <PostMediaViewer
           post={mappedPost}
           mediaItems={buildMediaItems}
-          activeIndex={activeMediaIndex}
+          activeIndex={mediaViewer.activeMediaIndex}
           totalMediaCount={buildMediaItems.length}
-          showComments={showViewerComments}
+          showComments={mediaViewer.showViewerComments}
           onToggleComments={handleToggleViewerComments}
           onClose={handleCloseMediaViewer}
           onNext={() => handleNavigateMedia(1)}
           onPrevious={() => handleNavigateMedia(-1)}
-          mediaPlaybackState={mediaPlaybackState}
+          mediaPlaybackState={mediaViewer.mediaPlaybackState}
           onMediaPlaybackStateChange={updateMediaPlaybackState}
           onSelectMedia={handleSelectViewerMedia}
           DetailPanelComponent={OpinionDetailPanel}
