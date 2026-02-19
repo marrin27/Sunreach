@@ -4,13 +4,14 @@ import styles from "./OpinionCard.module.css";
 import { formatPostRelativeTimeLabel } from "../../shared/utils/date";
 import { formatOpinionFormat, formatOpinionStatus } from "../../shared/data/opinionFormatting";
 import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
-import FeedItemActions from "../feedItem/FeedItemActions";
+import FeedItemActions from "../feedItem/actions/FeedItemActionsBar";
 import { PostMediaViewer } from "../PostMediaViewer";
 import { OpinionDetailPanel } from "../OpinionDetailPanel";
 import FeedItemSecondaryMenu from "../feedItem/FeedItemSecondaryMenu";
 import FeedItemMediaGrid from "../feedItem/FeedItemMediaGrid";
 import FeedItemLinkPreviews from "../feedItem/FeedItemLinkPreviews";
 import FeedItemHeader from "../feedItem/FeedItemHeader";
+import { buildFeedItemActions } from "../feedItem/actions/actionFactories";
 import {
   buildPollInfoLabel,
   getPollPercentages,
@@ -442,6 +443,7 @@ export default function OpinionCard({
         <div className={styles.actionsRow}>
           <FeedItemActions
             item={mappedPost}
+            actionItems={buildFeedItemActions("opinion")}
             stats={mappedPost.stats}
             onReply={isInteractive ? () => handlePrimarySelect(opinion) : undefined}
           />

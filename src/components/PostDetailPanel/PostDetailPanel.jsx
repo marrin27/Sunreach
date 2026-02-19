@@ -4,9 +4,10 @@ import IconButton from "../IconButton";
 import styles from "./PostDetailPanel.module.css";
 import CommentReactionButtons from "../Post/CommentReactionButtons";
 import { formatAbsoluteTime, formatRelativeTime } from "../../shared/utils/date";
-import FeedItemComments from "../feedItem/FeedItemComments";
+import FeedItemComments from "../feedItem/comments/FeedItemComments";
 import { TabsNav } from "../TabsNav";
-import FeedItemActions from "../feedItem/FeedItemActions";
+import FeedItemActions from "../feedItem/actions/FeedItemActionsBar";
+import { buildFeedItemActions } from "../feedItem/actions/actionFactories";
 import ReplyModal from "../ReplyModal/ReplyModal";
 import useModalState from "../../shared/hooks/useModalState";
 import PostVideoPlayer from "../PostVideoPlayer/PostVideoPlayer";
@@ -1411,7 +1412,8 @@ useLayoutEffect(() => {
         {showActions ? (
           <div className={styles.miniPostActionsRow}>
             <FeedItemActions
-              post={p}
+              item={p}
+              actionItems={buildFeedItemActions("post")}
               stats={p.stats}
               onReply={handleOpenReplyModal}
               layout={postComponentProps?.postActionsLayout ?? "horizontal"}
@@ -1725,8 +1727,7 @@ useLayoutEffect(() => {
           {/* ✅ En mini NO renders el Post normal (evitas sangrías / layout grande) */}
           {!useMiniPostHeader ? (
             <Post
-                post={currentPost}
-                showTimestamp
+                  showTimestamp
                 showRelativeTime={false}
                 showPageCountTag={false}
                 pageTagLabel={showPageLabel ? "Página 1" : null}

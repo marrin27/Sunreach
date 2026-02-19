@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import FeedItemActions from "../feedItem/FeedItemActions";
-import FeedItemComments from "../feedItem/FeedItemComments";
+import FeedItemActions from "../feedItem/actions/FeedItemActionsBar";
+import FeedItemComments from "../feedItem/comments/FeedItemComments";
 import styles from "./Post.module.css";
 import TagChip from "../TagChip";
 import { formatAbsoluteTime, formatPostRelativeTimeLabel } from "../../shared/utils/date";
@@ -24,6 +24,7 @@ import { useFeedItemMediaViewer } from "../feedItem/useFeedItemMediaViewer";
 import FeedItemMediaGrid from "../feedItem/FeedItemMediaGrid";
 import FeedItemLinkPreviews from "../feedItem/FeedItemLinkPreviews";
 import FeedItemHeader from "../feedItem/FeedItemHeader";
+import { buildFeedItemActions } from "../feedItem/actions/actionFactories";
 
 // Genera un avatar determinista basado en el identificador del perfil cuando no
 // existe una imagen asociada en los datos simulados.
@@ -791,6 +792,7 @@ export default function Post({
       {showActions ? (
         <FeedItemActions
           item={safePost}
+          actionItems={buildFeedItemActions("post")}
           stats={safePost.stats}
           onReply={handleOpenReply}
           replyActive={hasReplied}
