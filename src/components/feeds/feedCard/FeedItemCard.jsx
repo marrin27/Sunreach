@@ -1,12 +1,8 @@
 import { useMemo } from "react";
 
-import FeedItemActions from "../actions/FeedItemActionsBar";
-import { buildFeedItemActions } from "../actions/actionsFactory";
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
-import FeedVideoPlayer from "../media/FeedVideoPlayer";
 import FeedItemHeader from "./parts/FeedItemHeader";
-import FeedItemLinkPreviews from "./parts/FeedItemLinkPreviews";
-import FeedItemMediaGrid from "./parts/FeedItemMediaGrid";
+import FeedItemBody from "./parts/FeedItemBody";
 import FeedItemSecondaryMenu from "./parts/FeedItemSecondaryMenu";
 import { useFeedItemMediaViewer } from "./hooks/useFeedItemMediaViewer";
 
@@ -154,45 +150,19 @@ function BaseFeedItemCard({
         />
       </header>
 
-      <div className={styles.body}>
-        {bodyText ? <p className={styles.bodyText}>{bodyText}</p> : null}
-        {config.renderBodyExtras?.({ item, feedItem })}
-        <FeedItemMediaGrid
-          mediaItems={normalizedMediaItems}
-          onMediaSelect={handleMediaClick}
-          classes={styles.mediaClasses}
-          imageAriaLabel="Abrir imagen ampliada"
-          getItemKey={(mediaItem, index) => mediaItem.id ?? `${feedItem.id}-media-${index}`}
-          renderVideo={(mediaItem, index) => (
-            <FeedVideoPlayer
-              source={mediaItem.url}
-              poster={mediaItem.poster}
-              alt={mediaItem.alt || "Video"}
-              objectFit={mediaItem.objectFit}
-              variant="inline"
-              onExpand={(event) => handleMediaClick(event, index)}
-            />
-          )}
-        />
-
-        {!normalizedMediaItems.length ? (
-          <FeedItemLinkPreviews
-            links={links}
-            classes={styles.linkClasses}
-            onLinkClick={(event) => event?.stopPropagation()}
-            maxItems={1}
-          />
-        ) : null}
-
-        <div className={styles.actionsRow}>
-          <FeedItemActions
-            item={mappedItem}
-            actionItems={buildFeedItemActions(itemType)}
-            stats={mappedItem.stats}
-            onReply={isInteractive ? () => handlePrimarySelect(item) : undefined}
-          />
-        </div>
-      </div>
+      <FeedItemBody
+        item={item}
+        feedItem={feedItem}
+        bodyText={bodyText}
+        links={links}
+        normalizedMediaItems={normalizedMediaItems}
+        styles={styles}
+        config={config}
+        mappedItem={mappedItem}
+        isInteractive={isInteractive}
+        handlePrimarySelect={handlePrimarySelect}
+        handleMediaClick={handleMediaClick}
+      />
 
       {mediaViewer.isMediaViewerOpen && config.DetailPanelComponent ? (
         <FeedMediaViewer
