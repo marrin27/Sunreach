@@ -6,8 +6,8 @@ import styles from "./Notificaciones.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import AsideSearch from "../../components/AsideSearch";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
+import { PostDetailPanel } from "../../components/feeds";
 import { TrendPanel } from "../../components/TrendPanel";
-import { PostDetailPanel } from "../../components/PostDetailPanel";
 import {
   notificationPosts,
   notificationsItems,

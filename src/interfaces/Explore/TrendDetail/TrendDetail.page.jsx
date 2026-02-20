@@ -12,8 +12,8 @@ import styles from "./TrendDetail.module.css";
 import { NavigationSidebar } from "../../../components/NavigationSidebar";
 import FeaturedSourcesPanel from "../../../components/FeaturedSourcesPanel";
 import { TabsNav } from "../../../components/TabsNav";
-import { PostList } from "../../../components/PostList";
-import { PostDetailPanel } from "../../../components/PostDetailPanel";
+import FeedItemList from "../../../components/FeedItemList/FeedItemList";
+import { FEED_ITEM_TYPE, PostDetailPanel } from "../../../components/feeds";
 import IconButton from "../../../components/IconButton";
 import {
   communityVoices,
@@ -374,8 +374,9 @@ export default function TrendDetailPage({
                       </header>
 
                       <div className={styles.postsBody}>
-                        <PostList
-                          posts={orderedPosts}
+                        <FeedItemList
+                          type={FEED_ITEM_TYPE.post}
+                          items={orderedPosts}
                           showEmptyState={false}
                           onOpenDiscussion={handleOpenDiscussionShortcut}
                           onEditPost={handleEditPost}

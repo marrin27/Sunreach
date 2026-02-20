@@ -11,8 +11,8 @@ import layoutStyles from "../../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./SearchResults.module.css";
 import { searchResultDataset, searchResultTabs } from "./SearchResults.data";
-import { PostList } from "../../../components/PostList";
-import { PostDetailPanel } from "../../../components/PostDetailPanel";
+import FeedItemList from "../../../components/FeedItemList/FeedItemList";
+import { FEED_ITEM_TYPE, PostDetailPanel } from "../../../components/feeds";
 import { NavigationSidebar } from "../../../components/NavigationSidebar";
 import { TabsNav } from "../../../components/TabsNav";
 import IconButton from "../../../components/IconButton";
@@ -457,8 +457,9 @@ export default function SearchResultsView() {
         {activeResultSet.posts.length > 0 ? (
           <section aria-label="Publicaciones relacionadas">
             <h2 className={styles.sectionTitle}>Publicaciones</h2>
-            <PostList
-              posts={activeResultSet.posts}
+            <FeedItemList
+              type={FEED_ITEM_TYPE.post}
+              items={activeResultSet.posts}
               showEmptyState={false}
               onOpenDiscussion={handleOpenDiscussionShortcut}
               onEditPost={handleEditPost}

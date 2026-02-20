@@ -15,8 +15,8 @@ import AsideSearch from "../../components/AsideSearch";
 import { TrendPanel } from "../../components/TrendPanel";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import TagChip from "../../components/TagChip";
-import { PostList } from "../../components/PostList";
-import { PostDetailPanel } from "../../components/PostDetailPanel";
+import FeedItemList from "../../components/FeedItemList/FeedItemList";
+import { FEED_ITEM_TYPE, PostDetailPanel } from "../../components/feeds";
 import EntityFilterBar from "../../components/EntityFilterBar";
 import EntityEditorModal from "../../components/EntityEditorModal";
 import editorContentStyles from "../../shared/styles/EntityEditorPatterns.module.css";
@@ -937,8 +937,9 @@ export default function ForosPage({
                                 />
                               ) : null}
 
-                              <PostList
-                                posts={homeFeedPosts}
+                              <FeedItemList
+                                type={FEED_ITEM_TYPE.post}
+                                items={homeFeedPosts}
                                 isLoading={false}
                                 error={null}
                                 emptyMessage="Aún no hay noticias en tus foros."
