@@ -9,8 +9,8 @@ import {
 import styles from "./Home.module.css";
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
-import { PostList } from "../../components/PostList";
-import { PostDetailPanel } from "../../components/PostDetailPanel";
+import FeedItemList from "../../components/FeedItemList/FeedItemList";
+import { FEED_ITEM_TYPE, PostDetailPanel } from "../../components/feeds";
 import AsideSearch from "../../components/AsideSearch";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/TrendPanel";
@@ -562,8 +562,9 @@ export default function HomePage({
                         onAction={() => handleToggleSubscription(activeSubscription.id)}
                       />
                     ) : null}
-                    <PostList
-                      posts={timelinePosts}
+                    <FeedItemList
+                      type={FEED_ITEM_TYPE.post}
+                      items={timelinePosts}
                       isLoading={isLoadingPosts}
                       error={postsError}
                       loadingMessage="Cargando noticias..."

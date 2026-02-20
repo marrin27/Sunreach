@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 
 import IconButton from "../../components/IconButton";
-import { PostList } from "../../components/PostList";
+import FeedItemList from "../../components/FeedItemList/FeedItemList";
+import { FEED_ITEM_TYPE } from "../../components/feeds";
 import styles from "./ListDetail.module.css";
 import { LIMITS } from "../../shared/config/constants";
 import { useListDetailContext } from "../../shared/contexts/ListDetailContext";
@@ -225,8 +226,9 @@ export default function ListDetail({
           </header>
 
           <div className={styles.postsBody}>
-            <PostList
-              posts={sortedPosts}
+            <FeedItemList
+              type={FEED_ITEM_TYPE.post}
+              items={sortedPosts}
               showEmptyState={false}
               onSelect={onSelectPost}
               onOpenDiscussion={onOpenDiscussion}

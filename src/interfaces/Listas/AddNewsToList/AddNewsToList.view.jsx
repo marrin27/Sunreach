@@ -10,7 +10,8 @@ import { addNewsSearchDataset, addNewsTabs, buildUserDefaultDataset } from "./Ad
 import { LIMITS } from "../../../shared/config/constants";
 import { TabsNav } from "../../../components/TabsNav";
 import IconButton from "../../../components/IconButton";
-import { PostList } from "../../../components/PostList";
+import FeedItemList from "../../../components/FeedItemList/FeedItemList";
+import { FEED_ITEM_TYPE } from "../../../components/feeds";
 import { useAddNewsToListContext } from "../../../shared/contexts/AddNewsToListContext";
 
 /**
@@ -131,8 +132,9 @@ export default function AddNewsToListView({
           {/* LISTADO DE POSTS */}
           {activeResultSet.posts.length > 0 ? (
             <section aria-label="Publicaciones disponibles">
-              <PostList
-                posts={activeResultSet.posts}
+              <FeedItemList
+                type={FEED_ITEM_TYPE.post}
+                items={activeResultSet.posts}
                 showEmptyState={false}
                 onSelect={onSelectPost}
                 onOpenDiscussion={onOpenDiscussion}

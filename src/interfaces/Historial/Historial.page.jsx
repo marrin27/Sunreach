@@ -4,8 +4,8 @@ import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./Historial.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
-import { PostList } from "../../components/PostList";
-import { PostDetailPanel } from "../../components/PostDetailPanel";
+import FeedItemList from "../../components/FeedItemList/FeedItemList";
+import { FEED_ITEM_TYPE, PostDetailPanel } from "../../components/feeds";
 import AsideSearch from "../../components/AsideSearch";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/TrendPanel";
@@ -357,8 +357,9 @@ export default function HistorialPage() {
                           role="tabpanel"
                           tabIndex={0}
                         >
-                          <PostList
-                            posts={activePosts}
+                          <FeedItemList
+                            type={FEED_ITEM_TYPE.post}
+                            items={activePosts}
                             emptyMessage="Todavía no guardaste publicaciones aquí."
                             onOpenDiscussion={handleOpenDiscussionShortcut}
                             onEditPost={handleEditPost}
