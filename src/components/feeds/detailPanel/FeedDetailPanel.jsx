@@ -76,7 +76,6 @@ export function FeedDetailPanel({
   title = "Noticia",
   backButtonAriaLabel = "Volver a la vista anterior",
   onBack,
-  post,
   item,
   config,
   onCreateComment,
@@ -105,10 +104,12 @@ export function FeedDetailPanel({
 }) {
 
   const resolvedConfig = config ?? postConfig;
-  const resolvedPost = item
-    ? resolvedConfig.mapItemToPost?.(item) ?? item
-    : post;
-  const panelProps = resolvedConfig.getPanelProps?.({ item, post: resolvedPost }) ?? {};
+  const resolvedPost = resolvedConfig.mapItemToPost?.(item) ?? item;
+
+  if (!resolvedPost) {
+    return null;
+  }
+  const panelProps = resolvedConfig.getPanelProps?.({ item: resolvedPost, post: resolvedPost }) ?? {};
   const resolvedTitle = panelProps.title ?? title;
   const resolvedBackButtonAriaLabel =
     panelProps.backButtonAriaLabel ?? backButtonAriaLabel;

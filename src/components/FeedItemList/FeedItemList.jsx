@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import FeedItemCard, { FEED_ITEM_TYPE } from "../feeds/feedCard/FeedItemCard";
+import { FEED_ITEM_TYPE, PostCard, OpinionCard } from "../feeds";
 import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
 import { PostItemActionsProvider } from "../../shared/contexts/PostItemActionsContext";
 import { OpinionProfileProvider } from "../../shared/contexts/OpinionProfileContext";
@@ -104,13 +104,21 @@ export default function FeedItemList({
     <ul className={`${styles.itemsList} ${className}`.trim()}>
       {normalizedItems.map((item) => (
         <li key={item.id} className={styles.itemsListItem}>
-          <FeedItemCard
-            type={type}
-            item={item}
-            onSelect={onSelect}
-            onReportToForum={onReportToForum}
-            canModerateForumContent={canModerateForumContent}
-          />
+          {type === FEED_ITEM_TYPE.opinion ? (
+            <OpinionCard
+              opinion={item}
+              onSelect={onSelect}
+              onReportToForum={onReportToForum}
+              canModerateForumContent={canModerateForumContent}
+            />
+          ) : (
+            <PostCard
+              post={item}
+              onSelect={onSelect}
+              onReportToForum={onReportToForum}
+              canModerateForumContent={canModerateForumContent}
+            />
+          )}
         </li>
       ))}
     </ul>
