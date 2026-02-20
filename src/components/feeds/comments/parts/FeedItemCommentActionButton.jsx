@@ -1,4 +1,4 @@
-import styles from "./FeedItemComments.module.css";
+import styles from "./FeedItemCommentToolbar.module.css";
 import { formatNumber } from "../../../../shared/utils/date";
 
 export function FeedItemCommentActionButton({
