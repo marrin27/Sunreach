@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
-import styles from "./PostVideoPlayer.module.css";
+import styles from "./FeedVideoPlayer.module.css";
 
-export default function PostVideoPlayer({
+export default function FeedVideoPlayer({
   source,
   poster,
   alt = "Video de la publicación",
@@ -477,7 +477,7 @@ export default function PostVideoPlayer({
       onClick={handleMouseActivity}
       onTouchStart={handleMouseActivity}
     >
-      <div className={styles.viewport} ref={viewportRef} style={viewportStyle} data-testid="post-video-viewport">
+      <div className={styles.viewport} ref={viewportRef} style={viewportStyle} data-testid="feed-video-viewport">
         <video
           ref={videoRef}
           className={videoClassNames}
@@ -511,7 +511,7 @@ export default function PostVideoPlayer({
           )
         ) : (
           <div
-            data-testid="post-video-controls"
+            data-testid="feed-video-controls"
             className={controlBarClassNames}
             onClick={(event) => event.stopPropagation()}
             style={controlsWidth ? { "--control-bar-width": `${controlsWidth}px` } : undefined}

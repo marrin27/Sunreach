@@ -12,7 +12,7 @@ import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css"
 import styles from "./Profile.module.css";
 import shared from "../../shared/styles/PageScaffold.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
-import { PostMediaViewer } from "../../components/PostMediaViewer";
+import { FeedMediaViewer } from "../../components/FeedMediaViewer";
 import AsideSearch from "../../components/AsideSearch";
 import TagChip from "../../components/TagChip";
 import IconButton from "../../components/IconButton";
@@ -2010,8 +2010,8 @@ useEffect(() => {
         />
       ) : null}
       {profileMediaViewer && profileViewerPost ? (
-        <PostMediaViewer
-          post={profileViewerPost}
+        <FeedMediaViewer
+          item={profileViewerPost}
           mediaItems={profileViewerMediaItems}
           activeIndex={0}
           showComments={false}

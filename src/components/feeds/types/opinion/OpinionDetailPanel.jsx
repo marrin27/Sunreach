@@ -26,7 +26,7 @@ export default function OpinionDetailPanel({
   hideHeader = false,
   useMiniPostHeader = false,
   variant = "default",
-  postComponentProps = {},
+  contentComponentProps = {},
   onMediaSelect,
   activeMediaState,
   className = "",
@@ -549,10 +549,10 @@ export default function OpinionDetailPanel({
       onStanceChange: handleStanceSelectChange,
     },
     renderAfterPost,
-    postComponentProps: {
-      ...postComponentProps,
+    contentComponentProps: {
+      ...contentComponentProps,
       mediaViewerProps: {
-        ...(postComponentProps?.mediaViewerProps ?? {}),
+        ...(contentComponentProps?.mediaViewerProps ?? {}),
         DetailPanelComponent: OpinionDetailPanel,
       },
     },

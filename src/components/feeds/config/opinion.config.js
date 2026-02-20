@@ -142,7 +142,7 @@ const buildOpinionDetailConfig = ({
   renderComposerExtras,
   replyModalProps,
   renderAfterPost,
-  postComponentProps,
+  contentComponentProps,
 }) => ({
   mapItemToPost: (item) => item,
   getPanelProps: () => ({
@@ -155,14 +155,14 @@ const buildOpinionDetailConfig = ({
     commentComposerExtras: shouldUseStanceMode ? renderComposerExtras : null,
     replyModalProps: shouldUseStanceMode ? replyModalProps : null,
     renderAfterPost,
-    postComponentProps: {
+    contentComponentProps: {
       showActions: true,
       showTone: false,
       showReputation: false,
       showPageCountTag: false,
       pageTagLabel: null,
       secondaryMeta: statusRow,
-      ...postComponentProps,
+      ...contentComponentProps,
       mediaViewerProps: {
         DetailPanelComponent: null,
         detailPanelProps: {
@@ -170,7 +170,7 @@ const buildOpinionDetailConfig = ({
           hideHeader: true,
           useMiniPostHeader: true,
         },
-        ...(postComponentProps?.mediaViewerProps ?? {}),
+        ...(contentComponentProps?.mediaViewerProps ?? {}),
       },
     },
   }),
