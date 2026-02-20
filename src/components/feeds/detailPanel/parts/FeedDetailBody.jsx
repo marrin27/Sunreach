@@ -1,3 +1,51 @@
-export default function FeedDetailBody() {
-  return null;
+import FeedItemComments from "../../comments/FeedItemComments";
+
+export default function FeedDetailBody({
+  styles,
+  scrollRef,
+  postBlock,
+  afterPost,
+  pages,
+  hideConversation,
+  conversationHeader,
+  commentComposer,
+  preparedComments,
+  commentThreadVisibilityProps,
+  threadNotice,
+  onDismissThreadNotice,
+  onThreadNoticeVisuals,
+  isDiscussionMode,
+}) {
+  return (
+    <div className={styles.postDetailContent}>
+      <div ref={scrollRef} className={styles.postDetailScroll}>
+        {postBlock}
+        {afterPost}
+        {pages}
+        {!hideConversation ? (
+          <div className={styles.postDetailComments}>
+            {conversationHeader}
+            {commentComposer}
+            {preparedComments.length ? (
+              <FeedItemComments
+                comments={preparedComments}
+                {...commentThreadVisibilityProps}
+                threadNotice={threadNotice}
+                onDismissThreadNotice={onDismissThreadNotice}
+                onThreadNoticeVisuals={onThreadNoticeVisuals}
+              />
+            ) : (
+              <div className={styles.commentsEmpty}>
+                <p className={styles.commentsEmptyText}>
+                  {isDiscussionMode
+                    ? "No hay aportaciones todavía."
+                    : "No hay comentarios todavía."}
+                </p>
+              </div>
+            )}
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
 }

@@ -1,17 +1,17 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import IconButton from "../ui/IconButton";
 import styles from "./FeedDetailPanel.module.css";
 import { formatAbsoluteTime, formatRelativeTime } from "../shared/formatters";
-import FeedItemComments from "../comments/FeedItemComments";
 import { TabsNav } from "../ui/TabsNav";
 import FeedItemActions from "../actions/FeedItemActionsBar";
 import { buildFeedItemActions } from "../actions/actionsFactory";
 import FeedItemCommentActionButton from "../comments/FeedItemCommentActionButton";
-import ReplyModal from "../ui/ReplyModal";
 import useModalState from "../../../shared/hooks/useModalState";
 import FeedVideoPlayer from "../media/FeedVideoPlayer";
-import ContextNoticeBar from "../ui/ContextNoticeBar";
 import { useFeedback } from "../../../shared/contexts/FeedbackContext";
+import FeedDetailHeader from "./parts/FeedDetailHeader";
+import FeedDetailMeta from "./parts/FeedDetailMeta";
+import FeedDetailBody from "./parts/FeedDetailBody";
+import FeedDetailFooter from "./parts/FeedDetailFooter";
 import { PostProfileProvider, usePostProfileAction } from "../../../shared/contexts/PostProfileContext";
 import { PostThreadProvider } from "../../../shared/contexts/PostThreadContext";
 import { getReputationState } from "../../../shared/utils/reputation";
@@ -1705,57 +1705,30 @@ useLayoutEffect(() => {
     <PostProfileProvider onOpenProfile={resolvedOpenProfile}>
       <PostThreadProvider value={postThreadContextValue}>
       <div ref={containerRef} className={`${containerClassName}`.trim()}>
-      {/* ✅ Header “Noticia” eliminado COMPLETAMENTE */}
       {!hideHeader ? (
-        <header className={styles.postDetailHeader}>
-          <IconButton
-            className={styles.postDetailBack}
-            icon="fa-solid fa-arrow-left"
-            label={resolvedBackButtonAriaLabel}
-            onClick={handleBackClick}
-          />
-          <span className={styles.postDetailTitle}>{resolvedTitle}</span>
-          {shouldRenderContent && !isComposerInView ? (
-            <button
-              type="button"
-              className={styles.postDetailReplyButton}
-              onClick={handleOpenReplyModal}
-            >
-              Comentar
-            </button>
-          ) : null}
-        </header>
-      ) : null}
-
-      {threadNotice && isThreadNoticeDocked ? (
-        <ContextNoticeBar
-          ref={threadNoticeBarRef}
-          className={styles.threadNoticeBar}
-          data-interactive="false"
-          style={{
-            "--thread-notice-progress": 0,
-            "--thread-notice-dock-y": "0px",
-          }}
-          text={
-            <>
-              Viendo respuestas de <strong>{threadNotice.displayName ?? ""}</strong>.
-            </>
-          }
-          actionLabel="Cerrar hilo"
-          actionAriaLabel={
-            threadNotice.displayName
-              ? `Cerrar hilo de respuestas de ${threadNotice.displayName}`
-              : "Cerrar hilo de respuestas"
-          }
-          onAction={handleThreadNoticeDismiss}
+        <FeedDetailHeader
+          styles={styles}
+          backButtonAriaLabel={resolvedBackButtonAriaLabel}
+          title={resolvedTitle}
+          onBack={handleBackClick}
+          shouldShowReply={shouldRenderContent && !isComposerInView}
+          onReply={handleOpenReplyModal}
         />
       ) : null}
 
+      <FeedDetailMeta
+        threadNotice={threadNotice}
+        isThreadNoticeDocked={isThreadNoticeDocked}
+        threadNoticeBarRef={threadNoticeBarRef}
+        styles={styles}
+        onDismiss={handleThreadNoticeDismiss}
+      />
 
-      <div className={styles.postDetailContent}>
-        <div ref={scrollRef} className={styles.postDetailScroll}>
 
-          {/* ✅ Mini header estilo v1 cuando estamos en columna */}
+      <FeedDetailBody
+        styles={styles}
+        scrollRef={scrollRef}
+        postBlock={(
           <div
             className={[
               styles.postDetailItem,
@@ -1765,19 +1738,21 @@ useLayoutEffect(() => {
               .join(" ")}
             ref={isActivePost ? setActiveItemRef : null}
           >
-          {renderMiniHeader(currentPost ?? resolvedPost, {
-            pageLabel: resolvedShowPageLabel ? "Página 1" : null,
-            showActions: mergedContentComponentProps?.showActions,
-          })}
+            {renderMiniHeader(currentPost ?? resolvedPost, {
+              pageLabel: resolvedShowPageLabel ? "Página 1" : null,
+              showActions: mergedContentComponentProps?.showActions,
+            })}
           </div>
-
-          {resolvedRenderAfterPost
+        )}
+        afterPost={
+          resolvedRenderAfterPost
             ? typeof resolvedRenderAfterPost === "function"
               ? resolvedRenderAfterPost({ post: currentPost ?? resolvedPost })
               : resolvedRenderAfterPost
-            : null}
-
-          {postPages.length > 0 ? (
+            : null
+        }
+        pages={
+          postPages.length > 0 ? (
             <div className={styles.postPagesList}>
               {postPages.map((page, index) => {
                 const pageKey = page.id ?? `${currentPost?.id ?? "post"}-page-${index}`;
@@ -1807,43 +1782,27 @@ useLayoutEffect(() => {
                 );
               })}
             </div>
-          ) : null}
-
-          {!resolvedHideConversation ? (
-            <div className={styles.postDetailComments}>
-              {renderConversationHeader()}
-              {renderCommentComposer()}
-              {preparedComments.length ? (
-                <FeedItemComments
-                  comments={preparedComments}
-                  {...commentThreadVisibilityProps}
-                  threadNotice={threadNotice}
-                  onDismissThreadNotice={handleThreadNoticeDismiss}
-                  onThreadNoticeVisuals={handleThreadNoticeVisuals}
-                />
-              ) : (
-                <div className={styles.commentsEmpty}>
-                  <p className={styles.commentsEmptyText}>
-                    {isDiscussionMode
-                      ? "No hay aportaciones todavía."
-                      : "No hay comentarios todavía."}
-                  </p>
-                </div>
-              )}
-            </div>
-          ) : null}
-        </div>
-      </div>
-      {!resolvedHideConversation ? (
-        <ReplyModal
-          isOpen={isReplyModalOpen}
-          onClose={handleCloseReplyModal}
-          onSubmit={handleReplySubmit}
-          post={currentPost}
-          allowDiscussion={resolvedAllowDiscussion}
-          {...(resolvedReplyModalProps ?? {})}
-        />
-      ) : null}
+          ) : null
+        }
+        hideConversation={resolvedHideConversation}
+        conversationHeader={renderConversationHeader()}
+        commentComposer={renderCommentComposer()}
+        preparedComments={preparedComments}
+        commentThreadVisibilityProps={commentThreadVisibilityProps}
+        threadNotice={threadNotice}
+        onDismissThreadNotice={handleThreadNoticeDismiss}
+        onThreadNoticeVisuals={handleThreadNoticeVisuals}
+        isDiscussionMode={isDiscussionMode}
+      />
+      <FeedDetailFooter
+        hideConversation={resolvedHideConversation}
+        isReplyModalOpen={isReplyModalOpen}
+        onCloseReplyModal={handleCloseReplyModal}
+        onReplySubmit={handleReplySubmit}
+        post={currentPost}
+        allowDiscussion={resolvedAllowDiscussion}
+        replyModalProps={resolvedReplyModalProps}
+      />
       </div>
       </PostThreadProvider>
     </PostProfileProvider>
