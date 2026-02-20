@@ -5,37 +5,6 @@
   gap: 10px;
 }
 
-.commentActionButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--muted-text, #657786);
-  font-size: 0.85rem;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.commentActionButton:hover,
-.commentActionButton:focus-visible {
-  background-color: rgba(37, 99, 235, 0.12);
-  color: #2563eb;
-  outline: none;
-}
-
-.commentActionButtonActive {
-  color: #2563eb;
-}
-
-.commentActionIcon {
-  font-size: 0.95rem;
-}
-
 .commentActionButtonIconOnly {
   width: 36px;
   height: 36px;
