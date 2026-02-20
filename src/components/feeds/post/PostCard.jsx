@@ -1,6 +1,6 @@
-import { usePostInteraction } from "../../../../shared/contexts/PostInteractionContext";
-import postConfig, { buildPostFeedItem } from "../../config/post.config";
-import FeedItemCard from "../../feedCard/FeedItemCard";
+import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
+import postConfig, { buildPostFeedItem } from "./post.config";
+import FeedItemCard from "../feedCard/FeedItemCard";
 
 export default function PostCard({ post, onSelect, ...props }) {
   const { openPostDetail } = usePostInteraction();

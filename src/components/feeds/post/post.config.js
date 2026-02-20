@@ -1,5 +1,5 @@
 import { formatPostRelativeTimeLabel } from "../../../shared/utils/date";
-import PostDetailPanel from "../types/post/PostDetailPanel";
+import PostDetailPanel from "./PostDetailPanel";
 import styles from "../feedCard/FeedItemCard.module.css";
 
 export function buildPostFeedItem(post = {}) {
