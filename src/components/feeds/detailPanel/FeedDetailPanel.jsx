@@ -12,8 +12,8 @@ import FeedDetailConversationHeader from "./parts/FeedDetailConversationHeader";
 import FeedDetailMiniPostSection from "./parts/FeedDetailMiniPostSection";
 import FeedDetailCommentComposer from "./parts/FeedDetailCommentComposer";
 import { useThreadNoticeVisuals } from "./hooks/useThreadNoticeVisuals";
-import { DISCUSSION_INTENT_OPTIONS } from "./shared/feedDetailConstants";
-import { normalizeReplyDraft, buildReplyTargetKey } from "./shared/replyUtils";
+import { DISCUSSION_INTENT_OPTIONS } from "./utils/feedDetailConstants";
+import { normalizeReplyDraft, buildReplyTargetKey } from "./utils/replyUtils";
 import { PostProfileProvider, usePostProfileAction } from "../../../shared/contexts/PostProfileContext";
 import { PostThreadProvider } from "../../../shared/contexts/PostThreadContext";
 import {
