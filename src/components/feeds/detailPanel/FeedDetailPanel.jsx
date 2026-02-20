@@ -1,20 +1,21 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import styles from "./FeedDetailPanel.module.css";
-import { formatAbsoluteTime, formatRelativeTime } from "../shared/formatters";
-import { TabsNav } from "../ui/TabsNav";
-import FeedItemActions from "../actions/FeedItemActionsBar";
-import { buildFeedItemActions } from "../actions/actionsFactory";
+import { formatRelativeTime } from "../shared/formatters";
 import FeedItemCommentActionButton from "../comments/FeedItemCommentActionButton";
 import useModalState from "../../../shared/hooks/useModalState";
-import FeedVideoPlayer from "../media/FeedVideoPlayer";
 import { useFeedback } from "../../../shared/contexts/FeedbackContext";
 import FeedDetailHeader from "./parts/FeedDetailHeader";
 import FeedDetailMeta from "./parts/FeedDetailMeta";
 import FeedDetailBody from "./parts/FeedDetailBody";
 import FeedDetailFooter from "./parts/FeedDetailFooter";
+import FeedDetailConversationHeader from "./parts/FeedDetailConversationHeader";
+import FeedDetailMiniPostSection from "./parts/FeedDetailMiniPostSection";
+import FeedDetailCommentComposer from "./parts/FeedDetailCommentComposer";
+import { useThreadNoticeVisuals } from "./hooks/useThreadNoticeVisuals";
+import { DISCUSSION_INTENT_OPTIONS } from "./shared/feedDetailConstants";
+import { normalizeReplyDraft, buildReplyTargetKey } from "./shared/replyUtils";
 import { PostProfileProvider, usePostProfileAction } from "../../../shared/contexts/PostProfileContext";
 import { PostThreadProvider } from "../../../shared/contexts/PostThreadContext";
-import { getReputationState } from "../../../shared/utils/reputation";
 import {
   getMediaValidationMessage,
   validateMediaFile,
@@ -24,47 +25,6 @@ import postConfig from "../config/post.config";
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL =
   "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80";
-
-const COMMENT_ORDER_TABS = [
-  { id: "top", label: "Top" },
-  { id: "recientes", label: "Recientes" },
-];
-
-const DISCUSSION_INTENT_OPTIONS = [
-  { id: "aclarar", label: "Aclarar", icon: "fa-regular fa-lightbulb" },
-  { id: "refutar", label: "Refutar", icon: "fa-regular fa-shield-halved" },
-];
-
-const formatMention = (handle, displayName) => {
-  const normalizedHandle = handle?.trim();
-  if (normalizedHandle) {
-    return normalizedHandle.startsWith("@") ? normalizedHandle : `@${normalizedHandle}`;
-  }
-
-  const normalizedName = displayName?.trim();
-  return normalizedName ? `@${normalizedName}` : "";
-};
-
-const normalizeReplyDraft = (value, target) => {
-  const mention = target ? formatMention(target.handle, target.displayName) : "";
-  const baseValue = typeof value === "string" ? value : "";
-
-  if (!mention) return baseValue;
-
-  const trimmedValue = baseValue.replace(/^\s+/, "");
-  const withoutExistingMention = trimmedValue.replace(/^@\S+\s*/, "").trimStart();
-
-  if (!withoutExistingMention) {
-    return `${mention} `;
-  }
-
-  return `${mention} ${withoutExistingMention}`;
-};
-
-const buildReplyTargetKey = (target) => {
-  if (!target) return null;
-  return `${target.commentId}:${target.replyId ?? "comment"}`;
-};
 
 /**
  * Panel reutilizable que muestra una publicación con su conversación expandida.
@@ -106,9 +66,6 @@ export function FeedDetailPanel({
   const resolvedConfig = config ?? postConfig;
   const resolvedPost = resolvedConfig.mapItemToPost?.(item) ?? item;
 
-  if (!resolvedPost) {
-    return null;
-  }
   const panelProps = resolvedConfig.getPanelProps?.({ item: resolvedPost, post: resolvedPost }) ?? {};
   const resolvedTitle = panelProps.title ?? title;
   const resolvedBackButtonAriaLabel =
@@ -144,6 +101,7 @@ export function FeedDetailPanel({
   const [discussionAttachments, setDiscussionAttachments] = useState({ media: [], links: [] });
   const [discussionError, setDiscussionError] = useState(false);
   const [isAddingDiscussionLink, setIsAddingDiscussionLink] = useState(false);
+  const [discussionLinkDraft, setDiscussionLinkDraft] = useState("");
   const {
     isOpen: isReplyModalOpen,
     openModal: openReplyModal,
@@ -153,7 +111,6 @@ export function FeedDetailPanel({
   const [localReplies, setLocalReplies] = useState({});
   const [commentReactions, setCommentReactions] = useState({});
   const [replyReactions, setReplyReactions] = useState({});
-  const [isComposerFocused, setIsComposerFocused] = useState(false);
   const [isComposerInView, setIsComposerInView] = useState(true);
   const [threadNotice, setThreadNotice] = useState(null);
   const scrollRef = useRef(null);
@@ -164,6 +121,12 @@ export function FeedDetailPanel({
   const [visibilityRootMargin, setVisibilityRootMargin] = useState("0px 0px 0px 0px");
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
   const [isThreadNoticeDocked, setIsThreadNoticeDocked] = useState(false);
+  const { threadNoticeBarRef, handleThreadNoticeVisuals, resetThreadNoticeVisuals } =
+    useThreadNoticeVisuals({
+      threadNotice,
+      isThreadNoticeDocked,
+      onDockedChange: setIsThreadNoticeDocked,
+    });
   const { showFeedback } = useFeedback();
   const contextOpenProfile = usePostProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
@@ -173,42 +136,7 @@ export function FeedDetailPanel({
     }
   }, []);
 
-  // ✅ En vez de guardar visuals en state (que re-renderiza), los guardamos en refs.
-const threadNoticeBarRef = useRef(null);
-const threadNoticeVisualsRef = useRef({ progress: 0, dockY: 0, interactive: false });
-const threadNoticeRafRef = useRef(null);
-
-// ✅ Aplica las CSS vars directamente al DOM (sin re-render)
-const flushThreadNoticeVisuals = useCallback(() => {
-  threadNoticeRafRef.current = null;
-
-  const el = threadNoticeBarRef.current;
-  if (!el) return;
-
-  const { progress, dockY, interactive } = threadNoticeVisualsRef.current;
-
-  el.style.setProperty("--thread-notice-progress", String(progress ?? 0));
-  el.style.setProperty("--thread-notice-dock-y", `${dockY ?? 0}px`);
-  el.dataset.interactive = interactive ? "true" : "false";
-}, []);
-
-// ✅ Limpieza: si el componente se desmonta, cancelamos el RAF pendiente
-useEffect(() => {
-  return () => {
-    if (threadNoticeRafRef.current != null) {
-      cancelAnimationFrame(threadNoticeRafRef.current);
-    }
-  };
-}, []);
-
-// ✅ Cuando la bar aparece (docked), aplicamos el último estado guardado
-useLayoutEffect(() => {
-  if (threadNotice && isThreadNoticeDocked) {
-    flushThreadNoticeVisuals();
-  }
-}, [threadNotice, isThreadNoticeDocked, flushThreadNoticeVisuals]);
-
-  const handleOpenReplyModal = () => {
+    const handleOpenReplyModal = () => {
     openReplyModal();
   };
 
@@ -249,31 +177,12 @@ useLayoutEffect(() => {
     allowDiscussion: resolvedContentComponentProps?.allowDiscussion ?? resolvedAllowDiscussion,
   };
   
-  const handleThreadNoticeVisuals = useCallback(
-  ({ docked, progress = 0, dockY = 0, interactive = false }) => {
-    // Esto cambia poco: OK en state
-    setIsThreadNoticeDocked((prev) => (prev === docked ? prev : docked));
-
-    // Esto cambia MUCHÍSIMO mientras scrolleas: NO state, solo ref + RAF
-    threadNoticeVisualsRef.current = { progress, dockY, interactive };
-
-    if (threadNoticeRafRef.current == null) {
-      threadNoticeRafRef.current = requestAnimationFrame(flushThreadNoticeVisuals);
-    }
-  },
-  [flushThreadNoticeVisuals]
-);
-
-
  const handleThreadNoticeDismiss = useCallback(() => {
   setSelectedCommentId(null);
   setThreadNotice(null);
   setIsThreadNoticeDocked(false);
-
-  // reset visuals en ref y aplicamos al DOM
-  threadNoticeVisualsRef.current = { progress: 0, dockY: 0, interactive: false };
-  flushThreadNoticeVisuals();
-}, [flushThreadNoticeVisuals]);
+  resetThreadNoticeVisuals();
+}, [resetThreadNoticeVisuals]);
 
   const persistScrollPosition = useCallback(() => {
     const el = scrollRef.current;
@@ -384,11 +293,11 @@ useLayoutEffect(() => {
     setDiscussionAttachments({ media: [], links: [] });
     setDiscussionError(false);
     setIsAddingDiscussionLink(false);
+    setDiscussionLinkDraft("");
     setReplyDrafts({});
     setLocalReplies({});
     setCommentReactions({});
     setReplyReactions({});
-    setIsComposerFocused(false);
     setThreadNotice(null);
 
     if (autoFocusComposer && nextMode === "discursion") {
@@ -826,6 +735,33 @@ useLayoutEffect(() => {
     setIsAddingDiscussionLink((previous) => !previous);
   };
 
+  const handleDiscussionLinkConfirm = () => {
+    const value = discussionLinkDraft.trim();
+    if (!value) return;
+
+    setDiscussionAttachments((previous) => ({
+      ...previous,
+      links: [...(previous.links ?? []), value],
+    }));
+    setDiscussionLinkDraft("");
+    setIsAddingDiscussionLink(false);
+    setDiscussionError(false);
+  };
+
+  const handleDiscussionMediaRemove = (mediaId) => {
+    setDiscussionAttachments((previous) => ({
+      ...previous,
+      media: (previous.media ?? []).filter((item) => item.id !== mediaId),
+    }));
+  };
+
+  const handleDiscussionLinkRemove = (index) => {
+    setDiscussionAttachments((previous) => ({
+      ...previous,
+      links: (previous.links ?? []).filter((_, linkIndex) => linkIndex !== index),
+    }));
+  };
+
   const handleInlineCommentSubmit = async (event, sourcePost) => {
     if (event?.preventDefault) {
       event.preventDefault();
@@ -981,6 +917,93 @@ useLayoutEffect(() => {
       setDiscussionError(false);
     }
   }, [conversationMode, discussionAttachments, discussionError]);
+
+  const renderDiscussionToolbar = () => (
+    <div className={styles.discussionToolbar}>
+      <div className={styles.discussionToolbarActions}>
+        <div className={styles.discussionToggleGroup}>
+          {DISCUSSION_INTENT_OPTIONS.map((option) => (
+            <button
+              key={option.id}
+              type="button"
+              className={`${styles.discussionSwitchButton} ${
+                discussionIntent === option.id ? styles.discussionSwitchButtonActive : ""
+              }`.trim()}
+              onClick={() => setDiscussionIntent(option.id)}
+            >
+              <i className={option.icon} aria-hidden="true"></i>
+              <span className={styles.discussionSwitchLabel}>{option.label}</span>
+            </button>
+          ))}
+        </div>
+        <label className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()}>
+          <input type="file" accept="image/*,video/*" multiple hidden onChange={handleDiscussionFilesSelected} />
+          <i className="fa-regular fa-image" aria-hidden="true"></i>
+          <span className={styles.discussionSwitchLabelSrOnly}>Adjuntar multimedia</span>
+        </label>
+        <button
+          type="button"
+          className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()}
+          onClick={handleDiscussionLinkToggle}
+        >
+          <i className="fa-solid fa-link" aria-hidden="true"></i>
+          <span className={styles.discussionSwitchLabelSrOnly}>Añadir enlace</span>
+        </button>
+      </div>
+      <div className={styles.discussionFields}>
+        {(discussionAttachments.media ?? []).length ? (
+          <div className={styles.discussionMediaGrid}>
+            {(discussionAttachments.media ?? []).map((media) => (
+              <div key={media.id} className={styles.discussionMediaItem}>
+                <img src={media.url} alt={media.name ?? "Adjunto"} className={styles.discussionMedia} />
+                <button
+                  type="button"
+                  className={styles.discussionRemoveAttachment}
+                  onClick={() => handleDiscussionMediaRemove(media.id)}
+                >
+                  <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+              </div>
+            ))}
+          </div>
+        ) : null}
+        {(discussionAttachments.links ?? []).length ? (
+          <ul className={styles.discussionLinkList}>
+            {(discussionAttachments.links ?? []).map((link, index) => (
+              <li key={`${link}-${index}`} className={styles.discussionLinkItem}>
+                <i className={`fa-solid fa-link ${styles.discussionLinkIcon}`} aria-hidden="true"></i>
+                <span className={styles.discussionLinkText}>{link}</span>
+                <button
+                  type="button"
+                  className={styles.discussionRemoveLink}
+                  onClick={() => handleDiscussionLinkRemove(index)}
+                >
+                  <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        {isAddingDiscussionLink ? (
+          <div className={styles.discussionLinkInputRow}>
+            <input
+              type="url"
+              value={discussionLinkDraft}
+              onChange={(event) => setDiscussionLinkDraft(event.target.value)}
+              placeholder="https://"
+            />
+            <div className={styles.discussionLinkActions}>
+              <button type="button" className={styles.discussionLinkCancel} onClick={handleDiscussionLinkToggle}>Cancelar</button>
+              <button type="button" className={styles.discussionLinkConfirm} onClick={handleDiscussionLinkConfirm} disabled={!discussionLinkDraft.trim()}>Añadir</button>
+            </div>
+          </div>
+        ) : null}
+        {discussionError ? (
+          <p className={styles.discussionError}>Añade al menos una evidencia multimedia o enlace.</p>
+        ) : null}
+      </div>
+    </div>
+  );
 
   const isDiscussionMode = resolvedAllowDiscussion && conversationMode === "discursion";
   const hasDiscussionEvidence = useMemo(() => {
@@ -1307,6 +1330,56 @@ useLayoutEffect(() => {
       }
     : {};
 
+  const conversationHeader = (
+    <FeedDetailConversationHeader
+      styles={styles}
+      allowDiscussion={resolvedAllowDiscussion}
+      isDiscussionMode={isDiscussionMode}
+      commentOrder={commentOrder}
+      onConversationModeToggle={handleConversationModeToggle}
+      onCommentOrderChange={handleCommentOrderChange}
+    />
+  );
+
+  const renderMiniHeader = (targetPost, options = {}) => (
+    <FeedDetailMiniPostSection
+      styles={styles}
+      post={targetPost ?? currentPost ?? resolvedPost}
+      pageLabel={options.pageLabel ?? null}
+      showActions={options.showActions ?? mergedContentComponentProps?.showActions}
+      entryIndex={options.entryIndex ?? 0}
+      hideTimestampDivider={options.hideTimestampDivider ?? false}
+      showReputation={options.resolvedShowReputationRow ?? resolvedShowReputation}
+      onOpenProfile={resolvedOpenProfile}
+      onMediaSelect={onMediaSelect}
+      buildInlineMediaItems={buildInlineMediaItems}
+      isCompact={isCompact}
+      discussionShortcutProps={discussionShortcutProps}
+      mergedContentComponentProps={mergedContentComponentProps}
+      handleOpenReplyModal={handleOpenReplyModal}
+    />
+  );
+
+  const commentComposer = (
+    <FeedDetailCommentComposer
+      styles={styles}
+      currentUserAvatarUrl={CURRENT_USER_AVATAR_URL}
+      currentUserInitials={CURRENT_USER_INITIALS}
+      inlineComposerRef={inlineComposerRef}
+      inlineCommentValue={inlineCommentValue}
+      setInlineCommentValue={setInlineCommentValue}
+      composerPlaceholder={composerPlaceholder}
+      composerAriaLabel={composerAriaLabel}
+      resolvedAllowDiscussion={resolvedAllowDiscussion}
+      isDiscussionMode={isDiscussionMode}
+      renderDiscussionToolbar={renderDiscussionToolbar}
+      resolvedCommentComposerExtras={resolvedCommentComposerExtras}
+      isComposerSubmitDisabled={isComposerSubmitDisabled}
+      handleInlineCommentSubmit={handleInlineCommentSubmit}
+      composerSubmitLabel={composerSubmitLabel}
+    />
+  );
+
   const postThreadContextValue = {
     selectedCommentId,
     selectedComment,
@@ -1321,374 +1394,6 @@ useLayoutEffect(() => {
     onReplyDislike: (commentId, replyId) =>
       toggleReplyReaction(commentId, replyId, "dislike"),
     renderReactionButtons,
-  };
-
-  const renderConversationHeader = () => (
-    <div className={styles.commentsHeader}>
-      <div className={styles.commentTitleGroup}>
-        {resolvedAllowDiscussion ? (
-          <button
-            type="button"
-            className={`${styles.commentModeToggle} ${
-              isDiscussionMode ? styles.commentModeToggleActive : ""
-            }`.trim()}
-            onClick={handleConversationModeToggle}
-          >
-            <i
-              className={`fa-solid ${
-                isDiscussionMode ? "fa-pen-nib" : "fa-comments"
-              } ${styles.commentModeToggleIcon}`}
-              aria-hidden="true"
-            ></i>
-            <span className={styles.commentModeLabel}>
-              {isDiscussionMode ? "Aportaciones" : "Comentarios"}
-            </span>
-          </button>
-        ) : (
-          <span className={styles.commentModeLabel}>Comentarios</span>
-        )}
-      </div>
-      <div className={styles.commentsHeaderActions}>
-        <TabsNav
-          tabs={COMMENT_ORDER_TABS}
-          activeTab={commentOrder}
-          onTabChange={handleCommentOrderChange}
-          ariaLabel="Ordenar comentarios"
-          className={`${styles.commentsTabs} ${styles.commentModeTabs}`.trim()}
-        />
-      </div>
-    </div>
-  );
-
-    const renderMiniHeader = (targetPost, options = {}) => {
-    const p = targetPost ?? currentPost ?? resolvedPost;
-    if (!p) return null;
-
-    const {
-      pageLabel = null,
-      showActions = resolvedContentComponentProps?.showActions,
-      entryIndex = 0,
-      hideTimestampDivider = false,
-      resolvedShowReputationRow = resolvedShowReputation,
-    } = options;
-    const displayName = p.displayName ?? p.author?.displayName ?? "";
-    const handle = p.handle ?? p.author?.handle ?? "";
-    const normalizedHandle = handle ? (handle.startsWith("@") ? handle : `@${handle}`) : "";
-    const avatarUrl = p.avatarUrl ?? p.avatar ?? p.author?.avatarUrl ?? p.author?.avatar ?? "";
-    const initials = (displayName || handle || "??").replace("@", "").slice(0, 2).toUpperCase();
-    const timestampLabel = formatAbsoluteTime(p.postedAt);
-    const mediaItems = buildInlineMediaItems(p, entryIndex);
-    const totalPages = Array.isArray(p.pages) ? p.pages.length + 1 : 0;
-    const shouldShowReputation = resolvedShowReputationRow && !p?.isPage;
-    const reputationState = shouldShowReputation ? getReputationState(p) : null;
-    const reputationToneClass = reputationState
-      ? styles[`miniPostReputation${reputationState.status.replace("-", "")}`]
-      : "";
-    const reputationIconClassName = reputationState
-      ? [
-          reputationState.icon,
-          styles.miniPostReputationIcon,
-          reputationToneClass,
-        ]
-          .filter(Boolean)
-          .join(" ")
-      : "";
-    const reputationLabelClassName = reputationState
-      ? [styles.miniPostReputationLabel, reputationToneClass].filter(Boolean).join(" ")
-      : "";
-
-    return (
-      <section className={styles.miniPostBlock} aria-label="Contenido del post">
-        <div className={styles.miniPostHeaderRow}>
-          <button
-            type="button"
-            className={styles.miniPostAvatarButton}
-            onClick={(e) => {
-              e.stopPropagation();
-              resolvedOpenProfile?.(p);
-            }}
-            aria-label={`Abrir perfil de ${displayName || handle || "la cuenta"}`}
-          >
-            {avatarUrl ? (
-              <img src={avatarUrl} alt="" className={styles.miniPostAvatar} />
-            ) : (
-              <span className={styles.miniPostAvatarFallback} aria-hidden="true">
-                {initials}
-              </span>
-            )}
-          </button>
-
-          <div className={styles.miniPostIdentity}>
-            <div className={styles.miniPostTopRow}>
-              <div className={styles.miniPostDisplayName}>{displayName}</div>
-              {normalizedHandle ? (
-                <div className={styles.miniPostHandle}>{normalizedHandle}</div>
-              ) : null}
-            </div>
-            <div className={styles.miniPostBottomRow}>
-              {shouldShowReputation && reputationState ? (
-                <div className={styles.miniPostReputationRow}>
-                  <i className={reputationIconClassName} aria-hidden="true"></i>
-                  <span className={reputationLabelClassName}>{reputationState.label}</span>
-                </div>
-              ) : null}
-              {pageLabel ? <span className={styles.miniPostPageCount}>{pageLabel}</span> : null}
-              {!pageLabel && totalPages > 1 ? (
-                <span className={styles.miniPostPageCount}>{totalPages} páginas</span>
-              ) : null}
-            </div>
-          </div>
-        </div>
-
-        {/* ✅ CLAVE: texto debajo de avatar+nombre+handle, sin sangría */}
-        {p.text ? <p className={styles.miniPostText}>{p.text}</p> : null}
-        {mediaItems.length ? renderMiniMediaGrid(mediaItems) : null}
-        {timestampLabel ? (
-          <div
-            className={[
-              styles.miniPostTimestampInline,
-              hideTimestampDivider ? styles.miniPostTimestampInlineNoDivider : "",
-            ]
-              .filter(Boolean)
-              .join(" ")}
-          >
-            <time dateTime={p.postedAt}>{timestampLabel}</time>
-          </div>
-        ) : null}
-         {/* ✅ PostActions en mini panel (solo si están habilitadas) */}
-        {showActions ? (
-          <div className={styles.miniPostActionsRow}>
-            <FeedItemActions
-              item={p}
-              actionItems={buildFeedItemActions("post")}
-              stats={p.stats}
-              onReply={handleOpenReplyModal}
-              layout={mergedContentComponentProps?.contentActionsLayout ?? "horizontal"}
-              replyActive={false}
-              showSave={true}
-              {...discussionShortcutProps}
-            />
-          </div>
-        ) : null}
-
-      </section>
-    );
-  };
-
-  const renderMiniMediaGrid = (mediaItems) => {
-    if (!mediaItems?.length) return null;
-
-    if (mediaItems.length === 1) {
-      const item = mediaItems[0];
-      return (
-        <div
-          className={styles.miniPostMedia}
-          style={
-            item.aspectRatio ? { "--media-aspect-ratio": item.aspectRatio } : undefined
-          }
-        >
-          {item.type === "video" ? (
-            <div className={styles.miniPostMediaSingle}>
-              <FeedVideoPlayer
-                source={item.url}
-                poster={item.poster}
-                alt={item.alt || "Video de la publicación"}
-                objectFit={item.objectFit}
-                onExpand={() =>
-                  onMediaSelect?.({ mediaId: item.id ?? null, mediaUrl: item.url ?? null })
-                }
-                variant="inline"
-                controlsVariant={isCompact ? "label" : "full"}
-              />
-            </div>
-          ) : (
-            <button
-              type="button"
-              className={`${styles.miniPostMediaButton} ${styles.miniPostMediaSingle}`.trim()}
-              onClick={() =>
-                onMediaSelect?.({ mediaId: item.id ?? null, mediaUrl: item.url ?? null })
-              }
-              aria-label="Abrir imagen ampliada"
-            >
-              <img
-                src={item.url}
-                alt={item.alt || "Contenido visual de la publicación"}
-                style={item.objectFit ? { objectFit: item.objectFit } : undefined}
-              />
-            </button>
-          )}
-        </div>
-      );
-    }
-
-    const mediaGridClassName = [
-      styles.miniPostMediaGrid,
-      styles[`miniMediaGridCount${Math.min(mediaItems.length, 4)}`],
-    ]
-      .filter(Boolean)
-      .join(" ");
-
-    return (
-      <div className={styles.miniPostMedia}>
-        <div className={mediaGridClassName}>
-          {mediaItems.slice(0, 4).map((item) => (
-            <div key={item.id ?? item.url} className={styles.miniPostMediaItem}>
-              {item.type === "video" ? (
-                <FeedVideoPlayer
-                  source={item.url}
-                  poster={item.poster}
-                  alt={item.alt || "Video de la publicación"}
-                  objectFit={item.objectFit}
-                  onExpand={() =>
-                    onMediaSelect?.({ mediaId: item.id ?? null, mediaUrl: item.url ?? null })
-                  }
-                  variant="inline"
-                  controlsVariant={isCompact ? "label" : "full"}
-                />
-              ) : (
-                <button
-                  type="button"
-                  className={styles.miniPostMediaButton}
-                  onClick={() =>
-                    onMediaSelect?.({ mediaId: item.id ?? null, mediaUrl: item.url ?? null })
-                  }
-                  aria-label="Abrir imagen ampliada"
-                >
-                  <img
-                    src={item.url}
-                    alt={item.alt || "Contenido visual de la publicación"}
-                    style={item.objectFit ? { objectFit: item.objectFit } : undefined}
-                  />
-                </button>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  };
-
-  const renderDiscussionToolbar = () => (
-    <div className={styles.discussionToolbar}>
-      <div className={styles.discussionToolbarActions}>
-        <label className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}>
-          <input
-            className={styles.hiddenInput}
-            type="file"
-            accept="image/*,video/*"
-            multiple
-            onChange={handleDiscussionFilesSelected}
-          />
-          <i className="fa-regular fa-image" aria-hidden="true"></i>
-          <span className="sr-only">Adjuntar multimedia</span>
-        </label>
-        <button
-          type="button"
-          className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
-          onClick={handleDiscussionLinkToggle}
-          aria-pressed={isAddingDiscussionLink}
-        >
-          <i className="fa-solid fa-link" aria-hidden="true"></i>
-          <span className="sr-only">Añadir enlace</span>
-        </button>
-        {isDiscussionMode ? (
-          <div className={styles.discussionToggleGroup}>
-            {DISCUSSION_INTENT_OPTIONS.map((option) => {
-              const isActive = option.id === discussionIntent;
-              return (
-                <button
-                  key={option.id}
-                  type="button"
-                  className={`${styles.discussionSwitchButton} ${
-                    isActive ? styles.discussionSwitchButtonActive : ""
-                  }`.trim()}
-                  onClick={() => setDiscussionIntent(option.id)}
-                >
-                  <i className={option.icon} aria-hidden="true"></i>
-                  <span
-                    className={
-                      useMiniPostHeader
-                        ? styles.discussionSwitchLabelSrOnly
-                        : styles.discussionSwitchLabel
-                    }
-                  >
-                    {option.label}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        ) : null}
-      </div>
-    </div>
-  );
-
-  const renderCommentComposer = () => {
-    const composerClassName = [
-      styles.commentComposer,
-      isComposerFocused ? styles.commentComposerFocused : "",
-      isCompact && isDiscussionMode ? styles.commentComposerCompactDiscussion : "",
-    ]
-      .filter(Boolean)
-      .join(" ");
-
-    return (
-      <section
-        ref={commentComposerRef}
-        className={composerClassName}
-        aria-label="Compositor de comentarios"
-      >
-      <div className={styles.commentComposerBody}>
-        <div className={styles.commentComposerAvatar}>
-          {CURRENT_USER_AVATAR_URL ? (
-            <img src={CURRENT_USER_AVATAR_URL} alt="Avatar del autor" className={styles.commentComposerAvatarImage} />
-          ) : (
-            <span aria-hidden="true">{CURRENT_USER_INITIALS}</span>
-          )}
-        </div>
-        <div className={styles.commentComposerFields}>
-          <div className={styles.commentComposerField}>
-            <textarea
-              ref={inlineComposerRef}
-              className={styles.commentComposerTextarea}
-              placeholder={composerPlaceholder}
-              aria-label={composerAriaLabel}
-              value={inlineCommentValue}
-               onChange={(event) => {
-                setInlineCommentValue(event.target.value);
-                const el = event.target;
-                el.style.height = "auto";
-                el.style.height = `${el.scrollHeight}px`;
-              }}
-              onFocus={() => setIsComposerFocused(true)}
-              onBlur={() => setIsComposerFocused(false)}
-              rows={1}
-            ></textarea>
-          </div>
-        </div>
-      </div>
-      <div className={styles.commentComposerFooter}>
-        <div className={styles.commentComposerActions}>
-          {resolvedAllowDiscussion && isDiscussionMode ? renderDiscussionToolbar() : null}
-          {resolvedCommentComposerExtras
-            ? typeof resolvedCommentComposerExtras === "function"
-              ? resolvedCommentComposerExtras()
-              : resolvedCommentComposerExtras
-            : null}
-          <button
-            type="button"
-            className={`${styles.commentSubmitButton} ${
-              isComposerSubmitDisabled ? styles.commentSubmitButtonDisabled : ""
-            }`.trim()}
-            onClick={(event) => handleInlineCommentSubmit(event)}
-            disabled={isComposerSubmitDisabled}
-          >
-            {composerSubmitLabel}
-          </button>
-        </div>
-      </div>
-      </section>
-    );
   };
 
   const focusInlineComposer = () => {
@@ -1785,8 +1490,8 @@ useLayoutEffect(() => {
           ) : null
         }
         hideConversation={resolvedHideConversation}
-        conversationHeader={renderConversationHeader()}
-        commentComposer={renderCommentComposer()}
+        conversationHeader={conversationHeader}
+        commentComposer={commentComposer}
         preparedComments={preparedComments}
         commentThreadVisibilityProps={commentThreadVisibilityProps}
         threadNotice={threadNotice}

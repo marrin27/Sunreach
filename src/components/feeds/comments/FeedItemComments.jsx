@@ -1,47 +1,22 @@
 import { useEffect, useMemo, useRef } from "react";
 import { usePostProfileAction } from "../../../shared/contexts/PostProfileContext";
 import { PostThreadProvider, usePostThread } from "../../../shared/contexts/PostThreadContext";
-import { getLinkPreviewData } from "../../../shared/utils/links";
-
 import ContextNoticeBar from "../../ContextNoticeBar";
 import FeedItemCommentComposer from "./FeedItemCommentComposer";
 import FeedItemCommentThread from "./FeedItemCommentThread";
 import FeedItemCommentToolbar from "./FeedItemCommentToolbar";
+import CommentAvatar from "./parts/CommentAvatar";
+import { renderCommentLink, renderCommentMedia, renderCommentMeta } from "./shared/commentRenderers";
 import { useFeedItemComments } from "./hooks/useFeedItemComments";
 import {
-  buildAvatarPlaceholder,
   combineClassNames,
-  formatMention,
   getScrollParent,
   mapCommentMediaItems,
   parseMarginOffsets,
-  resolveAvatarInitials,
   resolveProfileForEntry,
 } from "./hooks/threadUtils";
 
 import styles from "./FeedItemComments.module.css";
-
-function CommentAvatar({ avatarUrl, initials, displayName, handle, className = "" }) {
-  const resolvedInitials = resolveAvatarInitials(initials, displayName, handle);
-  const effectiveAvatarUrl = avatarUrl || buildAvatarPlaceholder(handle, resolvedInitials);
-
-  if (effectiveAvatarUrl) {
-    return (
-      <img
-        src={effectiveAvatarUrl}
-        alt={`Avatar de ${displayName ?? handle ?? "la cuenta"}`}
-        className={combineClassNames(styles.commentAvatarImage, className)}
-        loading="lazy"
-      />
-    );
-  }
-
-  return (
-    <span className={combineClassNames(styles.commentAvatarInitials, className)} aria-hidden="true">
-      {resolvedInitials}
-    </span>
-  );
-}
 
 function FeedItemCommentsContent({
   comments = [],
@@ -259,101 +234,6 @@ function FeedItemCommentsContent({
     );
   }
 
-  const renderMedia = (mediaItems = []) => {
-    if (!mediaItems.length) return null;
-    if (mediaItems.length === 1) {
-      const item = mediaItems[0];
-      return (
-        <div className={styles.commentMedia} data-count="1">
-          <figure
-            className={combineClassNames(styles.commentMediaItem, styles.commentMediaSingle)}
-            style={item.aspectRatio ? { "--media-aspect-ratio": item.aspectRatio } : undefined}
-          >
-            {item.type === "video" ? (
-              <video src={item.url} className={styles.commentMediaVisual} controls playsInline muted></video>
-            ) : (
-              <img src={item.url} alt={item.alt ?? "Contenido relacionado con el comentario"} className={styles.commentMediaVisual} loading="lazy" />
-            )}
-          </figure>
-        </div>
-      );
-    }
-
-    return (
-      <div className={styles.commentMedia} data-count={mediaItems.length}>
-        <div className={combineClassNames(styles.commentMediaGrid, mediaItems.length === 3 ? styles.commentMediaGridThree : "")} data-count={mediaItems.length}>
-          {mediaItems.map((item) => (
-            <figure key={item.id ?? item.url} className={styles.commentMediaItem}>
-              {item.type === "video" ? (
-                <video src={item.url} className={styles.commentMediaVisual} controls playsInline muted></video>
-              ) : (
-                <img src={item.url} alt={item.alt ?? "Contenido relacionado con el comentario"} className={styles.commentMediaVisual} loading="lazy" />
-              )}
-            </figure>
-          ))}
-        </div>
-      </div>
-    );
-  };
-
-  const renderLink = (comment, mediaItems = []) => {
-    if (!comment || mediaItems.length) return null;
-    const links = Array.isArray(comment.attachments?.links) ? comment.attachments.links : [];
-    const preview = getLinkPreviewData(links[0]);
-    if (!preview) return null;
-
-    return (
-      <a className={styles.commentLinkPreview} href={preview.url} target="_blank" rel="noopener noreferrer" onClick={(event) => event.stopPropagation()}>
-        {preview.image ? (
-          <span className={styles.commentLinkMedia}>
-            <img src={preview.image} alt={preview.imageAlt || preview.title} loading="lazy" />
-          </span>
-        ) : null}
-        <span className={styles.commentLinkContent}>
-          <span className={styles.commentLinkDomain}>{preview.siteName}</span>
-          <span className={styles.commentLinkTitle}>{preview.title}</span>
-          {preview.description ? <span className={styles.commentLinkDescription}>{preview.description}</span> : null}
-        </span>
-      </a>
-    );
-  };
-
-  const renderMeta = (comment, commentProfile = resolveProfileForEntry(comment)) => {
-    const resolvedHandle = commentProfile?.handle || comment.handle || formatMention(comment.handle, comment.displayName);
-    const resolvedTime = comment.relativeTime || comment.time;
-
-    return (
-      <div className={styles.commentMeta}>
-        <button
-          type="button"
-          className={styles.commentDisplayNameButton}
-          onClick={(event) => {
-            event.stopPropagation();
-            resolvedOpenProfile?.(commentProfile ?? comment);
-          }}
-          aria-label={`Abrir perfil de ${commentProfile?.displayName ?? comment.displayName}`}
-        >
-          <span className={styles.commentDisplayName}>{commentProfile?.displayName ?? comment.displayName}</span>
-          {comment.authorForumRole ? <span className={styles.commentRoleBadge}>{comment.authorForumRole}</span> : null}
-        </button>
-        {comment.isVerified ? <i className={`fa-solid fa-circle-check ${styles.commentVerifiedIcon}`} aria-label="Cuenta verificada"></i> : null}
-        <button
-          type="button"
-          className={styles.commentHandleButton}
-          onClick={(event) => {
-            event.stopPropagation();
-            resolvedOpenProfile?.(commentProfile ?? comment);
-          }}
-          aria-label={`Abrir perfil de ${commentProfile?.displayName ?? comment.displayName}`}
-        >
-          <span className={styles.commentHandle}>{resolvedHandle}</span>
-        </button>
-        <span aria-hidden="true">·</span>
-        <span className={styles.commentTime}>{resolvedTime}</span>
-      </div>
-    );
-  };
-
   const getReplyReaction = (commentId, reply) =>
     replyReactions[commentId]?.[reply.id] ?? {
       likes: reply.likes ?? 0,
@@ -424,10 +304,10 @@ function FeedItemCommentsContent({
                     />
                   </button>
                   <div className={styles.commentBody}>
-                    {renderMeta(comment, commentProfile)}
+                    {renderCommentMeta(comment, resolvedOpenProfile)}
                     <p className={styles.commentText}>{comment.text}</p>
-                    {renderMedia(mediaItems)}
-                    {renderLink(comment, mediaItems)}
+                    {renderCommentMedia(mediaItems)}
+                    {renderCommentLink(comment, mediaItems)}
                     <div className={styles.commentFooter}>
                       <FeedItemCommentToolbar
                         comment={comment}
@@ -487,9 +367,9 @@ function FeedItemCommentsContent({
                     threadSentinelRef={threadSentinelRef}
                     onOpenProfile={resolvedOpenProfile}
                     renderAvatar={(avatarProps) => <CommentAvatar {...avatarProps} />}
-                    renderMeta={renderMeta}
-                    renderMedia={renderMedia}
-                    renderLink={renderLink}
+                    renderMeta={(entry) => renderCommentMeta(entry, resolvedOpenProfile)}
+                    renderMedia={renderCommentMedia}
+                    renderLink={renderCommentLink}
                     renderReplyActions={renderReplyActions}
                     replyDrafts={replyDrafts}
                     onReplyDraftChange={handleReplyDraftChange}
