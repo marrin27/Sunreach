@@ -1,7 +1,60 @@
-.commentInlineThread { margin-left:36px; margin-top:var(--thread-notice-gap, 0px); padding-left:8px; border-left:2px solid rgba(15,23,42,.08); display:flex; flex-direction:column; gap:10px; }
-.threadSentinel { height:4px; margin-top:4px; }
-.commentReplyList { display:flex; flex-direction:column; gap:8px; margin:0; padding:0; list-style:none; }
-.commentReplyListItem { display:flex; }
-.commentReplyItem { width:100%; display:flex; align-items:flex-start; gap:12px; padding:10px 12px; }
-.commentReplyBody { display:flex; flex:1; flex-direction:column; gap:6px; width:100%; }
-.commentReplyAvatar { width:40px; height:40px; }
+.commentInlineThread {
+  margin-left: 36px;
+  margin-top: var(--thread-notice-gap, 0px);
+  padding-left: 8px;
+  border-left: 2px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.threadSentinel {
+  height: 4px;
+  margin-top: 4px;
+}
+
+.commentReplyList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.commentReplyListItem {
+  display: flex;
+}
+
+.commentReplyItem {
+  composes: commentItem from "../FeedItemComments.module.css";
+  width: 100%;
+  padding: 10px 12px;
+}
+
+.commentReplyAvatar {
+  composes: commentAvatar from "../FeedItemComments.module.css";
+  width: var(--comment-avatar-size);
+  height: var(--comment-avatar-size);
+}
+
+.commentReplyAvatarButton {
+  composes: commentAvatarButton from "../FeedItemComments.module.css";
+}
+
+.commentReplyBody {
+  composes: commentBody from "../FeedItemComments.module.css";
+  width: 100%;
+}
+
+.commentReplyText {
+  composes: commentText from "../FeedItemComments.module.css";
+}
+
+.commentReplyFooter {
+  composes: commentFooter from "../FeedItemComments.module.css";
+}
+
+.commentReplyEmpty {
+  composes: commentEmpty from "../FeedItemComments.module.css";
+}
