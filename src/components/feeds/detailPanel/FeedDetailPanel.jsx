@@ -9,7 +9,7 @@ import { buildFeedItemActions } from "../actions/actionsFactory";
 import FeedItemCommentActionButton from "../comments/FeedItemCommentActionButton";
 import ReplyModal from "../ui/ReplyModal";
 import useModalState from "../../../shared/hooks/useModalState";
-import PostVideoPlayer from "../media/PostVideoPlayer";
+import FeedVideoPlayer from "../media/FeedVideoPlayer";
 import ContextNoticeBar from "../ui/ContextNoticeBar";
 import { useFeedback } from "../../../shared/contexts/FeedbackContext";
 import { PostProfileProvider, usePostProfileAction } from "../../../shared/contexts/PostProfileContext";
@@ -83,7 +83,7 @@ export function FeedDetailPanel({
   onPostUpdate,
   onEditPost,
   onOpenProfile,
-  postComponentProps = {},
+  contentComponentProps = {},
   visibilityRootRef,
   variant = "default",
   initialConversationMode = "comentarios",
@@ -120,9 +120,9 @@ export function FeedDetailPanel({
     panelProps.commentComposerExtras ?? commentComposerExtras;
   const resolvedReplyModalProps = panelProps.replyModalProps ?? replyModalProps;
   const resolvedRenderAfterPost = panelProps.renderAfterPost ?? renderAfterPost;
-  const resolvedPostComponentProps = {
-    ...postComponentProps,
-    ...(panelProps.postComponentProps ?? {}),
+  const resolvedContentComponentProps = {
+    ...contentComponentProps,
+    ...(panelProps.contentComponentProps ?? {}),
   };
 
   const isCompact = variant === "compact";
@@ -237,15 +237,15 @@ useLayoutEffect(() => {
           onOpenDiscussion: handleOpenReplyModal,
         }
       : {};
-  const mergedPostComponentProps = {
-    variant: resolvedPostComponentProps?.variant ?? (isCompact ? "compact" : "default"),
-    ...resolvedPostComponentProps,
-    postActionsProps: {
-      ...resolvedPostComponentProps?.postActionsProps,
+  const mergedContentComponentProps = {
+    variant: resolvedContentComponentProps?.variant ?? (isCompact ? "compact" : "default"),
+    ...resolvedContentComponentProps,
+    contentActionsProps: {
+      ...resolvedContentComponentProps?.contentActionsProps,
       ...discussionShortcutProps,
     },
-    showReputation: resolvedPostComponentProps?.showReputation ?? resolvedShowReputation,
-    allowDiscussion: resolvedPostComponentProps?.allowDiscussion ?? resolvedAllowDiscussion,
+    showReputation: resolvedContentComponentProps?.showReputation ?? resolvedShowReputation,
+    allowDiscussion: resolvedContentComponentProps?.allowDiscussion ?? resolvedAllowDiscussion,
   };
   
   const handleThreadNoticeVisuals = useCallback(
@@ -1365,7 +1365,7 @@ useLayoutEffect(() => {
 
     const {
       pageLabel = null,
-      showActions = resolvedPostComponentProps?.showActions,
+      showActions = resolvedContentComponentProps?.showActions,
       entryIndex = 0,
       hideTimestampDivider = false,
       resolvedShowReputationRow = resolvedShowReputation,
@@ -1462,7 +1462,7 @@ useLayoutEffect(() => {
               actionItems={buildFeedItemActions("post")}
               stats={p.stats}
               onReply={handleOpenReplyModal}
-              layout={mergedPostComponentProps?.postActionsLayout ?? "horizontal"}
+              layout={mergedContentComponentProps?.contentActionsLayout ?? "horizontal"}
               replyActive={false}
               showSave={true}
               {...discussionShortcutProps}
@@ -1488,7 +1488,7 @@ useLayoutEffect(() => {
         >
           {item.type === "video" ? (
             <div className={styles.miniPostMediaSingle}>
-              <PostVideoPlayer
+              <FeedVideoPlayer
                 source={item.url}
                 poster={item.poster}
                 alt={item.alt || "Video de la publicación"}
@@ -1533,7 +1533,7 @@ useLayoutEffect(() => {
           {mediaItems.slice(0, 4).map((item) => (
             <div key={item.id ?? item.url} className={styles.miniPostMediaItem}>
               {item.type === "video" ? (
-                <PostVideoPlayer
+                <FeedVideoPlayer
                   source={item.url}
                   poster={item.poster}
                   alt={item.alt || "Video de la publicación"}
@@ -1766,7 +1766,7 @@ useLayoutEffect(() => {
           >
           {renderMiniHeader(currentPost ?? resolvedPost, {
             pageLabel: resolvedShowPageLabel ? "Página 1" : null,
-            showActions: mergedPostComponentProps?.showActions,
+            showActions: mergedContentComponentProps?.showActions,
           })}
           </div>
 

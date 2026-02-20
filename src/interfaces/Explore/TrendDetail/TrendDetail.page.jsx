@@ -399,7 +399,7 @@ export default function TrendDetailPage({
                 showReplyButton={!isInlineComposerVisible}
                 onReply={handleFocusInlineComposer}
                 onEditPost={handleEditPost}
-                postComponentProps={{
+                contentComponentProps={{
                   onOpenReply: handleFocusInlineComposer,
                   inlineComposerRef,
                   onComposerVisibilityChange: setInlineComposerVisible,

@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import PostDetailPanel from "../types/post/PostDetailPanel";
-import PostVideoPlayer from "./PostVideoPlayer";
-import styles from "./PostMediaViewer.module.css";
+import FeedVideoPlayer from "./FeedVideoPlayer";
+import styles from "./FeedMediaViewer.module.css";
 import {
   PostProfileProvider,
   usePostProfileAction,
@@ -14,8 +13,8 @@ function normalizeIndex(index, total) {
   return normalized < 0 ? normalized + total : normalized;
 }
 
-export function PostMediaViewer({
-  post,
+export function FeedMediaViewer({
+  item,
   mediaItems = [],
   activeIndex = 0,
   totalMediaCount,
@@ -28,8 +27,9 @@ export function PostMediaViewer({
   mediaPlaybackState = {},
   onMediaPlaybackStateChange,
   onSelectMedia,
-  DetailPanelComponent = PostDetailPanel,
+  DetailPanelComponent,
   detailPanelProps = {},
+  config,
   allowNavigation = true,
   allowCommentsToggle = true,
 }) {
@@ -135,7 +135,7 @@ export function PostMediaViewer({
       return (
         <div className={styles.mediaFrame}>
           <div className={styles.mediaContent}>
-            <PostVideoPlayer
+            <FeedVideoPlayer
               key={currentItem.id || currentItem.url}
               source={currentItem.url}
               poster={currentItem.poster}
@@ -188,10 +188,10 @@ export function PostMediaViewer({
   const handleOpenProfile = (eventOrProfile, profile) => {
     if (eventOrProfile && typeof eventOrProfile.stopPropagation === "function") {
       eventOrProfile.stopPropagation();
-      resolvedOpenProfile?.(profile ?? post);
+      resolvedOpenProfile?.(profile ?? item);
       return;
     }
-    resolvedOpenProfile?.(profile ?? eventOrProfile ?? post);
+    resolvedOpenProfile?.(profile ?? eventOrProfile ?? item);
   };
 
   const handleSelectMedia = (payload) => {
@@ -256,12 +256,9 @@ export function PostMediaViewer({
     .filter(Boolean)
     .join(" ");
 
-  const DetailPanel = DetailPanelComponent ?? PostDetailPanel;
+  const DetailPanel = DetailPanelComponent ?? config?.DetailPanelComponent ?? null;
   const resolvedDetailProps = {
     ...detailPanelProps,
-    ...(DetailPanel === PostDetailPanel
-      ? { post }
-      : { opinion: detailPanelProps?.opinion ?? post?.opinionSource ?? null }),
   };
 
   return (
@@ -339,7 +336,7 @@ export function PostMediaViewer({
           <div className={styles.mediaStage}>{renderMedia()}</div>
         </div>
 
-        {showComments && (
+        {showComments && DetailPanel && (
           <aside
             className={styles.commentsColumn}
             aria-label="Detalle y comentarios de la publicación"
@@ -354,10 +351,10 @@ export function PostMediaViewer({
                   variant="compact"
                   onMediaSelect={handleSelectMedia}
                   activeMediaState={activeMediaState}
-                  postComponentProps={{
+                  contentComponentProps={{
                     showMedia: false,
                     showActions: true,
-                    postActionsLayout: "horizontal",
+                    contentActionsLayout: "horizontal",
                   }}
                 />
               </OpinionProfileProvider>
@@ -369,4 +366,4 @@ export function PostMediaViewer({
   );
 }
 
-export default PostMediaViewer;
+export default FeedMediaViewer;

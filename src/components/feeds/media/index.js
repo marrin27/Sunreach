@@ -1,2 +1,2 @@
-export { default as PostVideoPlayer } from "./PostVideoPlayer";
-export { PostMediaViewer } from "./PostMediaViewer";
+export { default as FeedVideoPlayer } from "./FeedVideoPlayer";
+export { FeedMediaViewer } from "./FeedMediaViewer";

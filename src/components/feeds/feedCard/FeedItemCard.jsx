@@ -4,8 +4,8 @@ import PostCard from "../types/post/PostCard";
 import OpinionCard from "../types/opinion/OpinionCard";
 import FeedItemActions from "../actions/FeedItemActionsBar";
 import { buildFeedItemActions } from "../actions/actionsFactory";
-import { PostMediaViewer } from "../media/PostMediaViewer";
-import PostVideoPlayer from "../media/PostVideoPlayer";
+import { FeedMediaViewer } from "../media/FeedMediaViewer";
+import FeedVideoPlayer from "../media/FeedVideoPlayer";
 import FeedItemHeader from "./parts/FeedItemHeader";
 import FeedItemLinkPreviews from "./parts/FeedItemLinkPreviews";
 import FeedItemMediaGrid from "./parts/FeedItemMediaGrid";
@@ -178,7 +178,7 @@ function BaseFeedItemCard({
           imageAriaLabel="Abrir imagen ampliada"
           getItemKey={(mediaItem, index) => mediaItem.id ?? `${feedItem.id}-media-${index}`}
           renderVideo={(mediaItem, index) => (
-            <PostVideoPlayer
+            <FeedVideoPlayer
               source={mediaItem.url}
               poster={mediaItem.poster}
               alt={mediaItem.alt || "Video"}
@@ -209,8 +209,8 @@ function BaseFeedItemCard({
       </div>
 
       {mediaViewer.isMediaViewerOpen && config.DetailPanelComponent ? (
-        <PostMediaViewer
-          post={mappedItem}
+        <FeedMediaViewer
+          item={mappedItem}
           mediaItems={normalizedMediaItems}
           activeIndex={mediaViewer.activeMediaIndex}
           totalMediaCount={normalizedMediaItems.length}
