@@ -1,7 +1,7 @@
 import FeedItemActions from "../../actions/FeedItemActionsBar";
 import { buildFeedItemActions } from "../../actions/actionsFactory";
 import FeedVideoPlayer from "../../media/FeedVideoPlayer";
-import { formatAbsoluteTime } from "../../shared/formatters";
+import { formatAbsoluteTime } from "../../../../shared/utils/date";
 import { getReputationState } from "../../../../shared/utils/reputation";
 import styles from "./FeedDetailMiniPostSection.module.css";
 

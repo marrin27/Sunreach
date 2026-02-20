@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import styles from "./FeedDetailPanel.module.css";
-import { formatRelativeTime } from "../shared/formatters";
+import { formatRelativeTime } from "../../../shared/utils/date";
 import FeedItemCommentActionButton from "../comments/parts/FeedItemCommentActionButton";
 import useModalState from "../../../shared/hooks/useModalState";
 import { useFeedback } from "../../../shared/contexts/FeedbackContext";
