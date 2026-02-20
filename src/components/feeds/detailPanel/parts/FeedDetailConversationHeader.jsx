@@ -1,0 +1,48 @@
+import { TabsNav } from "../../ui/TabsNav";
+import { COMMENT_ORDER_TABS } from "../shared/feedDetailConstants";
+
+export default function FeedDetailConversationHeader({
+  styles,
+  allowDiscussion,
+  isDiscussionMode,
+  commentOrder,
+  onConversationModeToggle,
+  onCommentOrderChange,
+}) {
+  return (
+    <div className={styles.commentsHeader}>
+      <div className={styles.commentTitleGroup}>
+        {allowDiscussion ? (
+          <button
+            type="button"
+            className={`${styles.commentModeToggle} ${
+              isDiscussionMode ? styles.commentModeToggleActive : ""
+            }`.trim()}
+            onClick={onConversationModeToggle}
+          >
+            <i
+              className={`fa-solid ${
+                isDiscussionMode ? "fa-pen-nib" : "fa-comments"
+              } ${styles.commentModeToggleIcon}`}
+              aria-hidden="true"
+            ></i>
+            <span className={styles.commentModeLabel}>
+              {isDiscussionMode ? "Aportaciones" : "Comentarios"}
+            </span>
+          </button>
+        ) : (
+          <span className={styles.commentModeLabel}>Comentarios</span>
+        )}
+      </div>
+      <div className={styles.commentsHeaderActions}>
+        <TabsNav
+          tabs={COMMENT_ORDER_TABS}
+          activeTab={commentOrder}
+          onTabChange={onCommentOrderChange}
+          ariaLabel="Ordenar comentarios"
+          className={`${styles.commentsTabs} ${styles.commentModeTabs}`.trim()}
+        />
+      </div>
+    </div>
+  );
+}

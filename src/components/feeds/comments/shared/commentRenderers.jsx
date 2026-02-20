@@ -1,0 +1,99 @@
+import { getLinkPreviewData } from "../../../../shared/utils/links";
+import { formatMention, resolveProfileForEntry, combineClassNames } from "../hooks/threadUtils";
+import styles from "../FeedItemComments.module.css";
+
+export function renderCommentMedia(mediaItems = []) {
+  if (!mediaItems.length) return null;
+  if (mediaItems.length === 1) {
+    const item = mediaItems[0];
+    return (
+      <div className={styles.commentMedia} data-count="1">
+        <figure
+          className={combineClassNames(styles.commentMediaItem, styles.commentMediaSingle)}
+          style={item.aspectRatio ? { "--media-aspect-ratio": item.aspectRatio } : undefined}
+        >
+          {item.type === "video" ? (
+            <video src={item.url} className={styles.commentMediaVisual} controls playsInline muted></video>
+          ) : (
+            <img src={item.url} alt={item.alt ?? "Contenido relacionado con el comentario"} className={styles.commentMediaVisual} loading="lazy" />
+          )}
+        </figure>
+      </div>
+    );
+  }
+
+  return (
+    <div className={styles.commentMedia} data-count={mediaItems.length}>
+      <div className={combineClassNames(styles.commentMediaGrid, mediaItems.length === 3 ? styles.commentMediaGridThree : "")} data-count={mediaItems.length}>
+        {mediaItems.map((item) => (
+          <figure key={item.id ?? item.url} className={styles.commentMediaItem}>
+            {item.type === "video" ? (
+              <video src={item.url} className={styles.commentMediaVisual} controls playsInline muted></video>
+            ) : (
+              <img src={item.url} alt={item.alt ?? "Contenido relacionado con el comentario"} className={styles.commentMediaVisual} loading="lazy" />
+            )}
+          </figure>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function renderCommentLink(comment, mediaItems = []) {
+  if (!comment || mediaItems.length) return null;
+  const links = Array.isArray(comment.attachments?.links) ? comment.attachments.links : [];
+  const preview = getLinkPreviewData(links[0]);
+  if (!preview) return null;
+
+  return (
+    <a className={styles.commentLinkPreview} href={preview.url} target="_blank" rel="noopener noreferrer" onClick={(event) => event.stopPropagation()}>
+      {preview.image ? (
+        <span className={styles.commentLinkMedia}>
+          <img src={preview.image} alt={preview.imageAlt || preview.title} loading="lazy" />
+        </span>
+      ) : null}
+      <span className={styles.commentLinkContent}>
+        <span className={styles.commentLinkDomain}>{preview.siteName}</span>
+        <span className={styles.commentLinkTitle}>{preview.title}</span>
+        {preview.description ? <span className={styles.commentLinkDescription}>{preview.description}</span> : null}
+      </span>
+    </a>
+  );
+}
+
+export function renderCommentMeta(comment, resolvedOpenProfile) {
+  const commentProfile = resolveProfileForEntry(comment);
+  const resolvedHandle = commentProfile?.handle || comment.handle || formatMention(comment.handle, comment.displayName);
+  const resolvedTime = comment.relativeTime || comment.time;
+
+  return (
+    <div className={styles.commentMeta}>
+      <button
+        type="button"
+        className={styles.commentDisplayNameButton}
+        onClick={(event) => {
+          event.stopPropagation();
+          resolvedOpenProfile?.(commentProfile ?? comment);
+        }}
+        aria-label={`Abrir perfil de ${commentProfile?.displayName ?? comment.displayName}`}
+      >
+        <span className={styles.commentDisplayName}>{commentProfile?.displayName ?? comment.displayName}</span>
+        {comment.authorForumRole ? <span className={styles.commentRoleBadge}>{comment.authorForumRole}</span> : null}
+      </button>
+      {comment.isVerified ? <i className={`fa-solid fa-circle-check ${styles.commentVerifiedIcon}`} aria-label="Cuenta verificada"></i> : null}
+      <button
+        type="button"
+        className={styles.commentHandleButton}
+        onClick={(event) => {
+          event.stopPropagation();
+          resolvedOpenProfile?.(commentProfile ?? comment);
+        }}
+        aria-label={`Abrir perfil de ${commentProfile?.displayName ?? comment.displayName}`}
+      >
+        <span className={styles.commentHandle}>{resolvedHandle}</span>
+      </button>
+      <span aria-hidden="true">·</span>
+      <span className={styles.commentTime}>{resolvedTime}</span>
+    </div>
+  );
+}

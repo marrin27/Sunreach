@@ -1,22 +1,13 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useMemo } from "react";
 
 import styles from "./OpinionDetailPanel.module.css";
 import FeedDetailPanel from "../../detailPanel/FeedDetailPanel";
 import { PostProfileProvider } from "../../../../shared/contexts/PostProfileContext";
 import { useOpinionProfileAction } from "../../../../shared/contexts/OpinionProfileContext";
 import { buildInitials } from "./OpinionDetailPanel.data";
-import { formatOpinionFormat, formatOpinionStatus } from "../../../../shared/data/opinionFormatting";
-import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../../../shared/data/profiles";
 import buildOpinionDetailConfig from "../../config/opinion.config";
-import {
-  buildPollInfoLabel,
-  getPollPercentages,
-  getPollState,
-  getPollTimeStatus,
-  getPollTotalVotes,
-  subscribeToPollState,
-  updatePollState,
-} from "../../../../shared/utils/polls";
+import { useOpinionDetailState } from "./hooks/useOpinionDetailState";
+import { buildOpinionAfterPost, buildPollOptionToggler } from "./parts/buildOpinionAfterPost";
 
 export default function OpinionDetailPanel({
   opinion,
@@ -34,12 +25,6 @@ export default function OpinionDetailPanel({
   const safeOpinion = opinion ?? {};
   const contextOpenProfile = useOpinionProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
-  const [localPositions, setLocalPositions] = useState([]);
-  const lastOpinionIdRef = useRef(null);
-  const [activeCommentFilter, setActiveCommentFilter] = useState("todos");
-  const [composerPositionId, setComposerPositionId] = useState(null);
-  const [isOtherStanceSelected, setIsOtherStanceSelected] = useState(false);
-  const [stanceDraft, setStanceDraft] = useState("");
 
   const mediaItems = useMemo(
     () => (Array.isArray(safeOpinion.media) ? safeOpinion.media.filter(Boolean) : []),
@@ -47,11 +32,6 @@ export default function OpinionDetailPanel({
   );
 
   const createdByProfile = safeOpinion.createdBy ?? {};
-  const displayName = createdByProfile.displayName ?? safeOpinion.displayName;
-  const handle = createdByProfile.handle ?? safeOpinion.handle;
-  const initials =
-    createdByProfile.initials ?? buildInitials(displayName, handle) ?? "";
-
   const normalizedMedia = mediaItems.map((item, index) => ({
     id: item.id ?? `${safeOpinion.id}-media-${index}`,
     type: item.type ?? "image",
@@ -63,64 +43,47 @@ export default function OpinionDetailPanel({
   }));
 
   const [primaryMedia, ...attachmentMedia] = normalizedMedia;
-
-  const basePositions = useMemo(() => {
-    if (!Array.isArray(safeOpinion.positions)) {
-      return [];
-    }
-
-    return safeOpinion.positions.filter((position) => position?.id && position?.label);
-  }, [safeOpinion.positions]);
-
-  const conclusions = useMemo(() => {
-    if (!Array.isArray(safeOpinion.conclusions)) {
-      return [];
-    }
-
-    return safeOpinion.conclusions.filter(Boolean);
-  }, [safeOpinion.conclusions]);
-
-  const poll = safeOpinion.poll ?? null;
-  const pollOptions = useMemo(
-    () => (Array.isArray(poll?.options) ? poll.options.filter(Boolean) : []),
-    [poll?.options]
+  const basePositions = useMemo(
+    () => (Array.isArray(safeOpinion.positions) ? safeOpinion.positions.filter((position) => position?.id && position?.label) : []),
+    [safeOpinion.positions]
   );
-  const pollState = useSyncExternalStore(
-    (callback) => subscribeToPollState(safeOpinion.id, callback),
-    () => getPollState(safeOpinion.id, pollOptions),
-    () => getPollState(safeOpinion.id, pollOptions)
-  );
-  const pollVoteState = pollState.voteState ?? {};
-  const selectedPollOptions = pollState.selectedOptions ?? [];
-  const isPoll = pollOptions.length > 0;
-  const shouldUseStanceMode = basePositions.length > 0;
-  const isAma = safeOpinion.format === "ama";
-  const opinionStatus = formatOpinionStatus({
-    status: safeOpinion.status,
-    participantCount: safeOpinion.participantCount,
-  });
-  const opinionFormatLabel = formatOpinionFormat(safeOpinion.format);
-  const specialFormatMetaLabel =
-    safeOpinion.format && safeOpinion.format !== "default" && opinionFormatLabel
-      ? `Formato: ${opinionFormatLabel}`
-      : "";
-  const isOpinionAuthor = useMemo(() => {
-    const createdHandle = normalizeProfileHandle(
-      createdByProfile.handle ?? safeOpinion.handle
-    );
-    const currentHandle = normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
-    return Boolean(createdHandle && currentHandle && createdHandle === currentHandle);
-  }, [createdByProfile.handle, safeOpinion.handle]);
+
+  const {
+    poll,
+    pollOptions,
+    selectedPollOptions,
+    displayName,
+    handle,
+    initials,
+    conclusions,
+    decorateComments,
+    displayedPositions,
+    activeCommentFilter,
+    setActiveCommentFilter,
+    composerPositionId,
+    setComposerPositionId,
+    isOtherStanceSelected,
+    setIsOtherStanceSelected,
+    stanceDraft,
+    setStanceDraft,
+    shouldUseStanceMode,
+    isPoll,
+    isAma,
+    opinionStatus,
+    specialFormatMetaLabel,
+    isOpinionAuthor,
+    isPollClosed,
+    shouldShowPollResults,
+    pollPercentages,
+    pollInfoLabel,
+  } = useOpinionDetailState({ safeOpinion, basePositions, buildInitials });
+
   const amaQuestions = useMemo(() => {
     if (!isAma) {
       return [];
     }
-    const answers = Array.isArray(safeOpinion.amaQuestions)
-      ? safeOpinion.amaQuestions
-      : [];
-    const answerLookup = new Map(
-      answers.map((question) => [question.id, question.answer ?? null])
-    );
+    const answers = Array.isArray(safeOpinion.amaQuestions) ? safeOpinion.amaQuestions : [];
+    const answerLookup = new Map(answers.map((question) => [question.id, question.answer ?? null]));
     return (safeOpinion.comments ?? []).map((comment) => ({
       id: comment.id,
       comment,
@@ -128,61 +91,14 @@ export default function OpinionDetailPanel({
     }));
   }, [isAma, safeOpinion.amaQuestions, safeOpinion.comments]);
 
-  useEffect(() => {
-    const opinionId = safeOpinion.id ?? null;
-    if (!opinionId || lastOpinionIdRef.current === opinionId) {
-      return;
-    }
-
-    setLocalPositions(basePositions);
-    setComposerPositionId(basePositions[0]?.id ?? null);
-    setActiveCommentFilter("todos");
-    setIsOtherStanceSelected(false);
-    setStanceDraft("");
-    getPollState(safeOpinion.id, pollOptions);
-    lastOpinionIdRef.current = opinionId;
-  }, [basePositions, pollOptions, safeOpinion.id]);
-
-  const displayedPositions = localPositions.length ? localPositions : basePositions;
-
-  const positionLabelMap = useMemo(
-    () => new Map(displayedPositions.map((position) => [position.id, position.label])),
-    [displayedPositions]
-  );
-  const otherStanceOption = useMemo(
-    () => ({ id: "__stance-other__", label: "Otra" }),
-    []
-  );
-  const stanceSelectOptions = useMemo(
-    () =>
-      displayedPositions.length ? [...displayedPositions, otherStanceOption] : [],
-    [displayedPositions, otherStanceOption]
-  );
-
-  const decorateComments = useMemo(() => {
-    if (!shouldUseStanceMode) {
-      return safeOpinion.comments ?? [];
-    }
-
-    const applyFilter = (entries = []) =>
-      entries
-        .filter((entry) =>
-          activeCommentFilter === "todos"
-            ? true
-            : entry.positionId === activeCommentFilter
-        )
-        .map((entry) => ({
-          ...entry,
-          positionLabel: positionLabelMap.get(entry.positionId) ?? entry.positionLabel,
-          replies: applyFilter(entry.replies ?? []),
-        }));
-
-    return applyFilter(safeOpinion.comments ?? []);
-  }, [activeCommentFilter, positionLabelMap, safeOpinion.comments, shouldUseStanceMode]);
-
   if (!opinion) {
     return null;
   }
+
+  const otherStanceOption = { id: "__stance-other__", label: "Otra" };
+  const stanceSelectOptions = displayedPositions.length
+    ? [...displayedPositions, otherStanceOption]
+    : [];
 
   const sanitizeStanceDraft = (value) =>
     value.replace(/[^\p{L}\p{N}\s]/gu, "").slice(0, 30);
@@ -195,65 +111,6 @@ export default function OpinionDetailPanel({
 
     setIsOtherStanceSelected(false);
     setComposerPositionId(nextValue);
-  };
-
-  const handleTogglePollOption = (optionId) => {
-    if (!optionId) {
-      return;
-    }
-
-    const { isClosed: isPollClosed } = getPollTimeStatus(poll?.endsAt);
-    if (isPollClosed) {
-      return;
-    }
-
-    updatePollState(
-      safeOpinion.id,
-      (currentState) => {
-        const currentSelected = currentState.selectedOptions ?? [];
-        const currentVotesState = currentState.voteState ?? {};
-        const nextVotesState = { ...currentVotesState };
-
-        if (poll?.allowMultiple) {
-          const isCurrentlySelected = currentSelected.includes(optionId);
-          const currentVotes = Number.isFinite(nextVotesState[optionId])
-            ? nextVotesState[optionId]
-            : 0;
-          nextVotesState[optionId] = isCurrentlySelected
-            ? Math.max(0, currentVotes - 1)
-            : currentVotes + 1;
-          const nextSelected = isCurrentlySelected
-            ? currentSelected.filter((id) => id !== optionId)
-            : [...currentSelected, optionId];
-          return {
-            ...currentState,
-            selectedOptions: nextSelected,
-            voteState: nextVotesState,
-          };
-        }
-
-        const previousSelection = currentSelected[0];
-        if (previousSelection && previousSelection !== optionId) {
-          const previousVotes = Number.isFinite(nextVotesState[previousSelection])
-            ? nextVotesState[previousSelection]
-            : 0;
-          nextVotesState[previousSelection] = Math.max(0, previousVotes - 1);
-        }
-        if (previousSelection !== optionId) {
-          const currentVotes = Number.isFinite(nextVotesState[optionId])
-            ? nextVotesState[optionId]
-            : 0;
-          nextVotesState[optionId] = currentVotes + 1;
-        }
-
-        return {
-          ...currentState,
-          selectedOptions: [optionId],
-          voteState: nextVotesState,
-        };
-      },
-      pollOptions
-    );
   };
 
   const renderComposerExtras = () => (
@@ -355,18 +212,6 @@ export default function OpinionDetailPanel({
     .filter(Boolean)
     .join(" ");
 
-  const { isClosed: isPollClosed } = getPollTimeStatus(poll?.endsAt);
-  const shouldShowPollResults = Boolean(
-    pollOptions.length && (isPollClosed || selectedPollOptions.length)
-  );
-  const pollPercentages = getPollPercentages(pollOptions, pollVoteState);
-  const pollTotalVotes = getPollTotalVotes(pollOptions, pollVoteState);
-  const pollInfoLabel = pollOptions.length
-    ? buildPollInfoLabel({
-        totalVotes: pollTotalVotes,
-        allowMultiple: poll?.allowMultiple,
-      })
-    : "";
   const panelTitle = isPoll
     ? "Encuesta"
     : shouldUseStanceMode
@@ -402,138 +247,30 @@ export default function OpinionDetailPanel({
     </div>
   );
 
-  const renderAfterPost =
-    isPoll
-      ? () => (
-          <div className={styles.pollPanel}>
-            <ul className={styles.pollOptions}>
-              {pollOptions.slice(0, 5).map((option) => {
-                const optionId = option.id ?? option.label;
-                const isSelected = selectedPollOptions.includes(optionId);
-                const percentage = pollPercentages[optionId] ?? 0;
-                const shouldDisable = isPollClosed;
-                return (
-                  <li key={optionId} className={styles.pollOption}>
-                    <button
-                      type="button"
-                      className={`${styles.pollOptionButton} ${
-                        isSelected ? styles.pollOptionSelected : ""
-                      }`.trim()}
-                      aria-pressed={isSelected}
-                      disabled={shouldDisable}
-                      onClick={() => handleTogglePollOption(optionId)}
-                    >
-                      {shouldShowPollResults ? (
-                        <span
-                          className={styles.pollOptionFill}
-                          aria-hidden="true"
-                          style={{ width: `${percentage}%` }}
-                        />
-                      ) : null}
-                      <span className={styles.pollOptionMarker} aria-hidden="true" />
-                      <span className={styles.pollOptionLabel}>{option.label}</span>
-                      {shouldShowPollResults ? (
-                        <span className={styles.pollOptionPercentage}>{percentage}%</span>
-                      ) : null}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        )
-      : isAma && amaQuestions.length
-      ? () => (
-          <div className={styles.amaSection}>
-            <section className={styles.opinionSection}>
-              <div className={styles.opinionSectionHeader}>
-                <h2 className={styles.opinionSectionTitle}>Preguntas y respuestas</h2>
-              </div>
-              <ul className={styles.amaList}>
-                {amaQuestions.map((question) => (
-                  <li key={question.id} className={styles.amaItem}>
-                    <div className={styles.amaQuestionRow}>
-                      <span className={styles.amaIcon} aria-hidden="true">
-                        <i className="fa-regular fa-circle-question" />
-                      </span>
-                      <p className={styles.amaQuestionText}>{question.comment.text}</p>
-                      {isOpinionAuthor ? (
-                        <button
-                          type="button"
-                          className={styles.amaReplyButton}
-                          disabled
-                          aria-label="Responder pregunta"
-                        >
-                          <i className="fa-solid fa-pen-to-square" aria-hidden="true" />
-                        </button>
-                      ) : null}
-                    </div>
-                    <div className={styles.amaAnswerRow}>
-                      <span className={styles.amaIcon} aria-hidden="true">
-                        <i className="fa-solid fa-reply" />
-                      </span>
-                      {question.answer?.text ? (
-                        <div className={styles.amaAnswerContent}>
-                          <p className={styles.amaAnswerText}>{question.answer.text}</p>
-                        </div>
-                      ) : (
-                        <p className={styles.amaAnswerPending}>Sin respuesta todavía.</p>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </div>
-        )
-      : displayedPositions.length || conclusions.length
-      ? () => (
-          <div className={styles.opinionExtras}>
-            <section className={styles.opinionSection}>
-              <div className={styles.opinionSectionHeader}>
-                <h2 className={styles.opinionSectionTitle}>Posturas</h2>
-              </div>
-              <div className={styles.opinionPositions}>
-                <button
-                  type="button"
-                  className={`${styles.opinionPositionButton} ${
-                    activeCommentFilter === "todos" ? styles.opinionPositionButtonActive : ""
-                  }`.trim()}
-                  onClick={() => setActiveCommentFilter("todos")}
-                >
-                  <span className={styles.opinionPositionLabel}>Todos</span>
-                </button>
-                {displayedPositions.map((position) => {
-                  const isActive = position.id === activeCommentFilter;
-                  return (
-                    <button
-                      key={position.id}
-                      type="button"
-                      className={`${styles.opinionPositionButton} ${
-                        isActive ? styles.opinionPositionButtonActive : ""
-                      }`.trim()}
-                      onClick={() => setActiveCommentFilter(position.id)}
-                    >
-                      <span className={styles.opinionPositionLabel}>{position.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
+  const handleTogglePollOption = buildPollOptionToggler({
+    poll,
+    safeOpinion,
+    pollOptions,
+  });
 
-            {conclusions.length ? (
-              <section className={styles.opinionSection}>
-                <h2 className={styles.opinionSectionTitle}>Conclusiones</h2>
-                <ul className={styles.opinionConclusionList}>
-                  {conclusions.map((item, index) => (
-                    <li key={`${opinion.id}-conclusion-${index}`}>{item}</li>
-                  ))}
-                </ul>
-              </section>
-            ) : null}
-          </div>
-        )
-      : null;
+  const renderAfterPost = buildOpinionAfterPost({
+    isPoll,
+    styles,
+    pollOptions,
+    selectedPollOptions,
+    shouldShowPollResults,
+    pollPercentages,
+    isPollClosed,
+    onTogglePollOption: handleTogglePollOption,
+    isAma,
+    amaQuestions,
+    isOpinionAuthor,
+    displayedPositions,
+    conclusions,
+    activeCommentFilter,
+    setActiveCommentFilter,
+    opinion,
+  });
 
   const detailConfig = buildOpinionDetailConfig({
     panelTitle,

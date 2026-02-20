@@ -1,0 +1,138 @@
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../../../../shared/data/profiles";
+import { formatOpinionFormat, formatOpinionStatus } from "../../../../../shared/data/opinionFormatting";
+import {
+  buildPollInfoLabel,
+  getPollPercentages,
+  getPollState,
+  getPollTimeStatus,
+  getPollTotalVotes,
+  subscribeToPollState,
+} from "../../../../../shared/utils/polls";
+
+export function useOpinionDetailState({ safeOpinion, basePositions, buildInitials }) {
+  const [localPositions, setLocalPositions] = useState([]);
+  const lastOpinionIdRef = useRef(null);
+  const [activeCommentFilter, setActiveCommentFilter] = useState("todos");
+  const [composerPositionId, setComposerPositionId] = useState(null);
+  const [isOtherStanceSelected, setIsOtherStanceSelected] = useState(false);
+  const [stanceDraft, setStanceDraft] = useState("");
+
+  const createdByProfile = safeOpinion.createdBy ?? {};
+  const displayName = createdByProfile.displayName ?? safeOpinion.displayName;
+  const handle = createdByProfile.handle ?? safeOpinion.handle;
+  const initials = createdByProfile.initials ?? buildInitials(displayName, handle) ?? "";
+
+  const conclusions = useMemo(
+    () => (Array.isArray(safeOpinion.conclusions) ? safeOpinion.conclusions.filter(Boolean) : []),
+    [safeOpinion.conclusions]
+  );
+
+  const poll = safeOpinion.poll ?? null;
+  const pollOptions = useMemo(
+    () => (Array.isArray(poll?.options) ? poll.options.filter(Boolean) : []),
+    [poll?.options]
+  );
+
+  const pollState = useSyncExternalStore(
+    (callback) => subscribeToPollState(safeOpinion.id, callback),
+    () => getPollState(safeOpinion.id, pollOptions),
+    () => getPollState(safeOpinion.id, pollOptions)
+  );
+
+  useEffect(() => {
+    const opinionId = safeOpinion.id ?? null;
+    if (!opinionId || lastOpinionIdRef.current === opinionId) {
+      return;
+    }
+
+    setLocalPositions(basePositions);
+    setComposerPositionId(basePositions[0]?.id ?? null);
+    setActiveCommentFilter("todos");
+    setIsOtherStanceSelected(false);
+    setStanceDraft("");
+    getPollState(safeOpinion.id, pollOptions);
+    lastOpinionIdRef.current = opinionId;
+  }, [basePositions, pollOptions, safeOpinion.id]);
+
+  const displayedPositions = localPositions.length ? localPositions : basePositions;
+  const positionLabelMap = useMemo(
+    () => new Map(displayedPositions.map((position) => [position.id, position.label])),
+    [displayedPositions]
+  );
+
+  const decorateComments = useMemo(() => {
+    const shouldUseStanceMode = basePositions.length > 0;
+    if (!shouldUseStanceMode) return safeOpinion.comments ?? [];
+
+    const applyFilter = (entries = []) =>
+      entries
+        .filter((entry) => (activeCommentFilter === "todos" ? true : entry.positionId === activeCommentFilter))
+        .map((entry) => ({
+          ...entry,
+          positionLabel: positionLabelMap.get(entry.positionId) ?? entry.positionLabel,
+          replies: applyFilter(entry.replies ?? []),
+        }));
+
+    return applyFilter(safeOpinion.comments ?? []);
+  }, [activeCommentFilter, basePositions.length, positionLabelMap, safeOpinion.comments]);
+
+  const isPoll = pollOptions.length > 0;
+  const shouldUseStanceMode = basePositions.length > 0;
+  const isAma = safeOpinion.format === "ama";
+  const opinionStatus = formatOpinionStatus({
+    status: safeOpinion.status,
+    participantCount: safeOpinion.participantCount,
+  });
+  const opinionFormatLabel = formatOpinionFormat(safeOpinion.format);
+  const specialFormatMetaLabel =
+    safeOpinion.format && safeOpinion.format !== "default" && opinionFormatLabel
+      ? `Formato: ${opinionFormatLabel}`
+      : "";
+  const isOpinionAuthor = useMemo(() => {
+    const createdHandle = normalizeProfileHandle(createdByProfile.handle ?? safeOpinion.handle);
+    const currentHandle = normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
+    return Boolean(createdHandle && currentHandle && createdHandle === currentHandle);
+  }, [createdByProfile.handle, safeOpinion.handle]);
+
+  const pollVoteState = pollState.voteState ?? {};
+  const selectedPollOptions = pollState.selectedOptions ?? [];
+  const { isClosed: isPollClosed } = getPollTimeStatus(poll?.endsAt);
+  const shouldShowPollResults = Boolean(pollOptions.length && (isPollClosed || selectedPollOptions.length));
+  const pollPercentages = getPollPercentages(pollOptions, pollVoteState);
+  const pollTotalVotes = getPollTotalVotes(pollOptions, pollVoteState);
+  const pollInfoLabel = pollOptions.length
+    ? buildPollInfoLabel({ totalVotes: pollTotalVotes, allowMultiple: poll?.allowMultiple })
+    : "";
+
+  return {
+    poll,
+    pollOptions,
+    pollVoteState,
+    selectedPollOptions,
+    displayName,
+    handle,
+    initials,
+    conclusions,
+    decorateComments,
+    displayedPositions,
+    activeCommentFilter,
+    setActiveCommentFilter,
+    composerPositionId,
+    setComposerPositionId,
+    isOtherStanceSelected,
+    setIsOtherStanceSelected,
+    stanceDraft,
+    setStanceDraft,
+    shouldUseStanceMode,
+    isPoll,
+    isAma,
+    opinionStatus,
+    specialFormatMetaLabel,
+    isOpinionAuthor,
+    isPollClosed,
+    shouldShowPollResults,
+    pollPercentages,
+    pollInfoLabel,
+  };
+}
