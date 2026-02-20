@@ -1,5 +1,6 @@
+import styles from "./FeedDetailCommentComposer.module.css";
+
 export default function FeedDetailCommentComposer({
-  styles,
   currentUserAvatarUrl,
   currentUserInitials,
   inlineComposerRef,

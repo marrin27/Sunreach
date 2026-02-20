@@ -1,7 +1,7 @@
 import FeedItemComments from "../../comments/FeedItemComments";
+import styles from "./FeedDetailBody.module.css";
 
 export default function FeedDetailBody({
-  styles,
   scrollRef,
   postBlock,
   afterPost,

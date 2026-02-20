@@ -1,0 +1,2 @@
+.commentActions { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+.commentActionButtonIconOnly { width:36px; height:36px; padding:0; justify-content:center; gap:0; }

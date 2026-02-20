@@ -1,0 +1,25 @@
+.threadNoticeBar {
+  --p: var(--thread-notice-progress, 0);
+  --dockY: var(--thread-notice-dock-y, 0px);
+  position: fixed;
+  top: calc(var(--layout-offset, 0px) + var(--post-detail-header-height));
+  left: var(--post-detail-header-left, 0px);
+  width: var(--post-detail-header-width, 100%);
+  z-index: 11;
+  height: var(--post-detail-notice-height);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 24px;
+  background: var(--button-primary-gradient, #2563eb);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  opacity: var(--p);
+  transform: translateY(var(--dockY));
+  clip-path: inset(calc((1 - var(--p)) * 100%) 0 0 0);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+.threadNoticeBar[data-interactive="true"] { pointer-events: auto; }
+:global(.postDetailCompact) .threadNoticeBar { position: sticky; top: var(--post-detail-header-height); left: auto; width: 100%; box-shadow: none; }

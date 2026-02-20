@@ -1,6 +1,6 @@
 import FeedItemCommentActionButton from "./FeedItemCommentActionButton";
 
-import styles from "./FeedItemComments.module.css";
+import styles from "./FeedItemCommentToolbar.module.css";
 
 export default function FeedItemCommentToolbar({
   comment,
