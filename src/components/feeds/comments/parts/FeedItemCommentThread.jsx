@@ -1,6 +1,5 @@
 import FeedItemCommentComposer from "./FeedItemCommentComposer";
 import { combineClassNames, resolveProfileForEntry } from "../hooks/threadUtils";
-import baseStyles from "../FeedItemComments.module.css";
 import threadStyles from "./FeedItemCommentThread.module.css";
 
 export default function FeedItemCommentThread({
@@ -32,10 +31,10 @@ export default function FeedItemCommentThread({
 
             return (
               <li key={reply.id} className={threadStyles.commentReplyListItem}>
-                <div className={combineClassNames(baseStyles.commentItem, threadStyles.commentReplyItem)}>
+                <div className={threadStyles.commentReplyItem}>
                   <button
                     type="button"
-                    className={combineClassNames(baseStyles.commentAvatar, threadStyles.commentReplyAvatar, baseStyles.commentAvatarButton)}
+                    className={combineClassNames(threadStyles.commentReplyAvatar, threadStyles.commentReplyAvatarButton)}
                     onClick={(event) => {
                       event.stopPropagation();
                       onOpenProfile?.(replyProfile ?? reply);
@@ -49,12 +48,12 @@ export default function FeedItemCommentThread({
                       handle: replyProfile?.handle ?? reply.handle,
                     })}
                   </button>
-                  <div className={combineClassNames(baseStyles.commentBody, threadStyles.commentReplyBody)}>
+                  <div className={threadStyles.commentReplyBody}>
                     {renderMeta(reply, replyProfile)}
-                    <p className={baseStyles.commentText}>{reply.text}</p>
+                    <p className={threadStyles.commentReplyText}>{reply.text}</p>
                     {renderMedia(replyMediaItems)}
                     {renderLink(reply, replyMediaItems)}
-                    <div className={baseStyles.commentFooter}>
+                    <div className={threadStyles.commentReplyFooter}>
                       {renderReplyActions(comment.id, reply)}
                       {activeReplyTarget?.commentId === comment.id && activeReplyTarget?.replyId === reply.id ? (
                         <FeedItemCommentComposer
@@ -73,7 +72,7 @@ export default function FeedItemCommentThread({
           })}
         </ul>
       ) : (
-        <p className={baseStyles.commentEmpty}>No hay respuestas aún</p>
+        <p className={threadStyles.commentReplyEmpty}>No hay respuestas aún</p>
       )}
     </div>
   );

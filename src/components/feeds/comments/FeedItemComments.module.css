@@ -1,7 +1,24 @@
+/*
+ * Responsabilidades de este CSS central:
+ * - layout del listado principal de comentarios;
+ * - tokens compartidos por comentarios/respuestas;
+ * - estados globales realmente comunes (hover/focus/active/compact).
+ *
+ * Los estilos propios de parts/ deben vivir en su módulo local.
+ */
+
 /* ========================================
-   Comments section
+   Shared tokens + comments section layout
    ======================================== */
 .commentsSection {
+  --comment-avatar-size: 40px;
+  --comment-avatar-size-compact: 34px;
+  --comment-item-radius: 16px;
+  --comment-item-radius-compact: 12px;
+  --comment-item-x-padding: 14px;
+  --comment-item-x-padding-compact: 10px;
+  --comment-item-y-padding: 10px;
+  --comment-item-y-padding-compact: 8px;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -53,8 +70,8 @@
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 10px 14px;
-  border-radius: 16px;
+  padding: var(--comment-item-y-padding) var(--comment-item-x-padding);
+  border-radius: var(--comment-item-radius);
   transition: background-color 0.18s ease;
   cursor: pointer;
   width: 100%;
@@ -62,8 +79,8 @@
 
 .commentsSectionCompact .commentItem {
   gap: 10px;
-  padding: 8px 10px;
-  border-radius: 12px;
+  padding: var(--comment-item-y-padding-compact) var(--comment-item-x-padding-compact);
+  border-radius: var(--comment-item-radius-compact);
 }
 
 .commentItemActive {
@@ -85,16 +102,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: var(--comment-avatar-size);
+  height: var(--comment-avatar-size);
   border-radius: 50%;
   overflow: hidden;
   background-color: var(--avatar-color, #2563eb);
 }
 
 .commentsSectionCompact .commentAvatar {
-  width: 34px;
-  height: 34px;
+  width: var(--comment-avatar-size-compact);
+  height: var(--comment-avatar-size-compact);
 }
 
 .commentAvatarButton {
@@ -357,13 +374,13 @@
 
 @container (max-width: 440px) {
   .commentItem {
-    padding: 8px 10px;
+    padding: var(--comment-item-y-padding-compact) var(--comment-item-x-padding-compact);
     border-radius: 14px;
   }
 
   .commentAvatar {
-    width: 34px;
-    height: 34px;
+    width: var(--comment-avatar-size-compact);
+    height: var(--comment-avatar-size-compact);
   }
 
   .commentMeta {
