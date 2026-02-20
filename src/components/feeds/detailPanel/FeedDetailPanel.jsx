@@ -21,6 +21,7 @@ import {
   validateMediaFile,
 } from "../../../shared/utils/mediaValidation";
 import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../../shared/data/profiles";
+import postConfig from "../config/post.config";
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL =
   "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80";
@@ -77,6 +78,8 @@ export function FeedDetailPanel({
   backButtonAriaLabel = "Volver a la vista anterior",
   onBack,
   post,
+  item,
+  config,
   onCreateComment,
   onPostUpdate,
   onEditPost,
@@ -102,12 +105,33 @@ export function FeedDetailPanel({
   showPageLabel = true,
 }) {
 
+  const resolvedConfig = config ?? postConfig;
+  const resolvedPost = item
+    ? resolvedConfig.mapItemToPost?.(item) ?? item
+    : post;
+  const panelProps = resolvedConfig.getPanelProps?.({ item, post: resolvedPost }) ?? {};
+  const resolvedTitle = panelProps.title ?? title;
+  const resolvedBackButtonAriaLabel =
+    panelProps.backButtonAriaLabel ?? backButtonAriaLabel;
+  const resolvedAllowDiscussion = panelProps.allowDiscussion ?? allowDiscussion;
+  const resolvedShowReputation = panelProps.showReputation ?? showReputation;
+  const resolvedHideConversation = panelProps.hideConversation ?? hideConversation;
+  const resolvedShowPageLabel = panelProps.showPageLabel ?? showPageLabel;
+  const resolvedCommentComposerExtras =
+    panelProps.commentComposerExtras ?? commentComposerExtras;
+  const resolvedReplyModalProps = panelProps.replyModalProps ?? replyModalProps;
+  const resolvedRenderAfterPost = panelProps.renderAfterPost ?? renderAfterPost;
+  const resolvedPostComponentProps = {
+    ...postComponentProps,
+    ...(panelProps.postComponentProps ?? {}),
+  };
+
   const isCompact = variant === "compact";
 
   const containerRef = useRef(null);
   const inlineComposerRef = useRef(null);
   const commentComposerRef = useRef(null);
-  const [currentPost, setCurrentPost] = useState(post ?? null);
+  const [currentPost, setCurrentPost] = useState(resolvedPost ?? null);
   const [inlineCommentValue, setInlineCommentValue] = useState("");
   const [isSubmittingInlineComment, setIsSubmittingInlineComment] = useState(false);
   const [conversationMode, setConversationMode] = useState(initialConversationMode);
@@ -208,21 +232,21 @@ useLayoutEffect(() => {
         showEditShortcut: true,
         onEditPost,
       }
-    : allowDiscussion
+    : resolvedAllowDiscussion
       ? {
           showDiscussionShortcut: true,
           onOpenDiscussion: handleOpenReplyModal,
         }
       : {};
-  const resolvedPostComponentProps = {
-    variant: postComponentProps?.variant ?? (isCompact ? "compact" : "default"),
-    ...postComponentProps,
+  const mergedPostComponentProps = {
+    variant: resolvedPostComponentProps?.variant ?? (isCompact ? "compact" : "default"),
+    ...resolvedPostComponentProps,
     postActionsProps: {
-      ...postComponentProps?.postActionsProps,
+      ...resolvedPostComponentProps?.postActionsProps,
       ...discussionShortcutProps,
     },
-    showReputation: postComponentProps?.showReputation ?? showReputation,
-    allowDiscussion: postComponentProps?.allowDiscussion ?? allowDiscussion,
+    showReputation: resolvedPostComponentProps?.showReputation ?? resolvedShowReputation,
+    allowDiscussion: resolvedPostComponentProps?.allowDiscussion ?? resolvedAllowDiscussion,
   };
   
   const handleThreadNoticeVisuals = useCallback(
@@ -348,7 +372,7 @@ useLayoutEffect(() => {
   useEffect(() => {
     const nextMode = initialConversationMode === "discursion" ? "discursion" : "comentarios";
 
-    setCurrentPost(post ?? null);
+    setCurrentPost(resolvedPost ?? null);
     setInlineCommentValue("");
     setConversationMode(nextMode);
     setIsSubmittingInlineComment(false);
@@ -372,7 +396,7 @@ useLayoutEffect(() => {
         focusInlineComposer();
       });
     }
-  }, [autoFocusComposer, initialConversationMode, initialSelectedCommentId, post]);
+  }, [autoFocusComposer, initialConversationMode, initialSelectedCommentId, resolvedPost]);
 
   useEffect(() => {
     if (!selectedCommentId) {
@@ -779,7 +803,7 @@ useLayoutEffect(() => {
 
 
   const handleConversationModeToggle = () => {
-    if (!allowDiscussion) {
+    if (!resolvedAllowDiscussion) {
       return;
     }
     setConversationMode((previous) =>
@@ -789,10 +813,10 @@ useLayoutEffect(() => {
   };
 
   useEffect(() => {
-    if (!allowDiscussion && conversationMode !== "comentarios") {
+    if (!resolvedAllowDiscussion && conversationMode !== "comentarios") {
       setConversationMode("comentarios");
     }
-  }, [allowDiscussion, conversationMode]);
+  }, [resolvedAllowDiscussion, conversationMode]);
 
   const handleCommentOrderChange = (nextOrder) => {
     setCommentOrder(nextOrder === "top" ? "top" : "recientes");
@@ -815,8 +839,8 @@ useLayoutEffect(() => {
       return;
     }
 
-    const nextMode = allowDiscussion ? conversationMode : "comentarios";
-    const isDiscussion = allowDiscussion && nextMode === "discursion";
+    const nextMode = resolvedAllowDiscussion ? conversationMode : "comentarios";
+    const isDiscussion = resolvedAllowDiscussion && nextMode === "discursion";
     const attachmentPayload = discussionAttachments;
     const intentPayload = discussionIntent;
 
@@ -958,7 +982,7 @@ useLayoutEffect(() => {
     }
   }, [conversationMode, discussionAttachments, discussionError]);
 
-  const isDiscussionMode = allowDiscussion && conversationMode === "discursion";
+  const isDiscussionMode = resolvedAllowDiscussion && conversationMode === "discursion";
   const hasDiscussionEvidence = useMemo(() => {
     if (!isDiscussionMode) return true;
 
@@ -984,7 +1008,7 @@ useLayoutEffect(() => {
 
   const allComments = useMemo(() => currentPost?.comments ?? [], [currentPost]);
   const filteredComments = useMemo(() => {
-    if (!allowDiscussion) {
+    if (!resolvedAllowDiscussion) {
       return allComments;
     }
 
@@ -993,7 +1017,7 @@ useLayoutEffect(() => {
     }
 
     return allComments.filter((comment) => comment.mode !== "discursion");
-  }, [allComments, allowDiscussion, conversationMode]);
+  }, [allComments, resolvedAllowDiscussion, conversationMode]);
 
   const orderedComments = useMemo(() => {
     const base = [...filteredComments];
@@ -1153,16 +1177,16 @@ useLayoutEffect(() => {
     if (Array.isArray(currentPost?.pages)) {
       return currentPost.pages;
     }
-    if (Array.isArray(post?.pages)) {
-      return post.pages;
+    if (Array.isArray(resolvedPost?.pages)) {
+      return resolvedPost.pages;
     }
     return [];
-  }, [currentPost?.pages, post?.pages]);
+  }, [currentPost?.pages, resolvedPost?.pages]);
 
   const activeMediaKey = useMemo(() => {
     if (!activeMediaState?.origin) return null;
     if (activeMediaState.origin === "post") {
-      return `post:${currentPost?.id ?? post?.id ?? "post"}`;
+      return `post:${currentPost?.id ?? resolvedPost?.id ?? "post"}`;
     }
     const pageId = activeMediaState.pageId ?? null;
     if (pageId) return `page:${pageId}`;
@@ -1170,7 +1194,7 @@ useLayoutEffect(() => {
       return `page:index:${activeMediaState.pageIndex}`;
     }
     return null;
-  }, [activeMediaState?.origin, activeMediaState?.pageId, activeMediaState?.pageIndex, currentPost?.id, post?.id]);
+  }, [activeMediaState?.origin, activeMediaState?.pageId, activeMediaState?.pageIndex, currentPost?.id, resolvedPost?.id]);
 
   const isActivePost = activeMediaState?.origin === "post";
   const isActivePage = useCallback(
@@ -1220,7 +1244,7 @@ useLayoutEffect(() => {
       return;
     }
 
-    const postId = currentPost?.id ?? post?.id ?? null;
+    const postId = currentPost?.id ?? resolvedPost?.id ?? null;
     const lastScroll = lastAutoScrollCommentRef.current;
     if (lastScroll.postId === postId && lastScroll.commentId === selectedCommentId) {
       return;
@@ -1239,7 +1263,7 @@ useLayoutEffect(() => {
       target.scrollIntoView({ behavior: "smooth", block: "center" });
       lastAutoScrollCommentRef.current = { postId, commentId: selectedCommentId };
     });
-  }, [currentPost?.id, post?.id, selectedCommentId]);
+  }, [currentPost?.id, resolvedPost?.id, selectedCommentId]);
   const containerClassName = [
   styles.postDetail,
   isCompact ? styles.postDetailCompact : "",
@@ -1279,7 +1303,7 @@ useLayoutEffect(() => {
   const renderConversationHeader = () => (
     <div className={styles.commentsHeader}>
       <div className={styles.commentTitleGroup}>
-        {allowDiscussion ? (
+        {resolvedAllowDiscussion ? (
           <button
             type="button"
             className={`${styles.commentModeToggle} ${
@@ -1314,7 +1338,7 @@ useLayoutEffect(() => {
   );
 
     const renderMiniHeader = (targetPost, options = {}) => {
-    const p = targetPost ?? currentPost ?? post;
+    const p = targetPost ?? currentPost ?? resolvedPost;
     if (!p) return null;
 
     const {
@@ -1322,7 +1346,7 @@ useLayoutEffect(() => {
       showActions = resolvedPostComponentProps?.showActions,
       entryIndex = 0,
       hideTimestampDivider = false,
-      showReputationRow = showReputation,
+      resolvedShowReputationRow = resolvedShowReputation,
     } = options;
     const displayName = p.displayName ?? p.author?.displayName ?? "";
     const handle = p.handle ?? p.author?.handle ?? "";
@@ -1332,7 +1356,7 @@ useLayoutEffect(() => {
     const timestampLabel = formatAbsoluteTime(p.postedAt);
     const mediaItems = buildInlineMediaItems(p, entryIndex);
     const totalPages = Array.isArray(p.pages) ? p.pages.length + 1 : 0;
-    const shouldShowReputation = showReputationRow && !p?.isPage;
+    const shouldShowReputation = resolvedShowReputationRow && !p?.isPage;
     const reputationState = shouldShowReputation ? getReputationState(p) : null;
     const reputationToneClass = reputationState
       ? styles[`miniPostReputation${reputationState.status.replace("-", "")}`]
@@ -1416,7 +1440,7 @@ useLayoutEffect(() => {
               actionItems={buildFeedItemActions("post")}
               stats={p.stats}
               onReply={handleOpenReplyModal}
-              layout={postComponentProps?.postActionsLayout ?? "horizontal"}
+              layout={mergedPostComponentProps?.postActionsLayout ?? "horizontal"}
               replyActive={false}
               showSave={true}
               {...discussionShortcutProps}
@@ -1622,11 +1646,11 @@ useLayoutEffect(() => {
       </div>
       <div className={styles.commentComposerFooter}>
         <div className={styles.commentComposerActions}>
-          {allowDiscussion && isDiscussionMode ? renderDiscussionToolbar() : null}
-          {commentComposerExtras
-            ? typeof commentComposerExtras === "function"
-              ? commentComposerExtras()
-              : commentComposerExtras
+          {resolvedAllowDiscussion && isDiscussionMode ? renderDiscussionToolbar() : null}
+          {resolvedCommentComposerExtras
+            ? typeof resolvedCommentComposerExtras === "function"
+              ? resolvedCommentComposerExtras()
+              : resolvedCommentComposerExtras
             : null}
           <button
             type="button"
@@ -1664,10 +1688,10 @@ useLayoutEffect(() => {
           <IconButton
             className={styles.postDetailBack}
             icon="fa-solid fa-arrow-left"
-            label={backButtonAriaLabel}
+            label={resolvedBackButtonAriaLabel}
             onClick={handleBackClick}
           />
-          <span className={styles.postDetailTitle}>{title}</span>
+          <span className={styles.postDetailTitle}>{resolvedTitle}</span>
           {shouldRenderContent && !isComposerInView ? (
             <button
               type="button"
@@ -1719,31 +1743,32 @@ useLayoutEffect(() => {
             ref={isActivePost ? setActiveItemRef : null}
           >
           {useMiniPostHeader
-            ? renderMiniHeader(currentPost ?? post, {
-                pageLabel: showPageLabel ? "Página 1" : null,
+            ? renderMiniHeader(currentPost ?? resolvedPost, {
+                pageLabel: resolvedShowPageLabel ? "Página 1" : null,
               })
             : null}
 
           {/* ✅ En mini NO renders el Post normal (evitas sangrías / layout grande) */}
           {!useMiniPostHeader ? (
             <Post
-                  showTimestamp
+                post={currentPost}
+                showTimestamp
                 showRelativeTime={false}
                 showPageCountTag={false}
-                pageTagLabel={showPageLabel ? "Página 1" : null}
+                pageTagLabel={resolvedShowPageLabel ? "Página 1" : null}
                 onOpenReply={focusInlineComposer}
                 commentComposerProps={commentComposerProps}
-                replyModalProps={replyModalProps}
+                replyModalProps={resolvedReplyModalProps}
                 showDivider
-                {...resolvedPostComponentProps}
+                {...mergedPostComponentProps}
               />
             ) : null}
           </div>
 
-          {renderAfterPost
-            ? typeof renderAfterPost === "function"
-              ? renderAfterPost({ post: currentPost ?? post })
-              : renderAfterPost
+          {resolvedRenderAfterPost
+            ? typeof resolvedRenderAfterPost === "function"
+              ? resolvedRenderAfterPost({ post: currentPost ?? resolvedPost })
+              : resolvedRenderAfterPost
             : null}
 
           {postPages.length > 0 ? (
@@ -1767,7 +1792,7 @@ useLayoutEffect(() => {
                   >
                     {useMiniPostHeader ? (
                       renderMiniHeader(page, {
-                        pageLabel: showPageLabel ? `Página ${index + 2}` : null,
+                        pageLabel: resolvedShowPageLabel ? `Página ${index + 2}` : null,
                         showActions: false,
                         entryIndex: index,
                         hideTimestampDivider: true,
@@ -1779,8 +1804,8 @@ useLayoutEffect(() => {
                         showTimestamp
                         showRelativeTime={false}
                         showPageCountTag={false}
-                        pageTagLabel={showPageLabel ? `Página ${index + 2}` : null}
-                                replyModalProps={replyModalProps}
+                        pageTagLabel={resolvedShowPageLabel ? `Página ${index + 2}` : null}
+                        replyModalProps={resolvedReplyModalProps}
                         showActions={false}
                         showDivider
                         showTimestampDivider={false}
@@ -1796,7 +1821,7 @@ useLayoutEffect(() => {
             </div>
           ) : null}
 
-          {!hideConversation ? (
+          {!resolvedHideConversation ? (
             <div className={styles.postDetailComments}>
               {renderConversationHeader()}
               {renderCommentComposer()}
@@ -1821,14 +1846,14 @@ useLayoutEffect(() => {
           ) : null}
         </div>
       </div>
-      {!hideConversation ? (
+      {!resolvedHideConversation ? (
         <ReplyModal
           isOpen={isReplyModalOpen}
           onClose={handleCloseReplyModal}
           onSubmit={handleReplySubmit}
           post={currentPost}
-          allowDiscussion={allowDiscussion}
-          {...(replyModalProps ?? {})}
+          allowDiscussion={resolvedAllowDiscussion}
+          {...(resolvedReplyModalProps ?? {})}
         />
       ) : null}
       </div>
