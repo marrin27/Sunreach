@@ -1,4 +1,4 @@
-import ReplyModal from "../../ui/ReplyModal";
+import ReplyModal from "../../../ReplyModal/ReplyModal";
 
 export default function FeedDetailFooter({
   hideConversation,

@@ -1,1 +1,340 @@
-export { default } from "../feeds/ui/ReplyModal";
+import { useEffect, useMemo, useRef, useState } from "react";
+import IconButton from "../IconButton/IconButton";
+import styles from "./ReplyModal.module.css";
+import { formatRelativeTime } from "../../shared/utils/date";
+import { getProfileByHandle } from "../../shared/data/profiles";
+import { usePostProfileAction } from "../../shared/contexts/PostProfileContext";
+
+const CURRENT_USER_INITIALS = "TU";
+const CURRENT_USER_AVATAR_URL = "";
+const DISCUSSION_INTENT_OPTIONS = [
+  { id: "aclarar", label: "Aclarar", icon: "fa-regular fa-lightbulb" },
+  { id: "refutar", label: "Refutar", icon: "fa-regular fa-shield-halved" },
+];
+
+export default function ReplyModal({
+  isOpen,
+  onClose,
+  onOpenProfile,
+  onSubmit,
+  post,
+  allowDiscussion = true,
+  showComposerAttachments = false,
+  stanceOptions = [],
+  stanceValue = null,
+  stanceDisplayValue = null,
+  stanceLocked = false,
+  onStanceChange,
+}) {
+  const [mode, setMode] = useState("comentarios");
+  const [text, setText] = useState("");
+  const [discussionIntent, setDiscussionIntent] = useState("aclarar");
+  const [isAddingLink, setIsAddingLink] = useState(false);
+  const [isComposerFocused, setIsComposerFocused] = useState(false);
+  const [isOtherStanceSelected, setIsOtherStanceSelected] = useState(false);
+  const [stanceDraft, setStanceDraft] = useState("");
+  const contextOpenProfile = usePostProfileAction();
+  const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
+  const textareaRef = useRef(null);
+  const otherStanceOption = useMemo(() => ({ id: "__stance-other__", label: "Otra" }), []);
+  const stanceSelectOptions = useMemo(
+    () => (stanceOptions.length ? [...stanceOptions, otherStanceOption] : []),
+    [stanceOptions, otherStanceOption]
+  );
+
+  const autosizeTextarea = (element) => {
+    if (!element) return;
+    element.style.height = "auto";
+    element.style.height = `${element.scrollHeight}px`;
+  };
+
+  useEffect(() => {
+    if (isOpen) {
+      setText("");
+      setMode("comentarios");
+      setIsAddingLink(false);
+      setDiscussionIntent("aclarar");
+      setIsComposerFocused(false);
+      setIsOtherStanceSelected(stanceValue === otherStanceOption.id);
+      setStanceDraft("");
+      setTimeout(() => {
+        if (textareaRef.current) {
+          autosizeTextarea(textareaRef.current);
+          textareaRef.current.focus();
+        }
+      }, 50);
+    }
+  }, [isOpen, otherStanceOption.id, stanceValue]);
+
+  useEffect(() => {
+    if (!allowDiscussion && mode !== "comentarios") {
+      setMode("comentarios");
+    }
+  }, [allowDiscussion, mode]);
+
+  useEffect(() => {
+    const handleEscape = (event) => {
+      if (event.key === "Escape" && isOpen) {
+        onClose?.();
+      }
+    };
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [isOpen, onClose]);
+
+  if (!isOpen) return null;
+
+  const resolvedProfile = getProfileByHandle(post?.handle, post ?? {});
+  const postAuthor = resolvedProfile?.displayName || post?.displayName || post?.handle || "Autor";
+  const postHandle = resolvedProfile?.handle || post?.handle || "";
+  const postAvatar = resolvedProfile?.avatarUrl ?? post?.avatarUrl;
+  const postTime = post?.relativeTime ?? (post?.postedAt ? formatRelativeTime(post.postedAt) : "");
+  const composerClassName = `${styles.replyComposer} ${isComposerFocused ? styles.replyComposerFocused : ""}`.trim();
+  const isDiscussionMode = allowDiscussion && mode === "discursion";
+  const hasStanceOptions = stanceSelectOptions.length > 0;
+  const sanitizeStanceDraft = (value) =>
+    value.replace(/[^\p{L}\p{N}\s]/gu, "").slice(0, 30);
+  const handleStanceSelectChange = (nextValue) => {
+    if (nextValue === otherStanceOption.id) {
+      setIsOtherStanceSelected(true);
+      onStanceChange?.(nextValue);
+      return;
+    }
+    setIsOtherStanceSelected(false);
+    onStanceChange?.(nextValue);
+  };
+
+  return (
+    <div
+      className={styles.modalBackdrop}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Responder publicación"
+      onClick={(event) => event.stopPropagation()}
+    >
+      <div className={styles.replyModalSurface} onClick={(event) => event.stopPropagation()}>
+        <header className={styles.replyModalHeader}>
+          <h2 className={styles.replyModalTitle}>Responder</h2>
+          <IconButton
+            className={styles.replyModalClose}
+            icon="fa-solid fa-xmark"
+            label="Cerrar"
+            onClick={onClose}
+          />
+        </header>
+        <div className={styles.replyModalBody}>
+          <article className={styles.replyPreview} aria-label="Publicación original">
+            <button
+              type="button"
+              className={`${styles.replyPreviewAvatar} ${styles.replyPreviewAvatarButton}`.trim()}
+              onClick={(event) => {
+                event.stopPropagation();
+                resolvedOpenProfile?.(resolvedProfile ?? post);
+              }}
+              aria-label={`Abrir perfil de ${postAuthor}`}
+            >
+              {postAvatar ? (
+                <img src={postAvatar} alt={`Avatar de ${postAuthor}`} className={styles.replyPreviewAvatarImage} />
+              ) : (
+                <span>{postAuthor?.[0]}</span>
+              )}
+            </button>
+            <div className={styles.replyPreviewContent}>
+              <div className={styles.replyPreviewMeta}>
+                <span className={styles.replyPreviewAuthor}>{postAuthor}</span>
+                {postHandle ? <span className={styles.replyPreviewHandle}>{postHandle}</span> : null}
+                {postTime ? (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <time className={styles.replyPreviewTime}>{postTime}</time>
+                  </>
+                ) : null}
+              </div>
+              <p className={styles.replyPreviewText}>{post?.text}</p>
+            </div>
+          </article>
+
+          <section className={composerClassName} aria-label="Compositor de respuesta">
+            <div className={styles.replyComposerBody}>
+              <div className={styles.replyComposerAvatar} aria-hidden="true">
+                {CURRENT_USER_AVATAR_URL ? (
+                  <img
+                    src={CURRENT_USER_AVATAR_URL}
+                    alt="Avatar del autor"
+                    className={styles.replyComposerAvatarImage}
+                  />
+                ) : (
+                  <span>{CURRENT_USER_INITIALS}</span>
+                )}
+              </div>
+              <div className={styles.replyComposerFields}>
+                {allowDiscussion ? (
+                  <div className={styles.replyComposerModes}>
+                    <button
+                      type="button"
+                      className={`${styles.replyModeButton} ${mode === "comentarios" ? styles.replyModeButtonActive : ""}`.trim()}
+                      onClick={() => setMode("comentarios")}
+                      aria-pressed={mode === "comentarios"}
+                    >
+                      <i className="fa-regular fa-comment-dots" aria-hidden="true"></i>
+                      <span>Comentario</span>
+                    </button>
+                    <button
+                      type="button"
+                      className={`${styles.replyModeButton} ${mode === "discursion" ? styles.replyModeButtonActive : ""}`.trim()}
+                      onClick={() => setMode("discursion")}
+                      aria-pressed={mode === "discursion"}
+                    >
+                      <i className="fa-solid fa-pen-nib" aria-hidden="true"></i>
+                      <span>Aportación</span>
+                    </button>
+                  </div>
+                ) : null}
+                <div className={styles.replyComposerField}>
+                  <textarea
+                    ref={textareaRef}
+                    className={styles.replyComposerTextarea}
+                    placeholder={
+                      isDiscussionMode
+                        ? "Escribe una aportación pública"
+                        : "Escribe un comentario público…"
+                    }
+                    value={text}
+                    onChange={(event) => {
+                      setText(event.target.value);
+                      autosizeTextarea(event.target);
+                    }}
+                    onFocus={() => setIsComposerFocused(true)}
+                    onBlur={() => setIsComposerFocused(false)}
+                    rows={1}
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+            <div className={styles.replyComposerFooter}>
+              <div className={styles.replyComposerActions}>
+                {isDiscussionMode ? (
+                  <div className={styles.discussionToolbar}>
+                    <div className={styles.discussionToolbarActions}>
+                      <label className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}>
+                        <input className={styles.hiddenInput} type="file" accept="image/*,video/*" multiple />
+                        <i className="fa-regular fa-image" aria-hidden="true"></i>
+                        <span className="sr-only">Adjuntar multimedia</span>
+                      </label>
+                      <button
+                        type="button"
+                        className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
+                        aria-pressed={isAddingLink}
+                        onClick={() => setIsAddingLink((prev) => !prev)}
+                      >
+                        <i className="fa-solid fa-link" aria-hidden="true"></i>
+                        <span className="sr-only">Añadir enlace</span>
+                      </button>
+                      <div className={styles.discussionToggleGroup}>
+                        {DISCUSSION_INTENT_OPTIONS.map((option) => {
+                          const isActive = option.id === discussionIntent;
+                          return (
+                            <button
+                              key={option.id}
+                              type="button"
+                              className={`${styles.discussionSwitchButton} ${
+                                isActive ? styles.discussionSwitchButtonActive : ""
+                              }`.trim()}
+                              onClick={() => setDiscussionIntent(option.id)}
+                            >
+                              <i className={option.icon} aria-hidden="true"></i>
+                              <span className={styles.discussionSwitchLabel}>{option.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                ) : showComposerAttachments ? (
+                  <div className={styles.discussionToolbar}>
+                    <div className={styles.discussionToolbarActions}>
+                      <label className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()}>
+                        <input
+                          className={styles.hiddenInput}
+                          type="file"
+                          accept="image/*,video/*"
+                          multiple
+                        />
+                        <i className="fa-regular fa-image" aria-hidden="true"></i>
+                        <span className="sr-only">Adjuntar multimedia</span>
+                      </label>
+                      <button
+                        type="button"
+                        className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()}
+                      >
+                        <i className="fa-solid fa-link" aria-hidden="true"></i>
+                        <span className="sr-only">Añadir enlace</span>
+                      </button>
+                      {hasStanceOptions ? (
+                        <div className={styles.replyComposerStanceRow}>
+                          <select
+                            className={styles.replyComposerStanceSelect}
+                            aria-label="Seleccionar postura"
+                            value={
+                              isOtherStanceSelected
+                                ? otherStanceOption.id
+                                : stanceValue ?? ""
+                            }
+                            onChange={(event) => handleStanceSelectChange(event.target.value)}
+                          >
+                            {stanceSelectOptions.map((option) => (
+                              <option key={option.id} value={option.id}>
+                                {option.label}
+                              </option>
+                            ))}
+                          </select>
+                          {isOtherStanceSelected ? (
+                            <div className={styles.replyComposerStanceOther}>
+                              <input
+                                type="text"
+                                className={styles.replyComposerStanceOtherInput}
+                                value={stanceDraft}
+                                onChange={(event) => {
+                                  const sanitized = sanitizeStanceDraft(event.target.value);
+                                  setStanceDraft(sanitized);
+                                }}
+                                placeholder="Otra"
+                                maxLength={30}
+                              />
+                              {stanceDraft ? (
+                                <button
+                                  type="button"
+                                  className={styles.replyComposerStanceOtherClear}
+                                  onClick={() => setStanceDraft("")}
+                                  aria-label="Borrar postura"
+                                >
+                                  <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                                </button>
+                              ) : null}
+                            </div>
+                          ) : null}
+                        </div>
+                      ) : null}
+                    </div>
+                  </div>
+                ) : null}
+                <button
+                  type="button"
+                  className={`${styles.replySubmit} ${!text.trim() ? styles.replySubmitDisabled : ""}`.trim()}
+                  disabled={!text.trim()}
+                  onClick={() => {
+                    setText("");
+                    onSubmit?.();
+                    onClose?.();
+                  }}
+                >
+                  {isDiscussionMode ? "Aportar" : "Publicar"}
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  );
+}
