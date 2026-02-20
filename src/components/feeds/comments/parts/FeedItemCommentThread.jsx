@@ -1,5 +1,5 @@
 import FeedItemCommentComposer from "./FeedItemCommentComposer";
-import { combineClassNames, resolveProfileForEntry } from "./hooks/threadUtils";
+import { combineClassNames, resolveProfileForEntry } from "../hooks/threadUtils";
 
 import styles from "./FeedItemComments.module.css";
 
