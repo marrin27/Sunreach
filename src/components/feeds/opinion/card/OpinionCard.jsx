@@ -1,6 +1,6 @@
 import { useOpinionProfileAction } from "../../../../shared/contexts/OpinionProfileContext";
 import { PostProfileProvider } from "../../../../shared/contexts/PostProfileContext";
-import { buildOpinionFeedItem, useOpinionCardConfig } from "../../config/opinion.config";
+import { buildOpinionFeedItem, useOpinionCardConfig } from "../opinion.config";
 import FeedItemCard from "../../feedCard/FeedItemCard";
 
 export default function OpinionCard({ opinion, onOpenProfile, ...props }) {
