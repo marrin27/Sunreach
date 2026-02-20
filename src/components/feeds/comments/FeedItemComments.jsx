@@ -6,7 +6,7 @@ import FeedItemCommentComposer from "./parts/FeedItemCommentComposer";
 import FeedItemCommentThread from "./parts/FeedItemCommentThread";
 import FeedItemCommentToolbar from "./parts/FeedItemCommentToolbar";
 import CommentAvatar from "./parts/CommentAvatar";
-import { renderCommentLink, renderCommentMedia, renderCommentMeta } from "./shared/commentRenderers";
+import { renderCommentLink, renderCommentMedia, renderCommentMeta } from "./commentRenderers";
 import { useFeedItemComments } from "./hooks/useFeedItemComments";
 import {
   combineClassNames,

@@ -1,5 +1,5 @@
-import { getLinkPreviewData } from "../../../../shared/utils/links";
-import { formatMention, resolveProfileForEntry, combineClassNames } from "../hooks/threadUtils";
+import { getLinkPreviewData } from "../../../shared/utils/links";
+import { formatMention, resolveProfileForEntry, combineClassNames } from "./hooks/threadUtils";
 import styles from "../FeedItemComments.module.css";
 
 export function renderCommentMedia(mediaItems = []) {
