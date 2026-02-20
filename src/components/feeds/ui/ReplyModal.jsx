@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import IconButton from "./IconButton";
+import IconButton from "../../IconButton/IconButton";
 import styles from "./ReplyModal.module.css";
 import { formatRelativeTime } from "../../../shared/utils/date";
 import { getProfileByHandle } from "../../../shared/data/profiles";
