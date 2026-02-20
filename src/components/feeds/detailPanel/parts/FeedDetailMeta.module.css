@@ -21,5 +21,14 @@
   transition: opacity 0.2s ease, transform 0.2s ease;
   pointer-events: none;
 }
-.threadNoticeBar[data-interactive="true"] { pointer-events: auto; }
-:global(.postDetailCompact) .threadNoticeBar { position: sticky; top: var(--post-detail-header-height); left: auto; width: 100%; box-shadow: none; }
+.threadNoticeBar[data-interactive="true"] { 
+  pointer-events: auto; 
+}
+
+:global(.postDetailCompact) .threadNoticeBar { 
+  position: sticky; 
+  top: var(--post-detail-header-height); 
+  left: auto; 
+  width: 100%; 
+  box-shadow: none; 
+}
