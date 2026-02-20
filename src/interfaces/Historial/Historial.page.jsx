@@ -5,7 +5,7 @@ import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css"
 import styles from "./Historial.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
 import FeedItemList from "../../components/FeedItemList/FeedItemList";
-import { FEED_ITEM_TYPE, PostDetailPanel } from "../../components/feeds";
+import { FEED_ITEM_TYPE, PostDetailPanel } from "../../components/Feeds";
 import AsideSearch from "../../components/AsideSearch";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/TrendPanel";

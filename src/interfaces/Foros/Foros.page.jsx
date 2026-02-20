@@ -16,7 +16,7 @@ import { TrendPanel } from "../../components/TrendPanel";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import TagChip from "../../components/TagChip";
 import FeedItemList from "../../components/FeedItemList/FeedItemList";
-import { FEED_ITEM_TYPE, PostDetailPanel } from "../../components/feeds";
+import { FEED_ITEM_TYPE, PostDetailPanel } from "../../components/Feeds";
 import EntityFilterBar from "../../components/EntityFilterBar";
 import EntityEditorModal from "../../components/EntityEditorModal";
 import editorContentStyles from "../../shared/styles/EntityEditorPatterns.module.css";

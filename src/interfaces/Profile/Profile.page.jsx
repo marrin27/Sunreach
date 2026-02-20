@@ -12,7 +12,7 @@ import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css"
 import styles from "./Profile.module.css";
 import shared from "../../shared/styles/PageScaffold.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
-import { FeedMediaViewer } from "../../components/feeds";
+import { FeedMediaViewer } from "../../components/Feeds";
 import AsideSearch from "../../components/AsideSearch";
 import TagChip from "../../components/TagChip";
 import IconButton from "../../components/IconButton";
@@ -23,7 +23,7 @@ import editorContentStyles from "../../shared/styles/EntityEditorPatterns.module
 import modalStyles from "../../shared/styles/ModalEditor.module.css";
 import { TabsNav } from "../../components/TabsNav";
 import FeedItemList from "../../components/FeedItemList/FeedItemList";
-import { FEED_ITEM_TYPE, OpinionDetailPanel, PostCard, PostDetailPanel } from "../../components/feeds";
+import { FEED_ITEM_TYPE, OpinionDetailPanel, PostCard, PostDetailPanel } from "../../components/Feeds";
 import tagChipStyles from "../../shared/styles/TagList.module.css";
 import ConfirmationDialog from "../../components/ConfirmationDialog";
 import { formatNumber } from "../../shared/utils/date";

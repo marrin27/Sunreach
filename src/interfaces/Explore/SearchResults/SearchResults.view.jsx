@@ -12,7 +12,7 @@ import threeColumnStyles from "../../../shared/styles/ThreeColumnLayout.module.c
 import styles from "./SearchResults.module.css";
 import { searchResultDataset, searchResultTabs } from "./SearchResults.data";
 import FeedItemList from "../../../components/FeedItemList/FeedItemList";
-import { FEED_ITEM_TYPE, PostDetailPanel } from "../../../components/feeds";
+import { FEED_ITEM_TYPE, PostDetailPanel } from "../../../components/Feeds";
 import { NavigationSidebar } from "../../../components/NavigationSidebar";
 import { TabsNav } from "../../../components/TabsNav";
 import IconButton from "../../../components/IconButton";

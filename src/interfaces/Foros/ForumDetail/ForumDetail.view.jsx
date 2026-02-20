@@ -6,7 +6,7 @@ import { TabsNav } from "../../../components/TabsNav";
 import TagChip from "../../../components/TagChip";
 import ProfileActionGroup from "../../../components/ProfileActionGroup";
 import FeedItemList from "../../../components/FeedItemList/FeedItemList";
-import { FEED_ITEM_TYPE, OpinionDetailPanel, PostDetailPanel } from "../../../components/feeds";
+import { FEED_ITEM_TYPE, OpinionDetailPanel, PostDetailPanel } from "../../../components/Feeds";
 import { SecondaryOptionsMenu } from "../../../components/SecondaryOptionsMenu";
 import { FORUM_DETAIL_TABS } from "./ForumDetail.data";
 import { FORUM_ROLE, reportForumContent } from "../Foros.data";

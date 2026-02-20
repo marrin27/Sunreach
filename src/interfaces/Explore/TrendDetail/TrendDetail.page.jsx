@@ -13,7 +13,7 @@ import { NavigationSidebar } from "../../../components/NavigationSidebar";
 import FeaturedSourcesPanel from "../../../components/FeaturedSourcesPanel";
 import { TabsNav } from "../../../components/TabsNav";
 import FeedItemList from "../../../components/FeedItemList/FeedItemList";
-import { FEED_ITEM_TYPE, PostDetailPanel } from "../../../components/feeds";
+import { FEED_ITEM_TYPE, PostDetailPanel } from "../../../components/Feeds";
 import IconButton from "../../../components/IconButton";
 import {
   communityVoices,

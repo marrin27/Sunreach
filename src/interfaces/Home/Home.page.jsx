@@ -10,7 +10,7 @@ import styles from "./Home.module.css";
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import FeedItemList from "../../components/FeedItemList/FeedItemList";
-import { FEED_ITEM_TYPE, PostDetailPanel } from "../../components/feeds";
+import { FEED_ITEM_TYPE, PostDetailPanel } from "../../components/Feeds";
 import AsideSearch from "../../components/AsideSearch";
 import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/TrendPanel";
