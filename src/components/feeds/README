@@ -1,0 +1,17 @@
+# Feeds module map
+
+Este módulo centraliza la implementación canónica de Feed Item.
+
+## Acciones
+- Implementación: `actions/actionsFactory.js`
+- Barra de acciones: `actions/FeedItemActionsBar.jsx`
+- Estilos únicos: `actions/FeedItemActions.module.css`
+
+## Comentarios
+- Hilo y componentes: `comments/`
+- Estilos únicos: `comments/FeedItemComments.module.css`
+
+## Limpieza aplicada
+- Eliminados re-exports puente legacy en `src/components/feedItem/**`.
+- Eliminado bridge `actions/actionFactories.js` (plural).
+- Eliminados duplicados de estilos: `actions/actions.module.css` y `comments/comments.module.css`.

@@ -8,7 +8,7 @@ import { getLinkPreviewData } from "../../../shared/utils/links";
 import FeedItemCommentActionButton from "./FeedItemCommentActionButton";
 import ContextNoticeBar from "../../ContextNoticeBar";
 
-import styles from "./comments.module.css";
+import styles from "./FeedItemComments.module.css";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL = "";
