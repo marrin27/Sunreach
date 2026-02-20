@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import Post from "../post/Post";
 import IconButton from "../ui/IconButton";
 import styles from "./FeedDetailPanel.module.css";
-import CommentReactionButtons from "../post/CommentReactionButtons";
 import { formatAbsoluteTime, formatRelativeTime } from "../shared/formatters";
 import FeedItemComments from "../comments/FeedItemComments";
 import { TabsNav } from "../ui/TabsNav";
 import FeedItemActions from "../actions/FeedItemActionsBar";
 import { buildFeedItemActions } from "../actions/actionsFactory";
+import FeedItemCommentActionButton from "../comments/FeedItemCommentActionButton";
 import ReplyModal from "../ui/ReplyModal";
 import useModalState from "../../../shared/hooks/useModalState";
 import PostVideoPlayer from "../media/PostVideoPlayer";
@@ -1117,7 +1116,32 @@ useLayoutEffect(() => {
   const isComposerSubmitDisabled =
     isSubmittingInlineComment || !inlineCommentValue.trim() || (isDiscussionMode && !hasDiscussionEvidence);
 
-  const renderReactionButtons = (props) => <CommentReactionButtons {...props} />;
+  const renderReactionButtons = ({
+    reaction,
+    onLike,
+    onDislike,
+  }) => (
+    <>
+      <FeedItemCommentActionButton
+        label="Me gusta"
+        title="Me gusta"
+        icon="fa-regular fa-thumbs-up"
+        activeIcon="fa-solid fa-thumbs-up"
+        count={reaction?.likes ?? 0}
+        isActive={reaction?.liked}
+        onClick={onLike}
+      />
+      <FeedItemCommentActionButton
+        label="No me gusta"
+        title="No me gusta"
+        icon="fa-regular fa-thumbs-down"
+        activeIcon="fa-solid fa-thumbs-down"
+        count={reaction?.dislikes ?? 0}
+        isActive={reaction?.disliked}
+        onClick={onDislike}
+      />
+    </>
+  );
 
   const shouldRenderContent = Boolean(currentPost);
   const buildInlineMediaItems = useCallback((entry, entryIndex = 0) => {
@@ -1297,8 +1321,6 @@ useLayoutEffect(() => {
       toggleReplyReaction(commentId, replyId, "dislike"),
     renderReactionButtons,
   };
-
-  const commentComposerProps = commentThreadVisibilityProps;
 
   const renderConversationHeader = () => (
     <div className={styles.commentsHeader}>
@@ -1742,27 +1764,10 @@ useLayoutEffect(() => {
               .join(" ")}
             ref={isActivePost ? setActiveItemRef : null}
           >
-          {useMiniPostHeader
-            ? renderMiniHeader(currentPost ?? resolvedPost, {
-                pageLabel: resolvedShowPageLabel ? "Página 1" : null,
-              })
-            : null}
-
-          {/* ✅ En mini NO renders el Post normal (evitas sangrías / layout grande) */}
-          {!useMiniPostHeader ? (
-            <Post
-                post={currentPost}
-                showTimestamp
-                showRelativeTime={false}
-                showPageCountTag={false}
-                pageTagLabel={resolvedShowPageLabel ? "Página 1" : null}
-                onOpenReply={focusInlineComposer}
-                commentComposerProps={commentComposerProps}
-                replyModalProps={resolvedReplyModalProps}
-                showDivider
-                {...mergedPostComponentProps}
-              />
-            ) : null}
+          {renderMiniHeader(currentPost ?? resolvedPost, {
+            pageLabel: resolvedShowPageLabel ? "Página 1" : null,
+            showActions: mergedPostComponentProps?.showActions,
+          })}
           </div>
 
           {resolvedRenderAfterPost
@@ -1790,31 +1795,13 @@ useLayoutEffect(() => {
                     className={pageClassName}
                     ref={isPageActive ? setActiveItemRef : null}
                   >
-                    {useMiniPostHeader ? (
-                      renderMiniHeader(page, {
-                        pageLabel: resolvedShowPageLabel ? `Página ${index + 2}` : null,
-                        showActions: false,
-                        entryIndex: index,
-                        hideTimestampDivider: true,
-                        showReputationRow: false,
-                      })
-                    ) : (
-                      <Post
-                        post={page}
-                        showTimestamp
-                        showRelativeTime={false}
-                        showPageCountTag={false}
-                        pageTagLabel={resolvedShowPageLabel ? `Página ${index + 2}` : null}
-                        replyModalProps={resolvedReplyModalProps}
-                        showActions={false}
-                        showDivider
-                        showTimestampDivider={false}
-                        showTone={false}
-                        showReputation={false}
-                        onMediaSelect={onMediaSelect}
-                      />
-                    )}
-                    {useMiniPostHeader ? renderMiniMediaGrid(page, index) : null}
+                    {renderMiniHeader(page, {
+                      pageLabel: resolvedShowPageLabel ? `Página ${index + 2}` : null,
+                      showActions: false,
+                      entryIndex: index,
+                      hideTimestampDivider: true,
+                      resolvedShowReputationRow: false,
+                    })}
                   </div>
                 );
               })}

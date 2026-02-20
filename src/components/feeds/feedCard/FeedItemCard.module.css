@@ -167,3 +167,109 @@
   font-weight: 600;
   color: #0f172a;
 }
+
+.postCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 26px 18px 10px;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+  background-color: #fff;
+}
+
+.postCardInteractive {
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.postCardInteractive:hover {
+  background-color: rgba(15, 23, 42, 0.03);
+}
+
+.postMenuWrapper {
+  position: absolute;
+  top: 18px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.postContent {
+  composes: compactContent from "../../../shared/styles/PostOpinionHeaderBody.module.css";
+}
+
+.postHeader {
+  composes: compactHeader from "../../../shared/styles/PostOpinionHeaderBody.module.css";
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.postMetaRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 8px;
+  position: relative;
+}
+
+.authorButton {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.authorButton:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.28);
+  border-radius: 999px;
+  outline-offset: 4px;
+}
+
+.forumRoleBadge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted-text, #64748b);
+}
+
+.postText {
+  composes: bodyText from "../../../shared/styles/PostOpinionHeaderBody.module.css";
+}
+
+.postMedia {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--media-aspect-ratio, 16 / 9);
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: transparent;
+}
+
+.postMediaGrid {
+  height: 100%;
+}
+
+.postMediaButton {
+  display: block;
+  padding: 0;
+  width: 100%;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+}
+
+.postMedia img,
+.postMediaButton img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

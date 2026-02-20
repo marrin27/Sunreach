@@ -1,6 +1,6 @@
 import { formatPostRelativeTimeLabel } from "../../../shared/utils/date";
 import PostDetailPanel from "../types/post/PostDetailPanel";
-import styles from "../post/Post.module.css";
+import styles from "../feedCard/FeedItemCard.module.css";
 
 const postCardConfig = {
   type: "post",
