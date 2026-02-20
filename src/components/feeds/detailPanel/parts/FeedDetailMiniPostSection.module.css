@@ -1,0 +1,25 @@
+.miniPostBlock { padding: 12px 16px 10px; border-bottom:1px solid rgba(15,23,42,.08); }
+.miniPostHeaderRow { display:flex; align-items:center; gap:12px; }
+.miniPostAvatarButton { border:none; padding:0; background:none; cursor:pointer; display:inline-flex; }
+.miniPostAvatar,.miniPostAvatarFallback { width:44px; height:44px; border-radius:999px; }
+.miniPostAvatar{object-fit:cover;display:block}
+.miniPostAvatarFallback{display:grid;place-items:center;font-weight:700;background:#e2e8f0;color:#0f172a}
+.miniPostIdentity { min-width:0; display:flex; flex-direction:column; gap:2px; }
+.miniPostTopRow,.miniPostBottomRow { display:flex; flex-wrap:wrap; gap:6px; min-width:0; }
+.miniPostBottomRow { gap:8px; font-size:.85rem; color: var(--muted-text,#657786); }
+.miniPostDisplayName { font-weight:700; }
+.miniPostHandle { opacity:.75; }
+.miniPostText { margin:10px 0 0; }
+.miniPostPageCount{font-weight:500;color:var(--muted-text,#657786)}
+.miniPostTimestampInline{display:flex;gap:8px;padding-bottom:12px;font-size:.88rem;color:var(--muted-text,#657786);border-bottom:1px solid var(--border-color,#e5e7eb)}
+.miniPostTimestampInlineNoDivider{border-bottom:none;padding-bottom:6px}
+.miniPostActionsRow{margin-top:8px}
+.miniPostMedia{position:relative;width:100%;aspect-ratio:var(--media-aspect-ratio,16/9);overflow:hidden;border-radius:16px;background:#fff;margin-top:6px}
+.miniPostMediaButton{display:block;padding:0;width:100%;height:100%;border:none;background:none;cursor:zoom-in}
+.miniPostMedia img,.miniPostMediaButton img{display:block;width:100%;height:100%;object-fit:cover}
+.miniPostMediaGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;height:100%}
+.miniMediaGridCount2{grid-template-rows:1fr}.miniMediaGridCount3{grid-template-rows:repeat(2,minmax(0,1fr))}.miniMediaGridCount3 .miniPostMediaItem:last-child{grid-column:span 2}.miniMediaGridCount4{grid-template-rows:repeat(2,minmax(0,1fr))}
+.miniPostMediaItem{position:relative;overflow:hidden;border-radius:12px;background:#fff}.miniPostMediaSingle{width:100%;height:100%}
+.miniPostReputationRow{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600}
+.miniPostReputationIcon{font-size:.82rem}
+.miniPostReputationveraz{color:#16a34a}.miniPostReputationnoverificada{color:#64748b}.miniPostReputationdudosa{color:#d97706}.miniPostReputationfalsa{color:#dc2626}

@@ -5,7 +5,7 @@ import {
   combineClassNames,
 } from "../hooks/threadUtils";
 
-import styles from "./FeedItemComments.module.css";
+import styles from "./FeedItemCommentComposer.module.css";
 
 function autosizeTextarea(element) {
   if (!element) return;

@@ -1,4 +1,4 @@
-import styles from "../FeedItemComments.module.css";
+import styles from "./CommentAvatar.module.css";
 import {
   buildAvatarPlaceholder,
   combineClassNames,

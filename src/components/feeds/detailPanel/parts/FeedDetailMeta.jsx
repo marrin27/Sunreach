@@ -1,10 +1,10 @@
 import ContextNoticeBar from "../../../ContextNoticeBar/ContextNoticeBar";
+import styles from "./FeedDetailMeta.module.css";
 
 export default function FeedDetailMeta({
   threadNotice,
   isThreadNoticeDocked,
   threadNoticeBarRef,
-  styles,
   onDismiss,
 }) {
   if (!threadNotice || !isThreadNoticeDocked) {
@@ -15,6 +15,7 @@ export default function FeedDetailMeta({
     <ContextNoticeBar
       ref={threadNoticeBarRef}
       className={styles.threadNoticeBar}
+      data-feed-detail-thread-notice="true"
       data-interactive="false"
       style={{
         "--thread-notice-progress": 0,

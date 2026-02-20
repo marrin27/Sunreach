@@ -1,7 +1,7 @@
 import IconButton from "../../../IconButton/IconButton";
+import styles from "./FeedDetailHeader.module.css";
 
 export default function FeedDetailHeader({
-  styles,
   backButtonAriaLabel,
   title,
   onBack,
@@ -9,7 +9,7 @@ export default function FeedDetailHeader({
   onReply,
 }) {
   return (
-    <header className={styles.postDetailHeader}>
+    <header data-feed-detail-header="true" className={styles.postDetailHeader}>
       <IconButton
         className={styles.postDetailBack}
         icon="fa-solid fa-arrow-left"

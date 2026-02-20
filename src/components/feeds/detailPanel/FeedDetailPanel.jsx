@@ -11,6 +11,7 @@ import FeedDetailFooter from "./parts/FeedDetailFooter";
 import FeedDetailConversationHeader from "./parts/FeedDetailConversationHeader";
 import FeedDetailMiniPostSection from "./parts/FeedDetailMiniPostSection";
 import FeedDetailCommentComposer from "./parts/FeedDetailCommentComposer";
+import FeedDetailDiscussionToolbar from "./parts/FeedDetailDiscussionToolbar";
 import { useThreadNoticeVisuals } from "./hooks/useThreadNoticeVisuals";
 import { DISCUSSION_INTENT_OPTIONS } from "./utils/feedDetailConstants";
 import { normalizeReplyDraft, buildReplyTargetKey } from "./utils/replyUtils";
@@ -321,10 +322,10 @@ export function FeedDetailPanel({
   useEffect(() => {
     const rootEl = visibilityRootEl;
     const noticeEl =
-      rootEl?.querySelector?.(`.${styles.threadNoticeBar}`) ??
-      document.querySelector?.(`.${styles.threadNoticeBar}`) ??
+      rootEl?.querySelector?.("[data-feed-detail-thread-notice]") ??
+      document.querySelector?.("[data-feed-detail-thread-notice]") ??
       null;
-    const headerEl = containerRef.current?.querySelector?.(`.${styles.postDetailHeader}`) ?? null;
+    const headerEl = containerRef.current?.querySelector?.("[data-feed-detail-header]") ?? null;
     const mainEl = containerRef.current?.closest?.(".threeColumnMain") ?? null;
     const noticeRect = noticeEl?.getBoundingClientRect?.() ?? null;
     const headerRect = headerEl?.getBoundingClientRect?.() ?? null;
@@ -919,90 +920,21 @@ export function FeedDetailPanel({
   }, [conversationMode, discussionAttachments, discussionError]);
 
   const renderDiscussionToolbar = () => (
-    <div className={styles.discussionToolbar}>
-      <div className={styles.discussionToolbarActions}>
-        <div className={styles.discussionToggleGroup}>
-          {DISCUSSION_INTENT_OPTIONS.map((option) => (
-            <button
-              key={option.id}
-              type="button"
-              className={`${styles.discussionSwitchButton} ${
-                discussionIntent === option.id ? styles.discussionSwitchButtonActive : ""
-              }`.trim()}
-              onClick={() => setDiscussionIntent(option.id)}
-            >
-              <i className={option.icon} aria-hidden="true"></i>
-              <span className={styles.discussionSwitchLabel}>{option.label}</span>
-            </button>
-          ))}
-        </div>
-        <label className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()}>
-          <input type="file" accept="image/*,video/*" multiple hidden onChange={handleDiscussionFilesSelected} />
-          <i className="fa-regular fa-image" aria-hidden="true"></i>
-          <span className={styles.discussionSwitchLabelSrOnly}>Adjuntar multimedia</span>
-        </label>
-        <button
-          type="button"
-          className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()}
-          onClick={handleDiscussionLinkToggle}
-        >
-          <i className="fa-solid fa-link" aria-hidden="true"></i>
-          <span className={styles.discussionSwitchLabelSrOnly}>Añadir enlace</span>
-        </button>
-      </div>
-      <div className={styles.discussionFields}>
-        {(discussionAttachments.media ?? []).length ? (
-          <div className={styles.discussionMediaGrid}>
-            {(discussionAttachments.media ?? []).map((media) => (
-              <div key={media.id} className={styles.discussionMediaItem}>
-                <img src={media.url} alt={media.name ?? "Adjunto"} className={styles.discussionMedia} />
-                <button
-                  type="button"
-                  className={styles.discussionRemoveAttachment}
-                  onClick={() => handleDiscussionMediaRemove(media.id)}
-                >
-                  <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                </button>
-              </div>
-            ))}
-          </div>
-        ) : null}
-        {(discussionAttachments.links ?? []).length ? (
-          <ul className={styles.discussionLinkList}>
-            {(discussionAttachments.links ?? []).map((link, index) => (
-              <li key={`${link}-${index}`} className={styles.discussionLinkItem}>
-                <i className={`fa-solid fa-link ${styles.discussionLinkIcon}`} aria-hidden="true"></i>
-                <span className={styles.discussionLinkText}>{link}</span>
-                <button
-                  type="button"
-                  className={styles.discussionRemoveLink}
-                  onClick={() => handleDiscussionLinkRemove(index)}
-                >
-                  <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                </button>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-        {isAddingDiscussionLink ? (
-          <div className={styles.discussionLinkInputRow}>
-            <input
-              type="url"
-              value={discussionLinkDraft}
-              onChange={(event) => setDiscussionLinkDraft(event.target.value)}
-              placeholder="https://"
-            />
-            <div className={styles.discussionLinkActions}>
-              <button type="button" className={styles.discussionLinkCancel} onClick={handleDiscussionLinkToggle}>Cancelar</button>
-              <button type="button" className={styles.discussionLinkConfirm} onClick={handleDiscussionLinkConfirm} disabled={!discussionLinkDraft.trim()}>Añadir</button>
-            </div>
-          </div>
-        ) : null}
-        {discussionError ? (
-          <p className={styles.discussionError}>Añade al menos una evidencia multimedia o enlace.</p>
-        ) : null}
-      </div>
-    </div>
+    <FeedDetailDiscussionToolbar
+      discussionIntent={discussionIntent}
+      discussionAttachments={discussionAttachments}
+      discussionError={discussionError}
+      isAddingDiscussionLink={isAddingDiscussionLink}
+      discussionLinkDraft={discussionLinkDraft}
+      discussionIntentOptions={DISCUSSION_INTENT_OPTIONS}
+      onIntentChange={setDiscussionIntent}
+      onFileSelect={handleDiscussionFilesSelected}
+      onToggleLinkInput={handleDiscussionLinkToggle}
+      onRemoveMedia={handleDiscussionMediaRemove}
+      onRemoveLink={handleDiscussionLinkRemove}
+      onLinkDraftChange={setDiscussionLinkDraft}
+      onConfirmLink={handleDiscussionLinkConfirm}
+    />
   );
 
   const isDiscussionMode = resolvedAllowDiscussion && conversationMode === "discursion";
@@ -1332,7 +1264,6 @@ export function FeedDetailPanel({
 
   const conversationHeader = (
     <FeedDetailConversationHeader
-      styles={styles}
       allowDiscussion={resolvedAllowDiscussion}
       isDiscussionMode={isDiscussionMode}
       commentOrder={commentOrder}
@@ -1343,7 +1274,6 @@ export function FeedDetailPanel({
 
   const renderMiniHeader = (targetPost, options = {}) => (
     <FeedDetailMiniPostSection
-      styles={styles}
       post={targetPost ?? currentPost ?? resolvedPost}
       pageLabel={options.pageLabel ?? null}
       showActions={options.showActions ?? mergedContentComponentProps?.showActions}
@@ -1362,7 +1292,6 @@ export function FeedDetailPanel({
 
   const commentComposer = (
     <FeedDetailCommentComposer
-      styles={styles}
       currentUserAvatarUrl={CURRENT_USER_AVATAR_URL}
       currentUserInitials={CURRENT_USER_INITIALS}
       inlineComposerRef={inlineComposerRef}
@@ -1412,8 +1341,7 @@ export function FeedDetailPanel({
       <div ref={containerRef} className={`${containerClassName}`.trim()}>
       {!hideHeader ? (
         <FeedDetailHeader
-          styles={styles}
-          backButtonAriaLabel={resolvedBackButtonAriaLabel}
+              backButtonAriaLabel={resolvedBackButtonAriaLabel}
           title={resolvedTitle}
           onBack={handleBackClick}
           shouldShowReply={shouldRenderContent && !isComposerInView}
@@ -1425,14 +1353,12 @@ export function FeedDetailPanel({
         threadNotice={threadNotice}
         isThreadNoticeDocked={isThreadNoticeDocked}
         threadNoticeBarRef={threadNoticeBarRef}
-        styles={styles}
-        onDismiss={handleThreadNoticeDismiss}
+          onDismiss={handleThreadNoticeDismiss}
       />
 
 
       <FeedDetailBody
-        styles={styles}
-        scrollRef={scrollRef}
+          scrollRef={scrollRef}
         postBlock={(
           <div
             className={[

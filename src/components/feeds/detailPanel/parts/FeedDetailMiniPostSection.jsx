@@ -3,9 +3,9 @@ import { buildFeedItemActions } from "../../actions/actionsFactory";
 import FeedVideoPlayer from "../../media/FeedVideoPlayer";
 import { formatAbsoluteTime } from "../../shared/formatters";
 import { getReputationState } from "../../../../shared/utils/reputation";
+import styles from "./FeedDetailMiniPostSection.module.css";
 
 function FeedDetailMiniMediaGrid({
-  styles,
   mediaItems,
   isCompact,
   onMediaSelect,
@@ -93,7 +93,6 @@ function FeedDetailMiniMediaGrid({
 }
 
 export default function FeedDetailMiniPostSection({
-  styles,
   post,
   pageLabel,
   entryIndex = 0,

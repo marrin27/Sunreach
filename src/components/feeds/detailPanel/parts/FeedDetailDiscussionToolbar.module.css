@@ -1,0 +1,24 @@
+.discussionToolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.discussionToolbarActions{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.discussionToggleGroup{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.discussionSwitchButton{display:inline-flex;align-items:center;justify-content:center;padding:6px 14px;height:34px;border-radius:10px;border:1px solid #cbd5e1;background:#f1f5f9;color:#0f172a;gap:8px;font-weight:600}
+.discussionSwitchButtonActive{background:#2563eb;color:#fff;border-color:#1d4ed8}
+.discussionSwitchLabel{font-size:.9rem;font-weight:600}
+.discussionSwitchLabelSrOnly{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden}
+.composerActionButton{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:999px;border:1px solid rgba(148,163,184,.4);background-color:rgba(148,163,184,.12);color:#475569}
+.composerActionButtonBlue{color:#2563eb}
+.discussionFields{display:flex;flex-direction:column;gap:12px;padding-top:6px}
+.discussionMediaGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.discussionMediaItem{position:relative;border-radius:14px;overflow:hidden;background:#0f172a;min-height:120px}
+.discussionMedia{width:100%;height:100%;object-fit:cover;display:block}
+.discussionRemoveAttachment{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:none;background:rgba(15,23,42,.72);color:#fff}
+.discussionLinkList{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.discussionLinkItem{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0}
+.discussionLinkIcon{color:#2563eb}.discussionLinkText{color:#0f172a;word-break:break-word}
+.discussionRemoveLink{border:none;background:none;color:#64748b;padding:6px;border-radius:10px}
+.discussionLinkInputRow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.discussionLinkInputRow input{width:100%;border:1px solid var(--border-color,#e5e7eb);border-radius:10px;padding:10px 12px;background:#f8fafc}
+.discussionLinkActions{display:flex;align-items:center;gap:8px}
+.discussionLinkCancel,.discussionLinkConfirm{padding:8px 14px;border-radius:12px;border:1px solid transparent;font-weight:700;background:#fff}
+.discussionLinkConfirm{background:#2563eb;color:#fff;border-color:#2563eb}
+.discussionError{margin:0;color:#b91c1c;font-weight:700}

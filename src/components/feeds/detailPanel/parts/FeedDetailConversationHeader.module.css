@@ -1,0 +1,9 @@
+.commentsHeader { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid rgba(15,23,42,.08); padding-bottom: 8px; margin-bottom: 12px; }
+.commentTitleGroup { display: flex; flex-direction: column; }
+.commentModeToggle { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 12px; background: transparent; border: 1px solid transparent; color: #0f172a; }
+.commentModeToggle:hover { color:#2563eb; background-color: rgba(37,99,235,.1); }
+.commentModeLabel { margin:0; font-size:1.2rem; font-weight:700; color: var(--primary-color,#0f172a); }
+.commentModeToggleIcon { display:inline-flex; color:#2563eb; font-size:16px; }
+.commentsHeaderActions { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-left:auto; }
+.commentsTabs { display:flex; gap:24px; margin-left:auto; }
+.commentModeTabs { gap: 12px; }
