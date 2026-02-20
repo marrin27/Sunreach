@@ -1,4 +1,4 @@
-import ContextNoticeBar from "../../ui/ContextNoticeBar";
+import ContextNoticeBar from "../../../ContextNoticeBar/ContextNoticeBar";
 
 export default function FeedDetailMeta({
   threadNotice,
