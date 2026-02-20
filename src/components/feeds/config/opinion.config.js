@@ -12,6 +12,29 @@ import OpinionDetailPanel from "../types/opinion/OpinionDetailPanel";
 import styles from "../types/opinion/OpinionCard.module.css";
 import { useOpinionPollState } from "../feedCard/hooks/useOpinionPollState";
 
+
+export function buildOpinionFeedItem(opinion = {}) {
+  const createdByProfile = opinion.createdBy ?? {};
+  return {
+    id: opinion.id,
+    author: {
+      displayName: createdByProfile.displayName ?? opinion.displayName,
+      handle: createdByProfile.handle ?? opinion.handle,
+      initials: createdByProfile.initials ?? opinion.initials,
+      avatarUrl: createdByProfile.avatarUrl ?? opinion.avatarUrl,
+      avatarColor: createdByProfile.avatarColor ?? opinion.avatarColor,
+    },
+    createdAt: opinion.postedAt,
+    text: opinion.context,
+    media: Array.isArray(opinion.media) ? opinion.media.filter(Boolean) : [],
+    links: Array.isArray(opinion.links) ? opinion.links.filter(Boolean) : [],
+    poll: opinion.poll ?? null,
+    metaBadges: [],
+    actionsData: opinion.stats ?? {},
+    raw: opinion,
+  };
+}
+
 export function useOpinionCardConfig(opinion) {
   const poll = opinion?.poll ?? null;
   const { pollOptions, state, onToggleOption } = useOpinionPollState(opinion?.id ?? "opinion", poll);

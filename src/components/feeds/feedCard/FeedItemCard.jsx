@@ -1,7 +1,5 @@
 import { useMemo } from "react";
 
-import PostCard from "../types/post/PostCard";
-import OpinionCard from "../types/opinion/OpinionCard";
 import FeedItemActions from "../actions/FeedItemActionsBar";
 import { buildFeedItemActions } from "../actions/actionsFactory";
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
@@ -18,13 +16,7 @@ const ITEM_TYPE = {
   opinion: "opinion",
 };
 
-const CARD_COMPONENT_BY_TYPE = {
-  [ITEM_TYPE.post]: PostCard,
-  [ITEM_TYPE.opinion]: OpinionCard,
-};
-
 export default function FeedItemCard({
-  type = ITEM_TYPE.post,
   item,
   feedItem,
   config,
@@ -34,14 +26,8 @@ export default function FeedItemCard({
   canModerateForumContent = false,
   className = "",
 }) {
-  if (!item) {
+  if (!item || !config || !feedItem) {
     return null;
-  }
-
-  if (!config || !feedItem) {
-    const CardComponent = CARD_COMPONENT_BY_TYPE[type] ?? PostCard;
-    const itemPropName = type === ITEM_TYPE.opinion ? "opinion" : "post";
-    return <CardComponent {...{ [itemPropName]: item }} onSelect={onSelect} onOpenProfile={onOpenProfile} onReportToForum={onReportToForum} canModerateForumContent={canModerateForumContent} className={className} />;
   }
 
   return (
