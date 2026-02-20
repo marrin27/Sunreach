@@ -1,8 +1,7 @@
 import { useMemo, useState } from "react";
 
 import IconButton from "../../components/IconButton";
-import FeedItemList from "../../components/FeedItemList/FeedItemList";
-import { FEED_ITEM_TYPE } from "../../components/Feeds";
+import { FEED_ITEM_TYPE, FeedItemList } from "../../components/feeds";
 import styles from "./ListDetail.module.css";
 import { LIMITS } from "../../shared/config/constants";
 import { useListDetailContext } from "../../shared/contexts/ListDetailContext";

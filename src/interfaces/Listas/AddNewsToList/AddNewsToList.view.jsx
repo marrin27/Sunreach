@@ -10,8 +10,7 @@ import { addNewsSearchDataset, addNewsTabs, buildUserDefaultDataset } from "./Ad
 import { LIMITS } from "../../../shared/config/constants";
 import { TabsNav } from "../../../components/TabsNav";
 import IconButton from "../../../components/IconButton";
-import FeedItemList from "../../../components/FeedItemList/FeedItemList";
-import { FEED_ITEM_TYPE } from "../../../components/Feeds";
+import { FEED_ITEM_TYPE, FeedItemList } from "../../../components/feeds";
 import { useAddNewsToListContext } from "../../../shared/contexts/AddNewsToListContext";
 
 /**

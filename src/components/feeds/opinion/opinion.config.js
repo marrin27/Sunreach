@@ -8,8 +8,8 @@ import {
   getPollTimeStatus,
   getPollTotalVotes,
 } from "../../../shared/utils/polls";
-import OpinionDetailPanel from "../types/opinion/OpinionDetailPanel";
-import styles from "../types/opinion/OpinionCard.module.css";
+import OpinionDetailPanel from "./detailPanel/OpinionDetailPanel";
+import styles from "./card/OpinionCard.module.css";
 import { useOpinionPollState } from "../feedCard/hooks/useOpinionPollState";
 
 
