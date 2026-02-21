@@ -174,6 +174,7 @@ export function FeedDetailPanel({
       ...resolvedContentComponentProps?.contentActionsProps,
       ...discussionShortcutProps,
     },
+    showActions: resolvedContentComponentProps?.showActions ?? true,
     showReputation: resolvedContentComponentProps?.showReputation ?? resolvedShowReputation,
     allowDiscussion: resolvedContentComponentProps?.allowDiscussion ?? resolvedAllowDiscussion,
   };
