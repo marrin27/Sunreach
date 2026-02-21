@@ -1607,6 +1607,7 @@ useEffect(() => {
                           <FeedItemList
                             type={FEED_ITEM_TYPE.opinion}
                             items={profileOpinions}
+                            onSelect={handleSelectOpinion}
                           />
                         ) : (
                           <div className={styles.emptyMessage}>
