@@ -90,6 +90,9 @@ const postCardConfig = {
   getPanelProps: () => ({
     title: "Noticia",
     backButtonAriaLabel: "Volver a la vista anterior",
+    contentComponentProps: {
+      showActions: true,
+    },
   }),
 };
 
