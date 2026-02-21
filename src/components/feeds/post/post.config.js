@@ -70,7 +70,11 @@ const postCardConfig = {
   }),
   renderAvatar: ({ feedItem }) => {
     if (feedItem.author?.avatarUrl) {
-      return <img className={styles.avatarImage} src={feedItem.author.avatarUrl} alt={feedItem.author.displayName ?? ""} loading="lazy" />;
+      return (
+        <span className={styles.avatar}>
+          <img className={styles.avatarImage} src={feedItem.author.avatarUrl} alt={feedItem.author.displayName ?? ""} loading="lazy" />
+        </span>
+      );
     }
 
     return (
