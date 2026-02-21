@@ -12,7 +12,7 @@ import styles from "./TrendDetail.module.css";
 import { NavigationSidebar } from "../../../components/NavigationSidebar";
 import FeaturedSourcesPanel from "../../../components/FeaturedSourcesPanel";
 import { TabsNav } from "../../../components/TabsNav";
-import { FEED_ITEM_TYPE, FeedItemList, PostDetailPanel } from "../../../components/feeds";
+import { FEED_ITEM_TYPE, FeedItemList, PostDetailPanel } from "../../../components/Feeds";
 import IconButton from "../../../components/IconButton";
 import {
   communityVoices,
