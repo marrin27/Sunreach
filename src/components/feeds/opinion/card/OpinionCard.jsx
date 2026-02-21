@@ -3,7 +3,7 @@ import { PostProfileProvider } from "../../../../shared/contexts/PostProfileCont
 import { buildOpinionFeedItem, useOpinionCardConfig } from "../opinion.config";
 import FeedItemCard from "../../feedCard/FeedItemCard";
 
-export default function OpinionCard({ opinion, onOpenProfile, ...props }) {
+export default function OpinionCard({ opinion, onOpenProfile, onSelect, ...props }) {
   const contextOpenProfile = useOpinionProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
   const feedItem = buildOpinionFeedItem(opinion);
@@ -20,6 +20,7 @@ export default function OpinionCard({ opinion, onOpenProfile, ...props }) {
         feedItem={feedItem}
         config={config}
         onOpenProfile={resolvedOpenProfile}
+        onSelect={onSelect}
         {...props}
       />
     </PostProfileProvider>

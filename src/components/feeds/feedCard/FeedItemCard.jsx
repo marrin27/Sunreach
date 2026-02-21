@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 
+import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
 import FeedItemHeader from "./parts/FeedItemHeader";
 import FeedItemBody from "./parts/FeedItemBody";
@@ -71,9 +72,16 @@ function BaseFeedItemCard({
     [feedItem.id, mediaItems, itemType]
   );
 
+  const { openPostDetail, openOpinionDetail } = usePostInteraction();
   const mediaViewer = useFeedItemMediaViewer(normalizedMediaItems);
+  const defaultSelectHandler =
+    itemType === ITEM_TYPE.opinion ? openOpinionDetail : openPostDetail;
   const handlePrimarySelect =
-    typeof onSelect === "function" ? onSelect : config.resolveSelect?.(onSelect);
+    typeof onSelect === "function"
+      ? onSelect
+      : typeof defaultSelectHandler === "function"
+        ? defaultSelectHandler
+        : config.resolveSelect?.(onSelect);
   const isInteractive = typeof handlePrimarySelect === "function";
 
   const cardClassName = [
