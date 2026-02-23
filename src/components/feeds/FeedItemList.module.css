@@ -1,0 +1,12 @@
+.feedItemList {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.statusMessage {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+  color: var(--muted-text, #64748b);
+  font-size: 0.95rem;
+}

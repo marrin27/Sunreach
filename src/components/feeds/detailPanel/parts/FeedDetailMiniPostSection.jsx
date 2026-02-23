@@ -1,8 +1,10 @@
 import FeedItemActions from "../../actions/FeedItemActionsBar";
 import { buildFeedItemActions } from "../../actions/actionsFactory";
 import FeedVideoPlayer from "../../media/FeedVideoPlayer";
-import { formatAbsoluteTime } from "../../../../shared/utils/date";
+import { formatRelativeTime } from "../../../../shared/utils/date";
+import { getProfileByHandle } from "../../../../shared/data/profiles";
 import { getReputationState } from "../../../../shared/utils/reputation";
+import PostStatusLabel from "../../shared/PostStatusLabel";
 import styles from "./FeedDetailMiniPostSection.module.css";
 
 function FeedDetailMiniMediaGrid({
@@ -113,16 +115,20 @@ export default function FeedDetailMiniPostSection({
   const handle = post.handle ?? post.author?.handle ?? "";
   const normalizedHandle = handle ? (handle.startsWith("@") ? handle : `@${handle}`) : "";
   const avatarUrl = post.avatarUrl ?? post.avatar ?? post.author?.avatarUrl ?? post.author?.avatar ?? "";
+  const resolvedProfile = getProfileByHandle(handle, post);
   const initials = (displayName || handle || "??").replace("@", "").slice(0, 2).toUpperCase();
-  const timestampLabel = formatAbsoluteTime(post.postedAt);
+  const timestampLabel = post?.postedAt ? formatRelativeTime(post.postedAt) : "";
   const mediaItems = buildInlineMediaItems(post, entryIndex);
   const totalPages = Array.isArray(post.pages) ? post.pages.length + 1 : 0;
-  const shouldShowReputation = showReputation && !post?.isPage;
-  const reputationState = shouldShowReputation ? getReputationState(post) : null;
-  const reputationToneClass = reputationState
-    ? styles[`miniPostReputation${reputationState.status.replace("-", "")}`]
-    : "";
   const secondaryMeta = mergedContentComponentProps?.secondaryMeta ?? null;
+  const detailReputationState = showReputation && !post?.isPage ? getReputationState(post) : null;
+  const defaultSecondaryMeta = secondaryMeta ?? (
+    <>
+      <PostStatusLabel status={detailReputationState?.status} label={detailReputationState?.label} icon={detailReputationState?.icon} />
+      {pageLabel ? <span className={styles.miniPostPageCount}>{pageLabel}</span> : null}
+      {!pageLabel && totalPages > 1 ? <span className={styles.miniPostPageCount}>{totalPages} páginas</span> : null}
+    </>
+  );
 
   return (
     <section className={styles.miniPostBlock} aria-label="Contenido del post">
@@ -132,7 +138,7 @@ export default function FeedDetailMiniPostSection({
           className={styles.miniPostAvatarButton}
           onClick={(e) => {
             e.stopPropagation();
-            onOpenProfile?.(post);
+            onOpenProfile?.(resolvedProfile ?? post);
           }}
           aria-label={`Abrir perfil de ${displayName || handle || "la cuenta"}`}
         >
@@ -145,33 +151,23 @@ export default function FeedDetailMiniPostSection({
 
         <div className={styles.miniPostIdentity}>
           <div className={styles.miniPostTopRow}>
-            <div className={styles.miniPostDisplayName}>{displayName}</div>
-            {normalizedHandle ? <div className={styles.miniPostHandle}>{normalizedHandle}</div> : null}
+            <button
+              type="button"
+              className={styles.miniPostAuthorButton}
+              onClick={(event) => {
+                event.stopPropagation();
+                onOpenProfile?.(resolvedProfile ?? post);
+              }}
+              aria-label={`Abrir perfil de ${displayName || handle || "la cuenta"}`}
+            >
+              <span className={styles.miniPostDisplayName}>{displayName}</span>
+              {normalizedHandle ? <span className={styles.miniPostHandle}>{normalizedHandle}</span> : null}
+            </button>
+            {timestampLabel ? <time className={styles.miniPostTime} dateTime={post.postedAt}>· {timestampLabel}</time> : null}
           </div>
-          {secondaryMeta ? (
-            <div className={styles.miniPostSecondaryMetaRow}>{secondaryMeta}</div>
+          {defaultSecondaryMeta ? (
+            <div className={styles.miniPostSecondaryMetaRow}>{defaultSecondaryMeta}</div>
           ) : null}
-          <div className={styles.miniPostBottomRow}>
-            {shouldShowReputation && reputationState ? (
-              <div className={styles.miniPostReputationRow}>
-                <i
-                  className={[
-                    reputationState.icon,
-                    styles.miniPostReputationIcon,
-                    reputationToneClass,
-                  ]
-                    .filter(Boolean)
-                    .join(" ")}
-                  aria-hidden="true"
-                ></i>
-                <span className={[styles.miniPostReputationLabel, reputationToneClass].filter(Boolean).join(" ")}>
-                  {reputationState.label}
-                </span>
-              </div>
-            ) : null}
-            {pageLabel ? <span className={styles.miniPostPageCount}>{pageLabel}</span> : null}
-            {!pageLabel && totalPages > 1 ? <span className={styles.miniPostPageCount}>{totalPages} páginas</span> : null}
-          </div>
         </div>
       </div>
 
@@ -183,18 +179,6 @@ export default function FeedDetailMiniPostSection({
           isCompact={isCompact}
           onMediaSelect={onMediaSelect}
         />
-      ) : null}
-      {timestampLabel ? (
-        <div
-          className={[
-            styles.miniPostTimestampInline,
-            hideTimestampDivider ? styles.miniPostTimestampInlineNoDivider : "",
-          ]
-            .filter(Boolean)
-            .join(" ")}
-        >
-          <time dateTime={post.postedAt}>{timestampLabel}</time>
-        </div>
       ) : null}
       {showActions ? (
         <div className={styles.miniPostActionsRow}>
