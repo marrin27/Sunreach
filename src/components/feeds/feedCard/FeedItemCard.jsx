@@ -8,6 +8,52 @@ import FeedItemSecondaryMenu from "./parts/FeedItemSecondaryMenu";
 import { useFeedItemMediaViewer } from "./hooks/useFeedItemMediaViewer";
 
 
+
+const REQUIRED_HEADER_CLASS_KEYS = [
+  "container",
+  "avatarButton",
+  "metaWrapper",
+  "primaryRow",
+  "secondaryRow",
+  "authorButton",
+  "displayName",
+  "handle",
+  "time",
+  "forumRoleBadge",
+];
+
+function validateFeedStylesContract(styles, itemType) {
+  if (process.env.NODE_ENV === "production") {
+    return;
+  }
+
+  const missingKeys = [];
+
+  if (!styles?.card) {
+    missingKeys.push("styles.card");
+  }
+
+  if (!styles?.menuWrapper) {
+    missingKeys.push("styles.menuWrapper");
+  }
+
+  if (!styles?.headerClasses?.container) {
+    missingKeys.push("styles.headerClasses.container");
+  }
+
+  REQUIRED_HEADER_CLASS_KEYS.forEach((key) => {
+    if (!styles?.headerClasses?.[key]) {
+      missingKeys.push(`styles.headerClasses.${key}`);
+    }
+  });
+
+  if (missingKeys.length) {
+    throw new Error(
+      `Invalid feed styles contract for type ${itemType}. Missing: ${missingKeys.join(", ")}`
+    );
+  }
+}
+
 const ITEM_TYPE = {
   post: "post",
   opinion: "opinion",
@@ -53,6 +99,8 @@ function BaseFeedItemCard({
 }) {
   const styles = config.styles;
   const itemType = config.type ?? "post";
+
+  validateFeedStylesContract(styles, itemType);
   const mediaItems = useMemo(
     () => (Array.isArray(feedItem.media) ? feedItem.media : []),
     [feedItem.media]
