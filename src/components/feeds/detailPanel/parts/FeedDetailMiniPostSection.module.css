@@ -72,7 +72,13 @@
 }
 
 .miniPostHandle { 
-    opacity:.75; 
+    color: var(--muted-text,#657786);
+    font-weight:500;
+}
+
+.miniPostTime {
+    color: var(--muted-text,#657786);
+    font-weight:500;
 }
 
 .miniPostText { 
@@ -84,19 +90,6 @@
     color:var(--muted-text,#657786)
 }
 
-.miniPostTimestampInline{
-    display:flex;
-    gap:8px;
-    padding-bottom:12px;
-    font-size:.88rem;
-    color:var(--muted-text,#657786);
-    border-bottom:1px solid var(--border-color,#e5e7eb)
-}
-
-.miniPostTimestampInlineNoDivider{
-    border-bottom:none;
-    padding-bottom:6px
-}
 
 .miniPostActionsRow{
     margin-top:8px

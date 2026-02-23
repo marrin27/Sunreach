@@ -1,7 +1,7 @@
 import FeedItemActions from "../../actions/FeedItemActionsBar";
 import { buildFeedItemActions } from "../../actions/actionsFactory";
 import FeedVideoPlayer from "../../media/FeedVideoPlayer";
-import { formatAbsoluteTime } from "../../../../shared/utils/date";
+import { formatRelativeTime } from "../../../../shared/utils/date";
 import { getReputationState } from "../../../../shared/utils/reputation";
 import styles from "./FeedDetailMiniPostSection.module.css";
 
@@ -114,7 +114,7 @@ export default function FeedDetailMiniPostSection({
   const normalizedHandle = handle ? (handle.startsWith("@") ? handle : `@${handle}`) : "";
   const avatarUrl = post.avatarUrl ?? post.avatar ?? post.author?.avatarUrl ?? post.author?.avatar ?? "";
   const initials = (displayName || handle || "??").replace("@", "").slice(0, 2).toUpperCase();
-  const timestampLabel = formatAbsoluteTime(post.postedAt);
+  const timestampLabel = post?.postedAt ? formatRelativeTime(post.postedAt) : "";
   const mediaItems = buildInlineMediaItems(post, entryIndex);
   const totalPages = Array.isArray(post.pages) ? post.pages.length + 1 : 0;
   const shouldShowReputation = showReputation && !post?.isPage;
@@ -147,6 +147,7 @@ export default function FeedDetailMiniPostSection({
           <div className={styles.miniPostTopRow}>
             <div className={styles.miniPostDisplayName}>{displayName}</div>
             {normalizedHandle ? <div className={styles.miniPostHandle}>{normalizedHandle}</div> : null}
+            {timestampLabel ? <time className={styles.miniPostTime} dateTime={post.postedAt}>· {timestampLabel}</time> : null}
           </div>
           {secondaryMeta ? (
             <div className={styles.miniPostSecondaryMetaRow}>{secondaryMeta}</div>
@@ -183,18 +184,6 @@ export default function FeedDetailMiniPostSection({
           isCompact={isCompact}
           onMediaSelect={onMediaSelect}
         />
-      ) : null}
-      {timestampLabel ? (
-        <div
-          className={[
-            styles.miniPostTimestampInline,
-            hideTimestampDivider ? styles.miniPostTimestampInlineNoDivider : "",
-          ]
-            .filter(Boolean)
-            .join(" ")}
-        >
-          <time dateTime={post.postedAt}>{timestampLabel}</time>
-        </div>
       ) : null}
       {showActions ? (
         <div className={styles.miniPostActionsRow}>

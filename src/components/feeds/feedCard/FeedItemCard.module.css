@@ -246,6 +246,12 @@
   padding-top: 4px;
 }
 
+.secondaryMetaText {
+  font-size: 0.85rem;
+  color: var(--muted-text, #64748b);
+  font-weight: 500;
+}
+
 .media {
   position: relative;
   width: 100%;

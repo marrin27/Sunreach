@@ -1,4 +1,5 @@
 import { formatPostRelativeTimeLabel } from "../../../shared/utils/date";
+import { getReputationState } from "../../../shared/utils/reputation";
 import PostDetailPanel from "./PostDetailPanel";
 import styles from "../feedCard/FeedItemCard.module.css";
 
@@ -64,14 +65,20 @@ const postCardConfig = {
   },
   buildHeader: ({ item, feedItem }) => {
     const relativeTimeLabel = formatPostRelativeTimeLabel(feedItem.createdAt);
+    const reputationState = getReputationState(item);
+    const totalPages = Array.isArray(item?.pages) ? item.pages.length + 1 : 1;
 
     return {
       displayName: feedItem.author?.displayName,
       handle: feedItem.author?.handle,
       forumRole: item?.authorForumRole ?? null,
       timeLabel: relativeTimeLabel,
-      showTime: false,
-      renderSecondary: () => (relativeTimeLabel ? <span>{relativeTimeLabel}</span> : null),
+      renderSecondary: () => (
+        <>
+          {reputationState?.label ? <span className={styles.secondaryMetaText}>{reputationState.label}</span> : null}
+          {totalPages > 1 ? <span className={styles.secondaryMetaText}>{totalPages} páginas</span> : null}
+        </>
+      ),
     };
   },
   renderAvatar: ({ feedItem }) => {
@@ -98,6 +105,9 @@ const postCardConfig = {
     backButtonAriaLabel: "Volver a la vista anterior",
     contentComponentProps: {
       showActions: true,
+    },
+    replyModalProps: {
+      initialMode: "discursion",
     },
   }),
 };
