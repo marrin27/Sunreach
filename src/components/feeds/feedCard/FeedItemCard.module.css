@@ -245,6 +245,10 @@
   composes: bodyText from "../../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
+.actionsRow {
+  padding-top: 4px;
+}
+
 .media {
   position: relative;
   width: 100%;

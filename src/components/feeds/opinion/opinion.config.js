@@ -10,6 +10,7 @@ import {
 } from "../../../shared/utils/polls";
 import OpinionDetailPanel from "./detailPanel/OpinionDetailPanel";
 import styles from "./card/OpinionCard.module.css";
+import feedCardStyles from "../feedCard/FeedItemCard.module.css";
 import { useOpinionPollState } from "../feedCard/hooks/useOpinionPollState";
 
 
@@ -62,40 +63,40 @@ export function useOpinionCardConfig(opinion) {
     return {
       type: "opinion",
       styles: {
-        card: styles.card,
-        cardInteractive: styles.cardInteractive,
-        menuWrapper: styles.menuWrapper,
-        body: styles.body,
-        bodyText: styles.context,
-        actionsRow: styles.actionsRow,
+        card: feedCardStyles.card,
+        cardInteractive: feedCardStyles.cardInteractive,
+        menuWrapper: feedCardStyles.menuWrapper,
+        body: feedCardStyles.body,
+        bodyText: feedCardStyles.bodyText,
+        actionsRow: feedCardStyles.actionsRow,
         headerClasses: {
-          container: styles.headerContainer,
-          avatarButton: styles.avatarButton,
-          metaWrapper: styles.headerMetaWrapper,
-          primaryRow: styles.headerPrimaryRow,
-          authorButton: styles.authorButton,
-          displayName: styles.displayName,
-          handle: styles.handle,
-          time: styles.time,
-          secondaryRow: styles.headerSecondaryRow,
-          forumRoleBadge: styles.forumRoleBadge,
+          container: feedCardStyles.headerContainer,
+          avatarButton: feedCardStyles.avatarButton,
+          metaWrapper: feedCardStyles.headerMetaWrapper,
+          primaryRow: feedCardStyles.headerPrimaryRow,
+          authorButton: feedCardStyles.authorButton,
+          displayName: feedCardStyles.displayName,
+          handle: feedCardStyles.handle,
+          time: feedCardStyles.time,
+          secondaryRow: feedCardStyles.headerSecondaryRow,
+          forumRoleBadge: feedCardStyles.forumRoleBadge,
         },
         mediaClasses: {
-          container: styles.media,
-          containerGrid: styles.mediaGridContainer,
-          singleMedia: styles.singleMedia,
-          mediaGrid: styles.mediaGrid,
-          mediaGridItem: styles.mediaGridItem,
-          mediaGridButton: styles.mediaGridButton,
-          mediaGridCountClass: (count) => styles[`mediaGridCount${count}`],
+          container: feedCardStyles.media,
+          containerGrid: feedCardStyles.mediaGridContainer,
+          singleMedia: `${feedCardStyles.mediaButton} ${feedCardStyles.singleMedia}`.trim(),
+          mediaGrid: feedCardStyles.mediaGrid,
+          mediaGridItem: feedCardStyles.mediaGridItem,
+          mediaGridButton: `${feedCardStyles.mediaButton} ${feedCardStyles.mediaGridButton}`.trim(),
+          mediaGridCountClass: (count) => feedCardStyles[`mediaGridCount${count}`],
         },
         linkClasses: {
-          list: styles.linkPreviewList,
-          card: styles.linkPreviewCard,
-          media: styles.linkPreviewMedia,
-          content: styles.linkPreviewContent,
-          domain: styles.linkPreviewDomain,
-          title: styles.linkPreviewTitle,
+          list: feedCardStyles.linkPreviewList,
+          card: feedCardStyles.linkPreviewCard,
+          media: feedCardStyles.linkPreviewMedia,
+          content: feedCardStyles.linkPreviewContent,
+          domain: feedCardStyles.linkPreviewDomain,
+          title: feedCardStyles.linkPreviewTitle,
         },
       },
       buildHeader: ({ feedItem }) => ({
@@ -115,10 +116,10 @@ export function useOpinionCardConfig(opinion) {
       }),
       renderAvatar: ({ feedItem }) =>
         feedItem.author?.avatarUrl ? (
-          <span className={styles.avatar}><img className={styles.avatarImage} src={feedItem.author.avatarUrl} alt={feedItem.author.displayName ?? ""} loading="lazy" /></span>
+          <span className={feedCardStyles.avatar}><img className={feedCardStyles.avatarImage} src={feedItem.author.avatarUrl} alt={feedItem.author.displayName ?? ""} loading="lazy" /></span>
         ) : (
-          <span className={styles.avatar} style={{ backgroundColor: feedItem.author?.avatarColor ?? "#2563eb" }}>
-            <span className={styles.avatarInitials}>{feedItem.author?.initials}</span>
+          <span className={feedCardStyles.avatar} style={{ backgroundColor: feedItem.author?.avatarColor ?? "#2563eb" }}>
+            <span className={feedCardStyles.avatarInitials}>{feedItem.author?.initials}</span>
           </span>
         ),
       mapToActionsItem: (mappedOpinion) => mappedOpinion,

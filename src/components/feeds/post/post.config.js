@@ -31,7 +31,7 @@ const postCardConfig = {
     menuWrapper: styles.menuWrapper,
     body: styles.body,
     bodyText: styles.bodyText,
-    actionsRow: "",
+    actionsRow: styles.actionsRow,
     headerClasses: {
       container: styles.headerContainer,
       avatarButton: styles.avatarButton,
