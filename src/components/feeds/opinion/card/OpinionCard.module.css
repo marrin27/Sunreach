@@ -1,4 +1,4 @@
-.opinionCard {
+.card {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -8,25 +8,25 @@
   background-color: #fff;
 }
 
-.opinionCardInteractive {
+.cardInteractive {
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
 
-.opinionCardInteractive:hover {
+.cardInteractive:hover {
   background-color: rgba(15, 23, 42, 0.03);
 }
 
-.opinionCardInteractive:focus-visible {
+.cardInteractive:focus-visible {
   outline: 3px solid rgba(37, 99, 235, 0.32);
   outline-offset: 2px;
 }
 
-.header {
+.headerContainer {
   composes: compactHeader from "../../../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
-.opinionMenuWrapper {
+.menuWrapper {
   position: absolute;
   top: 14px;
   right: 14px;
@@ -64,12 +64,17 @@
   composes: avatarInitials from "../../feedCard/FeedItemCard.module.css";
 }
 
-.meta {
+.headerMetaWrapper {
   composes: compactContent from "../../../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
-.metaRowPrimary {
-  composes: metaRowPrimary from "../../feedCard/FeedItemCard.module.css";
+.headerPrimaryRow {
+  composes: headerPrimaryRow from "../../feedCard/FeedItemCard.module.css";
+}
+
+
+.authorButton {
+  composes: authorButton from "../../feedCard/FeedItemCard.module.css";
 }
 
 .displayName {
@@ -85,8 +90,12 @@
   composes: time from "../../feedCard/FeedItemCard.module.css";
 }
 
-.metaRowSecondary {
-  composes: metaRowSecondary from "../../feedCard/FeedItemCard.module.css";
+.forumRoleBadge {
+  composes: forumRoleBadge from "../../feedCard/FeedItemCard.module.css";
+}
+
+.headerSecondaryRow {
+  composes: headerSecondaryRow from "../../feedCard/FeedItemCard.module.css";
 }
 
 .metaBadge {
@@ -246,7 +255,7 @@
   font-weight: 600;
 }
 
-.opinionMedia {
+.media {
   position: relative;
   width: 100%;
   aspect-ratio: var(--media-aspect-ratio, 16 / 9);
@@ -255,7 +264,7 @@
   background-color: transparent;
 }
 
-.opinionMediaGrid {
+.mediaGridContainer {
   height: 100%;
 }
 
