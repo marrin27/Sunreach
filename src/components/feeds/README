@@ -17,6 +17,6 @@ Este módulo centraliza la implementación canónica de Feed Item.
 - Eliminados duplicados de estilos: `actions/actions.module.css` y `comments/comments.module.css`.
 
 ## Rutas canónicas
-- `OpinionCard`: `src/components/feeds/types/opinion/OpinionCard.jsx` (o re-export desde `src/components/feeds/index.js`).
-- `FeedMediaViewer`: `src/components/feeds/media/FeedMediaViewer.jsx` (o re-export desde `src/components/feeds/index.js`).
-- `FeedVideoPlayer`: `src/components/feeds/media/FeedVideoPlayer.jsx` (o re-export desde `src/components/feeds/index.js`).
+- `OpinionCard`: `src/components/Feeds/types/opinion/OpinionCard.jsx` (o re-export desde `src/components/Feeds/index.js`).
+- `FeedMediaViewer`: `src/components/Feeds/media/FeedMediaViewer.jsx` (o re-export desde `src/components/Feeds/index.js`).
+- `FeedVideoPlayer`: `src/components/Feeds/media/FeedVideoPlayer.jsx` (o re-export desde `src/components/Feeds/index.js`).
