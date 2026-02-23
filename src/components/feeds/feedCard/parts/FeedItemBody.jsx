@@ -54,6 +54,8 @@ export default function FeedItemBody({
           actionItems={buildFeedItemActions("post")}
           stats={mappedItem.stats}
           onReply={isInteractive ? () => handlePrimarySelect(item) : undefined}
+          showDiscussionShortcut={isInteractive}
+          onOpenDiscussion={isInteractive ? () => handlePrimarySelect(item) : undefined}
         />
       </div>
     </div>
