@@ -1,5 +1,6 @@
 import PostCard from "./post/PostCard";
 import OpinionCard from "./opinion/card/OpinionCard";
+import styles from "./FeedItemList.module.css";
 
 export { default as FeedItemCard, FEED_ITEM_TYPE } from "./feedCard/FeedItemCard";
 export { default as FeedDetailPanel } from "./detailPanel/FeedDetailPanel";
@@ -21,24 +22,24 @@ export function FeedItemList({
   ...cardProps
 }) {
   if (isLoading) {
-    return <div>{loadingMessage}</div>;
+    return <div className={styles.statusMessage}>{loadingMessage}</div>;
   }
 
   if (error) {
-    return <div>{error}</div>;
+    return <div className={styles.statusMessage}>{error}</div>;
   }
 
   if (!Array.isArray(items) || items.length === 0) {
-    return <div>{emptyMessage}</div>;
+    return <div className={styles.statusMessage}>{emptyMessage}</div>;
   }
 
   const CardComponent = type === "opinion" ? OpinionCard : PostCard;
 
   return (
-    <>
+    <div className={styles.feedItemList}>
       {items.map((item) => (
         <CardComponent key={item.id} {...(type === "opinion" ? { opinion: item } : { post: item })} {...cardProps} />
       ))}
-    </>
+    </div>
   );
 }
