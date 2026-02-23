@@ -50,6 +50,27 @@
     min-width:0; 
 }
 
+.miniPostTopRow {
+    align-items: baseline;
+    font-size: .9rem;
+}
+
+.miniPostAuthorButton {
+    border: none;
+    background: none;
+    padding: 0;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.miniPostAuthorButton:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.28);
+    border-radius: 999px;
+    outline-offset: 4px;
+}
+
 .miniPostBottomRow { 
     gap:8px; 
     font-size:.85rem; 
@@ -61,10 +82,21 @@
     display:flex;
     flex-wrap:wrap;
     align-items:center;
-    gap:8px;
+    gap:0;
     min-width:0;
     font-size:.82rem;
     color:var(--muted-text,#657786)
+}
+
+.miniPostSecondaryMetaRow > * + * {
+    margin-left: 8px;
+}
+
+.miniPostSecondaryMetaRow > * + *::before {
+    content: "·";
+    margin-right: 8px;
+    color: var(--muted-text,#657786);
+    font-weight: 500;
 }
 
 .miniPostDisplayName { 
@@ -72,13 +104,11 @@
 }
 
 .miniPostHandle { 
-    color: var(--muted-text,#657786);
-    font-weight:500;
+    composes: compactHandle from "../../../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
 .miniPostTime {
-    color: var(--muted-text,#657786);
-    font-weight:500;
+    composes: compactTime from "../../../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
 .miniPostText { 

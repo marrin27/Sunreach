@@ -1,3 +1,4 @@
+import partStyles from "./FeedItemBody.module.css";
 import FeedItemActions from "../../actions/FeedItemActionsBar";
 import { buildFeedItemActions } from "../../actions/actionsFactory";
 import FeedItemMediaGrid from "./FeedItemMediaGrid";
@@ -48,7 +49,7 @@ export default function FeedItemBody({
         />
       ) : null}
 
-      <div className={styles.actionsRow}>
+      <div className={`${styles.actionsRow} ${partStyles.actionsRow}`.trim()}>
         <FeedItemActions
           item={mappedItem}
           actionItems={buildFeedItemActions("post")}

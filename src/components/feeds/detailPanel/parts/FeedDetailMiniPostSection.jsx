@@ -3,6 +3,7 @@ import { buildFeedItemActions } from "../../actions/actionsFactory";
 import FeedVideoPlayer from "../../media/FeedVideoPlayer";
 import { formatRelativeTime } from "../../../../shared/utils/date";
 import { getReputationState } from "../../../../shared/utils/reputation";
+import PostStatusLabel from "../../shared/PostStatusLabel";
 import styles from "./FeedDetailMiniPostSection.module.css";
 
 function FeedDetailMiniMediaGrid({
@@ -117,12 +118,15 @@ export default function FeedDetailMiniPostSection({
   const timestampLabel = post?.postedAt ? formatRelativeTime(post.postedAt) : "";
   const mediaItems = buildInlineMediaItems(post, entryIndex);
   const totalPages = Array.isArray(post.pages) ? post.pages.length + 1 : 0;
-  const shouldShowReputation = showReputation && !post?.isPage;
-  const reputationState = shouldShowReputation ? getReputationState(post) : null;
-  const reputationToneClass = reputationState
-    ? styles[`miniPostReputation${reputationState.status.replace("-", "")}`]
-    : "";
   const secondaryMeta = mergedContentComponentProps?.secondaryMeta ?? null;
+  const detailReputationState = showReputation && !post?.isPage ? getReputationState(post) : null;
+  const defaultSecondaryMeta = secondaryMeta ?? (
+    <>
+      <PostStatusLabel status={detailReputationState?.status} label={detailReputationState?.label} />
+      {pageLabel ? <span className={styles.miniPostPageCount}>{pageLabel}</span> : null}
+      {!pageLabel && totalPages > 1 ? <span className={styles.miniPostPageCount}>{totalPages} páginas</span> : null}
+    </>
+  );
 
   return (
     <section className={styles.miniPostBlock} aria-label="Contenido del post">
@@ -145,34 +149,23 @@ export default function FeedDetailMiniPostSection({
 
         <div className={styles.miniPostIdentity}>
           <div className={styles.miniPostTopRow}>
-            <div className={styles.miniPostDisplayName}>{displayName}</div>
-            {normalizedHandle ? <div className={styles.miniPostHandle}>{normalizedHandle}</div> : null}
+            <button
+              type="button"
+              className={styles.miniPostAuthorButton}
+              onClick={(event) => {
+                event.stopPropagation();
+                onOpenProfile?.(post);
+              }}
+              aria-label={`Abrir perfil de ${displayName || handle || "la cuenta"}`}
+            >
+              <span className={styles.miniPostDisplayName}>{displayName}</span>
+              {normalizedHandle ? <span className={styles.miniPostHandle}>{normalizedHandle}</span> : null}
+            </button>
             {timestampLabel ? <time className={styles.miniPostTime} dateTime={post.postedAt}>· {timestampLabel}</time> : null}
           </div>
-          {secondaryMeta ? (
-            <div className={styles.miniPostSecondaryMetaRow}>{secondaryMeta}</div>
+          {defaultSecondaryMeta ? (
+            <div className={styles.miniPostSecondaryMetaRow}>{defaultSecondaryMeta}</div>
           ) : null}
-          <div className={styles.miniPostBottomRow}>
-            {shouldShowReputation && reputationState ? (
-              <div className={styles.miniPostReputationRow}>
-                <i
-                  className={[
-                    reputationState.icon,
-                    styles.miniPostReputationIcon,
-                    reputationToneClass,
-                  ]
-                    .filter(Boolean)
-                    .join(" ")}
-                  aria-hidden="true"
-                ></i>
-                <span className={[styles.miniPostReputationLabel, reputationToneClass].filter(Boolean).join(" ")}>
-                  {reputationState.label}
-                </span>
-              </div>
-            ) : null}
-            {pageLabel ? <span className={styles.miniPostPageCount}>{pageLabel}</span> : null}
-            {!pageLabel && totalPages > 1 ? <span className={styles.miniPostPageCount}>{totalPages} páginas</span> : null}
-          </div>
         </div>
       </div>
 

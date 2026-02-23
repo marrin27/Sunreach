@@ -1,3 +1,4 @@
+import partStyles from "./FeedItemHeader.module.css";
 export default function FeedItemHeader({
   classes,
   onOpenProfile,
@@ -42,7 +43,7 @@ export default function FeedItemHeader({
         {renderAvatar?.()}
       </button>
 
-      <div className={metaWrapper}>
+      <div className={`${metaWrapper} ${partStyles.metaWrapper}`.trim()}>
         <div className={primaryRow}>
           {clickableAuthor ? (
             <button
@@ -65,7 +66,7 @@ export default function FeedItemHeader({
           {showTime && timeLabel ? <span className={time}>· {timeLabel}</span> : null}
           {renderPrimaryExtra?.()}
         </div>
-        {renderSecondary ? <div className={secondaryRow}>{renderSecondary()}</div> : null}
+        {renderSecondary ? <div className={`${secondaryRow} ${partStyles.secondaryRow}`.trim()}>{renderSecondary()}</div> : null}
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 
 import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
+import { getProfileByHandle } from "../../../shared/data/profiles";
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
 import FeedItemHeader from "./parts/FeedItemHeader";
 import FeedItemBody from "./parts/FeedItemBody";
@@ -159,7 +160,9 @@ function BaseFeedItemCard({
 
   const handleOpenProfile = (event) => {
     event?.stopPropagation();
-    (onOpenProfile ?? config.onOpenProfile)?.(event, item.createdBy ?? item);
+    const profileSource = item.createdBy ?? item;
+    const resolvedProfile = getProfileByHandle(profileSource?.handle, profileSource);
+    (onOpenProfile ?? config.onOpenProfile)?.(event, resolvedProfile ?? profileSource);
   };
 
   const handleMediaClick = (event, index = 0) => {

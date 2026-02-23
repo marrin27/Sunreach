@@ -1,0 +1,22 @@
+.statusLabel {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.statusLabel[data-status="veraz"] {
+  color: #16a34a;
+}
+
+.statusLabel[data-status="no-verificada"] {
+  color: #64748b;
+}
+
+.statusLabel[data-status="dudosa"] {
+  color: #d97706;
+}
+
+.statusLabel[data-status="falsa"] {
+  color: #dc2626;
+}

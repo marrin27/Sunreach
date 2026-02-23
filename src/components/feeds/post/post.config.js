@@ -1,6 +1,7 @@
 import { formatPostRelativeTimeLabel } from "../../../shared/utils/date";
 import { getReputationState } from "../../../shared/utils/reputation";
 import PostDetailPanel from "./PostDetailPanel";
+import PostStatusLabel from "../shared/PostStatusLabel";
 import styles from "../feedCard/FeedItemCard.module.css";
 
 export function buildPostFeedItem(post = {}) {
@@ -75,7 +76,7 @@ const postCardConfig = {
       timeLabel: relativeTimeLabel,
       renderSecondary: () => (
         <>
-          {reputationState?.label ? <span className={styles.secondaryMetaText}>{reputationState.label}</span> : null}
+          <PostStatusLabel status={reputationState?.status} label={reputationState?.label} />
           {totalPages > 1 ? <span className={styles.secondaryMetaText}>{totalPages} páginas</span> : null}
         </>
       ),
