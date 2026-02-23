@@ -56,6 +56,17 @@
     color: var(--muted-text,#657786); 
 }
 
+
+.miniPostSecondaryMetaRow{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px;
+    min-width:0;
+    font-size:.82rem;
+    color:var(--muted-text,#657786)
+}
+
 .miniPostDisplayName { 
     font-weight:700; 
 }

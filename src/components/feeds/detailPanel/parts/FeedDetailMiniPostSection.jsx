@@ -122,6 +122,7 @@ export default function FeedDetailMiniPostSection({
   const reputationToneClass = reputationState
     ? styles[`miniPostReputation${reputationState.status.replace("-", "")}`]
     : "";
+  const secondaryMeta = mergedContentComponentProps?.secondaryMeta ?? null;
 
   return (
     <section className={styles.miniPostBlock} aria-label="Contenido del post">
@@ -147,6 +148,9 @@ export default function FeedDetailMiniPostSection({
             <div className={styles.miniPostDisplayName}>{displayName}</div>
             {normalizedHandle ? <div className={styles.miniPostHandle}>{normalizedHandle}</div> : null}
           </div>
+          {secondaryMeta ? (
+            <div className={styles.miniPostSecondaryMetaRow}>{secondaryMeta}</div>
+          ) : null}
           <div className={styles.miniPostBottomRow}>
             {shouldShowReputation && reputationState ? (
               <div className={styles.miniPostReputationRow}>
