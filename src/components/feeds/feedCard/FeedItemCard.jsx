@@ -1,12 +1,59 @@
 import { useMemo } from "react";
 
 import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
+import { getProfileByHandle } from "../../../shared/data/profiles";
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
 import FeedItemHeader from "./parts/FeedItemHeader";
 import FeedItemBody from "./parts/FeedItemBody";
 import FeedItemSecondaryMenu from "./parts/FeedItemSecondaryMenu";
 import { useFeedItemMediaViewer } from "./hooks/useFeedItemMediaViewer";
 
+
+
+const REQUIRED_HEADER_CLASS_KEYS = [
+  "container",
+  "avatarButton",
+  "metaWrapper",
+  "primaryRow",
+  "secondaryRow",
+  "authorButton",
+  "displayName",
+  "handle",
+  "time",
+  "forumRoleBadge",
+];
+
+function validateFeedStylesContract(styles, itemType) {
+  if (process.env.NODE_ENV === "production") {
+    return;
+  }
+
+  const missingKeys = [];
+
+  if (!styles?.card) {
+    missingKeys.push("styles.card");
+  }
+
+  if (!styles?.menuWrapper) {
+    missingKeys.push("styles.menuWrapper");
+  }
+
+  if (!styles?.headerClasses?.container) {
+    missingKeys.push("styles.headerClasses.container");
+  }
+
+  REQUIRED_HEADER_CLASS_KEYS.forEach((key) => {
+    if (!styles?.headerClasses?.[key]) {
+      missingKeys.push(`styles.headerClasses.${key}`);
+    }
+  });
+
+  if (missingKeys.length) {
+    throw new Error(
+      `Invalid feed styles contract for type ${itemType}. Missing: ${missingKeys.join(", ")}`
+    );
+  }
+}
 
 const ITEM_TYPE = {
   post: "post",
@@ -53,6 +100,8 @@ function BaseFeedItemCard({
 }) {
   const styles = config.styles;
   const itemType = config.type ?? "post";
+
+  validateFeedStylesContract(styles, itemType);
   const mediaItems = useMemo(
     () => (Array.isArray(feedItem.media) ? feedItem.media : []),
     [feedItem.media]
@@ -111,7 +160,9 @@ function BaseFeedItemCard({
 
   const handleOpenProfile = (event) => {
     event?.stopPropagation();
-    (onOpenProfile ?? config.onOpenProfile)?.(event, item.createdBy ?? item);
+    const profileSource = item.createdBy ?? item;
+    const resolvedProfile = getProfileByHandle(profileSource?.handle, profileSource);
+    (onOpenProfile ?? config.onOpenProfile)?.(event, resolvedProfile ?? profileSource);
   };
 
   const handleMediaClick = (event, index = 0) => {
@@ -151,6 +202,7 @@ function BaseFeedItemCard({
           handle={header.handle}
           forumRole={header.forumRole}
           timeLabel={header.timeLabel}
+          showTime={header.showTime ?? true}
           clickableAuthor
           renderAvatar={() => config.renderAvatar?.({ item, feedItem })}
           renderSecondary={header.renderSecondary}
