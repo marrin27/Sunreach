@@ -48,17 +48,17 @@ export default function FeedItemHeader({
           {clickableAuthor ? (
             <button
               type="button"
-              className={authorButton}
+              className={`${authorButton} ${partStyles.authorButton}`.trim()}
               onClick={handleProfileOpen}
               aria-label={profileAriaLabel}
             >
-              <span className={displayNameClass}>{displayName}</span>
+              <span className={`${displayNameClass} ${partStyles.displayName}`.trim()}>{displayName}</span>
               {forumRole ? <span className={forumRoleBadge}>{forumRole}</span> : null}
               {handle ? <span className={handleClass}>{handle}</span> : null}
             </button>
           ) : (
             <>
-              <span className={displayNameClass}>{displayName}</span>
+              <span className={`${displayNameClass} ${partStyles.displayName}`.trim()}>{displayName}</span>
               {forumRole ? <span className={forumRoleBadge}>{forumRole}</span> : null}
               {handle ? <span className={handleClass}>{handle}</span> : null}
             </>

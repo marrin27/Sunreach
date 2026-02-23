@@ -19,3 +19,8 @@
   color: var(--muted-text, #64748b);
   font-weight: 500;
 }
+
+.authorButton:hover .displayName,
+.authorButton:focus-visible .displayName {
+  text-decoration: underline;
+}

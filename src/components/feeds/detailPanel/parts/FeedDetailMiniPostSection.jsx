@@ -2,6 +2,7 @@ import FeedItemActions from "../../actions/FeedItemActionsBar";
 import { buildFeedItemActions } from "../../actions/actionsFactory";
 import FeedVideoPlayer from "../../media/FeedVideoPlayer";
 import { formatRelativeTime } from "../../../../shared/utils/date";
+import { getProfileByHandle } from "../../../../shared/data/profiles";
 import { getReputationState } from "../../../../shared/utils/reputation";
 import PostStatusLabel from "../../shared/PostStatusLabel";
 import styles from "./FeedDetailMiniPostSection.module.css";
@@ -114,6 +115,7 @@ export default function FeedDetailMiniPostSection({
   const handle = post.handle ?? post.author?.handle ?? "";
   const normalizedHandle = handle ? (handle.startsWith("@") ? handle : `@${handle}`) : "";
   const avatarUrl = post.avatarUrl ?? post.avatar ?? post.author?.avatarUrl ?? post.author?.avatar ?? "";
+  const resolvedProfile = getProfileByHandle(handle, post);
   const initials = (displayName || handle || "??").replace("@", "").slice(0, 2).toUpperCase();
   const timestampLabel = post?.postedAt ? formatRelativeTime(post.postedAt) : "";
   const mediaItems = buildInlineMediaItems(post, entryIndex);
@@ -122,7 +124,7 @@ export default function FeedDetailMiniPostSection({
   const detailReputationState = showReputation && !post?.isPage ? getReputationState(post) : null;
   const defaultSecondaryMeta = secondaryMeta ?? (
     <>
-      <PostStatusLabel status={detailReputationState?.status} label={detailReputationState?.label} />
+      <PostStatusLabel status={detailReputationState?.status} label={detailReputationState?.label} icon={detailReputationState?.icon} />
       {pageLabel ? <span className={styles.miniPostPageCount}>{pageLabel}</span> : null}
       {!pageLabel && totalPages > 1 ? <span className={styles.miniPostPageCount}>{totalPages} páginas</span> : null}
     </>
@@ -136,7 +138,7 @@ export default function FeedDetailMiniPostSection({
           className={styles.miniPostAvatarButton}
           onClick={(e) => {
             e.stopPropagation();
-            onOpenProfile?.(post);
+            onOpenProfile?.(resolvedProfile ?? post);
           }}
           aria-label={`Abrir perfil de ${displayName || handle || "la cuenta"}`}
         >
@@ -154,7 +156,7 @@ export default function FeedDetailMiniPostSection({
               className={styles.miniPostAuthorButton}
               onClick={(event) => {
                 event.stopPropagation();
-                onOpenProfile?.(post);
+                onOpenProfile?.(resolvedProfile ?? post);
               }}
               aria-label={`Abrir perfil de ${displayName || handle || "la cuenta"}`}
             >

@@ -76,7 +76,7 @@ const postCardConfig = {
       timeLabel: relativeTimeLabel,
       renderSecondary: () => (
         <>
-          <PostStatusLabel status={reputationState?.status} label={reputationState?.label} />
+          <PostStatusLabel status={reputationState?.status} label={reputationState?.label} icon={reputationState?.icon} />
           {totalPages > 1 ? <span className={styles.secondaryMetaText}>{totalPages} páginas</span> : null}
         </>
       ),
