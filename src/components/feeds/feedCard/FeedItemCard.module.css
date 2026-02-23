@@ -41,11 +41,11 @@
   composes: compactAvatarInitials from "../../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
-.metaRowPrimary {
+.headerPrimaryRow {
   composes: compactMetaPrimary from "../../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
-.metaRowSecondary {
+.headerSecondaryRow {
   composes: compactMetaSecondary from "../../../shared/styles/PostOpinionHeaderBody.module.css";
   gap: 10px;
 }
@@ -168,7 +168,7 @@
   color: #0f172a;
 }
 
-.postCard {
+.card {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -178,16 +178,16 @@
   background-color: #fff;
 }
 
-.postCardInteractive {
+.cardInteractive {
   cursor: pointer;
   transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.postCardInteractive:hover {
+.cardInteractive:hover {
   background-color: rgba(15, 23, 42, 0.03);
 }
 
-.postMenuWrapper {
+.menuWrapper {
   position: absolute;
   top: 18px;
   right: 16px;
@@ -198,25 +198,22 @@
   justify-content: center;
 }
 
-.postContent {
+.body {
   composes: compactContent from "../../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
-.postHeader {
+.headerContainer {
   composes: compactHeader from "../../../shared/styles/PostOpinionHeaderBody.module.css";
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
   gap: 12px;
+  min-width: 0;
 }
 
-.postMetaRow {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  flex-wrap: nowrap;
-  gap: 8px;
-  position: relative;
+.headerMetaWrapper {
+  composes: compactContent from "../../../shared/styles/PostOpinionHeaderBody.module.css";
+  min-width: 0;
+  flex: 1;
 }
 
 .authorButton {
@@ -241,11 +238,15 @@
   color: var(--muted-text, #64748b);
 }
 
-.postText {
+.bodyText {
   composes: bodyText from "../../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
-.postMedia {
+.actionsRow {
+  padding-top: 4px;
+}
+
+.media {
   position: relative;
   width: 100%;
   aspect-ratio: var(--media-aspect-ratio, 16 / 9);
@@ -254,11 +255,11 @@
   background-color: transparent;
 }
 
-.postMediaGrid {
+.mediaGridContainer {
   height: 100%;
 }
 
-.postMediaButton {
+.mediaButton {
   display: block;
   padding: 0;
   width: 100%;
@@ -267,8 +268,8 @@
   cursor: zoom-in;
 }
 
-.postMedia img,
-.postMediaButton img {
+.media img,
+.mediaButton img {
   display: block;
   width: 100%;
   height: auto;

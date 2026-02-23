@@ -26,18 +26,18 @@ export function buildPostFeedItem(post = {}) {
 const postCardConfig = {
   type: "post",
   styles: {
-    card: styles.postCard,
-    cardInteractive: styles.postCardInteractive,
-    menuWrapper: styles.postMenuWrapper,
-    body: styles.postContent,
-    bodyText: styles.postText,
-    actionsRow: "",
+    card: styles.card,
+    cardInteractive: styles.cardInteractive,
+    menuWrapper: styles.menuWrapper,
+    body: styles.body,
+    bodyText: styles.bodyText,
+    actionsRow: styles.actionsRow,
     headerClasses: {
-      container: styles.postHeader,
+      container: styles.headerContainer,
       avatarButton: styles.avatarButton,
-      metaWrapper: styles.postMetaRow,
-      primaryRow: styles.metaRowPrimary,
-      secondaryRow: styles.metaRowSecondary,
+      metaWrapper: styles.headerMetaWrapper,
+      primaryRow: styles.headerPrimaryRow,
+      secondaryRow: styles.headerSecondaryRow,
       displayName: styles.displayName,
       handle: styles.handle,
       time: styles.time,
@@ -45,12 +45,12 @@ const postCardConfig = {
       forumRoleBadge: styles.forumRoleBadge,
     },
     mediaClasses: {
-      container: styles.postMedia,
-      containerGrid: styles.postMediaGrid,
-      singleMedia: `${styles.postMediaButton} ${styles.singleMedia}`.trim(),
+      container: styles.media,
+      containerGrid: styles.mediaGridContainer,
+      singleMedia: `${styles.mediaButton} ${styles.singleMedia}`.trim(),
       mediaGrid: styles.mediaGrid,
       mediaGridItem: styles.mediaGridItem,
-      mediaGridButton: `${styles.postMediaButton} ${styles.mediaGridButton}`.trim(),
+      mediaGridButton: `${styles.mediaButton} ${styles.mediaGridButton}`.trim(),
       mediaGridCountClass: (count) => styles[`mediaGridCount${count}`],
     },
     linkClasses: {
@@ -62,12 +62,18 @@ const postCardConfig = {
       title: styles.linkPreviewTitle,
     },
   },
-  buildHeader: ({ item, feedItem }) => ({
-    displayName: feedItem.author?.displayName,
-    handle: feedItem.author?.handle,
-    forumRole: item?.authorForumRole ?? null,
-    timeLabel: formatPostRelativeTimeLabel(feedItem.createdAt),
-  }),
+  buildHeader: ({ item, feedItem }) => {
+    const relativeTimeLabel = formatPostRelativeTimeLabel(feedItem.createdAt);
+
+    return {
+      displayName: feedItem.author?.displayName,
+      handle: feedItem.author?.handle,
+      forumRole: item?.authorForumRole ?? null,
+      timeLabel: relativeTimeLabel,
+      showTime: false,
+      renderSecondary: () => (relativeTimeLabel ? <span>{relativeTimeLabel}</span> : null),
+    };
+  },
   renderAvatar: ({ feedItem }) => {
     if (feedItem.author?.avatarUrl) {
       return (
