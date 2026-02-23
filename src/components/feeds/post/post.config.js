@@ -62,12 +62,18 @@ const postCardConfig = {
       title: styles.linkPreviewTitle,
     },
   },
-  buildHeader: ({ item, feedItem }) => ({
-    displayName: feedItem.author?.displayName,
-    handle: feedItem.author?.handle,
-    forumRole: item?.authorForumRole ?? null,
-    timeLabel: formatPostRelativeTimeLabel(feedItem.createdAt),
-  }),
+  buildHeader: ({ item, feedItem }) => {
+    const relativeTimeLabel = formatPostRelativeTimeLabel(feedItem.createdAt);
+
+    return {
+      displayName: feedItem.author?.displayName,
+      handle: feedItem.author?.handle,
+      forumRole: item?.authorForumRole ?? null,
+      timeLabel: relativeTimeLabel,
+      showTime: false,
+      renderSecondary: () => (relativeTimeLabel ? <span>{relativeTimeLabel}</span> : null),
+    };
+  },
   renderAvatar: ({ feedItem }) => {
     if (feedItem.author?.avatarUrl) {
       return (

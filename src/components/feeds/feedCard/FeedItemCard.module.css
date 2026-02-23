@@ -206,17 +206,14 @@
   composes: compactHeader from "../../../shared/styles/PostOpinionHeaderBody.module.css";
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
   gap: 12px;
+  min-width: 0;
 }
 
 .headerMetaWrapper {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  flex-wrap: nowrap;
-  gap: 8px;
-  position: relative;
+  composes: compactContent from "../../../shared/styles/PostOpinionHeaderBody.module.css";
+  min-width: 0;
+  flex: 1;
 }
 
 .authorButton {

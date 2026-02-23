@@ -76,6 +76,7 @@ describe("Feed styles contract", () => {
 
     expect(container.querySelector(".headerContainer")).toBeTruthy();
     expect(container.querySelector(".headerPrimaryRow")).toBeTruthy();
+    expect(container.querySelector(".headerSecondaryRow")).toBeTruthy();
   });
 
   test("opinion usa clases new-only de card y header", () => {

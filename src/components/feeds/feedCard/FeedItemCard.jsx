@@ -199,6 +199,7 @@ function BaseFeedItemCard({
           handle={header.handle}
           forumRole={header.forumRole}
           timeLabel={header.timeLabel}
+          showTime={header.showTime ?? true}
           clickableAuthor
           renderAvatar={() => config.renderAvatar?.({ item, feedItem })}
           renderSecondary={header.renderSecondary}
