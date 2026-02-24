@@ -119,9 +119,87 @@ function BaseFeedItemCard({
       })),
     [feedItem.id, mediaItems, itemType]
   );
+  const aggregatedViewerMediaItems = useMemo(() => {
+    const baseItems = normalizedMediaItems.map((mediaItem, index) => ({
+      ...mediaItem,
+      origin: "post",
+      pageId: null,
+      pageIndex: null,
+      localIndex: index,
+    }));
+
+    const pages = Array.isArray(item?.pages) ? item.pages : [];
+    if (!pages.length) {
+      return baseItems;
+    }
+
+    const pageItems = pages.flatMap((page, pageIndex) => {
+      if (!page) return [];
+
+      let localIndex = 0;
+      const pageMediaItems = [];
+      const pageIdentifier = page.id ?? `${item?.id ?? itemType}-page-${pageIndex}`;
+
+      if (page.media) {
+        const mediaIsVideo = typeof page.media === "object" && page.media.type === "video";
+        const mediaUrl = typeof page.media === "string" ? page.media : page.media.url;
+
+        if (mediaUrl) {
+          pageMediaItems.push({
+            id: page.media?.id ?? `${pageIdentifier}-media-main`,
+            url: mediaUrl,
+            alt:
+              page.mediaAlt ?? page.media?.alt ?? "Contenido relacionado con la publicación",
+            type: mediaIsVideo ? "video" : "image",
+            poster: page.media?.poster ?? page.media?.previewUrl ?? page.media?.thumbnail,
+            aspectRatio: page.media?.aspectRatio ?? null,
+            objectFit: page.media?.objectFit ?? null,
+            origin: "page",
+            pageId: page.id ?? null,
+            pageIndex,
+            localIndex,
+          });
+          localIndex += 1;
+        }
+      }
+
+      (page.attachments?.media ?? []).forEach((pageMedia) => {
+        const mediaUrl =
+          (typeof pageMedia === "string" && pageMedia) ||
+          pageMedia?.url ||
+          pageMedia?.previewUrl ||
+          pageMedia?.src;
+
+        if (!mediaUrl) return;
+
+        pageMediaItems.push({
+          id: pageMedia?.id ?? `${pageIdentifier}-attachment-${localIndex}`,
+          url: mediaUrl,
+          alt:
+            pageMedia?.alt ??
+            page.mediaAlt ??
+            "Contenido relacionado con la publicación",
+          type: pageMedia?.type ?? "image",
+          poster: pageMedia?.poster ?? pageMedia?.thumbnail ?? pageMedia?.previewUrl,
+          aspectRatio: pageMedia?.aspectRatio ?? null,
+          objectFit: pageMedia?.objectFit ?? null,
+          origin: "page",
+          pageId: page.id ?? null,
+          pageIndex,
+          localIndex,
+        });
+
+        localIndex += 1;
+      });
+
+      return pageMediaItems;
+    });
+
+    return [...baseItems, ...pageItems];
+  }, [item?.id, item?.pages, itemType, normalizedMediaItems]);
 
   const { openPostDetail, openOpinionDetail } = usePostInteraction();
-  const mediaViewer = useFeedItemMediaViewer(normalizedMediaItems);
+  const mediaViewer = useFeedItemMediaViewer(aggregatedViewerMediaItems);
   const defaultSelectHandler =
     itemType === ITEM_TYPE.opinion ? openOpinionDetail : openPostDetail;
   const handlePrimarySelect =
@@ -243,9 +321,9 @@ function BaseFeedItemCard({
       {mediaViewer.isMediaViewerOpen && config.DetailPanelComponent ? (
         <FeedMediaViewer
           item={mappedItem}
-          mediaItems={normalizedMediaItems}
+          mediaItems={aggregatedViewerMediaItems}
           activeIndex={mediaViewer.activeMediaIndex}
-          totalMediaCount={normalizedMediaItems.length}
+          totalMediaCount={aggregatedViewerMediaItems.length}
           showComments={mediaViewer.showViewerComments}
           onToggleComments={mediaViewer.toggleViewerComments}
           onClose={mediaViewer.closeMediaViewer}
