@@ -25,6 +25,7 @@ export default function ReplyModal({
   stanceDisplayValue = null,
   stanceLocked = false,
   onStanceChange,
+  initialMode = "comentarios",
 }) {
   const [mode, setMode] = useState("comentarios");
   const [text, setText] = useState("");
@@ -51,7 +52,7 @@ export default function ReplyModal({
   useEffect(() => {
     if (isOpen) {
       setText("");
-      setMode("comentarios");
+      setMode(allowDiscussion && initialMode === "discursion" ? "discursion" : "comentarios");
       setIsAddingLink(false);
       setDiscussionIntent("aclarar");
       setIsComposerFocused(false);
@@ -64,7 +65,7 @@ export default function ReplyModal({
         }
       }, 50);
     }
-  }, [isOpen, otherStanceOption.id, stanceValue]);
+  }, [allowDiscussion, initialMode, isOpen, otherStanceOption.id, stanceValue]);
 
   useEffect(() => {
     if (!allowDiscussion && mode !== "comentarios") {
