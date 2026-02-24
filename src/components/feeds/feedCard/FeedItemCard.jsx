@@ -20,7 +20,6 @@ const REQUIRED_HEADER_CLASS_KEYS = [
   "displayName",
   "handle",
   "time",
-  "forumRoleBadge",
 ];
 
 function validateFeedStylesContract(styles, itemType) {
@@ -200,7 +199,6 @@ function BaseFeedItemCard({
           profileAriaLabel={`Abrir perfil de ${header.displayName ?? ""}`.trim()}
           displayName={header.displayName}
           handle={header.handle}
-          forumRole={header.forumRole}
           timeLabel={header.timeLabel}
           showTime={header.showTime ?? true}
           clickableAuthor

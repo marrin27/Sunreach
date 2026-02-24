@@ -78,7 +78,6 @@ export function renderCommentMeta(comment, resolvedOpenProfile) {
         aria-label={`Abrir perfil de ${commentProfile?.displayName ?? comment.displayName}`}
       >
         <span className={styles.commentDisplayName}>{commentProfile?.displayName ?? comment.displayName}</span>
-        {comment.authorForumRole ? <span className={styles.commentRoleBadge}>{comment.authorForumRole}</span> : null}
       </button>
       {comment.isVerified ? <i className={`fa-solid fa-circle-check ${styles.commentVerifiedIcon}`} aria-label="Cuenta verificada"></i> : null}
       <button

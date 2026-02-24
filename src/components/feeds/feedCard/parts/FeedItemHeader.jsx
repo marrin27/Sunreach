@@ -7,7 +7,6 @@ export default function FeedItemHeader({
   renderAvatar,
   displayName,
   handle,
-  forumRole,
   timeLabel,
   showTime = true,
   renderPrimaryExtra,
@@ -22,7 +21,6 @@ export default function FeedItemHeader({
     secondaryRow,
     authorButton,
     displayName: displayNameClass,
-    forumRoleBadge,
     handle: handleClass,
     time,
   } = classes;
@@ -53,13 +51,11 @@ export default function FeedItemHeader({
               aria-label={profileAriaLabel}
             >
               <span className={`${displayNameClass} ${partStyles.displayName}`.trim()}>{displayName}</span>
-              {forumRole ? <span className={forumRoleBadge}>{forumRole}</span> : null}
               {handle ? <span className={handleClass}>{handle}</span> : null}
             </button>
           ) : (
             <>
               <span className={`${displayNameClass} ${partStyles.displayName}`.trim()}>{displayName}</span>
-              {forumRole ? <span className={forumRoleBadge}>{forumRole}</span> : null}
               {handle ? <span className={handleClass}>{handle}</span> : null}
             </>
           )}
