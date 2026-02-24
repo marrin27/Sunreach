@@ -131,6 +131,7 @@ export function FeedDetailPanel({
     activeIndex: 0,
     mediaPlaybackState: {},
     item: null,
+    showComments: false,
   });
   const { threadNoticeBarRef, handleThreadNoticeVisuals, resetThreadNoticeVisuals } =
     useThreadNoticeVisuals({
@@ -1174,6 +1175,22 @@ export function FeedDetailPanel({
 
     return items;
   }, []);
+
+  const buildAggregatedViewerMediaItems = useCallback((targetPost) => {
+    if (!targetPost) return [];
+
+    const rootItems = buildInlineMediaItems(targetPost, 0);
+    const pages = Array.isArray(targetPost.pages) ? targetPost.pages : [];
+    if (!pages.length) {
+      return rootItems;
+    }
+
+    const pageItems = pages.flatMap((page, pageIndex) =>
+      buildInlineMediaItems({ ...page, isPage: true }, pageIndex)
+    );
+
+    return [...rootItems, ...pageItems];
+  }, [buildInlineMediaItems]);
   const postPages = useMemo(() => {
     if (Array.isArray(currentPost?.pages)) {
       return currentPost.pages;
@@ -1302,39 +1319,65 @@ export function FeedDetailPanel({
         return;
       }
 
-      const entryMediaItems = buildInlineMediaItems(targetPost, entryIndex);
-      if (!entryMediaItems.length) {
+      const viewerSourcePost = currentPost ?? resolvedPost ?? targetPost;
+      const viewerMediaItems = buildAggregatedViewerMediaItems(viewerSourcePost);
+      if (!viewerMediaItems.length) {
         return;
       }
 
       const explicitIndex = Number.isFinite(payload?.mediaIndex)
         ? payload.mediaIndex
-        : Number.isFinite(payload?.localIndex)
-          ? payload.localIndex
-          : null;
+        : null;
       let nextIndex = explicitIndex ?? -1;
 
       if (nextIndex < 0 && payload?.id) {
-        nextIndex = entryMediaItems.findIndex((mediaItem) => mediaItem.id === payload.id);
+        nextIndex = viewerMediaItems.findIndex((mediaItem) => mediaItem.id === payload.id);
       }
 
       if (nextIndex < 0 && payload?.url) {
-        nextIndex = entryMediaItems.findIndex((mediaItem) => mediaItem.url === payload.url);
+        nextIndex = viewerMediaItems.findIndex((mediaItem) => mediaItem.url === payload.url);
       }
 
-      if (nextIndex < 0 || nextIndex >= entryMediaItems.length) {
+      if (nextIndex < 0 && payload?.origin) {
+        nextIndex = viewerMediaItems.findIndex((mediaItem) => {
+          if (mediaItem.origin !== payload.origin) return false;
+          if (payload.origin === "page") {
+            if (payload.pageId && mediaItem.pageId) {
+              return mediaItem.pageId === payload.pageId && mediaItem.localIndex === payload.localIndex;
+            }
+            if (Number.isFinite(payload.pageIndex)) {
+              return mediaItem.pageIndex === payload.pageIndex && mediaItem.localIndex === payload.localIndex;
+            }
+          }
+          if (payload.origin === "post") {
+            return mediaItem.localIndex === payload.localIndex;
+          }
+          return false;
+        });
+      }
+
+      if (nextIndex < 0 || nextIndex >= viewerMediaItems.length) {
+        const entryMediaItems = buildInlineMediaItems(targetPost, entryIndex);
+        if (entryMediaItems.length) {
+          const firstEntryMedia = entryMediaItems[0];
+          nextIndex = viewerMediaItems.findIndex((mediaItem) => mediaItem.id === firstEntryMedia.id);
+        }
+      }
+
+      if (nextIndex < 0 || nextIndex >= viewerMediaItems.length) {
         nextIndex = 0;
       }
 
       setInlineViewerState({
         isOpen: true,
-        mediaItems: entryMediaItems,
+        mediaItems: viewerMediaItems,
         activeIndex: nextIndex,
         mediaPlaybackState: {},
-        item: targetPost ?? currentPost ?? resolvedPost ?? null,
+        item: viewerSourcePost ?? null,
+        showComments: false,
       });
     },
-    [buildInlineMediaItems, currentPost, onMediaSelect, resolvedPost]
+    [buildAggregatedViewerMediaItems, buildInlineMediaItems, currentPost, onMediaSelect, resolvedPost]
   );
 
   const containerClassName = [
@@ -1505,11 +1548,18 @@ export function FeedDetailPanel({
           mediaItems={inlineViewerState.mediaItems}
           activeIndex={inlineViewerState.activeIndex}
           totalMediaCount={inlineViewerState.mediaItems.length}
-          showComments={false}
+          showComments={inlineViewerState.showComments}
           onClose={() =>
             setInlineViewerState((previous) => ({
               ...previous,
               isOpen: false,
+              showComments: false,
+            }))
+          }
+          onToggleComments={() =>
+            setInlineViewerState((previous) => ({
+              ...previous,
+              showComments: !previous.showComments,
             }))
           }
           onNext={() =>

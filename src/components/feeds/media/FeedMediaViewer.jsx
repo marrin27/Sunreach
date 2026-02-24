@@ -31,7 +31,6 @@ export function FeedMediaViewer({
   detailPanelProps = {},
   config,
   allowNavigation = true,
-  allowCommentsToggle = true,
 }) {
   const validMedia = Array.isArray(mediaItems) ? mediaItems : [];
   const totalMedia = validMedia.length;
@@ -49,6 +48,7 @@ export function FeedMediaViewer({
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
   const videoElementRef = useRef(null);
   const [activeMediaState, setActiveMediaState] = useState(null);
+  const [uncontrolledShowComments, setUncontrolledShowComments] = useState(Boolean(showComments));
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -103,8 +103,27 @@ export function FeedMediaViewer({
     });
   };
 
-  const canShowCommentsToggle =
-    allowCommentsToggle && typeof onToggleComments === "function";
+  const isCommentsControlled = typeof onToggleComments === "function";
+  const resolvedShowComments = isCommentsControlled
+    ? Boolean(showComments)
+    : uncontrolledShowComments;
+
+  useEffect(() => {
+    if (isCommentsControlled) {
+      return;
+    }
+
+    setUncontrolledShowComments(Boolean(showComments));
+  }, [isCommentsControlled, showComments]);
+
+  const handleToggleComments = () => {
+    if (isCommentsControlled) {
+      onToggleComments?.();
+      return;
+    }
+
+    setUncontrolledShowComments((previous) => !previous);
+  };
 
   const mediaCounter =
     allowNavigation && aggregatedTotal > 1 ? (
@@ -112,7 +131,7 @@ export function FeedMediaViewer({
         className={[
           styles.mediaCounter,
           styles.mediaCounterVisible,
-          showComments ? styles.mediaCounterShifted : "",
+          resolvedShowComments ? styles.mediaCounterShifted : "",
         ]
           .filter(Boolean)
           .join(" ")}
@@ -251,7 +270,7 @@ export function FeedMediaViewer({
 
   const bodyClassName = [
     styles.body,
-    showComments ? "" : styles.bodySingleColumn,
+    resolvedShowComments ? "" : styles.bodySingleColumn,
   ]
     .filter(Boolean)
     .join(" ");
@@ -282,26 +301,26 @@ export function FeedMediaViewer({
       </button>
 
       {/* Chevron izquierdo/derecho controlando apertura/cierre de comentarios */}
-      {canShowCommentsToggle ? (
+      {
         <button
           type="button"
           className={[
             styles.controlButton,
-            showComments ? styles.controlButtonWithComments : "",
+            resolvedShowComments ? styles.controlButtonWithComments : "",
             styles.overlayButtonWithBackground,
           ]
             .filter(Boolean)
             .join(" ")}
-          onClick={onToggleComments}
-          aria-label={showComments ? "Ocultar comentarios" : "Mostrar comentarios"}
-          title={showComments ? "Ocultar comentarios" : "Mostrar"}
+          onClick={handleToggleComments}
+          aria-label={resolvedShowComments ? "Ocultar comentarios" : "Mostrar comentarios"}
+          title={resolvedShowComments ? "Ocultar comentarios" : "Mostrar"}
         >
           <i
-            className={`fa-solid ${showComments ? "fa-chevron-right" : "fa-chevron-left"}`}
+            className={`fa-solid ${resolvedShowComments ? "fa-chevron-right" : "fa-chevron-left"}`}
             aria-hidden="true"
           />
         </button>
-      ) : null}
+      }
 
 
       <div className={styles.overlayControls}>
@@ -320,7 +339,7 @@ export function FeedMediaViewer({
             <button
               type="button"
               className={`${styles.navButton} ${styles.navButtonNext} ${
-                showComments ? styles.navButtonShifted : ""
+                resolvedShowComments ? styles.navButtonShifted : ""
               }`}
               onClick={onNext}
               aria-label="Contenido siguiente"
@@ -336,7 +355,7 @@ export function FeedMediaViewer({
           <div className={styles.mediaStage}>{renderMedia()}</div>
         </div>
 
-        {showComments && DetailPanel && (
+        {resolvedShowComments && DetailPanel && (
           <aside
             className={styles.commentsColumn}
             aria-label="Detalle y comentarios de la publicación"
