@@ -12,6 +12,8 @@ import FeedDetailConversationHeader from "./parts/FeedDetailConversationHeader";
 import FeedDetailMiniPostSection from "./parts/FeedDetailMiniPostSection";
 import FeedDetailCommentComposer from "./parts/FeedDetailCommentComposer";
 import FeedDetailDiscussionToolbar from "./parts/FeedDetailDiscussionToolbar";
+import FeedDetailPrimaryPostBlock from "./parts/FeedDetailPrimaryPostBlock";
+import FeedDetailPagesList from "./parts/FeedDetailPagesList";
 import { useThreadNoticeVisuals } from "./hooks/useThreadNoticeVisuals";
 import { DISCUSSION_INTENT_OPTIONS } from "./utils/feedDetailConstants";
 import { normalizeReplyDraft, buildReplyTargetKey } from "./utils/replyUtils";
@@ -1451,20 +1453,15 @@ export function FeedDetailPanel({
       <FeedDetailBody
           scrollRef={scrollRef}
         postBlock={(
-          <div
-            className={[
-              styles.postDetailItem,
-              isActivePost ? styles.activeMediaItem : "",
-            ]
-              .filter(Boolean)
-              .join(" ")}
-            ref={isActivePost ? setActiveItemRef : null}
-          >
-            {renderMiniHeader(currentPost ?? resolvedPost, {
-              pageLabel: resolvedShowPageLabel ? "Página 1" : null,
-              showActions: mergedContentComponentProps?.showActions,
-            })}
-          </div>
+          <FeedDetailPrimaryPostBlock
+            isActivePost={isActivePost}
+            setActiveItemRef={setActiveItemRef}
+            renderMiniHeader={renderMiniHeader}
+            currentPost={currentPost}
+            resolvedPost={resolvedPost}
+            resolvedShowPageLabel={resolvedShowPageLabel}
+            mergedContentComponentProps={mergedContentComponentProps}
+          />
         )}
         afterPost={
           resolvedRenderAfterPost
@@ -1474,37 +1471,14 @@ export function FeedDetailPanel({
             : null
         }
         pages={
-          postPages.length > 0 ? (
-            <div className={styles.postPagesList}>
-              {postPages.map((page, index) => {
-                const pageKey = page.id ?? `${currentPost?.id ?? "post"}-page-${index}`;
-                const isPageActive = isActivePage(page, index);
-                const pageClassName = [
-                  styles.postDetailItem,
-                  isPageActive ? styles.activeMediaItem : "",
-                  isPageActive ? styles.postPageActive : "",
-                ]
-                  .filter(Boolean)
-                  .join(" ");
-
-                return (
-                  <div
-                    key={pageKey}
-                    className={pageClassName}
-                    ref={isPageActive ? setActiveItemRef : null}
-                  >
-                    {renderMiniHeader(page, {
-                      pageLabel: resolvedShowPageLabel ? `Página ${index + 2}` : null,
-                      showActions: false,
-                      entryIndex: index,
-                      hideTimestampDivider: true,
-                      resolvedShowReputationRow: false,
-                    })}
-                  </div>
-                );
-              })}
-            </div>
-          ) : null
+          <FeedDetailPagesList
+            postPages={postPages}
+            currentPost={currentPost}
+            isActivePage={isActivePage}
+            setActiveItemRef={setActiveItemRef}
+            renderMiniHeader={renderMiniHeader}
+            resolvedShowPageLabel={resolvedShowPageLabel}
+          />
         }
         hideConversation={resolvedHideConversation}
         conversationHeader={conversationHeader}
