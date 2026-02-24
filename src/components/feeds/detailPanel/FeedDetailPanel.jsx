@@ -15,6 +15,7 @@ import FeedDetailDiscussionToolbar from "./parts/FeedDetailDiscussionToolbar";
 import { useThreadNoticeVisuals } from "./hooks/useThreadNoticeVisuals";
 import { DISCUSSION_INTENT_OPTIONS } from "./utils/feedDetailConstants";
 import { normalizeReplyDraft, buildReplyTargetKey } from "./utils/replyUtils";
+import { FeedMediaViewer } from "../media/FeedMediaViewer";
 import { PostProfileProvider, usePostProfileAction } from "../../../shared/contexts/PostProfileContext";
 import { PostThreadProvider } from "../../../shared/contexts/PostThreadContext";
 import {
@@ -122,6 +123,13 @@ export function FeedDetailPanel({
   const [visibilityRootMargin, setVisibilityRootMargin] = useState("0px 0px 0px 0px");
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
   const [isThreadNoticeDocked, setIsThreadNoticeDocked] = useState(false);
+  const [inlineViewerState, setInlineViewerState] = useState({
+    isOpen: false,
+    mediaItems: [],
+    activeIndex: 0,
+    mediaPlaybackState: {},
+    item: null,
+  });
   const { threadNoticeBarRef, handleThreadNoticeVisuals, resetThreadNoticeVisuals } =
     useThreadNoticeVisuals({
       threadNotice,
@@ -1107,6 +1115,10 @@ export function FeedDetailPanel({
     const items = [];
     let localIndex = 0;
     const entryId = entry?.id ?? `page-${entryIndex}`;
+    const isPageEntry = Boolean(entry?.isPage);
+    const mediaOrigin = isPageEntry ? "page" : "post";
+    const pageId = isPageEntry ? entry?.id ?? null : null;
+    const pageIndex = isPageEntry ? entryIndex : null;
 
     if (entry.media) {
       const mediaIsVideo = typeof entry.media === "object" && entry.media.type === "video";
@@ -1123,6 +1135,9 @@ export function FeedDetailPanel({
           aspectRatio: entry.media?.aspectRatio ?? null,
           objectFit: entry.media?.objectFit ?? null,
           localIndex,
+          origin: mediaOrigin,
+          pageId,
+          pageIndex,
         });
         localIndex += 1;
       }
@@ -1147,6 +1162,9 @@ export function FeedDetailPanel({
           aspectRatio: item?.aspectRatio ?? null,
           objectFit: item?.objectFit ?? null,
           localIndex,
+          origin: mediaOrigin,
+          pageId,
+          pageIndex,
         });
         localIndex += 1;
       });
@@ -1245,6 +1263,78 @@ export function FeedDetailPanel({
       lastAutoScrollCommentRef.current = { postId, commentId: selectedCommentId };
     });
   }, [currentPost?.id, resolvedPost?.id, selectedCommentId]);
+  const handleInlineMediaSelect = useCallback((payload = {}) => {
+    setInlineViewerState((previous) => {
+      if (!previous.mediaItems.length) return previous;
+
+      const explicitIndex = Number.isFinite(payload?.mediaIndex)
+        ? payload.mediaIndex
+        : Number.isFinite(payload?.localIndex)
+          ? payload.localIndex
+          : null;
+      let nextIndex = explicitIndex ?? -1;
+
+      if (nextIndex < 0 && payload?.id) {
+        nextIndex = previous.mediaItems.findIndex((mediaItem) => mediaItem.id === payload.id);
+      }
+
+      if (nextIndex < 0 && payload?.url) {
+        nextIndex = previous.mediaItems.findIndex((mediaItem) => mediaItem.url === payload.url);
+      }
+
+      if (nextIndex < 0 || nextIndex >= previous.mediaItems.length) {
+        return previous;
+      }
+
+      return {
+        ...previous,
+        activeIndex: nextIndex,
+      };
+    });
+  }, []);
+
+  const handleInlineMediaClick = useCallback(
+    (targetPost, entryIndex, payload = {}) => {
+      if (typeof onMediaSelect === "function") {
+        onMediaSelect(payload);
+        return;
+      }
+
+      const entryMediaItems = buildInlineMediaItems(targetPost, entryIndex);
+      if (!entryMediaItems.length) {
+        return;
+      }
+
+      const explicitIndex = Number.isFinite(payload?.mediaIndex)
+        ? payload.mediaIndex
+        : Number.isFinite(payload?.localIndex)
+          ? payload.localIndex
+          : null;
+      let nextIndex = explicitIndex ?? -1;
+
+      if (nextIndex < 0 && payload?.id) {
+        nextIndex = entryMediaItems.findIndex((mediaItem) => mediaItem.id === payload.id);
+      }
+
+      if (nextIndex < 0 && payload?.url) {
+        nextIndex = entryMediaItems.findIndex((mediaItem) => mediaItem.url === payload.url);
+      }
+
+      if (nextIndex < 0 || nextIndex >= entryMediaItems.length) {
+        nextIndex = 0;
+      }
+
+      setInlineViewerState({
+        isOpen: true,
+        mediaItems: entryMediaItems,
+        activeIndex: nextIndex,
+        mediaPlaybackState: {},
+        item: targetPost ?? currentPost ?? resolvedPost ?? null,
+      });
+    },
+    [buildInlineMediaItems, currentPost, onMediaSelect, resolvedPost]
+  );
+
   const containerClassName = [
   styles.postDetail,
   isCompact ? styles.postDetailCompact : "",
@@ -1282,7 +1372,7 @@ export function FeedDetailPanel({
       hideTimestampDivider={options.hideTimestampDivider ?? false}
       showReputation={options.resolvedShowReputationRow ?? resolvedShowReputation}
       onOpenProfile={resolvedOpenProfile}
-      onMediaSelect={onMediaSelect}
+      onMediaSelect={(payload) => handleInlineMediaClick(targetPost, options.entryIndex ?? 0, payload)}
       buildInlineMediaItems={buildInlineMediaItems}
       isCompact={isCompact}
       discussionShortcutProps={discussionShortcutProps}
@@ -1435,6 +1525,58 @@ export function FeedDetailPanel({
         allowDiscussion={resolvedAllowDiscussion}
         replyModalProps={resolvedReplyModalProps}
       />
+      {inlineViewerState.isOpen && inlineViewerState.mediaItems.length ? (
+        <FeedMediaViewer
+          item={inlineViewerState.item ?? currentPost ?? resolvedPost}
+          mediaItems={inlineViewerState.mediaItems}
+          activeIndex={inlineViewerState.activeIndex}
+          totalMediaCount={inlineViewerState.mediaItems.length}
+          showComments={false}
+          onClose={() =>
+            setInlineViewerState((previous) => ({
+              ...previous,
+              isOpen: false,
+            }))
+          }
+          onNext={() =>
+            setInlineViewerState((previous) => {
+              if (!previous.mediaItems.length) return previous;
+              return {
+                ...previous,
+                activeIndex: (previous.activeIndex + 1) % previous.mediaItems.length,
+              };
+            })
+          }
+          onPrevious={() =>
+            setInlineViewerState((previous) => {
+              if (!previous.mediaItems.length) return previous;
+              const length = previous.mediaItems.length;
+              return {
+                ...previous,
+                activeIndex: (previous.activeIndex - 1 + length) % length,
+              };
+            })
+          }
+          onOpenProfile={resolvedOpenProfile}
+          mediaPlaybackState={inlineViewerState.mediaPlaybackState}
+          onMediaPlaybackStateChange={(mediaId, payload) => {
+            if (!mediaId) return;
+            setInlineViewerState((previous) => ({
+              ...previous,
+              mediaPlaybackState: {
+                ...previous.mediaPlaybackState,
+                [mediaId]: {
+                  ...(previous.mediaPlaybackState?.[mediaId] || { time: 0, isPlaying: false }),
+                  ...payload,
+                },
+              },
+            }));
+          }}
+          onSelectMedia={handleInlineMediaSelect}
+          DetailPanelComponent={resolvedConfig.DetailPanelComponent}
+          detailPanelProps={resolvedConfig.buildDetailPanelProps?.(inlineViewerState.item ?? currentPost ?? resolvedPost) ?? {}}
+        />
+      ) : null}
       </div>
       </PostThreadProvider>
     </PostProfileProvider>
