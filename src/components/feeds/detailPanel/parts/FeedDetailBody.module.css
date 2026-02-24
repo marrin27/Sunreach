@@ -13,7 +13,7 @@
     min-height: 0; 
 }
 
-:global(.postDetailCompact) .postDetailScroll { 
+.postDetailCompact .postDetailScroll { 
     overflow-y: auto; 
     padding-bottom: 20px; 
     overflow-anchor: none; 
@@ -37,7 +37,7 @@
     font-weight: 600; 
 }
 
-:global(.postDetailCompact) .postDetailComments { 
+.postDetailCompact .postDetailComments { 
     padding: 10px 16px 16px; 
     margin-top: 4px; 
 }

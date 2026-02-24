@@ -17,6 +17,7 @@ export default function FeedItemBody({
   isInteractive,
   handlePrimarySelect,
   handleMediaClick,
+  handleDiscussionShortcut,
 }) {
   return (
     <div className={styles.body}>
@@ -56,7 +57,7 @@ export default function FeedItemBody({
           stats={mappedItem.stats}
           onReply={isInteractive ? () => handlePrimarySelect(item) : undefined}
           showDiscussionShortcut={isInteractive}
-          onOpenDiscussion={isInteractive ? () => handlePrimarySelect(item) : undefined}
+          onOpenDiscussion={isInteractive ? handleDiscussionShortcut : undefined}
         />
       </div>
     </div>
