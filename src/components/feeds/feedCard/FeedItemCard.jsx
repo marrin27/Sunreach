@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 
 import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
 import { usePostProfileAction } from "../../../shared/contexts/PostProfileContext";
@@ -7,6 +7,7 @@ import { FeedMediaViewer } from "../media/FeedMediaViewer";
 import FeedItemHeader from "./parts/FeedItemHeader";
 import FeedItemBody from "./parts/FeedItemBody";
 import FeedItemSecondaryMenu from "./parts/FeedItemSecondaryMenu";
+import ReplyModal from "../../ReplyModal/ReplyModal";
 import { useFeedItemMediaViewer } from "./hooks/useFeedItemMediaViewer";
 
 
@@ -202,6 +203,7 @@ function BaseFeedItemCard({
   const { openPostDetail, openOpinionDetail } = usePostInteraction();
   const contextOpenProfile = usePostProfileAction();
   const mediaViewer = useFeedItemMediaViewer(aggregatedViewerMediaItems);
+  const [isReplyModalOpen, setIsReplyModalOpen] = useState(false);
   const defaultSelectHandler =
     itemType === ITEM_TYPE.opinion ? openOpinionDetail : openPostDetail;
   const handlePrimarySelect =
@@ -267,6 +269,14 @@ function BaseFeedItemCard({
     mediaViewer.openMediaViewer(index);
   };
 
+  const handleDiscussionShortcut = () => {
+    setIsReplyModalOpen(true);
+  };
+
+  const handleCloseReplyModal = () => {
+    setIsReplyModalOpen(false);
+  };
+
   const mappedItem = config.mapToActionsItem?.(item, feedItem) ?? item;
   const header = config.buildHeader?.({ item, feedItem }) ?? {};
   const bodyText = config.getBodyText?.({ item, feedItem }) ?? feedItem.text;
@@ -318,6 +328,7 @@ function BaseFeedItemCard({
         isInteractive={isInteractive}
         handlePrimarySelect={handlePrimarySelect}
         handleMediaClick={handleMediaClick}
+        handleDiscussionShortcut={handleDiscussionShortcut}
       />
 
       {mediaViewer.isMediaViewerOpen && config.DetailPanelComponent ? (
@@ -338,6 +349,16 @@ function BaseFeedItemCard({
           detailPanelProps={detailPanelProps}
         />
       ) : null}
+
+      <ReplyModal
+        isOpen={isReplyModalOpen}
+        onClose={handleCloseReplyModal}
+        onSubmit={handleCloseReplyModal}
+        post={mappedItem}
+        allowDiscussion
+        initialMode="discursion"
+        onOpenProfile={handleOpenProfile}
+      />
     </article>
   );
 }

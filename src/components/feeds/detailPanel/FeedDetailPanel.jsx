@@ -131,6 +131,7 @@ export function FeedDetailPanel({
     activeIndex: 0,
     mediaPlaybackState: {},
     item: null,
+    showComments: false,
   });
   const { threadNoticeBarRef, handleThreadNoticeVisuals, resetThreadNoticeVisuals } =
     useThreadNoticeVisuals({
@@ -1373,6 +1374,7 @@ export function FeedDetailPanel({
         activeIndex: nextIndex,
         mediaPlaybackState: {},
         item: viewerSourcePost ?? null,
+        showComments: false,
       });
     },
     [buildAggregatedViewerMediaItems, buildInlineMediaItems, currentPost, onMediaSelect, resolvedPost]
@@ -1546,11 +1548,18 @@ export function FeedDetailPanel({
           mediaItems={inlineViewerState.mediaItems}
           activeIndex={inlineViewerState.activeIndex}
           totalMediaCount={inlineViewerState.mediaItems.length}
-          showComments={false}
+          showComments={inlineViewerState.showComments}
           onClose={() =>
             setInlineViewerState((previous) => ({
               ...previous,
               isOpen: false,
+              showComments: false,
+            }))
+          }
+          onToggleComments={() =>
+            setInlineViewerState((previous) => ({
+              ...previous,
+              showComments: !previous.showComments,
             }))
           }
           onNext={() =>
