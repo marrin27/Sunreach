@@ -1,7 +1,8 @@
 import FeedItemActions from "../../actions/FeedItemActionsBar";
 import { buildFeedItemActions } from "../../actions/actionsFactory";
 import FeedVideoPlayer from "../../media/FeedVideoPlayer";
-import { formatRelativeTime } from "../../../../shared/utils/date";
+import FeedItemLinkPreviews from "../../feedCard/parts/FeedItemLinkPreviews";
+import { formatAbsoluteTime, formatRelativeTime } from "../../../../shared/utils/date";
 import { getProfileByHandle } from "../../../../shared/data/profiles";
 import { getReputationState } from "../../../../shared/utils/reputation";
 import PostStatusLabel from "../../shared/PostStatusLabel";
@@ -28,7 +29,7 @@ function FeedDetailMiniMediaGrid({
               poster={item.poster}
               alt={item.alt || "Video de la publicación"}
               objectFit={item.objectFit}
-              onExpand={() => onMediaSelect?.({ mediaId: item.id ?? null, mediaUrl: item.url ?? null })}
+              onExpand={() => onMediaSelect?.(item)}
               variant="inline"
               controlsVariant={isCompact ? "label" : "full"}
             />
@@ -37,7 +38,7 @@ function FeedDetailMiniMediaGrid({
           <button
             type="button"
             className={`${styles.miniPostMediaButton} ${styles.miniPostMediaSingle}`.trim()}
-            onClick={() => onMediaSelect?.({ mediaId: item.id ?? null, mediaUrl: item.url ?? null })}
+            onClick={() => onMediaSelect?.(item)}
             aria-label="Abrir imagen ampliada"
           >
             <img
@@ -69,7 +70,7 @@ function FeedDetailMiniMediaGrid({
                 poster={item.poster}
                 alt={item.alt || "Video de la publicación"}
                 objectFit={item.objectFit}
-                onExpand={() => onMediaSelect?.({ mediaId: item.id ?? null, mediaUrl: item.url ?? null })}
+                onExpand={() => onMediaSelect?.(item)}
                 variant="inline"
                 controlsVariant={isCompact ? "label" : "full"}
               />
@@ -77,7 +78,7 @@ function FeedDetailMiniMediaGrid({
               <button
                 type="button"
                 className={styles.miniPostMediaButton}
-                onClick={() => onMediaSelect?.({ mediaId: item.id ?? null, mediaUrl: item.url ?? null })}
+                onClick={() => onMediaSelect?.(item)}
                 aria-label="Abrir imagen ampliada"
               >
                 <img
@@ -118,7 +119,9 @@ export default function FeedDetailMiniPostSection({
   const resolvedProfile = getProfileByHandle(handle, post);
   const initials = (displayName || handle || "??").replace("@", "").slice(0, 2).toUpperCase();
   const timestampLabel = post?.postedAt ? formatRelativeTime(post.postedAt) : "";
+  const absoluteTimestampLabel = post?.postedAt ? formatAbsoluteTime(post.postedAt) : "";
   const mediaItems = buildInlineMediaItems(post, entryIndex);
+  const links = Array.isArray(post?.attachments?.links) ? post.attachments.links : [];
   const totalPages = Array.isArray(post.pages) ? post.pages.length + 1 : 0;
   const secondaryMeta = mergedContentComponentProps?.secondaryMeta ?? null;
   const detailReputationState = showReputation && !post?.isPage ? getReputationState(post) : null;
@@ -180,6 +183,25 @@ export default function FeedDetailMiniPostSection({
           onMediaSelect={onMediaSelect}
         />
       ) : null}
+      {links.length ? (
+        <FeedItemLinkPreviews
+          links={links}
+          classes={{
+            list: styles.linkPreviewList,
+            card: styles.linkPreviewCard,
+            media: styles.linkPreviewMedia,
+            content: styles.linkPreviewContent,
+            domain: styles.linkPreviewDomain,
+            title: styles.linkPreviewTitle,
+          }}
+          onLinkClick={(event) => event.stopPropagation()}
+          maxItems={1}
+        />
+      ) : null}
+      {absoluteTimestampLabel ? (
+        <time className={styles.miniPostAbsoluteTime} dateTime={post.postedAt}>{absoluteTimestampLabel}</time>
+      ) : null}
+
       {showActions ? (
         <div className={styles.miniPostActionsRow}>
           <FeedItemActions

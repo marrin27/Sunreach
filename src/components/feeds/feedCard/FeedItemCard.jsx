@@ -157,11 +157,29 @@ function BaseFeedItemCard({
     }
   };
 
-  const handleOpenProfile = (event) => {
-    event?.stopPropagation();
-    const profileSource = item.createdBy ?? item;
+  const handleOpenProfile = (eventOrProfile, maybeProfile) => {
+    const hasEventShape =
+      eventOrProfile && typeof eventOrProfile.stopPropagation === "function";
+
+    if (hasEventShape) {
+      eventOrProfile.stopPropagation();
+    }
+
+    const profileSource =
+      maybeProfile ?? (hasEventShape ? item.createdBy ?? item : eventOrProfile) ?? item.createdBy ?? item;
     const resolvedProfile = getProfileByHandle(profileSource?.handle, profileSource);
-    (onOpenProfile ?? config.onOpenProfile)?.(event, resolvedProfile ?? profileSource);
+    const openProfileAction = onOpenProfile ?? config.onOpenProfile;
+
+    if (typeof openProfileAction !== "function") {
+      return;
+    }
+
+    if (hasEventShape) {
+      openProfileAction(eventOrProfile, resolvedProfile ?? profileSource);
+      return;
+    }
+
+    openProfileAction(resolvedProfile ?? profileSource);
   };
 
   const handleMediaClick = (event, index = 0) => {

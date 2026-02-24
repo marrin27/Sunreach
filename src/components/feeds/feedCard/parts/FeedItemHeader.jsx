@@ -27,7 +27,7 @@ export default function FeedItemHeader({
 
   const handleProfileOpen = (event) => {
     event?.stopPropagation();
-    onOpenProfile?.(event, profile);
+    onOpenProfile?.(profile);
   };
 
   return (
@@ -51,12 +51,12 @@ export default function FeedItemHeader({
               aria-label={profileAriaLabel}
             >
               <span className={`${displayNameClass} ${partStyles.displayName}`.trim()}>{displayName}</span>
-              {handle ? <span className={handleClass}>{handle}</span> : null}
+              {handle ? <span className={`${handleClass} ${partStyles.handle}`.trim()}>{handle}</span> : null}
             </button>
           ) : (
             <>
               <span className={`${displayNameClass} ${partStyles.displayName}`.trim()}>{displayName}</span>
-              {handle ? <span className={handleClass}>{handle}</span> : null}
+              {handle ? <span className={`${handleClass} ${partStyles.handle}`.trim()}>{handle}</span> : null}
             </>
           )}
           {showTime && timeLabel ? <span className={time}>· {timeLabel}</span> : null}
