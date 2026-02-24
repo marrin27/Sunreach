@@ -32,6 +32,35 @@
 - Si un elemento visual ya aparece en otra interfaz, copia su estilo tal cual.
 - Si debe convertirse en componente reusable, se avisará y debe moverse a `/components`.
 
+## Guía para futuras reestructuraciones (parts + CSS por archivo)
+
+Cuando se reestructure una interfaz o componente grande (por ejemplo feeds, comments o detailPanel), usa este patrón para evitar regresiones:
+
+1. **Cada `parts/*.jsx` tiene su `parts/*.module.css` asociado**
+   - Si existe `parts/Foo.jsx`, debe existir `parts/Foo.module.css`.
+   - `Foo.jsx` solo consume clases de `Foo.module.css` para estilos propios del part.
+
+2. **El CSS central solo define base compartida y contrato**
+   - El CSS central (ej. `FeedItemCard.module.css`) contiene layout común, tokens, slots y clases compartidas.
+   - No metas en el CSS central microajustes de un part concreto si ya vive en `parts/`.
+
+3. **Sin nombres legacy ni alias ambiguos**
+   - Mantén un contrato único de clases (`card`, `menuWrapper`, `headerClasses.*`, etc.).
+   - Evita reintroducir nombres antiguos o duplicados para “compatibilidad” si la migración es new-only.
+
+4. **Responsabilidades claras por nivel**
+   - `*.config.js`: mapea datos y clases del contrato.
+   - `parts/*.jsx`: render de cada bloque.
+   - `parts/*.module.css`: estilo local del bloque.
+   - CSS central: estructura común entre tipos (post/opinion).
+
+5. **Checklist antes de cerrar una reestructuración**
+   - ¿Cada JSX en `parts/` tiene su CSS propio?
+   - ¿El CSS central no absorbió estilos locales de un part?
+   - ¿Post y Opinion comparten base visual y solo cambian contenido específico?
+   - ¿Se mantiene navegación de perfil (avatar + nombre) y estados hover/focus?
+   - ¿No se introdujo prop drilling largo (preferir contexto en `shared/contexts`)?
+
 ## PostDetailPanel y posts
 
 - Siempre que haya un listado de posts en la columna principal, al seleccionar uno debe abrirse `PostDetailPanel` ocupando toda la columna.
