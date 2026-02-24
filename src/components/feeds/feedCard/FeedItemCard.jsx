@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 
 import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
+import { usePostProfileAction } from "../../../shared/contexts/PostProfileContext";
 import { getProfileByHandle } from "../../../shared/data/profiles";
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
 import FeedItemHeader from "./parts/FeedItemHeader";
@@ -199,6 +200,7 @@ function BaseFeedItemCard({
   }, [item?.id, item?.pages, itemType, normalizedMediaItems]);
 
   const { openPostDetail, openOpinionDetail } = usePostInteraction();
+  const contextOpenProfile = usePostProfileAction();
   const mediaViewer = useFeedItemMediaViewer(aggregatedViewerMediaItems);
   const defaultSelectHandler =
     itemType === ITEM_TYPE.opinion ? openOpinionDetail : openPostDetail;
@@ -246,7 +248,7 @@ function BaseFeedItemCard({
     const profileSource =
       maybeProfile ?? (hasEventShape ? item.createdBy ?? item : eventOrProfile) ?? item.createdBy ?? item;
     const resolvedProfile = getProfileByHandle(profileSource?.handle, profileSource);
-    const openProfileAction = onOpenProfile ?? config.onOpenProfile;
+    const openProfileAction = onOpenProfile ?? config.onOpenProfile ?? contextOpenProfile;
 
     if (typeof openProfileAction !== "function") {
       return;
