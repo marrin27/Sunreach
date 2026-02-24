@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import IconButton from "../IconButton/IconButton";
 import styles from "./ReplyModal.module.css";
 import { formatRelativeTime } from "../../shared/utils/date";
@@ -105,7 +106,7 @@ export default function ReplyModal({
     onStanceChange?.(nextValue);
   };
 
-  return (
+  const modalContent = (
     <div
       className={styles.modalBackdrop}
       role="dialog"
@@ -338,4 +339,10 @@ export default function ReplyModal({
       </div>
     </div>
   );
+
+  if (typeof document === "undefined") {
+    return modalContent;
+  }
+
+  return createPortal(modalContent, document.body);
 }
