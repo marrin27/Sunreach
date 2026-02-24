@@ -29,16 +29,32 @@ export function useFeedItemMediaViewer(mediaItems = []) {
     setShowViewerComments((current) => !current);
   };
 
-  const selectViewerMedia = ({ mediaId, mediaUrl } = {}) => {
+  const selectViewerMedia = (payload = {}) => {
     if (!mediaItems.length) return;
+
+    const mediaId = payload?.mediaId ?? payload?.id ?? null;
+    const mediaUrl = payload?.mediaUrl ?? payload?.url ?? null;
+    const explicitMediaIndex = Number.isFinite(payload?.mediaIndex)
+      ? payload.mediaIndex
+      : Number.isFinite(payload?.localIndex)
+        ? payload.localIndex
+        : null;
+
     let nextIndex = -1;
-    if (mediaId) {
+
+    if (explicitMediaIndex !== null) {
+      nextIndex = explicitMediaIndex;
+    }
+
+    if (nextIndex < 0 && mediaId) {
       nextIndex = mediaItems.findIndex((item) => item.id === mediaId);
     }
+
     if (nextIndex < 0 && mediaUrl) {
       nextIndex = mediaItems.findIndex((item) => item.url === mediaUrl);
     }
-    if (nextIndex >= 0) {
+
+    if (nextIndex >= 0 && nextIndex < mediaItems.length) {
       setActiveMediaIndex(nextIndex);
     }
   };

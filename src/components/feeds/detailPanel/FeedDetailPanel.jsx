@@ -1107,6 +1107,10 @@ export function FeedDetailPanel({
     const items = [];
     let localIndex = 0;
     const entryId = entry?.id ?? `page-${entryIndex}`;
+    const isPageEntry = Boolean(entry?.isPage);
+    const mediaOrigin = isPageEntry ? "page" : "post";
+    const pageId = isPageEntry ? entry?.id ?? null : null;
+    const pageIndex = isPageEntry ? entryIndex : null;
 
     if (entry.media) {
       const mediaIsVideo = typeof entry.media === "object" && entry.media.type === "video";
@@ -1123,6 +1127,9 @@ export function FeedDetailPanel({
           aspectRatio: entry.media?.aspectRatio ?? null,
           objectFit: entry.media?.objectFit ?? null,
           localIndex,
+          origin: mediaOrigin,
+          pageId,
+          pageIndex,
         });
         localIndex += 1;
       }
@@ -1147,6 +1154,9 @@ export function FeedDetailPanel({
           aspectRatio: item?.aspectRatio ?? null,
           objectFit: item?.objectFit ?? null,
           localIndex,
+          origin: mediaOrigin,
+          pageId,
+          pageIndex,
         });
         localIndex += 1;
       });

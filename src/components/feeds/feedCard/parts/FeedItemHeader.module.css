@@ -24,3 +24,8 @@
 .authorButton:focus-visible .displayName {
   text-decoration: underline;
 }
+
+.authorButton:hover .handle,
+.authorButton:focus-visible .handle {
+  text-decoration: underline;
+}
