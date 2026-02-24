@@ -7,6 +7,7 @@ const VIEWPORT_MARGIN = 8;
 
 export default function SecondaryOptionsMenu({
   buttonAriaLabel,
+  buttonLabel,
   items = [],
   className = "",
   menuClassName = "",
@@ -33,16 +34,17 @@ export default function SecondaryOptionsMenu({
 
       const buttonRect = buttonElement.getBoundingClientRect();
       const menuRect = menuElement.getBoundingClientRect();
+      const menuFullHeight = Math.max(menuRect.height, menuElement.scrollHeight || 0);
       const viewportWidth = window.innerWidth;
       const viewportHeight = window.innerHeight;
 
       const availableBottom = viewportHeight - buttonRect.bottom - VIEWPORT_MARGIN;
       const availableTop = buttonRect.top - VIEWPORT_MARGIN;
 
-      const openUp = availableBottom < menuRect.height && availableTop > availableBottom;
+      const openUp = availableBottom < menuFullHeight && availableTop > availableBottom;
       const nextTop = openUp
-        ? Math.max(VIEWPORT_MARGIN, buttonRect.top - menuRect.height - 8)
-        : Math.min(viewportHeight - menuRect.height - VIEWPORT_MARGIN, buttonRect.bottom + 8);
+        ? Math.max(VIEWPORT_MARGIN, buttonRect.top - menuFullHeight - 8)
+        : Math.min(viewportHeight - menuFullHeight - VIEWPORT_MARGIN, buttonRect.bottom + 8);
 
       const preferredLeft = buttonRect.right - menuRect.width;
       const nextLeft = Math.min(
@@ -50,15 +52,26 @@ export default function SecondaryOptionsMenu({
         viewportWidth - menuRect.width - VIEWPORT_MARGIN
       );
 
-      const maxHeight = Math.max(
-        120,
-        openUp ? availableTop - 8 : availableBottom - 8
-      );
+      const maxHeight = Math.max(120, openUp ? availableTop - 8 : availableBottom - 8);
 
-      setMenuPosition({
-        top: nextTop,
-        left: nextLeft,
-        maxHeight,
+      const roundedTop = Math.round(nextTop);
+      const roundedLeft = Math.round(nextLeft);
+      const roundedMaxHeight = Math.round(maxHeight);
+
+      setMenuPosition((previous) => {
+        if (
+          previous.top === roundedTop &&
+          previous.left === roundedLeft &&
+          previous.maxHeight === roundedMaxHeight
+        ) {
+          return previous;
+        }
+
+        return {
+          top: roundedTop,
+          left: roundedLeft,
+          maxHeight: roundedMaxHeight,
+        };
       });
     };
 
@@ -113,7 +126,7 @@ export default function SecondaryOptionsMenu({
         onClick={() => setIsMenuOpen((current) => !current)}
         aria-haspopup="menu"
         aria-expanded={isMenuOpen}
-        aria-label={buttonAriaLabel}
+        aria-label={buttonAriaLabel ?? buttonLabel ?? "Más opciones"}
       >
         <i className="fa-solid fa-ellipsis-vertical" aria-hidden="true" />
       </button>
