@@ -3,14 +3,9 @@ import styles from "./FeedDetailPanel.module.css";
 import FeedItemCommentActionButton from "../comments/parts/FeedItemCommentActionButton";
 import FeedDetailHeader from "./parts/FeedDetailHeader";
 import FeedDetailMeta from "./parts/FeedDetailMeta";
-import FeedDetailBody from "./parts/FeedDetailBody";
+import FeedDetailContentComposer from "./parts/FeedDetailContentComposer";
 import FeedDetailFooter from "./parts/FeedDetailFooter";
-import FeedDetailConversationHeader from "./parts/FeedDetailConversationHeader";
-import FeedDetailMiniPostSection from "./parts/FeedDetailMiniPostSection";
-import FeedDetailCommentComposer from "./parts/FeedDetailCommentComposer";
 import FeedDetailDiscussionToolbar from "./parts/FeedDetailDiscussionToolbar";
-import FeedDetailPrimaryPostBlock from "./parts/FeedDetailPrimaryPostBlock";
-import FeedDetailPagesList from "./parts/FeedDetailPagesList";
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
 import { PostProfileProvider, usePostProfileAction } from "../../../shared/contexts/PostProfileContext";
 import { PostThreadProvider } from "../../../shared/contexts/PostThreadContext";
@@ -172,53 +167,6 @@ export function FeedDetailPanel({
       }
     : {};
 
-  const conversationHeader = (
-    <FeedDetailConversationHeader
-      allowDiscussion={resolvedAllowDiscussion}
-      isDiscussionMode={derived.isDiscussionMode}
-      commentOrder={state.commentOrder}
-      onConversationModeToggle={actions.handleConversationModeToggle}
-      onCommentOrderChange={actions.handleCommentOrderChange}
-    />
-  );
-
-  const renderMiniHeader = (targetPost, options = {}) => (
-    <FeedDetailMiniPostSection
-      post={targetPost ?? state.currentPost ?? resolvedPost}
-      pageLabel={options.pageLabel ?? null}
-      showActions={options.showActions ?? mergedContentComponentProps?.showActions}
-      entryIndex={options.entryIndex ?? 0}
-      hideTimestampDivider={options.hideTimestampDivider ?? false}
-      showReputation={options.resolvedShowReputationRow ?? resolvedShowReputation}
-      onOpenProfile={resolvedOpenProfile}
-      onMediaSelect={(payload) => actions.handleInlineMediaClick(targetPost, options.entryIndex ?? 0, payload)}
-      buildInlineMediaItems={derived.buildDetailInlineMediaItems}
-      isCompact={isCompact}
-      discussionShortcutProps={derived.discussionShortcutProps}
-      mergedContentComponentProps={mergedContentComponentProps}
-      handleOpenReplyModal={actions.handleOpenReplyModal}
-    />
-  );
-
-  const commentComposer = (
-    <FeedDetailCommentComposer
-      currentUserAvatarUrl={derived.currentUserAvatarUrl}
-      currentUserInitials={derived.currentUserInitials}
-      inlineComposerRef={refs.inlineComposerRef}
-      inlineCommentValue={state.inlineCommentValue}
-      setInlineCommentValue={actions.setInlineCommentValue}
-      composerPlaceholder={derived.composerPlaceholder}
-      composerAriaLabel={derived.composerAriaLabel}
-      resolvedAllowDiscussion={resolvedAllowDiscussion}
-      isDiscussionMode={derived.isDiscussionMode}
-      renderDiscussionToolbar={renderDiscussionToolbar}
-      resolvedCommentComposerExtras={resolvedCommentComposerExtras}
-      isComposerSubmitDisabled={derived.isComposerSubmitDisabled}
-      handleInlineCommentSubmit={actions.handleInlineCommentSubmit}
-      composerSubmitLabel={derived.composerSubmitLabel}
-    />
-  );
-
   const isActivePost = activeMediaState?.origin === "post";
   const isActivePage = (page, index) => {
     if (activeMediaState?.origin !== "page") return false;
@@ -250,45 +198,47 @@ export function FeedDetailPanel({
             onDismiss={actions.handleThreadNoticeDismiss}
           />
 
-          <FeedDetailBody
+          <FeedDetailContentComposer
             scrollRef={refs.scrollRef}
-            postBlock={(
-              <FeedDetailPrimaryPostBlock
-                isActivePost={isActivePost}
-                setActiveItemRef={actions.setActiveItemRef}
-                renderMiniHeader={renderMiniHeader}
-                currentPost={state.currentPost}
-                resolvedPost={resolvedPost}
-                resolvedShowPageLabel={resolvedShowPageLabel}
-                mergedContentComponentProps={mergedContentComponentProps}
-              />
-            )}
-            afterPost={
-              resolvedRenderAfterPost
-                ? typeof resolvedRenderAfterPost === "function"
-                  ? resolvedRenderAfterPost({ post: state.currentPost ?? resolvedPost })
-                  : resolvedRenderAfterPost
-                : null
-            }
-            pages={
-              <FeedDetailPagesList
-                postPages={derived.postPages}
-                currentPost={state.currentPost}
-                isActivePage={isActivePage}
-                setActiveItemRef={actions.setActiveItemRef}
-                renderMiniHeader={renderMiniHeader}
-                resolvedShowPageLabel={resolvedShowPageLabel}
-              />
-            }
-            hideConversation={resolvedHideConversation}
-            conversationHeader={conversationHeader}
-            commentComposer={commentComposer}
+            currentPost={state.currentPost}
+            resolvedPost={resolvedPost}
+            isCompact={isCompact}
+            mergedContentComponentProps={mergedContentComponentProps}
+            resolvedShowReputation={resolvedShowReputation}
+            resolvedShowPageLabel={resolvedShowPageLabel}
+            resolvedAllowDiscussion={resolvedAllowDiscussion}
+            resolvedHideConversation={resolvedHideConversation}
+            resolvedCommentComposerExtras={resolvedCommentComposerExtras}
+            resolvedRenderAfterPost={resolvedRenderAfterPost}
             preparedComments={derived.preparedComments}
             commentThreadVisibilityProps={commentThreadVisibilityProps}
             threadNotice={state.threadNotice}
             onDismissThreadNotice={actions.handleThreadNoticeDismiss}
             onThreadNoticeVisuals={refs.handleThreadNoticeVisuals}
             isDiscussionMode={derived.isDiscussionMode}
+            commentOrder={state.commentOrder}
+            postPages={derived.postPages}
+            isActivePost={isActivePost}
+            isActivePage={isActivePage}
+            setActiveItemRef={actions.setActiveItemRef}
+            onOpenProfile={resolvedOpenProfile}
+            onMiniMediaSelect={actions.handleInlineMediaClick}
+            buildInlineMediaItems={derived.buildDetailInlineMediaItems}
+            discussionShortcutProps={derived.discussionShortcutProps}
+            handleOpenReplyModal={actions.handleOpenReplyModal}
+            currentUserAvatarUrl={derived.currentUserAvatarUrl}
+            currentUserInitials={derived.currentUserInitials}
+            inlineComposerRef={refs.inlineComposerRef}
+            inlineCommentValue={state.inlineCommentValue}
+            setInlineCommentValue={actions.setInlineCommentValue}
+            composerPlaceholder={derived.composerPlaceholder}
+            composerAriaLabel={derived.composerAriaLabel}
+            renderDiscussionToolbar={renderDiscussionToolbar}
+            isComposerSubmitDisabled={derived.isComposerSubmitDisabled}
+            handleInlineCommentSubmit={actions.handleInlineCommentSubmit}
+            composerSubmitLabel={derived.composerSubmitLabel}
+            onConversationModeToggle={actions.handleConversationModeToggle}
+            onCommentOrderChange={actions.handleCommentOrderChange}
           />
           <FeedDetailFooter
             hideConversation={resolvedHideConversation}
