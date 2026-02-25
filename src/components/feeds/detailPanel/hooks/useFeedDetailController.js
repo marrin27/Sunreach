@@ -449,15 +449,30 @@ export function useFeedDetailController({
     if (!viewerMediaItems.length) return;
     const entryMediaItems = buildDetailInlineMediaItems(targetPost, entryIndex);
     const nextIndex = resolveViewerMediaIndex({ viewerMediaItems, payload, entryMediaItems });
-    setInlineViewerState({
+    setInlineViewerState((previous) => ({
       isOpen: true,
       mediaItems: viewerMediaItems,
       activeIndex: nextIndex,
-      mediaPlaybackState: {},
+      mediaPlaybackState: previous.mediaPlaybackState || {},
       item: viewerSourcePost ?? null,
       showComments: false,
-    });
+    }));
   }, [buildDetailAggregatedViewerMediaItems, buildDetailInlineMediaItems, currentPost, onMediaSelect, resolvedPost]);
+
+
+  const updateInlineViewerMediaPlaybackState = useCallback((mediaId, payload = {}) => {
+    if (!mediaId) return;
+    setInlineViewerState((previous) => ({
+      ...previous,
+      mediaPlaybackState: {
+        ...previous.mediaPlaybackState,
+        [mediaId]: {
+          ...(previous.mediaPlaybackState?.[mediaId] || { time: 0, isPlaying: false }),
+          ...payload,
+        },
+      },
+    }));
+  }, []);
 
   useFeedDetailActiveMediaAutoScroll({
     activeMediaKey: panelProps?.activeMediaKey,
@@ -527,6 +542,7 @@ export function useFeedDetailController({
       toggleReplyReaction: commentDetails.toggleReplyReaction,
       handleInlineMediaSelect,
       handleInlineMediaClick,
+      updateInlineViewerMediaPlaybackState,
     },
     derived: {
       discussionIntentOptions: DISCUSSION_INTENT_OPTIONS,

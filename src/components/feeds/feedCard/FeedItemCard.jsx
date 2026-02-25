@@ -273,6 +273,10 @@ function BaseFeedItemCard({
     setIsReplyModalOpen(true);
   };
 
+  const handleMediaPlaybackStateChange = (mediaId, payload = {}) => {
+    mediaViewer.updateMediaPlaybackState(mediaId, payload);
+  };
+
   const handleCloseReplyModal = () => {
     setIsReplyModalOpen(false);
   };
@@ -329,6 +333,8 @@ function BaseFeedItemCard({
         handlePrimarySelect={handlePrimarySelect}
         handleMediaClick={handleMediaClick}
         handleDiscussionShortcut={handleDiscussionShortcut}
+        mediaPlaybackState={mediaViewer.mediaPlaybackState}
+        onMediaPlaybackStateChange={handleMediaPlaybackStateChange}
       />
 
       {mediaViewer.isMediaViewerOpen && config.DetailPanelComponent ? (
