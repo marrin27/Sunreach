@@ -20,18 +20,22 @@ export function useScrollRestore({ scrollContainerRef, initialScrollTop = 0, isD
     if (!node) return undefined;
 
     const handleScroll = () => {
+      if (isDetailOpen) return;
       const currentScrollTop = node.scrollTop ?? 0;
       latestScrollTopRef.current = currentScrollTop;
       pendingScrollTopRef.current = currentScrollTop;
     };
 
     node.addEventListener("scroll", handleScroll, { passive: true });
-    const currentScrollTop = node.scrollTop ?? pendingScrollTopRef.current ?? 0;
-    latestScrollTopRef.current = currentScrollTop;
-    pendingScrollTopRef.current = currentScrollTop;
+
+    if (!isDetailOpen) {
+      const currentScrollTop = node.scrollTop ?? pendingScrollTopRef.current ?? 0;
+      latestScrollTopRef.current = currentScrollTop;
+      pendingScrollTopRef.current = currentScrollTop;
+    }
 
     return () => node.removeEventListener("scroll", handleScroll);
-  }, [scrollContainerRef]);
+  }, [isDetailOpen, scrollContainerRef]);
 
   useLayoutEffect(() => {
     if (isDetailOpen) {

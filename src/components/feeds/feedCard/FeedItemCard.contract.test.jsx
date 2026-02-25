@@ -79,6 +79,38 @@ describe("Feed styles contract", () => {
     expect(container.querySelector(".headerSecondaryRow")).toBeTruthy();
   });
 
+
+  test("post renderiza nota de comunidad sin errores de reputación", () => {
+    const postWithCommunityNote = {
+      ...basePost,
+      id: "post-contract-community",
+      reputationStatus: "dudosa",
+      comments: [
+        {
+          id: "community-c1",
+          displayName: "Marta Ruiz",
+          handle: "@martaruiz",
+          initials: "MR",
+          avatarUrl: "",
+          text: "Hay contexto adicional validado por lectores.",
+          postedAt: "2026-01-20T11:00:00.000Z",
+          likes: 10,
+          dislikes: 1,
+          mode: "discursion",
+          replies: [],
+          attachments: {
+            media: [],
+            links: ["https://example.com/contexto"],
+          },
+        },
+      ],
+    };
+
+    const { getByText } = renderWithProviders(<PostCard post={postWithCommunityNote} onSelect={() => {}} />);
+
+    expect(getByText("Los lectores añadieron contexto")).toBeTruthy();
+  });
+
   test("opinion usa clases new-only de card y header", () => {
     const { container } = renderWithProviders(<OpinionCard opinion={baseOpinion} onSelect={() => {}} />);
 
