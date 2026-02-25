@@ -13,6 +13,8 @@ function FeedDetailMiniMediaGrid({
   mediaItems,
   isCompact,
   onMediaSelect,
+  mediaPlaybackState,
+  onMediaPlaybackStateChange,
 }) {
   if (!mediaItems?.length) return null;
 
@@ -33,6 +35,10 @@ function FeedDetailMiniMediaGrid({
               onExpand={() => onMediaSelect?.(item)}
               variant="inline"
               controlsVariant={isCompact ? "label" : "full"}
+              initialTime={(mediaPlaybackState?.[item.id ?? item.url] || { time: 0 }).time}
+              shouldPlay={(mediaPlaybackState?.[item.id ?? item.url] || { isPlaying: false }).isPlaying}
+              onTimeSync={(time) => onMediaPlaybackStateChange?.(item.id ?? item.url, { time })}
+              onPlayStateChange={(isPlaying) => onMediaPlaybackStateChange?.(item.id ?? item.url, { isPlaying })}
             />
           </div>
         ) : (
@@ -74,6 +80,10 @@ function FeedDetailMiniMediaGrid({
                 onExpand={() => onMediaSelect?.(item)}
                 variant="inline"
                 controlsVariant={isCompact ? "label" : "full"}
+                initialTime={(mediaPlaybackState?.[item.id ?? item.url] || { time: 0 }).time}
+                shouldPlay={(mediaPlaybackState?.[item.id ?? item.url] || { isPlaying: false }).isPlaying}
+                onTimeSync={(time) => onMediaPlaybackStateChange?.(item.id ?? item.url, { time })}
+                onPlayStateChange={(isPlaying) => onMediaPlaybackStateChange?.(item.id ?? item.url, { isPlaying })}
               />
             ) : (
               <button
@@ -106,6 +116,8 @@ export default function FeedDetailMiniPostSection({
   onOpenProfile,
   onMediaSelect,
   buildInlineMediaItems,
+  mediaPlaybackState,
+  onMediaPlaybackStateChange,
   isCompact,
   discussionShortcutProps,
   mergedContentComponentProps,
@@ -186,6 +198,8 @@ export default function FeedDetailMiniPostSection({
           mediaItems={mediaItems}
           isCompact={isCompact}
           onMediaSelect={onMediaSelect}
+          mediaPlaybackState={mediaPlaybackState}
+          onMediaPlaybackStateChange={onMediaPlaybackStateChange}
         />
       ) : null}
       {links.length ? (

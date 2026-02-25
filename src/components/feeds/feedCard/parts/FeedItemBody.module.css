@@ -1,3 +1,62 @@
 .actionsRow {
   width: 100%;
 }
+
+.communityNote {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  background: #f8fbff;
+}
+
+.communityNoteHeader {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #1d4ed8;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.communityNoteText {
+  margin: 0;
+  color: #0f172a;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.communityNoteMediaList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.communityNoteImage,
+.communityNoteVideo {
+  width: 100%;
+  border-radius: 10px;
+  display: block;
+  max-height: 280px;
+  object-fit: cover;
+}
+
+.communityNoteLinks {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.communityNoteLinks a {
+  color: #1d4ed8;
+  text-decoration: none;
+  font-size: 0.84rem;
+}
+
+.communityNoteLinks a:hover {
+  text-decoration: underline;
+}
