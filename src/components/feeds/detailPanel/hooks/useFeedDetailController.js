@@ -3,6 +3,9 @@ import useModalState from "../../../../shared/hooks/useModalState";
 import { useFeedback } from "../../../../shared/contexts/FeedbackContext";
 import { useThreadNoticeVisuals } from "./useThreadNoticeVisuals";
 import { useFeedDetailComments } from "./useFeedDetailComments";
+import { useFeedDetailVisibilityRoot } from "./useFeedDetailVisibilityRoot";
+import { useFeedDetailAutoScrollToComment } from "./useFeedDetailAutoScrollToComment";
+import { useFeedDetailActiveMediaAutoScroll } from "./useFeedDetailActiveMediaAutoScroll";
 import { DISCUSSION_INTENT_OPTIONS } from "../utils/feedDetailConstants";
 import { normalizeReplyDraft, buildReplyTargetKey } from "../utils/replyUtils";
 import {
@@ -43,8 +46,6 @@ export function useFeedDetailController({
   const commentComposerRef = useRef(null);
   const scrollRef = useRef(null);
   const activeItemRef = useRef(null);
-  const activeItemKeyRef = useRef(null);
-  const lastAutoScrollCommentRef = useRef({ postId: null, commentId: null });
   const replyTargetSelectHandlerRef = useRef(null);
 
   const [currentPost, setCurrentPost] = useState(resolvedPost ?? null);
@@ -60,8 +61,6 @@ export function useFeedDetailController({
   const [localReplies, setLocalReplies] = useState({});
   const [isComposerInView, setIsComposerInView] = useState(true);
   const [threadNotice, setThreadNotice] = useState(null);
-  const [visibilityRootEl, setVisibilityRootEl] = useState(null);
-  const [visibilityRootMargin, setVisibilityRootMargin] = useState("0px 0px 0px 0px");
   const [isThreadNoticeDocked, setIsThreadNoticeDocked] = useState(false);
   const [inlineViewerState, setInlineViewerState] = useState({
     isOpen: false,
@@ -102,6 +101,13 @@ export function useFeedDetailController({
   const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
   const isDiscussionMode = resolvedAllowDiscussion && conversationMode === "discursion";
 
+  const { visibilityRootEl, visibilityRootMargin } = useFeedDetailVisibilityRoot({
+    postId: currentPost?.id,
+    visibilityRootRef,
+    scrollRef,
+    containerRef,
+  });
+
   const normalizedCurrentHandle = normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
   const normalizedPostHandle = normalizeProfileHandle(currentPost?.handle, currentPost?.id);
   const isCurrentUserPost = normalizedPostHandle && normalizedPostHandle === normalizedCurrentHandle;
@@ -133,17 +139,6 @@ export function useFeedDetailController({
   const handleOpenReplyModal = useCallback(() => openReplyModal(), [openReplyModal]);
   const handleCloseReplyModal = useCallback(() => closeReplyModal(), [closeReplyModal]);
   const handleReplySubmit = useCallback(() => closeReplyModal(), [closeReplyModal]);
-
-  useLayoutEffect(() => {
-    const rootEl = visibilityRootRef?.current ?? scrollRef.current;
-    setVisibilityRootEl(rootEl);
-    if (!rootEl || !containerRef.current) return;
-    const computed = getComputedStyle(containerRef.current);
-    const headerHeight = parseFloat(computed.getPropertyValue("--post-detail-header-height")) || 64;
-    const layoutOffset = parseFloat(computed.getPropertyValue("--layout-offset")) || 0;
-    const occludedTop = headerHeight + layoutOffset + 4;
-    setVisibilityRootMargin(`${-occludedTop}px 0px 0px 0px`);
-  }, [currentPost?.id, visibilityRootRef]);
 
   useEffect(() => {
     const targetEl = commentComposerRef.current;
@@ -464,47 +459,19 @@ export function useFeedDetailController({
     });
   }, [buildDetailAggregatedViewerMediaItems, buildDetailInlineMediaItems, currentPost, onMediaSelect, resolvedPost]);
 
-  useEffect(() => {
-    if (!panelProps?.activeMediaKey) {
-      activeItemKeyRef.current = null;
-      return;
-    }
-    if (activeItemKeyRef.current === panelProps.activeMediaKey) return;
-    activeItemKeyRef.current = panelProps.activeMediaKey;
+  useFeedDetailActiveMediaAutoScroll({
+    activeMediaKey: panelProps?.activeMediaKey,
+    activeItemRef,
+    scrollRef,
+    visibilityRootRef,
+  });
 
-    const target = activeItemRef.current;
-    if (!target) return;
-
-    const root = visibilityRootRef?.current ?? scrollRef.current;
-    if (!root) return;
-
-    const rootRect =
-      root === window ? { top: 0, bottom: window.innerHeight } : root.getBoundingClientRect();
-    const targetRect = target.getBoundingClientRect();
-    const isFullyVisible = targetRect.top >= rootRect.top && targetRect.bottom <= rootRect.bottom;
-
-    if (!isFullyVisible) {
-      target.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-  }, [panelProps?.activeMediaKey, visibilityRootRef]);
-
-  useEffect(() => {
-    if (!commentDetails.selectedCommentId) return;
-
-    const postId = currentPost?.id ?? resolvedPost?.id ?? null;
-    const lastScroll = lastAutoScrollCommentRef.current;
-    if (lastScroll.postId === postId && lastScroll.commentId === commentDetails.selectedCommentId) return;
-
-    const root = scrollRef.current;
-    if (!root) return;
-
-    requestAnimationFrame(() => {
-      const target = root.querySelector(`[data-comment-id="${commentDetails.selectedCommentId}"]`);
-      if (!target) return;
-      target.scrollIntoView({ behavior: "smooth", block: "center" });
-      lastAutoScrollCommentRef.current = { postId, commentId: commentDetails.selectedCommentId };
-    });
-  }, [commentDetails.selectedCommentId, currentPost?.id, resolvedPost?.id]);
+  useFeedDetailAutoScrollToComment({
+    selectedCommentId: commentDetails.selectedCommentId,
+    currentPostId: currentPost?.id,
+    resolvedPostId: resolvedPost?.id,
+    scrollRef,
+  });
 
   const discussionShortcutProps = shouldShowEditShortcut
     ? { showEditShortcut: true, onEditPost }
