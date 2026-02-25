@@ -78,6 +78,7 @@ const postCardConfig = {
       renderPrimaryExtra: () => (item?.tone ? <TagChip label={item.tone} variant="static" /> : null),
       renderSecondary: () => (
         <>
+          {item?.tone ? <TagChip label={item.tone} variant="static" /> : null}
           <PostStatusLabel status={reputationState?.status} label={reputationState?.label} icon={reputationState?.icon} />
           {totalPages > 1 ? <span className={styles.secondaryMetaText}>{totalPages} páginas</span> : null}
         </>
