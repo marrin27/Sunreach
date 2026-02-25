@@ -151,6 +151,7 @@ export default function FeedDetailMiniPostSection({
   const detailReputationState = showReputation && !post?.isPage ? getReputationState(post) : null;
   const defaultSecondaryMeta = secondaryMeta ?? (
     <>
+      {post?.tone ? <TagChip label={post.tone} variant="static" /> : null}
       <PostStatusLabel status={detailReputationState?.status} label={detailReputationState?.label} icon={detailReputationState?.icon} />
       {pageLabel ? <span className={styles.miniPostPageCount}>{pageLabel}</span> : null}
       {!pageLabel && totalPages > 1 ? <span className={styles.miniPostPageCount}>{totalPages} páginas</span> : null}
