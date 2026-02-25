@@ -88,6 +88,12 @@ export function useFeedDetailController({
     renderReactionButtons: null,
   });
 
+  const {
+    handleCommentOrderChange,
+    setSelectedCommentId,
+    selectedCommentId,
+  } = commentDetails;
+
   const { showFeedback } = useFeedback();
   const {
     isOpen: isReplyModalOpen,
@@ -129,11 +135,11 @@ export function useFeedDetailController({
   }, [scrollKey]);
 
   const handleThreadNoticeDismiss = useCallback(() => {
-    commentDetails.setSelectedCommentId(null);
+    setSelectedCommentId(null);
     setThreadNotice(null);
     setIsThreadNoticeDocked(false);
     resetThreadNoticeVisuals();
-  }, [commentDetails.setSelectedCommentId, resetThreadNoticeVisuals]);
+  }, [resetThreadNoticeVisuals, setSelectedCommentId]);
 
   const setActiveItemRef = useCallback((node) => {
     if (node) activeItemRef.current = node;
@@ -182,8 +188,8 @@ export function useFeedDetailController({
     setInlineCommentValue("");
     setConversationMode(nextMode);
     setIsSubmittingInlineComment(false);
-    commentDetails.handleCommentOrderChange("recientes");
-    commentDetails.setSelectedCommentId(initialSelectedCommentId ?? null);
+    handleCommentOrderChange("recientes");
+    setSelectedCommentId(initialSelectedCommentId ?? null);
     setDiscussionIntent("aclarar");
     setDiscussionAttachments({ media: [], links: [] });
     setDiscussionError(false);
@@ -195,18 +201,26 @@ export function useFeedDetailController({
     if (autoFocusComposer && nextMode === "discursion") {
       requestAnimationFrame(() => focusInlineComposer());
     }
-  }, [autoFocusComposer, focusInlineComposer, initialConversationMode, initialSelectedCommentId, resolvedPost]);
+  }, [
+    autoFocusComposer,
+    focusInlineComposer,
+    handleCommentOrderChange,
+    initialConversationMode,
+    initialSelectedCommentId,
+    resolvedPost,
+    setSelectedCommentId,
+  ]);
 
   useEffect(() => {
-    if (!commentDetails.selectedCommentId) return setThreadNotice(null);
-    if (threadNotice?.commentId && threadNotice.commentId !== commentDetails.selectedCommentId) {
+    if (!selectedCommentId) return setThreadNotice(null);
+    if (threadNotice?.commentId && threadNotice.commentId !== selectedCommentId) {
       setThreadNotice(null);
     }
-  }, [commentDetails.selectedCommentId, threadNotice?.commentId]);
+  }, [selectedCommentId, threadNotice?.commentId]);
 
   useEffect(() => {
-    if (conversationMode === "discursion") commentDetails.setSelectedCommentId(null);
-  }, [commentDetails.setSelectedCommentId, conversationMode]);
+    if (conversationMode === "discursion") setSelectedCommentId(null);
+  }, [conversationMode, setSelectedCommentId]);
 
   useEffect(() => {
     if (!resolvedAllowDiscussion && conversationMode !== "comentarios") {
