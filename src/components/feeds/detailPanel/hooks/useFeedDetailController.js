@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { formatRelativeTime } from "../../../../shared/utils/date";
 import useModalState from "../../../../shared/hooks/useModalState";
 import { useFeedback } from "../../../../shared/contexts/FeedbackContext";
 import { useThreadNoticeVisuals } from "./useThreadNoticeVisuals";
+import { useFeedDetailComments } from "./useFeedDetailComments";
 import { DISCUSSION_INTENT_OPTIONS } from "../utils/feedDetailConstants";
 import { normalizeReplyDraft, buildReplyTargetKey } from "../utils/replyUtils";
 import {
@@ -45,13 +45,12 @@ export function useFeedDetailController({
   const activeItemRef = useRef(null);
   const activeItemKeyRef = useRef(null);
   const lastAutoScrollCommentRef = useRef({ postId: null, commentId: null });
+  const replyTargetSelectHandlerRef = useRef(null);
 
   const [currentPost, setCurrentPost] = useState(resolvedPost ?? null);
   const [inlineCommentValue, setInlineCommentValue] = useState("");
   const [isSubmittingInlineComment, setIsSubmittingInlineComment] = useState(false);
   const [conversationMode, setConversationMode] = useState(initialConversationMode);
-  const [commentOrder, setCommentOrder] = useState("recientes");
-  const [selectedCommentId, setSelectedCommentId] = useState(initialSelectedCommentId ?? null);
   const [discussionIntent, setDiscussionIntent] = useState("aclarar");
   const [discussionAttachments, setDiscussionAttachments] = useState({ media: [], links: [] });
   const [discussionError, setDiscussionError] = useState(false);
@@ -59,8 +58,6 @@ export function useFeedDetailController({
   const [discussionLinkDraft, setDiscussionLinkDraft] = useState("");
   const [replyDrafts, setReplyDrafts] = useState({});
   const [localReplies, setLocalReplies] = useState({});
-  const [commentReactions, setCommentReactions] = useState({});
-  const [replyReactions, setReplyReactions] = useState({});
   const [isComposerInView, setIsComposerInView] = useState(true);
   const [threadNotice, setThreadNotice] = useState(null);
   const [visibilityRootEl, setVisibilityRootEl] = useState(null);
@@ -73,6 +70,20 @@ export function useFeedDetailController({
     mediaPlaybackState: {},
     item: null,
     showComments: false,
+  });
+
+  const handleReplyTargetSelectFromThread = useCallback((target) => {
+    replyTargetSelectHandlerRef.current?.(target);
+  }, []);
+
+  const commentDetails = useFeedDetailComments({
+    currentPost,
+    localReplies,
+    resolvedAllowDiscussion,
+    conversationMode,
+    initialSelectedCommentId,
+    onReplySelect: handleReplyTargetSelectFromThread,
+    renderReactionButtons: null,
   });
 
   const { showFeedback } = useFeedback();
@@ -109,11 +120,11 @@ export function useFeedDetailController({
   }, [scrollKey]);
 
   const handleThreadNoticeDismiss = useCallback(() => {
-    setSelectedCommentId(null);
+    commentDetails.setSelectedCommentId(null);
     setThreadNotice(null);
     setIsThreadNoticeDocked(false);
     resetThreadNoticeVisuals();
-  }, [resetThreadNoticeVisuals]);
+  }, [commentDetails.setSelectedCommentId, resetThreadNoticeVisuals]);
 
   const setActiveItemRef = useCallback((node) => {
     if (node) activeItemRef.current = node;
@@ -176,8 +187,8 @@ export function useFeedDetailController({
     setInlineCommentValue("");
     setConversationMode(nextMode);
     setIsSubmittingInlineComment(false);
-    setCommentOrder("recientes");
-    setSelectedCommentId(initialSelectedCommentId ?? null);
+    commentDetails.handleCommentOrderChange("recientes");
+    commentDetails.setSelectedCommentId(initialSelectedCommentId ?? null);
     setDiscussionIntent("aclarar");
     setDiscussionAttachments({ media: [], links: [] });
     setDiscussionError(false);
@@ -185,8 +196,6 @@ export function useFeedDetailController({
     setDiscussionLinkDraft("");
     setReplyDrafts({});
     setLocalReplies({});
-    setCommentReactions({});
-    setReplyReactions({});
     setThreadNotice(null);
     if (autoFocusComposer && nextMode === "discursion") {
       requestAnimationFrame(() => focusInlineComposer());
@@ -194,49 +203,15 @@ export function useFeedDetailController({
   }, [autoFocusComposer, focusInlineComposer, initialConversationMode, initialSelectedCommentId, resolvedPost]);
 
   useEffect(() => {
-    if (!selectedCommentId) return setThreadNotice(null);
-    if (threadNotice?.commentId && threadNotice.commentId !== selectedCommentId) setThreadNotice(null);
-  }, [selectedCommentId, threadNotice?.commentId]);
+    if (!commentDetails.selectedCommentId) return setThreadNotice(null);
+    if (threadNotice?.commentId && threadNotice.commentId !== commentDetails.selectedCommentId) {
+      setThreadNotice(null);
+    }
+  }, [commentDetails.selectedCommentId, threadNotice?.commentId]);
 
   useEffect(() => {
-    const commentMap = {};
-    const replyMap = {};
-    (currentPost?.comments ?? []).forEach((comment) => {
-      commentMap[comment.id] = {
-        likes: comment.likes ?? 0,
-        dislikes: comment.dislikes ?? 0,
-        liked: false,
-        disliked: false,
-      };
-      const combinedReplies = [...(comment.replies ?? []), ...(localReplies[comment.id] ?? [])];
-      combinedReplies.forEach((reply) => {
-        replyMap[`${comment.id}:${reply.id}`] = {
-          likes: reply.likes ?? 0,
-          dislikes: reply.dislikes ?? 0,
-          liked: false,
-          disliked: false,
-        };
-      });
-    });
-    setCommentReactions((prev) => {
-      const next = {};
-      Object.entries(commentMap).forEach(([key, base]) => {
-        next[key] = prev[key] ?? base;
-      });
-      return next;
-    });
-    setReplyReactions((prev) => {
-      const next = {};
-      Object.entries(replyMap).forEach(([key, base]) => {
-        next[key] = prev[key] ?? base;
-      });
-      return next;
-    });
-  }, [currentPost, localReplies]);
-
-  useEffect(() => {
-    if (conversationMode === "discursion") setSelectedCommentId(null);
-  }, [conversationMode]);
+    if (conversationMode === "discursion") commentDetails.setSelectedCommentId(null);
+  }, [commentDetails.setSelectedCommentId, conversationMode]);
 
   useEffect(() => {
     if (!resolvedAllowDiscussion && conversationMode !== "comentarios") {
@@ -255,111 +230,6 @@ export function useFeedDetailController({
     if (hasEvidence && discussionError) setDiscussionError(false);
   }, [conversationMode, discussionAttachments, discussionError]);
 
-  const toggleCommentReaction = useCallback((commentId, target) => {
-    setCommentReactions((prev) => {
-      const current = prev[commentId] ?? { likes: 0, dislikes: 0, liked: false, disliked: false };
-      const next = { ...prev };
-      if (target === "like") {
-        const liked = !current.liked;
-        const disliked = liked && current.disliked ? false : current.disliked;
-        next[commentId] = {
-          ...current,
-          liked,
-          likes: Math.max((current.likes ?? 0) + (liked ? 1 : -1), 0),
-          disliked,
-          dislikes: disliked ? Math.max((current.dislikes ?? 0) - 1, 0) : current.dislikes ?? 0,
-        };
-        return next;
-      }
-      if (target === "dislike") {
-        const disliked = !current.disliked;
-        const liked = disliked && current.liked ? false : current.liked;
-        next[commentId] = {
-          ...current,
-          disliked,
-          dislikes: Math.max((current.dislikes ?? 0) + (disliked ? 1 : -1), 0),
-          liked,
-          likes: liked ? Math.max((current.likes ?? 0) - 1, 0) : current.likes ?? 0,
-        };
-        return next;
-      }
-      return prev;
-    });
-  }, []);
-
-  const toggleReplyReaction = useCallback((commentId, replyId, target) => {
-    const key = `${commentId}:${replyId}`;
-    setReplyReactions((prev) => {
-      const current = prev[key] ?? { likes: 0, dislikes: 0, liked: false, disliked: false };
-      const next = { ...prev };
-      if (target === "like") {
-        const liked = !current.liked;
-        const disliked = liked && current.disliked ? false : current.disliked;
-        next[key] = {
-          ...current,
-          liked,
-          likes: Math.max((current.likes ?? 0) + (liked ? 1 : -1), 0),
-          disliked,
-          dislikes: disliked ? Math.max((current.dislikes ?? 0) - 1, 0) : current.dislikes ?? 0,
-        };
-        return next;
-      }
-      if (target === "dislike") {
-        const disliked = !current.disliked;
-        const liked = disliked && current.liked ? false : current.liked;
-        next[key] = {
-          ...current,
-          disliked,
-          dislikes: Math.max((current.dislikes ?? 0) + (disliked ? 1 : -1), 0),
-          liked,
-          likes: liked ? Math.max((current.likes ?? 0) - 1, 0) : current.likes ?? 0,
-        };
-        return next;
-      }
-      return prev;
-    });
-  }, []);
-
-  const mapCommentMediaItems = useCallback((comment) => {
-    if (!comment) return [];
-    const mediaSources = [];
-    if (comment.media) {
-      const mediaUrl = typeof comment.media === "string" ? comment.media : comment.media.url;
-      if (mediaUrl) {
-        mediaSources.push({
-          id: `${comment.id ?? "comment"}-media-main`,
-          url: mediaUrl,
-          alt: comment.media?.alt ?? "Contenido relacionado con el comentario",
-          type: comment.media?.type ?? "image",
-          poster: comment.media?.poster ?? comment.media?.thumbnail ?? comment.media?.previewUrl,
-          aspectRatio: comment.media?.aspectRatio ?? null,
-          objectFit: comment.media?.objectFit ?? null,
-        });
-      }
-    }
-    if (Array.isArray(comment.attachments?.media)) {
-      comment.attachments.media.forEach((item, index) => {
-        const url =
-          (typeof item === "string" && item) ||
-          item?.url ||
-          item?.previewUrl ||
-          item?.src ||
-          item?.thumbnail;
-        if (!url) return;
-        mediaSources.push({
-          id: item?.id ?? `${comment.id ?? "comment"}-attachment-${index}`,
-          url,
-          alt: item?.alt ?? "Contenido relacionado con el comentario",
-          type: item?.type ?? "image",
-          poster: item?.poster ?? item?.thumbnail ?? item?.previewUrl,
-          aspectRatio: item?.aspectRatio ?? null,
-          objectFit: item?.objectFit ?? null,
-        });
-      });
-    }
-    return mediaSources;
-  }, []);
-
   const updateReplyDraftForTarget = useCallback((commentId, value, target) => {
     const normalizedValue = normalizeReplyDraft(value, target);
     const targetKey = buildReplyTargetKey(target);
@@ -376,11 +246,7 @@ export function useFeedDetailController({
     updateReplyDraftForTarget(target.commentId, currentValue, target);
   }, [replyDrafts, updateReplyDraftForTarget]);
 
-  const handleCommentSelect = useCallback((commentId) => {
-    if (!commentId || commentId === selectedCommentId) return setSelectedCommentId(null);
-    if (conversationMode === "discursion") return;
-    setSelectedCommentId(commentId);
-  }, [conversationMode, selectedCommentId]);
+  replyTargetSelectHandlerRef.current = handleReplyTargetSelect;
 
   const handleBackClick = useCallback(() => {
     persistScrollPosition();
@@ -394,10 +260,6 @@ export function useFeedDetailController({
     setConversationMode((previous) => (previous === "discursion" ? "comentarios" : "discursion"));
     setDiscussionError(false);
   }, [resolvedAllowDiscussion]);
-
-  const handleCommentOrderChange = useCallback((nextOrder) => {
-    setCommentOrder(nextOrder === "top" ? "top" : "recientes");
-  }, []);
 
   const handleDiscussionLinkToggle = useCallback(() => {
     setIsAddingDiscussionLink((previous) => !previous);
@@ -530,75 +392,20 @@ export function useFeedDetailController({
     if (event?.target) event.target.value = "";
   }, [discussionAttachments.media?.length, showFeedback]);
 
-  const allComments = useMemo(() => currentPost?.comments ?? [], [currentPost]);
-  const filteredComments = useMemo(() => {
-    if (!resolvedAllowDiscussion) return allComments;
-    if (conversationMode === "discursion") return allComments.filter((comment) => comment.mode === "discursion");
-    return allComments.filter((comment) => comment.mode !== "discursion");
-  }, [allComments, resolvedAllowDiscussion, conversationMode]);
-
-  const orderedComments = useMemo(() => {
-    const base = [...filteredComments];
-    if (commentOrder === "top") {
-      return base.sort((a, b) => {
-        const aScore = (a.likes ?? 0) - (a.dislikes ?? 0);
-        const bScore = (b.likes ?? 0) - (b.dislikes ?? 0);
-        if (bScore !== aScore) return bScore - aScore;
-        const aReplies = (a.replies?.length ?? 0) + (localReplies[a.id]?.length ?? 0);
-        const bReplies = (b.replies?.length ?? 0) + (localReplies[b.id]?.length ?? 0);
-        if (bReplies !== aReplies) return bReplies - aReplies;
-        return new Date(b.postedAt ?? 0).getTime() - new Date(a.postedAt ?? 0).getTime();
-      });
-    }
-    return base.sort((a, b) => new Date(b.postedAt ?? 0).getTime() - new Date(a.postedAt ?? 0).getTime());
-  }, [commentOrder, filteredComments, localReplies]);
-
-  const replyCollections = useMemo(() => {
-    const collections = {};
-    (currentPost?.comments ?? []).forEach((comment) => {
-      collections[comment.id] = [...(comment.replies ?? []), ...(localReplies[comment.id] ?? [])].map((reply) => ({
-        ...reply,
-        relativeTime: (reply.postedAt || reply.time) ? formatRelativeTime(reply.postedAt ?? reply.time) : reply.relativeTime,
-      }));
-    });
-    return collections;
-  }, [currentPost, localReplies]);
-
-  const selectedComment = useMemo(
-    () => orderedComments.find((comment) => comment.id === selectedCommentId) ?? null,
-    [orderedComments, selectedCommentId]
-  );
-  const selectedReplies = useMemo(
-    () => (selectedCommentId ? replyCollections[selectedCommentId] ?? [] : []),
-    [replyCollections, selectedCommentId]
-  );
-
   useEffect(() => {
-    if (selectedCommentId && selectedReplies?.length) {
-      setThreadNotice({ commentId: selectedCommentId, displayName: selectedComment?.displayName ?? "" });
+    if (commentDetails.selectedCommentId && commentDetails.selectedReplies?.length) {
+      setThreadNotice({
+        commentId: commentDetails.selectedCommentId,
+        displayName: commentDetails.selectedComment?.displayName ?? "",
+      });
     } else {
       setThreadNotice(null);
     }
-  }, [selectedCommentId, selectedReplies?.length, selectedComment?.displayName]);
-
-  const preparedComments = useMemo(
-    () =>
-      orderedComments.map((comment) => {
-        const mergedReplies = replyCollections[comment.id] ?? comment.replies ?? [];
-        const attachmentCount = (comment.attachments?.media?.length ?? 0) + (comment.attachments?.links?.length ?? 0);
-        const resolvedDate = comment.postedAt ?? comment.time;
-        const relativeTime = resolvedDate ? formatRelativeTime(resolvedDate) : comment.relativeTime;
-        return {
-          ...comment,
-          replies: mergedReplies,
-          attachmentCount,
-          mediaItems: mapCommentMediaItems(comment),
-          relativeTime,
-          time: relativeTime ?? comment.relativeTime ?? comment.time,
-        };
-      }),
-    [orderedComments, replyCollections, mapCommentMediaItems]
-  );
+  }, [
+    commentDetails.selectedComment?.displayName,
+    commentDetails.selectedCommentId,
+    commentDetails.selectedReplies?.length,
+  ]);
 
   const hasDiscussionEvidence = useMemo(() => {
     if (!isDiscussionMode) return true;
@@ -682,22 +489,22 @@ export function useFeedDetailController({
   }, [panelProps?.activeMediaKey, visibilityRootRef]);
 
   useEffect(() => {
-    if (!selectedCommentId) return;
+    if (!commentDetails.selectedCommentId) return;
 
     const postId = currentPost?.id ?? resolvedPost?.id ?? null;
     const lastScroll = lastAutoScrollCommentRef.current;
-    if (lastScroll.postId === postId && lastScroll.commentId === selectedCommentId) return;
+    if (lastScroll.postId === postId && lastScroll.commentId === commentDetails.selectedCommentId) return;
 
     const root = scrollRef.current;
     if (!root) return;
 
     requestAnimationFrame(() => {
-      const target = root.querySelector(`[data-comment-id="${selectedCommentId}"]`);
+      const target = root.querySelector(`[data-comment-id="${commentDetails.selectedCommentId}"]`);
       if (!target) return;
       target.scrollIntoView({ behavior: "smooth", block: "center" });
-      lastAutoScrollCommentRef.current = { postId, commentId: selectedCommentId };
+      lastAutoScrollCommentRef.current = { postId, commentId: commentDetails.selectedCommentId };
     });
-  }, [currentPost?.id, resolvedPost?.id, selectedCommentId]);
+  }, [commentDetails.selectedCommentId, currentPost?.id, resolvedPost?.id]);
 
   const discussionShortcutProps = shouldShowEditShortcut
     ? { showEditShortcut: true, onEditPost }
@@ -711,15 +518,15 @@ export function useFeedDetailController({
       inlineCommentValue,
       isSubmittingInlineComment,
       conversationMode,
-      commentOrder,
-      selectedCommentId,
+      commentOrder: commentDetails.commentOrder,
+      selectedCommentId: commentDetails.selectedCommentId,
       discussionIntent,
       discussionAttachments,
       discussionError,
       isAddingDiscussionLink,
       discussionLinkDraft,
-      commentReactions,
-      replyReactions,
+      commentReactions: commentDetails.commentReactions,
+      replyReactions: commentDetails.replyReactions,
       isComposerInView,
       threadNotice,
       visibilityRootEl,
@@ -740,8 +547,8 @@ export function useFeedDetailController({
       handleReplySubmit,
       handleThreadNoticeDismiss,
       handleConversationModeToggle,
-      handleCommentOrderChange,
-      handleCommentSelect,
+      handleCommentOrderChange: commentDetails.handleCommentOrderChange,
+      handleCommentSelect: commentDetails.handleCommentSelect,
       handleReplyTargetSelect,
       handleDiscussionFilesSelected,
       handleDiscussionLinkToggle,
@@ -749,8 +556,8 @@ export function useFeedDetailController({
       handleDiscussionMediaRemove,
       handleDiscussionLinkRemove,
       handleInlineCommentSubmit,
-      toggleCommentReaction,
-      toggleReplyReaction,
+      toggleCommentReaction: commentDetails.toggleCommentReaction,
+      toggleReplyReaction: commentDetails.toggleReplyReaction,
       handleInlineMediaSelect,
       handleInlineMediaClick,
     },
@@ -764,9 +571,10 @@ export function useFeedDetailController({
       composerAriaLabel,
       composerSubmitLabel,
       isComposerSubmitDisabled,
-      preparedComments,
-      selectedComment,
-      selectedReplies,
+      preparedComments: commentDetails.preparedComments,
+      selectedComment: commentDetails.selectedComment,
+      selectedReplies: commentDetails.selectedReplies,
+      commentThreadContextValue: commentDetails.commentThreadContextValue,
       postPages,
       discussionShortcutProps,
       buildDetailInlineMediaItems,
