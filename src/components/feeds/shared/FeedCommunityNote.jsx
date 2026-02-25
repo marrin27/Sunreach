@@ -1,0 +1,168 @@
+import { getReputationState } from "../../../shared/utils/reputation";
+import styles from "./FeedCommunityNote.module.css";
+
+function resolveLinkLabel(link, fallbackIndex) {
+  if (!link) return `Fuente ${fallbackIndex + 1}`;
+
+  if (typeof link === "string") {
+    try {
+      return new URL(link).hostname.replace(/^www\./, "");
+    } catch {
+      return link;
+    }
+  }
+
+  if (typeof link === "object") {
+    if (link.label) return link.label;
+    if (link.title) return link.title;
+    if (link.domain) return link.domain;
+    if (link.url) {
+      try {
+        return new URL(link.url).hostname.replace(/^www\./, "");
+      } catch {
+        return link.url;
+      }
+    }
+  }
+
+  return `Fuente ${fallbackIndex + 1}`;
+}
+
+function normalizeCommunityMediaItems(highlightedContribution) {
+  const attachmentsMedia = Array.isArray(highlightedContribution?.attachments?.media)
+    ? highlightedContribution.attachments.media
+    : [];
+
+  if (attachmentsMedia.length) {
+    return attachmentsMedia
+      .map((entry, index) => {
+        if (!entry) return null;
+        if (typeof entry === "string") {
+          return {
+            id: `community-media-${index}`,
+            type: "image",
+            url: entry,
+            alt: "Adjunto de nota comunitaria",
+          };
+        }
+
+        const url = entry.url ?? entry.src ?? entry.previewUrl;
+        if (!url) return null;
+
+        return {
+          id: entry.id ?? `community-media-${index}`,
+          type: entry.type === "video" ? "video" : "image",
+          url,
+          alt: entry.alt ?? "Adjunto de nota comunitaria",
+          poster: entry.poster ?? entry.thumbnail,
+        };
+      })
+      .filter(Boolean);
+  }
+
+  const fallbackMedia = highlightedContribution?.media;
+  if (!fallbackMedia) return [];
+
+  if (typeof fallbackMedia === "string") {
+    return [{ id: "community-media-fallback", type: "image", url: fallbackMedia, alt: "Adjunto de nota comunitaria" }];
+  }
+
+  const mediaUrl = fallbackMedia.url ?? fallbackMedia.src ?? fallbackMedia.previewUrl;
+  if (!mediaUrl) return [];
+
+  return [
+    {
+      id: fallbackMedia.id ?? "community-media-fallback",
+      type: fallbackMedia.type === "video" ? "video" : "image",
+      url: mediaUrl,
+      alt: fallbackMedia.alt ?? "Adjunto de nota comunitaria",
+      poster: fallbackMedia.poster ?? fallbackMedia.thumbnail,
+    },
+  ];
+}
+
+export default function FeedCommunityNote({ post, onClick }) {
+  const reputationState = getReputationState(post);
+  const hasNegativeReputation = reputationState?.status === "dudosa" || reputationState?.status === "falsa";
+  const communityContributions = Array.isArray(post?.comments)
+    ? post.comments.filter(
+        (comment) =>
+          comment?.mode === "discursion" &&
+          typeof comment?.text === "string" &&
+          comment.text.trim().length > 0
+      )
+    : [];
+
+  const highlightedContribution = communityContributions.reduce((best, current) => {
+    if (!best) return current;
+    const bestScore = Number(best?.likes ?? 0) - Number(best?.dislikes ?? 0);
+    const currentScore = Number(current?.likes ?? 0) - Number(current?.dislikes ?? 0);
+    return currentScore > bestScore ? current : best;
+  }, null);
+
+  if (!highlightedContribution || !hasNegativeReputation) {
+    return null;
+  }
+
+  const communityMediaItems = normalizeCommunityMediaItems(highlightedContribution);
+  const communityLinks = Array.isArray(highlightedContribution?.attachments?.links)
+    ? highlightedContribution.attachments.links
+    : Array.isArray(highlightedContribution?.links)
+      ? highlightedContribution.links
+      : [];
+
+  return (
+    <section className={styles.communityNote} aria-label="Nota de la comunidad">
+      <header className={styles.communityNoteHeader}>
+        <i className="fa-solid fa-circle-info" aria-hidden="true"></i>
+        <span>Los lectores añadieron contexto</span>
+      </header>
+      <p className={styles.communityNoteText}>{highlightedContribution.text}</p>
+
+      {communityMediaItems.length ? (
+        <div className={styles.communityNoteMediaList}>
+          {communityMediaItems.map((mediaItem) =>
+            mediaItem.type === "video" ? (
+              <video
+                key={mediaItem.id}
+                className={styles.communityNoteVideo}
+                controls
+                playsInline
+                muted
+                preload="metadata"
+                poster={mediaItem.poster}
+              >
+                <source src={mediaItem.url} />
+              </video>
+            ) : (
+              <img
+                key={mediaItem.id}
+                className={styles.communityNoteImage}
+                src={mediaItem.url}
+                alt={mediaItem.alt}
+                loading="lazy"
+              />
+            )
+          )}
+        </div>
+      ) : null}
+
+      {communityLinks.length ? (
+        <ul className={styles.communityNoteLinks}>
+          {communityLinks.map((link, index) => {
+            const url = typeof link === "string" ? link : link?.url;
+            if (!url) return null;
+
+            return (
+              <li key={`${url}-${index}`}>
+                <a href={url} target="_blank" rel="noreferrer" onClick={onClick}>
+                  {resolveLinkLabel(link, index)}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+    </section>
+  );
+}

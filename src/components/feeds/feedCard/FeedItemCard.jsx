@@ -202,7 +202,7 @@ function BaseFeedItemCard({
 
   const { openPostDetail, openOpinionDetail } = usePostInteraction();
   const contextOpenProfile = usePostProfileAction();
-  const mediaViewer = useFeedItemMediaViewer(aggregatedViewerMediaItems);
+  const mediaViewer = useFeedItemMediaViewer(aggregatedViewerMediaItems, item?.id);
   const [isReplyModalOpen, setIsReplyModalOpen] = useState(false);
   const defaultSelectHandler =
     itemType === ITEM_TYPE.opinion ? openOpinionDetail : openPostDetail;
@@ -273,6 +273,10 @@ function BaseFeedItemCard({
     setIsReplyModalOpen(true);
   };
 
+  const handleMediaPlaybackStateChange = (mediaId, payload = {}) => {
+    mediaViewer.updateMediaPlaybackState(mediaId, payload);
+  };
+
   const handleCloseReplyModal = () => {
     setIsReplyModalOpen(false);
   };
@@ -329,6 +333,8 @@ function BaseFeedItemCard({
         handlePrimarySelect={handlePrimarySelect}
         handleMediaClick={handleMediaClick}
         handleDiscussionShortcut={handleDiscussionShortcut}
+        mediaPlaybackState={mediaViewer.mediaPlaybackState}
+        onMediaPlaybackStateChange={handleMediaPlaybackStateChange}
       />
 
       {mediaViewer.isMediaViewerOpen && config.DetailPanelComponent ? (
