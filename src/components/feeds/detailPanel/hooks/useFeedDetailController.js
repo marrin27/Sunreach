@@ -18,6 +18,7 @@ import {
   validateMediaFile,
 } from "../../../../shared/utils/mediaValidation";
 import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../../../shared/data/profiles";
+import { useMediaPlayback } from "../../../../shared/contexts/MediaPlaybackContext";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL =
@@ -66,10 +67,12 @@ export function useFeedDetailController({
     isOpen: false,
     mediaItems: [],
     activeIndex: 0,
-    mediaPlaybackState: {},
     item: null,
     showComments: false,
   });
+
+  const { getPostPlaybackState, updateMediaPlaybackState: updatePostMediaPlaybackState } =
+    useMediaPlayback();
 
   const handleReplyTargetSelectFromThread = useCallback((target) => {
     replyTargetSelectHandlerRef.current?.(target);
@@ -84,6 +87,12 @@ export function useFeedDetailController({
     onReplySelect: handleReplyTargetSelectFromThread,
     renderReactionButtons: null,
   });
+
+  const {
+    handleCommentOrderChange,
+    setSelectedCommentId,
+    selectedCommentId,
+  } = commentDetails;
 
   const { showFeedback } = useFeedback();
   const {
@@ -126,11 +135,11 @@ export function useFeedDetailController({
   }, [scrollKey]);
 
   const handleThreadNoticeDismiss = useCallback(() => {
-    commentDetails.setSelectedCommentId(null);
+    setSelectedCommentId(null);
     setThreadNotice(null);
     setIsThreadNoticeDocked(false);
     resetThreadNoticeVisuals();
-  }, [commentDetails.setSelectedCommentId, resetThreadNoticeVisuals]);
+  }, [resetThreadNoticeVisuals, setSelectedCommentId]);
 
   const setActiveItemRef = useCallback((node) => {
     if (node) activeItemRef.current = node;
@@ -154,11 +163,8 @@ export function useFeedDetailController({
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
-    const saved = sessionStorage.getItem(scrollKey);
-    if (saved !== null) {
-      const y = Number(saved);
-      if (!Number.isNaN(y)) el.scrollTop = y;
-    }
+    el.scrollTop = 0;
+    sessionStorage.setItem(scrollKey, "0");
     return () => persistScrollPosition();
   }, [persistScrollPosition, scrollKey]);
 
@@ -182,8 +188,8 @@ export function useFeedDetailController({
     setInlineCommentValue("");
     setConversationMode(nextMode);
     setIsSubmittingInlineComment(false);
-    commentDetails.handleCommentOrderChange("recientes");
-    commentDetails.setSelectedCommentId(initialSelectedCommentId ?? null);
+    handleCommentOrderChange("recientes");
+    setSelectedCommentId(null);
     setDiscussionIntent("aclarar");
     setDiscussionAttachments({ media: [], links: [] });
     setDiscussionError(false);
@@ -195,18 +201,26 @@ export function useFeedDetailController({
     if (autoFocusComposer && nextMode === "discursion") {
       requestAnimationFrame(() => focusInlineComposer());
     }
-  }, [autoFocusComposer, focusInlineComposer, initialConversationMode, initialSelectedCommentId, resolvedPost]);
+  }, [
+    autoFocusComposer,
+    focusInlineComposer,
+    handleCommentOrderChange,
+    initialConversationMode,
+    initialSelectedCommentId,
+    resolvedPost,
+    setSelectedCommentId,
+  ]);
 
   useEffect(() => {
-    if (!commentDetails.selectedCommentId) return setThreadNotice(null);
-    if (threadNotice?.commentId && threadNotice.commentId !== commentDetails.selectedCommentId) {
+    if (!selectedCommentId) return setThreadNotice(null);
+    if (threadNotice?.commentId && threadNotice.commentId !== selectedCommentId) {
       setThreadNotice(null);
     }
-  }, [commentDetails.selectedCommentId, threadNotice?.commentId]);
+  }, [selectedCommentId, threadNotice?.commentId]);
 
   useEffect(() => {
-    if (conversationMode === "discursion") commentDetails.setSelectedCommentId(null);
-  }, [commentDetails.setSelectedCommentId, conversationMode]);
+    if (conversationMode === "discursion") setSelectedCommentId(null);
+  }, [conversationMode, setSelectedCommentId]);
 
   useEffect(() => {
     if (!resolvedAllowDiscussion && conversationMode !== "comentarios") {
@@ -449,15 +463,21 @@ export function useFeedDetailController({
     if (!viewerMediaItems.length) return;
     const entryMediaItems = buildDetailInlineMediaItems(targetPost, entryIndex);
     const nextIndex = resolveViewerMediaIndex({ viewerMediaItems, payload, entryMediaItems });
-    setInlineViewerState({
+    setInlineViewerState(() => ({
       isOpen: true,
       mediaItems: viewerMediaItems,
       activeIndex: nextIndex,
-      mediaPlaybackState: {},
       item: viewerSourcePost ?? null,
       showComments: false,
-    });
+    }));
   }, [buildDetailAggregatedViewerMediaItems, buildDetailInlineMediaItems, currentPost, onMediaSelect, resolvedPost]);
+
+
+  const updateInlineViewerMediaPlaybackState = useCallback((mediaId, payload = {}) => {
+    const postId = currentPost?.id ?? resolvedPost?.id;
+    if (!mediaId || !postId) return;
+    updatePostMediaPlaybackState(postId, mediaId, payload);
+  }, [currentPost?.id, resolvedPost?.id, updatePostMediaPlaybackState]);
 
   useFeedDetailActiveMediaAutoScroll({
     activeMediaKey: panelProps?.activeMediaKey,
@@ -472,6 +492,8 @@ export function useFeedDetailController({
     resolvedPostId: resolvedPost?.id,
     scrollRef,
   });
+
+  const mediaPlaybackState = getPostPlaybackState(currentPost?.id ?? resolvedPost?.id);
 
   const discussionShortcutProps = shouldShowEditShortcut
     ? { showEditShortcut: true, onEditPost }
@@ -500,6 +522,7 @@ export function useFeedDetailController({
       visibilityRootMargin,
       isThreadNoticeDocked,
       inlineViewerState,
+      mediaPlaybackState,
       isReplyModalOpen,
     },
     actions: {
@@ -527,6 +550,7 @@ export function useFeedDetailController({
       toggleReplyReaction: commentDetails.toggleReplyReaction,
       handleInlineMediaSelect,
       handleInlineMediaClick,
+      updateInlineViewerMediaPlaybackState,
     },
     derived: {
       discussionIntentOptions: DISCUSSION_INTENT_OPTIONS,

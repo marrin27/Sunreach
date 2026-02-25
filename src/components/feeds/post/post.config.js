@@ -2,6 +2,7 @@ import { formatPostRelativeTimeLabel } from "../../../shared/utils/date";
 import { getReputationState } from "../../../shared/utils/reputation";
 import PostDetailPanel from "./PostDetailPanel";
 import PostStatusLabel from "../shared/PostStatusLabel";
+import TagChip from "../../TagChip";
 import styles from "../feedCard/FeedItemCard.module.css";
 
 export function buildPostFeedItem(post = {}) {
@@ -74,6 +75,7 @@ const postCardConfig = {
       handle: feedItem.author?.handle,
       forumRole: item?.authorForumRole ?? null,
       timeLabel: relativeTimeLabel,
+      renderPrimaryExtra: () => (item?.tone ? <TagChip label={item.tone} variant="static" /> : null),
       renderSecondary: () => (
         <>
           <PostStatusLabel status={reputationState?.status} label={reputationState?.label} icon={reputationState?.icon} />
