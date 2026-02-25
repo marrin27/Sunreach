@@ -27,6 +27,8 @@ export default function FeedVideoPlayer({
   const isVolumeHoveredRef = useRef(false);
   const hasAppliedInitialTimeRef = useRef(false);
   const skipNextPauseSyncRef = useRef(false);
+  const skipNextUserPausedMarkRef = useRef(false);
+  const hasAutoPlayedOnceRef = useRef(false);
 
   const [volume, setVolume] = useState(0.72);
   const [isMuted, setIsMuted] = useState(false);
@@ -42,7 +44,7 @@ export default function FeedVideoPlayer({
 
   const isViewer = variant === "viewer";
   const useCompactLabel = controlsVariant === "label";
-  const autoPlayWhenVisible = !isViewer && !useCompactLabel;
+  const autoPlayWhenVisible = variant === "inline" && !useCompactLabel;
 
   const computeViewerViewport = useCallback(() => {
     const container = containerRef.current;
@@ -77,6 +79,8 @@ export default function FeedVideoPlayer({
   useEffect(() => {
     setActivePoster(poster);
     hasAppliedInitialTimeRef.current = false;
+    hasAutoPlayedOnceRef.current = false;
+    userPausedRef.current = false;
   }, [poster, source]);
 
   useEffect(() => {
@@ -117,6 +121,49 @@ export default function FeedVideoPlayer({
     };
   }, []);
 
+  const requestPlay = useCallback(({ fromAutoplay = false } = {}) => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (fromAutoplay && autoPlayWhenVisible) {
+      video.muted = true;
+      setIsMuted(true);
+    }
+
+    const playPromise = video.play();
+    if (playPromise?.catch) {
+      playPromise.catch(() => {
+        setIsPlaying(false);
+      });
+    } else if (fromAutoplay) {
+      hasAutoPlayedOnceRef.current = true;
+    }
+    userPausedRef.current = false;
+    setIsPlaying(true);
+
+    if (playPromise?.then && fromAutoplay) {
+      playPromise.then(() => {
+        hasAutoPlayedOnceRef.current = true;
+      });
+    }
+  }, [autoPlayWhenVisible]);
+
+  const requestPause = useCallback(({ markUserPaused = true, syncPlayState = true } = {}) => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      userPausedRef.current = markUserPaused;
+      setIsPlaying(false);
+      return;
+    }
+
+    skipNextUserPausedMarkRef.current = !markUserPaused;
+    skipNextPauseSyncRef.current = !syncPlayState;
+    video.pause();
+    userPausedRef.current = markUserPaused;
+    setIsPlaying(false);
+  }, []);
+
   useEffect(() => {
     if (!autoPlayWhenVisible || !containerRef.current || isViewer) return undefined;
 
@@ -128,11 +175,8 @@ export default function FeedVideoPlayer({
 
           if (!videoRef.current) return;
 
-          if (mostlyVisible && !userPausedRef.current) {
-            requestPlay();
-          } else if (!mostlyVisible && !videoRef.current.paused) {
-            videoRef.current.pause();
-            setIsPlaying(false);
+          if (mostlyVisible && !userPausedRef.current && !hasAutoPlayedOnceRef.current) {
+            requestPlay({ fromAutoplay: true });
           }
         });
       },
@@ -142,29 +186,7 @@ export default function FeedVideoPlayer({
     observer.observe(containerRef.current);
 
     return () => observer.disconnect();
-  }, [autoPlayWhenVisible, isViewer]);
-
-  const requestPlay = () => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const playPromise = video.play();
-    if (playPromise?.catch) {
-      playPromise.catch(() => {
-        setIsPlaying(false);
-      });
-    }
-    userPausedRef.current = false;
-    setIsPlaying(true);
-  };
-
-  const requestPause = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.pause();
-    userPausedRef.current = true;
-    setIsPlaying(false);
-  };
+  }, [autoPlayWhenVisible, isViewer, requestPlay]);
 
   const handleLoadedMetadata = () => {
     if (!videoRef.current) return;
@@ -196,7 +218,7 @@ export default function FeedVideoPlayer({
         : isViewer || (autoPlayWhenVisible && isVisibleRef.current);
 
     if (shouldAutoPlay) {
-      requestPlay();
+      requestPlay({ fromAutoplay: false });
     }
   };
 
@@ -206,7 +228,7 @@ export default function FeedVideoPlayer({
     if (videoRef.current.paused) {
       requestPlay();
     } else {
-      requestPause();
+      requestPause({ markUserPaused: true, syncPlayState: true });
     }
   };
 
@@ -298,7 +320,11 @@ export default function FeedVideoPlayer({
   const handlePause = () => {
     if (videoRef.current?.ended) return;
     setIsPlaying(false);
-    userPausedRef.current = true;
+    if (skipNextUserPausedMarkRef.current) {
+      skipNextUserPausedMarkRef.current = false;
+    } else {
+      userPausedRef.current = true;
+    }
     if (skipNextPauseSyncRef.current) {
       skipNextPauseSyncRef.current = false;
       return;
@@ -348,11 +374,8 @@ export default function FeedVideoPlayer({
   const handleExpand = (event) => {
     if (!onExpand) return;
     if (videoRef.current) {
-      videoRef.current.pause();
-      setIsPlaying(false);
+      requestPause({ markUserPaused: false, syncPlayState: false });
     }
-    skipNextPauseSyncRef.current = true;
-    userPausedRef.current = true;
     onExpand(event);
   };
 
@@ -412,7 +435,7 @@ export default function FeedVideoPlayer({
     } else {
       requestPause();
     }
-  }, [shouldPlay]);
+  }, [requestPause, requestPlay, shouldPlay]);
 
   const wrapperClassName = [
     styles.videoWrapper,

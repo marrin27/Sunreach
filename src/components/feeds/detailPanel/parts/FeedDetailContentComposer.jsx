@@ -31,6 +31,8 @@ export default function FeedDetailContentComposer({
   onOpenProfile,
   onMiniMediaSelect,
   buildInlineMediaItems,
+  mediaPlaybackState,
+  onMediaPlaybackStateChange,
   discussionShortcutProps,
   handleOpenReplyModal,
   currentUserAvatarUrl,
@@ -58,6 +60,8 @@ export default function FeedDetailContentComposer({
       onOpenProfile={onOpenProfile}
       onMediaSelect={(payload) => onMiniMediaSelect(targetPost, options.entryIndex ?? 0, payload)}
       buildInlineMediaItems={buildInlineMediaItems}
+      mediaPlaybackState={mediaPlaybackState}
+      onMediaPlaybackStateChange={onMediaPlaybackStateChange}
       isCompact={isCompact}
       discussionShortcutProps={discussionShortcutProps}
       mergedContentComponentProps={mergedContentComponentProps}
