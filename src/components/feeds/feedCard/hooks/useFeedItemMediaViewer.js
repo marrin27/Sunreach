@@ -1,10 +1,14 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { useMediaPlayback } from "../../../../shared/contexts/MediaPlaybackContext";
 
-export function useFeedItemMediaViewer(mediaItems = []) {
+export function useFeedItemMediaViewer(mediaItems = [], postId = null) {
   const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
   const [showViewerComments, setShowViewerComments] = useState(false);
-  const [mediaPlaybackState, setMediaPlaybackState] = useState({});
+  const { getPostPlaybackState, updateMediaPlaybackState: updatePostMediaPlaybackState } =
+    useMediaPlayback();
+
+  const mediaPlaybackState = useMemo(() => getPostPlaybackState(postId), [getPostPlaybackState, postId]);
 
   const openMediaViewer = (index = 0) => {
     if (!mediaItems.length) return;
@@ -60,14 +64,8 @@ export function useFeedItemMediaViewer(mediaItems = []) {
   };
 
   const updateMediaPlaybackState = (mediaId, payload) => {
-    if (!mediaId) return;
-    setMediaPlaybackState((previous) => ({
-      ...previous,
-      [mediaId]: {
-        ...(previous[mediaId] || { time: 0, isPlaying: false }),
-        ...payload,
-      },
-    }));
+    if (!mediaId || !postId) return;
+    updatePostMediaPlaybackState(postId, mediaId, payload);
   };
 
   return {

@@ -4,6 +4,8 @@ import { buildFeedItemActions } from "../../actions/actionsFactory";
 import FeedItemMediaGrid from "./FeedItemMediaGrid";
 import FeedItemLinkPreviews from "./FeedItemLinkPreviews";
 import FeedVideoPlayer from "../../media/FeedVideoPlayer";
+import FeedCommunityNote from "../../shared/FeedCommunityNote";
+import { getReputationState } from "../../../../shared/utils/reputation";
 
 export default function FeedItemBody({
   item,
@@ -18,7 +20,11 @@ export default function FeedItemBody({
   handlePrimarySelect,
   handleMediaClick,
   handleDiscussionShortcut,
+  mediaPlaybackState,
+  onMediaPlaybackStateChange,
 }) {
+  const reputationState = getReputationState(item);
+
   return (
     <div className={styles.body}>
       {bodyText ? <p className={styles.bodyText}>{bodyText}</p> : null}
@@ -29,16 +35,24 @@ export default function FeedItemBody({
         classes={styles.mediaClasses}
         imageAriaLabel="Abrir imagen ampliada"
         getItemKey={(mediaItem, index) => mediaItem.id ?? `${feedItem.id}-media-${index}`}
-        renderVideo={(mediaItem, index) => (
-          <FeedVideoPlayer
-            source={mediaItem.url}
-            poster={mediaItem.poster}
-            alt={mediaItem.alt || "Video"}
-            objectFit={mediaItem.objectFit}
-            variant="inline"
-            onExpand={(event) => handleMediaClick(event, index)}
-          />
-        )}
+        renderVideo={(mediaItem, index) => {
+          const mediaId = mediaItem.id ?? mediaItem.url;
+          const playbackState = (mediaId && mediaPlaybackState?.[mediaId]) || { time: 0, isPlaying: false };
+          return (
+            <FeedVideoPlayer
+              source={mediaItem.url}
+              poster={mediaItem.poster}
+              alt={mediaItem.alt || "Video"}
+              objectFit={mediaItem.objectFit}
+              variant="inline"
+              onExpand={(event) => handleMediaClick(event, index)}
+              initialTime={playbackState.time}
+              shouldPlay={playbackState.isPlaying}
+              onTimeSync={(time) => onMediaPlaybackStateChange?.(mediaId, { time })}
+              onPlayStateChange={(isPlaying) => onMediaPlaybackStateChange?.(mediaId, { isPlaying })}
+            />
+          );
+        }}
       />
 
       {!normalizedMediaItems.length ? (
@@ -49,6 +63,12 @@ export default function FeedItemBody({
           maxItems={1}
         />
       ) : null}
+
+      <FeedCommunityNote
+        post={item}
+        reputationState={reputationState}
+        onClick={(event) => event.stopPropagation()}
+      />
 
       <div className={`${styles.actionsRow} ${partStyles.actionsRow}`.trim()}>
         <FeedItemActions
