@@ -284,4 +284,5 @@
     display: block;
     font-size: 0.78rem;
     color: var(--muted-text,#657786);
+    font-weight: 700;
 }

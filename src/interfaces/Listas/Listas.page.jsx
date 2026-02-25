@@ -307,17 +307,17 @@ export default function ListasPage() {
     });
   };
 
-  const handleSelectPost = useCallback((post) => {
+  const handleSelectPost = useCallback((post, options = {}) => {
     if (!post) return;
-    openDetail(post.id);
+    openDetail(post.id, options);
     rememberSnapshot({ selectedPostId: post.id });
   }, [openDetail, rememberSnapshot]);
 
   useEffect(() => {
     return registerInteractionHandlers({
-      openPostDetail: (post) => {
+      openPostDetail: (post, options = {}) => {
         if (!post?.id) return;
-        handleSelectPost(post);
+        handleSelectPost(post, options);
       },
     });
   }, [handleSelectPost, registerInteractionHandlers]);

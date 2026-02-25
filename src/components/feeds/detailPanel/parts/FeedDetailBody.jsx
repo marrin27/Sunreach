@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import FeedItemComments from "../../comments/FeedItemComments";
 import styles from "./FeedDetailBody.module.css";
 
@@ -15,7 +16,15 @@ export default function FeedDetailBody({
   onDismissThreadNotice,
   onThreadNoticeVisuals,
   isDiscussionMode,
+  conversationMode,
 }) {
+  const contributionsSectionRef = useRef(null);
+
+  useEffect(() => {
+    if (conversationMode !== "discursion") return;
+    contributionsSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [conversationMode]);
+
   return (
     <div className={styles.postDetailContent}>
       <div ref={scrollRef} className={styles.postDetailScroll}>
@@ -23,7 +32,7 @@ export default function FeedDetailBody({
         {afterPost}
         {pages}
         {!hideConversation ? (
-          <div className={styles.postDetailComments}>
+          <div ref={contributionsSectionRef} className={styles.postDetailComments}>
             {conversationHeader}
             {commentComposer}
             {preparedComments.length ? (

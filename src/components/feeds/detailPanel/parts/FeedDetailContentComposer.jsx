@@ -23,6 +23,7 @@ export default function FeedDetailContentComposer({
   onDismissThreadNotice,
   onThreadNoticeVisuals,
   isDiscussionMode,
+  conversationMode,
   commentOrder,
   postPages,
   isActivePost,
@@ -48,6 +49,7 @@ export default function FeedDetailContentComposer({
   composerSubmitLabel,
   onConversationModeToggle,
   onCommentOrderChange,
+  onOpenContributionSection,
 }) {
   const renderMiniHeader = (targetPost, options = {}) => (
     <FeedDetailMiniPostSection
@@ -66,6 +68,8 @@ export default function FeedDetailContentComposer({
       discussionShortcutProps={discussionShortcutProps}
       mergedContentComponentProps={mergedContentComponentProps}
       handleOpenReplyModal={handleOpenReplyModal}
+      onOpenContributionSection={onOpenContributionSection}
+      showMenu={options.showMenu ?? true}
     />
   );
 
@@ -142,6 +146,7 @@ export default function FeedDetailContentComposer({
       onDismissThreadNotice={onDismissThreadNotice}
       onThreadNoticeVisuals={onThreadNoticeVisuals}
       isDiscussionMode={isDiscussionMode}
+      conversationMode={conversationMode}
     />
   );
 }

@@ -240,17 +240,17 @@ export default function TrendDetailPage({
   };
 
   // Abre la publicación seleccionada dentro del propio detalle de tendencia.
-  const handleSelectPost = useCallback((post) => {
+  const handleSelectPost = useCallback((post, options = {}) => {
     rememberTrendState();
     setInlineComposerVisible(true);
-    openDetail(post.id);
+    openDetail(post.id, options);
   }, [openDetail, rememberTrendState]);
 
   useEffect(() => {
     return registerInteractionHandlers({
-      openPostDetail: (post) => {
+      openPostDetail: (post, options = {}) => {
         if (!post?.id) return;
-        handleSelectPost(post);
+        handleSelectPost(post, options);
       },
     });
   }, [handleSelectPost, registerInteractionHandlers]);

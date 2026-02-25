@@ -251,10 +251,10 @@ export default function HomePage({
     }
 
     return registerInteractionHandlers({
-      openPostDetail: (post) => {
+      openPostDetail: (post, options = {}) => {
         if (!post?.id) return;
         rememberHomeState();
-        openDetail(post.id);
+        openDetail(post.id, options);
       },
     });
   }, [openDetail, registerInteractionHandlers, rememberHomeState, shouldRenderFullLayout]);

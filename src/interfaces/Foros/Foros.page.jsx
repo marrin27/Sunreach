@@ -472,7 +472,7 @@ export default function ForosPage({
     }
 
     return registerInteractionHandlers({
-      openPostDetail: (post) => {
+      openPostDetail: (post, options = {}) => {
         if (!post?.id) return;
         handleSelectHomeFeedPost(post);
       },

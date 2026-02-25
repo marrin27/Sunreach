@@ -164,6 +164,7 @@ export function useFeedDetailController({
     const el = scrollRef.current;
     if (!el) return;
     el.scrollTop = 0;
+    containerRef.current?.scrollIntoView({ block: "start" });
     sessionStorage.setItem(scrollKey, "0");
     return () => persistScrollPosition();
   }, [persistScrollPosition, scrollKey]);
@@ -269,6 +270,17 @@ export function useFeedDetailController({
     setConversationMode((previous) => (previous === "discursion" ? "comentarios" : "discursion"));
     setDiscussionError(false);
   }, [resolvedAllowDiscussion]);
+
+  const handleOpenContributionSection = useCallback(() => {
+    if (!resolvedAllowDiscussion) return;
+    setConversationMode("discursion");
+    setDiscussionError(false);
+    requestAnimationFrame(() => {
+      if (!scrollRef.current) return;
+      scrollRef.current.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }, [resolvedAllowDiscussion]);
+
 
   const handleDiscussionLinkToggle = useCallback(() => {
     setIsAddingDiscussionLink((previous) => !previous);
@@ -537,6 +549,7 @@ export function useFeedDetailController({
       handleReplySubmit,
       handleThreadNoticeDismiss,
       handleConversationModeToggle,
+      handleOpenContributionSection,
       handleCommentOrderChange: commentDetails.handleCommentOrderChange,
       handleCommentSelect: commentDetails.handleCommentSelect,
       handleReplyTargetSelect,

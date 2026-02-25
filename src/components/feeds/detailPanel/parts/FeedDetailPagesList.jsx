@@ -37,6 +37,7 @@ export default function FeedDetailPagesList({
               entryIndex: index,
               hideTimestampDivider: true,
               resolvedShowReputationRow: false,
+              showMenu: false,
             })}
           </div>
         );
