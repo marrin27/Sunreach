@@ -7,7 +7,7 @@ import { FeedMediaViewer } from "../media/FeedMediaViewer";
 import FeedItemHeader from "./parts/FeedItemHeader";
 import FeedItemBody from "./parts/FeedItemBody";
 import FeedItemSecondaryMenu from "./parts/FeedItemSecondaryMenu";
-import ReplyModal from "../../ReplyModal/ReplyModal";
+import ReplyModal from "../replyModal/ReplyModal";
 import { useFeedItemMediaViewer } from "./hooks/useFeedItemMediaViewer";
 
 
