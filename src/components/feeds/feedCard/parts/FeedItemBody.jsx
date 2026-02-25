@@ -5,6 +5,7 @@ import FeedItemMediaGrid from "./FeedItemMediaGrid";
 import FeedItemLinkPreviews from "./FeedItemLinkPreviews";
 import FeedVideoPlayer from "../../media/FeedVideoPlayer";
 import FeedCommunityNote from "../../shared/FeedCommunityNote";
+import { getReputationState } from "../../../../shared/utils/reputation";
 
 export default function FeedItemBody({
   item,
@@ -23,32 +24,6 @@ export default function FeedItemBody({
   onMediaPlaybackStateChange,
 }) {
   const reputationState = getReputationState(item);
-  const hasNegativeReputation = reputationState?.status === "dudosa" || reputationState?.status === "falsa";
-  const communityContributions = Array.isArray(item?.comments)
-    ? item.comments.filter(
-        (comment) =>
-          comment?.mode === "discursion" &&
-          typeof comment?.text === "string" &&
-          comment.text.trim().length > 0
-      )
-    : [];
-  const highlightedContribution = communityContributions.reduce((best, current) => {
-    if (!best) return current;
-    const bestScore = Number(best?.likes ?? 0) - Number(best?.dislikes ?? 0);
-    const currentScore = Number(current?.likes ?? 0) - Number(current?.dislikes ?? 0);
-    return currentScore > bestScore ? current : best;
-  }, null);
-  const shouldShowCommunityNote = Boolean(highlightedContribution) && hasNegativeReputation;
-  const communityMediaItems = shouldShowCommunityNote
-    ? normalizeCommunityMediaItems(highlightedContribution)
-    : [];
-  const communityLinks = shouldShowCommunityNote
-    ? (Array.isArray(highlightedContribution?.attachments?.links)
-        ? highlightedContribution.attachments.links
-        : Array.isArray(highlightedContribution?.links)
-          ? highlightedContribution.links
-          : [])
-    : [];
 
   return (
     <div className={styles.body}>
@@ -89,7 +64,11 @@ export default function FeedItemBody({
         />
       ) : null}
 
-      <FeedCommunityNote post={item} onClick={(event) => event.stopPropagation()} />
+      <FeedCommunityNote
+        post={item}
+        reputationState={reputationState}
+        onClick={(event) => event.stopPropagation()}
+      />
 
       <div className={`${styles.actionsRow} ${partStyles.actionsRow}`.trim()}>
         <FeedItemActions
