@@ -224,7 +224,7 @@ export function FeedDetailPanel({
             onOpenProfile={resolvedOpenProfile}
             onMiniMediaSelect={actions.handleInlineMediaClick}
             buildInlineMediaItems={derived.buildDetailInlineMediaItems}
-            mediaPlaybackState={state.inlineViewerState.mediaPlaybackState}
+            mediaPlaybackState={state.mediaPlaybackState}
             onMediaPlaybackStateChange={actions.updateInlineViewerMediaPlaybackState}
             discussionShortcutProps={derived.discussionShortcutProps}
             handleOpenReplyModal={actions.handleOpenReplyModal}
@@ -277,7 +277,7 @@ export function FeedDetailPanel({
                 }))
               }
               onOpenProfile={resolvedOpenProfile}
-              mediaPlaybackState={state.inlineViewerState.mediaPlaybackState}
+              mediaPlaybackState={state.mediaPlaybackState}
               onMediaPlaybackStateChange={actions.updateInlineViewerMediaPlaybackState}
               onSelectMedia={actions.handleInlineMediaSelect}
               DetailPanelComponent={resolvedConfig.DetailPanelComponent}

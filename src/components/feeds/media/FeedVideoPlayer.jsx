@@ -177,8 +177,6 @@ export default function FeedVideoPlayer({
 
           if (mostlyVisible && !userPausedRef.current && !hasAutoPlayedOnceRef.current) {
             requestPlay({ fromAutoplay: true });
-          } else if (!mostlyVisible && !videoRef.current.paused) {
-            requestPause({ markUserPaused: false, syncPlayState: false });
           }
         });
       },
@@ -188,7 +186,7 @@ export default function FeedVideoPlayer({
     observer.observe(containerRef.current);
 
     return () => observer.disconnect();
-  }, [autoPlayWhenVisible, isViewer, requestPause, requestPlay]);
+  }, [autoPlayWhenVisible, isViewer, requestPlay]);
 
   const handleLoadedMetadata = () => {
     if (!videoRef.current) return;

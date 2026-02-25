@@ -7,6 +7,9 @@ import { formatAbsoluteTime, formatRelativeTime } from "../../../../shared/utils
 import { getProfileByHandle } from "../../../../shared/data/profiles";
 import { getReputationState } from "../../../../shared/utils/reputation";
 import PostStatusLabel from "../../shared/PostStatusLabel";
+import TagChip from "../../../TagChip";
+import FeedCommunityNote from "../../shared/FeedCommunityNote";
+import cardStyles from "../../feedCard/FeedItemCard.module.css";
 import styles from "./FeedDetailMiniPostSection.module.css";
 
 function FeedDetailMiniMediaGrid({
@@ -140,6 +143,7 @@ export default function FeedDetailMiniPostSection({
   const detailReputationState = showReputation && !post?.isPage ? getReputationState(post) : null;
   const defaultSecondaryMeta = secondaryMeta ?? (
     <>
+      {post?.tone ? <TagChip label={post.tone} variant="static" /> : null}
       <PostStatusLabel status={detailReputationState?.status} label={detailReputationState?.label} icon={detailReputationState?.icon} />
       {pageLabel ? <span className={styles.miniPostPageCount}>{pageLabel}</span> : null}
       {!pageLabel && totalPages > 1 ? <span className={styles.miniPostPageCount}>{totalPages} páginas</span> : null}
@@ -206,17 +210,18 @@ export default function FeedDetailMiniPostSection({
         <FeedItemLinkPreviews
           links={links}
           classes={{
-            list: styles.linkPreviewList,
-            card: styles.linkPreviewCard,
-            media: styles.linkPreviewMedia,
-            content: styles.linkPreviewContent,
-            domain: styles.linkPreviewDomain,
-            title: styles.linkPreviewTitle,
+            list: cardStyles.linkPreviewList,
+            card: cardStyles.linkPreviewCard,
+            media: cardStyles.linkPreviewMedia,
+            content: cardStyles.linkPreviewContent,
+            domain: cardStyles.linkPreviewDomain,
+            title: cardStyles.linkPreviewTitle,
           }}
           onLinkClick={(event) => event.stopPropagation()}
           maxItems={1}
         />
       ) : null}
+      <FeedCommunityNote post={post} onClick={(event) => event.stopPropagation()} />
       {absoluteTimestampLabel ? (
         <time className={styles.miniPostAbsoluteTime} dateTime={post.postedAt}>{absoluteTimestampLabel}</time>
       ) : null}

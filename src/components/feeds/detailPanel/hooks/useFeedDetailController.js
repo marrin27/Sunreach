@@ -18,6 +18,7 @@ import {
   validateMediaFile,
 } from "../../../../shared/utils/mediaValidation";
 import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../../../shared/data/profiles";
+import { useMediaPlayback } from "../../../../shared/contexts/MediaPlaybackContext";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL =
@@ -66,10 +67,12 @@ export function useFeedDetailController({
     isOpen: false,
     mediaItems: [],
     activeIndex: 0,
-    mediaPlaybackState: {},
     item: null,
     showComments: false,
   });
+
+  const { getPostPlaybackState, updateMediaPlaybackState: updatePostMediaPlaybackState } =
+    useMediaPlayback();
 
   const handleReplyTargetSelectFromThread = useCallback((target) => {
     replyTargetSelectHandlerRef.current?.(target);
@@ -154,11 +157,8 @@ export function useFeedDetailController({
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
-    const saved = sessionStorage.getItem(scrollKey);
-    if (saved !== null) {
-      const y = Number(saved);
-      if (!Number.isNaN(y)) el.scrollTop = y;
-    }
+    el.scrollTop = 0;
+    sessionStorage.setItem(scrollKey, "0");
     return () => persistScrollPosition();
   }, [persistScrollPosition, scrollKey]);
 
@@ -449,11 +449,10 @@ export function useFeedDetailController({
     if (!viewerMediaItems.length) return;
     const entryMediaItems = buildDetailInlineMediaItems(targetPost, entryIndex);
     const nextIndex = resolveViewerMediaIndex({ viewerMediaItems, payload, entryMediaItems });
-    setInlineViewerState((previous) => ({
+    setInlineViewerState(() => ({
       isOpen: true,
       mediaItems: viewerMediaItems,
       activeIndex: nextIndex,
-      mediaPlaybackState: previous.mediaPlaybackState || {},
       item: viewerSourcePost ?? null,
       showComments: false,
     }));
@@ -461,18 +460,10 @@ export function useFeedDetailController({
 
 
   const updateInlineViewerMediaPlaybackState = useCallback((mediaId, payload = {}) => {
-    if (!mediaId) return;
-    setInlineViewerState((previous) => ({
-      ...previous,
-      mediaPlaybackState: {
-        ...previous.mediaPlaybackState,
-        [mediaId]: {
-          ...(previous.mediaPlaybackState?.[mediaId] || { time: 0, isPlaying: false }),
-          ...payload,
-        },
-      },
-    }));
-  }, []);
+    const postId = currentPost?.id ?? resolvedPost?.id;
+    if (!mediaId || !postId) return;
+    updatePostMediaPlaybackState(postId, mediaId, payload);
+  }, [currentPost?.id, resolvedPost?.id, updatePostMediaPlaybackState]);
 
   useFeedDetailActiveMediaAutoScroll({
     activeMediaKey: panelProps?.activeMediaKey,
@@ -487,6 +478,8 @@ export function useFeedDetailController({
     resolvedPostId: resolvedPost?.id,
     scrollRef,
   });
+
+  const mediaPlaybackState = getPostPlaybackState(currentPost?.id ?? resolvedPost?.id);
 
   const discussionShortcutProps = shouldShowEditShortcut
     ? { showEditShortcut: true, onEditPost }
@@ -515,6 +508,7 @@ export function useFeedDetailController({
       visibilityRootMargin,
       isThreadNoticeDocked,
       inlineViewerState,
+      mediaPlaybackState,
       isReplyModalOpen,
     },
     actions: {

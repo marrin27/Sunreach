@@ -202,7 +202,7 @@ function BaseFeedItemCard({
 
   const { openPostDetail, openOpinionDetail } = usePostInteraction();
   const contextOpenProfile = usePostProfileAction();
-  const mediaViewer = useFeedItemMediaViewer(aggregatedViewerMediaItems);
+  const mediaViewer = useFeedItemMediaViewer(aggregatedViewerMediaItems, item?.id);
   const [isReplyModalOpen, setIsReplyModalOpen] = useState(false);
   const defaultSelectHandler =
     itemType === ITEM_TYPE.opinion ? openOpinionDetail : openPostDetail;
