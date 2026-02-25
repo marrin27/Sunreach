@@ -248,7 +248,7 @@ export default function HistorialPage() {
 
   useEffect(() => {
     return registerInteractionHandlers({
-      openPostDetail: (post) => {
+      openPostDetail: (post, options = {}) => {
         if (!post?.id) return;
         handleSelectPost(post);
       },

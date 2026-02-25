@@ -132,6 +132,8 @@ export default function FeedDetailMiniPostSection({
   discussionShortcutProps,
   mergedContentComponentProps,
   handleOpenReplyModal,
+  onOpenContributionSection,
+  showMenu = true,
 }) {
   if (!post) return null;
 
@@ -196,9 +198,11 @@ export default function FeedDetailMiniPostSection({
           ) : null}
         </div>
 
-        <div className={styles.miniPostMenuWrapper}>
-          <FeedItemSecondaryMenu type="post" item={post} />
-        </div>
+        {showMenu ? (
+          <div className={styles.miniPostMenuWrapper}>
+            <FeedItemSecondaryMenu type="post" item={post} />
+          </div>
+        ) : null}
       </div>
 
       {post.text ? <p className={styles.miniPostText}>{post.text}</p> : null}
@@ -227,7 +231,11 @@ export default function FeedDetailMiniPostSection({
           maxItems={1}
         />
       ) : null}
-      <FeedCommunityNote post={post} onClick={(event) => event.stopPropagation()} />
+      <FeedCommunityNote
+        post={post}
+        onClick={(event) => event.stopPropagation()}
+        onOpenContribution={onOpenContributionSection}
+      />
       {absoluteTimestampLabel ? (
         <time className={styles.miniPostAbsoluteTime} dateTime={post.postedAt}>{absoluteTimestampLabel}</time>
       ) : null}

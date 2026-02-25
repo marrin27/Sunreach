@@ -22,6 +22,7 @@ export default function FeedItemBody({
   handleDiscussionShortcut,
   mediaPlaybackState,
   onMediaPlaybackStateChange,
+  onOpenCommunityContribution,
 }) {
   const reputationState = getReputationState(item);
 
@@ -71,6 +72,7 @@ export default function FeedItemBody({
         post={item}
         reputationState={reputationState}
         onClick={(event) => event.stopPropagation()}
+        onOpenContribution={onOpenCommunityContribution}
       />
 
       <div className={`${styles.actionsRow} ${partStyles.actionsRow}`.trim()}>

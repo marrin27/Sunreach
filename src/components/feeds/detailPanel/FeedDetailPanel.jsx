@@ -216,6 +216,7 @@ export function FeedDetailPanel({
             onDismissThreadNotice={actions.handleThreadNoticeDismiss}
             onThreadNoticeVisuals={refs.handleThreadNoticeVisuals}
             isDiscussionMode={derived.isDiscussionMode}
+            conversationMode={state.conversationMode}
             commentOrder={state.commentOrder}
             postPages={derived.postPages}
             isActivePost={isActivePost}
@@ -241,6 +242,7 @@ export function FeedDetailPanel({
             composerSubmitLabel={derived.composerSubmitLabel}
             onConversationModeToggle={actions.handleConversationModeToggle}
             onCommentOrderChange={actions.handleCommentOrderChange}
+            onOpenContributionSection={actions.handleOpenContributionSection}
           />
           <FeedDetailFooter
             hideConversation={resolvedHideConversation}

@@ -244,21 +244,21 @@ export default function SearchResultsView() {
     }),
   });
 
-  const handleSelectPost = useCallback((post) => {
+  const handleSelectPost = useCallback((post, options = {}) => {
     if (!post) {
       return;
     }
 
     // Congelamos la posición actual antes de mostrar el panel de detalle.
     rememberSearchState();
-    openDetail(post.id);
+    openDetail(post.id, options);
   }, [openDetail, rememberSearchState]);
 
   useEffect(() => {
     return registerInteractionHandlers({
-      openPostDetail: (post) => {
+      openPostDetail: (post, options = {}) => {
         if (!post?.id) return;
-        handleSelectPost(post);
+        handleSelectPost(post, options);
       },
     });
   }, [handleSelectPost, registerInteractionHandlers]);

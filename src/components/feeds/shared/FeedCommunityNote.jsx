@@ -81,7 +81,12 @@ function normalizeCommunityMediaItems(highlightedContribution) {
   ];
 }
 
-export default function FeedCommunityNote({ post, onClick, reputationState: reputationStateProp = null }) {
+export default function FeedCommunityNote({
+  post,
+  onClick,
+  onOpenContribution,
+  reputationState: reputationStateProp = null,
+}) {
   const reputationState = reputationStateProp ?? getReputationState(post);
   const hasNegativeReputation = reputationState?.status === "dudosa" || reputationState?.status === "falsa";
   const communityContributions = Array.isArray(post?.comments)
@@ -118,6 +123,19 @@ export default function FeedCommunityNote({ post, onClick, reputationState: repu
         <span>Los lectores añadieron contexto</span>
       </header>
       <p className={styles.communityNoteText}>{highlightedContribution.text}</p>
+
+      {typeof onOpenContribution === "function" ? (
+        <button
+          type="button"
+          className={styles.communityNoteContributionButton}
+          onClick={(event) => {
+            event.stopPropagation();
+            onOpenContribution(highlightedContribution);
+          }}
+        >
+          Ver aportación completa
+        </button>
+      ) : null}
 
       {communityMediaItems.length ? (
         <div className={styles.communityNoteMediaList}>

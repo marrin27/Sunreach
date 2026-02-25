@@ -53,14 +53,14 @@ export function PostInteractionProvider({
   );
 
   const handleOpenPostDetail = useCallback(
-    (post) => {
+    (post, options = {}) => {
       if (typeof activeHandlers.openPostDetail === "function") {
-        activeHandlers.openPostDetail(post);
+        activeHandlers.openPostDetail(post, options);
         return;
       }
 
       if (typeof openPostDetail === "function") {
-        openPostDetail(post);
+        openPostDetail(post, options);
       }
     },
     [activeHandlers, openPostDetail]

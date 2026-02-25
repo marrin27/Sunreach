@@ -7,9 +7,10 @@ export function useDetailSelection({
   const [selectedId, setSelectedId] = useState(initialSelectedId);
   const [detailConversationMode, setDetailConversationMode] = useState(initialConversationMode);
 
-  const openDetail = useCallback((id) => {
+  const openDetail = useCallback((id, options = {}) => {
+    const nextMode = options?.conversationMode === "discursion" ? "discursion" : "comentarios";
     setSelectedId(id ?? null);
-    setDetailConversationMode("comentarios");
+    setDetailConversationMode(nextMode);
   }, []);
 
   const openDiscussion = useCallback((id) => {
