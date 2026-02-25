@@ -150,17 +150,7 @@ export function FeedDetailPanel({
   );
 
   const postThreadContextValue = {
-    selectedCommentId: state.selectedCommentId,
-    selectedComment: derived.selectedComment,
-    selectedReplies: derived.selectedReplies,
-    onSelectComment: actions.handleCommentSelect,
-    onReplySelect: actions.handleReplyTargetSelect,
-    commentReactions: state.commentReactions,
-    replyReactions: state.replyReactions,
-    onCommentLike: (commentId) => actions.toggleCommentReaction(commentId, "like"),
-    onCommentDislike: (commentId) => actions.toggleCommentReaction(commentId, "dislike"),
-    onReplyLike: (commentId, replyId) => actions.toggleReplyReaction(commentId, replyId, "like"),
-    onReplyDislike: (commentId, replyId) => actions.toggleReplyReaction(commentId, replyId, "dislike"),
+    ...derived.commentThreadContextValue,
     renderReactionButtons,
   };
 
