@@ -50,7 +50,7 @@ import { usePostInteraction } from "../../shared/contexts/PostInteractionContext
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import useModalState from "../../shared/hooks/useModalState";
-import { buildSecondaryMenuItems } from "../../shared/data/secondaryMenuOptions";
+import { buildSecondaryMenuItems } from "../../components/feeds/secondaryMenuOptions";
 
 const MAX_PROFILE_TAGS = LIMITS.profileHighlightTagsMax; // Número máximo de coberturas destacadas permitidas.
 

@@ -15,7 +15,7 @@ export function buildSecondaryMenuItems({
     {
       id: "hide-content",
       icon: "fa-solid fa-eye-slash",
-      label: `No mostrar más este ${contentLabel}`,
+      label: `No mostrar más esta ${contentLabel}`,
       onClick: safeClose,
     },
     { id: "divider-network", type: "divider" },

@@ -7,7 +7,6 @@ import { formatAbsoluteTime, formatRelativeTime } from "../../../../shared/utils
 import { getProfileByHandle } from "../../../../shared/data/profiles";
 import { getReputationState } from "../../../../shared/utils/reputation";
 import PostStatusLabel from "../../shared/PostStatusLabel";
-import TagChip from "../../../TagChip";
 import FeedCommunityNote from "../../shared/FeedCommunityNote";
 import cardStyles from "../../feedCard/FeedItemCard.module.css";
 import styles from "./FeedDetailMiniPostSection.module.css";
@@ -191,7 +190,6 @@ export default function FeedDetailMiniPostSection({
               {normalizedHandle ? <span className={styles.miniPostHandle}>{normalizedHandle}</span> : null}
             </button>
             {timestampLabel ? <time className={styles.miniPostTime} dateTime={post.postedAt}>· {timestampLabel}</time> : null}
-            {post?.tone ? <TagChip label={post.tone} variant="static" /> : null}
           </div>
           {defaultSecondaryMeta ? (
             <div className={styles.miniPostSecondaryMetaRow}>{defaultSecondaryMeta}</div>

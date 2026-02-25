@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { SecondaryOptionsMenu } from "../../../SecondaryOptionsMenu";
-import { buildSecondaryMenuItems } from "../../../../shared/data/secondaryMenuOptions";
+import { buildSecondaryMenuItems } from "../../secondaryMenuOptions";
 import { useFeedback } from "../../../../shared/contexts/FeedbackContext";
 
 export default function FeedItemSecondaryMenu({
