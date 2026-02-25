@@ -39,7 +39,11 @@ function FeedDetailMiniMediaGrid({
               variant="inline"
               controlsVariant={isCompact ? "label" : "full"}
               initialTime={(mediaPlaybackState?.[item.id ?? item.url] || { time: 0 }).time}
-              shouldPlay={(mediaPlaybackState?.[item.id ?? item.url] || { isPlaying: false }).isPlaying}
+              shouldPlay={
+                mediaPlaybackState && (item.id ?? item.url) in mediaPlaybackState
+                  ? (mediaPlaybackState[item.id ?? item.url] || { isPlaying: false }).isPlaying
+                  : undefined
+              }
               onTimeSync={(time) => onMediaPlaybackStateChange?.(item.id ?? item.url, { time })}
               onPlayStateChange={(isPlaying) => onMediaPlaybackStateChange?.(item.id ?? item.url, { isPlaying })}
             />
@@ -84,7 +88,11 @@ function FeedDetailMiniMediaGrid({
                 variant="inline"
                 controlsVariant={isCompact ? "label" : "full"}
                 initialTime={(mediaPlaybackState?.[item.id ?? item.url] || { time: 0 }).time}
-                shouldPlay={(mediaPlaybackState?.[item.id ?? item.url] || { isPlaying: false }).isPlaying}
+                shouldPlay={
+                  mediaPlaybackState && (item.id ?? item.url) in mediaPlaybackState
+                    ? (mediaPlaybackState[item.id ?? item.url] || { isPlaying: false }).isPlaying
+                    : undefined
+                }
                 onTimeSync={(time) => onMediaPlaybackStateChange?.(item.id ?? item.url, { time })}
                 onPlayStateChange={(isPlaying) => onMediaPlaybackStateChange?.(item.id ?? item.url, { isPlaying })}
               />
@@ -184,6 +192,7 @@ export default function FeedDetailMiniPostSection({
               {normalizedHandle ? <span className={styles.miniPostHandle}>{normalizedHandle}</span> : null}
             </button>
             {timestampLabel ? <time className={styles.miniPostTime} dateTime={post.postedAt}>· {timestampLabel}</time> : null}
+            {post?.tone ? <TagChip label={post.tone} variant="static" /> : null}
           </div>
           {defaultSecondaryMeta ? (
             <div className={styles.miniPostSecondaryMetaRow}>{defaultSecondaryMeta}</div>

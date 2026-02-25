@@ -75,6 +75,7 @@ const postCardConfig = {
       handle: feedItem.author?.handle,
       forumRole: item?.authorForumRole ?? null,
       timeLabel: relativeTimeLabel,
+      renderPrimaryExtra: () => (item?.tone ? <TagChip label={item.tone} variant="static" /> : null),
       renderSecondary: () => (
         <>
           {item?.tone ? <TagChip label={item.tone} variant="static" /> : null}

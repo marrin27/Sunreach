@@ -189,7 +189,7 @@ export function useFeedDetailController({
     setConversationMode(nextMode);
     setIsSubmittingInlineComment(false);
     handleCommentOrderChange("recientes");
-    setSelectedCommentId(initialSelectedCommentId ?? null);
+    setSelectedCommentId(null);
     setDiscussionIntent("aclarar");
     setDiscussionAttachments({ media: [], links: [] });
     setDiscussionError(false);

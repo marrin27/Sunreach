@@ -170,7 +170,7 @@ export default function FeedVideoPlayer({
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          const mostlyVisible = entry.intersectionRatio >= 0.88;
+          const mostlyVisible = entry.intersectionRatio >= 0.4;
           isVisibleRef.current = mostlyVisible;
 
           if (!videoRef.current) return;
@@ -180,7 +180,7 @@ export default function FeedVideoPlayer({
           }
         });
       },
-      { threshold: [0.4, 0.88, 1] }
+      { threshold: [0.1, 0.4, 0.88, 1] }
     );
 
     observer.observe(containerRef.current);

@@ -37,7 +37,10 @@ export default function FeedItemBody({
         getItemKey={(mediaItem, index) => mediaItem.id ?? `${feedItem.id}-media-${index}`}
         renderVideo={(mediaItem, index) => {
           const mediaId = mediaItem.id ?? mediaItem.url;
-          const playbackState = (mediaId && mediaPlaybackState?.[mediaId]) || { time: 0, isPlaying: false };
+          const hasPersistedPlayback = Boolean(mediaId && mediaPlaybackState && mediaId in mediaPlaybackState);
+          const playbackState = hasPersistedPlayback
+            ? mediaPlaybackState[mediaId]
+            : { time: 0, isPlaying: false };
           return (
             <FeedVideoPlayer
               source={mediaItem.url}
@@ -47,7 +50,7 @@ export default function FeedItemBody({
               variant="inline"
               onExpand={(event) => handleMediaClick(event, index)}
               initialTime={playbackState.time}
-              shouldPlay={playbackState.isPlaying}
+              shouldPlay={hasPersistedPlayback ? playbackState.isPlaying : undefined}
               onTimeSync={(time) => onMediaPlaybackStateChange?.(mediaId, { time })}
               onPlayStateChange={(isPlaying) => onMediaPlaybackStateChange?.(mediaId, { isPlaying })}
             />
