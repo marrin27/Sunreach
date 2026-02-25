@@ -22,6 +22,10 @@ import {
   findCropOptionByAspect,
 } from "./NewsComposerModal.js";
 import styles from "./NewsComposerModal.module.css";
+import NewsComposerFooter from "./parts/NewsComposerFooter";
+import NewsComposerLinkList from "./parts/NewsComposerLinkList";
+import NewsComposerMediaGrid from "./parts/NewsComposerMediaGrid";
+import NewsComposerPollOptions from "./parts/NewsComposerPollOptions";
 import { LIMITS } from "../../shared/config/constants";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import {
@@ -854,223 +858,13 @@ export default function NewsComposerModal({
     })),
   ];
 
-  const renderPollOptions = () => {
-    if (!(composerMode === "opinion" && opinionType === "poll")) {
-      return null;
+  const handlePollDurationChange = (nextValueRaw) => {
+    const nextValue = Number.parseInt(nextValueRaw, 10);
+    if (Number.isNaN(nextValue)) {
+      setPollDurationDays(1);
+      return;
     }
-
-    return (
-      <div className={styles.composerPollContainer}>
-        <div className={styles.composerPollList}>
-          <label className={styles.composerPollToggle}>
-            <input
-              type="checkbox"
-              checked={pollAllowsMultiple}
-              onChange={(event) => setPollAllowsMultiple(event.target.checked)}
-            />
-            <span>{"Respuesta múltiple"}</span>
-          </label>
-          {pollOptions.map((option, index) => (
-            <div key={`poll-option-${index}`} className={styles.composerPollRow}>
-              <input
-                type="text"
-                className={styles.composerPollInput}
-                placeholder={`Opción ${index + 1}`}
-                value={option}
-                onChange={(event) =>
-                  handlePollOptionChange(index, event.target.value)
-                }
-              />
-              {pollOptions.length > 2 ? (
-                <button
-                  type="button"
-                  className={styles.composerPollRemove}
-                  onClick={() => handleRemovePollOption(index)}
-                  aria-label="Eliminar opción"
-                >
-                  <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                </button>
-              ) : (
-                <span className={styles.composerPollRemoveSpacer} aria-hidden="true" />
-              )}
-            </div>
-          ))}
-        </div>
-        {pollError ? (
-          <span className={styles.composerError} role="alert">
-            {pollError}
-          </span>
-        ) : null}
-        <div className={styles.composerPollFooterRow}>
-          <label className={styles.composerPollDuration}>
-            <span>Duración (días)</span>
-            <input
-              type="number"
-              min={1}
-              max={7}
-              value={pollDurationDays}
-              onChange={(event) => {
-                const nextValue = Number.parseInt(event.target.value, 10);
-                if (Number.isNaN(nextValue)) {
-                  setPollDurationDays(1);
-                  return;
-                }
-                setPollDurationDays(Math.min(7, Math.max(1, nextValue)));
-              }}
-            />
-          </label>
-          <button
-            type="button"
-            className={styles.composerPollAdd}
-            onClick={handleAddPollOption}
-            aria-disabled={isPollOptionLimitReached}
-            disabled={isPollOptionLimitReached}
-          >
-            <i className="fa-solid fa-plus" aria-hidden="true"></i>
-            <span>Añadir opción</span>
-          </button>
-        </div>
-      </div>
-    );
-  };
-
-  const renderComposerFooter = () => {
-    return (
-      <div className={`${styles.composerFooter} ${styles.composerEntryFooter}`.trim()}>
-        <div className={styles.composerToolbar}>
-          <button
-            type="button"
-            className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
-            onClick={handleAddMediaClick}
-            title="Añadir imagen o vídeo"
-            aria-label="Añadir imagen o vídeo"
-          >
-            <i className="fa-regular fa-image" aria-hidden="true"></i>
-          </button>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/*,video/*"
-            multiple
-            className={styles.hiddenInput}
-            onChange={handleFilesSelected}
-            tabIndex={-1}
-          />
-          <button
-            type="button"
-            className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
-            onClick={handleToggleLinkInput}
-            title="Añadir enlace"
-            aria-label="Añadir enlace"
-            aria-pressed={activeEntry.isAddingLink}
-          >
-            <i className="fa-solid fa-link" aria-hidden="true"></i>
-          </button>
-          <button
-            type="button"
-            className={`${styles.composerActionButton} ${styles.composerActionButtonOptional}`.trim()}
-            onClick={() => {
-              if (activeEntry.isEditingTopic) {
-                topicInputRef.current?.focus();
-              } else {
-                handleStartTopicEditing();
-              }
-            }}
-            title={topicButtonTitle}
-            aria-label={topicButtonTitle}
-            aria-pressed={activeEntry.isEditingTopic}
-          >
-            <i className="fa-solid fa-tag" aria-hidden="true"></i>
-          </button>
-        </div>
-        {shouldRequireAttachments ? (
-          <div className={styles.composerAttachmentFeedback}>
-            <span className={styles.composerHelper}>
-              Añade al menos un recurso multimedia o un enlace.
-            </span>
-            {activeEntry.attachmentError ? (
-              <span className={styles.composerError} role="alert">
-                Añade al menos un recurso multimedia o un enlace. Este campo no puede
-                quedar vacío.
-              </span>
-            ) : null}
-          </div>
-        ) : null}
-        {composerMode === "opinion" ? (
-          <div className={styles.composerOpinionFooter}>
-            <div className={styles.composerOpinionTypeSelect}>
-              <button
-                ref={opinionTypeButtonRef}
-                type="button"
-                className={`${styles.composerOpinionTypeButton} ${styles.composerOpinionTypeButtonActive}`.trim()}
-                onClick={() => setIsOpinionTypeListOpen((v) => !v)}
-                aria-haspopup="listbox"
-                aria-expanded={isOpinionTypeListOpen}
-              >
-                <i className={activeOpinionType.icon} aria-hidden="true"></i>
-                <span>{activeOpinionType.label}</span>
-                <i className="fa-solid fa-chevron-down" aria-hidden="true"></i>
-              </button>
-              {isOpinionTypeListOpen ? (
-                <div
-                  role="listbox"
-                  ref={opinionTypeListRef}
-                  className={styles.composerOpinionTypeList}
-                  aria-label="Formato de opinión"
-                  style={opinionTypeListStyle ?? undefined}
-                >
-                  {opinionTypeOptions.map((opt) => (
-                    <button
-                      key={opt.value}
-                      type="button"
-                      role="option"
-                      aria-selected={opt.value === opinionType}
-                      className={`${styles.composerOpinionTypeButton} ${
-                        opt.value === opinionType
-                          ? styles.composerOpinionTypeButtonActive
-                          : ""
-                      }`.trim()}
-                      onClick={() => {
-                        setOpinionType(opt.value);
-                        setIsOpinionTypeListOpen(false);
-                      }}
-                    >
-                      <i className={opt.icon} aria-hidden="true"></i>
-                      <span>{opt.label}</span>
-                    </button>
-                  ))}
-                </div>
-              ) : null}
-            </div>
-          </div>
-        ) : null}
-        <div className={styles.composerFooterActions}>
-          <button
-            type="button"
-            className={styles.composerAddPage}
-            onClick={() => {
-              if (canAddPage) {
-                handleAddComposerPage();
-              }
-            }}
-            title="Añade una nueva página a esta noticia"
-            aria-label="Añadir página"
-            aria-disabled={!canAddPage}
-            disabled={!canAddPage}
-          >
-            <i className="fa-solid fa-plus" aria-hidden="true"></i>
-          </button>
-          <button
-            type="submit"
-            className={styles.composerSubmit}
-            disabled={!canPublish || composerDraft.isPublishing}
-            aria-disabled={!canPublish || composerDraft.isPublishing}
-          >
-            {composerDraft.isPublishing ? "Publicando..." : "Publicar"}
-          </button>
-        </div>
-      </div>
-    );
+    setPollDurationDays(Math.min(7, Math.max(1, nextValue)));
   };
 
   const composerForm = (
@@ -1364,100 +1158,67 @@ export default function NewsComposerModal({
                       </div>
                     ) : null}
 
-                    {limitedMediaItems.length > 0 ? (
-                      <div
-                        className={styles.composerMediaGrid}
-                        data-count={limitedMediaItems.length}
-                      >
-                        {limitedMediaItems.map((item) => (
-                          <div
-                            key={item.id}
-                            className={styles.composerMediaItem}
-                            style={
-                              item.aspectRatio
-                                ? { "--media-aspect-ratio": item.aspectRatio }
-                                : undefined
-                            }
-                          >
-                            {item.type === "video" ? (
-                              <video
-                                src={item.previewUrl}
-                                className={styles.composerMedia}
-                                style={
-                                  item.objectFit
-                                    ? { objectFit: item.objectFit }
-                                    : undefined
-                                }
-                                muted
-                                loop
-                                playsInline
-                              ></video>
-                            ) : (
-                              <img
-                                src={item.previewUrl}
-                                alt={item.name}
-                                className={styles.composerMedia}
-                                style={
-                                  item.objectFit
-                                    ? { objectFit: item.objectFit }
-                                    : undefined
-                                }
-                                loading="lazy"
-                              />
-                            )}
-                            {item.type === "image" ? (
-                              <button
-                                type="button"
-                                className={styles.composerCropAttachment}
-                                onClick={() =>
-                                  handleOpenCropModal(
-                                    composerDraft.activePageIndex,
-                                    item
-                                  )
-                                }
-                                aria-label="Seleccionar recorte"
-                                title="Seleccionar recorte"
-                              >
-                                <i className="fa-solid fa-crop" aria-hidden="true"></i>
-                              </button>
-                            ) : null}
-                            <button
-                              type="button"
-                              className={styles.composerRemoveAttachment}
-                              onClick={() => handleRemoveAttachment("media", item.id)}
-                              aria-label="Quitar archivo"
-                            >
-                              <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                            </button>
-                          </div>
-                        ))}
-                      </div>
-                    ) : null}
+                    <NewsComposerMediaGrid
+                      items={limitedMediaItems}
+                      canEdit
+                      onCrop={(item) =>
+                        handleOpenCropModal(composerDraft.activePageIndex, item)
+                      }
+                      onRemove={(itemId) => handleRemoveAttachment("media", itemId)}
+                    />
 
-                    {entry.linkItems.length > 0 ? (
-                      <ul className={styles.composerLinkList}>
-                        {entry.linkItems.map((item) => (
-                          <li key={item.id} className={styles.composerLinkItem}>
-                            <span className={styles.composerLinkIcon} aria-hidden="true">
-                              <i className="fa-solid fa-link"></i>
-                            </span>
-                            <a href={item.url} target="_blank" rel="noopener noreferrer">
-                              {item.url}
-                            </a>
-                            <button
-                              type="button"
-                              className={styles.composerRemoveLink}
-                              onClick={() => handleRemoveAttachment("links", item.id)}
-                              aria-label="Quitar enlace"
-                            >
-                              <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                            </button>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                     {renderPollOptions()}
-                     {renderComposerFooter()}
+                    <NewsComposerLinkList
+                      links={entry.linkItems}
+                      canEdit
+                      onRemove={(itemId) => handleRemoveAttachment("links", itemId)}
+                    />
+
+                    <NewsComposerPollOptions
+                      isPollMode={isPollMode}
+                      pollAllowsMultiple={pollAllowsMultiple}
+                      pollOptions={pollOptions}
+                      pollError={pollError}
+                      pollDurationDays={pollDurationDays}
+                      isPollOptionLimitReached={isPollOptionLimitReached}
+                      onToggleAllowsMultiple={setPollAllowsMultiple}
+                      onPollOptionChange={handlePollOptionChange}
+                      onRemovePollOption={handleRemovePollOption}
+                      onPollDurationChange={handlePollDurationChange}
+                      onAddPollOption={handleAddPollOption}
+                    />
+                    <NewsComposerFooter
+                      shouldRequireAttachments={shouldRequireAttachments}
+                      activeEntry={activeEntry}
+                      topicButtonTitle={topicButtonTitle}
+                      composerMode={composerMode}
+                      activeOpinionType={activeOpinionType}
+                      opinionTypeOptions={opinionTypeOptions}
+                      opinionType={opinionType}
+                      isOpinionTypeListOpen={isOpinionTypeListOpen}
+                      opinionTypeButtonRef={opinionTypeButtonRef}
+                      opinionTypeListRef={opinionTypeListRef}
+                      opinionTypeListStyle={opinionTypeListStyle}
+                      canAddPage={canAddPage}
+                      canPublish={canPublish}
+                      isPublishing={composerDraft.isPublishing}
+                      onAddMediaClick={handleAddMediaClick}
+                      onFileSelect={handleFilesSelected}
+                      fileInputRef={fileInputRef}
+                      onToggleLinkInput={handleToggleLinkInput}
+                      onStartTopicEditing={handleStartTopicEditing}
+                      onFocusTopic={(ref) => ref.current?.focus()}
+                      topicInputRef={topicInputRef}
+                      onToggleOpinionTypeList={() => setIsOpinionTypeListOpen((v) => !v)}
+                      onSelectOpinionType={(value) => {
+                        setOpinionType(value);
+                        setIsOpinionTypeListOpen(false);
+                      }}
+                      onAddPage={() => {
+                        if (canAddPage) {
+                          handleAddComposerPage();
+                        }
+                      }}
+                    />
                   </>
                 ) : (
                   <>
@@ -1467,65 +1228,8 @@ export default function NewsComposerModal({
                     {entry.contentValue ? (
                       <p className={styles.composerEntryText}>{entry.contentValue}</p>
                     ) : null}
-                    {limitedMediaItems.length > 0 ? (
-                      <div
-                        className={styles.composerMediaGrid}
-                        data-count={limitedMediaItems.length}
-                      >
-                        {limitedMediaItems.map((item) => (
-                          <div
-                            key={item.id}
-                            className={styles.composerMediaItem}
-                            style={
-                              item.aspectRatio
-                                ? { "--media-aspect-ratio": item.aspectRatio }
-                                : undefined
-                            }
-                          >
-                            {item.type === "video" ? (
-                              <video
-                                src={item.previewUrl}
-                                className={styles.composerMedia}
-                                style={
-                                  item.objectFit
-                                    ? { objectFit: item.objectFit }
-                                    : undefined
-                                }
-                                muted
-                                loop
-                                playsInline
-                              ></video>
-                            ) : (
-                              <img
-                                src={item.previewUrl}
-                                alt={item.name}
-                                className={styles.composerMedia}
-                                style={
-                                  item.objectFit
-                                    ? { objectFit: item.objectFit }
-                                    : undefined
-                                }
-                                loading="lazy"
-                              />
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    ) : null}
-                    {entry.linkItems.length > 0 ? (
-                      <ul className={styles.composerLinkList}>
-                        {entry.linkItems.map((item) => (
-                          <li key={item.id} className={styles.composerLinkItem}>
-                            <span className={styles.composerLinkIcon} aria-hidden="true">
-                              <i className="fa-solid fa-link"></i>
-                            </span>
-                            <a href={item.url} target="_blank" rel="noopener noreferrer">
-                              {item.url}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
+                    <NewsComposerMediaGrid items={limitedMediaItems} />
+                    <NewsComposerLinkList links={entry.linkItems} />
                   </>
                 )}
               </div>
