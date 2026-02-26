@@ -4,6 +4,7 @@ import {
   NEWS_COMPOSER_MODAL_TITLE,
 } from "./NewsComposerModal.data";
 import styles from "./NewsComposerModal.module.css";
+import { NewsComposerProvider } from "./context/NewsComposerContext";
 import useNewsComposerController from "./hooks/useNewsComposerController";
 import NewsComposerEntriesList from "./parts/NewsComposerEntriesList";
 import NewsComposerHeaderBar from "./parts/NewsComposerHeaderBar";
@@ -43,30 +44,38 @@ export default function NewsComposerModal({
 
   return (
     <>
-      <NewsComposerModalShell ariaLabel={ariaLabel} title={title} onClose={handleClose}>
-        <form className={composerClassNames.join(" ")} onSubmit={handleModalSubmit}>
-          <div className={styles.composerBody}>
-            <span className={styles.composerAvatar} aria-hidden="true">
-              {currentUser?.initials ?? "TU"}
-            </span>
-            <div className={styles.composerFields}>
-              <NewsComposerHeaderBar
-                state={state}
-                derived={derived}
-                actions={actions}
-                refs={refs}
-                data={{ availableForums }}
-              />
-              <NewsComposerEntriesList
-                state={state}
-                derived={derived}
-                actions={actions}
-                refs={refs}
-              />
+      <NewsComposerProvider
+        state={state}
+        derived={derived}
+        actions={actions}
+        refs={refs}
+        data={{ availableForums }}
+      >
+        <NewsComposerModalShell ariaLabel={ariaLabel} title={title} onClose={handleClose}>
+          <form className={composerClassNames.join(" ")} onSubmit={handleModalSubmit}>
+            <div className={styles.composerBody}>
+              <span className={styles.composerAvatar} aria-hidden="true">
+                {currentUser?.initials ?? "TU"}
+              </span>
+              <div className={styles.composerFields}>
+                <NewsComposerHeaderBar
+                  state={state}
+                  derived={derived}
+                  actions={actions}
+                  refs={refs}
+                  data={{ availableForums }}
+                />
+                <NewsComposerEntriesList
+                  state={state}
+                  derived={derived}
+                  actions={actions}
+                  refs={refs}
+                />
+              </div>
             </div>
-          </div>
-        </form>
-      </NewsComposerModalShell>
+          </form>
+        </NewsComposerModalShell>
+      </NewsComposerProvider>
       {cropModalState ? (
         <MediaCropModal
           isOpen={Boolean(cropModalState)}
