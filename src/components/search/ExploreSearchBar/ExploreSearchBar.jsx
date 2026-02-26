@@ -1,0 +1,152 @@
+import { useMemo } from "react";
+
+import IconButton from "../../uiUtils/IconButton";
+import { getInitials } from "../../../shared/utils/trends";
+import localStyles from "./ExploreSearchBar.module.css";
+import { buildSearchSegments, hasCommandSegments } from "./ExploreSearchBar.helpers";
+
+export default function ExploreSearchBar({
+  mode = "explore",
+  value,
+  onValueChange,
+  onSubmit,
+  onKeyDown,
+  onFocus,
+  onBlur,
+  onClose,
+  isFocused = false,
+  suggestions = [],
+  highlightedSuggestionIndex = -1,
+  onSuggestionClick,
+  maxLength,
+  classNames,
+  filterAriaLabel,
+}) {
+  const searchSegments = useMemo(() => buildSearchSegments(value), [value]);
+  const hasCommandTokens = hasCommandSegments(searchSegments);
+  const shouldShowSuggestions =
+    mode === "explore" && isFocused && suggestions.length > 0;
+
+  const searchRowClassName = [classNames.searchRow];
+  if (mode === "search-results") {
+    searchRowClassName.push(localStyles.searchRowSearchResults);
+    if (classNames.searchRowSearchResults) {
+      searchRowClassName.push(classNames.searchRowSearchResults);
+    }
+  }
+
+  return (
+    <form className={searchRowClassName.join(" ")} onSubmit={onSubmit}>
+      {mode === "search-results" && onClose ? (
+        <IconButton
+          className={classNames.backButton}
+          icon="fa-solid fa-arrow-left"
+          label="Volver a la vista anterior"
+          onClick={onClose}
+        />
+      ) : null}
+
+      <button
+        type="button"
+        className={classNames.filterButton}
+        aria-label={filterAriaLabel}
+      >
+        <i className="fa-solid fa-sliders" aria-hidden="true"></i>
+      </button>
+
+      <label className={classNames.search}>
+        <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <div className={classNames.searchField}>
+          {hasCommandTokens ? (
+            <span className={classNames.searchValueOverlay} aria-hidden="true">
+              {searchSegments.map((segment, index) => (
+                <span
+                  key={`${segment.text}-${index}`}
+                  className={
+                    segment.isCommand ? classNames.searchCommandToken : undefined
+                  }
+                >
+                  {segment.text}
+                </span>
+              ))}
+            </span>
+          ) : null}
+
+          <input
+            type="search"
+            placeholder="Buscar noticias"
+            aria-label="Buscar noticias"
+            value={value}
+            maxLength={maxLength}
+            onChange={(event) => onValueChange?.(event.target.value)}
+            onFocus={onFocus}
+            onBlur={onBlur}
+            onKeyDown={onKeyDown}
+            className={`${classNames.searchInput} ${
+              hasCommandTokens ? classNames.searchInputCommandMode : ""
+            }`.trim()}
+          />
+        </div>
+      </label>
+
+      {shouldShowSuggestions ? (
+        <div className={classNames.searchSuggestions} role="listbox">
+          <ul>
+            {suggestions.map((suggestion, index) => {
+              const isHighlighted = index === highlightedSuggestionIndex;
+              return (
+                <li key={suggestion.id}>
+                  <button
+                    type="button"
+                    role="option"
+                    className={`${classNames.suggestionItem} ${
+                      isHighlighted ? classNames.suggestionItemActive : ""
+                    }`.trim()}
+                    aria-selected={isHighlighted}
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={() => onSuggestionClick?.(suggestion)}
+                  >
+                    {suggestion.type === "profile" ? (
+                      <span className={classNames.suggestionAvatar}>
+                        {getInitials(suggestion.name)}
+                      </span>
+                    ) : (
+                      <i
+                        className={`fa-solid ${suggestion.icon}`}
+                        aria-hidden="true"
+                      ></i>
+                    )}
+                    <span className={classNames.suggestionContent}>
+                      {suggestion.type === "profile" ? (
+                        <>
+                          <span className={classNames.suggestionTitle}>
+                            {suggestion.name}
+                          </span>
+                          <span className={classNames.suggestionSubtitle}>
+                            {suggestion.handle}
+                          </span>
+                          <span className={classNames.suggestionMeta}>
+                            {suggestion.role}
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <span className={classNames.suggestionTitle}>
+                            {suggestion.displayLabel}
+                          </span>
+                          <span className={classNames.suggestionMeta}>
+                            Explora resultados relacionados
+                          </span>
+                        </>
+                      )}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ) : null}
+    </form>
+  );
+}
