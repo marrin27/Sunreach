@@ -7,9 +7,8 @@
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  overflow: visible; /* libera el sticky */
+  overflow: visible;
 }
-
 
 .resultsScrollLocked {
   overflow: visible;
@@ -17,10 +16,6 @@
 
 .resultsSticky {
   position: sticky;
-  /*
-   * Respeta el mismo offset superior que el resto del layout para alinear la
-   * cabecera de búsqueda con la navegación principal cuando se fija.
-   */
   top: var(--layout-offset, 0px);
   z-index: 6;
   display: flex;
@@ -43,155 +38,11 @@
   --icon-button-icon-size: 1.1rem;
 }
 
-/* Cabecera donde conviven los titulares y la navegación clásica de pestañas. */
-.resultsHeader {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 18px 32px 16px; /* top | sides | bottom */
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-  background-color: #fff; /* opcional pero suele mejorar el “bloque” */
-
-}
-
-.resultsHeadline {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-}
-
-/* Ajuste específico para alinear la navegación reutilizable en el encabezado. */
-.resultsNav {
-  display: flex;
-  gap: 24px;
-  margin-left: auto;
-  align-self: flex-start;
-}
-
 .resultsBody {
   display: flex;
   flex-direction: column;
   gap: 32px;
   padding: 0 0 32px;
-}
-
-.sectionTitle {
-padding: 0 32px; /* alinea con listas */  
-font-size: 1.1rem;
-font-weight: 700;
-color: var(--primary-color);
-margin: 0 0 16px 0;
-}
-
-.resultsTitle {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--primary-color);
-  margin: 0;
-}
-
-.peopleList {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin: 0;
-  padding: 0 32px;
-  list-style: none;
-}
-
-.personCard {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 16px;
-  align-items: center;
-  padding: 16px 20px;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  border-radius: 18px;
-  background-color: rgba(15, 23, 42, 0.02);
-  transition: border-color 0.2s ease, background-color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.personCard:hover,
-.personCard:focus-within {
-  border-color: rgba(37, 99, 235, 0.35);
-  background-color: #ffffff;
-  transform: translateY(-1px);
-}
-
-.personProfileButton {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 16px;
-  align-items: center;
-  padding: 0;
-  border: none;
-  background: none;
-  text-align: left;
-  cursor: pointer;
-}
-
-.personProfileButton:focus-visible {
-  outline: 3px solid rgba(37, 99, 235, 0.28);
-  border-radius: 16px;
-  outline-offset: 3px;
-}
-
-.personAvatar {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #2563eb, #2563eb); /* Azul corporativo unificado */
-  color: #ffffff;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.1rem;
-}
-
-.personInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.personName {
-  composes: compactDisplayName from "../../../shared/styles/PostOpinionHeaderBody.module.css";
-  font-weight: 700;
-  color: var(--primary-color);
-}
-
-.personHandle {
-  composes: compactHandle from "../../../shared/styles/PostOpinionHeaderBody.module.css";
-  font-size: 0.95rem;
-  color: var(--muted-text);
-}
-
-.personBio {
-  font-size: 0.95rem;
-  color: var(--primary-color);
-}
-
-.followButton {
-  padding: 8px 18px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  background: linear-gradient(135deg, #2563eb, #2563eb); /* Azul corporativo unificado */
-  color: #ffffff;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.followButton:hover,
-.followButton:focus-visible {
-  background: #1d4ed8;
-  outline: none;
 }
 
 .emptyState {
@@ -200,12 +51,6 @@ margin: 0 0 16px 0;
   color: var(--muted-text);
   border: 1px dashed rgba(15, 23, 42, 0.12);
   border-radius: 18px;
-}
-
-.queryLabel {
-  font-size: 0.95rem;
-  color: var(--muted-text);
-  margin: 0;
 }
 
 .resultsDetail {
