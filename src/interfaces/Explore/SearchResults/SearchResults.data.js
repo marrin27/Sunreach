@@ -1,12 +1,8 @@
 import { SEARCH_PEOPLE_RESULTS } from "../../../shared/data/search";
 
-export const searchResultTabs = [
-  { id: "top", label: "Top" },
-  { id: "recientes", label: "Recientes" },
-  { id: "personas", label: "Personas" },
-];
+export const searchResultPeople = SEARCH_PEOPLE_RESULTS;
 
-const baseSearchPosts = [
+export const searchResultPosts = [
   {
     id: "noticia-movilidad-1",
     displayName: "Alba Novoa",
@@ -94,22 +90,3 @@ const baseSearchPosts = [
     },
   },
 ];
-
-const recentSearchPosts = [...baseSearchPosts].sort(
-  (a, b) => new Date(a.postedAt) - new Date(b.postedAt)
-);
-
-export const searchResultDataset = {
-  top: {
-    people: SEARCH_PEOPLE_RESULTS.slice(0, 3),
-    posts: baseSearchPosts,
-  },
-  recientes: {
-    people: [],
-    posts: recentSearchPosts,
-  },
-  personas: {
-    people: SEARCH_PEOPLE_RESULTS,
-    posts: [],
-  },
-};
