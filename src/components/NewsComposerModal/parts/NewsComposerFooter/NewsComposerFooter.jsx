@@ -4,7 +4,7 @@ import {
   useNewsComposerState,
 } from "../../context/NewsComposerContext";
 import styles from "./NewsComposerFooter.module.css";
-import headerStyles from "./NewsComposerHeaderBar.module.css";
+import headerStyles from "../NewsComposerHeaderBar/NewsComposerHeaderBar.module.css";
 
 export default function NewsComposerFooter(props) {
   const contextState = useNewsComposerState();
