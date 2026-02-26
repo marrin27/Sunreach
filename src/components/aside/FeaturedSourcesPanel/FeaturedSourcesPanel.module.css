@@ -91,7 +91,7 @@
 }
 
 .name {
-  composes: compactDisplayName from "../../shared/styles/PostOpinionHeaderBody.module.css";
+  composes: compactDisplayName from "../../../shared/styles/PostOpinionHeaderBody.module.css";
   font-size: 0.98rem;
   font-weight: 600;
   color: var(--secondary-color);
@@ -101,7 +101,7 @@
 }
 
 .handle {
-  composes: compactHandle from "../../shared/styles/PostOpinionHeaderBody.module.css";
+  composes: compactHandle from "../../../shared/styles/PostOpinionHeaderBody.module.css";
   font-size: 0.85rem;
   color: var(--muted-text);
 }

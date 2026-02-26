@@ -1,4 +1,4 @@
-import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
+import avatarIndicatorStyles from "../../../shared/styles/AvatarPresenceIndicator.module.css";
 import styles from "./EntityFilterBar.module.css";
 
 export default function EntityFilterBar({
