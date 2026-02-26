@@ -21,10 +21,6 @@
   padding: 0 var(--composer-horizontal-padding);
 }
 
-.composerFocused {
-  /* marker class for runtime state */
-}
-
 .composerModal .composerBody {
   padding-top: 8px;
   padding-bottom: 4px;
