@@ -14,11 +14,11 @@ import { searchResultDataset, searchResultTabs } from "./SearchResults.data";
 import { FEED_ITEM_TYPE, FeedItemList, PostDetailPanel } from "../../../components/feeds";
 import { NavigationSidebar } from "../../../components/menus/NavigationSidebar";
 import { TabsNav } from "../../../components/menus/TabsNav";
-import IconButton from "../../../components/uiUtils/IconButton";
 import FeaturedSourcesPanel from "../../../components/aside/FeaturedSourcesPanel";
 import { communityVoices } from "../../../shared/data/explore";
 import { getInitials } from "../../../shared/utils/trends";
 import { LIMITS } from "../../../shared/config/constants";
+import ExploreSearchBar from "../../../components/search/ExploreSearchBar";
 import {
   getProfileByHandle,
 } from "../../../shared/data/profiles";
@@ -37,16 +37,6 @@ import useQueryHydration from "../../../shared/hooks/useQueryHydration";
 import useViewNavigationActions from "../../../shared/hooks/useViewNavigationActions";
 import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
 
-const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
-
-const buildSearchSegments = (value = "") =>
-  value
-    .split(COMMAND_TOKEN_REGEX)
-    .filter(Boolean)
-    .map((segment) => ({
-      text: segment,
-      isCommand: segment.startsWith("\\"),
-    }));
 /**
  * Vista dedicada a mostrar resultados ficticios de búsqueda dentro de Explorar.
  * Mantiene la misma estructura de tres columnas y reutiliza el aside editorial
@@ -105,12 +95,6 @@ export default function SearchResultsView() {
     entityId: resolvedInitialSearchQuery || "search-results",
     restoredQuery: resolvedInitialSearchQuery,
   });
-  const searchSegments = useMemo(
-    () => buildSearchSegments(searchValue),
-    [searchValue]
-  );
-  const hasCommandTokens = searchSegments.some((segment) => segment.isCommand);
-
   useParallelAsideScroll({ asideRef, scrollContainerRef: contentRegionRef });
 
   // Recupera el bloque de datos ficticios asociado a la pestaña actual.
@@ -339,54 +323,27 @@ export default function SearchResultsView() {
   ) : (
     <>
       <div className={styles.resultsSticky}>
-        <form
-          className={`${exploreStyles.searchRow} ${styles.searchHeader}`.trim()}
+        <ExploreSearchBar
+          mode="search-results"
+          value={searchValue}
+          onValueChange={onSearchValueChange}
           onSubmit={handleSubmit}
-        >
-          <IconButton
-            className={styles.backButton}
-            icon="fa-solid fa-arrow-left"
-            label="Volver a la vista anterior"
-            onClick={onBack}
-          />
-          <button
-            type="button"
-            className={exploreStyles.filterButton}
-            aria-label="Abrir filtros de búsqueda"
-          >
-            <i className="fa-solid fa-sliders" aria-hidden="true"></i>
-          </button>
-          <label className={exploreStyles.search}>
-            <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-            <div className={exploreStyles.searchField}>
-              {hasCommandTokens ? (
-                <span className={exploreStyles.searchValueOverlay} aria-hidden="true">
-                  {searchSegments.map((segment, index) => (
-                    <span
-                      key={`${segment.text}-${index}`}
-                      className={
-                        segment.isCommand ? exploreStyles.searchCommandToken : undefined
-                      }
-                    >
-                      {segment.text}
-                    </span>
-                  ))}
-                </span>
-              ) : null}
-              <input
-                type="search"
-                placeholder="Buscar noticias"
-                aria-label="Buscar noticias"
-                value={searchValue}
-                maxLength={LIMITS.searchMaxLength}
-                onChange={(event) => onSearchValueChange?.(event.target.value)}
-                className={`${exploreStyles.searchInput} ${
-                  hasCommandTokens ? exploreStyles.searchInputCommandMode : ""
-                }`.trim()}
-              />
-            </div>
-          </label>
-        </form>
+          onClose={onBack}
+          maxLength={LIMITS.searchMaxLength}
+          filterAriaLabel="Abrir filtros de búsqueda"
+          classNames={{
+            searchRow: exploreStyles.searchRow,
+            searchRowSearchResults: styles.searchHeader,
+            backButton: styles.backButton,
+            filterButton: exploreStyles.filterButton,
+            search: exploreStyles.search,
+            searchField: exploreStyles.searchField,
+            searchInput: exploreStyles.searchInput,
+            searchInputCommandMode: exploreStyles.searchInputCommandMode,
+            searchValueOverlay: exploreStyles.searchValueOverlay,
+            searchCommandToken: exploreStyles.searchCommandToken,
+          }}
+        />
       </div>
 
       <div className={styles.resultsBody}>

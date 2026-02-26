@@ -14,6 +14,7 @@ import {
   exploreVoiceProfiles,
 } from "./Explore.data";
 import { getInitials, getTrendSinceLabel } from "../../shared/utils/trends";
+import ExploreSearchBar from "../../components/search/ExploreSearchBar";
 import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
@@ -83,8 +84,6 @@ export default function ExplorePage({
     isSearchFocused,
     highlightedSuggestionIndex,
     suggestionEntries,
-    searchSegments,
-    hasCommandTokens,
     limitSearchMaxLength,
     initialSearchState,
     onRememberSearchState,
@@ -253,115 +252,39 @@ export default function ExplorePage({
             <section className={styles.exploreFeed} aria-label="Descubrimiento">
               <div className={styles.scrollArea}>
                 <div className={styles.stickyRegion}>
-                  <form className={styles.searchRow} onSubmit={handleSearchSubmit}>
-                    <button
-                      type="button"
-                      className={styles.filterButton}
-                      aria-label="Abrir filtros de exploración"
-                    >
-                      <i className="fa-solid fa-sliders" aria-hidden="true"></i>
-                    </button>
-                    <label className={styles.search}>
-                      <i
-                        className="fa-solid fa-magnifying-glass"
-                        aria-hidden="true"
-                      ></i>
-                      <div className={styles.searchField}>
-                        {hasCommandTokens ? (
-                          <span
-                            className={styles.searchValueOverlay}
-                            aria-hidden="true"
-                          >
-                            {searchSegments.map((segment, index) => (
-                              <span
-                                key={`${segment.text}-${index}`}
-                                className={
-                                  segment.isCommand ? styles.searchCommandToken : undefined
-                                }
-                              >
-                                {segment.text}
-                              </span>
-                            ))}
-                          </span>
-                        ) : null}
-                        <input
-                          type="search"
-                          placeholder="Buscar noticias"
-                          aria-label="Buscar noticias"
-                          value={searchInputValue}
-                          maxLength={limitSearchMaxLength}
-                          onChange={(event) => setSearchInputValue(event.target.value)}
-                          onFocus={handleSearchFocus}
-                          onBlur={handleSearchBlur}
-                          onKeyDown={handleSearchKeyDown}
-                          className={`${styles.searchInput} ${
-                            hasCommandTokens ? styles.searchInputCommandMode : ""
-                          }`.trim()}
-                        />
-                      </div>
-                    </label>
-                    {isSearchFocused && suggestionEntries.length > 0 ? (
-                      <div className={styles.searchSuggestions} role="listbox">
-                        <ul>
-                          {suggestionEntries.map((suggestion, index) => {
-                            const isHighlighted =
-                              index === highlightedSuggestionIndex;
-                            return (
-                              <li key={suggestion.id}>
-                                <button
-                                  type="button"
-                                  role="option"
-                                  className={`${styles.suggestionItem} ${
-                                    isHighlighted
-                                      ? styles.suggestionItemActive
-                                      : ""
-                                  }`.trim()}
-                                  aria-selected={isHighlighted}
-                                  onMouseDown={(event) => event.preventDefault()}
-                                  onClick={() => handleSuggestionClick(suggestion)}
-                                >
-                                  {suggestion.type === "profile" ? (
-                                    <span className={styles.suggestionAvatar}>
-                                      {getInitials(suggestion.name)}
-                                    </span>
-                                  ) : (
-                                    <i
-                                      className={`fa-solid ${suggestion.icon}`}
-                                      aria-hidden="true"
-                                    ></i>
-                                  )}
-                                  <span className={styles.suggestionContent}>
-                                    {suggestion.type === "profile" ? (
-                                      <>
-                                        <span className={styles.suggestionTitle}>
-                                          {suggestion.name}
-                                        </span>
-                                        <span className={styles.suggestionSubtitle}>
-                                          {suggestion.handle}
-                                        </span>
-                                        <span className={styles.suggestionMeta}>
-                                          {suggestion.role}
-                                        </span>
-                                      </>
-                                    ) : (
-                                      <>
-                                        <span className={styles.suggestionTitle}>
-                                          {suggestion.displayLabel}
-                                        </span>
-                                        <span className={styles.suggestionMeta}>
-                                          Explora resultados relacionados
-                                        </span>
-                                      </>
-                                    )}
-                                  </span>
-                                </button>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </div>
-                    ) : null}
-                  </form>
+                  <ExploreSearchBar
+                    mode="explore"
+                    value={searchInputValue}
+                    onValueChange={setSearchInputValue}
+                    onSubmit={handleSearchSubmit}
+                    onKeyDown={handleSearchKeyDown}
+                    onFocus={handleSearchFocus}
+                    onBlur={handleSearchBlur}
+                    isFocused={isSearchFocused}
+                    suggestions={suggestionEntries}
+                    highlightedSuggestionIndex={highlightedSuggestionIndex}
+                    onSuggestionClick={handleSuggestionClick}
+                    maxLength={limitSearchMaxLength}
+                    filterAriaLabel="Abrir filtros de exploración"
+                    classNames={{
+                      searchRow: styles.searchRow,
+                      filterButton: styles.filterButton,
+                      search: styles.search,
+                      searchField: styles.searchField,
+                      searchInput: styles.searchInput,
+                      searchInputCommandMode: styles.searchInputCommandMode,
+                      searchValueOverlay: styles.searchValueOverlay,
+                      searchCommandToken: styles.searchCommandToken,
+                      searchSuggestions: styles.searchSuggestions,
+                      suggestionItem: styles.suggestionItem,
+                      suggestionItemActive: styles.suggestionItemActive,
+                      suggestionAvatar: styles.suggestionAvatar,
+                      suggestionContent: styles.suggestionContent,
+                      suggestionTitle: styles.suggestionTitle,
+                      suggestionSubtitle: styles.suggestionSubtitle,
+                      suggestionMeta: styles.suggestionMeta,
+                    }}
+                  />
 
                   <TabsNav
                     ariaLabel="Secciones de exploración"
