@@ -109,11 +109,11 @@
 }
 
 .miniPostHandle { 
-    composes: compactHandle from "../../../../shared/styles/PostOpinionHeaderBody.module.css";
+    composes: compactHandle from "../../../../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
 .miniPostTime {
-    composes: compactTime from "../../../../shared/styles/PostOpinionHeaderBody.module.css";
+    composes: compactTime from "../../../../../shared/styles/PostOpinionHeaderBody.module.css";
 }
 
 .miniPostText { 
