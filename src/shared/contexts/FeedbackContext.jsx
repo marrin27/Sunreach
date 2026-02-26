@@ -8,8 +8,8 @@ import {
   useState,
 } from "react";
 
-import ConfirmationToast from "../../components/ConfirmationToast";
-import toastStyles from "../../components/ConfirmationToast/ConfirmationToast.module.css";
+import ConfirmationToast from "../../components/ui/ConfirmationToast";
+import toastStyles from "../../components/ui/ConfirmationToast/ConfirmationToast.module.css";
 
 const FeedbackContext = createContext();
 const DEFAULT_DURATION = 4200;

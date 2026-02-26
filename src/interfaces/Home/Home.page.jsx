@@ -9,13 +9,13 @@ import {
 import styles from "./Home.module.css";
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
-import { FEED_ITEM_TYPE, FeedItemList, PostDetailPanel } from "../../components/Feeds";
-import AsideSearch from "../../components/AsideSearch";
-import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
-import { TrendPanel } from "../../components/TrendPanel";
-import NewsComposerModal from "../../components/NewsComposerModal";
-import EntityFilterBar from "../../components/EntityFilterBar";
-import ContextNoticeBar from "../../components/ContextNoticeBar";
+import { FEED_ITEM_TYPE, FeedItemList, PostDetailPanel } from "../../components/feeds";
+import AsideSearch from "../../components/aside/AsideSearch";
+import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
+import { TrendPanel } from "../../components/aside/TrendPanel";
+import NewsComposerModal from "../../components/composer/NewsComposerModal";
+import EntityFilterBar from "../../components/feeds/EntityFilterBar";
+import ContextNoticeBar from "../../components/feeds/ContextNoticeBar";
 import { formatRelativeTime } from "../../shared/utils/date";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
@@ -33,7 +33,7 @@ import {
   createPostComment,
   listPosts,
 } from "./home.api";
-import { NavigationSidebar } from "../../components/NavigationSidebar";
+import { NavigationSidebar } from "../../components/navigation/NavigationSidebar";
 import {
   CURRENT_USER,
   HOME_SOURCES,

@@ -10,18 +10,18 @@ import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./Foros.module.css";
 import shared from "../../shared/styles/PageScaffold.module.css";
-import { NavigationSidebar } from "../../components/NavigationSidebar";
-import AsideSearch from "../../components/AsideSearch";
-import { TrendPanel } from "../../components/TrendPanel";
-import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
-import TagChip from "../../components/TagChip";
-import { FEED_ITEM_TYPE, FeedItemList, PostDetailPanel } from "../../components/Feeds";
-import EntityFilterBar from "../../components/EntityFilterBar";
-import EntityEditorModal from "../../components/EntityEditorModal";
+import { NavigationSidebar } from "../../components/navigation/NavigationSidebar";
+import AsideSearch from "../../components/aside/AsideSearch";
+import { TrendPanel } from "../../components/aside/TrendPanel";
+import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
+import TagChip from "../../components/ui/TagChip";
+import { FEED_ITEM_TYPE, FeedItemList, PostDetailPanel } from "../../components/feeds";
+import EntityFilterBar from "../../components/feeds/EntityFilterBar";
+import EntityEditorModal from "../../components/composer/EntityEditorModal";
 import editorContentStyles from "../../shared/styles/EntityEditorPatterns.module.css";
-import { MediaCropModal } from "../../components/MediaCropModal";
+import { MediaCropModal } from "../../components/composer/MediaCropModal";
 import modalStyles from "../../shared/styles/ModalEditor.module.css";
-import ContextNoticeBar from "../../components/ContextNoticeBar";
+import ContextNoticeBar from "../../components/feeds/ContextNoticeBar";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import {
   FOROS_FEATURED_SOURCES,
