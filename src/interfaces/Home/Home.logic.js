@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { FEED_ITEM_TYPE } from "../../components/feeds";
-import { formatRelativeTime } from "../../shared/utils/date";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
@@ -17,6 +16,12 @@ import {
 import {
   CURRENT_USER,
 } from "./Home.data";
+import {
+  buildFollowingProfileIndex,
+  buildSubscriptions,
+  decoratePost,
+  filterTimelinePosts,
+} from "./Home.selectors";
 import { FOLLOWING_PROFILES } from "../../shared/data/following";
 import {
   CURRENT_PROFILE_HANDLE,
@@ -30,27 +35,6 @@ import {
   publishForoDraftOpinion,
   publishForoDraftPublication,
 } from "../Foros/Foros.data";
-
-function decorateComment(comment, currentNow) {
-  return {
-    ...comment,
-    time: formatRelativeTime(comment.postedAt, { now: currentNow }),
-    replies: (comment.replies ?? []).map((reply) => ({
-      ...reply,
-      time: formatRelativeTime(reply.postedAt, { now: currentNow }),
-    })),
-  };
-}
-
-function decoratePost(post, currentNow) {
-  return {
-    ...post,
-    time: formatRelativeTime(post.postedAt, { now: currentNow }),
-    comments: (post.comments ?? []).map((comment) =>
-      decorateComment(comment, currentNow)
-    ),
-  };
-}
 
 export default function useHomeController({
   shouldOpenComposer = false,
@@ -100,61 +84,20 @@ export default function useHomeController({
   );
   const selectedPost = posts.find((post) => post.id === selectedPostId) ?? null;
 
-  const followingProfileIndex = useMemo(() => {
-    const index = new Map();
-    FOLLOWING_PROFILES.forEach((profile) => {
-      if (profile.handle) {
-        index.set(
-          normalizeProfileHandle(profile.handle, profile.id),
-          profile
-        );
-      }
-      index.set(profile.id, profile);
-      if (profile.displayName) {
-        index.set(profile.displayName.toLowerCase(), profile);
-      }
-    });
-    return index;
-  }, []);
+  const followingProfileIndex = useMemo(
+    () => buildFollowingProfileIndex(FOLLOWING_PROFILES),
+    []
+  );
 
-  const subscriptions = useMemo(() => {
-    const map = new Map();
-
-    postCollection.forEach((entry) => {
-      const key = entry.handle ?? entry.displayName ?? entry.id;
-      if (!key || map.has(key)) {
-        return;
-      }
-
-      const initials = entry.initials
-        ? entry.initials
-        : (entry.displayName ?? entry.handle ?? "Cuenta")
-            .replace('@', '')
-            .slice(0, 2)
-            .toUpperCase();
-
-      const normalizedHandle = entry.handle
-        ? normalizeProfileHandle(entry.handle, entry.id)
-        : null;
-      const datasetProfile =
-        (normalizedHandle && followingProfileIndex.get(normalizedHandle)) ||
-        followingProfileIndex.get(entry.id) ||
-        (entry.displayName
-          ? followingProfileIndex.get(entry.displayName.toLowerCase())
-          : null);
-
-      map.set(key, {
-        id: key,
-        displayName: entry.displayName ?? entry.handle ?? "Cuenta",
-        handle: entry.handle ?? null,
-        initials,
-        hasUnseenContent: datasetProfile?.hasUnseenContent ?? false,
-        avatarColor: datasetProfile?.avatarColor ?? undefined,
-      });
-    });
-
-    return Array.from(map.values());
-  }, [postCollection, followingProfileIndex]);
+  const subscriptions = useMemo(
+    () =>
+      buildSubscriptions(
+        postCollection,
+        followingProfileIndex,
+        normalizeProfileHandle
+      ),
+    [postCollection, followingProfileIndex]
+  );
 
   const activeSubscription = useMemo(
     () => subscriptions.find((item) => item.id === activeSubscriptionId) ?? null,
@@ -172,16 +115,10 @@ export default function useHomeController({
     []
   );
 
-  const timelinePosts = useMemo(() => {
-    if (!activeSubscriptionId) {
-      return posts;
-    }
-
-    return posts.filter((post) => {
-      const key = post.handle ?? post.displayName ?? post.id;
-      return key === activeSubscriptionId;
-    });
-  }, [posts, activeSubscriptionId]);
+  const timelinePosts = useMemo(
+    () => filterTimelinePosts(posts, activeSubscriptionId),
+    [posts, activeSubscriptionId]
+  );
 
   const { remember: rememberHomeState } = useRememberState({
     rememberState: rememberHomeHook,
