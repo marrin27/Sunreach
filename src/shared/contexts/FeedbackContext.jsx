@@ -9,7 +9,7 @@ import {
 } from "react";
 
 import ConfirmationToast from "../../components/uiUtils/ConfirmationToast";
-import toastStyles from "../../components/ConfirmationToast/ConfirmationToast.module.css";
+import toastStyles from "../../components/uiUtils/ConfirmationToast/ConfirmationToast.module.css";
 
 const FeedbackContext = createContext();
 const DEFAULT_DURATION = 4200;

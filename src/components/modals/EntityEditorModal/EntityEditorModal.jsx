@@ -1,7 +1,7 @@
 import { useState } from "react";
 import IconButton from "../../uiUtils/IconButton";
 import ConfirmationDialog from "../../uiUtils/ConfirmationDialog";
-import modalStyles from "../../shared/styles/ModalEditor.module.css";
+import modalStyles from "../../../shared/styles/ModalEditor.module.css";
 
 export default function EntityEditorModal({
   isOpen,
