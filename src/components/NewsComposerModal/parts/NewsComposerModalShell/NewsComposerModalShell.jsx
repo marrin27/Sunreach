@@ -1,6 +1,6 @@
 import IconButton from "../../../IconButton";
 import shellStyles from "./NewsComposerModalShell.module.css";
-import headerStyles from "./NewsComposerHeaderBar.module.css";
+import headerStyles from "../NewsComposerHeaderBar/NewsComposerHeaderBar.module.css";
 
 export default function NewsComposerModalShell({ ariaLabel, title, onClose, children }) {
   return (
