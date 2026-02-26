@@ -1,6 +1,6 @@
 import PropTypes from "prop-types";
 import styles from "./TagChip.module.css";
-import { LIMITS } from "../../shared/config/constants";
+import { LIMITS } from "../../../shared/config/constants";
 
 /**
  * Componente reutilizable que alterna entre el formulario de edición y la

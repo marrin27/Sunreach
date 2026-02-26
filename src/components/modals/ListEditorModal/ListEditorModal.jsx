@@ -1,6 +1,6 @@
-import IconButton from "../IconButton";
+import IconButton from "../../uiUtils/IconButton";
 import modalStyles from "../../shared/styles/ModalEditor.module.css";
-import { LIMITS } from "../../shared/config/constants";
+import { LIMITS } from "../../../shared/config/constants";
 
 export default function ListEditorModal({
   isOpen,

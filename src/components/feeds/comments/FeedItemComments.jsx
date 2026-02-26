@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { usePostProfileAction } from "../../../shared/contexts/PostProfileContext";
 import { PostThreadProvider, usePostThread } from "../../../shared/contexts/PostThreadContext";
-import ContextNoticeBar from "../../ContextNoticeBar";
+import ContextNoticeBar from "../../uiUtils/ContextNoticeBar";
 import FeedItemCommentComposer from "./parts/FeedItemCommentComposer";
 import FeedItemCommentThread from "./parts/FeedItemCommentThread";
 import FeedItemCommentToolbar from "./parts/FeedItemCommentToolbar";

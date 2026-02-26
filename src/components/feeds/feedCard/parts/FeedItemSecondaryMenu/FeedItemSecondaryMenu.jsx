@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { SecondaryOptionsMenu } from "../../../../SecondaryOptionsMenu";
+import { SecondaryOptionsMenu } from "../../../../menus/SecondaryOptionsMenu";
 import { buildSecondaryMenuItems } from "../../../secondaryMenuOptions";
 import { useFeedback } from "../../../../../shared/contexts/FeedbackContext";
 

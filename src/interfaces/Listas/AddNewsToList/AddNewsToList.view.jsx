@@ -8,8 +8,8 @@ import {
 import styles from "./AddNewsToList.module.css";
 import { addNewsSearchDataset, addNewsTabs, buildUserDefaultDataset } from "./AddNewsToList.data";
 import { LIMITS } from "../../../shared/config/constants";
-import { TabsNav } from "../../../components/TabsNav";
-import IconButton from "../../../components/IconButton";
+import { TabsNav } from "../../../components/menus/TabsNav";
+import IconButton from "../../../components/uiUtils/IconButton";
 import { FEED_ITEM_TYPE, FeedItemList } from "../../../components/Feeds";
 import { useAddNewsToListContext } from "../../../shared/contexts/AddNewsToListContext";
 

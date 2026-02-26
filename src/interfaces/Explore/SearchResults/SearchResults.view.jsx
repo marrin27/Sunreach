@@ -12,10 +12,10 @@ import threeColumnStyles from "../../../shared/styles/ThreeColumnLayout.module.c
 import styles from "./SearchResults.module.css";
 import { searchResultDataset, searchResultTabs } from "./SearchResults.data";
 import { FEED_ITEM_TYPE, FeedItemList, PostDetailPanel } from "../../../components/Feeds";
-import { NavigationSidebar } from "../../../components/NavigationSidebar";
-import { TabsNav } from "../../../components/TabsNav";
-import IconButton from "../../../components/IconButton";
-import FeaturedSourcesPanel from "../../../components/FeaturedSourcesPanel";
+import { NavigationSidebar } from "../../../components/menus/NavigationSidebar";
+import { TabsNav } from "../../../components/menus/TabsNav";
+import IconButton from "../../../components/uiUtils/IconButton";
+import FeaturedSourcesPanel from "../../../components/aside/FeaturedSourcesPanel";
 import { communityVoices } from "../../../shared/data/explore";
 import { getInitials } from "../../../shared/utils/trends";
 import { LIMITS } from "../../../shared/config/constants";

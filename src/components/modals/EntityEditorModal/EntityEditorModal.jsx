@@ -1,6 +1,6 @@
 import { useState } from "react";
-import IconButton from "../IconButton";
-import ConfirmationDialog from "../ConfirmationDialog";
+import IconButton from "../../uiUtils/IconButton";
+import ConfirmationDialog from "../../uiUtils/ConfirmationDialog";
 import modalStyles from "../../shared/styles/ModalEditor.module.css";
 
 export default function EntityEditorModal({

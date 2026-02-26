@@ -8,7 +8,7 @@ import {
   useState,
 } from "react";
 
-import ConfirmationToast from "../../components/ConfirmationToast";
+import ConfirmationToast from "../../components/uiUtils/ConfirmationToast";
 import toastStyles from "../../components/ConfirmationToast/ConfirmationToast.module.css";
 
 const FeedbackContext = createContext();

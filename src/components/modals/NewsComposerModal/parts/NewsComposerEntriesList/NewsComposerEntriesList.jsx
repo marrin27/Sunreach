@@ -1,4 +1,4 @@
-import { LIMITS } from "../../../../shared/config/constants";
+import { LIMITS } from "../../../../../shared/config/constants";
 import styles from "./NewsComposerEntriesList.module.css";
 import NewsComposerEntryEditor from "../NewsComposerEntryEditor/NewsComposerEntryEditor";
 import NewsComposerLinkList from "../NewsComposerLinkList/NewsComposerLinkList";

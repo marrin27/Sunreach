@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import styles from "./FeedItemActions.module.css";
-import ListEditorModal from "../../ListEditorModal";
+import ListEditorModal from "../../modals/ListEditorModal";
 import { useFeedback } from "../../../shared/contexts/FeedbackContext";
 import { useUserLists } from "../../../shared/contexts/UserListsContext";
 import { formatCompactNumber } from "../../../shared/utils/numbers";

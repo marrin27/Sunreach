@@ -7,12 +7,12 @@ import {
   useState,
 } from "react";
 
-import { LIMITS } from "../../../shared/config/constants";
-import { useFeedback } from "../../../shared/contexts/FeedbackContext";
+import { LIMITS } from "../../../../shared/config/constants";
+import { useFeedback } from "../../../../shared/contexts/FeedbackContext";
 import {
   getMediaValidationMessage,
   validateMediaFile,
-} from "../../../shared/utils/mediaValidation";
+} from "../../../../shared/utils/mediaValidation";
 import {
   CROP_RATIO_OPTIONS,
   buildComposerDraftFromPost,

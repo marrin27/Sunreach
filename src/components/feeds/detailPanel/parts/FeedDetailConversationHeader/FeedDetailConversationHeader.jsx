@@ -1,4 +1,4 @@
-import { TabsNav } from "../../../../TabsNav/TabsNav";
+import { TabsNav } from "../../../../menus/TabsNav/TabsNav";
 import { COMMENT_ORDER_TABS } from "../../utils/feedDetailConstants";
 import styles from "./FeedDetailConversationHeader.module.css";
 

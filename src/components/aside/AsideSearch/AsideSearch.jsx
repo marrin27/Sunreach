@@ -9,9 +9,9 @@ import styles from "./AsideSearch.module.css";
 import {
   SEARCH_SUGGESTION_PROFILES,
   SEARCH_SUGGESTION_QUICK_ACTIONS,
-} from "../../shared/data/search";
-import { getInitials } from "../../shared/utils/trends";
-import { LIMITS } from "../../shared/config/constants";
+} from "../../../shared/data/search";
+import { getInitials } from "../../../shared/utils/trends";
+import { LIMITS } from "../../../shared/config/constants";
 
 /**
  * Buscador reutilizable pensado para los paneles laterales.

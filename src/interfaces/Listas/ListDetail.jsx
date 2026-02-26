@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 
-import IconButton from "../../components/IconButton";
+import IconButton from "../../components/uiUtils/IconButton";
 import { FEED_ITEM_TYPE, FeedItemList } from "../../components/Feeds";
 import styles from "./ListDetail.module.css";
 import { LIMITS } from "../../shared/config/constants";

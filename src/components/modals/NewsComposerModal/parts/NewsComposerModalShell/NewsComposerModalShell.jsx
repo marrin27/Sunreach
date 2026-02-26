@@ -1,4 +1,4 @@
-import IconButton from "../../../IconButton";
+import IconButton from "../../../../uiUtils/IconButton";
 import shellStyles from "./NewsComposerModalShell.module.css";
 import sharedStyles from "../../styles/NewsComposerShared.module.css";
 

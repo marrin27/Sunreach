@@ -2,7 +2,7 @@ import { formatPostRelativeTimeLabel } from "../../../shared/utils/date";
 import { getReputationState } from "../../../shared/utils/reputation";
 import PostDetailPanel from "./PostDetailPanel";
 import PostStatusLabel from "../shared/PostStatusLabel";
-import TagChip from "../../TagChip";
+import TagChip from "../../uiUtils/TagChip";
 import styles from "../feedCard/FeedItemCard.module.css";
 
 export function buildPostFeedItem(post = {}) {

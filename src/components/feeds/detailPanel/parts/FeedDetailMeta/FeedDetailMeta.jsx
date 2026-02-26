@@ -1,4 +1,4 @@
-import ContextNoticeBar from "../../../../ContextNoticeBar/ContextNoticeBar";
+import ContextNoticeBar from "../../../../uiUtils/ContextNoticeBar/ContextNoticeBar";
 import styles from "./FeedDetailMeta.module.css";
 
 export default function FeedDetailMeta({
