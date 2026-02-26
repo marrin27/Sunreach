@@ -1,5 +1,5 @@
 import { TabsNav } from "../../../TabsNav/TabsNav";
-import { COMMENT_ORDER_TABS } from "../utils/feedDetailConstants";
+import { COMMENT_ORDER_TABS } from "../../utils/feedDetailConstants";
 import styles from "./FeedDetailConversationHeader.module.css";
 
 export default function FeedDetailConversationHeader({

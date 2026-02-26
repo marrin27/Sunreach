@@ -3,7 +3,7 @@ import {
   buildAvatarPlaceholder,
   combineClassNames,
   resolveAvatarInitials,
-} from "../hooks/threadUtils";
+} from "../../hooks/threadUtils";
 
 export default function CommentAvatar({ avatarUrl, initials, displayName, handle, className = "" }) {
   const resolvedInitials = resolveAvatarInitials(initials, displayName, handle);

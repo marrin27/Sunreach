@@ -3,7 +3,7 @@ import {
   CURRENT_USER_INITIALS,
   buildTargetKey,
   combineClassNames,
-} from "../hooks/threadUtils";
+} from "../../hooks/threadUtils";
 
 import styles from "./FeedItemCommentComposer.module.css";
 

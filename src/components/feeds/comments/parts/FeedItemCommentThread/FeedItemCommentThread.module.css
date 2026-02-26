@@ -27,34 +27,34 @@
 }
 
 .commentReplyItem {
-  composes: commentItem from "../FeedItemComments.module.css";
+  composes: commentItem from "../../FeedItemComments.module.css";
   width: 100%;
   padding: 10px 12px;
 }
 
 .commentReplyAvatar {
-  composes: commentAvatar from "../FeedItemComments.module.css";
+  composes: commentAvatar from "../../FeedItemComments.module.css";
   width: var(--comment-avatar-size);
   height: var(--comment-avatar-size);
 }
 
 .commentReplyAvatarButton {
-  composes: commentAvatarButton from "../FeedItemComments.module.css";
+  composes: commentAvatarButton from "../../FeedItemComments.module.css";
 }
 
 .commentReplyBody {
-  composes: commentBody from "../FeedItemComments.module.css";
+  composes: commentBody from "../../FeedItemComments.module.css";
   width: 100%;
 }
 
 .commentReplyText {
-  composes: commentText from "../FeedItemComments.module.css";
+  composes: commentText from "../../FeedItemComments.module.css";
 }
 
 .commentReplyFooter {
-  composes: commentFooter from "../FeedItemComments.module.css";
+  composes: commentFooter from "../../FeedItemComments.module.css";
 }
 
 .commentReplyEmpty {
-  composes: commentEmpty from "../FeedItemComments.module.css";
+  composes: commentEmpty from "../../FeedItemComments.module.css";
 }

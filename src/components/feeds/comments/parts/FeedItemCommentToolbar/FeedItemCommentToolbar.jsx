@@ -1,4 +1,4 @@
-import FeedItemCommentActionButton from "./FeedItemCommentActionButton";
+import FeedItemCommentActionButton from "../FeedItemCommentActionButton";
 
 import styles from "./FeedItemCommentToolbar.module.css";
 
