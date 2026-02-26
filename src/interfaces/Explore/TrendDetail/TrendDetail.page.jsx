@@ -9,11 +9,11 @@ import {
 import layoutStyles from "../../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./TrendDetail.module.css";
-import { NavigationSidebar } from "../../../components/navigation/NavigationSidebar";
-import FeaturedSourcesPanel from "../../../components/aside/FeaturedSourcesPanel";
-import { TabsNav } from "../../../components/navigation/TabsNav";
-import { FEED_ITEM_TYPE, FeedItemList, PostDetailPanel } from "../../../components/feeds";
-import IconButton from "../../../components/ui/IconButton";
+import { NavigationSidebar } from "../../../components/NavigationSidebar";
+import FeaturedSourcesPanel from "../../../components/FeaturedSourcesPanel";
+import { TabsNav } from "../../../components/TabsNav";
+import { FEED_ITEM_TYPE, FeedItemList, PostDetailPanel } from "../../../components/Feeds";
+import IconButton from "../../../components/IconButton";
 import {
   communityVoices,
   exploreTimelines,

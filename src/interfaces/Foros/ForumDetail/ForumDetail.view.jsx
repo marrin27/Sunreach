@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import styles from "./ForumDetail.module.css";
-import { IconButton } from "../../../components/ui/IconButton";
-import { TabsNav } from "../../../components/navigation/TabsNav";
-import TagChip from "../../../components/ui/TagChip";
-import ProfileActionGroup from "../../../components/profile/ProfileActionGroup";
-import { FEED_ITEM_TYPE, FeedItemList, OpinionDetailPanel, PostDetailPanel } from "../../../components/feeds";
-import { SecondaryOptionsMenu } from "../../../components/ui/SecondaryOptionsMenu";
+import { IconButton } from "../../../components/IconButton";
+import { TabsNav } from "../../../components/TabsNav";
+import TagChip from "../../../components/TagChip";
+import ProfileActionGroup from "../../../components/ProfileActionGroup";
+import { FEED_ITEM_TYPE, FeedItemList, OpinionDetailPanel, PostDetailPanel } from "../../../components/Feeds";
+import { SecondaryOptionsMenu } from "../../../components/SecondaryOptionsMenu";
 import { FORUM_DETAIL_TABS } from "./ForumDetail.data";
 import { FORUM_ROLE, reportForumContent } from "../Foros.data";
 import { formatCreatedMonthYear, formatNumber } from "../../../shared/utils/date";

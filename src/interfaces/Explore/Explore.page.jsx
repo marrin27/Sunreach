@@ -9,9 +9,9 @@ import {
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./Explore.module.css";
-import { NavigationSidebar } from "../../components/navigation/NavigationSidebar";
-import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
-import { TabsNav } from "../../components/navigation/TabsNav";
+import { NavigationSidebar } from "../../components/NavigationSidebar";
+import FeaturedSourcesPanel from "../../components/FeaturedSourcesPanel";
+import { TabsNav } from "../../components/TabsNav";
 import SearchResultsView from "./SearchResults";
 import {
   communityVoices,
