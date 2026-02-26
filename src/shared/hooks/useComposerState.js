@@ -5,6 +5,10 @@ import useModalState from "./useModalState";
 /**
  * Centraliza el estado del compositor (global/in-line): apertura, preset y
  * sincronización con intents externos.
+ *
+ * Contrato esperado de `onPublish`:
+ * - Debe resolver con la entidad creada (`post` u `opinion`) o `null`.
+ * - `publishComposer` devuelve ese valor para que la UI confirme publicación.
  */
 export function useComposerState({
   shouldOpen = false,
