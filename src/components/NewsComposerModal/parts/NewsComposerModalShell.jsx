@@ -1,11 +1,12 @@
 import IconButton from "../../IconButton";
-import styles from "../NewsComposerModal.module.css";
+import shellStyles from "./NewsComposerModalShell.module.css";
+import headerStyles from "./NewsComposerHeaderBar.module.css";
 
 export default function NewsComposerModalShell({ ariaLabel, title, onClose, children }) {
   return (
-    <div className={styles.modalOverlay} role="presentation" onClick={onClose}>
+    <div className={shellStyles.modalOverlay} role="presentation" onClick={onClose}>
       <div
-        className={styles.modal}
+        className={shellStyles.modal}
         role="dialog"
         aria-modal="true"
         aria-label={ariaLabel}
@@ -13,11 +14,11 @@ export default function NewsComposerModalShell({ ariaLabel, title, onClose, chil
           event.stopPropagation();
         }}
       >
-        <div className={styles.modalSurface}>
-          <header className={styles.modalHeader}>
-            <span className={styles.composerModalTitle}>{title}</span>
+        <div className={shellStyles.modalSurface}>
+          <header className={headerStyles.modalHeader}>
+            <span className={headerStyles.composerModalTitle}>{title}</span>
             <IconButton
-              className={styles.modalClose}
+              className={headerStyles.modalClose}
               icon="fa-solid fa-xmark"
               label="Cerrar"
               onClick={onClose}

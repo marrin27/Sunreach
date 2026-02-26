@@ -1,0 +1,135 @@
+.composerField {
+  padding-bottom: 2px;
+}
+
+.composerFieldError {
+  color: inherit;
+}
+
+.composerFieldError .composerTextarea {
+  box-shadow: inset 0 -2px 0 var(--news-composer-color-danger);
+}
+
+.composerTextarea {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--secondary-color);
+  font-family: inherit;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  resize: none;
+  padding: 4px 0 2px;
+  overflow-y: hidden;
+}
+
+.composerTextarea:focus {
+  outline: none;
+}
+
+.composerError {
+  color: var(--news-composer-color-danger);
+}
+
+.composerFieldMessage {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.85rem;
+}
+
+.composerDivider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--border-color);
+  border-radius: 1px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  margin-top: 4px;
+}
+
+.composerDividerVisible {
+  opacity: 1;
+}
+
+.composerTopicContainer {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--news-composer-space-2);
+  max-width: 100%;
+  width: fit-content;
+}
+
+.composerLinkForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--news-composer-space-3);
+  padding: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--news-composer-radius-lg);
+  background-color: #f8fafc;
+}
+
+.composerLinkForm input {
+  border: none;
+  background: transparent;
+  color: var(--secondary-color);
+  font: inherit;
+}
+
+.composerLinkForm input:focus {
+  outline: none;
+}
+
+.composerLinkActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--news-composer-space-2);
+}
+
+.composerLinkCancel,
+.composerLinkConfirm {
+  padding: 8px var(--news-composer-space-4);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.composerLinkCancel {
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  background: transparent;
+  color: var(--news-composer-color-text);
+}
+
+.composerLinkCancel:hover,
+.composerLinkCancel:focus-visible {
+  color: var(--news-composer-color-primary);
+  border-color: rgba(37, 99, 235, 0.45);
+  background-color: rgba(37, 99, 235, 0.08);
+  outline: none;
+}
+
+.composerLinkCancel:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  border-color: rgba(148, 163, 184, 0.4);
+}
+
+.composerLinkConfirm {
+  border: none;
+  background: var(--news-composer-color-primary);
+  color: #ffffff;
+}
+
+.composerLinkConfirm:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.composerLinkConfirm:hover:not(:disabled),
+.composerLinkConfirm:focus-visible:not(:disabled) {
+  background: var(--news-composer-color-primary-strong);
+  outline: none;
+}

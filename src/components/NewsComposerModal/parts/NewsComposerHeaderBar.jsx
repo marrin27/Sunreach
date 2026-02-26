@@ -1,4 +1,4 @@
-import styles from "../NewsComposerModal.module.css";
+import styles from "./NewsComposerHeaderBar.module.css";
 
 export default function NewsComposerHeaderBar({ state, derived, actions, refs, data }) {
   const { composerMode, isForumListOpen, forumListStyle, selectedForumIds } = state;
