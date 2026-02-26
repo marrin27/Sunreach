@@ -35,6 +35,7 @@ import {
   publishForoDraftOpinion,
   publishForoDraftPublication,
 } from "../Foros/Foros.data";
+import { publishHomeComposerDraft } from "./home.publish";
 
 export default function useHomeController({
   shouldOpenComposer = false,
@@ -235,71 +236,22 @@ export default function useHomeController({
   }, [onSubmitGlobalSearch, rememberHomeState]);
 
   const handlePublishNews = useCallback(async (payload) => {
-    const forumVisibility = payload?.forumVisibility ?? null;
-    const targetForumIds = Array.isArray(forumVisibility?.forumIds)
-      ? forumVisibility.forumIds.filter(Boolean)
-      : [];
-    const publishOnlyInForum = forumVisibility?.onlyInForum === true;
-
-    if (payload?.mode === "opinion") {
-      const createdAt = new Date().toISOString();
-      const createdOpinion = {
-        id: `draft-opinion-${Date.now()}`,
-        displayName: CURRENT_USER.displayName,
-        handle: CURRENT_USER.handle,
-        initials: CURRENT_USER.initials,
-        avatarUrl: CURRENT_USER.avatarUrl,
-        avatarColor: CURRENT_USER.avatarColor,
-        context: payload?.text ?? "",
-        postedAt: createdAt,
-        format: payload?.opinion?.type ?? "default",
-        status: "active",
-        participantCount: 0,
-        comments: [],
-        stats: {
-          replies: 0,
-          retweets: 0,
-          likes: 0,
-          dislikes: 0,
-          views: 0,
-        },
-        media: payload?.media ?? [],
-        links: payload?.links ?? [],
-      };
-
-      if (targetForumIds.length) {
-        targetForumIds.forEach((forumId) => {
-          publishForoDraftOpinion({
-            forumId,
-            opinion: createdOpinion,
-            forumOnly: publishOnlyInForum,
-          });
-        });
+    const result = await publishHomeComposerDraft(payload, {
+      createPost,
+      currentUser: CURRENT_USER,
+      publishForoDraftOpinion,
+      publishForoDraftPublication,
+      dispatchForoPublishedEvent: () => {
         window.dispatchEvent(new CustomEvent("foro-content-published"));
-      }
+      },
+    });
 
-      return createdOpinion;
-    }
-
-    const newPost = await createPost(payload);
-
-    if (targetForumIds.length) {
-      targetForumIds.forEach((forumId) => {
-        publishForoDraftPublication({
-          forumId,
-          post: newPost,
-          forumOnly: publishOnlyInForum,
-        });
-      });
-      window.dispatchEvent(new CustomEvent("foro-content-published"));
-    }
-
-    if (!publishOnlyInForum) {
-      setPostCollection((previous) => [newPost, ...previous]);
+    if (result?.shouldAppendToTimeline && result?.createdType === "post" && result?.createdItem) {
+      setPostCollection((previous) => [result.createdItem, ...previous]);
       setTimeReference(Date.now());
     }
 
-    return newPost;
+    return result?.createdItem ?? null;
   }, []);
 
   const {
