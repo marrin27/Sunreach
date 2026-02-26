@@ -17,9 +17,6 @@ import {
   CURRENT_USER,
   HOME_SOURCES,
 } from "./Home.data";
-import {
-  getProfileByHandle,
-} from "../../shared/data/profiles";
 import useHomeController from "./Home.logic";
 
 export default function HomePage({
@@ -72,6 +69,8 @@ export default function HomePage({
     handleEditPost,
     handleToggleSubscription,
     handleOpenSubscriptionsPanel,
+    handleOpenExplore,
+    handleOpenFeaturedSourceProfile,
     handleOpenDiscussionShortcut,
     handleAsideSearchSubmit,
     handleCloseModal,
@@ -209,7 +208,7 @@ export default function HomePage({
                     title="Tendencias del vecindario"
                     titleId="home-trends-title"
                     items={topExploreTrends}
-                    onAction={() => handleNavClick("Explorar")}
+                    onAction={handleOpenExplore}
                   />
 
                   <FeaturedSourcesPanel
@@ -218,10 +217,7 @@ export default function HomePage({
                     items={HOME_SOURCES}
                     headerActionLabel="Ver todas"
                     onHeaderAction={handleOpenSubscriptionsPanel}
-                    onItemClick={(item) => {
-                      const resolvedProfile = getProfileByHandle(item.handle, item);
-                      handleProfileOpen(resolvedProfile ?? item);
-                    }}
+                    onItemClick={handleOpenFeaturedSourceProfile}
                   />
                 </div>
               </aside>

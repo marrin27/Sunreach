@@ -3,7 +3,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FEED_ITEM_TYPE } from "../../components/feeds";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
-import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../shared/hooks/useRememberState";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
 import useComposerState from "../../shared/hooks/useComposerState";
@@ -36,6 +35,10 @@ import {
   publishForoDraftPublication,
 } from "../Foros/Foros.data";
 import { publishHomeComposerDraft } from "./home.publish";
+import {
+  navigateWithHomeSnapshot,
+  openProfileFromHome,
+} from "./Home.navigation";
 
 export default function useHomeController({
   shouldOpenComposer = false,
@@ -136,12 +139,14 @@ export default function useHomeController({
     );
   }, [initialSelectedPostId, setSelectedPostId]);
 
-  const handleProfileOpen = useProfileNavigation({
-    onOpenProfile,
-    rememberState: rememberHomeState,
-    originView: "home",
-    originSection: "Inicio",
-  });
+  const handleProfileOpen = useCallback((profile, navigationState = {}) => {
+    openProfileFromHome({
+      rememberState: rememberHomeState,
+      onOpenProfile,
+      profile,
+      navigationState,
+    });
+  }, [onOpenProfile, rememberHomeState]);
 
   const shouldRenderFullLayout = !renderOnlyComposer;
 
@@ -211,12 +216,15 @@ export default function useHomeController({
       return;
     }
 
-    rememberHomeState();
-    if (label === "Foros") {
-      onNavigateSection?.(label, { initialActiveTab: "mis-foros" });
-      return;
-    }
-    onNavigateSection?.(label);
+    const navigationState =
+      label === "Foros" ? { initialActiveTab: "mis-foros" } : {};
+
+    navigateWithHomeSnapshot({
+      rememberState: rememberHomeState,
+      onNavigate: onNavigateSection,
+      target: label,
+      navigationState,
+    });
   }, [handleProfileOpen, onNavigateSection, rememberHomeState]);
 
   const handleLogout = useCallback(() => {
@@ -227,11 +235,10 @@ export default function useHomeController({
   }, [onLogout]);
 
   const handleAsideSearchSubmit = useCallback((query) => {
-    const snapshot = rememberHomeState();
-    onSubmitGlobalSearch?.(query, {
-      originView: "home",
-      originSection: "Inicio",
-      stateSnapshot: snapshot,
+    navigateWithHomeSnapshot({
+      rememberState: rememberHomeState,
+      onNavigate: onSubmitGlobalSearch,
+      target: query,
     });
   }, [onSubmitGlobalSearch, rememberHomeState]);
 
@@ -307,9 +314,25 @@ export default function useHomeController({
   }, []);
 
   const handleOpenSubscriptionsPanel = useCallback(() => {
-    rememberHomeState();
-    onNavigateSection?.("Siguiendo");
+    navigateWithHomeSnapshot({
+      rememberState: rememberHomeState,
+      onNavigate: onNavigateSection,
+      target: "Siguiendo",
+    });
   }, [onNavigateSection, rememberHomeState]);
+
+  const handleOpenExplore = useCallback(() => {
+    handleNavClick("Explorar");
+  }, [handleNavClick]);
+
+  const handleOpenFeaturedSourceProfile = useCallback((item) => {
+    if (!item) {
+      return;
+    }
+
+    const resolvedProfile = getProfileByHandle(item.handle, item);
+    handleProfileOpen(resolvedProfile ?? item);
+  }, [handleProfileOpen]);
 
   const handleDetailPostUpdate = useCallback((updatedPost) => {
     if (!updatedPost?.id) {
@@ -349,6 +372,8 @@ export default function useHomeController({
     handleEditPost,
     handleToggleSubscription,
     handleOpenSubscriptionsPanel,
+    handleOpenExplore,
+    handleOpenFeaturedSourceProfile,
     handleOpenDiscussionShortcut,
     handleAsideSearchSubmit,
     handleCloseModal,
