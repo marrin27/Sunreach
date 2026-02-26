@@ -1,4 +1,4 @@
-import IconButton from "../../IconButton";
+import IconButton from "../../../IconButton";
 import shellStyles from "./NewsComposerModalShell.module.css";
 import headerStyles from "./NewsComposerHeaderBar.module.css";
 

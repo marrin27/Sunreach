@@ -2,7 +2,7 @@ import {
   useNewsComposerActions,
   useNewsComposerRefs,
   useNewsComposerState,
-} from "../context/NewsComposerContext";
+} from "../../context/NewsComposerContext";
 import styles from "./NewsComposerFooter.module.css";
 import headerStyles from "./NewsComposerHeaderBar.module.css";
 

@@ -1,4 +1,4 @@
-import { useNewsComposerActions, useNewsComposerState } from "../context/NewsComposerContext";
+import { useNewsComposerActions, useNewsComposerState } from "../../context/NewsComposerContext";
 import styles from "./NewsComposerPollOptions.module.css";
 
 export default function NewsComposerPollOptions(props) {

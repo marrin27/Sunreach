@@ -1,10 +1,10 @@
-import TagChip from "../../TagChip";
-import { LIMITS } from "../../../shared/config/constants";
+import TagChip from "../../../TagChip";
+import { LIMITS } from "../../../../shared/config/constants";
 import styles from "./NewsComposerEntryEditor.module.css";
-import NewsComposerFooter from "./NewsComposerFooter";
-import NewsComposerLinkList from "./NewsComposerLinkList";
-import NewsComposerMediaGrid from "./NewsComposerMediaGrid";
-import NewsComposerPollOptions from "./NewsComposerPollOptions";
+import NewsComposerFooter from "../NewsComposerFooter/NewsComposerFooter";
+import NewsComposerLinkList from "../NewsComposerLinkList/NewsComposerLinkList";
+import NewsComposerMediaGrid from "../NewsComposerMediaGrid/NewsComposerMediaGrid";
+import NewsComposerPollOptions from "../NewsComposerPollOptions/NewsComposerPollOptions";
 
 export default function NewsComposerEntryEditor({ state, derived, actions, refs, entryContext }) {
   const { composerDraft, isFocused, composerMode, opinionType, pollOptions, pollDurationDays, pollAllowsMultiple, pollError, isOpinionTypeListOpen, opinionTypeListStyle } =
