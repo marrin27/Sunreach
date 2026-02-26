@@ -4,7 +4,7 @@ import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./Historial.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
-import { FEED_ITEM_TYPE, FeedItemList, PostDetailPanel } from "../../components/Feeds";
+import { FEED_ITEM_TYPE, FeedItemList, PostDetailPanel } from "../../components/feeds";
 import AsideSearch from "../../components/aside/AsideSearch";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/aside/TrendPanel";

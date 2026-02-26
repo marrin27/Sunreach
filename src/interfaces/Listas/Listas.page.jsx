@@ -13,7 +13,7 @@ import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import AsideSearch from "../../components/aside/AsideSearch";
 import { TrendPanel } from "../../components/aside/TrendPanel";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
-import { PostDetailPanel } from "../../components/Feeds";
+import { PostDetailPanel } from "../../components/feeds";
 import ConfirmationDialog from "../../components/uiUtils/ConfirmationDialog";
 import { LISTS_FEATURED_SOURCES } from "./Listas.data";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";

@@ -15,7 +15,7 @@ import AsideSearch from "../../components/aside/AsideSearch";
 import { TrendPanel } from "../../components/aside/TrendPanel";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import TagChip from "../../components/uiUtils/TagChip";
-import { FEED_ITEM_TYPE, FeedItemList, PostDetailPanel } from "../../components/Feeds";
+import { FEED_ITEM_TYPE, FeedItemList, PostDetailPanel } from "../../components/feeds";
 import EntityFilterBar from "../../components/uiUtils/EntityFilterBar";
 import EntityEditorModal from "../../components/modals/EntityEditorModal";
 import editorContentStyles from "../../shared/styles/EntityEditorPatterns.module.css";
