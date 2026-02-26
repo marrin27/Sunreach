@@ -1,5 +1,5 @@
 import styles from "./FeedItemCommentActionButton.module.css";
-import { formatNumber } from "../../../../shared/utils/date";
+import { formatNumber } from "../../../../../shared/utils/date"
 
 export function FeedItemCommentActionButton({
   isActive = false,

@@ -1,11 +1,11 @@
 import partStyles from "./FeedItemBody.module.css";
-import FeedItemActions from "../../actions/FeedItemActionsBar";
-import { buildFeedItemActions } from "../../actions/actionsFactory";
+import FeedItemActions from "../../../actions/FeedItemActionsBar";
+import { buildFeedItemActions } from "../../../actions/actionsFactory";
 import FeedItemMediaGrid from "../FeedItemMediaGrid";
 import FeedItemLinkPreviews from "../FeedItemLinkPreviews";
-import FeedVideoPlayer from "../../media/FeedVideoPlayer";
-import FeedCommunityNote from "../../shared/FeedCommunityNote";
-import { getReputationState } from "../../../../shared/utils/reputation";
+import FeedVideoPlayer from "../../../media/FeedVideoPlayer";
+import FeedCommunityNote from "../../../shared/FeedCommunityNote";
+import { getReputationState } from "../../../../../shared/utils/reputation";
 
 export default function FeedItemBody({
   item,

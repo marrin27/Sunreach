@@ -1,4 +1,4 @@
-import IconButton from "../../../IconButton/IconButton";
+import IconButton from "../../../../IconButton/IconButton";
 import styles from "./FeedDetailHeader.module.css";
 
 export default function FeedDetailHeader({

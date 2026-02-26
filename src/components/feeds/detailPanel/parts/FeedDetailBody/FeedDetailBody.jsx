@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import FeedItemComments from "../../comments/FeedItemComments";
+import FeedItemComments from "../../../comments/FeedItemComments";
 import styles from "./FeedDetailBody.module.css";
 
 export default function FeedDetailBody({

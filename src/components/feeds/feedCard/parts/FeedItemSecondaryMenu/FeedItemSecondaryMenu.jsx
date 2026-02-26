@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
-import { SecondaryOptionsMenu } from "../../../SecondaryOptionsMenu";
-import { buildSecondaryMenuItems } from "../../secondaryMenuOptions";
-import { useFeedback } from "../../../../shared/contexts/FeedbackContext";
+import { SecondaryOptionsMenu } from "../../../../SecondaryOptionsMenu";
+import { buildSecondaryMenuItems } from "../../../secondaryMenuOptions";
+import { useFeedback } from "../../../../../shared/contexts/FeedbackContext";
 
 export default function FeedItemSecondaryMenu({
   type = "post",
