@@ -4,7 +4,7 @@ import {
   useNewsComposerState,
 } from "../../context/NewsComposerContext";
 import styles from "./NewsComposerFooter.module.css";
-import headerStyles from "../NewsComposerHeaderBar/NewsComposerHeaderBar.module.css";
+import sharedStyles from "../../styles/NewsComposerShared.module.css";
 
 export default function NewsComposerFooter(props) {
   const contextState = useNewsComposerState();
@@ -127,7 +127,7 @@ export default function NewsComposerFooter(props) {
             <button
               ref={opinionTypeButtonRef}
               type="button"
-              className={`${headerStyles.composerOpinionTypeButton} ${headerStyles.composerOpinionTypeButtonActive}`.trim()}
+              className={`${sharedStyles.composerOpinionTypeButton} ${sharedStyles.composerOpinionTypeButtonActive}`.trim()}
               onClick={onToggleOpinionTypeList}
               aria-haspopup="listbox"
               aria-expanded={isOpinionTypeListOpen}
@@ -140,7 +140,7 @@ export default function NewsComposerFooter(props) {
               <div
                 role="listbox"
                 ref={opinionTypeListRef}
-                className={headerStyles.composerOpinionTypeList}
+                className={sharedStyles.composerOpinionTypeList}
                 aria-label="Formato de opinión"
                 style={opinionTypeListStyle ?? undefined}
               >
@@ -150,9 +150,9 @@ export default function NewsComposerFooter(props) {
                     type="button"
                     role="option"
                     aria-selected={opt.value === opinionType}
-                    className={`${headerStyles.composerOpinionTypeButton} ${
+                    className={`${sharedStyles.composerOpinionTypeButton} ${
                       opt.value === opinionType
-                        ? headerStyles.composerOpinionTypeButtonActive
+                        ? sharedStyles.composerOpinionTypeButtonActive
                         : ""
                     }`.trim()}
                     onClick={() => onSelectOpinionType(opt.value)}

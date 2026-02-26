@@ -1,4 +1,5 @@
 import styles from "./NewsComposerHeaderBar.module.css";
+import sharedStyles from "../../styles/NewsComposerShared.module.css";
 
 export default function NewsComposerHeaderBar({ state, derived, actions, refs, data }) {
   const { composerMode, isForumListOpen, forumListStyle, selectedForumIds } = state;
@@ -43,7 +44,7 @@ export default function NewsComposerHeaderBar({ state, derived, actions, refs, d
           <button
             ref={forumButtonRef}
             type="button"
-            className={`${styles.composerOpinionTypeButton} ${styles.composerOpinionTypeButtonActive}`.trim()}
+            className={`${sharedStyles.composerOpinionTypeButton} ${sharedStyles.composerOpinionTypeButtonActive}`.trim()}
             onClick={() => setIsForumListOpen((v) => !v)}
             disabled={isForumAudienceLocked}
             aria-disabled={isForumAudienceLocked}
@@ -57,7 +58,7 @@ export default function NewsComposerHeaderBar({ state, derived, actions, refs, d
             <div
               role="listbox"
               ref={forumListRef}
-              className={`${styles.composerOpinionTypeList} ${styles.composerForumList}`.trim()}
+              className={`${sharedStyles.composerOpinionTypeList} ${styles.composerForumList}`.trim()}
               aria-label="A quién va dirigido"
               style={forumListStyle ?? undefined}
             >
@@ -66,8 +67,8 @@ export default function NewsComposerHeaderBar({ state, derived, actions, refs, d
                   type="button"
                   role="option"
                   aria-selected={selectedForumIds.length === 0}
-                  className={`${styles.composerOpinionTypeButton} ${styles.composerForumOption} ${
-                    selectedForumIds.length === 0 ? styles.composerOpinionTypeButtonActive : ""
+                  className={`${sharedStyles.composerOpinionTypeButton} ${styles.composerForumOption} ${
+                    selectedForumIds.length === 0 ? sharedStyles.composerOpinionTypeButtonActive : ""
                   }`.trim()}
                   onClick={() => handleSelectForumTarget("all")}
                 >
@@ -83,8 +84,8 @@ export default function NewsComposerHeaderBar({ state, derived, actions, refs, d
                   type="button"
                   role="option"
                   aria-selected={selectedForumIds[0] === forum.id}
-                  className={`${styles.composerOpinionTypeButton} ${styles.composerForumOption} ${
-                    selectedForumIds[0] === forum.id ? styles.composerOpinionTypeButtonActive : ""
+                  className={`${sharedStyles.composerOpinionTypeButton} ${styles.composerForumOption} ${
+                    selectedForumIds[0] === forum.id ? sharedStyles.composerOpinionTypeButtonActive : ""
                   }`.trim()}
                   onClick={() => handleSelectForumTarget(forum.id)}
                 >

@@ -12,7 +12,7 @@ import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css"
 import styles from "./Profile.module.css";
 import shared from "../../shared/styles/PageScaffold.module.css";
 import { NavigationSidebar } from "../../components/NavigationSidebar";
-import { FeedMediaViewer } from "../../components/Feeds";
+import { FeedMediaViewer } from "../../components/feeds";
 import AsideSearch from "../../components/AsideSearch";
 import TagChip from "../../components/TagChip";
 import IconButton from "../../components/IconButton";
@@ -22,7 +22,7 @@ import EntityEditorModal from "../../components/EntityEditorModal";
 import editorContentStyles from "../../shared/styles/EntityEditorPatterns.module.css";
 import modalStyles from "../../shared/styles/ModalEditor.module.css";
 import { TabsNav } from "../../components/TabsNav";
-import { FEED_ITEM_TYPE, FeedItemList, OpinionDetailPanel, PostCard, PostDetailPanel } from "../../components/Feeds";
+import { FEED_ITEM_TYPE, FeedItemList, OpinionDetailPanel, PostCard, PostDetailPanel } from "../../components/feeds";
 import tagChipStyles from "../../shared/styles/TagList.module.css";
 import ConfirmationDialog from "../../components/ConfirmationDialog";
 import { formatNumber } from "../../shared/utils/date";
@@ -50,7 +50,7 @@ import { usePostInteraction } from "../../shared/contexts/PostInteractionContext
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import useModalState from "../../shared/hooks/useModalState";
-import { buildSecondaryMenuItems } from "../../components/Feeds/secondaryMenuOptions";
+import { buildSecondaryMenuItems } from "../../components/feeds/secondaryMenuOptions";
 
 const MAX_PROFILE_TAGS = LIMITS.profileHighlightTagsMax; // Número máximo de coberturas destacadas permitidas.
 

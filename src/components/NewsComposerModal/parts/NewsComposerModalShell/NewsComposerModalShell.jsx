@@ -1,6 +1,6 @@
 import IconButton from "../../../IconButton";
 import shellStyles from "./NewsComposerModalShell.module.css";
-import headerStyles from "../NewsComposerHeaderBar/NewsComposerHeaderBar.module.css";
+import sharedStyles from "../../styles/NewsComposerShared.module.css";
 
 export default function NewsComposerModalShell({ ariaLabel, title, onClose, children }) {
   return (
@@ -15,10 +15,10 @@ export default function NewsComposerModalShell({ ariaLabel, title, onClose, chil
         }}
       >
         <div className={shellStyles.modalSurface}>
-          <header className={headerStyles.modalHeader}>
-            <span className={headerStyles.composerModalTitle}>{title}</span>
+          <header className={sharedStyles.modalHeader}>
+            <span className={sharedStyles.composerModalTitle}>{title}</span>
             <IconButton
-              className={headerStyles.modalClose}
+              className={sharedStyles.modalClose}
               icon="fa-solid fa-xmark"
               label="Cerrar"
               onClick={onClose}
