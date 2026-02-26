@@ -1,9 +1,9 @@
-import FeedDetailBody from "./FeedDetailBody";
-import FeedDetailConversationHeader from "./FeedDetailConversationHeader";
-import FeedDetailMiniPostSection from "./FeedDetailMiniPostSection";
-import FeedDetailCommentComposer from "./FeedDetailCommentComposer";
-import FeedDetailPrimaryPostBlock from "./FeedDetailPrimaryPostBlock";
-import FeedDetailPagesList from "./FeedDetailPagesList";
+import FeedDetailBody from "../FeedDetailBody";
+import FeedDetailConversationHeader from "../FeedDetailConversationHeader";
+import FeedDetailMiniPostSection from "../FeedDetailMiniPostSection";
+import FeedDetailCommentComposer from "../FeedDetailCommentComposer";
+import FeedDetailPrimaryPostBlock from "../FeedDetailPrimaryPostBlock";
+import FeedDetailPagesList from "../FeedDetailPagesList";
 
 export default function FeedDetailContentComposer({
   scrollRef,
