@@ -22,9 +22,6 @@ export default function NewsComposerEntryEditor({ state, derived, actions, refs,
   } = derived;
   const {
     setIsFocused,
-    setOpinionType,
-    setIsOpinionTypeListOpen,
-    setPollAllowsMultiple,
     updateComposerEntry,
     adjustTextareaHeight,
     handleConfirmTopic,
@@ -35,15 +32,8 @@ export default function NewsComposerEntryEditor({ state, derived, actions, refs,
     handleToggleLinkInput,
     handleOpenCropModal,
     handleRemoveAttachment,
-    handlePollOptionChange,
-    handleRemovePollOption,
-    handlePollDurationChange,
-    handleAddPollOption,
-    handleAddMediaClick,
-    handleFilesSelected,
-    handleAddComposerPage,
   } = actions;
-  const { opinionTypeButtonRef, opinionTypeListRef, fileInputRef, topicInputRef, linkInputRef, composerTextareaRef } = refs;
+  const { topicInputRef, linkInputRef, composerTextareaRef } = refs;
   const { entry, limitedMediaItems } = entryContext;
 
   return (
@@ -183,11 +173,6 @@ export default function NewsComposerEntryEditor({ state, derived, actions, refs,
         pollError={pollError}
         pollDurationDays={pollDurationDays}
         isPollOptionLimitReached={isPollOptionLimitReached}
-        onToggleAllowsMultiple={setPollAllowsMultiple}
-        onPollOptionChange={handlePollOptionChange}
-        onRemovePollOption={handleRemovePollOption}
-        onPollDurationChange={handlePollDurationChange}
-        onAddPollOption={handleAddPollOption}
       />
       <NewsComposerFooter
         shouldRequireAttachments={shouldRequireAttachments}
@@ -198,29 +183,10 @@ export default function NewsComposerEntryEditor({ state, derived, actions, refs,
         opinionTypeOptions={opinionTypeOptions}
         opinionType={opinionType}
         isOpinionTypeListOpen={isOpinionTypeListOpen}
-        opinionTypeButtonRef={opinionTypeButtonRef}
-        opinionTypeListRef={opinionTypeListRef}
         opinionTypeListStyle={opinionTypeListStyle}
         canAddPage={canAddPage}
         canPublish={canPublish}
         isPublishing={composerDraft.isPublishing}
-        onAddMediaClick={handleAddMediaClick}
-        onFileSelect={handleFilesSelected}
-        fileInputRef={fileInputRef}
-        onToggleLinkInput={handleToggleLinkInput}
-        onStartTopicEditing={handleStartTopicEditing}
-        onFocusTopic={(ref) => ref.current?.focus()}
-        topicInputRef={topicInputRef}
-        onToggleOpinionTypeList={() => setIsOpinionTypeListOpen((v) => !v)}
-        onSelectOpinionType={(value) => {
-          setOpinionType(value);
-          setIsOpinionTypeListOpen(false);
-        }}
-        onAddPage={() => {
-          if (canAddPage) {
-            handleAddComposerPage();
-          }
-        }}
       />
     </>
   );

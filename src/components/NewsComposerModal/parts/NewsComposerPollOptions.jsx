@@ -1,18 +1,30 @@
+import { useNewsComposerActions, useNewsComposerState } from "../context/NewsComposerContext";
 import styles from "../NewsComposerModal.module.css";
 
-export default function NewsComposerPollOptions({
-  isPollMode,
-  pollAllowsMultiple,
-  pollOptions,
-  pollError,
-  pollDurationDays,
-  isPollOptionLimitReached,
-  onToggleAllowsMultiple,
-  onPollOptionChange,
-  onRemovePollOption,
-  onPollDurationChange,
-  onAddPollOption,
-}) {
+export default function NewsComposerPollOptions(props) {
+  const contextState = useNewsComposerState();
+  const contextActions = useNewsComposerActions();
+
+  const resolvedState = props.state ?? contextState?.state;
+  const resolvedDerived = props.derived ?? contextState?.derived;
+  const resolvedActions = props.actions ?? contextActions;
+
+  const isPollMode = props.isPollMode ?? resolvedDerived?.isPollMode;
+  const pollAllowsMultiple = props.pollAllowsMultiple ?? resolvedState?.pollAllowsMultiple;
+  const pollOptions = props.pollOptions ?? resolvedState?.pollOptions ?? [];
+  const pollError = props.pollError ?? resolvedState?.pollError;
+  const pollDurationDays = props.pollDurationDays ?? resolvedState?.pollDurationDays;
+  const isPollOptionLimitReached =
+    props.isPollOptionLimitReached ?? resolvedDerived?.isPollOptionLimitReached;
+
+  const onToggleAllowsMultiple =
+    props.onToggleAllowsMultiple ?? resolvedActions?.setPollAllowsMultiple;
+  const onPollOptionChange = props.onPollOptionChange ?? resolvedActions?.handlePollOptionChange;
+  const onRemovePollOption = props.onRemovePollOption ?? resolvedActions?.handleRemovePollOption;
+  const onPollDurationChange =
+    props.onPollDurationChange ?? resolvedActions?.handlePollDurationChange;
+  const onAddPollOption = props.onAddPollOption ?? resolvedActions?.handleAddPollOption;
+
   if (!isPollMode) {
     return null;
   }
@@ -24,7 +36,7 @@ export default function NewsComposerPollOptions({
           <input
             type="checkbox"
             checked={pollAllowsMultiple}
-            onChange={(event) => onToggleAllowsMultiple(event.target.checked)}
+            onChange={(event) => onToggleAllowsMultiple?.(event.target.checked)}
           />
           <span>{"Respuesta múltiple"}</span>
         </label>
@@ -35,13 +47,13 @@ export default function NewsComposerPollOptions({
               className={styles.composerPollInput}
               placeholder={`Opción ${index + 1}`}
               value={option}
-              onChange={(event) => onPollOptionChange(index, event.target.value)}
+              onChange={(event) => onPollOptionChange?.(index, event.target.value)}
             />
             {pollOptions.length > 2 ? (
               <button
                 type="button"
                 className={styles.composerPollRemove}
-                onClick={() => onRemovePollOption(index)}
+                onClick={() => onRemovePollOption?.(index)}
                 aria-label="Eliminar opción"
               >
                 <i className="fa-solid fa-xmark" aria-hidden="true"></i>
@@ -65,7 +77,7 @@ export default function NewsComposerPollOptions({
             min={1}
             max={7}
             value={pollDurationDays}
-            onChange={(event) => onPollDurationChange(event.target.value)}
+            onChange={(event) => onPollDurationChange?.(event.target.value)}
           />
         </label>
         <button

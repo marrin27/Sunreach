@@ -1,31 +1,64 @@
+import {
+  useNewsComposerActions,
+  useNewsComposerRefs,
+  useNewsComposerState,
+} from "../context/NewsComposerContext";
 import styles from "../NewsComposerModal.module.css";
 
-export default function NewsComposerFooter({
-  shouldRequireAttachments,
-  activeEntry,
-  topicButtonTitle,
-  composerMode,
-  activeOpinionType,
-  opinionTypeOptions,
-  opinionType,
-  isOpinionTypeListOpen,
-  opinionTypeButtonRef,
-  opinionTypeListRef,
-  opinionTypeListStyle,
-  canAddPage,
-  canPublish,
-  isPublishing,
-  onAddMediaClick,
-  onFileSelect,
-  fileInputRef,
-  onToggleLinkInput,
-  onStartTopicEditing,
-  onFocusTopic,
-  topicInputRef,
-  onToggleOpinionTypeList,
-  onSelectOpinionType,
-  onAddPage,
-}) {
+export default function NewsComposerFooter(props) {
+  const contextState = useNewsComposerState();
+  const contextActions = useNewsComposerActions();
+  const contextRefs = useNewsComposerRefs();
+
+  const resolvedState = props.state ?? contextState?.state;
+  const resolvedDerived = props.derived ?? contextState?.derived;
+  const resolvedActions = props.actions ?? contextActions;
+  const resolvedRefs = props.refs ?? contextRefs;
+
+  const shouldRequireAttachments =
+    props.shouldRequireAttachments ?? resolvedDerived?.shouldRequireAttachments;
+  const activeEntry = props.activeEntry ?? resolvedDerived?.activeEntry;
+  const topicButtonTitle = props.topicButtonTitle ?? resolvedDerived?.topicButtonTitle;
+  const composerMode = props.composerMode ?? resolvedState?.composerMode;
+  const activeOpinionType = props.activeOpinionType ?? resolvedDerived?.activeOpinionType;
+  const opinionTypeOptions = props.opinionTypeOptions ?? resolvedDerived?.opinionTypeOptions ?? [];
+  const opinionType = props.opinionType ?? resolvedState?.opinionType;
+  const isOpinionTypeListOpen = props.isOpinionTypeListOpen ?? resolvedState?.isOpinionTypeListOpen;
+  const opinionTypeListStyle = props.opinionTypeListStyle ?? resolvedState?.opinionTypeListStyle;
+  const canAddPage = props.canAddPage ?? resolvedDerived?.canAddPage;
+  const canPublish = props.canPublish ?? resolvedDerived?.canPublish;
+  const isPublishing = props.isPublishing ?? resolvedState?.composerDraft?.isPublishing;
+
+  const opinionTypeButtonRef = props.opinionTypeButtonRef ?? resolvedRefs?.opinionTypeButtonRef;
+  const opinionTypeListRef = props.opinionTypeListRef ?? resolvedRefs?.opinionTypeListRef;
+  const fileInputRef = props.fileInputRef ?? resolvedRefs?.fileInputRef;
+  const topicInputRef = props.topicInputRef ?? resolvedRefs?.topicInputRef;
+
+  const onAddMediaClick = props.onAddMediaClick ?? resolvedActions?.handleAddMediaClick;
+  const onFileSelect = props.onFileSelect ?? resolvedActions?.handleFilesSelected;
+  const onToggleLinkInput = props.onToggleLinkInput ?? resolvedActions?.handleToggleLinkInput;
+  const onStartTopicEditing = props.onStartTopicEditing ?? resolvedActions?.handleStartTopicEditing;
+  const onToggleOpinionTypeList =
+    props.onToggleOpinionTypeList ?? (() => resolvedActions?.setIsOpinionTypeListOpen?.((v) => !v));
+  const onSelectOpinionType =
+    props.onSelectOpinionType ??
+    ((value) => {
+      resolvedActions?.setOpinionType?.(value);
+      resolvedActions?.setIsOpinionTypeListOpen?.(false);
+    });
+  const onAddPage =
+    props.onAddPage ??
+    (() => {
+      if (canAddPage) {
+        resolvedActions?.handleAddComposerPage?.();
+      }
+    });
+  const onFocusTopic = props.onFocusTopic ?? ((ref) => ref?.current?.focus());
+
+  if (!activeEntry || !resolvedState || !resolvedDerived || !resolvedActions || !resolvedRefs) {
+    return null;
+  }
+
   return (
     <div className={`${styles.composerFooter} ${styles.composerEntryFooter}`.trim()}>
       <div className={styles.composerToolbar}>
