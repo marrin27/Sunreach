@@ -1,4 +1,4 @@
-import styles from "../NewsComposerModal.module.css";
+import styles from "./NewsComposerMediaGrid.module.css";
 
 export default function NewsComposerMediaGrid({
   items,

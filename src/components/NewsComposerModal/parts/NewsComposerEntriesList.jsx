@@ -1,5 +1,5 @@
 import { LIMITS } from "../../../shared/config/constants";
-import styles from "../NewsComposerModal.module.css";
+import styles from "./NewsComposerEntriesList.module.css";
 import NewsComposerEntryEditor from "./NewsComposerEntryEditor";
 import NewsComposerLinkList from "./NewsComposerLinkList";
 import NewsComposerMediaGrid from "./NewsComposerMediaGrid";

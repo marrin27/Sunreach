@@ -1,4 +1,4 @@
-import styles from "../NewsComposerModal.module.css";
+import styles from "./NewsComposerLinkList.module.css";
 
 export default function NewsComposerLinkList({ links, onRemove, canEdit = false }) {
   if (!links.length) {
