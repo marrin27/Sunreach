@@ -11,7 +11,7 @@ import layoutStyles from "../../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./SearchResults.module.css";
 import { searchResultDataset, searchResultTabs } from "./SearchResults.data";
-import { FEED_ITEM_TYPE, FeedItemList, PostDetailPanel } from "../../../components/feeds";
+import { FEED_ITEM_TYPE, FeedItemList, PostDetailPanel } from "../../../components/Feeds";
 import { NavigationSidebar } from "../../../components/NavigationSidebar";
 import { TabsNav } from "../../../components/TabsNav";
 import IconButton from "../../../components/IconButton";
