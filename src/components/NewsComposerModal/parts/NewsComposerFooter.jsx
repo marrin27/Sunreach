@@ -3,7 +3,8 @@ import {
   useNewsComposerRefs,
   useNewsComposerState,
 } from "../context/NewsComposerContext";
-import styles from "../NewsComposerModal.module.css";
+import styles from "./NewsComposerFooter.module.css";
+import headerStyles from "./NewsComposerHeaderBar.module.css";
 
 export default function NewsComposerFooter(props) {
   const contextState = useNewsComposerState();
@@ -126,7 +127,7 @@ export default function NewsComposerFooter(props) {
             <button
               ref={opinionTypeButtonRef}
               type="button"
-              className={`${styles.composerOpinionTypeButton} ${styles.composerOpinionTypeButtonActive}`.trim()}
+              className={`${headerStyles.composerOpinionTypeButton} ${headerStyles.composerOpinionTypeButtonActive}`.trim()}
               onClick={onToggleOpinionTypeList}
               aria-haspopup="listbox"
               aria-expanded={isOpinionTypeListOpen}
@@ -139,7 +140,7 @@ export default function NewsComposerFooter(props) {
               <div
                 role="listbox"
                 ref={opinionTypeListRef}
-                className={styles.composerOpinionTypeList}
+                className={headerStyles.composerOpinionTypeList}
                 aria-label="Formato de opinión"
                 style={opinionTypeListStyle ?? undefined}
               >
@@ -149,9 +150,9 @@ export default function NewsComposerFooter(props) {
                     type="button"
                     role="option"
                     aria-selected={opt.value === opinionType}
-                    className={`${styles.composerOpinionTypeButton} ${
+                    className={`${headerStyles.composerOpinionTypeButton} ${
                       opt.value === opinionType
-                        ? styles.composerOpinionTypeButtonActive
+                        ? headerStyles.composerOpinionTypeButtonActive
                         : ""
                     }`.trim()}
                     onClick={() => onSelectOpinionType(opt.value)}

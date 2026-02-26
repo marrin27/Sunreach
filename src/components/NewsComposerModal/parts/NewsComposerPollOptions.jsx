@@ -1,5 +1,5 @@
 import { useNewsComposerActions, useNewsComposerState } from "../context/NewsComposerContext";
-import styles from "../NewsComposerModal.module.css";
+import styles from "./NewsComposerPollOptions.module.css";
 
 export default function NewsComposerPollOptions(props) {
   const contextState = useNewsComposerState();

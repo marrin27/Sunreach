@@ -1,6 +1,6 @@
 import TagChip from "../../TagChip";
 import { LIMITS } from "../../../shared/config/constants";
-import styles from "../NewsComposerModal.module.css";
+import styles from "./NewsComposerEntryEditor.module.css";
 import NewsComposerFooter from "./NewsComposerFooter";
 import NewsComposerLinkList from "./NewsComposerLinkList";
 import NewsComposerMediaGrid from "./NewsComposerMediaGrid";
