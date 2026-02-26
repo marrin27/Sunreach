@@ -1,9 +1,11 @@
-import FeedItemActions from "../../actions/FeedItemActionsBar";
+import FeedItemActions from "../../../actions/FeedItemActionsBar";
 import { buildFeedItemActions } from "../../../actions/actionsFactory";
-import FeedVideoPlayer from "../../media/FeedVideoPlayer";
-import FeedItemLinkPreviews from "../../../../feedCard/parts/FeedItemLinkPreviews";
+import FeedVideoPlayer from "../../../media/FeedVideoPlayer";
+import FeedItemLinkPreviews from "../../../feedCard/parts/FeedItemLinkPreviews";
+
+//feedCard/parts/FeedItemLinkPreviews";
 import FeedItemSecondaryMenu from "../../../feedCard/parts/FeedItemSecondaryMenu";
-import { formatAbsoluteTime, formatRelativeTime } from "../../../../../../shared/utils/date";
+import { formatAbsoluteTime, formatRelativeTime } from "../../../../../shared/utils/date";
 import { getProfileByHandle } from "../../../../../shared/data/profiles";
 import { getReputationState } from "../../../../../shared/utils/reputation";
 import PostStatusLabel from "../../../shared/PostStatusLabel";
