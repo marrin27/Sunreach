@@ -1,4 +1,4 @@
-import { TabsNav } from "../../../components/menus/TabsNav";
+import { TabsNav } from "../../../../components/menus/TabsNav";
 import styles from "./SearchResultsHeader.module.css";
 
 export default function SearchResultsHeader({

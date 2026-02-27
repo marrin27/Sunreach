@@ -1,4 +1,4 @@
-import { FEED_ITEM_TYPE, FeedItemList } from "../../../components/feeds";
+import { FEED_ITEM_TYPE, FeedItemList } from "../../../../components/feeds";
 import styles from "./PostsResultsList.module.css";
 
 export default function PostsResultsList({

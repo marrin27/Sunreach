@@ -40,9 +40,9 @@ import { PostProfileProvider } from "../../../shared/contexts/PostProfileContext
 import useQueryHydration from "../../../shared/hooks/useQueryHydration";
 import useViewNavigationActions from "../../../shared/hooks/useViewNavigationActions";
 import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
-import SearchResultsHeader from "./SearchResultsHeader";
-import PeopleResultsList from "./PeopleResultsList";
-import PostsResultsList from "./PostsResultsList";
+import SearchResultsHeader from "./SearchResultsHeader/SearchResultsHeader";
+import PeopleResultsList from "./PeopleResultsList/PeopleResultsList";
+import PostsResultsList from "./PostsResultsList/PostsResultsList";
 
 /**
  * Vista dedicada a mostrar resultados ficticios de búsqueda dentro de Explorar.
