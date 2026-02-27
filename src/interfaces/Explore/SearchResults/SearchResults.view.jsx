@@ -6,7 +6,7 @@ import {
   useState,
 } from "react";
 
-import exploreStyles from "../Explore.module.css";
+import exploreSharedStyles from "../shared/ExploreShared.module.css";
 import layoutStyles from "../../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./SearchResults.module.css";
@@ -300,19 +300,19 @@ export default function SearchResultsView() {
       }}
     >
       <PostProfileProvider onOpenProfile={handleProfileOpen}>
-      <div className={`${layoutStyles.page} ${exploreStyles.explorePage}`}>
-      <div className={`${layoutStyles.layout} ${exploreStyles.exploreLayout}`}>
+      <div className={`${layoutStyles.page} ${exploreSharedStyles.explorePage}`}>
+      <div className={`${layoutStyles.layout} ${exploreSharedStyles.exploreLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
         />
 
         <div
           ref={contentRegionRef}
-          className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${exploreStyles.contentArea}`.trim()}
+          className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${exploreSharedStyles.contentArea}`.trim()}
         >
           <div className={threeColumnStyles.threeColumnMain}>
             <section
-              className={`${exploreStyles.exploreFeed} ${styles.searchResults}`.trim()}
+              className={`${exploreSharedStyles.exploreFeed} ${styles.searchResults}`.trim()}
               aria-label="Resultados de búsqueda"
             >
 <div
@@ -342,16 +342,16 @@ export default function SearchResultsView() {
           maxLength={LIMITS.searchMaxLength}
           filterAriaLabel="Abrir filtros de búsqueda"
           classNames={{
-            searchRow: exploreStyles.searchRow,
+            searchRow: exploreSharedStyles.searchRow,
             searchRowSearchResults: styles.searchHeader,
             backButton: styles.backButton,
-            filterButton: exploreStyles.filterButton,
-            search: exploreStyles.search,
-            searchField: exploreStyles.searchField,
-            searchInput: exploreStyles.searchInput,
-            searchInputCommandMode: exploreStyles.searchInputCommandMode,
-            searchValueOverlay: exploreStyles.searchValueOverlay,
-            searchCommandToken: exploreStyles.searchCommandToken,
+            filterButton: exploreSharedStyles.filterButton,
+            search: exploreSharedStyles.search,
+            searchField: exploreSharedStyles.searchField,
+            searchInput: exploreSharedStyles.searchInput,
+            searchInputCommandMode: exploreSharedStyles.searchInputCommandMode,
+            searchValueOverlay: exploreSharedStyles.searchValueOverlay,
+            searchCommandToken: exploreSharedStyles.searchCommandToken,
           }}
         />
       </div>
@@ -393,7 +393,7 @@ export default function SearchResultsView() {
 
           <aside
             ref={asideRef}
-            className={`${threeColumnStyles.threeColumnAside} ${exploreStyles.rightRail}`.trim()}
+            className={`${threeColumnStyles.threeColumnAside} ${exploreSharedStyles.rightRail}`.trim()}
             aria-label="foro"
           >
             <div
