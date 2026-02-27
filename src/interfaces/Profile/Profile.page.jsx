@@ -1,10 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
@@ -16,20 +10,14 @@ import AsideSearch from "../../components/aside/AsideSearch";
 import TagChip from "../../components/uiUtils/TagChip";
 import IconButton from "../../components/uiUtils/IconButton";
 import ProfileActionGroup from "../../components/ProfileActionGroup";
-import { TabsNav } from "../../components/menus/TabsNav";
-import { FEED_ITEM_TYPE, FeedItemList, OpinionDetailPanel, PostCard, PostDetailPanel } from "../../components/feeds";
 import tagChipStyles from "../../shared/styles/TagList.module.css";
 import ConfirmationDialog from "../../components/uiUtils/ConfirmationDialog";
 import { formatNumber } from "../../shared/utils/date";
-import { getLinkLabel } from "../../shared/utils/links";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
-import { useUserLists } from "../../shared/contexts/UserListsContext";
 import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
 import { OpinionProfileProvider } from "../../shared/contexts/OpinionProfileContext";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
-import { LISTS_OVERVIEW } from "../../shared/data/lists";
-import { getOpinionsByProfileHandle } from "../../shared/data/opinions";
 import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
@@ -38,18 +26,15 @@ import {
 import { useFollowState } from "../../shared/hooks/useFollowState";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useRememberState from "../../shared/hooks/useRememberState";
-import useDetailSelection from "../../shared/hooks/useDetailSelection";
-import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import useModalState from "../../shared/hooks/useModalState";
 import { buildSecondaryMenuItems } from "../../components/feeds/secondaryMenuOptions";
 import useProfileController from "./Profile.logic";
 import {
   ProfileAsideRail,
-  ProfileFeedSection,
   ProfileHeader,
   ProfileEditorModal,
-  ProfileTabsSection,
+  ProfileTimeline,
 } from "./parts";
 
 export default function ProfilePage({
@@ -57,8 +42,6 @@ export default function ProfilePage({
   profileHandle,
   fallbackProfile,
   initialScrollTop = 0,
-  initialSelectedPostId = null,
-  initialSelectedOpinionId = null,
   initialActiveTab = "posts",
   onRememberState,
 }) {
@@ -66,28 +49,12 @@ export default function ProfilePage({
   // posición cuando se regresa desde otra vista.
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
-  const didHydrateSelectedPostRef = useRef(false);
-  const didHydrateSelectedOpinionRef = useRef(false);
-  // Identificador de la publicación cuyo detalle se está consultando dentro del perfil.
-  const {
-    selectedId: selectedPostId,
-    setSelectedId: setSelectedPostId,
-    detailConversationMode,
-    openDetail,
-    openDiscussion,
-    closeDetail,
-  } = useDetailSelection({ initialSelectedId: initialSelectedPostId });
-  const [selectedOpinionId, setSelectedOpinionId] = useState(initialSelectedOpinionId);
-  const { registerInteractionHandlers } = usePostInteraction();
   const [activeTab, setActiveTab] = useState(initialActiveTab);
   const {
     preset: profileMediaViewer,
     openModal: openProfileMediaViewerModal,
     closeModal: closeProfileMediaViewerModal,
   } = useModalState();
-  // Determina si se ha abierto el panel de detalle para condicionar los efectos
-  // del scroll y ocultar el timeline cuando la conversación toma el control.
-  const isDetailOpen = selectedPostId != null || selectedOpinionId != null;
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
 
@@ -117,13 +84,6 @@ export default function ProfilePage({
   }, []);
 
 
-  useEffect(() => {
-    // Reset hydration flags when the profile handle changes. Scroll state is
-    // gestionado por `useScrollRestore`.
-    didHydrateSelectedPostRef.current = false;
-    didHydrateSelectedOpinionRef.current = false;
-  }, [normalizedHandle]);
-
   const prevHandleRef = useRef(normalizedHandle);
 
   useEffect(() => {
@@ -136,13 +96,12 @@ export default function ProfilePage({
 
   // Scroll persistence and restoration (shared hook)
   const {
-    latestScrollTopRef,
     didRememberRef,
     rememberState,
   } = useScrollRestore({
     scrollContainerRef,
     initialScrollTop,
-    isDetailOpen,
+    isDetailOpen: false,
     restoreKey: normalizedHandle,
   });
 
@@ -153,15 +112,11 @@ export default function ProfilePage({
     [normalizedHandle, fallbackProfile]
   );
 
-  const { lists: savedLists, saveList, removeList } = useUserLists();
   const { showFeedback } = useFeedback();
 
   // Valores derivados que se reutilizan en etiquetas accesibles y para
   // restaurar preferencias originales del perfil cuando cambia la vista.
   const profileDisplayName = profile?.displayName ?? "este perfil";
-  const normalizedProfileHandle = normalizedHandle?.toLowerCase();
-  const isOwnProfile =
-    normalizedProfileHandle === CURRENT_PROFILE_HANDLE.toLowerCase();
   const profileInitialFollowing = profile?.isFollowing ?? false;
   const profileNotificationsEnabled = profile?.notificationsEnabled ?? false;
   const handleOpenProfileMediaViewer = useCallback((type) => {
@@ -305,8 +260,6 @@ export default function ProfilePage({
     didRememberRef,
     onRememberState,
     getBasePayload: () => ({
-      selectedPostId,
-      selectedOpinionId,
       activeTab,
     }),
   });
@@ -317,53 +270,10 @@ export default function ProfilePage({
     persist: rememberProfileState,
   });
 
-  useEffect(() => {
-    if (didHydrateSelectedPostRef.current) {
-      return;
-    }
-
-    if (initialSelectedPostId == null) {
-      return;
-    }
-
-    setSelectedPostId((current) =>
-      current == null ? initialSelectedPostId : current
-    );
-    didHydrateSelectedPostRef.current = true;
-  }, [initialSelectedPostId, setSelectedPostId]);
-
-  useEffect(() => {
-    if (didHydrateSelectedOpinionRef.current) {
-      return;
-    }
-
-    if (initialSelectedOpinionId == null) {
-      return;
-    }
-
-    setSelectedOpinionId((current) =>
-      current == null ? initialSelectedOpinionId : current
-    );
-    didHydrateSelectedOpinionRef.current = true;
-  }, [initialSelectedOpinionId]);
-
-  useEffect(() => {
-    if (activeTab !== "posts" && selectedPostId != null) {
-      closeDetail();
-    }
-  }, [activeTab, closeDetail, selectedPostId]);
-
-  useEffect(() => {
-    if (activeTab !== "opiniones" && selectedOpinionId != null) {
-      setSelectedOpinionId(null);
-    }
-  }, [activeTab, selectedOpinionId]);
-
   const {
     onLogout,
     onCloseProfile,
     isProfileNavActive,
-    onRequestAddNews,
     handleProfileOpen,
     handleNavigate,
     handleAddNews,
@@ -384,308 +294,9 @@ export default function ProfilePage({
     onCloseProfile?.();
   }, [rememberProfileState, didRememberRef, onCloseProfile]);
 
-  // Abre el panel de detalle reutilizando la experiencia compartida de publicaciones.
-  const handleSelectPost = useCallback(
-    (post) => {
-      if (!post) {
-        return;
-      }
-
-      const node = scrollContainerRef.current;
-      const currentScroll = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
-      rememberProfileState({ scrollTop: currentScroll });
-      openDetail(post.id ?? null);
-    },
-    [latestScrollTopRef, openDetail, rememberProfileState]
-  );
-
-  const handleSelectOpinion = useCallback(
-    (opinion) => {
-      if (!opinion) {
-        return;
-      }
-
-      const node = scrollContainerRef.current;
-      const currentScroll = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
-      rememberProfileState({ scrollTop: currentScroll, selectedOpinionId: opinion.id ?? null });
-      setSelectedOpinionId(opinion.id ?? null);
-    },
-    [latestScrollTopRef, rememberProfileState]
-  );
-
-  const handleOpenDiscussionShortcut = useCallback(
-    (post) => {
-      if (!post) {
-        return;
-      }
-
-      const node = scrollContainerRef.current;
-      const currentScroll = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
-      rememberProfileState({ scrollTop: currentScroll });
-      openDiscussion(post.id ?? null);
-    },
-    [latestScrollTopRef, openDiscussion, rememberProfileState]
-  );
-
-  const handleEditPost = useCallback(
-    (post) => {
-      if (!post) {
-        return;
-      }
-
-      const node = scrollContainerRef.current;
-      const currentScroll = node?.scrollTop ?? latestScrollTopRef.current ?? 0;
-      const snapshot = rememberProfileState({ scrollTop: currentScroll });
-      didRememberRef.current = true;
-      onRequestAddNews?.({
-        originView: `profile:${normalizedHandle}`,
-        originSection: "Perfil",
-        stateSnapshot: snapshot,
-        originProfileHandle: normalizedHandle,
-        originProfileFallback: profile ?? fallbackProfile ?? null,
-        presetPost: post,
-      });
-    },
-    [didRememberRef, fallbackProfile, latestScrollTopRef, normalizedHandle, onRequestAddNews, profile, rememberProfileState]
-  );
-
-  const savedListIds = useMemo(
-    () => new Set(savedLists.map((list) => list.id)),
-    [savedLists]
-  );
-
-  const profileLists = useMemo(() => {
-    if (isOwnProfile) {
-      return savedLists.filter((list) => list.createdBy?.isCurrentUser);
-    }
-
-    if (!normalizedProfileHandle) {
-      return [];
-    }
-
-    return LISTS_OVERVIEW.filter(
-      (list) =>
-        list.visibility === "public" &&
-        list.createdBy?.handle?.toLowerCase() === normalizedProfileHandle
-    );
-  }, [isOwnProfile, normalizedProfileHandle, savedLists]);
-
-  const profileOpinions = useMemo(() => {
-    if (!normalizedProfileHandle) {
-      return [];
-    }
-
-    return getOpinionsByProfileHandle(normalizedProfileHandle);
-  }, [normalizedProfileHandle]);
-
-  // Cierra el panel de detalle y devuelve la vista al timeline original. El
-  // reposicionamiento del scroll se delega en los efectos que vigilan el estado
-  // recordado para evitar saltos mientras el detalle está montado.
-  const handleClosePostDetail = useCallback(() => {
-    closeDetail();
-  }, [closeDetail]);
-
-  useEffect(() => {
-    return registerInteractionHandlers({
-      openPostDetail: (post, options = {}) => {
-        if (!post?.id) return;
-        handleSelectPost(post);
-      },
-      openOpinionDetail: (opinion) => {
-        if (!opinion?.id) return;
-        handleSelectOpinion(opinion);
-      },
-    });
-  }, [handleSelectOpinion, handleSelectPost, registerInteractionHandlers]);
-
-  const handleCloseOpinionDetail = useCallback(() => {
-    setSelectedOpinionId(null);
-    rememberProfileState({ selectedOpinionId: null });
-  }, [rememberProfileState]);
-
-  const handleTabChange = useCallback(
-    (tabId) => {
-      if (tabId === activeTab) {
-        return;
-      }
-      setSelectedPostId(null);
-      setSelectedOpinionId(null);
-      closeDetail();
-      setActiveTab(tabId);
-      rememberProfileState({
-        activeTab: tabId,
-        selectedPostId: null,
-        selectedOpinionId: null,
-      });
-    },
-    [activeTab, closeDetail, rememberProfileState, setSelectedPostId]
-  );
-
-  const handleToggleSaveList = useCallback(
-    (event, list) => {
-      event?.stopPropagation();
-      if (!list?.id) {
-        return;
-      }
-
-      if (savedListIds.has(list.id)) {
-        removeList(list.id);
-        showFeedback({
-          message: `Lista "${list.name}" quitada de guardadas`,
-        });
-        return;
-      }
-
-      saveList(list);
-      showFeedback({
-        message: `Lista "${list.name}" guardada`,
-      });
-    },
-    [removeList, saveList, savedListIds, showFeedback]
-  );
-
-  const renderListPreview = (list) => {
-    const previewPost = list.posts?.[0] ?? null;
-    const previewText = previewPost?.text ?? "";
-    const previewLineClamp = Math.min(
-      14,
-      Math.max(3, Math.ceil(previewText.length / 70))
-    );
-    const canShowMediaPreview = Boolean(
-      (previewPost?.media || previewPost?.video || previewPost?.links?.length) &&
-        previewText.length < 650
-    );
-    const postCountLabel = `${list.posts?.length ?? 0} noticias`;
-    const isSaved = savedListIds.has(list.id);
-
-    return (
-      <article key={list.id} className={styles.listEntry}>
-        <button
-          type="button"
-          className={styles.listEntryButton}
-          aria-label={`Abrir la lista ${list.name}`}
-        >
-          <div className={styles.listEntryContent}>
-            <div className={styles.listHeader}>
-              <div className={styles.listInfo}>
-                <h3 className={styles.listTitle}>{list.name}</h3>
-                <p className={styles.listMeta}>{postCountLabel}</p>
-              </div>
-              {!isOwnProfile ? (
-                <div className={styles.listHeaderActions}>
-                  <button
-                    type="button"
-                    className={styles.listEntryMenuButton}
-                    aria-label={isSaved ? "Quitar lista de guardadas" : "Guardar lista"}
-                    onClick={(event) => handleToggleSaveList(event, list)}
-                  >
-                    <i
-                      className={`${
-                        isSaved ? "fa-solid" : "fa-regular"
-                      } fa-bookmark`}
-                    ></i>
-                  </button>
-                </div>
-              ) : null}
-            </div>
-            <div className={styles.previewFrame}>
-              {previewPost ? (
-                <>
-                  <div className={styles.previewHeadline}>
-                    <span className={styles.previewSource}>{previewPost.displayName}</span>
-                    <span className={styles.previewHandle}>{previewPost.handle}</span>
-                  </div>
-                  <p
-                    className={styles.previewExcerpt}
-                    style={{
-                      WebkitLineClamp: previewLineClamp,
-                    }}
-                  >
-                    {previewPost.text}
-                  </p>
-                  {canShowMediaPreview && (
-                    <div className={styles.previewMedia} aria-hidden>
-                      {previewPost.media && (
-                        <div
-                          className={styles.previewImage}
-                          style={{ backgroundImage: `url(${previewPost.media})` }}
-                        />
-                      )}
-                      {previewPost.video && (
-                        <div className={styles.previewVideoPlaceholder}>
-                          <i className="fa-solid fa-video"></i>
-                          <span>Video</span>
-                        </div>
-                      )}
-                      {Array.isArray(previewPost.links) && previewPost.links.length > 0 && (
-                        <div className={styles.previewLinks}>
-                          {previewPost.links.slice(0, 2).map((link) => {
-                            const label = getLinkLabel(link);
-                            return label ? (
-                              <span key={label} className={styles.previewLinkItem}>
-                                {label}
-                              </span>
-                            ) : null;
-                          })}
-                        </div>
-                      )}
-                    </div>
-                  )}
-                  <span className={styles.previewHint}>Abrir lista completa</span>
-                </>
-              ) : (
-                <span className={styles.previewEmpty}>Aún no hay publicaciones guardadas</span>
-              )}
-            </div>
-          </div>
-        </button>
-      </article>
-    );
-  };
-
-  const timelineEntries = useMemo(
-    () => profile?.timeline ?? [],
-    [profile?.timeline]
-  );
-  // Resolvemos la publicación abierta comparando contra toda la cronología disponible.
-  const selectedPost = useMemo(() => {
-    if (selectedPostId == null) {
-      return null;
-    }
-
-    return timelineEntries.find((entry) => entry.id === selectedPostId) ?? null;
-  }, [selectedPostId, timelineEntries]);
-
-  const selectedOpinion = useMemo(() => {
-    if (!selectedOpinionId) {
-      return null;
-    }
-
-    return profileOpinions.find((entry) => entry.id === selectedOpinionId) ?? null;
-  }, [profileOpinions, selectedOpinionId]);
-
-  // Si se elimina una publicación del timeline mientras está abierta, cerramos el panel.
-  useEffect(() => {
-    if (!selectedPostId) {
-      return;
-    }
-
-    const stillExists = timelineEntries.some((entry) => entry.id === selectedPostId);
-    if (!stillExists) {
-      setSelectedPostId(null);
-    }
-  }, [selectedPostId, setSelectedPostId, timelineEntries]);
-
-  useEffect(() => {
-    if (!selectedOpinionId) {
-      return;
-    }
-
-    const stillExists = profileOpinions.some((entry) => entry.id === selectedOpinionId);
-    if (!stillExists) {
-      setSelectedOpinionId(null);
-    }
-  }, [profileOpinions, selectedOpinionId]);
+  const handleTimelineTabChange = useCallback((tabId) => {
+    setActiveTab(tabId);
+  }, []);
 
   // Etiquetas temáticas asociadas al perfil. Se utilizan para conectar Siguiendo
   // con la ficha detallada sin perder consistencia narrativa.
@@ -753,30 +364,7 @@ export default function ProfilePage({
              * barras anidadas.
              */}
             <section className={styles.profileFeed} aria-label={`Perfil de ${profile.displayName}`}>
-              {/*
-               * Cuando se abre una publicación sustituimos todo el panel por el
-               * detalle para replicar la experiencia existente en Inicio y otras
-               * vistas, manteniendo la consistencia en la lectura de comentarios.
-               */}
-              {selectedPost && activeTab === "posts" ? (
-                <PostDetailPanel
-                  className={styles.timelineDetail}
-                  post={selectedPost}
-                  onBack={handleClosePostDetail}
-                  backButtonAriaLabel="Volver al perfil"
-                  onEditPost={handleEditPost}
-                  visibilityRootRef={scrollContainerRef}
-                  initialConversationMode={detailConversationMode}
-                  autoFocusComposer={detailConversationMode === "discursion"}
-                />
-              ) : selectedOpinion && activeTab === "opiniones" ? (
-                <OpinionDetailPanel
-                  opinion={selectedOpinion}
-                  onBack={handleCloseOpinionDetail}
-                  visibilityRootRef={scrollContainerRef}
-                />
-              ) : (
-                <div className={shared.scrollArea}>
+              <div className={shared.scrollArea}>
                   <ProfileHeader>
                   <header className={styles.profileHeaderBar}>
                     {showProfileBackButton && (
@@ -1000,98 +588,13 @@ export default function ProfilePage({
                     </div>
                   </header>
                 </ProfileHeader>
-                <ProfileTabsSection>
-                  <TabsNav
-                    ariaLabel="Secciones del perfil"
-                    variant="menu-panel"
-                    tabs={[
-                      {
-                        id: "posts",
-                        label: "Noticias",
-                        ariaControls: "profile-panel-posts",
-                      },
-                      {
-                        id: "opiniones",
-                        label: "Opiniones",
-                        ariaControls: "profile-panel-opiniones",
-                      },
-                      {
-                        id: "listas",
-                        label: "Listas",
-                        ariaControls: "profile-panel-listas",
-                      },
-                    ]}
-                    activeTab={activeTab}
-                    onTabChange={(tabId) => handleTabChange(tabId)}
-                  />
-                </ProfileTabsSection>
-                <ProfileFeedSection>
-                  <div className={styles.timelineSection}>
-                    {activeTab === "posts" ? (
-                      <section
-                        id="profile-panel-posts"
-                        role="tabpanel"
-                        tabIndex={0}
-                        aria-label="Publicaciones del perfil"
-                      >
-                        {timelineEntries.length > 0 ? (
-                          timelineEntries.map((entry) => (
-                            <PostCard
-                              key={entry.id}
-                              post={entry}
-                              onOpenDiscussion={handleOpenDiscussionShortcut}
-                              onEditPost={handleEditPost}
-                            />
-                          ))
-                        ) : (
-                          <div className={styles.emptyMessage}>
-                            Aún no hay actividad pública para mostrar.
-                          </div>
-                        )}
-                      </section>
-                    ) : activeTab === "opiniones" ? (
-                      <section
-                        id="profile-panel-opiniones"
-                        role="tabpanel"
-                        tabIndex={0}
-                        aria-label="Opiniones del perfil"
-                      >
-                        {profileOpinions.length > 0 ? (
-                          <FeedItemList
-                            type={FEED_ITEM_TYPE.opinion}
-                            items={profileOpinions}
-                            onSelect={handleSelectOpinion}
-                          />
-                        ) : (
-                          <div className={styles.emptyMessage}>
-                            Aún no hay actividad pública para mostrar.
-                          </div>
-                        )}
-                      </section>
-                    ) : (
-                      <section
-                        id="profile-panel-listas"
-                        role="tabpanel"
-                        tabIndex={0}
-                        aria-label="Listas del perfil"
-                      >
-                        {profileLists.length > 0 ? (
-                          <div className={styles.profileListsOverview}>
-                            <div className={styles.profileListsGrid}>
-                              {profileLists.map((list) => renderListPreview(list))}
-                            </div>
-                          </div>
-                        ) : (
-                          <div className={styles.emptyMessage}>
-                            Aún no hay listas públicas para mostrar.
-                          </div>
-                        )}
-                      </section>
-                    )}
-                  </div>
-                </ProfileFeedSection>
+                <ProfileTimeline
+                  activeTab={activeTab}
+                  onTabChange={handleTimelineTabChange}
+                  onRememberState={rememberProfileState}
+                  profile={profile}
+                />
                 </div>
-              )}
             </section>
           </div>
 
