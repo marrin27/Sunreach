@@ -16,13 +16,6 @@
   min-width: 0;
 }
 
-.resultsNav {
-  display: flex;
-  gap: 24px;
-  margin-left: auto;
-  align-self: flex-start;
-}
-
 .resultsTitle {
   font-size: 1.1rem;
   font-weight: 700;

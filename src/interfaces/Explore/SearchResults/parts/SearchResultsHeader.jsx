@@ -1,4 +1,4 @@
-import { TabsNav } from "../../../components/menus/TabsNav";
+import SearchResultsNav from "./SearchResultsNav";
 import styles from "./SearchResultsHeader.module.css";
 
 export default function SearchResultsHeader({
@@ -16,9 +16,7 @@ export default function SearchResultsHeader({
         </p>
       </div>
 
-      <TabsNav
-        ariaLabel="Filtrar resultados"
-        className={styles.resultsNav}
+      <SearchResultsNav
         tabs={tabs}
         activeTab={activeTab}
         onTabChange={onTabChange}

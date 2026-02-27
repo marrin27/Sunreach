@@ -1,0 +1,7 @@
+.emptyState {
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--muted-text);
+  border: 1px dashed rgba(15, 23, 42, 0.12);
+  border-radius: 18px;
+}

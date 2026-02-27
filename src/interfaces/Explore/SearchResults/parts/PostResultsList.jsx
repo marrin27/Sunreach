@@ -1,7 +1,7 @@
-import { FEED_ITEM_TYPE, FeedItemList } from "../../../components/feeds";
-import styles from "./PostsResultsList.module.css";
+import { FEED_ITEM_TYPE, FeedItemList } from "../../../../components/feeds";
+import styles from "./PostResultsList.module.css";
 
-export default function PostsResultsList({
+export default function PostResultsList({
   posts,
   onOpenDiscussion,
   onEditPost,

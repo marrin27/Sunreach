@@ -45,17 +45,7 @@
   padding: 0 0 32px;
 }
 
-.emptyState {
-  padding: 48px 24px;
-  text-align: center;
-  color: var(--muted-text);
-  border: 1px dashed rgba(15, 23, 42, 0.12);
-  border-radius: 18px;
-}
 
-.resultsDetail {
-  margin-top: 16px;
-}
 
 .resultsDetailPanel {
   flex: 1;

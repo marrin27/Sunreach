@@ -40,9 +40,12 @@ import { PostProfileProvider } from "../../../shared/contexts/PostProfileContext
 import useQueryHydration from "../../../shared/hooks/useQueryHydration";
 import useViewNavigationActions from "../../../shared/hooks/useViewNavigationActions";
 import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
-import SearchResultsHeader from "./SearchResultsHeader";
-import PeopleResultsList from "./PeopleResultsList";
-import PostsResultsList from "./PostsResultsList";
+import {
+  EmptyState,
+  PeopleResultsList,
+  PostResultsList,
+  SearchResultsHeader,
+} from "./parts";
 
 /**
  * Vista dedicada a mostrar resultados ficticios de búsqueda dentro de Explorar.
@@ -372,18 +375,14 @@ export default function SearchResultsView() {
         ) : null}
 
         {activeSections.showPostsSection ? (
-          <PostsResultsList
+          <PostResultsList
             posts={activeResultSet.posts}
             onOpenDiscussion={handleOpenDiscussionShortcut}
             onEditPost={handleEditPost}
           />
         ) : null}
 
-        {activeSections.isEmpty ? (
-          <p className={styles.emptyState}>
-            No hay resultados disponibles en esta pestaña todavía.
-          </p>
-        ) : null}
+        {activeSections.isEmpty ? <EmptyState /> : null}
       </div>
     </>
   )}
