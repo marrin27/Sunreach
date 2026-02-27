@@ -3,6 +3,7 @@ import { useMemo, useRef } from "react";
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./Explore.module.css";
+import sharedStyles from "./shared/ExploreShared.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import { TabsNav } from "../../components/menus/TabsNav";
@@ -238,18 +239,18 @@ export default function ExplorePage({
         onLogout: handleLogout,
       }}
     >
-      <div className={`${layoutStyles.page} ${styles.explorePage}`}>
-      <div className={`${layoutStyles.layout} ${styles.exploreLayout}`}>
+      <div className={`${layoutStyles.page} ${sharedStyles.explorePage}`}>
+      <div className={`${layoutStyles.layout} ${sharedStyles.exploreLayout}`}>
         <NavigationSidebar
           className={layoutStyles.sidebarRail}
         />
 
         <div
           ref={scrollContainerRef}
-          className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
+          className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${sharedStyles.contentArea}`.trim()}
         >
           <div className={threeColumnStyles.threeColumnMain}>
-            <section className={styles.exploreFeed} aria-label="Descubrimiento">
+            <section className={sharedStyles.exploreFeed} aria-label="Descubrimiento">
               <div className={styles.scrollArea}>
                 <div className={styles.stickyRegion}>
                   <ExploreSearchBar
@@ -267,14 +268,14 @@ export default function ExplorePage({
                     maxLength={limitSearchMaxLength}
                     filterAriaLabel="Abrir filtros de exploración"
                     classNames={{
-                      searchRow: styles.searchRow,
-                      filterButton: styles.filterButton,
-                      search: styles.search,
-                      searchField: styles.searchField,
-                      searchInput: styles.searchInput,
-                      searchInputCommandMode: styles.searchInputCommandMode,
-                      searchValueOverlay: styles.searchValueOverlay,
-                      searchCommandToken: styles.searchCommandToken,
+                      searchRow: sharedStyles.searchRow,
+                      filterButton: sharedStyles.filterButton,
+                      search: sharedStyles.search,
+                      searchField: sharedStyles.searchField,
+                      searchInput: sharedStyles.searchInput,
+                      searchInputCommandMode: sharedStyles.searchInputCommandMode,
+                      searchValueOverlay: sharedStyles.searchValueOverlay,
+                      searchCommandToken: sharedStyles.searchCommandToken,
                       searchSuggestions: styles.searchSuggestions,
                       suggestionItem: styles.suggestionItem,
                       suggestionItemActive: styles.suggestionItemActive,
@@ -397,7 +398,7 @@ export default function ExplorePage({
 
           <aside
             ref={asideRef}
-            className={`${threeColumnStyles.threeColumnAside} ${styles.rightRail}`.trim()}
+            className={`${threeColumnStyles.threeColumnAside} ${sharedStyles.rightRail}`.trim()}
             aria-label="foro"
           >
             <div

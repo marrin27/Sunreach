@@ -1,0 +1,156 @@
+.exploreLayout {
+  --layout-gap: 16px;
+}
+
+.explorePage {
+  overflow-x: hidden;
+}
+
+.contentArea {
+  --three-column-gap: 16px;
+  --three-column-main-gap: 24px;
+  --three-column-aside-gap: 24px;
+  min-height: 0;
+}
+
+.exploreFeed {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  max-width: 840px;
+  width: 100%;
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-top: none;
+  border-bottom: none;
+  border-radius: 0;
+  background-color: #ffffff;
+  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
+  --sticky-header-offset: 0px;
+  --explore-header-height: 76px;
+}
+
+.searchRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-color);
+  position: relative;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background-color: rgba(15, 23, 42, 0.06);
+  color: var(--muted-text);
+  min-width: 0;
+  flex: 1;
+  max-width: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.searchField {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.searchInput {
+  border: none;
+  background: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.searchInput:focus {
+  outline: none;
+}
+
+.searchInputCommandMode {
+  color: transparent;
+  caret-color: #0f172a;
+}
+
+.searchValueOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  color: inherit;
+  pointer-events: none;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.searchCommandToken {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.search:focus-within {
+  background-color: #ffffff;
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.filterButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background-color: rgba(15, 23, 42, 0.08);
+  color: var(--secondary-color);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.filterButton:hover,
+.filterButton:focus-visible {
+  background-color: #ffffff;
+  border: 1px solid #2563eb;
+  outline: none;
+}
+
+.rightRail {
+  --three-column-aside-gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .contentArea {
+    padding: 0 16px 48px;
+    --three-column-gap-mobile: 16px;
+  }
+
+  .exploreFeed {
+    border-radius: 28px;
+  }
+
+  .searchRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .contentArea {
+    padding: 0 12px 40px;
+  }
+}
