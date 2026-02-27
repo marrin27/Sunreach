@@ -1,0 +1,14 @@
+.avatarEditorWrapper {
+  position: absolute;
+  left: 2rem;
+  bottom: -2.25rem;
+}
+
+.modalAvatarContainer {
+  width: 5.5rem;
+  height: 5.5rem;
+}
+
+.coverTagEditor {
+  margin-top: 0.25rem;
+}

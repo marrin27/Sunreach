@@ -16,10 +16,6 @@ import AsideSearch from "../../components/aside/AsideSearch";
 import TagChip from "../../components/uiUtils/TagChip";
 import IconButton from "../../components/uiUtils/IconButton";
 import ProfileActionGroup from "../../components/ProfileActionGroup";
-import { MediaCropModal } from "../../components/modals/MediaCropModal";
-import EntityEditorModal from "../../components/modals/EntityEditorModal";
-import editorContentStyles from "../../shared/styles/EntityEditorPatterns.module.css";
-import modalStyles from "../../shared/styles/ModalEditor.module.css";
 import { TabsNav } from "../../components/menus/TabsNav";
 import { FEED_ITEM_TYPE, FeedItemList, OpinionDetailPanel, PostCard, PostDetailPanel } from "../../components/feeds";
 import tagChipStyles from "../../shared/styles/TagList.module.css";
@@ -39,7 +35,6 @@ import {
   getProfileByHandle,
   normalizeProfileHandle,
 } from "../../shared/data/profiles";
-import { LIMITS } from "../../shared/config/constants";
 import { useFollowState } from "../../shared/hooks/useFollowState";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useRememberState from "../../shared/hooks/useRememberState";
@@ -51,59 +46,11 @@ import { buildSecondaryMenuItems } from "../../components/feeds/secondaryMenuOpt
 import useProfileController from "./Profile.logic";
 import {
   ProfileAsideRail,
-  ProfileEditModalContent,
   ProfileFeedSection,
   ProfileHeader,
+  ProfileEditorModal,
   ProfileTabsSection,
 } from "./parts";
-
-const MAX_PROFILE_TAGS = LIMITS.profileHighlightTagsMax; // Número máximo de coberturas destacadas permitidas.
-
-const AVATAR_CROP_OPTIONS = [
-  {
-    id: "square",
-    label: "Recorte cuadrado (1:1)",
-    aspectLabel: "1 / 1",
-    ratio: 1,
-  },
-];
-
-const COVER_CROP_OPTIONS = [
-  {
-    id: "banner",
-    label: "Recorte horizontal (3:1)",
-    aspectLabel: "3 / 1",
-    ratio: 3,
-  },
-];
-
-
-// Genera una fotografía editable del perfil incluyendo campos derivados para
-// previsualizar y subir imágenes desde el selector de archivos.
-const buildEditableProfileSnapshot = (sourceProfile) => {
-  const baseProfile = sourceProfile ?? {};
-
-  return {
-    ...baseProfile,
-    displayName: baseProfile.displayName ?? "",
-    bio: baseProfile.bio ?? "",
-    location: baseProfile.location ?? "",
-    website: baseProfile.website ?? "",
-    email: baseProfile.email ?? "",
-    avatarCrop: baseProfile.avatarCrop ?? null,
-    coverCrop: baseProfile.coverCrop ?? null,
-    highlights: Array.isArray(baseProfile.highlights) ? [...baseProfile.highlights] : [],
-    // Las coberturas destacadas se copian para evitar mutar el perfil original
-    // cuando el usuario interactúa con el modal de edición.
-    tags: Array.isArray(baseProfile.tags) ? [...baseProfile.tags] : [],
-    avatarUrl: baseProfile.avatarUrl ?? null,
-    coverImage: baseProfile.coverImage ?? null,
-    avatarPreview: baseProfile.avatarUrl ?? null,
-    coverPreview: baseProfile.coverImage ?? null,
-    avatarFile: null,
-    coverFile: null,
-  };
-};
 
 export default function ProfilePage({
   showProfileBackButton = false,
@@ -133,11 +80,6 @@ export default function ProfilePage({
   const [selectedOpinionId, setSelectedOpinionId] = useState(initialSelectedOpinionId);
   const { registerInteractionHandlers } = usePostInteraction();
   const [activeTab, setActiveTab] = useState(initialActiveTab);
-  const {
-    preset: profileCropModal,
-    openModal: openProfileCropModalState,
-    closeModal: closeProfileCropModalState,
-  } = useModalState();
   const {
     preset: profileMediaViewer,
     openModal: openProfileMediaViewerModal,
@@ -303,28 +245,6 @@ export default function ProfilePage({
   // Evita divisiones por 0 en CSS (Firefox) cuando el valor es 0.
   const reputationPercent = `${Math.round(reputationFrac * 100)}%`;
 
-  // Control del modal de edición.
-  const {
-    isOpen: isEditModalOpen,
-    openModal: openEditModal,
-    closeModal: closeEditModal,
-  } = useModalState();
-  // Estado local que mantiene una copia editable del perfil incluyendo las
-  // previsualizaciones de las imágenes seleccionadas desde disco.
-  const [editableProfile, setEditableProfile] = useState(() =>
-    buildEditableProfileSnapshot(profile)
-  );
-  // Gestiona qué cobertura se está editando y su valor provisional para
-  // replicar la experiencia del compositor de noticias.
-  const [editingTagIndex, setEditingTagIndex] = useState(null);
-  const [tagDraft, setTagDraft] = useState("");
-  const [tagInitialValue, setTagInitialValue] = useState("");
-
-  const currentCoverTags = editableProfile.tags ?? [];
-  const canAddMoreCoverTags = currentCoverTags.length < MAX_PROFILE_TAGS;
-  const canAddMoreHighlights =
-    (editableProfile.highlights ?? []).length < LIMITS.profileHighlightsMax;
-
   // Seguimiento y notificaciones: migrado a hook reutilizable
   const {
     isFollowing,
@@ -359,361 +279,24 @@ export default function ProfilePage({
     setIsReputationDialogOpen(false);
   }, []);
 
+  // Control del modal de edición.
+  const {
+    isOpen: isEditModalOpen,
+    openModal: openEditModal,
+    closeModal: closeEditModal,
+  } = useModalState();
 
-  // Referencias ocultas a los inputs file para emular el comportamiento de
-  // Twitter/X al pulsar sobre la cámara.
-  const avatarFileInputRef = useRef(null);
-  const coverFileInputRef = useRef(null);
-  const coverTagInputRef = useRef(null);
-  // Derivamos las previsualizaciones actuales para que el modal siempre
-  // refleje la misma imagen que se muestra en la cabecera pública del perfil.
-  const currentCoverPreview = editableProfile.coverPreview ?? profile.coverImage ?? null;
-  const currentAvatarPreview = editableProfile.avatarPreview ?? profile.avatarUrl ?? null;
-
-  // Abre el modal con la info actual
   const handleOpenEditModal = useCallback(() => {
-    const snapshot = buildEditableProfileSnapshot(profile);
-    snapshot.coverPreview = profile?.coverImage ?? null;
-    snapshot.avatarPreview = profile?.avatarUrl ?? null;
-    setEditableProfile(snapshot);
-    setEditingTagIndex(null);
-    setTagDraft("");
-    setTagInitialValue("");
     openEditModal();
-  }, [openEditModal, profile]);
+  }, [openEditModal]);
 
-
-  // Cierra el modal
   const handleCloseEditModal = useCallback(() => {
     closeEditModal();
-    setEditingTagIndex(null);
-    setTagDraft("");
-    setTagInitialValue("");
   }, [closeEditModal]);
 
-  // Guarda los cambios (de momento solo localmente)
-  const handleSaveProfileChanges = useCallback(() => {
-    // Normalizamos los datos del formulario eliminando espacios y registros vacíos.
-    const sanitizedHighlights = Array.isArray(editableProfile.highlights)
-      ? editableProfile.highlights.map((highlight) => highlight.trim()).filter(Boolean)
-      : [];
-    const sanitizedTags = Array.isArray(editableProfile.tags)
-      ? editableProfile.tags.map((tag) => tag.trim()).filter(Boolean)
-      : [];
-    const { avatarPreview, coverPreview, avatarFile, coverFile, ...profileFields } = editableProfile;
-    const updatedProfile = {
-      ...profile,
-      ...profileFields,
-      avatarUrl: avatarPreview ?? null,
-      coverImage: coverPreview ?? profile.coverImage ?? null,
-      highlights: sanitizedHighlights,
-      tags: sanitizedTags,
-    };
-
-    // Aquí podrías enviar datos al backend en el futuro.
+  const handleSaveProfileChanges = useCallback((updatedProfile) => {
     Object.assign(profile, updatedProfile);
-    // Actualizamos la instantánea editable con los datos consolidados.
-    setEditableProfile(
-      buildEditableProfileSnapshot({
-        ...updatedProfile,
-        highlights: sanitizedHighlights,
-        tags: sanitizedTags,
-      })
-    );
-    closeEditModal();
-  }, [closeEditModal, editableProfile, profile]);
-
-  // Permite modificar un reconocimiento concreto manteniendo la inmutabilidad del estado.
-  const handleHighlightChange = useCallback((index, value) => {
-    setEditableProfile((currentProfile) => {
-      const nextHighlights = Array.isArray(currentProfile.highlights)
-        ? [...currentProfile.highlights]
-        : [];
-      nextHighlights[index] = value;
-      return { ...currentProfile, highlights: nextHighlights };
-    });
-  }, []);
-
-  // Agrega un nuevo reconocimiento vacío para que el usuario pueda completarlo.
-  const handleAddHighlight = useCallback(() => {
-    setEditableProfile((currentProfile) => {
-      const nextHighlights = currentProfile.highlights ?? [];
-      if (nextHighlights.length >= LIMITS.profileHighlightsMax) {
-        return currentProfile;
-      }
-
-      return {
-        ...currentProfile,
-        highlights: [...nextHighlights, ""],
-      };
-    });
-  }, []);
-
-  // Elimina un reconocimiento específico según su posición en la lista.
-  const handleRemoveHighlight = useCallback((index) => {
-    setEditableProfile((currentProfile) => {
-      const nextHighlights = (currentProfile.highlights ?? []).filter(
-        (_, highlightIndex) => highlightIndex !== index
-      );
-      return { ...currentProfile, highlights: nextHighlights };
-    });
-  }, []);
-
-  // Alta, edición y eliminación de coberturas destacadas replicando el patrón
-  // del compositor de la portada y respetando el máximo permitido.
-  // del compositor de la portada y respetando el máximo permitido.
-  const handleAddCoverTag = useCallback(() => {
-    const nextIndex = editableProfile.tags?.length ?? 0;
-    if (nextIndex >= MAX_PROFILE_TAGS) {
-      return;
-    }
-    if (nextIndex >= MAX_PROFILE_TAGS) {
-      return;
-    }
-    setEditableProfile((currentProfile) => ({
-      ...currentProfile,
-      tags: [...(currentProfile.tags ?? []), ""],
-    }));
-    setEditingTagIndex(nextIndex);
-    setTagDraft("");
-    setTagInitialValue("");
-  }, [editableProfile.tags]);
-
-  const handleStartEditingCoverTag = useCallback(
-    (index) => {
-      const currentTags = editableProfile.tags ?? [];
-      if (index < 0 || index >= currentTags.length) {
-        return;
-      }
-      setEditingTagIndex(index);
-      setTagDraft(currentTags[index] ?? "");
-      setTagInitialValue(currentTags[index] ?? "");
-    },
-    [editableProfile.tags]
-  );
-
-  const handleConfirmCoverTag = useCallback(() => {
-    if (editingTagIndex == null) {
-      return;
-    }
-    const trimmed = tagDraft.trim();
-    if (!trimmed) {
-      return;
-    }
-    setEditableProfile((currentProfile) => {
-      const nextTags = [...(currentProfile.tags ?? [])];
-      if (editingTagIndex < 0 || editingTagIndex >= nextTags.length) {
-        return currentProfile;
-      }
-      nextTags[editingTagIndex] = trimmed;
-      return { ...currentProfile, tags: nextTags };
-    });
-    setEditingTagIndex(null);
-    setTagDraft("");
-    setTagInitialValue("");
-  }, [editingTagIndex, tagDraft]);
-
-  const handleCancelCoverTagEditing = useCallback(() => {
-    if (editingTagIndex == null) {
-      return;
-    }
-    const originalValue = tagInitialValue ?? "";
-    if (!originalValue.trim()) {
-      setEditableProfile((currentProfile) => ({
-        ...currentProfile,
-        tags: (currentProfile.tags ?? []).filter(
-          (_, tagIndex) => tagIndex !== editingTagIndex
-        ),
-      }));
-    } else {
-      setEditableProfile((currentProfile) => {
-        const nextTags = [...(currentProfile.tags ?? [])];
-        if (editingTagIndex < 0 || editingTagIndex >= nextTags.length) {
-          return currentProfile;
-        }
-        nextTags[editingTagIndex] = originalValue;
-        return { ...currentProfile, tags: nextTags };
-      });
-    }
-    setEditingTagIndex(null);
-    setTagDraft("");
-    setTagInitialValue("");
-  }, [editingTagIndex, tagInitialValue]);
-
-  const handleRemoveCoverTag = useCallback((index) => {
-    setEditableProfile((currentProfile) => ({
-      ...currentProfile,
-      tags: (currentProfile.tags ?? []).filter((_, tagIndex) => tagIndex !== index),
-    }));
-    setEditingTagIndex((currentIndex) => {
-      if (currentIndex == null) {
-        return null;
-      }
-      if (currentIndex === index) {
-        setTagDraft("");
-        setTagInitialValue("");
-        return null;
-      }
-      return currentIndex > index ? currentIndex - 1 : currentIndex;
-    });
-  }, []);
-
-  // Dispara el selector nativo para actualizar el avatar.
-  const handleRequestAvatarFile = useCallback(() => {
-    avatarFileInputRef.current?.click();
-  }, []);
-
-  // Dispara el selector nativo para actualizar el banner.
-  const handleRequestCoverFile = useCallback(() => {
-    coverFileInputRef.current?.click();
-  }, []);
-
-  const handleOpenProfileCropModal = useCallback((type, previewUrl, name, file) => {
-    const aspectOptions = type === "avatar" ? AVATAR_CROP_OPTIONS : COVER_CROP_OPTIONS;
-    const autoOption = aspectOptions[0] ?? null;
-    const selectionShape = type === "avatar" ? "circle" : "rect";
-
-    openProfileCropModalState({
-      type,
-      previewUrl,
-      name,
-      file,
-      aspectOptions,
-      autoOption,
-      selectionShape,
-      initialCrop: null,
-    });
-  }, [openProfileCropModalState]);
-
-  // Procesa la imagen seleccionada para el avatar generando una vista previa inmediata.
-  const handleAvatarFileChange = useCallback((event) => {
-    const inputNode = event.target;
-    const file = inputNode?.files?.[0] ?? null;
-
-    if (!file) {
-      return;
-    }
-
-    if (!file.type.startsWith("image/")) {
-      inputNode.value = "";
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result !== "string") {
-        return;
-      }
-
-      handleOpenProfileCropModal("avatar", reader.result, file.name, file);
-    };
-    reader.readAsDataURL(file);
-    // Reseteamos el input para permitir volver a elegir el mismo archivo más adelante.
-    inputNode.value = "";
-  }, [handleOpenProfileCropModal]);
-
-  // Procesa la imagen seleccionada para el banner y sincroniza la previsualización.
-  const handleCoverFileChange = useCallback((event) => {
-    const inputNode = event.target;
-    const file = inputNode?.files?.[0] ?? null;
-
-    if (!file) {
-      return;
-    }
-
-    if (!file.type.startsWith("image/")) {
-      inputNode.value = "";
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result !== "string") {
-        return;
-      }
-
-      handleOpenProfileCropModal("cover", reader.result, file.name, file);
-    };
-    reader.readAsDataURL(file);
-    // Reseteamos el input para permitir volver a elegir el mismo archivo más adelante.
-    inputNode.value = "";
-  }, [handleOpenProfileCropModal]);
-
-  const handleCloseProfileCropModal = useCallback(() => {
-    closeProfileCropModalState();
-  }, [closeProfileCropModalState]);
-
-  const handleConfirmProfileCrop = useCallback(
-    (nextCrop) => {
-      if (!profileCropModal?.type || !nextCrop) {
-        return;
-      }
-
-      setEditableProfile((currentProfile) => ({
-        ...currentProfile,
-        avatarPreview:
-          profileCropModal.type === "avatar"
-            ? profileCropModal.previewUrl
-            : currentProfile.avatarPreview,
-        avatarFile:
-          profileCropModal.type === "avatar" ? profileCropModal.file : currentProfile.avatarFile,
-        avatarCrop:
-          profileCropModal.type === "avatar" ? { ...nextCrop } : currentProfile.avatarCrop,
-        coverPreview:
-          profileCropModal.type === "cover"
-            ? profileCropModal.previewUrl
-            : currentProfile.coverPreview,
-        coverFile:
-          profileCropModal.type === "cover" ? profileCropModal.file : currentProfile.coverFile,
-        coverCrop:
-          profileCropModal.type === "cover" ? { ...nextCrop } : currentProfile.coverCrop,
-      }));
-      closeProfileCropModalState();
-    },
-    [closeProfileCropModalState, profileCropModal]
-  );
-
-  // Cuando el perfil base cambia y el modal está cerrado sincronizamos la
-  // instantánea editable para evitar datos obsoletos.
-  useEffect(() => {
-    if (!isEditModalOpen) {
-      setEditableProfile(buildEditableProfileSnapshot(profile));
-    }
-  }, [profile, isEditModalOpen]);
-
-  // Asegura que al abrir el modal siempre se precarguen las imágenes actuales
-  // del perfil aunque la instantánea editable todavía no tenga previsualización.
-  useEffect(() => {
-    if (!isEditModalOpen) {
-      return;
-    }
-
-    setEditableProfile((currentProfile) => ({
-      ...currentProfile,
-      coverPreview: currentProfile.coverPreview ?? profile?.coverImage ?? null,
-      avatarPreview: currentProfile.avatarPreview ?? profile?.avatarUrl ?? null,
-    }));
-  }, [isEditModalOpen, profile]);
-  
-
-  // Focaliza automáticamente el input de la cobertura en edición y limpia el
-  // estado si la etiqueta desaparece (por ejemplo, al cancelarla).
-  useEffect(() => {
-    if (editingTagIndex != null) {
-      coverTagInputRef.current?.focus();
-    }
-  }, [editingTagIndex]);
-
-  useEffect(() => {
-    const totalTags = editableProfile.tags?.length ?? 0;
-    if (editingTagIndex != null && editingTagIndex >= totalTags) {
-      setEditingTagIndex(null);
-      setTagDraft("");
-      setTagInitialValue("");
-    }
-  }, [editableProfile.tags, editingTagIndex]);
-
-  
+  }, [profile]);
 
   // Guarda la posición actual para que la app pueda restaurarla al volver desde
   // otra sección o desde un perfil distinto.
@@ -1597,293 +1180,15 @@ export default function ProfilePage({
             </div>
           </aside>
           </ProfileAsideRail>
-          {isEditModalOpen && (
-            <EntityEditorModal
-              isOpen={isEditModalOpen}
-              title="Editar perfil"
-              titleId="edit-profile-title"
-              onRequestClose={handleCloseEditModal}
-              onSave={handleSaveProfileChanges}
-              saveLabel="Guardar cambios"
-              closeConfirmTitle="Descartar cambios"
-              closeConfirmDescription="Si cierras ahora, se perderán los cambios del perfil. ¿Quieres continuar?"
-            >
-              <ProfileEditModalContent>
-                  {/*
-                   * Editor de medios situado al inicio para replicar la jerarquía de Twitter/X
-                   * donde la personalización del banner y el avatar es la primera acción visible.
-                   */}
-                  <section
-                    className={`${editorContentStyles.mediaEditor} ${editorContentStyles.mediaEditorFullBleed}`.trim()}
-                    aria-label="Personaliza las imágenes principales de tu perfil"
-                  >
-                    <div className={editorContentStyles.mediaPreviewStage}>
-                      {/*
-                       * Contenedor del banner que reutiliza la estructura del hero principal
-                       * para mantener la misma proporción y solapado del avatar.
-                       */}
-                      <div
-                        className={editorContentStyles.mediaCoverContainer}
-                        data-has-image={currentCoverPreview ? "true" : "false"}
-                      >
-                        <div className={editorContentStyles.modalCoverWrapper}>
-                          {currentCoverPreview ? (
-                            <img
-                              src={currentCoverPreview}
-                              alt="Previsualización del banner"
-                              className={editorContentStyles.modalCoverImage}
-                              style={buildCropImageStyle(editableProfile.coverCrop)}
-                            />
-                          ) : null}
-                          <button
-                            type="button"
-                            className={editorContentStyles.coverActionButton}
-                            onClick={handleRequestCoverFile}
-                            aria-label="Cambiar banner"
-                          >
-                            <span className={editorContentStyles.coverCameraBadge} aria-hidden="true">
-                              <i className="fa-solid fa-camera"></i>
-                            </span>
-                          </button>
-                        </div>
-                        <input
-                          ref={coverFileInputRef}
-                          type="file"
-                          accept="image/*"
-                          className={editorContentStyles.hiddenFileInput}
-                          onChange={handleCoverFileChange}
-                        />
-                      </div>
-
-                      {/*
-                       * Zona del avatar situada sobre el banner, utilizando el mismo estilo del
-                       * perfil público y añadiendo la acción de cámara para sustituir la imagen.
-                       */}
-                      <div
-                        className={styles.avatarEditorWrapper}
-                        data-has-image={currentAvatarPreview ? "true" : "false"}
-                      >
-                        <div
-                          className={`${styles.avatarContainer} ${styles.modalAvatarContainer}`.trim()}
-                        >
-                          {currentAvatarPreview ? (
-                            <img
-                              src={currentAvatarPreview}
-                              alt="Previsualización del avatar"
-                              className={styles.avatarImage}
-                              style={buildCropImageStyle(editableProfile.avatarCrop)}
-                            />
-                          ) : (
-                            <div className={styles.avatarInitials} aria-hidden="true">
-                              <i className="fa-solid fa-camera"></i>
-                            </div>
-                          )}
-                        </div>
-                         <button
-                          type="button"
-                          className={editorContentStyles.avatarActionButton}
-                          onClick={handleRequestAvatarFile}
-                          aria-label="Cambiar avatar"
-                        >
-                          <span className={editorContentStyles.avatarCameraBadge} aria-hidden="true">
-                            <i className="fa-solid fa-camera"></i>
-                          </span>
-                        </button>
-                        <input
-                          ref={avatarFileInputRef}
-                          type="file"
-                          accept="image/*"
-                          className={editorContentStyles.hiddenFileInput}
-                          onChange={handleAvatarFileChange}
-                        />
-                      </div>
-                    </div>
-                  </section>
-
-                  {/* Campos de texto que completan la ficha editable del perfil. */}
-                  <label
-                    className={`${modalStyles.modalField} ${editorContentStyles.afterMediaEditorField}`.trim()}
-                  >
-                    <span>Nombre</span>
-                    <input
-                      type="text"
-                      value={editableProfile.displayName}
-                      maxLength={LIMITS.profileNameMaxLength}
-                      onChange={(e) =>
-                        setEditableProfile({ ...editableProfile, displayName: e.target.value })
-                      }
-                    />
-                  </label>
-
-                  <label className={modalStyles.modalField}>
-                    <span>Biografía</span>
-                    <textarea
-                      value={editableProfile.bio}
-                      maxLength={LIMITS.profileBioMaxLength}
-                      onChange={(e) =>
-                        setEditableProfile({ ...editableProfile, bio: e.target.value })
-                      }
-                    />
-                  </label>
-
-                  <label className={modalStyles.modalField}>
-                    <span>Ubicación</span>
-                    <input
-                      type="text"
-                      value={editableProfile.location}
-                      maxLength={LIMITS.profileLocationMaxLength}
-                      onChange={(e) =>
-                        setEditableProfile({ ...editableProfile, location: e.target.value })
-                      }
-                    />
-                  </label>
-
-                  <label className={modalStyles.modalField}>
-                    <span>Sitio web</span>
-                    <input
-                      type="text"
-                      value={editableProfile.website}
-                      onChange={(e) =>
-                        setEditableProfile({ ...editableProfile, website: e.target.value })
-                      }
-                    />
-                  </label>
-
-                  <label className={modalStyles.modalField}>
-                    <span>Correo</span>
-                    <input
-                      type="email"
-                      value={editableProfile.email}
-                      onChange={(e) =>
-                        setEditableProfile({ ...editableProfile, email: e.target.value })
-                      }
-                    />
-                  </label>
-
-                  {/* Gestión individual de los reconocimientos con controles específicos. */}
-                  <div className={modalStyles.modalField}>
-                    <div className={editorContentStyles.fieldLabelRow}>
-                      <span>Reconocimientos</span>
-                      <button
-                        type="button"
-                        className={editorContentStyles.addItemButton}
-                        onClick={handleAddHighlight}
-                        disabled={!canAddMoreHighlights}
-                        aria-disabled={!canAddMoreHighlights || undefined}
-                        title={
-                          canAddMoreHighlights
-                            ? "Añade un nuevo reconocimiento"
-                            : `Has alcanzado el máximo de ${LIMITS.profileHighlightsMax} reconocimientos`
-                        }
-                      >
-                        <i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir
-                      </button>
-                    </div>
-                    <ul className={editorContentStyles.editableList}>
-                      {(editableProfile.highlights ?? []).length === 0 ? (
-                        <li className={editorContentStyles.editableEmpty}>Añade tu primer reconocimiento.</li>
-                      ) : (
-                        editableProfile.highlights.map((highlight, index) => (
-                          <li key={`editable-highlight-${index}`} className={editorContentStyles.editableItem}>
-                            <input
-                              type="text"
-                              value={highlight}
-                              onChange={(event) => handleHighlightChange(index, event.target.value)}
-                              placeholder="Reconocimiento obtenido"
-                              className={editorContentStyles.editableInput}
-                            />
-                            <div className={editorContentStyles.editableActions}>
-                              <button
-                                type="button"
-                                className={editorContentStyles.removeItemButton}
-                                onClick={() => handleRemoveHighlight(index)}
-                                aria-label="Eliminar reconocimiento"
-                              >
-                                <i className="fa-solid fa-trash" aria-hidden="true"></i>
-                              </button>
-                            </div>
-                          </li>
-                        ))
-                      )}
-                    </ul>
-                  </div>
-
-                  {/* Gestión de coberturas destacadas */}
-                  <div className={modalStyles.modalField}>
-                      <div className={editorContentStyles.fieldLabelRow}>
-                        <span>Coberturas destacadas</span>
-                        <button
-                          type="button"
-                          className={editorContentStyles.addItemButton}
-                          onClick={handleAddCoverTag}
-                          disabled={!canAddMoreCoverTags}
-                          aria-disabled={!canAddMoreCoverTags || undefined}
-                          title={
-                            canAddMoreCoverTags
-                              ? "Añade una cobertura destacada"
-                              : "Has alcanzado el máximo de tres coberturas"
-                          }
-                        >
-                          <i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className={styles.coverTagEditor}>
-                      {currentCoverTags.length === 0 ? (
-                        <p className={editorContentStyles.editableEmpty}>
-                          Añade tus coberturas más relevantes.
-                        </p>
-                      ) : (
-                        <ul className={tagChipStyles.chipList}>
-                          {currentCoverTags.map((tag, index) => {
-                            const isEditingTag = editingTagIndex === index;
-                            const label = tag?.trim() ?? "";
-                            // Cada cobertura utiliza el mismo TagChip reutilizable para conservar las interacciones consistentes.
-                            return (
-                              <li key={`editable-tag-${index}`} className={tagChipStyles.chipListItem}>
-                                <TagChip
-                                  label={label || "Cobertura"}
-                                  isEditing={isEditingTag}
-                                  draftValue={tagDraft}
-                                  onDraftChange={setTagDraft}
-                                  onConfirm={handleConfirmCoverTag}
-                                  onCancel={handleCancelCoverTagEditing}
-                                  onRemove={() => handleRemoveCoverTag(index)}
-                                  onEditRequest={() => handleStartEditingCoverTag(index)}
-                                  placeholder="Cobertura..."
-                                  maxLength={LIMITS.tagChipMaxLength}
-                                  confirmLabel="Guardar"
-                                  cancelLabel="Cancelar"
-                                  removeAriaLabel={`Eliminar cobertura ${label || index + 1}`}
-                                  chipAriaLabel={`Haz clic para editar la cobertura ${label || index + 1}`}
-                                  inputRef={isEditingTag ? coverTagInputRef : undefined}
-                                />
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      )}
-                    </div>
-
-              </ProfileEditModalContent>
-            </EntityEditorModal>
-          )}
+          <ProfileEditorModal
+            isOpen={isEditModalOpen}
+            onRequestClose={handleCloseEditModal}
+            profile={profile}
+            profileStyles={styles}
+            onSave={handleSaveProfileChanges}
+          />
         </div>
       </div>
-      {profileCropModal ? (
-        <MediaCropModal
-          isOpen={Boolean(profileCropModal)}
-          previewUrl={profileCropModal.previewUrl}
-          name={profileCropModal.name}
-          aspectOptions={profileCropModal.aspectOptions}
-          autoOption={profileCropModal.autoOption}
-          initialCrop={profileCropModal.initialCrop}
-          selectionShape={profileCropModal.selectionShape}
-          onConfirm={handleConfirmProfileCrop}
-          onClose={handleCloseProfileCropModal}
-        />
-      ) : null}
       {profileMediaViewer && profileViewerPost ? (
         <FeedMediaViewer
           item={profileViewerPost}

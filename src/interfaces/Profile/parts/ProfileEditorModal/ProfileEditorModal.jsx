@@ -1,0 +1,382 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+
+import EntityEditorModal from "../../../../components/modals/EntityEditorModal";
+import { MediaCropModal } from "../../../../components/modals/MediaCropModal";
+import TagChip from "../../../../components/uiUtils/TagChip";
+import { LIMITS } from "../../../../shared/config/constants";
+import useModalState from "../../../../shared/hooks/useModalState";
+import tagChipStyles from "../../../../shared/styles/TagList.module.css";
+import editorContentStyles from "../../../../shared/styles/EntityEditorPatterns.module.css";
+import modalStyles from "../../../../shared/styles/ModalEditor.module.css";
+import {
+  addCoverTagDraft,
+  applyConfirmedCrop,
+  buildEditableProfileSnapshot,
+  cancelCoverTagDraft,
+  confirmCoverTagDraft,
+  MAX_PROFILE_TAGS,
+  removeCoverTag,
+  syncProfilePreviews,
+} from "../../ProfileEditor.logic";
+import partStyles from "./ProfileEditorModal.module.css";
+import { AVATAR_CROP_OPTIONS, COVER_CROP_OPTIONS } from "./ProfileEditorModal.data";
+
+export default function ProfileEditorModal({ isOpen, onRequestClose, profile, profileStyles, onSave }) {
+  const avatarFileInputRef = useRef(null);
+  const coverFileInputRef = useRef(null);
+  const coverTagInputRef = useRef(null);
+  const [editableProfile, setEditableProfile] = useState(() => buildEditableProfileSnapshot(profile));
+  const [editingTagIndex, setEditingTagIndex] = useState(null);
+  const [tagDraft, setTagDraft] = useState("");
+  const [tagInitialValue, setTagInitialValue] = useState("");
+  const { preset: profileCropModal, openModal: openProfileCropModalState, closeModal: closeProfileCropModalState } = useModalState();
+
+  const currentCoverPreview = editableProfile.coverPreview ?? profile?.coverImage ?? null;
+  const currentAvatarPreview = editableProfile.avatarPreview ?? profile?.avatarUrl ?? null;
+  const currentCoverTags = editableProfile.tags ?? [];
+  const canAddMoreCoverTags = currentCoverTags.length < MAX_PROFILE_TAGS;
+  const canAddMoreHighlights = (editableProfile.highlights ?? []).length < LIMITS.profileHighlightsMax;
+
+  const buildCropImageStyle = useCallback((crop) => {
+    if (!crop?.rect) {
+      return undefined;
+    }
+    const centerX = (crop.rect.x + crop.rect.width / 2) * 100;
+    const centerY = (crop.rect.y + crop.rect.height / 2) * 100;
+    const style = { transformOrigin: `${centerX}% ${centerY}%` };
+    if (crop.zoom && crop.zoom !== 1) {
+      style.transform = `scale(${crop.zoom})`;
+    }
+    return style;
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) {
+      setEditableProfile(buildEditableProfileSnapshot(profile));
+    }
+  }, [profile, isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+    setEditableProfile((currentProfile) => syncProfilePreviews(currentProfile, profile));
+  }, [isOpen, profile]);
+
+  useEffect(() => {
+    if (editingTagIndex != null) {
+      coverTagInputRef.current?.focus();
+    }
+  }, [editingTagIndex]);
+
+  useEffect(() => {
+    const totalTags = editableProfile.tags?.length ?? 0;
+    if (editingTagIndex != null && editingTagIndex >= totalTags) {
+      setEditingTagIndex(null);
+      setTagDraft("");
+      setTagInitialValue("");
+    }
+  }, [editableProfile.tags, editingTagIndex]);
+
+  const handleOpenProfileCropModal = useCallback((type, previewUrl, name, file) => {
+    const aspectOptions = type === "avatar" ? AVATAR_CROP_OPTIONS : COVER_CROP_OPTIONS;
+    openProfileCropModalState({
+      type,
+      previewUrl,
+      name,
+      file,
+      aspectOptions,
+      autoOption: aspectOptions[0] ?? null,
+      selectionShape: type === "avatar" ? "circle" : "rect",
+      initialCrop: null,
+    });
+  }, [openProfileCropModalState]);
+
+  const handleAvatarFileChange = useCallback((event) => {
+    const inputNode = event.target;
+    const file = inputNode?.files?.[0] ?? null;
+    if (!file) {
+      return;
+    }
+    if (!file.type.startsWith("image/")) {
+      inputNode.value = "";
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        handleOpenProfileCropModal("avatar", reader.result, file.name, file);
+      }
+    };
+    reader.readAsDataURL(file);
+    inputNode.value = "";
+  }, [handleOpenProfileCropModal]);
+
+  const handleCoverFileChange = useCallback((event) => {
+    const inputNode = event.target;
+    const file = inputNode?.files?.[0] ?? null;
+    if (!file) {
+      return;
+    }
+    if (!file.type.startsWith("image/")) {
+      inputNode.value = "";
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        handleOpenProfileCropModal("cover", reader.result, file.name, file);
+      }
+    };
+    reader.readAsDataURL(file);
+    inputNode.value = "";
+  }, [handleOpenProfileCropModal]);
+
+  const handleSave = useCallback(() => {
+    const sanitizedHighlights = Array.isArray(editableProfile.highlights)
+      ? editableProfile.highlights.map((highlight) => highlight.trim()).filter(Boolean)
+      : [];
+    const sanitizedTags = Array.isArray(editableProfile.tags)
+      ? editableProfile.tags.map((tag) => tag.trim()).filter(Boolean)
+      : [];
+    const { avatarPreview, coverPreview, avatarFile, coverFile, ...profileFields } = editableProfile;
+    const updatedProfile = {
+      ...profile,
+      ...profileFields,
+      avatarUrl: avatarPreview ?? null,
+      coverImage: coverPreview ?? profile?.coverImage ?? null,
+      highlights: sanitizedHighlights,
+      tags: sanitizedTags,
+    };
+
+    onSave(updatedProfile);
+    onRequestClose();
+  }, [editableProfile, onRequestClose, onSave, profile]);
+
+  const handleAddHighlight = useCallback(() => {
+    setEditableProfile((currentProfile) => {
+      const nextHighlights = currentProfile.highlights ?? [];
+      if (nextHighlights.length >= LIMITS.profileHighlightsMax) {
+        return currentProfile;
+      }
+      return { ...currentProfile, highlights: [...nextHighlights, ""] };
+    });
+  }, []);
+
+  const handleHighlightChange = useCallback((index, value) => {
+    setEditableProfile((currentProfile) => {
+      const nextHighlights = Array.isArray(currentProfile.highlights) ? [...currentProfile.highlights] : [];
+      nextHighlights[index] = value;
+      return { ...currentProfile, highlights: nextHighlights };
+    });
+  }, []);
+
+  const handleRemoveHighlight = useCallback((index) => {
+    setEditableProfile((currentProfile) => ({
+      ...currentProfile,
+      highlights: (currentProfile.highlights ?? []).filter((_, highlightIndex) => highlightIndex !== index),
+    }));
+  }, []);
+
+  const handleAddCoverTag = useCallback(() => {
+    setEditableProfile((currentProfile) => {
+      const result = addCoverTagDraft(currentProfile);
+      if (!result) {
+        return currentProfile;
+      }
+      setEditingTagIndex(result.nextIndex);
+      setTagDraft("");
+      setTagInitialValue("");
+      return result.nextProfile;
+    });
+  }, []);
+
+  const handleStartEditingCoverTag = useCallback((index) => {
+    const currentTags = editableProfile.tags ?? [];
+    if (index < 0 || index >= currentTags.length) {
+      return;
+    }
+    setEditingTagIndex(index);
+    setTagDraft(currentTags[index] ?? "");
+    setTagInitialValue(currentTags[index] ?? "");
+  }, [editableProfile.tags]);
+
+  const handleConfirmCoverTag = useCallback(() => {
+    setEditableProfile((currentProfile) => confirmCoverTagDraft(currentProfile, editingTagIndex, tagDraft));
+    setEditingTagIndex(null);
+    setTagDraft("");
+    setTagInitialValue("");
+  }, [editingTagIndex, tagDraft]);
+
+  const handleCancelCoverTagEditing = useCallback(() => {
+    setEditableProfile((currentProfile) => cancelCoverTagDraft(currentProfile, editingTagIndex, tagInitialValue));
+    setEditingTagIndex(null);
+    setTagDraft("");
+    setTagInitialValue("");
+  }, [editingTagIndex, tagInitialValue]);
+
+  const handleRemoveCoverTag = useCallback((index) => {
+    setEditableProfile((currentProfile) => removeCoverTag(currentProfile, index));
+    setEditingTagIndex((currentIndex) => {
+      if (currentIndex == null) {
+        return null;
+      }
+      if (currentIndex === index) {
+        setTagDraft("");
+        setTagInitialValue("");
+        return null;
+      }
+      return currentIndex > index ? currentIndex - 1 : currentIndex;
+    });
+  }, []);
+
+  const handleConfirmProfileCrop = useCallback((nextCrop) => {
+    setEditableProfile((currentProfile) => applyConfirmedCrop(currentProfile, profileCropModal, nextCrop));
+    closeProfileCropModalState();
+  }, [closeProfileCropModalState, profileCropModal]);
+
+  const handleClose = useCallback(() => {
+    onRequestClose();
+    setEditingTagIndex(null);
+    setTagDraft("");
+    setTagInitialValue("");
+  }, [onRequestClose]);
+
+  const inputHandlers = useMemo(() => ({
+    displayName: (e) => setEditableProfile({ ...editableProfile, displayName: e.target.value }),
+    bio: (e) => setEditableProfile({ ...editableProfile, bio: e.target.value }),
+    location: (e) => setEditableProfile({ ...editableProfile, location: e.target.value }),
+    website: (e) => setEditableProfile({ ...editableProfile, website: e.target.value }),
+    email: (e) => setEditableProfile({ ...editableProfile, email: e.target.value }),
+  }), [editableProfile]);
+
+  return (
+    <>
+      {isOpen ? (
+        <EntityEditorModal
+          isOpen={isOpen}
+          title="Editar perfil"
+          titleId="edit-profile-title"
+          onRequestClose={handleClose}
+          onSave={handleSave}
+          saveLabel="Guardar cambios"
+          closeConfirmTitle="Descartar cambios"
+          closeConfirmDescription="Si cierras ahora, se perderán los cambios del perfil. ¿Quieres continuar?"
+        >
+          <section
+            className={`${editorContentStyles.mediaEditor} ${editorContentStyles.mediaEditorFullBleed}`.trim()}
+            aria-label="Personaliza las imágenes principales de tu perfil"
+          >
+            <div className={editorContentStyles.mediaPreviewStage}>
+              <div className={editorContentStyles.mediaCoverContainer} data-has-image={currentCoverPreview ? "true" : "false"}>
+                <div className={editorContentStyles.modalCoverWrapper}>
+                  {currentCoverPreview ? (
+                    <img
+                      src={currentCoverPreview}
+                      alt="Previsualización del banner"
+                      className={editorContentStyles.modalCoverImage}
+                      style={buildCropImageStyle(editableProfile.coverCrop)}
+                    />
+                  ) : null}
+                  <button type="button" className={editorContentStyles.coverActionButton} onClick={() => coverFileInputRef.current?.click()} aria-label="Cambiar banner">
+                    <span className={editorContentStyles.coverCameraBadge} aria-hidden="true"><i className="fa-solid fa-camera"></i></span>
+                  </button>
+                </div>
+                <input ref={coverFileInputRef} type="file" accept="image/*" className={editorContentStyles.hiddenFileInput} onChange={handleCoverFileChange} />
+              </div>
+
+              <div className={partStyles.avatarEditorWrapper} data-has-image={currentAvatarPreview ? "true" : "false"}>
+                <div className={`${profileStyles.avatarContainer} ${partStyles.modalAvatarContainer}`.trim()}>
+                  {currentAvatarPreview ? (
+                    <img src={currentAvatarPreview} alt="Previsualización del avatar" className={profileStyles.avatarImage} style={buildCropImageStyle(editableProfile.avatarCrop)} />
+                  ) : (
+                    <div className={profileStyles.avatarInitials} aria-hidden="true"><i className="fa-solid fa-camera"></i></div>
+                  )}
+                </div>
+                <button type="button" className={editorContentStyles.avatarActionButton} onClick={() => avatarFileInputRef.current?.click()} aria-label="Cambiar avatar">
+                  <span className={editorContentStyles.avatarCameraBadge} aria-hidden="true"><i className="fa-solid fa-camera"></i></span>
+                </button>
+                <input ref={avatarFileInputRef} type="file" accept="image/*" className={editorContentStyles.hiddenFileInput} onChange={handleAvatarFileChange} />
+              </div>
+            </div>
+          </section>
+
+          <label className={`${modalStyles.modalField} ${editorContentStyles.afterMediaEditorField}`.trim()}><span>Nombre</span><input type="text" value={editableProfile.displayName} maxLength={LIMITS.profileNameMaxLength} onChange={inputHandlers.displayName} /></label>
+          <label className={modalStyles.modalField}><span>Biografía</span><textarea value={editableProfile.bio} rows={4} maxLength={LIMITS.profileBioMaxLength} onChange={inputHandlers.bio} /></label>
+          <label className={modalStyles.modalField}><span>Ubicación</span><input type="text" value={editableProfile.location} maxLength={LIMITS.profileLocationMaxLength} onChange={inputHandlers.location} /></label>
+          <label className={modalStyles.modalField}><span>Sitio web</span><input type="url" value={editableProfile.website} maxLength={LIMITS.profileWebsiteMaxLength} onChange={inputHandlers.website} /></label>
+          <label className={modalStyles.modalField}><span>Correo</span><input type="email" value={editableProfile.email} maxLength={LIMITS.profileEmailMaxLength} onChange={inputHandlers.email} /></label>
+
+          <div className={modalStyles.modalField}>
+            <div className={editorContentStyles.fieldLabelRow}>
+              <span>Reconocimientos</span>
+              <button type="button" className={editorContentStyles.addItemButton} onClick={handleAddHighlight} disabled={!canAddMoreHighlights}><i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir</button>
+            </div>
+            <ul className={editorContentStyles.editableList}>
+              {(editableProfile.highlights ?? []).length === 0 ? <li className={editorContentStyles.editableEmpty}>Añade tu primer reconocimiento.</li> : editableProfile.highlights.map((highlight, index) => (
+                <li key={`editable-highlight-${index}`} className={editorContentStyles.editableItem}>
+                  <input type="text" value={highlight} onChange={(event) => handleHighlightChange(index, event.target.value)} placeholder="Reconocimiento obtenido" className={editorContentStyles.editableInput} />
+                  <div className={editorContentStyles.editableActions}><button type="button" className={editorContentStyles.removeItemButton} onClick={() => handleRemoveHighlight(index)} aria-label="Eliminar reconocimiento"><i className="fa-solid fa-trash" aria-hidden="true"></i></button></div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className={modalStyles.modalField}>
+            <div className={editorContentStyles.fieldLabelRow}>
+              <span>Coberturas destacadas</span>
+              <button type="button" className={editorContentStyles.addItemButton} onClick={handleAddCoverTag} disabled={!canAddMoreCoverTags}>
+                <i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir
+              </button>
+            </div>
+          </div>
+
+          <div className={partStyles.coverTagEditor}>
+            {currentCoverTags.length === 0 ? <p className={editorContentStyles.editableEmpty}>Añade tus coberturas más relevantes.</p> : (
+              <ul className={tagChipStyles.chipList}>
+                {currentCoverTags.map((tag, index) => {
+                  const isEditingTag = editingTagIndex === index;
+                  const label = tag?.trim() ?? "";
+                  return (
+                    <li key={`editable-tag-${index}`} className={tagChipStyles.chipListItem}>
+                      <TagChip
+                        label={label || "Cobertura"}
+                        isEditing={isEditingTag}
+                        draftValue={tagDraft}
+                        onDraftChange={setTagDraft}
+                        onConfirm={handleConfirmCoverTag}
+                        onCancel={handleCancelCoverTagEditing}
+                        onRemove={() => handleRemoveCoverTag(index)}
+                        onEditRequest={() => handleStartEditingCoverTag(index)}
+                        placeholder="Cobertura..."
+                        maxLength={LIMITS.tagChipMaxLength}
+                        confirmLabel="Guardar"
+                        cancelLabel="Cancelar"
+                        removeAriaLabel={`Eliminar cobertura ${label || index + 1}`}
+                        chipAriaLabel={`Haz clic para editar la cobertura ${label || index + 1}`}
+                        inputRef={isEditingTag ? coverTagInputRef : undefined}
+                      />
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+        </EntityEditorModal>
+      ) : null}
+      {profileCropModal ? (
+        <MediaCropModal
+          isOpen={Boolean(profileCropModal)}
+          previewUrl={profileCropModal.previewUrl}
+          name={profileCropModal.name}
+          aspectOptions={profileCropModal.aspectOptions}
+          autoOption={profileCropModal.autoOption}
+          initialCrop={profileCropModal.initialCrop}
+          selectionShape={profileCropModal.selectionShape}
+          onConfirm={handleConfirmProfileCrop}
+          onClose={closeProfileCropModalState}
+        />
+      ) : null}
+    </>
+  );
+}
