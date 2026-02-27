@@ -4,7 +4,12 @@ import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
  * Hook reutilizable para persistir y restaurar la posición de scroll de un
  * contenedor. Recibe `scrollContainerRef`, `initialScrollTop` y `isDetailOpen`.
  */
-export function useScrollRestore({ scrollContainerRef, initialScrollTop = 0, isDetailOpen = false }) {
+export function useScrollRestore({
+  scrollContainerRef,
+  initialScrollTop = 0,
+  isDetailOpen = false,
+  restoreKey,
+}) {
   const latestScrollTopRef = useRef(initialScrollTop ?? 0);
   const pendingScrollTopRef = useRef(initialScrollTop ?? 0);
   const didRestoreScrollRef = useRef(false);
@@ -13,7 +18,7 @@ export function useScrollRestore({ scrollContainerRef, initialScrollTop = 0, isD
   useEffect(() => {
     didRestoreScrollRef.current = false;
     pendingScrollTopRef.current = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
-  }, [initialScrollTop]);
+  }, [initialScrollTop, restoreKey]);
 
   useEffect(() => {
     const node = scrollContainerRef.current;

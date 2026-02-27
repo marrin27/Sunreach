@@ -1,7 +1,6 @@
 import {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -183,26 +182,27 @@ export default function ProfilePage({
     didHydrateSelectedOpinionRef.current = false;
   }, [normalizedHandle]);
 
-const prevHandleRef = useRef(normalizedHandle);
+  const prevHandleRef = useRef(normalizedHandle);
 
-useEffect(() => {
-  // Solo rehidratamos el tab cuando CAMBIA el perfil.
-  if (prevHandleRef.current !== normalizedHandle) {
-    setActiveTab(initialActiveTab ?? "posts");
-    prevHandleRef.current = normalizedHandle;
-  }
-}, [normalizedHandle, initialActiveTab]);
+  useEffect(() => {
+    // Solo rehidratamos el tab cuando CAMBIA el perfil.
+    if (prevHandleRef.current !== normalizedHandle) {
+      setActiveTab(initialActiveTab ?? "posts");
+      prevHandleRef.current = normalizedHandle;
+    }
+  }, [normalizedHandle, initialActiveTab]);
 
   // Scroll persistence and restoration (shared hook)
   const {
     latestScrollTopRef,
-    pendingScrollTopRef,
-    didRestoreScrollRef,
     didRememberRef,
     rememberState,
-  } = useScrollRestore({ scrollContainerRef, initialScrollTop, isDetailOpen });
-
-
+  } = useScrollRestore({
+    scrollContainerRef,
+    initialScrollTop,
+    isDetailOpen,
+    restoreKey: normalizedHandle,
+  });
 
   // Resolvemos el perfil a partir del registro compartido combinando los datos
   // enriquecidos con la información mínima de respaldo recibida de la vista origen.
@@ -715,15 +715,6 @@ useEffect(() => {
 
   
 
-  useEffect(() => {
-    if (didRestoreScrollRef.current) {
-      return;
-    }
-
-    const nextScrollTop = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
-    pendingScrollTopRef.current = nextScrollTop;
-  }, [didRestoreScrollRef, initialScrollTop, pendingScrollTopRef]);
-
   // Guarda la posición actual para que la app pueda restaurarla al volver desde
   // otra sección o desde un perfil distinto.
   const { remember: rememberProfileState } = useRememberState({
@@ -784,69 +775,6 @@ useEffect(() => {
       setSelectedOpinionId(null);
     }
   }, [activeTab, selectedOpinionId]);
-
-  // Seguimos el desplazamiento interno para mantener el valor actualizado.
-  useEffect(() => {
-    if (isDetailOpen) {
-      return undefined;
-    }
-
-    const node = scrollContainerRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    const handleScroll = () => {
-      const currentScrollTop = node.scrollTop;
-      latestScrollTopRef.current = currentScrollTop;
-      pendingScrollTopRef.current = currentScrollTop;
-    };
-
-    node.addEventListener("scroll", handleScroll, { passive: true });
-    const currentScrollTop = node.scrollTop ?? latestScrollTopRef.current ?? 0;
-    latestScrollTopRef.current = currentScrollTop;
-    pendingScrollTopRef.current = currentScrollTop;
-
-    return () => {
-      node.removeEventListener("scroll", handleScroll);
-    };
-  }, [isDetailOpen, latestScrollTopRef, pendingScrollTopRef]);
-
-  // Restauramos la posición almacenada cada vez que el identificador cambia o
-  // la vista vuelve a ser visible.
-  useLayoutEffect(() => {
-    if (isDetailOpen) {
-      didRestoreScrollRef.current = false;
-      return undefined;
-    }
-
-    const node = scrollContainerRef.current;
-    if (!node) {
-      return undefined;
-    }
-
-    if (didRestoreScrollRef.current) {
-      return undefined;
-    }
-
-    const targetScrollTop = pendingScrollTopRef.current ?? 0;
-    const currentScrollTop = node.scrollTop ?? 0;
-
-    if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
-      latestScrollTopRef.current = currentScrollTop;
-      didRestoreScrollRef.current = true;
-      return undefined;
-    }
-
-    const previousBehavior = node.style.scrollBehavior;
-    node.style.scrollBehavior = "auto";
-    node.scrollTop = targetScrollTop;
-    node.style.scrollBehavior = previousBehavior;
-    latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
-    didRestoreScrollRef.current = true;
-
-    return undefined;
-  }, [normalizedHandle, isDetailOpen, didRestoreScrollRef, pendingScrollTopRef, latestScrollTopRef]);
 
   const {
     onLogout,
