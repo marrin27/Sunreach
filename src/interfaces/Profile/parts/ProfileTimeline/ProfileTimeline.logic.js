@@ -1,0 +1,187 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+
+import { useFeedback } from "../../../../shared/contexts/FeedbackContext";
+import { useUserLists } from "../../../../shared/contexts/UserListsContext";
+import useDetailSelection from "../../../../shared/hooks/useDetailSelection";
+import { LISTS_OVERVIEW } from "../../../../shared/data/lists";
+import { CURRENT_PROFILE_HANDLE } from "../../../../shared/data/profiles";
+import { getOpinionsByProfileHandle } from "../../../../shared/data/opinions";
+
+export default function useProfileTimelineLogic({
+  profile,
+  activeTab,
+  onTabChange,
+  onRememberState,
+}) {
+  const {
+    selectedId: selectedPostId,
+    setSelectedId: setSelectedPostId,
+    detailConversationMode,
+    openDetail,
+    openDiscussion,
+    closeDetail,
+  } = useDetailSelection();
+  const [selectedOpinionId, setSelectedOpinionId] = useState(null);
+  const { lists: savedLists, saveList, removeList } = useUserLists();
+  const { showFeedback } = useFeedback();
+
+  const normalizedProfileHandle = profile?.handle?.toLowerCase() ?? "";
+  const isOwnProfile =
+    normalizedProfileHandle === CURRENT_PROFILE_HANDLE.toLowerCase();
+
+  const timelineEntries = useMemo(() => profile?.timeline ?? [], [profile?.timeline]);
+
+  const profileOpinions = useMemo(() => {
+    if (!normalizedProfileHandle) {
+      return [];
+    }
+
+    return getOpinionsByProfileHandle(normalizedProfileHandle);
+  }, [normalizedProfileHandle]);
+
+  const profileLists = useMemo(() => {
+    if (isOwnProfile) {
+      return savedLists.filter((list) => list.createdBy?.isCurrentUser);
+    }
+
+    return LISTS_OVERVIEW.filter(
+      (list) =>
+        list.visibility === "public" &&
+        list.createdBy?.handle?.toLowerCase() === normalizedProfileHandle
+    );
+  }, [isOwnProfile, normalizedProfileHandle, savedLists]);
+
+  const selectedPost = useMemo(() => {
+    if (!selectedPostId) {
+      return null;
+    }
+
+    return timelineEntries.find((entry) => entry.id === selectedPostId) ?? null;
+  }, [selectedPostId, timelineEntries]);
+
+  const selectedOpinion = useMemo(() => {
+    if (!selectedOpinionId) {
+      return null;
+    }
+
+    return profileOpinions.find((entry) => entry.id === selectedOpinionId) ?? null;
+  }, [profileOpinions, selectedOpinionId]);
+
+  useEffect(() => {
+    if (activeTab !== "posts" && selectedPostId != null) {
+      closeDetail();
+    }
+  }, [activeTab, closeDetail, selectedPostId]);
+
+  useEffect(() => {
+    if (activeTab !== "opiniones" && selectedOpinionId != null) {
+      setSelectedOpinionId(null);
+    }
+  }, [activeTab, selectedOpinionId]);
+
+  const handleSelectPost = useCallback(
+    (post) => {
+      if (!post?.id) {
+        return;
+      }
+
+      onRememberState?.({ selectedPostId: post.id, selectedOpinionId: null });
+      openDetail(post.id);
+    },
+    [onRememberState, openDetail]
+  );
+
+  const handleOpenDiscussionShortcut = useCallback(
+    (post) => {
+      if (!post?.id) {
+        return;
+      }
+
+      onRememberState?.({ selectedPostId: post.id, selectedOpinionId: null });
+      openDiscussion(post.id);
+    },
+    [onRememberState, openDiscussion]
+  );
+
+  const handleSelectOpinion = useCallback(
+    (opinion) => {
+      if (!opinion?.id) {
+        return;
+      }
+
+      onRememberState?.({ selectedOpinionId: opinion.id, selectedPostId: null });
+      setSelectedOpinionId(opinion.id);
+    },
+    [onRememberState]
+  );
+
+  const handleClosePostDetail = useCallback(() => {
+    closeDetail();
+  }, [closeDetail]);
+
+  const handleCloseOpinionDetail = useCallback(() => {
+    setSelectedOpinionId(null);
+    onRememberState?.({ selectedOpinionId: null });
+  }, [onRememberState]);
+
+  const handleTabChange = useCallback(
+    (tabId) => {
+      if (tabId === activeTab) {
+        return;
+      }
+
+      closeDetail();
+      setSelectedPostId(null);
+      setSelectedOpinionId(null);
+      onTabChange?.(tabId);
+      onRememberState?.({
+        activeTab: tabId,
+        selectedPostId: null,
+        selectedOpinionId: null,
+      });
+    },
+    [activeTab, closeDetail, onRememberState, onTabChange, setSelectedPostId]
+  );
+
+  const savedListIds = useMemo(
+    () => new Set(savedLists.map((list) => list.id)),
+    [savedLists]
+  );
+
+  const handleToggleSaveList = useCallback(
+    (event, list) => {
+      event?.stopPropagation();
+      if (!list?.id) {
+        return;
+      }
+
+      if (savedListIds.has(list.id)) {
+        removeList(list.id);
+        showFeedback({ message: `Lista "${list.name}" quitada de guardadas` });
+        return;
+      }
+
+      saveList(list);
+      showFeedback({ message: `Lista "${list.name}" guardada` });
+    },
+    [removeList, saveList, savedListIds, showFeedback]
+  );
+
+  return {
+    detailConversationMode,
+    selectedPost,
+    selectedOpinion,
+    timelineEntries,
+    profileOpinions,
+    profileLists,
+    isOwnProfile,
+    savedListIds,
+    handleSelectPost,
+    handleSelectOpinion,
+    handleOpenDiscussionShortcut,
+    handleClosePostDetail,
+    handleCloseOpinionDetail,
+    handleTabChange,
+    handleToggleSaveList,
+  };
+}
