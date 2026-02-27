@@ -43,14 +43,20 @@ import {
 import { LIMITS } from "../../shared/config/constants";
 import { useFollowState } from "../../shared/hooks/useFollowState";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
-import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../shared/hooks/useRememberState";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
 import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
-import { useAppShell } from "../../shared/contexts/AppShellContext";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import useModalState from "../../shared/hooks/useModalState";
 import { buildSecondaryMenuItems } from "../../components/feeds/secondaryMenuOptions";
+import useProfileController from "./Profile.logic";
+import {
+  ProfileAsideRail,
+  ProfileEditModalContent,
+  ProfileFeedSection,
+  ProfileHeader,
+  ProfileTabsSection,
+} from "./parts";
 
 const MAX_PROFILE_TAGS = LIMITS.profileHighlightTagsMax; // Número máximo de coberturas destacadas permitidas.
 
@@ -110,16 +116,6 @@ export default function ProfilePage({
   initialActiveTab = "posts",
   onRememberState,
 }) {
-  const {
-    onNavigateSection,
-    onLogout,
-    onOpenProfile,
-    onCloseProfile,
-    isProfileNavActive,
-    onRequestAddNews,
-    onPrefillExploreSearch,
-    onSubmitGlobalSearch,
-  } = useAppShell();
   // Referencia al contenedor principal desplazable para poder restaurar la
   // posición cuando se regresa desde otra vista.
   const scrollContainerRef = useRef(null);
@@ -852,82 +848,23 @@ useEffect(() => {
     return undefined;
   }, [normalizedHandle, isDetailOpen, didRestoreScrollRef, pendingScrollTopRef, latestScrollTopRef]);
 
-  const handleProfileOpen = useProfileNavigation({
-    onOpenProfile,
-    rememberState: rememberProfileState,
-    originView: `profile:${normalizedHandle}`,
-    originSection: "Perfil",
-    markRememberedRef: didRememberRef,
+  const {
+    onLogout,
+    onCloseProfile,
+    isProfileNavActive,
+    onRequestAddNews,
+    handleProfileOpen,
+    handleNavigate,
+    handleAddNews,
+    handleAsideSearchSubmit,
+    handleHeaderSearch,
+  } = useProfileController({
+    normalizedHandle,
+    profile,
+    fallbackProfile,
+    rememberProfileState,
+    didRememberRef,
   });
-
-  // Replica la navegación lateral respetando la restauración del estado actual y
-  // permitiendo saltar directamente al perfil autenticado desde esta vista.
-  const handleNavigate = useCallback(
-    (label) => {
-      if (label === "Perfil") {
-        const currentProfileData = getProfileByHandle(CURRENT_PROFILE_HANDLE, profile);
-        handleProfileOpen({
-          handle: CURRENT_PROFILE_HANDLE,
-          displayName: currentProfileData?.displayName ?? "Agencia Global",
-          initials: currentProfileData?.initials ?? "AG",
-          avatarUrl: currentProfileData?.avatarUrl ?? null,
-        });
-        return;
-      }
-
-      rememberProfileState();
-      didRememberRef.current = true;
-      onNavigateSection?.(label);
-    },
-    [rememberProfileState, didRememberRef, onNavigateSection, profile, handleProfileOpen]
-  );
-
-  // Facilita reutilizar el botón global de publicación dentro del sidebar
-  // disparando el mismo callback que el resto de vistas.
-  const handleAddNews = useCallback(() => {
-    const snapshot = rememberProfileState();
-    didRememberRef.current = true;
-    onRequestAddNews?.({
-      originView: `profile:${normalizedHandle}`,
-      originSection: "Perfil",
-      stateSnapshot: snapshot,
-      originProfileHandle: normalizedHandle,
-      originProfileFallback: profile ?? fallbackProfile ?? null,
-    });
-  }, [didRememberRef, fallbackProfile, normalizedHandle, onRequestAddNews, profile, rememberProfileState]);
-
-  // Enlaza el buscador del aside con la navegación global de resultados.
-  const handleAsideSearchSubmit = useCallback(
-    (query) => {
-      const snapshot = rememberProfileState();
-      didRememberRef.current = true;
-      onSubmitGlobalSearch?.(query, {
-        originView: `profile:${normalizedHandle}`,
-        originSection: "Perfil",
-        stateSnapshot: snapshot,
-        originProfileHandle: normalizedHandle,
-        originProfileFallback: profile ?? fallbackProfile ?? null,
-      });
-    },
-    [rememberProfileState, didRememberRef, onSubmitGlobalSearch, normalizedHandle, profile, fallbackProfile]
-  );
-
-  const handleHeaderSearch = useCallback(() => {
-    const profileHandle = profile?.handle ?? normalizedHandle;
-    if (!profileHandle) {
-      return;
-    }
-
-    const snapshot = rememberProfileState();
-    didRememberRef.current = true;
-    onPrefillExploreSearch?.(`\\from: ${profileHandle}`, {
-      originView: `profile:${normalizedHandle}`,
-      originSection: "Perfil",
-      stateSnapshot: snapshot,
-      originProfileHandle: normalizedHandle,
-      originProfileFallback: profile ?? fallbackProfile ?? null,
-    });
-  }, [didRememberRef, fallbackProfile, normalizedHandle, onPrefillExploreSearch, profile, rememberProfileState]);
 
   // Botón de regreso que devuelve a la sección origen restaurando la posición.
   const handleBackClick = useCallback(() => {
@@ -1329,6 +1266,7 @@ useEffect(() => {
                 />
               ) : (
                 <div className={shared.scrollArea}>
+                  <ProfileHeader>
                   <header className={styles.profileHeaderBar}>
                     {showProfileBackButton && (
                       <IconButton
@@ -1550,6 +1488,8 @@ useEffect(() => {
                       </div>
                     </div>
                   </header>
+                </ProfileHeader>
+                <ProfileTabsSection>
                   <TabsNav
                     ariaLabel="Secciones del perfil"
                     variant="menu-panel"
@@ -1573,6 +1513,8 @@ useEffect(() => {
                     activeTab={activeTab}
                     onTabChange={(tabId) => handleTabChange(tabId)}
                   />
+                </ProfileTabsSection>
+                <ProfileFeedSection>
                   <div className={styles.timelineSection}>
                     {activeTab === "posts" ? (
                       <section
@@ -1636,11 +1578,13 @@ useEffect(() => {
                       </section>
                     )}
                   </div>
+                </ProfileFeedSection>
                 </div>
               )}
             </section>
           </div>
 
+          <ProfileAsideRail>
           <aside
             ref={asideRef}
             className={`${threeColumnStyles.threeColumnAside} ${styles.profileAside}`.trim()}
@@ -1724,6 +1668,7 @@ useEffect(() => {
               )}
             </div>
           </aside>
+          </ProfileAsideRail>
           {isEditModalOpen && (
             <EntityEditorModal
               isOpen={isEditModalOpen}
@@ -1735,6 +1680,7 @@ useEffect(() => {
               closeConfirmTitle="Descartar cambios"
               closeConfirmDescription="Si cierras ahora, se perderán los cambios del perfil. ¿Quieres continuar?"
             >
+              <ProfileEditModalContent>
                   {/*
                    * Editor de medios situado al inicio para replicar la jerarquía de Twitter/X
                    * donde la personalización del banner y el avatar es la primera acción visible.
@@ -1992,6 +1938,7 @@ useEffect(() => {
                       )}
                     </div>
 
+              </ProfileEditModalContent>
             </EntityEditorModal>
           )}
         </div>
