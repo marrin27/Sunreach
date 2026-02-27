@@ -808,20 +808,11 @@
 }
 
 .recommendationCard {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding: 24px;
-  background-color: #ffffff;
-  border-radius: 24px;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+  composes: recommendationCard from "./shared/ProfileShared.module.css";
 }
 
 .cardTitle {
-  font-size: 1.12rem;
-  font-weight: 700;
-  color: #0f172a;
+  composes: cardTitle from "./shared/ProfileShared.module.css";
 }
 
 .recommendedList {
@@ -911,10 +902,7 @@
 }
 
 .emptyAsideMessage {
-  margin: 0;
-  color: var(--muted-text, #657786);
-  font-size: 0.92rem;
-  line-height: 1.5;
+  composes: emptyAsideMessage from "./shared/ProfileShared.module.css";
 }
 
 .recommendedAvatarButton {
@@ -943,10 +931,7 @@
 }
 
 .emptyMessage {
-  padding: 32px 28px;
-  text-align: center;
-  color: var(--muted-text, #657786);
-  font-size: 0.96rem;
+  composes: emptyMessage from "./shared/ProfileShared.module.css";
 }
 
 @media (max-width: 900px) {
