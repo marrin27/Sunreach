@@ -420,3 +420,15 @@ Para evitar regresiones en nuevas vistas/componentes/interfaces, se establece co
 - Antes de cerrar una tarea, revisar explícitamente rutas largas de props en componentes clave (listas, paneles de detalle, modales y sidebars).
 
 Objetivo: evitar acoplamiento innecesario, simplificar mantenimiento y prevenir reintroducción de prop drilling.
+
+---
+
+# 16. Estructura Modular de Módulos Grandes (Nuevo)
+
+Para módulos de gran tamaño, se define una organización obligatoria por responsabilidad:
+
+- Los módulos grandes deben separarse en subdirectorios `parts/`, agrupando cada parte por dominio o responsabilidad concreta.
+- Cada `part` debe usar estilos locales (`Part.module.css`) o, de forma explícita y justificada, un módulo compartido en `shared/`.
+- Queda prohibido importar estilos desde el CSS central de la interfaz hacia `parts`, y también desde `parts` hacia el CSS central.
+- Patrón de referencia: filosofía modular tipo `components/modals/NewsComposerModal/parts`.
+- Criterio de revisión final obligatorio: **sin imports cruzados de CSS central entre `parts`**.
