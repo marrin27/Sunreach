@@ -1,0 +1,4 @@
+.profileHeader {
+  display: flex;
+  flex-direction: column;
+}
