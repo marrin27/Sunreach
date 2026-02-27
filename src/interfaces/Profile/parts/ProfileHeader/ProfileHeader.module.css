@@ -1,3 +1,460 @@
-.profileHeader {
-  display: contents;
+.profileHeaderBar {
+  position: sticky;
+  top: var(--sticky-header-offset, var(--layout-offset, 0px));
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0px 24px;
+  min-height: var(--profile-header-height, 76px);
+  border-bottom: 1px solid var(--border-color);
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+}
+
+.backButton {
+  --icon-button-size: 40px;
+  --icon-button-icon-size: 1.1rem;
+}
+
+.headerMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.headerTitle {
+  font-weight: 700;
+  color: var(--primary-color);
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.headerHandle {
+  color: var(--muted-text);
+  font-size: 0.9rem;
+}
+
+.headerSearchButton {
+  margin-left: auto;
+}
+
+.profileHero {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.coverWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  min-height: 220px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.65), rgba(15, 23, 42, 0.85));
+}
+
+.coverPreviewButton {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: block;
+}
+
+.coverPreviewButton:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.5);
+  outline-offset: -2px;
+}
+
+.coverImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profileSummary {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0 32px 32px;
+}
+
+.summaryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: -72px;
+}
+
+.avatarContainer {
+  position: relative;
+  width: 144px;
+  height: 144px;
+  border-radius: 50%;
+  border: 6px solid #ffffff;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.28);
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.85), rgba(37, 99, 235, 0.72));
+}
+
+.avatarPreviewButton {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatarPreviewButton:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.5);
+  outline-offset: -2px;
+}
+
+.avatarImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatarInitials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--profile-accent, linear-gradient(135deg, #2563eb, #2563eb));
+}
+
+.summaryActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.summaryInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.displayRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profileName {
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.verifiedIcon {
+  color: #2563eb;
+}
+
+.profileHandle {
+  composes: compactHandle from "../../../../shared/styles/PostOpinionHeaderBody.module.css";
+  color: var(--muted-text, #657786);
+  font-size: 0.96rem;
+}
+
+.profileBio {
+  font-size: 1rem;
+  line-height: 1.68;
+  color: #0f172a;
+}
+
+.metaList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0px 24px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  color: var(--muted-text, #657786);
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  padding-top: 2px;
+  gap: 8px;
+  font-size: 0.92rem;
+}
+
+.metaLink {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.statRow {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.statButton {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  color: #0f172a;
+  font-size: 0.96rem;
+}
+
+.statButton strong {
+  font-size: 1.02rem;
+}
+
+.statButton span {
+  color: var(--muted-text, #657786);
+}
+
+.statButton[aria-pressed="true"] strong {
+  color: #2563eb;
+}
+
+.tagSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tagSectionLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-text, #657786);
+}
+
+.reputationSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reputationButton {
+  border: none;
+  background: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reputationButton:hover .reputationLabel,
+.reputationButton:focus-visible .reputationLabel {
+  color: var(--muted-text, #657786);
+}
+
+.reputationButton:hover .reputationValue,
+.reputationButton:focus-visible .reputationValue {
+  color: #2563eb;
+}
+
+.reputationButton:hover .reputationBar,
+.reputationButton:focus-visible .reputationBar {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.reputationButton:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.reputationLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-text, #657786);
+}
+
+.reputationRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.reputationBarShell {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  max-width: 400px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+}
+
+.reputationBarShell::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 6px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  background-color: rgba(15, 23, 42, 0.12);
+  z-index: 0;
+}
+
+.reputationBarShell::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 6px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  background-image: linear-gradient(to right, #ef4444 0%, #f59e0b 50%, #22c55e 100%);
+  clip-path: inset(0 calc(100% - var(--reputation-progress, 0%)) 0 0);
+  z-index: 1;
+}
+
+.reputationBar {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  appearance: none;
+  height: 18px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.reputationBar::-moz-range-track {
+  background: transparent;
+  height: 6px;
+}
+
+.reputationBar::-moz-range-progress {
+  background: transparent;
+  height: 6px;
+}
+
+.reputationBar {
+  flex: 1;
+  width: 100%;
+  max-width: 400px;
+  appearance: none;
+  height: 18px;
+  border-radius: 999px;
+  background-color: transparent;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.reputationBar::-webkit-slider-runnable-track {
+  background: transparent;
+  height: 6px;
+  border-radius: 999px;
+}
+
+.reputationBar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #111827;
+  border: none;
+  box-shadow: 0 3px 6px rgba(15, 23, 42, 0.25);
+  margin-top: -2px;
+}
+
+.reputationBar::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #111827;
+  border: none;
+  box-shadow: 0 3px 6px rgba(15, 23, 42, 0.25);
+}
+
+.reputationBar::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background-color: rgba(15, 23, 42, 0.12);
+}
+
+.reputationBar::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background-image: linear-gradient(to right, #ef4444 0%, #f59e0b 50%, #22c55e 100%);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: calc(100% / var(--reputation-frac, 1)) 100%;
+}
+
+.reputationValue {
+  min-width: 32px;
+  text-align: right;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.editProfileButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 24px;
+  height: 44px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.98rem;
+  border: none;
+  cursor: pointer;
+  background-color: #2563eb;
+  color: #ffffff;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.editProfileButton:hover,
+.editProfileButton:focus-visible {
+  outline: none;
+  background-color: #1d4ed8;
+}
+
+@media (max-width: 900px) {
+  .profileSummary {
+    padding: 0 24px 24px;
+  }
+
+  .summaryHeader {
+    margin-top: -64px;
+  }
+
+  .avatarContainer {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+@media (max-width: 600px) {
+  .profileSummary {
+    padding: 0 20px 24px;
+  }
 }
