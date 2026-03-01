@@ -5,6 +5,7 @@ export default function EditorTextInput({
   helperText,
   errorText,
   fieldClassName,
+  id,
   ...inputProps
 }) {
   return (
@@ -13,8 +14,9 @@ export default function EditorTextInput({
       helperText={helperText}
       errorText={errorText}
       fieldClassName={fieldClassName}
+      labelFor={id}
     >
-      <input {...inputProps} />
+      <input id={id} {...inputProps} />
     </EditorField>
   );
 }

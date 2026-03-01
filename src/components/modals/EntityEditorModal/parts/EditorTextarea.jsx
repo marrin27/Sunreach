@@ -5,6 +5,7 @@ export default function EditorTextarea({
   helperText,
   errorText,
   fieldClassName,
+  id,
   ...textareaProps
 }) {
   return (
@@ -13,8 +14,9 @@ export default function EditorTextarea({
       helperText={helperText}
       errorText={errorText}
       fieldClassName={fieldClassName}
+      labelFor={id}
     >
-      <textarea {...textareaProps} />
+      <textarea id={id} {...textareaProps} />
     </EditorField>
   );
 }
