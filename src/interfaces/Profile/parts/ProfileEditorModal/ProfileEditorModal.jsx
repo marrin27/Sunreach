@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import EntityEditorModal, {
   EditorField,
-  EntityEditorForm,
+  EditorTextInput,
+  EditorTextarea,
 } from "../../../../components/modals/EntityEditorModal";
 import { MediaCropModal } from "../../../../components/modals/MediaCropModal";
 import TagChip from "../../../../components/uiUtils/TagChip";
@@ -244,53 +245,6 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
     setTagInitialValue("");
   }, [onRequestClose]);
 
-  const profileBasicFields = useMemo(() => ([
-    {
-      id: "profile-display-name",
-      type: "text",
-      label: "Nombre",
-      value: editableProfile.displayName,
-      maxLength: LIMITS.profileNameMaxLength,
-      onChange: (event) => setEditableProfile({ ...editableProfile, displayName: event.target.value }),
-      layout: {
-        customClassName: entityEditorPatterns.afterMediaEditorField,
-      },
-    },
-    {
-      id: "profile-bio",
-      type: "textarea",
-      label: "Biografía",
-      value: editableProfile.bio,
-      rows: 4,
-      maxLength: LIMITS.profileBioMaxLength,
-      onChange: (event) => setEditableProfile({ ...editableProfile, bio: event.target.value }),
-    },
-    {
-      id: "profile-location",
-      type: "text",
-      label: "Ubicación",
-      value: editableProfile.location,
-      maxLength: LIMITS.profileLocationMaxLength,
-      onChange: (event) => setEditableProfile({ ...editableProfile, location: event.target.value }),
-    },
-    {
-      id: "profile-website",
-      type: "url",
-      label: "Sitio web",
-      value: editableProfile.website,
-      maxLength: LIMITS.profileWebsiteMaxLength,
-      onChange: (event) => setEditableProfile({ ...editableProfile, website: event.target.value }),
-    },
-    {
-      id: "profile-email",
-      type: "email",
-      label: "Correo",
-      value: editableProfile.email,
-      maxLength: LIMITS.profileEmailMaxLength,
-      onChange: (event) => setEditableProfile({ ...editableProfile, email: event.target.value }),
-    },
-  ]), [editableProfile]);
-
   return (
     <>
       {isOpen ? (
@@ -347,8 +301,51 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
               </div>
             </div>
           </section>
+          <EditorTextInput
+            id="profile-display-name"
+            label="Nombre"
+            type="text"
+            value={editableProfile.displayName}
+            maxLength={LIMITS.profileNameMaxLength}
+            onChange={(event) => setEditableProfile({ ...editableProfile, displayName: event.target.value })}
+            fieldClassName={entityEditorPatterns.afterMediaEditorField}
+          />
 
-          <EntityEditorForm fields={profileBasicFields} />
+          <EditorTextarea
+            id="profile-bio"
+            label="Biografía"
+            value={editableProfile.bio}
+            rows={4}
+            maxLength={LIMITS.profileBioMaxLength}
+            onChange={(event) => setEditableProfile({ ...editableProfile, bio: event.target.value })}
+          />
+
+          <EditorTextInput
+            id="profile-location"
+            label="Ubicación"
+            type="text"
+            value={editableProfile.location}
+            maxLength={LIMITS.profileLocationMaxLength}
+            onChange={(event) => setEditableProfile({ ...editableProfile, location: event.target.value })}
+          />
+
+          <EditorTextInput
+            id="profile-website"
+            label="Sitio web"
+            type="url"
+            value={editableProfile.website}
+            maxLength={LIMITS.profileWebsiteMaxLength}
+            onChange={(event) => setEditableProfile({ ...editableProfile, website: event.target.value })}
+          />
+
+          <EditorTextInput
+            id="profile-email"
+            label="Correo"
+            type="email"
+            value={editableProfile.email}
+            maxLength={LIMITS.profileEmailMaxLength}
+            onChange={(event) => setEditableProfile({ ...editableProfile, email: event.target.value })}
+          />
 
           <EditorField>
             <div className={entityEditorPatterns.fieldLabelRow}>
