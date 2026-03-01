@@ -309,12 +309,12 @@ export default function ProfilePage({
             />
           <div
             ref={scrollContainerRef}
-            className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
+            className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.layoutContentArea}`.trim()}
           >
             <div className={threeColumnStyles.threeColumnMain}>
-              <section className={styles.profileFeed} aria-label="Perfil no disponible">
+              <section className={styles.layoutProfileFeed} aria-label="Perfil no disponible">
                 <div className={shared.scrollArea}>
-                  <div className={styles.emptyMessage}>
+                  <div className={styles.viewEmptyMessage}>
                     No se pudo localizar el perfil solicitado.
                   </div>
                 </div>
@@ -345,7 +345,7 @@ export default function ProfilePage({
 
         <div
           ref={scrollContainerRef}
-          className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
+          className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.layoutContentArea}`.trim()}
         >
           <div className={threeColumnStyles.threeColumnMain}>
             {/*
@@ -353,7 +353,7 @@ export default function ProfilePage({
              * y deja que el layout principal gestione el desplazamiento para evitar
              * barras anidadas.
              */}
-            <section className={styles.profileFeed} aria-label={`Perfil de ${profile.displayName}`}>
+            <section className={styles.layoutProfileFeed} aria-label={`Perfil de ${profile.displayName}`}>
               <div className={shared.scrollArea}>
                   <ProfileHeader
                     profile={profile}
@@ -390,7 +390,7 @@ export default function ProfilePage({
           <ProfileAsideRail
             asideRef={asideRef}
             profile={profile}
-            profileStyles={styles}
+            layoutStyles={styles}
             profileMenuItems={profileMenuItems}
             onSearchSubmit={handleAsideSearchSubmit}
             onNavigate={handleNavigate}
@@ -403,7 +403,6 @@ export default function ProfilePage({
             isOpen={isEditModalOpen}
             onRequestClose={handleCloseEditModal}
             profile={profile}
-            profileStyles={styles}
             onSave={handleSaveProfileChanges}
           />
         </div>

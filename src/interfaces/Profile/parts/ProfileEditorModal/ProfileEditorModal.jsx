@@ -21,7 +21,7 @@ import {
 import partStyles from "./ProfileEditorModal.module.css";
 import { AVATAR_CROP_OPTIONS, COVER_CROP_OPTIONS } from "./ProfileEditorModal.data";
 
-export default function ProfileEditorModal({ isOpen, onRequestClose, profile, profileStyles, onSave }) {
+export default function ProfileEditorModal({ isOpen, onRequestClose, profile, onSave }) {
   const avatarFileInputRef = useRef(null);
   const coverFileInputRef = useRef(null);
   const coverTagInputRef = useRef(null);
@@ -286,11 +286,11 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, pr
               </div>
 
               <div className={partStyles.avatarEditorWrapper} data-has-image={currentAvatarPreview ? "true" : "false"}>
-                <div className={`${profileStyles.avatarContainer} ${partStyles.modalAvatarContainer}`.trim()}>
+                <div className={`${partStyles.headerAvatarContainer} ${partStyles.modalAvatarContainer}`.trim()}>
                   {currentAvatarPreview ? (
-                    <img src={currentAvatarPreview} alt="Previsualización del avatar" className={profileStyles.avatarImage} style={buildCropImageStyle(editableProfile.avatarCrop)} />
+                    <img src={currentAvatarPreview} alt="Previsualización del avatar" className={partStyles.headerAvatarImage} style={buildCropImageStyle(editableProfile.avatarCrop)} />
                   ) : (
-                    <div className={profileStyles.avatarInitials} aria-hidden="true"><i className="fa-solid fa-camera"></i></div>
+                    <div className={partStyles.headerAvatarInitials} aria-hidden="true"><i className="fa-solid fa-camera"></i></div>
                   )}
                 </div>
                 <button type="button" className={editorContentStyles.avatarActionButton} onClick={() => avatarFileInputRef.current?.click()} aria-label="Cambiar avatar">
