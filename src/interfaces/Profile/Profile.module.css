@@ -32,13 +32,6 @@
 }
 
 
-.profileHero {
-  display: flex;
-  flex-direction: column;
-  background-color: #ffffff;
-  border-bottom: 1px solid var(--border-color);
-}
-
 .coverWrapper {
   position: relative;
   width: 100%;
@@ -134,97 +127,6 @@
   gap: 12px;
 }
 
-.iconButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid transparent;
-  background-color: rgba(15, 23, 42, 0.08);
-  color: var(--secondary-color);
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.iconButton:hover,
-.iconButton:focus-visible {
-  outline: none;
-  border-color: #2563eb; /* Borde azul corporativo para unificar los estados interactivos */
-  background-color: #ffffff; /* Fondo blanco solicitado para mantener la lectura con el nuevo borde */
-}
-
-.iconButton[data-active="true"] {
-  background-color: #ffffff; /* Fondo blanco permanente para el estado activo del icono */
-  color: #2563eb; /* Azul corporativo unificado */
-  border: 1.5px solid #2563eb; /* Borde azul corporativo visible en el estado activo */
-  box-shadow: none; /* Sin sombra en estado activo para respetar la guía de botones */
-}
-
-/* === Botón de seguir/dejar de seguir === */
-.followButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 24px;
-  height: 44px;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 0.98rem;
-  border: none;
-  cursor: pointer;
-  background-color: #2563eb;
-  color: #ffffff;
-  box-shadow: none; /* Estado base sin sombra según la nueva indicación */
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-/* === Estado cuando se está siguiendo === */
-.followButton[data-following="true"] {
-  background-color: #ffffff; /* Fondo blanco solicitado cuando el usuario ya sigue el perfil */
-  color: #2563eb; /* Azul corporativo unificado */
-  border: 1.5px solid #2563eb; /* Borde azul corporativo permanente en el estado de seguimiento */
-  box-shadow: none;
-}
-
-/* === Hover en modo siguiendo → cambia color y texto a "Dejar de seguir" === */
-.followButton[data-following="true"]:hover,
-.followButton[data-following="true"]:focus-visible {
-  background-color: #ef4444;
-  color: #ffffff;
-  border-color: #ef4444;
-  outline: none;
-}
-
-/* === Texto por defecto / hover === */
-.followButtonLabelDefault,
-.followButtonLabelHover {
-  display: inline;
-  white-space: nowrap;
-}
-
-.followButtonLabelHover {
-  display: none;
-}
-
-.followButton[data-following="true"]:hover .followButtonLabelDefault,
-.followButton[data-following="true"]:focus-visible .followButtonLabelDefault {
-  display: none;
-}
-
-.followButton[data-following="true"]:hover .followButtonLabelHover,
-.followButton[data-following="true"]:focus-visible .followButtonLabelHover {
-  display: inline;
-}
-
-/* === Hover cuando NO se sigue === */
-.followButton:hover:not([data-following="true"]),
-.followButton:focus-visible:not([data-following="true"]) {
-  background-color: #1d4ed8;
-  outline: none;
-}
 
 .summaryInfo {
   display: flex;
@@ -315,27 +217,6 @@
 
 .statButton[aria-pressed="true"] strong {
   color: #2563eb;
-}
-
-/* Contenedor para las etiquetas compartidas con la vista Siguiendo. */
-.tagSection {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.tagSectionLabel {
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted-text, #657786);
-}
-
-.reputationSection {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
 }
 
 .reputationButton {
@@ -533,134 +414,6 @@
   color: #0f172a;
 }
 
-/* Reduce el gap del aside para alinear el buscador con las tarjetas. */
-.profileAside {
-  --three-column-aside-gap: 8px;
-}
-
-.recommendationCard {
-  composes: recommendationCard from "./shared/ProfileShared.module.css";
-}
-
-.cardTitle {
-  composes: cardTitle from "./shared/ProfileShared.module.css";
-}
-
-.recommendedList {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Lista de reconocimientos con estilo limpio y tipografía natural */
-.highlightList {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.highlightListItem {
-  display: block;
-  color: #0f172a;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  padding-left: 2px;
-}
-
-.highlightListItem i {
-  color: #2563eb; /* Azul corporativo unificado */
-}
-
-.recommendedItem {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 12px;
-  align-items: center;
-}
-
-.recommendedMeta {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.recommendedName {
-  composes: compactDisplayName from "../../shared/styles/PostOpinionHeaderBody.module.css";
-  font-weight: 600;
-  color: #0f172a;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.recommendedHandle {
-  composes: compactHandle from "../../shared/styles/PostOpinionHeaderBody.module.css";
-  color: var(--muted-text, #657786);
-  font-size: 0.92rem;
-}
-
-.recommendedDescription {
-  color: #0f172a;
-  font-size: 0.9rem;
-  line-height: 1.5;
-}
-
-.recommendedAction {
-  border: 1.5px solid #2563eb; /* Borde azul corporativo permanente para las recomendaciones */
-  border-radius: 999px;
-  padding: 0 18px;
-  height: 36px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  background-color: #ffffff; /* Fondo blanco solicitado para destacar el nuevo borde azul */
-  color: #2563eb; /* Azul corporativo unificado */
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.recommendedAction:hover,
-.recommendedAction:focus-visible {
-  background-color: #eff6ff;
-  border-color: #2563eb; /* Conserva el borde azul durante hover/focus */
-  outline: none;
-}
-
-.emptyAsideMessage {
-  composes: emptyAsideMessage from "./shared/ProfileShared.module.css";
-}
-
-.recommendedAvatarButton {
-  border: none;
-  padding: 0;
-  background: none;
-  cursor: pointer;
-}
-
-.recommendedAvatarButton:focus-visible {
-  outline: 3px solid rgba(37, 99, 235, 0.35);
-  outline-offset: 2px;
-}
-
-.recommendedAvatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  font-weight: 700;
-  color: #ffffff;
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.9), rgba(37, 99, 235, 0.9)); /* Azul corporativo unificado */
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
-}
-
 .emptyMessage {
   composes: emptyMessage from "./shared/ProfileShared.module.css";
 }
@@ -714,47 +467,4 @@
   outline: none;
   background-color: #1d4ed8;
 }
-
-.avatarEditorWrapper {
-  position: absolute;
-  left: 32px;
-  bottom: -72px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 144px;
-  height: 144px;
-  z-index: 2;
-}
-
-.avatarEditorWrapper .avatarContainer {
-  /* Coincide con el avatar público para mantener consistencia visual. */
-  border: 6px solid #ffffff;
-  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.28);
-}
-
-.modalAvatarContainer {
-  width: 144px;
-  height: 144px;
-  border-radius: 50%;
-}
-
-.avatarEditorWrapper .avatarInitials {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(15, 20, 25, 0.92);
-  color: #ffffff;
-  font-size: 1.6rem;
-}
-
-/* === Estilo de coberturas destacadas basado en el componente TagChip === */
-
-.coverTagEditor {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-
 
