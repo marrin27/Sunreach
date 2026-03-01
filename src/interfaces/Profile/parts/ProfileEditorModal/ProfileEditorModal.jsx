@@ -62,7 +62,7 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
     if (!isOpen) {
       return;
     }
-    setEditableProfile((currentProfile) => syncProfilePreviews(currentProfile, profile));
+    setEditableProfile((prev) => syncProfilePreviews(prev, profile));
   }, [isOpen, profile]);
 
   useEffect(() => {
@@ -156,35 +156,35 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
   }, [editableProfile, onRequestClose, onSave, profile]);
 
   const handleAddHighlight = useCallback(() => {
-    setEditableProfile((currentProfile) => {
-      const nextHighlights = currentProfile.highlights ?? [];
+    setEditableProfile((prev) => {
+      const nextHighlights = prev.highlights ?? [];
       if (nextHighlights.length >= LIMITS.profileHighlightsMax) {
-        return currentProfile;
+        return prev;
       }
-      return { ...currentProfile, highlights: [...nextHighlights, ""] };
+      return { ...prev, highlights: [...nextHighlights, ""] };
     });
   }, []);
 
   const handleHighlightChange = useCallback((index, value) => {
-    setEditableProfile((currentProfile) => {
-      const nextHighlights = Array.isArray(currentProfile.highlights) ? [...currentProfile.highlights] : [];
+    setEditableProfile((prev) => {
+      const nextHighlights = Array.isArray(prev.highlights) ? [...prev.highlights] : [];
       nextHighlights[index] = value;
-      return { ...currentProfile, highlights: nextHighlights };
+      return { ...prev, highlights: nextHighlights };
     });
   }, []);
 
   const handleRemoveHighlight = useCallback((index) => {
-    setEditableProfile((currentProfile) => ({
-      ...currentProfile,
-      highlights: (currentProfile.highlights ?? []).filter((_, highlightIndex) => highlightIndex !== index),
+    setEditableProfile((prev) => ({
+      ...prev,
+      highlights: (prev.highlights ?? []).filter((_, highlightIndex) => highlightIndex !== index),
     }));
   }, []);
 
   const handleAddCoverTag = useCallback(() => {
-    setEditableProfile((currentProfile) => {
-      const result = addCoverTagDraft(currentProfile);
+    setEditableProfile((prev) => {
+      const result = addCoverTagDraft(prev);
       if (!result) {
-        return currentProfile;
+        return prev;
       }
       setEditingTagIndex(result.nextIndex);
       setTagDraft("");
@@ -204,21 +204,21 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
   }, [editableProfile.tags]);
 
   const handleConfirmCoverTag = useCallback(() => {
-    setEditableProfile((currentProfile) => confirmCoverTagDraft(currentProfile, editingTagIndex, tagDraft));
+    setEditableProfile((prev) => confirmCoverTagDraft(prev, editingTagIndex, tagDraft));
     setEditingTagIndex(null);
     setTagDraft("");
     setTagInitialValue("");
   }, [editingTagIndex, tagDraft]);
 
   const handleCancelCoverTagEditing = useCallback(() => {
-    setEditableProfile((currentProfile) => cancelCoverTagDraft(currentProfile, editingTagIndex, tagInitialValue));
+    setEditableProfile((prev) => cancelCoverTagDraft(prev, editingTagIndex, tagInitialValue));
     setEditingTagIndex(null);
     setTagDraft("");
     setTagInitialValue("");
   }, [editingTagIndex, tagInitialValue]);
 
   const handleRemoveCoverTag = useCallback((index) => {
-    setEditableProfile((currentProfile) => removeCoverTag(currentProfile, index));
+    setEditableProfile((prev) => removeCoverTag(prev, index));
     setEditingTagIndex((currentIndex) => {
       if (currentIndex == null) {
         return null;
@@ -233,7 +233,7 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
   }, []);
 
   const handleConfirmProfileCrop = useCallback((nextCrop) => {
-    setEditableProfile((currentProfile) => applyConfirmedCrop(currentProfile, profileCropModal, nextCrop));
+    setEditableProfile((prev) => applyConfirmedCrop(prev, profileCropModal, nextCrop));
     closeProfileCropModalState();
   }, [closeProfileCropModalState, profileCropModal]);
 
@@ -251,7 +251,7 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
       type: "text",
       value: editableProfile.displayName,
       maxLength: LIMITS.profileNameMaxLength,
-      onChange: (event) => setEditableProfile((currentProfile) => ({ ...currentProfile, displayName: event.target.value })),
+      onChange: (event) => setEditableProfile((prev) => ({ ...prev, displayName: event.target.value })),
       layout: "afterMedia",
     },
     {
@@ -261,7 +261,7 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
       value: editableProfile.bio,
       rows: 4,
       maxLength: LIMITS.profileBioMaxLength,
-      onChange: (event) => setEditableProfile((currentProfile) => ({ ...currentProfile, bio: event.target.value })),
+      onChange: (event) => setEditableProfile((prev) => ({ ...prev, bio: event.target.value })),
     },
     {
       id: "profile-location",
@@ -269,7 +269,7 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
       type: "text",
       value: editableProfile.location,
       maxLength: LIMITS.profileLocationMaxLength,
-      onChange: (event) => setEditableProfile((currentProfile) => ({ ...currentProfile, location: event.target.value })),
+      onChange: (event) => setEditableProfile((prev) => ({ ...prev, location: event.target.value })),
     },
     {
       id: "profile-website",
@@ -277,7 +277,7 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
       type: "url",
       value: editableProfile.website,
       maxLength: LIMITS.profileWebsiteMaxLength,
-      onChange: (event) => setEditableProfile((currentProfile) => ({ ...currentProfile, website: event.target.value })),
+      onChange: (event) => setEditableProfile((prev) => ({ ...prev, website: event.target.value })),
     },
     {
       id: "profile-email",
@@ -285,7 +285,7 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
       type: "email",
       value: editableProfile.email,
       maxLength: LIMITS.profileEmailMaxLength,
-      onChange: (event) => setEditableProfile((currentProfile) => ({ ...currentProfile, email: event.target.value })),
+      onChange: (event) => setEditableProfile((prev) => ({ ...prev, email: event.target.value })),
     },
   ];
 
