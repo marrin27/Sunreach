@@ -1045,6 +1045,7 @@ export default function ForosPage({
         </section>
 
         <EditorTextInput
+          id="forum-title"
           label="Nombre"
           type="text"
           value={createForumDraft.title}
@@ -1056,6 +1057,7 @@ export default function ForosPage({
         />
 
         <EditorTextarea
+          id="forum-description"
           label="Descripción"
           value={createForumDraft.description}
           maxLength={280}
