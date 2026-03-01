@@ -1,6 +1,6 @@
 import { formatNumber } from "../../../../shared/utils/date";
 
-export function buildProfileHeaderSectionData(profile) {
+export function buildProfileHeaderData(profile) {
   const safeProfile = profile ?? {};
   const stats = safeProfile.stats ?? {};
   const followersCount = stats.followers ?? 0;
