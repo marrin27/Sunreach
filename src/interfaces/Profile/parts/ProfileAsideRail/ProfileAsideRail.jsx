@@ -12,7 +12,7 @@ import {
 export default function ProfileAsideRail({
   asideRef,
   profile,
-  profileStyles,
+  layoutStyles,
   profileMenuItems,
   onSearchSubmit,
   onOpenProfile,
@@ -29,7 +29,7 @@ export default function ProfileAsideRail({
       aria-label="Contexto del perfil"
     >
       <div className={threeColumnStyles.threeColumnAsideInner} data-aside-inner>
-        <AsideSearch className={profileStyles?.asideSearch} onSubmit={onSearchSubmit} />
+        <AsideSearch className={layoutStyles?.layoutAsideSearch} onSubmit={onSearchSubmit} />
         <TrendPanel
           title="Tendencias"
           titleId="profile-trends-title"
