@@ -33,9 +33,15 @@ export default function ListEditorModal({
       title={title}
       titleId="list-editor-modal-title"
       onRequestClose={onCancel}
-      onSave={onConfirm}
-      saveLabel={confirmLabel}
-      isSaveDisabled={isNameEmpty}
+      primaryAction={{
+        label: confirmLabel,
+        onClick: onConfirm,
+        disabled: isNameEmpty,
+      }}
+      secondaryAction={{
+        label: "Cancelar",
+        onClick: onCancel,
+      }}
     >
       <EditorTextInput
         label="Título"

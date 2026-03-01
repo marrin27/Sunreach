@@ -11,6 +11,10 @@ export default function EntityEditorModal({
   title,
   titleId,
   onRequestClose,
+  primaryAction,
+  secondaryAction,
+  isSaving = false,
+  showFooter,
   onSave,
   saveLabel = "Guardar cambios",
   closeConfirmTitle,
@@ -27,6 +31,19 @@ export default function EntityEditorModal({
   }
 
   const hasCloseConfirmation = Boolean(closeConfirmTitle && closeConfirmDescription);
+  const fallbackPrimaryAction = onSave
+    ? {
+        label: saveLabel,
+        onClick: onSave,
+        disabled: isSaveDisabled,
+      }
+    : null;
+  const resolvedPrimaryAction = primaryAction ?? fallbackPrimaryAction;
+  const shouldRenderFooter = showFooter ?? Boolean(resolvedPrimaryAction || secondaryAction);
+
+  const primaryLabel = isSaving ? "Guardando..." : resolvedPrimaryAction?.label;
+  const isPrimaryDisabled = Boolean(isSaving || resolvedPrimaryAction?.disabled);
+  const isSecondaryDisabled = Boolean(isSaving || secondaryAction?.disabled);
 
   const handleRequestClose = () => {
     if (!hasCloseConfirmation) {
@@ -57,11 +74,34 @@ export default function EntityEditorModal({
 
           <div className={modalStyles.modalBody}>{children}</div>
 
-          <footer className={modalStyles.modalFooter}>
-            <button type="button" className={modalStyles.modalSaveButton} onClick={onSave} disabled={isSaveDisabled} aria-disabled={isSaveDisabled}>
-              {saveLabel}
-            </button>
-          </footer>
+          {shouldRenderFooter ? (
+            <footer className={modalStyles.modalFooter}>
+              {secondaryAction ? (
+                <button
+                  type="button"
+                  className={modalStyles.modalCancelButton}
+                  onClick={secondaryAction.onClick}
+                  disabled={isSecondaryDisabled}
+                  aria-disabled={isSecondaryDisabled || undefined}
+                >
+                  {secondaryAction.label}
+                </button>
+              ) : null}
+
+              {resolvedPrimaryAction ? (
+                <button
+                  type="button"
+                  className={modalStyles.modalSaveButton}
+                  onClick={resolvedPrimaryAction.onClick}
+                  disabled={isPrimaryDisabled}
+                  aria-disabled={isPrimaryDisabled || undefined}
+                  aria-busy={isSaving || undefined}
+                >
+                  {primaryLabel}
+                </button>
+              ) : null}
+            </footer>
+          ) : null}
         </div>
       </div>
 
