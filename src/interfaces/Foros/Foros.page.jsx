@@ -995,8 +995,15 @@ export default function ForosPage({
         title={forumEditorMode === "edit" ? "Editar foro" : "Crear foro"}
         titleId="create-forum-title"
         onRequestClose={handleCloseForumEditorModal}
-        onSave={handleSaveForum}
-        saveLabel={forumEditorMode === "edit" ? "Guardar cambios" : "Crear foro"}
+        primaryAction={{
+          label: forumEditorMode === "edit" ? "Guardar cambios" : "Crear foro",
+          onClick: handleSaveForum,
+          disabled: !createForumDraft.title.trim(),
+        }}
+        secondaryAction={{
+          label: "Cancelar",
+          onClick: handleCloseForumEditorModal,
+        }}
         closeConfirmTitle="Descartar cambios"
         closeConfirmDescription="Si cierras ahora, se perderán los cambios del foro. ¿Quieres continuar?"
       >

@@ -261,8 +261,14 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
           title="Editar perfil"
           titleId="edit-profile-title"
           onRequestClose={handleClose}
-          onSave={handleSave}
-          saveLabel="Guardar cambios"
+          primaryAction={{
+            label: "Guardar cambios",
+            onClick: handleSave,
+          }}
+          secondaryAction={{
+            label: "Cancelar",
+            onClick: handleClose,
+          }}
           closeConfirmTitle="Descartar cambios"
           closeConfirmDescription="Si cierras ahora, se perderán los cambios del perfil. ¿Quieres continuar?"
         >
