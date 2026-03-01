@@ -1,9 +1,4 @@
-import EntityEditorModal, {
-  EditorField,
-  EditorTextInput,
-  EditorTextarea,
-} from "../EntityEditorModal";
-import patternStyles from "../../../shared/styles/EntityEditorPatterns.module.css";
+import EntityEditorModal, { EntityEditorForm } from "../EntityEditorModal";
 import { LIMITS } from "../../../shared/config/constants";
 
 export default function ListEditorModal({
@@ -27,6 +22,41 @@ export default function ListEditorModal({
   };
   const isNameEmpty = !safeValues.name?.trim();
 
+  const fields = [
+    {
+      id: "list-title",
+      type: "text",
+      label: "Título",
+      value: safeValues.name,
+      maxLength: LIMITS.listTitleMaxLength,
+      onChange: (event) =>
+        onChange?.({ ...safeValues, name: event.target.value }),
+      errorText: isNameEmpty ? "El titulo no se puede dejar vacio." : "",
+    },
+    {
+      id: "list-description",
+      type: "textarea",
+      label: "Descripción",
+      value: safeValues.description,
+      maxLength: LIMITS.listDescriptionMaxLength,
+      onChange: (event) =>
+        onChange?.({ ...safeValues, description: event.target.value }),
+    },
+    {
+      id: "list-visibility",
+      type: "radio",
+      label: "Privacidad",
+      name: "list-visibility",
+      value: safeValues.visibility,
+      onChange: (event) =>
+        onChange?.({ ...safeValues, visibility: event.target.value }),
+      options: [
+        { id: "visibility-public", value: "public", label: "Pública" },
+        { id: "visibility-private", value: "private", label: "Privada" },
+      ],
+    },
+  ];
+
   return (
     <EntityEditorModal
       isOpen={isOpen}
@@ -43,58 +73,7 @@ export default function ListEditorModal({
         onClick: onCancel,
       }}
     >
-      <EditorTextInput
-        id="list-title"
-        type="text"
-        label="Título"
-        value={safeValues.name}
-        maxLength={LIMITS.listTitleMaxLength}
-        onChange={(event) =>
-          onChange?.({ ...safeValues, name: event.target.value })
-        }
-        errorText={isNameEmpty ? "El titulo no se puede dejar vacio." : ""}
-      />
-
-      <EditorTextarea
-        id="list-description"
-        label="Descripción"
-        value={safeValues.description}
-        maxLength={LIMITS.listDescriptionMaxLength}
-        onChange={(event) =>
-          onChange?.({ ...safeValues, description: event.target.value })
-        }
-      />
-
-      <EditorField label="Privacidad">
-        <div className={patternStyles.radioGroup}>
-          <label className={patternStyles.radioOption}>
-            <input
-              id="visibility-public"
-              type="radio"
-              name="list-visibility"
-              value="public"
-              checked={safeValues.visibility === "public"}
-              onChange={(event) =>
-                onChange?.({ ...safeValues, visibility: event.target.value })
-              }
-            />
-            <span>Pública</span>
-          </label>
-          <label className={patternStyles.radioOption}>
-            <input
-              id="visibility-private"
-              type="radio"
-              name="list-visibility"
-              value="private"
-              checked={safeValues.visibility === "private"}
-              onChange={(event) =>
-                onChange?.({ ...safeValues, visibility: event.target.value })
-              }
-            />
-            <span>Privada</span>
-          </label>
-        </div>
-      </EditorField>
+      <EntityEditorForm fields={fields} />
     </EntityEditorModal>
   );
 }
