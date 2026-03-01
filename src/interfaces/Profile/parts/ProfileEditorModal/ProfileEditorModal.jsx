@@ -287,11 +287,14 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
               </div>
 
               <div className={partStyles.avatarEditorWrapper} data-has-image={currentAvatarPreview ? "true" : "false"}>
-                <div className={`${partStyles.avatarContainer} ${partStyles.modalAvatarContainer}`.trim()}>
+                <div
+                  className={partStyles.avatarPreviewFrame}
+                  style={{ "--profile-editor-avatar-accent": profile?.avatarColor ?? undefined }}
+                >
                   {currentAvatarPreview ? (
                     <img src={currentAvatarPreview} alt="Previsualización del avatar" className={partStyles.avatarImage} style={buildCropImageStyle(editableProfile.avatarCrop)} />
                   ) : (
-                    <div className={partStyles.avatarInitials} aria-hidden="true"><i className="fa-solid fa-camera"></i></div>
+                    <div className={partStyles.avatarFallback} aria-hidden="true"><i className={`fa-solid fa-camera ${partStyles.avatarFallbackIcon}`.trim()}></i></div>
                   )}
                 </div>
                 <button type="button" className={entityEditorPatterns.avatarActionButton} onClick={() => avatarFileInputRef.current?.click()} aria-label="Cambiar avatar">
