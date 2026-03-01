@@ -1,0 +1,10 @@
+.helperText {
+  margin: -2px 0 0;
+  color: #536471;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.errorText {
+  margin: -2px 0 0;
+}
