@@ -18,9 +18,8 @@ import TagChip from "../../components/uiUtils/TagChip";
 import { FEED_ITEM_TYPE, FeedItemList, PostDetailPanel } from "../../components/feeds";
 import EntityFilterBar from "../../components/uiUtils/EntityFilterBar";
 import EntityEditorModal, {
+  EntityEditorForm,
   EditorField,
-  EditorTextarea,
-  EditorTextInput,
 } from "../../components/modals/EntityEditorModal";
 import entityEditorPatterns from "../../shared/styles/EntityEditorPatterns.module.css";
 import { MediaCropModal } from "../../components/modals/MediaCropModal";
@@ -284,6 +283,31 @@ export default function ForosPage({
     () => (Array.isArray(activeForum?.rules) ? activeForum.rules.slice(0, 10) : []),
     [activeForum?.rules]
   );
+
+  const forumEditorFields = [
+    {
+      id: "forum-title",
+      label: "Nombre",
+      type: "text",
+      value: createForumDraft.title,
+      maxLength: 80,
+      onChange: (event) =>
+        setCreateForumDraft((current) => ({ ...current, title: event.target.value })),
+      layout: {
+        customClassName: entityEditorPatterns.afterMediaEditorField,
+      },
+    },
+    {
+      id: "forum-description",
+      label: "Descripción",
+      type: "textarea",
+      value: createForumDraft.description,
+      maxLength: 280,
+      onChange: (event) =>
+        setCreateForumDraft((current) => ({ ...current, description: event.target.value })),
+    },
+  ];
+
 
   useEffect(() => {
     if (activeForumId && !activeForum) {
@@ -1044,27 +1068,7 @@ export default function ForosPage({
           </div>
         </section>
 
-        <EditorTextInput
-          id="forum-title"
-          label="Nombre"
-          type="text"
-          value={createForumDraft.title}
-          maxLength={80}
-          onChange={(event) =>
-            setCreateForumDraft((current) => ({ ...current, title: event.target.value }))
-          }
-          fieldClassName={entityEditorPatterns.afterMediaEditorField}
-        />
-
-        <EditorTextarea
-          id="forum-description"
-          label="Descripción"
-          value={createForumDraft.description}
-          maxLength={280}
-          onChange={(event) =>
-            setCreateForumDraft((current) => ({ ...current, description: event.target.value }))
-          }
-        />
+        <EntityEditorForm fields={forumEditorFields} />
 
         <EditorField>
           <div className={entityEditorPatterns.fieldLabelRow}>
