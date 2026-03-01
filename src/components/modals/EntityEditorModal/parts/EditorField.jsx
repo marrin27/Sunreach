@@ -1,4 +1,4 @@
-import modalStyles from "../../../../shared/styles/ModalEditor.module.css";
+import patternStyles from "../../../../shared/styles/EntityEditorPatterns.module.css";
 import styles from "./EditorField.module.css";
 
 export default function EditorField({
@@ -8,7 +8,7 @@ export default function EditorField({
   fieldClassName,
   children,
 }) {
-  const fieldClassNames = [modalStyles.modalField, fieldClassName]
+  const fieldClassNames = [patternStyles.modalField, fieldClassName]
     .filter(Boolean)
     .join(" ");
 
@@ -17,7 +17,7 @@ export default function EditorField({
       {label ? <span>{label}</span> : null}
       {children}
       {errorText ? (
-        <p className={`${modalStyles.modalHelperText} ${styles.errorText}`.trim()} role="alert">
+        <p className={`${patternStyles.modalHelperText} ${styles.errorText}`.trim()} role="alert">
           {errorText}
         </p>
       ) : null}

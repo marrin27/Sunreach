@@ -3,7 +3,7 @@ import EntityEditorModal, {
   EditorTextInput,
   EditorTextarea,
 } from "../EntityEditorModal";
-import modalStyles from "../../../shared/styles/ModalEditor.module.css";
+import patternStyles from "../../../shared/styles/EntityEditorPatterns.module.css";
 import { LIMITS } from "../../../shared/config/constants";
 
 export default function ListEditorModal({
@@ -66,8 +66,8 @@ export default function ListEditorModal({
       />
 
       <EditorField label="Privacidad">
-        <div className={modalStyles.radioGroup}>
-          <label className={modalStyles.radioOption}>
+        <div className={patternStyles.radioGroup}>
+          <label className={patternStyles.radioOption}>
             <input
               id="visibility-public"
               type="radio"
@@ -80,7 +80,7 @@ export default function ListEditorModal({
             />
             <span>Pública</span>
           </label>
-          <label className={modalStyles.radioOption}>
+          <label className={patternStyles.radioOption}>
             <input
               id="visibility-private"
               type="radio"
