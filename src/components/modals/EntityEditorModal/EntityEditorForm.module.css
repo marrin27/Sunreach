@@ -1,0 +1,15 @@
+.fieldFullBleed {
+  margin-left: -24px;
+  margin-right: -24px;
+}
+
+.fieldCompact {
+  gap: 6px;
+}
+
+@media (max-width: 640px) {
+  .fieldFullBleed {
+    margin-left: -16px;
+    margin-right: -16px;
+  }
+}
