@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import modalStyles from "../../../shared/styles/ModalEditor.module.css";
+import patternStyles from "../../../shared/styles/EntityEditorPatterns.module.css";
 import { EditorField, EditorTextarea, EditorTextInput } from "./parts";
 import formStyles from "./EntityEditorForm.module.css";
 
@@ -38,9 +38,9 @@ function renderRadioField(fieldConfig, fieldClassName) {
       helperText={helperText}
       fieldClassName={fieldClassName}
     >
-      <div className={modalStyles.radioGroup}>
+      <div className={patternStyles.radioGroup}>
         {options.map((option) => (
-          <label key={option.id ?? `${id}-${option.value}`} className={modalStyles.radioOption}>
+          <label key={option.id ?? `${id}-${option.value}`} className={patternStyles.radioOption}>
             <input
               type="radio"
               name={name ?? id}

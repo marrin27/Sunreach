@@ -1,3 +1,69 @@
+
+.modalField {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modalField span {
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #536471;
+}
+
+.modalField input,
+.modalField textarea {
+  border: 1px solid #cfd9de;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  color: #0f1419;
+  background: #f8fafc;
+  resize: vertical;
+  min-height: 40px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.modalField input:focus-visible,
+.modalField textarea:focus-visible {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  outline: none;
+}
+
+.modalField textarea {
+  min-height: 96px;
+}
+
+.modalHelperText {
+  margin: -6px 0 4px;
+  color: #d92d20;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.radioGroup {
+  display: flex;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.radioOption {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: #fff;
+}
+
+.radioOption input[type="radio"] {
+  accent-color: #2563eb;
+}
+
 .mediaEditor {
   width: 100%;
 }

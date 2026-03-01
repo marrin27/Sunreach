@@ -3,8 +3,18 @@ import IconButton from "../../uiUtils/IconButton";
 import ConfirmationDialog from "../../uiUtils/ConfirmationDialog";
 import modalStyles from "../../../shared/styles/ModalEditor.module.css";
 
-// Este componente resuelve únicamente el shell (backdrop, marco, header, body y footer del modal).
-// Los patterns de contenido del editor viven en `src/shared/styles/EntityEditorPatterns.module.css`.
+/**
+ * Shell del modal:
+ * - backdrop
+ * - contenedor/marco
+ * - header
+ * - body (estructura + scroll)
+ * - footer con acciones
+ *
+ * Patrones de contenido (campos, inputs, radios y variantes de bloques de edición)
+ * viven en `src/shared/styles/EntityEditorPatterns.module.css` y se consumen desde
+ * `EntityEditorForm`, `EditorField` y consumidores específicos como `ListEditorModal`.
+ */
 
 export default function EntityEditorModal({
   isOpen,
