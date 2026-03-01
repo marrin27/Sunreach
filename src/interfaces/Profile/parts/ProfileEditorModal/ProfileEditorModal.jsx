@@ -10,7 +10,7 @@ import TagChip from "../../../../components/uiUtils/TagChip";
 import { LIMITS } from "../../../../shared/config/constants";
 import useModalState from "../../../../shared/hooks/useModalState";
 import tagChipStyles from "../../../../shared/styles/TagList.module.css";
-import editorContentStyles from "../../../../shared/styles/EntityEditorPatterns.module.css";
+import entityEditorPatterns from "../../../../shared/styles/EntityEditorPatterns.module.css";
 import {
   addCoverTagDraft,
   applyConfirmedCrop,
@@ -267,25 +267,25 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
           closeConfirmDescription="Si cierras ahora, se perderán los cambios del perfil. ¿Quieres continuar?"
         >
           <section
-            className={`${editorContentStyles.mediaEditor} ${editorContentStyles.mediaEditorFullBleed}`.trim()}
+            className={`${entityEditorPatterns.mediaEditor} ${entityEditorPatterns.mediaEditorFullBleed}`.trim()}
             aria-label="Personaliza las imágenes principales de tu perfil"
           >
-            <div className={editorContentStyles.mediaPreviewStage}>
-              <div className={editorContentStyles.mediaCoverContainer} data-has-image={currentCoverPreview ? "true" : "false"}>
-                <div className={editorContentStyles.modalCoverWrapper}>
+            <div className={entityEditorPatterns.mediaPreviewStage}>
+              <div className={entityEditorPatterns.mediaCoverContainer} data-has-image={currentCoverPreview ? "true" : "false"}>
+                <div className={entityEditorPatterns.modalCoverWrapper}>
                   {currentCoverPreview ? (
                     <img
                       src={currentCoverPreview}
                       alt="Previsualización del banner"
-                      className={editorContentStyles.modalCoverImage}
+                      className={entityEditorPatterns.modalCoverImage}
                       style={buildCropImageStyle(editableProfile.coverCrop)}
                     />
                   ) : null}
-                  <button type="button" className={editorContentStyles.coverActionButton} onClick={() => coverFileInputRef.current?.click()} aria-label="Cambiar banner">
-                    <span className={editorContentStyles.coverCameraBadge} aria-hidden="true"><i className="fa-solid fa-camera"></i></span>
+                  <button type="button" className={entityEditorPatterns.coverActionButton} onClick={() => coverFileInputRef.current?.click()} aria-label="Cambiar banner">
+                    <span className={entityEditorPatterns.coverCameraBadge} aria-hidden="true"><i className="fa-solid fa-camera"></i></span>
                   </button>
                 </div>
-                <input ref={coverFileInputRef} type="file" accept="image/*" className={editorContentStyles.hiddenFileInput} onChange={handleCoverFileChange} />
+                <input ref={coverFileInputRef} type="file" accept="image/*" className={entityEditorPatterns.hiddenFileInput} onChange={handleCoverFileChange} />
               </div>
 
               <div className={partStyles.avatarEditorWrapper} data-has-image={currentAvatarPreview ? "true" : "false"}>
@@ -296,10 +296,10 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
                     <div className={partStyles.headerAvatarInitials} aria-hidden="true"><i className="fa-solid fa-camera"></i></div>
                   )}
                 </div>
-                <button type="button" className={editorContentStyles.avatarActionButton} onClick={() => avatarFileInputRef.current?.click()} aria-label="Cambiar avatar">
-                  <span className={editorContentStyles.avatarCameraBadge} aria-hidden="true"><i className="fa-solid fa-camera"></i></span>
+                <button type="button" className={entityEditorPatterns.avatarActionButton} onClick={() => avatarFileInputRef.current?.click()} aria-label="Cambiar avatar">
+                  <span className={entityEditorPatterns.avatarCameraBadge} aria-hidden="true"><i className="fa-solid fa-camera"></i></span>
                 </button>
-                <input ref={avatarFileInputRef} type="file" accept="image/*" className={editorContentStyles.hiddenFileInput} onChange={handleAvatarFileChange} />
+                <input ref={avatarFileInputRef} type="file" accept="image/*" className={entityEditorPatterns.hiddenFileInput} onChange={handleAvatarFileChange} />
               </div>
             </div>
           </section>
@@ -310,7 +310,7 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
             value={editableProfile.displayName}
             maxLength={LIMITS.profileNameMaxLength}
             onChange={inputHandlers.displayName}
-            fieldClassName={editorContentStyles.afterMediaEditorField}
+            fieldClassName={entityEditorPatterns.afterMediaEditorField}
           />
           <EditorTextarea label="Biografía" value={editableProfile.bio} rows={4} maxLength={LIMITS.profileBioMaxLength} onChange={inputHandlers.bio} />
           <EditorTextInput label="Ubicación" type="text" value={editableProfile.location} maxLength={LIMITS.profileLocationMaxLength} onChange={inputHandlers.location} />
@@ -318,31 +318,31 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
           <EditorTextInput label="Correo" type="email" value={editableProfile.email} maxLength={LIMITS.profileEmailMaxLength} onChange={inputHandlers.email} />
 
           <EditorField>
-            <div className={editorContentStyles.fieldLabelRow}>
+            <div className={entityEditorPatterns.fieldLabelRow}>
               <span>Reconocimientos</span>
-              <button type="button" className={editorContentStyles.addItemButton} onClick={handleAddHighlight} disabled={!canAddMoreHighlights}><i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir</button>
+              <button type="button" className={entityEditorPatterns.addItemButton} onClick={handleAddHighlight} disabled={!canAddMoreHighlights}><i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir</button>
             </div>
-            <ul className={editorContentStyles.editableList}>
-              {(editableProfile.highlights ?? []).length === 0 ? <li className={editorContentStyles.editableEmpty}>Añade tu primer reconocimiento.</li> : editableProfile.highlights.map((highlight, index) => (
-                <li key={`editable-highlight-${index}`} className={editorContentStyles.editableItem}>
-                  <input type="text" value={highlight} onChange={(event) => handleHighlightChange(index, event.target.value)} placeholder="Reconocimiento obtenido" className={editorContentStyles.editableInput} />
-                  <div className={editorContentStyles.editableActions}><button type="button" className={editorContentStyles.removeItemButton} onClick={() => handleRemoveHighlight(index)} aria-label="Eliminar reconocimiento"><i className="fa-solid fa-trash" aria-hidden="true"></i></button></div>
+            <ul className={entityEditorPatterns.editableList}>
+              {(editableProfile.highlights ?? []).length === 0 ? <li className={entityEditorPatterns.editableEmpty}>Añade tu primer reconocimiento.</li> : editableProfile.highlights.map((highlight, index) => (
+                <li key={`editable-highlight-${index}`} className={entityEditorPatterns.editableItem}>
+                  <input type="text" value={highlight} onChange={(event) => handleHighlightChange(index, event.target.value)} placeholder="Reconocimiento obtenido" className={entityEditorPatterns.editableInput} />
+                  <div className={entityEditorPatterns.editableActions}><button type="button" className={entityEditorPatterns.removeItemButton} onClick={() => handleRemoveHighlight(index)} aria-label="Eliminar reconocimiento"><i className="fa-solid fa-trash" aria-hidden="true"></i></button></div>
                 </li>
               ))}
             </ul>
           </EditorField>
 
           <EditorField>
-            <div className={editorContentStyles.fieldLabelRow}>
+            <div className={entityEditorPatterns.fieldLabelRow}>
               <span>Coberturas destacadas</span>
-              <button type="button" className={editorContentStyles.addItemButton} onClick={handleAddCoverTag} disabled={!canAddMoreCoverTags}>
+              <button type="button" className={entityEditorPatterns.addItemButton} onClick={handleAddCoverTag} disabled={!canAddMoreCoverTags}>
                 <i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir
               </button>
             </div>
           </EditorField>
 
           <div className={partStyles.coverTagEditor}>
-            {currentCoverTags.length === 0 ? <p className={editorContentStyles.editableEmpty}>Añade tus coberturas más relevantes.</p> : (
+            {currentCoverTags.length === 0 ? <p className={entityEditorPatterns.editableEmpty}>Añade tus coberturas más relevantes.</p> : (
               <ul className={tagChipStyles.chipList}>
                 {currentCoverTags.map((tag, index) => {
                   const isEditingTag = editingTagIndex === index;

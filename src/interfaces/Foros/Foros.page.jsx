@@ -22,7 +22,7 @@ import EntityEditorModal, {
   EditorTextarea,
   EditorTextInput,
 } from "../../components/modals/EntityEditorModal";
-import editorContentStyles from "../../shared/styles/EntityEditorPatterns.module.css";
+import entityEditorPatterns from "../../shared/styles/EntityEditorPatterns.module.css";
 import { MediaCropModal } from "../../components/modals/MediaCropModal";
 import ContextNoticeBar from "../../components/uiUtils/ContextNoticeBar";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
@@ -1000,28 +1000,28 @@ export default function ForosPage({
         closeConfirmTitle="Descartar cambios"
         closeConfirmDescription="Si cierras ahora, se perderán los cambios del foro. ¿Quieres continuar?"
       >
-        <section className={editorContentStyles.mediaEditor}>
-          <div className={editorContentStyles.mediaPreviewStage}>
+        <section className={entityEditorPatterns.mediaEditor}>
+          <div className={entityEditorPatterns.mediaPreviewStage}>
             <div
-              className={editorContentStyles.mediaCoverContainer}
+              className={entityEditorPatterns.mediaCoverContainer}
               data-has-image={createForumDraft.bannerPreview ? "true" : "false"}
             >
-              <div className={editorContentStyles.modalCoverWrapper}>
+              <div className={entityEditorPatterns.modalCoverWrapper}>
               {createForumDraft.bannerPreview ? (
                 <img
                   src={createForumDraft.bannerPreview}
                   alt="Previsualización del banner del foro"
-                  className={editorContentStyles.modalCoverImage}
+                  className={entityEditorPatterns.modalCoverImage}
                   style={buildCropImageStyle(createForumDraft.bannerCrop)}
                 />
               ) : null}
               <button
                 type="button"
-                className={editorContentStyles.coverActionButton}
+                className={entityEditorPatterns.coverActionButton}
                 onClick={handleRequestForumBannerFile}
                 aria-label="Cambiar banner del foro"
               >
-                <span className={editorContentStyles.coverCameraBadge} aria-hidden="true">
+                <span className={entityEditorPatterns.coverCameraBadge} aria-hidden="true">
                   <i className="fa-solid fa-camera"></i>
                 </span>
               </button>
@@ -1030,7 +1030,7 @@ export default function ForosPage({
                 ref={forumBannerFileInputRef}
                 type="file"
                 accept="image/*"
-                className={editorContentStyles.hiddenFileInput}
+                className={entityEditorPatterns.hiddenFileInput}
                 onChange={handleForumBannerFileChange}
               />
             </div>
@@ -1045,7 +1045,7 @@ export default function ForosPage({
           onChange={(event) =>
             setCreateForumDraft((current) => ({ ...current, title: event.target.value }))
           }
-          fieldClassName={editorContentStyles.afterMediaEditorField}
+          fieldClassName={entityEditorPatterns.afterMediaEditorField}
         />
 
         <EditorTextarea
@@ -1058,11 +1058,11 @@ export default function ForosPage({
         />
 
         <EditorField>
-          <div className={editorContentStyles.fieldLabelRow}>
+          <div className={entityEditorPatterns.fieldLabelRow}>
             <span>Normas</span>
             <button
               type="button"
-              className={editorContentStyles.addItemButton}
+              className={entityEditorPatterns.addItemButton}
               onClick={handleAddForumRule}
               disabled={(createForumDraft.rules ?? []).length >= MAX_FORUM_RULES}
               aria-disabled={(createForumDraft.rules ?? []).length >= MAX_FORUM_RULES || undefined}
@@ -1070,23 +1070,23 @@ export default function ForosPage({
               <i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir
             </button>
           </div>
-          <ul className={editorContentStyles.editableList}>
+          <ul className={entityEditorPatterns.editableList}>
             {(createForumDraft.rules ?? []).length === 0 ? (
-              <li className={editorContentStyles.editableEmpty}>Añade la primera norma del foro.</li>
+              <li className={entityEditorPatterns.editableEmpty}>Añade la primera norma del foro.</li>
             ) : (
               createForumDraft.rules.map((rule, index) => (
-                <li key={`forum-rule-${index}`} className={editorContentStyles.editableItem}>
+                <li key={`forum-rule-${index}`} className={entityEditorPatterns.editableItem}>
                   <input
                     type="text"
                     value={rule}
                     onChange={(event) => handleForumRuleChange(index, event.target.value)}
                     placeholder="Norma del foro"
-                    className={editorContentStyles.editableInput}
+                    className={entityEditorPatterns.editableInput}
                   />
-                  <div className={editorContentStyles.editableActions}>
+                  <div className={entityEditorPatterns.editableActions}>
                     <button
                       type="button"
-                      className={editorContentStyles.removeItemButton}
+                      className={entityEditorPatterns.removeItemButton}
                       onClick={() => handleRemoveForumRule(index)}
                       aria-label="Eliminar norma"
                     >
