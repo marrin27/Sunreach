@@ -32,55 +32,6 @@
 }
 
 
-/* Cabecera pegajosa que replica el comportamiento del detalle de tendencias. */
-.profileHeaderBar {
-  position: sticky;
-  /*
-   * Fija la barra de título justo debajo del encabezado global respetando el
-   * desplazamiento configurado en el layout.
-   */
-  top: var(--sticky-header-offset, var(--layout-offset, 0px));
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 0px 24px;
-  /* Altura mínima equivalente a la empleada en el cálculo del área segura. */
-  min-height: var(--profile-header-height, 76px);
-  border-bottom: 1px solid var(--border-color);
-  background-color: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
-}
-
-/* Botón circular reutilizado para volver al origen manteniendo el scroll. */
-.backButton {
-  --icon-button-size: 40px;
-  --icon-button-icon-size: 1.1rem;
-}
-
-.headerMeta {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.headerTitle {
-  font-weight: 700;
-  color: var(--primary-color);
-  font-size: 1.2rem;
-  line-height: 1.2;
-}
-
-.headerHandle {
-  color: var(--muted-text);
-  font-size: 0.9rem;
-}
-
-.headerSearchButton {
-  margin-left: auto;
-}
-
 .profileHero {
   display: flex;
   flex-direction: column;
@@ -804,7 +755,6 @@
   flex-direction: column;
   gap: 10px;
 }
-
 
 
 

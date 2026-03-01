@@ -6,7 +6,6 @@ import styles from "./Profile.module.css";
 import shared from "../../shared/styles/PageScaffold.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import { FeedMediaViewer } from "../../components/feeds";
-import IconButton from "../../components/uiUtils/IconButton";
 import ConfirmationDialog from "../../components/uiUtils/ConfirmationDialog";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
@@ -26,7 +25,6 @@ import {
   ProfileHeader,
   ProfileEditorModal,
   ProfileTimeline,
-  ProfileHeaderSection,
 } from "./parts";
 
 export default function ProfilePage({
@@ -357,31 +355,9 @@ export default function ProfilePage({
              */}
             <section className={styles.profileFeed} aria-label={`Perfil de ${profile.displayName}`}>
               <div className={shared.scrollArea}>
-                  <ProfileHeader>
-                  <header className={styles.profileHeaderBar}>
-                    {showProfileBackButton && (
-                      <IconButton
-                        className={styles.backButton}
-                        icon="fa-solid fa-arrow-left"
-                        label="Volver a la vista anterior"
-                        onClick={handleBackClick}
-                      />
-                    )}
-                    <div className={styles.headerMeta}>
-                      <span className={styles.headerTitle}>{profile.displayName}</span>
-                      <span className={styles.headerHandle}>{profile.handle}</span>
-                    </div>
-
-                    <IconButton
-                      className={styles.headerSearchButton}
-                      icon="fa-solid fa-magnifying-glass"
-                      label="Buscar en el perfil"
-                      onClick={handleHeaderSearch}
-                    />
-                  </header>
-
-                  <ProfileHeaderSection
+                  <ProfileHeader
                     profile={profile}
+                    showProfileBackButton={showProfileBackButton}
                     isProfileNavActive={isProfileNavActive}
                     isFollowing={isFollowing}
                     notificationsEnabled={notificationsEnabled}
@@ -391,6 +367,8 @@ export default function ProfilePage({
                     reputationValue={reputationValue}
                     reputationPercent={reputationPercent}
                     reputationFrac={reputationFrac}
+                    onBack={handleBackClick}
+                    onHeaderSearch={handleHeaderSearch}
                     onOpenCover={() => handleOpenProfileMediaViewer("cover")}
                     onOpenAvatar={() => handleOpenProfileMediaViewer("avatar")}
                     onOpenEditModal={handleOpenEditModal}
@@ -399,7 +377,6 @@ export default function ProfilePage({
                     onOpenReputationDialog={handleOpenReputationDialog}
                     buildCropImageStyle={buildCropImageStyle}
                   />
-                </ProfileHeader>
                 <ProfileTimeline
                   activeTab={activeTab}
                   onTabChange={handleTimelineTabChange}
