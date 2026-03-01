@@ -31,6 +31,7 @@ export default function ListEditorModal({
       maxLength: LIMITS.listTitleMaxLength,
       onChange: (event) =>
         onChange?.({ ...safeValues, name: event.target.value }),
+      layout: "standard",
       errorText: isNameEmpty ? "El titulo no se puede dejar vacio." : "",
     },
     {

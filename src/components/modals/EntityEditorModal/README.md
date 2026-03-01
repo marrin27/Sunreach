@@ -2,7 +2,9 @@
 
 `EntityEditorForm` permite construir formularios del editor con una configuración declarativa y mantener el estilo unificado de `EntityEditorModal/parts`.
 
-## Caso estándar
+## Caso estándar (default first)
+
+Para campos comunes no necesitas pasar clases manuales.
 
 ```jsx
 import { EntityEditorForm } from "./EntityEditorModal";
@@ -41,7 +43,49 @@ const fields = [
 <EntityEditorForm fields={fields} />;
 ```
 
-## Caso con excepción
+## Presets semánticos de layout
+
+`layout` acepta presets de alto nivel para evitar clases directas en consumidores:
+
+- `"standard"`
+- `"afterMedia"`
+- `"fullBleed"`
+- `"compact"`
+
+```jsx
+const fields = [
+  {
+    id: "profile-display-name",
+    type: "text",
+    label: "Nombre",
+    value: profile.displayName,
+    onChange: handleNameChange,
+    layout: "afterMedia",
+  },
+];
+```
+
+## Escape hatch (uso avanzado)
+
+`layout.customClassName` se mantiene solo para casos excepcionales y de uso avanzado.
+
+```jsx
+const fields = [
+  {
+    id: "advanced-field",
+    type: "text",
+    label: "Campo avanzado",
+    value: draft.value,
+    onChange: handleChange,
+    layout: {
+      layoutVariant: "fullBleed",
+      customClassName: styles.experimentalSpacing,
+    },
+  },
+];
+```
+
+## Caso con override completo
 
 `EntityEditorForm` soporta override por campo (`render`) y bloques especiales (`beforeFields` y `afterFields`), además de `children` para compatibilidad progresiva.
 
@@ -55,7 +99,7 @@ const fields = [
       label: "Nombre",
       value: profile.displayName,
       onChange: handleNameChange,
-      layout: { customClassName: entityEditorPatterns.afterMediaEditorField },
+      layout: "afterMedia",
     },
     {
       id: "custom",

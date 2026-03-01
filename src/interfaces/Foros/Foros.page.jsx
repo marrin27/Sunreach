@@ -293,9 +293,7 @@ export default function ForosPage({
       maxLength: 80,
       onChange: (event) =>
         setCreateForumDraft((current) => ({ ...current, title: event.target.value })),
-      layout: {
-        customClassName: entityEditorPatterns.afterMediaEditorField,
-      },
+      layout: "afterMedia",
     },
     {
       id: "forum-description",

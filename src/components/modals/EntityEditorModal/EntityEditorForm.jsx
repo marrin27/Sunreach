@@ -3,12 +3,26 @@ import patternStyles from "../../../shared/styles/EntityEditorPatterns.module.cs
 import { EditorField, EditorTextarea, EditorTextInput } from "./parts";
 import formStyles from "./EntityEditorForm.module.css";
 
+const FIELD_LAYOUT_CLASS_BY_VARIANT = {
+  standard: "",
+  afterMedia: patternStyles.afterMediaEditorField,
+  fullBleed: formStyles.fieldFullBleed,
+  compact: formStyles.fieldCompact,
+};
+
 function buildFieldClassName(layout) {
   if (!layout) {
     return "";
   }
 
+  if (typeof layout === "string") {
+    return FIELD_LAYOUT_CLASS_BY_VARIANT[layout] ?? "";
+  }
+
+  const layoutVariant = layout.layoutVariant ?? layout.variant ?? "standard";
+
   const classNames = [
+    FIELD_LAYOUT_CLASS_BY_VARIANT[layoutVariant] ?? "",
     layout.fullBleed ? formStyles.fieldFullBleed : "",
     layout.compact ? formStyles.fieldCompact : "",
     layout.customClassName,

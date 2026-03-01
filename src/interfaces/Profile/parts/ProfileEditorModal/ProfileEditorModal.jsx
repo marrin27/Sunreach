@@ -252,9 +252,7 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
       value: editableProfile.displayName,
       maxLength: LIMITS.profileNameMaxLength,
       onChange: (event) => setEditableProfile((currentProfile) => ({ ...currentProfile, displayName: event.target.value })),
-      layout: {
-        customClassName: entityEditorPatterns.afterMediaEditorField,
-      },
+      layout: "afterMedia",
     },
     {
       id: "profile-bio",
