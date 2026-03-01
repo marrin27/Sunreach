@@ -15,6 +15,7 @@ export default function EntityEditorModal({
   closeConfirmLabel = "Cerrar",
   closeCancelLabel = "Cancelar",
   children,
+  isSaveDisabled = false,
 }) {
   const [isCloseConfirmOpen, setIsCloseConfirmOpen] = useState(false);
 
@@ -54,7 +55,7 @@ export default function EntityEditorModal({
           <div className={modalStyles.modalBody}>{children}</div>
 
           <footer className={modalStyles.modalFooter}>
-            <button type="button" className={modalStyles.modalSaveButton} onClick={onSave}>
+            <button type="button" className={modalStyles.modalSaveButton} onClick={onSave} disabled={isSaveDisabled} aria-disabled={isSaveDisabled}>
               {saveLabel}
             </button>
           </footer>

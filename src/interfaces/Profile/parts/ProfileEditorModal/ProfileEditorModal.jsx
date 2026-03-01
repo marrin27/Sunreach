@@ -1,13 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import EntityEditorModal from "../../../../components/modals/EntityEditorModal";
+import EntityEditorModal, {
+  EditorField,
+  EditorTextarea,
+  EditorTextInput,
+} from "../../../../components/modals/EntityEditorModal";
 import { MediaCropModal } from "../../../../components/modals/MediaCropModal";
 import TagChip from "../../../../components/uiUtils/TagChip";
 import { LIMITS } from "../../../../shared/config/constants";
 import useModalState from "../../../../shared/hooks/useModalState";
 import tagChipStyles from "../../../../shared/styles/TagList.module.css";
 import editorContentStyles from "../../../../shared/styles/EntityEditorPatterns.module.css";
-import modalStyles from "../../../../shared/styles/ModalEditor.module.css";
 import {
   addCoverTagDraft,
   applyConfirmedCrop,
@@ -301,13 +304,20 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
             </div>
           </section>
 
-          <label className={`${modalStyles.modalField} ${editorContentStyles.afterMediaEditorField}`.trim()}><span>Nombre</span><input type="text" value={editableProfile.displayName} maxLength={LIMITS.profileNameMaxLength} onChange={inputHandlers.displayName} /></label>
-          <label className={modalStyles.modalField}><span>Biografía</span><textarea value={editableProfile.bio} rows={4} maxLength={LIMITS.profileBioMaxLength} onChange={inputHandlers.bio} /></label>
-          <label className={modalStyles.modalField}><span>Ubicación</span><input type="text" value={editableProfile.location} maxLength={LIMITS.profileLocationMaxLength} onChange={inputHandlers.location} /></label>
-          <label className={modalStyles.modalField}><span>Sitio web</span><input type="url" value={editableProfile.website} maxLength={LIMITS.profileWebsiteMaxLength} onChange={inputHandlers.website} /></label>
-          <label className={modalStyles.modalField}><span>Correo</span><input type="email" value={editableProfile.email} maxLength={LIMITS.profileEmailMaxLength} onChange={inputHandlers.email} /></label>
+          <EditorTextInput
+            label="Nombre"
+            type="text"
+            value={editableProfile.displayName}
+            maxLength={LIMITS.profileNameMaxLength}
+            onChange={inputHandlers.displayName}
+            fieldClassName={editorContentStyles.afterMediaEditorField}
+          />
+          <EditorTextarea label="Biografía" value={editableProfile.bio} rows={4} maxLength={LIMITS.profileBioMaxLength} onChange={inputHandlers.bio} />
+          <EditorTextInput label="Ubicación" type="text" value={editableProfile.location} maxLength={LIMITS.profileLocationMaxLength} onChange={inputHandlers.location} />
+          <EditorTextInput label="Sitio web" type="url" value={editableProfile.website} maxLength={LIMITS.profileWebsiteMaxLength} onChange={inputHandlers.website} />
+          <EditorTextInput label="Correo" type="email" value={editableProfile.email} maxLength={LIMITS.profileEmailMaxLength} onChange={inputHandlers.email} />
 
-          <div className={modalStyles.modalField}>
+          <EditorField>
             <div className={editorContentStyles.fieldLabelRow}>
               <span>Reconocimientos</span>
               <button type="button" className={editorContentStyles.addItemButton} onClick={handleAddHighlight} disabled={!canAddMoreHighlights}><i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir</button>
@@ -320,16 +330,16 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
                 </li>
               ))}
             </ul>
-          </div>
+          </EditorField>
 
-          <div className={modalStyles.modalField}>
+          <EditorField>
             <div className={editorContentStyles.fieldLabelRow}>
               <span>Coberturas destacadas</span>
               <button type="button" className={editorContentStyles.addItemButton} onClick={handleAddCoverTag} disabled={!canAddMoreCoverTags}>
                 <i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir
               </button>
             </div>
-          </div>
+          </EditorField>
 
           <div className={partStyles.coverTagEditor}>
             {currentCoverTags.length === 0 ? <p className={editorContentStyles.editableEmpty}>Añade tus coberturas más relevantes.</p> : (

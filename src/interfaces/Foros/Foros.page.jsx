@@ -17,10 +17,13 @@ import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import TagChip from "../../components/uiUtils/TagChip";
 import { FEED_ITEM_TYPE, FeedItemList, PostDetailPanel } from "../../components/feeds";
 import EntityFilterBar from "../../components/uiUtils/EntityFilterBar";
-import EntityEditorModal from "../../components/modals/EntityEditorModal";
+import EntityEditorModal, {
+  EditorField,
+  EditorTextarea,
+  EditorTextInput,
+} from "../../components/modals/EntityEditorModal";
 import editorContentStyles from "../../shared/styles/EntityEditorPatterns.module.css";
 import { MediaCropModal } from "../../components/modals/MediaCropModal";
-import modalStyles from "../../shared/styles/ModalEditor.module.css";
 import ContextNoticeBar from "../../components/uiUtils/ContextNoticeBar";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import {
@@ -1034,30 +1037,27 @@ export default function ForosPage({
           </div>
         </section>
 
-        <label className={`${modalStyles.modalField} ${editorContentStyles.afterMediaEditorField}`.trim()}>
-          <span>Nombre</span>
-          <input
-            type="text"
-            value={createForumDraft.title}
-            maxLength={80}
-            onChange={(event) =>
-              setCreateForumDraft((current) => ({ ...current, title: event.target.value }))
-            }
-          />
-        </label>
+        <EditorTextInput
+          label="Nombre"
+          type="text"
+          value={createForumDraft.title}
+          maxLength={80}
+          onChange={(event) =>
+            setCreateForumDraft((current) => ({ ...current, title: event.target.value }))
+          }
+          fieldClassName={editorContentStyles.afterMediaEditorField}
+        />
 
-        <label className={modalStyles.modalField}>
-          <span>Descripción</span>
-          <textarea
-            value={createForumDraft.description}
-            maxLength={280}
-            onChange={(event) =>
-              setCreateForumDraft((current) => ({ ...current, description: event.target.value }))
-            }
-          />
-        </label>
+        <EditorTextarea
+          label="Descripción"
+          value={createForumDraft.description}
+          maxLength={280}
+          onChange={(event) =>
+            setCreateForumDraft((current) => ({ ...current, description: event.target.value }))
+          }
+        />
 
-        <div className={modalStyles.modalField}>
+        <EditorField>
           <div className={editorContentStyles.fieldLabelRow}>
             <span>Normas</span>
             <button
@@ -1097,7 +1097,7 @@ export default function ForosPage({
               ))
             )}
           </ul>
-        </div>
+        </EditorField>
       </EntityEditorModal>
 
       {createForumCropState ? (
