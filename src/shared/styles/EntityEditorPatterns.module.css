@@ -3,9 +3,17 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px solid var(--border-color);
 }
 
-.modalField span {
+.modalField:first-child {
+  margin-top: 0;
+}
+
+.modalField span,
+.modalField label {
   font-weight: 600;
   font-size: 0.8rem;
   text-transform: uppercase;
@@ -83,6 +91,7 @@
 
 .mediaEditorFullBleed {
   position: relative;
+  width: calc(100% + 48px);
   margin: 0 -24px 32px;
 }
 
@@ -205,9 +214,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-top: 12px;
-  margin-top: 12px;
-  border-top: 1px solid var(--border-color);
 }
 
 .addItemButton {

@@ -32,7 +32,7 @@ export default function ProfileHeader({
     buildProfileHeaderData(profile);
 
   return (
-    <header className={styles.profileHeader}>
+    <>
       <div className={styles.profileHeaderBar}>
         {showProfileBackButton ? (
           <IconButton
@@ -54,6 +54,8 @@ export default function ProfileHeader({
           onClick={onHeaderSearch}
         />
       </div>
+
+      <header className={styles.profileHeader}>
 
       <div className={styles.coverWrapper}>
         <button
@@ -184,9 +186,8 @@ export default function ProfileHeader({
               </button>
             ))}
             <button key={statsItems[3].id} type="button" className={styles.statButton}>
-              <span>
-                En <strong>{statsItems[3].value}</strong> {statsItems[3].label}
-              </span>
+              <strong>{statsItems[3].value}</strong>
+              <span>{statsItems[3].label}</span>
             </button>
           </div>
 
@@ -236,6 +237,7 @@ export default function ProfileHeader({
           ) : null}
         </div>
       </div>
-    </header>
+      </header>
+    </>
   );
 }

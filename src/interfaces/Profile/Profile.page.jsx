@@ -274,6 +274,14 @@ export default function ProfilePage({
   });
 
   // Botón de regreso que devuelve a la sección origen restaurando la posición.
+  const handleEditTimelineEntry = useCallback((entry) => {
+    if (!entry) {
+      return;
+    }
+
+    handleAddNews({ presetPost: entry });
+  }, [handleAddNews]);
+
   const handleBackClick = useCallback(() => {
     rememberProfileState();
     didRememberRef.current = true;
@@ -378,6 +386,7 @@ export default function ProfilePage({
                   onTabChange={handleTimelineTabChange}
                   onRememberState={rememberProfileState}
                   profile={profile}
+                  onEditPost={handleEditTimelineEntry}
                 />
                 </div>
             </section>

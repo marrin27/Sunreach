@@ -241,11 +241,18 @@ export function useNewsComposerController({
     }
 
     if (presetPost) {
+      const isOpinionPreset = Boolean(
+        presetPost?.context != null ||
+          (presetPost?.type && String(presetPost.type).toLowerCase() === "opinion")
+      );
+      setComposerMode(isOpinionPreset ? "opinion" : "noticia");
       resetComposerState(buildComposerDraftFromPost(presetPost));
-    } else {
-      resetComposerState(createComposerDraft());
+      return;
     }
-  }, [isOpen, presetPost, resetComposerState]);
+
+    setComposerMode(resolvedInitialComposerMode);
+    resetComposerState(createComposerDraft());
+  }, [isOpen, presetPost, resetComposerState, resolvedInitialComposerMode]);
 
   const updateComposerDraft = useCallback((recipe) => {
     setComposerDraft((previous) => recipe(previous));
