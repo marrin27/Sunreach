@@ -14,7 +14,6 @@ import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import AsideSearch from "../../components/aside/AsideSearch";
 import { TrendPanel } from "../../components/aside/TrendPanel";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
-import TagChip from "../../components/uiUtils/TagChip";
 import { FEED_ITEM_TYPE, FeedItemList, PostDetailPanel } from "../../components/feeds";
 import EntityFilterBar from "../../components/uiUtils/EntityFilterBar";
 import EntityEditorModal, {
@@ -50,7 +49,7 @@ import {
   getProfileByHandle,
   normalizeProfileHandle,
 } from "../../shared/data/profiles";
-import { formatNumber, formatRelativeTime } from "../../shared/utils/date";
+import { formatRelativeTime } from "../../shared/utils/date";
 import ForumDetailView from "./ForumDetail";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
@@ -64,6 +63,8 @@ import { ForumProfileProvider } from "../../shared/contexts/ForumProfileContext"
 import { ForumDetailProvider } from "../../shared/contexts/ForumDetailContext";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
+import { ForosTopControls } from "./parts/ForosTopControls";
+import { ForumList } from "./parts/ForumList";
 
 const FOROS_MAIN_TABS = [
   { id: "inicio", label: "Inicio" },
@@ -755,59 +756,6 @@ export default function ForosPage({
     return role.charAt(0).toUpperCase() + role.slice(1);
   }, [currentUserHandle]);
 
-  const renderForumList = useCallback((forums, { showRoleChip = false } = {}) => (
-    <ul className={styles.forumList}>
-      {forums.map((forum) => {
-        const avatarMembers = forum.members.slice(0, 5);
-        const roleLabel = showRoleChip ? getCurrentRoleLabel(forum) : null;
-        return (
-          <li key={forum.id} className={styles.forumCard}>
-            <button
-              type="button"
-              className={styles.forumCardButton}
-              onClick={() => handleOpenForumDetail(forum.id)}
-            >
-              <div className={styles.forumBanner}>
-                <img src={forum.bannerUrl} alt={forum.bannerAlt ?? ""} loading="lazy" />
-              </div>
-              <div className={styles.forumHeader}>
-                <div className={styles.forumTitleBlock}>
-                  <div className={styles.forumTitleRow}>
-                    <h3 className={styles.forumTitle}>{forum.title}</h3>
-                    {roleLabel ? <TagChip label={roleLabel} variant="static" /> : null}
-                  </div>
-                  <div className={styles.forumMembersRow}>
-                    <p className={styles.forumMeta}>{formatNumber(forum.memberCount)} miembros</p>
-                    <div className={styles.memberAvatars} role="group">
-                      {avatarMembers.map((member) => (
-                        <button
-                          key={`${forum.id}-${member.handle}`}
-                          type="button"
-                          className={styles.memberAvatarButton}
-                          onClick={(event) => {
-                            event.stopPropagation();
-                            handleOpenProfile(member.profile);
-                          }}
-                        >
-                          <img
-                            className={styles.memberAvatar}
-                            src={member.profile?.avatarUrl}
-                            alt={member.profile?.displayName ?? ""}
-                            loading="lazy"
-                          />
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <p className={styles.forumDescription}>{forum.description}</p>
-            </button>
-          </li>
-        );
-      })}
-    </ul>
-  ), [getCurrentRoleLabel, handleOpenForumDetail, handleOpenProfile]);
 
 
   return (
@@ -848,75 +796,19 @@ export default function ForosPage({
                     />
                   ) : (
                     <>
-                      <div className={styles.stickyRegion}>
-                        <form className={styles.searchRow} onSubmit={handleSearchSubmit}>
-                          <button
-                            type="button"
-                            className={styles.filterButton}
-                            aria-label="Abrir filtros de foros"
-                          >
-                            <i className="fa-solid fa-sliders" aria-hidden="true"></i>
-                          </button>
-                          <label className={styles.search}>
-                            <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                            <div className={styles.searchField}>
-                              <input
-                                type="search"
-                                placeholder="Buscar foros"
-                                aria-label="Buscar foros"
-                                value={searchValue}
-                                maxLength={LIMITS.searchMaxLength}
-                                onChange={(event) => setSearchValue(event.target.value)}
-                                className={styles.searchInput}
-                              />
-                            </div>
-                          </label>
-                          <button
-                            type="button"
-                            className={styles.createForumButton}
-                            aria-label="Crear foro"
-                            onClick={handleOpenCreateForumModal}
-                          >
-                            <i className="fa-solid fa-plus" aria-hidden="true"></i>
-                          </button>
-                        </form>
-
-                        <div className={styles.tablist} role="tablist" aria-label="Secciones de foros">
-                          {FOROS_MAIN_TABS.map((tab) => {
-                            const isActive = tab.id === activeTab;
-                            return (
-                              <button
-                                key={tab.id}
-                                type="button"
-                                role="tab"
-                                aria-selected={isActive}
-                                className={`${styles.tabButton} ${isActive ? styles.tabButtonActive : ""}`.trim()}
-                                onClick={() => handleSelectTab(tab.id)}
-                              >
-                                {tab.label}
-                              </button>
-                            );
-                          })}
-                        </div>
-
-                        {activeTab === "sugeridos" ? (
-                          <div className={styles.topicFilters} aria-label="Temáticas sugeridas">
-                            {FOROS_TOPIC_FILTERS.map((topic) => {
-                              const isActive = topic.id === activeTopicFilter;
-                              return (
-                                <button
-                                  key={topic.id}
-                                  type="button"
-                                  className={`${styles.topicChip} ${isActive ? styles.topicChipActive : ""}`.trim()}
-                                  onClick={() => setActiveTopicFilter(topic.id)}
-                                >
-                                  {topic.label}
-                                </button>
-                              );
-                            })}
-                          </div>
-                        ) : null}
-                      </div>
+                      <ForosTopControls
+                        activeTab={activeTab}
+                        activeTopicFilter={activeTopicFilter}
+                        forosMainTabs={FOROS_MAIN_TABS}
+                        forosTopicFilters={FOROS_TOPIC_FILTERS}
+                        handleOpenCreateForumModal={handleOpenCreateForumModal}
+                        handleSearchSubmit={handleSearchSubmit}
+                        handleSelectTab={handleSelectTab}
+                        searchValue={searchValue}
+                        setActiveTopicFilter={setActiveTopicFilter}
+                        setSearchValue={setSearchValue}
+                        searchMaxLength={LIMITS.searchMaxLength}
+                      />
 
                       {forumLimitNotice ? (
                         <ContextNoticeBar
@@ -928,7 +820,13 @@ export default function ForosPage({
                       ) : null}
 
                       {submittedSearchQuery
-                        ? renderForumList(searchedForums, { showRoleChip: activeTab !== "sugeridos" })
+                        ? <ForumList
+                          forums={searchedForums}
+                          showRoleChip={activeTab !== "sugeridos"}
+                          getCurrentRoleLabel={getCurrentRoleLabel}
+                          handleOpenForumDetail={handleOpenForumDetail}
+                          handleOpenProfile={handleOpenProfile}
+                        />
                         : activeTab === "inicio"
                           ? (
                             <>
@@ -971,8 +869,19 @@ export default function ForosPage({
                             </>
                           )
                           : activeTab === "mis-foros"
-                            ? renderForumList(forosHomeForums, { showRoleChip: true })
-                            : renderForumList(suggestedForums)}
+                            ? <ForumList
+                                forums={forosHomeForums}
+                                showRoleChip
+                                getCurrentRoleLabel={getCurrentRoleLabel}
+                                handleOpenForumDetail={handleOpenForumDetail}
+                                handleOpenProfile={handleOpenProfile}
+                              />
+                            : <ForumList
+                                forums={suggestedForums}
+                                getCurrentRoleLabel={getCurrentRoleLabel}
+                                handleOpenForumDetail={handleOpenForumDetail}
+                                handleOpenProfile={handleOpenProfile}
+                              />}
                     </>
                   )
                 )}
