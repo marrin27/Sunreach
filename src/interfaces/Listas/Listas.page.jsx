@@ -7,7 +7,7 @@ import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import { PostDetailPanel } from "../../components/feeds";
 import { LISTS_FEATURED_SOURCES } from "./Listas.data";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
-import ListDetail from "./ListDetail";
+import ListDetail from "./ListDetail/ListDetail";
 import AddNewsToListView from "./AddNewsToList";
 import { useFeedback } from "../../shared/contexts/FeedbackContext";
 import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
