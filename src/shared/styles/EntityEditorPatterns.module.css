@@ -45,9 +45,22 @@
 }
 
 .radioGroup {
+  margin: 0;
+  padding: 6px 0 0;
+  border: 0;
+}
+
+.radioGroup legend {
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #536471;
+}
+
+.radioGroupOptions {
   display: flex;
   gap: 12px;
-  padding-top: 6px;
 }
 
 .radioOption {
