@@ -20,12 +20,8 @@ import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import useModalState from "../../shared/hooks/useModalState";
 import { buildSecondaryMenuItems } from "../../components/feeds/secondaryMenuOptions";
 import useProfileController from "./Profile.logic";
-import {
-  ProfileAsideRail,
-  ProfileHeader,
-  ProfileEditorModal,
-  ProfileTimeline,
-} from "./parts";
+import { ProfileAsideRail, ProfileHeader, ProfileTimeline } from "./parts";
+import ProfileEditorModal from "./parts/ProfileEditorModal";
 
 export default function ProfilePage({
   showProfileBackButton = false,
