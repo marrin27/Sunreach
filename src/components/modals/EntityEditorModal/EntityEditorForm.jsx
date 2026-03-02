@@ -11,24 +11,11 @@ const FIELD_LAYOUT_CLASS_BY_VARIANT = {
 };
 
 function buildFieldClassName(layout) {
-  if (!layout) {
+  if (!layout || typeof layout !== "string") {
     return "";
   }
 
-  if (typeof layout === "string") {
-    return FIELD_LAYOUT_CLASS_BY_VARIANT[layout] ?? "";
-  }
-
-  const layoutVariant = layout.layoutVariant ?? layout.variant ?? "standard";
-
-  const classNames = [
-    FIELD_LAYOUT_CLASS_BY_VARIANT[layoutVariant] ?? "",
-    layout.fullBleed ? formStyles.fieldFullBleed : "",
-    layout.compact ? formStyles.fieldCompact : "",
-    layout.customClassName,
-  ];
-
-  return classNames.filter(Boolean).join(" ");
+  return FIELD_LAYOUT_CLASS_BY_VARIANT[layout] ?? "";
 }
 
 function renderRadioField(fieldConfig, fieldClassName) {
@@ -83,12 +70,16 @@ function renderFieldByType(fieldConfig) {
     errorText,
     helperText,
     layout,
+    customClassName,
     render,
     ...restProps
   } = fieldConfig;
 
-  const fieldClassName = buildFieldClassName(layout);
+  const fieldClassName = [buildFieldClassName(layout), customClassName]
+    .filter(Boolean)
+    .join(" ");
 
+  // Avanzado/transitorio: evitar `render` en nuevos modales estándar.
   if (typeof render === "function") {
     return <Fragment key={id}>{render({ fieldConfig, fieldClassName })}</Fragment>;
   }
@@ -137,6 +128,7 @@ export default function EntityEditorForm({
   fields = [],
   beforeFields,
   afterFields,
+  // Avanzado/transitorio: mantener por compatibilidad, evitar en nuevos modales.
   children,
 }) {
   return (
