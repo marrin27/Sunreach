@@ -183,9 +183,8 @@ export default function ProfileHeader({
                 <span>{item.label}</span>
               </button>
             ))}
-            <button type="button" className={styles.statButton}>
+            <button key={statsItems[3].id} type="button" className={styles.statButton}>
               <span>
-                {" "}
                 En <strong>{statsItems[3].value}</strong> {statsItems[3].label}
               </span>
             </button>
