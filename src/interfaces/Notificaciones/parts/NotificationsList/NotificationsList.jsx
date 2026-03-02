@@ -1,0 +1,91 @@
+import styles from "./NotificationsList.module.css";
+
+function NotificationItem({
+  notification,
+  isSeen,
+  onOpenNotification,
+  onOpenProfile,
+  onNotificationKeyDown,
+}) {
+  return (
+    <li>
+      <article
+        className={`${styles.notificationCard} ${isSeen ? "" : styles.notificationCardUnseen}`.trim()}
+        role={notification.type === "foros" ? "group" : "button"}
+        tabIndex={notification.type === "foros" ? -1 : 0}
+        onClick={() => onOpenNotification(notification)}
+        onKeyDown={(event) => onNotificationKeyDown(event, notification)}
+        data-notification-id={String(notification.id)}
+      >
+        <button
+          type="button"
+          className={styles.notificationAvatarButton}
+          onClick={(event) => onOpenProfile(event, notification)}
+          aria-label={`Abrir perfil de ${notification.displayName}`}
+        >
+          {notification.avatarUrl ? (
+            <img src={notification.avatarUrl} alt="" className={styles.notificationAvatarImage} />
+          ) : (
+            <span className={styles.notificationAvatarFallback} aria-hidden="true">
+              {notification.initials}
+            </span>
+          )}
+        </button>
+
+        <div className={styles.notificationContent}>
+          <div className={styles.notificationHeader}>
+            <button
+              type="button"
+              className={styles.notificationNameButton}
+              onClick={(event) => onOpenProfile(event, notification)}
+            >
+              <span className={styles.notificationName}>{notification.displayName}</span>
+              <span className={styles.notificationHandle}>{notification.handle}</span>
+            </button>
+            <span className={styles.notificationTime}>{notification.time}</span>
+          </div>
+
+          <p className={styles.notificationSummary}>{notification.eventText}</p>
+          <p className={styles.notificationContext}>{notification.previewText}</p>
+        </div>
+      </article>
+    </li>
+  );
+}
+
+export default function NotificationsList({
+  activeTab,
+  notifications,
+  seenNotificationIds,
+  onOpenNotification,
+  onOpenProfile,
+  onNotificationKeyDown,
+}) {
+  return (
+    <div className={styles.notificationsBody}>
+      <section
+        id={`notifications-panel-${activeTab}`}
+        role="tabpanel"
+        tabIndex={0}
+        aria-label="Listado de notificaciones"
+      >
+        {notifications.length > 0 ? (
+          <ul className={styles.notificationsList}>
+            {notifications.map((notification) => (
+              <NotificationItem
+                key={notification.id}
+                notification={notification}
+                isSeen={seenNotificationIds.has(String(notification.id))}
+                onOpenNotification={onOpenNotification}
+                onOpenProfile={onOpenProfile}
+                onNotificationKeyDown={onNotificationKeyDown}
+              />
+            ))}
+          </ul>
+        ) : (
+          <p className={styles.emptyState}>No hay notificaciones en esta categoría por ahora.</p>
+        )}
+      </section>
+    </div>
+  );
+}
