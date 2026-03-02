@@ -50,7 +50,7 @@ export default function useProfileController({
     [rememberProfileState, didRememberRef, onNavigateSection, profile, handleProfileOpen]
   );
 
-  const handleAddNews = useCallback(() => {
+  const handleAddNews = useCallback((options = {}) => {
     const snapshot = rememberProfileState();
     didRememberRef.current = true;
     onRequestAddNews?.({
@@ -59,6 +59,7 @@ export default function useProfileController({
       stateSnapshot: snapshot,
       originProfileHandle: normalizedHandle,
       originProfileFallback: profile ?? fallbackProfile ?? null,
+      presetPost: options?.presetPost ?? null,
     });
   }, [didRememberRef, fallbackProfile, normalizedHandle, onRequestAddNews, profile, rememberProfileState]);
 

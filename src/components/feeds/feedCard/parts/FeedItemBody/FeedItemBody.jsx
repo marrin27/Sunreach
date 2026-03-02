@@ -1,3 +1,4 @@
+import { CURRENT_PROFILE_HANDLE } from "../../../../../shared/data/profiles";
 import partStyles from "./FeedItemBody.module.css";
 import FeedItemActions from "../../../actions/FeedItemActionsBar";
 import { buildFeedItemActions } from "../../../actions/actionsFactory";
@@ -23,8 +24,16 @@ export default function FeedItemBody({
   mediaPlaybackState,
   onMediaPlaybackStateChange,
   onOpenCommunityContribution,
+  onEditPost,
 }) {
   const reputationState = getReputationState(item);
+  const normalizedAuthorHandle =
+    (feedItem?.author?.handle ?? item?.createdBy?.handle ?? item?.handle ?? "")
+      .toString()
+      .toLowerCase();
+  const isCurrentUserItem =
+    normalizedAuthorHandle &&
+    normalizedAuthorHandle === CURRENT_PROFILE_HANDLE.toLowerCase();
 
   return (
     <div className={styles.body}>
@@ -83,6 +92,8 @@ export default function FeedItemBody({
           onReply={isInteractive ? () => handlePrimarySelect(item) : undefined}
           showDiscussionShortcut={isInteractive}
           onOpenDiscussion={isInteractive ? handleDiscussionShortcut : undefined}
+          showEditShortcut={isInteractive && isCurrentUserItem}
+          onEditPost={isInteractive ? onEditPost : undefined}
         />
       </div>
     </div>

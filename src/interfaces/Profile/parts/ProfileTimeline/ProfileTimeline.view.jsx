@@ -14,6 +14,7 @@ export default function ProfileTimeline({
   onTabChange,
   onRememberState,
   profile,
+  onEditPost,
 }) {
   const {
     detailConversationMode,
@@ -191,6 +192,7 @@ export default function ProfileTimeline({
                 items={timelineEntries}
                 onSelect={handleSelectPost}
                 onOpenDiscussion={handleOpenDiscussionShortcut}
+                onEditPost={onEditPost}
               />
             ) : (
               <div className={timelineStyles.emptyMessage}>Aún no hay actividad pública para mostrar.</div>
@@ -208,6 +210,7 @@ export default function ProfileTimeline({
                 type={FEED_ITEM_TYPE.opinion}
                 items={profileOpinions}
                 onSelect={handleSelectOpinion}
+                onEditPost={onEditPost}
               />
             ) : (
               <div className={timelineStyles.emptyMessage}>Aún no hay actividad pública para mostrar.</div>

@@ -70,14 +70,24 @@ export const resolveComposerLinkItems = (links = [], prefix = "post") =>
     })
     .filter(Boolean);
 
-const buildComposerEntryFromPost = (entry, prefix = "post") => ({
-  ...createComposerEntry(),
-  contentValue: entry?.text ?? "",
-  topicValue: entry?.tone ?? "",
-  topicDraft: entry?.tone ?? "",
-  mediaItems: resolveComposerMediaItems(entry?.media, entry?.attachments?.media, prefix),
-  linkItems: resolveComposerLinkItems(entry?.attachments?.links, prefix),
-});
+const buildComposerEntryFromPost = (entry, prefix = "post") => {
+  const entryText = entry?.text ?? entry?.context ?? "";
+  const entryTopic = entry?.tone ?? "";
+  const rawMedia = Array.isArray(entry?.media) ? entry.media : [entry?.media].filter(Boolean);
+  const primaryMedia = rawMedia[0] ?? null;
+  const extraMedia = rawMedia.slice(1);
+  const attachmentMedia = [...extraMedia, ...(entry?.attachments?.media ?? [])];
+  const entryLinks = entry?.attachments?.links ?? entry?.links ?? [];
+
+  return {
+    ...createComposerEntry(),
+    contentValue: entryText,
+    topicValue: entryTopic,
+    topicDraft: entryTopic,
+    mediaItems: resolveComposerMediaItems(primaryMedia, attachmentMedia, prefix),
+    linkItems: resolveComposerLinkItems(entryLinks, prefix),
+  };
+};
 
 export const buildComposerDraftFromPost = (post) => ({
   ...buildComposerEntryFromPost(post, post?.id ?? "post"),
