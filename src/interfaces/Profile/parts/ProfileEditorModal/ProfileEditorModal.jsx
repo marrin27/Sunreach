@@ -19,7 +19,7 @@ import {
   MAX_PROFILE_TAGS,
   removeCoverTag,
   syncProfilePreviews,
-} from "../../ProfileEditor.logic";
+} from "./ProfileEditorModal.logic";
 import partStyles from "./ProfileEditorModal.module.css";
 import { AVATAR_CROP_OPTIONS, COVER_CROP_OPTIONS } from "./ProfileEditorModal.data";
 
