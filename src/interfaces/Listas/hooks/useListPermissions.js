@@ -1,17 +1,8 @@
 import { useMemo } from "react";
 
-export function getListPermissions(list) {
-  const isOwnList = Boolean(list?.createdBy?.isCurrentUser);
-  const isWatchLater = list?.id === "ver-mas-tarde";
+import { getListPermissions } from "../listActions";
 
-  return {
-    isWatchLater,
-    canEdit: isOwnList || isWatchLater,
-    canDelete: isOwnList && !isWatchLater,
-    canRemoveSaved: !isOwnList && !isWatchLater,
-    canAddNews: isOwnList || isWatchLater,
-  };
-}
+export { getListPermissions };
 
 export default function useListPermissions(list) {
   return useMemo(() => getListPermissions(list), [list]);

@@ -5,6 +5,8 @@ import { FEED_ITEM_TYPE, FeedItemList } from "../../components/feeds";
 import styles from "./ListDetail.module.css";
 import { LIMITS } from "../../shared/config/constants";
 import { useListDetailContext } from "../../shared/contexts/ListDetailContext";
+import ListContextMenu from "./parts/ListContextMenu/ListContextMenu";
+import { buildListMetaLabel, getListPermissions } from "./listActions";
 
 /**
  * Encapsula la vista detallada de una lista reutilizando la disposición
@@ -36,11 +38,6 @@ export default function ListDetail({
     description: "",
   };
 
-  const isOwnList = Boolean(safeList.createdBy?.isCurrentUser);
-  const creatorLabel = isOwnList
-    ? safeList.createdBy?.displayName || "Tú"
-    : safeList.createdBy?.displayName || "Autor desconocido";
-  const visibilityLabel = safeList.visibility === "public" ? "Pública" : "Privada";
   const limitedPosts = useMemo(
     () =>
       Array.isArray(safeList.posts)
@@ -48,18 +45,13 @@ export default function ListDetail({
         : [],
     [safeList.posts]
   );
-  const postCountLabel = `${limitedPosts.length} noticias`;
-  const metaLabel = [creatorLabel, visibilityLabel, postCountLabel].join(" · ");
+  const metaLabel = buildListMetaLabel({ ...safeList, posts: limitedPosts });
   const descriptionParagraphs = (safeList.description || "")
     .split(/\n+/)
     .map((paragraph) => paragraph.trim())
     .filter(Boolean);
   const hasPosts = limitedPosts.length > 0;
-  const isWatchLater = safeList.id === "ver-mas-tarde";
-  const canEdit = isOwnList || isWatchLater;
-  const canDelete = isOwnList && !isWatchLater;
-  const canRemoveSaved = !isOwnList && !isWatchLater;
-  const canAddNews = isOwnList || isWatchLater;
+  const permissions = getListPermissions(safeList);
   const isMenuOpen = openMenuListId === safeList.id;
   const [sortMode, setSortMode] = useState("added-desc");
 
@@ -123,59 +115,17 @@ export default function ListDetail({
               </button>
 
               {isMenuOpen && (
-                <div className={styles.contextMenu} role="menu">
-                  {canAddNews && (
-                    <button
-                      type="button"
-                      className={styles.contextMenuItem}
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        onAddNewsToList?.(safeList);
-                      }}
-                    >
-                      <i className="fa-solid fa-circle-plus"></i> Añadir Post"
-                    </button>
-                  )}
-
-                  {canEdit && (
-                    <button
-                      type="button"
-                      className={styles.contextMenuItem}
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        onEditList?.(safeList);
-                      }}
-                    >
-                      <i className="fa-solid fa-pen"></i> Editar
-                    </button>
-                  )}
-
-                  {canDelete && (
-                    <button
-                      type="button"
-                      className={styles.contextMenuItemDanger}
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        onDeleteList?.(safeList);
-                      }}
-                    >
-                      <i className="fa-solid fa-trash"></i> Eliminar
-                    </button>
-                  )}
-
-                  {canRemoveSaved && (
-                    <button
-                      type="button"
-                      className={styles.contextMenuItemDanger}
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        onRemoveSavedList?.(safeList);
-                      }}
-                    >
-                      <i className="fa-solid fa-xmark"></i> Quitar de guardadas
-                    </button>
-                  )}
-                </div>
+                <ListContextMenu
+                  list={safeList}
+                  permissions={permissions}
+                  onAddNews={onAddNewsToList}
+                  onEdit={onEditList}
+                  onDelete={onDeleteList}
+                  onRemoveSaved={onRemoveSavedList}
+                  className={styles.contextMenu}
+                  itemClassName={styles.contextMenuItem}
+                  dangerItemClassName={styles.contextMenuItemDanger}
+                />
               )}
             </div>
           </div>

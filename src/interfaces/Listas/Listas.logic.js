@@ -1,4 +1,5 @@
 import { LIMITS } from "../../shared/config/constants";
+import { buildListMetaLabel } from "./listActions";
 
 export function buildListsIndex(lists = []) {
   return lists.reduce((map, list) => {
@@ -12,16 +13,7 @@ export function buildListsIndex(lists = []) {
 }
 
 export function formatListMeta(list) {
-  const isOwnList = Boolean(list.createdBy?.isCurrentUser);
-  const creatorLabel = isOwnList
-    ? list.createdBy?.handle
-      ? `${list.createdBy.handle} (Tú)`
-      : "Tú"
-    : list.createdBy?.handle || "Autor desconocido";
-  const visibilityLabel = list.visibility === "public" ? "Pública" : "Privada";
-  const postCountLabel = `${list.posts?.length ?? 0} noticias`;
-
-  return [creatorLabel, visibilityLabel, postCountLabel].join(" · ");
+  return buildListMetaLabel(list);
 }
 
 export function buildListPreviewModel(list) {

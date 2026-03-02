@@ -1,6 +1,7 @@
 import { getLinkLabel } from "../../../../shared/utils/links";
 import { buildListPreviewModel } from "../../Listas.logic";
-import useListPermissions from "../../hooks/useListPermissions";
+import { getListPermissions } from "../../listActions";
+import ListContextMenu from "../ListContextMenu/ListContextMenu";
 import styles from "./ListsOverviewItem.module.css";
 
 export default function ListsOverviewItem({
@@ -17,7 +18,7 @@ export default function ListsOverviewItem({
   onRemoveSaved,
 }) {
   const { previewPost, previewLineClamp, canShowMediaPreview, metaLabel } = buildListPreviewModel(list);
-  const { isWatchLater, canEdit, canDelete, canRemoveSaved, canAddNews } = useListPermissions(list);
+  const { isWatchLater, ...menuPermissions } = getListPermissions(list);
 
   return (
     <article className={styles.listEntry}>
@@ -57,12 +58,17 @@ export default function ListsOverviewItem({
                     <i className="fa-solid fa-ellipsis" aria-hidden="true"></i>
                   </button>
                   {isMenuOpen && (
-                    <div className={styles.contextMenu} role="menu">
-                      {canAddNews && <button type="button" className={styles.contextMenuItem} onClick={(e) => { e.stopPropagation(); onAddNews(list); }}><i className="fa-solid fa-circle-plus"></i> Añadir Post</button>}
-                      {canEdit && <button type="button" className={styles.contextMenuItem} onClick={(e) => { e.stopPropagation(); onEdit(list); }}><i className="fa-solid fa-pen"></i> Editar</button>}
-                      {canDelete && <button type="button" className={styles.contextMenuItemDanger} onClick={(e) => { e.stopPropagation(); onDelete(list); }}><i className="fa-solid fa-trash"></i> Eliminar</button>}
-                      {canRemoveSaved && <button type="button" className={styles.contextMenuItemDanger} onClick={(e) => { e.stopPropagation(); onRemoveSaved(list); }}><i className="fa-solid fa-xmark"></i> Quitar de guardadas</button>}
-                    </div>
+                    <ListContextMenu
+                      list={list}
+                      permissions={menuPermissions}
+                      onAddNews={onAddNews}
+                      onEdit={onEdit}
+                      onDelete={onDelete}
+                      onRemoveSaved={onRemoveSaved}
+                      className={styles.contextMenu}
+                      itemClassName={styles.contextMenuItem}
+                      dangerItemClassName={styles.contextMenuItemDanger}
+                    />
                   )}
                 </>
               )}
