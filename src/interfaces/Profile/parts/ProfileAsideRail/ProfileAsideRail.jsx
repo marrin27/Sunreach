@@ -6,7 +6,6 @@ import styles from "./ProfileAsideRail.module.css";
 import {
   buildProfileAsideTrends,
   mapRelatedProfiles,
-  mapSecondaryActions,
 } from "./ProfileAsideRail.logic";
 
 export default function ProfileAsideRail({
@@ -19,7 +18,6 @@ export default function ProfileAsideRail({
   onNavigate,
 }) {
   const relatedProfiles = mapRelatedProfiles(profile);
-  const secondaryActions = mapSecondaryActions(profileMenuItems);
   const trendItems = buildProfileAsideTrends();
 
   return (
@@ -46,21 +44,6 @@ export default function ProfileAsideRail({
           onItemClick={(recommended) => onOpenProfile?.(recommended)}
           className={styles.relatedPanel}
         />
-        {secondaryActions.length ? (
-          <section className={styles.secondaryActionsPanel} aria-label="Acciones secundarias">
-            <h2 className={styles.secondaryActionsTitle}>Acciones secundarias</h2>
-            <ul className={styles.secondaryActionsList}>
-              {secondaryActions.map((action) => (
-                <li key={action.id}>
-                  <button type="button" className={styles.secondaryActionButton} onClick={action.onClick}>
-                    {action.icon ? <i className={action.icon} aria-hidden="true"></i> : null}
-                    <span>{action.label}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
       </div>
     </aside>
   );

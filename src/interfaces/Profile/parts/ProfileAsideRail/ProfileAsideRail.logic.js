@@ -11,18 +11,3 @@ export function mapRelatedProfiles(profile) {
 
   return profile.recommendedProfiles.filter(Boolean);
 }
-
-export function mapSecondaryActions(menuItems = []) {
-  if (!Array.isArray(menuItems)) {
-    return [];
-  }
-
-  return menuItems
-    .filter((item) => item?.label && typeof item?.onClick === "function")
-    .map((item) => ({
-      id: item.id ?? item.label,
-      label: item.label,
-      onClick: item.onClick,
-      icon: item.icon,
-    }));
-}
