@@ -1,10 +1,8 @@
 # EntityEditorModal form renderer
 
-`EntityEditorForm` permite construir formularios del editor con una configuración declarativa y mantener el estilo unificado de `EntityEditorModal/parts`.
+`EntityEditorForm` tiene una vía principal única para formularios estándar: `fields`.
 
-## Caso estándar (default first)
-
-Para campos comunes no necesitas pasar clases manuales.
+## Happy path (usar siempre primero)
 
 ```jsx
 import { EntityEditorForm } from "./EntityEditorModal";
@@ -15,8 +13,9 @@ const fields = [
     type: "text",
     label: "Título",
     value: values.name,
-    onChange: (event) => setValues({ ...values, name: event.target.value }),
+    onChange: (event) => setValues((prev) => ({ ...prev, name: event.target.value })),
     maxLength: 80,
+    layout: "afterMedia",
     errorText: !values.name?.trim() ? "El titulo no se puede dejar vacio." : "",
   },
   {
@@ -24,7 +23,7 @@ const fields = [
     type: "textarea",
     label: "Descripción",
     value: values.description,
-    onChange: (event) => setValues({ ...values, description: event.target.value }),
+    onChange: (event) => setValues((prev) => ({ ...prev, description: event.target.value })),
     maxLength: 280,
   },
   {
@@ -32,7 +31,7 @@ const fields = [
     type: "radio",
     label: "Privacidad",
     value: values.visibility,
-    onChange: (event) => setValues({ ...values, visibility: event.target.value }),
+    onChange: (event) => setValues((prev) => ({ ...prev, visibility: event.target.value })),
     options: [
       { id: "public", value: "public", label: "Pública" },
       { id: "private", value: "private", label: "Privada" },
@@ -43,72 +42,34 @@ const fields = [
 <EntityEditorForm fields={fields} />;
 ```
 
-## Presets semánticos de layout
+## Layout unificado
 
-`layout` acepta presets de alto nivel para evitar clases directas en consumidores:
+`layout` acepta solo presets `string`:
 
 - `"standard"`
 - `"afterMedia"`
 - `"fullBleed"`
 - `"compact"`
 
-```jsx
-const fields = [
-  {
-    id: "profile-display-name",
-    type: "text",
-    label: "Nombre",
-    value: profile.displayName,
-    onChange: handleNameChange,
-    layout: "afterMedia",
-  },
-];
-```
-
-## Escape hatch (uso avanzado)
-
-`layout.customClassName` se mantiene solo para casos excepcionales y de uso avanzado.
+Si necesitas una clase puntual, usa `customClassName` como override explícito del campo.
 
 ```jsx
-const fields = [
-  {
-    id: "advanced-field",
-    type: "text",
-    label: "Campo avanzado",
-    value: draft.value,
-    onChange: handleChange,
-    layout: {
-      layoutVariant: "fullBleed",
-      customClassName: styles.experimentalSpacing,
-    },
-  },
-];
+{
+  id: "advanced-field",
+  type: "text",
+  label: "Campo",
+  value: draft.value,
+  onChange: handleChange,
+  layout: "fullBleed",
+  customClassName: styles.experimentalSpacing,
+}
 ```
 
-## Caso con override completo
+## Overrides avanzados/transitorios
 
-`EntityEditorForm` soporta override por campo (`render`) y bloques especiales (`beforeFields` y `afterFields`), además de `children` para compatibilidad progresiva.
+- `render` (por campo) es **avanzado/transitorio**.
+- `children` (en `EntityEditorForm`) es **avanzado/transitorio**.
 
-```jsx
-<EntityEditorForm
-  beforeFields={<MediaEditor />}
-  fields={[
-    {
-      id: "name",
-      type: "text",
-      label: "Nombre",
-      value: profile.displayName,
-      onChange: handleNameChange,
-      layout: "afterMedia",
-    },
-    {
-      id: "custom",
-      type: "text",
-      render: () => <CustomBlock />,
-    },
-  ]}
-  afterFields={<TagsEditor />}
->
-  <LegacyManualBlock />
-</EntityEditorForm>
-```
+No usar `render` ni `children` en nuevos modales salvo casos excepcionales donde `fields` no cubra el requerimiento.
+
+`beforeFields` y `afterFields` se reservan para bloques estructurales especiales (por ejemplo, editores de media fuera del flujo normal de inputs).
