@@ -1,20 +1,11 @@
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
-import avatarIndicatorStyles from "../../shared/styles/AvatarPresenceIndicator.module.css";
 import styles from "./Siguiendo.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
-import AsideSearch from "../../components/aside/AsideSearch";
-import { TrendPanel } from "../../components/aside/TrendPanel";
 import ConfirmationDialog from "../../components/uiUtils/ConfirmationDialog";
 import { FOLLOWING_PROFILES } from "../../shared/data/following";
-import { FOLLOWING_SUGGESTIONS } from "./Siguiendo.data";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import { LIMITS } from "../../shared/config/constants";
 import { getProfileByHandle } from "../../shared/data/profiles";
@@ -29,6 +20,13 @@ import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
+import {
+  buildFollowingProfiles,
+  buildInitialProfilePreferences,
+  buildProfileDefaults,
+} from "./Siguiendo.logic";
+import FollowingProfilesSection from "./parts/FollowingProfilesSection/FollowingProfilesSection";
+import FollowingAside from "./parts/FollowingAside/FollowingAside";
 
 export default function SiguiendoPage() {
   const {
@@ -43,15 +41,16 @@ export default function SiguiendoPage() {
   const resolvedRememberState = viewStateScope?.onRememberState;
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
-  // Scroll refs are managed by `useScrollRestore` (see below)
 
   const didRememberRef = useRef(false);
-  // Tendencias prioritarias compartidas con la portada de Explorar.
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
-  // Use shared scroll restore hook
-  const { rememberState } = useScrollRestore({ scrollContainerRef, initialScrollTop: resolvedInitialScrollTop, isDetailOpen: false });
+  const { rememberState } = useScrollRestore({
+    scrollContainerRef,
+    initialScrollTop: resolvedInitialScrollTop,
+    isDetailOpen: false,
+  });
 
   const { remember: rememberFollowingState } = useRememberState({
     rememberState,
@@ -64,42 +63,13 @@ export default function SiguiendoPage() {
     persist: rememberFollowingState,
   });
 
-  const [profilePreferences, setProfilePreferences] = useState(() => {
-    const initial = {};
-    FOLLOWING_PROFILES.forEach((profile) => {
-      initial[profile.id] = {
-        notificationsEnabled: profile.notificationsEnabled !== false,
-        isFollowing: true,
-      };
-    });
-    return initial;
-  });
-  const profileDefaults = useMemo(() => {
-    const defaults = new Map();
-    FOLLOWING_PROFILES.forEach((profile) => {
-      defaults.set(profile.id, {
-        notificationsEnabled: profile.notificationsEnabled !== false,
-      });
-    });
-    return defaults;
-  }, []);
+  const [profilePreferences, setProfilePreferences] = useState(() =>
+    buildInitialProfilePreferences(FOLLOWING_PROFILES)
+  );
+  const profileDefaults = useMemo(() => buildProfileDefaults(FOLLOWING_PROFILES), []);
 
   const profiles = useMemo(
-    () =>
-      FOLLOWING_PROFILES.map((profile) => {
-        const preferences = profilePreferences[profile.id] ?? {};
-        const isFollowing = preferences.isFollowing !== false;
-        const notificationsEnabled =
-          preferences.notificationsEnabled !== false && isFollowing;
-
-        return {
-          ...profile,
-          // Se replica el estado derivado para conservar la consistencia al
-          // reutilizar los datos compartidos entre Home, Siguiendo y Profile.
-          isFollowing,
-          notificationsEnabled,
-        };
-      }),
+    () => buildFollowingProfiles(FOLLOWING_PROFILES, profilePreferences),
     [profilePreferences]
   );
 
@@ -111,66 +81,6 @@ export default function SiguiendoPage() {
   const [showFollowLimitNotice, setShowFollowLimitNotice] = useState(false);
   const { hasFeedback, triggerFeedback } = useTransientFeedback({ durationMs: 700 });
 
-  const {
-    pendingValue: pendingUnfollowId,
-    isOpen: isUnfollowConfirmOpen,
-    requestConfirm: requestUnfollowConfirm,
-    cancelConfirm: cancelUnfollowConfirm,
-    confirmAction: confirmUnfollow,
-  } = useConfirmAction({
-    onConfirm: (profileId) => {
-      if (!profileId) {
-        return;
-      }
-
-      updateFollowingState(profileId, false);
-    },
-  });
-
-  // Perfil completo asociado al id pendiente de confirmación. Se recalcula al
-  // cambiar la lista para que el modal muestre datos actualizados.
-  const pendingUnfollowProfile = useMemo(
-    () => profiles.find((profile) => profile.id === pendingUnfollowId) ?? null,
-    [pendingUnfollowId, profiles]
-  );
-
-  const {
-    handleNavigate,
-    handleAddNews,
-    handleLogout,
-    handleAsideSearchSubmit,
-  } = useViewNavigationActions({
-    rememberState: rememberFollowingState,
-    didRememberRef,
-    onNavigateSection,
-    onRequestAddNews,
-    onLogout,
-    onSubmitGlobalSearch,
-    originView: "following",
-    originSection: "Siguiendo",
-  });
-
-  const handleToggleNotifications = (profileId) => {
-    setProfilePreferences((previous) => {
-      const current = previous[profileId] ?? {};
-      if (current.isFollowing === false) {
-        return previous;
-      }
-
-      const nextNotificationsEnabled = !(current.notificationsEnabled !== false);
-      return {
-        ...previous,
-        [profileId]: {
-          ...current,
-          notificationsEnabled: nextNotificationsEnabled,
-        },
-      };
-    });
-    triggerFeedback(profileId, "notifications");
-  };
-
-  // Aplica el estado de seguimiento indicado conservando las preferencias de
-  // avisos cuando se vuelve a seguir a alguien.
   const updateFollowingState = (profileId, nextIsFollowing) => {
     setProfilePreferences((previous) => {
       const current = previous[profileId] ?? {};
@@ -194,8 +104,58 @@ export default function SiguiendoPage() {
     triggerFeedback(profileId, "following");
   };
 
-  // Solicita confirmación si ya se seguía el perfil; en caso contrario activa
-  // el seguimiento directamente para mantener la interacción fluida.
+  const {
+    pendingValue: pendingUnfollowId,
+    isOpen: isUnfollowConfirmOpen,
+    requestConfirm: requestUnfollowConfirm,
+    cancelConfirm: cancelUnfollowConfirm,
+    confirmAction: confirmUnfollow,
+  } = useConfirmAction({
+    onConfirm: (profileId) => {
+      if (!profileId) {
+        return;
+      }
+
+      updateFollowingState(profileId, false);
+    },
+  });
+
+  const pendingUnfollowProfile = useMemo(
+    () => profiles.find((profile) => profile.id === pendingUnfollowId) ?? null,
+    [pendingUnfollowId, profiles]
+  );
+
+  const { handleNavigate, handleAddNews, handleLogout, handleAsideSearchSubmit } =
+    useViewNavigationActions({
+      rememberState: rememberFollowingState,
+      didRememberRef,
+      onNavigateSection,
+      onRequestAddNews,
+      onLogout,
+      onSubmitGlobalSearch,
+      originView: "following",
+      originSection: "Siguiendo",
+    });
+
+  const handleToggleNotifications = (profileId) => {
+    setProfilePreferences((previous) => {
+      const current = previous[profileId] ?? {};
+      if (current.isFollowing === false) {
+        return previous;
+      }
+
+      const nextNotificationsEnabled = !(current.notificationsEnabled !== false);
+      return {
+        ...previous,
+        [profileId]: {
+          ...current,
+          notificationsEnabled: nextNotificationsEnabled,
+        },
+      };
+    });
+    triggerFeedback(profileId, "notifications");
+  };
+
   const handleToggleFollowing = (profileId) => {
     const currentPreferences = profilePreferences[profileId] ?? {};
     const isCurrentlyFollowing = currentPreferences.isFollowing !== false;
@@ -224,17 +184,13 @@ export default function SiguiendoPage() {
   const handleOpenProfile = (profile) => {
     if (!profile) return;
     const resolvedProfile = getProfileByHandle(profile.handle, profile) ?? profile;
-    _openProfile(
-      {
-        id: resolvedProfile.id ?? resolvedProfile.handle ?? profile.id,
-        displayName: resolvedProfile.displayName,
-        handle: resolvedProfile.handle,
-      }
-    );
+    _openProfile({
+      id: resolvedProfile.id ?? resolvedProfile.handle ?? profile.id,
+      displayName: resolvedProfile.displayName,
+      handle: resolvedProfile.handle,
+    });
   };
 
-  // Permite abrir la ficha del perfil pulsando cualquier punto de la fila
-  // excepto los controles laterales que gestionan avisos y seguimiento.
   const handleRowClick = (event, profile) => {
     if (!profile) {
       return;
@@ -253,7 +209,6 @@ export default function SiguiendoPage() {
     }
   }, [canFollowMore]);
 
-  // Permite cerrar el modal pulsando Escape para mantener la accesibilidad.
   useEffect(() => {
     if (!pendingUnfollowId) {
       return undefined;
@@ -280,228 +235,47 @@ export default function SiguiendoPage() {
       }}
     >
       <div className={`${layoutStyles.page} ${styles.followingPage}`}>
-      <div className={`${layoutStyles.layout} ${styles.followingLayout}`}>
-        <NavigationSidebar
-          className={layoutStyles.sidebarRail}
-        />
+        <div className={`${layoutStyles.layout} ${styles.followingLayout}`}>
+          <NavigationSidebar className={layoutStyles.sidebarRail} />
 
-        {/*
-         * El contenedor desplazable vuelve a ser el mismo que usan el resto de
-         * vistas para que los encabezados fijados y el sidebar se comporten de
-         * forma consistente.
-         */}
-        <div
-          ref={scrollContainerRef}
-          className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
-        >
-          <div className={threeColumnStyles.threeColumnMain}>
-            <div className={styles.followingTimeline}>
-              <section className={styles.mainPanel} aria-label="Perfiles que sigues">
-                {showFollowLimitNotice ? (
-                  <p className={styles.followLimitNotice} role="status">
-                    Has alcanzado el máximo de {LIMITS.followingMaxProfiles} perfiles seguidos.
-                  </p>
-                ) : null}
-                <ul className={styles.profileList}>
-                  {profiles.map((profile) => (
-                    <li
-                      key={profile.id}
-                      className={styles.profileItem}
-                    data-row-flash={
-                      hasFeedback(profile.id, "following") ? "true" : "false"
-                    }
-                    onClick={(event) => handleRowClick(event, profile)}
-                  >
-                    <button
-                      type="button"
-                      className={styles.profileIdentityButton}
-                      onClick={() => handleOpenProfile(profile)}
-                    >
-                      <span
-                        className={`${avatarIndicatorStyles.wrapper} ${styles.profileAvatarWrapper}`.trim()}
-                      >
-                        {profile.avatarUrl ? (
-                          <img
-                            className={styles.profileAvatarImage}
-                            src={profile.avatarUrl}
-                            alt={`Avatar de ${profile.displayName}`}
-                            loading="lazy"
-                          />
-                        ) : (
-                          <span
-                            className={styles.profileAvatarInitials}
-                            style={{ "--avatar-color": profile.avatarColor }}
-                            aria-hidden="true"
-                          >
-                            {profile.initials}
-                          </span>
-                        )}
-                        {profile.hasUnseenContent && profile.isFollowing ? (
-                          <>
-                            <span
-                              className={avatarIndicatorStyles.indicator}
-                              aria-hidden="true"
-                            ></span>
-                            <span className={avatarIndicatorStyles.visuallyHidden}>
-                              {`${profile.displayName} tiene publicaciones nuevas`}
-                            </span>
-                          </>
-                        ) : null}
-                      </span>
-
-                      <span className={styles.profileText}>
-                        <span className={styles.profileName}>{profile.displayName}</span>
-                        <span className={styles.profileHandle}>{profile.handle}</span>
-                        {profile.summary ? (
-                          <span className={styles.profileSummary}>{profile.summary}</span>
-                        ) : null}
-                      </span>
-                    </button>
-
-                    <div className={styles.profileControls} data-following-control="true">
-                      <button
-                        type="button"
-                        className={styles.profileToggle}
-                        onClick={() => handleToggleNotifications(profile.id)}
-                        aria-pressed={profile.notificationsEnabled}
-                        disabled={!profile.isFollowing}
-                        data-active={profile.notificationsEnabled}
-                        data-flash={
-                          hasFeedback(profile.id, "notifications")
-                            ? "true"
-                            : "false"
-                        }
-                        data-following-control="true"
-                      >
-                        <i
-                          className={`fa-solid ${
-                            profile.notificationsEnabled ? "fa-bell" : "fa-bell-slash"
-                          }`}
-                          aria-hidden="true"
-                        ></i>
-                        <span className={avatarIndicatorStyles.visuallyHidden}>
-                          {profile.notificationsEnabled
-                            ? `Desactivar avisos de ${profile.displayName}`
-                            : `Activar avisos de ${profile.displayName}`}
-                        </span>
-                      </button>
-                      <button
-                        type="button"
-                        className={styles.profileFollowButton}
-                        onClick={() => handleToggleFollowing(profile.id)}
-                        data-following={profile.isFollowing}
-                        data-flash={
-                          hasFeedback(profile.id, "following") ? "true" : "false"
-                        }
-                        data-following-control="true"
-                        disabled={!profile.isFollowing && !canFollowMore}
-                        aria-label={
-                          profile.isFollowing
-                            ? `Dejar de seguir a ${profile.displayName}`
-                            : `Seguir a ${profile.displayName}`
-                        }
-                      >
-                        {/* Etiqueta visible que muestra "Siguiendo" y alterna a "Dejar de seguir" al pasar el cursor. */}
-                        <span
-                          className={styles.profileFollowLabelDefault}
-                          aria-hidden="true"
-                        >
-                          {profile.isFollowing ? "Siguiendo" : "Seguir"}
-                        </span>
-                        {profile.isFollowing ? (
-                          <span
-                            className={styles.profileFollowLabelHover}
-                            aria-hidden="true"
-                          >
-                            Dejar de seguir
-                          </span>
-                        ) : null}
-                        <span className={avatarIndicatorStyles.visuallyHidden}>
-                          {profile.isFollowing
-                            ? `Dejar de seguir a ${profile.displayName}`
-                            : `Seguir a ${profile.displayName}`}
-                        </span>
-                      </button>
-                    </div>
-                  </li>
-                ))}
-                </ul>
-              </section>
-            </div>
-          </div>
-
-          <aside
-            ref={asideRef}
-            className={`${threeColumnStyles.threeColumnAside} ${styles.asideRail}`.trim()}
-            aria-label="Contexto de tus suscripciones"
+          <div
+            ref={scrollContainerRef}
+            className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
           >
-            <div
-              className={threeColumnStyles.threeColumnAsideInner}
-              data-aside-inner
-            >
-              <AsideSearch
-                className={styles.asideSearch}
-                onSubmit={handleAsideSearchSubmit}
+            <div className={threeColumnStyles.threeColumnMain}>
+              <FollowingProfilesSection
+                profiles={profiles}
+                followingLimit={LIMITS.followingMaxProfiles}
+                showFollowLimitNotice={showFollowLimitNotice}
+                canFollowMore={canFollowMore}
+                hasFeedback={hasFeedback}
+                onRowClick={handleRowClick}
+                onOpenProfile={handleOpenProfile}
+                onToggleNotifications={handleToggleNotifications}
+                onToggleFollowing={handleToggleFollowing}
               />
-              {/* Panel de tendencias lateral coherente con el diseño original. */}
-              <TrendPanel
-                title="Tendencias relacionadas"
-                titleId="following-trends-title"
-                items={topExploreTrends}
-                onAction={() => handleNavigate("Explorar")}
-              />
-
-              <section className={styles.insightCard} aria-labelledby="following-suggestions-title">
-                <div className={styles.insightHeader}>
-                  <h2 id="following-suggestions-title" className={styles.insightTitle}>
-                    Sugerencias para seguir
-                  </h2>
-                  <button
-                    type="button"
-                    className={styles.insightLink}
-                    onClick={() => handleNavigate("Explorar")}
-                  >
-                    Explorar fuentes
-                    <i className="fa-solid fa-users" aria-hidden="true"></i>
-                  </button>
-                </div>
-                <div className={styles.suggestionList}>
-                  {FOLLOWING_SUGGESTIONS.map((suggestion) => (
-                    <button
-                      key={suggestion.id}
-                      type="button"
-                      className={styles.suggestionItem}
-                      onClick={() => handleOpenProfile(suggestion)}
-                      aria-label={`Abrir perfil de ${suggestion.displayName}`}
-                      style={{ "--avatar-color": suggestion.avatarColor }}
-                    >
-                      <span className={styles.suggestionAvatar} aria-hidden="true">
-                        {suggestion.initials}
-                      </span>
-                      <div className={styles.suggestionMeta}>
-                        <span className={styles.suggestionName}>{suggestion.displayName}</span>
-                        <span className={styles.suggestionHandle}>{suggestion.handle}</span>
-                        <span className={styles.suggestionReason}>{suggestion.reason}</span>
-                      </div>
-                      <span className={styles.suggestionAction}>Abrir ficha</span>
-                    </button>
-                  ))}
-                </div>
-              </section>
             </div>
-          </aside>
+
+            <FollowingAside
+              asideRef={asideRef}
+              topExploreTrends={topExploreTrends}
+              onNavigate={handleNavigate}
+              onOpenProfile={handleOpenProfile}
+              onAsideSearchSubmit={handleAsideSearchSubmit}
+            />
+          </div>
         </div>
+
+        <ConfirmationDialog
+          isOpen={isUnfollowConfirmOpen}
+          title={`Dejar de seguir a ${pendingUnfollowProfile?.displayName ?? ""}`}
+          description="Esta acción detendrá los avisos y la actividad destacada de este perfil en tu inicio. Podrás volver a seguirlo en cualquier momento desde su ficha."
+          confirmLabel="Dejar de seguir"
+          cancelLabel="Cancelar"
+          onCancel={cancelUnfollowConfirm}
+          onConfirm={confirmUnfollow}
+        />
       </div>
-      <ConfirmationDialog
-        isOpen={isUnfollowConfirmOpen}
-        title={`Dejar de seguir a ${pendingUnfollowProfile?.displayName ?? ""}`}
-        description="Esta acción detendrá los avisos y la actividad destacada de este perfil en tu inicio. Podrás volver a seguirlo en cualquier momento desde su ficha."
-        confirmLabel="Dejar de seguir"
-        cancelLabel="Cancelar"
-        onCancel={cancelUnfollowConfirm}
-        onConfirm={confirmUnfollow}
-      />
-    </div>
     </SidebarActionsProvider>
   );
 }
