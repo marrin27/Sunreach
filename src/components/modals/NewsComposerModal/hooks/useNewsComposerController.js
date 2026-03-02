@@ -62,10 +62,10 @@ export function useNewsComposerController({
   const isForumAudienceLocked = Boolean(forumContext?.lockForumAudience && forumContext?.forumId);
 
   const resetComposerState = useCallback(
-    (nextDraft = createComposerDraft()) => {
+    (nextDraft = createComposerDraft(), options = {}) => {
       setComposerDraft(nextDraft);
       setIsFocused(false);
-      setComposerMode(forcedComposerMode ?? "noticia");
+      setComposerMode(options.composerMode ?? (forcedComposerMode ?? "noticia"));
       setOpinionType("default");
       setPollOptions(["", ""]);
       setPollDurationDays(3);
@@ -241,11 +241,20 @@ export function useNewsComposerController({
     }
 
     if (presetPost) {
-      resetComposerState(buildComposerDraftFromPost(presetPost));
-    } else {
-      resetComposerState(createComposerDraft());
+      const isOpinionPreset = Boolean(
+        presetPost?.context != null ||
+          (presetPost?.type && String(presetPost.type).toLowerCase() === "opinion")
+      );
+      resetComposerState(buildComposerDraftFromPost(presetPost), {
+        composerMode: isOpinionPreset ? "opinion" : "noticia",
+      });
+      return;
     }
-  }, [isOpen, presetPost, resetComposerState]);
+
+    resetComposerState(createComposerDraft(), {
+      composerMode: forcedComposerMode ?? "noticia",
+    });
+  }, [forcedComposerMode, isOpen, presetPost, resetComposerState]);
 
   const updateComposerDraft = useCallback((recipe) => {
     setComposerDraft((previous) => recipe(previous));

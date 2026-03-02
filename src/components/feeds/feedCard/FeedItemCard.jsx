@@ -70,6 +70,7 @@ export default function FeedItemCard({
   onReportToForum,
   canModerateForumContent = false,
   className = "",
+  onEditPost,
 }) {
   if (!item || !config || !feedItem) {
     return null;
@@ -85,6 +86,7 @@ export default function FeedItemCard({
       onReportToForum={onReportToForum}
       canModerateForumContent={canModerateForumContent}
       className={className}
+      onEditPost={onEditPost}
     />
   );
 }
@@ -98,6 +100,7 @@ function BaseFeedItemCard({
   onReportToForum,
   canModerateForumContent,
   className,
+  onEditPost,
 }) {
   const styles = config.styles;
   const itemType = config.type ?? "post";
@@ -341,6 +344,7 @@ function BaseFeedItemCard({
         mediaPlaybackState={mediaViewer.mediaPlaybackState}
         onMediaPlaybackStateChange={handleMediaPlaybackStateChange}
         onOpenCommunityContribution={handleOpenCommunityContribution}
+        onEditPost={onEditPost}
       />
 
       {mediaViewer.isMediaViewerOpen && config.DetailPanelComponent ? (
