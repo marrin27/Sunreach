@@ -1,0 +1,61 @@
+import TagChip from "../../../../components/uiUtils/TagChip";
+import { formatNumber } from "../../../../shared/utils/date";
+
+import styles from "./ForumList.module.css";
+
+export default function ForumList({ forums, getCurrentRoleLabel, handleOpenForumDetail, handleOpenProfile, showRoleChip = false }) {
+  return (
+    <ul className={styles.forumList}>
+      {forums.map((forum) => {
+        const avatarMembers = forum.members.slice(0, 5);
+        const roleLabel = showRoleChip ? getCurrentRoleLabel(forum) : null;
+
+        return (
+          <li key={forum.id} className={styles.forumCard}>
+            <button
+              type="button"
+              className={styles.forumCardButton}
+              onClick={() => handleOpenForumDetail(forum.id)}
+            >
+              <div className={styles.forumBanner}>
+                <img src={forum.bannerUrl} alt={forum.bannerAlt ?? ""} loading="lazy" />
+              </div>
+              <div className={styles.forumHeader}>
+                <div className={styles.forumTitleBlock}>
+                  <div className={styles.forumTitleRow}>
+                    <h3 className={styles.forumTitle}>{forum.title}</h3>
+                    {roleLabel ? <TagChip label={roleLabel} variant="static" /> : null}
+                  </div>
+                  <div className={styles.forumMembersRow}>
+                    <p className={styles.forumMeta}>{formatNumber(forum.memberCount)} miembros</p>
+                    <div className={styles.memberAvatars} role="group">
+                      {avatarMembers.map((member) => (
+                        <button
+                          key={`${forum.id}-${member.handle}`}
+                          type="button"
+                          className={styles.memberAvatarButton}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            handleOpenProfile(member.profile);
+                          }}
+                        >
+                          <img
+                            className={styles.memberAvatar}
+                            src={member.profile?.avatarUrl}
+                            alt={member.profile?.displayName ?? ""}
+                            loading="lazy"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p className={styles.forumDescription}>{forum.description}</p>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
