@@ -31,29 +31,43 @@ function renderRadioField(fieldConfig, fieldClassName) {
     disabled,
   } = fieldConfig;
 
+  const radioGroupName = name ?? id;
+
   return (
     <EditorField
       key={id}
-      label={label}
+      labelFor={id}
       errorText={errorText}
       helperText={helperText}
       fieldClassName={fieldClassName}
     >
-      <div className={patternStyles.radioGroup}>
-        {options.map((option) => (
-          <label key={option.id ?? `${id}-${option.value}`} className={patternStyles.radioOption}>
-            <input
-              type="radio"
-              name={name ?? id}
-              value={option.value}
-              checked={value === option.value}
-              onChange={onChange}
-              disabled={disabled || option.disabled}
-            />
-            <span>{option.label}</span>
-          </label>
-        ))}
-      </div>
+      <fieldset className={patternStyles.radioGroup}>
+        <legend>{label}</legend>
+        <div className={patternStyles.radioGroupOptions}>
+          {options.map((option, optionIndex) => {
+            const optionId = `${id}-option-${optionIndex}`;
+
+            return (
+              <label
+                key={option.id ?? optionId}
+                className={patternStyles.radioOption}
+                htmlFor={optionId}
+              >
+                <input
+                  id={optionId}
+                  type="radio"
+                  name={radioGroupName}
+                  value={option.value}
+                  checked={value === option.value}
+                  onChange={onChange}
+                  disabled={disabled || option.disabled}
+                />
+                <span>{option.label}</span>
+              </label>
+            );
+          })}
+        </div>
+      </fieldset>
     </EditorField>
   );
 }
@@ -81,7 +95,9 @@ function renderFieldByType(fieldConfig) {
 
   // Avanzado/transitorio: evitar `render` en nuevos modales estándar.
   if (typeof render === "function") {
-    return <Fragment key={id}>{render({ fieldConfig, fieldClassName })}</Fragment>;
+    return (
+      <Fragment key={id}>{render({ fieldConfig, fieldClassName })}</Fragment>
+    );
   }
 
   if (type === "textarea") {
