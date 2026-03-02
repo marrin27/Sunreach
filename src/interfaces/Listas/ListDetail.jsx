@@ -65,16 +65,13 @@ export default function ListDetail({
 
   const sortedPosts = useMemo(() => {
     const base = [...limitedPosts];
+    const getPostedAtTimestamp = (post) => Date.parse(post.postedAt) || 0;
 
     switch (sortMode) {
       case "recent":
-        return base.sort(
-          (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-        );
+        return base.sort((a, b) => getPostedAtTimestamp(b) - getPostedAtTimestamp(a));
       case "oldest":
-        return base.sort(
-          (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
-        );
+        return base.sort((a, b) => getPostedAtTimestamp(a) - getPostedAtTimestamp(b));
       case "added-asc":
         return base;
       case "added-desc":
