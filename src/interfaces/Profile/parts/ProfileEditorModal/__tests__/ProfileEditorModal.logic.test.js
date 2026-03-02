@@ -6,7 +6,7 @@ import {
   confirmCoverTagDraft,
   removeCoverTag,
   syncProfilePreviews,
-} from "../parts/ProfileEditorModal/ProfileEditorModal.logic";
+} from "../ProfileEditorModal.logic";
 
 describe("ProfileEditorModal.logic", () => {
   it("crea el snapshot inicial con previews y colecciones clonadas", () => {
