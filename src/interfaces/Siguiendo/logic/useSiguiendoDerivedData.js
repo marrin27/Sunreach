@@ -1,0 +1,42 @@
+import { useMemo } from "react";
+
+import { LIMITS } from "../../../shared/config/constants";
+import { FOLLOWING_PROFILES } from "../../../shared/data/following";
+import { getExploreParaTiTopTrends } from "../../../shared/data/explore";
+import {
+  buildFollowingProfiles,
+  buildInitialProfilePreferences,
+  buildProfileDefaults,
+} from "../Siguiendo.logic";
+
+export default function useSiguiendoDerivedData({ profilePreferences }) {
+  const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
+  const profileDefaults = useMemo(() => buildProfileDefaults(FOLLOWING_PROFILES), []);
+
+  const initialProfilePreferences = useMemo(
+    () => buildInitialProfilePreferences(FOLLOWING_PROFILES),
+    []
+  );
+
+  const profiles = useMemo(
+    () => buildFollowingProfiles(FOLLOWING_PROFILES, profilePreferences),
+    [profilePreferences]
+  );
+
+  const followingCount = useMemo(
+    () => profiles.filter((profile) => profile.isFollowing).length,
+    [profiles]
+  );
+
+  const canFollowMore = followingCount < LIMITS.followingMaxProfiles;
+
+  return {
+    initialProfilePreferences,
+    profileDefaults,
+    profiles,
+    followingCount,
+    canFollowMore,
+    topExploreTrends,
+    followingLimit: LIMITS.followingMaxProfiles,
+  };
+}
