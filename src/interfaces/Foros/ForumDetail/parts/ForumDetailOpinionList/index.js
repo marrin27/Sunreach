@@ -1,0 +1,1 @@
+export { ForumDetailOpinionList } from "./ForumDetailOpinionList";

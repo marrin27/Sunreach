@@ -1,15 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import styles from "./ForumDetail.module.css";
-import { IconButton } from "../../../components/uiUtils/IconButton";
-import { TabsNav } from "../../../components/menus/TabsNav";
-import TagChip from "../../../components/uiUtils/TagChip";
-import ProfileActionGroup from "../../../components/ProfileActionGroup";
 import { FEED_ITEM_TYPE, FeedItemList, OpinionDetailPanel, PostDetailPanel } from "../../../components/feeds";
-import { SecondaryOptionsMenu } from "../../../components/menus/SecondaryOptionsMenu";
 import { FORUM_DETAIL_TABS } from "./ForumDetail.data";
 import { FORUM_ROLE, reportForumContent } from "../Foros.data";
-import { formatCreatedMonthYear, formatNumber } from "../../../shared/utils/date";
+import { formatNumber } from "../../../shared/utils/date";
 import { useForumProfileAction } from "../../../shared/contexts/ForumProfileContext";
 import { useForumDetailContext } from "../../../shared/contexts/ForumDetailContext";
 import { PostProfileProvider } from "../../../shared/contexts/PostProfileContext";
@@ -18,6 +13,16 @@ import {
   CURRENT_PROFILE_HANDLE,
   normalizeProfileHandle,
 } from "../../../shared/data/profiles";
+import {
+  ForumDetailCommunicationList,
+  ForumDetailHeader,
+  ForumDetailInfoPanel,
+  ForumDetailItemPanel,
+  ForumDetailMembersPanel,
+  ForumDetailNewsList,
+  ForumDetailOpinionList,
+  ForumDetailTabs,
+} from "./parts";
 
 export default function ForumDetailView({
   forum,
@@ -48,12 +53,9 @@ export default function ForumDetailView({
   const [selectedNewsPostId, setSelectedNewsPostId] = useState(null);
   const [selectedOpinionItemId, setSelectedOpinionItemId] = useState(null);
   const [selectedCommunicationItemId, setSelectedCommunicationItemId] = useState(null);
-
   const [notificationsEnabled, setNotificationsEnabled] = useState(false);
 
-  const contextOpenProfile = useForumProfileAction();
-  const resolvedOpenProfile = contextOpenProfile;
-
+  const resolvedOpenProfile = useForumProfileAction();
   const prevForumRef = useRef(null);
 
   useEffect(() => {
@@ -123,6 +125,7 @@ export default function ForumDetailView({
   const canModerateForum =
     currentMemberRole === FORUM_ROLE.ADMIN || currentMemberRole === FORUM_ROLE.MODERATOR;
   const canPublishCommunication = canModerateForum;
+
   const canModerateMember = (memberRole) => {
     if (!canModerateForum) {
       return false;
@@ -134,6 +137,7 @@ export default function ForumDetailView({
 
     return memberRole !== FORUM_ROLE.ADMIN;
   };
+
   const forumMenuItems = useMemo(
     () => [
       {
@@ -269,7 +273,6 @@ export default function ForumDetailView({
     return [...baseItems, ...roleItems, ...moderationItems];
   };
 
-
   useEffect(() => {
     if (!selectedOpinionId) {
       return;
@@ -329,113 +332,47 @@ export default function ForumDetailView({
   }
 
   if (selectedNews) {
-    const isRestrictedNews = selectedNews.forumOnly && !isCurrentUserMember;
     return (
-      <section
-        className={styles.newsDetailPanel}
-        aria-label={`Noticias agrupadas: ${selectedNews.title}`}
+      <ForumDetailItemPanel
+        title={selectedNews.title}
+        countLabel={`${formatNumber(selectedNews.postCount)} noticias`}
+        ariaLabel={`Noticias agrupadas: ${selectedNews.title}`}
+        backLabel="Volver a noticias"
+        onBack={() => onCloseNewsDetail?.()}
       >
-        <header className={styles.newsDetailHeader}>
-          <IconButton
-            className={styles.newsBackButton}
-            icon="fa-solid fa-arrow-left"
-            label="Volver a noticias"
-            onClick={() => onCloseNewsDetail?.()}
+        {selectedNews.forumOnly && !isCurrentUserMember ? (
+          <p className={styles.accessNotice}>Solo miembros del foro pueden interactuar.</p>
+        ) : (
+          <FeedItemList
+            type={FEED_ITEM_TYPE.post}
+            items={selectedNews.posts}
+            onSelect={(post) => setSelectedNewsPostId(post.id)}
+            onReportToForum={(post) =>
+              reportForumContent({ forumId: forum.id, contentId: post.id, contentType: "noticia" })
+            }
+            canModerateForumContent={canModerateForum}
           />
-          <div className={styles.newsDetailMeta}>
-            <h1 className={styles.newsDetailTitle}>{selectedNews.title}</h1>
-            <p className={styles.newsDetailCount}>
-              {formatNumber(selectedNews.postCount)} noticias
-            </p>
-          </div>
-        </header>
-        <div className={styles.newsDetailPosts}>
-          {isRestrictedNews ? (
-            <p className={styles.accessNotice}>Solo miembros del foro pueden interactuar.</p>
-          ) : (
-            <FeedItemList
-              type={FEED_ITEM_TYPE.post}
-              items={selectedNews.posts}
-              onSelect={(post) => setSelectedNewsPostId(post.id)}
-              onReportToForum={(post) =>
-                reportForumContent({ forumId: forum.id, contentId: post.id, contentType: "noticia" })
-              }
-              canModerateForumContent={canModerateForum}
-            />
-          )}
-        </div>
-      </section>
+        )}
+      </ForumDetailItemPanel>
     );
   }
 
   if (selectedOpinionItem) {
-    const isRestrictedOpinions = selectedOpinionItem.forumOnly && !isCurrentUserMember;
     return (
-      <section
-        className={styles.newsDetailPanel}
-        aria-label={`Opiniones agrupadas: ${selectedOpinionItem.title}`}
+      <ForumDetailItemPanel
+        title={selectedOpinionItem.title}
+        countLabel={`${formatNumber(selectedOpinionItem.opinionCount)} opiniones`}
+        ariaLabel={`Opiniones agrupadas: ${selectedOpinionItem.title}`}
+        backLabel="Volver a opiniones"
+        onBack={() => setSelectedOpinionItemId(null)}
       >
-        <header className={styles.newsDetailHeader}>
-          <IconButton
-            className={styles.newsBackButton}
-            icon="fa-solid fa-arrow-left"
-            label="Volver a opiniones"
-            onClick={() => setSelectedOpinionItemId(null)}
-          />
-          <div className={styles.newsDetailMeta}>
-            <h1 className={styles.newsDetailTitle}>{selectedOpinionItem.title}</h1>
-            <p className={styles.newsDetailCount}>
-              {formatNumber(selectedOpinionItem.opinionCount)} opiniones
-            </p>
-          </div>
-        </header>
-        <div className={styles.newsDetailPosts}>
-          {isRestrictedOpinions ? (
-            <p className={styles.accessNotice}>Solo miembros del foro pueden interactuar.</p>
-          ) : (
-            <OpinionProfileProvider onOpenProfile={resolvedOpenProfile}>
-              <FeedItemList
-                type={FEED_ITEM_TYPE.opinion}
-                items={selectedOpinionItem.opinions}
-                onSelect={onSelectOpinion}
-                onReportToForum={(opinion) =>
-                  reportForumContent({ forumId: forum.id, contentId: opinion.id, contentType: "opinion" })
-                }
-                canModerateForumContent={canModerateForum}
-              />
-            </OpinionProfileProvider>
-          )}
-        </div>
-      </section>
-    );
-  }
-
-
-  if (selectedCommunicationItem) {
-    return (
-      <section
-        className={styles.newsDetailPanel}
-        aria-label={`Comunicaciones agrupadas: ${selectedCommunicationItem.title}`}
-      >
-        <header className={styles.newsDetailHeader}>
-          <IconButton
-            className={styles.newsBackButton}
-            icon="fa-solid fa-arrow-left"
-            label="Volver a comunicaciones"
-            onClick={() => setSelectedCommunicationItemId(null)}
-          />
-          <div className={styles.newsDetailMeta}>
-            <h1 className={styles.newsDetailTitle}>{selectedCommunicationItem.title}</h1>
-            <p className={styles.newsDetailCount}>
-              {formatNumber(selectedCommunicationItem.opinionCount)} comunicaciones
-            </p>
-          </div>
-        </header>
-        <div className={styles.newsDetailPosts}>
+        {selectedOpinionItem.forumOnly && !isCurrentUserMember ? (
+          <p className={styles.accessNotice}>Solo miembros del foro pueden interactuar.</p>
+        ) : (
           <OpinionProfileProvider onOpenProfile={resolvedOpenProfile}>
             <FeedItemList
               type={FEED_ITEM_TYPE.opinion}
-              items={selectedCommunicationItem.opinions}
+              items={selectedOpinionItem.opinions}
               onSelect={onSelectOpinion}
               onReportToForum={(opinion) =>
                 reportForumContent({ forumId: forum.id, contentId: opinion.id, contentType: "opinion" })
@@ -443,8 +380,32 @@ export default function ForumDetailView({
               canModerateForumContent={canModerateForum}
             />
           </OpinionProfileProvider>
-        </div>
-      </section>
+        )}
+      </ForumDetailItemPanel>
+    );
+  }
+
+  if (selectedCommunicationItem) {
+    return (
+      <ForumDetailItemPanel
+        title={selectedCommunicationItem.title}
+        countLabel={`${formatNumber(selectedCommunicationItem.opinionCount)} comunicaciones`}
+        ariaLabel={`Comunicaciones agrupadas: ${selectedCommunicationItem.title}`}
+        backLabel="Volver a comunicaciones"
+        onBack={() => setSelectedCommunicationItemId(null)}
+      >
+        <OpinionProfileProvider onOpenProfile={resolvedOpenProfile}>
+          <FeedItemList
+            type={FEED_ITEM_TYPE.opinion}
+            items={selectedCommunicationItem.opinions}
+            onSelect={onSelectOpinion}
+            onReportToForum={(opinion) =>
+              reportForumContent({ forumId: forum.id, contentId: opinion.id, contentType: "opinion" })
+            }
+            canModerateForumContent={canModerateForum}
+          />
+        </OpinionProfileProvider>
+      </ForumDetailItemPanel>
     );
   }
 
@@ -452,213 +413,56 @@ export default function ForumDetailView({
     return null;
   }
 
-  const membersPreview = forum.members.slice(0, 5);
   return (
     <div className={styles.detailScroll}>
-      <header className={styles.detailHeaderBar}>
-        <div className={styles.headerRow}>
-          <IconButton
-            icon="fa-solid fa-arrow-left"
-            label="Volver a foros"
-            onClick={onBack}
-          />
-          <div className={styles.headerMeta}>
-            <span className={styles.headerTitle}>{forum.title}</span>
-          </div>
-        </div>
-      </header>
+      <ForumDetailHeader title={forum.title} onBack={onBack} />
       <div className={styles.detailBanner}>
         <img src={forum.bannerUrl} alt={forum.bannerAlt ?? ""} loading="lazy" />
       </div>
       <div className={styles.detailBody}>
-        <div className={styles.infoPanel}>
-          <div className={styles.detailIdentityRow}>
-            <h1 className={styles.detailName}>{forum.title}</h1>
-            {currentMemberRole ? <TagChip label={currentMemberRole} variant="static" /> : null}
-          </div>
-          <p className={styles.detailDescription}>{forum.description}</p>
-          <p className={styles.detailMetaInfo}>
-            <span className={styles.detailMetaInfoItem}>
-              <i className="fa-regular fa-calendar" aria-hidden="true"></i>
-              {formatCreatedMonthYear(forum.createdAt)}
-            </span>
-            <span className={styles.detailMetaInfoItem}>
-              <i className="fa-solid fa-user" aria-hidden="true"></i>
-              {forum.createdBy?.handle}
-            </span>
-          </p>
-          <div className={styles.headerActionsRow}>
-            <div
-              className={styles.memberAvatars}
-              role="group"
-              aria-label={`Miembros destacados: ${membersPreview
-                .map((member) => member.profile?.displayName)
-                .filter(Boolean)
-                .join(", ")}`}
-            >
-              {membersPreview.map((member, index) => (
-                <button
-                  key={`${forum.id}-${member.handle}`}
-                  type="button"
-                  className={styles.memberAvatarButton}
-                  onClick={() => resolvedOpenProfile?.(member.profile)}
-                  style={{ "--avatar-index": index }}
-                >
-                  {member.profile?.avatarUrl ? (
-                    <img
-                      className={styles.memberAvatar}
-                      src={member.profile.avatarUrl}
-                      alt={member.profile.displayName}
-                      loading="lazy"
-                    />
-                  ) : (
-                    <span className={styles.memberListAvatar} aria-hidden="true" />
-                  )}
-                </button>
-              ))}
-              <span className={styles.memberCountButton}>
-                <strong>{formatNumber(forum.memberCount)}</strong>
-                <span>miembros</span>
-              </span>
-            </div>
-            <div className={styles.entityProfile}>
-            <div className={styles.headerActionsWrap}>
-              <ProfileActionGroup
-                notificationsEnabled={notificationsEnabled}
-                onToggleNotifications={() => setNotificationsEnabled((current) => !current)}
-                notificationsAriaLabel="Activar notificaciones del foro"
-                menuItems={forumMenuItems}
-                menuAriaLabel="Opciones del foro"
-                primaryLabel={isCurrentUserMember ? "Abandonar" : "Unirme"}
-                onPrimaryAction={() => onToggleMembership?.(forum.id)}
-                primaryActive={isCurrentUserMember}
-                primaryAriaLabel={isCurrentUserMember ? "Abandonar foro" : "Unirme al foro"}
-              />
-            </div>
-            </div>
-          </div>
-        </div>
-
+        <ForumDetailInfoPanel
+          forum={forum}
+          currentMemberRole={currentMemberRole}
+          isCurrentUserMember={isCurrentUserMember}
+          notificationsEnabled={notificationsEnabled}
+          onToggleNotifications={() => setNotificationsEnabled((current) => !current)}
+          onToggleMembership={onToggleMembership}
+          onOpenProfile={resolvedOpenProfile}
+          forumMenuItems={forumMenuItems}
+        />
       </div>
 
-      <TabsNav
-        ariaLabel="Secciones del foro"
-        variant="menu-panel"
-        flushOnNarrow
+      <ForumDetailTabs
         tabs={FORUM_DETAIL_TABS}
         activeTab={activeTab}
-        onTabChange={(tabId) => setActiveTab(tabId)}
+        onTabChange={setActiveTab}
       />
 
       <div className={styles.detailPanel}>
         {activeTab === "opiniones" ? (
-          <ul className={styles.newsList}>
-            {opinionItems.map((item) => {
-              const isRestricted = item.forumOnly && !isCurrentUserMember;
-              return (
-                <li key={item.id}>
-                  <button
-                    type="button"
-                    className={styles.newsItemButton}
-                    onClick={() => setSelectedOpinionItemId(item.id)}
-                    data-restricted={isRestricted ? "true" : "false"}
-                  >
-                    <div className={styles.newsItem}>
-                      <span className={styles.newsTitle}>{item.title}</span>
-                      <span className={styles.newsCount}>
-                        {formatNumber(item.opinionCount)} opiniones · {item.relativeDateLabel}
-                      </span>
-                    </div>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+          <ForumDetailOpinionList
+            items={opinionItems}
+            isCurrentUserMember={isCurrentUserMember}
+            onSelectItem={setSelectedOpinionItemId}
+          />
         ) : activeTab === "noticias" ? (
-          <ul className={styles.newsList}>
-            {newsItems.map((item) => {
-              const isRestricted = item.forumOnly && !isCurrentUserMember;
-              return (
-                <li key={item.id}>
-                  <button
-                    type="button"
-                    className={styles.newsItemButton}
-                    onClick={() => onSelectNews?.(item)}
-                    data-restricted={isRestricted ? "true" : "false"}
-                  >
-                    <div className={styles.newsItem}>
-                      <span className={styles.newsTitle}>{item.title}</span>
-                      <span className={styles.newsCount}>
-                        {formatNumber(item.postCount)} noticias · {item.relativeDateLabel}
-                      </span>
-                    </div>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+          <ForumDetailNewsList
+            items={newsItems}
+            isCurrentUserMember={isCurrentUserMember}
+            onSelectItem={onSelectNews}
+          />
         ) : activeTab === "comunicaciones" ? (
-          <ul className={styles.newsList}>
-            {communicationItems.map((item) => (
-              <li key={item.id}>
-                <button
-                  type="button"
-                  className={styles.newsItemButton}
-                  onClick={() => setSelectedCommunicationItemId(item.id)}
-                >
-                  <div className={styles.newsItem}>
-                    <span className={styles.newsTitle}>{item.title}</span>
-                    <span className={styles.newsCount}>
-                      {formatNumber(item.opinionCount)} comunicaciones · {item.relativeDateLabel}
-                    </span>
-                  </div>
-                </button>
-              </li>
-            ))}
-          </ul>
+          <ForumDetailCommunicationList
+            items={communicationItems}
+            onSelectItem={setSelectedCommunicationItemId}
+          />
         ) : (
-          <div className={styles.memberPanel}>
-            {memberSections.map((section) => (
-              <section key={section.id} className={styles.memberSection} aria-label={section.label}>
-                <h2 className={styles.memberSectionTitle}>{section.label}</h2>
-                <ul className={styles.memberList}>
-                  {section.items.map((member) => (
-                    <li key={`${forum.id}-${member.handle}-row`} className={styles.memberListItem}>
-                      <div className={styles.memberRow}>
-                        <button
-                          type="button"
-                          className={styles.memberIdentityButton}
-                          onClick={() => resolvedOpenProfile?.(member.profile)}
-                        >
-                          {member.profile?.avatarUrl ? (
-                            <img
-                              className={styles.memberListAvatar}
-                              src={member.profile.avatarUrl}
-                              alt={member.profile.displayName}
-                              loading="lazy"
-                            />
-                          ) : (
-                            <span className={styles.memberListAvatar} aria-hidden="true" />
-                          )}
-                          <span className={styles.memberText}>
-                            <span className={styles.memberName}>{member.profile?.displayName}</span>
-                            <span className={styles.memberHandle}>{member.profile?.handle}</span>
-                          </span>
-                        </button>
-                        <div className={styles.memberRowActions}>
-                          <SecondaryOptionsMenu
-                            className={styles.memberOptionsWrap}
-                            buttonAriaLabel={`Opciones de ${member.profile?.displayName ?? member.handle}`}
-                            items={getMemberMenuItems(member)}
-                          />
-                        </div>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
-          </div>
+          <ForumDetailMembersPanel
+            forumId={forum.id}
+            sections={memberSections}
+            onOpenProfile={resolvedOpenProfile}
+            getMemberMenuItems={getMemberMenuItems}
+          />
         )}
       </div>
     </div>
