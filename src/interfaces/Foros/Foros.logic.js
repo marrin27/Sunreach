@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { FOROS_FEATURED_SOURCES, canCreateOrJoinMoreForums, createForum, getForoById, getForoCommunicationItems, getForoNewsItems, getForoOpinionItems, getForoPublications, getForosByMemberHandle, getForosForTab, getForumMemberLimit, getForumRoleForHandle, moderateForumMember, setForumMemberRole, toggleForumMembership, transferForumAdmin, updateForum } from "./Foros.data";
+import { FOROS_MAIN_TABS, FOROS_TOPIC_FILTERS, FORUM_BANNER_ASPECTS, MAX_FORUM_RULES } from "./Foros.constants";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useDetailSelection from "../../shared/hooks/useDetailSelection";
@@ -13,29 +14,6 @@ import { CURRENT_PROFILE_HANDLE, getProfileByHandle, normalizeProfileHandle } fr
 import { formatRelativeTime } from "../../shared/utils/date";
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
-
-export const FOROS_MAIN_TABS = [
-  { id: "inicio", label: "Inicio" },
-  { id: "mis-foros", label: "Mis foros" },
-  { id: "sugeridos", label: "Sugeridos" },
-];
-
-export const FOROS_TOPIC_FILTERS = [
-  { id: "para-ti", label: "Para ti", sourceTab: "para-ti" },
-  { id: "tecnologia", label: "Tecnología ", sourceTab: "tecnologia" },
-  { id: "economia", label: "Economía ", sourceTab: "economia" },
-  { id: "ciencia", label: "Ciencia", sourceTab: "ciencia" },
-  { id: "medioambiente", label: "Medioambiente", sourceTab: "medioambiente" },
-  { id: "movilidad", label: "Movilidad", sourceTab: "movilidad" },
-  { id: "arte", label: "Arte", sourceTab: "arte" },
-  { id: "politica", label: "Política", sourceTab: "politica" },
-  { id: "entretenimiento", label: "Entretenimiento", sourceTab: "entretenimiento" },
-  { id: "moda", label: "Moda", sourceTab: "moda" },
-  { id: "deportes", label: "Deportes", sourceTab: "deportes" },
-];
-
-const FORUM_BANNER_ASPECTS = [{ id: "banner", label: "Banner" }];
-const MAX_FORUM_RULES = 10;
 
 const normalizeForosTab = (tabId) => {
   if (tabId === "para-ti") {
