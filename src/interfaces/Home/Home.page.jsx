@@ -16,8 +16,8 @@ import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import {
   CURRENT_USER,
   HOME_SOURCES,
-} from "./Home.data";
-import useHomeController from "./Home.logic";
+} from "./data";
+import useHomeController from "./logic/useHomeController";
 
 export default function HomePage({
   shouldOpenComposer = false,

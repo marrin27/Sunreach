@@ -1,4 +1,4 @@
-import { hydrateProfileEntry } from "../../shared/data/profiles";
+import { hydrateProfileEntry } from "../../../shared/data/profiles";
 
 const CURRENT_USER_BASE = {
   displayName: "Redacción 24/7",
