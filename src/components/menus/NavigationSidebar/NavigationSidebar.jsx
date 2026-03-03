@@ -2,6 +2,7 @@ import { useContext } from "react";
 import { NAV_ITEMS } from "../../../shared/constants/navigation";
 import AppShellContext from "../../../shared/contexts/AppShellContext";
 import { useSidebarActions } from "../../../shared/contexts/SidebarActionsContext";
+import { resolveDestinationId } from "../../../app/navigation/destinationAdapter";
 import styles from "./NavigationSidebar.module.css";
 
 export function NavigationSidebar({
@@ -35,6 +36,7 @@ export function NavigationSidebar({
       : 0;
   const formattedUnreadCount =
     resolvedUnreadCount > 99 ? "99+" : String(resolvedUnreadCount);
+  const resolvedActiveDestination = resolveDestinationId(resolvedActiveSection);
 
   return (
     <aside className={containerClassName}>
@@ -49,20 +51,20 @@ export function NavigationSidebar({
             // El botón de perfil solo debe aparecer activo cuando se está
             // visualizando el perfil asociado a la cuenta autenticada.
             const isActive =
-              item.label === "Perfil"
+              item.destinationId === "profile"
                 ? resolvedIsProfileNavActive
-                : item.label === resolvedActiveSection;
-            const hasHomeUpdates = item.label === "Inicio" && homeHasUpdates;
+                : item.destinationId === resolvedActiveDestination;
+            const hasHomeUpdates = item.destinationId === "home" && homeHasUpdates;
             const hasUnreadNotifications =
-              item.label === "Notificaciones" && resolvedUnreadCount > 0;
+              item.destinationId === "notifications" && resolvedUnreadCount > 0;
             return (
-              <li key={item.label}>
+              <li key={item.destinationId}>
                 <button
                   type="button"
                   className={`${styles.navItem} ${
                     isActive ? styles.navItemActive : ""
                   }`.trim()}
-                  onClick={() => resolvedOnNavigate?.(item.label)}
+                  onClick={() => resolvedOnNavigate?.(item.destinationId)}
                   aria-current={isActive ? "page" : undefined}
                   aria-label={item.label}
                   title={item.label}

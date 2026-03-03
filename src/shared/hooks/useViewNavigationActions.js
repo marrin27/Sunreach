@@ -42,8 +42,8 @@ export function useViewNavigationActions({
   }, [rememberState]);
 
   const handleNavigate = useCallback(
-    (section) => {
-      if (skipFalsyNavigate && !section) {
+    (destinationId) => {
+      if (skipFalsyNavigate && !destinationId) {
         return;
       }
 
@@ -52,8 +52,8 @@ export function useViewNavigationActions({
         markRemembered();
       }
 
-      const payload = getNavigatePayload?.({ section, snapshot });
-      onNavigateSection?.(section, payload);
+      const payload = getNavigatePayload?.({ destinationId, snapshot });
+      onNavigateSection?.(destinationId, payload);
     },
     [
       buildSnapshot,
