@@ -6,19 +6,12 @@ import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import AsideSearch from "../../components/aside/AsideSearch";
 import { TrendPanel } from "../../components/aside/TrendPanel";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
-import { FEED_ITEM_TYPE, FeedItemList, PostDetailPanel } from "../../components/feeds";
-import EntityFilterBar from "../../components/uiUtils/EntityFilterBar";
 import EntityEditorModal, { EntityEditorForm, EditorField } from "../../components/modals/EntityEditorModal";
 import entityEditorPatterns from "../../shared/styles/EntityEditorPatterns.module.css";
 import { MediaCropModal } from "../../components/modals/MediaCropModal";
-import ContextNoticeBar from "../../components/uiUtils/ContextNoticeBar";
-import { LIMITS } from "../../shared/config/constants";
-import ForumDetailView from "./ForumDetail";
 import { ForumProfileProvider } from "../../shared/contexts/ForumProfileContext";
-import { ForumDetailProvider } from "../../shared/contexts/ForumDetailContext";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
-import { ForosTopControls } from "./parts/ForosTopControls";
-import { ForumList } from "./parts/ForumList";
+import { ForosMainContent } from "./parts/ForosMainContent";
 import { useForosController } from "./Foros.logic";
 
 const buildCropImageStyle = (crop) => {
@@ -63,109 +56,14 @@ export default function ForosPage(props) {
               <div className={threeColumnStyles.threeColumnMain}>
                 <section className={styles.forosFeed} aria-label="Foros">
                   <div className={shared.scrollArea}>
-                    {detailSelection.activeForum ? (
-                      <ForumDetailProvider value={detailSelection.forumDetailContextValue}>
-                        <ForumDetailView forum={detailSelection.activeForum} />
-                      </ForumDetailProvider>
-                    ) : detailSelection.selectedHomePost ? (
-                      <PostDetailPanel
-                        post={detailSelection.selectedHomePost}
-                        backButtonAriaLabel="Volver al inicio de foros"
-                        onBack={detailSelection.handleCloseHomeFeedPostDetail}
-                        visibilityRootRef={refs.scrollContainerRef}
-                        initialConversationMode={detailSelection.postDetailConversationMode}
-                        autoFocusComposer={detailSelection.postDetailConversationMode === "discursion"}
-                      />
-                    ) : (
-                      <>
-                        <ForosTopControls
-                          activeTab={filters.activeTab}
-                          activeTopicFilter={filters.activeTopicFilter}
-                          forosMainTabs={forosMainTabs}
-                          forosTopicFilters={forosTopicFilters}
-                          handleOpenCreateForumModal={detailSelection.handleOpenCreateForumModal}
-                          handleSearchSubmit={filters.handleSearchSubmit}
-                          handleSelectTab={filters.handleSelectTab}
-                          searchValue={filters.searchValue}
-                          setActiveTopicFilter={filters.setActiveTopicFilter}
-                          setSearchValue={filters.setSearchValue}
-                          searchMaxLength={LIMITS.searchMaxLength}
-                        />
-
-                        {filters.forumLimitNotice ? (
-                          <ContextNoticeBar
-                            text={filters.forumLimitNotice}
-                            actionLabel="Cerrar"
-                            actionAriaLabel="Cerrar aviso"
-                            onAction={filters.clearForumLimitNotice}
-                          />
-                        ) : null}
-
-                        {filters.submittedSearchQuery ? (
-                          <ForumList
-                            forums={detailSelection.searchedForums}
-                            showRoleChip={filters.activeTab !== "sugeridos"}
-                            getCurrentRoleLabel={filters.getCurrentRoleLabel}
-                            handleOpenForumDetail={detailSelection.handleOpenForumDetail}
-                            handleOpenProfile={navigation.handleOpenProfile}
-                          />
-                        ) : filters.activeTab === "inicio" ? (
-                          <>
-                            <EntityFilterBar
-                              items={filters.feedForumItems}
-                              activeId={filters.activeForumFeedId}
-                              onToggle={(forumId) =>
-                                filters.setActiveForumFeedId((current) => (current === forumId ? null : forumId))
-                              }
-                              actionLabel="Foros"
-                              actionIcon="fa-solid fa-comments"
-                              onAction={() => {
-                                filters.setActiveForumFeedId(null);
-                                filters.handleSelectTab("mis-foros");
-                              }}
-                              emptyLabel="Aún no perteneces a foros."
-                              mediaVariant="banner"
-                            />
-
-                            {filters.activeForumFeed ? (
-                              <ContextNoticeBar
-                                text={
-                                  <>
-                                    Mostrando publicaciones de <strong>{filters.activeForumFeed.title}</strong>.
-                                  </>
-                                }
-                                actionLabel="Quitar filtro"
-                                actionAriaLabel="Quitar filtro de publicaciones"
-                                onAction={() => filters.setActiveForumFeedId(null)}
-                              />
-                            ) : null}
-
-                            <FeedItemList
-                              type={FEED_ITEM_TYPE.post}
-                              items={detailSelection.homeFeedPosts}
-                              isLoading={false}
-                              error={null}
-                              emptyMessage="Aún no hay noticias en tus foros."
-                            />
-                          </>
-                        ) : filters.activeTab === "mis-foros" ? (
-                          <ForumList
-                            forums={detailSelection.forosHomeForums}
-                            showRoleChip
-                            getCurrentRoleLabel={filters.getCurrentRoleLabel}
-                            handleOpenForumDetail={detailSelection.handleOpenForumDetail}
-                            handleOpenProfile={navigation.handleOpenProfile}
-                          />
-                        ) : (
-                          <ForumList
-                            forums={detailSelection.suggestedForums}
-                            getCurrentRoleLabel={filters.getCurrentRoleLabel}
-                            handleOpenForumDetail={detailSelection.handleOpenForumDetail}
-                            handleOpenProfile={navigation.handleOpenProfile}
-                          />
-                        )}
-                      </>
-                    )}
+                    <ForosMainContent
+                      detailSelection={detailSelection}
+                      filters={filters}
+                      forosMainTabs={forosMainTabs}
+                      forosTopicFilters={forosTopicFilters}
+                      navigation={navigation}
+                      refs={refs}
+                    />
                   </div>
                 </section>
               </div>
