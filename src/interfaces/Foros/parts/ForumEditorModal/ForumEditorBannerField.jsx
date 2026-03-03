@@ -1,4 +1,5 @@
 import entityEditorPatterns from "../../../../shared/styles/EntityEditorPatterns.module.css";
+import { useForumEditorBannerState } from "./ForumEditorModalContext";
 import styles from "./ForumEditorBannerField.module.css";
 
 const buildCropImageStyle = (crop) => {
@@ -19,7 +20,9 @@ const buildCropImageStyle = (crop) => {
   return style;
 };
 
-export default function ForumEditorBannerField({ draft, onRequestFile, onFileChange, fileInputRef }) {
+export default function ForumEditorBannerField() {
+  const { draft, onRequestFile, onFileChange, fileInputRef } = useForumEditorBannerState();
+
   return (
     <section className={`${entityEditorPatterns.mediaEditor} ${styles.bannerField}`.trim()}>
       <div className={entityEditorPatterns.mediaPreviewStage}>

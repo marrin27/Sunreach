@@ -1,49 +1,64 @@
-import EntityEditorModal from "../../../../components/modals/EntityEditorModal";
+import EntityEditorModal, { EntityEditorForm } from "../../../../components/modals/EntityEditorModal";
 import { MediaCropModal } from "../../../../components/modals/MediaCropModal";
 import styles from "./ForumEditorModal.module.css";
 import ForumEditorBannerField from "./ForumEditorBannerField";
-import ForumEditorFormFields from "./ForumEditorFormFields";
+import { ForumEditorModalProvider } from "./ForumEditorModalContext";
 import ForumEditorRulesField from "./ForumEditorRulesField";
 
 export default function ForumEditorModal({ editorState, refs }) {
+  const bannerState = {
+    draft: editorState.createForumDraft,
+    onRequestFile: editorState.handleRequestForumBannerFile,
+    onFileChange: editorState.handleForumBannerFileChange,
+    fileInputRef: refs.forumBannerFileInputRef,
+  };
+
+  const rulesState = {
+    rules: editorState.createForumDraft.rules,
+    maxRules: editorState.maxForumRules,
+    onAddRule: editorState.handleAddForumRule,
+    onRuleChange: editorState.handleForumRuleChange,
+    onRemoveRule: editorState.handleRemoveForumRule,
+  };
+
+  const formState = {
+    fields: editorState.forumEditorFields,
+    mode: editorState.forumEditorMode,
+    isOpen: editorState.isForumEditorModalOpen,
+    onSave: editorState.handleSaveForum,
+    onClose: editorState.handleCloseForumEditorModal,
+    canSave: Boolean(editorState.createForumDraft.title.trim()),
+  };
+
   return (
     <>
-      <EntityEditorModal
-        isOpen={editorState.isForumEditorModalOpen}
-        title={editorState.forumEditorMode === "edit" ? "Editar foro" : "Crear foro"}
-        titleId="create-forum-title"
-        onRequestClose={editorState.handleCloseForumEditorModal}
-        primaryAction={{
-          label: editorState.forumEditorMode === "edit" ? "Guardar cambios" : "Crear foro",
-          onClick: editorState.handleSaveForum,
-          disabled: !editorState.createForumDraft.title.trim(),
-        }}
-        secondaryAction={{
-          label: "Cancelar",
-          onClick: editorState.handleCloseForumEditorModal,
-        }}
-        closeConfirmTitle="Descartar cambios"
-        closeConfirmDescription="Si cierras ahora, se perderán los cambios del foro. ¿Quieres continuar?"
-      >
-        <div className={styles.modalBody}>
-          <ForumEditorBannerField
-            draft={editorState.createForumDraft}
-            onRequestFile={editorState.handleRequestForumBannerFile}
-            onFileChange={editorState.handleForumBannerFileChange}
-            fileInputRef={refs.forumBannerFileInputRef}
-          />
+      <ForumEditorModalProvider value={{ bannerState, rulesState, formState }}>
+        <EntityEditorModal
+          isOpen={formState.isOpen}
+          title={formState.mode === "edit" ? "Editar foro" : "Crear foro"}
+          titleId="create-forum-title"
+          onRequestClose={formState.onClose}
+          primaryAction={{
+            label: formState.mode === "edit" ? "Guardar cambios" : "Crear foro",
+            onClick: formState.onSave,
+            disabled: !formState.canSave,
+          }}
+          secondaryAction={{
+            label: "Cancelar",
+            onClick: formState.onClose,
+          }}
+          closeConfirmTitle="Descartar cambios"
+          closeConfirmDescription="Si cierras ahora, se perderán los cambios del foro. ¿Quieres continuar?"
+        >
+          <div className={styles.modalBody}>
+            <ForumEditorBannerField />
 
-          <ForumEditorFormFields fields={editorState.forumEditorFields} />
+            <EntityEditorForm fields={formState.fields} />
 
-          <ForumEditorRulesField
-            rules={editorState.createForumDraft.rules}
-            maxRules={editorState.maxForumRules}
-            onAddRule={editorState.handleAddForumRule}
-            onRuleChange={editorState.handleForumRuleChange}
-            onRemoveRule={editorState.handleRemoveForumRule}
-          />
-        </div>
-      </EntityEditorModal>
+            <ForumEditorRulesField />
+          </div>
+        </EntityEditorModal>
+      </ForumEditorModalProvider>
 
       {editorState.createForumCropState ? (
         <MediaCropModal
