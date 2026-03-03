@@ -2,9 +2,9 @@ import {
   buildFollowingProfileIndex,
   buildSubscriptions,
   filterTimelinePosts,
-} from "../Home.selectors";
+} from "../data/home.selectors";
 
-describe("Home.selectors", () => {
+describe("home.selectors", () => {
   it("buildSubscriptions maneja posts sin handle", () => {
     const followingProfileIndex = buildFollowingProfileIndex([]);
     const postCollection = [

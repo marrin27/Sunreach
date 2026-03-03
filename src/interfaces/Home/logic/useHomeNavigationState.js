@@ -1,0 +1,140 @@
+import { useCallback, useMemo, useRef } from "react";
+
+import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
+import useRememberState from "../../../shared/hooks/useRememberState";
+import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
+import {
+  CURRENT_PROFILE_HANDLE,
+  getProfileByHandle,
+} from "../../../shared/data/profiles";
+import { getExploreParaTiTopTrends } from "../../../shared/data/explore";
+import { CURRENT_USER } from "../data";
+import {
+  navigateWithHomeSnapshot,
+  openProfileFromHome,
+} from "../Home.navigation";
+
+export default function useHomeNavigationState({
+  initialScrollTop,
+  selectedPostId,
+  onRememberState,
+  onOpenProfile,
+  onNavigateSection,
+  onSubmitGlobalSearch,
+  onLogout,
+}) {
+  const scrollContainerRef = useRef(null);
+  const asideRef = useRef(null);
+  const { rememberState: rememberHomeHook, latestScrollTopRef } = useScrollRestore({
+    scrollContainerRef,
+    initialScrollTop,
+    isDetailOpen: !!selectedPostId,
+  });
+
+  useParallelAsideScroll({ asideRef, scrollContainerRef });
+
+  const { remember: rememberHomeState } = useRememberState({
+    rememberState: rememberHomeHook,
+    onRememberState,
+    getBasePayload: () => ({
+      selectedPostId,
+    }),
+  });
+
+  const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
+
+  const handleProfileOpen = useCallback(
+    (profile, navigationState = {}) => {
+      openProfileFromHome({
+        rememberState: rememberHomeState,
+        onOpenProfile,
+        profile,
+        navigationState,
+      });
+    },
+    [onOpenProfile, rememberHomeState]
+  );
+
+  const handleNavClick = useCallback(
+    (label) => {
+      if (!label) {
+        return;
+      }
+
+      if (label === "Perfil") {
+        const currentProfile =
+          getProfileByHandle(CURRENT_PROFILE_HANDLE) ?? CURRENT_USER;
+        handleProfileOpen(currentProfile);
+        return;
+      }
+
+      const navigationState =
+        label === "Foros" ? { initialActiveTab: "mis-foros" } : {};
+
+      navigateWithHomeSnapshot({
+        rememberState: rememberHomeState,
+        onNavigate: onNavigateSection,
+        target: label,
+        navigationState,
+      });
+    },
+    [handleProfileOpen, onNavigateSection, rememberHomeState]
+  );
+
+  const handleLogout = useCallback(() => {
+    localStorage.removeItem("token");
+    if (typeof onLogout === "function") {
+      onLogout();
+    }
+  }, [onLogout]);
+
+  const handleAsideSearchSubmit = useCallback(
+    (query) => {
+      navigateWithHomeSnapshot({
+        rememberState: rememberHomeState,
+        onNavigate: onSubmitGlobalSearch,
+        target: query,
+      });
+    },
+    [onSubmitGlobalSearch, rememberHomeState]
+  );
+
+  const handleOpenSubscriptionsPanel = useCallback(() => {
+    navigateWithHomeSnapshot({
+      rememberState: rememberHomeState,
+      onNavigate: onNavigateSection,
+      target: "Siguiendo",
+    });
+  }, [onNavigateSection, rememberHomeState]);
+
+  const handleOpenExplore = useCallback(() => {
+    handleNavClick("Explorar");
+  }, [handleNavClick]);
+
+  const handleOpenFeaturedSourceProfile = useCallback(
+    (item) => {
+      if (!item) {
+        return;
+      }
+
+      const resolvedProfile = getProfileByHandle(item.handle, item);
+      handleProfileOpen(resolvedProfile ?? item);
+    },
+    [handleProfileOpen]
+  );
+
+  return {
+    scrollContainerRef,
+    asideRef,
+    latestScrollTopRef,
+    topExploreTrends,
+    rememberHomeState,
+    handleProfileOpen,
+    handleNavClick,
+    handleLogout,
+    handleAsideSearchSubmit,
+    handleOpenSubscriptionsPanel,
+    handleOpenExplore,
+    handleOpenFeaturedSourceProfile,
+  };
+}
