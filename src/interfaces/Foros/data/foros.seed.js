@@ -1,8 +1,8 @@
 import { getProfileByHandle } from "../../../shared/data/profiles";
+import { MAX_FORUM_RULES } from "../Foros.constants";
 import { buildForumRules, hydrateForumMember, nowIso } from "./foros.helpers";
 
 export const FORUM_MEMBER_LIMIT = 20;
-export const MAX_FORUM_RULES = 10;
 export const FORO_NEWS_GROUP_SIZE = 2;
 
 export const FORUM_ROLE = {

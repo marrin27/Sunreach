@@ -19,4 +19,4 @@ export const FOROS_TOPIC_FILTERS = [
 ];
 
 export const FORUM_BANNER_ASPECTS = [{ id: "banner", label: "Banner" }];
-export const MAX_FORUM_RULES = 10;
+export const MAX_FORUM_RULES = 10; // Límite único para UI y mutaciones.
