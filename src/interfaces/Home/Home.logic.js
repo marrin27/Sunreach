@@ -33,7 +33,7 @@ import {
   getForosByMemberHandle,
   publishForoDraftOpinion,
   publishForoDraftPublication,
-} from "../Foros/Foros.data";
+} from "../Foros/data";
 import { publishHomeComposerDraft } from "./home.publish";
 import {
   navigateWithHomeSnapshot,
