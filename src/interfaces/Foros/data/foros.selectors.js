@@ -1,0 +1,50 @@
+import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../../shared/data/profiles";
+import { FOROS_BY_TAB, FOROS_INDEX, FORUM_ROLE, FORUM_MEMBER_LIMIT, MAX_FORUM_RULES } from "./foros.seed";
+
+export const getForosForTab = (tabId) => {
+  const orderedIds = FOROS_BY_TAB[tabId] ?? [];
+  if (orderedIds.length) {
+    return orderedIds.map((id) => FOROS_INDEX.get(id)).filter(Boolean);
+  }
+
+  return Array.from(FOROS_INDEX.values());
+};
+
+export const getForoById = (forumId) => {
+  if (!forumId) {
+    return null;
+  }
+  return FOROS_INDEX.get(forumId) ?? null;
+};
+
+export const getForoRules = (forumId) => {
+  const forum = getForoById(forumId);
+  return Array.isArray(forum?.rules) ? forum.rules.slice(0, MAX_FORUM_RULES) : [];
+};
+
+export const getForumRoleForHandle = (forumId, handle = CURRENT_PROFILE_HANDLE) => {
+  const forum = getForoById(forumId);
+  const normalizedHandle = normalizeProfileHandle(handle);
+  if (!forum || !normalizedHandle) return null;
+
+  return (
+    forum.members.find((member) => normalizeProfileHandle(member.handle) === normalizedHandle)?.role ?? null
+  );
+};
+
+export const getForosByMemberHandle = (handle) => {
+  if (!handle) {
+    return [];
+  }
+
+  return Array.from(FOROS_INDEX.values()).filter((forum) =>
+    forum.members.some((member) => member.handle === handle)
+  );
+};
+
+export const getForumMemberLimit = () => FORUM_MEMBER_LIMIT;
+
+export const canCreateOrJoinMoreForums = (handle = CURRENT_PROFILE_HANDLE) =>
+  getForosByMemberHandle(handle).length < FORUM_MEMBER_LIMIT;
+
+export { FORUM_ROLE };

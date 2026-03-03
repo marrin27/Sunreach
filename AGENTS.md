@@ -432,3 +432,6 @@ Para módulos de gran tamaño, se define una organización obligatoria por respo
 - Queda prohibido importar estilos desde el CSS central de la interfaz hacia `parts`, y también desde `parts` hacia el CSS central.
 - Patrón de referencia: filosofía modular tipo `components/modals/NewsComposerModal/parts`.
 - Criterio de revisión final obligatorio: **sin imports cruzados de CSS central entre `parts`**.
+
+## Nota de seguimiento (refactor Foros)
+- En refactors modulares de Foros, eliminar `src/interfaces/Foros/Foros.data.js` cuando ya exista `src/interfaces/Foros/data/index.js` y actualizar todos los imports consumidores a `../Foros/data` o `../data` según corresponda.
