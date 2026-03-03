@@ -10,7 +10,7 @@ import { ForumProfileProvider } from "../../shared/contexts/ForumProfileContext"
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { ForosMainContent } from "./parts/ForosMainContent";
 import { ForumEditorModal } from "./parts/ForumEditorModal";
-import { useForosController } from "./Foros.logic";
+import { useForosController } from "./logic";
 
 export default function ForosPage(props) {
   const controller = useForosController(props);
