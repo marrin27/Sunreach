@@ -9,12 +9,12 @@ import {
   normalizeForumId,
   nowIso,
 } from "./foros.helpers";
+import { MAX_FORUM_RULES } from "../Foros.constants";
 import {
   FOROS_BY_TAB,
   FOROS_INDEX,
   FORUM_ROLE,
   FORUM_MEMBER_LIMIT,
-  MAX_FORUM_RULES,
 } from "./foros.seed";
 import {
   canCreateOrJoinMoreForums,
