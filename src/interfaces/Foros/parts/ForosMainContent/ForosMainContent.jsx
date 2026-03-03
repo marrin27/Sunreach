@@ -8,6 +8,7 @@ import { ForosMyForumsTab } from "../ForosMyForumsTab";
 import { ForosSuggestedTab } from "../ForosSuggestedTab";
 import { ForosTopControls } from "../ForosTopControls";
 import { ForumList } from "../ForumList";
+import styles from "./ForosMainContent.module.css";
 
 export default function ForosMainContent({ detailSelection, filters, forosMainTabs, forosTopicFilters, navigation, refs }) {
   if (detailSelection.activeForum) {
@@ -32,7 +33,7 @@ export default function ForosMainContent({ detailSelection, filters, forosMainTa
   }
 
   return (
-    <>
+    <div className={styles.mainContent}>
       <ForosTopControls
         activeTab={filters.activeTab}
         activeTopicFilter={filters.activeTopicFilter}
@@ -88,6 +89,6 @@ export default function ForosMainContent({ detailSelection, filters, forosMainTa
           handleOpenProfile={navigation.handleOpenProfile}
         />
       )}
-    </>
+    </div>
   );
 }

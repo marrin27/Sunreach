@@ -1,6 +1,7 @@
 import { FEED_ITEM_TYPE, FeedItemList } from "../../../../components/feeds";
 import EntityFilterBar from "../../../../components/uiUtils/EntityFilterBar";
 import ContextNoticeBar from "../../../../components/uiUtils/ContextNoticeBar";
+import styles from "./ForosHomeTab.module.css";
 
 export default function ForosHomeTab({
   activeForumFeed,
@@ -11,7 +12,7 @@ export default function ForosHomeTab({
   setActiveForumFeedId,
 }) {
   return (
-    <>
+    <section className={styles.homeTab}>
       <EntityFilterBar
         items={feedForumItems}
         activeId={activeForumFeedId}
@@ -46,6 +47,6 @@ export default function ForosHomeTab({
         error={null}
         emptyMessage="Aún no hay noticias en tus foros."
       />
-    </>
+    </section>
   );
 }
