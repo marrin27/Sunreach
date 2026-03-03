@@ -21,6 +21,11 @@ import {
   resolveRouteFromPath,
   sectionFromRoute,
 } from "./navigation/sectionRouteAdapter";
+import {
+  NAVIGATION_DESTINATIONS,
+  resolveDestinationId,
+  sectionFromDestination,
+} from "./navigation/destinationAdapter";
 
 // Estados iniciales con los que se recuperan las vistas cuando aún no tienen historial.
 const defaultHomeState = { scrollTop: 0, selectedPostId: null };
@@ -254,8 +259,13 @@ export default function App() {
     navigate(getPathFromSection(returnSection));
   }, [closeProfile, navigate, profileReturnInfo]);
 
-  const handleNavigateSection = (section, options = {}) => {
-    if (section === "Perfil") {
+  const handleNavigateSection = (destinationInput, options = {}) => {
+    const destinationId = resolveDestinationId(destinationInput);
+    if (!destinationId) {
+      return;
+    }
+
+    if (destinationId === NAVIGATION_DESTINATIONS.PERFIL) {
       // Al acceder desde la barra lateral recuperamos siempre el perfil propio
       // para impedir que se conserve otra cuenta abierta de visitas previas.
       handleOpenOwnProfile();
@@ -264,11 +274,19 @@ export default function App() {
       return;
     }
 
-    if (section === "Foros" && options?.initialActiveTab) {
+    if (
+      destinationId === NAVIGATION_DESTINATIONS.FOROS &&
+      options?.initialActiveTab
+    ) {
       rememberViewState("foros", {
         ...defaultForosState,
         activeTab: options.initialActiveTab,
       });
+    }
+
+    const section = sectionFromDestination(destinationId);
+    if (!section) {
+      return;
     }
 
     navigate(getPathFromSection(section));

@@ -8,6 +8,8 @@ import {
   getProfileByHandle,
 } from "../../../shared/data/profiles";
 import { getExploreParaTiTopTrends } from "../../../shared/data/explore";
+import { NAVIGATION_DESTINATIONS } from "../../../app/navigation/destinationAdapter";
+import { HOME_DESTINATION_POLICIES } from "../../../app/navigation/intents";
 import { CURRENT_USER } from "../data";
 import {
   navigateWithHomeSnapshot,
@@ -56,26 +58,23 @@ export default function useHomeNavigationState({
   );
 
   const handleNavClick = useCallback(
-    (label) => {
-      if (!label) {
+    (destinationId) => {
+      if (!destinationId) {
         return;
       }
 
-      if (label === "Perfil") {
+      if (destinationId === NAVIGATION_DESTINATIONS.PERFIL) {
         const currentProfile =
           getProfileByHandle(CURRENT_PROFILE_HANDLE) ?? CURRENT_USER;
         handleProfileOpen(currentProfile);
         return;
       }
 
-      const navigationState =
-        label === "Foros" ? { initialActiveTab: "mis-foros" } : {};
-
       navigateWithHomeSnapshot({
         rememberState: rememberHomeState,
         onNavigate: onNavigateSection,
-        target: label,
-        navigationState,
+        destinationId,
+        destinationPolicies: HOME_DESTINATION_POLICIES,
       });
     },
     [handleProfileOpen, onNavigateSection, rememberHomeState]
@@ -93,7 +92,7 @@ export default function useHomeNavigationState({
       navigateWithHomeSnapshot({
         rememberState: rememberHomeState,
         onNavigate: onSubmitGlobalSearch,
-        target: query,
+        destinationId: query,
       });
     },
     [onSubmitGlobalSearch, rememberHomeState]
@@ -103,12 +102,12 @@ export default function useHomeNavigationState({
     navigateWithHomeSnapshot({
       rememberState: rememberHomeState,
       onNavigate: onNavigateSection,
-      target: "Siguiendo",
+      destinationId: NAVIGATION_DESTINATIONS.SIGUIENDO,
     });
   }, [onNavigateSection, rememberHomeState]);
 
   const handleOpenExplore = useCallback(() => {
-    handleNavClick("Explorar");
+    handleNavClick(NAVIGATION_DESTINATIONS.EXPLORAR);
   }, [handleNavClick]);
 
   const handleOpenFeaturedSourceProfile = useCallback(
