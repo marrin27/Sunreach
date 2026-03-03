@@ -1,8 +1,11 @@
 import { EditorField } from "../../../../components/modals/EntityEditorModal";
 import entityEditorPatterns from "../../../../shared/styles/EntityEditorPatterns.module.css";
+import { useForumEditorRulesState } from "./ForumEditorModalContext";
 import styles from "./ForumEditorRulesField.module.css";
 
-export default function ForumEditorRulesField({ rules, maxRules, onAddRule, onRuleChange, onRemoveRule }) {
+export default function ForumEditorRulesField() {
+  const { rules, maxRules, onAddRule, onRuleChange, onRemoveRule } = useForumEditorRulesState();
+
   return (
     <EditorField>
       <div className={`${entityEditorPatterns.fieldLabelRow} ${styles.rulesHeader}`.trim()}>
