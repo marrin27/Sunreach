@@ -38,7 +38,12 @@ export function useViewNavigationActions({
       return undefined;
     }
 
-    return rememberState();
+    try {
+      return rememberState();
+    } catch (error) {
+      console.error("No se pudo guardar el snapshot de navegación.", error);
+      return undefined;
+    }
   }, [rememberState]);
 
   const handleNavigate = useCallback(
