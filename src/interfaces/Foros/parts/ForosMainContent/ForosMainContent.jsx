@@ -4,8 +4,6 @@ import { LIMITS } from "../../../../shared/config/constants";
 import { ForumDetailProvider } from "../../../../shared/contexts/ForumDetailContext";
 import ForumDetailView from "../../ForumDetail";
 import { ForosHomeTab } from "../ForosHomeTab";
-import { ForosMyForumsTab } from "../ForosMyForumsTab";
-import { ForosSuggestedTab } from "../ForosSuggestedTab";
 import { ForosTopControls } from "../ForosTopControls";
 import { ForumList } from "../ForumList";
 import styles from "./ForosMainContent.module.css";
@@ -75,14 +73,15 @@ export default function ForosMainContent({ detailSelection, filters, forosMainTa
           setActiveForumFeedId={filters.setActiveForumFeedId}
         />
       ) : filters.activeTab === "mis-foros" ? (
-        <ForosMyForumsTab
+        <ForumList
           forums={detailSelection.forosHomeForums}
+          showRoleChip
           getCurrentRoleLabel={filters.getCurrentRoleLabel}
           handleOpenForumDetail={detailSelection.handleOpenForumDetail}
           handleOpenProfile={navigation.handleOpenProfile}
         />
       ) : (
-        <ForosSuggestedTab
+        <ForumList
           forums={detailSelection.suggestedForums}
           getCurrentRoleLabel={filters.getCurrentRoleLabel}
           handleOpenForumDetail={detailSelection.handleOpenForumDetail}
