@@ -134,8 +134,7 @@ export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(() =>
     Boolean(typeof window !== "undefined" && localStorage.getItem("token"))
   );
-  const navigate = useNavigate();
-  const location = useLocation();
+
   const [activeSection, setActiveSection] = useState(() => resolveSectionFromPath(typeof window !== "undefined" ? window.location.pathname : "/home"));
   const [pendingComposer, setPendingComposer] = useState(false);
   const [composerPresetPost, setComposerPresetPost] = useState(null);
@@ -260,12 +259,12 @@ export default function App() {
     setComposerPresetPost(null);
   }, []);
 
-  const handleNavigateSection = (targetSection, options = {}) => {
-    if (!targetSection) {
+  const handleNavigateSection = (section, options = {}) => {
+    if (!section) {
       return;
     }
 
-    if (targetSection === "Perfil") {
+    if (section === "Perfil") {
       // Al acceder desde la barra lateral recuperamos siempre el perfil propio
       // para impedir que se conserve otra cuenta abierta de visitas previas.
       handleOpenOwnProfile();
@@ -275,20 +274,26 @@ export default function App() {
       return;
     }
 
-    if (targetSection === "Foros" && options?.initialActiveTab) {
+    if (section === "Foros" && options?.initialActiveTab) {
       rememberViewState("foros", {
         ...defaultForosState,
         activeTab: options.initialActiveTab,
       });
     }
 
-    setActiveSection(targetSection);
+    const section = sectionFromDestination(destinationId);
+    if (!section) {
+      return;
+    }
+
+    navigate(getPathFromSection(section));
+    setActiveSection(section);
     setActiveTrendId(null);
     setComposerReturnInfo(null);
     setComposerForumContext(null);
     resetProfileNavigation();
 
-    const nextPath = SECTION_PATHS[targetSection] ?? SECTION_PATHS.Inicio;
+    const nextPath = SECTION_PATHS[section] ?? SECTION_PATHS.Inicio;
     if (location.pathname !== nextPath) {
       navigate(nextPath);
     }
