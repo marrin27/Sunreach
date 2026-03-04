@@ -37,6 +37,21 @@ export function useProfileNavigationController({
     setProfileReturnInfo(null);
   }, [setActiveSection, setActiveTrendId]);
 
+  const hydrateProfileRoute = useCallback(
+    (profileHandle) => {
+      const normalized = normalizeProfileHandle(
+        profileHandle,
+        CURRENT_PROFILE_HANDLE
+      );
+      setActiveSection("Perfil");
+      setActiveTrendId(null);
+      setActiveProfileHandle(normalized);
+      setProfileFallbackData(getProfileByHandle(normalized));
+      setProfileReturnInfo(null);
+    },
+    [setActiveSection, setActiveTrendId]
+  );
+
   const openProfile = useCallback(
     (profileInput, options = {}) => {
       if (!profileInput) {
@@ -242,6 +257,7 @@ export function useProfileNavigationController({
       openProfile,
       closeProfile,
       resetProfileNavigation,
+      hydrateProfileRoute,
     }),
     [
       activeProfileHandle,
@@ -251,6 +267,7 @@ export function useProfileNavigationController({
       profileFallbackData,
       profileReturnInfo,
       resetProfileNavigation,
+      hydrateProfileRoute,
     ]
   );
 }

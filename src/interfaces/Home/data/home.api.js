@@ -1,7 +1,6 @@
-import http from "../../shared/api/http";
-import { buildMockPosts } from "../../shared/api/mocks/posts.mock";
-// IMPORTANTE: reutilizamos el mismo usuario que la interfaz.
-import { CURRENT_USER } from "./Home.data";
+import http from "../../../shared/api/http";
+import { buildMockPosts } from "../../../shared/api/mocks/posts.mock";
+import { CURRENT_USER } from "./home.data";
 
 function simulateLatency(result, delay = 400) {
   return new Promise((resolve) => {

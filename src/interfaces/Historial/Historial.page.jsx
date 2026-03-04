@@ -13,6 +13,7 @@ import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
 import { useHistorialController } from "./Historial.logic";
 import { HistoryTabs } from "./parts/HistoryTabs";
 import { HistoryPeoplePanel } from "./parts/HistoryPeoplePanel";
+import { NAVIGATION_DESTINATIONS } from "../../app/navigation/destinationAdapter";
 
 export default function HistorialPage() {
   const {
@@ -139,7 +140,7 @@ export default function HistorialPage() {
                     title="Tendencias que sigues"
                     titleId="history-trends-title"
                     items={topExploreTrends}
-                    onAction={() => handleNavigate("Explorar")}
+                    onAction={() => handleNavigate(NAVIGATION_DESTINATIONS.EXPLORAR)}
                   />
 
                   <FeaturedSourcesPanel
@@ -148,7 +149,7 @@ export default function HistorialPage() {
                     items={historySources}
                     headerActionLabel="Gestionar listas"
                     headerActionIcon="fa-solid fa-list-check"
-                    onHeaderAction={() => handleNavigate("Listas")}
+                    onHeaderAction={() => handleNavigate(NAVIGATION_DESTINATIONS.LISTAS)}
                     onItemClick={handleOpenProfile}
                   />
                 </div>

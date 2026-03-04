@@ -1,26 +1,37 @@
+import { buildNavigationIntent } from "../../app/navigation/intents";
+
 const HOME_ORIGIN_VIEW = "home";
 const HOME_ORIGIN_SECTION = "Inicio";
 
 export function navigateWithHomeSnapshot({
   rememberState,
   onNavigate,
-  target,
+  destinationId,
   originSection = HOME_ORIGIN_SECTION,
-  navigationState = {},
+  destinationPolicies,
+  basePayload,
 } = {}) {
-  if (typeof onNavigate !== "function" || target == null) {
+  if (typeof onNavigate !== "function" || !destinationId) {
     return undefined;
   }
 
   const stateSnapshot =
     typeof rememberState === "function" ? rememberState() : undefined;
 
-  onNavigate(target, {
+  const intent = buildNavigationIntent({
+    destinationId,
     originView: HOME_ORIGIN_VIEW,
     originSection,
     stateSnapshot,
-    ...navigationState,
+    destinationPolicies,
+    basePayload,
   });
+
+  if (!intent) {
+    return stateSnapshot;
+  }
+
+  onNavigate(intent.destinationId, intent.payload);
 
   return stateSnapshot;
 }
