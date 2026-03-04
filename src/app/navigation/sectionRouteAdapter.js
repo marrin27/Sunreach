@@ -1,7 +1,6 @@
 import { matchPath } from "react-router-dom";
 import {
   ROUTE_IDS,
-  ROUTE_KEY_BY_SECTION,
   ROUTE_REGISTRY,
   ROUTE_REGISTRY_BY_ID,
   ROUTE_SECTION_IDS,
@@ -17,7 +16,43 @@ export function normalizeAppPath(pathname) {
   return pathname === "/" ? "/home" : pathname;
 }
 
-const SECTION_PATH_ENTRIES = Object.entries(SECTION_ROOT_PATH_BY_SECTION);
+const DEFAULT_SECTION_ID = ROUTE_SECTION_IDS.HOME;
+
+const SECTION_ROOT_ROUTE_BY_SECTION = ROUTE_REGISTRY.filter((route) => route.isSectionRoot).reduce(
+  (acc, route) => {
+    acc[route.sectionId] = route;
+    return acc;
+  },
+  {},
+);
+
+function resolveSectionRouteKey(sectionId) {
+  return SECTION_ROOT_ROUTE_BY_SECTION[sectionId]?.routeKeyResolver?.({}) ?? "home";
+}
+
+const MATCH_PRIORITY_ROUTE_IDS = [
+  ROUTE_IDS.TREND_DETAIL,
+  ROUTE_IDS.PERFIL,
+  ROUTE_IDS.POST_DETAIL,
+  ROUTE_IDS.OPINION_DETAIL,
+  ROUTE_IDS.FORUM_DETAIL,
+  ROUTE_IDS.LIST_DETAIL,
+];
+
+const MATCH_PRIORITY_ROUTE_ID_SET = new Set(MATCH_PRIORITY_ROUTE_IDS);
+
+const SECTION_MATCHERS = [
+  ...MATCH_PRIORITY_ROUTE_IDS.map((routeId) => ROUTE_REGISTRY_BY_ID[routeId]).filter(Boolean),
+  ...ROUTE_REGISTRY.filter((route) => !MATCH_PRIORITY_ROUTE_ID_SET.has(route.routeId)),
+].map((route) => ({
+  sectionId: route.sectionId,
+  pathPattern: route.pathPattern,
+}));
+
+const FALLBACK_SECTION_STATE = {
+  sectionId: DEFAULT_SECTION_ID,
+  routeKey: resolveSectionRouteKey(DEFAULT_SECTION_ID),
+};
 
 const DETAIL_ROUTE_CONFIG = {
   [DETAIL_ROUTE_TYPES.TREND]: {
@@ -38,53 +73,39 @@ const DETAIL_ROUTE_CONFIG = {
   },
   [DETAIL_ROUTE_TYPES.POST]: {
     sectionId: ROUTE_SECTION_IDS.HOME,
-    routeKey: () => ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.HOME] ?? "home",
+    routeKey: () => resolveSectionRouteKey(ROUTE_SECTION_IDS.HOME),
     params: ({ postId }) => ({ postId }),
     path: ({ postId }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.POST_DETAIL].builder({ postId }),
   },
   [DETAIL_ROUTE_TYPES.OPINION]: {
     sectionId: ROUTE_SECTION_IDS.FOROS,
-    routeKey: () => ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.FOROS] ?? "foros",
+    routeKey: () => resolveSectionRouteKey(ROUTE_SECTION_IDS.FOROS),
     params: ({ opinionId }) => ({ opinionId }),
     path: ({ opinionId }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.OPINION_DETAIL].builder({ opinionId }),
   },
   [DETAIL_ROUTE_TYPES.FORUM]: {
     sectionId: ROUTE_SECTION_IDS.FOROS,
-    routeKey: () => ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.FOROS] ?? "foros",
+    routeKey: () => resolveSectionRouteKey(ROUTE_SECTION_IDS.FOROS),
     params: ({ forumId }) => ({ forumId }),
     path: ({ forumId }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.FORUM_DETAIL].builder({ forumId }),
   },
   [DETAIL_ROUTE_TYPES.LIST]: {
     sectionId: ROUTE_SECTION_IDS.LISTAS,
-    routeKey: () => ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.LISTAS] ?? "lists",
+    routeKey: () => resolveSectionRouteKey(ROUTE_SECTION_IDS.LISTAS),
     params: ({ listId }) => ({ listId }),
     path: ({ listId }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.LIST_DETAIL].builder({ listId }),
   },
 };
 
-function getSectionIdBySectionPaths(pathname) {
-  return (
-    SECTION_PATH_ENTRIES.find(([, basePath]) =>
-      matchPath({ path: `${basePath}/*`, end: false }, pathname),
-    )?.[0] ?? null
-  );
-}
-
 export function getSectionFromPath(pathname) {
   const normalizedPath = normalizeAppPath(pathname);
-  const sectionFromBasePath = getSectionIdBySectionPaths(normalizedPath);
-
-  if (sectionFromBasePath) {
-    return sectionFromBasePath;
-  }
-
-  for (const route of ROUTE_REGISTRY) {
-    if (matchPath({ path: route.pathPattern, end: false }, normalizedPath)) {
-      return route.sectionId;
+  for (const matcher of SECTION_MATCHERS) {
+    if (matchPath({ path: matcher.pathPattern, end: false }, normalizedPath)) {
+      return matcher.sectionId;
     }
   }
 
-  return ROUTE_SECTION_IDS.HOME;
+  return FALLBACK_SECTION_STATE.sectionId;
 }
 
 export function getRouteStateFromPath(pathname) {
@@ -114,7 +135,7 @@ export function getRouteStateFromPath(pathname) {
 
   return {
     sectionId,
-    routeKey: ROUTE_KEY_BY_SECTION[sectionId] ?? "home",
+    routeKey: resolveSectionRouteKey(sectionId),
     params: {},
     path: normalizedPath,
   };
@@ -132,5 +153,5 @@ export function getPathFromSection(sectionId, options = {}) {
     return ROUTE_REGISTRY_BY_ID[ROUTE_IDS.TREND_DETAIL].builder({ trendId: options.trendId });
   }
 
-  return SECTION_ROOT_PATH_BY_SECTION[sectionId] ?? "/home";
+  return SECTION_ROOT_PATH_BY_SECTION[sectionId] ?? SECTION_ROOT_PATH_BY_SECTION[FALLBACK_SECTION_STATE.sectionId] ?? "/home";
 }
