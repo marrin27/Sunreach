@@ -1,6 +1,7 @@
 import {
   getPathFromSection,
   getRouteStateFromPath,
+  getSectionFromPath,
   normalizeAppPath,
 } from "../sectionRouteAdapter";
 import { ROUTE_KEY_BY_SECTION, ROUTE_SECTION_IDS } from "../routes.config";
@@ -75,6 +76,11 @@ describe("sectionRouteAdapter", () => {
       params: { listId: "lista-1" },
       path: "/listas/lista-1",
     });
+  });
+
+  it("resuelve secciones con matchPath real para rutas dinámicas", () => {
+    expect(getSectionFromPath("/perfil/@alicia/likes")).toBe(ROUTE_SECTION_IDS.PERFIL);
+    expect(getSectionFromPath("/explorar/trend/trend-99")).toBe(ROUTE_SECTION_IDS.EXPLORAR);
   });
 
   it("usa fallback para rutas desconocidas", () => {
