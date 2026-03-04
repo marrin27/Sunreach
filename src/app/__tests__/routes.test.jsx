@@ -1,0 +1,101 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router-dom";
+import { AppRoutes } from "../routes";
+import { notFoundContent } from "../../interfaces/NotFound/NotFound.data";
+
+jest.mock("../../interfaces/Home", () => () => <div data-testid="home-view">Home view</div>);
+jest.mock("../../interfaces/Explore", () => () => <div>Explore view</div>);
+jest.mock("../../interfaces/Siguiendo", () => () => <div>Siguiendo view</div>);
+jest.mock("../../interfaces/Profile", () => () => <div>Profile view</div>);
+jest.mock("../../interfaces/Historial", () => () => <div>Historial view</div>);
+jest.mock("../../interfaces/Notificaciones", () => () => <div>Notificaciones view</div>);
+jest.mock("../../interfaces/Listas", () => () => <div>Listas view</div>);
+jest.mock("../../interfaces/Foros", () => () => <div>Foros view</div>);
+jest.mock("../../interfaces/Explore/TrendDetail", () => () => <div>Trend detail view</div>);
+
+jest.mock("../AppShell", () => {
+  const { Outlet } = require("react-router-dom");
+
+  return {
+    __esModule: true,
+    default: () => <Outlet />,
+  };
+});
+
+function createRouteContext() {
+  return {
+    routeInfo: { routeKey: "not-found", params: {} },
+    homeScopeValue: { routeKey: "home", initialScrollTop: 0, initialSelectedPostId: null },
+    activeProfileHandle: null,
+    profileFallbackData: null,
+    profileReturnInfo: null,
+    exploreViewState: { activeTab: "para-ti", scrollTop: 0 },
+    exploreSearchViewState: { query: "", activeTab: "top" },
+    trendViewState: { scrollTop: 0, selectedPostId: null },
+    forosViewState: {
+      scrollTop: 0,
+      activeTab: "inicio",
+      activeForumId: null,
+      selectedOpinionId: null,
+      selectedNewsId: null,
+      selectedPostId: null,
+    },
+    followingViewState: { scrollTop: 0 },
+    historyViewState: { activeTab: "posts", scrollTop: 0, selectedPostId: null },
+    notificationsViewState: { activeTab: "todos", scrollTop: 0 },
+    listsViewState: { scrollTop: 0, activeListId: null, selectedPostId: null },
+    profileViewState: {
+      activeTab: "posts",
+      scrollTop: 0,
+      selectedPostId: null,
+      selectedOpinionId: null,
+    },
+    composerController: {
+      pendingComposer: false,
+      composerPresetPost: null,
+      composerForumContext: null,
+      handleComposerIntentHandled: jest.fn(),
+      handleComposerClosed: jest.fn(),
+    },
+    navigationController: {
+      handleOpenTrend: jest.fn(),
+      handleCloseTrend: jest.fn(),
+    },
+    rememberTrendStateHandler: jest.fn(),
+    rememberProfileState: jest.fn(),
+    rememberViewState: jest.fn(),
+  };
+}
+
+function createShellProps() {
+  return {
+    appShellValue: { activeSection: "Inicio" },
+    profileNavigationValue: {},
+    interactionHandlers: {
+      openPostDetail: jest.fn(),
+      openOpinionDetail: jest.fn(),
+    },
+    shouldRenderComposerHost: false,
+    resolvedActiveSection: "Inicio",
+  };
+}
+
+describe("AppRoutes", () => {
+  it("renderiza NotFound y permite volver a home desde una ruta inexistente", () => {
+    render(
+      <MemoryRouter initialEntries={["/foo/bar"]}>
+        <AppRoutes shellProps={createShellProps()} routeContext={createRouteContext()} />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByRole("heading", { name: notFoundContent.title })).toBeInTheDocument();
+
+    const homeLink = screen.getByRole("link", { name: notFoundContent.homeLabel });
+    expect(homeLink).toHaveAttribute("href", "/home");
+
+    userEvent.click(homeLink);
+
+    expect(screen.getByTestId("home-view")).toBeInTheDocument();
+  });
+});
