@@ -134,8 +134,7 @@ export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(() =>
     Boolean(typeof window !== "undefined" && localStorage.getItem("token"))
   );
-  const navigate = useNavigate();
-  const location = useLocation();
+
   const [activeSection, setActiveSection] = useState(() => resolveSectionFromPath(typeof window !== "undefined" ? window.location.pathname : "/home"));
   const [pendingComposer, setPendingComposer] = useState(false);
   const [composerPresetPost, setComposerPresetPost] = useState(null);
