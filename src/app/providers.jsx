@@ -1,4 +1,3 @@
-import { BrowserRouter } from "react-router-dom";
 // Si usas React Query, Redux, ThemeProvider, etc., añádelos aquí.
 import { FeedbackProvider } from "../shared/contexts/FeedbackContext";
 import { UserListsProvider } from "../shared/contexts/UserListsContext";
@@ -10,9 +9,7 @@ export default function Providers({ children }) {
     <UserListsProvider>
       <FeedbackProvider>
         <ViewStateProvider>
-          <MediaPlaybackProvider>
-            <BrowserRouter>{children}</BrowserRouter>
-          </MediaPlaybackProvider>
+          <MediaPlaybackProvider>{children}</MediaPlaybackProvider>
         </ViewStateProvider>
       </FeedbackProvider>
     </UserListsProvider>

@@ -102,10 +102,10 @@ export const APP_ROUTES = [
   },
   {
     sectionId: ROUTE_SECTION_IDS.EXPLORAR,
-    path: "/explorar/trend/:id",
-    viewId: ({ id }) => `trend-${id}`,
+    path: "/explorar/trend/:trendId",
+    viewId: ({ trendId }) => `trend-${trendId}`,
     createInitialScope: (viewState, params) => ({
-      routeKey: `trend-${params.id}`,
+      routeKey: `trend-${params.trendId}`,
       initialScrollTop: viewState.scrollTop ?? 0,
       initialSelectedPostId: viewState.selectedPostId ?? null,
     }),
