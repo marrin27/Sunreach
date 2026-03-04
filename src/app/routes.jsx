@@ -11,7 +11,11 @@ import TrendDetailPage from "../interfaces/Explore/TrendDetail";
 import NotFoundPage from "../interfaces/NotFound";
 import { ViewStateScopeProvider } from "../shared/contexts/ViewStateScopeContext";
 import AppShell from "./AppShell";
-import { APP_ROUTES, SECTION_PATHS, ROUTE_SECTION_IDS } from "./navigation/routes.config";
+import {
+  APP_ROUTES,
+  ROUTE_SECTION_IDS,
+  SECTION_ROOT_PATH_BY_SECTION,
+} from "./navigation/routes.config";
 
 const ROUTE_ELEMENT_BY_KEY = {
   home: (routeElements) => routeElements.home,
@@ -203,7 +207,10 @@ export function AppRoutes({ shellProps, routeContext }) {
   const routeElements = buildRouteElements(routeContext);
 
   return useRoutes([
-    { path: "/", element: <Navigate to={SECTION_PATHS[ROUTE_SECTION_IDS.HOME]} replace /> },
+    {
+      path: "/",
+      element: <Navigate to={SECTION_ROOT_PATH_BY_SECTION[ROUTE_SECTION_IDS.HOME]} replace />,
+    },
     {
       element: (
         <AppShell

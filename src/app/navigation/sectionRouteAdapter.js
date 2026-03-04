@@ -1,17 +1,13 @@
 import { matchPath } from "react-router-dom";
 import {
-  APP_ROUTES,
+  ROUTE_IDS,
   ROUTE_KEY_BY_SECTION,
+  ROUTE_REGISTRY,
+  ROUTE_REGISTRY_BY_ID,
   ROUTE_SECTION_IDS,
-  SECTION_PATHS,
+  SECTION_ROOT_PATH_BY_SECTION,
 } from "./routes.config";
-import {
-  DETAIL_ROUTE_PATTERNS,
-  DETAIL_ROUTE_TYPES,
-  buildProfilePath,
-  buildTrendPath,
-  parseDetailRoute,
-} from "./detailRoutes.config";
+import { DETAIL_ROUTE_TYPES, parseDetailRoute } from "./detailRoutes.config";
 import {
   CURRENT_PROFILE_HANDLE,
   normalizeProfileHandle,
@@ -21,54 +17,48 @@ export function normalizeAppPath(pathname) {
   return pathname === "/" ? "/home" : pathname;
 }
 
-const SECTION_PATH_ENTRIES = Object.entries(SECTION_PATHS);
+const SECTION_PATH_ENTRIES = Object.entries(SECTION_ROOT_PATH_BY_SECTION);
 
 const DETAIL_ROUTE_CONFIG = {
   [DETAIL_ROUTE_TYPES.TREND]: {
-    pattern: DETAIL_ROUTE_PATTERNS.TREND,
     sectionId: ROUTE_SECTION_IDS.EXPLORAR,
-    routeKey: ({ trendId }) => `trend-${trendId}`,
+    routeKey: ({ trendId }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.TREND_DETAIL].routeKeyResolver({ trendId }),
     params: ({ trendId }) => ({ trendId }),
-    path: ({ trendId }) => buildTrendPath(trendId),
+    path: ({ trendId }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.TREND_DETAIL].builder({ trendId }),
   },
   [DETAIL_ROUTE_TYPES.PROFILE]: {
-    pattern: DETAIL_ROUTE_PATTERNS.PROFILE,
     sectionId: ROUTE_SECTION_IDS.PERFIL,
-    routeKey: ({ handle }) => `profile:${handle}`,
+    routeKey: ({ handle }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.PERFIL].routeKeyResolver({ handle }),
     params: ({ handle, tab }) => ({ handle, ...(tab ? { tab } : {}) }),
-    path: ({ handle, tab }) => buildProfilePath(handle, tab ?? null),
+    path: ({ handle, tab }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.PERFIL].builder({ handle, tab }),
     transformParams: ({ handle, tab }) => ({
       handle: normalizeProfileHandle(handle, CURRENT_PROFILE_HANDLE),
       tab: tab ?? null,
     }),
   },
   [DETAIL_ROUTE_TYPES.POST]: {
-    pattern: DETAIL_ROUTE_PATTERNS.POST,
     sectionId: ROUTE_SECTION_IDS.HOME,
     routeKey: () => ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.HOME] ?? "home",
     params: ({ postId }) => ({ postId }),
-    path: (_params, parsedPath) => parsedPath,
+    path: ({ postId }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.POST_DETAIL].builder({ postId }),
   },
   [DETAIL_ROUTE_TYPES.OPINION]: {
-    pattern: DETAIL_ROUTE_PATTERNS.OPINION,
     sectionId: ROUTE_SECTION_IDS.FOROS,
     routeKey: () => ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.FOROS] ?? "foros",
     params: ({ opinionId }) => ({ opinionId }),
-    path: (_params, parsedPath) => parsedPath,
+    path: ({ opinionId }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.OPINION_DETAIL].builder({ opinionId }),
   },
   [DETAIL_ROUTE_TYPES.FORUM]: {
-    pattern: DETAIL_ROUTE_PATTERNS.FORUM,
     sectionId: ROUTE_SECTION_IDS.FOROS,
     routeKey: () => ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.FOROS] ?? "foros",
     params: ({ forumId }) => ({ forumId }),
-    path: (_params, parsedPath) => parsedPath,
+    path: ({ forumId }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.FORUM_DETAIL].builder({ forumId }),
   },
   [DETAIL_ROUTE_TYPES.LIST]: {
-    pattern: DETAIL_ROUTE_PATTERNS.LIST,
     sectionId: ROUTE_SECTION_IDS.LISTAS,
     routeKey: () => ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.LISTAS] ?? "lists",
     params: ({ listId }) => ({ listId }),
-    path: (_params, parsedPath) => parsedPath,
+    path: ({ listId }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.LIST_DETAIL].builder({ listId }),
   },
 };
 
@@ -88,8 +78,8 @@ export function getSectionFromPath(pathname) {
     return sectionFromBasePath;
   }
 
-  for (const route of APP_ROUTES) {
-    if (matchPath({ path: route.path, end: false }, normalizedPath)) {
+  for (const route of ROUTE_REGISTRY) {
+    if (matchPath({ path: route.pathPattern, end: false }, normalizedPath)) {
       return route.sectionId;
     }
   }
@@ -116,7 +106,7 @@ export function getRouteStateFromPath(pathname) {
       sectionId: detailConfig.sectionId,
       routeKey: detailConfig.routeKey(params),
       params: detailConfig.params(params),
-      path: detailConfig.path(params, detailRoute.path),
+      path: detailConfig.path(params),
     };
   }
 
@@ -132,16 +122,15 @@ export function getRouteStateFromPath(pathname) {
 
 export function getPathFromSection(sectionId, options = {}) {
   if (sectionId === ROUTE_SECTION_IDS.PERFIL) {
-    const handle = normalizeProfileHandle(
-      options.profileHandle ?? CURRENT_PROFILE_HANDLE,
-      CURRENT_PROFILE_HANDLE,
-    );
-    return buildProfilePath(handle, options.profileTab ?? null);
+    return ROUTE_REGISTRY_BY_ID[ROUTE_IDS.PERFIL].builder({
+      handle: options.profileHandle ?? CURRENT_PROFILE_HANDLE,
+      tab: options.profileTab ?? null,
+    });
   }
 
   if (sectionId === ROUTE_SECTION_IDS.EXPLORAR && options.trendId) {
-    return buildTrendPath(options.trendId);
+    return ROUTE_REGISTRY_BY_ID[ROUTE_IDS.TREND_DETAIL].builder({ trendId: options.trendId });
   }
 
-  return SECTION_PATHS[sectionId] ?? "/home";
+  return SECTION_ROOT_PATH_BY_SECTION[sectionId] ?? "/home";
 }

@@ -41,11 +41,11 @@ No contiene lógica de navegación ni definición de rutas.
 
 ## Fuente única de verdad
 
-La fuente única de verdad para rutas de la app es `src/app/navigation/routes.config.js` mediante `APP_ROUTES`.
+La fuente única de verdad para rutas de la app es `src/app/navigation/routeRegistry.js` mediante `ROUTE_REGISTRY`.
 
 - `routes.jsx` construye las rutas hijas del `AppShell` iterando `APP_ROUTES` (`createAppShellChildRoutes`).
-- `sectionRouteAdapter.js` también consume `APP_ROUTES` para resolver `path -> sectionId`.
-- `SECTION_PATHS` se mantiene para navegación por sección (sidebar y redirección raíz), pero sus paths base deben existir también en `APP_ROUTES` (`isSectionRoot: true`).
+- `sectionRouteAdapter.js` consume el registry para resolver `path -> sectionId` y construir rutas derivadas.
+- `SECTION_ROOT_PATH_BY_SECTION` se deriva desde el registry para navegación por sección (sidebar y redirección raíz).
 
 ## AppShell y composición persistente
 

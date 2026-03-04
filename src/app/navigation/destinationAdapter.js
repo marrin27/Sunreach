@@ -1,4 +1,4 @@
-import { ROUTE_SECTION_IDS } from "./routes.config";
+import { ROUTE_REGISTRY } from "./routes.config";
 
 export const NAVIGATION_DESTINATIONS = {
   HOME: "home",
@@ -12,28 +12,25 @@ export const NAVIGATION_DESTINATIONS = {
   MAS: "more",
 };
 
+const SECTION_DESTINATIONS = ROUTE_REGISTRY.reduce((acc, route) => {
+  if (route.uiDestination) {
+    acc[route.sectionId] = route.uiDestination;
+  }
+  return acc;
+}, {});
+
 const LABEL_TO_DESTINATION_ID = {
-  Inicio: NAVIGATION_DESTINATIONS.HOME,
-  Explorar: NAVIGATION_DESTINATIONS.EXPLORAR,
-  Foros: NAVIGATION_DESTINATIONS.FOROS,
-  Siguiendo: NAVIGATION_DESTINATIONS.SIGUIENDO,
-  Historial: NAVIGATION_DESTINATIONS.HISTORIAL,
-  Notificaciones: NAVIGATION_DESTINATIONS.NOTIFICACIONES,
-  Listas: NAVIGATION_DESTINATIONS.LISTAS,
-  Perfil: NAVIGATION_DESTINATIONS.PERFIL,
+  ...Object.fromEntries(Object.entries(SECTION_DESTINATIONS).map(([sectionId, destinationId]) => [sectionId, destinationId])),
   "Más": NAVIGATION_DESTINATIONS.MAS,
 };
 
-const DESTINATION_TO_ROUTE_SECTION = {
-  [NAVIGATION_DESTINATIONS.HOME]: ROUTE_SECTION_IDS.HOME,
-  [NAVIGATION_DESTINATIONS.EXPLORAR]: ROUTE_SECTION_IDS.EXPLORAR,
-  [NAVIGATION_DESTINATIONS.FOROS]: ROUTE_SECTION_IDS.FOROS,
-  [NAVIGATION_DESTINATIONS.SIGUIENDO]: ROUTE_SECTION_IDS.SIGUIENDO,
-  [NAVIGATION_DESTINATIONS.HISTORIAL]: ROUTE_SECTION_IDS.HISTORIAL,
-  [NAVIGATION_DESTINATIONS.NOTIFICACIONES]: ROUTE_SECTION_IDS.NOTIFICACIONES,
-  [NAVIGATION_DESTINATIONS.LISTAS]: ROUTE_SECTION_IDS.LISTAS,
-  [NAVIGATION_DESTINATIONS.PERFIL]: ROUTE_SECTION_IDS.PERFIL,
-};
+const DESTINATION_TO_ROUTE_SECTION = Object.entries(SECTION_DESTINATIONS).reduce(
+  (acc, [sectionId, destinationId]) => {
+    acc[destinationId] = sectionId;
+    return acc;
+  },
+  {},
+);
 
 export function resolveDestinationId(destinationInput) {
   if (typeof destinationInput !== "string") {
