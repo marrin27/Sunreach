@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import { FOROS_FEATURED_SOURCES } from "../data";
 import { FOROS_MAIN_TABS, FOROS_TOPIC_FILTERS } from "../Foros.constants";
@@ -18,6 +19,7 @@ import useForosDerivedData from "./useForosDerivedData";
 import useForumEditorController from "./useForumEditorController";
 import useForosForumActions from "./useForosForumActions";
 import useForosPostActions from "./useForosPostActions";
+import { buildForumPath } from "../../../app/navigation/detailRoutes.config";
 
 export function useForosController({
   onRememberState,
@@ -28,6 +30,7 @@ export function useForosController({
   initialSelectedNewsId = null,
   initialSelectedPostId = null,
 }) {
+  const navigate = useNavigate();
   const { onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } = useAppShell();
   const { showFeedback } = useFeedback();
   const { registerInteractionHandlers } = usePostInteraction();
@@ -183,6 +186,10 @@ export function useForosController({
     showFeedback,
   });
 
+  const handleForumRouteChange = useCallback((forumId) => {
+    navigate(forumId ? buildForumPath(forumId) : "/foros");
+  }, [navigate]);
+
   const {
     handleOpenForumDetail,
     handleToggleForumMembership,
@@ -203,6 +210,7 @@ export function useForosController({
     setSelectedNewsId,
     setSelectedOpinionId,
     setSubmittedSearchQuery,
+    onForumRouteChange: handleForumRouteChange,
   });
 
   const handleSelectTab = useCallback((tabId) => onSelectTab(tabId, activeTab), [activeTab, onSelectTab]);

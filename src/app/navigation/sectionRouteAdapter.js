@@ -1,8 +1,12 @@
-import { matchPath } from "react-router-dom";
 import {
   ROUTE_SECTION_IDS,
   SECTION_PATHS,
 } from "./routes.config";
+import {
+  buildProfilePath,
+  buildTrendPath,
+  parseDetailRoute,
+} from "./detailRoutes.config";
 import {
   CURRENT_PROFILE_HANDLE,
   normalizeProfileHandle,
@@ -28,29 +32,65 @@ export function getSectionFromPath(pathname) {
 
 export function getRouteStateFromPath(pathname) {
   const normalizedPath = normalizeAppPath(pathname);
+  const detailRoute = parseDetailRoute(normalizedPath);
 
-  const trendMatch = matchPath("/explorar/trend/:trendId", normalizedPath);
-  if (trendMatch?.params?.trendId) {
-    const trendId = trendMatch.params.trendId;
+  if (detailRoute?.type === "trend" && detailRoute.params.trendId) {
+    const trendId = detailRoute.params.trendId;
     return {
       sectionId: ROUTE_SECTION_IDS.EXPLORAR,
       routeKey: `trend-${trendId}`,
       params: { trendId },
-      path: normalizedPath,
+      path: buildTrendPath(trendId),
     };
   }
 
-  const profileMatch = matchPath("/perfil/:handle", normalizedPath);
-  if (profileMatch?.params?.handle) {
+  if (detailRoute?.type === "profile" && detailRoute.params.handle) {
     const handle = normalizeProfileHandle(
-      profileMatch.params.handle,
+      detailRoute.params.handle,
       CURRENT_PROFILE_HANDLE,
     );
+    const tab = detailRoute.params.tab ?? null;
     return {
       sectionId: ROUTE_SECTION_IDS.PERFIL,
       routeKey: `profile:${handle}`,
-      params: { handle },
-      path: `/perfil/${handle}`,
+      params: { handle, ...(tab ? { tab } : {}) },
+      path: buildProfilePath(handle, tab),
+    };
+  }
+
+  if (detailRoute?.type === "post" && detailRoute.params.postId) {
+    return {
+      sectionId: ROUTE_SECTION_IDS.HOME,
+      routeKey: "home",
+      params: { postId: detailRoute.params.postId },
+      path: detailRoute.path,
+    };
+  }
+
+  if (detailRoute?.type === "opinion" && detailRoute.params.opinionId) {
+    return {
+      sectionId: ROUTE_SECTION_IDS.FOROS,
+      routeKey: "foros",
+      params: { opinionId: detailRoute.params.opinionId },
+      path: detailRoute.path,
+    };
+  }
+
+  if (detailRoute?.type === "forum" && detailRoute.params.forumId) {
+    return {
+      sectionId: ROUTE_SECTION_IDS.FOROS,
+      routeKey: "foros",
+      params: { forumId: detailRoute.params.forumId },
+      path: detailRoute.path,
+    };
+  }
+
+  if (detailRoute?.type === "list" && detailRoute.params.listId) {
+    return {
+      sectionId: ROUTE_SECTION_IDS.LISTAS,
+      routeKey: "lists",
+      params: { listId: detailRoute.params.listId },
+      path: detailRoute.path,
     };
   }
 
@@ -80,11 +120,11 @@ export function getPathFromSection(sectionId, options = {}) {
       options.profileHandle ?? CURRENT_PROFILE_HANDLE,
       CURRENT_PROFILE_HANDLE,
     );
-    return `/perfil/${handle}`;
+    return buildProfilePath(handle, options.profileTab ?? null);
   }
 
   if (sectionId === ROUTE_SECTION_IDS.EXPLORAR && options.trendId) {
-    return `/explorar/trend/${options.trendId}`;
+    return buildTrendPath(options.trendId);
   }
 
   return SECTION_PATHS[sectionId] ?? "/home";

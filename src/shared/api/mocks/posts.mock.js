@@ -41,12 +41,14 @@ export function buildMockPosts(referenceDate = Date.now()) {
 
   const hydratePost = (post, index = 0) => ({
     ...post,
+    routeId: String(post.routeId ?? post.id),
     reputation: buildReputation(post, index),
     ...hydrateProfileEntry(post),
     comments: Array.isArray(post.comments) ? post.comments.map(hydrateComment) : [],
     pages: Array.isArray(post.pages)
       ? post.pages.map((page, pageIndex) => ({
           ...page,
+          routeId: String(page.routeId ?? page.id),
           reputation: buildReputation(page, pageIndex),
           ...hydrateProfileEntry(page),
           comments: Array.isArray(page.comments) ? page.comments.map(hydrateComment) : [],

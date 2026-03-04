@@ -22,7 +22,7 @@ export default function ListsOverviewItem({
 
   return (
     <article className={styles.listEntry}>
-      <button type="button" className={styles.listEntryButton} onClick={() => onOpenList(list.id)} aria-label={`Abrir la lista ${list.name}`}>
+      <button type="button" className={styles.listEntryButton} onClick={() => onOpenList(list.routeId ?? list.id)} aria-label={`Abrir la lista ${list.name}`}>
         <div className={styles.listEntryContent}>
           <div className={styles.listHeader}>
             <div className={styles.listInfo}>

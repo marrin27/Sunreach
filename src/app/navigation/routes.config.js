@@ -79,7 +79,7 @@ export const APP_ROUTES = [
   },
   {
     sectionId: ROUTE_SECTION_IDS.PERFIL,
-    path: "/perfil/:handle",
+    path: "/perfil/:handle/:tab?",
     viewId: ({ handle }) => `profile:${normalizeProfileHandle(handle, CURRENT_PROFILE_HANDLE)}`,
     createInitialScope: (viewState, params) => ({
       routeKey: `profile:${normalizeProfileHandle(params.handle, CURRENT_PROFILE_HANDLE)}`,
