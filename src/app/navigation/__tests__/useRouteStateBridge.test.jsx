@@ -1,0 +1,43 @@
+import { renderHook } from "@testing-library/react";
+import { useRouteStateBridge } from "../useRouteStateBridge";
+
+describe("useRouteStateBridge", () => {
+  it("sincroniza section/trend desde la URL autenticada", () => {
+    const deps = {
+      pathname: "/explorar/trend/react",
+      isAuthenticated: true,
+      activeSection: "Inicio",
+      setActiveSection: jest.fn(),
+      activeTrendId: null,
+      setActiveTrendId: jest.fn(),
+      hydrateProfileRoute: jest.fn(),
+      resetProfileNavigation: jest.fn(),
+    };
+
+    const { result } = renderHook(() => useRouteStateBridge(deps));
+
+    expect(result.current.routeInfo.sectionId).toBe("Explorar");
+    expect(result.current.routeInfo.params.trendId).toBe("react");
+    expect(deps.setActiveSection).toHaveBeenCalledWith("Explorar");
+    expect(deps.setActiveTrendId).toHaveBeenCalledWith("react");
+    expect(deps.hydrateProfileRoute).not.toHaveBeenCalled();
+  });
+
+  it("hidrata perfil cuando la ruta apunta a perfil", () => {
+    const deps = {
+      pathname: "/perfil/ana",
+      isAuthenticated: true,
+      activeSection: "Inicio",
+      setActiveSection: jest.fn(),
+      activeTrendId: null,
+      setActiveTrendId: jest.fn(),
+      hydrateProfileRoute: jest.fn(),
+      resetProfileNavigation: jest.fn(),
+    };
+
+    renderHook(() => useRouteStateBridge(deps));
+
+    expect(deps.hydrateProfileRoute).toHaveBeenCalledWith("@ana");
+    expect(deps.setActiveTrendId).toHaveBeenCalledWith(null);
+  });
+});
