@@ -8,8 +8,11 @@ import NotificacionesPage from "../interfaces/Notificaciones";
 import ListasPage from "../interfaces/Listas";
 import ForosPage from "../interfaces/Foros";
 import TrendDetailPage from "../interfaces/Explore/TrendDetail";
+import NotFoundPage from "../interfaces/NotFound";
 import { ViewStateScopeProvider } from "../shared/contexts/ViewStateScopeContext";
 import AppShell from "./AppShell";
+import { DETAIL_ROUTE_PATTERNS } from "./navigation/detailRoutes.config";
+import { SECTION_PATHS, ROUTE_SECTION_IDS } from "./navigation/routes.config";
 
 function buildRouteElements(routeContext) {
   const {
@@ -160,6 +163,7 @@ function buildRouteElements(routeContext) {
           />
         </ViewStateScopeProvider>
       ) : null,
+    notFound: <NotFoundPage />,
   };
 }
 
@@ -167,7 +171,7 @@ export function AppRoutes({ shellProps, routeContext }) {
   const routeElements = buildRouteElements(routeContext);
 
   return useRoutes([
-    { path: "/", element: <Navigate to="/home" replace /> },
+    { path: "/", element: <Navigate to={SECTION_PATHS[ROUTE_SECTION_IDS.HOME]} replace /> },
     {
       element: (
         <AppShell
@@ -177,22 +181,21 @@ export function AppRoutes({ shellProps, routeContext }) {
         />
       ),
       children: [
-        { path: "/home", element: routeElements.home },
-        { path: "/explorar", element: routeElements.explorar },
-        { path: "/explorar/trend/:trendId", element: routeElements.trendDetail },
-        { path: "/foros", element: routeElements.foros },
-        { path: "/foros/:forumId", element: routeElements.foros },
-        { path: "/siguiendo", element: routeElements.siguiendo },
-        { path: "/historial", element: routeElements.historial },
-        { path: "/notificaciones", element: routeElements.notificaciones },
-        { path: "/listas", element: routeElements.listas },
-        { path: "/listas/:listId", element: routeElements.listas },
-        { path: "/perfil/:handle", element: routeElements.perfil },
-        { path: "/perfil/:handle/:tab", element: routeElements.perfil },
-        { path: "/post/:postId", element: routeElements.home },
-        { path: "/opinion/:opinionId", element: routeElements.foros },
+        { path: SECTION_PATHS[ROUTE_SECTION_IDS.HOME], element: routeElements.home },
+        { path: SECTION_PATHS[ROUTE_SECTION_IDS.EXPLORAR], element: routeElements.explorar },
+        { path: DETAIL_ROUTE_PATTERNS.TREND, element: routeElements.trendDetail },
+        { path: SECTION_PATHS[ROUTE_SECTION_IDS.FOROS], element: routeElements.foros },
+        { path: DETAIL_ROUTE_PATTERNS.FORUM, element: routeElements.foros },
+        { path: SECTION_PATHS[ROUTE_SECTION_IDS.SIGUIENDO], element: routeElements.siguiendo },
+        { path: SECTION_PATHS[ROUTE_SECTION_IDS.HISTORIAL], element: routeElements.historial },
+        { path: SECTION_PATHS[ROUTE_SECTION_IDS.NOTIFICACIONES], element: routeElements.notificaciones },
+        { path: SECTION_PATHS[ROUTE_SECTION_IDS.LISTAS], element: routeElements.listas },
+        { path: DETAIL_ROUTE_PATTERNS.LIST, element: routeElements.listas },
+        { path: DETAIL_ROUTE_PATTERNS.PROFILE, element: routeElements.perfil },
+        { path: DETAIL_ROUTE_PATTERNS.POST, element: routeElements.home },
+        { path: DETAIL_ROUTE_PATTERNS.OPINION, element: routeElements.foros },
+        { path: "*", element: routeElements.notFound },
       ],
     },
-    { path: "*", element: <Navigate to="/home" replace /> },
   ]);
 }

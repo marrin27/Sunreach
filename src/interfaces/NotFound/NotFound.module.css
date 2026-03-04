@@ -1,0 +1,48 @@
+.wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #ffffff;
+}
+
+.content {
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.description {
+  margin: 0;
+  color: #475569;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.homeLink {
+  align-self: center;
+  margin-top: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  color: #ffffff;
+  background: #0f172a;
+  border-radius: 9999px;
+  padding: 10px 20px;
+}
+
+.homeLink:hover,
+.homeLink:focus-visible {
+  background: #1e293b;
+}

@@ -37,7 +37,7 @@ No contiene lógica de navegación ni definición de rutas.
   - `/perfil/:handle/:tab`
   - `/post/:postId`
   - `/opinion/:opinionId`
-- Fallback global: `* -> /home`
+- Fallback global: `* -> NotFoundPage` (con enlace de retorno a `/home`)
 
 ## AppShell y composición persistente
 
