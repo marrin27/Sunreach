@@ -1,7 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import HomePage from "../interfaces/Home";
 import LoginPage from "../interfaces/Login";
+import ExplorePage from "../interfaces/Explore";
+import SiguiendoPage from "../interfaces/Siguiendo";
+import ProfilePage from "../interfaces/Profile";
+import HistorialPage from "../interfaces/Historial";
+import NotificacionesPage from "../interfaces/Notificaciones";
+import ListasPage from "../interfaces/Listas";
+import ForosPage from "../interfaces/Foros";
+import TrendDetailPage from "../interfaces/Explore/TrendDetail";
 import { PostInteractionProvider } from "../shared/contexts/PostInteractionContext";
 import { AppShellProvider } from "../shared/contexts/AppShellContext";
 import { ViewStateScopeProvider } from "../shared/contexts/ViewStateScopeContext";
@@ -22,11 +30,11 @@ import {
 } from "./navigation/destinationAdapter";
 import { useAppNavigationController } from "./navigation/useAppNavigationController";
 import { useComposerReturnController } from "./navigation/useComposerReturnController";
-import { renderRouteView } from "./navigation/renderers";
+import { useAppRoutes } from "./routes";
 import {
   getPathFromSection,
-  resolveRouteFromPath,
-  sectionFromRoute,
+  getRouteStateFromPath,
+  normalizeAppPath,
 } from "./navigation/sectionRouteAdapter";
 
 const SECTION_PATHS = {
@@ -38,17 +46,6 @@ const SECTION_PATHS = {
   Notificaciones: "/notificaciones",
   Listas: "/listas",
   Perfil: "/perfil",
-};
-
-const resolveSectionFromPath = (pathname = "/") => {
-  if (pathname.startsWith("/explorar")) return "Explorar";
-  if (pathname.startsWith("/foros")) return "Foros";
-  if (pathname.startsWith("/siguiendo")) return "Siguiendo";
-  if (pathname.startsWith("/historial")) return "Historial";
-  if (pathname.startsWith("/notificaciones")) return "Notificaciones";
-  if (pathname.startsWith("/listas")) return "Listas";
-  if (pathname.startsWith("/perfil")) return "Perfil";
-  return "Inicio";
 };
 
 const defaultHomeState = { scrollTop: 0, selectedPostId: null };
@@ -92,19 +89,17 @@ function resolveViewFallbackById(viewId) {
   return defaultHomeState;
 }
 
+
 export default function App() {
   const navigate = useNavigate();
-  const [currentPath, setCurrentPath] = useState(() =>
-    typeof window !== "undefined" ? window.location.pathname : "/home"
-  );
-  const routeInfo = useMemo(() => resolveRouteFromPath(currentPath), [currentPath]);
+  const location = useLocation();
+  const currentPath = normalizeAppPath(location.pathname);
+  const routeInfo = useMemo(() => getRouteStateFromPath(currentPath), [currentPath]);
 
   const [isAuthenticated, setIsAuthenticated] = useState(() =>
     Boolean(typeof window !== "undefined" && localStorage.getItem("token"))
   );
-  const [activeSection, setActiveSection] = useState(() =>
-    resolveSectionFromPath(typeof window !== "undefined" ? window.location.pathname : "/home")
-  );
+  const [activeSection, setActiveSection] = useState(routeInfo.sectionId);
   const [activeTrendId, setActiveTrendId] = useState(null);
   const [pendingSearchQuery, setPendingSearchQuery] = useState(null);
 
@@ -134,7 +129,6 @@ export default function App() {
     (path, options) => {
       if (!path) return;
       navigate(path, options);
-      setCurrentPath(path);
     },
     [navigate]
   );
@@ -247,16 +241,6 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const syncPathFromBrowser = () => {
-      if (typeof window === "undefined") return;
-      setCurrentPath(window.location.pathname);
-    };
-
-    window.addEventListener("popstate", syncPathFromBrowser);
-    return () => window.removeEventListener("popstate", syncPathFromBrowser);
-  }, []);
-
-  useEffect(() => {
     if (!isAuthenticated) {
       setActiveSection("Inicio");
       composerController.resetComposerState();
@@ -270,11 +254,11 @@ export default function App() {
   useEffect(() => {
     if (!isAuthenticated) return;
 
-    const sectionFromUrl = sectionFromRoute(routeInfo);
+    const sectionFromUrl = routeInfo.sectionId;
     setActiveSection(sectionFromUrl);
 
     if (routeInfo.routeKey.startsWith("trend-")) {
-      setActiveTrendId(routeInfo.params.id ?? null);
+      setActiveTrendId(routeInfo.params.trendId ?? null);
       return;
     }
 
@@ -296,18 +280,6 @@ export default function App() {
     }
   }, [activeSection, activeTrendId]);
 
-  useEffect(() => {
-    if (!isAuthenticated) return;
-
-    const sectionFromPath = resolveSectionFromPath(currentPath);
-    if (sectionFromPath !== activeSection) {
-      if (sectionFromPath === "Perfil") {
-        openOwnProfile();
-      } else {
-        setActiveSection(sectionFromPath);
-      }
-    }
-  }, [activeSection, currentPath, isAuthenticated, openOwnProfile]);
 
   const handleLogout = () => {
     setIsAuthenticated(false);
@@ -320,7 +292,7 @@ export default function App() {
     resetProfileNavigation();
   };
 
-  const resolvedActiveSection = sectionFromRoute(routeInfo);
+  const resolvedActiveSection = routeInfo.sectionId;
   const isViewingCurrentProfile =
     resolvedActiveSection === "Perfil" &&
     normalizeProfileHandle(activeProfileHandle, CURRENT_PROFILE_HANDLE) ===
@@ -420,61 +392,170 @@ export default function App() {
     [activeProfileHandle, rememberProfileStateHandler]
   );
 
+  const homeViewState = getViewState("home", defaultHomeState);
+  const homeScopeValue = {
+    routeKey: "home",
+    initialScrollTop: homeViewState.scrollTop ?? 0,
+    initialSelectedPostId: homeViewState.selectedPostId ?? null,
+    onRememberState: (snapshot) => rememberViewState("home", snapshot),
+  };
+
+  const exploreViewState = getViewState("explore", defaultExploreState);
+  const exploreSearchViewState = getViewState("explore-search", defaultExploreSearchState);
+  const forosViewState = getViewState("foros", defaultForosState);
+  const followingViewState = getViewState("following", defaultFollowingState);
+  const historyViewState = getViewState("history", defaultHistoryState);
+  const notificationsViewState = getViewState("notifications", defaultNotificationsState);
+  const listsViewState = getViewState("lists", defaultListsState);
+  const trendViewState = routeInfo.routeKey.startsWith("trend-")
+    ? getViewState(routeInfo.routeKey, defaultTrendState)
+    : defaultTrendState;
+  const profileViewState =
+    routeInfo.routeKey.startsWith("profile:") && activeProfileHandle
+      ? getViewState(routeInfo.routeKey, defaultProfileState)
+      : defaultProfileState;
+
+  const routedView = useAppRoutes({
+    home: (
+      <ViewStateScopeProvider value={homeScopeValue}>
+        <HomePage
+          shouldOpenComposer={composerController.pendingComposer}
+          composerPresetPost={composerController.composerPresetPost}
+          onComposerIntentHandled={composerController.handleComposerIntentHandled}
+          onComposerClosed={composerController.handleComposerClosed}
+          composerForumContext={composerController.composerForumContext}
+        />
+      </ViewStateScopeProvider>
+    ),
+    explorar: (
+      <ViewStateScopeProvider
+        value={{
+          routeKey: "explore",
+          initialActiveTab: exploreViewState.activeTab,
+          initialScrollTop: exploreViewState.scrollTop,
+          initialSearchState: exploreSearchViewState,
+          onRememberState: (snapshot) => rememberViewState("explore", snapshot),
+          onRememberSearchState: (snapshot) => rememberViewState("explore-search", snapshot),
+        }}
+      >
+        <ExplorePage onOpenTrend={navigationController.handleOpenTrend} />
+      </ViewStateScopeProvider>
+    ),
+    trendDetail: (
+      <ViewStateScopeProvider
+        value={{
+          routeKey: routeInfo.routeKey,
+          initialScrollTop: trendViewState.scrollTop ?? 0,
+          initialSelectedPostId: trendViewState.selectedPostId ?? null,
+          onRememberState: rememberTrendStateHandler,
+        }}
+      >
+        <TrendDetailPage
+          trendId={routeInfo.params.trendId}
+          onCloseTrend={navigationController.handleCloseTrend}
+        />
+      </ViewStateScopeProvider>
+    ),
+    foros: (
+      <ViewStateScopeProvider
+        value={{
+          routeKey: "foros",
+          initialScrollTop: forosViewState.scrollTop ?? 0,
+          initialActiveTab: forosViewState.activeTab ?? "inicio",
+          initialActiveForumId: forosViewState.activeForumId ?? null,
+          initialSelectedOpinionId: forosViewState.selectedOpinionId ?? null,
+          initialSelectedNewsId: forosViewState.selectedNewsId ?? null,
+          initialSelectedPostId: forosViewState.selectedPostId ?? null,
+          onRememberState: (snapshot) => rememberViewState("foros", snapshot),
+        }}
+      >
+        <ForosPage />
+      </ViewStateScopeProvider>
+    ),
+    siguiendo: (
+      <ViewStateScopeProvider
+        value={{
+          routeKey: "following",
+          initialScrollTop: followingViewState.scrollTop ?? 0,
+          onRememberState: (snapshot) => rememberViewState("following", snapshot),
+        }}
+      >
+        <SiguiendoPage />
+      </ViewStateScopeProvider>
+    ),
+    historial: (
+      <ViewStateScopeProvider
+        value={{
+          routeKey: "history",
+          initialActiveTab: historyViewState.activeTab ?? "posts",
+          initialScrollTop: historyViewState.scrollTop ?? 0,
+          initialSelectedPostId: historyViewState.selectedPostId ?? null,
+          onRememberState: (snapshot) => rememberViewState("history", snapshot),
+        }}
+      >
+        <HistorialPage />
+      </ViewStateScopeProvider>
+    ),
+    notificaciones: (
+      <ViewStateScopeProvider
+        value={{
+          routeKey: "notifications",
+          initialActiveTab: notificationsViewState.activeTab ?? "todos",
+          initialScrollTop: notificationsViewState.scrollTop ?? 0,
+          onRememberState: (snapshot) => rememberViewState("notifications", snapshot),
+        }}
+      >
+        <NotificacionesPage />
+      </ViewStateScopeProvider>
+    ),
+    listas: (
+      <ViewStateScopeProvider
+        value={{
+          routeKey: "lists",
+          initialScrollTop: listsViewState.scrollTop ?? 0,
+          initialActiveListId: listsViewState.activeListId ?? null,
+          initialSelectedPostId: listsViewState.selectedPostId ?? null,
+          onRememberState: (snapshot) => rememberViewState("lists", snapshot),
+        }}
+      >
+        <ListasPage />
+      </ViewStateScopeProvider>
+    ),
+    perfil:
+      routeInfo.routeKey.startsWith("profile:") && activeProfileHandle ? (
+        <ViewStateScopeProvider
+          value={{
+            routeKey: routeInfo.routeKey,
+            initialScrollTop: profileViewState.scrollTop ?? 0,
+            initialSelectedPostId: profileViewState.selectedPostId ?? null,
+            initialSelectedOpinionId: profileViewState.selectedOpinionId ?? null,
+            initialActiveTab: profileViewState.activeTab ?? "posts",
+            onRememberState: rememberProfileState,
+          }}
+        >
+          <ProfilePage
+            profileHandle={activeProfileHandle}
+            fallbackProfile={profileFallbackData}
+            showProfileBackButton={Boolean(profileReturnInfo)}
+          />
+        </ViewStateScopeProvider>
+      ) : null,
+  });
+
+  const shouldRenderComposerHost =
+    composerController.pendingComposer || Boolean(composerController.composerReturnInfo);
+
   if (!isAuthenticated) {
     return (
       <LoginPage
         onLogin={() => {
           setIsAuthenticated(true);
-          const restoredPath = resolveRouteFromPath(currentPath).path;
+          const restoredPath = getRouteStateFromPath(currentPath).path;
           navigateToPath(restoredPath ?? SECTION_PATHS.Inicio);
         }}
       />
     );
   }
-
-  const { mainView, homeScopeValue } = renderRouteView({
-    routeInfo,
-    getViewState,
-    defaults: {
-      home: defaultHomeState,
-      explore: defaultExploreState,
-      exploreSearch: defaultExploreSearchState,
-      following: defaultFollowingState,
-      trend: defaultTrendState,
-      history: defaultHistoryState,
-      notifications: defaultNotificationsState,
-      lists: defaultListsState,
-      foros: defaultForosState,
-      profile: defaultProfileState,
-    },
-    handlers: {
-      onComposerIntentHandled: composerController.handleComposerIntentHandled,
-      onComposerClosed: composerController.handleComposerClosed,
-      onOpenTrend: navigationController.handleOpenTrend,
-      onCloseTrend: navigationController.handleCloseTrend,
-      rememberHomeState: (snapshot) => rememberViewState("home", snapshot),
-      rememberExploreState: (snapshot) => rememberViewState("explore", snapshot),
-      rememberExploreSearchState: (snapshot) => rememberViewState("explore-search", snapshot),
-      rememberFollowingState: (snapshot) => rememberViewState("following", snapshot),
-      rememberHistoryState: (snapshot) => rememberViewState("history", snapshot),
-      rememberNotificationsState: (snapshot) => rememberViewState("notifications", snapshot),
-      rememberListsState: (snapshot) => rememberViewState("lists", snapshot),
-      rememberForosState: (snapshot) => rememberViewState("foros", snapshot),
-      rememberProfileState: rememberProfileState ?? undefined,
-      rememberTrendState: rememberTrendStateHandler ?? undefined,
-    },
-    state: {
-      pendingComposer: composerController.pendingComposer,
-      composerPresetPost: composerController.composerPresetPost,
-      composerForumContext: composerController.composerForumContext,
-      activeProfileHandle,
-      profileFallbackData,
-      profileReturnInfo,
-    },
-  });
-
-  const shouldRenderComposerHost =
-    composerController.pendingComposer || Boolean(composerController.composerReturnInfo);
 
   return (
     <ProfileNavigationProvider
@@ -494,7 +575,7 @@ export default function App() {
           openOpinionDetail={handleInteractionOpenOpinionDetail}
         >
           <>
-            {mainView}
+            {routedView}
             {shouldRenderComposerHost && resolvedActiveSection !== "Inicio" ? (
               <ViewStateScopeProvider value={homeScopeValue}>
                 <HomePage

@@ -1,22 +1,42 @@
 import { matchPath } from "react-router-dom";
 import {
-  APP_ROUTES,
   ROUTE_SECTION_IDS,
   SECTION_PATHS,
 } from "./routes.config";
-import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../shared/data/profiles";
+import {
+  CURRENT_PROFILE_HANDLE,
+  normalizeProfileHandle,
+} from "../../shared/data/profiles";
 
-export function resolveRouteFromPath(pathname) {
-  const normalizedPath = pathname === "/" ? "/home" : pathname;
+export function normalizeAppPath(pathname) {
+  return pathname === "/" ? "/home" : pathname;
+}
 
-  const trendMatch = matchPath("/explorar/trend/:id", normalizedPath);
-  if (trendMatch?.params?.id) {
+export function getSectionFromPath(pathname) {
+  const normalizedPath = normalizeAppPath(pathname);
+
+  if (normalizedPath.startsWith("/explorar")) return ROUTE_SECTION_IDS.EXPLORAR;
+  if (normalizedPath.startsWith("/foros")) return ROUTE_SECTION_IDS.FOROS;
+  if (normalizedPath.startsWith("/siguiendo")) return ROUTE_SECTION_IDS.SIGUIENDO;
+  if (normalizedPath.startsWith("/historial")) return ROUTE_SECTION_IDS.HISTORIAL;
+  if (normalizedPath.startsWith("/notificaciones")) return ROUTE_SECTION_IDS.NOTIFICACIONES;
+  if (normalizedPath.startsWith("/listas")) return ROUTE_SECTION_IDS.LISTAS;
+  if (normalizedPath.startsWith("/perfil")) return ROUTE_SECTION_IDS.PERFIL;
+
+  return ROUTE_SECTION_IDS.HOME;
+}
+
+export function getRouteStateFromPath(pathname) {
+  const normalizedPath = normalizeAppPath(pathname);
+
+  const trendMatch = matchPath("/explorar/trend/:trendId", normalizedPath);
+  if (trendMatch?.params?.trendId) {
+    const trendId = trendMatch.params.trendId;
     return {
       sectionId: ROUTE_SECTION_IDS.EXPLORAR,
+      routeKey: `trend-${trendId}`,
+      params: { trendId },
       path: normalizedPath,
-      routeKey: `trend-${trendMatch.params.id}`,
-      viewId: `trend-${trendMatch.params.id}`,
-      params: { id: trendMatch.params.id },
     };
   }
 
@@ -24,34 +44,33 @@ export function resolveRouteFromPath(pathname) {
   if (profileMatch?.params?.handle) {
     const handle = normalizeProfileHandle(
       profileMatch.params.handle,
-      CURRENT_PROFILE_HANDLE
+      CURRENT_PROFILE_HANDLE,
     );
     return {
       sectionId: ROUTE_SECTION_IDS.PERFIL,
-      path: `/perfil/${handle}`,
       routeKey: `profile:${handle}`,
-      viewId: `profile:${handle}`,
       params: { handle },
+      path: `/perfil/${handle}`,
     };
   }
 
-  const staticMatch = APP_ROUTES.find((route) => route.path === normalizedPath);
-  if (staticMatch) {
-    return {
-      sectionId: staticMatch.sectionId,
-      path: staticMatch.path,
-      routeKey: staticMatch.viewId,
-      viewId: staticMatch.viewId,
-      params: {},
-    };
-  }
+  const sectionId = getSectionFromPath(normalizedPath);
+
+  const routeKeyBySection = {
+    [ROUTE_SECTION_IDS.HOME]: "home",
+    [ROUTE_SECTION_IDS.EXPLORAR]: "explore",
+    [ROUTE_SECTION_IDS.FOROS]: "foros",
+    [ROUTE_SECTION_IDS.SIGUIENDO]: "following",
+    [ROUTE_SECTION_IDS.HISTORIAL]: "history",
+    [ROUTE_SECTION_IDS.NOTIFICACIONES]: "notifications",
+    [ROUTE_SECTION_IDS.LISTAS]: "lists",
+  };
 
   return {
-    sectionId: ROUTE_SECTION_IDS.HOME,
-    path: "/home",
-    routeKey: "home",
-    viewId: "home",
+    sectionId,
+    routeKey: routeKeyBySection[sectionId] ?? "home",
     params: {},
+    path: normalizedPath,
   };
 }
 
@@ -59,7 +78,7 @@ export function getPathFromSection(sectionId, options = {}) {
   if (sectionId === ROUTE_SECTION_IDS.PERFIL) {
     const handle = normalizeProfileHandle(
       options.profileHandle ?? CURRENT_PROFILE_HANDLE,
-      CURRENT_PROFILE_HANDLE
+      CURRENT_PROFILE_HANDLE,
     );
     return `/perfil/${handle}`;
   }
@@ -69,8 +88,4 @@ export function getPathFromSection(sectionId, options = {}) {
   }
 
   return SECTION_PATHS[sectionId] ?? "/home";
-}
-
-export function sectionFromRoute(routeInfo) {
-  return routeInfo?.sectionId ?? ROUTE_SECTION_IDS.HOME;
 }
