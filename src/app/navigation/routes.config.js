@@ -15,6 +15,9 @@ export const APP_ROUTES = [
   {
     sectionId: ROUTE_SECTION_IDS.HOME,
     path: "/home",
+    elementKey: "home",
+    routeKey: "home",
+    isSectionRoot: true,
     viewId: "home",
     createInitialScope: (viewState) => ({
       routeKey: "home",
@@ -25,6 +28,9 @@ export const APP_ROUTES = [
   {
     sectionId: ROUTE_SECTION_IDS.FOROS,
     path: "/foros",
+    elementKey: "foros",
+    routeKey: "foros",
+    isSectionRoot: true,
     viewId: "foros",
     createInitialScope: (viewState) => ({
       routeKey: "foros",
@@ -39,6 +45,9 @@ export const APP_ROUTES = [
   {
     sectionId: ROUTE_SECTION_IDS.LISTAS,
     path: "/listas",
+    elementKey: "listas",
+    routeKey: "lists",
+    isSectionRoot: true,
     viewId: "lists",
     createInitialScope: (viewState) => ({
       routeKey: "lists",
@@ -50,6 +59,9 @@ export const APP_ROUTES = [
   {
     sectionId: ROUTE_SECTION_IDS.HISTORIAL,
     path: "/historial",
+    elementKey: "historial",
+    routeKey: "history",
+    isSectionRoot: true,
     viewId: "history",
     createInitialScope: (viewState) => ({
       routeKey: "history",
@@ -61,6 +73,9 @@ export const APP_ROUTES = [
   {
     sectionId: ROUTE_SECTION_IDS.NOTIFICACIONES,
     path: "/notificaciones",
+    elementKey: "notificaciones",
+    routeKey: "notifications",
+    isSectionRoot: true,
     viewId: "notifications",
     createInitialScope: (viewState) => ({
       routeKey: "notifications",
@@ -71,6 +86,9 @@ export const APP_ROUTES = [
   {
     sectionId: ROUTE_SECTION_IDS.SIGUIENDO,
     path: "/siguiendo",
+    elementKey: "siguiendo",
+    routeKey: "following",
+    isSectionRoot: true,
     viewId: "following",
     createInitialScope: (viewState) => ({
       routeKey: "following",
@@ -80,6 +98,7 @@ export const APP_ROUTES = [
   {
     sectionId: ROUTE_SECTION_IDS.PERFIL,
     path: "/perfil/:handle/:tab?",
+    elementKey: "perfil",
     viewId: ({ handle }) => `profile:${normalizeProfileHandle(handle, CURRENT_PROFILE_HANDLE)}`,
     createInitialScope: (viewState, params) => ({
       routeKey: `profile:${normalizeProfileHandle(params.handle, CURRENT_PROFILE_HANDLE)}`,
@@ -92,6 +111,9 @@ export const APP_ROUTES = [
   {
     sectionId: ROUTE_SECTION_IDS.EXPLORAR,
     path: "/explorar",
+    elementKey: "explorar",
+    routeKey: "explore",
+    isSectionRoot: true,
     viewId: "explore",
     createInitialScope: (viewState, _params, extraState = {}) => ({
       routeKey: "explore",
@@ -103,12 +125,33 @@ export const APP_ROUTES = [
   {
     sectionId: ROUTE_SECTION_IDS.EXPLORAR,
     path: "/explorar/trend/:trendId",
+    elementKey: "trendDetail",
     viewId: ({ trendId }) => `trend-${trendId}`,
     createInitialScope: (viewState, params) => ({
       routeKey: `trend-${params.trendId}`,
       initialScrollTop: viewState.scrollTop ?? 0,
       initialSelectedPostId: viewState.selectedPostId ?? null,
     }),
+  },
+  {
+    sectionId: ROUTE_SECTION_IDS.FOROS,
+    path: "/foros/:forumId",
+    elementKey: "foros",
+  },
+  {
+    sectionId: ROUTE_SECTION_IDS.LISTAS,
+    path: "/listas/:listId",
+    elementKey: "listas",
+  },
+  {
+    sectionId: ROUTE_SECTION_IDS.HOME,
+    path: "/post/:postId",
+    elementKey: "home",
+  },
+  {
+    sectionId: ROUTE_SECTION_IDS.FOROS,
+    path: "/opinion/:opinionId",
+    elementKey: "foros",
   },
 ];
 
