@@ -1560,6 +1560,7 @@ const hydrateOpinion = (opinion) => {
       : [];
   return {
     ...opinion,
+    routeId: String(opinion.routeId ?? opinion.id),
     createdBy: createdByProfile,
     positions: resolvedPositions,
     conclusions: resolvedConclusions,

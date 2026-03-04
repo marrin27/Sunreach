@@ -32,6 +32,10 @@ import { useAppNavigationController } from "./navigation/useAppNavigationControl
 import { useComposerReturnController } from "./navigation/useComposerReturnController";
 import { useAppRoutes } from "./routes";
 import {
+  buildOpinionPath,
+  buildPostPath,
+} from "./navigation/detailRoutes.config";
+import {
   getPathFromSection,
   getRouteStateFromPath,
   normalizeAppPath,
@@ -318,8 +322,10 @@ export default function App() {
 
   const handleInteractionOpenPostDetail = useCallback(
     (post) => {
-      const postId = post?.id ?? null;
+      const postId = post?.routeId ?? post?.id ?? null;
       if (!postId) return;
+
+      navigateToPath(buildPostPath(postId));
 
       if (activeSection === "Explorar" && activeTrendId) {
         rememberViewState(`trend-${activeTrendId}`, { selectedPostId: postId });
@@ -351,13 +357,15 @@ export default function App() {
       }
       rememberViewState("home", { selectedPostId: postId });
     },
-    [activeProfileHandle, activeSection, activeTrendId, rememberViewState]
+    [activeProfileHandle, activeSection, activeTrendId, navigateToPath, rememberViewState]
   );
 
   const handleInteractionOpenOpinionDetail = useCallback(
     (opinion) => {
-      const opinionId = opinion?.id ?? null;
+      const opinionId = opinion?.routeId ?? opinion?.id ?? null;
       if (!opinionId) return;
+
+      navigateToPath(buildOpinionPath(opinionId));
 
       if (activeSection === "Foros") {
         rememberViewState("foros", { selectedOpinionId: opinionId, selectedNewsId: null });
@@ -368,7 +376,7 @@ export default function App() {
         rememberViewState(`profile:${activeProfileHandle}`, { selectedOpinionId: opinionId });
       }
     },
-    [activeProfileHandle, activeSection, rememberViewState]
+    [activeProfileHandle, activeSection, navigateToPath, rememberViewState]
   );
 
   const rememberProfileStateHandler = useCallback(
@@ -396,7 +404,7 @@ export default function App() {
   const homeScopeValue = {
     routeKey: "home",
     initialScrollTop: homeViewState.scrollTop ?? 0,
-    initialSelectedPostId: homeViewState.selectedPostId ?? null,
+    initialSelectedPostId: routeInfo.params.postId ?? homeViewState.selectedPostId ?? null,
     onRememberState: (snapshot) => rememberViewState("home", snapshot),
   };
 
@@ -462,8 +470,8 @@ export default function App() {
           routeKey: "foros",
           initialScrollTop: forosViewState.scrollTop ?? 0,
           initialActiveTab: forosViewState.activeTab ?? "inicio",
-          initialActiveForumId: forosViewState.activeForumId ?? null,
-          initialSelectedOpinionId: forosViewState.selectedOpinionId ?? null,
+          initialActiveForumId: routeInfo.params.forumId ?? forosViewState.activeForumId ?? null,
+          initialSelectedOpinionId: routeInfo.params.opinionId ?? forosViewState.selectedOpinionId ?? null,
           initialSelectedNewsId: forosViewState.selectedNewsId ?? null,
           initialSelectedPostId: forosViewState.selectedPostId ?? null,
           onRememberState: (snapshot) => rememberViewState("foros", snapshot),
@@ -513,7 +521,7 @@ export default function App() {
         value={{
           routeKey: "lists",
           initialScrollTop: listsViewState.scrollTop ?? 0,
-          initialActiveListId: listsViewState.activeListId ?? null,
+          initialActiveListId: routeInfo.params.listId ?? listsViewState.activeListId ?? null,
           initialSelectedPostId: listsViewState.selectedPostId ?? null,
           onRememberState: (snapshot) => rememberViewState("lists", snapshot),
         }}
@@ -529,7 +537,7 @@ export default function App() {
             initialScrollTop: profileViewState.scrollTop ?? 0,
             initialSelectedPostId: profileViewState.selectedPostId ?? null,
             initialSelectedOpinionId: profileViewState.selectedOpinionId ?? null,
-            initialActiveTab: profileViewState.activeTab ?? "posts",
+            initialActiveTab: routeInfo.params.tab ?? profileViewState.activeTab ?? "posts",
             onRememberState: rememberProfileState,
           }}
         >

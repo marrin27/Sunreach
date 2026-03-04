@@ -288,6 +288,7 @@ const hydrateForum = (forum) => {
 
   return {
     ...forum,
+    routeId: String(forum.routeId ?? forum.id),
     rules,
     createdAt: forum.createdAt ?? "2024-01-15T09:00:00.000Z",
     createdBy: createdByProfile,

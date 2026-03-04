@@ -13,6 +13,7 @@ export default function useForosForumActions({
   setSelectedNewsId,
   setSelectedOpinionId,
   setSubmittedSearchQuery,
+  onForumRouteChange,
 }) {
   const handleOpenForumDetail = useCallback(
     (forumId) => {
@@ -20,12 +21,13 @@ export default function useForosForumActions({
         return;
       }
 
+      onForumRouteChange?.(forumId);
       setActiveForumId(forumId);
       setSelectedOpinionId(null);
       setSelectedNewsId(null);
       rememberForosState({ activeForumId: forumId, selectedPostId: null, selectedOpinionId: null, selectedNewsId: null });
     },
-    [rememberForosState, setActiveForumId, setSelectedNewsId, setSelectedOpinionId]
+    [onForumRouteChange, rememberForosState, setActiveForumId, setSelectedNewsId, setSelectedOpinionId]
   );
 
   const handleToggleForumMembership = useCallback(
@@ -78,11 +80,12 @@ export default function useForosForumActions({
   );
 
   const handleCloseForumDetail = useCallback(() => {
+    onForumRouteChange?.(null);
     setActiveForumId(null);
     setSelectedOpinionId(null);
     setSelectedNewsId(null);
     rememberForosState({ activeForumId: null, selectedPostId: null, selectedOpinionId: null, selectedNewsId: null });
-  }, [rememberForosState, setActiveForumId, setSelectedNewsId, setSelectedOpinionId]);
+  }, [onForumRouteChange, rememberForosState, setActiveForumId, setSelectedNewsId, setSelectedOpinionId]);
 
   const handleSelectTab = useCallback(
     (tabId, activeTab) => {

@@ -15,7 +15,7 @@ export default function ForumList({ forums, getCurrentRoleLabel, handleOpenForum
             <button
               type="button"
               className={styles.forumCardButton}
-              onClick={() => handleOpenForumDetail(forum.id)}
+              onClick={() => handleOpenForumDetail(forum.routeId ?? forum.id)}
             >
               <div className={styles.forumBanner}>
                 <img src={forum.bannerUrl} alt={forum.bannerAlt ?? ""} loading="lazy" />

@@ -13,12 +13,14 @@ const hydrateListComment = (comment) => ({
 
 const hydrateListPost = (post) => ({
   ...post,
+  routeId: String(post.routeId ?? post.id),
   ...hydrateProfileEntry(post),
   comments: Array.isArray(post.comments) ? post.comments.map(hydrateListComment) : [],
 });
 
 const hydrateListEntry = (list) => ({
   ...list,
+  routeId: String(list.routeId ?? list.id),
   createdBy: {
     ...list.createdBy,
     ...hydrateProfileEntry(list.createdBy),

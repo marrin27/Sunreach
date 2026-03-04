@@ -1,0 +1,111 @@
+import { matchPath } from "react-router-dom";
+
+const sanitizeSegment = (value) => {
+  if (value === null || value === undefined) return "";
+  return String(value).trim().replace(/^\/+|\/+$/g, "");
+};
+
+export const DETAIL_ROUTE_PATTERNS = {
+  POST: "/post/:postId",
+  OPINION: "/opinion/:opinionId",
+  FORUM: "/foros/:forumId",
+  LIST: "/listas/:listId",
+  PROFILE: "/perfil/:handle/:tab?",
+  TREND: "/explorar/trend/:trendId",
+};
+
+export const DETAIL_ROUTE_TYPES = {
+  POST: "post",
+  OPINION: "opinion",
+  FORUM: "forum",
+  LIST: "list",
+  PROFILE: "profile",
+  TREND: "trend",
+};
+
+export function resolveMockRouteId(rawId, fallback = null) {
+  const normalized = sanitizeSegment(rawId);
+  if (!normalized) return fallback;
+  const [baseId] = normalized.split("--");
+  return sanitizeSegment(baseId || normalized) || fallback;
+}
+
+export function buildPostPath(postId) {
+  return `/post/${sanitizeSegment(postId)}`;
+}
+
+export function buildOpinionPath(opinionId) {
+  return `/opinion/${sanitizeSegment(opinionId)}`;
+}
+
+export function buildForumPath(forumId) {
+  return `/foros/${sanitizeSegment(forumId)}`;
+}
+
+export function buildListPath(listId) {
+  return `/listas/${sanitizeSegment(listId)}`;
+}
+
+export function buildProfilePath(handle, tab = null) {
+  const normalizedHandle = sanitizeSegment(handle);
+  const normalizedTab = sanitizeSegment(tab);
+  return normalizedTab ? `/perfil/${normalizedHandle}/${normalizedTab}` : `/perfil/${normalizedHandle}`;
+}
+
+export function buildTrendPath(trendId) {
+  return `/explorar/trend/${sanitizeSegment(trendId)}`;
+}
+
+const DETAIL_MATCHERS = [
+  {
+    type: DETAIL_ROUTE_TYPES.POST,
+    pattern: DETAIL_ROUTE_PATTERNS.POST,
+    paramsResolver: (params) => ({ postId: resolveMockRouteId(params.postId) }),
+  },
+  {
+    type: DETAIL_ROUTE_TYPES.OPINION,
+    pattern: DETAIL_ROUTE_PATTERNS.OPINION,
+    paramsResolver: (params) => ({ opinionId: resolveMockRouteId(params.opinionId) }),
+  },
+  {
+    type: DETAIL_ROUTE_TYPES.FORUM,
+    pattern: DETAIL_ROUTE_PATTERNS.FORUM,
+    paramsResolver: (params) => ({ forumId: resolveMockRouteId(params.forumId) }),
+  },
+  {
+    type: DETAIL_ROUTE_TYPES.LIST,
+    pattern: DETAIL_ROUTE_PATTERNS.LIST,
+    paramsResolver: (params) => ({ listId: resolveMockRouteId(params.listId) }),
+  },
+  {
+    type: DETAIL_ROUTE_TYPES.PROFILE,
+    pattern: DETAIL_ROUTE_PATTERNS.PROFILE,
+    paramsResolver: (params) => ({
+      handle: resolveMockRouteId(params.handle),
+      tab: resolveMockRouteId(params.tab),
+    }),
+  },
+  {
+    type: DETAIL_ROUTE_TYPES.TREND,
+    pattern: DETAIL_ROUTE_PATTERNS.TREND,
+    paramsResolver: (params) => ({ trendId: resolveMockRouteId(params.trendId) }),
+  },
+];
+
+export function parseDetailRoute(pathname) {
+  const normalizedPath = sanitizeSegment(pathname) ? `/${sanitizeSegment(pathname)}` : "/";
+
+  for (const matcher of DETAIL_MATCHERS) {
+    const match = matchPath(matcher.pattern, normalizedPath);
+    if (!match?.params) continue;
+
+    return {
+      type: matcher.type,
+      pattern: matcher.pattern,
+      params: matcher.paramsResolver(match.params),
+      path: normalizedPath,
+    };
+  }
+
+  return null;
+}

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { useFeedback } from "../../../shared/contexts/FeedbackContext";
@@ -16,8 +17,10 @@ import useListSelection from "../hooks/useListSelection";
 import useListasDerivedData from "./useListasDerivedData";
 import useListasDetailActions from "./useListasDetailActions";
 import useListasNavigation from "./useListasNavigation";
+import { buildListPath } from "../../../app/navigation/detailRoutes.config";
 
 export default function useListasController() {
+  const navigate = useNavigate();
   const { activeSection, onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } =
     useAppShell();
   const viewStateScope = useViewStateScope();
@@ -120,11 +123,12 @@ export default function useListasController() {
   const handleOpenList = useCallback(
     (listId) => {
       closeListMenu();
+      navigate(buildListPath(listId));
       setActiveListId(listId);
       setSelectedPostId(null);
       rememberSnapshot({ activeListId: listId, selectedPostId: null, scrollTop: 0 });
     },
-    [closeListMenu, rememberSnapshot, setSelectedPostId]
+    [closeListMenu, navigate, rememberSnapshot, setSelectedPostId]
   );
 
   const handleEditPost = useCallback(
