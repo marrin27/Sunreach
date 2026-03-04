@@ -54,6 +54,7 @@ function buildRouteElements(routeContext) {
   const {
     routeInfo,
     homeScopeValue,
+    currentProfileHandle,
     activeProfileHandle,
     profileFallbackData,
     profileReturnInfo,
@@ -73,9 +74,8 @@ function buildRouteElements(routeContext) {
     rememberViewState,
   } = routeContext;
 
-  const isProfileRoute = routeInfo.routeKey.startsWith("profile:");
   const resolvedProfileHandle =
-    routeInfo.params.handle ?? (isProfileRoute ? activeProfileHandle : null);
+    routeInfo.params.handle ?? activeProfileHandle ?? currentProfileHandle;
 
   return {
     home: (
@@ -184,8 +184,7 @@ function buildRouteElements(routeContext) {
         <ListasPage />
       </ViewStateScopeProvider>
     ),
-    perfil:
-      isProfileRoute && resolvedProfileHandle ? (
+    perfil: resolvedProfileHandle ? (
         <ViewStateScopeProvider
           value={{
             routeKey: routeInfo.routeKey,

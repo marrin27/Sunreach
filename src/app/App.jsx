@@ -251,6 +251,7 @@ export default function App() {
       shellProps={shellProps}
       routeContext={{
         routeInfo,
+        currentProfileHandle: CURRENT_PROFILE_HANDLE,
         activeProfileHandle,
         profileFallbackData,
         profileReturnInfo,
