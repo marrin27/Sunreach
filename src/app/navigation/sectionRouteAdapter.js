@@ -1,6 +1,13 @@
 import { matchPath } from "react-router-dom";
-import { APP_ROUTES, ROUTE_SECTION_IDS, SECTION_PATHS } from "./routes.config";
 import {
+  APP_ROUTES,
+  ROUTE_KEY_BY_SECTION,
+  ROUTE_SECTION_IDS,
+  SECTION_PATHS,
+} from "./routes.config";
+import {
+  DETAIL_ROUTE_PATTERNS,
+  DETAIL_ROUTE_TYPES,
   buildProfilePath,
   buildTrendPath,
   parseDetailRoute,
@@ -14,17 +21,72 @@ export function normalizeAppPath(pathname) {
   return pathname === "/" ? "/home" : pathname;
 }
 
-const SECTION_ROOT_ROUTES = APP_ROUTES.filter((route) => route.isSectionRoot);
+const SECTION_PATH_ENTRIES = Object.entries(SECTION_PATHS);
 
-const ROUTE_KEY_BY_SECTION = SECTION_ROOT_ROUTES.reduce((acc, route) => {
-  if (route.routeKey) {
-    acc[route.sectionId] = route.routeKey;
-  }
-  return acc;
-}, {});
+const DETAIL_ROUTE_CONFIG = {
+  [DETAIL_ROUTE_TYPES.TREND]: {
+    pattern: DETAIL_ROUTE_PATTERNS.TREND,
+    sectionId: ROUTE_SECTION_IDS.EXPLORAR,
+    routeKey: ({ trendId }) => `trend-${trendId}`,
+    params: ({ trendId }) => ({ trendId }),
+    path: ({ trendId }) => buildTrendPath(trendId),
+  },
+  [DETAIL_ROUTE_TYPES.PROFILE]: {
+    pattern: DETAIL_ROUTE_PATTERNS.PROFILE,
+    sectionId: ROUTE_SECTION_IDS.PERFIL,
+    routeKey: ({ handle }) => `profile:${handle}`,
+    params: ({ handle, tab }) => ({ handle, ...(tab ? { tab } : {}) }),
+    path: ({ handle, tab }) => buildProfilePath(handle, tab ?? null),
+    transformParams: ({ handle, tab }) => ({
+      handle: normalizeProfileHandle(handle, CURRENT_PROFILE_HANDLE),
+      tab: tab ?? null,
+    }),
+  },
+  [DETAIL_ROUTE_TYPES.POST]: {
+    pattern: DETAIL_ROUTE_PATTERNS.POST,
+    sectionId: ROUTE_SECTION_IDS.HOME,
+    routeKey: () => ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.HOME] ?? "home",
+    params: ({ postId }) => ({ postId }),
+    path: (_params, parsedPath) => parsedPath,
+  },
+  [DETAIL_ROUTE_TYPES.OPINION]: {
+    pattern: DETAIL_ROUTE_PATTERNS.OPINION,
+    sectionId: ROUTE_SECTION_IDS.FOROS,
+    routeKey: () => ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.FOROS] ?? "foros",
+    params: ({ opinionId }) => ({ opinionId }),
+    path: (_params, parsedPath) => parsedPath,
+  },
+  [DETAIL_ROUTE_TYPES.FORUM]: {
+    pattern: DETAIL_ROUTE_PATTERNS.FORUM,
+    sectionId: ROUTE_SECTION_IDS.FOROS,
+    routeKey: () => ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.FOROS] ?? "foros",
+    params: ({ forumId }) => ({ forumId }),
+    path: (_params, parsedPath) => parsedPath,
+  },
+  [DETAIL_ROUTE_TYPES.LIST]: {
+    pattern: DETAIL_ROUTE_PATTERNS.LIST,
+    sectionId: ROUTE_SECTION_IDS.LISTAS,
+    routeKey: () => ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.LISTAS] ?? "lists",
+    params: ({ listId }) => ({ listId }),
+    path: (_params, parsedPath) => parsedPath,
+  },
+};
+
+function getSectionIdBySectionPaths(pathname) {
+  return (
+    SECTION_PATH_ENTRIES.find(([, basePath]) =>
+      matchPath({ path: `${basePath}/*`, end: false }, pathname),
+    )?.[0] ?? null
+  );
+}
 
 export function getSectionFromPath(pathname) {
   const normalizedPath = normalizeAppPath(pathname);
+  const sectionFromBasePath = getSectionIdBySectionPaths(normalizedPath);
+
+  if (sectionFromBasePath) {
+    return sectionFromBasePath;
+  }
 
   for (const route of APP_ROUTES) {
     if (matchPath({ path: route.path, end: false }, normalizedPath)) {
@@ -39,63 +101,22 @@ export function getRouteStateFromPath(pathname) {
   const normalizedPath = normalizeAppPath(pathname);
   const detailRoute = parseDetailRoute(normalizedPath);
 
-  if (detailRoute?.type === "trend" && detailRoute.params.trendId) {
-    const trendId = detailRoute.params.trendId;
-    return {
-      sectionId: ROUTE_SECTION_IDS.EXPLORAR,
-      routeKey: `trend-${trendId}`,
-      params: { trendId },
-      path: buildTrendPath(trendId),
-    };
-  }
+  if (detailRoute?.type) {
+    const detailConfig = DETAIL_ROUTE_CONFIG[detailRoute.type];
 
-  if (detailRoute?.type === "profile" && detailRoute.params.handle) {
-    const handle = normalizeProfileHandle(
-      detailRoute.params.handle,
-      CURRENT_PROFILE_HANDLE,
-    );
-    const tab = detailRoute.params.tab ?? null;
-    return {
-      sectionId: ROUTE_SECTION_IDS.PERFIL,
-      routeKey: `profile:${handle}`,
-      params: { handle, ...(tab ? { tab } : {}) },
-      path: buildProfilePath(handle, tab),
-    };
-  }
+    if (!detailConfig) {
+      return null;
+    }
 
-  if (detailRoute?.type === "post" && detailRoute.params.postId) {
-    return {
-      sectionId: ROUTE_SECTION_IDS.HOME,
-      routeKey: "home",
-      params: { postId: detailRoute.params.postId },
-      path: detailRoute.path,
-    };
-  }
+    const params = detailConfig.transformParams
+      ? detailConfig.transformParams(detailRoute.params)
+      : detailRoute.params;
 
-  if (detailRoute?.type === "opinion" && detailRoute.params.opinionId) {
     return {
-      sectionId: ROUTE_SECTION_IDS.FOROS,
-      routeKey: "foros",
-      params: { opinionId: detailRoute.params.opinionId },
-      path: detailRoute.path,
-    };
-  }
-
-  if (detailRoute?.type === "forum" && detailRoute.params.forumId) {
-    return {
-      sectionId: ROUTE_SECTION_IDS.FOROS,
-      routeKey: "foros",
-      params: { forumId: detailRoute.params.forumId },
-      path: detailRoute.path,
-    };
-  }
-
-  if (detailRoute?.type === "list" && detailRoute.params.listId) {
-    return {
-      sectionId: ROUTE_SECTION_IDS.LISTAS,
-      routeKey: "lists",
-      params: { listId: detailRoute.params.listId },
-      path: detailRoute.path,
+      sectionId: detailConfig.sectionId,
+      routeKey: detailConfig.routeKey(params),
+      params: detailConfig.params(params),
+      path: detailConfig.path(params, detailRoute.path),
     };
   }
 
