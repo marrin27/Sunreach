@@ -1,5 +1,5 @@
 import { act, renderHook } from "@testing-library/react";
-import { useAppNavigationController } from "../useAppNavigationController";
+import { useAppNavigationController } from "../controllers/useAppNavigationController";
 
 const baseDeps = () => ({
   activeSection: "Inicio",

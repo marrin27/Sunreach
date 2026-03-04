@@ -12,17 +12,17 @@ import {
   NAVIGATION_DESTINATIONS,
   resolveDestinationId,
   sectionFromDestination,
-} from "./navigation/destinationAdapter";
-import { useAppNavigationController } from "./navigation/useAppNavigationController";
-import { useComposerReturnController } from "./navigation/useComposerReturnController";
+} from "./navigation/adapters/destinationAdapter";
+import { useAppNavigationController } from "./navigation/controllers/useAppNavigationController";
+import { useComposerReturnController } from "./navigation/controllers/useComposerReturnController";
 import { AppRoutes } from "./routes";
-import { getPathFromSection } from "./navigation/sectionRouteAdapter";
+import { getPathFromSection } from "./navigation/adapters/sectionRouteAdapter";
 import {
   defaultForosState,
   resolveViewFallbackById,
   useAppViewStateStore,
 } from "./state/appViewStateStore";
-import { useRouteStateBridge } from "./navigation/useRouteStateBridge";
+import { useRouteStateBridge } from "./navigation/hooks/useRouteStateBridge";
 import { useShellProps } from "./composition/useShellProps";
 
 export default function App() {
@@ -66,7 +66,7 @@ export default function App() {
     [navigate]
   );
 
-  const { currentPath, routeInfo, resolvedActiveSection } = useRouteStateBridge({
+  const { routeInfo, resolvedActiveSection } = useRouteStateBridge({
     pathname: location.pathname,
     isAuthenticated,
     activeSection,

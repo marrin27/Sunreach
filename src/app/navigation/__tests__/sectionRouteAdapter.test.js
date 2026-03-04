@@ -3,8 +3,8 @@ import {
   getRouteStateFromPath,
   getSectionFromPath,
   normalizeAppPath,
-} from "../sectionRouteAdapter";
-import { ROUTE_KEY_BY_SECTION, ROUTE_SECTION_IDS } from "../routes.config";
+} from "../adapters/sectionRouteAdapter";
+import { ROUTE_KEY_BY_SECTION, ROUTE_SECTION_IDS } from "../config/routes.config";
 
 describe("sectionRouteAdapter", () => {
   it("normaliza la raíz hacia /home", () => {
