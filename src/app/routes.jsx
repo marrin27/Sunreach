@@ -11,6 +11,23 @@ import TrendDetailPage from "../interfaces/Explore/TrendDetail";
 import { ViewStateScopeProvider } from "../shared/contexts/ViewStateScopeContext";
 import AppShell from "./AppShell";
 
+const SHELL_CHILD_ROUTE_KEYS = [
+  { path: "/home", elementKey: "home" },
+  { path: "/explorar", elementKey: "explorar" },
+  { path: "/foros", elementKey: "foros" },
+  { path: "/siguiendo", elementKey: "siguiendo" },
+  { path: "/historial", elementKey: "historial" },
+  { path: "/notificaciones", elementKey: "notificaciones" },
+  { path: "/listas", elementKey: "listas" },
+  { path: "/perfil/:handle", elementKey: "perfil" },
+  { path: "/perfil/:handle/:tab", elementKey: "perfil" },
+  { path: "/post/:postId", elementKey: "home" },
+  { path: "/opinion/:opinionId", elementKey: "foros" },
+  { path: "/foros/:forumId", elementKey: "foros" },
+  { path: "/listas/:listId", elementKey: "listas" },
+  { path: "/explorar/trend/:trendId", elementKey: "trendDetail" },
+];
+
 function buildRouteElements(routeContext) {
   const {
     routeInfo,
@@ -165,6 +182,10 @@ function buildRouteElements(routeContext) {
 
 export function AppRoutes({ shellProps, routeContext }) {
   const routeElements = buildRouteElements(routeContext);
+  const shellChildren = SHELL_CHILD_ROUTE_KEYS.map(({ path, elementKey }) => ({
+    path,
+    element: routeElements[elementKey],
+  }));
 
   return useRoutes([
     { path: "/", element: <Navigate to="/home" replace /> },
@@ -176,22 +197,7 @@ export function AppRoutes({ shellProps, routeContext }) {
           composerController={routeContext.composerController}
         />
       ),
-      children: [
-        { path: "/home", element: routeElements.home },
-        { path: "/explorar", element: routeElements.explorar },
-        { path: "/explorar/trend/:trendId", element: routeElements.trendDetail },
-        { path: "/foros", element: routeElements.foros },
-        { path: "/foros/:forumId", element: routeElements.foros },
-        { path: "/siguiendo", element: routeElements.siguiendo },
-        { path: "/historial", element: routeElements.historial },
-        { path: "/notificaciones", element: routeElements.notificaciones },
-        { path: "/listas", element: routeElements.listas },
-        { path: "/listas/:listId", element: routeElements.listas },
-        { path: "/perfil/:handle", element: routeElements.perfil },
-        { path: "/perfil/:handle/:tab", element: routeElements.perfil },
-        { path: "/post/:postId", element: routeElements.home },
-        { path: "/opinion/:opinionId", element: routeElements.foros },
-      ],
+      children: shellChildren,
     },
     { path: "*", element: <Navigate to="/home" replace /> },
   ]);
