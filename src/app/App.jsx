@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import HomePage from "../interfaces/Home";
 import LoginPage from "../interfaces/Login";
 import { PostInteractionProvider } from "../shared/contexts/PostInteractionContext";
@@ -128,8 +128,10 @@ function resolveViewFallbackById(viewId) {
 
 export default function App() {
   const navigate = useNavigate();
-  const location = useLocation();
-  const routeInfo = useMemo(() => resolveRouteFromPath(location.pathname), [location.pathname]);
+  const [currentPath, setCurrentPath] = useState(() =>
+    typeof window !== "undefined" ? window.location.pathname : "/home"
+  );
+  const routeInfo = useMemo(() => resolveRouteFromPath(currentPath), [currentPath]);
 
   const [isAuthenticated, setIsAuthenticated] = useState(() =>
     Boolean(typeof window !== "undefined" && localStorage.getItem("token"))
@@ -171,6 +173,15 @@ export default function App() {
     resolveViewFallback: resolveViewFallbackById,
   });
 
+  const navigateToPath = useCallback((path, options) => {
+    if (!path) {
+      return;
+    }
+
+    navigate(path, options);
+    setCurrentPath(path);
+  }, [navigate]);
+
   useEffect(() => {
     function handleStorage() {
       setIsAuthenticated(Boolean(localStorage.getItem("token")));
@@ -178,6 +189,19 @@ export default function App() {
 
     window.addEventListener("storage", handleStorage);
     return () => window.removeEventListener("storage", handleStorage);
+  }, []);
+
+  useEffect(() => {
+    const syncPathFromBrowser = () => {
+      if (typeof window === "undefined") {
+        return;
+      }
+
+      setCurrentPath(window.location.pathname);
+    };
+
+    window.addEventListener("popstate", syncPathFromBrowser);
+    return () => window.removeEventListener("popstate", syncPathFromBrowser);
   }, []);
 
   useEffect(() => {
@@ -231,7 +255,7 @@ export default function App() {
       return;
     }
 
-    const sectionFromPath = resolveSectionFromPath(location.pathname);
+    const sectionFromPath = resolveSectionFromPath(currentPath);
     if (sectionFromPath !== activeSection) {
       if (sectionFromPath === "Perfil") {
         openOwnProfile();
@@ -239,7 +263,7 @@ export default function App() {
         setActiveSection(sectionFromPath);
       }
     }
-  }, [activeSection, isAuthenticated, location.pathname, openOwnProfile]);
+  }, [activeSection, currentPath, isAuthenticated, openOwnProfile]);
 
   const handleLogout = () => {
     setIsAuthenticated(false);
@@ -263,8 +287,8 @@ export default function App() {
     openOwnProfile();
     setComposerReturnInfo(null);
     setComposerForumContext(null);
-    navigate(getPathFromSection("Perfil", { profileHandle: CURRENT_PROFILE_HANDLE }));
-  }, [navigate, openOwnProfile]);
+    navigateToPath(getPathFromSection("Perfil", { profileHandle: CURRENT_PROFILE_HANDLE }));
+  }, [navigateToPath, openOwnProfile]);
 
   const handleOpenProfile = useCallback(
     (profile, options = {}) => {
@@ -277,9 +301,9 @@ export default function App() {
         profile.handle,
         profile.id ?? CURRENT_PROFILE_HANDLE
       );
-      navigate(getPathFromSection("Perfil", { profileHandle: normalizedHandle }));
+      navigateToPath(getPathFromSection("Perfil", { profileHandle: normalizedHandle }));
     },
-    [navigate, openProfile]
+    [navigateToPath, openProfile]
   );
 
   const handleCloseProfile = useCallback(() => {
@@ -291,27 +315,27 @@ export default function App() {
 
     if (returnViewId?.startsWith("profile:")) {
       const profileHandle = returnHandle ?? returnViewId.replace("profile:", "");
-      navigate(getPathFromSection("Perfil", { profileHandle }));
+      navigateToPath(getPathFromSection("Perfil", { profileHandle }));
       return;
     }
 
     if (returnViewId?.startsWith("trend-")) {
-      navigate(getPathFromSection("Explorar", { trendId: returnViewId.replace("trend-", "") }));
+      navigateToPath(getPathFromSection("Explorar", { trendId: returnViewId.replace("trend-", "") }));
       return;
     }
 
     if (returnViewId === "explore" || returnViewId === "explore-search") {
-      navigate(getPathFromSection("Explorar"));
+      navigateToPath(getPathFromSection("Explorar"));
       return;
     }
 
     if (returnSection) {
-      navigate(getPathFromSection(returnSection));
+      navigateToPath(getPathFromSection(returnSection));
       return;
     }
 
-    navigate(getPathFromSection("Inicio"));
-  }, [closeProfile, navigate, profileReturnInfo]);
+    navigateToPath(getPathFromSection("Inicio"));
+  }, [closeProfile, navigateToPath, profileReturnInfo]);
 
   const handleNavigateSection = useCallback(
     (destinationInput, options = {}) => {
@@ -337,14 +361,14 @@ export default function App() {
         });
       }
 
-      navigate(getPathFromSection(section));
+      navigateToPath(getPathFromSection(section));
       setActiveSection(section);
       setActiveTrendId(null);
       setComposerReturnInfo(null);
       setComposerForumContext(null);
       resetProfileNavigation();
     },
-    [handleOpenOwnProfile, navigate, rememberViewState, resetProfileNavigation]
+    [handleOpenOwnProfile, navigateToPath, rememberViewState, resetProfileNavigation]
   );
 
   const handleRequestAddNews = useCallback(
@@ -459,7 +483,7 @@ export default function App() {
 
       if (section === "Explorar") {
         setActiveTrendId(trendId ?? null);
-        navigate(getPathFromSection("Explorar", { trendId }));
+        navigateToPath(getPathFromSection("Explorar", { trendId }));
         setActiveSection("Explorar");
         if (searchQuery != null) {
           setPendingSearchQuery(searchQuery);
@@ -468,14 +492,14 @@ export default function App() {
       }
 
       if (section) {
-        navigate(getPathFromSection(section));
+        navigateToPath(getPathFromSection(section));
         setActiveSection(section);
       } else {
-        navigate(getPathFromSection("Inicio"));
+        navigateToPath(getPathFromSection("Inicio"));
         setActiveSection("Inicio");
       }
     },
-    [composerReturnInfo, handleOpenProfile, navigate, resetProfileNavigation, setActiveSection, setActiveTrendId, setPendingSearchQuery]
+    [composerReturnInfo, handleOpenProfile, navigateToPath, resetProfileNavigation, setActiveSection, setActiveTrendId, setPendingSearchQuery]
   );
 
   const handleOpenTrend = useCallback(
@@ -483,15 +507,15 @@ export default function App() {
       if (stateSnapshot) {
         rememberViewState("explore", stateSnapshot);
       }
-      navigate(getPathFromSection("Explorar", { trendId }));
+      navigateToPath(getPathFromSection("Explorar", { trendId }));
       setActiveSection("Explorar");
       setActiveTrendId(trendId);
     },
-    [navigate, rememberViewState]
+    [navigateToPath, rememberViewState]
   );
 
   const handleCloseTrend = () => {
-    navigate(getPathFromSection("Explorar"));
+    navigateToPath(getPathFromSection("Explorar"));
     setActiveTrendId(null);
   };
 
@@ -555,13 +579,13 @@ export default function App() {
       }
 
       setPendingSearchQuery(normalizedQuery);
-      navigate(getPathFromSection("Explorar"));
+      navigateToPath(getPathFromSection("Explorar"));
       setActiveSection("Explorar");
       setPendingComposer(false);
       setActiveTrendId(null);
       resetProfileNavigation();
     },
-    [navigate, rememberViewState, activeSection, activeProfileHandle, resetProfileNavigation]
+    [navigateToPath, rememberViewState, activeSection, activeProfileHandle, resetProfileNavigation]
   );
 
   const handlePrefillExploreSearch = useCallback(
@@ -610,13 +634,13 @@ export default function App() {
 
       setPendingExploreSearchInput(normalizedQuery);
       setPendingSearchQuery(null);
-      navigate(getPathFromSection("Explorar"));
+      navigateToPath(getPathFromSection("Explorar"));
       setActiveSection("Explorar");
       setPendingComposer(false);
       setActiveTrendId(null);
       resetProfileNavigation();
     },
-    [navigate, rememberViewState, activeSection, activeProfileHandle, resetProfileNavigation]
+    [navigateToPath, rememberViewState, activeSection, activeProfileHandle, resetProfileNavigation]
   );
 
   // Handler estable que marca como atendida la consulta reenviada desde otros
@@ -646,13 +670,13 @@ export default function App() {
     }
 
     if (section) {
-      navigate(getPathFromSection(section));
+      navigateToPath(getPathFromSection(section));
       setActiveSection(section);
     } else {
-      navigate(getPathFromSection("Inicio"));
+      navigateToPath(getPathFromSection("Inicio"));
       setActiveSection("Inicio");
     }
-  }, [handleOpenProfile, navigate, searchReturnInfo]);
+  }, [handleOpenProfile, navigateToPath, searchReturnInfo]);
 
   useEffect(() => {
     if (activeSection !== "Explorar" && searchReturnInfo) {
@@ -799,7 +823,8 @@ export default function App() {
       <LoginPage
         onLogin={() => {
           setIsAuthenticated(true);
-          navigate(SECTION_PATHS.Inicio);
+          const restoredPath = resolveRouteFromPath(currentPath).path;
+          navigateToPath(restoredPath ?? SECTION_PATHS.Inicio);
         }}
       />
     );
