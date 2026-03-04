@@ -1,5 +1,5 @@
 import { createAppShellChildRoutes } from "../routes";
-import { APP_ROUTES } from "../navigation/routes.config";
+import { APP_ROUTES } from "../navigation/config/routes.config";
 
 describe("routes integration", () => {
   it("enlaza todas las rutas de APP_ROUTES en el árbol del AppShell", () => {

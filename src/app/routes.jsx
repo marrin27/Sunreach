@@ -15,7 +15,7 @@ import {
   APP_ROUTES,
   ROUTE_SECTION_IDS,
   SECTION_ROOT_PATH_BY_SECTION,
-} from "./navigation/routes.config";
+} from "./navigation/config/routes.config";
 
 const ROUTE_ELEMENT_BY_KEY = {
   home: (routeElements) => routeElements.home,
@@ -72,6 +72,10 @@ function buildRouteElements(routeContext) {
     rememberProfileState,
     rememberViewState,
   } = routeContext;
+
+  const isProfileRoute = routeInfo.routeKey.startsWith("profile:");
+  const resolvedProfileHandle =
+    routeInfo.params.handle ?? (isProfileRoute ? activeProfileHandle : null);
 
   return {
     home: (
@@ -181,7 +185,7 @@ function buildRouteElements(routeContext) {
       </ViewStateScopeProvider>
     ),
     perfil:
-      routeInfo.routeKey.startsWith("profile:") && activeProfileHandle ? (
+      isProfileRoute && resolvedProfileHandle ? (
         <ViewStateScopeProvider
           value={{
             routeKey: routeInfo.routeKey,
@@ -193,7 +197,7 @@ function buildRouteElements(routeContext) {
           }}
         >
           <ProfilePage
-            profileHandle={activeProfileHandle}
+            profileHandle={resolvedProfileHandle}
             fallbackProfile={profileFallbackData}
             showProfileBackButton={Boolean(profileReturnInfo)}
           />

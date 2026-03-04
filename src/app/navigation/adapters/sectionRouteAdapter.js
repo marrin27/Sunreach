@@ -1,3 +1,4 @@
+/** Adapta pathnames a estado de ruta/sección y construye rutas por sección o detalle. */
 import { matchPath } from "react-router-dom";
 import {
   ROUTE_IDS,
@@ -5,12 +6,12 @@ import {
   ROUTE_REGISTRY_BY_ID,
   ROUTE_SECTION_IDS,
   SECTION_ROOT_PATH_BY_SECTION,
-} from "./routes.config";
-import { DETAIL_ROUTE_TYPES, parseDetailRoute } from "./detailRoutes.config";
+} from "../config/routes.config";
+import { DETAIL_ROUTE_TYPES, parseDetailRoute } from "../config/detailRoutes.config";
 import {
   CURRENT_PROFILE_HANDLE,
   normalizeProfileHandle,
-} from "../../shared/data/profiles";
+} from "../../../shared/data/profiles";
 
 export function normalizeAppPath(pathname) {
   return pathname === "/" ? "/home" : pathname;

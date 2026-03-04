@@ -1,5 +1,5 @@
 import { act, renderHook } from "@testing-library/react";
-import { useComposerReturnController } from "../useComposerReturnController";
+import { useComposerReturnController } from "../controllers/useComposerReturnController";
 
 describe("useComposerReturnController", () => {
   it("regresa al perfil al cerrar composer", () => {

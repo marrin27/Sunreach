@@ -1,4 +1,5 @@
-import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../shared/data/profiles";
+/** Registro central de rutas y metadatos de navegación para toda la app. */
+import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../../shared/data/profiles";
 
 export const ROUTE_SECTION_IDS = {
   HOME: "Inicio",

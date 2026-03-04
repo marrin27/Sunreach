@@ -1,3 +1,4 @@
+/** Helpers para construir y parsear rutas de detalle (post, perfil, foro, lista, trend). */
 import { matchPath } from "react-router-dom";
 
 const sanitizeSegment = (value) => {

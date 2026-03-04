@@ -1,3 +1,4 @@
+/** Controla la navegación de retorno al cerrar el compositor de publicaciones. */
 import { useCallback, useState } from "react";
 
 export function useComposerReturnController({

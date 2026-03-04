@@ -1,4 +1,4 @@
-import { buildNavigationIntent } from "../../app/navigation/intents";
+import { buildNavigationIntent } from "../../app/navigation/config/intents";
 
 const HOME_ORIGIN_VIEW = "home";
 const HOME_ORIGIN_SECTION = "Inicio";

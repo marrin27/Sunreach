@@ -41,7 +41,7 @@ No contiene lógica de navegación ni definición de rutas.
 
 ## Fuente única de verdad
 
-La fuente única de verdad para rutas de la app es `src/app/navigation/routeRegistry.js` mediante `ROUTE_REGISTRY`.
+La fuente única de verdad para rutas de la app es `src/app/navigation/config/routeRegistry.js` mediante `ROUTE_REGISTRY`.
 
 - `routes.jsx` construye las rutas hijas del `AppShell` iterando `APP_ROUTES` (`createAppShellChildRoutes`).
 - `sectionRouteAdapter.js` consume el registry para resolver `path -> sectionId` y construir rutas derivadas.
@@ -63,8 +63,15 @@ De esta forma, las páginas viven en `routes.jsx` y la composición compartida v
 
 `src/app/navigation/` mantiene los helpers usados por `App.jsx`:
 
-- `sectionRouteAdapter.js`: normalización de paths y mapeo sección <-> ruta.
-- `destinationAdapter.js`: conversión de destinos de sidebar a secciones internas.
-- `detailRoutes.config.js`: builders para rutas de detalle (`post`, `opinion`).
-- `useAppNavigationController.js`: lógica de navegación entre secciones y búsqueda.
-- `useComposerReturnController.js`: contexto de retorno del compositor y restauración de estado.
+- `adapters/sectionRouteAdapter.js`: normalización de paths y mapeo sección <-> ruta.
+- `adapters/destinationAdapter.js`: conversión de destinos de sidebar a secciones internas.
+- `config/detailRoutes.config.js`: builders y parser de rutas de detalle.
+- `controllers/useAppNavigationController.js`: lógica de navegación entre secciones y búsqueda.
+- `controllers/useComposerReturnController.js`: contexto de retorno del compositor y restauración de estado.
+- `hooks/useRouteStateBridge.js`: puente URL -> estado global (sección/trend/perfil).
+
+## Ejecutar tests de navegación
+
+- Todos los tests una vez: `npm test -- --watchAll=false`
+- Solo navegación/rutas: `npm test -- --watchAll=false src/app/navigation/__tests__ src/app/__tests__/routes.test.jsx src/app/__tests__/routes.integration.test.js`
+- Si quieres modo interactivo (watch): `npm test`

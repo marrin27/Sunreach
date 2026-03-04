@@ -1,5 +1,5 @@
 import { renderHook } from "@testing-library/react";
-import { useRouteStateBridge } from "../useRouteStateBridge";
+import { useRouteStateBridge } from "../hooks/useRouteStateBridge";
 
 describe("useRouteStateBridge", () => {
   it("sincroniza section/trend desde la URL autenticada", () => {

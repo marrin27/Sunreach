@@ -13,7 +13,7 @@ import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
 import { useHistorialController } from "./Historial.logic";
 import { HistoryTabs } from "./parts/HistoryTabs";
 import { HistoryPeoplePanel } from "./parts/HistoryPeoplePanel";
-import { NAVIGATION_DESTINATIONS } from "../../app/navigation/destinationAdapter";
+import { NAVIGATION_DESTINATIONS } from "../../app/navigation/adapters/destinationAdapter";
 
 export default function HistorialPage() {
   const {

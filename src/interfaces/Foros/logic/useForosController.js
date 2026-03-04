@@ -19,7 +19,7 @@ import useForosDerivedData from "./useForosDerivedData";
 import useForumEditorController from "./useForumEditorController";
 import useForosForumActions from "./useForosForumActions";
 import useForosPostActions from "./useForosPostActions";
-import { buildForumPath } from "../../../app/navigation/detailRoutes.config";
+import { buildForumPath } from "../../../app/navigation/config/detailRoutes.config";
 
 export function useForosController({
   onRememberState,

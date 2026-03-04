@@ -1,3 +1,4 @@
+/** Controlador principal de navegación global (secciones, trends y flujo de búsqueda). */
 import { useCallback, useEffect, useState } from "react";
 
 export function useAppNavigationController({
