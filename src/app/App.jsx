@@ -259,45 +259,93 @@ export default function App() {
     setComposerPresetPost(null);
   }, []);
 
-  const handleNavigateSection = (section, options = {}) => {
-    if (!section) {
-      return;
-    }
-
-    if (section === "Perfil") {
-      // Al acceder desde la barra lateral recuperamos siempre el perfil propio
-      // para impedir que se conserve otra cuenta abierta de visitas previas.
-      handleOpenOwnProfile();
-      setComposerReturnInfo(null);
-      setComposerForumContext(null);
-      navigate(SECTION_PATHS.Perfil);
-      return;
-    }
-
-    if (section === "Foros" && options?.initialActiveTab) {
-      rememberViewState("foros", {
-        ...defaultForosState,
-        activeTab: options.initialActiveTab,
-      });
-    }
-
-    const section = sectionFromDestination(destinationId);
-    if (!section) {
-      return;
-    }
-
-    navigate(getPathFromSection(section));
-    setActiveSection(section);
-    setActiveTrendId(null);
+  const handleOpenOwnProfile = useCallback(() => {
+    openOwnProfile();
     setComposerReturnInfo(null);
     setComposerForumContext(null);
-    resetProfileNavigation();
+    navigate(getPathFromSection("Perfil", { profileHandle: CURRENT_PROFILE_HANDLE }));
+  }, [navigate, openOwnProfile]);
 
-    const nextPath = SECTION_PATHS[section] ?? SECTION_PATHS.Inicio;
-    if (location.pathname !== nextPath) {
-      navigate(nextPath);
+  const handleOpenProfile = useCallback(
+    (profile, options = {}) => {
+      if (!profile) {
+        return;
+      }
+
+      openProfile(profile, options);
+      const normalizedHandle = normalizeProfileHandle(
+        profile.handle,
+        profile.id ?? CURRENT_PROFILE_HANDLE
+      );
+      navigate(getPathFromSection("Perfil", { profileHandle: normalizedHandle }));
+    },
+    [navigate, openProfile]
+  );
+
+  const handleCloseProfile = useCallback(() => {
+    const returnViewId = profileReturnInfo?.originViewId;
+    const returnSection = profileReturnInfo?.originSection;
+    const returnHandle = profileReturnInfo?.profileHandle;
+
+    closeProfile();
+
+    if (returnViewId?.startsWith("profile:")) {
+      const profileHandle = returnHandle ?? returnViewId.replace("profile:", "");
+      navigate(getPathFromSection("Perfil", { profileHandle }));
+      return;
     }
-  };
+
+    if (returnViewId?.startsWith("trend-")) {
+      navigate(getPathFromSection("Explorar", { trendId: returnViewId.replace("trend-", "") }));
+      return;
+    }
+
+    if (returnViewId === "explore" || returnViewId === "explore-search") {
+      navigate(getPathFromSection("Explorar"));
+      return;
+    }
+
+    if (returnSection) {
+      navigate(getPathFromSection(returnSection));
+      return;
+    }
+
+    navigate(getPathFromSection("Inicio"));
+  }, [closeProfile, navigate, profileReturnInfo]);
+
+  const handleNavigateSection = useCallback(
+    (destinationInput, options = {}) => {
+      const destinationId = resolveDestinationId(destinationInput);
+      if (!destinationId || destinationId === NAVIGATION_DESTINATIONS.MAS) {
+        return;
+      }
+
+      const section = sectionFromDestination(destinationId);
+      if (!section) {
+        return;
+      }
+
+      if (section === "Perfil") {
+        handleOpenOwnProfile();
+        return;
+      }
+
+      if (section === "Foros" && options?.initialActiveTab) {
+        rememberViewState("foros", {
+          ...defaultForosState,
+          activeTab: options.initialActiveTab,
+        });
+      }
+
+      navigate(getPathFromSection(section));
+      setActiveSection(section);
+      setActiveTrendId(null);
+      setComposerReturnInfo(null);
+      setComposerForumContext(null);
+      resetProfileNavigation();
+    },
+    [handleOpenOwnProfile, navigate, rememberViewState, resetProfileNavigation]
+  );
 
   const handleRequestAddNews = useCallback(
     (options = {}) => {
