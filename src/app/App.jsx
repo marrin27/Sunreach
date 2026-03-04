@@ -28,17 +28,6 @@ import {
   normalizeAppPath,
 } from "./navigation/sectionRouteAdapter";
 
-const SECTION_PATHS = {
-  Inicio: "/home",
-  Explorar: "/explorar",
-  Foros: "/foros",
-  Siguiendo: "/siguiendo",
-  Historial: "/historial",
-  Notificaciones: "/notificaciones",
-  Listas: "/listas",
-  Perfil: "/perfil",
-};
-
 const defaultHomeState = { scrollTop: 0, selectedPostId: null };
 const defaultExploreState = { activeTab: "para-ti", scrollTop: 0 };
 const defaultExploreSearchState = {
@@ -419,7 +408,7 @@ export default function App() {
         onLogin={() => {
           setIsAuthenticated(true);
           const restoredPath = getRouteStateFromPath(currentPath).path;
-          navigateToPath(restoredPath ?? SECTION_PATHS.Inicio);
+          navigateToPath(restoredPath ?? getPathFromSection("Inicio"));
         }}
       />
     );
