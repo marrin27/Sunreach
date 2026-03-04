@@ -1,0 +1,24 @@
+import { createAppShellChildRoutes } from "../routes";
+import { APP_ROUTES } from "../navigation/routes.config";
+
+describe("routes integration", () => {
+  it("enlaza todas las rutas de APP_ROUTES en el árbol del AppShell", () => {
+    const routeElements = {
+      home: "home",
+      explorar: "explorar",
+      trendDetail: "trendDetail",
+      foros: "foros",
+      siguiendo: "siguiendo",
+      historial: "historial",
+      notificaciones: "notificaciones",
+      listas: "listas",
+      perfil: "perfil",
+    };
+
+    const childRoutes = createAppShellChildRoutes(routeElements);
+
+    expect(childRoutes.map((route) => route.path)).toEqual(
+      APP_ROUTES.map((route) => route.path),
+    );
+  });
+});

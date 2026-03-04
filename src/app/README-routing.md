@@ -19,7 +19,7 @@ No contiene lógica de navegación ni definición de rutas.
 
 ## Árbol de rutas
 
-`src/app/routes.jsx` centraliza todas las rutas con `useRoutes`:
+`src/app/routes.jsx` centraliza todas las rutas con `useRoutes` y genera las rutas hijas desde `APP_ROUTES`:
 
 - Redirección raíz: `/ -> /home`
 - Sección shell con rutas hijas:
@@ -38,6 +38,14 @@ No contiene lógica de navegación ni definición de rutas.
   - `/post/:postId`
   - `/opinion/:opinionId`
 - Fallback global: `* -> NotFoundPage` (con enlace de retorno a `/home`)
+
+## Fuente única de verdad
+
+La fuente única de verdad para rutas de la app es `src/app/navigation/routes.config.js` mediante `APP_ROUTES`.
+
+- `routes.jsx` construye las rutas hijas del `AppShell` iterando `APP_ROUTES` (`createAppShellChildRoutes`).
+- `sectionRouteAdapter.js` también consume `APP_ROUTES` para resolver `path -> sectionId`.
+- `SECTION_PATHS` se mantiene para navegación por sección (sidebar y redirección raíz), pero sus paths base deben existir también en `APP_ROUTES` (`isSectionRoot: true`).
 
 ## AppShell y composición persistente
 

@@ -11,8 +11,40 @@ import TrendDetailPage from "../interfaces/Explore/TrendDetail";
 import NotFoundPage from "../interfaces/NotFound";
 import { ViewStateScopeProvider } from "../shared/contexts/ViewStateScopeContext";
 import AppShell from "./AppShell";
-import { DETAIL_ROUTE_PATTERNS } from "./navigation/detailRoutes.config";
-import { SECTION_PATHS, ROUTE_SECTION_IDS } from "./navigation/routes.config";
+import { APP_ROUTES, SECTION_PATHS, ROUTE_SECTION_IDS } from "./navigation/routes.config";
+
+const ROUTE_ELEMENT_BY_KEY = {
+  home: (routeElements) => routeElements.home,
+  explorar: (routeElements) => routeElements.explorar,
+  trendDetail: (routeElements) => routeElements.trendDetail,
+  foros: (routeElements) => routeElements.foros,
+  siguiendo: (routeElements) => routeElements.siguiendo,
+  historial: (routeElements) => routeElements.historial,
+  notificaciones: (routeElements) => routeElements.notificaciones,
+  listas: (routeElements) => routeElements.listas,
+  perfil: (routeElements) => routeElements.perfil,
+};
+
+export function createAppShellChildRoutes(routeElements) {
+  return APP_ROUTES.map((route) => {
+    const resolveElement = ROUTE_ELEMENT_BY_KEY[route.elementKey];
+
+    if (!resolveElement) {
+      throw new Error(`Route ${route.path} is missing an elementKey mapping.`);
+    }
+
+    const element = resolveElement(routeElements);
+
+    if (!element) {
+      throw new Error(`Route ${route.path} resolved to an empty route element.`);
+    }
+
+    return {
+      path: route.path,
+      element,
+    };
+  });
+}
 
 function buildRouteElements(routeContext) {
   const {
@@ -181,19 +213,7 @@ export function AppRoutes({ shellProps, routeContext }) {
         />
       ),
       children: [
-        { path: SECTION_PATHS[ROUTE_SECTION_IDS.HOME], element: routeElements.home },
-        { path: SECTION_PATHS[ROUTE_SECTION_IDS.EXPLORAR], element: routeElements.explorar },
-        { path: DETAIL_ROUTE_PATTERNS.TREND, element: routeElements.trendDetail },
-        { path: SECTION_PATHS[ROUTE_SECTION_IDS.FOROS], element: routeElements.foros },
-        { path: DETAIL_ROUTE_PATTERNS.FORUM, element: routeElements.foros },
-        { path: SECTION_PATHS[ROUTE_SECTION_IDS.SIGUIENDO], element: routeElements.siguiendo },
-        { path: SECTION_PATHS[ROUTE_SECTION_IDS.HISTORIAL], element: routeElements.historial },
-        { path: SECTION_PATHS[ROUTE_SECTION_IDS.NOTIFICACIONES], element: routeElements.notificaciones },
-        { path: SECTION_PATHS[ROUTE_SECTION_IDS.LISTAS], element: routeElements.listas },
-        { path: DETAIL_ROUTE_PATTERNS.LIST, element: routeElements.listas },
-        { path: DETAIL_ROUTE_PATTERNS.PROFILE, element: routeElements.perfil },
-        { path: DETAIL_ROUTE_PATTERNS.POST, element: routeElements.home },
-        { path: DETAIL_ROUTE_PATTERNS.OPINION, element: routeElements.foros },
+        ...createAppShellChildRoutes(routeElements),
         { path: "*", element: routeElements.notFound },
       ],
     },

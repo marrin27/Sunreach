@@ -1,7 +1,5 @@
-import {
-  ROUTE_SECTION_IDS,
-  SECTION_PATHS,
-} from "./routes.config";
+import { matchPath } from "react-router-dom";
+import { APP_ROUTES, ROUTE_SECTION_IDS, SECTION_PATHS } from "./routes.config";
 import {
   buildProfilePath,
   buildTrendPath,
@@ -16,16 +14,23 @@ export function normalizeAppPath(pathname) {
   return pathname === "/" ? "/home" : pathname;
 }
 
+const SECTION_ROOT_ROUTES = APP_ROUTES.filter((route) => route.isSectionRoot);
+
+const ROUTE_KEY_BY_SECTION = SECTION_ROOT_ROUTES.reduce((acc, route) => {
+  if (route.routeKey) {
+    acc[route.sectionId] = route.routeKey;
+  }
+  return acc;
+}, {});
+
 export function getSectionFromPath(pathname) {
   const normalizedPath = normalizeAppPath(pathname);
 
-  if (normalizedPath.startsWith("/explorar")) return ROUTE_SECTION_IDS.EXPLORAR;
-  if (normalizedPath.startsWith("/foros")) return ROUTE_SECTION_IDS.FOROS;
-  if (normalizedPath.startsWith("/siguiendo")) return ROUTE_SECTION_IDS.SIGUIENDO;
-  if (normalizedPath.startsWith("/historial")) return ROUTE_SECTION_IDS.HISTORIAL;
-  if (normalizedPath.startsWith("/notificaciones")) return ROUTE_SECTION_IDS.NOTIFICACIONES;
-  if (normalizedPath.startsWith("/listas")) return ROUTE_SECTION_IDS.LISTAS;
-  if (normalizedPath.startsWith("/perfil")) return ROUTE_SECTION_IDS.PERFIL;
+  for (const route of APP_ROUTES) {
+    if (matchPath({ path: route.path, end: false }, normalizedPath)) {
+      return route.sectionId;
+    }
+  }
 
   return ROUTE_SECTION_IDS.HOME;
 }
@@ -96,19 +101,9 @@ export function getRouteStateFromPath(pathname) {
 
   const sectionId = getSectionFromPath(normalizedPath);
 
-  const routeKeyBySection = {
-    [ROUTE_SECTION_IDS.HOME]: "home",
-    [ROUTE_SECTION_IDS.EXPLORAR]: "explore",
-    [ROUTE_SECTION_IDS.FOROS]: "foros",
-    [ROUTE_SECTION_IDS.SIGUIENDO]: "following",
-    [ROUTE_SECTION_IDS.HISTORIAL]: "history",
-    [ROUTE_SECTION_IDS.NOTIFICACIONES]: "notifications",
-    [ROUTE_SECTION_IDS.LISTAS]: "lists",
-  };
-
   return {
     sectionId,
-    routeKey: routeKeyBySection[sectionId] ?? "home",
+    routeKey: ROUTE_KEY_BY_SECTION[sectionId] ?? "home",
     params: {},
     path: normalizedPath,
   };
