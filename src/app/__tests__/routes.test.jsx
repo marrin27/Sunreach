@@ -25,9 +25,9 @@ jest.mock("../AppShell", () => {
 
 function createRouteContext() {
   return {
-    routeInfo: { routeKey: "not-found", params: {} },
+    routeInfo: { routeKey: "profile:@alicia", params: { handle: "@alicia", tab: "posts" } },
     homeScopeValue: { routeKey: "home", initialScrollTop: 0, initialSelectedPostId: null },
-    activeProfileHandle: null,
+    activeProfileHandle: "@alicia",
     profileFallbackData: null,
     profileReturnInfo: null,
     exploreViewState: { activeTab: "para-ti", scrollTop: 0 },
@@ -82,7 +82,7 @@ function createShellProps() {
 }
 
 describe("AppRoutes", () => {
-  it("renderiza NotFound y permite volver a home desde una ruta inexistente", () => {
+  it("renderiza NotFoundPage para wildcard", () => {
     render(
       <MemoryRouter initialEntries={["/foo/bar"]}>
         <AppRoutes shellProps={createShellProps()} routeContext={createRouteContext()} />
@@ -90,6 +90,14 @@ describe("AppRoutes", () => {
     );
 
     expect(screen.getByRole("heading", { name: notFoundContent.title })).toBeInTheDocument();
+  });
+
+  it("permite volver a /home desde NotFoundPage", async () => {
+    render(
+      <MemoryRouter initialEntries={["/foo/bar"]}>
+        <AppRoutes shellProps={createShellProps()} routeContext={createRouteContext()} />
+      </MemoryRouter>
+    );
 
     const homeLink = screen.getByRole("link", { name: notFoundContent.homeLabel });
     expect(homeLink).toHaveAttribute("href", "/home");
@@ -97,5 +105,15 @@ describe("AppRoutes", () => {
     userEvent.click(homeLink);
 
     expect(screen.getByTestId("home-view")).toBeInTheDocument();
+  });
+
+  it("resuelve una ruta de detalle al componente esperado", () => {
+    render(
+      <MemoryRouter initialEntries={["/explorar/trend/trend-99"]}>
+        <AppRoutes shellProps={createShellProps()} routeContext={createRouteContext()} />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText("Trend detail view")).toBeInTheDocument();
   });
 });
