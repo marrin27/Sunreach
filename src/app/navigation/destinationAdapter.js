@@ -1,35 +1,60 @@
 import { ROUTE_REGISTRY } from "./routes.config";
 
-export const NAVIGATION_DESTINATIONS = {
-  HOME: "home",
-  EXPLORAR: "explore",
-  FOROS: "foros",
-  SIGUIENDO: "following",
-  HISTORIAL: "history",
-  NOTIFICACIONES: "notifications",
-  LISTAS: "lists",
-  PERFIL: "profile",
-  MAS: "more",
-};
+const ROUTE_DESTINATION_ENTRIES = ROUTE_REGISTRY.filter((route) => route.uiDestination).map((route) => ({
+  id: route.uiDestination,
+  sectionId: route.sectionId,
+  aliases: [route.uiDestination, route.sectionId],
+}));
 
-const SECTION_DESTINATIONS = ROUTE_REGISTRY.reduce((acc, route) => {
-  if (route.uiDestination) {
-    acc[route.sectionId] = route.uiDestination;
-  }
-  return acc;
-}, {});
-
-const LABEL_TO_DESTINATION_ID = {
-  ...Object.fromEntries(Object.entries(SECTION_DESTINATIONS).map(([sectionId, destinationId]) => [sectionId, destinationId])),
-  "Más": NAVIGATION_DESTINATIONS.MAS,
-};
-
-const DESTINATION_TO_ROUTE_SECTION = Object.entries(SECTION_DESTINATIONS).reduce(
-  (acc, [sectionId, destinationId]) => {
-    acc[destinationId] = sectionId;
-    return acc;
+const STATIC_DESTINATION_ENTRIES = [
+  {
+    id: "more",
+    sectionId: null,
+    aliases: ["more", "Más"],
+    navigationMeta: {
+      isStandalone: true,
+    },
   },
-  {},
+];
+
+export const DESTINATION_ENTRIES = [...ROUTE_DESTINATION_ENTRIES, ...STATIC_DESTINATION_ENTRIES];
+
+function buildDestinationIndex(entries) {
+  const destinationById = {};
+  const destinationIdByAlias = {};
+
+  entries.forEach((entry) => {
+    const { id, aliases = [] } = entry;
+
+    if (destinationById[id]) {
+      throw new Error(`[destinationAdapter] Duplicate destination id: ${id}`);
+    }
+
+    destinationById[id] = entry;
+
+    aliases.forEach((alias) => {
+      if (destinationIdByAlias[alias]) {
+        throw new Error(`[destinationAdapter] Duplicate destination alias: ${alias}`);
+      }
+
+      destinationIdByAlias[alias] = id;
+    });
+  });
+
+  return {
+    destinationById,
+    destinationIdByAlias,
+  };
+}
+
+const { destinationById: DESTINATION_BY_ID, destinationIdByAlias: DESTINATION_ID_BY_ALIAS } =
+  buildDestinationIndex(DESTINATION_ENTRIES);
+
+export const NAVIGATION_DESTINATIONS = Object.freeze(
+  DESTINATION_ENTRIES.reduce((acc, entry) => {
+    acc[entry.id.toUpperCase()] = entry.id;
+    return acc;
+  }, {}),
 );
 
 export function resolveDestinationId(destinationInput) {
@@ -42,11 +67,11 @@ export function resolveDestinationId(destinationInput) {
     return null;
   }
 
-  if (DESTINATION_TO_ROUTE_SECTION[normalizedInput]) {
+  if (DESTINATION_BY_ID[normalizedInput]) {
     return normalizedInput;
   }
 
-  return LABEL_TO_DESTINATION_ID[normalizedInput] ?? null;
+  return DESTINATION_ID_BY_ALIAS[normalizedInput] ?? null;
 }
 
 export function sectionFromDestination(destinationInput) {
@@ -55,5 +80,5 @@ export function sectionFromDestination(destinationInput) {
     return null;
   }
 
-  return DESTINATION_TO_ROUTE_SECTION[destinationId] ?? null;
+  return DESTINATION_BY_ID[destinationId]?.sectionId ?? null;
 }
