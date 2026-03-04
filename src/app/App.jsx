@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import HomePage from "../interfaces/Home";
 import ExplorePage from "../interfaces/Explore";
 import SiguiendoPage from "../interfaces/Siguiendo";
@@ -26,6 +27,29 @@ import {
 } from "../shared/data/profiles";
 
 // Estados iniciales con los que se recuperan las vistas cuando aún no tienen historial.
+
+const SECTION_PATHS = {
+  Inicio: "/home",
+  Explorar: "/explorar",
+  Foros: "/foros",
+  Siguiendo: "/siguiendo",
+  Historial: "/historial",
+  Notificaciones: "/notificaciones",
+  Listas: "/listas",
+  Perfil: "/perfil",
+};
+
+const resolveSectionFromPath = (pathname = "/") => {
+  if (pathname.startsWith("/explorar")) return "Explorar";
+  if (pathname.startsWith("/foros")) return "Foros";
+  if (pathname.startsWith("/siguiendo")) return "Siguiendo";
+  if (pathname.startsWith("/historial")) return "Historial";
+  if (pathname.startsWith("/notificaciones")) return "Notificaciones";
+  if (pathname.startsWith("/listas")) return "Listas";
+  if (pathname.startsWith("/perfil")) return "Perfil";
+  return "Inicio";
+};
+
 const defaultHomeState = { scrollTop: 0, selectedPostId: null };
 const defaultExploreState = { activeTab: "para-ti", scrollTop: 0 };
 const defaultExploreSearchState = {
@@ -105,7 +129,9 @@ export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(() =>
     Boolean(typeof window !== "undefined" && localStorage.getItem("token"))
   );
-  const [activeSection, setActiveSection] = useState("Inicio");
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [activeSection, setActiveSection] = useState(() => resolveSectionFromPath(typeof window !== "undefined" ? window.location.pathname : "/home"));
   const [pendingComposer, setPendingComposer] = useState(false);
   const [composerPresetPost, setComposerPresetPost] = useState(null);
   // Identificador de la tendencia que se mostrará en la interfaz dedicada.
@@ -170,6 +196,21 @@ export default function App() {
     }
   }, [activeSection, activeTrendId]);
 
+  useEffect(() => {
+    if (!isAuthenticated) {
+      return;
+    }
+
+    const sectionFromPath = resolveSectionFromPath(location.pathname);
+    if (sectionFromPath !== activeSection) {
+      if (sectionFromPath === "Perfil") {
+        openOwnProfile();
+      } else {
+        setActiveSection(sectionFromPath);
+      }
+    }
+  }, [activeSection, isAuthenticated, location.pathname, openOwnProfile]);
+
   const handleLogout = () => {
     setIsAuthenticated(false);
     setActiveSection("Inicio");
@@ -188,29 +229,38 @@ export default function App() {
     setComposerPresetPost(null);
   }, []);
 
-  const handleNavigateSection = (section, options = {}) => {
-    if (section === "Perfil") {
+  const handleNavigateSection = (targetSection, options = {}) => {
+    if (!targetSection) {
+      return;
+    }
+
+    if (targetSection === "Perfil") {
       // Al acceder desde la barra lateral recuperamos siempre el perfil propio
       // para impedir que se conserve otra cuenta abierta de visitas previas.
       openOwnProfile();
       setComposerReturnInfo(null);
       setComposerForumContext(null);
+      navigate(SECTION_PATHS.Perfil);
       return;
     }
 
-
-    if (section === "Foros" && options?.initialActiveTab) {
+    if (targetSection === "Foros" && options?.initialActiveTab) {
       rememberViewState("foros", {
         ...defaultForosState,
         activeTab: options.initialActiveTab,
       });
     }
 
-    setActiveSection(section);
+    setActiveSection(targetSection);
     setActiveTrendId(null);
     setComposerReturnInfo(null);
     setComposerForumContext(null);
     resetProfileNavigation();
+
+    const nextPath = SECTION_PATHS[targetSection] ?? SECTION_PATHS.Inicio;
+    if (location.pathname !== nextPath) {
+      navigate(nextPath);
+    }
   };
 
   const handleRequestAddNews = useCallback(
@@ -654,6 +704,7 @@ export default function App() {
       <LoginPage
         onLogin={() => {
           setIsAuthenticated(true);
+          navigate(SECTION_PATHS.Inicio);
         }}
       />
     );
