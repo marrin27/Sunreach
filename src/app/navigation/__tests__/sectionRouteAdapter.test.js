@@ -1,27 +1,89 @@
-import { getPathFromSection, getRouteStateFromPath, normalizeAppPath } from "../sectionRouteAdapter";
-import { ROUTE_SECTION_IDS } from "../routes.config";
+import {
+  getPathFromSection,
+  getRouteStateFromPath,
+  normalizeAppPath,
+} from "../sectionRouteAdapter";
+import { ROUTE_KEY_BY_SECTION, ROUTE_SECTION_IDS } from "../routes.config";
 
 describe("sectionRouteAdapter", () => {
   it("normaliza la raíz hacia /home", () => {
     expect(normalizeAppPath("/")).toBe("/home");
   });
 
-  it("resuelve estado de ruta para detalle de trend", () => {
-    const routeState = getRouteStateFromPath("/explorar/trend/trend-99");
+  it("resuelve rutas base por sección", () => {
+    expect(getRouteStateFromPath("/foros")).toEqual({
+      sectionId: ROUTE_SECTION_IDS.FOROS,
+      routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.FOROS],
+      params: {},
+      path: "/foros",
+    });
 
-    expect(routeState.sectionId).toBe(ROUTE_SECTION_IDS.EXPLORAR);
-    expect(routeState.routeKey).toBe("trend-trend-99");
-    expect(routeState.params).toEqual({ trendId: "trend-99" });
-    expect(routeState.path).toBe("/explorar/trend/trend-99");
+    expect(getRouteStateFromPath("/listas")).toEqual({
+      sectionId: ROUTE_SECTION_IDS.LISTAS,
+      routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.LISTAS],
+      params: {},
+      path: "/listas",
+    });
+
+    expect(getRouteStateFromPath("/notificaciones")).toEqual({
+      sectionId: ROUTE_SECTION_IDS.NOTIFICACIONES,
+      routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.NOTIFICACIONES],
+      params: {},
+      path: "/notificaciones",
+    });
   });
 
-  it("resuelve perfil y tab desde la URL", () => {
-    const routeState = getRouteStateFromPath("/perfil/@alicia/posts");
+  it("resuelve rutas de detalle soportadas", () => {
+    expect(getRouteStateFromPath("/explorar/trend/trend-99")).toEqual({
+      sectionId: ROUTE_SECTION_IDS.EXPLORAR,
+      routeKey: "trend-trend-99",
+      params: { trendId: "trend-99" },
+      path: "/explorar/trend/trend-99",
+    });
 
-    expect(routeState.sectionId).toBe(ROUTE_SECTION_IDS.PERFIL);
-    expect(routeState.routeKey).toBe("profile:@alicia");
-    expect(routeState.params).toEqual({ handle: "@alicia", tab: "posts" });
-    expect(routeState.path).toBe("/perfil/@alicia/posts");
+    expect(getRouteStateFromPath("/perfil/@alicia/posts")).toEqual({
+      sectionId: ROUTE_SECTION_IDS.PERFIL,
+      routeKey: "profile:@alicia",
+      params: { handle: "@alicia", tab: "posts" },
+      path: "/perfil/@alicia/posts",
+    });
+
+    expect(getRouteStateFromPath("/post/post-1")).toEqual({
+      sectionId: ROUTE_SECTION_IDS.HOME,
+      routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.HOME],
+      params: { postId: "post-1" },
+      path: "/post/post-1",
+    });
+
+    expect(getRouteStateFromPath("/opinion/opinion-1")).toEqual({
+      sectionId: ROUTE_SECTION_IDS.FOROS,
+      routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.FOROS],
+      params: { opinionId: "opinion-1" },
+      path: "/opinion/opinion-1",
+    });
+
+    expect(getRouteStateFromPath("/foros/forum-1")).toEqual({
+      sectionId: ROUTE_SECTION_IDS.FOROS,
+      routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.FOROS],
+      params: { forumId: "forum-1" },
+      path: "/foros/forum-1",
+    });
+
+    expect(getRouteStateFromPath("/listas/lista-1")).toEqual({
+      sectionId: ROUTE_SECTION_IDS.LISTAS,
+      routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.LISTAS],
+      params: { listId: "lista-1" },
+      path: "/listas/lista-1",
+    });
+  });
+
+  it("usa fallback para rutas desconocidas", () => {
+    expect(getRouteStateFromPath("/ruta-inexistente")).toEqual({
+      sectionId: ROUTE_SECTION_IDS.HOME,
+      routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.HOME],
+      params: {},
+      path: "/ruta-inexistente",
+    });
   });
 
   it("construye la ruta de perfil para handle y tab", () => {

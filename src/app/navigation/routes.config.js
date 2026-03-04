@@ -164,3 +164,12 @@ export const SECTION_PATHS = {
   [ROUTE_SECTION_IDS.HISTORIAL]: "/historial",
   [ROUTE_SECTION_IDS.EXPLORAR]: "/explorar",
 };
+
+const SECTION_ROOT_ROUTES = APP_ROUTES.filter((route) => route.isSectionRoot);
+
+export const ROUTE_KEY_BY_SECTION = SECTION_ROOT_ROUTES.reduce((acc, route) => {
+  if (route.routeKey) {
+    acc[route.sectionId] = route.routeKey;
+  }
+  return acc;
+}, {});
