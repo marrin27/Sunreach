@@ -1,4 +1,5 @@
-import { NAVIGATION_DESTINATIONS } from "./destinationAdapter";
+/** Define políticas de navegación e intent payloads usados entre vistas. */
+import { NAVIGATION_DESTINATIONS } from "../adapters/destinationAdapter";
 
 export const HOME_DESTINATION_POLICIES = {
   [NAVIGATION_DESTINATIONS.FOROS]: {

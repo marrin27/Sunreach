@@ -1,3 +1,4 @@
+/** Re-exporta configuración de rutas y expone APP_ROUTES listo para React Router. */
 import {
   ROUTE_IDS,
   ROUTE_KEY_BY_SECTION,

@@ -2,7 +2,7 @@ import { useContext } from "react";
 import { NAV_ITEMS } from "../../../shared/constants/navigation";
 import AppShellContext from "../../../shared/contexts/AppShellContext";
 import { useSidebarActions } from "../../../shared/contexts/SidebarActionsContext";
-import { resolveDestinationId } from "../../../app/navigation/destinationAdapter";
+import { resolveDestinationId } from "../../../app/navigation/adapters/destinationAdapter";
 import styles from "./NavigationSidebar.module.css";
 
 export function NavigationSidebar({

@@ -27,6 +27,7 @@ function createRouteContext() {
   return {
     routeInfo: { routeKey: "profile:@alicia", params: { handle: "@alicia", tab: "posts" } },
     homeScopeValue: { routeKey: "home", initialScrollTop: 0, initialSelectedPostId: null },
+    currentProfileHandle: "@yo",
     activeProfileHandle: "@alicia",
     profileFallbackData: null,
     profileReturnInfo: null,
@@ -107,6 +108,20 @@ describe("AppRoutes", () => {
     expect(screen.getByTestId("home-view")).toBeInTheDocument();
   });
 
+
+  it("no rompe al construir rutas si activeProfileHandle es null fuera de perfil", () => {
+    const routeContext = createRouteContext();
+    routeContext.routeInfo = { routeKey: "home", params: {} };
+    routeContext.activeProfileHandle = null;
+
+    render(
+      <MemoryRouter initialEntries={["/home"]}>
+        <AppRoutes shellProps={createShellProps()} routeContext={routeContext} />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByTestId("home-view")).toBeInTheDocument();
+  });
   it("resuelve una ruta de detalle al componente esperado", () => {
     render(
       <MemoryRouter initialEntries={["/explorar/trend/trend-99"]}>
