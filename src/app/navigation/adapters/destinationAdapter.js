@@ -1,11 +1,13 @@
 /** Traduce destinos de UI (sidebar/aliases) a secciones y destinos internos válidos. */
 import { ROUTE_REGISTRY } from "../config/routes.config";
 
-const ROUTE_DESTINATION_ENTRIES = ROUTE_REGISTRY.filter((route) => route.uiDestination).map((route) => ({
-  id: route.uiDestination,
-  sectionId: route.sectionId,
-  aliases: [route.uiDestination, route.sectionId],
-}));
+const ROUTE_DESTINATION_ENTRIES = ROUTE_REGISTRY
+  .filter((route) => route.uiDestination && route.isSectionRoot)
+  .map((route) => ({
+    id: route.uiDestination,
+    sectionId: route.sectionId,
+    aliases: [route.uiDestination, route.sectionId],
+  }));
 
 const STATIC_DESTINATION_ENTRIES = [
   {
