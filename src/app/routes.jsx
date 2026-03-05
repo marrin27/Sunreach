@@ -11,6 +11,7 @@ import TrendDetailPage from "../interfaces/Explore/TrendDetail";
 import LoginPage from "../interfaces/Login";
 import NotFoundPage from "../interfaces/NotFound";
 import { ViewStateScopeProvider } from "../shared/contexts/ViewStateScopeContext";
+import { getProfileByHandle } from "../shared/data/profiles";
 import AppShell from "./AppShell";
 import {
   APP_ROUTES,
@@ -106,6 +107,8 @@ function buildRouteElements(routeContext) {
 
   const resolvedProfileHandle =
     routeInfo.params.handle ?? activeProfileHandle ?? currentProfileHandle;
+  const hasKnownProfile =
+    !routeInfo.params.handle || Boolean(getProfileByHandle(resolvedProfileHandle));
 
   return {
     home: (
@@ -214,7 +217,7 @@ function buildRouteElements(routeContext) {
         <ListasPage />
       </ViewStateScopeProvider>
     ),
-    perfil: resolvedProfileHandle ? (
+    perfil: resolvedProfileHandle && hasKnownProfile ? (
         <ViewStateScopeProvider
           value={{
             routeKey: routeInfo.routeKey,
@@ -231,7 +234,9 @@ function buildRouteElements(routeContext) {
             showProfileBackButton={Boolean(profileReturnInfo)}
           />
         </ViewStateScopeProvider>
-      ) : null,
+      ) : (
+      <NotFoundPage />
+    ),
     notFound: <NotFoundPage />,
   };
 }
@@ -253,8 +258,6 @@ export function AppRoutes({ shellProps, routeContext, auth, locationPathname }) 
           shellProps={shellProps}
           routeContext={routeContext}
         />
-      ) : (
-        <Navigate to="/login" replace state={{ from: location }} />
       ),
       children: [
         { index: true, element: <Navigate to={fallbackPath} replace /> },
