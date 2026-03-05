@@ -20,6 +20,7 @@ export const ROUTE_IDS = {
   NOTIFICACIONES: "notificaciones",
   SIGUIENDO: "siguiendo",
   PERFIL: "perfil",
+  PERFIL_TAB: "perfilTab",
   EXPLORAR: "explorar",
   TREND_DETAIL: "trendDetail",
   FORUM_DETAIL: "forumDetail",
@@ -133,15 +134,15 @@ export const ROUTE_REGISTRY = [
   {
     routeId: ROUTE_IDS.PERFIL,
     sectionId: ROUTE_SECTION_IDS.PERFIL,
-    pathPattern: "/perfil/:handle/:tab?",
+    pathPattern: "/:handle",
     uiDestination: "profile",
     elementKey: "perfil",
     viewId: ({ handle }) => `profile:${normalizeProfileHandle(handle, CURRENT_PROFILE_HANDLE)}`,
     routeKeyResolver: ({ handle }) =>
       `profile:${normalizeProfileHandle(handle, CURRENT_PROFILE_HANDLE)}`,
-    builder: ({ handle = CURRENT_PROFILE_HANDLE, tab = null } = {}) => {
+    builder: ({ handle = CURRENT_PROFILE_HANDLE } = {}) => {
       const normalizedHandle = normalizeProfileHandle(handle, CURRENT_PROFILE_HANDLE);
-      return tab ? `/perfil/${normalizedHandle}/${tab}` : `/perfil/${normalizedHandle}`;
+      return `/${normalizedHandle}`;
     },
     createInitialScope: (viewState, params) => ({
       routeKey: `profile:${normalizeProfileHandle(params.handle, CURRENT_PROFILE_HANDLE)}`,
@@ -149,6 +150,27 @@ export const ROUTE_REGISTRY = [
       initialSelectedPostId: viewState.selectedPostId ?? null,
       initialSelectedOpinionId: viewState.selectedOpinionId ?? null,
       initialActiveTab: viewState.activeTab ?? "posts",
+    }),
+  },
+  {
+    routeId: ROUTE_IDS.PERFIL_TAB,
+    sectionId: ROUTE_SECTION_IDS.PERFIL,
+    pathPattern: "/:handle/tab/:tab",
+    uiDestination: "profile",
+    elementKey: "perfil",
+    viewId: ({ handle }) => `profile:${normalizeProfileHandle(handle, CURRENT_PROFILE_HANDLE)}`,
+    routeKeyResolver: ({ handle }) =>
+      `profile:${normalizeProfileHandle(handle, CURRENT_PROFILE_HANDLE)}`,
+    builder: ({ handle = CURRENT_PROFILE_HANDLE, tab = "posts" } = {}) => {
+      const normalizedHandle = normalizeProfileHandle(handle, CURRENT_PROFILE_HANDLE);
+      return `/${normalizedHandle}/tab/${tab}`;
+    },
+    createInitialScope: (viewState, params) => ({
+      routeKey: `profile:${normalizeProfileHandle(params.handle, CURRENT_PROFILE_HANDLE)}`,
+      initialScrollTop: viewState.scrollTop ?? 0,
+      initialSelectedPostId: viewState.selectedPostId ?? null,
+      initialSelectedOpinionId: viewState.selectedOpinionId ?? null,
+      initialActiveTab: params.tab ?? viewState.activeTab ?? "posts",
     }),
   },
   {

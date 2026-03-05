@@ -33,7 +33,6 @@ function resolveSectionRouteKey(sectionId) {
 
 const MATCH_PRIORITY_ROUTE_IDS = [
   ROUTE_IDS.TREND_DETAIL,
-  ROUTE_IDS.PERFIL,
   ROUTE_IDS.POST_DETAIL,
   ROUTE_IDS.OPINION_DETAIL,
   ROUTE_IDS.FORUM_DETAIL,
@@ -44,7 +43,9 @@ const MATCH_PRIORITY_ROUTE_ID_SET = new Set(MATCH_PRIORITY_ROUTE_IDS);
 
 const SECTION_MATCHERS = [
   ...MATCH_PRIORITY_ROUTE_IDS.map((routeId) => ROUTE_REGISTRY_BY_ID[routeId]).filter(Boolean),
-  ...ROUTE_REGISTRY.filter((route) => !MATCH_PRIORITY_ROUTE_ID_SET.has(route.routeId)),
+  ...ROUTE_REGISTRY.filter(
+    (route) => !MATCH_PRIORITY_ROUTE_ID_SET.has(route.routeId) && route.routeId !== ROUTE_IDS.PERFIL && route.routeId !== ROUTE_IDS.PERFIL_TAB
+  ),
 ].map((route) => ({
   sectionId: route.sectionId,
   pathPattern: route.pathPattern,
@@ -66,7 +67,10 @@ const DETAIL_ROUTE_CONFIG = {
     sectionId: ROUTE_SECTION_IDS.PERFIL,
     routeKey: ({ handle }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.PERFIL].routeKeyResolver({ handle }),
     params: ({ handle, tab }) => ({ handle, ...(tab ? { tab } : {}) }),
-    path: ({ handle, tab }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.PERFIL].builder({ handle, tab }),
+    path: ({ handle, tab }) =>
+      tab
+        ? ROUTE_REGISTRY_BY_ID[ROUTE_IDS.PERFIL_TAB].builder({ handle, tab })
+        : ROUTE_REGISTRY_BY_ID[ROUTE_IDS.PERFIL].builder({ handle }),
     transformParams: ({ handle, tab }) => ({
       handle: normalizeProfileHandle(handle, CURRENT_PROFILE_HANDLE),
       tab: tab ?? null,
@@ -100,6 +104,12 @@ const DETAIL_ROUTE_CONFIG = {
 
 export function getSectionFromPath(pathname) {
   const normalizedPath = normalizeAppPath(pathname);
+  const detailRoute = parseDetailRoute(normalizedPath);
+
+  if (detailRoute?.type) {
+    return DETAIL_ROUTE_CONFIG[detailRoute.type]?.sectionId ?? FALLBACK_SECTION_STATE.sectionId;
+  }
+
   for (const matcher of SECTION_MATCHERS) {
     if (matchPath({ path: matcher.pathPattern, end: false }, normalizedPath)) {
       return matcher.sectionId;
@@ -144,9 +154,16 @@ export function getRouteStateFromPath(pathname) {
 
 export function getPathFromSection(sectionId, options = {}) {
   if (sectionId === ROUTE_SECTION_IDS.PERFIL) {
+    const profileHandle = options.profileHandle ?? CURRENT_PROFILE_HANDLE;
+    if (options.profileTab) {
+      return ROUTE_REGISTRY_BY_ID[ROUTE_IDS.PERFIL_TAB].builder({
+        handle: profileHandle,
+        tab: options.profileTab,
+      });
+    }
+
     return ROUTE_REGISTRY_BY_ID[ROUTE_IDS.PERFIL].builder({
-      handle: options.profileHandle ?? CURRENT_PROFILE_HANDLE,
-      tab: options.profileTab ?? null,
+      handle: profileHandle,
     });
   }
 

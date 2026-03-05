@@ -72,6 +72,7 @@ export default function App() {
         ? window.location.pathname
         : location.pathname,
     isAuthenticated,
+    setActiveSection,
     setActiveTrendId,
     hydrateProfileRoute,
     resetProfileNavigation,
@@ -135,6 +136,7 @@ export default function App() {
     rememberViewState,
     navigateToPath,
     getPathFromSection,
+    setActiveSection,
     setActiveTrendId,
     setPendingSearchQuery,
     resetProfileNavigation,
@@ -146,6 +148,7 @@ export default function App() {
 
   const navigationController = useAppNavigationController({
     activeSection,
+    setActiveSection,
     setActiveTrendId,
     rememberViewState,
     resetProfileNavigation,
@@ -229,7 +232,7 @@ export default function App() {
 
   useEffect(() => {
     if (!isAuthenticated) {
-        composerController.resetComposerState();
+      composerController.resetComposerState();
       setActiveTrendId(null);
       setPendingSearchQuery(null);
       navigationController.clearSearchFlow();
@@ -239,9 +242,6 @@ export default function App() {
 
   return (
     <AppRoutes
-      isAuthenticated={isAuthenticated}
-      onLogin={handleLogin}
-      loginRedirectPath={resolveLoginRedirectPath()}
       shellProps={shellProps}
       auth={{
         isAuthenticated,

@@ -42,11 +42,11 @@ describe("sectionRouteAdapter", () => {
       path: "/explorar/trend/trend-99",
     });
 
-    expect(getRouteStateFromPath("/perfil/@alicia/posts")).toEqual({
+    expect(getRouteStateFromPath("/@alicia/tab/posts")).toEqual({
       sectionId: ROUTE_SECTION_IDS.PERFIL,
       routeKey: "profile:@alicia",
       params: { handle: "@alicia", tab: "posts" },
-      path: "/perfil/@alicia/posts",
+      path: "/@alicia/tab/posts",
     });
 
     expect(getRouteStateFromPath("/post/post-1")).toEqual({
@@ -79,7 +79,7 @@ describe("sectionRouteAdapter", () => {
   });
 
   it("resuelve secciones con matchPath real para rutas dinámicas", () => {
-    expect(getSectionFromPath("/perfil/@alicia/likes")).toBe(ROUTE_SECTION_IDS.PERFIL);
+    expect(getSectionFromPath("/@alicia/tab/likes")).toBe(ROUTE_SECTION_IDS.PERFIL);
     expect(getSectionFromPath("/explorar/trend/trend-99")).toBe(ROUTE_SECTION_IDS.EXPLORAR);
   });
 
@@ -98,7 +98,7 @@ describe("sectionRouteAdapter", () => {
       profileTab: "likes",
     });
 
-    expect(path).toBe("/perfil/@maria/likes");
+    expect(path).toBe("/@maria/tab/likes");
   });
 
   it("construye la ruta base de listas", () => {
