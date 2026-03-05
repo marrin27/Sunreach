@@ -15,6 +15,9 @@ export const DETAIL_ROUTE_PATTERNS = {
   PROFILE_TAB: "/:handle/tab/:tab",
   PROFILE_LEGACY: "/perfil/:handle/:tab?",
   TREND: "/explorar/trend/:trendId",
+  FOROS_TAB: "/foros/tab/:tab",
+  HISTORIAL_TAB: "/historial/tab/:tab",
+  NOTIFICACIONES_TAB: "/notificaciones/tab/:tab",
 };
 
 export const DETAIL_ROUTE_TYPES = {
@@ -24,6 +27,9 @@ export const DETAIL_ROUTE_TYPES = {
   LIST: "list",
   PROFILE: "profile",
   TREND: "trend",
+  FOROS: "foros",
+  HISTORIAL: "historial",
+  NOTIFICACIONES: "notificaciones",
 };
 
 export function resolveMockRouteId(rawId, fallback = null) {
@@ -64,7 +70,34 @@ export function buildTrendPath(trendId) {
   return `/explorar/trend/${sanitizeSegment(trendId)}`;
 }
 
+export function buildForosTabPath(tab) {
+  return `/foros/tab/${sanitizeSegment(tab)}`;
+}
+
+export function buildHistorialTabPath(tab) {
+  return `/historial/tab/${sanitizeSegment(tab)}`;
+}
+
+export function buildNotificacionesTabPath(tab) {
+  return `/notificaciones/tab/${sanitizeSegment(tab)}`;
+}
+
 const DETAIL_MATCHERS = [
+  {
+    type: DETAIL_ROUTE_TYPES.FOROS,
+    pattern: DETAIL_ROUTE_PATTERNS.FOROS_TAB,
+    paramsResolver: (params) => ({ tab: resolveMockRouteId(params.tab) }),
+  },
+  {
+    type: DETAIL_ROUTE_TYPES.HISTORIAL,
+    pattern: DETAIL_ROUTE_PATTERNS.HISTORIAL_TAB,
+    paramsResolver: (params) => ({ tab: resolveMockRouteId(params.tab) }),
+  },
+  {
+    type: DETAIL_ROUTE_TYPES.NOTIFICACIONES,
+    pattern: DETAIL_ROUTE_PATTERNS.NOTIFICACIONES_TAB,
+    paramsResolver: (params) => ({ tab: resolveMockRouteId(params.tab) }),
+  },
   {
     type: DETAIL_ROUTE_TYPES.POST,
     pattern: DETAIL_ROUTE_PATTERNS.POST,
