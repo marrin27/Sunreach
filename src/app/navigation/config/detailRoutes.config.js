@@ -9,6 +9,7 @@ const sanitizeSegment = (value) => {
 export const DETAIL_ROUTE_PATTERNS = {
   POST: "/post/:postId",
   OPINION: "/opinion/:opinionId",
+  NEWS: "/news/:newsId",
   FORUM: "/foros/:forumId",
   LIST: "/listas/:listId",
   PROFILE: "/:handle",
@@ -30,6 +31,7 @@ export const SECTION_TAB_ROUTE_PATTERNS = {
 export const DETAIL_ROUTE_TYPES = {
   POST: "post",
   OPINION: "opinion",
+  NEWS: "news",
   FORUM: "forum",
   LIST: "list",
   PROFILE: "profile",
@@ -52,6 +54,10 @@ export function buildPostPath(postId) {
 
 export function buildOpinionPath(opinionId) {
   return `/opinion/${sanitizeSegment(opinionId)}`;
+}
+
+export function buildNewsPath(newsId) {
+  return `/news/${sanitizeSegment(newsId)}`;
 }
 
 export function buildForumPath(forumId) {
@@ -114,6 +120,11 @@ const DETAIL_MATCHERS = [
     type: DETAIL_ROUTE_TYPES.OPINION,
     pattern: DETAIL_ROUTE_PATTERNS.OPINION,
     paramsResolver: (params) => ({ opinionId: resolveMockRouteId(params.opinionId) }),
+  },
+  {
+    type: DETAIL_ROUTE_TYPES.NEWS,
+    pattern: DETAIL_ROUTE_PATTERNS.NEWS,
+    paramsResolver: (params) => ({ newsId: resolveMockRouteId(params.newsId) }),
   },
   {
     type: DETAIL_ROUTE_TYPES.FORUM,

@@ -62,4 +62,18 @@ describe("useShellProps", () => {
       selectedNewsId: null,
     });
   });
+  it("navega al recurso de opinión al abrir detalle", () => {
+    const deps = createDeps();
+
+    const { result } = renderHook(() => useShellProps(deps));
+
+    result.current.interactionHandlers.openOpinionDetail({ id: "opinion-1" });
+
+    expect(deps.navigateToPath).toHaveBeenCalledWith("/opinion/opinion-1");
+    expect(deps.rememberViewState).toHaveBeenCalledWith("foros", {
+      selectedOpinionId: "opinion-1",
+      selectedNewsId: null,
+    });
+  });
+
 });

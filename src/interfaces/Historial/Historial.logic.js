@@ -11,7 +11,10 @@ import { usePostInteraction } from "../../shared/contexts/PostInteractionContext
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
 import { historyPeople, historyPosts } from "./Historial.data";
-import { buildHistorialTabPath } from "../../app/navigation/config/detailRoutes.config";
+import {
+  buildHistorialTabPath,
+  buildPostPath,
+} from "../../app/navigation/config/detailRoutes.config";
 
 export function useHistorialController() {
   const navigate = useNavigate();
@@ -206,8 +209,9 @@ export function useHistorialController() {
     }
 
     setSelectedPostId(post.id);
+    navigate(buildPostPath(post.id));
     setDetailConversationMode("comentarios");
-  }, []);
+  }, [navigate]);
 
   useEffect(() => {
     return registerInteractionHandlers({
@@ -224,6 +228,7 @@ export function useHistorialController() {
     }
 
     setSelectedPostId(post.id);
+    navigate(buildPostPath(post.id));
     setDetailConversationMode("discursion");
   };
 
@@ -245,6 +250,7 @@ export function useHistorialController() {
 
   const handleClosePostDetail = () => {
     setSelectedPostId(null);
+    navigate(buildHistorialTabPath(activeTab));
     setDetailConversationMode("comentarios");
   };
 

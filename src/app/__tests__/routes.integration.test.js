@@ -30,6 +30,7 @@ describe("routes integration", () => {
         "/foros/tab/:tab",
         "/historial/tab/:tab",
         "/notificaciones/tab/:tab",
+        "/news/:newsId",
       ]),
     );
   });

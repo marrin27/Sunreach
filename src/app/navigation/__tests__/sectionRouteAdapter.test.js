@@ -84,6 +84,13 @@ describe("sectionRouteAdapter", () => {
       path: "/opinion/opinion-1",
     });
 
+    expect(getRouteStateFromPath("/news/news-1")).toEqual({
+      sectionId: ROUTE_SECTION_IDS.FOROS,
+      routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.FOROS],
+      params: { newsId: "news-1" },
+      path: "/news/news-1",
+    });
+
     expect(getRouteStateFromPath("/foros/forum-1")).toEqual({
       sectionId: ROUTE_SECTION_IDS.FOROS,
       routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.FOROS],
@@ -144,6 +151,16 @@ describe("sectionRouteAdapter", () => {
     expect(getPathFromSection(ROUTE_SECTION_IDS.NOTIFICACIONES, { tab: "menciones" })).toBe(
       "/notificaciones/tab/menciones"
     );
+  });
+
+  it("permite volver a la URL de sección y restaurar recurso con historial", () => {
+    const resourcePath = "/post/post-77";
+    const resourceRoute = getRouteStateFromPath(resourcePath);
+    const sectionPath = getPathFromSection(resourceRoute.sectionId);
+
+    expect(sectionPath).toBe("/home");
+    expect(getRouteStateFromPath(sectionPath).params).toEqual({});
+    expect(getRouteStateFromPath(resourcePath).params).toEqual({ postId: "post-77" });
   });
 
   it("construye la ruta base de listas", () => {
