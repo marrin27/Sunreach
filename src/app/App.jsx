@@ -69,9 +69,6 @@ export default function App() {
   const { routeInfo, resolvedActiveSection } = useRouteStateBridge({
     pathname: location.pathname,
     isAuthenticated,
-    activeSection,
-    setActiveSection,
-    activeTrendId,
     setActiveTrendId,
     hydrateProfileRoute,
     resetProfileNavigation,
@@ -135,7 +132,6 @@ export default function App() {
     rememberViewState,
     navigateToPath,
     getPathFromSection,
-    setActiveSection,
     setActiveTrendId,
     setPendingSearchQuery,
     resetProfileNavigation,
@@ -147,8 +143,6 @@ export default function App() {
 
   const navigationController = useAppNavigationController({
     activeSection,
-    setActiveSection,
-    activeTrendId,
     setActiveTrendId,
     rememberViewState,
     resetProfileNavigation,
@@ -177,7 +171,6 @@ export default function App() {
 
   const handleLogout = useCallback(() => {
     setIsAuthenticated(false);
-    setActiveSection("Inicio");
     composerController.resetComposerState();
     setActiveTrendId(null);
     setPendingSearchQuery(null);
@@ -195,7 +188,7 @@ export default function App() {
   ]);
 
   const shellProps = useShellProps({
-    activeSection,
+    activeSection: resolvedActiveSection,
     resolvedActiveSection,
     activeTrendId,
     activeProfileHandle,
@@ -233,8 +226,7 @@ export default function App() {
 
   useEffect(() => {
     if (!isAuthenticated) {
-      setActiveSection("Inicio");
-      composerController.resetComposerState();
+        composerController.resetComposerState();
       setActiveTrendId(null);
       setPendingSearchQuery(null);
       navigationController.clearSearchFlow();

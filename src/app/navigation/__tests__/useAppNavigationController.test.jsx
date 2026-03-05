@@ -3,8 +3,6 @@ import { useAppNavigationController } from "../controllers/useAppNavigationContr
 
 const baseDeps = () => ({
   activeSection: "Inicio",
-  setActiveSection: jest.fn(),
-  activeTrendId: null,
   setActiveTrendId: jest.fn(),
   rememberViewState: jest.fn(),
   resetProfileNavigation: jest.fn(),
@@ -52,7 +50,6 @@ describe("useAppNavigationController", () => {
     });
 
     expect(deps.rememberViewState).toHaveBeenCalledWith("explore", { scrollTop: 100 });
-    expect(deps.setActiveSection).toHaveBeenCalledWith("Explorar");
     expect(deps.setActiveTrendId).toHaveBeenCalledWith("trend-1");
 
     act(() => {

@@ -8,7 +8,6 @@ export function useComposerReturnController({
   rememberViewState,
   navigateToPath,
   getPathFromSection,
-  setActiveSection,
   setActiveTrendId,
   setPendingSearchQuery,
   resetProfileNavigation,
@@ -138,14 +137,12 @@ export function useComposerReturnController({
         originSection: "Perfil",
         originProfileHandle: profileHandle,
       });
-      setActiveSection("Perfil");
       return;
     }
 
     if (section === "Explorar") {
       setActiveTrendId(trendId ?? null);
       navigateToPath(getPathFromSection("Explorar", { trendId }));
-      setActiveSection("Explorar");
       if (searchQuery != null) {
         setPendingSearchQuery(searchQuery);
       }
@@ -154,10 +151,8 @@ export function useComposerReturnController({
 
     if (section) {
       navigateToPath(getPathFromSection(section));
-      setActiveSection(section);
     } else {
       navigateToPath(getPathFromSection("Inicio"));
-      setActiveSection("Inicio");
     }
   }, [
     composerReturnInfo,
@@ -166,7 +161,6 @@ export function useComposerReturnController({
     handleOpenProfile,
     navigateToPath,
     resetProfileNavigation,
-    setActiveSection,
     setActiveTrendId,
     setPendingSearchQuery,
   ]);
