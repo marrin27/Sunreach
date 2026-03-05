@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 
 export function useAppNavigationController({
   activeSection,
-  setActiveSection,
+  setActiveSection = () => {},
   activeTrendId,
   setActiveTrendId,
   rememberViewState,

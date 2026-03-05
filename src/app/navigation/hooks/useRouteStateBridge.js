@@ -9,7 +9,7 @@ export function useRouteStateBridge({
   pathname,
   isAuthenticated,
   activeSection,
-  setActiveSection,
+  setActiveSection = () => {},
   activeTrendId,
   setActiveTrendId,
   hydrateProfileRoute,
