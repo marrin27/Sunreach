@@ -25,4 +25,11 @@ describe("detailRoutes.config media subroutes", () => {
       mediaId: "opinion-1-media-main",
     });
   });
+
+  it("evita colisiones: /post no se parsea como perfil y valida handles reales", () => {
+    expect(parseDetailRoute("/post/post-1")?.type).toBe("post");
+    expect(parseDetailRoute("/@perfilinexistente")).toBeNull();
+    expect(parseDetailRoute("/@tu_redaccion")?.type).toBe("profile");
+  });
+
 });

@@ -1,4 +1,4 @@
-import { Navigate, useLocation, useRoutes } from "react-router-dom";
+import { Navigate, useLocation, useParams, useRoutes } from "react-router-dom";
 import HomePage from "../interfaces/Home";
 import ExplorePage from "../interfaces/Explore";
 import SiguiendoPage from "../interfaces/Siguiendo";
@@ -50,6 +50,23 @@ export function createAppShellChildRoutes(routeElements) {
       element,
     };
   });
+}
+
+
+function LegacyProfileRedirect() {
+  const params = useParams();
+  const normalizedHandle = params.handle ? `@${String(params.handle).replace(/^@+/, "")}` : "";
+  const normalizedTab = typeof params.tab === "string" && params.tab.trim() ? params.tab.trim() : "";
+
+  if (!normalizedHandle) {
+    return <Navigate to="/home" replace />;
+  }
+
+  const targetPath = normalizedTab
+    ? `/${normalizedHandle}/tab/${normalizedTab}`
+    : `/${normalizedHandle}`;
+
+  return <Navigate to={targetPath} replace />;
 }
 
 function ProtectedShell({ isAuthenticated, shellProps, routeContext }) {
@@ -262,6 +279,8 @@ export function AppRoutes({ shellProps, routeContext, auth, locationPathname }) 
       ),
       children: [
         { index: true, element: <Navigate to={fallbackPath} replace /> },
+        { path: "perfil/:handle", element: <LegacyProfileRedirect /> },
+        { path: "perfil/:handle/:tab", element: <LegacyProfileRedirect /> },
         ...createAppShellChildRoutes(routeElements),
         { path: "*", element: routeElements.notFound },
       ],

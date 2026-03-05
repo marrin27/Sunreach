@@ -296,6 +296,28 @@ describe("AppRoutes", () => {
     expect(screen.getByText("Foros view op-1 news-9")).toBeInTheDocument();
   });
 
+
+  it("redirige rutas legacy de perfil hacia formato canónico", () => {
+    const routeContext = createRouteContext();
+    routeContext.routeInfo = {
+      routeKey: "profile:@tu_redaccion",
+      params: { handle: "@tu_redaccion", tab: "posts" },
+    };
+    routeContext.activeProfileHandle = "@tu_redaccion";
+
+    render(
+      <MemoryRouter initialEntries={["/perfil/tu_redaccion/likes"]}>
+        <AppRoutes
+          shellProps={createShellProps()}
+          routeContext={routeContext}
+          auth={createAuth()}
+        />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByTestId("pathname")).toHaveTextContent("/@tu_redaccion/tab/likes");
+  });
+
   it("renderiza Foros en la ruta /foros", () => {
     const routeContext = createRouteContext();
     routeContext.routeInfo = { routeKey: "foros", params: {} };
