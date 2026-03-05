@@ -3,8 +3,6 @@ import { useCallback, useEffect, useState } from "react";
 
 export function useAppNavigationController({
   activeSection,
-  setActiveSection,
-  activeTrendId,
   setActiveTrendId,
   rememberViewState,
   resetProfileNavigation,
@@ -60,7 +58,6 @@ export function useAppNavigationController({
       }
 
       navigateToPath(getPathFromSection(section));
-      setActiveSection(section);
       setActiveTrendId(null);
       clearComposerReturnContext();
       clearComposerForumContext();
@@ -80,7 +77,6 @@ export function useAppNavigationController({
       resetProfileNavigation,
       resolveDestinationId,
       sectionFromDestination,
-      setActiveSection,
       setActiveTrendId,
     ]
   );
@@ -91,10 +87,9 @@ export function useAppNavigationController({
         rememberViewState("explore", stateSnapshot);
       }
       navigateToPath(getPathFromSection("Explorar", { trendId }));
-      setActiveSection("Explorar");
       setActiveTrendId(trendId);
     },
-    [getPathFromSection, navigateToPath, rememberViewState, setActiveSection, setActiveTrendId]
+    [getPathFromSection, navigateToPath, rememberViewState, setActiveTrendId]
   );
 
   const handleCloseTrend = useCallback(() => {
@@ -150,7 +145,6 @@ export function useAppNavigationController({
       setPendingSearchQuery(normalizedQuery);
       setPendingExploreSearchInput(null);
       navigateToPath(getPathFromSection("Explorar"));
-      setActiveSection("Explorar");
       setPendingComposer(false);
       setActiveTrendId(null);
       resetProfileNavigation();
@@ -161,7 +155,6 @@ export function useAppNavigationController({
       navigateToPath,
       rememberViewState,
       resetProfileNavigation,
-      setActiveSection,
       setActiveTrendId,
       setPendingComposer,
       setPendingSearchQuery,
@@ -181,7 +174,6 @@ export function useAppNavigationController({
       setPendingExploreSearchInput(normalizedQuery);
       setPendingSearchQuery(null);
       navigateToPath(getPathFromSection("Explorar"));
-      setActiveSection("Explorar");
       setPendingComposer(false);
       setActiveTrendId(null);
       resetProfileNavigation();
@@ -192,7 +184,6 @@ export function useAppNavigationController({
       navigateToPath,
       rememberViewState,
       resetProfileNavigation,
-      setActiveSection,
       setActiveTrendId,
       setPendingComposer,
       setPendingSearchQuery,
@@ -225,10 +216,8 @@ export function useAppNavigationController({
 
     if (section) {
       navigateToPath(getPathFromSection(section));
-      setActiveSection(section);
     } else {
       navigateToPath(getPathFromSection("Inicio"));
-      setActiveSection("Inicio");
     }
   }, [
     getPathFromSection,
@@ -236,7 +225,6 @@ export function useAppNavigationController({
     handleOpenProfile,
     navigateToPath,
     searchReturnInfo,
-    setActiveSection,
   ]);
 
   useEffect(() => {

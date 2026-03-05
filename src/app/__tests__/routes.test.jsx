@@ -27,11 +27,22 @@ jest.mock("../../interfaces/Foros", () => () => <div>Foros view</div>);
 jest.mock("../../interfaces/Explore/TrendDetail", () => () => <div>Trend detail view</div>);
 
 jest.mock("../AppShell", () => {
-  const { Outlet } = require("react-router-dom");
+  const { Outlet, useNavigate } = require("react-router-dom");
 
   return {
     __esModule: true,
-    default: () => <Outlet />,
+    default: () => {
+      const navigate = useNavigate();
+
+      return (
+        <>
+          <button type="button" onClick={() => navigate("/explorar")}>Go explorar</button>
+          <button type="button" onClick={() => navigate("/foros")}>Go foros</button>
+          <button type="button" onClick={() => navigate("/listas")}>Go listas</button>
+          <Outlet />
+        </>
+      );
+    },
   };
 });
 
@@ -142,6 +153,30 @@ describe("AppRoutes", () => {
     );
 
     expect(screen.getByText("Trend detail view")).toBeInTheDocument();
+  });
+
+
+  it("cambia de interfaz en navegación programática a explorar/foros/listas", () => {
+
+    render(
+      <MemoryRouter initialEntries={["/home"]}>
+        <AppRoutes shellProps={createShellProps()} routeContext={createRouteContext()} />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByTestId("home-view")).toBeInTheDocument();
+
+    userEvent.click(screen.getByRole("button", { name: "Go explorar" }));
+    expect(screen.getByText("Explore view")).toBeInTheDocument();
+    expect(screen.queryByTestId("home-view")).not.toBeInTheDocument();
+
+    userEvent.click(screen.getByRole("button", { name: "Go foros" }));
+    expect(screen.getByText("Foros view")).toBeInTheDocument();
+    expect(screen.queryByTestId("home-view")).not.toBeInTheDocument();
+
+    userEvent.click(screen.getByRole("button", { name: "Go listas" }));
+    expect(screen.getByText("Listas view")).toBeInTheDocument();
+    expect(screen.queryByTestId("home-view")).not.toBeInTheDocument();
   });
 
   it("redirige a /login si no está autenticado y navega a una ruta protegida", () => {
