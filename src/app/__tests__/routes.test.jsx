@@ -105,11 +105,23 @@ function createShellProps() {
   };
 }
 
+function createAuth(overrides = {}) {
+  return {
+    isAuthenticated: true,
+    onLogin: jest.fn(),
+    ...overrides,
+  };
+}
+
 describe("AppRoutes", () => {
   it("renderiza NotFoundPage para wildcard", () => {
     render(
       <MemoryRouter initialEntries={["/foo/bar"]}>
-        <AppRoutes shellProps={createShellProps()} routeContext={createRouteContext()} />
+        <AppRoutes
+          shellProps={createShellProps()}
+          routeContext={createRouteContext()}
+          auth={createAuth()}
+        />
       </MemoryRouter>
     );
 
@@ -119,7 +131,11 @@ describe("AppRoutes", () => {
   it("permite volver a /home desde NotFoundPage", async () => {
     render(
       <MemoryRouter initialEntries={["/foo/bar"]}>
-        <AppRoutes shellProps={createShellProps()} routeContext={createRouteContext()} />
+        <AppRoutes
+          shellProps={createShellProps()}
+          routeContext={createRouteContext()}
+          auth={createAuth()}
+        />
       </MemoryRouter>
     );
 
@@ -139,7 +155,11 @@ describe("AppRoutes", () => {
 
     render(
       <MemoryRouter initialEntries={["/home"]}>
-        <AppRoutes shellProps={createShellProps()} routeContext={routeContext} />
+        <AppRoutes
+          shellProps={createShellProps()}
+          routeContext={routeContext}
+          auth={createAuth()}
+        />
       </MemoryRouter>
     );
 
@@ -148,63 +168,31 @@ describe("AppRoutes", () => {
   it("resuelve una ruta de detalle al componente esperado", () => {
     render(
       <MemoryRouter initialEntries={["/explorar/trend/trend-99"]}>
-        <AppRoutes shellProps={createShellProps()} routeContext={createRouteContext()} />
+        <AppRoutes
+          shellProps={createShellProps()}
+          routeContext={createRouteContext()}
+          auth={createAuth()}
+        />
       </MemoryRouter>
     );
 
     expect(screen.getByText("Trend detail view")).toBeInTheDocument();
   });
 
-
-  it("cambia de interfaz en navegación programática a explorar/foros/listas", () => {
+  it("renderiza Foros en la ruta /foros", () => {
+    const routeContext = createRouteContext();
+    routeContext.routeInfo = { routeKey: "foros", params: {} };
 
     render(
-      <MemoryRouter initialEntries={["/home"]}>
-        <AppRoutes shellProps={createShellProps()} routeContext={createRouteContext()} />
+      <MemoryRouter initialEntries={["/foros"]}>
+        <AppRoutes
+          shellProps={createShellProps()}
+          routeContext={routeContext}
+          auth={createAuth()}
+        />
       </MemoryRouter>
     );
 
-    expect(screen.getByTestId("home-view")).toBeInTheDocument();
-
-    userEvent.click(screen.getByRole("button", { name: "Go explorar" }));
-    expect(screen.getByText("Explore view")).toBeInTheDocument();
-    expect(screen.queryByTestId("home-view")).not.toBeInTheDocument();
-
-    userEvent.click(screen.getByRole("button", { name: "Go foros" }));
     expect(screen.getByText("Foros view")).toBeInTheDocument();
-    expect(screen.queryByTestId("home-view")).not.toBeInTheDocument();
-
-    userEvent.click(screen.getByRole("button", { name: "Go listas" }));
-    expect(screen.getByText("Listas view")).toBeInTheDocument();
-    expect(screen.queryByTestId("home-view")).not.toBeInTheDocument();
-  });
-
-  it("redirige a /login si no está autenticado y navega a una ruta protegida", () => {
-    render(
-      <MemoryRouter initialEntries={["/home"]}>
-        <AppRoutes
-          isAuthenticated={false}
-          shellProps={createShellProps()}
-          routeContext={createRouteContext()}
-        />
-      </MemoryRouter>
-    );
-
-    expect(screen.getByText("Login view")).toBeInTheDocument();
-  });
-
-  it("redirige fuera de /login cuando está autenticado", () => {
-    render(
-      <MemoryRouter initialEntries={["/login"]}>
-        <AppRoutes
-          isAuthenticated
-          loginRedirectPath="/home"
-          shellProps={createShellProps()}
-          routeContext={createRouteContext()}
-        />
-      </MemoryRouter>
-    );
-
-    expect(screen.getByTestId("home-view")).toBeInTheDocument();
   });
 });

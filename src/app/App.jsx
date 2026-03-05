@@ -67,7 +67,10 @@ export default function App() {
   );
 
   const { routeInfo, resolvedActiveSection } = useRouteStateBridge({
-    pathname: location.pathname,
+    pathname:
+      typeof window !== "undefined" && typeof window.location?.pathname === "string"
+        ? window.location.pathname
+        : location.pathname,
     isAuthenticated,
     setActiveTrendId,
     hydrateProfileRoute,
@@ -234,33 +237,23 @@ export default function App() {
     }
   }, [isAuthenticated, navigationController, composerController, resetProfileNavigation]);
 
-  const resolveLoginRedirectPath = useCallback(() => {
-    const stateFrom = location.state?.from;
-    const stateFromPath = stateFrom?.pathname;
-
-    if (typeof stateFromPath === "string" && stateFromPath && stateFromPath !== loginPath) {
-      return stateFromPath;
-    }
-
-    const restoredPath = routeInfo.path;
-    if (typeof restoredPath === "string" && restoredPath && restoredPath !== loginPath) {
-      return restoredPath;
-    }
-
-    return getPathFromSection("Inicio");
-  }, [location.state, loginPath, routeInfo.path]);
-
-  const handleLogin = useCallback(() => {
-    setIsAuthenticated(true);
-    navigateToPath(resolveLoginRedirectPath(), { replace: true });
-  }, [navigateToPath, resolveLoginRedirectPath]);
-
   return (
     <AppRoutes
       isAuthenticated={isAuthenticated}
       onLogin={handleLogin}
       loginRedirectPath={resolveLoginRedirectPath()}
       shellProps={shellProps}
+      auth={{
+        isAuthenticated,
+        onLogin: () => {
+          setIsAuthenticated(true);
+        },
+      }}
+      locationPathname={
+        typeof window !== "undefined" && typeof window.location?.pathname === "string"
+          ? window.location.pathname
+          : location.pathname
+      }
       routeContext={{
         routeInfo,
         currentProfileHandle: CURRENT_PROFILE_HANDLE,

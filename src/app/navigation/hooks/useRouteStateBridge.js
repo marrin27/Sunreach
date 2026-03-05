@@ -8,6 +8,8 @@ import {
 export function useRouteStateBridge({
   pathname,
   isAuthenticated,
+  activeSection,
+  setActiveSection,
   activeTrendId,
   setActiveTrendId,
   hydrateProfileRoute,
@@ -18,6 +20,9 @@ export function useRouteStateBridge({
 
   useEffect(() => {
     if (!isAuthenticated) return;
+
+    const sectionFromUrl = routeInfo.sectionId;
+    setActiveSection(sectionFromUrl);
 
     if (routeInfo.routeKey.startsWith("trend-")) {
       setActiveTrendId(routeInfo.params.trendId ?? null);
@@ -31,20 +36,24 @@ export function useRouteStateBridge({
       return;
     }
 
-    resetProfileNavigation();
+    if (activeSection === "Perfil") {
+      resetProfileNavigation();
+    }
   }, [
+    activeSection,
     hydrateProfileRoute,
     isAuthenticated,
     resetProfileNavigation,
     routeInfo,
+    setActiveSection,
     setActiveTrendId,
   ]);
 
   useEffect(() => {
-    if (routeInfo.sectionId !== "Explorar" && activeTrendId) {
+    if (activeSection !== "Explorar" && activeTrendId) {
       setActiveTrendId(null);
     }
-  }, [routeInfo.sectionId, activeTrendId, setActiveTrendId]);
+  }, [activeSection, activeTrendId, setActiveTrendId]);
 
   return {
     currentPath,

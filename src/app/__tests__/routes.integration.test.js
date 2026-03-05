@@ -18,7 +18,7 @@ describe("routes integration", () => {
     const childRoutes = createAppShellChildRoutes(routeElements);
 
     expect(childRoutes.map((route) => route.path)).toEqual(
-      APP_ROUTES.map((route) => route.path),
+      APP_ROUTES.map((route) => (route.path.startsWith("/") ? route.path.slice(1) : route.path)),
     );
   });
 });

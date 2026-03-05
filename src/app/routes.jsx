@@ -45,10 +45,39 @@ export function createAppShellChildRoutes(routeElements) {
     }
 
     return {
-      path: route.path,
+      path: route.path.startsWith("/") ? route.path.slice(1) : route.path,
       element,
     };
   });
+}
+
+function ProtectedShell({ isAuthenticated, shellProps, routeContext }) {
+  const location = useLocation();
+
+  if (!isAuthenticated) {
+    const from = `${location.pathname}${location.search}${location.hash}`;
+    return <Navigate to="/login" replace state={{ from }} />;
+  }
+
+  return (
+    <AppShell
+      {...shellProps}
+      homeScopeValue={routeContext.homeScopeValue}
+      composerController={routeContext.composerController}
+    />
+  );
+}
+
+function LoginRoute({ isAuthenticated, onLogin }) {
+  const location = useLocation();
+  const fallbackPath = SECTION_ROOT_PATH_BY_SECTION[ROUTE_SECTION_IDS.HOME];
+  const from = typeof location.state?.from === "string" ? location.state.from : fallbackPath;
+
+  if (isAuthenticated) {
+    return <Navigate to={from || fallbackPath} replace />;
+  }
+
+  return <LoginPage onLogin={onLogin} />;
 }
 
 function buildRouteElements(routeContext) {
@@ -207,45 +236,31 @@ function buildRouteElements(routeContext) {
   };
 }
 
-export function AppRoutes({
-  shellProps,
-  routeContext,
-  isAuthenticated = true,
-  onLogin,
-  loginRedirectPath,
-}) {
-  const location = useLocation();
+export function AppRoutes({ shellProps, routeContext, auth, locationPathname }) {
   const routeElements = buildRouteElements(routeContext);
-  const fallbackHomePath = SECTION_ROOT_PATH_BY_SECTION[ROUTE_SECTION_IDS.HOME];
-  const resolvedLoginRedirectPath = loginRedirectPath ?? fallbackHomePath;
+  const fallbackPath = SECTION_ROOT_PATH_BY_SECTION[ROUTE_SECTION_IDS.HOME];
 
   return useRoutes([
     {
       path: "/login",
-      element: isAuthenticated ? (
-        <Navigate to={resolvedLoginRedirectPath} replace />
-      ) : (
-        <LoginPage onLogin={onLogin} />
-      ),
+      element: <LoginRoute isAuthenticated={auth.isAuthenticated} onLogin={auth.onLogin} />,
     },
     {
       path: "/",
-      element: <Navigate to={fallbackHomePath} replace />,
-    },
-    {
-      element: isAuthenticated ? (
-        <AppShell
-          {...shellProps}
-          homeScopeValue={routeContext.homeScopeValue}
-          composerController={routeContext.composerController}
+      element: (
+        <ProtectedShell
+          isAuthenticated={auth.isAuthenticated}
+          shellProps={shellProps}
+          routeContext={routeContext}
         />
       ) : (
         <Navigate to="/login" replace state={{ from: location }} />
       ),
       children: [
+        { index: true, element: <Navigate to={fallbackPath} replace /> },
         ...createAppShellChildRoutes(routeElements),
         { path: "*", element: routeElements.notFound },
       ],
     },
-  ]);
+  ], locationPathname);
 }
