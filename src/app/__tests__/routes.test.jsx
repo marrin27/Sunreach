@@ -179,6 +179,28 @@ describe("AppRoutes", () => {
     expect(screen.getByText("Trend detail view")).toBeInTheDocument();
   });
 
+
+  it("renderiza NotFoundPage para perfil inexistente en dataset real", () => {
+    const routeContext = createRouteContext();
+    routeContext.routeInfo = {
+      routeKey: "profile:@perfilinexistente",
+      params: { handle: "@perfilinexistente", tab: "posts" },
+    };
+    routeContext.activeProfileHandle = "@perfilinexistente";
+
+    render(
+      <MemoryRouter initialEntries={["/@perfilinexistente"]}>
+        <AppRoutes
+          shellProps={createShellProps()}
+          routeContext={routeContext}
+          auth={createAuth()}
+        />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByRole("heading", { name: notFoundContent.title })).toBeInTheDocument();
+  });
+
   it("renderiza Foros en la ruta /foros", () => {
     const routeContext = createRouteContext();
     routeContext.routeInfo = { routeKey: "foros", params: {} };

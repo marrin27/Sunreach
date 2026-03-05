@@ -1201,6 +1201,17 @@ export function hydrateProfileEntry(entry = {}) {
   };
 }
 
+// Verifica si un handle existe de forma estricta en el dataset real,
+// sin construir perfiles sintéticos de fallback.
+export function hasProfileHandle(handle) {
+  const normalizedHandle = normalizeProfileHandle(handle);
+  if (!normalizedHandle) {
+    return false;
+  }
+
+  return Object.prototype.hasOwnProperty.call(PROFILE_DATASET, normalizedHandle);
+}
+
 // Obtiene la ficha completa del perfil solicitada. Si no existe, compone una
 // versión mínima con los datos de respaldo entregados por la vista origen para
 // evitar pantallas vacías.
@@ -1396,4 +1407,3 @@ Object.values(PROFILE_DATASET).forEach((profile) => {
     profile.stats.forumMemberships = hashToRange(profile.handle ?? "", 7);
   }
 });
-
