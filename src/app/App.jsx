@@ -27,6 +27,7 @@ import { useShellProps } from "./composition/useShellProps";
 export default function App() {
   const navigate = useNavigate();
   const location = useLocation();
+  const loginPath = "/login";
 
   const [isAuthenticated, setIsAuthenticated] = useState(() =>
     Boolean(typeof window !== "undefined" && localStorage.getItem("token"))
@@ -71,9 +72,6 @@ export default function App() {
         ? window.location.pathname
         : location.pathname,
     isAuthenticated,
-    activeSection,
-    setActiveSection,
-    activeTrendId,
     setActiveTrendId,
     hydrateProfileRoute,
     resetProfileNavigation,
@@ -137,7 +135,6 @@ export default function App() {
     rememberViewState,
     navigateToPath,
     getPathFromSection,
-    setActiveSection,
     setActiveTrendId,
     setPendingSearchQuery,
     resetProfileNavigation,
@@ -149,8 +146,6 @@ export default function App() {
 
   const navigationController = useAppNavigationController({
     activeSection,
-    setActiveSection,
-    activeTrendId,
     setActiveTrendId,
     rememberViewState,
     resetProfileNavigation,
@@ -179,17 +174,24 @@ export default function App() {
 
   const handleLogout = useCallback(() => {
     setIsAuthenticated(false);
-    setActiveSection("Inicio");
     composerController.resetComposerState();
     setActiveTrendId(null);
     setPendingSearchQuery(null);
     resetViewStateRegistry();
     navigationController.clearSearchFlow();
     resetProfileNavigation();
-  }, [composerController, navigationController, resetProfileNavigation, resetViewStateRegistry]);
+    navigateToPath(loginPath, { replace: true });
+  }, [
+    composerController,
+    loginPath,
+    navigateToPath,
+    navigationController,
+    resetProfileNavigation,
+    resetViewStateRegistry,
+  ]);
 
   const shellProps = useShellProps({
-    activeSection,
+    activeSection: resolvedActiveSection,
     resolvedActiveSection,
     activeTrendId,
     activeProfileHandle,
@@ -227,8 +229,7 @@ export default function App() {
 
   useEffect(() => {
     if (!isAuthenticated) {
-      setActiveSection("Inicio");
-      composerController.resetComposerState();
+        composerController.resetComposerState();
       setActiveTrendId(null);
       setPendingSearchQuery(null);
       navigationController.clearSearchFlow();
@@ -238,6 +239,9 @@ export default function App() {
 
   return (
     <AppRoutes
+      isAuthenticated={isAuthenticated}
+      onLogin={handleLogin}
+      loginRedirectPath={resolveLoginRedirectPath()}
       shellProps={shellProps}
       auth={{
         isAuthenticated,

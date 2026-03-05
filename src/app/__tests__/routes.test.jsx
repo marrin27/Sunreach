@@ -4,6 +4,18 @@ import { MemoryRouter } from "react-router-dom";
 import { AppRoutes } from "../routes";
 import { notFoundContent } from "../../interfaces/NotFound/NotFound.data";
 
+jest.mock("../../interfaces/Login", () => ({
+  __esModule: true,
+  default: ({ onLogin }) => (
+    <div>
+      <p>Login view</p>
+      <button type="button" onClick={() => onLogin?.()}>
+        Login action
+      </button>
+    </div>
+  ),
+}));
+
 jest.mock("../../interfaces/Home", () => () => <div data-testid="home-view">Home view</div>);
 jest.mock("../../interfaces/Explore", () => () => <div>Explore view</div>);
 jest.mock("../../interfaces/Siguiendo", () => () => <div>Siguiendo view</div>);
@@ -15,11 +27,22 @@ jest.mock("../../interfaces/Foros", () => () => <div>Foros view</div>);
 jest.mock("../../interfaces/Explore/TrendDetail", () => () => <div>Trend detail view</div>);
 
 jest.mock("../AppShell", () => {
-  const { Outlet } = require("react-router-dom");
+  const { Outlet, useNavigate } = require("react-router-dom");
 
   return {
     __esModule: true,
-    default: () => <Outlet />,
+    default: () => {
+      const navigate = useNavigate();
+
+      return (
+        <>
+          <button type="button" onClick={() => navigate("/explorar")}>Go explorar</button>
+          <button type="button" onClick={() => navigate("/foros")}>Go foros</button>
+          <button type="button" onClick={() => navigate("/listas")}>Go listas</button>
+          <Outlet />
+        </>
+      );
+    },
   };
 });
 

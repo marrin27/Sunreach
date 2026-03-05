@@ -10,7 +10,6 @@ describe("useComposerReturnController", () => {
       rememberViewState: jest.fn(),
       navigateToPath: jest.fn(),
       getPathFromSection: jest.fn((section) => `/${section.toLowerCase()}`),
-      setActiveSection: jest.fn(),
       setActiveTrendId: jest.fn(),
       setPendingSearchQuery: jest.fn(),
       resetProfileNavigation: jest.fn(),
@@ -35,7 +34,6 @@ describe("useComposerReturnController", () => {
     });
 
     expect(deps.handleOpenProfile).toHaveBeenCalled();
-    expect(deps.setActiveSection).toHaveBeenCalledWith("Perfil");
     expect(deps.resetProfileNavigation).toHaveBeenCalled();
   });
 
@@ -47,7 +45,6 @@ describe("useComposerReturnController", () => {
       rememberViewState: jest.fn(),
       navigateToPath: jest.fn(),
       getPathFromSection: jest.fn(),
-      setActiveSection: jest.fn(),
       setActiveTrendId: jest.fn(),
       setPendingSearchQuery: jest.fn(),
       resetProfileNavigation: jest.fn(),
