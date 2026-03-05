@@ -1,14 +1,18 @@
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { FEED_ITEM_TYPE } from "../../../components/feeds";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
 import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
 import { createPostComment } from "../data";
-import { buildPostPath } from "../../../app/navigation/config/detailRoutes.config";
+import {
+  buildFeedMediaViewerPath,
+  buildPostPath,
+} from "../../../app/navigation/config/detailRoutes.config";
 
 export default function useHomeInteractions({
   initialSelectedPostId,
+  initialSelectedMediaId,
   shouldRenderFullLayout,
   posts,
   rememberHomeState,
@@ -17,6 +21,8 @@ export default function useHomeInteractions({
   updatePostInCollection,
 }) {
   const navigate = useNavigate();
+
+  const [selectedMediaId, setSelectedMediaId] = useState(initialSelectedMediaId ?? null);
 
   const {
     selectedId: selectedPostId,
@@ -34,11 +40,12 @@ export default function useHomeInteractions({
   );
 
   useEffect(() => {
-    if (initialSelectedPostId == null) return;
-    setSelectedPostId((current) =>
-      current == null ? initialSelectedPostId : current
-    );
+    setSelectedPostId(initialSelectedPostId ?? null);
   }, [initialSelectedPostId, setSelectedPostId]);
+
+  useEffect(() => {
+    setSelectedMediaId(initialSelectedMediaId ?? null);
+  }, [initialSelectedMediaId]);
 
   useEffect(() => {
     if (!shouldRenderFullLayout) {
@@ -54,6 +61,7 @@ export default function useHomeInteractions({
       },
     });
   }, [
+    navigate,
     openDetail,
     registerInteractionHandlers,
     rememberHomeState,
@@ -69,10 +77,11 @@ export default function useHomeInteractions({
       }
       openDiscussion(postId);
     },
-    [openDiscussion, rememberHomeState]
+    [navigate, openDiscussion, rememberHomeState]
   );
 
   const handleClosePostDetail = useCallback(() => {
+    setSelectedMediaId(null);
     navigate("/home");
     closeDetail();
 
@@ -82,7 +91,19 @@ export default function useHomeInteractions({
         node.scrollTop = latestScrollTopRef.current ?? 0;
       }
     });
-  }, [closeDetail, latestScrollTopRef, scrollContainerRef]);
+  }, [closeDetail, latestScrollTopRef, navigate, scrollContainerRef]);
+
+  const handleMediaViewerRouteChange = useCallback((mediaId) => {
+    if (!selectedPostId || !mediaId) return;
+    setSelectedMediaId(mediaId);
+    navigate(buildFeedMediaViewerPath(buildPostPath(selectedPostId), mediaId));
+  }, [navigate, selectedPostId]);
+
+  const handleMediaViewerRouteClose = useCallback(() => {
+    if (!selectedPostId) return;
+    setSelectedMediaId(null);
+    navigate(buildPostPath(selectedPostId), { replace: true });
+  }, [navigate, selectedPostId]);
 
   const handleDetailPostUpdate = useCallback(
     (updatedPost) => {
@@ -94,10 +115,13 @@ export default function useHomeInteractions({
   return {
     selectedPost,
     detailConversationMode,
+    selectedMediaId,
     feedItemType: FEED_ITEM_TYPE.post,
     createPostComment,
     handleOpenDiscussionShortcut,
     handleClosePostDetail,
+    handleMediaViewerRouteChange,
+    handleMediaViewerRouteClose,
     handleDetailPostUpdate,
   };
 }

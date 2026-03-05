@@ -40,6 +40,9 @@ export function useFeedDetailController({
     autoFocusComposer,
     isCompact,
     onBack,
+    routeMediaId = null,
+    onMediaViewerRouteChange,
+    onMediaViewerRouteClose,
   } = panelProps;
 
   const containerRef = useRef(null);
@@ -464,9 +467,11 @@ export function useFeedDetailController({
       if (nextIndex < 0 && payload?.id) nextIndex = previous.mediaItems.findIndex((m) => m.id === payload.id);
       if (nextIndex < 0 && payload?.url) nextIndex = previous.mediaItems.findIndex((m) => m.url === payload.url);
       if (nextIndex < 0 || nextIndex >= previous.mediaItems.length) return previous;
+      const selectedMediaItem = previous.mediaItems[nextIndex];
+      if (selectedMediaItem?.id) onMediaViewerRouteChange?.(selectedMediaItem.id);
       return { ...previous, activeIndex: nextIndex };
     });
-  }, []);
+  }, [onMediaViewerRouteChange]);
 
   const handleInlineMediaClick = useCallback((targetPost, entryIndex, payload = {}) => {
     if (typeof onMediaSelect === "function") return onMediaSelect(payload);
@@ -475,6 +480,8 @@ export function useFeedDetailController({
     if (!viewerMediaItems.length) return;
     const entryMediaItems = buildDetailInlineMediaItems(targetPost, entryIndex);
     const nextIndex = resolveViewerMediaIndex({ viewerMediaItems, payload, entryMediaItems });
+    const selectedMediaItem = viewerMediaItems[nextIndex] ?? null;
+    if (selectedMediaItem?.id) onMediaViewerRouteChange?.(selectedMediaItem.id);
     setInlineViewerState(() => ({
       isOpen: true,
       mediaItems: viewerMediaItems,
@@ -482,8 +489,32 @@ export function useFeedDetailController({
       item: viewerSourcePost ?? null,
       showComments: false,
     }));
-  }, [buildDetailAggregatedViewerMediaItems, buildDetailInlineMediaItems, currentPost, onMediaSelect, resolvedPost]);
+  }, [buildDetailAggregatedViewerMediaItems, buildDetailInlineMediaItems, currentPost, onMediaSelect, onMediaViewerRouteChange, resolvedPost]);
 
+  const handleInlineViewerClose = useCallback(() => {
+    onMediaViewerRouteClose?.();
+    setInlineViewerState((previous) => ({ ...previous, isOpen: false, showComments: false }));
+  }, [onMediaViewerRouteClose]);
+
+  const handleInlineViewerNext = useCallback(() => {
+    setInlineViewerState((previous) => {
+      if (!previous.mediaItems.length) return previous;
+      const nextIndex = (previous.activeIndex + 1) % previous.mediaItems.length;
+      const selectedMediaItem = previous.mediaItems[nextIndex];
+      if (selectedMediaItem?.id) onMediaViewerRouteChange?.(selectedMediaItem.id);
+      return { ...previous, activeIndex: nextIndex };
+    });
+  }, [onMediaViewerRouteChange]);
+
+  const handleInlineViewerPrevious = useCallback(() => {
+    setInlineViewerState((previous) => {
+      if (!previous.mediaItems.length) return previous;
+      const nextIndex = (previous.activeIndex - 1 + previous.mediaItems.length) % previous.mediaItems.length;
+      const selectedMediaItem = previous.mediaItems[nextIndex];
+      if (selectedMediaItem?.id) onMediaViewerRouteChange?.(selectedMediaItem.id);
+      return { ...previous, activeIndex: nextIndex };
+    });
+  }, [onMediaViewerRouteChange]);
 
   const updateInlineViewerMediaPlaybackState = useCallback((mediaId, payload = {}) => {
     const postId = currentPost?.id ?? resolvedPost?.id;
@@ -504,6 +535,46 @@ export function useFeedDetailController({
     resolvedPostId: resolvedPost?.id,
     scrollRef,
   });
+
+
+
+  useEffect(() => {
+    if (!routeMediaId) {
+      setInlineViewerState((previous) =>
+        previous.isOpen ? { ...previous, isOpen: false, showComments: false } : previous
+      );
+      return;
+    }
+
+    const viewerSourcePost = currentPost ?? resolvedPost;
+    const viewerMediaItems = buildDetailAggregatedViewerMediaItems(viewerSourcePost);
+    if (!viewerMediaItems.length) return;
+
+    const matchedIndex = viewerMediaItems.findIndex((item) => item.id === routeMediaId);
+    if (matchedIndex < 0) return;
+
+    setInlineViewerState((previous) => {
+      const hasSameItems =
+        previous.mediaItems.length === viewerMediaItems.length &&
+        previous.mediaItems.every((mediaItem, index) => mediaItem.id === viewerMediaItems[index]?.id);
+      if (
+        previous.isOpen &&
+        hasSameItems &&
+        previous.activeIndex === matchedIndex &&
+        previous.item?.id === (viewerSourcePost?.id ?? null)
+      ) {
+        return previous;
+      }
+
+      return {
+        isOpen: true,
+        mediaItems: viewerMediaItems,
+        activeIndex: matchedIndex,
+        item: viewerSourcePost ?? null,
+        showComments: previous.showComments ?? false,
+      };
+    });
+  }, [buildDetailAggregatedViewerMediaItems, currentPost, resolvedPost, routeMediaId]);
 
   const mediaPlaybackState = getPostPlaybackState(currentPost?.id ?? resolvedPost?.id);
 
@@ -563,6 +634,9 @@ export function useFeedDetailController({
       toggleReplyReaction: commentDetails.toggleReplyReaction,
       handleInlineMediaSelect,
       handleInlineMediaClick,
+      handleInlineViewerClose,
+      handleInlineViewerNext,
+      handleInlineViewerPrevious,
       updateInlineViewerMediaPlaybackState,
     },
     derived: {

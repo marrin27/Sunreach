@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from "react";
 
-export const defaultHomeState = { scrollTop: 0, selectedPostId: null };
+export const defaultHomeState = { scrollTop: 0, selectedPostId: null, selectedMediaId: null };
 export const defaultExploreState = { activeTab: "para-ti", scrollTop: 0 };
 export const defaultExploreSearchState = {
   activeTab: "top",
@@ -75,6 +75,7 @@ export function useAppViewStateStore({
     routeKey: "home",
     initialScrollTop: homeViewState.scrollTop ?? 0,
     initialSelectedPostId: routeInfo.params.postId ?? homeViewState.selectedPostId ?? null,
+    initialSelectedMediaId: routeInfo.params.mediaId ?? homeViewState.selectedMediaId ?? null,
     onRememberState: (snapshot) => rememberViewState("home", snapshot),
   };
 

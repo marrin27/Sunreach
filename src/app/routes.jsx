@@ -119,6 +119,7 @@ function buildRouteElements(routeContext) {
           onComposerIntentHandled={composerController.handleComposerIntentHandled}
           onComposerClosed={composerController.handleComposerClosed}
           composerForumContext={composerController.composerForumContext}
+          initialSelectedMediaId={routeInfo.params.mediaId ?? null}
         />
       </ViewStateScopeProvider>
     ),

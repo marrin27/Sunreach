@@ -40,6 +40,9 @@ export function FeedDetailPanel({
   showReputation = true,
   hideConversation = false,
   showPageLabel = true,
+  routeMediaId = null,
+  onMediaViewerRouteChange,
+  onMediaViewerRouteClose,
 }) {
   const resolvedConfig = config ?? postConfig;
   const resolvedPost = resolvedConfig.mapItemToPost?.(item) ?? item;
@@ -77,6 +80,9 @@ export function FeedDetailPanel({
       isCompact,
       onBack,
       activeMediaKey,
+      routeMediaId,
+      onMediaViewerRouteChange,
+      onMediaViewerRouteClose,
     },
     onMediaSelect,
     onCreateComment,
@@ -260,24 +266,12 @@ export function FeedDetailPanel({
               activeIndex={state.inlineViewerState.activeIndex}
               totalMediaCount={state.inlineViewerState.mediaItems.length}
               showComments={state.inlineViewerState.showComments}
-              onClose={() =>
-                actions.setInlineViewerState((previous) => ({ ...previous, isOpen: false, showComments: false }))
-              }
+              onClose={actions.handleInlineViewerClose}
               onToggleComments={() =>
                 actions.setInlineViewerState((previous) => ({ ...previous, showComments: !previous.showComments }))
               }
-              onNext={() =>
-                actions.setInlineViewerState((previous) => ({
-                  ...previous,
-                  activeIndex: (previous.activeIndex + 1) % previous.mediaItems.length,
-                }))
-              }
-              onPrevious={() =>
-                actions.setInlineViewerState((previous) => ({
-                  ...previous,
-                  activeIndex: (previous.activeIndex - 1 + previous.mediaItems.length) % previous.mediaItems.length,
-                }))
-              }
+              onNext={actions.handleInlineViewerNext}
+              onPrevious={actions.handleInlineViewerPrevious}
               onOpenProfile={resolvedOpenProfile}
               mediaPlaybackState={state.mediaPlaybackState}
               onMediaPlaybackStateChange={actions.updateInlineViewerMediaPlaybackState}
