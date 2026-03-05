@@ -72,6 +72,7 @@ export default function App() {
         ? window.location.pathname
         : location.pathname,
     isAuthenticated,
+    setActiveSection,
     setActiveTrendId,
     hydrateProfileRoute,
     resetProfileNavigation,
@@ -135,6 +136,7 @@ export default function App() {
     rememberViewState,
     navigateToPath,
     getPathFromSection,
+    setActiveSection,
     setActiveTrendId,
     setPendingSearchQuery,
     resetProfileNavigation,
@@ -146,6 +148,7 @@ export default function App() {
 
   const navigationController = useAppNavigationController({
     activeSection,
+    setActiveSection,
     setActiveTrendId,
     rememberViewState,
     resetProfileNavigation,
