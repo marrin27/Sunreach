@@ -229,7 +229,7 @@ export default function App() {
 
   useEffect(() => {
     if (!isAuthenticated) {
-        composerController.resetComposerState();
+      composerController.resetComposerState();
       setActiveTrendId(null);
       setPendingSearchQuery(null);
       navigationController.clearSearchFlow();
@@ -239,9 +239,6 @@ export default function App() {
 
   return (
     <AppRoutes
-      isAuthenticated={isAuthenticated}
-      onLogin={handleLogin}
-      loginRedirectPath={resolveLoginRedirectPath()}
       shellProps={shellProps}
       auth={{
         isAuthenticated,

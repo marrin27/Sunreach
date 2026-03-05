@@ -253,8 +253,6 @@ export function AppRoutes({ shellProps, routeContext, auth, locationPathname }) 
           shellProps={shellProps}
           routeContext={routeContext}
         />
-      ) : (
-        <Navigate to="/login" replace state={{ from: location }} />
       ),
       children: [
         { index: true, element: <Navigate to={fallbackPath} replace /> },
