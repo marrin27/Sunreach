@@ -33,9 +33,10 @@ export const ROUTE_IDS = {
 };
 
 export const SECTION_SCREEN_URL_STATE = {
-  [ROUTE_SECTION_IDS.FOROS]: { param: "tab", defaultValue: "inicio" },
-  [ROUTE_SECTION_IDS.HISTORIAL]: { param: "tab", defaultValue: "posts" },
-  [ROUTE_SECTION_IDS.NOTIFICACIONES]: { param: "tab", defaultValue: "todos" },
+  [ROUTE_SECTION_IDS.FOROS]: { param: "tab", defaultValue: "inicio", pathPattern: "/foros/tab/:tab" },
+  [ROUTE_SECTION_IDS.HISTORIAL]: { param: "tab", defaultValue: "posts", pathPattern: "/historial/tab/:tab" },
+  [ROUTE_SECTION_IDS.NOTIFICACIONES]: { param: "tab", defaultValue: "todos", pathPattern: "/notificaciones/tab/:tab" },
+  [ROUTE_SECTION_IDS.PERFIL]: { param: "tab", defaultValue: "posts", pathPattern: "/:handle/tab/:tab" },
 };
 
 export const ROUTE_REGISTRY = [

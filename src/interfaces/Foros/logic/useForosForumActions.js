@@ -14,6 +14,7 @@ export default function useForosForumActions({
   setSelectedOpinionId,
   setSubmittedSearchQuery,
   onForumRouteChange,
+  onTabRouteChange,
 }) {
   const handleOpenForumDetail = useCallback(
     (forumId) => {
@@ -97,8 +98,9 @@ export default function useForosForumActions({
       setSubmittedSearchQuery("");
       setSearchValue("");
       rememberForosState({ activeTab: tabId });
+      onTabRouteChange?.(tabId);
     },
-    [rememberForosState, setActiveTab, setSearchValue, setSubmittedSearchQuery]
+    [onTabRouteChange, rememberForosState, setActiveTab, setSearchValue, setSubmittedSearchQuery]
   );
 
   const handleSearchSubmit = useCallback(

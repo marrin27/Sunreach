@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import { LIMITS } from "../../shared/config/constants";
@@ -10,8 +11,10 @@ import { usePostInteraction } from "../../shared/contexts/PostInteractionContext
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
 import { historyPeople, historyPosts } from "./Historial.data";
+import { buildHistorialTabPath } from "../../app/navigation/config/detailRoutes.config";
 
 export function useHistorialController() {
+  const navigate = useNavigate();
   const {
     onNavigateSection,
     onLogout,
@@ -24,6 +27,7 @@ export function useHistorialController() {
   const resolvedInitialSelectedPostId = viewStateScope?.initialSelectedPostId ?? null;
   const resolvedInitialScrollTop = viewStateScope?.initialScrollTop ?? 0;
   const resolvedRememberState = viewStateScope?.onRememberState;
+  const routeIdentity = viewStateScope?.routeKey ?? "history";
 
   const [activeTab, setActiveTab] = useState(resolvedInitialActiveTab);
   const [selectedPostId, setSelectedPostId] = useState(resolvedInitialSelectedPostId);
@@ -46,12 +50,12 @@ export function useHistorialController() {
     isDetailOpen: !!selectedPostId,
   });
 
-  const didHydrateTabRef = useRef(false);
+  const hydratedRouteRef = useRef(null);
   const didHydrateSelectedPostRef = useRef(false);
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
 
   useEffect(() => {
-    if (didHydrateTabRef.current) {
+    if (hydratedRouteRef.current === routeIdentity) {
       return;
     }
 
@@ -59,8 +63,8 @@ export function useHistorialController() {
     setActiveTab((previousTab) =>
       previousTab === normalizedInitialTab ? previousTab : normalizedInitialTab
     );
-    didHydrateTabRef.current = true;
-  }, [resolvedInitialActiveTab]);
+    hydratedRouteRef.current = routeIdentity;
+  }, [resolvedInitialActiveTab, routeIdentity]);
 
   useEffect(() => {
     if (didHydrateSelectedPostRef.current) {
@@ -119,6 +123,7 @@ export function useHistorialController() {
 
     setActiveTab(tabId);
     setSelectedPostId(null);
+    navigate(buildHistorialTabPath(tabId));
 
     const node = scrollContainerRef.current;
     if (node) {

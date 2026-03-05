@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
@@ -10,8 +11,10 @@ import useSeenNotifications from "../hooks/useSeenNotifications";
 import useNotificacionesDerivedData from "./useNotificacionesDerivedData";
 import useNotificacionesDetailActions from "./useNotificacionesDetailActions";
 import useNotificacionesNavigation from "./useNotificacionesNavigation";
+import { buildNotificacionesTabPath } from "../../../app/navigation/config/detailRoutes.config";
 
 export default function useNotificacionesController() {
+  const navigate = useNavigate();
   const { onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } =
     useAppShell();
   const viewStateScope = useViewStateScope();
@@ -19,11 +22,25 @@ export default function useNotificacionesController() {
   const resolvedInitialActiveTab = viewStateScope?.initialActiveTab ?? "todos";
   const resolvedInitialScrollTop = viewStateScope?.initialScrollTop ?? 0;
   const resolvedRememberState = viewStateScope?.onRememberState;
+  const routeIdentity = viewStateScope?.routeKey ?? "notifications";
 
   const [activeTab, setActiveTab] = useState(resolvedInitialActiveTab);
   const scrollContainerRef = useRef(null);
+  const hydratedRouteRef = useRef(null);
   const contentRegionRef = useRef(null);
   const asideRef = useRef(null);
+
+
+  useEffect(() => {
+    if (hydratedRouteRef.current === routeIdentity) {
+      return;
+    }
+
+    setActiveTab((previousTab) =>
+      previousTab === resolvedInitialActiveTab ? previousTab : resolvedInitialActiveTab
+    );
+    hydratedRouteRef.current = routeIdentity;
+  }, [resolvedInitialActiveTab, routeIdentity]);
 
   const { postsById, filteredNotifications, topExploreTrends, notificationSources } =
     useNotificacionesDerivedData({ activeTab });
@@ -35,6 +52,10 @@ export default function useNotificacionesController() {
     handleCloseDetail,
     handleTabChange,
   } = useNotificacionesDetailActions({ postsById });
+
+  const handleTabRouteChange = (tabId) => {
+    navigate(buildNotificacionesTabPath(tabId));
+  };
 
   const { rememberState, didRememberRef } = useScrollRestore({
     scrollContainerRef,
@@ -99,6 +120,7 @@ export default function useNotificacionesController() {
       handleNotificationKeyDown,
       handleCloseDetail,
       handleTabChange,
+      handleTabRouteChange,
     },
   };
 }

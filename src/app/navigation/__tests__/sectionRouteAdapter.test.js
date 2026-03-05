@@ -123,6 +123,17 @@ describe("sectionRouteAdapter", () => {
     expect(path).toBe("/@maria/tab/likes");
   });
 
+
+  it("hace ida y vuelta URL↔tab en secciones con tabs", () => {
+    const forosPath = getPathFromSection(ROUTE_SECTION_IDS.FOROS, { tab: "mis-foros" });
+    const historialPath = getPathFromSection(ROUTE_SECTION_IDS.HISTORIAL, { tab: "directo" });
+    const notificationsPath = getPathFromSection(ROUTE_SECTION_IDS.NOTIFICACIONES, { tab: "menciones" });
+
+    expect(getRouteStateFromPath(forosPath).params.tab).toBe("mis-foros");
+    expect(getRouteStateFromPath(historialPath).params.tab).toBe("directo");
+    expect(getRouteStateFromPath(notificationsPath).params.tab).toBe("menciones");
+  });
+
   it("construye rutas tab para secciones navegables", () => {
     expect(getPathFromSection(ROUTE_SECTION_IDS.FOROS, { tab: "mis-foros" })).toBe(
       "/foros/tab/mis-foros"
