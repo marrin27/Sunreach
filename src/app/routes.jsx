@@ -160,8 +160,8 @@ function buildRouteElements(routeContext) {
           initialActiveForumId: routeInfo.params.forumId ?? forosViewState.activeForumId ?? null,
           initialSelectedOpinionId:
             routeInfo.params.opinionId ?? forosViewState.selectedOpinionId ?? null,
-          initialSelectedNewsId: forosViewState.selectedNewsId ?? null,
-          initialSelectedPostId: forosViewState.selectedPostId ?? null,
+          initialSelectedNewsId: routeInfo.params.newsId ?? forosViewState.selectedNewsId ?? null,
+          initialSelectedPostId: routeInfo.params.postId ?? forosViewState.selectedPostId ?? null,
           onRememberState: (snapshot) => rememberViewState("foros", snapshot),
         }}
       >
@@ -210,7 +210,7 @@ function buildRouteElements(routeContext) {
           routeKey: "lists",
           initialScrollTop: listsViewState.scrollTop ?? 0,
           initialActiveListId: routeInfo.params.listId ?? listsViewState.activeListId ?? null,
-          initialSelectedPostId: listsViewState.selectedPostId ?? null,
+          initialSelectedPostId: routeInfo.params.postId ?? listsViewState.selectedPostId ?? null,
           onRememberState: (snapshot) => rememberViewState("lists", snapshot),
         }}
       >
@@ -222,8 +222,8 @@ function buildRouteElements(routeContext) {
           value={{
             routeKey: routeInfo.routeKey,
             initialScrollTop: profileViewState.scrollTop ?? 0,
-            initialSelectedPostId: profileViewState.selectedPostId ?? null,
-            initialSelectedOpinionId: profileViewState.selectedOpinionId ?? null,
+            initialSelectedPostId: routeInfo.params.postId ?? profileViewState.selectedPostId ?? null,
+            initialSelectedOpinionId: routeInfo.params.opinionId ?? profileViewState.selectedOpinionId ?? null,
             initialActiveTab: routeInfo.params.tab ?? profileViewState.activeTab ?? "posts",
             onRememberState: rememberProfileState,
           }}

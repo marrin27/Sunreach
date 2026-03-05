@@ -16,7 +16,19 @@ jest.mock("../../interfaces/Login", () => ({
   ),
 }));
 
-jest.mock("../../interfaces/Home", () => () => <div data-testid="home-view">Home view</div>);
+jest.mock("../../interfaces/Home", () => {
+  const React = require("react");
+  const { useViewStateScope } = require("../../shared/contexts/ViewStateScopeContext");
+
+  return () => {
+    const viewState = useViewStateScope();
+    return (
+      <div data-testid="home-view">
+        Home view {viewState?.initialSelectedPostId ?? "none"}
+      </div>
+    );
+  };
+});
 jest.mock("../../interfaces/Explore", () => () => <div>Explore view</div>);
 jest.mock("../../interfaces/Siguiendo", () => () => <div>Siguiendo view</div>);
 jest.mock("../../interfaces/Profile", () => () => <div>Profile view</div>);
@@ -39,19 +51,33 @@ jest.mock("../../interfaces/Notificaciones", () => {
   };
 });
 jest.mock("../../interfaces/Listas", () => () => <div>Listas view</div>);
-jest.mock("../../interfaces/Foros", () => () => <div>Foros view</div>);
+jest.mock("../../interfaces/Foros", () => {
+  const React = require("react");
+  const { useViewStateScope } = require("../../shared/contexts/ViewStateScopeContext");
+
+  return () => {
+    const viewState = useViewStateScope();
+    return (
+      <div>
+        Foros view {viewState?.initialSelectedOpinionId ?? "no-opinion"} {viewState?.initialSelectedNewsId ?? "no-news"}
+      </div>
+    );
+  };
+});
 jest.mock("../../interfaces/Explore/TrendDetail", () => () => <div>Trend detail view</div>);
 
 jest.mock("../AppShell", () => {
-  const { Outlet, useNavigate } = require("react-router-dom");
+  const { Outlet, useNavigate, useLocation } = require("react-router-dom");
 
   return {
     __esModule: true,
     default: () => {
       const navigate = useNavigate();
+      const location = useLocation();
 
       return (
         <>
+          <span data-testid="pathname">{location.pathname}</span>
           <button type="button" onClick={() => navigate("/explorar")}>Go explorar</button>
           <button type="button" onClick={() => navigate("/foros")}>Go foros</button>
           <button type="button" onClick={() => navigate("/listas")}>Go listas</button>
@@ -253,6 +279,23 @@ describe("AppRoutes", () => {
     expect(screen.getByText("Notificaciones view menciones")).toBeInTheDocument();
   });
 
+  it("hidrata Foros con opinionId/newsId desde URL de recurso", () => {
+    const routeContext = createRouteContext();
+    routeContext.routeInfo = { routeKey: "foros", params: { opinionId: "op-1", newsId: "news-9" } };
+
+    render(
+      <MemoryRouter initialEntries={["/opinion/op-1"]}>
+        <AppRoutes
+          shellProps={createShellProps()}
+          routeContext={routeContext}
+          auth={createAuth()}
+        />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText("Foros view op-1 news-9")).toBeInTheDocument();
+  });
+
   it("renderiza Foros en la ruta /foros", () => {
     const routeContext = createRouteContext();
     routeContext.routeInfo = { routeKey: "foros", params: {} };
@@ -267,6 +310,6 @@ describe("AppRoutes", () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText("Foros view")).toBeInTheDocument();
+    expect(screen.getByText(/Foros view/)).toBeInTheDocument();
   });
 });

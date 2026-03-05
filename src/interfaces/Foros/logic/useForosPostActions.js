@@ -11,17 +11,21 @@ export default function useForosPostActions({
   rememberForosState,
   setSelectedNewsId,
   setSelectedOpinionId,
+  onPostRouteChange,
+  onOpinionRouteChange,
+  onNewsRouteChange,
 }) {
   const handleSelectOpinion = useCallback(
     (opinion) => {
       if (!opinion) {
         return;
       }
+      onOpinionRouteChange?.(opinion.id);
       openOpinionDetail(opinion.id);
       setSelectedNewsId(null);
       rememberForosState({ selectedPostId: null, selectedOpinionId: opinion.id, selectedNewsId: null });
     },
-    [openOpinionDetail, rememberForosState, setSelectedNewsId]
+    [onOpinionRouteChange, openOpinionDetail, rememberForosState, setSelectedNewsId]
   );
 
   useEffect(
@@ -40,16 +44,18 @@ export default function useForosPostActions({
       if (!post?.id) {
         return;
       }
+      onPostRouteChange?.(post.id);
       openPostDetail(post.id);
       rememberForosState({ selectedPostId: post.id, selectedOpinionId: null, selectedNewsId: null });
     },
-    [openPostDetail, rememberForosState]
+    [onPostRouteChange, openPostDetail, rememberForosState]
   );
 
   const handleCloseHomeFeedPostDetail = useCallback(() => {
+    onPostRouteChange?.(null);
     closePostDetail();
     rememberForosState({ selectedPostId: null });
-  }, [closePostDetail, rememberForosState]);
+  }, [closePostDetail, onPostRouteChange, rememberForosState]);
 
   useEffect(() => {
     if (activeForum || activeTab !== "inicio") {
@@ -74,17 +80,19 @@ export default function useForosPostActions({
       if (!newsItem) {
         return;
       }
+      onNewsRouteChange?.(newsItem.id);
       setSelectedNewsId(newsItem.id);
       setSelectedOpinionId(null);
       rememberForosState({ selectedPostId: null, selectedNewsId: newsItem.id, selectedOpinionId: null });
     },
-    [rememberForosState, setSelectedNewsId, setSelectedOpinionId]
+    [onNewsRouteChange, rememberForosState, setSelectedNewsId, setSelectedOpinionId]
   );
 
   const handleCloseNewsDetail = useCallback(() => {
+    onNewsRouteChange?.(null);
     setSelectedNewsId(null);
     rememberForosState({ selectedNewsId: null });
-  }, [rememberForosState, setSelectedNewsId]);
+  }, [onNewsRouteChange, rememberForosState, setSelectedNewsId]);
 
   return {
     handleSelectOpinion,

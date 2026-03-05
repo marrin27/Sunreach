@@ -35,6 +35,7 @@ const MATCH_PRIORITY_ROUTE_IDS = [
   ROUTE_IDS.TREND_DETAIL,
   ROUTE_IDS.POST_DETAIL,
   ROUTE_IDS.OPINION_DETAIL,
+  ROUTE_IDS.NEWS_DETAIL,
   ROUTE_IDS.FORUM_DETAIL,
   ROUTE_IDS.LIST_DETAIL,
   ROUTE_IDS.FOROS_TAB,
@@ -110,6 +111,12 @@ const DETAIL_ROUTE_CONFIG = {
     routeKey: () => resolveSectionRouteKey(ROUTE_SECTION_IDS.FOROS),
     params: ({ opinionId }) => ({ opinionId }),
     path: ({ opinionId }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.OPINION_DETAIL].builder({ opinionId }),
+  },
+  [DETAIL_ROUTE_TYPES.NEWS]: {
+    sectionId: ROUTE_SECTION_IDS.FOROS,
+    routeKey: () => resolveSectionRouteKey(ROUTE_SECTION_IDS.FOROS),
+    params: ({ newsId }) => ({ newsId }),
+    path: ({ newsId }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.NEWS_DETAIL].builder({ newsId }),
   },
   [DETAIL_ROUTE_TYPES.FORUM]: {
     sectionId: ROUTE_SECTION_IDS.FOROS,

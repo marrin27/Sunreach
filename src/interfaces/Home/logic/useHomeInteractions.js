@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo } from "react";
+import { useNavigate } from "react-router-dom";
 
 import { FEED_ITEM_TYPE } from "../../../components/feeds";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
 import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
 import { createPostComment } from "../data";
+import { buildPostPath } from "../../../app/navigation/config/detailRoutes.config";
 
 export default function useHomeInteractions({
   initialSelectedPostId,
@@ -14,6 +16,8 @@ export default function useHomeInteractions({
   scrollContainerRef,
   updatePostInCollection,
 }) {
+  const navigate = useNavigate();
+
   const {
     selectedId: selectedPostId,
     setSelectedId: setSelectedPostId,
@@ -45,6 +49,7 @@ export default function useHomeInteractions({
       openPostDetail: (post, options = {}) => {
         if (!post?.id) return;
         rememberHomeState();
+        navigate(buildPostPath(post.id));
         openDetail(post.id, options);
       },
     });
@@ -57,13 +62,18 @@ export default function useHomeInteractions({
 
   const handleOpenDiscussionShortcut = useCallback(
     (post) => {
+      const postId = post?.id ?? null;
       rememberHomeState();
-      openDiscussion(post?.id ?? null);
+      if (postId) {
+        navigate(buildPostPath(postId));
+      }
+      openDiscussion(postId);
     },
     [openDiscussion, rememberHomeState]
   );
 
   const handleClosePostDetail = useCallback(() => {
+    navigate("/home");
     closeDetail();
 
     requestAnimationFrame(() => {
