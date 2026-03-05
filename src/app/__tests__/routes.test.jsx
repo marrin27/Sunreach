@@ -4,6 +4,18 @@ import { MemoryRouter } from "react-router-dom";
 import { AppRoutes } from "../routes";
 import { notFoundContent } from "../../interfaces/NotFound/NotFound.data";
 
+jest.mock("../../interfaces/Login", () => ({
+  __esModule: true,
+  default: ({ onLogin }) => (
+    <div>
+      <p>Login view</p>
+      <button type="button" onClick={() => onLogin?.()}>
+        Login action
+      </button>
+    </div>
+  ),
+}));
+
 jest.mock("../../interfaces/Home", () => () => <div data-testid="home-view">Home view</div>);
 jest.mock("../../interfaces/Explore", () => () => <div>Explore view</div>);
 jest.mock("../../interfaces/Siguiendo", () => () => <div>Siguiendo view</div>);
@@ -130,5 +142,34 @@ describe("AppRoutes", () => {
     );
 
     expect(screen.getByText("Trend detail view")).toBeInTheDocument();
+  });
+
+  it("redirige a /login si no está autenticado y navega a una ruta protegida", () => {
+    render(
+      <MemoryRouter initialEntries={["/home"]}>
+        <AppRoutes
+          isAuthenticated={false}
+          shellProps={createShellProps()}
+          routeContext={createRouteContext()}
+        />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText("Login view")).toBeInTheDocument();
+  });
+
+  it("redirige fuera de /login cuando está autenticado", () => {
+    render(
+      <MemoryRouter initialEntries={["/login"]}>
+        <AppRoutes
+          isAuthenticated
+          loginRedirectPath="/home"
+          shellProps={createShellProps()}
+          routeContext={createRouteContext()}
+        />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByTestId("home-view")).toBeInTheDocument();
   });
 });

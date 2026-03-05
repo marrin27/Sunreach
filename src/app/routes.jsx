@@ -1,4 +1,4 @@
-import { Navigate, useRoutes } from "react-router-dom";
+import { Navigate, useLocation, useRoutes } from "react-router-dom";
 import HomePage from "../interfaces/Home";
 import ExplorePage from "../interfaces/Explore";
 import SiguiendoPage from "../interfaces/Siguiendo";
@@ -8,6 +8,7 @@ import NotificacionesPage from "../interfaces/Notificaciones";
 import ListasPage from "../interfaces/Listas";
 import ForosPage from "../interfaces/Foros";
 import TrendDetailPage from "../interfaces/Explore/TrendDetail";
+import LoginPage from "../interfaces/Login";
 import NotFoundPage from "../interfaces/NotFound";
 import { ViewStateScopeProvider } from "../shared/contexts/ViewStateScopeContext";
 import AppShell from "./AppShell";
@@ -206,21 +207,40 @@ function buildRouteElements(routeContext) {
   };
 }
 
-export function AppRoutes({ shellProps, routeContext }) {
+export function AppRoutes({
+  shellProps,
+  routeContext,
+  isAuthenticated = true,
+  onLogin,
+  loginRedirectPath,
+}) {
+  const location = useLocation();
   const routeElements = buildRouteElements(routeContext);
+  const fallbackHomePath = SECTION_ROOT_PATH_BY_SECTION[ROUTE_SECTION_IDS.HOME];
+  const resolvedLoginRedirectPath = loginRedirectPath ?? fallbackHomePath;
 
   return useRoutes([
     {
-      path: "/",
-      element: <Navigate to={SECTION_ROOT_PATH_BY_SECTION[ROUTE_SECTION_IDS.HOME]} replace />,
+      path: "/login",
+      element: isAuthenticated ? (
+        <Navigate to={resolvedLoginRedirectPath} replace />
+      ) : (
+        <LoginPage onLogin={onLogin} />
+      ),
     },
     {
-      element: (
+      path: "/",
+      element: <Navigate to={fallbackHomePath} replace />,
+    },
+    {
+      element: isAuthenticated ? (
         <AppShell
           {...shellProps}
           homeScopeValue={routeContext.homeScopeValue}
           composerController={routeContext.composerController}
         />
+      ) : (
+        <Navigate to="/login" replace state={{ from: location }} />
       ),
       children: [
         ...createAppShellChildRoutes(routeElements),
