@@ -156,7 +156,7 @@ function buildRouteElements(routeContext) {
         value={{
           routeKey: "foros",
           initialScrollTop: forosViewState.scrollTop ?? 0,
-          initialActiveTab: forosViewState.activeTab ?? "inicio",
+          initialActiveTab: routeInfo.params.tab ?? forosViewState.activeTab ?? "inicio",
           initialActiveForumId: routeInfo.params.forumId ?? forosViewState.activeForumId ?? null,
           initialSelectedOpinionId:
             routeInfo.params.opinionId ?? forosViewState.selectedOpinionId ?? null,
@@ -183,7 +183,7 @@ function buildRouteElements(routeContext) {
       <ViewStateScopeProvider
         value={{
           routeKey: "history",
-          initialActiveTab: historyViewState.activeTab ?? "posts",
+          initialActiveTab: routeInfo.params.tab ?? historyViewState.activeTab ?? "posts",
           initialScrollTop: historyViewState.scrollTop ?? 0,
           initialSelectedPostId: historyViewState.selectedPostId ?? null,
           onRememberState: (snapshot) => rememberViewState("history", snapshot),
@@ -196,7 +196,7 @@ function buildRouteElements(routeContext) {
       <ViewStateScopeProvider
         value={{
           routeKey: "notifications",
-          initialActiveTab: notificationsViewState.activeTab ?? "todos",
+          initialActiveTab: routeInfo.params.tab ?? notificationsViewState.activeTab ?? "todos",
           initialScrollTop: notificationsViewState.scrollTop ?? 0,
           onRememberState: (snapshot) => rememberViewState("notifications", snapshot),
         }}

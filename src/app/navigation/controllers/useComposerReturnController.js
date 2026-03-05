@@ -36,6 +36,7 @@ export function useComposerReturnController({
         originProfileHandle,
         originProfileFallback,
         originTrendId,
+        originTab,
         searchQuery,
         presetPost,
         forumId,
@@ -87,6 +88,12 @@ export function useComposerReturnController({
           profileFallback: resolvedProfileFallback,
           trendId: resolvedTrendId,
           searchQuery: resolvedSearchQuery,
+          tab:
+            resolvedSection === "Foros" ||
+            resolvedSection === "Historial" ||
+            resolvedSection === "Notificaciones"
+              ? originTab ?? null
+              : null,
         });
       } else {
         setComposerReturnInfo(null);
@@ -124,7 +131,7 @@ export function useComposerReturnController({
       return;
     }
 
-    const { section, profileHandle, profileFallback, trendId, searchQuery } =
+    const { section, profileHandle, profileFallback, trendId, searchQuery, tab } =
       composerReturnInfo;
 
     setComposerReturnInfo(null);
@@ -153,7 +160,7 @@ export function useComposerReturnController({
     }
 
     if (section) {
-      navigateToPath(getPathFromSection(section));
+      navigateToPath(getPathFromSection(section, tab ? { tab } : {}));
       setActiveSection(section);
     } else {
       navigateToPath(getPathFromSection("Inicio"));

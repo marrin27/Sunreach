@@ -37,6 +37,9 @@ const MATCH_PRIORITY_ROUTE_IDS = [
   ROUTE_IDS.OPINION_DETAIL,
   ROUTE_IDS.FORUM_DETAIL,
   ROUTE_IDS.LIST_DETAIL,
+  ROUTE_IDS.FOROS_TAB,
+  ROUTE_IDS.HISTORIAL_TAB,
+  ROUTE_IDS.NOTIFICACIONES_TAB,
 ];
 
 const MATCH_PRIORITY_ROUTE_ID_SET = new Set(MATCH_PRIORITY_ROUTE_IDS);
@@ -62,6 +65,24 @@ const DETAIL_ROUTE_CONFIG = {
     routeKey: ({ trendId }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.TREND_DETAIL].routeKeyResolver({ trendId }),
     params: ({ trendId }) => ({ trendId }),
     path: ({ trendId }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.TREND_DETAIL].builder({ trendId }),
+  },
+  [DETAIL_ROUTE_TYPES.FOROS]: {
+    sectionId: ROUTE_SECTION_IDS.FOROS,
+    routeKey: () => resolveSectionRouteKey(ROUTE_SECTION_IDS.FOROS),
+    params: ({ tab }) => ({ tab }),
+    path: ({ tab }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.FOROS_TAB].builder({ tab }),
+  },
+  [DETAIL_ROUTE_TYPES.HISTORIAL]: {
+    sectionId: ROUTE_SECTION_IDS.HISTORIAL,
+    routeKey: () => resolveSectionRouteKey(ROUTE_SECTION_IDS.HISTORIAL),
+    params: ({ tab }) => ({ tab }),
+    path: ({ tab }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.HISTORIAL_TAB].builder({ tab }),
+  },
+  [DETAIL_ROUTE_TYPES.NOTIFICACIONES]: {
+    sectionId: ROUTE_SECTION_IDS.NOTIFICACIONES,
+    routeKey: () => resolveSectionRouteKey(ROUTE_SECTION_IDS.NOTIFICACIONES),
+    params: ({ tab }) => ({ tab }),
+    path: ({ tab }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.NOTIFICACIONES_TAB].builder({ tab }),
   },
   [DETAIL_ROUTE_TYPES.PROFILE]: {
     sectionId: ROUTE_SECTION_IDS.PERFIL,
@@ -165,6 +186,18 @@ export function getPathFromSection(sectionId, options = {}) {
     return ROUTE_REGISTRY_BY_ID[ROUTE_IDS.PERFIL].builder({
       handle: profileHandle,
     });
+  }
+
+  if (sectionId === ROUTE_SECTION_IDS.FOROS && options.tab) {
+    return ROUTE_REGISTRY_BY_ID[ROUTE_IDS.FOROS_TAB].builder({ tab: options.tab });
+  }
+
+  if (sectionId === ROUTE_SECTION_IDS.HISTORIAL && options.tab) {
+    return ROUTE_REGISTRY_BY_ID[ROUTE_IDS.HISTORIAL_TAB].builder({ tab: options.tab });
+  }
+
+  if (sectionId === ROUTE_SECTION_IDS.NOTIFICACIONES && options.tab) {
+    return ROUTE_REGISTRY_BY_ID[ROUTE_IDS.NOTIFICACIONES_TAB].builder({ tab: options.tab });
   }
 
   if (sectionId === ROUTE_SECTION_IDS.EXPLORAR && options.trendId) {

@@ -49,6 +49,27 @@ describe("sectionRouteAdapter", () => {
       path: "/@alicia/tab/posts",
     });
 
+    expect(getRouteStateFromPath("/foros/tab/mis-foros")).toEqual({
+      sectionId: ROUTE_SECTION_IDS.FOROS,
+      routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.FOROS],
+      params: { tab: "mis-foros" },
+      path: "/foros/tab/mis-foros",
+    });
+
+    expect(getRouteStateFromPath("/historial/tab/directo")).toEqual({
+      sectionId: ROUTE_SECTION_IDS.HISTORIAL,
+      routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.HISTORIAL],
+      params: { tab: "directo" },
+      path: "/historial/tab/directo",
+    });
+
+    expect(getRouteStateFromPath("/notificaciones/tab/menciones")).toEqual({
+      sectionId: ROUTE_SECTION_IDS.NOTIFICACIONES,
+      routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.NOTIFICACIONES],
+      params: { tab: "menciones" },
+      path: "/notificaciones/tab/menciones",
+    });
+
     expect(getRouteStateFromPath("/post/post-1")).toEqual({
       sectionId: ROUTE_SECTION_IDS.HOME,
       routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.HOME],
@@ -81,6 +102,7 @@ describe("sectionRouteAdapter", () => {
   it("resuelve secciones con matchPath real para rutas dinámicas", () => {
     expect(getSectionFromPath("/@alicia/tab/likes")).toBe(ROUTE_SECTION_IDS.PERFIL);
     expect(getSectionFromPath("/explorar/trend/trend-99")).toBe(ROUTE_SECTION_IDS.EXPLORAR);
+    expect(getSectionFromPath("/foros/tab/sugeridos")).toBe(ROUTE_SECTION_IDS.FOROS);
   });
 
   it("usa fallback para rutas desconocidas", () => {
@@ -99,6 +121,18 @@ describe("sectionRouteAdapter", () => {
     });
 
     expect(path).toBe("/@maria/tab/likes");
+  });
+
+  it("construye rutas tab para secciones navegables", () => {
+    expect(getPathFromSection(ROUTE_SECTION_IDS.FOROS, { tab: "mis-foros" })).toBe(
+      "/foros/tab/mis-foros"
+    );
+    expect(getPathFromSection(ROUTE_SECTION_IDS.HISTORIAL, { tab: "personas" })).toBe(
+      "/historial/tab/personas"
+    );
+    expect(getPathFromSection(ROUTE_SECTION_IDS.NOTIFICACIONES, { tab: "menciones" })).toBe(
+      "/notificaciones/tab/menciones"
+    );
   });
 
   it("construye la ruta base de listas", () => {
