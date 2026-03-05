@@ -1,5 +1,6 @@
 /** Helpers para construir y parsear rutas de detalle (post, perfil, foro, lista, trend). */
 import { matchPath } from "react-router-dom";
+import { hasProfileHandle, normalizeProfileHandle } from "../../../shared/data/profiles";
 
 const sanitizeSegment = (value) => {
   if (value === null || value === undefined) return "";
@@ -161,13 +162,13 @@ const DETAIL_MATCHERS = [
     type: DETAIL_ROUTE_TYPES.PROFILE,
     pattern: DETAIL_ROUTE_PATTERNS.PROFILE_TAB,
     paramsResolver: (params) => {
-      const handle = resolveMockRouteId(params.handle);
-      if (!handle || !String(handle).startsWith("@")) {
+      const normalizedHandle = normalizeProfileHandle(params.handle);
+      if (!normalizedHandle || !hasProfileHandle(normalizedHandle)) {
         return null;
       }
 
       return {
-        handle,
+        handle: normalizedHandle,
         tab: resolveMockRouteId(params.tab),
       };
     },
@@ -176,13 +177,13 @@ const DETAIL_MATCHERS = [
     type: DETAIL_ROUTE_TYPES.PROFILE,
     pattern: DETAIL_ROUTE_PATTERNS.PROFILE,
     paramsResolver: (params) => {
-      const handle = resolveMockRouteId(params.handle);
-      if (!handle || !String(handle).startsWith("@")) {
+      const normalizedHandle = normalizeProfileHandle(params.handle);
+      if (!normalizedHandle || !hasProfileHandle(normalizedHandle)) {
         return null;
       }
 
       return {
-        handle,
+        handle: normalizedHandle,
         tab: null,
       };
     },
@@ -190,10 +191,17 @@ const DETAIL_MATCHERS = [
   {
     type: DETAIL_ROUTE_TYPES.PROFILE,
     pattern: DETAIL_ROUTE_PATTERNS.PROFILE_LEGACY,
-    paramsResolver: (params) => ({
-      handle: resolveMockRouteId(params.handle),
-      tab: resolveMockRouteId(params.tab),
-    }),
+    paramsResolver: (params) => {
+      const normalizedHandle = normalizeProfileHandle(params.handle);
+      if (!normalizedHandle || !hasProfileHandle(normalizedHandle)) {
+        return null;
+      }
+
+      return {
+        handle: normalizedHandle,
+        tab: resolveMockRouteId(params.tab),
+      };
+    },
   },
   {
     type: DETAIL_ROUTE_TYPES.TREND,

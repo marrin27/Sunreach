@@ -42,11 +42,11 @@ describe("sectionRouteAdapter", () => {
       path: "/explorar/trend/trend-99",
     });
 
-    expect(getRouteStateFromPath("/@alicia/tab/posts")).toEqual({
+    expect(getRouteStateFromPath("/@tu_redaccion/tab/posts")).toEqual({
       sectionId: ROUTE_SECTION_IDS.PERFIL,
-      routeKey: "profile:@alicia",
-      params: { handle: "@alicia", tab: "posts" },
-      path: "/@alicia/tab/posts",
+      routeKey: "profile:@tu_redaccion",
+      params: { handle: "@tu_redaccion", tab: "posts" },
+      path: "/@tu_redaccion/tab/posts",
     });
 
     expect(getRouteStateFromPath("/foros/tab/mis-foros")).toEqual({
@@ -115,7 +115,7 @@ describe("sectionRouteAdapter", () => {
   });
 
   it("resuelve secciones con matchPath real para rutas dinámicas", () => {
-    expect(getSectionFromPath("/@alicia/tab/likes")).toBe(ROUTE_SECTION_IDS.PERFIL);
+    expect(getSectionFromPath("/@tu_redaccion/tab/likes")).toBe(ROUTE_SECTION_IDS.PERFIL);
     expect(getSectionFromPath("/explorar/trend/trend-99")).toBe(ROUTE_SECTION_IDS.EXPLORAR);
     expect(getSectionFromPath("/foros/tab/sugeridos")).toBe(ROUTE_SECTION_IDS.FOROS);
   });
@@ -171,6 +171,35 @@ describe("sectionRouteAdapter", () => {
     expect(getRouteStateFromPath(resourcePath).params).toEqual({
       postId: "post-77",
       mediaId: "post-77-media-main",
+    });
+  });
+
+
+  it("prioriza prefijos reservados frente a perfil dinámico", () => {
+    expect(getRouteStateFromPath("/post/post-99")).toEqual({
+      sectionId: ROUTE_SECTION_IDS.HOME,
+      routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.HOME],
+      params: { postId: "post-99" },
+      path: "/post/post-99",
+    });
+
+    expect(getSectionFromPath("/foros")).toBe(ROUTE_SECTION_IDS.FOROS);
+    expect(getRouteStateFromPath("/@perfilinexistente").sectionId).toBe(ROUTE_SECTION_IDS.HOME);
+  });
+
+  it("mantiene parser fallback para rutas legacy de perfil", () => {
+    expect(getRouteStateFromPath("/perfil/tu_redaccion")).toEqual({
+      sectionId: ROUTE_SECTION_IDS.PERFIL,
+      routeKey: "profile:@tu_redaccion",
+      params: { handle: "@tu_redaccion" },
+      path: "/@tu_redaccion",
+    });
+
+    expect(getRouteStateFromPath("/perfil/tu_redaccion/likes")).toEqual({
+      sectionId: ROUTE_SECTION_IDS.PERFIL,
+      routeKey: "profile:@tu_redaccion",
+      params: { handle: "@tu_redaccion", tab: "likes" },
+      path: "/@tu_redaccion/tab/likes",
     });
   });
 
