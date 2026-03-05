@@ -22,7 +22,7 @@ describe("useRouteStateBridge", () => {
 
   it("hidrata perfil cuando la ruta apunta a perfil", () => {
     const deps = {
-      pathname: "/perfil/ana",
+      pathname: "/@ana",
       isAuthenticated: true,
       activeTrendId: null,
       setActiveTrendId: jest.fn(),
