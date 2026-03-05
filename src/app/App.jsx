@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import LoginPage from "../interfaces/Login";
 import { useViewStateRegistry } from "../shared/contexts/ViewStateContext";
 import { useProfileNavigationController } from "../shared/contexts/ProfileNavigationContext";
 import {
@@ -28,6 +27,7 @@ import { useShellProps } from "./composition/useShellProps";
 export default function App() {
   const navigate = useNavigate();
   const location = useLocation();
+  const loginPath = "/login";
 
   const [isAuthenticated, setIsAuthenticated] = useState(() =>
     Boolean(typeof window !== "undefined" && localStorage.getItem("token"))
@@ -184,7 +184,15 @@ export default function App() {
     resetViewStateRegistry();
     navigationController.clearSearchFlow();
     resetProfileNavigation();
-  }, [composerController, navigationController, resetProfileNavigation, resetViewStateRegistry]);
+    navigateToPath(loginPath, { replace: true });
+  }, [
+    composerController,
+    loginPath,
+    navigateToPath,
+    navigationController,
+    resetProfileNavigation,
+    resetViewStateRegistry,
+  ]);
 
   const shellProps = useShellProps({
     activeSection,
@@ -234,20 +242,32 @@ export default function App() {
     }
   }, [isAuthenticated, navigationController, composerController, resetProfileNavigation]);
 
-  if (!isAuthenticated) {
-    return (
-      <LoginPage
-        onLogin={() => {
-          setIsAuthenticated(true);
-          const restoredPath = routeInfo.path;
-          navigateToPath(restoredPath ?? getPathFromSection("Inicio"));
-        }}
-      />
-    );
-  }
+  const resolveLoginRedirectPath = useCallback(() => {
+    const stateFrom = location.state?.from;
+    const stateFromPath = stateFrom?.pathname;
+
+    if (typeof stateFromPath === "string" && stateFromPath && stateFromPath !== loginPath) {
+      return stateFromPath;
+    }
+
+    const restoredPath = routeInfo.path;
+    if (typeof restoredPath === "string" && restoredPath && restoredPath !== loginPath) {
+      return restoredPath;
+    }
+
+    return getPathFromSection("Inicio");
+  }, [location.state, loginPath, routeInfo.path]);
+
+  const handleLogin = useCallback(() => {
+    setIsAuthenticated(true);
+    navigateToPath(resolveLoginRedirectPath(), { replace: true });
+  }, [navigateToPath, resolveLoginRedirectPath]);
 
   return (
     <AppRoutes
+      isAuthenticated={isAuthenticated}
+      onLogin={handleLogin}
+      loginRedirectPath={resolveLoginRedirectPath()}
       shellProps={shellProps}
       routeContext={{
         routeInfo,
