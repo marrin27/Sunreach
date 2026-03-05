@@ -20,8 +20,24 @@ jest.mock("../../interfaces/Home", () => () => <div data-testid="home-view">Home
 jest.mock("../../interfaces/Explore", () => () => <div>Explore view</div>);
 jest.mock("../../interfaces/Siguiendo", () => () => <div>Siguiendo view</div>);
 jest.mock("../../interfaces/Profile", () => () => <div>Profile view</div>);
-jest.mock("../../interfaces/Historial", () => () => <div>Historial view</div>);
-jest.mock("../../interfaces/Notificaciones", () => () => <div>Notificaciones view</div>);
+jest.mock("../../interfaces/Historial", () => {
+  const React = require("react");
+  const { useViewStateScope } = require("../../shared/contexts/ViewStateScopeContext");
+
+  return () => {
+    const viewState = useViewStateScope();
+    return <div>Historial view {viewState?.initialActiveTab}</div>;
+  };
+});
+jest.mock("../../interfaces/Notificaciones", () => {
+  const React = require("react");
+  const { useViewStateScope } = require("../../shared/contexts/ViewStateScopeContext");
+
+  return () => {
+    const viewState = useViewStateScope();
+    return <div>Notificaciones view {viewState?.initialActiveTab}</div>;
+  };
+});
 jest.mock("../../interfaces/Listas", () => () => <div>Listas view</div>);
 jest.mock("../../interfaces/Foros", () => () => <div>Foros view</div>);
 jest.mock("../../interfaces/Explore/TrendDetail", () => () => <div>Trend detail view</div>);
@@ -199,6 +215,42 @@ describe("AppRoutes", () => {
     );
 
     expect(screen.getByRole("heading", { name: notFoundContent.title })).toBeInTheDocument();
+  });
+
+  it("prioriza tab de la URL sobre estado recordado en Historial", () => {
+    const routeContext = createRouteContext();
+    routeContext.routeInfo = { routeKey: "history", params: { tab: "personas" } };
+    routeContext.historyViewState.activeTab = "posts";
+
+    render(
+      <MemoryRouter initialEntries={["/historial/tab/personas"]}>
+        <AppRoutes
+          shellProps={createShellProps()}
+          routeContext={routeContext}
+          auth={createAuth()}
+        />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText("Historial view personas")).toBeInTheDocument();
+  });
+
+  it("prioriza tab de la URL sobre estado recordado en Notificaciones", () => {
+    const routeContext = createRouteContext();
+    routeContext.routeInfo = { routeKey: "notifications", params: { tab: "menciones" } };
+    routeContext.notificationsViewState.activeTab = "todos";
+
+    render(
+      <MemoryRouter initialEntries={["/notificaciones/tab/menciones"]}>
+        <AppRoutes
+          shellProps={createShellProps()}
+          routeContext={routeContext}
+          auth={createAuth()}
+        />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText("Notificaciones view menciones")).toBeInTheDocument();
   });
 
   it("renderiza Foros en la ruta /foros", () => {

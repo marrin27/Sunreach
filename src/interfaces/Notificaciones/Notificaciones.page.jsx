@@ -65,6 +65,7 @@ export default function NotificacionesPage() {
                           onTabChange={(tabId) => {
                             detailActions.handleTabChange({ tabId, activeTab, scrollContainerRef: refs.scrollContainerRef });
                             setActiveTab(tabId);
+                            detailActions.handleTabRouteChange(tabId);
                           }}
                         />
                         <NotificationsList

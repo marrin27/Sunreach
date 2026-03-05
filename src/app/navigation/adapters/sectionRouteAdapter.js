@@ -50,8 +50,10 @@ const SECTION_MATCHERS = [
     (route) => !MATCH_PRIORITY_ROUTE_ID_SET.has(route.routeId) && route.routeId !== ROUTE_IDS.PERFIL && route.routeId !== ROUTE_IDS.PERFIL_TAB
   ),
 ].map((route) => ({
+  routeId: route.routeId,
   sectionId: route.sectionId,
   pathPattern: route.pathPattern,
+  routeKeyResolver: route.routeKeyResolver,
 }));
 
 const FALLBACK_SECTION_STATE = {
@@ -160,6 +162,29 @@ export function getRouteStateFromPath(pathname) {
       routeKey: detailConfig.routeKey(params),
       params: detailConfig.params(params),
       path: detailConfig.path(params),
+    };
+  }
+
+  for (const matcher of SECTION_MATCHERS) {
+    const match = matchPath({ path: matcher.pathPattern, end: false }, normalizedPath);
+    if (!match?.params) {
+      continue;
+    }
+
+    const params = Object.entries(match.params).reduce((acc, [key, value]) => {
+      if (value == null) {
+        return acc;
+      }
+
+      acc[key] = value;
+      return acc;
+    }, {});
+
+    return {
+      sectionId: matcher.sectionId,
+      routeKey: matcher.routeKeyResolver?.(params) ?? resolveSectionRouteKey(matcher.sectionId),
+      params,
+      path: normalizedPath,
     };
   }
 

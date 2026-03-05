@@ -19,7 +19,7 @@ import useForosDerivedData from "./useForosDerivedData";
 import useForumEditorController from "./useForumEditorController";
 import useForosForumActions from "./useForosForumActions";
 import useForosPostActions from "./useForosPostActions";
-import { buildForumPath } from "../../../app/navigation/config/detailRoutes.config";
+import { buildForosTabPath, buildForumPath } from "../../../app/navigation/config/detailRoutes.config";
 
 export function useForosController({
   onRememberState,
@@ -190,6 +190,13 @@ export function useForosController({
     navigate(forumId ? buildForumPath(forumId) : "/foros");
   }, [navigate]);
 
+  const handleTabRouteChange = useCallback(
+    (tabId) => {
+      navigate(buildForosTabPath(tabId));
+    },
+    [navigate]
+  );
+
   const {
     handleOpenForumDetail,
     handleToggleForumMembership,
@@ -211,6 +218,7 @@ export function useForosController({
     setSelectedOpinionId,
     setSubmittedSearchQuery,
     onForumRouteChange: handleForumRouteChange,
+    onTabRouteChange: handleTabRouteChange,
   });
 
   const handleSelectTab = useCallback((tabId) => onSelectTab(tabId, activeTab), [activeTab, onSelectTab]);
