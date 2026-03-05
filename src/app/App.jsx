@@ -69,8 +69,8 @@ export default function App() {
   const { routeInfo, resolvedActiveSection } = useRouteStateBridge({
     pathname:
       typeof window !== "undefined" && typeof window.location?.pathname === "string"
-        ? window.location.pathname
-        : location.pathname,
+        ? `${window.location.pathname}${window.location.search ?? ""}`
+        : `${location.pathname}${location.search ?? ""}`,
     isAuthenticated,
     setActiveSection,
     setActiveTrendId,
@@ -251,8 +251,8 @@ export default function App() {
       }}
       locationPathname={
         typeof window !== "undefined" && typeof window.location?.pathname === "string"
-          ? window.location.pathname
-          : location.pathname
+          ? `${window.location.pathname}${window.location.search ?? ""}`
+          : `${location.pathname}${location.search ?? ""}`
       }
       routeContext={{
         routeInfo,

@@ -52,6 +52,27 @@ export function buildPostPath(postId) {
   return `/post/${sanitizeSegment(postId)}`;
 }
 
+export function buildFeedMediaViewerSearch(mediaId) {
+  const normalizedMediaId = sanitizeSegment(mediaId);
+  if (!normalizedMediaId) return "";
+  return `?media=${encodeURIComponent(normalizedMediaId)}`;
+}
+
+export function buildFeedMediaViewerPath(pathname, mediaId) {
+  const normalizedPath = sanitizeSegment(pathname);
+  if (!normalizedPath) return "/";
+  const mediaSearch = buildFeedMediaViewerSearch(mediaId);
+  return mediaSearch ? `/${normalizedPath}${mediaSearch}` : `/${normalizedPath}`;
+}
+
+function resolveFeedMediaViewerParam(search = "") {
+  if (!search) return null;
+  const normalizedSearch = search.startsWith("?") ? search : `?${search}`;
+  const searchParams = new URLSearchParams(normalizedSearch);
+  const mediaId = searchParams.get("media");
+  return sanitizeSegment(mediaId) || null;
+}
+
 export function buildOpinionPath(opinionId) {
   return `/opinion/${sanitizeSegment(opinionId)}`;
 }
@@ -182,7 +203,9 @@ const DETAIL_MATCHERS = [
 ];
 
 export function parseDetailRoute(pathname) {
-  const normalizedPath = sanitizeSegment(pathname) ? `/${sanitizeSegment(pathname)}` : "/";
+  const [rawPathname, rawSearch = ""] = String(pathname ?? "").split("?");
+  const normalizedPath = sanitizeSegment(rawPathname) ? `/${sanitizeSegment(rawPathname)}` : "/";
+  const mediaId = resolveFeedMediaViewerParam(rawSearch);
 
   for (const matcher of DETAIL_MATCHERS) {
     const match = matchPath(matcher.pattern, normalizedPath);
@@ -191,11 +214,19 @@ export function parseDetailRoute(pathname) {
     const resolvedParams = matcher.paramsResolver(match.params);
     if (!resolvedParams) continue;
 
+    const paramsWithMedia =
+      (matcher.type === DETAIL_ROUTE_TYPES.POST ||
+        matcher.type === DETAIL_ROUTE_TYPES.OPINION ||
+        matcher.type === DETAIL_ROUTE_TYPES.NEWS) &&
+      mediaId
+        ? { ...resolvedParams, mediaId }
+        : resolvedParams;
+
     return {
       type: matcher.type,
       pattern: matcher.pattern,
-      params: resolvedParams,
-      path: normalizedPath,
+      params: paramsWithMedia,
+      path: `${normalizedPath}${rawSearch ? `?${rawSearch}` : ""}`,
     };
   }
 

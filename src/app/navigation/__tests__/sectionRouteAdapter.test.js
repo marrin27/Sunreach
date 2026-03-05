@@ -77,6 +77,14 @@ describe("sectionRouteAdapter", () => {
       path: "/post/post-1",
     });
 
+
+    expect(getRouteStateFromPath("/post/post-1?media=post-1-media-main")).toEqual({
+      sectionId: ROUTE_SECTION_IDS.HOME,
+      routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.HOME],
+      params: { postId: "post-1", mediaId: "post-1-media-main" },
+      path: "/post/post-1?media=post-1-media-main",
+    });
+
     expect(getRouteStateFromPath("/opinion/opinion-1")).toEqual({
       sectionId: ROUTE_SECTION_IDS.FOROS,
       routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.FOROS],
@@ -154,13 +162,16 @@ describe("sectionRouteAdapter", () => {
   });
 
   it("permite volver a la URL de sección y restaurar recurso con historial", () => {
-    const resourcePath = "/post/post-77";
+    const resourcePath = "/post/post-77?media=post-77-media-main";
     const resourceRoute = getRouteStateFromPath(resourcePath);
     const sectionPath = getPathFromSection(resourceRoute.sectionId);
 
     expect(sectionPath).toBe("/home");
     expect(getRouteStateFromPath(sectionPath).params).toEqual({});
-    expect(getRouteStateFromPath(resourcePath).params).toEqual({ postId: "post-77" });
+    expect(getRouteStateFromPath(resourcePath).params).toEqual({
+      postId: "post-77",
+      mediaId: "post-77-media-main",
+    });
   });
 
   it("construye la ruta base de listas", () => {

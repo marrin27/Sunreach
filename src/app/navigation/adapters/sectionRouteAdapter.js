@@ -7,14 +7,29 @@ import {
   ROUTE_SECTION_IDS,
   SECTION_ROOT_PATH_BY_SECTION,
 } from "../config/routes.config";
-import { DETAIL_ROUTE_TYPES, parseDetailRoute } from "../config/detailRoutes.config";
+import {
+  buildFeedMediaViewerPath,
+  DETAIL_ROUTE_TYPES,
+  parseDetailRoute,
+} from "../config/detailRoutes.config";
 import {
   CURRENT_PROFILE_HANDLE,
   normalizeProfileHandle,
 } from "../../../shared/data/profiles";
 
+function splitPathAndSearch(pathname) {
+  const [path = "/", ...searchParts] = String(pathname ?? "").split("?");
+  const search = searchParts.length ? `?${searchParts.join("?")}` : "";
+  return {
+    path: path || "/",
+    search,
+  };
+}
+
 export function normalizeAppPath(pathname) {
-  return pathname === "/" ? "/home" : pathname;
+  const { path, search } = splitPathAndSearch(pathname);
+  const normalizedPath = path === "/" ? "/home" : path;
+  return `${normalizedPath}${search}`;
 }
 
 const DEFAULT_SECTION_ID = ROUTE_SECTION_IDS.HOME;
@@ -103,20 +118,29 @@ const DETAIL_ROUTE_CONFIG = {
   [DETAIL_ROUTE_TYPES.POST]: {
     sectionId: ROUTE_SECTION_IDS.HOME,
     routeKey: () => resolveSectionRouteKey(ROUTE_SECTION_IDS.HOME),
-    params: ({ postId }) => ({ postId }),
-    path: ({ postId }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.POST_DETAIL].builder({ postId }),
+    params: ({ postId, mediaId }) => ({ postId, ...(mediaId ? { mediaId } : {}) }),
+    path: ({ postId, mediaId }) =>
+      mediaId
+        ? buildFeedMediaViewerPath(ROUTE_REGISTRY_BY_ID[ROUTE_IDS.POST_DETAIL].builder({ postId }), mediaId)
+        : ROUTE_REGISTRY_BY_ID[ROUTE_IDS.POST_DETAIL].builder({ postId }),
   },
   [DETAIL_ROUTE_TYPES.OPINION]: {
     sectionId: ROUTE_SECTION_IDS.FOROS,
     routeKey: () => resolveSectionRouteKey(ROUTE_SECTION_IDS.FOROS),
-    params: ({ opinionId }) => ({ opinionId }),
-    path: ({ opinionId }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.OPINION_DETAIL].builder({ opinionId }),
+    params: ({ opinionId, mediaId }) => ({ opinionId, ...(mediaId ? { mediaId } : {}) }),
+    path: ({ opinionId, mediaId }) =>
+      mediaId
+        ? buildFeedMediaViewerPath(ROUTE_REGISTRY_BY_ID[ROUTE_IDS.OPINION_DETAIL].builder({ opinionId }), mediaId)
+        : ROUTE_REGISTRY_BY_ID[ROUTE_IDS.OPINION_DETAIL].builder({ opinionId }),
   },
   [DETAIL_ROUTE_TYPES.NEWS]: {
     sectionId: ROUTE_SECTION_IDS.FOROS,
     routeKey: () => resolveSectionRouteKey(ROUTE_SECTION_IDS.FOROS),
-    params: ({ newsId }) => ({ newsId }),
-    path: ({ newsId }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.NEWS_DETAIL].builder({ newsId }),
+    params: ({ newsId, mediaId }) => ({ newsId, ...(mediaId ? { mediaId } : {}) }),
+    path: ({ newsId, mediaId }) =>
+      mediaId
+        ? buildFeedMediaViewerPath(ROUTE_REGISTRY_BY_ID[ROUTE_IDS.NEWS_DETAIL].builder({ newsId }), mediaId)
+        : ROUTE_REGISTRY_BY_ID[ROUTE_IDS.NEWS_DETAIL].builder({ newsId }),
   },
   [DETAIL_ROUTE_TYPES.FORUM]: {
     sectionId: ROUTE_SECTION_IDS.FOROS,
@@ -134,6 +158,7 @@ const DETAIL_ROUTE_CONFIG = {
 
 export function getSectionFromPath(pathname) {
   const normalizedPath = normalizeAppPath(pathname);
+  const { path: normalizedPathname } = splitPathAndSearch(normalizedPath);
   const detailRoute = parseDetailRoute(normalizedPath);
 
   if (detailRoute?.type) {
@@ -141,7 +166,7 @@ export function getSectionFromPath(pathname) {
   }
 
   for (const matcher of SECTION_MATCHERS) {
-    if (matchPath({ path: matcher.pathPattern, end: false }, normalizedPath)) {
+    if (matchPath({ path: matcher.pathPattern, end: false }, normalizedPathname)) {
       return matcher.sectionId;
     }
   }
@@ -151,6 +176,7 @@ export function getSectionFromPath(pathname) {
 
 export function getRouteStateFromPath(pathname) {
   const normalizedPath = normalizeAppPath(pathname);
+  const { path: normalizedPathname } = splitPathAndSearch(normalizedPath);
   const detailRoute = parseDetailRoute(normalizedPath);
 
   if (detailRoute?.type) {
@@ -173,7 +199,7 @@ export function getRouteStateFromPath(pathname) {
   }
 
   for (const matcher of SECTION_MATCHERS) {
-    const match = matchPath({ path: matcher.pathPattern, end: false }, normalizedPath);
+    const match = matchPath({ path: matcher.pathPattern, end: false }, normalizedPathname);
     if (!match?.params) {
       continue;
     }
@@ -191,7 +217,7 @@ export function getRouteStateFromPath(pathname) {
       sectionId: matcher.sectionId,
       routeKey: matcher.routeKeyResolver?.(params) ?? resolveSectionRouteKey(matcher.sectionId),
       params,
-      path: normalizedPath,
+      path: normalizedPathname,
     };
   }
 
@@ -201,7 +227,7 @@ export function getRouteStateFromPath(pathname) {
     sectionId,
     routeKey: resolveSectionRouteKey(sectionId),
     params: {},
-    path: normalizedPath,
+    path: normalizedPathname,
   };
 }
 
