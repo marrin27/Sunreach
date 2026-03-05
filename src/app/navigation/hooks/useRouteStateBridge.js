@@ -1,8 +1,9 @@
+/** Sincroniza URL con estado global de sección, trend y perfil activo. */
 import { useEffect, useMemo } from "react";
 import {
   getRouteStateFromPath,
   normalizeAppPath,
-} from "./sectionRouteAdapter";
+} from "../adapters/sectionRouteAdapter";
 
 export function useRouteStateBridge({
   pathname,

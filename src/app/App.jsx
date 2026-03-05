@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import LoginPage from "../interfaces/Login";
 import { useViewStateRegistry } from "../shared/contexts/ViewStateContext";
 import { useProfileNavigationController } from "../shared/contexts/ProfileNavigationContext";
 import {
@@ -12,17 +11,17 @@ import {
   NAVIGATION_DESTINATIONS,
   resolveDestinationId,
   sectionFromDestination,
-} from "./navigation/destinationAdapter";
-import { useAppNavigationController } from "./navigation/useAppNavigationController";
-import { useComposerReturnController } from "./navigation/useComposerReturnController";
+} from "./navigation/adapters/destinationAdapter";
+import { useAppNavigationController } from "./navigation/controllers/useAppNavigationController";
+import { useComposerReturnController } from "./navigation/controllers/useComposerReturnController";
 import { AppRoutes } from "./routes";
-import { getPathFromSection } from "./navigation/sectionRouteAdapter";
+import { getPathFromSection } from "./navigation/adapters/sectionRouteAdapter";
 import {
   defaultForosState,
   resolveViewFallbackById,
   useAppViewStateStore,
 } from "./state/appViewStateStore";
-import { useRouteStateBridge } from "./navigation/useRouteStateBridge";
+import { useRouteStateBridge } from "./navigation/hooks/useRouteStateBridge";
 import { useShellProps } from "./composition/useShellProps";
 
 export default function App() {
@@ -66,8 +65,11 @@ export default function App() {
     [navigate]
   );
 
-  const { currentPath, routeInfo, resolvedActiveSection } = useRouteStateBridge({
-    pathname: location.pathname,
+  const { routeInfo, resolvedActiveSection } = useRouteStateBridge({
+    pathname:
+      typeof window !== "undefined" && typeof window.location?.pathname === "string"
+        ? window.location.pathname
+        : location.pathname,
     isAuthenticated,
     activeSection,
     setActiveSection,
@@ -234,23 +236,23 @@ export default function App() {
     }
   }, [isAuthenticated, navigationController, composerController, resetProfileNavigation]);
 
-  if (!isAuthenticated) {
-    return (
-      <LoginPage
-        onLogin={() => {
-          setIsAuthenticated(true);
-          const restoredPath = routeInfo.path;
-          navigateToPath(restoredPath ?? getPathFromSection("Inicio"));
-        }}
-      />
-    );
-  }
-
   return (
     <AppRoutes
       shellProps={shellProps}
+      auth={{
+        isAuthenticated,
+        onLogin: () => {
+          setIsAuthenticated(true);
+        },
+      }}
+      locationPathname={
+        typeof window !== "undefined" && typeof window.location?.pathname === "string"
+          ? window.location.pathname
+          : location.pathname
+      }
       routeContext={{
         routeInfo,
+        currentProfileHandle: CURRENT_PROFILE_HANDLE,
         activeProfileHandle,
         profileFallbackData,
         profileReturnInfo,

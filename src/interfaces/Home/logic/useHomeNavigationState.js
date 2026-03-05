@@ -8,8 +8,8 @@ import {
   getProfileByHandle,
 } from "../../../shared/data/profiles";
 import { getExploreParaTiTopTrends } from "../../../shared/data/explore";
-import { NAVIGATION_DESTINATIONS } from "../../../app/navigation/destinationAdapter";
-import { HOME_DESTINATION_POLICIES } from "../../../app/navigation/intents";
+import { NAVIGATION_DESTINATIONS } from "../../../app/navigation/adapters/destinationAdapter";
+import { HOME_DESTINATION_POLICIES } from "../../../app/navigation/config/intents";
 import { CURRENT_USER } from "../data";
 import {
   navigateWithHomeSnapshot,

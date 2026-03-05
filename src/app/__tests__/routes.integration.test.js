@@ -1,5 +1,5 @@
 import { createAppShellChildRoutes } from "../routes";
-import { APP_ROUTES } from "../navigation/routes.config";
+import { APP_ROUTES } from "../navigation/config/routes.config";
 
 describe("routes integration", () => {
   it("enlaza todas las rutas de APP_ROUTES en el árbol del AppShell", () => {
@@ -18,7 +18,7 @@ describe("routes integration", () => {
     const childRoutes = createAppShellChildRoutes(routeElements);
 
     expect(childRoutes.map((route) => route.path)).toEqual(
-      APP_ROUTES.map((route) => route.path),
+      APP_ROUTES.map((route) => (route.path.startsWith("/") ? route.path.slice(1) : route.path)),
     );
   });
 });

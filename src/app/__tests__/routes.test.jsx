@@ -27,6 +27,7 @@ function createRouteContext() {
   return {
     routeInfo: { routeKey: "profile:@alicia", params: { handle: "@alicia", tab: "posts" } },
     homeScopeValue: { routeKey: "home", initialScrollTop: 0, initialSelectedPostId: null },
+    currentProfileHandle: "@yo",
     activeProfileHandle: "@alicia",
     profileFallbackData: null,
     profileReturnInfo: null,
@@ -81,11 +82,23 @@ function createShellProps() {
   };
 }
 
+function createAuth(overrides = {}) {
+  return {
+    isAuthenticated: true,
+    onLogin: jest.fn(),
+    ...overrides,
+  };
+}
+
 describe("AppRoutes", () => {
   it("renderiza NotFoundPage para wildcard", () => {
     render(
       <MemoryRouter initialEntries={["/foo/bar"]}>
-        <AppRoutes shellProps={createShellProps()} routeContext={createRouteContext()} />
+        <AppRoutes
+          shellProps={createShellProps()}
+          routeContext={createRouteContext()}
+          auth={createAuth()}
+        />
       </MemoryRouter>
     );
 
@@ -95,7 +108,11 @@ describe("AppRoutes", () => {
   it("permite volver a /home desde NotFoundPage", async () => {
     render(
       <MemoryRouter initialEntries={["/foo/bar"]}>
-        <AppRoutes shellProps={createShellProps()} routeContext={createRouteContext()} />
+        <AppRoutes
+          shellProps={createShellProps()}
+          routeContext={createRouteContext()}
+          auth={createAuth()}
+        />
       </MemoryRouter>
     );
 
@@ -107,13 +124,52 @@ describe("AppRoutes", () => {
     expect(screen.getByTestId("home-view")).toBeInTheDocument();
   });
 
+
+  it("no rompe al construir rutas si activeProfileHandle es null fuera de perfil", () => {
+    const routeContext = createRouteContext();
+    routeContext.routeInfo = { routeKey: "home", params: {} };
+    routeContext.activeProfileHandle = null;
+
+    render(
+      <MemoryRouter initialEntries={["/home"]}>
+        <AppRoutes
+          shellProps={createShellProps()}
+          routeContext={routeContext}
+          auth={createAuth()}
+        />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByTestId("home-view")).toBeInTheDocument();
+  });
   it("resuelve una ruta de detalle al componente esperado", () => {
     render(
       <MemoryRouter initialEntries={["/explorar/trend/trend-99"]}>
-        <AppRoutes shellProps={createShellProps()} routeContext={createRouteContext()} />
+        <AppRoutes
+          shellProps={createShellProps()}
+          routeContext={createRouteContext()}
+          auth={createAuth()}
+        />
       </MemoryRouter>
     );
 
     expect(screen.getByText("Trend detail view")).toBeInTheDocument();
+  });
+
+  it("renderiza Foros en la ruta /foros", () => {
+    const routeContext = createRouteContext();
+    routeContext.routeInfo = { routeKey: "foros", params: {} };
+
+    render(
+      <MemoryRouter initialEntries={["/foros"]}>
+        <AppRoutes
+          shellProps={createShellProps()}
+          routeContext={routeContext}
+          auth={createAuth()}
+        />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText("Foros view")).toBeInTheDocument();
   });
 });

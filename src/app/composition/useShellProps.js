@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { buildOpinionPath, buildPostPath } from "../navigation/detailRoutes.config";
+import { buildOpinionPath, buildPostPath } from "../navigation/config/detailRoutes.config";
 
 export function useShellProps({
   activeSection,
