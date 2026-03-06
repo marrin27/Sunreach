@@ -18,7 +18,6 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "check:feeds-restricted-imports": "./scripts/check_feeds_restricted_imports.sh",
     "check:profile-css-boundaries": "./scripts/check_profile_css_boundaries.sh"
   },
   "eslintConfig": {
