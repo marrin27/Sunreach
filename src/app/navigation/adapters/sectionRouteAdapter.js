@@ -158,6 +158,7 @@ const DETAIL_ROUTE_CONFIG = {
 
 export function getSectionFromPath(pathname) {
   const normalizedPath = normalizeAppPath(pathname);
+  const { path: normalizedPathname } = splitPathAndSearch(normalizedPath);
   const detailRoute = parseDetailRoute(normalizedPath);
 
   if (detailRoute?.type) {

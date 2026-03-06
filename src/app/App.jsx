@@ -175,23 +175,20 @@ export default function App() {
     setPendingSearchQuery,
   });
 
-  const resetComposerState = composerController.resetComposerState;
-  const clearSearchFlow = navigationController.clearSearchFlow;
-
   const handleLogout = useCallback(() => {
     setIsAuthenticated(false);
-    resetComposerState();
+    composerController.resetComposerState();
     setActiveTrendId(null);
     setPendingSearchQuery(null);
     resetViewStateRegistry();
-    clearSearchFlow();
+    navigationController.clearSearchFlow();
     resetProfileNavigation();
     navigateToPath(loginPath, { replace: true });
   }, [
-    clearSearchFlow,
+    composerController,
     loginPath,
     navigateToPath,
-    resetComposerState,
+    navigationController,
     resetProfileNavigation,
     resetViewStateRegistry,
   ]);
@@ -235,13 +232,13 @@ export default function App() {
 
   useEffect(() => {
     if (!isAuthenticated) {
-      resetComposerState();
+      composerController.resetComposerState();
       setActiveTrendId(null);
       setPendingSearchQuery(null);
-      clearSearchFlow();
+      navigationController.clearSearchFlow();
       resetProfileNavigation();
     }
-  }, [isAuthenticated, clearSearchFlow, resetComposerState, resetProfileNavigation]);
+  }, [isAuthenticated, navigationController, composerController, resetProfileNavigation]);
 
   return (
     <AppRoutes
