@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useMemo, useRef } from "react";
 
 const noop = () => {};
 
@@ -14,12 +14,8 @@ export function PostInteractionProvider({
   openOpinionDetail = null,
 }) {
   const handlersRegistryRef = useRef(new Map());
-  const [activeHandlers, setActiveHandlers] = useState({
-    openPostDetail: null,
-    openOpinionDetail: null,
-  });
 
-  const syncActiveHandlers = useCallback(() => {
+  const resolveLatestHandlers = useCallback(() => {
     let nextPostHandler = null;
     let nextOpinionHandler = null;
 
@@ -32,28 +28,28 @@ export function PostInteractionProvider({
       }
     });
 
-    setActiveHandlers({
+    return {
       openPostDetail: nextPostHandler,
       openOpinionDetail: nextOpinionHandler,
-    });
+    };
   }, []);
 
   const registerInteractionHandlers = useCallback(
     (handlers = {}) => {
       const token = Symbol("post-interaction-handler");
       handlersRegistryRef.current.set(token, handlers);
-      syncActiveHandlers();
 
       return () => {
         handlersRegistryRef.current.delete(token);
-        syncActiveHandlers();
       };
     },
-    [syncActiveHandlers]
+    []
   );
 
   const handleOpenPostDetail = useCallback(
     (post, options = {}) => {
+      const activeHandlers = resolveLatestHandlers();
+
       if (typeof activeHandlers.openPostDetail === "function") {
         activeHandlers.openPostDetail(post, options);
         return;
@@ -63,11 +59,13 @@ export function PostInteractionProvider({
         openPostDetail(post, options);
       }
     },
-    [activeHandlers, openPostDetail]
+    [openPostDetail, resolveLatestHandlers]
   );
 
   const handleOpenOpinionDetail = useCallback(
     (opinion, options = {}) => {
+      const activeHandlers = resolveLatestHandlers();
+
       if (typeof activeHandlers.openOpinionDetail === "function") {
         activeHandlers.openOpinionDetail(opinion, options);
         return;
@@ -77,7 +75,7 @@ export function PostInteractionProvider({
         openOpinionDetail(opinion, options);
       }
     },
-    [activeHandlers, openOpinionDetail]
+    [openOpinionDetail, resolveLatestHandlers]
   );
 
   const value = useMemo(

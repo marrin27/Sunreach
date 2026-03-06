@@ -10,6 +10,7 @@ import useRememberState from "../../../shared/hooks/useRememberState";
 import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
 import useViewNavigationActions from "../../../shared/hooks/useViewNavigationActions";
 import { useFeedback } from "../../../shared/contexts/FeedbackContext";
+import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
 import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
 import { CURRENT_PROFILE_HANDLE, getProfileByHandle, normalizeProfileHandle } from "../../../shared/data/profiles";
 import { getExploreParaTiTopTrends } from "../../../shared/data/explore";
@@ -40,6 +41,8 @@ export function useForosController({
   const { onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } = useAppShell();
   const { showFeedback } = useFeedback();
   const { registerInteractionHandlers } = usePostInteraction();
+  const viewStateScope = useViewStateScope();
+  const routeIdentity = viewStateScope?.routeKey ?? "foros";
 
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
@@ -63,17 +66,25 @@ export function useForosController({
   const [selectedNewsId, setSelectedNewsId] = useState(initialSelectedNewsId);
   const [activeTab, setActiveTab] = useState(normalizeForosTab(initialActiveTab));
 
+  const hydratedRouteRef = useRef(null);
+
   useEffect(() => {
+    if (hydratedRouteRef.current === routeIdentity) {
+      return;
+    }
+
+    hydratedRouteRef.current = routeIdentity;
     setSelectedOpinionId(initialSelectedOpinionId ?? null);
-  }, [initialSelectedOpinionId, setSelectedOpinionId]);
-
-  useEffect(() => {
     setSelectedPostId(initialSelectedPostId ?? null);
-  }, [initialSelectedPostId, setSelectedPostId]);
-
-  useEffect(() => {
     setSelectedNewsId(initialSelectedNewsId ?? null);
-  }, [initialSelectedNewsId]);
+  }, [
+    initialSelectedNewsId,
+    initialSelectedOpinionId,
+    initialSelectedPostId,
+    routeIdentity,
+    setSelectedOpinionId,
+    setSelectedPostId,
+  ]);
 
   const [searchValue, setSearchValue] = useState("");
   const [submittedSearchQuery, setSubmittedSearchQuery] = useState("");
