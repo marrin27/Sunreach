@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import { FEED_ITEM_TYPE } from "../../../components/feeds";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
@@ -21,8 +21,10 @@ export default function useHomeInteractions({
   updatePostInCollection,
 }) {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [selectedMediaId, setSelectedMediaId] = useState(initialSelectedMediaId ?? null);
+  const mediaViewerReturnPathRef = useRef(null);
 
   const {
     selectedId: selectedPostId,
@@ -55,8 +57,11 @@ export default function useHomeInteractions({
     return registerInteractionHandlers({
       openPostDetail: (post, options = {}) => {
         if (!post?.id) return;
+        const mediaId = options?.mediaId ?? null;
+        const basePath = buildPostPath(post.id);
         rememberHomeState();
-        navigate(buildPostPath(post.id));
+        setSelectedMediaId(mediaId);
+        navigate(mediaId ? buildFeedMediaViewerPath(basePath, mediaId) : basePath);
         openDetail(post.id, options);
       },
     });
@@ -95,15 +100,40 @@ export default function useHomeInteractions({
 
   const handleMediaViewerRouteChange = useCallback((mediaId) => {
     if (!selectedPostId || !mediaId) return;
+
+    const currentPath = `${location.pathname}${location.search ?? ""}`;
+    if (!currentPath.includes("?media=")) {
+      mediaViewerReturnPathRef.current = currentPath;
+    }
+
     setSelectedMediaId(mediaId);
     navigate(buildFeedMediaViewerPath(buildPostPath(selectedPostId), mediaId));
-  }, [navigate, selectedPostId]);
+  }, [location.pathname, location.search, navigate, selectedPostId]);
 
   const handleMediaViewerRouteClose = useCallback(() => {
     if (!selectedPostId) return;
+
+    const returnPath = mediaViewerReturnPathRef.current;
+    mediaViewerReturnPathRef.current = null;
+
     setSelectedMediaId(null);
+
+    if (returnPath) {
+      navigate(returnPath, { replace: true });
+
+      if (returnPath.startsWith("/home")) {
+        requestAnimationFrame(() => {
+          const node = scrollContainerRef.current;
+          if (node) {
+            node.scrollTop = latestScrollTopRef.current ?? 0;
+          }
+        });
+      }
+      return;
+    }
+
     navigate(buildPostPath(selectedPostId), { replace: true });
-  }, [navigate, selectedPostId]);
+  }, [latestScrollTopRef, navigate, scrollContainerRef, selectedPostId]);
 
   const handleDetailPostUpdate = useCallback(
     (updatedPost) => {

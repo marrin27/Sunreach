@@ -1,5 +1,9 @@
 import { useCallback } from "react";
-import { buildOpinionPath, buildPostPath } from "../navigation/config/detailRoutes.config";
+import {
+  buildFeedMediaViewerPath,
+  buildOpinionPath,
+  buildPostPath,
+} from "../navigation/config/detailRoutes.config";
 
 export function useShellProps({
   activeSection,
@@ -44,11 +48,13 @@ export function useShellProps({
   };
 
   const openPostDetail = useCallback(
-    (post) => {
+    (post, options = {}) => {
       const postId = post?.routeId ?? post?.id ?? null;
       if (!postId) return;
 
-      navigateToPath(buildPostPath(postId));
+      const mediaId = options?.mediaId ?? null;
+      const basePath = buildPostPath(postId);
+      navigateToPath(mediaId ? buildFeedMediaViewerPath(basePath, mediaId) : basePath);
 
       if (activeSection === "Explorar" && activeTrendId) {
         rememberViewState(`trend-${activeTrendId}`, { selectedPostId: postId });
@@ -84,11 +90,13 @@ export function useShellProps({
   );
 
   const openOpinionDetail = useCallback(
-    (opinion) => {
+    (opinion, options = {}) => {
       const opinionId = opinion?.routeId ?? opinion?.id ?? null;
       if (!opinionId) return;
 
-      navigateToPath(buildOpinionPath(opinionId));
+      const mediaId = options?.mediaId ?? null;
+      const basePath = buildOpinionPath(opinionId);
+      navigateToPath(mediaId ? buildFeedMediaViewerPath(basePath, mediaId) : basePath);
 
       if (activeSection === "Foros") {
         rememberViewState("foros", { selectedOpinionId: opinionId, selectedNewsId: null });

@@ -269,6 +269,13 @@ function BaseFeedItemCard({
 
   const handleMediaClick = (event, index = 0) => {
     event?.stopPropagation();
+
+    const selectedMediaItem = aggregatedViewerMediaItems[index] ?? normalizedMediaItems[index] ?? null;
+    if (isInteractive && selectedMediaItem?.id) {
+      handlePrimarySelect(item, { mediaId: selectedMediaItem.id });
+      return;
+    }
+
     mediaViewer.openMediaViewer(index);
   };
 

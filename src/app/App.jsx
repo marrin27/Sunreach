@@ -86,12 +86,14 @@ export default function App() {
   const handleOpenProfile = useCallback(
     (profile, options = {}) => {
       if (!profile) return;
-      openProfile(profile, options);
+      const resolvedProfile = getProfileByHandle(profile.handle, profile) ?? profile;
+      openProfile(resolvedProfile, options);
       const normalizedHandle = normalizeProfileHandle(
-        profile.handle,
-        profile.id ?? CURRENT_PROFILE_HANDLE
+        resolvedProfile.handle,
+        resolvedProfile.id ?? CURRENT_PROFILE_HANDLE
       );
-      navigateToPath(getPathFromSection("Perfil", { profileHandle: normalizedHandle }));
+      const canonicalHandle = resolvedProfile.handle ?? normalizedHandle;
+      navigateToPath(getPathFromSection("Perfil", { profileHandle: canonicalHandle }));
     },
     [navigateToPath, openProfile]
   );

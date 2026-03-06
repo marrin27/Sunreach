@@ -54,6 +54,7 @@ export function useForosController({
 
   const {
     selectedId: selectedPostId,
+    setSelectedId: setSelectedPostId,
     detailConversationMode: postDetailConversationMode,
     openDetail: openPostDetail,
     closeDetail: closePostDetail,
@@ -61,6 +62,19 @@ export function useForosController({
 
   const [selectedNewsId, setSelectedNewsId] = useState(initialSelectedNewsId);
   const [activeTab, setActiveTab] = useState(normalizeForosTab(initialActiveTab));
+
+  useEffect(() => {
+    setSelectedOpinionId(initialSelectedOpinionId ?? null);
+  }, [initialSelectedOpinionId, setSelectedOpinionId]);
+
+  useEffect(() => {
+    setSelectedPostId(initialSelectedPostId ?? null);
+  }, [initialSelectedPostId, setSelectedPostId]);
+
+  useEffect(() => {
+    setSelectedNewsId(initialSelectedNewsId ?? null);
+  }, [initialSelectedNewsId]);
+
   const [searchValue, setSearchValue] = useState("");
   const [submittedSearchQuery, setSubmittedSearchQuery] = useState("");
   const [activeTopicFilter, setActiveTopicFilter] = useState("para-ti");

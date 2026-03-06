@@ -67,14 +67,14 @@ export function PostInteractionProvider({
   );
 
   const handleOpenOpinionDetail = useCallback(
-    (opinion) => {
+    (opinion, options = {}) => {
       if (typeof activeHandlers.openOpinionDetail === "function") {
-        activeHandlers.openOpinionDetail(opinion);
+        activeHandlers.openOpinionDetail(opinion, options);
         return;
       }
 
       if (typeof openOpinionDetail === "function") {
-        openOpinionDetail(opinion);
+        openOpinionDetail(opinion, options);
       }
     },
     [activeHandlers, openOpinionDetail]
