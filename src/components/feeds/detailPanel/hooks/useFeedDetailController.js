@@ -41,9 +41,6 @@ export function useFeedDetailController({
     autoFocusComposer,
     isCompact,
     onBack,
-    routeMediaId = null,
-    onMediaViewerRouteChange,
-    onMediaViewerRouteClose,
   } = panelProps;
 
   const containerRef = useRef(null);
@@ -128,7 +125,7 @@ export function useFeedDetailController({
     fallbackDetailPath: (postId) => `/post/${postId}`,
     shouldRestoreScroll: (path) => path.startsWith("/post/"),
   });
-  const effectiveRouteMediaId = routeMediaId ?? mediaRouteBridge.routeMediaId ?? null;
+  const effectiveRouteMediaId = mediaRouteBridge.routeMediaId ?? null;
 
   const normalizedCurrentHandle = normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
   const normalizedPostHandle = normalizeProfileHandle(currentPost?.handle, currentPost?.id);
@@ -502,12 +499,11 @@ export function useFeedDetailController({
       if (nextIndex < 0 || nextIndex >= previous.mediaItems.length) return previous;
       const selectedMediaItem = previous.mediaItems[nextIndex];
       if (selectedMediaItem?.id) {
-        if (typeof onMediaViewerRouteChange === "function") onMediaViewerRouteChange(selectedMediaItem.id);
-        else mediaRouteBridge.handleMediaViewerRouteChange(selectedMediaItem.id);
+        mediaRouteBridge.handleMediaViewerRouteChange(selectedMediaItem.id);
       }
       return { ...previous, activeIndex: nextIndex };
     });
-  }, [mediaRouteBridge.handleMediaViewerRouteChange, onMediaViewerRouteChange]);
+  }, [mediaRouteBridge.handleMediaViewerRouteChange]);
 
   const handleInlineMediaClick = useCallback((targetPost, entryIndex, payload = {}) => {
     if (typeof onMediaSelect === "function") return onMediaSelect(payload);
@@ -518,8 +514,7 @@ export function useFeedDetailController({
     const nextIndex = resolveViewerMediaIndex({ viewerMediaItems, payload, entryMediaItems });
     const selectedMediaItem = viewerMediaItems[nextIndex] ?? null;
     if (selectedMediaItem?.id) {
-      if (typeof onMediaViewerRouteChange === "function") onMediaViewerRouteChange(selectedMediaItem.id);
-      else mediaRouteBridge.handleMediaViewerRouteChange(selectedMediaItem.id);
+      mediaRouteBridge.handleMediaViewerRouteChange(selectedMediaItem.id);
     }
     setInlineViewerState(() => ({
       isOpen: true,
@@ -528,17 +523,12 @@ export function useFeedDetailController({
       item: viewerSourcePost ?? null,
       showComments: false,
     }));
-  }, [buildDetailAggregatedViewerMediaItems, buildDetailInlineMediaItems, currentPost, mediaRouteBridge.handleMediaViewerRouteChange, onMediaSelect, onMediaViewerRouteChange, resolvedPost]);
+  }, [buildDetailAggregatedViewerMediaItems, buildDetailInlineMediaItems, currentPost, mediaRouteBridge.handleMediaViewerRouteChange, onMediaSelect, resolvedPost]);
 
   const handleInlineViewerClose = useCallback(() => {
-    if (typeof onMediaViewerRouteClose === "function") {
-      onMediaViewerRouteClose();
-    } else {
-      mediaRouteBridge.handleMediaViewerRouteClose();
-    }
-
+    mediaRouteBridge.handleMediaViewerRouteClose();
     setInlineViewerState((previous) => ({ ...previous, isOpen: false, showComments: false }));
-  }, [mediaRouteBridge.handleMediaViewerRouteClose, onMediaViewerRouteClose]);
+  }, [mediaRouteBridge.handleMediaViewerRouteClose]);
 
   const handleInlineViewerNext = useCallback(() => {
     setInlineViewerState((previous) => {
@@ -546,12 +536,11 @@ export function useFeedDetailController({
       const nextIndex = (previous.activeIndex + 1) % previous.mediaItems.length;
       const selectedMediaItem = previous.mediaItems[nextIndex];
       if (selectedMediaItem?.id) {
-        if (typeof onMediaViewerRouteChange === "function") onMediaViewerRouteChange(selectedMediaItem.id);
-        else mediaRouteBridge.handleMediaViewerRouteChange(selectedMediaItem.id);
+        mediaRouteBridge.handleMediaViewerRouteChange(selectedMediaItem.id);
       }
       return { ...previous, activeIndex: nextIndex };
     });
-  }, [mediaRouteBridge.handleMediaViewerRouteChange, onMediaViewerRouteChange]);
+  }, [mediaRouteBridge.handleMediaViewerRouteChange]);
 
   const handleInlineViewerPrevious = useCallback(() => {
     setInlineViewerState((previous) => {
@@ -559,12 +548,11 @@ export function useFeedDetailController({
       const nextIndex = (previous.activeIndex - 1 + previous.mediaItems.length) % previous.mediaItems.length;
       const selectedMediaItem = previous.mediaItems[nextIndex];
       if (selectedMediaItem?.id) {
-        if (typeof onMediaViewerRouteChange === "function") onMediaViewerRouteChange(selectedMediaItem.id);
-        else mediaRouteBridge.handleMediaViewerRouteChange(selectedMediaItem.id);
+        mediaRouteBridge.handleMediaViewerRouteChange(selectedMediaItem.id);
       }
       return { ...previous, activeIndex: nextIndex };
     });
-  }, [mediaRouteBridge.handleMediaViewerRouteChange, onMediaViewerRouteChange]);
+  }, [mediaRouteBridge.handleMediaViewerRouteChange]);
 
   const updateInlineViewerMediaPlaybackState = useCallback((mediaId, payload = {}) => {
     const postId = currentPost?.id ?? resolvedPost?.id;

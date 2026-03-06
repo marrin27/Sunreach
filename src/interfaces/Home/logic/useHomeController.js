@@ -11,7 +11,6 @@ export default function useHomeController({
   onComposerClosed,
   initialScrollTop = 0,
   initialSelectedPostId = null,
-  initialSelectedMediaId = null,
   onRememberState,
   renderOnlyComposer = false,
   composerPresetPost = null,
@@ -37,7 +36,6 @@ export default function useHomeController({
 
   const interactions = useHomeInteractions({
     initialSelectedPostId,
-    initialSelectedMediaId,
     shouldRenderFullLayout,
     posts: feedState.posts,
     rememberHomeState: navigation.rememberHomeState,
@@ -83,7 +81,6 @@ export default function useHomeController({
     asideRef: navigation.asideRef,
     selectedPost: interactions.selectedPost,
     detailConversationMode: interactions.detailConversationMode,
-    selectedMediaId: interactions.selectedMediaId,
     isLoadingPosts: feedState.isLoadingPosts,
     postsError: feedState.postsError,
     subscriptions: feedState.subscriptions,
@@ -100,8 +97,6 @@ export default function useHomeController({
     handleOpenModal,
     handleLogout: navigation.handleLogout,
     handleClosePostDetail: interactions.handleClosePostDetail,
-    handleMediaViewerRouteChange: interactions.handleMediaViewerRouteChange,
-    handleMediaViewerRouteClose: interactions.handleMediaViewerRouteClose,
     handleDetailPostUpdate: interactions.handleDetailPostUpdate,
     handleEditPost,
     handleToggleSubscription,

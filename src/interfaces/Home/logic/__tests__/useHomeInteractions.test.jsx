@@ -26,55 +26,12 @@ describe("useHomeInteractions media route sync", () => {
     mockLocation = { pathname: "/home", search: "" };
   });
 
-  it("navega a subestado media al abrir desde miniatura", () => {
-    const { result } = renderHook(() =>
-      useHomeInteractions({
-        initialSelectedPostId: "post-1",
-        initialSelectedMediaId: null,
-        shouldRenderFullLayout: true,
-        posts: [{ id: "post-1" }],
-        rememberHomeState: jest.fn(),
-        latestScrollTopRef: { current: 0 },
-        scrollContainerRef: { current: null },
-        updatePostInCollection: jest.fn(),
-      })
-    );
-
-    act(() => {
-      result.current.handleMediaViewerRouteChange("post-1-media-main");
-    });
-
-    expect(mockNavigate).toHaveBeenCalledWith("/post/post-1?media=post-1-media-main");
-  });
-
-  it("cierra viewer y vuelve al recurso base", () => {
-    const { result } = renderHook(() =>
-      useHomeInteractions({
-        initialSelectedPostId: "post-1",
-        initialSelectedMediaId: "post-1-media-main",
-        shouldRenderFullLayout: true,
-        posts: [{ id: "post-1" }],
-        rememberHomeState: jest.fn(),
-        latestScrollTopRef: { current: 0 },
-        scrollContainerRef: { current: null },
-        updatePostInCollection: jest.fn(),
-      })
-    );
-
-    act(() => {
-      result.current.handleMediaViewerRouteClose();
-    });
-
-    expect(mockNavigate).toHaveBeenCalledWith("/post/post-1", { replace: true });
-  });
-
   it("sincroniza ruta con mediaId cuando openPostDetail llega desde contexto", () => {
     const rememberHomeState = jest.fn();
 
     renderHook(() =>
       useHomeInteractions({
         initialSelectedPostId: null,
-        initialSelectedMediaId: null,
         shouldRenderFullLayout: true,
         posts: [{ id: "post-1" }],
         rememberHomeState,
@@ -101,7 +58,6 @@ describe("useHomeInteractions media route sync", () => {
       ({ initialSelectedPostId }) =>
         useHomeInteractions({
           initialSelectedPostId,
-          initialSelectedMediaId: null,
           shouldRenderFullLayout: true,
           posts: [{ id: "post-1" }],
           rememberHomeState: jest.fn(),
@@ -122,34 +78,4 @@ describe("useHomeInteractions media route sync", () => {
 
     expect(result.current.selectedPost?.id).toBe("post-1");
   });
-
-
-  it("al cerrar media viewer vuelve a la ruta previa (home) y no al detail", () => {
-    const scrollContainerRef = { current: { scrollTop: 0 } };
-    const latestScrollTopRef = { current: 320 };
-
-    const { result } = renderHook(() =>
-      useHomeInteractions({
-        initialSelectedPostId: "post-1",
-        initialSelectedMediaId: null,
-        shouldRenderFullLayout: true,
-        posts: [{ id: "post-1" }],
-        rememberHomeState: jest.fn(),
-        latestScrollTopRef,
-        scrollContainerRef,
-        updatePostInCollection: jest.fn(),
-      })
-    );
-
-    act(() => {
-      result.current.handleMediaViewerRouteChange("post-1-media-main");
-    });
-
-    act(() => {
-      result.current.handleMediaViewerRouteClose();
-    });
-
-    expect(mockNavigate).toHaveBeenLastCalledWith("/home", { replace: true });
-  });
-
 });
