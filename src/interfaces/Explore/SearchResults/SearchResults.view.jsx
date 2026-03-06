@@ -176,10 +176,6 @@ export default function SearchResultsView() {
     }),
   });
 
-  useEffect(() => {
-    rememberSearchState();
-  }, [rememberSearchState]);
-
   usePersistOnUnmount({
     didRememberRef,
     persist: rememberSearchState,

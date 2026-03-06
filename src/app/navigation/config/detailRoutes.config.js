@@ -1,6 +1,5 @@
 /** Helpers para construir y parsear rutas de detalle (post, perfil, foro, lista, trend). */
 import { matchPath } from "react-router-dom";
-import { hasProfileHandle, normalizeProfileHandle } from "../../../shared/data/profiles";
 
 const sanitizeSegment = (value) => {
   if (value === null || value === undefined) return "";
@@ -65,6 +64,7 @@ export function buildFeedMediaViewerPath(pathname, mediaId) {
   const mediaSearch = buildFeedMediaViewerSearch(mediaId);
   return mediaSearch ? `/${normalizedPath}${mediaSearch}` : `/${normalizedPath}`;
 }
+
 
 function resolveFeedMediaViewerParam(search = "") {
   if (!search) return null;
@@ -218,7 +218,7 @@ export function parseDetailRoute(pathname) {
     return {
       type: matcher.type,
       pattern: matcher.pattern,
-      params: resolvedParams,
+      params: mediaId ? { ...resolvedParams, mediaId } : resolvedParams,
       path: normalizedPath,
     };
   }

@@ -197,13 +197,16 @@ export const ROUTE_REGISTRY = [
     sectionId: ROUTE_SECTION_IDS.PERFIL,
     pathPattern: "/:handle",
     uiDestination: "profile",
+    isSectionRoot: true,
     elementKey: "perfil",
     viewId: ({ handle }) => `profile:${normalizeProfileHandle(handle, CURRENT_PROFILE_HANDLE)}`,
     routeKeyResolver: ({ handle }) =>
       `profile:${normalizeProfileHandle(handle, CURRENT_PROFILE_HANDLE)}`,
     builder: ({ handle = CURRENT_PROFILE_HANDLE } = {}) => {
-      const normalizedHandle = normalizeProfileHandle(handle, CURRENT_PROFILE_HANDLE);
-      return `/${normalizedHandle}`;
+      const rawHandle = typeof handle === "string" ? handle.trim() : "";
+      const handleWithPrefix = rawHandle.startsWith("@") ? rawHandle : `@${rawHandle}`;
+      const fallbackHandle = normalizeProfileHandle(CURRENT_PROFILE_HANDLE, CURRENT_PROFILE_HANDLE);
+      return `/${handleWithPrefix || fallbackHandle}`;
     },
     createInitialScope: (viewState, params) => ({
       routeKey: `profile:${normalizeProfileHandle(params.handle, CURRENT_PROFILE_HANDLE)}`,
@@ -223,8 +226,10 @@ export const ROUTE_REGISTRY = [
     routeKeyResolver: ({ handle }) =>
       `profile:${normalizeProfileHandle(handle, CURRENT_PROFILE_HANDLE)}`,
     builder: ({ handle = CURRENT_PROFILE_HANDLE, tab = "posts" } = {}) => {
-      const normalizedHandle = normalizeProfileHandle(handle, CURRENT_PROFILE_HANDLE);
-      return `/${normalizedHandle}/tab/${tab}`;
+      const rawHandle = typeof handle === "string" ? handle.trim() : "";
+      const handleWithPrefix = rawHandle.startsWith("@") ? rawHandle : `@${rawHandle}`;
+      const fallbackHandle = normalizeProfileHandle(CURRENT_PROFILE_HANDLE, CURRENT_PROFILE_HANDLE);
+      return `/${handleWithPrefix || fallbackHandle}/tab/${tab}`;
     },
     createInitialScope: (viewState, params) => ({
       routeKey: `profile:${normalizeProfileHandle(params.handle, CURRENT_PROFILE_HANDLE)}`,

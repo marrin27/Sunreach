@@ -165,7 +165,7 @@ export function getSectionFromPath(pathname) {
   }
 
   for (const matcher of SECTION_MATCHERS) {
-    if (matchPath({ path: matcher.pathPattern, end: false }, normalizedPathname)) {
+    if (matchPath({ path: matcher.pathPattern, end: false }, normalizedPath)) {
       return matcher.sectionId;
     }
   }
