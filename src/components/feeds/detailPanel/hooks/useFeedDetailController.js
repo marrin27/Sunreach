@@ -51,6 +51,7 @@ export function useFeedDetailController({
   const scrollRef = useRef(null);
   const activeItemRef = useRef(null);
   const replyTargetSelectHandlerRef = useRef(null);
+  const restoredScrollKeysRef = useRef(new Set());
 
   const [currentPost, setCurrentPost] = useState(resolvedPost ?? null);
   const [inlineCommentValue, setInlineCommentValue] = useState("");
@@ -163,13 +164,36 @@ export function useFeedDetailController({
     return () => observer.disconnect();
   }, [currentPost?.id, visibilityRootRef]);
 
-  useEffect(() => {
+    useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
-    el.scrollTop = 0;
-    containerRef.current?.scrollIntoView({ block: "start" });
-    sessionStorage.setItem(scrollKey, "0");
-    return () => persistScrollPosition();
+
+    if (!restoredScrollKeysRef.current.has(scrollKey)) {
+      restoredScrollKeysRef.current.add(scrollKey);
+
+      const storedValue = sessionStorage.getItem(scrollKey);
+      const parsedScrollTop =
+        storedValue == null ? null : Number.parseFloat(storedValue);
+
+      if (Number.isFinite(parsedScrollTop)) {
+        requestAnimationFrame(() => {
+          if (scrollRef.current) {
+            scrollRef.current.scrollTop = parsedScrollTop;
+          }
+        });
+      }
+    }
+
+    const handleScroll = () => {
+      persistScrollPosition();
+    };
+
+    el.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      el.removeEventListener("scroll", handleScroll);
+      persistScrollPosition();
+    };
   }, [persistScrollPosition, scrollKey]);
 
   useLayoutEffect(() => {
