@@ -9,6 +9,7 @@ import FeedItemBody from "./parts/FeedItemBody";
 import FeedItemSecondaryMenu from "./parts/FeedItemSecondaryMenu";
 import ReplyModal from "../replyModal/ReplyModal";
 import { useFeedItemMediaViewer } from "./hooks/useFeedItemMediaViewer";
+import { normalizeMediaCollection, normalizeMediaItem } from "../shared/media/normalizeMediaItem";
 
 
 
@@ -113,15 +114,10 @@ function BaseFeedItemCard({
   const links = Array.isArray(feedItem.links) ? feedItem.links : [];
   const normalizedMediaItems = useMemo(
     () =>
-      mediaItems.map((mediaItem, index) => ({
-        id: mediaItem.id ?? `${feedItem.id ?? itemType}-media-${index}`,
-        url: mediaItem.url,
-        alt: mediaItem.alt ?? "Contenido adjunto",
-        type: mediaItem.type ?? "image",
-        poster: mediaItem.poster ?? mediaItem.thumbnail,
-        aspectRatio: mediaItem.aspectRatio ?? null,
-        objectFit: mediaItem.objectFit ?? null,
-      })),
+      normalizeMediaCollection(mediaItems, {
+        idFactory: (_, index) => `${feedItem.id ?? itemType}-media-${index}`,
+        defaultAlt: "Contenido adjunto",
+      }),
     [feedItem.id, mediaItems, itemType]
   );
   const aggregatedViewerMediaItems = useMemo(() => {
@@ -146,19 +142,14 @@ function BaseFeedItemCard({
       const pageIdentifier = page.id ?? `${item?.id ?? itemType}-page-${pageIndex}`;
 
       if (page.media) {
-        const mediaIsVideo = typeof page.media === "object" && page.media.type === "video";
-        const mediaUrl = typeof page.media === "string" ? page.media : page.media.url;
+        const normalizedPageMainMedia = normalizeMediaItem(page.media, {
+          idFallback: `${pageIdentifier}-media-main`,
+          defaultAlt: page.mediaAlt ?? "Contenido relacionado con la publicación",
+        });
 
-        if (mediaUrl) {
+        if (normalizedPageMainMedia) {
           pageMediaItems.push({
-            id: page.media?.id ?? `${pageIdentifier}-media-main`,
-            url: mediaUrl,
-            alt:
-              page.mediaAlt ?? page.media?.alt ?? "Contenido relacionado con la publicación",
-            type: mediaIsVideo ? "video" : "image",
-            poster: page.media?.poster ?? page.media?.previewUrl ?? page.media?.thumbnail,
-            aspectRatio: page.media?.aspectRatio ?? null,
-            objectFit: page.media?.objectFit ?? null,
+            ...normalizedPageMainMedia,
             origin: "page",
             pageId: page.id ?? null,
             pageIndex,
@@ -169,25 +160,15 @@ function BaseFeedItemCard({
       }
 
       (page.attachments?.media ?? []).forEach((pageMedia) => {
-        const mediaUrl =
-          (typeof pageMedia === "string" && pageMedia) ||
-          pageMedia?.url ||
-          pageMedia?.previewUrl ||
-          pageMedia?.src;
+        const normalizedPageMedia = normalizeMediaItem(pageMedia, {
+          idFallback: `${pageIdentifier}-attachment-${localIndex}`,
+          defaultAlt: page.mediaAlt ?? "Contenido relacionado con la publicación",
+        });
 
-        if (!mediaUrl) return;
+        if (!normalizedPageMedia) return;
 
         pageMediaItems.push({
-          id: pageMedia?.id ?? `${pageIdentifier}-attachment-${localIndex}`,
-          url: mediaUrl,
-          alt:
-            pageMedia?.alt ??
-            page.mediaAlt ??
-            "Contenido relacionado con la publicación",
-          type: pageMedia?.type ?? "image",
-          poster: pageMedia?.poster ?? pageMedia?.thumbnail ?? pageMedia?.previewUrl,
-          aspectRatio: pageMedia?.aspectRatio ?? null,
-          objectFit: pageMedia?.objectFit ?? null,
+          ...normalizedPageMedia,
           origin: "page",
           pageId: page.id ?? null,
           pageIndex,
