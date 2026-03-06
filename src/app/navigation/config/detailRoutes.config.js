@@ -65,6 +65,15 @@ export function buildFeedMediaViewerPath(pathname, mediaId) {
   return mediaSearch ? `/${normalizedPath}${mediaSearch}` : `/${normalizedPath}`;
 }
 
+
+function resolveFeedMediaViewerParam(search = "") {
+  if (!search) return null;
+  const normalizedSearch = search.startsWith("?") ? search : `?${search}`;
+  const searchParams = new URLSearchParams(normalizedSearch);
+  const mediaId = searchParams.get("media");
+  return sanitizeSegment(mediaId) || null;
+}
+
 export function buildOpinionPath(opinionId) {
   return `/opinion/${sanitizeSegment(opinionId)}`;
 }
@@ -208,7 +217,7 @@ export function parseDetailRoute(pathname) {
     return {
       type: matcher.type,
       pattern: matcher.pattern,
-      params: resolvedParams,
+      params: mediaId ? { ...resolvedParams, mediaId } : resolvedParams,
       path: normalizedPath,
     };
   }
