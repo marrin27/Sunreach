@@ -64,4 +64,31 @@ describe("useHomeInteractions media route sync", () => {
 
     expect(mockNavigate).toHaveBeenCalledWith("/post/post-1", { replace: true });
   });
+
+  it("sincroniza ruta con mediaId cuando openPostDetail llega desde contexto", () => {
+    const rememberHomeState = jest.fn();
+
+    renderHook(() =>
+      useHomeInteractions({
+        initialSelectedPostId: null,
+        initialSelectedMediaId: null,
+        shouldRenderFullLayout: true,
+        posts: [{ id: "post-1" }],
+        rememberHomeState,
+        latestScrollTopRef: { current: 0 },
+        scrollContainerRef: { current: null },
+        updatePostInCollection: jest.fn(),
+      })
+    );
+
+    const registeredHandlers = mockRegisterInteractionHandlers.mock.calls[0][0];
+
+    act(() => {
+      registeredHandlers.openPostDetail({ id: "post-1" }, { mediaId: "post-1-media-main" });
+    });
+
+    expect(mockNavigate).toHaveBeenCalledWith("/post/post-1?media=post-1-media-main");
+    expect(rememberHomeState).toHaveBeenCalled();
+  });
+
 });
