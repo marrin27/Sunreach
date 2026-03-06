@@ -19,7 +19,13 @@ import useForosDerivedData from "./useForosDerivedData";
 import useForumEditorController from "./useForumEditorController";
 import useForosForumActions from "./useForosForumActions";
 import useForosPostActions from "./useForosPostActions";
-import { buildForumPath } from "../../../app/navigation/config/detailRoutes.config";
+import {
+  buildForosTabPath,
+  buildForumPath,
+  buildNewsPath,
+  buildOpinionPath,
+  buildPostPath,
+} from "../../../app/navigation/config/detailRoutes.config";
 
 export function useForosController({
   onRememberState,
@@ -190,6 +196,25 @@ export function useForosController({
     navigate(forumId ? buildForumPath(forumId) : "/foros");
   }, [navigate]);
 
+  const handleTabRouteChange = useCallback(
+    (tabId) => {
+      navigate(buildForosTabPath(tabId));
+    },
+    [navigate]
+  );
+
+  const handlePostRouteChange = useCallback((postId) => {
+    navigate(postId ? buildPostPath(postId) : "/foros");
+  }, [navigate]);
+
+  const handleOpinionRouteChange = useCallback((opinionId) => {
+    navigate(opinionId ? buildOpinionPath(opinionId) : "/foros");
+  }, [navigate]);
+
+  const handleNewsRouteChange = useCallback((newsId) => {
+    navigate(newsId ? buildNewsPath(newsId) : "/foros");
+  }, [navigate]);
+
   const {
     handleOpenForumDetail,
     handleToggleForumMembership,
@@ -211,6 +236,7 @@ export function useForosController({
     setSelectedOpinionId,
     setSubmittedSearchQuery,
     onForumRouteChange: handleForumRouteChange,
+    onTabRouteChange: handleTabRouteChange,
   });
 
   const handleSelectTab = useCallback((tabId) => onSelectTab(tabId, activeTab), [activeTab, onSelectTab]);
@@ -233,6 +259,9 @@ export function useForosController({
     rememberForosState,
     setSelectedNewsId,
     setSelectedOpinionId,
+    onPostRouteChange: handlePostRouteChange,
+    onOpinionRouteChange: handleOpinionRouteChange,
+    onNewsRouteChange: handleNewsRouteChange,
   });
 
   const handleRequestForumCommunication = useCallback(

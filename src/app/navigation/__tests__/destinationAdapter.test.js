@@ -6,6 +6,8 @@ describe("destinationAdapter", () => {
     expect(resolveDestinationId("Inicio")).toBe("home");
     expect(resolveDestinationId("Más")).toBe("more");
     expect(resolveDestinationId("  following  ")).toBe("following");
+    expect(resolveDestinationId("profile")).toBe("profile");
+    expect(resolveDestinationId("Perfil")).toBe("profile");
     expect(resolveDestinationId("desconocido")).toBeNull();
   });
 
@@ -14,6 +16,7 @@ describe("destinationAdapter", () => {
 
     expect(sectionFromDestination("home")).toBe("Inicio");
     expect(sectionFromDestination("Foros")).toBe("Foros");
+    expect(sectionFromDestination("profile")).toBe("Perfil");
     expect(sectionFromDestination("more")).toBeNull();
   });
 

@@ -56,11 +56,26 @@ describe("sectionRouteAdapter", () => {
       path: "/post/post-1",
     });
 
+
+    expect(getRouteStateFromPath("/post/post-1?media=post-1-media-main")).toEqual({
+      sectionId: ROUTE_SECTION_IDS.HOME,
+      routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.HOME],
+      params: { postId: "post-1", mediaId: "post-1-media-main" },
+      path: "/post/post-1?media=post-1-media-main",
+    });
+
     expect(getRouteStateFromPath("/opinion/opinion-1")).toEqual({
       sectionId: ROUTE_SECTION_IDS.FOROS,
       routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.FOROS],
       params: { opinionId: "opinion-1" },
       path: "/opinion/opinion-1",
+    });
+
+    expect(getRouteStateFromPath("/news/news-1")).toEqual({
+      sectionId: ROUTE_SECTION_IDS.FOROS,
+      routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.FOROS],
+      params: { newsId: "news-1" },
+      path: "/news/news-1",
     });
 
     expect(getRouteStateFromPath("/foros/forum-1")).toEqual({
@@ -81,6 +96,7 @@ describe("sectionRouteAdapter", () => {
   it("resuelve secciones con matchPath real para rutas dinámicas", () => {
     expect(getSectionFromPath("/@alicia/tab/likes")).toBe(ROUTE_SECTION_IDS.PERFIL);
     expect(getSectionFromPath("/explorar/trend/trend-99")).toBe(ROUTE_SECTION_IDS.EXPLORAR);
+    expect(getSectionFromPath("/foros/tab/sugeridos")).toBe(ROUTE_SECTION_IDS.FOROS);
   });
 
   it("usa fallback para rutas desconocidas", () => {

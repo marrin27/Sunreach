@@ -52,14 +52,16 @@ export function useAppNavigationController({
         return;
       }
 
-      if (section === "Foros" && options?.initialActiveTab) {
+      const destinationTab = options?.initialActiveTab ?? null;
+
+      if (section === "Foros" && destinationTab) {
         rememberViewState("foros", {
           ...defaultForosState,
-          activeTab: options.initialActiveTab,
+          activeTab: destinationTab,
         });
       }
 
-      navigateToPath(getPathFromSection(section));
+      navigateToPath(getPathFromSection(section, destinationTab ? { tab: destinationTab } : {}));
       setActiveSection(section);
       setActiveTrendId(null);
       clearComposerReturnContext();
@@ -103,7 +105,7 @@ export function useAppNavigationController({
   }, [getPathFromSection, navigateToPath, setActiveTrendId]);
 
   const buildSearchReturnInfo = useCallback(
-    ({ originView, originSection, originProfileHandle, originProfileFallback }) => {
+    ({ originView, originSection, originProfileHandle, originProfileFallback, originTab }) => {
       const resolvedSection =
         typeof originSection === "string" && originSection.trim()
           ? originSection
@@ -127,6 +129,12 @@ export function useAppNavigationController({
         profileHandle: normalizedOriginProfile,
         profileFallback:
           resolvedSection === "Perfil" ? originProfileFallback ?? null : null,
+        tab:
+          resolvedSection === "Foros" ||
+          resolvedSection === "Historial" ||
+          resolvedSection === "Notificaciones"
+            ? originTab ?? null
+            : null,
       };
     },
     [
@@ -212,7 +220,7 @@ export function useAppNavigationController({
       return;
     }
 
-    const { section, profileHandle, profileFallback } = searchReturnInfo;
+    const { section, profileHandle, profileFallback, tab } = searchReturnInfo;
     setSearchReturnInfo(null);
 
     if (section === "Perfil" && profileHandle) {
@@ -224,7 +232,7 @@ export function useAppNavigationController({
     }
 
     if (section) {
-      navigateToPath(getPathFromSection(section));
+      navigateToPath(getPathFromSection(section, tab ? { tab } : {}));
       setActiveSection(section);
     } else {
       navigateToPath(getPathFromSection("Inicio"));

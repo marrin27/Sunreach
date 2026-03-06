@@ -21,4 +21,17 @@ describe("routes integration", () => {
       APP_ROUTES.map((route) => (route.path.startsWith("/") ? route.path.slice(1) : route.path)),
     );
   });
+
+  it("incluye rutas de tab para estados navegables por URL", () => {
+    const paths = APP_ROUTES.map((route) => route.path);
+
+    expect(paths).toEqual(
+      expect.arrayContaining([
+        "/foros/tab/:tab",
+        "/historial/tab/:tab",
+        "/notificaciones/tab/:tab",
+        "/news/:newsId",
+      ]),
+    );
+  });
 });

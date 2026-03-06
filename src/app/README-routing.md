@@ -41,37 +41,73 @@ No contiene lógica de navegación ni definición de rutas.
 
 ## Fuente única de verdad
 
-La fuente única de verdad para rutas de la app es `src/app/navigation/config/routeRegistry.js` mediante `ROUTE_REGISTRY`.
+La fuente única de verdad para rutas es `src/app/navigation/config/routeRegistry.js` (`ROUTE_REGISTRY`).
 
-- `routes.jsx` construye las rutas hijas del `AppShell` iterando `APP_ROUTES` (`createAppShellChildRoutes`).
-- `sectionRouteAdapter.js` consume el registry para resolver `path -> sectionId` y construir rutas derivadas.
-- `SECTION_ROOT_PATH_BY_SECTION` se deriva desde el registry para navegación por sección (sidebar y redirección raíz).
+- `routes.jsx` construye las rutas hijas del `AppShell` iterando `APP_ROUTES`.
+- `sectionRouteAdapter.js` resuelve `path -> sectionId` respetando prioridad de matching.
+- `detailRoutes.config.js` parsea rutas de recurso/tab con fallback controlado.
 
-## AppShell y composición persistente
+## Rutas canónicas
 
-`src/app/AppShell.jsx` concentra la composición persistente:
+| Tipo | Ruta canónica |
+|---|---|
+| Home | `/home` |
+| Explorar | `/explorar` |
+| Trend detail | `/explorar/trend/:trendId` |
+| Foros | `/foros` |
+| Foros tab | `/foros/tab/:tab` |
+| Foro detail | `/foros/:forumId` |
+| Historial | `/historial` |
+| Historial tab | `/historial/tab/:tab` |
+| Notificaciones | `/notificaciones` |
+| Notificaciones tab | `/notificaciones/tab/:tab` |
+| Siguiendo | `/siguiendo` |
+| Listas | `/listas` |
+| Lista detail | `/listas/:listId` |
+| Post detail | `/post/:postId` |
+| Opinión detail | `/opinion/:opinionId` |
+| News detail | `/news/:newsId` |
+| Perfil | `/@:handle` |
+| Perfil tab | `/@:handle/tab/:tab` |
 
-- `ProfileNavigationProvider`
-- `AppShellProvider`
-- `PostInteractionProvider`
-- `Outlet` para render de la ruta activa
-- Host del compositor global (`HomePage` con `renderOnlyComposer`) para no duplicar esa lógica en cada interfaz
+## Reglas de precedencia (matching hierarchy)
 
-De esta forma, las páginas viven en `routes.jsx` y la composición compartida vive en el shell.
+1. **Rutas específicas de recurso/tab primero** (`/post`, `/opinion`, `/news`, `/foros/tab`, `/historial/tab`, `/notificaciones/tab`, `/explorar/trend`, etc.).
+2. **Rutas dinámicas de sección después** (`/foros/:forumId`, `/listas/:listId`).
+3. **Rutas de perfil al final** (`/@:handle`, `/@:handle/tab/:tab`).
 
-## Helpers de navegación
+Esto evita colisiones como:
 
-`src/app/navigation/` mantiene los helpers usados por `App.jsx`:
+- `/post/...` capturado por perfil.
+- `/foros/tab/...` capturado por `/foros/:forumId`.
 
-- `adapters/sectionRouteAdapter.js`: normalización de paths y mapeo sección <-> ruta.
-- `adapters/destinationAdapter.js`: conversión de destinos de sidebar a secciones internas.
-- `config/detailRoutes.config.js`: builders y parser de rutas de detalle.
-- `controllers/useAppNavigationController.js`: lógica de navegación entre secciones y búsqueda.
-- `controllers/useComposerReturnController.js`: contexto de retorno del compositor y restauración de estado.
-- `hooks/useRouteStateBridge.js`: puente URL -> estado global (sección/trend/perfil).
+## Prefijos reservados
 
-## Ejecutar tests de navegación
+Se reservan prefijos de recursos/sección para evitar captura por perfil dinámico:
 
-- Todos los tests una vez: `npm test -- --watchAll=false`
-- Solo navegación/rutas: `npm test -- --watchAll=false src/app/navigation/__tests__ src/app/__tests__/routes.test.jsx src/app/__tests__/routes.integration.test.js`
-- Si quieres modo interactivo (watch): `npm test`
+- `/post`
+- `/opinion`
+- `/news`
+- `/foros`
+- `/listas`
+- `/historial`
+- `/notificaciones`
+- `/explorar`
+- `/home`
+- `/siguiendo`
+- `/login`
+
+La ruta de perfil usa prefijo obligatorio `@` (`/@:handle`) y solo se considera válida en parser si el handle existe en `profiles.js`.
+
+## Compatibilidad legacy
+
+Se mantiene compatibilidad con rutas antiguas:
+
+- `/perfil/:handle`
+- `/perfil/:handle/:tab`
+
+Estas rutas redirigen a formato canónico (`/@:handle` o `/@:handle/tab/:tab`). Además, el parser conserva fallback controlado para `PROFILE_LEGACY`.
+
+## Tests recomendados
+
+- `npm test -- --watchAll=false src/app/navigation/__tests__/detailRoutes.config.test.js src/app/navigation/__tests__/sectionRouteAdapter.test.js src/app/__tests__/routes.test.jsx`

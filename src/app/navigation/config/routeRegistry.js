@@ -24,9 +24,20 @@ export const ROUTE_IDS = {
   EXPLORAR: "explorar",
   TREND_DETAIL: "trendDetail",
   FORUM_DETAIL: "forumDetail",
+  FOROS_TAB: "forosTab",
   LIST_DETAIL: "listDetail",
+  HISTORIAL_TAB: "historialTab",
+  NOTIFICACIONES_TAB: "notificacionesTab",
   POST_DETAIL: "postDetail",
   OPINION_DETAIL: "opinionDetail",
+  NEWS_DETAIL: "newsDetail",
+};
+
+export const SECTION_SCREEN_URL_STATE = {
+  [ROUTE_SECTION_IDS.FOROS]: { param: "tab", defaultValue: "inicio", pathPattern: "/foros/tab/:tab" },
+  [ROUTE_SECTION_IDS.HISTORIAL]: { param: "tab", defaultValue: "posts", pathPattern: "/historial/tab/:tab" },
+  [ROUTE_SECTION_IDS.NOTIFICACIONES]: { param: "tab", defaultValue: "todos", pathPattern: "/notificaciones/tab/:tab" },
+  [ROUTE_SECTION_IDS.PERFIL]: { param: "tab", defaultValue: "posts", pathPattern: "/@:handle/tab/:tab" },
 };
 
 export const ROUTE_REGISTRY = [
@@ -60,6 +71,25 @@ export const ROUTE_REGISTRY = [
       routeKey: "foros",
       initialScrollTop: viewState.scrollTop ?? 0,
       initialActiveTab: viewState.activeTab ?? "inicio",
+      initialActiveForumId: viewState.activeForumId ?? null,
+      initialSelectedOpinionId: viewState.selectedOpinionId ?? null,
+      initialSelectedNewsId: viewState.selectedNewsId ?? null,
+      initialSelectedPostId: viewState.selectedPostId ?? null,
+    }),
+  },
+  {
+    routeId: ROUTE_IDS.FOROS_TAB,
+    sectionId: ROUTE_SECTION_IDS.FOROS,
+    pathPattern: "/foros/tab/:tab",
+    uiDestination: "foros",
+    elementKey: "foros",
+    viewId: "foros",
+    routeKeyResolver: () => "foros",
+    builder: ({ tab = "inicio" } = {}) => `/foros/tab/${tab}`,
+    createInitialScope: (viewState, params) => ({
+      routeKey: "foros",
+      initialScrollTop: viewState.scrollTop ?? 0,
+      initialActiveTab: params.tab ?? viewState.activeTab ?? "inicio",
       initialActiveForumId: viewState.activeForumId ?? null,
       initialSelectedOpinionId: viewState.selectedOpinionId ?? null,
       initialSelectedNewsId: viewState.selectedNewsId ?? null,
@@ -101,6 +131,22 @@ export const ROUTE_REGISTRY = [
     }),
   },
   {
+    routeId: ROUTE_IDS.HISTORIAL_TAB,
+    sectionId: ROUTE_SECTION_IDS.HISTORIAL,
+    pathPattern: "/historial/tab/:tab",
+    uiDestination: "history",
+    elementKey: "historial",
+    viewId: "history",
+    routeKeyResolver: () => "history",
+    builder: ({ tab = "posts" } = {}) => `/historial/tab/${tab}`,
+    createInitialScope: (viewState, params) => ({
+      routeKey: "history",
+      initialActiveTab: params.tab ?? viewState.activeTab ?? "posts",
+      initialScrollTop: viewState.scrollTop ?? 0,
+      initialSelectedPostId: viewState.selectedPostId ?? null,
+    }),
+  },
+  {
     routeId: ROUTE_IDS.NOTIFICACIONES,
     sectionId: ROUTE_SECTION_IDS.NOTIFICACIONES,
     pathPattern: "/notificaciones",
@@ -113,6 +159,21 @@ export const ROUTE_REGISTRY = [
     createInitialScope: (viewState) => ({
       routeKey: "notifications",
       initialActiveTab: viewState.activeTab ?? "todos",
+      initialScrollTop: viewState.scrollTop ?? 0,
+    }),
+  },
+  {
+    routeId: ROUTE_IDS.NOTIFICACIONES_TAB,
+    sectionId: ROUTE_SECTION_IDS.NOTIFICACIONES,
+    pathPattern: "/notificaciones/tab/:tab",
+    uiDestination: "notifications",
+    elementKey: "notificaciones",
+    viewId: "notifications",
+    routeKeyResolver: () => "notifications",
+    builder: ({ tab = "todos" } = {}) => `/notificaciones/tab/${tab}`,
+    createInitialScope: (viewState, params) => ({
+      routeKey: "notifications",
+      initialActiveTab: params.tab ?? viewState.activeTab ?? "todos",
       initialScrollTop: viewState.scrollTop ?? 0,
     }),
   },
@@ -235,6 +296,14 @@ export const ROUTE_REGISTRY = [
     elementKey: "foros",
     routeKeyResolver: () => "foros",
     builder: ({ opinionId }) => `/opinion/${opinionId}`,
+  },
+  {
+    routeId: ROUTE_IDS.NEWS_DETAIL,
+    sectionId: ROUTE_SECTION_IDS.FOROS,
+    pathPattern: "/news/:newsId",
+    elementKey: "foros",
+    routeKeyResolver: () => "foros",
+    builder: ({ newsId }) => `/news/${newsId}`,
   },
 ];
 

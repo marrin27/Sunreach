@@ -1,0 +1,67 @@
+import { renderHook, act } from "@testing-library/react";
+
+import useHomeInteractions from "../useHomeInteractions";
+
+const mockNavigate = jest.fn();
+
+jest.mock("react-router-dom", () => ({
+  ...jest.requireActual("react-router-dom"),
+  useNavigate: () => mockNavigate,
+}));
+
+const mockRegisterInteractionHandlers = jest.fn(() => () => {});
+
+jest.mock("../../../../shared/contexts/PostInteractionContext", () => ({
+  usePostInteraction: () => ({
+    registerInteractionHandlers: mockRegisterInteractionHandlers,
+  }),
+}));
+
+describe("useHomeInteractions media route sync", () => {
+  beforeEach(() => {
+    mockNavigate.mockClear();
+    mockRegisterInteractionHandlers.mockClear();
+  });
+
+  it("navega a subestado media al abrir desde miniatura", () => {
+    const { result } = renderHook(() =>
+      useHomeInteractions({
+        initialSelectedPostId: "post-1",
+        initialSelectedMediaId: null,
+        shouldRenderFullLayout: true,
+        posts: [{ id: "post-1" }],
+        rememberHomeState: jest.fn(),
+        latestScrollTopRef: { current: 0 },
+        scrollContainerRef: { current: null },
+        updatePostInCollection: jest.fn(),
+      })
+    );
+
+    act(() => {
+      result.current.handleMediaViewerRouteChange("post-1-media-main");
+    });
+
+    expect(mockNavigate).toHaveBeenCalledWith("/post/post-1?media=post-1-media-main");
+  });
+
+  it("cierra viewer y vuelve al recurso base", () => {
+    const { result } = renderHook(() =>
+      useHomeInteractions({
+        initialSelectedPostId: "post-1",
+        initialSelectedMediaId: "post-1-media-main",
+        shouldRenderFullLayout: true,
+        posts: [{ id: "post-1" }],
+        rememberHomeState: jest.fn(),
+        latestScrollTopRef: { current: 0 },
+        scrollContainerRef: { current: null },
+        updatePostInCollection: jest.fn(),
+      })
+    );
+
+    act(() => {
+      result.current.handleMediaViewerRouteClose();
+    });
+
+    expect(mockNavigate).toHaveBeenCalledWith("/post/post-1", { replace: true });
+  });
+});
