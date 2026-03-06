@@ -76,6 +76,7 @@ export default function App() {
     setActiveTrendId,
     hydrateProfileRoute,
     resetProfileNavigation,
+    detailOrigin: location.state?.detailOrigin ?? null,
   });
 
   const handleOpenOwnProfile = useCallback(() => {
@@ -216,6 +217,7 @@ export default function App() {
     resetProfileNavigation,
     navigateToPath,
     rememberViewState,
+    getViewState,
   });
 
   const viewStateStore = useAppViewStateStore({

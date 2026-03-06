@@ -23,11 +23,146 @@ export function useShellProps({
   resetProfileNavigation,
   navigateToPath,
   rememberViewState,
+  getViewState,
 }) {
   const isViewingCurrentProfile =
     resolvedActiveSection === "Perfil" &&
     normalizeProfileHandle(activeProfileHandle, currentProfileHandle) ===
       normalizeProfileHandle(currentProfileHandle);
+
+
+
+  const buildPostDetailOrigin = useCallback(
+    (postId, mediaId = null) => {
+      if (activeSection === "Explorar" && activeTrendId) {
+        const originViewKey = `trend-${activeTrendId}`;
+        const originSnapshot = {
+          ...getViewState(originViewKey, { scrollTop: 0, selectedPostId: null }),
+          selectedPostId: postId,
+        };
+
+        return {
+          originViewKey,
+          originSnapshot,
+          postId,
+          ...(mediaId ? { mediaId } : {}),
+        };
+      }
+
+      if (activeSection === "Explorar") {
+        const originViewKey = "explore-search";
+        const originSnapshot = {
+          ...getViewState(originViewKey, {
+            activeTab: "top",
+            scrollTop: 0,
+            selectedPostId: null,
+            searchQuery: "",
+          }),
+          selectedPostId: postId,
+        };
+
+        return {
+          originViewKey,
+          originSnapshot,
+          postId,
+          ...(mediaId ? { mediaId } : {}),
+        };
+      }
+
+      if (activeSection === "Historial") {
+        const originViewKey = "history";
+        const originSnapshot = {
+          ...getViewState(originViewKey, { activeTab: "posts", scrollTop: 0, selectedPostId: null }),
+          selectedPostId: postId,
+        };
+
+        return {
+          originViewKey,
+          originSnapshot,
+          postId,
+          ...(mediaId ? { mediaId } : {}),
+        };
+      }
+
+      if (activeSection === "Listas") {
+        const originViewKey = "lists";
+        const originSnapshot = {
+          ...getViewState(originViewKey, {
+            scrollTop: 0,
+            activeListId: null,
+            selectedPostId: null,
+          }),
+          selectedPostId: postId,
+        };
+
+        return {
+          originViewKey,
+          originSnapshot,
+          postId,
+          ...(mediaId ? { mediaId } : {}),
+        };
+      }
+
+      if (activeSection === "Perfil" && activeProfileHandle) {
+        const originViewKey = `profile:${activeProfileHandle}`;
+        const originSnapshot = {
+          ...getViewState(originViewKey, {
+            scrollTop: 0,
+            selectedPostId: null,
+            selectedOpinionId: null,
+            activeTab: "posts",
+          }),
+          selectedPostId: postId,
+        };
+
+        return {
+          originViewKey,
+          originSnapshot,
+          postId,
+          ...(mediaId ? { mediaId } : {}),
+        };
+      }
+
+      if (activeSection === "Foros") {
+        const originViewKey = "foros";
+        const originSnapshot = {
+          ...getViewState(originViewKey, {
+            activeTab: "inicio",
+            scrollTop: 0,
+            activeForumId: null,
+            selectedOpinionId: null,
+            selectedNewsId: null,
+            selectedPostId: null,
+          }),
+          selectedPostId: postId,
+          selectedOpinionId: null,
+          selectedNewsId: null,
+        };
+
+        return {
+          originViewKey,
+          originSnapshot,
+          postId,
+          ...(mediaId ? { mediaId } : {}),
+        };
+      }
+
+      const originViewKey = "home";
+      const originSnapshot = {
+        ...getViewState(originViewKey, { scrollTop: 0, selectedPostId: null, selectedMediaId: null }),
+        selectedPostId: postId,
+        selectedMediaId: mediaId,
+      };
+
+      return {
+        originViewKey,
+        originSnapshot,
+        postId,
+        ...(mediaId ? { mediaId } : {}),
+      };
+    },
+    [activeProfileHandle, activeSection, activeTrendId, getViewState]
+  );
 
   const appShellValue = {
     activeSection: resolvedActiveSection,
@@ -54,39 +189,15 @@ export function useShellProps({
 
       const mediaId = options?.mediaId ?? null;
       const basePath = buildPostPath(postId);
-      navigateToPath(mediaId ? buildFeedMediaViewerPath(basePath, mediaId) : basePath);
+      const detailOrigin = buildPostDetailOrigin(postId, mediaId);
 
-      if (activeSection === "Explorar" && activeTrendId) {
-        rememberViewState(`trend-${activeTrendId}`, { selectedPostId: postId });
-        return;
-      }
-      if (activeSection === "Explorar") {
-        rememberViewState("explore-search", { selectedPostId: postId });
-        return;
-      }
-      if (activeSection === "Historial") {
-        rememberViewState("history", { selectedPostId: postId });
-        return;
-      }
-      if (activeSection === "Listas") {
-        rememberViewState("lists", { selectedPostId: postId });
-        return;
-      }
-      if (activeSection === "Perfil" && activeProfileHandle) {
-        rememberViewState(`profile:${activeProfileHandle}`, { selectedPostId: postId });
-        return;
-      }
-      if (activeSection === "Foros") {
-        rememberViewState("foros", {
-          selectedPostId: postId,
-          selectedOpinionId: null,
-          selectedNewsId: null,
-        });
-        return;
-      }
-      rememberViewState("home", { selectedPostId: postId });
+      navigateToPath(mediaId ? buildFeedMediaViewerPath(basePath, mediaId) : basePath, {
+        state: { detailOrigin },
+      });
+
+      rememberViewState(detailOrigin.originViewKey, detailOrigin.originSnapshot);
     },
-    [activeProfileHandle, activeSection, activeTrendId, navigateToPath, rememberViewState]
+    [buildPostDetailOrigin, navigateToPath, rememberViewState]
   );
 
   const openOpinionDetail = useCallback(

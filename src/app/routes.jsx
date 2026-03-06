@@ -15,6 +15,7 @@ import { hasProfileHandle } from "../shared/data/profiles";
 import AppShell from "./AppShell";
 import {
   APP_ROUTES,
+  ROUTE_IDS,
   ROUTE_SECTION_IDS,
   SECTION_ROOT_PATH_BY_SECTION,
 } from "./navigation/config/routes.config";
@@ -29,11 +30,15 @@ const ROUTE_ELEMENT_BY_KEY = {
   notificaciones: (routeElements) => routeElements.notificaciones,
   listas: (routeElements) => routeElements.listas,
   perfil: (routeElements) => routeElements.perfil,
+  postDetail: (routeElements) => routeElements.postDetail,
 };
 
 export function createAppShellChildRoutes(routeElements) {
   return APP_ROUTES.map((route) => {
-    const resolveElement = ROUTE_ELEMENT_BY_KEY[route.elementKey];
+    const resolveElement =
+      route.routeId === ROUTE_IDS.POST_DETAIL
+        ? ROUTE_ELEMENT_BY_KEY.postDetail
+        : ROUTE_ELEMENT_BY_KEY[route.elementKey];
 
     if (!resolveElement) {
       throw new Error(`Route ${route.path} is missing an elementKey mapping.`);
@@ -115,6 +120,8 @@ function buildRouteElements(routeContext) {
     notificationsViewState,
     listsViewState,
     profileViewState,
+    postDetailOrigin,
+    originViewState,
     composerController,
     navigationController,
     rememberTrendStateHandler,
@@ -127,33 +134,142 @@ function buildRouteElements(routeContext) {
   const hasKnownProfile =
     !routeInfo.params.handle || hasProfileHandle(resolvedProfileHandle);
 
-  return {
-    home: (
-      <ViewStateScopeProvider value={homeScopeValue}>
-        <HomePage
-          shouldOpenComposer={composerController.pendingComposer}
-          composerPresetPost={composerController.composerPresetPost}
-          onComposerIntentHandled={composerController.handleComposerIntentHandled}
-          onComposerClosed={composerController.handleComposerClosed}
-          composerForumContext={composerController.composerForumContext}
-          initialSelectedMediaId={routeInfo.params.mediaId ?? null}
-        />
-      </ViewStateScopeProvider>
-    ),
-    explorar: (
+  const effectiveExploreSearchViewState =
+    postDetailOrigin?.originViewKey === "explore-search" && originViewState
+      ? originViewState
+      : exploreSearchViewState;
+  const effectiveForosViewState =
+    postDetailOrigin?.originViewKey === "foros" && originViewState
+      ? originViewState
+      : forosViewState;
+  const effectiveHistoryViewState =
+    postDetailOrigin?.originViewKey === "history" && originViewState
+      ? originViewState
+      : historyViewState;
+  const effectiveListsViewState =
+    postDetailOrigin?.originViewKey === "lists" && originViewState
+      ? originViewState
+      : listsViewState;
+  const effectiveProfileViewState =
+    postDetailOrigin?.originViewKey?.startsWith("profile:") && originViewState
+      ? originViewState
+      : profileViewState;
+
+  const homeElement = (
+    <ViewStateScopeProvider value={homeScopeValue}>
+      <HomePage
+        shouldOpenComposer={composerController.pendingComposer}
+        composerPresetPost={composerController.composerPresetPost}
+        onComposerIntentHandled={composerController.handleComposerIntentHandled}
+        onComposerClosed={composerController.handleComposerClosed}
+        composerForumContext={composerController.composerForumContext}
+        initialSelectedMediaId={routeInfo.params.mediaId ?? null}
+      />
+    </ViewStateScopeProvider>
+  );
+
+  const exploreElement = (
+    <ViewStateScopeProvider
+      value={{
+        routeKey: "explore",
+        initialActiveTab: exploreViewState.activeTab,
+        initialScrollTop: exploreViewState.scrollTop,
+        initialSearchState: effectiveExploreSearchViewState,
+        onRememberState: (snapshot) => rememberViewState("explore", snapshot),
+        onRememberSearchState: (snapshot) => rememberViewState("explore-search", snapshot),
+      }}
+    >
+      <ExplorePage onOpenTrend={navigationController.handleOpenTrend} />
+    </ViewStateScopeProvider>
+  );
+
+  const forosElement = (
+    <ViewStateScopeProvider
+      value={{
+        routeKey: "foros",
+        initialScrollTop: effectiveForosViewState.scrollTop ?? 0,
+        initialActiveTab: routeInfo.params.tab ?? effectiveForosViewState.activeTab ?? "inicio",
+        initialActiveForumId: routeInfo.params.forumId ?? effectiveForosViewState.activeForumId ?? null,
+        initialSelectedOpinionId:
+          routeInfo.params.opinionId ?? effectiveForosViewState.selectedOpinionId ?? null,
+        initialSelectedNewsId:
+          routeInfo.params.newsId ?? effectiveForosViewState.selectedNewsId ?? null,
+        initialSelectedPostId: routeInfo.params.postId ?? effectiveForosViewState.selectedPostId ?? null,
+        onRememberState: (snapshot) => rememberViewState("foros", snapshot),
+      }}
+    >
+      <ForosPage />
+    </ViewStateScopeProvider>
+  );
+
+  const historialElement = (
+    <ViewStateScopeProvider
+      value={{
+        routeKey: "history",
+        initialActiveTab: routeInfo.params.tab ?? effectiveHistoryViewState.activeTab ?? "posts",
+        initialScrollTop: effectiveHistoryViewState.scrollTop ?? 0,
+        initialSelectedPostId:
+          routeInfo.params.postId ?? effectiveHistoryViewState.selectedPostId ?? null,
+        onRememberState: (snapshot) => rememberViewState("history", snapshot),
+      }}
+    >
+      <HistorialPage />
+    </ViewStateScopeProvider>
+  );
+
+  const listasElement = (
+    <ViewStateScopeProvider
+      value={{
+        routeKey: "lists",
+        initialScrollTop: effectiveListsViewState.scrollTop ?? 0,
+        initialActiveListId: routeInfo.params.listId ?? effectiveListsViewState.activeListId ?? null,
+        initialSelectedPostId: routeInfo.params.postId ?? effectiveListsViewState.selectedPostId ?? null,
+        onRememberState: (snapshot) => rememberViewState("lists", snapshot),
+      }}
+    >
+      <ListasPage />
+    </ViewStateScopeProvider>
+  );
+
+  const perfilElement =
+    resolvedProfileHandle && hasKnownProfile ? (
       <ViewStateScopeProvider
         value={{
-          routeKey: "explore",
-          initialActiveTab: exploreViewState.activeTab,
-          initialScrollTop: exploreViewState.scrollTop,
-          initialSearchState: exploreSearchViewState,
-          onRememberState: (snapshot) => rememberViewState("explore", snapshot),
-          onRememberSearchState: (snapshot) => rememberViewState("explore-search", snapshot),
+          routeKey: routeInfo.routeKey,
+          initialScrollTop: effectiveProfileViewState.scrollTop ?? 0,
+          initialSelectedPostId:
+            routeInfo.params.postId ?? effectiveProfileViewState.selectedPostId ?? null,
+          initialSelectedOpinionId:
+            routeInfo.params.opinionId ?? effectiveProfileViewState.selectedOpinionId ?? null,
+          initialActiveTab: routeInfo.params.tab ?? effectiveProfileViewState.activeTab ?? "posts",
+          onRememberState: rememberProfileState,
         }}
       >
-        <ExplorePage onOpenTrend={navigationController.handleOpenTrend} />
+        <ProfilePage
+          profileHandle={resolvedProfileHandle}
+          fallbackProfile={profileFallbackData}
+          showProfileBackButton={Boolean(profileReturnInfo)}
+        />
       </ViewStateScopeProvider>
-    ),
+    ) : (
+      <NotFoundPage />
+    );
+
+  const postDetailElementBySection = {
+    [ROUTE_SECTION_IDS.HOME]: homeElement,
+    [ROUTE_SECTION_IDS.EXPLORAR]: exploreElement,
+    [ROUTE_SECTION_IDS.FOROS]: forosElement,
+    [ROUTE_SECTION_IDS.HISTORIAL]: historialElement,
+    [ROUTE_SECTION_IDS.LISTAS]: listasElement,
+    [ROUTE_SECTION_IDS.PERFIL]: perfilElement,
+  };
+
+  const postDetailElement =
+    postDetailElementBySection[routeInfo.sectionId] ?? postDetailElementBySection[ROUTE_SECTION_IDS.HOME];
+
+  return {
+    home: homeElement,
+    explorar: exploreElement,
     trendDetail: (
       <ViewStateScopeProvider
         value={{
@@ -169,23 +285,7 @@ function buildRouteElements(routeContext) {
         />
       </ViewStateScopeProvider>
     ),
-    foros: (
-      <ViewStateScopeProvider
-        value={{
-          routeKey: "foros",
-          initialScrollTop: forosViewState.scrollTop ?? 0,
-          initialActiveTab: routeInfo.params.tab ?? forosViewState.activeTab ?? "inicio",
-          initialActiveForumId: routeInfo.params.forumId ?? forosViewState.activeForumId ?? null,
-          initialSelectedOpinionId:
-            routeInfo.params.opinionId ?? forosViewState.selectedOpinionId ?? null,
-          initialSelectedNewsId: routeInfo.params.newsId ?? forosViewState.selectedNewsId ?? null,
-          initialSelectedPostId: routeInfo.params.postId ?? forosViewState.selectedPostId ?? null,
-          onRememberState: (snapshot) => rememberViewState("foros", snapshot),
-        }}
-      >
-        <ForosPage />
-      </ViewStateScopeProvider>
-    ),
+    foros: forosElement,
     siguiendo: (
       <ViewStateScopeProvider
         value={{
@@ -197,19 +297,7 @@ function buildRouteElements(routeContext) {
         <SiguiendoPage />
       </ViewStateScopeProvider>
     ),
-    historial: (
-      <ViewStateScopeProvider
-        value={{
-          routeKey: "history",
-          initialActiveTab: routeInfo.params.tab ?? historyViewState.activeTab ?? "posts",
-          initialScrollTop: historyViewState.scrollTop ?? 0,
-          initialSelectedPostId: historyViewState.selectedPostId ?? null,
-          onRememberState: (snapshot) => rememberViewState("history", snapshot),
-        }}
-      >
-        <HistorialPage />
-      </ViewStateScopeProvider>
-    ),
+    historial: historialElement,
     notificaciones: (
       <ViewStateScopeProvider
         value={{
@@ -222,39 +310,9 @@ function buildRouteElements(routeContext) {
         <NotificacionesPage />
       </ViewStateScopeProvider>
     ),
-    listas: (
-      <ViewStateScopeProvider
-        value={{
-          routeKey: "lists",
-          initialScrollTop: listsViewState.scrollTop ?? 0,
-          initialActiveListId: routeInfo.params.listId ?? listsViewState.activeListId ?? null,
-          initialSelectedPostId: routeInfo.params.postId ?? listsViewState.selectedPostId ?? null,
-          onRememberState: (snapshot) => rememberViewState("lists", snapshot),
-        }}
-      >
-        <ListasPage />
-      </ViewStateScopeProvider>
-    ),
-    perfil: resolvedProfileHandle && hasKnownProfile ? (
-        <ViewStateScopeProvider
-          value={{
-            routeKey: routeInfo.routeKey,
-            initialScrollTop: profileViewState.scrollTop ?? 0,
-            initialSelectedPostId: routeInfo.params.postId ?? profileViewState.selectedPostId ?? null,
-            initialSelectedOpinionId: routeInfo.params.opinionId ?? profileViewState.selectedOpinionId ?? null,
-            initialActiveTab: routeInfo.params.tab ?? profileViewState.activeTab ?? "posts",
-            onRememberState: rememberProfileState,
-          }}
-        >
-          <ProfilePage
-            profileHandle={resolvedProfileHandle}
-            fallbackProfile={profileFallbackData}
-            showProfileBackButton={Boolean(profileReturnInfo)}
-          />
-        </ViewStateScopeProvider>
-      ) : (
-      <NotFoundPage />
-    ),
+    listas: listasElement,
+    perfil: perfilElement,
+    postDetail: postDetailElement,
     notFound: <NotFoundPage />,
   };
 }

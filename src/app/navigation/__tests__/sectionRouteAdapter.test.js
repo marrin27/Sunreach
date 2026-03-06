@@ -40,6 +40,7 @@ describe("sectionRouteAdapter", () => {
       routeKey: "trend-trend-99",
       params: { trendId: "trend-99" },
       path: "/explorar/trend/trend-99",
+      detailOrigin: null,
     });
 
     expect(getRouteStateFromPath("/@tu_redaccion/tab/posts")).toEqual({
@@ -47,6 +48,7 @@ describe("sectionRouteAdapter", () => {
       routeKey: "profile:@tu_redaccion",
       params: { handle: "@tu_redaccion", tab: "posts" },
       path: "/@tu_redaccion/tab/posts",
+      detailOrigin: null,
     });
 
     expect(getRouteStateFromPath("/post/post-1")).toEqual({
@@ -54,14 +56,15 @@ describe("sectionRouteAdapter", () => {
       routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.HOME],
       params: { postId: "post-1" },
       path: "/post/post-1",
+      detailOrigin: null,
     });
-
 
     expect(getRouteStateFromPath("/post/post-1?media=post-1-media-main")).toEqual({
       sectionId: ROUTE_SECTION_IDS.HOME,
       routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.HOME],
       params: { postId: "post-1", mediaId: "post-1-media-main" },
       path: "/post/post-1?media=post-1-media-main",
+      detailOrigin: null,
     });
 
     expect(getRouteStateFromPath("/opinion/opinion-1")).toEqual({
@@ -69,6 +72,7 @@ describe("sectionRouteAdapter", () => {
       routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.FOROS],
       params: { opinionId: "opinion-1" },
       path: "/opinion/opinion-1",
+      detailOrigin: null,
     });
 
     expect(getRouteStateFromPath("/news/news-1")).toEqual({
@@ -76,6 +80,7 @@ describe("sectionRouteAdapter", () => {
       routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.FOROS],
       params: { newsId: "news-1" },
       path: "/news/news-1",
+      detailOrigin: null,
     });
 
     expect(getRouteStateFromPath("/foros/forum-1")).toEqual({
@@ -83,6 +88,7 @@ describe("sectionRouteAdapter", () => {
       routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.FOROS],
       params: { forumId: "forum-1" },
       path: "/foros/forum-1",
+      detailOrigin: null,
     });
 
     expect(getRouteStateFromPath("/listas/lista-1")).toEqual({
@@ -90,6 +96,7 @@ describe("sectionRouteAdapter", () => {
       routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.LISTAS],
       params: { listId: "lista-1" },
       path: "/listas/lista-1",
+      detailOrigin: null,
     });
   });
 
@@ -119,5 +126,61 @@ describe("sectionRouteAdapter", () => {
 
   it("construye la ruta base de listas", () => {
     expect(getPathFromSection(ROUTE_SECTION_IDS.LISTAS)).toBe("/listas");
+  });
+
+  it("resuelve detalle de post con origen de navegación", () => {
+    expect(
+      getRouteStateFromPath("/post/post-1", {
+        detailOrigin: {
+          originViewKey: "history",
+          originSnapshot: { activeTab: "personas", scrollTop: 320 },
+        },
+      })
+    ).toEqual({
+      sectionId: ROUTE_SECTION_IDS.HISTORIAL,
+      routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.HISTORIAL],
+      params: { tab: "personas", postId: "post-1" },
+      path: "/post/post-1",
+      detailOrigin: {
+        originViewKey: "history",
+        originSnapshot: { activeTab: "personas", scrollTop: 320 },
+      },
+    });
+
+    expect(
+      getRouteStateFromPath("/post/post-2", {
+        detailOrigin: {
+          originViewKey: "foros",
+          originSnapshot: {
+            activeTab: "inicio",
+            scrollTop: 90,
+            activeForumId: "forum-9",
+            selectedOpinionId: "op-9",
+            selectedNewsId: "news-9",
+          },
+        },
+      })
+    ).toEqual({
+      sectionId: ROUTE_SECTION_IDS.FOROS,
+      routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.FOROS],
+      params: {
+        tab: "inicio",
+        forumId: "forum-9",
+        opinionId: "op-9",
+        newsId: "news-9",
+        postId: "post-2",
+      },
+      path: "/post/post-2",
+      detailOrigin: {
+        originViewKey: "foros",
+        originSnapshot: {
+          activeTab: "inicio",
+          scrollTop: 90,
+          activeForumId: "forum-9",
+          selectedOpinionId: "op-9",
+          selectedNewsId: "news-9",
+        },
+      },
+    });
   });
 });

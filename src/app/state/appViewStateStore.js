@@ -36,9 +36,22 @@ export function resolveViewFallbackById(viewId) {
   if (viewId === "history") return defaultHistoryState;
   if (viewId === "notifications") return defaultNotificationsState;
   if (viewId === "following") return defaultFollowingState;
+  if (viewId === "foros") return defaultForosState;
   if (viewId === "lists") return defaultListsState;
   if (viewId.startsWith("profile:")) return defaultProfileState;
   return defaultHomeState;
+}
+
+
+
+function resolvePostDetailOrigin(routeInfo = {}) {
+  const detailOrigin = routeInfo?.detailOrigin ?? null;
+
+  if (routeInfo?.params?.postId && detailOrigin?.originViewKey) {
+    return detailOrigin;
+  }
+
+  return null;
 }
 
 export function useAppViewStateStore({
@@ -70,7 +83,13 @@ export function useAppViewStateStore({
     [activeProfileHandle, rememberProfileStateHandler]
   );
 
+  const postDetailOrigin = resolvePostDetailOrigin(routeInfo);
+
   const homeViewState = getViewState("home", defaultHomeState);
+  const originViewState = postDetailOrigin?.originViewKey
+    ? getViewState(postDetailOrigin.originViewKey, resolveViewFallbackById(postDetailOrigin.originViewKey))
+    : null;
+
   const homeScopeValue = {
     routeKey: "home",
     initialScrollTop: homeViewState.scrollTop ?? 0,
@@ -98,6 +117,8 @@ export function useAppViewStateStore({
 
   return {
     homeScopeValue,
+    postDetailOrigin,
+    originViewState,
     exploreViewState,
     exploreSearchViewState,
     trendViewState,
