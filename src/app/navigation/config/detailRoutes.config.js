@@ -162,13 +162,13 @@ const DETAIL_MATCHERS = [
     type: DETAIL_ROUTE_TYPES.PROFILE,
     pattern: DETAIL_ROUTE_PATTERNS.PROFILE_TAB,
     paramsResolver: (params) => {
-      const normalizedHandle = normalizeProfileHandle(params.handle);
-      if (!normalizedHandle || !hasProfileHandle(normalizedHandle)) {
+      const handle = resolveMockRouteId(params.handle);
+      if (!handle || !String(handle).startsWith("@")) {
         return null;
       }
 
       return {
-        handle: normalizedHandle,
+        handle,
         tab: resolveMockRouteId(params.tab),
       };
     },
@@ -177,13 +177,13 @@ const DETAIL_MATCHERS = [
     type: DETAIL_ROUTE_TYPES.PROFILE,
     pattern: DETAIL_ROUTE_PATTERNS.PROFILE,
     paramsResolver: (params) => {
-      const normalizedHandle = normalizeProfileHandle(params.handle);
-      if (!normalizedHandle || !hasProfileHandle(normalizedHandle)) {
+      const handle = resolveMockRouteId(params.handle);
+      if (!handle || !String(handle).startsWith("@")) {
         return null;
       }
 
       return {
-        handle: normalizedHandle,
+        handle,
         tab: null,
       };
     },
@@ -191,17 +191,10 @@ const DETAIL_MATCHERS = [
   {
     type: DETAIL_ROUTE_TYPES.PROFILE,
     pattern: DETAIL_ROUTE_PATTERNS.PROFILE_LEGACY,
-    paramsResolver: (params) => {
-      const normalizedHandle = normalizeProfileHandle(params.handle);
-      if (!normalizedHandle || !hasProfileHandle(normalizedHandle)) {
-        return null;
-      }
-
-      return {
-        handle: normalizedHandle,
-        tab: resolveMockRouteId(params.tab),
-      };
-    },
+    paramsResolver: (params) => ({
+      handle: resolveMockRouteId(params.handle),
+      tab: resolveMockRouteId(params.tab),
+    }),
   },
   {
     type: DETAIL_ROUTE_TYPES.TREND,
@@ -222,19 +215,11 @@ export function parseDetailRoute(pathname) {
     const resolvedParams = matcher.paramsResolver(match.params);
     if (!resolvedParams) continue;
 
-    const paramsWithMedia =
-      (matcher.type === DETAIL_ROUTE_TYPES.POST ||
-        matcher.type === DETAIL_ROUTE_TYPES.OPINION ||
-        matcher.type === DETAIL_ROUTE_TYPES.NEWS) &&
-      mediaId
-        ? { ...resolvedParams, mediaId }
-        : resolvedParams;
-
     return {
       type: matcher.type,
       pattern: matcher.pattern,
-      params: paramsWithMedia,
-      path: `${normalizedPath}${rawSearch ? `?${rawSearch}` : ""}`,
+      params: resolvedParams,
+      path: normalizedPath,
     };
   }
 

@@ -6,6 +6,39 @@
 2. `Providers` (`src/app/providers.jsx`) contiene únicamente providers transversales/globales.
 3. `AppRoutes` (`src/app/App.jsx` + `src/app/routes.jsx`) resuelve autenticación, estado de navegación y árbol de rutas.
 
+## Providers globales
+
+`src/app/providers.jsx` agrega providers compartidos para toda la app:
+
+- `UserListsProvider`
+- `FeedbackProvider`
+- `ViewStateProvider`
+- `MediaPlaybackProvider`
+
+No contiene lógica de navegación ni definición de rutas.
+
+## Árbol de rutas
+
+`src/app/routes.jsx` centraliza todas las rutas con `useRoutes` y genera las rutas hijas desde `APP_ROUTES`:
+
+- Redirección raíz: `/ -> /home`
+- Sección shell con rutas hijas:
+  - `/home`
+  - `/explorar`
+  - `/explorar/trend/:trendId`
+  - `/foros`
+  - `/foros/:forumId`
+  - `/siguiendo`
+  - `/historial`
+  - `/notificaciones`
+  - `/listas`
+  - `/listas/:listId`
+  - `/@:handle`
+  - `/@:handle/tab/:tab`
+  - `/post/:postId`
+  - `/opinion/:opinionId`
+- Fallback global: `* -> NotFoundPage` (con enlace de retorno a `/home`)
+
 ## Fuente única de verdad
 
 La fuente única de verdad para rutas es `src/app/navigation/config/routeRegistry.js` (`ROUTE_REGISTRY`).

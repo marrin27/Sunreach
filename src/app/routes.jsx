@@ -11,7 +11,7 @@ import TrendDetailPage from "../interfaces/Explore/TrendDetail";
 import LoginPage from "../interfaces/Login";
 import NotFoundPage from "../interfaces/NotFound";
 import { ViewStateScopeProvider } from "../shared/contexts/ViewStateScopeContext";
-import {hasProfileHandle } from "../shared/data/profiles";
+import { getProfileByHandle } from "../shared/data/profiles";
 import AppShell from "./AppShell";
 import {
   APP_ROUTES,
@@ -125,7 +125,7 @@ function buildRouteElements(routeContext) {
   const resolvedProfileHandle =
     routeInfo.params.handle ?? activeProfileHandle ?? currentProfileHandle;
   const hasKnownProfile =
-    !routeInfo.params.handle || hasProfileHandle(resolvedProfileHandle);
+    !routeInfo.params.handle || Boolean(getProfileByHandle(resolvedProfileHandle));
 
   return {
     home: (
