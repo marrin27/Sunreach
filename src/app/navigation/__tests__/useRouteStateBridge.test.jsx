@@ -22,7 +22,7 @@ describe("useRouteStateBridge", () => {
 
   it("hidrata perfil cuando la ruta apunta a perfil", () => {
     const deps = {
-      pathname: "/@ana",
+      pathname: "/@tu_redaccion",
       isAuthenticated: true,
       activeTrendId: null,
       setActiveTrendId: jest.fn(),
@@ -32,7 +32,7 @@ describe("useRouteStateBridge", () => {
 
     renderHook(() => useRouteStateBridge(deps));
 
-    expect(deps.hydrateProfileRoute).toHaveBeenCalledWith("@ana");
+    expect(deps.hydrateProfileRoute).toHaveBeenCalledWith("@tu_redaccion");
     expect(deps.setActiveTrendId).toHaveBeenCalledWith(null);
   });
 });
