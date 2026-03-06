@@ -163,12 +163,13 @@ const DETAIL_MATCHERS = [
     pattern: DETAIL_ROUTE_PATTERNS.PROFILE_TAB,
     paramsResolver: (params) => {
       const handle = resolveMockRouteId(params.handle);
-      if (!handle || !String(handle).startsWith("@")) {
+      const normalizedHandle = normalizeProfileHandle(handle);
+      if (!normalizedHandle || !hasProfileHandle(normalizedHandle)) {
         return null;
       }
 
       return {
-        handle,
+        handle: normalizedHandle,
         tab: resolveMockRouteId(params.tab),
       };
     },
@@ -178,12 +179,13 @@ const DETAIL_MATCHERS = [
     pattern: DETAIL_ROUTE_PATTERNS.PROFILE,
     paramsResolver: (params) => {
       const handle = resolveMockRouteId(params.handle);
-      if (!handle || !String(handle).startsWith("@")) {
+      const normalizedHandle = normalizeProfileHandle(handle);
+      if (!normalizedHandle || !hasProfileHandle(normalizedHandle)) {
         return null;
       }
 
       return {
-        handle,
+        handle: normalizedHandle,
         tab: null,
       };
     },
@@ -191,10 +193,17 @@ const DETAIL_MATCHERS = [
   {
     type: DETAIL_ROUTE_TYPES.PROFILE,
     pattern: DETAIL_ROUTE_PATTERNS.PROFILE_LEGACY,
-    paramsResolver: (params) => ({
-      handle: resolveMockRouteId(params.handle),
-      tab: resolveMockRouteId(params.tab),
-    }),
+    paramsResolver: (params) => {
+      const normalizedHandle = normalizeProfileHandle(resolveMockRouteId(params.handle));
+      if (!normalizedHandle || !hasProfileHandle(normalizedHandle)) {
+        return null;
+      }
+
+      return {
+        handle: normalizedHandle,
+        tab: resolveMockRouteId(params.tab),
+      };
+    },
   },
   {
     type: DETAIL_ROUTE_TYPES.TREND,
@@ -206,6 +215,8 @@ const DETAIL_MATCHERS = [
 export function parseDetailRoute(pathname) {
   const [rawPathname] = String(pathname ?? "").split("?");
   const normalizedPath = sanitizeSegment(rawPathname) ? `/${sanitizeSegment(rawPathname)}` : "/";
+  const normalizedSearch = rawSearch ? `?${rawSearch}` : "";
+  const mediaId = resolveFeedMediaViewerParam(rawSearch);
 
   for (const matcher of DETAIL_MATCHERS) {
     const match = matchPath(matcher.pattern, normalizedPath);
@@ -218,7 +229,7 @@ export function parseDetailRoute(pathname) {
       type: matcher.type,
       pattern: matcher.pattern,
       params: mediaId ? { ...resolvedParams, mediaId } : resolvedParams,
-      path: normalizedPath,
+      path: `${normalizedPath}${normalizedSearch}`,
     };
   }
 
