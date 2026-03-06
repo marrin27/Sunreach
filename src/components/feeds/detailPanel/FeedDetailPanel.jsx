@@ -39,10 +39,7 @@ export function FeedDetailPanel({
   allowDiscussion = true,
   showReputation = true,
   hideConversation = false,
-  showPageLabel = true,
-  routeMediaId = null,
-  onMediaViewerRouteChange,
-  onMediaViewerRouteClose,
+  showPageLabel = true
 }) {
   const resolvedConfig = config ?? postConfig;
   const resolvedPost = resolvedConfig.mapItemToPost?.(item) ?? item;
@@ -80,9 +77,6 @@ export function FeedDetailPanel({
       isCompact,
       onBack,
       activeMediaKey,
-      routeMediaId,
-      onMediaViewerRouteChange,
-      onMediaViewerRouteClose,
     },
     onMediaSelect,
     onCreateComment,

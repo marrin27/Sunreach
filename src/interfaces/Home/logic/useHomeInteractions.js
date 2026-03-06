@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import { FEED_ITEM_TYPE } from "../../../components/feeds";
@@ -14,7 +14,6 @@ import useFeedRouteBridge from "../../../shared/hooks/useFeedRouteBridge";
 
 export default function useHomeInteractions({
   initialSelectedPostId,
-  initialSelectedMediaId,
   shouldRenderFullLayout,
   posts,
   rememberHomeState,
@@ -25,7 +24,6 @@ export default function useHomeInteractions({
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [selectedMediaId, setSelectedMediaId] = useState(initialSelectedMediaId ?? null);
   const previousRouteEntityRef = useRef(null);
 
   const {
@@ -67,10 +65,6 @@ export default function useHomeInteractions({
   }, [initialSelectedPostId, location.pathname, location.search, setSelectedPostId]);
 
   useEffect(() => {
-    setSelectedMediaId(initialSelectedMediaId ?? null);
-  }, [initialSelectedMediaId]);
-
-  useEffect(() => {
     if (!shouldRenderFullLayout) {
       return undefined;
     }
@@ -82,7 +76,6 @@ export default function useHomeInteractions({
         const basePath = buildPostPath(post.id);
         if (mediaId) mediaRouteBridge.captureRouteBeforeMediaOpen();
         rememberHomeState();
-        setSelectedMediaId(mediaId);
         navigate(mediaId ? buildFeedMediaViewerPath(basePath, mediaId) : basePath);
         openDetail(post.id, options);
       },
@@ -111,7 +104,6 @@ export default function useHomeInteractions({
   );
 
   const handleClosePostDetail = useCallback(() => {
-    setSelectedMediaId(null);
     navigate("/home");
     closeDetail();
 
@@ -123,19 +115,6 @@ export default function useHomeInteractions({
     });
   }, [closeDetail, latestScrollTopRef, navigate, scrollContainerRef]);
 
-  const handleMediaViewerRouteChange = useCallback((mediaId) => {
-    if (!selectedPostId || !mediaId) return;
-    setSelectedMediaId(mediaId);
-    mediaRouteBridge.handleMediaViewerRouteChange(mediaId);
-  }, [mediaRouteBridge.handleMediaViewerRouteChange, selectedPostId]);
-
-  const handleMediaViewerRouteClose = useCallback(() => {
-    if (!selectedPostId) return;
-
-    setSelectedMediaId(null);
-    mediaRouteBridge.handleMediaViewerRouteClose();
-  }, [mediaRouteBridge.handleMediaViewerRouteClose, selectedPostId]);
-
   const handleDetailPostUpdate = useCallback(
     (updatedPost) => {
       updatePostInCollection(updatedPost);
@@ -146,13 +125,10 @@ export default function useHomeInteractions({
   return {
     selectedPost,
     detailConversationMode,
-    selectedMediaId: selectedMediaId ?? mediaRouteBridge.routeMediaId,
     feedItemType: FEED_ITEM_TYPE.post,
     createPostComment,
     handleOpenDiscussionShortcut,
     handleClosePostDetail,
-    handleMediaViewerRouteChange,
-    handleMediaViewerRouteClose,
     handleDetailPostUpdate,
   };
 }

@@ -27,6 +27,7 @@ describe("useFeedRouteBridge integración por vista", () => {
   const cases = [
     { view: "Home", pathname: "/home", search: "" },
     { view: "Foros", pathname: "/foros", search: "" },
+    { view: "ForosDetail", pathname: "/foros/post/foro-1", search: "" },
     { view: "Historial", pathname: "/historial/tab/posts", search: "" },
     { view: "Listas", pathname: "/listas", search: "" },
     { view: "Explore/SearchResults", pathname: "/explorar", search: "?q=ia" },
@@ -35,7 +36,7 @@ describe("useFeedRouteBridge integración por vista", () => {
     { view: "ProfileTimeline", pathname: "/@tu_redaccion/tab/posts", search: "" },
   ];
 
-  it.each(cases)("%s: abre media y vuelve al contexto exacto", ({ pathname, search }) => {
+  it.each(cases)("$view: cierre de media viewer restaura ruta y scroll previos", ({ view, pathname, search }) => {
     mockLocation = { pathname, search };
     const scrollContainerRef = { current: { scrollTop: 412 } };
     const latestScrollTopRef = { current: 412 };

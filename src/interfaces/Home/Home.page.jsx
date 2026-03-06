@@ -25,7 +25,6 @@ export default function HomePage({
   onComposerClosed,
   initialScrollTop,
   initialSelectedPostId,
-  initialSelectedMediaId,
   onRememberState,
   renderOnlyComposer = false,
   composerPresetPost = null,
@@ -36,8 +35,6 @@ export default function HomePage({
     initialScrollTop ?? viewStateScope?.initialScrollTop ?? 0;
   const resolvedInitialSelectedPostId =
     initialSelectedPostId ?? viewStateScope?.initialSelectedPostId ?? null;
-  const resolvedInitialSelectedMediaId =
-    initialSelectedMediaId ?? viewStateScope?.initialSelectedMediaId ?? null;
   const resolvedRememberState =
     onRememberState ?? viewStateScope?.onRememberState;
   const {
@@ -53,7 +50,6 @@ export default function HomePage({
     asideRef,
     selectedPost,
     detailConversationMode,
-    selectedMediaId,
     isLoadingPosts,
     postsError,
     subscriptions,
@@ -69,8 +65,6 @@ export default function HomePage({
     handleOpenModal,
     handleLogout,
     handleClosePostDetail,
-    handleMediaViewerRouteChange,
-    handleMediaViewerRouteClose,
     handleDetailPostUpdate,
     handleEditPost,
     handleToggleSubscription,
@@ -88,7 +82,6 @@ export default function HomePage({
     onComposerClosed,
     initialScrollTop: resolvedInitialScrollTop,
     initialSelectedPostId: resolvedInitialSelectedPostId,
-    initialSelectedMediaId: resolvedInitialSelectedMediaId,
     onRememberState: resolvedRememberState,
     renderOnlyComposer,
     composerPresetPost,
@@ -132,9 +125,6 @@ export default function HomePage({
                       visibilityRootRef={scrollContainerRef}
                       initialConversationMode={detailConversationMode}
                       autoFocusComposer={detailConversationMode === "discursion"}
-                      routeMediaId={selectedMediaId}
-                      onMediaViewerRouteChange={handleMediaViewerRouteChange}
-                      onMediaViewerRouteClose={handleMediaViewerRouteClose}
                     />
                   ) : (
                     <>
