@@ -1,6 +1,5 @@
 /** Helpers para construir y parsear rutas de detalle (post, perfil, foro, lista, trend). */
 import { matchPath } from "react-router-dom";
-import { hasProfileHandle, normalizeProfileHandle } from "../../../shared/data/profiles";
 
 const sanitizeSegment = (value) => {
   if (value === null || value === undefined) return "";
@@ -64,14 +63,6 @@ export function buildFeedMediaViewerPath(pathname, mediaId) {
   if (!normalizedPath) return "/";
   const mediaSearch = buildFeedMediaViewerSearch(mediaId);
   return mediaSearch ? `/${normalizedPath}${mediaSearch}` : `/${normalizedPath}`;
-}
-
-function resolveFeedMediaViewerParam(search = "") {
-  if (!search) return null;
-  const normalizedSearch = search.startsWith("?") ? search : `?${search}`;
-  const searchParams = new URLSearchParams(normalizedSearch);
-  const mediaId = searchParams.get("media");
-  return sanitizeSegment(mediaId) || null;
 }
 
 export function buildOpinionPath(opinionId) {
@@ -204,9 +195,8 @@ const DETAIL_MATCHERS = [
 ];
 
 export function parseDetailRoute(pathname) {
-  const [rawPathname, rawSearch = ""] = String(pathname ?? "").split("?");
+  const [rawPathname] = String(pathname ?? "").split("?");
   const normalizedPath = sanitizeSegment(rawPathname) ? `/${sanitizeSegment(rawPathname)}` : "/";
-  const mediaId = resolveFeedMediaViewerParam(rawSearch);
 
   for (const matcher of DETAIL_MATCHERS) {
     const match = matchPath(matcher.pattern, normalizedPath);
