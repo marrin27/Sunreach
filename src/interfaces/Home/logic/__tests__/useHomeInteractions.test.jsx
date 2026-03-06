@@ -3,10 +3,12 @@ import { renderHook, act } from "@testing-library/react";
 import useHomeInteractions from "../useHomeInteractions";
 
 const mockNavigate = jest.fn();
+let mockLocation = { pathname: "/home", search: "" };
 
 jest.mock("react-router-dom", () => ({
   ...jest.requireActual("react-router-dom"),
   useNavigate: () => mockNavigate,
+  useLocation: () => mockLocation,
 }));
 
 const mockRegisterInteractionHandlers = jest.fn(() => () => {});
@@ -21,6 +23,7 @@ describe("useHomeInteractions media route sync", () => {
   beforeEach(() => {
     mockNavigate.mockClear();
     mockRegisterInteractionHandlers.mockClear();
+    mockLocation = { pathname: "/home", search: "" };
   });
 
   it("navega a subestado media al abrir desde miniatura", () => {
@@ -89,6 +92,35 @@ describe("useHomeInteractions media route sync", () => {
 
     expect(mockNavigate).toHaveBeenCalledWith("/post/post-1?media=post-1-media-main");
     expect(rememberHomeState).toHaveBeenCalled();
+  });
+
+
+  it("al cerrar media viewer vuelve a la ruta previa (home) y no al detail", () => {
+    const scrollContainerRef = { current: { scrollTop: 0 } };
+    const latestScrollTopRef = { current: 320 };
+
+    const { result } = renderHook(() =>
+      useHomeInteractions({
+        initialSelectedPostId: "post-1",
+        initialSelectedMediaId: null,
+        shouldRenderFullLayout: true,
+        posts: [{ id: "post-1" }],
+        rememberHomeState: jest.fn(),
+        latestScrollTopRef,
+        scrollContainerRef,
+        updatePostInCollection: jest.fn(),
+      })
+    );
+
+    act(() => {
+      result.current.handleMediaViewerRouteChange("post-1-media-main");
+    });
+
+    act(() => {
+      result.current.handleMediaViewerRouteClose();
+    });
+
+    expect(mockNavigate).toHaveBeenLastCalledWith("/home", { replace: true });
   });
 
 });
