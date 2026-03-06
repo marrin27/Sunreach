@@ -204,9 +204,8 @@ const DETAIL_MATCHERS = [
 ];
 
 export function parseDetailRoute(pathname) {
-  const [rawPathname, rawSearch = ""] = String(pathname ?? "").split("?");
+  const [rawPathname] = String(pathname ?? "").split("?");
   const normalizedPath = sanitizeSegment(rawPathname) ? `/${sanitizeSegment(rawPathname)}` : "/";
-  const mediaId = resolveFeedMediaViewerParam(rawSearch);
 
   for (const matcher of DETAIL_MATCHERS) {
     const match = matchPath(matcher.pattern, normalizedPath);

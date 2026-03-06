@@ -198,7 +198,7 @@ export function getRouteStateFromPath(pathname) {
   }
 
   for (const matcher of SECTION_MATCHERS) {
-    const match = matchPath({ path: matcher.pathPattern, end: false }, normalizedPathname);
+    const match = matchPath({ path: matcher.pathPattern, end: false }, normalizedPath);
     if (!match?.params) {
       continue;
     }
