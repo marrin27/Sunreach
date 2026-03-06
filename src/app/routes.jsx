@@ -11,7 +11,7 @@ import TrendDetailPage from "../interfaces/Explore/TrendDetail";
 import LoginPage from "../interfaces/Login";
 import NotFoundPage from "../interfaces/NotFound";
 import { ViewStateScopeProvider } from "../shared/contexts/ViewStateScopeContext";
-import { getProfileByHandle, hasProfileHandle } from "../shared/data/profiles";
+import {hasProfileHandle } from "../shared/data/profiles";
 import AppShell from "./AppShell";
 import {
   APP_ROUTES,
