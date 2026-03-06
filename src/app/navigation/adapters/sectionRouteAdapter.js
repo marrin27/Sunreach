@@ -77,6 +77,97 @@ const FALLBACK_SECTION_STATE = {
   routeKey: resolveSectionRouteKey(DEFAULT_SECTION_ID),
 };
 
+function resolvePostDetailOriginRoute(originState = {}) {
+  const originViewKey =
+    typeof originState?.originViewKey === "string" ? originState.originViewKey.trim() : "";
+  const originSnapshot = originState?.originSnapshot ?? null;
+
+  if (!originViewKey) {
+    return {
+      sectionId: ROUTE_SECTION_IDS.HOME,
+      routeKey: resolveSectionRouteKey(ROUTE_SECTION_IDS.HOME),
+      routeParams: {},
+    };
+  }
+
+  if (originViewKey.startsWith("profile:")) {
+    const handle = normalizeProfileHandle(originViewKey.replace("profile:", ""), CURRENT_PROFILE_HANDLE);
+
+    return {
+      sectionId: ROUTE_SECTION_IDS.PERFIL,
+      routeKey: `profile:${handle}`,
+      routeParams: {
+        handle,
+        ...(originSnapshot?.activeTab ? { tab: originSnapshot.activeTab } : {}),
+      },
+    };
+  }
+
+  if (originViewKey.startsWith("trend-")) {
+    const trendId = originViewKey.replace("trend-", "");
+    return {
+      sectionId: ROUTE_SECTION_IDS.EXPLORAR,
+      routeKey: `trend-${trendId}`,
+      routeParams: { trendId },
+    };
+  }
+
+  if (originViewKey === "explore" || originViewKey === "explore-search") {
+    return {
+      sectionId: ROUTE_SECTION_IDS.EXPLORAR,
+      routeKey: resolveSectionRouteKey(ROUTE_SECTION_IDS.EXPLORAR),
+      routeParams: {},
+    };
+  }
+
+  if (originViewKey === "history") {
+    return {
+      sectionId: ROUTE_SECTION_IDS.HISTORIAL,
+      routeKey: resolveSectionRouteKey(ROUTE_SECTION_IDS.HISTORIAL),
+      routeParams: {
+        ...(originSnapshot?.activeTab ? { tab: originSnapshot.activeTab } : {}),
+      },
+    };
+  }
+
+  if (originViewKey === "lists") {
+    return {
+      sectionId: ROUTE_SECTION_IDS.LISTAS,
+      routeKey: resolveSectionRouteKey(ROUTE_SECTION_IDS.LISTAS),
+      routeParams: {
+        ...(originSnapshot?.activeListId ? { listId: originSnapshot.activeListId } : {}),
+      },
+    };
+  }
+
+  if (originViewKey === "foros") {
+    return {
+      sectionId: ROUTE_SECTION_IDS.FOROS,
+      routeKey: resolveSectionRouteKey(ROUTE_SECTION_IDS.FOROS),
+      routeParams: {
+        ...(originSnapshot?.activeTab ? { tab: originSnapshot.activeTab } : {}),
+        ...(originSnapshot?.activeForumId ? { forumId: originSnapshot.activeForumId } : {}),
+        ...(originSnapshot?.selectedOpinionId ? { opinionId: originSnapshot.selectedOpinionId } : {}),
+        ...(originSnapshot?.selectedNewsId ? { newsId: originSnapshot.selectedNewsId } : {}),
+      },
+    };
+  }
+
+  if (originViewKey === "following") {
+    return {
+      sectionId: ROUTE_SECTION_IDS.SIGUIENDO,
+      routeKey: resolveSectionRouteKey(ROUTE_SECTION_IDS.SIGUIENDO),
+      routeParams: {},
+    };
+  }
+
+  return {
+    sectionId: ROUTE_SECTION_IDS.HOME,
+    routeKey: resolveSectionRouteKey(ROUTE_SECTION_IDS.HOME),
+    routeParams: {},
+  };
+}
+
 const DETAIL_ROUTE_CONFIG = {
   [DETAIL_ROUTE_TYPES.TREND]: {
     sectionId: ROUTE_SECTION_IDS.EXPLORAR,
@@ -116,9 +207,10 @@ const DETAIL_ROUTE_CONFIG = {
     }),
   },
   [DETAIL_ROUTE_TYPES.POST]: {
-    sectionId: ROUTE_SECTION_IDS.HOME,
-    routeKey: () => resolveSectionRouteKey(ROUTE_SECTION_IDS.HOME),
+    sectionId: (_params, detailOrigin) => resolvePostDetailOriginRoute(detailOrigin).sectionId,
+    routeKey: (_params, detailOrigin) => resolvePostDetailOriginRoute(detailOrigin).routeKey,
     params: ({ postId, mediaId }) => ({ postId, ...(mediaId ? { mediaId } : {}) }),
+    extraParams: (_params, detailOrigin) => resolvePostDetailOriginRoute(detailOrigin).routeParams,
     path: ({ postId, mediaId }) =>
       mediaId
         ? buildFeedMediaViewerPath(ROUTE_REGISTRY_BY_ID[ROUTE_IDS.POST_DETAIL].builder({ postId }), mediaId)
@@ -156,12 +248,16 @@ const DETAIL_ROUTE_CONFIG = {
   },
 };
 
-export function getSectionFromPath(pathname) {
+export function getSectionFromPath(pathname, options = {}) {
   const normalizedPath = normalizeAppPath(pathname);
   const detailRoute = parseDetailRoute(normalizedPath);
+  const detailOrigin = options?.detailOrigin ?? null;
 
   if (detailRoute?.type) {
-    return DETAIL_ROUTE_CONFIG[detailRoute.type]?.sectionId ?? FALLBACK_SECTION_STATE.sectionId;
+    const detailSection = DETAIL_ROUTE_CONFIG[detailRoute.type]?.sectionId;
+    return typeof detailSection === "function"
+      ? detailSection(detailRoute.params, detailOrigin)
+      : detailSection ?? FALLBACK_SECTION_STATE.sectionId;
   }
 
   for (const matcher of SECTION_MATCHERS) {
@@ -173,10 +269,11 @@ export function getSectionFromPath(pathname) {
   return FALLBACK_SECTION_STATE.sectionId;
 }
 
-export function getRouteStateFromPath(pathname) {
+export function getRouteStateFromPath(pathname, options = {}) {
   const normalizedPath = normalizeAppPath(pathname);
   const { path: normalizedPathname } = splitPathAndSearch(normalizedPath);
   const detailRoute = parseDetailRoute(normalizedPath);
+  const detailOrigin = options?.detailOrigin ?? null;
 
   if (detailRoute?.type) {
     const detailConfig = DETAIL_ROUTE_CONFIG[detailRoute.type];
@@ -189,11 +286,25 @@ export function getRouteStateFromPath(pathname) {
       ? detailConfig.transformParams(detailRoute.params)
       : detailRoute.params;
 
+    const sectionId =
+      typeof detailConfig.sectionId === "function"
+        ? detailConfig.sectionId(params, detailOrigin)
+        : detailConfig.sectionId;
+    const routeKey =
+      typeof detailConfig.routeKey === "function"
+        ? detailConfig.routeKey(params, detailOrigin)
+        : detailConfig.routeKey;
+    const extraParams =
+      typeof detailConfig.extraParams === "function"
+        ? detailConfig.extraParams(params, detailOrigin)
+        : {};
+
     return {
-      sectionId: detailConfig.sectionId,
-      routeKey: detailConfig.routeKey(params),
-      params: detailConfig.params(params),
+      sectionId,
+      routeKey,
+      params: { ...extraParams, ...detailConfig.params(params) },
       path: detailConfig.path(params),
+      detailOrigin,
     };
   }
 
@@ -220,7 +331,7 @@ export function getRouteStateFromPath(pathname) {
     };
   }
 
-  const sectionId = getSectionFromPath(normalizedPath);
+  const sectionId = getSectionFromPath(normalizedPath, { detailOrigin });
 
   return {
     sectionId,

@@ -14,9 +14,13 @@ export function useRouteStateBridge({
   setActiveTrendId,
   hydrateProfileRoute,
   resetProfileNavigation,
+  detailOrigin = null,
 }) {
   const currentPath = normalizeAppPath(pathname);
-  const routeInfo = useMemo(() => getRouteStateFromPath(currentPath), [currentPath]);
+  const routeInfo = useMemo(
+    () => getRouteStateFromPath(currentPath, { detailOrigin }),
+    [currentPath, detailOrigin]
+  );
 
   useEffect(() => {
     if (!isAuthenticated) return;

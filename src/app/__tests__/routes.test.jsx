@@ -29,7 +29,19 @@ jest.mock("../../interfaces/Home", () => {
     );
   };
 });
-jest.mock("../../interfaces/Explore", () => () => <div>Explore view</div>);
+jest.mock("../../interfaces/Explore", () => {
+  const React = require("react");
+  const { useViewStateScope } = require("../../shared/contexts/ViewStateScopeContext");
+
+  return () => {
+    const viewState = useViewStateScope();
+    return (
+      <div>
+        Explore view searchScroll:{viewState?.initialSearchState?.scrollTop ?? 0} selected:{viewState?.initialSearchState?.selectedPostId ?? "none"}
+      </div>
+    );
+  };
+});
 jest.mock("../../interfaces/Siguiendo", () => () => <div>Siguiendo view</div>);
 jest.mock("../../interfaces/Profile", () => () => <div>Profile view</div>);
 jest.mock("../../interfaces/Historial", () => {
@@ -38,7 +50,11 @@ jest.mock("../../interfaces/Historial", () => {
 
   return () => {
     const viewState = useViewStateScope();
-    return <div>Historial view {viewState?.initialActiveTab}</div>;
+    return (
+      <div>
+        Historial view {viewState?.initialActiveTab} scroll:{viewState?.initialScrollTop ?? 0} selected:{viewState?.initialSelectedPostId ?? "none"}
+      </div>
+    );
   };
 });
 jest.mock("../../interfaces/Notificaciones", () => {
@@ -50,7 +66,15 @@ jest.mock("../../interfaces/Notificaciones", () => {
     return <div>Notificaciones view {viewState?.initialActiveTab}</div>;
   };
 });
-jest.mock("../../interfaces/Listas", () => () => <div>Listas view</div>);
+jest.mock("../../interfaces/Listas", () => {
+  const React = require("react");
+  const { useViewStateScope } = require("../../shared/contexts/ViewStateScopeContext");
+
+  return () => {
+    const viewState = useViewStateScope();
+    return <div>Listas view {viewState?.initialActiveListId ?? "none"} scroll:{viewState?.initialScrollTop ?? 0} selected:{viewState?.initialSelectedPostId ?? "none"}</div>;
+  };
+});
 jest.mock("../../interfaces/Foros", () => {
   const React = require("react");
   const { useViewStateScope } = require("../../shared/contexts/ViewStateScopeContext");
@@ -59,7 +83,7 @@ jest.mock("../../interfaces/Foros", () => {
     const viewState = useViewStateScope();
     return (
       <div>
-        Foros view {viewState?.initialSelectedOpinionId ?? "no-opinion"} {viewState?.initialSelectedNewsId ?? "no-news"}
+        Foros view tab:{viewState?.initialActiveTab ?? "inicio"} scroll:{viewState?.initialScrollTop ?? 0} post:{viewState?.initialSelectedPostId ?? "none"} {viewState?.initialSelectedOpinionId ?? "no-opinion"} {viewState?.initialSelectedNewsId ?? "no-news"}
       </div>
     );
   };
@@ -90,7 +114,11 @@ jest.mock("../AppShell", () => {
 
 function createRouteContext() {
   return {
-    routeInfo: { routeKey: "profile:@alicia", params: { handle: "@alicia", tab: "posts" } },
+    routeInfo: {
+      sectionId: "Perfil",
+      routeKey: "profile:@alicia",
+      params: { handle: "@alicia", tab: "posts" },
+    },
     homeScopeValue: { routeKey: "home", initialScrollTop: 0, initialSelectedPostId: null },
     currentProfileHandle: "@yo",
     activeProfileHandle: "@alicia",
@@ -117,6 +145,8 @@ function createRouteContext() {
       selectedPostId: null,
       selectedOpinionId: null,
     },
+    postDetailOrigin: null,
+    originViewState: null,
     composerController: {
       pendingComposer: false,
       composerPresetPost: null,
@@ -192,7 +222,7 @@ describe("AppRoutes", () => {
 
   it("no rompe al construir rutas si activeProfileHandle es null fuera de perfil", () => {
     const routeContext = createRouteContext();
-    routeContext.routeInfo = { routeKey: "home", params: {} };
+    routeContext.routeInfo = { sectionId: "Inicio", routeKey: "home", params: {} };
     routeContext.activeProfileHandle = null;
 
     render(
@@ -225,6 +255,7 @@ describe("AppRoutes", () => {
   it("renderiza NotFoundPage para perfil inexistente en dataset real", () => {
     const routeContext = createRouteContext();
     routeContext.routeInfo = {
+      sectionId: "Perfil",
       routeKey: "profile:@perfilinexistente",
       params: { handle: "@perfilinexistente", tab: "posts" },
     };
@@ -245,7 +276,7 @@ describe("AppRoutes", () => {
 
   it("prioriza tab de la URL sobre estado recordado en Historial", () => {
     const routeContext = createRouteContext();
-    routeContext.routeInfo = { routeKey: "history", params: { tab: "personas" } };
+    routeContext.routeInfo = { sectionId: "Historial", routeKey: "history", params: { tab: "personas" } };
     routeContext.historyViewState.activeTab = "posts";
 
     render(
@@ -258,12 +289,12 @@ describe("AppRoutes", () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText("Historial view personas")).toBeInTheDocument();
+    expect(screen.getByText("Historial view personas scroll:0 selected:none")).toBeInTheDocument();
   });
 
   it("prioriza tab de la URL sobre estado recordado en Notificaciones", () => {
     const routeContext = createRouteContext();
-    routeContext.routeInfo = { routeKey: "notifications", params: { tab: "menciones" } };
+    routeContext.routeInfo = { sectionId: "Notificaciones", routeKey: "notifications", params: { tab: "menciones" } };
     routeContext.notificationsViewState.activeTab = "todos";
 
     render(
@@ -281,7 +312,7 @@ describe("AppRoutes", () => {
 
   it("hidrata Foros con opinionId/newsId desde URL de recurso", () => {
     const routeContext = createRouteContext();
-    routeContext.routeInfo = { routeKey: "foros", params: { opinionId: "op-1", newsId: "news-9" } };
+    routeContext.routeInfo = { sectionId: "Foros", routeKey: "foros", params: { opinionId: "op-1", newsId: "news-9" } };
 
     render(
       <MemoryRouter initialEntries={["/opinion/op-1"]}>
@@ -293,13 +324,14 @@ describe("AppRoutes", () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText("Foros view op-1 news-9")).toBeInTheDocument();
+    expect(screen.getByText("Foros view tab:inicio scroll:0 post:none op-1 news-9")).toBeInTheDocument();
   });
 
 
   it("redirige rutas legacy de perfil hacia formato canónico", () => {
     const routeContext = createRouteContext();
     routeContext.routeInfo = {
+      sectionId: "Perfil",
       routeKey: "profile:@tu_redaccion",
       params: { handle: "@tu_redaccion", tab: "posts" },
     };
@@ -320,7 +352,7 @@ describe("AppRoutes", () => {
 
   it("renderiza Foros en la ruta /foros", () => {
     const routeContext = createRouteContext();
-    routeContext.routeInfo = { routeKey: "foros", params: {} };
+    routeContext.routeInfo = { sectionId: "Foros", routeKey: "foros", params: {} };
 
     render(
       <MemoryRouter initialEntries={["/foros"]}>
@@ -334,4 +366,143 @@ describe("AppRoutes", () => {
 
     expect(screen.getByText(/Foros view/)).toBeInTheDocument();
   });
+
+  it("hidrata detalle de post desde origen Home/Explore/Historial/Listas/Foros", () => {
+    const routeContext = createRouteContext();
+
+    routeContext.routeInfo = {
+      sectionId: "Historial",
+      routeKey: "history",
+      params: { postId: "post-h", tab: "personas" },
+      detailOrigin: {
+        originViewKey: "history",
+        originSnapshot: { activeTab: "personas", scrollTop: 480, selectedPostId: "post-h" },
+      },
+    };
+    routeContext.postDetailOrigin = routeContext.routeInfo.detailOrigin;
+    routeContext.originViewState = { activeTab: "personas", scrollTop: 480, selectedPostId: "post-h" };
+
+    const { rerender } = render(
+      <MemoryRouter initialEntries={["/post/post-h"]}>
+        <AppRoutes
+          shellProps={createShellProps()}
+          routeContext={routeContext}
+          auth={createAuth()}
+        />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText("Historial view personas scroll:480 selected:post-h")).toBeInTheDocument();
+
+    routeContext.routeInfo = {
+      sectionId: "Explorar",
+      routeKey: "explore",
+      params: { postId: "post-e" },
+      detailOrigin: {
+        originViewKey: "explore-search",
+        originSnapshot: { activeTab: "top", scrollTop: 301, selectedPostId: "post-e", searchQuery: "ia" },
+      },
+    };
+    routeContext.postDetailOrigin = routeContext.routeInfo.detailOrigin;
+    routeContext.originViewState = { activeTab: "top", scrollTop: 301, selectedPostId: "post-e", searchQuery: "ia" };
+
+    rerender(
+      <MemoryRouter initialEntries={["/post/post-e"]}>
+        <AppRoutes
+          shellProps={createShellProps()}
+          routeContext={routeContext}
+          auth={createAuth()}
+        />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText("Explore view searchScroll:301 selected:post-e")).toBeInTheDocument();
+
+    routeContext.routeInfo = {
+      sectionId: "Listas",
+      routeKey: "lists",
+      params: { postId: "post-l", listId: "lista-9" },
+      detailOrigin: {
+        originViewKey: "lists",
+        originSnapshot: { activeListId: "lista-9", scrollTop: 222, selectedPostId: "post-l" },
+      },
+    };
+    routeContext.postDetailOrigin = routeContext.routeInfo.detailOrigin;
+    routeContext.originViewState = { activeListId: "lista-9", scrollTop: 222, selectedPostId: "post-l" };
+
+    rerender(
+      <MemoryRouter initialEntries={["/post/post-l"]}>
+        <AppRoutes
+          shellProps={createShellProps()}
+          routeContext={routeContext}
+          auth={createAuth()}
+        />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText("Listas view lista-9 scroll:222 selected:post-l")).toBeInTheDocument();
+
+    routeContext.routeInfo = {
+      sectionId: "Foros",
+      routeKey: "foros",
+      params: { postId: "post-f", tab: "inicio" },
+      detailOrigin: {
+        originViewKey: "foros",
+        originSnapshot: {
+          activeTab: "inicio",
+          scrollTop: 199,
+          selectedPostId: "post-f",
+          selectedOpinionId: null,
+          selectedNewsId: null,
+        },
+      },
+    };
+    routeContext.postDetailOrigin = routeContext.routeInfo.detailOrigin;
+    routeContext.originViewState = {
+      activeTab: "inicio",
+      scrollTop: 199,
+      selectedPostId: "post-f",
+      selectedOpinionId: null,
+      selectedNewsId: null,
+    };
+
+    rerender(
+      <MemoryRouter initialEntries={["/post/post-f"]}>
+        <AppRoutes
+          shellProps={createShellProps()}
+          routeContext={routeContext}
+          auth={createAuth()}
+        />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText("Foros view tab:inicio scroll:199 post:post-f no-opinion no-news")).toBeInTheDocument();
+
+    routeContext.routeInfo = {
+      sectionId: "Inicio",
+      routeKey: "home",
+      params: { postId: "post-home" },
+      detailOrigin: { originViewKey: "home", originSnapshot: { scrollTop: 110, selectedPostId: "post-home" } },
+    };
+    routeContext.postDetailOrigin = routeContext.routeInfo.detailOrigin;
+    routeContext.originViewState = { scrollTop: 110, selectedPostId: "post-home" };
+    routeContext.homeScopeValue = {
+      ...routeContext.homeScopeValue,
+      initialScrollTop: 110,
+      initialSelectedPostId: "post-home",
+    };
+
+    rerender(
+      <MemoryRouter initialEntries={["/post/post-home"]}>
+        <AppRoutes
+          shellProps={createShellProps()}
+          routeContext={routeContext}
+          auth={createAuth()}
+        />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByTestId("home-view")).toHaveTextContent("post-home");
+  });
+
 });

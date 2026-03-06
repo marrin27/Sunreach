@@ -34,6 +34,7 @@ describe("useShellProps", () => {
       resetProfileNavigation: jest.fn(),
       navigateToPath: jest.fn(),
       rememberViewState: jest.fn(),
+      getViewState: jest.fn((_, fallback) => fallback),
       ...overrides,
     };
   }
@@ -55,11 +56,29 @@ describe("useShellProps", () => {
 
     result.current.interactionHandlers.openPostDetail({ id: "post-1" });
 
-    expect(deps.navigateToPath).toHaveBeenCalledWith("/post/post-1");
+    expect(deps.navigateToPath).toHaveBeenCalledWith("/post/post-1", {
+      state: {
+        detailOrigin: {
+          originViewKey: "foros",
+          originSnapshot: {
+            activeTab: "inicio",
+            scrollTop: 0,
+            activeForumId: null,
+            selectedOpinionId: null,
+            selectedNewsId: null,
+            selectedPostId: "post-1",
+          },
+          postId: "post-1",
+        },
+      },
+    });
     expect(deps.rememberViewState).toHaveBeenCalledWith("foros", {
-      selectedPostId: "post-1",
+      activeTab: "inicio",
+      scrollTop: 0,
+      activeForumId: null,
       selectedOpinionId: null,
       selectedNewsId: null,
+      selectedPostId: "post-1",
     });
   });
   it("navega al recurso de opinión al abrir detalle", () => {
@@ -84,7 +103,23 @@ describe("useShellProps", () => {
 
     result.current.interactionHandlers.openPostDetail({ id: "post-1" }, { mediaId: "post-1-media-main" });
 
-    expect(deps.navigateToPath).toHaveBeenCalledWith("/post/post-1?media=post-1-media-main");
+    expect(deps.navigateToPath).toHaveBeenCalledWith("/post/post-1?media=post-1-media-main", {
+      state: {
+        detailOrigin: {
+          originViewKey: "foros",
+          originSnapshot: {
+            activeTab: "inicio",
+            scrollTop: 0,
+            activeForumId: null,
+            selectedOpinionId: null,
+            selectedNewsId: null,
+            selectedPostId: "post-1",
+          },
+          postId: "post-1",
+          mediaId: "post-1-media-main",
+        },
+      },
+    });
   });
 
   it("incluye mediaId en la ruta de opinión cuando se abre desde miniatura", () => {
@@ -98,6 +133,69 @@ describe("useShellProps", () => {
     );
 
     expect(deps.navigateToPath).toHaveBeenCalledWith("/opinion/opinion-1?media=opinion-1-media-main");
+  });
+
+
+  it("guarda origen explore-search para detalle post", () => {
+    const deps = createDeps({
+      activeSection: "Explorar",
+      resolvedActiveSection: "Explorar",
+      getViewState: jest.fn(() => ({ activeTab: "top", searchQuery: "ia", scrollTop: 210 })),
+    });
+
+    const { result } = renderHook(() => useShellProps(deps));
+
+    result.current.interactionHandlers.openPostDetail({ id: "post-77" });
+
+    expect(deps.rememberViewState).toHaveBeenCalledWith("explore-search", {
+      activeTab: "top",
+      searchQuery: "ia",
+      scrollTop: 210,
+      selectedPostId: "post-77",
+    });
+  });
+
+  it("guarda origen historial/listas/profile con snapshot completo", () => {
+    const historyDeps = createDeps({
+      activeSection: "Historial",
+      resolvedActiveSection: "Historial",
+      getViewState: jest.fn(() => ({ activeTab: "personas", scrollTop: 333, selectedPostId: null })),
+    });
+    const { result: historyResult } = renderHook(() => useShellProps(historyDeps));
+    historyResult.current.interactionHandlers.openPostDetail({ id: "post-h" });
+    expect(historyDeps.rememberViewState).toHaveBeenCalledWith("history", {
+      activeTab: "personas",
+      scrollTop: 333,
+      selectedPostId: "post-h",
+    });
+
+    const listsDeps = createDeps({
+      activeSection: "Listas",
+      resolvedActiveSection: "Listas",
+      getViewState: jest.fn(() => ({ activeListId: "lista-9", scrollTop: 90 })),
+    });
+    const { result: listsResult } = renderHook(() => useShellProps(listsDeps));
+    listsResult.current.interactionHandlers.openPostDetail({ id: "post-l" });
+    expect(listsDeps.rememberViewState).toHaveBeenCalledWith("lists", {
+      activeListId: "lista-9",
+      scrollTop: 90,
+      selectedPostId: "post-l",
+    });
+
+    const profileDeps = createDeps({
+      activeSection: "Perfil",
+      resolvedActiveSection: "Perfil",
+      activeProfileHandle: "@ana",
+      getViewState: jest.fn(() => ({ activeTab: "respuestas", scrollTop: 87, selectedOpinionId: "op-1" })),
+    });
+    const { result: profileResult } = renderHook(() => useShellProps(profileDeps));
+    profileResult.current.interactionHandlers.openPostDetail({ id: "post-p" });
+    expect(profileDeps.rememberViewState).toHaveBeenCalledWith("profile:@ana", {
+      activeTab: "respuestas",
+      scrollTop: 87,
+      selectedOpinionId: "op-1",
+      selectedPostId: "post-p",
+    });
   });
 
 });

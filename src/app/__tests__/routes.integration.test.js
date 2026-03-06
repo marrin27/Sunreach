@@ -13,6 +13,7 @@ describe("routes integration", () => {
       notificaciones: "notificaciones",
       listas: "listas",
       perfil: "perfil",
+      postDetail: "postDetail",
     };
 
     const childRoutes = createAppShellChildRoutes(routeElements);
