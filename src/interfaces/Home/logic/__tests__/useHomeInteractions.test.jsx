@@ -94,6 +94,35 @@ describe("useHomeInteractions media route sync", () => {
     expect(rememberHomeState).toHaveBeenCalled();
   });
 
+  it("no pisa el detail abierto cuando cambia initialSelectedPostId sin cambiar entidad de ruta", () => {
+    mockLocation = { pathname: "/post/post-1", search: "" };
+
+    const { result, rerender } = renderHook(
+      ({ initialSelectedPostId }) =>
+        useHomeInteractions({
+          initialSelectedPostId,
+          initialSelectedMediaId: null,
+          shouldRenderFullLayout: true,
+          posts: [{ id: "post-1" }],
+          rememberHomeState: jest.fn(),
+          latestScrollTopRef: { current: 0 },
+          scrollContainerRef: { current: null },
+          updatePostInCollection: jest.fn(),
+        }),
+      {
+        initialProps: {
+          initialSelectedPostId: "post-1",
+        },
+      }
+    );
+
+    expect(result.current.selectedPost?.id).toBe("post-1");
+
+    rerender({ initialSelectedPostId: null });
+
+    expect(result.current.selectedPost?.id).toBe("post-1");
+  });
+
 
   it("al cerrar media viewer vuelve a la ruta previa (home) y no al detail", () => {
     const scrollContainerRef = { current: { scrollTop: 0 } };

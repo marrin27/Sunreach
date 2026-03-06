@@ -8,6 +8,7 @@ import { createPostComment } from "../data";
 import {
   buildFeedMediaViewerPath,
   buildPostPath,
+  parseDetailRoute,
 } from "../../../app/navigation/config/detailRoutes.config";
 
 export default function useHomeInteractions({
@@ -25,6 +26,7 @@ export default function useHomeInteractions({
 
   const [selectedMediaId, setSelectedMediaId] = useState(initialSelectedMediaId ?? null);
   const mediaViewerReturnPathRef = useRef(null);
+  const previousRouteEntityRef = useRef(null);
 
   const {
     selectedId: selectedPostId,
@@ -42,8 +44,21 @@ export default function useHomeInteractions({
   );
 
   useEffect(() => {
+    const detailRoute = parseDetailRoute(`${location.pathname}${location.search ?? ""}`);
+    const routeEntityId =
+      detailRoute?.type === "post"
+        ? `post:${detailRoute.params.postId ?? ""}`
+        : location.pathname === "/home"
+          ? "home"
+          : "outside-home";
+
+    if (previousRouteEntityRef.current === routeEntityId) {
+      return;
+    }
+
+    previousRouteEntityRef.current = routeEntityId;
     setSelectedPostId(initialSelectedPostId ?? null);
-  }, [initialSelectedPostId, setSelectedPostId]);
+  }, [initialSelectedPostId, location.pathname, location.search, setSelectedPostId]);
 
   useEffect(() => {
     setSelectedMediaId(initialSelectedMediaId ?? null);
@@ -59,6 +74,9 @@ export default function useHomeInteractions({
         if (!post?.id) return;
         const mediaId = options?.mediaId ?? null;
         const basePath = buildPostPath(post.id);
+        if (mediaId) {
+          mediaViewerReturnPathRef.current = `${location.pathname}${location.search ?? ""}`;
+        }
         rememberHomeState();
         setSelectedMediaId(mediaId);
         navigate(mediaId ? buildFeedMediaViewerPath(basePath, mediaId) : basePath);
@@ -68,6 +86,8 @@ export default function useHomeInteractions({
   }, [
     navigate,
     openDetail,
+    location.pathname,
+    location.search,
     registerInteractionHandlers,
     rememberHomeState,
     shouldRenderFullLayout,
