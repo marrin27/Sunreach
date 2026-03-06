@@ -1,5 +1,6 @@
 /** Helpers para construir y parsear rutas de detalle (post, perfil, foro, lista, trend). */
 import { matchPath } from "react-router-dom";
+import { hasProfileHandle, normalizeProfileHandle } from "../../../shared/data/profiles";
 
 const sanitizeSegment = (value) => {
   if (value === null || value === undefined) return "";
@@ -213,7 +214,7 @@ const DETAIL_MATCHERS = [
 ];
 
 export function parseDetailRoute(pathname) {
-  const [rawPathname] = String(pathname ?? "").split("?");
+  const [rawPathname, rawSearch = ""] = String(pathname ?? "").split("?");
   const normalizedPath = sanitizeSegment(rawPathname) ? `/${sanitizeSegment(rawPathname)}` : "/";
   const normalizedSearch = rawSearch ? `?${rawSearch}` : "";
   const mediaId = resolveFeedMediaViewerParam(rawSearch);

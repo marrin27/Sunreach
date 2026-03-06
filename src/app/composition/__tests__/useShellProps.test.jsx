@@ -76,4 +76,28 @@ describe("useShellProps", () => {
     });
   });
 
+
+  it("incluye mediaId en la ruta del post cuando se abre desde miniatura", () => {
+    const deps = createDeps();
+
+    const { result } = renderHook(() => useShellProps(deps));
+
+    result.current.interactionHandlers.openPostDetail({ id: "post-1" }, { mediaId: "post-1-media-main" });
+
+    expect(deps.navigateToPath).toHaveBeenCalledWith("/post/post-1?media=post-1-media-main");
+  });
+
+  it("incluye mediaId en la ruta de opinión cuando se abre desde miniatura", () => {
+    const deps = createDeps();
+
+    const { result } = renderHook(() => useShellProps(deps));
+
+    result.current.interactionHandlers.openOpinionDetail(
+      { id: "opinion-1" },
+      { mediaId: "opinion-1-media-main" }
+    );
+
+    expect(deps.navigateToPath).toHaveBeenCalledWith("/opinion/opinion-1?media=opinion-1-media-main");
+  });
+
 });

@@ -55,8 +55,11 @@ export default function useHomeInteractions({
     return registerInteractionHandlers({
       openPostDetail: (post, options = {}) => {
         if (!post?.id) return;
+        const mediaId = options?.mediaId ?? null;
+        const basePath = buildPostPath(post.id);
         rememberHomeState();
-        navigate(buildPostPath(post.id));
+        setSelectedMediaId(mediaId);
+        navigate(mediaId ? buildFeedMediaViewerPath(basePath, mediaId) : basePath);
         openDetail(post.id, options);
       },
     });
