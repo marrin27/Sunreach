@@ -21,8 +21,8 @@ describe("destinationAdapter", () => {
     jest.isolateModules(() => {
       jest.doMock("../config/routes.config", () => ({
         ROUTE_REGISTRY: [
-          { uiDestination: "home", sectionId: "Inicio" },
-          { uiDestination: "foros", sectionId: "Inicio" },
+          { uiDestination: "home", sectionId: "Inicio", isSectionRoot: true },
+          { uiDestination: "foros", sectionId: "Inicio", isSectionRoot: true },
         ],
       }));
 

@@ -11,7 +11,9 @@ export const DETAIL_ROUTE_PATTERNS = {
   OPINION: "/opinion/:opinionId",
   FORUM: "/foros/:forumId",
   LIST: "/listas/:listId",
-  PROFILE: "/perfil/:handle/:tab?",
+  PROFILE: "/:handle",
+  PROFILE_TAB: "/:handle/tab/:tab",
+  PROFILE_LEGACY: "/perfil/:handle/:tab?",
   TREND: "/explorar/trend/:trendId",
 };
 
@@ -50,7 +52,12 @@ export function buildListPath(listId) {
 export function buildProfilePath(handle, tab = null) {
   const normalizedHandle = sanitizeSegment(handle);
   const normalizedTab = sanitizeSegment(tab);
-  return normalizedTab ? `/perfil/${normalizedHandle}/${normalizedTab}` : `/perfil/${normalizedHandle}`;
+  const handleWithPrefix = normalizedHandle.startsWith("@")
+    ? normalizedHandle
+    : `@${normalizedHandle}`;
+  return normalizedTab
+    ? `/${handleWithPrefix}/tab/${normalizedTab}`
+    : `/${handleWithPrefix}`;
 }
 
 export function buildTrendPath(trendId) {
@@ -80,7 +87,37 @@ const DETAIL_MATCHERS = [
   },
   {
     type: DETAIL_ROUTE_TYPES.PROFILE,
+    pattern: DETAIL_ROUTE_PATTERNS.PROFILE_TAB,
+    paramsResolver: (params) => {
+      const handle = resolveMockRouteId(params.handle);
+      if (!handle || !String(handle).startsWith("@")) {
+        return null;
+      }
+
+      return {
+        handle,
+        tab: resolveMockRouteId(params.tab),
+      };
+    },
+  },
+  {
+    type: DETAIL_ROUTE_TYPES.PROFILE,
     pattern: DETAIL_ROUTE_PATTERNS.PROFILE,
+    paramsResolver: (params) => {
+      const handle = resolveMockRouteId(params.handle);
+      if (!handle || !String(handle).startsWith("@")) {
+        return null;
+      }
+
+      return {
+        handle,
+        tab: null,
+      };
+    },
+  },
+  {
+    type: DETAIL_ROUTE_TYPES.PROFILE,
+    pattern: DETAIL_ROUTE_PATTERNS.PROFILE_LEGACY,
     paramsResolver: (params) => ({
       handle: resolveMockRouteId(params.handle),
       tab: resolveMockRouteId(params.tab),
@@ -100,10 +137,13 @@ export function parseDetailRoute(pathname) {
     const match = matchPath(matcher.pattern, normalizedPath);
     if (!match?.params) continue;
 
+    const resolvedParams = matcher.paramsResolver(match.params);
+    if (!resolvedParams) continue;
+
     return {
       type: matcher.type,
       pattern: matcher.pattern,
-      params: matcher.paramsResolver(match.params),
+      params: resolvedParams,
       path: normalizedPath,
     };
   }

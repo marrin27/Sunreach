@@ -33,8 +33,8 @@ No contiene lógica de navegación ni definición de rutas.
   - `/notificaciones`
   - `/listas`
   - `/listas/:listId`
-  - `/perfil/:handle`
-  - `/perfil/:handle/:tab`
+  - `/@:handle`
+  - `/@:handle/tab/:tab`
   - `/post/:postId`
   - `/opinion/:opinionId`
 - Fallback global: `* -> NotFoundPage` (con enlace de retorno a `/home`)

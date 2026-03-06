@@ -8,7 +8,7 @@ export function useComposerReturnController({
   rememberViewState,
   navigateToPath,
   getPathFromSection,
-  setActiveSection,
+  setActiveSection = () => {},
   setActiveTrendId,
   setPendingSearchQuery,
   resetProfileNavigation,

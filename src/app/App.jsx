@@ -72,6 +72,7 @@ export default function App() {
         ? window.location.pathname
         : location.pathname,
     isAuthenticated,
+    setActiveSection,
     setActiveTrendId,
     hydrateProfileRoute,
     resetProfileNavigation,
@@ -135,6 +136,7 @@ export default function App() {
     rememberViewState,
     navigateToPath,
     getPathFromSection,
+    setActiveSection,
     setActiveTrendId,
     setPendingSearchQuery,
     resetProfileNavigation,
@@ -146,6 +148,7 @@ export default function App() {
 
   const navigationController = useAppNavigationController({
     activeSection,
+    setActiveSection,
     setActiveTrendId,
     rememberViewState,
     resetProfileNavigation,
@@ -172,20 +175,23 @@ export default function App() {
     setPendingSearchQuery,
   });
 
+  const resetComposerState = composerController.resetComposerState;
+  const clearSearchFlow = navigationController.clearSearchFlow;
+
   const handleLogout = useCallback(() => {
     setIsAuthenticated(false);
-    composerController.resetComposerState();
+    resetComposerState();
     setActiveTrendId(null);
     setPendingSearchQuery(null);
     resetViewStateRegistry();
-    navigationController.clearSearchFlow();
+    clearSearchFlow();
     resetProfileNavigation();
     navigateToPath(loginPath, { replace: true });
   }, [
-    composerController,
+    clearSearchFlow,
     loginPath,
     navigateToPath,
-    navigationController,
+    resetComposerState,
     resetProfileNavigation,
     resetViewStateRegistry,
   ]);
@@ -229,19 +235,16 @@ export default function App() {
 
   useEffect(() => {
     if (!isAuthenticated) {
-        composerController.resetComposerState();
+      resetComposerState();
       setActiveTrendId(null);
       setPendingSearchQuery(null);
-      navigationController.clearSearchFlow();
+      clearSearchFlow();
       resetProfileNavigation();
     }
-  }, [isAuthenticated, navigationController, composerController, resetProfileNavigation]);
+  }, [isAuthenticated, clearSearchFlow, resetComposerState, resetProfileNavigation]);
 
   return (
     <AppRoutes
-      isAuthenticated={isAuthenticated}
-      onLogin={handleLogin}
-      loginRedirectPath={resolveLoginRedirectPath()}
       shellProps={shellProps}
       auth={{
         isAuthenticated,
