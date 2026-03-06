@@ -10,6 +10,7 @@ import {
   buildPostPath,
   parseDetailRoute,
 } from "../../../app/navigation/config/detailRoutes.config";
+import useFeedRouteBridge from "../../../shared/hooks/useFeedRouteBridge";
 
 export default function useHomeInteractions({
   initialSelectedPostId,
@@ -25,7 +26,6 @@ export default function useHomeInteractions({
   const location = useLocation();
 
   const [selectedMediaId, setSelectedMediaId] = useState(initialSelectedMediaId ?? null);
-  const mediaViewerReturnPathRef = useRef(null);
   const previousRouteEntityRef = useRef(null);
 
   const {
@@ -42,6 +42,12 @@ export default function useHomeInteractions({
     () => posts.find((post) => post.id === selectedPostId) ?? null,
     [posts, selectedPostId]
   );
+
+  const mediaRouteBridge = useFeedRouteBridge({
+    selectedPostId,
+    scrollContainerRef,
+    latestScrollTopRef,
+  });
 
   useEffect(() => {
     const detailRoute = parseDetailRoute(`${location.pathname}${location.search ?? ""}`);
@@ -74,9 +80,7 @@ export default function useHomeInteractions({
         if (!post?.id) return;
         const mediaId = options?.mediaId ?? null;
         const basePath = buildPostPath(post.id);
-        if (mediaId) {
-          mediaViewerReturnPathRef.current = `${location.pathname}${location.search ?? ""}`;
-        }
+        if (mediaId) mediaRouteBridge.captureRouteBeforeMediaOpen();
         rememberHomeState();
         setSelectedMediaId(mediaId);
         navigate(mediaId ? buildFeedMediaViewerPath(basePath, mediaId) : basePath);
@@ -91,6 +95,7 @@ export default function useHomeInteractions({
     registerInteractionHandlers,
     rememberHomeState,
     shouldRenderFullLayout,
+    mediaRouteBridge.captureRouteBeforeMediaOpen,
   ]);
 
   const handleOpenDiscussionShortcut = useCallback(
@@ -120,40 +125,16 @@ export default function useHomeInteractions({
 
   const handleMediaViewerRouteChange = useCallback((mediaId) => {
     if (!selectedPostId || !mediaId) return;
-
-    const currentPath = `${location.pathname}${location.search ?? ""}`;
-    if (!currentPath.includes("?media=")) {
-      mediaViewerReturnPathRef.current = currentPath;
-    }
-
     setSelectedMediaId(mediaId);
-    navigate(buildFeedMediaViewerPath(buildPostPath(selectedPostId), mediaId));
-  }, [location.pathname, location.search, navigate, selectedPostId]);
+    mediaRouteBridge.handleMediaViewerRouteChange(mediaId);
+  }, [mediaRouteBridge.handleMediaViewerRouteChange, selectedPostId]);
 
   const handleMediaViewerRouteClose = useCallback(() => {
     if (!selectedPostId) return;
 
-    const returnPath = mediaViewerReturnPathRef.current;
-    mediaViewerReturnPathRef.current = null;
-
     setSelectedMediaId(null);
-
-    if (returnPath) {
-      navigate(returnPath, { replace: true });
-
-      if (returnPath.startsWith("/home")) {
-        requestAnimationFrame(() => {
-          const node = scrollContainerRef.current;
-          if (node) {
-            node.scrollTop = latestScrollTopRef.current ?? 0;
-          }
-        });
-      }
-      return;
-    }
-
-    navigate(buildPostPath(selectedPostId), { replace: true });
-  }, [latestScrollTopRef, navigate, scrollContainerRef, selectedPostId]);
+    mediaRouteBridge.handleMediaViewerRouteClose();
+  }, [mediaRouteBridge.handleMediaViewerRouteClose, selectedPostId]);
 
   const handleDetailPostUpdate = useCallback(
     (updatedPost) => {
@@ -165,7 +146,7 @@ export default function useHomeInteractions({
   return {
     selectedPost,
     detailConversationMode,
-    selectedMediaId,
+    selectedMediaId: selectedMediaId ?? mediaRouteBridge.routeMediaId,
     feedItemType: FEED_ITEM_TYPE.post,
     createPostComment,
     handleOpenDiscussionShortcut,
