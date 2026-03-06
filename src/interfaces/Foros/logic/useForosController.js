@@ -54,6 +54,7 @@ export function useForosController({
 
   const {
     selectedId: selectedPostId,
+    setSelectedId: setSelectedPostId,
     detailConversationMode: postDetailConversationMode,
     openDetail: openPostDetail,
     closeDetail: closePostDetail,
