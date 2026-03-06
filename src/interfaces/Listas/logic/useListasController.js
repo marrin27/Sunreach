@@ -139,11 +139,9 @@ export default function useListasController() {
   );
 
   useEffect(() => {
-    const unregister = registerInteractionHandlers({
+    return registerInteractionHandlers({
       openPostDetail: (post, options = {}) => post?.id && detailActions.handleSelectPost(post, options),
     });
-
-    return unregister;
   }, [detailActions, registerInteractionHandlers]);
 
   const listDetailContextValue = {

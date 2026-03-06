@@ -98,4 +98,35 @@ describe("PostInteractionContext registerInteractionHandlers", () => {
     expect(handlerA).toHaveBeenCalledTimes(1);
     expect(handlerB).not.toHaveBeenCalled();
   });
+
+  it("dispara el primer click tras navegar usando solo el handler de la vista activa", () => {
+    const handlerA = jest.fn();
+    const handlerB = jest.fn();
+    let interactionApi = null;
+
+    const { rerender } = render(
+      <PostInteractionProvider>
+        <InteractionBridge onReady={(api) => {
+          interactionApi = api;
+        }} />
+        <MockView label="A" onPostDetail={handlerA} />
+      </PostInteractionProvider>
+    );
+
+    rerender(
+      <PostInteractionProvider>
+        <InteractionBridge onReady={(api) => {
+          interactionApi = api;
+        }} />
+        <MockView label="B" onPostDetail={handlerB} />
+      </PostInteractionProvider>
+    );
+
+    act(() => {
+      interactionApi.openPostDetail({ id: "post-initial-click" });
+    });
+
+    expect(handlerB).toHaveBeenCalledTimes(1);
+    expect(handlerA).not.toHaveBeenCalled();
+  });
 });
