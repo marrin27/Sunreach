@@ -1,3 +1,5 @@
+import { normalizeMediaCollection, normalizeMediaItem } from "../../shared/media/normalizeMediaItem";
+
 export function buildInlineMediaItems(entry, entryIndex = 0) {
   if (!entry) return [];
 
@@ -10,18 +12,14 @@ export function buildInlineMediaItems(entry, entryIndex = 0) {
   const pageIndex = isPageEntry ? entryIndex : null;
 
   if (entry.media) {
-    const mediaIsVideo = typeof entry.media === "object" && entry.media.type === "video";
-    const mediaUrl = typeof entry.media === "string" ? entry.media : entry.media.url;
+    const normalizedMainMedia = normalizeMediaItem(entry.media, {
+      idFallback: entry.id ? `${entry.id}-media-main` : `${entryId}-media-main`,
+      defaultAlt: entry.mediaAlt ?? "Contenido relacionado con la publicación",
+    });
 
-    if (mediaUrl) {
+    if (normalizedMainMedia) {
       items.push({
-        id: entry.id ? `${entry.id}-media-main` : `${entryId}-media-main`,
-        url: mediaUrl,
-        alt: entry.mediaAlt ?? entry.media?.alt ?? "Contenido relacionado con la publicación",
-        type: mediaIsVideo ? "video" : "image",
-        poster: entry.media?.poster ?? entry.media?.previewUrl ?? entry.media?.thumbnail,
-        aspectRatio: entry.media?.aspectRatio ?? null,
-        objectFit: entry.media?.objectFit ?? null,
+        ...normalizedMainMedia,
         localIndex,
         origin: mediaOrigin,
         pageId,
@@ -31,32 +29,19 @@ export function buildInlineMediaItems(entry, entryIndex = 0) {
     }
   }
 
-  if (Array.isArray(entry.attachments?.media)) {
-    entry.attachments.media.forEach((item) => {
-      const url =
-        (typeof item === "string" && item) ||
-        item?.url ||
-        item?.previewUrl ||
-        item?.src;
-
-      if (!url) return;
-
-      items.push({
-        id: item?.id ?? `${entryId}-attachment-${localIndex}`,
-        url,
-        alt: item?.alt ?? entry.mediaAlt ?? "Contenido relacionado con la publicación",
-        type: item?.type ?? "image",
-        poster: item?.poster ?? item?.thumbnail ?? item?.previewUrl,
-        aspectRatio: item?.aspectRatio ?? null,
-        objectFit: item?.objectFit ?? null,
-        localIndex,
-        origin: mediaOrigin,
-        pageId,
-        pageIndex,
-      });
-      localIndex += 1;
+  normalizeMediaCollection(entry.attachments?.media ?? [], {
+    defaultAlt: entry.mediaAlt ?? "Contenido relacionado con la publicación",
+    idFactory: (_, index) => `${entryId}-attachment-${index}`,
+  }).forEach((normalizedMediaItem) => {
+    items.push({
+      ...normalizedMediaItem,
+      localIndex,
+      origin: mediaOrigin,
+      pageId,
+      pageIndex,
     });
-  }
+    localIndex += 1;
+  });
 
   return items;
 }

@@ -4,8 +4,18 @@ import PostDetailPanel from "./PostDetailPanel";
 import PostStatusLabel from "../shared/PostStatusLabel";
 import TagChip from "../../uiUtils/TagChip";
 import styles from "../feedCard/FeedItemCard.module.css";
+import { normalizeMediaCollection } from "../shared/media/normalizeMediaItem";
 
 export function buildPostFeedItem(post = {}) {
+  const rootMediaItems = normalizeMediaCollection(post.media, {
+    idFactory: (_, index) => `${post.id ?? "post"}-media-${index}`,
+    defaultAlt: "Contenido adjunto",
+  });
+  const attachmentMediaItems = normalizeMediaCollection(post.attachments?.media ?? [], {
+    idFactory: (_, index) => `${post.id ?? "post"}-attachment-${index}`,
+    defaultAlt: "Contenido adjunto",
+  });
+
   return {
     id: post.id,
     author: {
@@ -17,7 +27,7 @@ export function buildPostFeedItem(post = {}) {
     },
     createdAt: post.postedAt,
     text: post.text,
-    media: [post.media, ...(post.attachments?.media ?? [])].filter(Boolean),
+    media: [...rootMediaItems, ...attachmentMediaItems],
     links: post.attachments?.links ?? [],
     poll: null,
     metaBadges: [],
