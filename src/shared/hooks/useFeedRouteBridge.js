@@ -9,6 +9,7 @@ import {
   getFeedRouteEntityId,
   shouldRestoreFeedScroll,
 } from "./feedRouteScrollPolicy";
+import { normalizeDetailOrigin, resolveFeedReturnPath } from "../navigation/feedNavigationContract";
 
 export default function useFeedRouteBridge({
   selectedPostId,
@@ -16,6 +17,7 @@ export default function useFeedRouteBridge({
   latestScrollTopRef,
   fallbackDetailPath,
   shouldRestoreScroll = null,
+  closeFeedMedia,
 }) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -25,6 +27,10 @@ export default function useFeedRouteBridge({
   const returnPostIdRef = useRef(null);
 
   const currentPath = `${location.pathname}${location.search ?? ""}`;
+  const currentDetailOrigin = useMemo(
+    () => normalizeDetailOrigin(location.state?.detailOrigin ?? null),
+    [location.state]
+  );
 
   const routeMediaId = useMemo(() => {
     if (!selectedPostId) return null;
@@ -79,8 +85,10 @@ export default function useFeedRouteBridge({
     if (!selectedPostId || !mediaId) return;
 
     captureRouteBeforeMediaOpen();
-    navigate(buildFeedMediaViewerPath(buildPostPath(selectedPostId), mediaId));
-  }, [captureRouteBeforeMediaOpen, navigate, selectedPostId]);
+    navigate(buildFeedMediaViewerPath(buildPostPath(selectedPostId), mediaId), {
+      state: currentDetailOrigin ? { detailOrigin: currentDetailOrigin } : undefined,
+    });
+  }, [captureRouteBeforeMediaOpen, currentDetailOrigin, navigate, selectedPostId]);
 
   const handleMediaViewerRouteClose = useCallback(() => {
     if (!selectedPostId) return;
@@ -95,7 +103,11 @@ export default function useFeedRouteBridge({
     returnPostIdRef.current = null;
 
     if (returnPath) {
-      navigate(returnPath, { replace: true });
+      if (typeof closeFeedMedia === "function") {
+        closeFeedMedia({ detailOrigin: currentDetailOrigin, fallbackPath: returnPath });
+      } else {
+        navigate(returnPath, { replace: true, state: currentDetailOrigin ? { detailOrigin: currentDetailOrigin } : undefined });
+      }
       restoreCapturedScroll(returnPath, {
         expectedOriginPath: returnPath,
         expectedOriginEntityId: returnEntityId,
@@ -108,8 +120,21 @@ export default function useFeedRouteBridge({
     const fallbackPath =
       (typeof fallbackDetailPath === "function" ? fallbackDetailPath(selectedPostId) : fallbackDetailPath) ??
       buildPostPath(selectedPostId);
-    navigate(fallbackPath, { replace: true });
-  }, [fallbackDetailPath, navigate, restoreCapturedScroll, selectedPostId]);
+
+    const resolvedFallbackPath = currentDetailOrigin
+      ? resolveFeedReturnPath(currentDetailOrigin, fallbackPath)
+      : fallbackPath;
+
+    if (typeof closeFeedMedia === "function") {
+      closeFeedMedia({ detailOrigin: currentDetailOrigin, fallbackPath: resolvedFallbackPath });
+      return;
+    }
+
+    navigate(resolvedFallbackPath, {
+      replace: true,
+      state: currentDetailOrigin ? { detailOrigin: currentDetailOrigin } : undefined,
+    });
+  }, [closeFeedMedia, currentDetailOrigin, fallbackDetailPath, navigate, restoreCapturedScroll, selectedPostId]);
 
   return {
     routeMediaId,

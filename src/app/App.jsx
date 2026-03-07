@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useViewStateRegistry } from "../shared/contexts/ViewStateContext";
 import { useProfileNavigationController } from "../shared/contexts/ProfileNavigationContext";
@@ -23,6 +23,7 @@ import {
 } from "./state/appViewStateStore";
 import { useRouteStateBridge } from "./navigation/hooks/useRouteStateBridge";
 import { useShellProps } from "./composition/useShellProps";
+import { normalizeDetailOrigin } from "../shared/navigation/feedNavigationContract";
 
 export default function App() {
   const navigate = useNavigate();
@@ -66,6 +67,11 @@ export default function App() {
     [navigate]
   );
 
+  const normalizedDetailOrigin = useMemo(
+    () => normalizeDetailOrigin(location.state?.detailOrigin ?? null),
+    [location.state]
+  );
+
   const { routeInfo, resolvedActiveSection } = useRouteStateBridge({
     pathname:
       typeof window !== "undefined" && typeof window.location?.pathname === "string"
@@ -76,7 +82,7 @@ export default function App() {
     setActiveTrendId,
     hydrateProfileRoute,
     resetProfileNavigation,
-    detailOrigin: location.state?.detailOrigin ?? null,
+    detailOrigin: normalizedDetailOrigin,
   });
 
   const handleOpenOwnProfile = useCallback(() => {

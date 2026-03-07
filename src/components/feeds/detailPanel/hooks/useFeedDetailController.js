@@ -19,6 +19,7 @@ import {
 } from "../../../../shared/utils/mediaValidation";
 import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../../../shared/data/profiles";
 import { useMediaPlayback } from "../../../../shared/contexts/MediaPlaybackContext";
+import { usePostInteraction } from "../../../../shared/contexts/PostInteractionContext";
 import useFeedRouteBridge from "../../../../shared/hooks/useFeedRouteBridge";
 
 const CURRENT_USER_INITIALS = "TU";
@@ -75,6 +76,7 @@ export function useFeedDetailController({
 
   const { getPostPlaybackState, updateMediaPlaybackState: updatePostMediaPlaybackState } =
     useMediaPlayback();
+  const { closeFeedMedia } = usePostInteraction();
 
   const handleReplyTargetSelectFromThread = useCallback((target) => {
     replyTargetSelectHandlerRef.current?.(target);
@@ -124,6 +126,7 @@ export function useFeedDetailController({
     scrollContainerRef: scrollRef,
     fallbackDetailPath: (postId) => `/post/${postId}`,
     shouldRestoreScroll: (path) => path.startsWith("/post/"),
+    closeFeedMedia,
   });
   const effectiveRouteMediaId = mediaRouteBridge.routeMediaId ?? null;
 

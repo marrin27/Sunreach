@@ -20,6 +20,10 @@ export default function AppShell({
     <ProfileNavigationProvider value={profileNavigationValue}>
       <AppShellProvider value={appShellValue}>
         <PostInteractionProvider
+          openFeedDetail={interactionHandlers.openFeedDetail}
+          openFeedMedia={interactionHandlers.openFeedMedia}
+          closeFeedDetail={interactionHandlers.closeFeedDetail}
+          closeFeedMedia={interactionHandlers.closeFeedMedia}
           openPostDetail={interactionHandlers.openPostDetail}
           openOpinionDetail={interactionHandlers.openOpinionDetail}
         >
