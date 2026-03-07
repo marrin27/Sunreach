@@ -1,5 +1,7 @@
-import { renderHook, act } from "@testing-library/react";
+import { useEffect } from "react";
+import { render, renderHook, act } from "@testing-library/react";
 
+import { PostInteractionProvider, usePostInteraction } from "../../../../shared/contexts/PostInteractionContext";
 import useHomeInteractions from "../useHomeInteractions";
 
 const mockNavigate = jest.fn();
@@ -11,44 +13,59 @@ jest.mock("react-router-dom", () => ({
   useLocation: () => mockLocation,
 }));
 
-const mockRegisterInteractionHandlers = jest.fn(() => () => {});
+function InteractionBridge({ onReady }) {
+  const interaction = usePostInteraction();
 
-jest.mock("../../../../shared/contexts/PostInteractionContext", () => ({
-  usePostInteraction: () => ({
-    registerInteractionHandlers: mockRegisterInteractionHandlers,
-  }),
-}));
+  useEffect(() => {
+    onReady(interaction);
+  }, [interaction, onReady]);
 
-describe("useHomeInteractions media route sync", () => {
+  return null;
+}
+
+function HomeInteractionsHarness() {
+  useHomeInteractions({
+    initialSelectedPostId: null,
+    posts: [{ id: "post-1" }],
+    rememberHomeState: jest.fn(),
+    latestScrollTopRef: { current: 0 },
+    scrollContainerRef: { current: null },
+    updatePostInCollection: jest.fn(),
+  });
+
+  return null;
+}
+
+describe("useHomeInteractions", () => {
   beforeEach(() => {
     mockNavigate.mockClear();
-    mockRegisterInteractionHandlers.mockClear();
     mockLocation = { pathname: "/home", search: "" };
   });
 
-  it("sincroniza ruta con mediaId cuando openPostDetail llega desde contexto", () => {
-    const rememberHomeState = jest.fn();
+  it("integración: Home no registra openPostDetail alternativo y respeta el handler global", () => {
+    const globalOpenPostDetail = jest.fn();
+    let interactionApi = null;
 
-    renderHook(() =>
-      useHomeInteractions({
-        initialSelectedPostId: null,
-        shouldRenderFullLayout: true,
-        posts: [{ id: "post-1" }],
-        rememberHomeState,
-        latestScrollTopRef: { current: 0 },
-        scrollContainerRef: { current: null },
-        updatePostInCollection: jest.fn(),
-      })
+    render(
+      <PostInteractionProvider openPostDetail={globalOpenPostDetail}>
+        <InteractionBridge
+          onReady={(api) => {
+            interactionApi = api;
+          }}
+        />
+        <HomeInteractionsHarness />
+      </PostInteractionProvider>
     );
 
-    const registeredHandlers = mockRegisterInteractionHandlers.mock.calls[0][0];
-
     act(() => {
-      registeredHandlers.openPostDetail({ id: "post-1" }, { mediaId: "post-1-media-main" });
+      interactionApi.openPostDetail({ id: "post-1" }, { mediaId: "post-1-media-main" });
     });
 
-    expect(mockNavigate).toHaveBeenCalledWith("/post/post-1?media=post-1-media-main");
-    expect(rememberHomeState).toHaveBeenCalled();
+    expect(globalOpenPostDetail).toHaveBeenCalledTimes(1);
+    expect(globalOpenPostDetail).toHaveBeenCalledWith(
+      { id: "post-1" },
+      { mediaId: "post-1-media-main" }
+    );
   });
 
   it("no pisa el detail abierto cuando cambia initialSelectedPostId sin cambiar entidad de ruta", () => {
@@ -58,7 +75,6 @@ describe("useHomeInteractions media route sync", () => {
       ({ initialSelectedPostId }) =>
         useHomeInteractions({
           initialSelectedPostId,
-          shouldRenderFullLayout: true,
           posts: [{ id: "post-1" }],
           rememberHomeState: jest.fn(),
           latestScrollTopRef: { current: 0 },
