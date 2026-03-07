@@ -3,6 +3,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 import { FEED_ITEM_TYPE } from "../../../components/feeds";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
+import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
+import { normalizeDetailOrigin } from "../../../shared/navigation/feedNavigationContract";
 import {
   getFeedRouteEntityId,
   shouldRestoreFeedScroll,
@@ -20,6 +22,7 @@ export default function useHomeInteractions({
 }) {
   const navigate = useNavigate();
   const location = useLocation();
+  const { closeFeedDetail } = usePostInteraction();
 
   const previousRouteEntityRef = useRef(null);
   const previousRoutePathRef = useRef(null);
@@ -94,7 +97,12 @@ export default function useHomeInteractions({
     const targetPath = "/home";
     const detailReturnSnapshot = detailReturnSnapshotRef.current;
 
-    navigate("/home");
+    const normalizedDetailOrigin = normalizeDetailOrigin(location.state?.detailOrigin ?? null);
+    if (typeof closeFeedDetail === "function") {
+      closeFeedDetail({ detailOrigin: normalizedDetailOrigin, fallbackPath: "/home" });
+    } else {
+      navigate("/home");
+    }
     closeDetail();
 
     if (!detailReturnSnapshot) {
@@ -124,6 +132,7 @@ export default function useHomeInteractions({
     latestScrollTopRef,
     location.pathname,
     location.search,
+    closeFeedDetail,
     navigate,
     scrollContainerRef,
   ]);

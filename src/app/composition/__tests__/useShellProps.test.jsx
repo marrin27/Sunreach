@@ -88,11 +88,18 @@ describe("useShellProps", () => {
 
     result.current.interactionHandlers.openOpinionDetail({ id: "opinion-1" });
 
-    expect(deps.navigateToPath).toHaveBeenCalledWith("/opinion/opinion-1");
-    expect(deps.rememberViewState).toHaveBeenCalledWith("foros", {
+    expect(deps.navigateToPath).toHaveBeenCalledWith("/opinion/opinion-1", {
+      state: {
+        detailOrigin: expect.objectContaining({
+          originViewKey: "foros",
+          opinionId: "opinion-1",
+        }),
+      },
+    });
+    expect(deps.rememberViewState).toHaveBeenCalledWith("foros", expect.objectContaining({
       selectedOpinionId: "opinion-1",
       selectedNewsId: null,
-    });
+    }));
   });
 
 
@@ -114,6 +121,7 @@ describe("useShellProps", () => {
             selectedOpinionId: null,
             selectedNewsId: null,
             selectedPostId: "post-1",
+            selectedMediaId: "post-1-media-main",
           },
           postId: "post-1",
           mediaId: "post-1-media-main",
@@ -132,7 +140,15 @@ describe("useShellProps", () => {
       { mediaId: "opinion-1-media-main" }
     );
 
-    expect(deps.navigateToPath).toHaveBeenCalledWith("/opinion/opinion-1?media=opinion-1-media-main");
+    expect(deps.navigateToPath).toHaveBeenCalledWith("/opinion/opinion-1?media=opinion-1-media-main", {
+      state: {
+        detailOrigin: expect.objectContaining({
+          originViewKey: "foros",
+          opinionId: "opinion-1",
+          mediaId: "opinion-1-media-main",
+        }),
+      },
+    });
   });
 
 

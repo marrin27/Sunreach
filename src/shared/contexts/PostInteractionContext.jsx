@@ -3,6 +3,10 @@ import { createContext, useCallback, useContext, useMemo, useRef } from "react";
 const noop = () => {};
 
 const PostInteractionContext = createContext({
+  openFeedDetail: null,
+  openFeedMedia: null,
+  closeFeedDetail: null,
+  closeFeedMedia: null,
   openPostDetail: null,
   openOpinionDetail: null,
   registerInteractionHandlers: () => noop,
@@ -10,6 +14,10 @@ const PostInteractionContext = createContext({
 
 export function PostInteractionProvider({
   children,
+  openFeedDetail = null,
+  openFeedMedia = null,
+  closeFeedDetail = null,
+  closeFeedMedia = null,
   openPostDetail = null,
   openOpinionDetail = null,
 }) {
@@ -57,9 +65,14 @@ export function PostInteractionProvider({
 
       if (typeof openPostDetail === "function") {
         openPostDetail(post, options);
+        return;
+      }
+
+      if (typeof openFeedDetail === "function") {
+        openFeedDetail({ entityType: "post", entity: post, options });
       }
     },
-    [openPostDetail, resolveLatestHandlers]
+    [openFeedDetail, openPostDetail, resolveLatestHandlers]
   );
 
   const handleOpenOpinionDetail = useCallback(
@@ -73,18 +86,55 @@ export function PostInteractionProvider({
 
       if (typeof openOpinionDetail === "function") {
         openOpinionDetail(opinion, options);
+        return;
+      }
+
+      if (typeof openFeedDetail === "function") {
+        openFeedDetail({ entityType: "opinion", entity: opinion, options });
       }
     },
-    [openOpinionDetail, resolveLatestHandlers]
+    [openFeedDetail, openOpinionDetail, resolveLatestHandlers]
   );
+
+
+  const handleOpenFeedMedia = useCallback((payload = {}) => {
+    if (typeof openFeedMedia === "function") {
+      openFeedMedia(payload);
+      return;
+    }
+
+    if (typeof openFeedDetail === "function") {
+      openFeedDetail(payload);
+    }
+  }, [openFeedDetail, openFeedMedia]);
+
+  const handleCloseFeedDetail = useCallback((payload = {}) => {
+    if (typeof closeFeedDetail === "function") {
+      return closeFeedDetail(payload);
+    }
+
+    return null;
+  }, [closeFeedDetail]);
+
+  const handleCloseFeedMedia = useCallback((payload = {}) => {
+    if (typeof closeFeedMedia === "function") {
+      return closeFeedMedia(payload);
+    }
+
+    return handleCloseFeedDetail(payload);
+  }, [closeFeedMedia, handleCloseFeedDetail]);
 
   const value = useMemo(
     () => ({
+      openFeedDetail,
+      openFeedMedia: handleOpenFeedMedia,
+      closeFeedDetail: handleCloseFeedDetail,
+      closeFeedMedia: handleCloseFeedMedia,
       openPostDetail: handleOpenPostDetail,
       openOpinionDetail: handleOpenOpinionDetail,
       registerInteractionHandlers,
     }),
-    [handleOpenOpinionDetail, handleOpenPostDetail, registerInteractionHandlers]
+    [closeFeedDetail, handleCloseFeedDetail, handleCloseFeedMedia, handleOpenFeedMedia, handleOpenOpinionDetail, handleOpenPostDetail, openFeedDetail, registerInteractionHandlers]
   );
 
   return (

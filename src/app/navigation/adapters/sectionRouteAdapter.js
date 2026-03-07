@@ -16,6 +16,7 @@ import {
   CURRENT_PROFILE_HANDLE,
   normalizeProfileHandle,
 } from "../../../shared/data/profiles";
+import { normalizeDetailOrigin } from "../../../shared/navigation/feedNavigationContract";
 
 function splitPathAndSearch(pathname) {
   const [path = "/", ...searchParts] = String(pathname ?? "").split("?");
@@ -78,9 +79,10 @@ const FALLBACK_SECTION_STATE = {
 };
 
 function resolvePostDetailOriginRoute(originState = {}) {
+  const normalizedOrigin = normalizeDetailOrigin(originState) ?? {};
   const originViewKey =
-    typeof originState?.originViewKey === "string" ? originState.originViewKey.trim() : "";
-  const originSnapshot = originState?.originSnapshot ?? null;
+    typeof normalizedOrigin?.originViewKey === "string" ? normalizedOrigin.originViewKey.trim() : "";
+  const originSnapshot = normalizedOrigin?.originSnapshot ?? null;
 
   if (!originViewKey) {
     return {
@@ -251,7 +253,7 @@ const DETAIL_ROUTE_CONFIG = {
 export function getSectionFromPath(pathname, options = {}) {
   const normalizedPath = normalizeAppPath(pathname);
   const detailRoute = parseDetailRoute(normalizedPath);
-  const detailOrigin = options?.detailOrigin ?? null;
+  const detailOrigin = normalizeDetailOrigin(options?.detailOrigin ?? null);
 
   if (detailRoute?.type) {
     const detailSection = DETAIL_ROUTE_CONFIG[detailRoute.type]?.sectionId;
@@ -273,7 +275,7 @@ export function getRouteStateFromPath(pathname, options = {}) {
   const normalizedPath = normalizeAppPath(pathname);
   const { path: normalizedPathname } = splitPathAndSearch(normalizedPath);
   const detailRoute = parseDetailRoute(normalizedPath);
-  const detailOrigin = options?.detailOrigin ?? null;
+  const detailOrigin = normalizeDetailOrigin(options?.detailOrigin ?? null);
 
   if (detailRoute?.type) {
     const detailConfig = DETAIL_ROUTE_CONFIG[detailRoute.type];
