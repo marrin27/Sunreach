@@ -3,18 +3,11 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 import { FEED_ITEM_TYPE } from "../../../components/feeds";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
-import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
 import { createPostComment } from "../data";
-import {
-  buildFeedMediaViewerPath,
-  buildPostPath,
-  parseDetailRoute,
-} from "../../../app/navigation/config/detailRoutes.config";
-import useFeedRouteBridge from "../../../shared/hooks/useFeedRouteBridge";
+import { buildPostPath, parseDetailRoute } from "../../../app/navigation/config/detailRoutes.config";
 
 export default function useHomeInteractions({
   initialSelectedPostId,
-  shouldRenderFullLayout,
   posts,
   rememberHomeState,
   latestScrollTopRef,
@@ -30,22 +23,15 @@ export default function useHomeInteractions({
     selectedId: selectedPostId,
     setSelectedId: setSelectedPostId,
     detailConversationMode,
-    openDetail,
     openDiscussion,
     closeDetail,
   } = useDetailSelection({ initialSelectedId: initialSelectedPostId });
-  const { registerInteractionHandlers } = usePostInteraction();
 
   const selectedPost = useMemo(
     () => posts.find((post) => post.id === selectedPostId) ?? null,
     [posts, selectedPostId]
   );
 
-  const mediaRouteBridge = useFeedRouteBridge({
-    selectedPostId,
-    scrollContainerRef,
-    latestScrollTopRef,
-  });
 
   useEffect(() => {
     const detailRoute = parseDetailRoute(`${location.pathname}${location.search ?? ""}`);
@@ -63,33 +49,6 @@ export default function useHomeInteractions({
     previousRouteEntityRef.current = routeEntityId;
     setSelectedPostId(initialSelectedPostId ?? null);
   }, [initialSelectedPostId, location.pathname, location.search, setSelectedPostId]);
-
-  useEffect(() => {
-    if (!shouldRenderFullLayout) {
-      return undefined;
-    }
-
-    return registerInteractionHandlers({
-      openPostDetail: (post, options = {}) => {
-        if (!post?.id) return;
-        const mediaId = options?.mediaId ?? null;
-        const basePath = buildPostPath(post.id);
-        if (mediaId) mediaRouteBridge.captureRouteBeforeMediaOpen();
-        rememberHomeState();
-        navigate(mediaId ? buildFeedMediaViewerPath(basePath, mediaId) : basePath);
-        openDetail(post.id, options);
-      },
-    });
-  }, [
-    navigate,
-    openDetail,
-    location.pathname,
-    location.search,
-    registerInteractionHandlers,
-    rememberHomeState,
-    shouldRenderFullLayout,
-    mediaRouteBridge.captureRouteBeforeMediaOpen,
-  ]);
 
   const handleOpenDiscussionShortcut = useCallback(
     (post) => {

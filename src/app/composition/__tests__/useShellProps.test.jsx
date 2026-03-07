@@ -198,4 +198,57 @@ describe("useShellProps", () => {
     });
   });
 
+  it("usa la misma secuencia de navegación y selección para Home/Foros/Listas/Perfil", () => {
+    const cases = [
+      {
+        section: "Home",
+        expectedViewKey: "home",
+        expectedSnapshot: { scrollTop: 0, selectedPostId: "post-u", selectedMediaId: null },
+      },
+      {
+        section: "Foros",
+        expectedViewKey: "foros",
+        expectedSnapshot: {
+          activeTab: "inicio",
+          scrollTop: 0,
+          activeForumId: null,
+          selectedOpinionId: null,
+          selectedNewsId: null,
+          selectedPostId: "post-u",
+        },
+      },
+      {
+        section: "Listas",
+        expectedViewKey: "lists",
+        expectedSnapshot: { activeListId: null, scrollTop: 0, selectedPostId: "post-u" },
+      },
+      {
+        section: "Perfil",
+        expectedViewKey: "profile:ana",
+        expectedSnapshot: { activeTab: "posts", scrollTop: 0, selectedOpinionId: null, selectedPostId: "post-u" },
+      },
+    ];
+
+    cases.forEach(({ section, expectedViewKey, expectedSnapshot }) => {
+      const deps = createDeps({
+        activeSection: section,
+        resolvedActiveSection: section,
+      });
+      const { result } = renderHook(() => useShellProps(deps));
+
+      result.current.interactionHandlers.openPostDetail({ id: "post-u" });
+
+      expect(deps.navigateToPath).toHaveBeenCalledWith("/post/post-u", {
+        state: {
+          detailOrigin: {
+            originViewKey: expectedViewKey,
+            originSnapshot: expectedSnapshot,
+            postId: "post-u",
+          },
+        },
+      });
+      expect(deps.rememberViewState).toHaveBeenCalledWith(expectedViewKey, expectedSnapshot);
+    });
+  });
+
 });
