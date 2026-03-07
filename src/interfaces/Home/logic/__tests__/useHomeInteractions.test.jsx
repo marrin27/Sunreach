@@ -40,6 +40,14 @@ describe("useHomeInteractions", () => {
   beforeEach(() => {
     mockNavigate.mockClear();
     mockLocation = { pathname: "/home", search: "" };
+    jest.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => {
+      callback();
+      return 0;
+    });
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
   });
 
   it("integración: Home no registra openPostDetail alternativo y respeta el handler global", () => {
@@ -93,5 +101,37 @@ describe("useHomeInteractions", () => {
     rerender({ initialSelectedPostId: null });
 
     expect(result.current.selectedPost?.id).toBe("post-1");
+  });
+
+  it("restaura el scroll al cerrar detail solo cuando vuelve al origen capturado", () => {
+    const scrollContainerRef = { current: { scrollTop: 0 } };
+    const latestScrollTopRef = { current: 320 };
+
+    const { result, rerender } = renderHook(
+      ({ initialSelectedPostId }) =>
+        useHomeInteractions({
+          initialSelectedPostId,
+          posts: [{ id: "post-1" }],
+          rememberHomeState: jest.fn(),
+          latestScrollTopRef,
+          scrollContainerRef,
+          updatePostInCollection: jest.fn(),
+        }),
+      {
+        initialProps: {
+          initialSelectedPostId: null,
+        },
+      }
+    );
+
+    mockLocation = { pathname: "/post/post-1", search: "" };
+    rerender({ initialSelectedPostId: "post-1" });
+
+    act(() => {
+      result.current.handleClosePostDetail();
+    });
+
+    expect(mockNavigate).toHaveBeenLastCalledWith("/home");
+    expect(scrollContainerRef.current.scrollTop).toBe(320);
   });
 });

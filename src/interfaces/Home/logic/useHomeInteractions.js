@@ -3,6 +3,10 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 import { FEED_ITEM_TYPE } from "../../../components/feeds";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
+import {
+  getFeedRouteEntityId,
+  shouldRestoreFeedScroll,
+} from "../../../shared/hooks/feedRouteScrollPolicy";
 import { createPostComment } from "../data";
 import { buildPostPath, parseDetailRoute } from "../../../app/navigation/config/detailRoutes.config";
 
@@ -18,6 +22,8 @@ export default function useHomeInteractions({
   const location = useLocation();
 
   const previousRouteEntityRef = useRef(null);
+  const previousRoutePathRef = useRef(null);
+  const detailReturnSnapshotRef = useRef(null);
 
   const {
     selectedId: selectedPostId,
@@ -34,7 +40,8 @@ export default function useHomeInteractions({
 
 
   useEffect(() => {
-    const detailRoute = parseDetailRoute(`${location.pathname}${location.search ?? ""}`);
+    const currentPath = `${location.pathname}${location.search ?? ""}`;
+    const detailRoute = parseDetailRoute(currentPath);
     const routeEntityId =
       detailRoute?.type === "post"
         ? `post:${detailRoute.params.postId ?? ""}`
@@ -42,13 +49,33 @@ export default function useHomeInteractions({
           ? "home"
           : "outside-home";
 
-    if (previousRouteEntityRef.current === routeEntityId) {
+    const previousEntityId = previousRouteEntityRef.current;
+
+    if (previousEntityId === "home" && detailRoute?.type === "post") {
+      const previousPath = previousRoutePathRef.current ?? "/home";
+      detailReturnSnapshotRef.current = {
+        originPath: previousPath,
+        originEntityId: getFeedRouteEntityId(previousPath),
+        postId: detailRoute.params.postId ?? null,
+        scrollTop: latestScrollTopRef.current ?? 0,
+      };
+    }
+
+    previousRoutePathRef.current = currentPath;
+
+    if (previousEntityId === routeEntityId) {
       return;
     }
 
     previousRouteEntityRef.current = routeEntityId;
     setSelectedPostId(initialSelectedPostId ?? null);
-  }, [initialSelectedPostId, location.pathname, location.search, setSelectedPostId]);
+  }, [
+    initialSelectedPostId,
+    latestScrollTopRef,
+    location.pathname,
+    location.search,
+    setSelectedPostId,
+  ]);
 
   const handleOpenDiscussionShortcut = useCallback(
     (post) => {
@@ -63,16 +90,43 @@ export default function useHomeInteractions({
   );
 
   const handleClosePostDetail = useCallback(() => {
+    const currentPath = `${location.pathname}${location.search ?? ""}`;
+    const targetPath = "/home";
+    const detailReturnSnapshot = detailReturnSnapshotRef.current;
+
     navigate("/home");
     closeDetail();
+
+    if (!detailReturnSnapshot) {
+      return;
+    }
+
+    const canRestore = shouldRestoreFeedScroll({
+      fromPath: currentPath,
+      toPath: targetPath,
+      expectedOriginPath: detailReturnSnapshot.originPath,
+      expectedPostId: detailReturnSnapshot.postId,
+    });
+
+    const targetEntityId = getFeedRouteEntityId(targetPath);
+    if (!canRestore || targetEntityId !== detailReturnSnapshot.originEntityId) {
+      return;
+    }
 
     requestAnimationFrame(() => {
       const node = scrollContainerRef.current;
       if (node) {
-        node.scrollTop = latestScrollTopRef.current ?? 0;
+        node.scrollTop = detailReturnSnapshot.scrollTop ?? latestScrollTopRef.current ?? 0;
       }
     });
-  }, [closeDetail, latestScrollTopRef, navigate, scrollContainerRef]);
+  }, [
+    closeDetail,
+    latestScrollTopRef,
+    location.pathname,
+    location.search,
+    navigate,
+    scrollContainerRef,
+  ]);
 
   const handleDetailPostUpdate = useCallback(
     (updatedPost) => {

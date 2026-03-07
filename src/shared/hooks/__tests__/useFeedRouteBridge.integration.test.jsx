@@ -62,4 +62,38 @@ describe("useFeedRouteBridge integración por vista", () => {
     expect(mockNavigate).toHaveBeenLastCalledWith(`${pathname}${search}`, { replace: true });
     expect(scrollContainerRef.current.scrollTop).toBe(412);
   });
+
+  it("no restaura scroll cuando la ruta de retorno no coincide con el origen capturado", () => {
+    mockLocation = { pathname: "/home", search: "?tab=latest" };
+    const scrollContainerRef = { current: { scrollTop: 200 } };
+
+    const { result, rerender } = renderHook(
+      ({ selectedPostId }) =>
+        useFeedRouteBridge({
+          selectedPostId,
+          scrollContainerRef,
+          latestScrollTopRef: { current: 200 },
+        }),
+      {
+        initialProps: {
+          selectedPostId: "post-1",
+        },
+      }
+    );
+
+    act(() => {
+      result.current.handleMediaViewerRouteChange("post-1-media-main");
+    });
+
+    mockLocation = { pathname: "/post/post-2", search: "?media=post-1-media-main" };
+    scrollContainerRef.current.scrollTop = 0;
+    rerender({ selectedPostId: "post-2" });
+
+    act(() => {
+      result.current.handleMediaViewerRouteClose();
+    });
+
+    expect(scrollContainerRef.current.scrollTop).toBe(0);
+    expect(mockNavigate).toHaveBeenLastCalledWith("/home?tab=latest", { replace: true });
+  });
 });
