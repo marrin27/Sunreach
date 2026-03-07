@@ -78,4 +78,22 @@ describe("useHomeInteractions media route sync", () => {
 
     expect(result.current.selectedPost?.id).toBe("post-1");
   });
+
+  it("mantiene seleccionado el post cuando el id del feed es numérico y la ruta llega como string", () => {
+    mockLocation = { pathname: "/post/1", search: "" };
+
+    const { result } = renderHook(() =>
+      useHomeInteractions({
+        initialSelectedPostId: "1",
+        shouldRenderFullLayout: true,
+        posts: [{ id: 1, routeId: "1", text: "post numérico" }],
+        rememberHomeState: jest.fn(),
+        latestScrollTopRef: { current: 0 },
+        scrollContainerRef: { current: null },
+        updatePostInCollection: jest.fn(),
+      })
+    );
+
+    expect(result.current.selectedPost?.routeId).toBe("1");
+  });
 });

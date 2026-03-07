@@ -26,6 +26,17 @@ export default function useHomeInteractions({
 
   const previousRouteEntityRef = useRef(null);
 
+  const normalizePostId = useCallback((value) => {
+    if (value === null || value === undefined) return null;
+    const normalized = String(value).trim();
+    return normalized ? normalized : null;
+  }, []);
+
+  const resolvePostRouteId = useCallback(
+    (post) => normalizePostId(post?.routeId ?? post?.id ?? null),
+    [normalizePostId]
+  );
+
   const {
     selectedId: selectedPostId,
     setSelectedId: setSelectedPostId,
@@ -37,8 +48,10 @@ export default function useHomeInteractions({
   const { registerInteractionHandlers } = usePostInteraction();
 
   const selectedPost = useMemo(
-    () => posts.find((post) => post.id === selectedPostId) ?? null,
-    [posts, selectedPostId]
+    () =>
+      posts.find((post) => resolvePostRouteId(post) === normalizePostId(selectedPostId)) ??
+      null,
+    [normalizePostId, posts, resolvePostRouteId, selectedPostId]
   );
 
   const mediaRouteBridge = useFeedRouteBridge({
@@ -61,8 +74,8 @@ export default function useHomeInteractions({
     }
 
     previousRouteEntityRef.current = routeEntityId;
-    setSelectedPostId(initialSelectedPostId ?? null);
-  }, [initialSelectedPostId, location.pathname, location.search, setSelectedPostId]);
+    setSelectedPostId(normalizePostId(initialSelectedPostId));
+  }, [initialSelectedPostId, location.pathname, location.search, normalizePostId, setSelectedPostId]);
 
   useEffect(() => {
     if (!shouldRenderFullLayout) {
@@ -71,13 +84,14 @@ export default function useHomeInteractions({
 
     return registerInteractionHandlers({
       openPostDetail: (post, options = {}) => {
-        if (!post?.id) return;
+        const postId = resolvePostRouteId(post);
+        if (!postId) return;
         const mediaId = options?.mediaId ?? null;
-        const basePath = buildPostPath(post.id);
+        const basePath = buildPostPath(postId);
         if (mediaId) mediaRouteBridge.captureRouteBeforeMediaOpen();
         rememberHomeState();
         navigate(mediaId ? buildFeedMediaViewerPath(basePath, mediaId) : basePath);
-        openDetail(post.id, options);
+        openDetail(postId, options);
       },
     });
   }, [
@@ -89,18 +103,19 @@ export default function useHomeInteractions({
     rememberHomeState,
     shouldRenderFullLayout,
     mediaRouteBridge.captureRouteBeforeMediaOpen,
+    resolvePostRouteId,
   ]);
 
   const handleOpenDiscussionShortcut = useCallback(
     (post) => {
-      const postId = post?.id ?? null;
+      const postId = resolvePostRouteId(post);
       rememberHomeState();
       if (postId) {
         navigate(buildPostPath(postId));
       }
       openDiscussion(postId);
     },
-    [navigate, openDiscussion, rememberHomeState]
+    [navigate, openDiscussion, rememberHomeState, resolvePostRouteId]
   );
 
   const handleClosePostDetail = useCallback(() => {
