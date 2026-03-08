@@ -15,6 +15,7 @@ export default function ProfileTimeline({
   onRememberState,
   profile,
   onEditPost,
+  onDetailVisibilityChange,
 }) {
   const {
     detailConversationMode,
@@ -37,6 +38,7 @@ export default function ProfileTimeline({
     activeTab,
     onTabChange,
     onRememberState,
+    onDetailVisibilityChange,
   });
 
   const renderListPreview = (list) => {

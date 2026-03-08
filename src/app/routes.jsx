@@ -137,7 +137,6 @@ function buildRouteElements(routeContext) {
         onComposerIntentHandled={composerController.handleComposerIntentHandled}
         onComposerClosed={composerController.handleComposerClosed}
         composerForumContext={composerController.composerForumContext}
-        initialSelectedMediaId={routeInfo.params.mediaId ?? null}
       />
     </ViewStateScopeProvider>
   );
@@ -164,11 +163,9 @@ function buildRouteElements(routeContext) {
         initialScrollTop: forosViewState.scrollTop ?? 0,
         initialActiveTab: routeInfo.params.tab ?? forosViewState.activeTab ?? "inicio",
         initialActiveForumId: routeInfo.params.forumId ?? forosViewState.activeForumId ?? null,
-        initialSelectedOpinionId:
-          routeInfo.params.opinionId ?? forosViewState.selectedOpinionId ?? null,
-        initialSelectedNewsId:
-          routeInfo.params.newsId ?? forosViewState.selectedNewsId ?? null,
-        initialSelectedPostId: routeInfo.params.postId ?? forosViewState.selectedPostId ?? null,
+        initialSelectedOpinionId: forosViewState.selectedOpinionId ?? null,
+        initialSelectedNewsId: forosViewState.selectedNewsId ?? null,
+        initialSelectedPostId: forosViewState.selectedPostId ?? null,
         onRememberState: (snapshot) => rememberViewState("foros", snapshot),
       }}
     >
@@ -182,8 +179,7 @@ function buildRouteElements(routeContext) {
         routeKey: "history",
         initialActiveTab: routeInfo.params.tab ?? historyViewState.activeTab ?? "posts",
         initialScrollTop: historyViewState.scrollTop ?? 0,
-        initialSelectedPostId:
-          routeInfo.params.postId ?? historyViewState.selectedPostId ?? null,
+        initialSelectedPostId: historyViewState.selectedPostId ?? null,
         onRememberState: (snapshot) => rememberViewState("history", snapshot),
       }}
     >
@@ -197,7 +193,7 @@ function buildRouteElements(routeContext) {
         routeKey: "lists",
         initialScrollTop: listsViewState.scrollTop ?? 0,
         initialActiveListId: routeInfo.params.listId ?? listsViewState.activeListId ?? null,
-        initialSelectedPostId: routeInfo.params.postId ?? listsViewState.selectedPostId ?? null,
+        initialSelectedPostId: listsViewState.selectedPostId ?? null,
         onRememberState: (snapshot) => rememberViewState("lists", snapshot),
       }}
     >
@@ -211,10 +207,8 @@ function buildRouteElements(routeContext) {
         value={{
           routeKey: routeInfo.routeKey,
           initialScrollTop: profileViewState.scrollTop ?? 0,
-          initialSelectedPostId:
-            routeInfo.params.postId ?? profileViewState.selectedPostId ?? null,
-          initialSelectedOpinionId:
-            routeInfo.params.opinionId ?? profileViewState.selectedOpinionId ?? null,
+          initialSelectedPostId: profileViewState.selectedPostId ?? null,
+          initialSelectedOpinionId: profileViewState.selectedOpinionId ?? null,
           initialActiveTab: routeInfo.params.tab ?? profileViewState.activeTab ?? "posts",
           onRememberState: rememberProfileState,
         }}

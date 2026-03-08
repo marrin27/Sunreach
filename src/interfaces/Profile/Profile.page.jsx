@@ -1,3 +1,4 @@
+import { useState } from "react";
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./Profile.module.css";
@@ -31,6 +32,7 @@ export default function ProfilePage({
 
   const { refs, activeTab, rememberProfileState, derivedData, detailActions, navigation, handlers } =
     controller;
+  const [isTimelineDetailOpen, setIsTimelineDetailOpen] = useState(false);
 
   const profile = derivedData.profile;
 
@@ -85,7 +87,8 @@ export default function ProfilePage({
                 <div className={threeColumnStyles.threeColumnMain}>
                   <section className={styles.layoutProfileFeed} aria-label={`Perfil de ${profile.displayName}`}>
                     <div className={shared.scrollArea}>
-                      <ProfileHeader
+                      {!isTimelineDetailOpen ? (
+                        <ProfileHeader
                         profile={profile}
                         showProfileBackButton={showProfileBackButton}
                         isProfileNavActive={navigation.isProfileNavActive}
@@ -106,13 +109,15 @@ export default function ProfilePage({
                         onToggleFollow={detailActions.handlers.handleToggleFollow}
                         onOpenReputationDialog={detailActions.handlers.handleOpenReputationDialog}
                         buildCropImageStyle={detailActions.handlers.buildCropImageStyle}
-                      />
+                        />
+                      ) : null}
                       <ProfileTimeline
                         activeTab={activeTab}
                         onTabChange={handlers.handleTimelineTabChange}
                         onRememberState={rememberProfileState}
                         profile={profile}
                         onEditPost={handlers.handleEditTimelineEntry}
+                        onDetailVisibilityChange={setIsTimelineDetailOpen}
                       />
                     </div>
                   </section>

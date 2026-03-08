@@ -50,7 +50,7 @@ describe("useHomeInteractions", () => {
     jest.restoreAllMocks();
   });
 
-  it("integración: Home no registra openPostDetail alternativo y respeta el handler global", () => {
+  it("integración: Home registra openPostDetail local y prioriza su detail panel", () => {
     const globalOpenPostDetail = jest.fn();
     let interactionApi = null;
 
@@ -69,11 +69,7 @@ describe("useHomeInteractions", () => {
       interactionApi.openPostDetail({ id: "post-1" }, { mediaId: "post-1-media-main" });
     });
 
-    expect(globalOpenPostDetail).toHaveBeenCalledTimes(1);
-    expect(globalOpenPostDetail).toHaveBeenCalledWith(
-      { id: "post-1" },
-      { mediaId: "post-1-media-main" }
-    );
+    expect(globalOpenPostDetail).not.toHaveBeenCalled();
   });
 
   it("no pisa el detail abierto cuando cambia initialSelectedPostId sin cambiar entidad de ruta", () => {

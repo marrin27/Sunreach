@@ -20,18 +20,15 @@ describe("navigationFacade smoke", () => {
     expect(navigateToPath).toHaveBeenCalledWith("/@tu_redaccion/tab/posts", undefined);
   });
 
-  it("openTrend + closeFeed delegan en rutas/contrato", () => {
+  it("openTrend navega y closeFeed devuelve fallback sin navegación", () => {
     const navigateToPath = jest.fn();
-    const facade = createNavigationFacade({
-      navigateToPath,
-      getViewState: jest.fn((_, fallback) => fallback),
-      rememberViewState: jest.fn(),
-    });
+    const facade = createNavigationFacade({ navigateToPath });
 
     facade.openTrend("react");
-    facade.closeFeed({ fallbackPath: "/home" });
+    const fallbackPath = facade.closeFeed({ fallbackPath: "/home" });
 
+    expect(fallbackPath).toBe("/home");
+    expect(navigateToPath).toHaveBeenCalledTimes(1);
     expect(navigateToPath).toHaveBeenCalledWith("/explorar/trend/react", undefined);
-    expect(navigateToPath).toHaveBeenCalledWith("/home", { replace: true });
   });
 });
