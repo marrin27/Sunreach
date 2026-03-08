@@ -26,7 +26,7 @@ import {
   buildNewsPath,
   buildOpinionPath,
   buildPostPath,
-} from "../../../app/navigation/config/detailRoutes.config";
+} from "../../../app/navigation/core/navigationEngine";
 
 export function useForosController({
   onRememberState,

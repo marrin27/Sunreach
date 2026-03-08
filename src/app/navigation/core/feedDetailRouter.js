@@ -8,7 +8,7 @@ import {
   buildPostPath,
   buildProfilePath,
   buildTrendPath,
-} from "../config/detailRoutes.config";
+} from "./navigationEngine";
 
 function asObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : {};

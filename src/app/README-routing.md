@@ -44,8 +44,7 @@ No contiene lógica de navegación ni definición de rutas.
 La fuente única de verdad para rutas es `src/app/navigation/config/routeRegistry.js` (`ROUTE_REGISTRY`).
 
 - `routes.jsx` construye las rutas hijas del `AppShell` iterando `APP_ROUTES`.
-- `sectionRouteAdapter.js` resuelve `path -> sectionId` respetando prioridad de matching.
-- `detailRoutes.config.js` parsea rutas de recurso/tab con fallback controlado.
+- `navigationEngine.js` centraliza `parse/resolve/build` y el contrato de detalle/section routing.
 
 ## Rutas canónicas
 
@@ -110,4 +109,23 @@ Estas rutas redirigen a formato canónico (`/@:handle` o `/@:handle/tab/:tab`). 
 
 ## Tests recomendados
 
-- `npm test -- --watchAll=false src/app/navigation/__tests__/detailRoutes.config.test.js src/app/navigation/__tests__/sectionRouteAdapter.test.js src/app/__tests__/routes.test.jsx`
+- `npm test -- --watchAll=false src/app/navigation/core/__tests__/routing.contract.test.js src/app/__tests__/routes.integration.test.js src/app/__tests__/routes.test.jsx`
+
+
+## Plan de migración ejecutado
+
+1. **Fase 1 (shadow):** se introdujo el catálogo canónico (`routeCatalog`) y el `navigationEngine` sin cambio de comportamiento público.
+2. **Fase 2 (conexión App Shell):** `App`/`navigationFacade` consumen parse/resolve del engine y los tests de contrato comparan invariantes parse/resolve para evitar drift.
+3. **Fase 3 (feed detail router):** apertura/cierre de detalle feed/media queda consolidada en `feedDetailRouter` consumiendo builders del engine.
+4. **Fase 4 (retiro legacy):** se eliminaron duplicaciones (`detailRoutes.config` y contratos de test separados), dejando un único bloque de contrato de rutas.
+
+## Checklist de regresión manual por vista
+
+- [ ] **Home:** abrir/cerrar detalle de post y media, restaurar scroll y volver al origen esperado.
+- [ ] **Explore:** abrir trend, navegar a detalle de post desde resultados y volver conservando contexto de búsqueda.
+- [ ] **TrendDetail:** validar back a `/explorar` y navegación de detalle feed dentro del trend.
+- [ ] **Foros:** tabs por URL (`/foros/tab/:tab`), detalle de foro (`/foros/:forumId`) y retorno desde detalle feed.
+- [ ] **Historial:** tabs por URL (`/historial/tab/:tab`) y persistencia de tab al recargar.
+- [ ] **Listas:** listado `/listas`, detalle `/listas/:listId` y retorno desde detalle feed al estado de lista.
+- [ ] **Perfil:** rutas `/:@handle` y `/:@handle/tab/:tab`, fallback de handle inexistente a NotFound.
+- [ ] **Notificaciones:** tabs por URL (`/notificaciones/tab/:tab`) y apertura/cierre de detalle feed sin pérdida de contexto.

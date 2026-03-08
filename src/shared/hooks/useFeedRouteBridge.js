@@ -4,7 +4,7 @@ import {
   buildFeedMediaViewerPath,
   buildPostPath,
   parseDetailRoute,
-} from "../../app/navigation/config/detailRoutes.config";
+} from "../../app/navigation/core/navigationEngine";
 import {
   getFeedRouteEntityId,
   shouldRestoreFeedScroll,
