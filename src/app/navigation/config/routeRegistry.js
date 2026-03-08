@@ -28,6 +28,9 @@ export const ROUTE_IDS = {
   LIST_DETAIL: "listDetail",
   HISTORIAL_TAB: "historialTab",
   NOTIFICACIONES_TAB: "notificacionesTab",
+  POST_DETAIL: "postDetail",
+  OPINION_DETAIL: "opinionDetail",
+  NEWS_DETAIL: "newsDetail",
 };
 
 export const SECTION_SCREEN_URL_STATE = {
@@ -252,6 +255,30 @@ export const ROUTE_REGISTRY = [
       initialScrollTop: viewState.scrollTop ?? 0,
       initialSearchState: extraState.exploreSearchState,
     }),
+  },
+  {
+    routeId: ROUTE_IDS.POST_DETAIL,
+    sectionId: ROUTE_SECTION_IDS.HOME,
+    pathPattern: "/post/:postId",
+    elementKey: "home",
+    routeKeyResolver: ({ postId }) => `feed:post:${postId}`,
+    builder: ({ postId }) => `/post/${postId}`,
+  },
+  {
+    routeId: ROUTE_IDS.OPINION_DETAIL,
+    sectionId: ROUTE_SECTION_IDS.HOME,
+    pathPattern: "/opinion/:opinionId",
+    elementKey: "home",
+    routeKeyResolver: ({ opinionId }) => `feed:opinion:${opinionId}`,
+    builder: ({ opinionId }) => `/opinion/${opinionId}`,
+  },
+  {
+    routeId: ROUTE_IDS.NEWS_DETAIL,
+    sectionId: ROUTE_SECTION_IDS.HOME,
+    pathPattern: "/news/:newsId",
+    elementKey: "home",
+    routeKeyResolver: ({ newsId }) => `feed:news:${newsId}`,
+    builder: ({ newsId }) => `/news/${newsId}`,
   },
   {
     routeId: ROUTE_IDS.TREND_DETAIL,

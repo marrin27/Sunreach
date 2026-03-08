@@ -96,7 +96,7 @@ describe("sectionRouteAdapter", () => {
     expect(getPathFromSection(ROUTE_SECTION_IDS.LISTAS)).toBe("/listas");
   });
 
-  it("trata rutas de feeds sin mapping como fallback de Home", () => {
+  it("resuelve rutas canónicas de feeds sin depender de la interfaz de origen", () => {
     expect(
       getRouteStateFromPath("/post/post-1", {
         detailOrigin: {
@@ -106,9 +106,13 @@ describe("sectionRouteAdapter", () => {
       })
     ).toEqual({
       sectionId: ROUTE_SECTION_IDS.HOME,
-      routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.HOME],
-      params: {},
+      routeKey: "feed:post:post-1",
+      params: { postId: "post-1" },
       path: "/post/post-1",
+      detailOrigin: {
+        originViewKey: "history",
+        originSnapshot: { activeTab: "personas", scrollTop: 320 },
+      },
     });
   });
 });
