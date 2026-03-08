@@ -7,15 +7,9 @@ import {
   getProfileByHandle,
   normalizeProfileHandle,
 } from "../shared/data/profiles";
-import {
-  NAVIGATION_DESTINATIONS,
-  resolveDestinationId,
-  sectionFromDestination,
-} from "./navigation/adapters/destinationAdapter";
 import { useAppNavigationController } from "./navigation/controllers/useAppNavigationController";
 import { useComposerReturnController } from "./navigation/controllers/useComposerReturnController";
 import { AppRoutes } from "./routes";
-import { getPathFromSection } from "./navigation/adapters/sectionRouteAdapter";
 import {
   defaultForosState,
   resolveViewFallbackById,
@@ -24,6 +18,7 @@ import {
 import { useRouteStateBridge } from "./navigation/hooks/useRouteStateBridge";
 import { useShellProps } from "./composition/useShellProps";
 import { normalizeDetailOrigin } from "../shared/navigation/feedNavigationContract";
+import { createNavigationFacade } from "./navigation/facade/navigationFacade";
 
 export default function App() {
   const navigate = useNavigate();
@@ -72,11 +67,19 @@ export default function App() {
     [location.state]
   );
 
+  const navigationFacade = useMemo(
+    () =>
+      createNavigationFacade({
+        navigateToPath,
+        rememberViewState,
+        getViewState,
+      }),
+    [getViewState, navigateToPath, rememberViewState]
+  );
+
   const { routeInfo, resolvedActiveSection } = useRouteStateBridge({
-    pathname:
-      typeof window !== "undefined" && typeof window.location?.pathname === "string"
-        ? `${window.location.pathname}${window.location.search ?? ""}`
-        : `${location.pathname}${location.search ?? ""}`,
+    navigationFacade,
+    pathname: `${location.pathname}${location.search ?? ""}`,
     isAuthenticated,
     setActiveSection,
     setActiveTrendId,
@@ -87,8 +90,8 @@ export default function App() {
 
   const handleOpenOwnProfile = useCallback(() => {
     openOwnProfile();
-    navigateToPath(getPathFromSection("Perfil", { profileHandle: CURRENT_PROFILE_HANDLE }));
-  }, [navigateToPath, openOwnProfile]);
+    navigationFacade.openProfile(CURRENT_PROFILE_HANDLE);
+  }, [navigationFacade, openOwnProfile]);
 
   const handleOpenProfile = useCallback(
     (profile, options = {}) => {
@@ -100,9 +103,9 @@ export default function App() {
         resolvedProfile.id ?? CURRENT_PROFILE_HANDLE
       );
       const canonicalHandle = resolvedProfile.handle ?? normalizedHandle;
-      navigateToPath(getPathFromSection("Perfil", { profileHandle: canonicalHandle }));
+      navigationFacade.openProfile(canonicalHandle);
     },
-    [navigateToPath, openProfile]
+    [navigationFacade, openProfile]
   );
 
   const handleCloseProfile = useCallback(() => {
@@ -114,29 +117,27 @@ export default function App() {
 
     if (returnViewId?.startsWith("profile:")) {
       const profileHandle = returnHandle ?? returnViewId.replace("profile:", "");
-      navigateToPath(getPathFromSection("Perfil", { profileHandle }));
+      navigationFacade.openProfile(profileHandle);
       return;
     }
 
     if (returnViewId?.startsWith("trend-")) {
-      navigateToPath(
-        getPathFromSection("Explorar", { trendId: returnViewId.replace("trend-", "") })
-      );
+      navigationFacade.openTrend(returnViewId.replace("trend-", ""));
       return;
     }
 
     if (returnViewId === "explore" || returnViewId === "explore-search") {
-      navigateToPath(getPathFromSection("Explorar"));
+      navigationFacade.openTrend(null);
       return;
     }
 
     if (returnSection) {
-      navigateToPath(getPathFromSection(returnSection));
+      navigationFacade.goToSection(returnSection);
       return;
     }
 
-    navigateToPath(getPathFromSection("Inicio"));
-  }, [closeProfile, navigateToPath, profileReturnInfo]);
+    navigationFacade.goToSection("Inicio");
+  }, [closeProfile, navigationFacade, profileReturnInfo]);
 
   const composerController = useComposerReturnController({
     activeSection,
@@ -144,7 +145,7 @@ export default function App() {
     activeTrendId,
     rememberViewState,
     navigateToPath,
-    getPathFromSection,
+    getPathFromSection: navigationFacade.getPathFromSection,
     setActiveSection,
     setActiveTrendId,
     setPendingSearchQuery,
@@ -161,12 +162,8 @@ export default function App() {
     setActiveTrendId,
     rememberViewState,
     resetProfileNavigation,
-    navigateToPath,
-    getPathFromSection,
+    navigationFacade,
     handleOpenOwnProfile,
-    resolveDestinationId,
-    sectionFromDestination,
-    navigationDestinations: NAVIGATION_DESTINATIONS,
     defaultForosState,
     normalizeProfileHandle,
     activeProfileHandle,
@@ -221,9 +218,7 @@ export default function App() {
     handleOpenProfile,
     handleCloseProfile,
     resetProfileNavigation,
-    navigateToPath,
-    rememberViewState,
-    getViewState,
+    navigationFacade,
   });
 
   const viewStateStore = useAppViewStateStore({
@@ -262,11 +257,7 @@ export default function App() {
           setIsAuthenticated(true);
         },
       }}
-      locationPathname={
-        typeof window !== "undefined" && typeof window.location?.pathname === "string"
-          ? `${window.location.pathname}${window.location.search ?? ""}`
-          : `${location.pathname}${location.search ?? ""}`
-      }
+      locationPathname={`${location.pathname}${location.search ?? ""}`}
       routeContext={{
         routeInfo,
         currentProfileHandle: CURRENT_PROFILE_HANDLE,

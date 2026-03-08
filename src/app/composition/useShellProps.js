@@ -1,7 +1,4 @@
 import { useCallback } from "react";
-import {
-  createFeedNavigationContract,
-} from "../../shared/navigation/feedNavigationContract";
 
 export function useShellProps({
   activeSection,
@@ -19,27 +16,12 @@ export function useShellProps({
   handleOpenProfile,
   handleCloseProfile,
   resetProfileNavigation,
-  navigateToPath,
-  rememberViewState,
-  getViewState,
+  navigationFacade,
 }) {
   const isViewingCurrentProfile =
     resolvedActiveSection === "Perfil" &&
     normalizeProfileHandle(activeProfileHandle, currentProfileHandle) ===
       normalizeProfileHandle(currentProfileHandle);
-  const feedNavigationContract = useCallback(
-    () =>
-      createFeedNavigationContract({
-        activeSection,
-        activeTrendId,
-        activeProfileHandle,
-        getViewState,
-        rememberViewState,
-        navigateToPath,
-      }),
-    [activeProfileHandle, activeSection, activeTrendId, getViewState, navigateToPath, rememberViewState]
-  );
-
   const appShellValue = {
     activeSection: resolvedActiveSection,
     onNavigateSection: navigationController.handleNavigateSection,
@@ -60,25 +42,31 @@ export function useShellProps({
 
   const openPostDetail = useCallback(
     (post, options = {}) => {
-      feedNavigationContract().openFeedDetail({ entityType: "post", entity: post, options });
+      navigationFacade.openFeed(
+        { entityType: "post", entity: post, options },
+        { activeSection, activeTrendId, activeProfileHandle }
+      );
     },
-    [feedNavigationContract]
+    [activeProfileHandle, activeSection, activeTrendId, navigationFacade]
   );
 
   const openOpinionDetail = useCallback(
     (opinion, options = {}) => {
-      feedNavigationContract().openFeedDetail({ entityType: "opinion", entity: opinion, options });
+      navigationFacade.openFeed(
+        { entityType: "opinion", entity: opinion, options },
+        { activeSection, activeTrendId, activeProfileHandle }
+      );
     },
-    [feedNavigationContract]
+    [activeProfileHandle, activeSection, activeTrendId, navigationFacade]
   );
 
   const closeFeedDetail = useCallback((payload = {}) => {
-    return feedNavigationContract().closeFeedDetail(payload);
-  }, [feedNavigationContract]);
+    return navigationFacade.closeFeed(payload);
+  }, [navigationFacade]);
 
   const closeFeedMedia = useCallback((payload = {}) => {
-    return feedNavigationContract().closeFeedMedia(payload);
-  }, [feedNavigationContract]);
+    return navigationFacade.closeFeed(payload);
+  }, [navigationFacade]);
 
   const shouldRenderComposerHost =
     composerController.pendingComposer || Boolean(composerController.composerReturnInfo);
@@ -95,8 +83,18 @@ export function useShellProps({
       resetProfileNavigation,
     },
     interactionHandlers: {
-      openFeedDetail: (payload) => feedNavigationContract().openFeedDetail(payload),
-      openFeedMedia: (payload) => feedNavigationContract().openFeedMedia(payload),
+      openFeedDetail: (payload) =>
+        navigationFacade.openFeed(payload, {
+          activeSection,
+          activeTrendId,
+          activeProfileHandle,
+        }),
+      openFeedMedia: (payload) =>
+        navigationFacade.openFeed(payload, {
+          activeSection,
+          activeTrendId,
+          activeProfileHandle,
+        }),
       closeFeedDetail,
       closeFeedMedia,
       openPostDetail,

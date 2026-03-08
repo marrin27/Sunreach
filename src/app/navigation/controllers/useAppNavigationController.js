@@ -8,12 +8,8 @@ export function useAppNavigationController({
   setActiveTrendId,
   rememberViewState,
   resetProfileNavigation,
-  navigateToPath,
-  getPathFromSection,
+  navigationFacade,
   handleOpenOwnProfile,
-  resolveDestinationId,
-  sectionFromDestination,
-  navigationDestinations,
   defaultForosState,
   normalizeProfileHandle,
   activeProfileHandle,
@@ -37,22 +33,21 @@ export function useAppNavigationController({
 
   const handleNavigateSection = useCallback(
     (destinationInput, options = {}) => {
-      const destinationId = resolveDestinationId(destinationInput);
-      if (!destinationId || destinationId === navigationDestinations.MAS) {
+      const destinationTab = options?.initialActiveTab ?? null;
+      const navigationResult = navigationFacade.goToSection(destinationInput, {
+        ...(destinationTab ? { tab: destinationTab } : {}),
+      });
+
+      if (!navigationResult) {
         return;
       }
 
-      const section = sectionFromDestination(destinationId);
-      if (!section) {
-        return;
-      }
+      const section = navigationResult.sectionId;
 
       if (section === "Perfil") {
         handleOpenOwnProfile();
         return;
       }
-
-      const destinationTab = options?.initialActiveTab ?? null;
 
       if (section === "Foros" && destinationTab) {
         rememberViewState("foros", {
@@ -61,7 +56,6 @@ export function useAppNavigationController({
         });
       }
 
-      navigateToPath(getPathFromSection(section, destinationTab ? { tab: destinationTab } : {}));
       setActiveSection(section);
       setActiveTrendId(null);
       clearComposerReturnContext();
@@ -74,14 +68,10 @@ export function useAppNavigationController({
       clearComposerReturnContext,
       clearSearchFlow,
       defaultForosState,
-      getPathFromSection,
       handleOpenOwnProfile,
-      navigateToPath,
-      navigationDestinations.MAS,
+      navigationFacade,
       rememberViewState,
       resetProfileNavigation,
-      resolveDestinationId,
-      sectionFromDestination,
       setActiveSection,
       setActiveTrendId,
     ]
@@ -92,17 +82,17 @@ export function useAppNavigationController({
       if (stateSnapshot) {
         rememberViewState("explore", stateSnapshot);
       }
-      navigateToPath(getPathFromSection("Explorar", { trendId }));
+      navigationFacade.openTrend(trendId);
       setActiveSection("Explorar");
       setActiveTrendId(trendId);
     },
-    [getPathFromSection, navigateToPath, rememberViewState, setActiveSection, setActiveTrendId]
+    [navigationFacade, rememberViewState, setActiveSection, setActiveTrendId]
   );
 
   const handleCloseTrend = useCallback(() => {
-    navigateToPath(getPathFromSection("Explorar"));
+    navigationFacade.openTrend(null);
     setActiveTrendId(null);
-  }, [getPathFromSection, navigateToPath, setActiveTrendId]);
+  }, [navigationFacade, setActiveTrendId]);
 
   const buildSearchReturnInfo = useCallback(
     ({ originView, originSection, originProfileHandle, originProfileFallback, originTab }) => {
@@ -157,7 +147,7 @@ export function useAppNavigationController({
       setSearchReturnInfo(buildSearchReturnInfo(options));
       setPendingSearchQuery(normalizedQuery);
       setPendingExploreSearchInput(null);
-      navigateToPath(getPathFromSection("Explorar"));
+      navigationFacade.openTrend(null);
       setActiveSection("Explorar");
       setPendingComposer(false);
       setActiveTrendId(null);
@@ -165,8 +155,7 @@ export function useAppNavigationController({
     },
     [
       buildSearchReturnInfo,
-      getPathFromSection,
-      navigateToPath,
+      navigationFacade,
       rememberViewState,
       resetProfileNavigation,
       setActiveSection,
@@ -188,7 +177,7 @@ export function useAppNavigationController({
       setSearchReturnInfo(buildSearchReturnInfo(options));
       setPendingExploreSearchInput(normalizedQuery);
       setPendingSearchQuery(null);
-      navigateToPath(getPathFromSection("Explorar"));
+      navigationFacade.openTrend(null);
       setActiveSection("Explorar");
       setPendingComposer(false);
       setActiveTrendId(null);
@@ -196,8 +185,7 @@ export function useAppNavigationController({
     },
     [
       buildSearchReturnInfo,
-      getPathFromSection,
-      navigateToPath,
+      navigationFacade,
       rememberViewState,
       resetProfileNavigation,
       setActiveSection,
@@ -232,17 +220,16 @@ export function useAppNavigationController({
     }
 
     if (section) {
-      navigateToPath(getPathFromSection(section, tab ? { tab } : {}));
+      navigationFacade.goToSection(section, tab ? { tab } : {});
       setActiveSection(section);
     } else {
-      navigateToPath(getPathFromSection("Inicio"));
+      navigationFacade.goToSection("Inicio");
       setActiveSection("Inicio");
     }
   }, [
-    getPathFromSection,
     getProfileByHandle,
     handleOpenProfile,
-    navigateToPath,
+    navigationFacade,
     searchReturnInfo,
     setActiveSection,
   ]);

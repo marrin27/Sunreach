@@ -4,6 +4,10 @@ import { useRouteStateBridge } from "../hooks/useRouteStateBridge";
 describe("useRouteStateBridge", () => {
   it("sincroniza trend desde la URL autenticada", () => {
     const deps = {
+      navigationFacade: {
+        normalizePath: (path) => path,
+        getRouteState: () => ({ routeKey: "trend-react", sectionId: "Explorar", params: { trendId: "react" } }),
+      },
       pathname: "/explorar/trend/react",
       isAuthenticated: true,
       activeTrendId: null,
@@ -22,6 +26,10 @@ describe("useRouteStateBridge", () => {
 
   it("hidrata perfil cuando la ruta apunta a perfil", () => {
     const deps = {
+      navigationFacade: {
+        normalizePath: (path) => path,
+        getRouteState: () => ({ routeKey: "profile:@tu_redaccion", sectionId: "Perfil", params: { handle: "@tu_redaccion" } }),
+      },
       pathname: "/@tu_redaccion",
       isAuthenticated: true,
       activeTrendId: null,

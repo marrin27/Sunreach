@@ -1,11 +1,8 @@
 /** Sincroniza URL con estado global de sección, trend y perfil activo. */
 import { useEffect, useMemo } from "react";
-import {
-  getRouteStateFromPath,
-  normalizeAppPath,
-} from "../adapters/sectionRouteAdapter";
 
 export function useRouteStateBridge({
+  navigationFacade,
   pathname,
   isAuthenticated,
   activeSection,
@@ -16,10 +13,10 @@ export function useRouteStateBridge({
   resetProfileNavigation,
   detailOrigin = null,
 }) {
-  const currentPath = normalizeAppPath(pathname);
+  const currentPath = navigationFacade.normalizePath(pathname);
   const routeInfo = useMemo(
-    () => getRouteStateFromPath(currentPath, { detailOrigin }),
-    [currentPath, detailOrigin]
+    () => navigationFacade.getRouteState(currentPath, { detailOrigin }),
+    [currentPath, detailOrigin, navigationFacade]
   );
 
   useEffect(() => {

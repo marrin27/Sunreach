@@ -32,9 +32,10 @@ describe("useShellProps", () => {
       handleOpenProfile: jest.fn(),
       handleCloseProfile: jest.fn(),
       resetProfileNavigation: jest.fn(),
-      navigateToPath: jest.fn(),
-      rememberViewState: jest.fn(),
-      getViewState: jest.fn((_, fallback) => fallback),
+      navigationFacade: {
+        openFeed: jest.fn(),
+        closeFeed: jest.fn(),
+      },
       ...overrides,
     };
   }
@@ -54,29 +55,28 @@ describe("useShellProps", () => {
     result.current.interactionHandlers.openPostDetail({ id: "post-1" });
     result.current.interactionHandlers.openOpinionDetail({ id: "opinion-1" });
 
-    expect(deps.navigateToPath).not.toHaveBeenCalled();
-    expect(deps.rememberViewState).toHaveBeenCalledWith("foros", expect.objectContaining({
-      selectedPostId: "post-1",
-    }));
-    expect(deps.rememberViewState).toHaveBeenCalledWith("foros", expect.objectContaining({
-      selectedOpinionId: "opinion-1",
-    }));
+    expect(deps.navigationFacade.openFeed).toHaveBeenCalledWith(
+      expect.objectContaining({ entityType: "post" }),
+      expect.objectContaining({ activeSection: "Foros" })
+    );
+    expect(deps.navigationFacade.openFeed).toHaveBeenCalledWith(
+      expect.objectContaining({ entityType: "opinion" }),
+      expect.objectContaining({ activeSection: "Foros" })
+    );
   });
 
   it("mantiene snapshots por vista al abrir feed", () => {
     const deps = createDeps({
       activeSection: "Historial",
       resolvedActiveSection: "Historial",
-      getViewState: jest.fn(() => ({ activeTab: "personas", scrollTop: 333, selectedPostId: null })),
     });
 
     const { result } = renderHook(() => useShellProps(deps));
     result.current.interactionHandlers.openPostDetail({ id: "post-h" });
 
-    expect(deps.rememberViewState).toHaveBeenCalledWith("history", {
-      activeTab: "personas",
-      scrollTop: 333,
-      selectedPostId: "post-h",
-    });
+    expect(deps.navigationFacade.openFeed).toHaveBeenCalledWith(
+      expect.objectContaining({ entityType: "post" }),
+      expect.objectContaining({ activeSection: "Historial" })
+    );
   });
 });
