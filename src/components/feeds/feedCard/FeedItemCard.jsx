@@ -51,9 +51,14 @@ function validateFeedStylesContract(styles, itemType) {
   });
 
   if (missingKeys.length) {
-    throw new Error(
+    // Evitamos lanzar una excepción en render para no forzar el fallback de
+    // sincronización de React en modo concurrente.
+    // Mantenemos el diagnóstico visible en consola para corregir el contrato.
+    // eslint-disable-next-line no-console
+    console.error(
       `Invalid feed styles contract for type ${itemType}. Missing: ${missingKeys.join(", ")}`
     );
+    return;
   }
 }
 
