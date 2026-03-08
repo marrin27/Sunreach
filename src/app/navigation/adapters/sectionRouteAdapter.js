@@ -7,6 +7,7 @@ import {
   ROUTE_SECTION_IDS,
   SECTION_ROOT_PATH_BY_SECTION,
 } from "../config/routes.config";
+import { ROUTE_CATALOG_BY_ID } from "../core/routeCatalog";
 import {
   DETAIL_ROUTE_TYPES,
   parseDetailRoute,
@@ -46,31 +47,16 @@ function resolveSectionRouteKey(sectionId) {
   return SECTION_ROOT_ROUTE_BY_SECTION[sectionId]?.routeKeyResolver?.({}) ?? "home";
 }
 
-const MATCH_PRIORITY_ROUTE_IDS = [
-  ROUTE_IDS.POST_DETAIL,
-  ROUTE_IDS.OPINION_DETAIL,
-  ROUTE_IDS.NEWS_DETAIL,
-  ROUTE_IDS.TREND_DETAIL,
-  ROUTE_IDS.FORUM_DETAIL,
-  ROUTE_IDS.LIST_DETAIL,
-  ROUTE_IDS.FOROS_TAB,
-  ROUTE_IDS.HISTORIAL_TAB,
-  ROUTE_IDS.NOTIFICACIONES_TAB,
-];
-
-const MATCH_PRIORITY_ROUTE_ID_SET = new Set(MATCH_PRIORITY_ROUTE_IDS);
-
-const SECTION_MATCHERS = [
-  ...MATCH_PRIORITY_ROUTE_IDS.map((routeId) => ROUTE_REGISTRY_BY_ID[routeId]).filter(Boolean),
-  ...ROUTE_REGISTRY.filter(
-    (route) => !MATCH_PRIORITY_ROUTE_ID_SET.has(route.routeId) && route.routeId !== ROUTE_IDS.PERFIL && route.routeId !== ROUTE_IDS.PERFIL_TAB
-  ),
-].map((route) => ({
-  routeId: route.routeId,
-  sectionId: route.sectionId,
-  pathPattern: route.pathPattern,
-  routeKeyResolver: route.routeKeyResolver,
-}));
+const SECTION_MATCHERS = ROUTE_REGISTRY
+  .filter((route) => route.routeId !== ROUTE_IDS.PERFIL && route.routeId !== ROUTE_IDS.PERFIL_TAB)
+  .map((route) => ({
+    routeId: route.routeId,
+    sectionId: route.sectionId,
+    pathPattern: route.pathPattern,
+    routeKeyResolver: route.routeKeyResolver,
+    priority: ROUTE_CATALOG_BY_ID[route.routeId]?.priority ?? 0,
+  }))
+  .sort((a, b) => b.priority - a.priority);
 
 const FALLBACK_SECTION_STATE = {
   sectionId: DEFAULT_SECTION_ID,
