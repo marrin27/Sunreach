@@ -8,7 +8,6 @@ import {
   SECTION_ROOT_PATH_BY_SECTION,
 } from "../config/routes.config";
 import {
-  buildFeedMediaViewerPath,
   DETAIL_ROUTE_TYPES,
   parseDetailRoute,
 } from "../config/detailRoutes.config";
@@ -49,9 +48,6 @@ function resolveSectionRouteKey(sectionId) {
 
 const MATCH_PRIORITY_ROUTE_IDS = [
   ROUTE_IDS.TREND_DETAIL,
-  ROUTE_IDS.POST_DETAIL,
-  ROUTE_IDS.OPINION_DETAIL,
-  ROUTE_IDS.NEWS_DETAIL,
   ROUTE_IDS.FORUM_DETAIL,
   ROUTE_IDS.LIST_DETAIL,
   ROUTE_IDS.FOROS_TAB,
@@ -77,98 +73,6 @@ const FALLBACK_SECTION_STATE = {
   sectionId: DEFAULT_SECTION_ID,
   routeKey: resolveSectionRouteKey(DEFAULT_SECTION_ID),
 };
-
-function resolvePostDetailOriginRoute(originState = {}) {
-  const normalizedOrigin = normalizeDetailOrigin(originState) ?? {};
-  const originViewKey =
-    typeof normalizedOrigin?.originViewKey === "string" ? normalizedOrigin.originViewKey.trim() : "";
-  const originSnapshot = normalizedOrigin?.originSnapshot ?? null;
-
-  if (!originViewKey) {
-    return {
-      sectionId: ROUTE_SECTION_IDS.HOME,
-      routeKey: resolveSectionRouteKey(ROUTE_SECTION_IDS.HOME),
-      routeParams: {},
-    };
-  }
-
-  if (originViewKey.startsWith("profile:")) {
-    const handle = normalizeProfileHandle(originViewKey.replace("profile:", ""), CURRENT_PROFILE_HANDLE);
-
-    return {
-      sectionId: ROUTE_SECTION_IDS.PERFIL,
-      routeKey: `profile:${handle}`,
-      routeParams: {
-        handle,
-        ...(originSnapshot?.activeTab ? { tab: originSnapshot.activeTab } : {}),
-      },
-    };
-  }
-
-  if (originViewKey.startsWith("trend-")) {
-    const trendId = originViewKey.replace("trend-", "");
-    return {
-      sectionId: ROUTE_SECTION_IDS.EXPLORAR,
-      routeKey: `trend-${trendId}`,
-      routeParams: { trendId },
-    };
-  }
-
-  if (originViewKey === "explore" || originViewKey === "explore-search") {
-    return {
-      sectionId: ROUTE_SECTION_IDS.EXPLORAR,
-      routeKey: resolveSectionRouteKey(ROUTE_SECTION_IDS.EXPLORAR),
-      routeParams: {},
-    };
-  }
-
-  if (originViewKey === "history") {
-    return {
-      sectionId: ROUTE_SECTION_IDS.HISTORIAL,
-      routeKey: resolveSectionRouteKey(ROUTE_SECTION_IDS.HISTORIAL),
-      routeParams: {
-        ...(originSnapshot?.activeTab ? { tab: originSnapshot.activeTab } : {}),
-      },
-    };
-  }
-
-  if (originViewKey === "lists") {
-    return {
-      sectionId: ROUTE_SECTION_IDS.LISTAS,
-      routeKey: resolveSectionRouteKey(ROUTE_SECTION_IDS.LISTAS),
-      routeParams: {
-        ...(originSnapshot?.activeListId ? { listId: originSnapshot.activeListId } : {}),
-      },
-    };
-  }
-
-  if (originViewKey === "foros") {
-    return {
-      sectionId: ROUTE_SECTION_IDS.FOROS,
-      routeKey: resolveSectionRouteKey(ROUTE_SECTION_IDS.FOROS),
-      routeParams: {
-        ...(originSnapshot?.activeTab ? { tab: originSnapshot.activeTab } : {}),
-        ...(originSnapshot?.activeForumId ? { forumId: originSnapshot.activeForumId } : {}),
-        ...(originSnapshot?.selectedOpinionId ? { opinionId: originSnapshot.selectedOpinionId } : {}),
-        ...(originSnapshot?.selectedNewsId ? { newsId: originSnapshot.selectedNewsId } : {}),
-      },
-    };
-  }
-
-  if (originViewKey === "following") {
-    return {
-      sectionId: ROUTE_SECTION_IDS.SIGUIENDO,
-      routeKey: resolveSectionRouteKey(ROUTE_SECTION_IDS.SIGUIENDO),
-      routeParams: {},
-    };
-  }
-
-  return {
-    sectionId: ROUTE_SECTION_IDS.HOME,
-    routeKey: resolveSectionRouteKey(ROUTE_SECTION_IDS.HOME),
-    routeParams: {},
-  };
-}
 
 const DETAIL_ROUTE_CONFIG = {
   [DETAIL_ROUTE_TYPES.TREND]: {
@@ -207,34 +111,6 @@ const DETAIL_ROUTE_CONFIG = {
       handle: normalizeProfileHandle(handle, CURRENT_PROFILE_HANDLE),
       tab: tab ?? null,
     }),
-  },
-  [DETAIL_ROUTE_TYPES.POST]: {
-    sectionId: (_params, detailOrigin) => resolvePostDetailOriginRoute(detailOrigin).sectionId,
-    routeKey: (_params, detailOrigin) => resolvePostDetailOriginRoute(detailOrigin).routeKey,
-    params: ({ postId, mediaId }) => ({ postId, ...(mediaId ? { mediaId } : {}) }),
-    extraParams: (_params, detailOrigin) => resolvePostDetailOriginRoute(detailOrigin).routeParams,
-    path: ({ postId, mediaId }) =>
-      mediaId
-        ? buildFeedMediaViewerPath(ROUTE_REGISTRY_BY_ID[ROUTE_IDS.POST_DETAIL].builder({ postId }), mediaId)
-        : ROUTE_REGISTRY_BY_ID[ROUTE_IDS.POST_DETAIL].builder({ postId }),
-  },
-  [DETAIL_ROUTE_TYPES.OPINION]: {
-    sectionId: ROUTE_SECTION_IDS.FOROS,
-    routeKey: () => resolveSectionRouteKey(ROUTE_SECTION_IDS.FOROS),
-    params: ({ opinionId, mediaId }) => ({ opinionId, ...(mediaId ? { mediaId } : {}) }),
-    path: ({ opinionId, mediaId }) =>
-      mediaId
-        ? buildFeedMediaViewerPath(ROUTE_REGISTRY_BY_ID[ROUTE_IDS.OPINION_DETAIL].builder({ opinionId }), mediaId)
-        : ROUTE_REGISTRY_BY_ID[ROUTE_IDS.OPINION_DETAIL].builder({ opinionId }),
-  },
-  [DETAIL_ROUTE_TYPES.NEWS]: {
-    sectionId: ROUTE_SECTION_IDS.FOROS,
-    routeKey: () => resolveSectionRouteKey(ROUTE_SECTION_IDS.FOROS),
-    params: ({ newsId, mediaId }) => ({ newsId, ...(mediaId ? { mediaId } : {}) }),
-    path: ({ newsId, mediaId }) =>
-      mediaId
-        ? buildFeedMediaViewerPath(ROUTE_REGISTRY_BY_ID[ROUTE_IDS.NEWS_DETAIL].builder({ newsId }), mediaId)
-        : ROUTE_REGISTRY_BY_ID[ROUTE_IDS.NEWS_DETAIL].builder({ newsId }),
   },
   [DETAIL_ROUTE_TYPES.FORUM]: {
     sectionId: ROUTE_SECTION_IDS.FOROS,

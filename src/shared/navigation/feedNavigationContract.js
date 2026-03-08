@@ -1,10 +1,8 @@
 import {
-  buildFeedMediaViewerPath,
   buildForosTabPath,
   buildHistorialTabPath,
   buildListPath,
   buildOpinionPath,
-  buildPostPath,
   buildProfilePath,
   buildTrendPath,
 } from "../../app/navigation/config/detailRoutes.config";
@@ -175,7 +173,6 @@ export function createFeedNavigationContract({
   activeProfileHandle,
   getViewState,
   rememberViewState,
-  navigateToPath,
 } = {}) {
   const buildDetailOrigin = ({ entityType, entityId, mediaId = null, originViewKey, originSnapshot }) => {
     const defaults = buildOriginDefaults({ activeSection, activeTrendId, activeProfileHandle, getViewState });
@@ -203,7 +200,6 @@ export function createFeedNavigationContract({
     if (!entityId) return null;
 
     const mediaId = options?.mediaId ?? null;
-    const basePath = entityType === "opinion" ? buildOpinionPath(entityId) : buildPostPath(entityId);
     const detailOrigin = buildDetailOrigin({
       entityType,
       entityId,
@@ -212,9 +208,6 @@ export function createFeedNavigationContract({
       originSnapshot: options?.originSnapshot,
     });
 
-    navigateToPath?.(mediaId ? buildFeedMediaViewerPath(basePath, mediaId) : basePath, {
-      state: { detailOrigin },
-    });
     rememberViewState?.(detailOrigin.originViewKey, detailOrigin.originSnapshot);
     return detailOrigin;
   };
@@ -222,14 +215,9 @@ export function createFeedNavigationContract({
   const openFeedMedia = ({ entityType = "post", entity, mediaId, options = {} } = {}) =>
     openFeedDetail({ entityType, entity, options: { ...options, mediaId } });
 
-  const closeFeedDetail = ({ detailOrigin, fallbackPath = "/home", replace = false } = {}) => {
-    const targetPath = resolveFeedReturnPath(detailOrigin, fallbackPath);
-    navigateToPath?.(targetPath, { replace });
-    return targetPath;
-  };
+  const closeFeedDetail = () => null;
 
-  const closeFeedMedia = ({ detailOrigin, fallbackPath = "/home" } = {}) =>
-    closeFeedDetail({ detailOrigin, fallbackPath, replace: true });
+  const closeFeedMedia = () => null;
 
   return {
     openFeedDetail,

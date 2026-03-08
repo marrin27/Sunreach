@@ -310,9 +310,9 @@ describe("AppRoutes", () => {
     expect(screen.getByText("Notificaciones view menciones")).toBeInTheDocument();
   });
 
-  it("hidrata Foros con opinionId/newsId desde URL de recurso", () => {
+  it("muestra NotFound cuando se accede a rutas feed heredadas", () => {
     const routeContext = createRouteContext();
-    routeContext.routeInfo = { sectionId: "Foros", routeKey: "foros", params: { opinionId: "op-1", newsId: "news-9" } };
+    routeContext.routeInfo = { sectionId: "Inicio", routeKey: "home", params: {} };
 
     render(
       <MemoryRouter initialEntries={["/opinion/op-1"]}>
@@ -324,7 +324,7 @@ describe("AppRoutes", () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText("Foros view tab:inicio scroll:0 post:none op-1 news-9")).toBeInTheDocument();
+    expect(screen.getByText(notFoundContent.title)).toBeInTheDocument();
   });
 
 
@@ -367,132 +367,11 @@ describe("AppRoutes", () => {
     expect(screen.getByText(/Foros view/)).toBeInTheDocument();
   });
 
-  it("hidrata detalle de post desde origen Home/Explore/Historial/Listas/Foros", () => {
+  it("muestra NotFound en /post/:id tras retirar el routing de feeds", () => {
     const routeContext = createRouteContext();
+    routeContext.routeInfo = { sectionId: "Inicio", routeKey: "home", params: {} };
 
-    routeContext.routeInfo = {
-      sectionId: "Historial",
-      routeKey: "history",
-      params: { postId: "post-h", tab: "personas" },
-      detailOrigin: {
-        originViewKey: "history",
-        originSnapshot: { activeTab: "personas", scrollTop: 480, selectedPostId: "post-h" },
-      },
-    };
-    routeContext.postDetailOrigin = routeContext.routeInfo.detailOrigin;
-    routeContext.originViewState = { activeTab: "personas", scrollTop: 480, selectedPostId: "post-h" };
-
-    const { rerender } = render(
-      <MemoryRouter initialEntries={["/post/post-h"]}>
-        <AppRoutes
-          shellProps={createShellProps()}
-          routeContext={routeContext}
-          auth={createAuth()}
-        />
-      </MemoryRouter>
-    );
-
-    expect(screen.getByText("Historial view personas scroll:480 selected:post-h")).toBeInTheDocument();
-
-    routeContext.routeInfo = {
-      sectionId: "Explorar",
-      routeKey: "explore",
-      params: { postId: "post-e" },
-      detailOrigin: {
-        originViewKey: "explore-search",
-        originSnapshot: { activeTab: "top", scrollTop: 301, selectedPostId: "post-e", searchQuery: "ia" },
-      },
-    };
-    routeContext.postDetailOrigin = routeContext.routeInfo.detailOrigin;
-    routeContext.originViewState = { activeTab: "top", scrollTop: 301, selectedPostId: "post-e", searchQuery: "ia" };
-
-    rerender(
-      <MemoryRouter initialEntries={["/post/post-e"]}>
-        <AppRoutes
-          shellProps={createShellProps()}
-          routeContext={routeContext}
-          auth={createAuth()}
-        />
-      </MemoryRouter>
-    );
-
-    expect(screen.getByText("Explore view searchScroll:301 selected:post-e")).toBeInTheDocument();
-
-    routeContext.routeInfo = {
-      sectionId: "Listas",
-      routeKey: "lists",
-      params: { postId: "post-l", listId: "lista-9" },
-      detailOrigin: {
-        originViewKey: "lists",
-        originSnapshot: { activeListId: "lista-9", scrollTop: 222, selectedPostId: "post-l" },
-      },
-    };
-    routeContext.postDetailOrigin = routeContext.routeInfo.detailOrigin;
-    routeContext.originViewState = { activeListId: "lista-9", scrollTop: 222, selectedPostId: "post-l" };
-
-    rerender(
-      <MemoryRouter initialEntries={["/post/post-l"]}>
-        <AppRoutes
-          shellProps={createShellProps()}
-          routeContext={routeContext}
-          auth={createAuth()}
-        />
-      </MemoryRouter>
-    );
-
-    expect(screen.getByText("Listas view lista-9 scroll:222 selected:post-l")).toBeInTheDocument();
-
-    routeContext.routeInfo = {
-      sectionId: "Foros",
-      routeKey: "foros",
-      params: { postId: "post-f", tab: "inicio" },
-      detailOrigin: {
-        originViewKey: "foros",
-        originSnapshot: {
-          activeTab: "inicio",
-          scrollTop: 199,
-          selectedPostId: "post-f",
-          selectedOpinionId: null,
-          selectedNewsId: null,
-        },
-      },
-    };
-    routeContext.postDetailOrigin = routeContext.routeInfo.detailOrigin;
-    routeContext.originViewState = {
-      activeTab: "inicio",
-      scrollTop: 199,
-      selectedPostId: "post-f",
-      selectedOpinionId: null,
-      selectedNewsId: null,
-    };
-
-    rerender(
-      <MemoryRouter initialEntries={["/post/post-f"]}>
-        <AppRoutes
-          shellProps={createShellProps()}
-          routeContext={routeContext}
-          auth={createAuth()}
-        />
-      </MemoryRouter>
-    );
-
-    expect(screen.getByText("Foros view tab:inicio scroll:199 post:post-f no-opinion no-news")).toBeInTheDocument();
-
-    routeContext.routeInfo = {
-      sectionId: "Inicio",
-      routeKey: "home",
-      params: { postId: "post-home" },
-      detailOrigin: { originViewKey: "home", originSnapshot: { scrollTop: 110, selectedPostId: "post-home" } },
-    };
-    routeContext.postDetailOrigin = routeContext.routeInfo.detailOrigin;
-    routeContext.originViewState = { scrollTop: 110, selectedPostId: "post-home" };
-    routeContext.homeScopeValue = {
-      ...routeContext.homeScopeValue,
-      initialScrollTop: 110,
-      initialSelectedPostId: "post-home",
-    };
-
-    rerender(
+    render(
       <MemoryRouter initialEntries={["/post/post-home"]}>
         <AppRoutes
           shellProps={createShellProps()}
@@ -502,7 +381,8 @@ describe("AppRoutes", () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByTestId("home-view")).toHaveTextContent("post-home");
+    expect(screen.getByText(notFoundContent.title)).toBeInTheDocument();
   });
+
 
 });

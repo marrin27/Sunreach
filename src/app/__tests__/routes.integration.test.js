@@ -13,7 +13,6 @@ describe("routes integration", () => {
       notificaciones: "notificaciones",
       listas: "listas",
       perfil: "perfil",
-      postDetail: "postDetail",
     };
 
     const childRoutes = createAppShellChildRoutes(routeElements);
@@ -31,7 +30,6 @@ describe("routes integration", () => {
         "/foros/tab/:tab",
         "/historial/tab/:tab",
         "/notificaciones/tab/:tab",
-        "/news/:newsId",
       ]),
     );
   });

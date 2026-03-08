@@ -28,9 +28,6 @@ export const ROUTE_IDS = {
   LIST_DETAIL: "listDetail",
   HISTORIAL_TAB: "historialTab",
   NOTIFICACIONES_TAB: "notificacionesTab",
-  POST_DETAIL: "postDetail",
-  OPINION_DETAIL: "opinionDetail",
-  NEWS_DETAIL: "newsDetail",
 };
 
 export const SECTION_SCREEN_URL_STATE = {
@@ -285,30 +282,6 @@ export const ROUTE_REGISTRY = [
     elementKey: "listas",
     routeKeyResolver: () => "lists",
     builder: ({ listId }) => `/listas/${listId}`,
-  },
-  {
-    routeId: ROUTE_IDS.POST_DETAIL,
-    sectionId: ROUTE_SECTION_IDS.HOME,
-    pathPattern: "/post/:postId",
-    elementKey: "home",
-    routeKeyResolver: () => "home",
-    builder: ({ postId }) => `/post/${postId}`,
-  },
-  {
-    routeId: ROUTE_IDS.OPINION_DETAIL,
-    sectionId: ROUTE_SECTION_IDS.FOROS,
-    pathPattern: "/opinion/:opinionId",
-    elementKey: "foros",
-    routeKeyResolver: () => "foros",
-    builder: ({ opinionId }) => `/opinion/${opinionId}`,
-  },
-  {
-    routeId: ROUTE_IDS.NEWS_DETAIL,
-    sectionId: ROUTE_SECTION_IDS.FOROS,
-    pathPattern: "/news/:newsId",
-    elementKey: "foros",
-    routeKeyResolver: () => "foros",
-    builder: ({ newsId }) => `/news/${newsId}`,
   },
 ];
 
