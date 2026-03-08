@@ -40,7 +40,7 @@ export function useForosController({
   const navigate = useNavigate();
   const { onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } = useAppShell();
   const { showFeedback } = useFeedback();
-  const { registerInteractionHandlers } = usePostInteraction();
+  const { registerInteractionHandlers, closeFeedDetail } = usePostInteraction();
   const viewStateScope = useViewStateScope();
   const routeIdentity = viewStateScope?.routeKey ?? "foros";
 
@@ -287,6 +287,7 @@ export function useForosController({
     onPostRouteChange: handlePostRouteChange,
     onOpinionRouteChange: handleOpinionRouteChange,
     onNewsRouteChange: handleNewsRouteChange,
+    closeFeedDetail,
   });
 
   const handleRequestForumCommunication = useCallback(

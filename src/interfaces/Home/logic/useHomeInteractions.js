@@ -22,7 +22,7 @@ export default function useHomeInteractions({
 }) {
   const navigate = useNavigate();
   const location = useLocation();
-  const { closeFeedDetail } = usePostInteraction();
+  const { closeFeedDetail, openPostDetail } = usePostInteraction();
 
   const previousRouteEntityRef = useRef(null);
   const previousRoutePathRef = useRef(null);
@@ -85,11 +85,15 @@ export default function useHomeInteractions({
       const postId = post?.id ?? null;
       rememberHomeState();
       if (postId) {
-        navigate(buildPostPath(postId));
+        if (typeof openPostDetail === "function") {
+          openPostDetail(post, { conversationMode: "discursion" });
+        } else {
+          navigate(buildPostPath(postId));
+        }
       }
       openDiscussion(postId);
     },
-    [navigate, openDiscussion, rememberHomeState]
+    [navigate, openDiscussion, openPostDetail, rememberHomeState]
   );
 
   const handleClosePostDetail = useCallback(() => {
