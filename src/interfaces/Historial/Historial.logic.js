@@ -36,7 +36,7 @@ export function useHistorialController() {
   const [selectedPostId, setSelectedPostId] = useState(resolvedInitialSelectedPostId);
   const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
 
-  const { registerInteractionHandlers, closeFeedDetail, openPostDetail } = usePostInteraction();
+  const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = usePostInteraction();
   const limitedHistoryPosts = useMemo(() => historyPosts.slice(0, LIMITS.historyMaxPosts), []);
   const limitedHistoryPeople = useMemo(
     () => historyPeople.slice(0, LIMITS.historyMaxPeople),
@@ -209,13 +209,8 @@ export function useHistorialController() {
     }
 
     setSelectedPostId(post.id);
-    if (typeof openPostDetail === "function") {
-      openPostDetail(post);
-    } else {
-      navigate(buildPostPath(post.id));
-    }
     setDetailConversationMode("comentarios");
-  }, [navigate, openPostDetail]);
+  }, []);
 
   useEffect(() => {
     return registerInteractionHandlers({
@@ -232,8 +227,12 @@ export function useHistorialController() {
     }
 
     setSelectedPostId(post.id);
-    if (typeof openPostDetail === "function") {
-      openPostDetail(post, { conversationMode: "discursion" });
+    if (typeof openFeedDetail === "function") {
+      openFeedDetail({
+        entityType: "post",
+        entity: post,
+        options: { conversationMode: "discursion" },
+      });
     } else {
       navigate(buildPostPath(post.id));
     }
