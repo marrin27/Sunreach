@@ -172,13 +172,10 @@ export default function useListasController() {
   };
 
   const handleCloseSelectedPostDetail = useCallback(() => {
-    if (typeof closeFeedDetail === "function") {
-      closeFeedDetail({ fallbackPath: activeListId ? buildListPath(activeListId) : "/listas" });
-    }
-
+    closeFeedDetail?.();
     detailActions.closeDetail();
     rememberSnapshot({ selectedPostId: null });
-  }, [activeListId, closeFeedDetail, detailActions, rememberSnapshot]);
+  }, [closeFeedDetail, detailActions, rememberSnapshot]);
 
   const addNewsToListContextValue = {
     onBack: () => {

@@ -31,7 +31,6 @@ import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
 import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
-import { buildTrendPath } from "../../../app/navigation/core/navigationEngine";
 
 export const conversationTabs = [
   { id: "top", label: "Top" },
@@ -238,9 +237,7 @@ export default function useTrendDetailController({
 
   const handleClosePostDetail = () => {
     setInlineComposerVisible(true);
-    if (typeof closeFeedDetail === "function") {
-      closeFeedDetail({ fallbackPath: buildTrendPath(trendId) });
-    }
+    closeFeedDetail?.();
     closeDetail();
   };
 
