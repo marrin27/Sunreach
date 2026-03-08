@@ -1,51 +1,11 @@
 import {
-  buildForosTabPath,
-  buildHistorialTabPath,
-  buildListPath,
-  buildOpinionPath,
-  buildProfilePath,
-  buildTrendPath,
-} from "../../app/navigation/config/detailRoutes.config";
+  createFeedDetailRouter,
+  normalizeDetailOrigin,
+  resolveFeedClosePolicy,
+} from "../../app/navigation/core/feedDetailRouter";
 
 function asObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : {};
-}
-
-function normalizeOriginViewKey(value) {
-  if (typeof value !== "string") return "";
-  return value.trim();
-}
-
-export function normalizeDetailOrigin(detailOrigin, options = {}) {
-  const base = asObject(detailOrigin);
-  const normalizedOriginViewKey = normalizeOriginViewKey(
-    options.originViewKey ?? base.originViewKey
-  );
-
-  if (!normalizedOriginViewKey) {
-    return null;
-  }
-
-  const normalized = {
-    originViewKey: normalizedOriginViewKey,
-    originSnapshot: asObject(options.originSnapshot ?? base.originSnapshot),
-  };
-
-  const entityId = options.entityId ?? base.postId ?? base.opinionId ?? null;
-  if (entityId) {
-    if (options.entityType === "opinion" || base.opinionId) {
-      normalized.opinionId = entityId;
-    } else {
-      normalized.postId = entityId;
-    }
-  }
-
-  const mediaId = options.mediaId ?? base.mediaId ?? null;
-  if (mediaId) {
-    normalized.mediaId = mediaId;
-  }
-
-  return normalized;
 }
 
 function buildOriginDefaults({ activeSection, activeTrendId, activeProfileHandle, getViewState }) {
@@ -122,49 +82,7 @@ function buildOriginDefaults({ activeSection, activeTrendId, activeProfileHandle
 }
 
 export function resolveFeedReturnPath(detailOrigin, fallbackPath = "/home") {
-  const normalized = normalizeDetailOrigin(detailOrigin);
-  if (!normalized) return fallbackPath;
-
-  const { originViewKey, originSnapshot } = normalized;
-
-  if (originViewKey.startsWith("profile:")) {
-    const profileHandle = originViewKey.replace("profile:", "");
-    return buildProfilePath(profileHandle, originSnapshot?.activeTab ?? null);
-  }
-
-  if (originViewKey.startsWith("trend-")) {
-    return buildTrendPath(originViewKey.replace("trend-", ""));
-  }
-
-  if (originViewKey === "explore-search" || originViewKey === "explore") {
-    return "/explorar";
-  }
-
-  if (originViewKey === "history") {
-    return buildHistorialTabPath(originSnapshot?.activeTab ?? "posts");
-  }
-
-  if (originViewKey === "lists") {
-    if (originSnapshot?.activeListId) {
-      return buildListPath(originSnapshot.activeListId);
-    }
-    return "/listas";
-  }
-
-  if (originViewKey === "foros") {
-    if (originSnapshot?.selectedOpinionId) {
-      return buildOpinionPath(originSnapshot.selectedOpinionId);
-    }
-    if (originSnapshot?.selectedNewsId) {
-      return `/news/${originSnapshot.selectedNewsId}`;
-    }
-    if (originSnapshot?.activeForumId) {
-      return `/foros/${originSnapshot.activeForumId}`;
-    }
-    return buildForosTabPath(originSnapshot?.activeTab ?? "inicio");
-  }
-
-  return "/home";
+  return resolveFeedClosePolicy({ detailOrigin, fallbackPath });
 }
 
 export function createFeedNavigationContract({
@@ -173,14 +91,19 @@ export function createFeedNavigationContract({
   activeProfileHandle,
   getViewState,
   rememberViewState,
+  navigateToPath,
 } = {}) {
+  const router = createFeedDetailRouter({ navigateToPath, rememberViewState });
+
   const buildDetailOrigin = ({ entityType, entityId, mediaId = null, originViewKey, originSnapshot }) => {
     const defaults = buildOriginDefaults({ activeSection, activeTrendId, activeProfileHandle, getViewState });
     const snapshotBase = asObject(originSnapshot ?? defaults.originSnapshot);
     const selectionPatch =
       entityType === "opinion"
         ? { selectedOpinionId: entityId, selectedPostId: null, selectedNewsId: null }
-        : { selectedPostId: entityId };
+        : entityType === "news"
+          ? { selectedNewsId: entityId, selectedPostId: null, selectedOpinionId: null }
+          : { selectedPostId: entityId, selectedOpinionId: null, selectedNewsId: null };
 
     return normalizeDetailOrigin(
       {
@@ -195,29 +118,35 @@ export function createFeedNavigationContract({
     );
   };
 
-  const openFeedDetail = ({ entityType = "post", entity, options = {} } = {}) => {
-    const entityId = entity?.routeId ?? entity?.id ?? entity ?? null;
-    if (!entityId) return null;
+  const openFeedDetail = ({ entityType = "post", entity, entityId, options = {} } = {}) => {
+    const resolvedEntityId = entityId ?? entity?.routeId ?? entity?.id ?? entity ?? null;
+    if (!resolvedEntityId) return null;
 
     const mediaId = options?.mediaId ?? null;
     const detailOrigin = buildDetailOrigin({
       entityType,
-      entityId,
+      entityId: resolvedEntityId,
       mediaId,
       originViewKey: options?.originViewKey,
       originSnapshot: options?.originSnapshot,
     });
 
-    rememberViewState?.(detailOrigin.originViewKey, detailOrigin.originSnapshot);
-    return detailOrigin;
+    return router.openFeedDetail({
+      entityType,
+      entityId: resolvedEntityId,
+      mediaId,
+      origin: detailOrigin,
+    });
   };
 
   const openFeedMedia = ({ entityType = "post", entity, mediaId, options = {} } = {}) =>
     openFeedDetail({ entityType, entity, options: { ...options, mediaId } });
 
-  const closeFeedDetail = () => null;
+  const closeFeedDetail = ({ detailOrigin, fallbackPath = "/home" } = {}) =>
+    router.closeFeedDetail({ detailOrigin, fallbackPath });
 
-  const closeFeedMedia = () => null;
+  const closeFeedMedia = ({ detailOrigin, fallbackPath = "/home" } = {}) =>
+    router.closeFeedMedia({ detailOrigin, fallbackPath });
 
   return {
     openFeedDetail,
@@ -226,5 +155,7 @@ export function createFeedNavigationContract({
     closeFeedMedia,
   };
 }
+
+export { normalizeDetailOrigin };
 
 export default createFeedNavigationContract;
