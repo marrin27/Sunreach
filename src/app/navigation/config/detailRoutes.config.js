@@ -1,11 +1,11 @@
 /** Wrapper temporal de rutas de detalle basado en routeCatalog. */
-import { matchPath } from "react-router-dom";
 import {
   DETAIL_ROUTE_TYPES,
   resolveMockRouteId,
   ROUTE_CATALOG,
   ROUTE_IDS,
 } from "../core/routeCatalog";
+import { buildPath, parsePath } from "../core/navigationEngine";
 
 const sanitizeSegment = (value) => {
   if (value === null || value === undefined) return "";
@@ -55,14 +55,6 @@ export function buildFeedMediaViewerPath(pathname, mediaId) {
   return mediaSearch ? `/${normalizedPath}${mediaSearch}` : `/${normalizedPath}`;
 }
 
-function resolveFeedMediaViewerParam(search = "") {
-  if (!search) return null;
-  const normalizedSearch = search.startsWith("?") ? search : `?${search}`;
-  const searchParams = new URLSearchParams(normalizedSearch);
-  const mediaId = searchParams.get("media");
-  return sanitizeSegment(mediaId) || null;
-}
-
 export function buildOpinionPath(opinionId) {
   return routeById(ROUTE_IDS.OPINION_DETAIL).build({ opinionId });
 }
@@ -102,35 +94,32 @@ export function buildNotificacionesTabPath(tab) {
   return routeById(ROUTE_IDS.NOTIFICACIONES_TAB).build({ tab });
 }
 
-const DETAIL_MATCHERS = ROUTE_CATALOG
-  .filter((route) => route.detailType)
-  .sort((a, b) => b.priority - a.priority)
-  .map((route) => ({
-    type: route.detailType,
-    pattern: route.pattern,
-    paramsResolver: route.parse,
-  }));
+const DETAIL_TYPE_BY_ROUTE_ID = {
+  [ROUTE_IDS.POST_DETAIL]: DETAIL_ROUTE_TYPES.POST,
+  [ROUTE_IDS.OPINION_DETAIL]: DETAIL_ROUTE_TYPES.OPINION,
+  [ROUTE_IDS.NEWS_DETAIL]: DETAIL_ROUTE_TYPES.NEWS,
+  [ROUTE_IDS.FORUM_DETAIL]: DETAIL_ROUTE_TYPES.FORUM,
+  [ROUTE_IDS.LIST_DETAIL]: DETAIL_ROUTE_TYPES.LIST,
+  [ROUTE_IDS.PERFIL]: DETAIL_ROUTE_TYPES.PROFILE,
+  [ROUTE_IDS.PERFIL_TAB]: DETAIL_ROUTE_TYPES.PROFILE,
+  [ROUTE_IDS.PERFIL_LEGACY]: DETAIL_ROUTE_TYPES.PROFILE,
+  [ROUTE_IDS.TREND_DETAIL]: DETAIL_ROUTE_TYPES.TREND,
+  [ROUTE_IDS.FOROS_TAB]: DETAIL_ROUTE_TYPES.FOROS,
+  [ROUTE_IDS.HISTORIAL_TAB]: DETAIL_ROUTE_TYPES.HISTORIAL,
+  [ROUTE_IDS.NOTIFICACIONES_TAB]: DETAIL_ROUTE_TYPES.NOTIFICACIONES,
+};
 
-export function parseDetailRoute(pathname) {
-  const [rawPathname, rawSearch = ""] = String(pathname ?? "").split("?");
-  const normalizedPath = sanitizeSegment(rawPathname) ? `/${sanitizeSegment(rawPathname)}` : "/";
-  const normalizedSearch = rawSearch ? `?${rawSearch}` : "";
-  const mediaId = resolveFeedMediaViewerParam(rawSearch);
+export function parseDetailRoute(pathnameWithSearch) {
+  const parsed = parsePath(pathnameWithSearch);
+  if (!parsed) return null;
 
-  for (const matcher of DETAIL_MATCHERS) {
-    const match = matchPath(matcher.pattern, normalizedPath);
-    if (!match?.params) continue;
+  const type = DETAIL_TYPE_BY_ROUTE_ID[parsed.routeId];
+  if (!type) return null;
 
-    const resolvedParams = matcher.paramsResolver(match.params);
-    if (!resolvedParams) continue;
-
-    return {
-      type: matcher.type,
-      pattern: matcher.pattern,
-      params: mediaId ? { ...resolvedParams, mediaId } : resolvedParams,
-      path: `${normalizedPath}${normalizedSearch}`,
-    };
-  }
-
-  return null;
+  return {
+    type,
+    pattern: routeById(parsed.routeId)?.pattern,
+    params: parsed.params,
+    path: parsed.canonicalPath,
+  };
 }
