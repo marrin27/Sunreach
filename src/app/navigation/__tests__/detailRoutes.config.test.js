@@ -24,10 +24,10 @@ describe("detailRoutes.config media subroutes", () => {
     });
   });
 
-  it("no parsea rutas canónicas de feed y valida handles reales", () => {
-    expect(parseDetailRoute("/post/post-1")).toBeNull();
-    expect(parseDetailRoute("/opinion/opinion-1")).toBeNull();
-    expect(parseDetailRoute("/news/news-1")).toBeNull();
+  it("parsea rutas canónicas de feed y valida handles reales", () => {
+    expect(parseDetailRoute("/post/post-1")?.type).toBe("post");
+    expect(parseDetailRoute("/opinion/opinion-1")?.type).toBe("opinion");
+    expect(parseDetailRoute("/news/news-1")?.type).toBe("news");
     expect(parseDetailRoute("/@perfilinexistente")).toBeNull();
     expect(parseDetailRoute("/@tu_redaccion")?.type).toBe("profile");
   });

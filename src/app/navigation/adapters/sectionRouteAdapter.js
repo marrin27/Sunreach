@@ -47,6 +47,9 @@ function resolveSectionRouteKey(sectionId) {
 }
 
 const MATCH_PRIORITY_ROUTE_IDS = [
+  ROUTE_IDS.POST_DETAIL,
+  ROUTE_IDS.OPINION_DETAIL,
+  ROUTE_IDS.NEWS_DETAIL,
   ROUTE_IDS.TREND_DETAIL,
   ROUTE_IDS.FORUM_DETAIL,
   ROUTE_IDS.LIST_DETAIL,
@@ -75,6 +78,33 @@ const FALLBACK_SECTION_STATE = {
 };
 
 const DETAIL_ROUTE_CONFIG = {
+  [DETAIL_ROUTE_TYPES.POST]: {
+    sectionId: ROUTE_SECTION_IDS.HOME,
+    routeKey: ({ postId }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.POST_DETAIL].routeKeyResolver({ postId }),
+    params: ({ postId, mediaId = null }) => ({ postId, ...(mediaId ? { mediaId } : {}) }),
+    path: ({ postId, mediaId = null }) => {
+      const basePath = ROUTE_REGISTRY_BY_ID[ROUTE_IDS.POST_DETAIL].builder({ postId });
+      return mediaId ? `${basePath}?media=${encodeURIComponent(mediaId)}` : basePath;
+    },
+  },
+  [DETAIL_ROUTE_TYPES.OPINION]: {
+    sectionId: ROUTE_SECTION_IDS.HOME,
+    routeKey: ({ opinionId }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.OPINION_DETAIL].routeKeyResolver({ opinionId }),
+    params: ({ opinionId, mediaId = null }) => ({ opinionId, ...(mediaId ? { mediaId } : {}) }),
+    path: ({ opinionId, mediaId = null }) => {
+      const basePath = ROUTE_REGISTRY_BY_ID[ROUTE_IDS.OPINION_DETAIL].builder({ opinionId });
+      return mediaId ? `${basePath}?media=${encodeURIComponent(mediaId)}` : basePath;
+    },
+  },
+  [DETAIL_ROUTE_TYPES.NEWS]: {
+    sectionId: ROUTE_SECTION_IDS.HOME,
+    routeKey: ({ newsId }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.NEWS_DETAIL].routeKeyResolver({ newsId }),
+    params: ({ newsId, mediaId = null }) => ({ newsId, ...(mediaId ? { mediaId } : {}) }),
+    path: ({ newsId, mediaId = null }) => {
+      const basePath = ROUTE_REGISTRY_BY_ID[ROUTE_IDS.NEWS_DETAIL].builder({ newsId });
+      return mediaId ? `${basePath}?media=${encodeURIComponent(mediaId)}` : basePath;
+    },
+  },
   [DETAIL_ROUTE_TYPES.TREND]: {
     sectionId: ROUTE_SECTION_IDS.EXPLORAR,
     routeKey: ({ trendId }) => ROUTE_REGISTRY_BY_ID[ROUTE_IDS.TREND_DETAIL].routeKeyResolver({ trendId }),
