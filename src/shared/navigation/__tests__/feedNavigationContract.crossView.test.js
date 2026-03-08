@@ -29,26 +29,79 @@ describe("feedNavigationContract cross-view regression", () => {
   };
 
   it.each([
-    ["Home", "Inicio", null, "home"],
-    ["Foros", "Foros", null, "foros"],
-    ["Listas", "Listas", null, "lists"],
-    ["Perfil", "Perfil", "@tu_redaccion", "profile:@tu_redaccion"],
-  ])("%s: primer click abre detalle y preserva origin snapshot", (_label, section, handle, expectedOriginKey) => {
-    const { contract, navigateToPath, rememberViewState } = setup(section, handle);
+    ["Home", "Inicio", null, "home", "/post/post-1"],
+    ["Foros", "Foros", null, "foros", "/post/post-1"],
+    ["Listas", "Listas", null, "lists", "/post/post-1"],
+    ["Perfil", "Perfil", "@tu_redaccion", "profile:@tu_redaccion", "/post/post-1"],
+  ])(
+    "%s: primer click abre detalle canónico y preserva origin snapshot",
+    (_label, section, handle, expectedOriginKey, expectedPath) => {
+      const { contract, navigateToPath, rememberViewState } = setup(section, handle);
 
-    const detailOrigin = contract.openFeedDetail({
+      const detailOrigin = contract.openFeedDetail({
+        entityType: "post",
+        entity: { id: "post-1" },
+      });
+
+      expect(detailOrigin).toEqual(
+        expect.objectContaining({
+          originViewKey: expectedOriginKey,
+          postId: "post-1",
+        })
+      );
+      expect(rememberViewState).toHaveBeenCalledWith(
+        expectedOriginKey,
+        expect.objectContaining({ selectedPostId: "post-1" })
+      );
+      expect(navigateToPath).toHaveBeenCalledWith(
+        expectedPath,
+        expect.objectContaining({
+          state: expect.objectContaining({
+            detailOrigin: expect.objectContaining({ originViewKey: expectedOriginKey }),
+          }),
+        })
+      );
+    }
+  );
+
+  it("abre media de post sobre ruta canónica /post", () => {
+    const { contract, navigateToPath } = setup("Inicio");
+
+    contract.openFeedDetail({
       entityType: "post",
       entity: { id: "post-1" },
+      options: { mediaId: "media-main" },
     });
 
-    expect(detailOrigin).toEqual(
+    expect(navigateToPath).toHaveBeenCalledWith(
+      "/post/post-1?media=media-main",
       expect.objectContaining({
-        originViewKey: expectedOriginKey,
-        postId: "post-1",
+        state: expect.objectContaining({
+          detailOrigin: expect.objectContaining({
+            postId: "post-1",
+            mediaId: "media-main",
+          }),
+        }),
       })
     );
-    expect(navigateToPath).not.toHaveBeenCalled();
-    expect(rememberViewState).toHaveBeenCalledWith(expectedOriginKey, expect.objectContaining({ selectedPostId: "post-1" }));
+  });
+
+  it("resuelve rutas canónicas para opinion y news", () => {
+    const { contract, navigateToPath } = setup("Foros");
+
+    contract.openFeedDetail({ entityType: "opinion", entity: { id: "op-9" } });
+    contract.openFeedDetail({ entityType: "news", entity: { id: "news-7" } });
+
+    expect(navigateToPath).toHaveBeenNthCalledWith(
+      1,
+      "/opinion/op-9",
+      expect.objectContaining({ state: expect.any(Object) })
+    );
+    expect(navigateToPath).toHaveBeenNthCalledWith(
+      2,
+      "/news/news-7",
+      expect.objectContaining({ state: expect.any(Object) })
+    );
   });
 
   it.each([

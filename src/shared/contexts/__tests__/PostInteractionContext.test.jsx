@@ -129,4 +129,26 @@ describe("PostInteractionContext registerInteractionHandlers", () => {
     expect(handlerB).toHaveBeenCalledTimes(1);
     expect(handlerA).not.toHaveBeenCalled();
   });
+
+  it("no ejecuta navegación global cuando existe handler local activo", () => {
+    const openFeedDetail = jest.fn();
+    const localHandler = jest.fn();
+    let interactionApi = null;
+
+    render(
+      <PostInteractionProvider openFeedDetail={openFeedDetail}>
+        <InteractionBridge onReady={(api) => {
+          interactionApi = api;
+        }} />
+        <MockView label="A" onPostDetail={localHandler} />
+      </PostInteractionProvider>
+    );
+
+    act(() => {
+      interactionApi.openPostDetail({ id: "post-local-priority" });
+    });
+
+    expect(localHandler).toHaveBeenCalledTimes(1);
+    expect(openFeedDetail).not.toHaveBeenCalled();
+  });
 });
