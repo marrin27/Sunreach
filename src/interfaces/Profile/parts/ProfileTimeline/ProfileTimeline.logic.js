@@ -12,6 +12,7 @@ export default function useProfileTimelineLogic({
   activeTab,
   onTabChange,
   onRememberState,
+  onDetailVisibilityChange,
 }) {
   const {
     selectedId: selectedPostId,
@@ -78,6 +79,16 @@ export default function useProfileTimelineLogic({
       setSelectedOpinionId(null);
     }
   }, [activeTab, selectedOpinionId]);
+
+
+  const isDetailOpen = Boolean(
+    (activeTab === "posts" && selectedPost) ||
+      (activeTab === "opiniones" && selectedOpinion)
+  );
+
+  useEffect(() => {
+    onDetailVisibilityChange?.(isDetailOpen);
+  }, [isDetailOpen, onDetailVisibilityChange]);
 
   const handleSelectPost = useCallback(
     (post) => {

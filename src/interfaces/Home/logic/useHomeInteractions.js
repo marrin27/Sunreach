@@ -21,7 +21,7 @@ export default function useHomeInteractions({
   updatePostInCollection,
 }) {
   const location = useLocation();
-  const { closeFeedDetail, openFeedDetail } = usePostInteraction();
+  const { closeFeedDetail, openFeedDetail, registerInteractionHandlers } = usePostInteraction();
 
   const previousRouteEntityRef = useRef(null);
   const previousRoutePathRef = useRef(null);
@@ -105,6 +105,12 @@ export default function useHomeInteractions({
     closeDetail();
 
     if (!detailReturnSnapshot) {
+      requestAnimationFrame(() => {
+        const node = scrollContainerRef.current;
+        if (node) {
+          node.scrollTop = latestScrollTopRef.current ?? 0;
+        }
+      });
       return;
     }
 
@@ -131,6 +137,7 @@ export default function useHomeInteractions({
     latestScrollTopRef,
     location.pathname,
     location.search,
+    location.state,
     closeFeedDetail,
     scrollContainerRef,
   ]);
@@ -141,6 +148,19 @@ export default function useHomeInteractions({
     },
     [updatePostInCollection]
   );
+
+  useEffect(() => {
+    return registerInteractionHandlers?.({
+      openPostDetail: (post, options = {}) => {
+        if (!post?.id) return;
+        rememberHomeState();
+        setSelectedPostId(post.id);
+        if (options?.conversationMode === "discursion") {
+          openDiscussion(post.id);
+        }
+      },
+    });
+  }, [openDiscussion, registerInteractionHandlers, rememberHomeState, setSelectedPostId]);
 
   return {
     selectedPost,
