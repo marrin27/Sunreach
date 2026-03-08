@@ -17,7 +17,6 @@ import {
 } from "./state/appViewStateStore";
 import { useRouteStateBridge } from "./navigation/hooks/useRouteStateBridge";
 import { useShellProps } from "./composition/useShellProps";
-import { normalizeDetailOrigin } from "../shared/navigation/feedNavigationContract";
 import { createNavigationFacade } from "./navigation/facade/navigationFacade";
 
 export default function App() {
@@ -62,10 +61,6 @@ export default function App() {
     [navigate]
   );
 
-  const normalizedDetailOrigin = useMemo(
-    () => normalizeDetailOrigin(location.state?.detailOrigin ?? null),
-    [location.state]
-  );
 
   const navigationFacade = useMemo(
     () =>
@@ -85,7 +80,6 @@ export default function App() {
     setActiveTrendId,
     hydrateProfileRoute,
     resetProfileNavigation,
-    detailOrigin: normalizedDetailOrigin,
   });
 
   const handleOpenOwnProfile = useCallback(() => {

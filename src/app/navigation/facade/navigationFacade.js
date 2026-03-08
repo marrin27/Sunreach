@@ -8,7 +8,6 @@ import {
   getRouteStateFromPath,
   normalizeAppPath,
 } from "../core/navigationEngine";
-import { createFeedNavigationContract } from "../../../shared/navigation/feedNavigationContract";
 
 function resolveSectionInput(sectionInput) {
   const destinationId = resolveDestinationId(sectionInput);
@@ -19,7 +18,7 @@ function resolveSectionInput(sectionInput) {
   return sectionFromDestination(destinationId) ?? null;
 }
 
-export function createNavigationFacade({ navigateToPath, rememberViewState, getViewState } = {}) {
+export function createNavigationFacade({ navigateToPath } = {}) {
   const navigate = (path, options) => {
     if (!path || typeof navigateToPath !== "function") {
       return null;
@@ -75,22 +74,11 @@ export function createNavigationFacade({ navigateToPath, rememberViewState, getV
         ),
       };
     },
-    openFeed(payload = {}, context = {}) {
-      return createFeedNavigationContract({
-        activeSection: context.activeSection,
-        activeTrendId: context.activeTrendId,
-        activeProfileHandle: context.activeProfileHandle,
-        getViewState,
-        rememberViewState,
-        navigateToPath,
-      }).openFeedDetail(payload);
+    openFeed() {
+      return null;
     },
-    closeFeed(payload = {}) {
-      return createFeedNavigationContract({
-        getViewState,
-        rememberViewState,
-        navigateToPath,
-      }).closeFeedDetail(payload);
+    closeFeed({ fallbackPath = "/home" } = {}) {
+      return fallbackPath;
     },
   };
 }

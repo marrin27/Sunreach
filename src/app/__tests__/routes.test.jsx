@@ -310,7 +310,7 @@ describe("AppRoutes", () => {
     expect(screen.getByText("Notificaciones view menciones")).toBeInTheDocument();
   });
 
-  it("renderiza Home para rutas canónicas de opiniones", () => {
+  it("renderiza NotFound para rutas canónicas de opiniones desactivadas", () => {
     const routeContext = createRouteContext();
     routeContext.routeInfo = { sectionId: "Inicio", routeKey: "home", params: {} };
 
@@ -324,7 +324,7 @@ describe("AppRoutes", () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByTestId("home-view")).toBeInTheDocument();
+    expect(screen.getByText("Página no encontrada")).toBeInTheDocument();
   });
 
 
@@ -367,7 +367,7 @@ describe("AppRoutes", () => {
     expect(screen.getByText(/Foros view/)).toBeInTheDocument();
   });
 
-  it("renderiza Home en /post/:id con routing canónico de feeds", () => {
+  it("renderiza NotFound en /post/:id tras desactivar routing de feeds", () => {
     const routeContext = createRouteContext();
     routeContext.routeInfo = { sectionId: "Inicio", routeKey: "home", params: {} };
 
@@ -381,7 +381,7 @@ describe("AppRoutes", () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByTestId("home-view")).toBeInTheDocument();
+    expect(screen.getByText("Página no encontrada")).toBeInTheDocument();
   });
 
 
