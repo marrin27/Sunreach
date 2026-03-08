@@ -128,7 +128,7 @@ describe("sectionRouteAdapter", () => {
     expect(getPathFromSection(ROUTE_SECTION_IDS.LISTAS)).toBe("/listas");
   });
 
-  it("resuelve detalle de post con origen de navegación", () => {
+  it("mantiene el detalle de post en Home incluso con origen de navegación", () => {
     expect(
       getRouteStateFromPath("/post/post-1", {
         detailOrigin: {
@@ -137,49 +137,13 @@ describe("sectionRouteAdapter", () => {
         },
       })
     ).toEqual({
-      sectionId: ROUTE_SECTION_IDS.HISTORIAL,
-      routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.HISTORIAL],
-      params: { tab: "personas", postId: "post-1" },
+      sectionId: ROUTE_SECTION_IDS.HOME,
+      routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.HOME],
+      params: { postId: "post-1" },
       path: "/post/post-1",
       detailOrigin: {
         originViewKey: "history",
         originSnapshot: { activeTab: "personas", scrollTop: 320 },
-      },
-    });
-
-    expect(
-      getRouteStateFromPath("/post/post-2", {
-        detailOrigin: {
-          originViewKey: "foros",
-          originSnapshot: {
-            activeTab: "inicio",
-            scrollTop: 90,
-            activeForumId: "forum-9",
-            selectedOpinionId: "op-9",
-            selectedNewsId: "news-9",
-          },
-        },
-      })
-    ).toEqual({
-      sectionId: ROUTE_SECTION_IDS.FOROS,
-      routeKey: ROUTE_KEY_BY_SECTION[ROUTE_SECTION_IDS.FOROS],
-      params: {
-        tab: "inicio",
-        forumId: "forum-9",
-        opinionId: "op-9",
-        newsId: "news-9",
-        postId: "post-2",
-      },
-      path: "/post/post-2",
-      detailOrigin: {
-        originViewKey: "foros",
-        originSnapshot: {
-          activeTab: "inicio",
-          scrollTop: 90,
-          activeForumId: "forum-9",
-          selectedOpinionId: "op-9",
-          selectedNewsId: "news-9",
-        },
       },
     });
   });
