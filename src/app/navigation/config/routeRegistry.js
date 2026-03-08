@@ -10,29 +10,6 @@ const routeFromCatalog = (routeId) => ROUTE_CATALOG_BY_ID[routeId];
 
 export { ROUTE_IDS, ROUTE_SECTION_IDS };
 
-export const SECTION_SCREEN_URL_STATE = {
-  [ROUTE_SECTION_IDS.FOROS]: {
-    param: "tab",
-    defaultValue: "inicio",
-    pathPattern: routeFromCatalog(ROUTE_IDS.FOROS_TAB).pattern,
-  },
-  [ROUTE_SECTION_IDS.HISTORIAL]: {
-    param: "tab",
-    defaultValue: "posts",
-    pathPattern: routeFromCatalog(ROUTE_IDS.HISTORIAL_TAB).pattern,
-  },
-  [ROUTE_SECTION_IDS.NOTIFICACIONES]: {
-    param: "tab",
-    defaultValue: "todos",
-    pathPattern: routeFromCatalog(ROUTE_IDS.NOTIFICACIONES_TAB).pattern,
-  },
-  [ROUTE_SECTION_IDS.PERFIL]: {
-    param: "tab",
-    defaultValue: "posts",
-    pathPattern: routeFromCatalog(ROUTE_IDS.PERFIL_TAB).pattern,
-  },
-};
-
 export const ROUTE_REGISTRY = [
   {
     routeId: ROUTE_IDS.HOME,
