@@ -23,9 +23,6 @@ import useForosPostActions from "./useForosPostActions";
 import {
   buildForosTabPath,
   buildForumPath,
-  buildNewsPath,
-  buildOpinionPath,
-  buildPostPath,
 } from "../../../app/navigation/core/navigationEngine";
 
 export function useForosController({
@@ -40,7 +37,7 @@ export function useForosController({
   const navigate = useNavigate();
   const { onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } = useAppShell();
   const { showFeedback } = useFeedback();
-  const { registerInteractionHandlers, closeFeedDetail } = usePostInteraction();
+  const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = usePostInteraction();
   const viewStateScope = useViewStateScope();
   const routeIdentity = viewStateScope?.routeKey ?? "foros";
 
@@ -228,17 +225,6 @@ export function useForosController({
     [navigate]
   );
 
-  const handlePostRouteChange = useCallback((postId) => {
-    navigate(postId ? buildPostPath(postId) : "/foros");
-  }, [navigate]);
-
-  const handleOpinionRouteChange = useCallback((opinionId) => {
-    navigate(opinionId ? buildOpinionPath(opinionId) : "/foros");
-  }, [navigate]);
-
-  const handleNewsRouteChange = useCallback((newsId) => {
-    navigate(newsId ? buildNewsPath(newsId) : "/foros");
-  }, [navigate]);
 
   const {
     handleOpenForumDetail,
@@ -284,10 +270,8 @@ export function useForosController({
     rememberForosState,
     setSelectedNewsId,
     setSelectedOpinionId,
-    onPostRouteChange: handlePostRouteChange,
-    onOpinionRouteChange: handleOpinionRouteChange,
-    onNewsRouteChange: handleNewsRouteChange,
     closeFeedDetail,
+    openFeedDetail,
   });
 
   const handleRequestForumCommunication = useCallback(

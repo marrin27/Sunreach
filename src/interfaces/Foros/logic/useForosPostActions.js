@@ -11,22 +11,20 @@ export default function useForosPostActions({
   rememberForosState,
   setSelectedNewsId,
   setSelectedOpinionId,
-  onPostRouteChange,
-  onOpinionRouteChange,
-  onNewsRouteChange,
   closeFeedDetail,
+  openFeedDetail,
 }) {
   const handleSelectOpinion = useCallback(
     (opinion) => {
       if (!opinion) {
         return;
       }
-      onOpinionRouteChange?.(opinion.id);
+      openFeedDetail?.({ entityType: "opinion", entity: opinion });
       openOpinionDetail(opinion.id);
       setSelectedNewsId(null);
       rememberForosState({ selectedPostId: null, selectedOpinionId: opinion.id, selectedNewsId: null });
     },
-    [onOpinionRouteChange, openOpinionDetail, rememberForosState, setSelectedNewsId]
+    [openFeedDetail, openOpinionDetail, rememberForosState, setSelectedNewsId]
   );
 
   useEffect(
@@ -45,22 +43,18 @@ export default function useForosPostActions({
       if (!post?.id) {
         return;
       }
-      onPostRouteChange?.(post.id);
+      openFeedDetail?.({ entityType: "post", entity: post });
       openPostDetail(post.id);
       rememberForosState({ selectedPostId: post.id, selectedOpinionId: null, selectedNewsId: null });
     },
-    [onPostRouteChange, openPostDetail, rememberForosState]
+    [openFeedDetail, openPostDetail, rememberForosState]
   );
 
   const handleCloseHomeFeedPostDetail = useCallback(() => {
-    if (typeof closeFeedDetail === "function") {
-      closeFeedDetail({ fallbackPath: "/foros" });
-    } else {
-      onPostRouteChange?.(null);
-    }
+    closeFeedDetail?.();
     closePostDetail();
     rememberForosState({ selectedPostId: null });
-  }, [closeFeedDetail, closePostDetail, onPostRouteChange, rememberForosState]);
+  }, [closeFeedDetail, closePostDetail, rememberForosState]);
 
   useEffect(() => {
     if (activeForum || activeTab !== "inicio") {
@@ -85,19 +79,19 @@ export default function useForosPostActions({
       if (!newsItem) {
         return;
       }
-      onNewsRouteChange?.(newsItem.id);
+      openFeedDetail?.({ entityType: "news", entity: newsItem });
       setSelectedNewsId(newsItem.id);
       setSelectedOpinionId(null);
       rememberForosState({ selectedPostId: null, selectedNewsId: newsItem.id, selectedOpinionId: null });
     },
-    [onNewsRouteChange, rememberForosState, setSelectedNewsId, setSelectedOpinionId]
+    [openFeedDetail, rememberForosState, setSelectedNewsId, setSelectedOpinionId]
   );
 
   const handleCloseNewsDetail = useCallback(() => {
-    onNewsRouteChange?.(null);
+    closeFeedDetail?.();
     setSelectedNewsId(null);
     rememberForosState({ selectedNewsId: null });
-  }, [onNewsRouteChange, rememberForosState, setSelectedNewsId]);
+  }, [closeFeedDetail, rememberForosState, setSelectedNewsId]);
 
   return {
     handleSelectOpinion,

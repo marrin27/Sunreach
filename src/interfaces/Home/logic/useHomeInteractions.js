@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 
 import { FEED_ITEM_TYPE } from "../../../components/feeds";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
@@ -10,7 +10,7 @@ import {
   shouldRestoreFeedScroll,
 } from "../../../shared/hooks/feedRouteScrollPolicy";
 import { createPostComment } from "../data";
-import { buildPostPath, parseDetailRoute } from "../../../app/navigation/core/navigationEngine";
+import { parseDetailRoute } from "../../../app/navigation/core/navigationEngine";
 
 export default function useHomeInteractions({
   initialSelectedPostId,
@@ -20,7 +20,6 @@ export default function useHomeInteractions({
   scrollContainerRef,
   updatePostInCollection,
 }) {
-  const navigate = useNavigate();
   const location = useLocation();
   const { closeFeedDetail, openFeedDetail } = usePostInteraction();
 
@@ -85,19 +84,15 @@ export default function useHomeInteractions({
       const postId = post?.id ?? null;
       rememberHomeState();
       if (postId) {
-        if (typeof openFeedDetail === "function") {
-          openFeedDetail({
-            entityType: "post",
-            entity: post,
-            options: { conversationMode: "discursion" },
-          });
-        } else {
-          navigate(buildPostPath(postId));
-        }
+        openFeedDetail?.({
+          entityType: "post",
+          entity: post,
+          options: { conversationMode: "discursion" },
+        });
       }
       openDiscussion(postId);
     },
-    [navigate, openDiscussion, openFeedDetail, rememberHomeState]
+    [openDiscussion, openFeedDetail, rememberHomeState]
   );
 
   const handleClosePostDetail = useCallback(() => {
@@ -106,11 +101,7 @@ export default function useHomeInteractions({
     const detailReturnSnapshot = detailReturnSnapshotRef.current;
 
     const normalizedDetailOrigin = normalizeDetailOrigin(location.state?.detailOrigin ?? null);
-    if (typeof closeFeedDetail === "function") {
-      closeFeedDetail({ detailOrigin: normalizedDetailOrigin, fallbackPath: "/home" });
-    } else {
-      navigate("/home");
-    }
+    closeFeedDetail?.({ detailOrigin: normalizedDetailOrigin });
     closeDetail();
 
     if (!detailReturnSnapshot) {
@@ -141,7 +132,6 @@ export default function useHomeInteractions({
     location.pathname,
     location.search,
     closeFeedDetail,
-    navigate,
     scrollContainerRef,
   ]);
 

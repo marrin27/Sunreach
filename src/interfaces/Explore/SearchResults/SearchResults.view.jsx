@@ -279,9 +279,7 @@ export default function SearchResultsView() {
   };
 
   const handleClosePostDetail = () => {
-    if (typeof closeFeedDetail === "function") {
-      closeFeedDetail({ fallbackPath: "/explorar" });
-    }
+    closeFeedDetail?.();
     closeDetail();
   };
 

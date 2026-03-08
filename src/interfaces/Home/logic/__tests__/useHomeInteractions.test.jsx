@@ -131,7 +131,16 @@ describe("useHomeInteractions", () => {
       result.current.handleClosePostDetail();
     });
 
-    expect(mockNavigate).toHaveBeenLastCalledWith("/home");
+    expect(mockNavigate).not.toHaveBeenCalled();
     expect(scrollContainerRef.current.scrollTop).toBe(320);
   });
+
+  it("no usa navegación directa a rutas feed en el logic local", () => {
+    const fs = require("fs");
+    const path = require("path");
+    const source = fs.readFileSync(path.resolve(__dirname, "../useHomeInteractions.js"), "utf8");
+
+    expect(source).not.toMatch(/navigate\(buildPostPath\(/);
+  });
+
 });

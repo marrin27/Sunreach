@@ -11,10 +11,7 @@ import { usePostInteraction } from "../../shared/contexts/PostInteractionContext
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
 import { historyPeople, historyPosts } from "./Historial.data";
-import {
-  buildHistorialTabPath,
-  buildPostPath,
-} from "../../app/navigation/core/navigationEngine";
+import { buildHistorialTabPath } from "../../app/navigation/core/navigationEngine";
 
 export function useHistorialController() {
   const navigate = useNavigate();
@@ -227,15 +224,11 @@ export function useHistorialController() {
     }
 
     setSelectedPostId(post.id);
-    if (typeof openFeedDetail === "function") {
-      openFeedDetail({
-        entityType: "post",
-        entity: post,
-        options: { conversationMode: "discursion" },
-      });
-    } else {
-      navigate(buildPostPath(post.id));
-    }
+    openFeedDetail?.({
+      entityType: "post",
+      entity: post,
+      options: { conversationMode: "discursion" },
+    });
     setDetailConversationMode("discursion");
   };
 
@@ -257,11 +250,7 @@ export function useHistorialController() {
 
   const handleClosePostDetail = () => {
     setSelectedPostId(null);
-    if (typeof closeFeedDetail === "function") {
-      closeFeedDetail({ fallbackPath: buildHistorialTabPath(activeTab) });
-    } else {
-      navigate(buildHistorialTabPath(activeTab));
-    }
+    closeFeedDetail?.();
     setDetailConversationMode("comentarios");
   };
 
