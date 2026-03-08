@@ -36,7 +36,7 @@ export function useHistorialController() {
   const [selectedPostId, setSelectedPostId] = useState(resolvedInitialSelectedPostId);
   const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
 
-  const { registerInteractionHandlers } = usePostInteraction();
+  const { registerInteractionHandlers, closeFeedDetail, openPostDetail } = usePostInteraction();
   const limitedHistoryPosts = useMemo(() => historyPosts.slice(0, LIMITS.historyMaxPosts), []);
   const limitedHistoryPeople = useMemo(
     () => historyPeople.slice(0, LIMITS.historyMaxPeople),
@@ -209,9 +209,13 @@ export function useHistorialController() {
     }
 
     setSelectedPostId(post.id);
-    navigate(buildPostPath(post.id));
+    if (typeof openPostDetail === "function") {
+      openPostDetail(post);
+    } else {
+      navigate(buildPostPath(post.id));
+    }
     setDetailConversationMode("comentarios");
-  }, [navigate]);
+  }, [navigate, openPostDetail]);
 
   useEffect(() => {
     return registerInteractionHandlers({
@@ -228,7 +232,11 @@ export function useHistorialController() {
     }
 
     setSelectedPostId(post.id);
-    navigate(buildPostPath(post.id));
+    if (typeof openPostDetail === "function") {
+      openPostDetail(post, { conversationMode: "discursion" });
+    } else {
+      navigate(buildPostPath(post.id));
+    }
     setDetailConversationMode("discursion");
   };
 
@@ -250,7 +258,11 @@ export function useHistorialController() {
 
   const handleClosePostDetail = () => {
     setSelectedPostId(null);
-    navigate(buildHistorialTabPath(activeTab));
+    if (typeof closeFeedDetail === "function") {
+      closeFeedDetail({ fallbackPath: buildHistorialTabPath(activeTab) });
+    } else {
+      navigate(buildHistorialTabPath(activeTab));
+    }
     setDetailConversationMode("comentarios");
   };
 

@@ -14,6 +14,7 @@ export default function useForosPostActions({
   onPostRouteChange,
   onOpinionRouteChange,
   onNewsRouteChange,
+  closeFeedDetail,
 }) {
   const handleSelectOpinion = useCallback(
     (opinion) => {
@@ -52,10 +53,14 @@ export default function useForosPostActions({
   );
 
   const handleCloseHomeFeedPostDetail = useCallback(() => {
-    onPostRouteChange?.(null);
+    if (typeof closeFeedDetail === "function") {
+      closeFeedDetail({ fallbackPath: "/foros" });
+    } else {
+      onPostRouteChange?.(null);
+    }
     closePostDetail();
     rememberForosState({ selectedPostId: null });
-  }, [closePostDetail, onPostRouteChange, rememberForosState]);
+  }, [closeFeedDetail, closePostDetail, onPostRouteChange, rememberForosState]);
 
   useEffect(() => {
     if (activeForum || activeTab !== "inicio") {

@@ -78,10 +78,7 @@ export default function ListasPage() {
                           <PostDetailPanel
                             className={styles.postDetailPanel}
                             post={controller.derivedData.selectedPost}
-                            onBack={() => {
-                              controller.detailActions.closeDetail();
-                              controller.rememberSnapshot({ selectedPostId: null });
-                            }}
+                            onBack={controller.handleCloseSelectedPostDetail}
                             backButtonAriaLabel="Volver a la lista"
                             onEditPost={controller.listDetailContextValue.onEditPost}
                             visibilityRootRef={controller.refs.scrollContainerRef}
