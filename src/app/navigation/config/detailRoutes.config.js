@@ -1,27 +1,33 @@
-/** Helpers para construir y parsear rutas de detalle (post, perfil, foro, lista, trend). */
+/** Wrapper temporal de rutas de detalle basado en routeCatalog. */
 import { matchPath } from "react-router-dom";
-import { hasProfileHandle, normalizeProfileHandle } from "../../../shared/data/profiles";
+import {
+  DETAIL_ROUTE_TYPES,
+  resolveMockRouteId,
+  ROUTE_CATALOG,
+  ROUTE_IDS,
+} from "../core/routeCatalog";
 
 const sanitizeSegment = (value) => {
   if (value === null || value === undefined) return "";
   return String(value).trim().replace(/^\/+|\/+$/g, "");
 };
 
-export const DETAIL_ROUTE_PATTERNS = {
-  POST: "/post/:postId",
-  OPINION: "/opinion/:opinionId",
-  NEWS: "/news/:newsId",
-  FORUM: "/foros/:forumId",
-  LIST: "/listas/:listId",
-  PROFILE: "/:handle",
-  PROFILE_TAB: "/:handle/tab/:tab",
-  PROFILE_LEGACY: "/perfil/:handle/:tab?",
-  TREND: "/explorar/trend/:trendId",
-  FOROS_TAB: "/foros/tab/:tab",
-  HISTORIAL_TAB: "/historial/tab/:tab",
-  NOTIFICACIONES_TAB: "/notificaciones/tab/:tab",
-};
+const routeById = (routeId) => ROUTE_CATALOG.find((route) => route.id === routeId);
 
+export const DETAIL_ROUTE_PATTERNS = {
+  POST: routeById(ROUTE_IDS.POST_DETAIL).pattern,
+  OPINION: routeById(ROUTE_IDS.OPINION_DETAIL).pattern,
+  NEWS: routeById(ROUTE_IDS.NEWS_DETAIL).pattern,
+  FORUM: routeById(ROUTE_IDS.FORUM_DETAIL).pattern,
+  LIST: routeById(ROUTE_IDS.LIST_DETAIL).pattern,
+  PROFILE: routeById(ROUTE_IDS.PERFIL).pattern,
+  PROFILE_TAB: routeById(ROUTE_IDS.PERFIL_TAB).pattern,
+  PROFILE_LEGACY: routeById(ROUTE_IDS.PERFIL_LEGACY).pattern,
+  TREND: routeById(ROUTE_IDS.TREND_DETAIL).pattern,
+  FOROS_TAB: routeById(ROUTE_IDS.FOROS_TAB).pattern,
+  HISTORIAL_TAB: routeById(ROUTE_IDS.HISTORIAL_TAB).pattern,
+  NOTIFICACIONES_TAB: routeById(ROUTE_IDS.NOTIFICACIONES_TAB).pattern,
+};
 
 export const SECTION_TAB_ROUTE_PATTERNS = {
   FOROS: DETAIL_ROUTE_PATTERNS.FOROS_TAB,
@@ -29,28 +35,11 @@ export const SECTION_TAB_ROUTE_PATTERNS = {
   NOTIFICACIONES: DETAIL_ROUTE_PATTERNS.NOTIFICACIONES_TAB,
   PERFIL: DETAIL_ROUTE_PATTERNS.PROFILE_TAB,
 };
-export const DETAIL_ROUTE_TYPES = {
-  POST: "post",
-  OPINION: "opinion",
-  NEWS: "news",
-  FORUM: "forum",
-  LIST: "list",
-  PROFILE: "profile",
-  TREND: "trend",
-  FOROS: "foros",
-  HISTORIAL: "historial",
-  NOTIFICACIONES: "notificaciones",
-};
 
-export function resolveMockRouteId(rawId, fallback = null) {
-  const normalized = sanitizeSegment(rawId);
-  if (!normalized) return fallback;
-  const [baseId] = normalized.split("--");
-  return sanitizeSegment(baseId || normalized) || fallback;
-}
+export { DETAIL_ROUTE_TYPES, resolveMockRouteId };
 
 export function buildPostPath(postId) {
-  return `/post/${sanitizeSegment(postId)}`;
+  return routeById(ROUTE_IDS.POST_DETAIL).build({ postId });
 }
 
 export function buildFeedMediaViewerSearch(mediaId) {
@@ -66,7 +55,6 @@ export function buildFeedMediaViewerPath(pathname, mediaId) {
   return mediaSearch ? `/${normalizedPath}${mediaSearch}` : `/${normalizedPath}`;
 }
 
-
 function resolveFeedMediaViewerParam(search = "") {
   if (!search) return null;
   const normalizedSearch = search.startsWith("?") ? search : `?${search}`;
@@ -76,142 +64,52 @@ function resolveFeedMediaViewerParam(search = "") {
 }
 
 export function buildOpinionPath(opinionId) {
-  return `/opinion/${sanitizeSegment(opinionId)}`;
+  return routeById(ROUTE_IDS.OPINION_DETAIL).build({ opinionId });
 }
 
 export function buildNewsPath(newsId) {
-  return `/news/${sanitizeSegment(newsId)}`;
+  return routeById(ROUTE_IDS.NEWS_DETAIL).build({ newsId });
 }
 
 export function buildForumPath(forumId) {
-  return `/foros/${sanitizeSegment(forumId)}`;
+  return routeById(ROUTE_IDS.FORUM_DETAIL).build({ forumId });
 }
 
 export function buildListPath(listId) {
-  return `/listas/${sanitizeSegment(listId)}`;
+  return routeById(ROUTE_IDS.LIST_DETAIL).build({ listId });
 }
 
 export function buildProfilePath(handle, tab = null) {
-  const normalizedHandle = sanitizeSegment(handle);
-  const normalizedTab = sanitizeSegment(tab);
-  const handleWithPrefix = normalizedHandle.startsWith("@")
-    ? normalizedHandle
-    : `@${normalizedHandle}`;
-  return normalizedTab
-    ? `/${handleWithPrefix}/tab/${normalizedTab}`
-    : `/${handleWithPrefix}`;
+  if (tab) {
+    return routeById(ROUTE_IDS.PERFIL_TAB).build({ handle, tab });
+  }
+  return routeById(ROUTE_IDS.PERFIL).build({ handle });
 }
 
 export function buildTrendPath(trendId) {
-  return `/explorar/trend/${sanitizeSegment(trendId)}`;
+  return routeById(ROUTE_IDS.TREND_DETAIL).build({ trendId });
 }
 
 export function buildForosTabPath(tab) {
-  return `/foros/tab/${sanitizeSegment(tab)}`;
+  return routeById(ROUTE_IDS.FOROS_TAB).build({ tab });
 }
 
 export function buildHistorialTabPath(tab) {
-  return `/historial/tab/${sanitizeSegment(tab)}`;
+  return routeById(ROUTE_IDS.HISTORIAL_TAB).build({ tab });
 }
 
 export function buildNotificacionesTabPath(tab) {
-  return `/notificaciones/tab/${sanitizeSegment(tab)}`;
+  return routeById(ROUTE_IDS.NOTIFICACIONES_TAB).build({ tab });
 }
 
-const DETAIL_MATCHERS = [
-  {
-    type: DETAIL_ROUTE_TYPES.POST,
-    pattern: DETAIL_ROUTE_PATTERNS.POST,
-    paramsResolver: (params) => ({ postId: resolveMockRouteId(params.postId) }),
-  },
-  {
-    type: DETAIL_ROUTE_TYPES.OPINION,
-    pattern: DETAIL_ROUTE_PATTERNS.OPINION,
-    paramsResolver: (params) => ({ opinionId: resolveMockRouteId(params.opinionId) }),
-  },
-  {
-    type: DETAIL_ROUTE_TYPES.NEWS,
-    pattern: DETAIL_ROUTE_PATTERNS.NEWS,
-    paramsResolver: (params) => ({ newsId: resolveMockRouteId(params.newsId) }),
-  },
-  {
-    type: DETAIL_ROUTE_TYPES.FOROS,
-    pattern: DETAIL_ROUTE_PATTERNS.FOROS_TAB,
-    paramsResolver: (params) => ({ tab: resolveMockRouteId(params.tab) }),
-  },
-  {
-    type: DETAIL_ROUTE_TYPES.HISTORIAL,
-    pattern: DETAIL_ROUTE_PATTERNS.HISTORIAL_TAB,
-    paramsResolver: (params) => ({ tab: resolveMockRouteId(params.tab) }),
-  },
-  {
-    type: DETAIL_ROUTE_TYPES.NOTIFICACIONES,
-    pattern: DETAIL_ROUTE_PATTERNS.NOTIFICACIONES_TAB,
-    paramsResolver: (params) => ({ tab: resolveMockRouteId(params.tab) }),
-  },
-  {
-    type: DETAIL_ROUTE_TYPES.FORUM,
-    pattern: DETAIL_ROUTE_PATTERNS.FORUM,
-    paramsResolver: (params) => ({ forumId: resolveMockRouteId(params.forumId) }),
-  },
-  {
-    type: DETAIL_ROUTE_TYPES.LIST,
-    pattern: DETAIL_ROUTE_PATTERNS.LIST,
-    paramsResolver: (params) => ({ listId: resolveMockRouteId(params.listId) }),
-  },
-  {
-    type: DETAIL_ROUTE_TYPES.PROFILE,
-    pattern: DETAIL_ROUTE_PATTERNS.PROFILE_TAB,
-    paramsResolver: (params) => {
-      const handle = resolveMockRouteId(params.handle);
-      const normalizedHandle = normalizeProfileHandle(handle);
-      if (!normalizedHandle || !hasProfileHandle(normalizedHandle)) {
-        return null;
-      }
-
-      return {
-        handle: normalizedHandle,
-        tab: resolveMockRouteId(params.tab),
-      };
-    },
-  },
-  {
-    type: DETAIL_ROUTE_TYPES.PROFILE,
-    pattern: DETAIL_ROUTE_PATTERNS.PROFILE,
-    paramsResolver: (params) => {
-      const handle = resolveMockRouteId(params.handle);
-      const normalizedHandle = normalizeProfileHandle(handle);
-      if (!normalizedHandle || !hasProfileHandle(normalizedHandle)) {
-        return null;
-      }
-
-      return {
-        handle: normalizedHandle,
-        tab: null,
-      };
-    },
-  },
-  {
-    type: DETAIL_ROUTE_TYPES.PROFILE,
-    pattern: DETAIL_ROUTE_PATTERNS.PROFILE_LEGACY,
-    paramsResolver: (params) => {
-      const normalizedHandle = normalizeProfileHandle(resolveMockRouteId(params.handle));
-      if (!normalizedHandle || !hasProfileHandle(normalizedHandle)) {
-        return null;
-      }
-
-      return {
-        handle: normalizedHandle,
-        tab: resolveMockRouteId(params.tab),
-      };
-    },
-  },
-  {
-    type: DETAIL_ROUTE_TYPES.TREND,
-    pattern: DETAIL_ROUTE_PATTERNS.TREND,
-    paramsResolver: (params) => ({ trendId: resolveMockRouteId(params.trendId) }),
-  },
-];
+const DETAIL_MATCHERS = ROUTE_CATALOG
+  .filter((route) => route.detailType)
+  .sort((a, b) => b.priority - a.priority)
+  .map((route) => ({
+    type: route.detailType,
+    pattern: route.pattern,
+    paramsResolver: route.parse,
+  }));
 
 export function parseDetailRoute(pathname) {
   const [rawPathname, rawSearch = ""] = String(pathname ?? "").split("?");
