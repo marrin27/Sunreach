@@ -88,7 +88,7 @@ export default function SearchResultsView() {
     openDiscussion,
     closeDetail,
   } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedPostId });
-  const { registerInteractionHandlers } = usePostInteraction();
+  const { registerInteractionHandlers, closeFeedDetail } = usePostInteraction();
 
   const { rememberState: rememberSearchHook, didRememberRef, latestScrollTopRef } = useScrollRestore({
     scrollContainerRef: resultsScrollRef,
@@ -279,6 +279,9 @@ export default function SearchResultsView() {
   };
 
   const handleClosePostDetail = () => {
+    if (typeof closeFeedDetail === "function") {
+      closeFeedDetail({ fallbackPath: "/explorar" });
+    }
     closeDetail();
   };
 

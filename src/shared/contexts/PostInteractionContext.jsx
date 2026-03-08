@@ -58,18 +58,15 @@ export function PostInteractionProvider({
     (post, options = {}) => {
       const activeHandlers = resolveLatestHandlers();
 
+      if (typeof openPostDetail === "function") {
+        openPostDetail(post, options);
+      } else if (typeof openFeedDetail === "function") {
+        openFeedDetail({ entityType: "post", entity: post, options });
+      }
+
       if (typeof activeHandlers.openPostDetail === "function") {
         activeHandlers.openPostDetail(post, options);
         return;
-      }
-
-      if (typeof openPostDetail === "function") {
-        openPostDetail(post, options);
-        return;
-      }
-
-      if (typeof openFeedDetail === "function") {
-        openFeedDetail({ entityType: "post", entity: post, options });
       }
     },
     [openFeedDetail, openPostDetail, resolveLatestHandlers]
@@ -79,18 +76,15 @@ export function PostInteractionProvider({
     (opinion, options = {}) => {
       const activeHandlers = resolveLatestHandlers();
 
+      if (typeof openOpinionDetail === "function") {
+        openOpinionDetail(opinion, options);
+      } else if (typeof openFeedDetail === "function") {
+        openFeedDetail({ entityType: "opinion", entity: opinion, options });
+      }
+
       if (typeof activeHandlers.openOpinionDetail === "function") {
         activeHandlers.openOpinionDetail(opinion, options);
         return;
-      }
-
-      if (typeof openOpinionDetail === "function") {
-        openOpinionDetail(opinion, options);
-        return;
-      }
-
-      if (typeof openFeedDetail === "function") {
-        openFeedDetail({ entityType: "opinion", entity: opinion, options });
       }
     },
     [openFeedDetail, openOpinionDetail, resolveLatestHandlers]

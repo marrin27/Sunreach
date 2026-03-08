@@ -36,7 +36,7 @@ export default function useListasController() {
 
   const { lists, createList, updateList, removeList } = useUserLists();
   const { showFeedback } = useFeedback();
-  const { registerInteractionHandlers } = usePostInteraction();
+  const { registerInteractionHandlers, closeFeedDetail } = usePostInteraction();
 
   const [activeListId, setActiveListId] = useState(resolvedInitialActiveListId);
   const {
@@ -171,6 +171,15 @@ export default function useListasController() {
     openMenuListId,
   };
 
+  const handleCloseSelectedPostDetail = useCallback(() => {
+    if (typeof closeFeedDetail === "function") {
+      closeFeedDetail({ fallbackPath: activeListId ? buildListPath(activeListId) : "/listas" });
+    }
+
+    detailActions.closeDetail();
+    rememberSnapshot({ selectedPostId: null });
+  }, [activeListId, closeFeedDetail, detailActions, rememberSnapshot]);
+
   const addNewsToListContextValue = {
     onBack: () => {
       detailActions.setLocalAddingNewsForList(null);
@@ -221,5 +230,6 @@ export default function useListasController() {
     rememberSnapshot,
     listDetailContextValue,
     addNewsToListContextValue,
+    handleCloseSelectedPostDetail,
   };
 }
