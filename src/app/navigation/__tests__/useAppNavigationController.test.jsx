@@ -6,14 +6,11 @@ const baseDeps = () => ({
   setActiveTrendId: jest.fn(),
   rememberViewState: jest.fn(),
   resetProfileNavigation: jest.fn(),
-  navigateToPath: jest.fn(),
-  getPathFromSection: jest.fn((section, params) =>
-    params?.trendId ? `/explorar/${params.trendId}` : `/${section.toLowerCase()}`
-  ),
+  navigationFacade: {
+    goToSection: jest.fn((section) => ({ sectionId: section, path: `/${String(section).toLowerCase()}` })),
+    openTrend: jest.fn(),
+  },
   handleOpenOwnProfile: jest.fn(),
-  resolveDestinationId: jest.fn((value) => value),
-  sectionFromDestination: jest.fn((value) => value),
-  navigationDestinations: { MAS: "MAS" },
   defaultForosState: { activeTab: "inicio" },
   normalizeProfileHandle: jest.fn((value) => value),
   activeProfileHandle: "ana",
@@ -30,7 +27,7 @@ const baseDeps = () => ({
 describe("useAppNavigationController", () => {
   it("navega a perfil propio desde sidebar", () => {
     const deps = baseDeps();
-    deps.sectionFromDestination = jest.fn(() => "Perfil");
+    deps.navigationFacade.goToSection = jest.fn(() => ({ sectionId: "Perfil", path: "/@yo" }));
     const { result } = renderHook(() => useAppNavigationController(deps));
 
     act(() => {
@@ -38,7 +35,7 @@ describe("useAppNavigationController", () => {
     });
 
     expect(deps.handleOpenOwnProfile).toHaveBeenCalled();
-    expect(deps.navigateToPath).not.toHaveBeenCalled();
+    expect(deps.navigationFacade.goToSection).toHaveBeenCalled();
   });
 
   it("abre y cierra trend en explorar", () => {
