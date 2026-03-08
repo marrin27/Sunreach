@@ -11,7 +11,7 @@ import useSeenNotifications from "../hooks/useSeenNotifications";
 import useNotificacionesDerivedData from "./useNotificacionesDerivedData";
 import useNotificacionesDetailActions from "./useNotificacionesDetailActions";
 import useNotificacionesNavigation from "./useNotificacionesNavigation";
-import { buildNotificacionesTabPath } from "../../../app/navigation/config/detailRoutes.config";
+import { buildNotificacionesTabPath } from "../../../app/navigation/core/navigationEngine";
 
 export default function useNotificacionesController() {
   const navigate = useNavigate();

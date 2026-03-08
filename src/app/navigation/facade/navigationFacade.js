@@ -7,7 +7,7 @@ import {
   getPathFromSection,
   getRouteStateFromPath,
   normalizeAppPath,
-} from "../adapters/sectionRouteAdapter";
+} from "../core/navigationEngine";
 import { createFeedNavigationContract } from "../../../shared/navigation/feedNavigationContract";
 
 function resolveSectionInput(sectionInput) {

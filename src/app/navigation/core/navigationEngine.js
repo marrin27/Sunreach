@@ -2,6 +2,7 @@ import { matchPath } from "react-router-dom";
 import { normalizeDetailOrigin } from "../../../shared/navigation/feedNavigationContract";
 import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../../shared/data/profiles";
 import {
+  DETAIL_ROUTE_TYPES,
   ROUTE_CATALOG,
   ROUTE_CATALOG_BY_ID,
   ROUTE_IDS,
@@ -53,10 +54,16 @@ function sanitizeSegment(value) {
   return String(value).trim().replace(/^\/+|\/+$/g, "");
 }
 
-function normalizePath(pathnameWithSearch) {
+export function normalizeAppPath(pathnameWithSearch) {
   const { path, search } = splitPathAndSearch(pathnameWithSearch);
   const normalizedPath = path === "/" ? "/home" : path;
-  return { pathname: normalizedPath, search };
+  return `${normalizedPath}${search}`;
+}
+
+function normalizePath(pathnameWithSearch) {
+  const [pathname = "/home", ...searchParts] = normalizeAppPath(pathnameWithSearch).split("?");
+  const search = searchParts.length ? `?${searchParts.join("?")}` : "";
+  return { pathname, search };
 }
 
 function getMediaIdFromSearch(search = "") {
@@ -111,6 +118,63 @@ export function buildPath(routeId, params = {}) {
   return `${path}${search}`;
 }
 
+export function buildPostPath(postId) {
+  return buildPath(ROUTE_IDS.POST_DETAIL, { postId });
+}
+
+export function buildOpinionPath(opinionId) {
+  return buildPath(ROUTE_IDS.OPINION_DETAIL, { opinionId });
+}
+
+export function buildNewsPath(newsId) {
+  return buildPath(ROUTE_IDS.NEWS_DETAIL, { newsId });
+}
+
+export function buildForumPath(forumId) {
+  return buildPath(ROUTE_IDS.FORUM_DETAIL, { forumId });
+}
+
+export function buildListPath(listId) {
+  return buildPath(ROUTE_IDS.LIST_DETAIL, { listId });
+}
+
+export function buildProfilePath(handle, tab = null) {
+  if (tab) {
+    return buildPath(ROUTE_IDS.PERFIL_TAB, { handle, tab });
+  }
+
+  return buildPath(ROUTE_IDS.PERFIL, { handle });
+}
+
+export function buildTrendPath(trendId) {
+  return buildPath(ROUTE_IDS.TREND_DETAIL, { trendId });
+}
+
+export function buildForosTabPath(tab) {
+  return buildPath(ROUTE_IDS.FOROS_TAB, { tab });
+}
+
+export function buildHistorialTabPath(tab) {
+  return buildPath(ROUTE_IDS.HISTORIAL_TAB, { tab });
+}
+
+export function buildNotificacionesTabPath(tab) {
+  return buildPath(ROUTE_IDS.NOTIFICACIONES_TAB, { tab });
+}
+
+export function buildFeedMediaViewerSearch(mediaId) {
+  const normalizedMediaId = sanitizeSegment(mediaId);
+  if (!normalizedMediaId) return "";
+  return `?media=${encodeURIComponent(normalizedMediaId)}`;
+}
+
+export function buildFeedMediaViewerPath(pathname, mediaId) {
+  const normalizedPath = sanitizeSegment(pathname);
+  if (!normalizedPath) return "/";
+  const mediaSearch = buildFeedMediaViewerSearch(mediaId);
+  return mediaSearch ? `/${normalizedPath}${mediaSearch}` : `/${normalizedPath}`;
+}
+
 export function parsePath(pathnameWithSearch) {
   const { pathname, search } = normalizePath(pathnameWithSearch);
 
@@ -140,6 +204,36 @@ export function parsePath(pathnameWithSearch) {
   return null;
 }
 
+const DETAIL_TYPE_BY_ROUTE_ID = {
+  [ROUTE_IDS.POST_DETAIL]: DETAIL_ROUTE_TYPES.POST,
+  [ROUTE_IDS.OPINION_DETAIL]: DETAIL_ROUTE_TYPES.OPINION,
+  [ROUTE_IDS.NEWS_DETAIL]: DETAIL_ROUTE_TYPES.NEWS,
+  [ROUTE_IDS.FORUM_DETAIL]: DETAIL_ROUTE_TYPES.FORUM,
+  [ROUTE_IDS.LIST_DETAIL]: DETAIL_ROUTE_TYPES.LIST,
+  [ROUTE_IDS.PERFIL]: DETAIL_ROUTE_TYPES.PROFILE,
+  [ROUTE_IDS.PERFIL_TAB]: DETAIL_ROUTE_TYPES.PROFILE,
+  [ROUTE_IDS.PERFIL_LEGACY]: DETAIL_ROUTE_TYPES.PROFILE,
+  [ROUTE_IDS.TREND_DETAIL]: DETAIL_ROUTE_TYPES.TREND,
+  [ROUTE_IDS.FOROS_TAB]: DETAIL_ROUTE_TYPES.FOROS,
+  [ROUTE_IDS.HISTORIAL_TAB]: DETAIL_ROUTE_TYPES.HISTORIAL,
+  [ROUTE_IDS.NOTIFICACIONES_TAB]: DETAIL_ROUTE_TYPES.NOTIFICACIONES,
+};
+
+export function parseDetailRoute(pathnameWithSearch) {
+  const parsed = parsePath(pathnameWithSearch);
+  if (!parsed) return null;
+
+  const type = DETAIL_TYPE_BY_ROUTE_ID[parsed.routeId];
+  if (!type) return null;
+
+  return {
+    type,
+    pattern: ROUTE_CATALOG_BY_ID[parsed.routeId]?.pattern,
+    params: parsed.params,
+    path: parsed.canonicalPath,
+  };
+}
+
 export function resolveRouteState(pathnameWithSearch, context = {}) {
   const parsed = parsePath(pathnameWithSearch);
   const detailOrigin = normalizeDetailOrigin(context?.detailOrigin ?? null);
@@ -166,6 +260,57 @@ export function resolveRouteState(pathnameWithSearch, context = {}) {
     path: parsed.canonicalPath,
     ...(ROUTE_CATALOG_BY_ID[parsed.routeId]?.detailType ? { detailOrigin } : {}),
   };
+}
+
+export function getSectionFromPath(pathname) {
+  return parsePath(normalizeAppPath(pathname))?.sectionId ?? ROUTE_SECTION_IDS.HOME;
+}
+
+export function getRouteStateFromPath(pathname, options = {}) {
+  const state = resolveRouteState(normalizeAppPath(pathname), {
+    detailOrigin: options?.detailOrigin,
+  });
+
+  if (!state) return null;
+
+  const { routeId: _routeId, ...legacyState } = state;
+  return legacyState;
+}
+
+export function getPathFromSection(sectionId, options = {}) {
+  if (sectionId === ROUTE_SECTION_IDS.PERFIL) {
+    const profileHandle = normalizeProfileHandle(options.profileHandle, CURRENT_PROFILE_HANDLE);
+    if (options.profileTab) {
+      return buildPath(ROUTE_IDS.PERFIL_TAB, {
+        handle: profileHandle,
+        tab: options.profileTab,
+      });
+    }
+
+    return buildPath(ROUTE_IDS.PERFIL, { handle: profileHandle });
+  }
+
+  if (sectionId === ROUTE_SECTION_IDS.FOROS && options.tab) {
+    return buildPath(ROUTE_IDS.FOROS_TAB, { tab: options.tab });
+  }
+
+  if (sectionId === ROUTE_SECTION_IDS.HISTORIAL && options.tab) {
+    return buildPath(ROUTE_IDS.HISTORIAL_TAB, { tab: options.tab });
+  }
+
+  if (sectionId === ROUTE_SECTION_IDS.NOTIFICACIONES && options.tab) {
+    return buildPath(ROUTE_IDS.NOTIFICACIONES_TAB, { tab: options.tab });
+  }
+
+  if (sectionId === ROUTE_SECTION_IDS.EXPLORAR && options.trendId) {
+    return buildPath(ROUTE_IDS.TREND_DETAIL, { trendId: options.trendId });
+  }
+
+  if (sectionId === ROUTE_SECTION_IDS.LISTAS && options.listId) {
+    return buildPath(ROUTE_IDS.LIST_DETAIL, { listId: options.listId });
+  }
+
+  return getSectionRootPath(sectionId);
 }
 
 export function getSectionRootPath(sectionId) {

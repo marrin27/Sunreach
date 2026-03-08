@@ -14,7 +14,7 @@ import { historyPeople, historyPosts } from "./Historial.data";
 import {
   buildHistorialTabPath,
   buildPostPath,
-} from "../../app/navigation/config/detailRoutes.config";
+} from "../../app/navigation/core/navigationEngine";
 
 export function useHistorialController() {
   const navigate = useNavigate();

@@ -31,7 +31,7 @@ import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
 import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
-import { buildTrendPath } from "../../../app/navigation/config/detailRoutes.config";
+import { buildTrendPath } from "../../../app/navigation/core/navigationEngine";
 
 export const conversationTabs = [
   { id: "top", label: "Top" },
