@@ -47,9 +47,7 @@ describe("feedNavigationContract cross-view regression", () => {
         postId: "post-1",
       })
     );
-    expect(navigateToPath).toHaveBeenCalledWith("/post/post-1", {
-      state: { detailOrigin: expect.any(Object) },
-    });
+    expect(navigateToPath).not.toHaveBeenCalled();
     expect(rememberViewState).toHaveBeenCalledWith(expectedOriginKey, expect.objectContaining({ selectedPostId: "post-1" }));
   });
 

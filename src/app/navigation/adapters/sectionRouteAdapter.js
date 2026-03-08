@@ -8,7 +8,6 @@ import {
   SECTION_ROOT_PATH_BY_SECTION,
 } from "../config/routes.config";
 import {
-  buildFeedMediaViewerPath,
   DETAIL_ROUTE_TYPES,
   parseDetailRoute,
 } from "../config/detailRoutes.config";
@@ -49,9 +48,6 @@ function resolveSectionRouteKey(sectionId) {
 
 const MATCH_PRIORITY_ROUTE_IDS = [
   ROUTE_IDS.TREND_DETAIL,
-  ROUTE_IDS.POST_DETAIL,
-  ROUTE_IDS.OPINION_DETAIL,
-  ROUTE_IDS.NEWS_DETAIL,
   ROUTE_IDS.FORUM_DETAIL,
   ROUTE_IDS.LIST_DETAIL,
   ROUTE_IDS.FOROS_TAB,
@@ -115,33 +111,6 @@ const DETAIL_ROUTE_CONFIG = {
       handle: normalizeProfileHandle(handle, CURRENT_PROFILE_HANDLE),
       tab: tab ?? null,
     }),
-  },
-  [DETAIL_ROUTE_TYPES.POST]: {
-    sectionId: ROUTE_SECTION_IDS.HOME,
-    routeKey: () => resolveSectionRouteKey(ROUTE_SECTION_IDS.HOME),
-    params: ({ postId, mediaId }) => ({ postId, ...(mediaId ? { mediaId } : {}) }),
-    path: ({ postId, mediaId }) =>
-      mediaId
-        ? buildFeedMediaViewerPath(ROUTE_REGISTRY_BY_ID[ROUTE_IDS.POST_DETAIL].builder({ postId }), mediaId)
-        : ROUTE_REGISTRY_BY_ID[ROUTE_IDS.POST_DETAIL].builder({ postId }),
-  },
-  [DETAIL_ROUTE_TYPES.OPINION]: {
-    sectionId: ROUTE_SECTION_IDS.FOROS,
-    routeKey: () => resolveSectionRouteKey(ROUTE_SECTION_IDS.FOROS),
-    params: ({ opinionId, mediaId }) => ({ opinionId, ...(mediaId ? { mediaId } : {}) }),
-    path: ({ opinionId, mediaId }) =>
-      mediaId
-        ? buildFeedMediaViewerPath(ROUTE_REGISTRY_BY_ID[ROUTE_IDS.OPINION_DETAIL].builder({ opinionId }), mediaId)
-        : ROUTE_REGISTRY_BY_ID[ROUTE_IDS.OPINION_DETAIL].builder({ opinionId }),
-  },
-  [DETAIL_ROUTE_TYPES.NEWS]: {
-    sectionId: ROUTE_SECTION_IDS.FOROS,
-    routeKey: () => resolveSectionRouteKey(ROUTE_SECTION_IDS.FOROS),
-    params: ({ newsId, mediaId }) => ({ newsId, ...(mediaId ? { mediaId } : {}) }),
-    path: ({ newsId, mediaId }) =>
-      mediaId
-        ? buildFeedMediaViewerPath(ROUTE_REGISTRY_BY_ID[ROUTE_IDS.NEWS_DETAIL].builder({ newsId }), mediaId)
-        : ROUTE_REGISTRY_BY_ID[ROUTE_IDS.NEWS_DETAIL].builder({ newsId }),
   },
   [DETAIL_ROUTE_TYPES.FORUM]: {
     sectionId: ROUTE_SECTION_IDS.FOROS,

@@ -8,9 +8,6 @@ const sanitizeSegment = (value) => {
 };
 
 export const DETAIL_ROUTE_PATTERNS = {
-  POST: "/post/:postId",
-  OPINION: "/opinion/:opinionId",
-  NEWS: "/news/:newsId",
   FORUM: "/foros/:forumId",
   LIST: "/listas/:listId",
   PROFILE: "/:handle",
@@ -30,9 +27,6 @@ export const SECTION_TAB_ROUTE_PATTERNS = {
   PERFIL: DETAIL_ROUTE_PATTERNS.PROFILE_TAB,
 };
 export const DETAIL_ROUTE_TYPES = {
-  POST: "post",
-  OPINION: "opinion",
-  NEWS: "news",
   FORUM: "forum",
   LIST: "list",
   PROFILE: "profile",
@@ -133,21 +127,6 @@ const DETAIL_MATCHERS = [
     type: DETAIL_ROUTE_TYPES.NOTIFICACIONES,
     pattern: DETAIL_ROUTE_PATTERNS.NOTIFICACIONES_TAB,
     paramsResolver: (params) => ({ tab: resolveMockRouteId(params.tab) }),
-  },
-  {
-    type: DETAIL_ROUTE_TYPES.POST,
-    pattern: DETAIL_ROUTE_PATTERNS.POST,
-    paramsResolver: (params) => ({ postId: resolveMockRouteId(params.postId) }),
-  },
-  {
-    type: DETAIL_ROUTE_TYPES.OPINION,
-    pattern: DETAIL_ROUTE_PATTERNS.OPINION,
-    paramsResolver: (params) => ({ opinionId: resolveMockRouteId(params.opinionId) }),
-  },
-  {
-    type: DETAIL_ROUTE_TYPES.NEWS,
-    pattern: DETAIL_ROUTE_PATTERNS.NEWS,
-    paramsResolver: (params) => ({ newsId: resolveMockRouteId(params.newsId) }),
   },
   {
     type: DETAIL_ROUTE_TYPES.FORUM,

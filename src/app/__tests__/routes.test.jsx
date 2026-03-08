@@ -310,9 +310,9 @@ describe("AppRoutes", () => {
     expect(screen.getByText("Notificaciones view menciones")).toBeInTheDocument();
   });
 
-  it("hidrata Foros con opinionId/newsId desde URL de recurso", () => {
+  it("muestra NotFound cuando se accede a rutas feed heredadas", () => {
     const routeContext = createRouteContext();
-    routeContext.routeInfo = { sectionId: "Foros", routeKey: "foros", params: { opinionId: "op-1", newsId: "news-9" } };
+    routeContext.routeInfo = { sectionId: "Inicio", routeKey: "home", params: {} };
 
     render(
       <MemoryRouter initialEntries={["/opinion/op-1"]}>
@@ -324,7 +324,7 @@ describe("AppRoutes", () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText("Foros view tab:inicio scroll:0 post:none op-1 news-9")).toBeInTheDocument();
+    expect(screen.getByText(notFoundContent.title)).toBeInTheDocument();
   });
 
 
@@ -367,23 +367,9 @@ describe("AppRoutes", () => {
     expect(screen.getByText(/Foros view/)).toBeInTheDocument();
   });
 
-  it("renderiza /post/:id siempre sobre Home y mantiene detailOrigin", () => {
+  it("muestra NotFound en /post/:id tras retirar el routing de feeds", () => {
     const routeContext = createRouteContext();
-
-    routeContext.routeInfo = {
-      sectionId: "Inicio",
-      routeKey: "home",
-      params: { postId: "post-home" },
-      detailOrigin: {
-        originViewKey: "history",
-        originSnapshot: { activeTab: "personas", scrollTop: 480, selectedPostId: "post-home" },
-      },
-    };
-    routeContext.postDetailOrigin = routeContext.routeInfo.detailOrigin;
-    routeContext.homeScopeValue = {
-      ...routeContext.homeScopeValue,
-      initialSelectedPostId: "post-home",
-    };
+    routeContext.routeInfo = { sectionId: "Inicio", routeKey: "home", params: {} };
 
     render(
       <MemoryRouter initialEntries={["/post/post-home"]}>
@@ -395,7 +381,7 @@ describe("AppRoutes", () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByTestId("home-view")).toHaveTextContent("post-home");
+    expect(screen.getByText(notFoundContent.title)).toBeInTheDocument();
   });
 
 
