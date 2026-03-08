@@ -8,6 +8,7 @@ import {
   getRouteStateFromPath,
   normalizeAppPath,
 } from "../core/navigationEngine";
+import { createFeedNavigationContract } from "../../../shared/navigation/feedNavigationContract";
 
 function resolveSectionInput(sectionInput) {
   const destinationId = resolveDestinationId(sectionInput);
@@ -18,7 +19,7 @@ function resolveSectionInput(sectionInput) {
   return sectionFromDestination(destinationId) ?? null;
 }
 
-export function createNavigationFacade({ navigateToPath } = {}) {
+export function createNavigationFacade({ navigateToPath, rememberViewState, getViewState } = {}) {
   const navigate = (path, options) => {
     if (!path || typeof navigateToPath !== "function") {
       return null;
@@ -74,11 +75,27 @@ export function createNavigationFacade({ navigateToPath } = {}) {
         ),
       };
     },
-    openFeed() {
-      return null;
+    openFeed(payload, context = {}) {
+      const contract = createFeedNavigationContract({
+        activeSection: context.activeSection,
+        activeProfileHandle: context.activeProfileHandle,
+        rememberViewState,
+        getViewState,
+        navigateToPath,
+      });
+
+      return contract.openFeedDetail(payload);
     },
-    closeFeed({ fallbackPath = "/home" } = {}) {
-      return fallbackPath;
+    closeFeed(payload = {}, context = {}) {
+      const contract = createFeedNavigationContract({
+        activeSection: context.activeSection,
+        activeProfileHandle: context.activeProfileHandle,
+        rememberViewState,
+        getViewState,
+        navigateToPath,
+      });
+
+      return contract.closeFeedDetail(payload);
     },
   };
 }
