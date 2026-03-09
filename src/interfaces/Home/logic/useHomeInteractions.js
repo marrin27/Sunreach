@@ -154,13 +154,14 @@ export default function useHomeInteractions({
       openPostDetail: (post, options = {}) => {
         if (!post?.id) return;
         rememberHomeState();
+        openFeedDetail?.({ entityType: "post", entity: post, options });
         setSelectedPostId(post.id);
         if (options?.conversationMode === "discursion") {
           openDiscussion(post.id);
         }
       },
     });
-  }, [openDiscussion, registerInteractionHandlers, rememberHomeState, setSelectedPostId]);
+  }, [openDiscussion, openFeedDetail, registerInteractionHandlers, rememberHomeState, setSelectedPostId]);
 
   return {
     selectedPost,
