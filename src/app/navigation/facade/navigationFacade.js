@@ -79,6 +79,7 @@ export function createNavigationFacade({ navigateToPath, rememberViewState, getV
       const contract = createFeedNavigationContract({
         activeSection: context.activeSection,
         activeProfileHandle: context.activeProfileHandle,
+        activeTrendId: context.activeTrendId,
         rememberViewState,
         getViewState,
         navigateToPath,
@@ -90,6 +91,7 @@ export function createNavigationFacade({ navigateToPath, rememberViewState, getV
       const contract = createFeedNavigationContract({
         activeSection: context.activeSection,
         activeProfileHandle: context.activeProfileHandle,
+        activeTrendId: context.activeTrendId,
         rememberViewState,
         getViewState,
         navigateToPath,

@@ -41,7 +41,7 @@ function buildFeedPath(entityType, entityId, mediaId = "") {
   return `${path}?media=${encodeURIComponent(normalizedMediaId)}`;
 }
 
-function resolveOriginViewKey(activeSection, activeProfileHandle) {
+function resolveOriginViewKey(activeSection, activeProfileHandle, activeTrendId) {
   switch (activeSection) {
     case "Inicio":
       return "home";
@@ -56,7 +56,7 @@ function resolveOriginViewKey(activeSection, activeProfileHandle) {
     case "Siguiendo":
       return "following";
     case "Explorar":
-      return "explore";
+      return activeTrendId ? `trend-${sanitizeSegment(activeTrendId)}` : "explore";
     case "Perfil": {
       const handle = normalizeHandle(activeProfileHandle);
       return handle ? `profile:${handle}` : "profile:@tu_redaccion";
@@ -153,6 +153,7 @@ function createDisabledFeedNavigationResult() {
 export function createFeedNavigationContract({
   activeSection,
   activeProfileHandle,
+  activeTrendId,
   getViewState,
   rememberViewState,
   navigateToPath,
@@ -169,7 +170,7 @@ export function createFeedNavigationContract({
       return null;
     }
 
-    const originViewKey = resolveOriginViewKey(activeSection, activeProfileHandle);
+    const originViewKey = resolveOriginViewKey(activeSection, activeProfileHandle, activeTrendId);
     const originSnapshot =
       typeof getViewState === "function" ? asObject(getViewState(originViewKey, {})) : {};
     const mediaId = sanitizeSegment(options.mediaId);
