@@ -20,6 +20,7 @@ describe("useRouteStateBridge", () => {
 
     expect(result.current.routeInfo.sectionId).toBe("Explorar");
     expect(result.current.routeInfo.params.trendId).toBe("react");
+    expect(result.current.resolvedActiveSection).toBe("Explorar");
     expect(deps.setActiveTrendId).toHaveBeenCalledWith("react");
     expect(deps.hydrateProfileRoute).not.toHaveBeenCalled();
   });
@@ -42,5 +43,63 @@ describe("useRouteStateBridge", () => {
 
     expect(deps.hydrateProfileRoute).toHaveBeenCalledWith("@tu_redaccion");
     expect(deps.setActiveTrendId).toHaveBeenCalledWith(null);
+  });
+
+  it("mantiene sección de origen en feed detail para evitar flash a Inicio", () => {
+    const deps = {
+      navigationFacade: {
+        normalizePath: (path) => path,
+        getRouteState: () => ({
+          routeKey: "home",
+          sectionId: "Inicio",
+          path: "/post/post-9",
+          params: { postId: "post-9" },
+          detailOrigin: { originViewKey: "history" },
+        }),
+      },
+      pathname: "/post/post-9",
+      isAuthenticated: true,
+      activeSection: "Historial",
+      activeTrendId: null,
+      setActiveSection: jest.fn(),
+      setActiveTrendId: jest.fn(),
+      hydrateProfileRoute: jest.fn(),
+      resetProfileNavigation: jest.fn(),
+      detailOrigin: { originViewKey: "history" },
+    };
+
+    const { result } = renderHook(() => useRouteStateBridge(deps));
+
+    expect(deps.setActiveSection).toHaveBeenCalledWith("Historial");
+    expect(result.current.resolvedActiveSection).toBe("Historial");
+  });
+
+  it("en feed detail desde trend conserva Explorar y trend activo", () => {
+    const deps = {
+      navigationFacade: {
+        normalizePath: (path) => path,
+        getRouteState: () => ({
+          routeKey: "home",
+          sectionId: "Inicio",
+          path: "/post/post-22",
+          params: { postId: "post-22" },
+          detailOrigin: { originViewKey: "trend-react" },
+        }),
+      },
+      pathname: "/post/post-22",
+      isAuthenticated: true,
+      activeSection: "Explorar",
+      activeTrendId: null,
+      setActiveSection: jest.fn(),
+      setActiveTrendId: jest.fn(),
+      hydrateProfileRoute: jest.fn(),
+      resetProfileNavigation: jest.fn(),
+      detailOrigin: { originViewKey: "trend-react" },
+    };
+
+    const { result } = renderHook(() => useRouteStateBridge(deps));
+
+    expect(result.current.resolvedActiveSection).toBe("Explorar");
+    expect(deps.setActiveTrendId).toHaveBeenCalledWith("react");
   });
 });

@@ -2,6 +2,7 @@ import { hasProfileHandle, normalizeProfileHandle } from "../../../shared/data/p
 
 export const ROUTE_SECTION_IDS = {
   HOME: "Inicio",
+  FEED: "Feed",
   FOROS: "Foros",
   LISTAS: "Listas",
   NOTIFICACIONES: "Notificaciones",
@@ -28,6 +29,9 @@ export const ROUTE_IDS = {
   LIST_DETAIL: "listDetail",
   HISTORIAL_TAB: "historialTab",
   NOTIFICACIONES_TAB: "notificacionesTab",
+  POST_DETAIL: "postDetail",
+  OPINION_DETAIL: "opinionDetail",
+  NEWS_DETAIL: "newsDetail",
 };
 
 export const DETAIL_ROUTE_TYPES = {
@@ -38,6 +42,9 @@ export const DETAIL_ROUTE_TYPES = {
   FOROS: "foros",
   HISTORIAL: "historial",
   NOTIFICACIONES: "notificaciones",
+  POST: "post",
+  OPINION: "opinion",
+  NEWS: "news",
 };
 
 const sanitizeSegment = (value) => {
@@ -70,6 +77,36 @@ export const ROUTE_CATALOG = [
     build: () => "/home",
     parse: () => ({}),
     priority: 10,
+  },
+  {
+    id: ROUTE_IDS.POST_DETAIL,
+    type: "detail",
+    sectionId: ROUTE_SECTION_IDS.FEED,
+    detailType: DETAIL_ROUTE_TYPES.POST,
+    pattern: "/post/:postId",
+    build: ({ postId }) => `/post/${sanitizeSegment(postId)}`,
+    parse: (params) => ({ postId: resolveMockRouteId(params.postId) }),
+    priority: 100,
+  },
+  {
+    id: ROUTE_IDS.OPINION_DETAIL,
+    type: "detail",
+    sectionId: ROUTE_SECTION_IDS.FEED,
+    detailType: DETAIL_ROUTE_TYPES.OPINION,
+    pattern: "/opinion/:opinionId",
+    build: ({ opinionId }) => `/opinion/${sanitizeSegment(opinionId)}`,
+    parse: (params) => ({ opinionId: resolveMockRouteId(params.opinionId) }),
+    priority: 100,
+  },
+  {
+    id: ROUTE_IDS.NEWS_DETAIL,
+    type: "detail",
+    sectionId: ROUTE_SECTION_IDS.FEED,
+    detailType: DETAIL_ROUTE_TYPES.NEWS,
+    pattern: "/news/:newsId",
+    build: ({ newsId }) => `/news/${sanitizeSegment(newsId)}`,
+    parse: (params) => ({ newsId: resolveMockRouteId(params.newsId) }),
+    priority: 100,
   },
   {
     id: ROUTE_IDS.FOROS,

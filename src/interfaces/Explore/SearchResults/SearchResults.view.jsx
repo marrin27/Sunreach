@@ -88,7 +88,7 @@ export default function SearchResultsView() {
     openDiscussion,
     closeDetail,
   } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedPostId });
-  const { registerInteractionHandlers, closeFeedDetail } = usePostInteraction();
+  const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = usePostInteraction();
 
   const { rememberState: rememberSearchHook, didRememberRef, latestScrollTopRef } = useScrollRestore({
     scrollContainerRef: resultsScrollRef,
@@ -241,8 +241,9 @@ export default function SearchResultsView() {
 
     // Congelamos la posición actual antes de mostrar el panel de detalle.
     rememberSearchState();
+    openFeedDetail?.({ entityType: "post", entity: post, options });
     openDetail(post.id, options);
-  }, [openDetail, rememberSearchState]);
+  }, [openDetail, openFeedDetail, rememberSearchState]);
 
   useEffect(() => {
     return registerInteractionHandlers({

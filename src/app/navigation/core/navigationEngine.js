@@ -114,6 +114,18 @@ export function buildTrendPath(trendId) {
   return buildPath(ROUTE_IDS.TREND_DETAIL, { trendId });
 }
 
+export function buildPostPath(postId) {
+  return buildPath(ROUTE_IDS.POST_DETAIL, { postId });
+}
+
+export function buildOpinionPath(opinionId) {
+  return buildPath(ROUTE_IDS.OPINION_DETAIL, { opinionId });
+}
+
+export function buildNewsPath(newsId) {
+  return buildPath(ROUTE_IDS.NEWS_DETAIL, { newsId });
+}
+
 export function buildForosTabPath(tab) {
   return buildPath(ROUTE_IDS.FOROS_TAB, { tab });
 }
@@ -168,6 +180,9 @@ export function parsePath(pathnameWithSearch) {
 }
 
 const DETAIL_TYPE_BY_ROUTE_ID = {
+  [ROUTE_IDS.POST_DETAIL]: DETAIL_ROUTE_TYPES.POST,
+  [ROUTE_IDS.OPINION_DETAIL]: DETAIL_ROUTE_TYPES.OPINION,
+  [ROUTE_IDS.NEWS_DETAIL]: DETAIL_ROUTE_TYPES.NEWS,
   [ROUTE_IDS.FORUM_DETAIL]: DETAIL_ROUTE_TYPES.FORUM,
   [ROUTE_IDS.LIST_DETAIL]: DETAIL_ROUTE_TYPES.LIST,
   [ROUTE_IDS.PERFIL]: DETAIL_ROUTE_TYPES.PROFILE,
@@ -186,10 +201,17 @@ export function parseDetailRoute(pathnameWithSearch) {
   const type = DETAIL_TYPE_BY_ROUTE_ID[parsed.routeId];
   if (!type) return null;
 
+  const { search } = normalizePath(pathnameWithSearch);
+  const searchParams = new URLSearchParams(search);
+  const mediaId = sanitizeSegment(searchParams.get("media"));
+
   return {
     type,
     pattern: ROUTE_CATALOG_BY_ID[parsed.routeId]?.pattern,
-    params: parsed.params,
+    params: {
+      ...parsed.params,
+      ...(mediaId ? { mediaId } : {}),
+    },
     path: parsed.canonicalPath,
   };
 }
@@ -210,13 +232,22 @@ export function resolveRouteState(pathnameWithSearch, context = {}) {
   }
 
   const normalizedParams = normalizeRouteParams(parsed.routeId, parsed.params);
-  const routeKey = buildRouteKey(parsed.routeId, normalizedParams);
+  const { search } = normalizePath(pathnameWithSearch);
+  const searchParams = new URLSearchParams(search);
+  const mediaId = sanitizeSegment(searchParams.get("media"));
+  const paramsWithSearch = mediaId
+    ? {
+        ...normalizedParams,
+        mediaId,
+      }
+    : normalizedParams;
+  const routeKey = buildRouteKey(parsed.routeId, paramsWithSearch);
 
   return {
     routeId: parsed.routeId,
     sectionId: parsed.sectionId,
     routeKey,
-    params: normalizedParams,
+    params: paramsWithSearch,
     path: parsed.canonicalPath,
     ...(ROUTE_CATALOG_BY_ID[parsed.routeId]?.detailType ? { detailOrigin } : {}),
   };

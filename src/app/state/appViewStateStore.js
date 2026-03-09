@@ -78,8 +78,8 @@ export function useAppViewStateStore({
   const homeScopeValue = {
     routeKey: "home",
     initialScrollTop: homeViewState.scrollTop ?? 0,
-    initialSelectedPostId: homeViewState.selectedPostId ?? null,
-    initialSelectedMediaId: homeViewState.selectedMediaId ?? null,
+    initialSelectedPostId: routeInfo.params.postId ?? homeViewState.selectedPostId ?? null,
+    initialSelectedMediaId: routeInfo.params.mediaId ?? homeViewState.selectedMediaId ?? null,
     onRememberState: (snapshot) => rememberViewState("home", snapshot),
   };
 
