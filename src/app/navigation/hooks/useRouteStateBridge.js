@@ -26,6 +26,11 @@ function resolveTrendIdFromOriginViewKey(originViewKey) {
   return trendId || null;
 }
 
+function isFeedDetailPath(path) {
+  if (typeof path !== "string") return false;
+  return path.startsWith("/post/") || path.startsWith("/opinion/") || path.startsWith("/news/");
+}
+
 export function useRouteStateBridge({
   navigationFacade,
   pathname,
@@ -44,21 +49,21 @@ export function useRouteStateBridge({
     [currentPath, detailOrigin, navigationFacade]
   );
 
+  const detailOriginViewKey = routeInfo.detailOrigin?.originViewKey ?? null;
+  const isFeedDetailRoute = isFeedDetailPath(routeInfo.path);
+
+  const resolvedSectionFromRoute = useMemo(
+    () =>
+      isFeedDetailRoute
+        ? resolveSectionFromOriginViewKey(detailOriginViewKey, routeInfo.sectionId)
+        : routeInfo.sectionId,
+    [detailOriginViewKey, isFeedDetailRoute, routeInfo.sectionId]
+  );
+
   useEffect(() => {
     if (!isAuthenticated) return;
 
-    const detailOriginViewKey = routeInfo.detailOrigin?.originViewKey ?? null;
-    const isFeedDetailRoute =
-      typeof routeInfo.path === "string" &&
-      (routeInfo.path.startsWith("/post/") ||
-        routeInfo.path.startsWith("/opinion/") ||
-        routeInfo.path.startsWith("/news/"));
-
-    const sectionFromUrl = isFeedDetailRoute
-      ? resolveSectionFromOriginViewKey(detailOriginViewKey, routeInfo.sectionId)
-      : routeInfo.sectionId;
-
-    setActiveSection(sectionFromUrl);
+    setActiveSection(resolvedSectionFromRoute);
 
     if (routeInfo.routeKey.startsWith("trend-")) {
       setActiveTrendId(routeInfo.params.trendId ?? null);
@@ -68,9 +73,11 @@ export function useRouteStateBridge({
     if (isFeedDetailRoute) {
       const originTrendId = resolveTrendIdFromOriginViewKey(detailOriginViewKey);
       setActiveTrendId(originTrendId);
-      if (sectionFromUrl === "Perfil") {
-        hydrateProfileRoute(routeInfo.detailOrigin?.originViewKey?.replace("profile:", ""));
-        return;
+      if (resolvedSectionFromRoute === "Perfil") {
+        const profileHandle = routeInfo.detailOrigin?.originViewKey?.replace("profile:", "");
+        if (profileHandle) {
+          hydrateProfileRoute(profileHandle);
+        }
       }
       return;
     }
@@ -87,9 +94,12 @@ export function useRouteStateBridge({
     }
   }, [
     activeSection,
+    detailOriginViewKey,
     hydrateProfileRoute,
     isAuthenticated,
+    isFeedDetailRoute,
     resetProfileNavigation,
+    resolvedSectionFromRoute,
     routeInfo,
     setActiveSection,
     setActiveTrendId,
@@ -104,6 +114,6 @@ export function useRouteStateBridge({
   return {
     currentPath,
     routeInfo,
-    resolvedActiveSection: routeInfo.sectionId,
+    resolvedActiveSection: resolvedSectionFromRoute,
   };
 }
