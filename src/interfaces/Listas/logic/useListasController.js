@@ -150,9 +150,18 @@ export default function useListasController() {
 
   const listDetailContextValue = {
     onBack: detailActions.handleBackToOverview,
-    onSelectPost: detailActions.handleSelectPost,
+    onSelectPost: (post, options = {}) => {
+      if (!post?.id) return;
+      openFeedDetail?.({ entityType: "post", entity: post, options });
+      detailActions.handleSelectPost(post, options);
+    },
     onOpenDiscussion: (post) => {
       if (!post) return;
+      openFeedDetail?.({
+        entityType: "post",
+        entity: post,
+        options: { conversationMode: "discursion" },
+      });
       detailActions.openDiscussion(post.id);
       rememberSnapshot({ selectedPostId: post.id });
     },
