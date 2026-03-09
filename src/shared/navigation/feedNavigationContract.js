@@ -207,7 +207,12 @@ export function createFeedNavigationContract({
   };
 
   const closeFeedDetail = ({ detailOrigin = null, fallbackPath = "/home" } = {}) => {
-    const targetPath = resolveFeedReturnPath(detailOrigin, fallbackPath);
+    const normalizedOrigin = normalizeDetailOrigin(detailOrigin);
+    if (!normalizedOrigin) {
+      return null;
+    }
+
+    const targetPath = resolveFeedReturnPath(normalizedOrigin, fallbackPath);
     navigateToPath(targetPath);
     return targetPath;
   };

@@ -20,17 +20,16 @@ describe("navigationFacade smoke", () => {
     expect(navigateToPath).toHaveBeenCalledWith("/@tu_redaccion/tab/posts", undefined);
   });
 
-  it("openTrend navega y closeFeed vuelve al fallback navegando", () => {
+  it("openTrend navega y closeFeed sin origin no navega", () => {
     const navigateToPath = jest.fn();
     const facade = createNavigationFacade({ navigateToPath });
 
     facade.openTrend("react");
     const fallbackPath = facade.closeFeed({ fallbackPath: "/home" });
 
-    expect(fallbackPath).toBe("/home");
-    expect(navigateToPath).toHaveBeenCalledTimes(2);
+    expect(fallbackPath).toBeNull();
+    expect(navigateToPath).toHaveBeenCalledTimes(1);
     expect(navigateToPath).toHaveBeenNthCalledWith(1, "/explorar/trend/react", undefined);
-    expect(navigateToPath).toHaveBeenNthCalledWith(2, "/home");
   });
 
   it("openFeed usa rutas canónicas de feed", () => {
