@@ -59,7 +59,7 @@ export default function useTrendDetailController({
     openDiscussion,
     closeDetail,
   } = useDetailSelection({ initialSelectedId: initialSelectedPostId });
-  const { registerInteractionHandlers, closeFeedDetail } = usePostInteraction();
+  const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = usePostInteraction();
   const inlineComposerRef = useRef(null);
   const contentRegionRef = useRef(null);
   const asideRef = useRef(null);
@@ -198,11 +198,15 @@ export default function useTrendDetailController({
 
   const handleSelectPost = useCallback(
     (post, options = {}) => {
+      if (!post?.id) {
+        return;
+      }
       rememberTrendState();
       setInlineComposerVisible(true);
+      openFeedDetail?.({ entityType: "post", entity: post, options });
       openDetail(post.id, options);
     },
-    [openDetail, rememberTrendState]
+    [openDetail, openFeedDetail, rememberTrendState]
   );
 
   useEffect(() => {

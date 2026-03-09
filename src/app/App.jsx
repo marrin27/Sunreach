@@ -75,6 +75,7 @@ export default function App() {
   const { routeInfo, resolvedActiveSection } = useRouteStateBridge({
     navigationFacade,
     pathname: `${location.pathname}${location.search ?? ""}`,
+    detailOrigin: location.state?.detailOrigin ?? null,
     isAuthenticated,
     setActiveSection,
     setActiveTrendId,

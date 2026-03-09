@@ -119,4 +119,13 @@ describe("feedNavigationContract cross-view regression", () => {
 
     expect(resolveFeedReturnPath(detailOrigin, "/home")).toBe(expectedPath);
   });
+
+  it("closeFeedDetail sin detailOrigin no navega", () => {
+    const { contract, navigateToPath } = setup("Inicio");
+
+    const targetPath = contract.closeFeedDetail();
+
+    expect(targetPath).toBeNull();
+    expect(navigateToPath).not.toHaveBeenCalled();
+  });
 });

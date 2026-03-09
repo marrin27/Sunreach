@@ -1,4 +1,6 @@
 import { useCallback } from "react";
+import { useLocation } from "react-router-dom";
+import { normalizeDetailOrigin } from "../../shared/navigation/feedNavigationContract";
 
 export function useShellProps({
   activeSection,
@@ -18,6 +20,9 @@ export function useShellProps({
   resetProfileNavigation,
   navigationFacade,
 }) {
+  const location = useLocation();
+  const routeDetailOrigin = normalizeDetailOrigin(location.state?.detailOrigin ?? null);
+
   const isViewingCurrentProfile =
     resolvedActiveSection === "Perfil" &&
     normalizeProfileHandle(activeProfileHandle, currentProfileHandle) ===
@@ -61,12 +66,20 @@ export function useShellProps({
   );
 
   const closeFeedDetail = useCallback((payload = {}) => {
-    return navigationFacade.closeFeed(payload);
-  }, [navigationFacade]);
+    const detailOrigin = normalizeDetailOrigin(payload.detailOrigin ?? routeDetailOrigin);
+    return navigationFacade.closeFeed({
+      ...payload,
+      ...(detailOrigin ? { detailOrigin } : {}),
+    });
+  }, [navigationFacade, routeDetailOrigin]);
 
   const closeFeedMedia = useCallback((payload = {}) => {
-    return navigationFacade.closeFeed(payload);
-  }, [navigationFacade]);
+    const detailOrigin = normalizeDetailOrigin(payload.detailOrigin ?? routeDetailOrigin);
+    return navigationFacade.closeFeed({
+      ...payload,
+      ...(detailOrigin ? { detailOrigin } : {}),
+    });
+  }, [navigationFacade, routeDetailOrigin]);
 
   const shouldRenderComposerHost =
     composerController.pendingComposer || Boolean(composerController.composerReturnInfo);
