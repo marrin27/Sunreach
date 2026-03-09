@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { useFeedback } from "../../../../shared/contexts/FeedbackContext";
+import { usePostInteraction } from "../../../../shared/contexts/PostInteractionContext";
 import { useUserLists } from "../../../../shared/contexts/UserListsContext";
 import useDetailSelection from "../../../../shared/hooks/useDetailSelection";
 import { LISTS_OVERVIEW } from "../../../../shared/data/lists";
@@ -25,6 +26,7 @@ export default function useProfileTimelineLogic({
   const [selectedOpinionId, setSelectedOpinionId] = useState(null);
   const { lists: savedLists, saveList, removeList } = useUserLists();
   const { showFeedback } = useFeedback();
+  const { openFeedDetail, closeFeedDetail } = usePostInteraction();
 
   const normalizedProfileHandle = profile?.handle?.toLowerCase() ?? "";
   const isOwnProfile =
@@ -91,15 +93,16 @@ export default function useProfileTimelineLogic({
   }, [isDetailOpen, onDetailVisibilityChange]);
 
   const handleSelectPost = useCallback(
-    (post) => {
+    (post, options = {}) => {
       if (!post?.id) {
         return;
       }
 
       onRememberState?.({ selectedPostId: post.id, selectedOpinionId: null });
+      openFeedDetail?.({ entityType: "post", entity: post, options });
       openDetail(post.id);
     },
-    [onRememberState, openDetail]
+    [onRememberState, openDetail, openFeedDetail]
   );
 
   const handleOpenDiscussionShortcut = useCallback(
@@ -109,9 +112,14 @@ export default function useProfileTimelineLogic({
       }
 
       onRememberState?.({ selectedPostId: post.id, selectedOpinionId: null });
+      openFeedDetail?.({
+        entityType: "post",
+        entity: post,
+        options: { conversationMode: "discursion" },
+      });
       openDiscussion(post.id);
     },
-    [onRememberState, openDiscussion]
+    [onRememberState, openDiscussion, openFeedDetail]
   );
 
   const handleSelectOpinion = useCallback(
@@ -121,19 +129,22 @@ export default function useProfileTimelineLogic({
       }
 
       onRememberState?.({ selectedOpinionId: opinion.id, selectedPostId: null });
+      openFeedDetail?.({ entityType: "opinion", entity: opinion });
       setSelectedOpinionId(opinion.id);
     },
-    [onRememberState]
+    [onRememberState, openFeedDetail]
   );
 
   const handleClosePostDetail = useCallback(() => {
+    closeFeedDetail?.();
     closeDetail();
-  }, [closeDetail]);
+  }, [closeDetail, closeFeedDetail]);
 
   const handleCloseOpinionDetail = useCallback(() => {
+    closeFeedDetail?.();
     setSelectedOpinionId(null);
     onRememberState?.({ selectedOpinionId: null });
-  }, [onRememberState]);
+  }, [closeFeedDetail, onRememberState]);
 
   const handleTabChange = useCallback(
     (tabId) => {

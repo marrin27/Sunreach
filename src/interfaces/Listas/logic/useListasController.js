@@ -36,7 +36,7 @@ export default function useListasController() {
 
   const { lists, createList, updateList, removeList } = useUserLists();
   const { showFeedback } = useFeedback();
-  const { registerInteractionHandlers, closeFeedDetail } = usePostInteraction();
+  const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = usePostInteraction();
 
   const [activeListId, setActiveListId] = useState(resolvedInitialActiveListId);
   const {
@@ -140,15 +140,28 @@ export default function useListasController() {
 
   useEffect(() => {
     return registerInteractionHandlers({
-      openPostDetail: (post, options = {}) => post?.id && detailActions.handleSelectPost(post, options),
+      openPostDetail: (post, options = {}) => {
+        if (!post?.id) return;
+        openFeedDetail?.({ entityType: "post", entity: post, options });
+        detailActions.handleSelectPost(post, options);
+      },
     });
-  }, [detailActions, registerInteractionHandlers]);
+  }, [detailActions, openFeedDetail, registerInteractionHandlers]);
 
   const listDetailContextValue = {
     onBack: detailActions.handleBackToOverview,
-    onSelectPost: detailActions.handleSelectPost,
+    onSelectPost: (post, options = {}) => {
+      if (!post?.id) return;
+      openFeedDetail?.({ entityType: "post", entity: post, options });
+      detailActions.handleSelectPost(post, options);
+    },
     onOpenDiscussion: (post) => {
       if (!post) return;
+      openFeedDetail?.({
+        entityType: "post",
+        entity: post,
+        options: { conversationMode: "discursion" },
+      });
       detailActions.openDiscussion(post.id);
       rememberSnapshot({ selectedPostId: post.id });
     },

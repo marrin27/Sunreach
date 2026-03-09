@@ -2,9 +2,104 @@ function asObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : {};
 }
 
+function sanitizeSegment(value) {
+  if (value === null || value === undefined) return "";
+  return String(value).trim().replace(/^\/+|\/+$/g, "");
+}
+
 function normalizeOriginViewKey(value) {
   if (typeof value !== "string") return "";
   return value.trim();
+}
+
+function normalizeHandle(value) {
+  const normalized = sanitizeSegment(value);
+  if (!normalized) return "";
+  return normalized.startsWith("@") ? normalized : `@${normalized}`;
+}
+
+function resolveFeedEntityId(entityType, entity) {
+  const normalizedEntity = asObject(entity);
+  const idCandidate = normalizedEntity.id ?? normalizedEntity.postId ?? normalizedEntity.newsId;
+  return sanitizeSegment(idCandidate);
+}
+
+function buildFeedPath(entityType, entityId, mediaId = "") {
+  const normalizedType = sanitizeSegment(entityType);
+  const normalizedEntityId = sanitizeSegment(entityId);
+  if (!normalizedType || !normalizedEntityId) {
+    return null;
+  }
+
+  const path = `/${normalizedType}/${normalizedEntityId}`;
+  const normalizedMediaId = sanitizeSegment(mediaId);
+
+  if (!normalizedMediaId) {
+    return path;
+  }
+
+  return `${path}?media=${encodeURIComponent(normalizedMediaId)}`;
+}
+
+function resolveOriginViewKey(activeSection, activeProfileHandle, activeTrendId) {
+  switch (activeSection) {
+    case "Inicio":
+      return "home";
+    case "Foros":
+      return "foros";
+    case "Listas":
+      return "lists";
+    case "Historial":
+      return "history";
+    case "Notificaciones":
+      return "notifications";
+    case "Siguiendo":
+      return "following";
+    case "Explorar":
+      return activeTrendId ? `trend-${sanitizeSegment(activeTrendId)}` : "explore";
+    case "Perfil": {
+      const handle = normalizeHandle(activeProfileHandle);
+      return handle ? `profile:${handle}` : "profile:@tu_redaccion";
+    }
+    default:
+      return "home";
+  }
+}
+
+function buildPathFromOrigin(originViewKey, originSnapshot = {}) {
+  if (!originViewKey) return null;
+
+  if (originViewKey === "home") return "/home";
+  if (originViewKey === "foros") {
+    const tab = sanitizeSegment(originSnapshot.activeTab) || "inicio";
+    return `/foros/tab/${tab}`;
+  }
+  if (originViewKey === "lists") {
+    const listId = sanitizeSegment(originSnapshot.activeListId);
+    return listId ? `/listas/${listId}` : "/listas";
+  }
+  if (originViewKey === "history") {
+    const tab = sanitizeSegment(originSnapshot.activeTab) || "posts";
+    return `/historial/tab/${tab}`;
+  }
+  if (originViewKey === "notifications") {
+    const tab = sanitizeSegment(originSnapshot.activeTab) || "todos";
+    return `/notificaciones/tab/${tab}`;
+  }
+  if (originViewKey === "following") return "/siguiendo";
+  if (originViewKey === "explore" || originViewKey === "explore-search") return "/explorar";
+  if (originViewKey.startsWith("trend-")) {
+    const trendId = sanitizeSegment(originViewKey.replace("trend-", ""));
+    return trendId ? `/explorar/trend/${trendId}` : "/explorar";
+  }
+  if (originViewKey.startsWith("profile:")) {
+    const handle = normalizeHandle(originViewKey.replace("profile:", ""));
+    const tab = sanitizeSegment(originSnapshot.activeTab) || "posts";
+    if (!handle) return "/home";
+    return `/${handle}/tab/${tab}`;
+  }
+
+  return null;
 }
 
 export function normalizeDetailOrigin(detailOrigin, options = {}) {
@@ -17,14 +112,33 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
     return null;
   }
 
+  const entityType = sanitizeSegment(options.entityType ?? base.entityType);
+  const postId = sanitizeSegment(options.postId ?? base.postId);
+  const opinionId = sanitizeSegment(options.opinionId ?? base.opinionId);
+  const newsId = sanitizeSegment(options.newsId ?? base.newsId);
+  const mediaId = sanitizeSegment(options.mediaId ?? base.mediaId);
+
   return {
     originViewKey: normalizedOriginViewKey,
     originSnapshot: asObject(options.originSnapshot ?? base.originSnapshot),
+    ...(entityType ? { entityType } : {}),
+    ...(postId ? { postId } : {}),
+    ...(opinionId ? { opinionId } : {}),
+    ...(newsId ? { newsId } : {}),
+    ...(mediaId ? { mediaId } : {}),
   };
 }
 
-export function resolveFeedReturnPath(_detailOrigin, fallbackPath = "/home") {
-  return fallbackPath;
+export function resolveFeedReturnPath(detailOrigin, fallbackPath = "/home") {
+  const normalizedOrigin = normalizeDetailOrigin(detailOrigin);
+  if (!normalizedOrigin) {
+    return fallbackPath;
+  }
+
+  return (
+    buildPathFromOrigin(normalizedOrigin.originViewKey, normalizedOrigin.originSnapshot) ??
+    fallbackPath
+  );
 }
 
 function createDisabledFeedNavigationResult() {
@@ -36,8 +150,79 @@ function createDisabledFeedNavigationResult() {
   };
 }
 
-export function createFeedNavigationContract() {
-  return createDisabledFeedNavigationResult();
+export function createFeedNavigationContract({
+  activeSection,
+  activeProfileHandle,
+  activeTrendId,
+  getViewState,
+  rememberViewState,
+  navigateToPath,
+} = {}) {
+  if (typeof navigateToPath !== "function") {
+    return createDisabledFeedNavigationResult();
+  }
+
+  const openFeedDetail = ({ entityType, entity, options = {} } = {}) => {
+    const normalizedEntityType = sanitizeSegment(entityType);
+    const entityId = resolveFeedEntityId(normalizedEntityType, entity);
+
+    if (!normalizedEntityType || !entityId) {
+      return null;
+    }
+
+    const originViewKey = resolveOriginViewKey(activeSection, activeProfileHandle, activeTrendId);
+    const originSnapshot =
+      typeof getViewState === "function" ? asObject(getViewState(originViewKey, {})) : {};
+    const mediaId = sanitizeSegment(options.mediaId);
+
+    const detailOrigin = normalizeDetailOrigin(null, {
+      originViewKey,
+      originSnapshot,
+      entityType: normalizedEntityType,
+      postId: normalizedEntityType === "post" ? entityId : "",
+      opinionId: normalizedEntityType === "opinion" ? entityId : "",
+      newsId: normalizedEntityType === "news" ? entityId : "",
+      mediaId,
+    });
+
+    if (typeof rememberViewState === "function") {
+      rememberViewState(originViewKey, {
+        ...originSnapshot,
+        ...(normalizedEntityType === "post" ? { selectedPostId: entityId } : {}),
+      });
+    }
+
+    const targetPath = buildFeedPath(normalizedEntityType, entityId, mediaId);
+    if (!targetPath) {
+      return detailOrigin;
+    }
+
+    navigateToPath(targetPath, {
+      state: {
+        detailOrigin,
+      },
+    });
+
+    return detailOrigin;
+  };
+
+  const closeFeedDetail = ({ detailOrigin = null, fallbackPath = "/home" } = {}) => {
+    const normalizedOrigin = normalizeDetailOrigin(detailOrigin);
+    if (!normalizedOrigin) {
+      return null;
+    }
+
+    const targetPath = resolveFeedReturnPath(normalizedOrigin, fallbackPath);
+    navigateToPath(targetPath);
+    return targetPath;
+  };
+
+  return {
+    openFeedDetail,
+    openFeedMedia: openFeedDetail,
+    closeFeedDetail,
+    closeFeedMedia: closeFeedDetail,
+  };
 }
 
 export default createFeedNavigationContract;

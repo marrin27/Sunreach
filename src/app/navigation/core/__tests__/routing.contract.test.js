@@ -43,13 +43,14 @@ describe("routing contract", () => {
       );
     });
 
-    it("resolveRouteState usa fallback para rutas no soportadas", () => {
+    it("resolveRouteState resuelve rutas canónicas de feed", () => {
       expect(resolveRouteState("/post/post-55?media=hero")).toEqual({
-        routeId: null,
-        sectionId: ROUTE_SECTION_IDS.HOME,
-        routeKey: "home",
-        params: {},
+        routeId: ROUTE_IDS.POST_DETAIL,
+        sectionId: ROUTE_SECTION_IDS.FEED,
+        routeKey: "feed-detail",
+        params: { postId: "post-55", mediaId: "hero" },
         path: "/post/post-55",
+        detailOrigin: null,
       });
     });
 
@@ -68,9 +69,14 @@ describe("routing contract", () => {
     });
 
     it("no parsea rutas de feed como detalles", () => {
-      expect(parseDetailRoute("/post/post-1?media=post-1-media-main")).toBeNull();
-      expect(parseDetailRoute("/opinion/opinion-1")).toBeNull();
-      expect(parseDetailRoute("/news/news-1")).toBeNull();
+      expect(parseDetailRoute("/post/post-1?media=post-1-media-main")).toEqual(
+        expect.objectContaining({
+          type: "post",
+          params: { postId: "post-1", mediaId: "post-1-media-main" },
+        })
+      );
+      expect(parseDetailRoute("/opinion/opinion-1")?.type).toBe("opinion");
+      expect(parseDetailRoute("/news/news-1")?.type).toBe("news");
       expect(parseDetailRoute("/@tu_redaccion")?.type).toBe("profile");
     });
   });
@@ -79,6 +85,9 @@ describe("routing contract", () => {
     const samples = [
       "/",
       "/home",
+      "/post/post-1",
+      "/opinion/opinion-1",
+      "/news/news-1",
       "/foros",
       "/foros/tab/sugeridos",
       "/foros/forum-1",
