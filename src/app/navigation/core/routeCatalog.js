@@ -2,6 +2,7 @@ import { hasProfileHandle, normalizeProfileHandle } from "../../../shared/data/p
 
 export const ROUTE_SECTION_IDS = {
   HOME: "Inicio",
+  FEED: "Feed",
   FOROS: "Foros",
   LISTAS: "Listas",
   NOTIFICACIONES: "Notificaciones",
@@ -80,7 +81,7 @@ export const ROUTE_CATALOG = [
   {
     id: ROUTE_IDS.POST_DETAIL,
     type: "detail",
-    sectionId: ROUTE_SECTION_IDS.HOME,
+    sectionId: ROUTE_SECTION_IDS.FEED,
     detailType: DETAIL_ROUTE_TYPES.POST,
     pattern: "/post/:postId",
     build: ({ postId }) => `/post/${sanitizeSegment(postId)}`,
@@ -90,7 +91,7 @@ export const ROUTE_CATALOG = [
   {
     id: ROUTE_IDS.OPINION_DETAIL,
     type: "detail",
-    sectionId: ROUTE_SECTION_IDS.HOME,
+    sectionId: ROUTE_SECTION_IDS.FEED,
     detailType: DETAIL_ROUTE_TYPES.OPINION,
     pattern: "/opinion/:opinionId",
     build: ({ opinionId }) => `/opinion/${sanitizeSegment(opinionId)}`,
@@ -100,7 +101,7 @@ export const ROUTE_CATALOG = [
   {
     id: ROUTE_IDS.NEWS_DETAIL,
     type: "detail",
-    sectionId: ROUTE_SECTION_IDS.HOME,
+    sectionId: ROUTE_SECTION_IDS.FEED,
     detailType: DETAIL_ROUTE_TYPES.NEWS,
     pattern: "/news/:newsId",
     build: ({ newsId }) => `/news/${sanitizeSegment(newsId)}`,

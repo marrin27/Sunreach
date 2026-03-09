@@ -46,8 +46,8 @@ describe("routing contract", () => {
     it("resolveRouteState resuelve rutas canónicas de feed", () => {
       expect(resolveRouteState("/post/post-55?media=hero")).toEqual({
         routeId: ROUTE_IDS.POST_DETAIL,
-        sectionId: ROUTE_SECTION_IDS.HOME,
-        routeKey: "home",
+        sectionId: ROUTE_SECTION_IDS.FEED,
+        routeKey: "feed-detail",
         params: { postId: "post-55", mediaId: "hero" },
         path: "/post/post-55",
         detailOrigin: null,
