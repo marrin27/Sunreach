@@ -200,20 +200,21 @@ export function useHistorialController() {
     return postsById.get(selectedPostId) ?? null;
   }, [postsById, selectedPostId]);
 
-  const handleSelectPost = useCallback((post) => {
+  const handleSelectPost = useCallback((post, options = {}) => {
     if (!post) {
       return;
     }
 
     setSelectedPostId(post.id);
+    openFeedDetail?.({ entityType: "post", entity: post, options });
     setDetailConversationMode("comentarios");
-  }, []);
+  }, [openFeedDetail]);
 
   useEffect(() => {
     return registerInteractionHandlers({
-      openPostDetail: (post) => {
+      openPostDetail: (post, options = {}) => {
         if (!post?.id) return;
-        handleSelectPost(post);
+        handleSelectPost(post, options);
       },
     });
   }, [handleSelectPost, registerInteractionHandlers]);
