@@ -1,8 +1,10 @@
 import { useCallback, useMemo, useState } from "react";
 
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
+import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
 
 export default function useNotificacionesDetailActions({ postsById }) {
+  const { closeFeedSelection } = usePostInteraction();
   const { selectedId: selectedPostId, setSelectedId: setSelectedPostId, openDetail, closeDetail } =
     useDetailSelection();
   const [selectedCommentId, setSelectedCommentId] = useState(null);
@@ -43,9 +45,10 @@ export default function useNotificacionesDetailActions({ postsById }) {
   );
 
   const handleCloseDetail = useCallback(() => {
+    closeFeedSelection?.();
     closeDetail();
     setSelectedCommentId(null);
-  }, [closeDetail]);
+  }, [closeDetail, closeFeedSelection]);
 
   const handleTabChange = useCallback(
     ({ tabId, activeTab, scrollContainerRef }) => {

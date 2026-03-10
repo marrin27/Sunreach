@@ -124,6 +124,50 @@ describe("feedNavigationContract cross-view regression", () => {
     expect(resolveFeedReturnPath(detailOrigin, "/home")).toBe(expectedPath);
   });
 
+
+  it("closeFeedSelection prioriza originPath y mantiene aliases estrictos", () => {
+    const { contract, navigateToPath } = setup("Inicio");
+    const detailOrigin = normalizeDetailOrigin({
+      originViewKey: "foros",
+      originPath: "/historial/tab/posts",
+      feedSelection: { type: "post", id: "post-1", ownerViewKey: "foros", snapshot: { activeTab: "inicio" } },
+    });
+
+    expect(contract.closeFeedDetail).toBe(contract.closeFeedSelection);
+    expect(contract.closeFeedMedia).toBe(contract.closeFeedSelection);
+
+    const targetPath = contract.closeFeedSelection({ detailOrigin, fallbackPath: "/home" });
+
+    expect(targetPath).toBe("/historial/tab/posts");
+    expect(navigateToPath).toHaveBeenCalledWith("/historial/tab/posts");
+  });
+
+  it("resolveFeedReturnPath reconstruye por snapshot/owner y luego usa fallback explícito", () => {
+    const reconstructed = resolveFeedReturnPath({
+      feedSelection: {
+        type: "post",
+        id: "post-1",
+        ownerViewKey: "notifications",
+        snapshot: { activeTab: "menciones" },
+      },
+    });
+
+    expect(reconstructed).toBe("/notificaciones/tab/menciones");
+
+    const fallbackToOwnerSection = resolveFeedReturnPath(
+      {
+        feedSelection: {
+          type: "post",
+          id: "post-1",
+          ownerViewKey: "notifications",
+          snapshot: {},
+        },
+      },
+      ""
+    );
+
+    expect(fallbackToOwnerSection).toBe("/notificaciones/tab/todos");
+  });
   it("closeFeedDetail sin detailOrigin navega al fallback", () => {
     const { contract, navigateToPath } = setup("Inicio");
 

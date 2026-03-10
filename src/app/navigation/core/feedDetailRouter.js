@@ -7,10 +7,13 @@ export function resolveFeedClosePolicy({ fallbackPath = "/home" } = {}) {
 }
 
 export function createFeedDetailRouter() {
+  const closeFeedSelection = ({ fallbackPath = "/home" } = {}) => fallbackPath;
+
   return {
     openFeedDetail: () => null,
-    closeFeedDetail: ({ fallbackPath = "/home" } = {}) => fallbackPath,
-    closeFeedMedia: ({ fallbackPath = "/home" } = {}) => fallbackPath,
+    closeFeedSelection,
+    closeFeedDetail: closeFeedSelection,
+    closeFeedMedia: closeFeedSelection,
   };
 }
 

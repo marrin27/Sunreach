@@ -4,7 +4,6 @@ import { useLocation } from "react-router-dom";
 import { FEED_ITEM_TYPE } from "../../../components/feeds";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
 import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
-import { normalizeDetailOrigin } from "../../../shared/navigation/feedNavigationContract";
 import {
   getFeedRouteEntityId,
   shouldRestoreFeedScroll,
@@ -138,14 +137,8 @@ export default function useHomeInteractions({
     const currentPath = `${location.pathname}${location.search ?? ""}`;
     const detailReturnSnapshot = detailReturnSnapshotRef.current;
 
-    const normalizedDetailOrigin = normalizeDetailOrigin(location.state?.detailOrigin ?? null);
-    const targetPath =
-      normalizedDetailOrigin?.originPath ??
-      detailReturnSnapshot?.originPath ??
-      "/home";
-
-    closeFeedDetail?.({ detailOrigin: normalizedDetailOrigin, fallbackPath: targetPath });
-       closeDetail();
+    const targetPath = closeFeedDetail?.({ detailOrigin: location.state?.detailOrigin ?? null }) ?? "/home";
+    closeDetail();
 
     if (!detailReturnSnapshot) {
       requestAnimationFrame(() => {

@@ -97,7 +97,7 @@ export function createNavigationFacade({ navigateToPath, rememberViewState, getV
         navigateToPath,
       });
 
-      return contract.closeFeedDetail(payload);
+      return contract.closeFeedSelection(payload);
     },
   };
 }
