@@ -40,7 +40,6 @@ export default function useHomeInteractions({
     [posts, selectedPostId]
   );
 
-
   useEffect(() => {
     const currentPath = `${location.pathname}${location.search ?? ""}`;
     const detailRoute = parseDetailRoute(currentPath);
@@ -70,7 +69,14 @@ export default function useHomeInteractions({
     }
 
     previousRouteEntityRef.current = routeEntityId;
-    setSelectedPostId(initialSelectedPostId ?? null);
+    if (detailRoute?.type === "post") {
+      setSelectedPostId(detailRoute.params.postId ?? null);
+      return;
+    }
+
+    if (location.pathname === "/home") {
+      setSelectedPostId(initialSelectedPostId ?? null);
+    }  
   }, [
     initialSelectedPostId,
     latestScrollTopRef,
@@ -97,12 +103,16 @@ export default function useHomeInteractions({
 
   const handleClosePostDetail = useCallback(() => {
     const currentPath = `${location.pathname}${location.search ?? ""}`;
-    const targetPath = "/home";
     const detailReturnSnapshot = detailReturnSnapshotRef.current;
 
     const normalizedDetailOrigin = normalizeDetailOrigin(location.state?.detailOrigin ?? null);
-    closeFeedDetail?.({ detailOrigin: normalizedDetailOrigin });
-    closeDetail();
+    const targetPath =
+      normalizedDetailOrigin?.originPath ??
+      detailReturnSnapshot?.originPath ??
+      "/home";
+
+    closeFeedDetail?.({ detailOrigin: normalizedDetailOrigin, fallbackPath: targetPath });
+       closeDetail();
 
     if (!detailReturnSnapshot) {
       requestAnimationFrame(() => {
@@ -154,6 +164,12 @@ export default function useHomeInteractions({
       openPostDetail: (post, options = {}) => {
         if (!post?.id) return;
         rememberHomeState();
+        detailReturnSnapshotRef.current = {
+        originPath: `${location.pathname}${location.search ?? ""}`,
+        originEntityId: getFeedRouteEntityId(`${location.pathname}${location.search ?? ""}`),
+        postId: post.id,
+        scrollTop: latestScrollTopRef.current ?? 0,
+     };
         openFeedDetail?.({ entityType: "post", entity: post, options });
         setSelectedPostId(post.id);
         if (options?.conversationMode === "discursion") {
@@ -161,8 +177,17 @@ export default function useHomeInteractions({
         }
       },
     });
-  }, [openDiscussion, openFeedDetail, registerInteractionHandlers, rememberHomeState, setSelectedPostId]);
-
+  }, [
+    latestScrollTopRef,
+    location.pathname,
+    location.search,
+    openDiscussion,
+    openFeedDetail,
+    registerInteractionHandlers,
+    rememberHomeState,
+    setSelectedPostId,
+  ]);
+  
   return {
     selectedPost,
     detailConversationMode,

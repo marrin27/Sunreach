@@ -1,6 +1,20 @@
 /** Sincroniza URL con estado global de sección, trend y perfil activo. */
 import { useEffect, useMemo } from "react";
 
+function isSupportedSection(section) {
+  return (
+    section === "Inicio" ||
+    section === "Foros" ||
+    section === "Listas" ||
+    section === "Historial" ||
+    section === "Notificaciones" ||
+    section === "Siguiendo" ||
+    section === "Explorar" ||
+    section === "Perfil"
+  );
+}
+
+
 function resolveSectionFromOriginViewKey(originViewKey, fallbackSection) {
   if (typeof originViewKey !== "string" || !originViewKey.trim()) {
     return fallbackSection;
@@ -18,6 +32,20 @@ function resolveSectionFromOriginViewKey(originViewKey, fallbackSection) {
 
   return fallbackSection;
 }
+
+function resolveFeedDetailSection({
+  originViewKey,
+  fallbackSection,
+  activeSection,
+}) {
+  const sectionFromOrigin = resolveSectionFromOriginViewKey(originViewKey, null);
+  if (sectionFromOrigin) {
+    return sectionFromOrigin;
+  }
+
+  return isSupportedSection(activeSection) ? activeSection : fallbackSection;
+}
+
 
 function resolveTrendIdFromOriginViewKey(originViewKey) {
   if (typeof originViewKey !== "string") return null;
@@ -55,9 +83,12 @@ export function useRouteStateBridge({
   const resolvedSectionFromRoute = useMemo(
     () =>
       isFeedDetailRoute
-        ? resolveSectionFromOriginViewKey(detailOriginViewKey, routeInfo.sectionId)
-        : routeInfo.sectionId,
-    [detailOriginViewKey, isFeedDetailRoute, routeInfo.sectionId]
+        ? resolveFeedDetailSection({
+            originViewKey: detailOriginViewKey,
+            fallbackSection: "Inicio",
+            activeSection,
+          }): routeInfo.sectionId,
+    [activeSection, detailOriginViewKey, isFeedDetailRoute, routeInfo.sectionId]
   );
 
   useEffect(() => {
@@ -71,7 +102,7 @@ export function useRouteStateBridge({
     }
 
     if (isFeedDetailRoute) {
-      const originTrendId = resolveTrendIdFromOriginViewKey(detailOriginViewKey);
+      const originTrendId = resolveTrendIdFromOriginViewKey(detailOriginViewKey) ?? activeTrendId ?? null;
       setActiveTrendId(originTrendId);
       if (resolvedSectionFromRoute === "Perfil") {
         const profileHandle = routeInfo.detailOrigin?.originViewKey?.replace("profile:", "");
@@ -94,6 +125,7 @@ export function useRouteStateBridge({
     }
   }, [
     activeSection,
+    activeTrendId,
     detailOriginViewKey,
     hydrateProfileRoute,
     isAuthenticated,

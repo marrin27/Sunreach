@@ -1,3 +1,14 @@
+function normalizePath(value, fallback = "/home") {
+  if (typeof value !== "string") return fallback;
+  const trimmed = value.trim();
+  if (!trimmed) return fallback;
+  return trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
+}
+
+function isNonEmptyString(value) {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
 function asObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : {};
 }
@@ -116,6 +127,7 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
   const postId = sanitizeSegment(options.postId ?? base.postId);
   const opinionId = sanitizeSegment(options.opinionId ?? base.opinionId);
   const newsId = sanitizeSegment(options.newsId ?? base.newsId);
+  const originPath = normalizePath(options.originPath ?? base.originPath ?? "/home");
   const mediaId = sanitizeSegment(options.mediaId ?? base.mediaId);
 
   return {
@@ -123,6 +135,7 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
     originSnapshot: asObject(options.originSnapshot ?? base.originSnapshot),
     ...(entityType ? { entityType } : {}),
     ...(postId ? { postId } : {}),
+    ...(originPath ? { originPath } : {}),
     ...(opinionId ? { opinionId } : {}),
     ...(newsId ? { newsId } : {}),
     ...(mediaId ? { mediaId } : {}),
@@ -132,12 +145,17 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
 export function resolveFeedReturnPath(detailOrigin, fallbackPath = "/home") {
   const normalizedOrigin = normalizeDetailOrigin(detailOrigin);
   if (!normalizedOrigin) {
-    return fallbackPath;
+        return normalizePath(fallbackPath, "/home");
+  }
+
+  if (isNonEmptyString(normalizedOrigin.originPath)) {
+    return normalizePath(normalizedOrigin.originPath, "/home");
   }
 
   return (
     buildPathFromOrigin(normalizedOrigin.originViewKey, normalizedOrigin.originSnapshot) ??
-    fallbackPath
+    normalizePath(fallbackPath, "/home")
+
   );
 }
 
@@ -164,7 +182,7 @@ export function createFeedNavigationContract({
 
   const openFeedDetail = ({ entityType, entity, options = {} } = {}) => {
     const normalizedEntityType = sanitizeSegment(entityType);
-    const entityId = resolveFeedEntityId(normalizedEntityType, entity);
+    const entityId = resolveFeedEntityId(normalizedEntityType, entity || options.entity);
 
     if (!normalizedEntityType || !entityId) {
       return null;
@@ -174,9 +192,17 @@ export function createFeedNavigationContract({
     const originSnapshot =
       typeof getViewState === "function" ? asObject(getViewState(originViewKey, {})) : {};
     const mediaId = sanitizeSegment(options.mediaId);
-
+    const originPath = normalizePath(
+      options.originPath ??
+        options.currentPath ??
+        options.fromPath ??
+        buildPathFromOrigin(originViewKey, originSnapshot) ??
+        "/home",
+      "/home"
+    );
     const detailOrigin = normalizeDetailOrigin(null, {
       originViewKey,
+      originPath,
       originSnapshot,
       entityType: normalizedEntityType,
       postId: normalizedEntityType === "post" ? entityId : "",
@@ -189,6 +215,9 @@ export function createFeedNavigationContract({
       rememberViewState(originViewKey, {
         ...originSnapshot,
         ...(normalizedEntityType === "post" ? { selectedPostId: entityId } : {}),
+        ...(normalizedEntityType === "opinion" ? { selectedOpinionId: entityId } : {}),
+        ...(normalizedEntityType === "news" ? { selectedNewsId: entityId } : {}),
+      
       });
     }
 
@@ -209,7 +238,9 @@ export function createFeedNavigationContract({
   const closeFeedDetail = ({ detailOrigin = null, fallbackPath = "/home" } = {}) => {
     const normalizedOrigin = normalizeDetailOrigin(detailOrigin);
     if (!normalizedOrigin) {
-      return null;
+      const safeFallbackPath = normalizePath(fallbackPath, "/home");
+      navigateToPath(safeFallbackPath);
+      return safeFallbackPath;    
     }
 
     const targetPath = resolveFeedReturnPath(normalizedOrigin, fallbackPath);
