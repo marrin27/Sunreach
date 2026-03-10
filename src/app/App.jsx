@@ -77,6 +77,7 @@ export default function App() {
     pathname: `${location.pathname}${location.search ?? ""}`,
     activeSection,
     activeTrendId,
+    activeProfileHandle,
     detailOrigin: location.state?.detailOrigin ?? null,
     isAuthenticated,
     setActiveSection,

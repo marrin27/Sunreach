@@ -12,6 +12,7 @@ import LoginPage from "../interfaces/Login";
 import NotFoundPage from "../interfaces/NotFound";
 import { ViewStateScopeProvider } from "../shared/contexts/ViewStateScopeContext";
 import { hasProfileHandle } from "../shared/data/profiles";
+import { resolveFeedDetailOwnership } from "./navigation/core/feedDetailOwnership";
 import AppShell from "./AppShell";
 import {
   APP_ROUTES,
@@ -104,29 +105,12 @@ function isFeedDetailPath(path) {
   return path.startsWith("/post/") || path.startsWith("/opinion/") || path.startsWith("/news/");
 }
 
-function resolveSectionFromOriginViewKey(originViewKey, fallbackSection = "Inicio") {
-  if (typeof originViewKey !== "string" || !originViewKey.trim()) {
-    return fallbackSection;
-  }
-
-  if (originViewKey === "home") return "Inicio";
-  if (originViewKey === "foros") return "Foros";
-  if (originViewKey === "lists") return "Listas";
-  if (originViewKey === "history") return "Historial";
-  if (originViewKey === "notifications") return "Notificaciones";
-  if (originViewKey === "following") return "Siguiendo";
-  if (originViewKey === "explore" || originViewKey === "explore-search") return "Explorar";
-  if (originViewKey.startsWith("trend-")) return "Explorar";
-  if (originViewKey.startsWith("profile:")) return "Perfil";
-
-  return fallbackSection;
-}
-
 
 function buildRouteElements(routeContext) {
   const {
     routeInfo,
     resolvedActiveSection,
+    activeTrendId,
     homeScopeValue,
     currentProfileHandle,
     activeProfileHandle,
@@ -148,26 +132,25 @@ function buildRouteElements(routeContext) {
     rememberViewState,
   } = routeContext;
 
-    const isFeedDetailRoute = isFeedDetailPath(routeInfo.path);
-    const feedDetailSelectedId =
-      routeInfo.params.postId ??
-      routeInfo.params.opinionId ??
-      routeInfo.params.newsId ??
-      null;
+  const isFeedDetailRoute = isFeedDetailPath(routeInfo.path);
+  const feedDetailSelectedId =
+    routeInfo.params.postId ??
+    routeInfo.params.opinionId ??
+    routeInfo.params.newsId ??
+    null;
 
-    const feedDetailOriginViewKey = routeInfo.detailOrigin?.originViewKey ?? null;
-    const feedDetailSection = isFeedDetailRoute
-      ? resolveSectionFromOriginViewKey(
-          feedDetailOriginViewKey,
-          resolvedActiveSection ?? "Inicio"
-        )
-      : null;
-  
-
+  const feedDetailOwnership = resolveFeedDetailOwnership({
+    routeInfo,
+    detailOrigin: routeInfo.detailOrigin ?? null,
+    activeSection: resolvedActiveSection ?? "Inicio",
+    activeTrendId,
+    activeProfileHandle,
+  });
+  const feedDetailSection = isFeedDetailRoute ? feedDetailOwnership.ownerSection : null;
   const isHomeOwnedFeedDetail =
     isFeedDetailRoute &&
     feedDetailSection === "Inicio" &&
-    (feedDetailOriginViewKey === "home" || !feedDetailOriginViewKey);
+    (feedDetailOwnership.ownerViewKey === "home" || !feedDetailOwnership.ownerViewKey);
 
   const resolvedProfileHandle =
     routeInfo.params.handle ?? activeProfileHandle ?? currentProfileHandle;
@@ -373,8 +356,8 @@ function buildRouteElements(routeContext) {
             : feedDetailSection === "Perfil"
               ? perfilElement
               : feedDetailSection === "Explorar" &&
-                  typeof feedDetailOriginViewKey === "string" &&
-                  feedDetailOriginViewKey.startsWith("trend-")
+                  typeof feedDetailOwnership.ownerRouteKey === "string" &&
+                  feedDetailOwnership.ownerRouteKey.startsWith("trend-")
                 ? (
                     <ViewStateScopeProvider
                       value={{
@@ -385,7 +368,7 @@ function buildRouteElements(routeContext) {
                       }}
                     >
                       <TrendDetailPage
-                        trendId={feedDetailOriginViewKey.replace("trend-", "")}
+                        trendId={feedDetailOwnership.ownerRouteKey.replace("trend-", "")}
                         onCloseTrend={navigationController.handleCloseTrend}
                       />
                     </ViewStateScopeProvider>
