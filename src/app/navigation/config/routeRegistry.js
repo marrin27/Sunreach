@@ -38,7 +38,6 @@ export const ROUTE_REGISTRY = [
     createInitialScope: (viewState, params) => ({
       routeKey: "feed-detail",
       initialScrollTop: viewState.scrollTop ?? 0,
-      initialFeedSelection: { type: "post", id: params.postId ?? viewState.selectedPostId ?? null },
       initialSelectedPostId: params.postId ?? viewState.selectedPostId ?? null,
       initialSelectedMediaId: params.mediaId ?? viewState.selectedMediaId ?? null,
     }),
@@ -54,7 +53,6 @@ export const ROUTE_REGISTRY = [
     createInitialScope: (viewState, params) => ({
       routeKey: "feed-detail",
       initialScrollTop: viewState.scrollTop ?? 0,
-      initialFeedSelection: { type: "opinion", id: params.opinionId ?? viewState.selectedOpinionId ?? null },
       initialSelectedPostId: params.opinionId ?? viewState.selectedPostId ?? null,
       initialSelectedMediaId: viewState.selectedMediaId ?? null,
     }),
@@ -70,7 +68,6 @@ export const ROUTE_REGISTRY = [
     createInitialScope: (viewState, params) => ({
       routeKey: "feed-detail",
       initialScrollTop: viewState.scrollTop ?? 0,
-      initialFeedSelection: { type: "news", id: params.newsId ?? viewState.selectedNewsId ?? null },
       initialSelectedPostId: params.newsId ?? viewState.selectedPostId ?? null,
       initialSelectedMediaId: viewState.selectedMediaId ?? null,
     }),
@@ -177,24 +174,6 @@ export const ROUTE_REGISTRY = [
     createInitialScope: (viewState) => ({
       routeKey: "notifications",
       initialActiveTab: viewState.activeTab ?? "todos",
-      initialScrollTop: viewState.scrollTop ?? 0,
-      initialSelectedPostId: viewState.selectedPostId ?? null,
-      initialSelectedOpinionId: viewState.selectedOpinionId ?? null,
-      initialSelectedNewsId: viewState.selectedNewsId ?? null,
-    }),
-  },
-  {
-    routeId: ROUTE_IDS.NOTIFICACIONES_TAB,
-    sectionId: ROUTE_SECTION_IDS.NOTIFICACIONES,
-    pathPattern: routeFromCatalog(ROUTE_IDS.NOTIFICACIONES_TAB).pattern,
-    uiDestination: "notifications",
-    elementKey: "notificaciones",
-    viewId: "notifications",
-    routeKeyResolver: () => "notifications",
-    builder: routeFromCatalog(ROUTE_IDS.NOTIFICACIONES_TAB).build,
-    createInitialScope: (viewState, params) => ({
-      routeKey: "notifications",
-      initialActiveTab: params.tab ?? viewState.activeTab ?? "todos",
       initialScrollTop: viewState.scrollTop ?? 0,
       initialSelectedPostId: viewState.selectedPostId ?? null,
       initialSelectedOpinionId: viewState.selectedOpinionId ?? null,
