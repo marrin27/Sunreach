@@ -1,3 +1,10 @@
+import {
+  createFeedSelection,
+  fromLegacySelectionFields,
+  normalizeFeedSelection,
+  toLegacySelectionFields,
+} from "./feedSelection";
+
 function normalizePath(value, fallback = "/home") {
   if (typeof value !== "string") return fallback;
   const trimmed = value.trim();
@@ -130,17 +137,43 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
   const postId = sanitizeSegment(options.postId ?? base.postId);
   const opinionId = sanitizeSegment(options.opinionId ?? base.opinionId);
   const newsId = sanitizeSegment(options.newsId ?? base.newsId);
-  const originPath = normalizePath(options.originPath ?? base.originPath ?? "/home");
+  const legacyFeedSelection = fromLegacySelectionFields({ selectedPostId: postId, selectedOpinionId: opinionId, selectedNewsId: newsId });
+  const rawOriginPath = options.originPath ?? base.originPath;
+  const originPath = rawOriginPath ? normalizePath(rawOriginPath, "/home") : "";
   const mediaId = sanitizeSegment(options.mediaId ?? base.mediaId);
+  const feedSelection = normalizeFeedSelection(options.feedSelection ?? base.feedSelection ?? legacyFeedSelection, {
+    type: options.entityType ?? base.entityType,
+    id:
+      options.entityId ??
+      base.entityId ??
+      options.postId ??
+      base.postId ??
+      options.opinionId ??
+      base.opinionId ??
+      options.newsId ??
+      base.newsId,
+    ownerViewKey: normalizedOriginViewKey,
+    originPath: originPath || "/home",
+    snapshot: options.originSnapshot ?? base.originSnapshot,
+    mediaId,
+  });
+
+  const legacySelection = toLegacySelectionFields(feedSelection);
 
   return {
     originViewKey: normalizedOriginViewKey,
     originSnapshot: asObject(options.originSnapshot ?? base.originSnapshot),
-    ...(entityType ? { entityType } : {}),
-    ...(postId ? { postId } : {}),
+    ...(feedSelection ? { feedSelection } : {}),
+    ...(feedSelection?.type ? { entityType: feedSelection.type } : {}),
+    ...(feedSelection?.id ? { entityId: feedSelection.id } : {}),
     ...(originPath ? { originPath } : {}),
-    ...(opinionId ? { opinionId } : {}),
-    ...(newsId ? { newsId } : {}),
+    ...(legacySelection.selectedPostId ? { postId: legacySelection.selectedPostId } : {}),
+    ...(legacySelection.selectedOpinionId ? { opinionId: legacySelection.selectedOpinionId } : {}),
+    ...(legacySelection.selectedNewsId ? { newsId: legacySelection.selectedNewsId } : {}),
+    ...(entityType && !feedSelection ? { entityType } : {}),
+    ...(postId && !feedSelection ? { postId } : {}),
+    ...(opinionId && !feedSelection ? { opinionId } : {}),
+    ...(newsId && !feedSelection ? { newsId } : {}),
     ...(mediaId ? { mediaId } : {}),
   };
 }
@@ -203,24 +236,32 @@ export function createFeedNavigationContract({
         "/home",
       "/home"
     );
+    const feedSelection = createFeedSelection({
+      type: normalizedEntityType,
+      id: entityId,
+      origin: originViewKey,
+      ownerSection: activeSection,
+      ownerViewKey: originViewKey,
+      originPath,
+      snapshot: originSnapshot,
+      mediaId,
+    });
     const detailOrigin = normalizeDetailOrigin(null, {
       originViewKey,
       originPath,
       originSnapshot,
-      entityType: normalizedEntityType,
-      postId: normalizedEntityType === "post" ? entityId : "",
-      opinionId: normalizedEntityType === "opinion" ? entityId : "",
-      newsId: normalizedEntityType === "news" ? entityId : "",
+      feedSelection,
       mediaId,
     });
 
     if (typeof rememberViewState === "function") {
+      const legacySelection = toLegacySelectionFields(feedSelection);
       rememberViewState(originViewKey, {
         ...originSnapshot,
-        ...(normalizedEntityType === "post" ? { selectedPostId: entityId } : {}),
-        ...(normalizedEntityType === "opinion" ? { selectedOpinionId: entityId } : {}),
-        ...(normalizedEntityType === "news" ? { selectedNewsId: entityId } : {}),
-      
+        selectedFeedEntity: feedSelection,
+        feedSelection,
+        // @deprecated Compat temporal para vistas legacy que aún leen selectedPostId/selectedOpinionId/selectedNewsId.
+        ...legacySelection,
       });
     }
 

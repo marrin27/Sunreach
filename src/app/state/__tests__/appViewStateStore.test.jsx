@@ -48,8 +48,9 @@ describe("appViewStateStore", () => {
     expect(result.current.exploreViewState.scrollTop).toBe(55);
     expect(result.current.trendViewState.selectedPostId).toBe("post-trend");
     expect(result.current.profileViewState.activeTab).toBe("posts");
-    expect(result.current.postDetailOrigin.originViewKey).toBe("history");
-    expect(result.current.originViewState.scrollTop).toBe(412);
+    expect(result.current.homeScopeValue.feedSelection).toEqual(
+      expect.objectContaining({ type: "post", id: "post-home" })
+    );
 
     result.current.rememberTrendStateHandler({ selectedPostId: "new-trend-post" });
     result.current.rememberProfileState({ selectedPostId: "new-profile-post" });
