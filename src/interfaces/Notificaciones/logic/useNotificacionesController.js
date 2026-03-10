@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
@@ -23,6 +23,8 @@ export default function useNotificacionesController() {
   const resolvedInitialScrollTop = viewStateScope?.initialScrollTop ?? 0;
   const resolvedRememberState = viewStateScope?.onRememberState;
   const routeIdentity = viewStateScope?.routeKey ?? "notifications";
+  const routeDetailOrigin = viewStateScope?.detailOrigin ?? null;
+  const routeFeedSelection = viewStateScope?.feedSelection ?? viewStateScope?.selectedFeedEntity ?? null;
 
   const [activeTab, setActiveTab] = useState(resolvedInitialActiveTab);
   const scrollContainerRef = useRef(null);
@@ -44,15 +46,16 @@ export default function useNotificacionesController() {
 
   const { postsById, filteredNotifications, topExploreTrends, notificationSources } =
     useNotificacionesDerivedData({ activeTab });
-  const {
-    selectedPost,
-    selectedCommentId,
-    handleOpenNotification,
-    handleNotificationKeyDown,
-    handleCloseDetail,
-    handleTabChange,
-  } = useNotificacionesDetailActions({ postsById });
+  const selectedFeedSelection = useMemo(() => {
+    if (!routeFeedSelection?.type || !routeFeedSelection?.id) {
+      return null;
+    }
 
+    return {
+      type: String(routeFeedSelection.type),
+      id: String(routeFeedSelection.id),
+    };
+  }, [routeFeedSelection]);
   const handleTabRouteChange = (tabId) => {
     navigate(buildNotificacionesTabPath(tabId));
   };
@@ -60,7 +63,7 @@ export default function useNotificacionesController() {
   const { rememberState, didRememberRef } = useScrollRestore({
     scrollContainerRef,
     initialScrollTop: resolvedInitialScrollTop,
-    isDetailOpen: !!selectedPost,
+    isDetailOpen: !!selectedFeedSelection,
   });
 
   useParallelAsideScroll({ asideRef, scrollContainerRef: contentRegionRef });
@@ -68,13 +71,35 @@ export default function useNotificacionesController() {
   const { seenNotificationIds } = useSeenNotifications({
     scrollContainerRef,
     notifications: filteredNotifications,
-    isDetailOpen: !!selectedPost,
+    isDetailOpen: !!selectedFeedSelection,
   });
 
   const { remember: rememberSnapshot } = useRememberState({
     rememberState,
     didRememberRef,
-    getBasePayload: () => ({ activeTab }),
+    getBasePayload: () => ({
+      activeTab,
+      selectedPostId: selectedFeedSelection?.type === "post" ? selectedFeedSelection.id : null,
+      selectedOpinionId: selectedFeedSelection?.type === "opinion" ? selectedFeedSelection.id : null,
+      selectedNewsId: selectedFeedSelection?.type === "news" ? selectedFeedSelection.id : null,
+      feedSelection: selectedFeedSelection,
+      selectedFeedEntity: selectedFeedSelection,
+    }),
+  });
+
+  const {
+    selectedPost,
+    selectedCommentId,
+    handleOpenNotification,
+    handleNotificationKeyDown,
+    handleCloseDetail,
+    handleTabChange,
+  } = useNotificacionesDetailActions({
+    detailOrigin: routeDetailOrigin,
+    postsById,
+    rememberSnapshot,
+    selectedFeedSelection,
+    setActiveTab,
   });
 
   useEffect(() => {

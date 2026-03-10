@@ -338,6 +338,19 @@ function buildRouteElements(routeContext) {
             isFeedDetailRoute && feedDetailSection === "Notificaciones"
               ? routeInfo.params.newsId ?? notificationsViewState.selectedNewsId ?? null
               : notificationsViewState.selectedNewsId ?? null,
+          feedSelection:
+            (isFeedDetailRoute && feedDetailSection === "Notificaciones"
+              ? routeInfo.params.postId
+                ? { type: "post", id: routeInfo.params.postId }
+                : routeInfo.params.opinionId
+                  ? { type: "opinion", id: routeInfo.params.opinionId }
+                  : routeInfo.params.newsId
+                    ? { type: "news", id: routeInfo.params.newsId }
+                    : notificationsViewState.feedSelection ?? notificationsViewState.selectedFeedEntity ?? null
+              : notificationsViewState.feedSelection ?? notificationsViewState.selectedFeedEntity ?? null),
+          selectedFeedEntity:
+            notificationsViewState.selectedFeedEntity ?? notificationsViewState.feedSelection ?? null,
+          detailOrigin: routeInfo.detailOrigin ?? null,
           onRememberState: (snapshot) => rememberViewState("notifications", snapshot),
         }}
       >

@@ -16,7 +16,6 @@ export default function NotificacionesPage() {
   const {
     refs,
     activeTab,
-    setActiveTab,
     filteredNotifications,
     selectedPost,
     selectedCommentId,
@@ -64,7 +63,6 @@ export default function NotificacionesPage() {
                           activeTab={activeTab}
                           onTabChange={(tabId) => {
                             detailActions.handleTabChange({ tabId, activeTab, scrollContainerRef: refs.scrollContainerRef });
-                            setActiveTab(tabId);
                             detailActions.handleTabRouteChange(tabId);
                           }}
                         />

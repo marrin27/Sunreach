@@ -1,21 +1,26 @@
 import { useCallback, useMemo, useState } from "react";
 
-import useDetailSelection from "../../../shared/hooks/useDetailSelection";
 import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
 
-export default function useNotificacionesDetailActions({ postsById }) {
-  const { closeFeedSelection } = usePostInteraction();
-  const { selectedId: selectedPostId, setSelectedId: setSelectedPostId, openDetail, closeDetail } =
-    useDetailSelection();
+export default function useNotificacionesDetailActions({
+  detailOrigin,
+  postsById,
+  rememberSnapshot,
+  selectedFeedSelection,
+  setActiveTab,
+}) {
+  const { closeFeedDetail, openFeedDetail } = usePostInteraction();
   const [selectedCommentId, setSelectedCommentId] = useState(null);
+  const selectedPostId = selectedFeedSelection?.id ?? null;
+  const selectedEntityType = selectedFeedSelection?.type ?? null;
 
   const selectedPost = useMemo(() => {
-    if (!selectedPostId) {
+    if (!selectedPostId || selectedEntityType !== "post") {
       return null;
     }
 
     return postsById.get(String(selectedPostId)) ?? null;
-  }, [postsById, selectedPostId]);
+  }, [postsById, selectedEntityType, selectedPostId]);
 
   const handleOpenNotification = useCallback(
     (notification) => {
@@ -28,10 +33,12 @@ export default function useNotificacionesDetailActions({ postsById }) {
         return;
       }
 
-      openDetail(postId);
+      const post = postsById.get(postId);
+      rememberSnapshot?.();
+      openFeedDetail?.({ entityType: "post", entity: post });
       setSelectedCommentId(notification.targetCommentId ?? null);
     },
-    [openDetail, postsById]
+    [openFeedDetail, postsById, rememberSnapshot]
   );
 
   const handleNotificationKeyDown = useCallback(
@@ -45,10 +52,21 @@ export default function useNotificacionesDetailActions({ postsById }) {
   );
 
   const handleCloseDetail = useCallback(() => {
-    closeFeedSelection?.();
-    closeDetail();
+    const hostSnapshot = rememberSnapshot?.({
+      selectedPostId: null,
+      selectedOpinionId: null,
+      selectedNewsId: null,
+      feedSelection: null,
+      selectedFeedEntity: null,
+    });
+    closeFeedDetail?.({
+      detailOrigin: {
+        ...(detailOrigin ?? {}),
+        ...(hostSnapshot ? { originSnapshot: hostSnapshot } : {}),
+      },
+    });
     setSelectedCommentId(null);
-  }, [closeDetail, closeFeedSelection]);
+  }, [closeFeedDetail, detailOrigin, rememberSnapshot]);
 
   const handleTabChange = useCallback(
     ({ tabId, activeTab, scrollContainerRef }) => {
@@ -56,8 +74,8 @@ export default function useNotificacionesDetailActions({ postsById }) {
         return;
       }
 
-      setSelectedPostId(null);
       setSelectedCommentId(null);
+      setActiveTab(tabId);
 
       const node = scrollContainerRef.current;
       if (node) {
@@ -67,7 +85,7 @@ export default function useNotificacionesDetailActions({ postsById }) {
         node.style.scrollBehavior = previousBehavior;
       }
     },
-    [setSelectedPostId]
+    [setActiveTab]
   );
 
   return {
