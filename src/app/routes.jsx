@@ -102,6 +102,12 @@ function LoginRoute({ isAuthenticated, onLogin }) {
 }
 
 
+
+
+function FeedDetailRoutePlaceholder() {
+  return <div data-testid="feed-detail-placeholder" aria-label="feed-detail-resolving" />;
+}
+
 function buildRouteElements(routeContext) {
   const {
     routeInfo,
@@ -138,15 +144,20 @@ function buildRouteElements(routeContext) {
   const feedDetailOwnership = resolveFeedDetailOwnership({
     routeInfo,
     detailOrigin: routeInfo.detailOrigin ?? null,
-    activeSection: resolvedActiveSection ?? "Inicio",
+    activeSection: resolvedActiveSection ?? null,
     activeTrendId,
     activeProfileHandle,
   });
-  const feedDetailSection = isFeedDetailRoute ? feedDetailOwnership.ownerSection : null;
+  const isFeedDetailOwnershipResolved = !isFeedDetailRoute || feedDetailOwnership.status === "resolved";
+  const feedDetailSection =
+    isFeedDetailRoute && isFeedDetailOwnershipResolved
+      ? feedDetailOwnership.ownerSection
+      : null;
   const isHomeOwnedFeedDetail =
     isFeedDetailRoute &&
+    isFeedDetailOwnershipResolved &&
     feedDetailSection === "Inicio" &&
-    (feedDetailOwnership.ownerViewKey === "home" || !feedDetailOwnership.ownerViewKey);
+    feedDetailOwnership.ownerViewKey === "home";
 
   const resolvedProfileHandle =
     routeInfo.params.handle ?? activeProfileHandle ?? currentProfileHandle;
@@ -356,12 +367,41 @@ function buildRouteElements(routeContext) {
     listas: listasElement,
     perfil: perfilElement,
     feedDetail:
-      feedDetailSection === "Foros"
+      !isFeedDetailOwnershipResolved
+        ? <FeedDetailRoutePlaceholder />
+        : feedDetailSection === "Foros"
         ? forosElement
         : feedDetailSection === "Listas"
           ? listasElement
           : feedDetailSection === "Historial"
             ? historialElement
+            : feedDetailSection === "Notificaciones"
+              ? (
+                  <ViewStateScopeProvider
+                    value={{
+                      routeKey: "notifications",
+                      initialActiveTab: routeInfo.params.tab ?? notificationsViewState.activeTab ?? "todos",
+                      initialScrollTop: notificationsViewState.scrollTop ?? 0,
+                      initialSelectedPostId: routeInfo.params.postId ?? notificationsViewState.selectedPostId ?? null,
+                      initialSelectedOpinionId: routeInfo.params.opinionId ?? notificationsViewState.selectedOpinionId ?? null,
+                      initialSelectedNewsId: routeInfo.params.newsId ?? notificationsViewState.selectedNewsId ?? null,
+                      feedSelection:
+                        routeInfo.params.postId
+                          ? { type: "post", id: routeInfo.params.postId }
+                          : routeInfo.params.opinionId
+                            ? { type: "opinion", id: routeInfo.params.opinionId }
+                            : routeInfo.params.newsId
+                              ? { type: "news", id: routeInfo.params.newsId }
+                              : notificationsViewState.feedSelection ?? notificationsViewState.selectedFeedEntity ?? null,
+                      selectedFeedEntity:
+                        notificationsViewState.selectedFeedEntity ?? notificationsViewState.feedSelection ?? null,
+                      detailOrigin: routeInfo.detailOrigin ?? null,
+                      onRememberState: (snapshot) => rememberViewState("notifications", snapshot),
+                    }}
+                  >
+                    <NotificacionesPage />
+                  </ViewStateScopeProvider>
+                )
             : feedDetailSection === "Perfil"
               ? perfilElement
               : feedDetailSection === "Explorar" &&

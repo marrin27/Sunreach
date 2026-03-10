@@ -42,7 +42,7 @@ describe("useRouteStateBridge", () => {
     renderHook(() => useRouteStateBridge(deps));
 
     expect(deps.hydrateProfileRoute).toHaveBeenCalledWith("@tu_redaccion");
-    expect(deps.setActiveTrendId).toHaveBeenCalledWith(null);
+    expect(deps.setActiveTrendId).not.toHaveBeenCalled();
   });
 
   it("mantiene sección de origen en feed detail para evitar flash a Inicio", () => {
@@ -70,7 +70,7 @@ describe("useRouteStateBridge", () => {
 
     const { result } = renderHook(() => useRouteStateBridge(deps));
 
-    expect(deps.setActiveSection).toHaveBeenCalledWith("Historial");
+    expect(deps.setActiveSection).not.toHaveBeenCalled();
     expect(result.current.resolvedActiveSection).toBe("Historial");
   });
 
@@ -102,4 +102,59 @@ describe("useRouteStateBridge", () => {
     expect(result.current.resolvedActiveSection).toBe("Explorar");
     expect(deps.setActiveTrendId).toHaveBeenCalledWith("react");
   });
+
+
+  it("no hidrata ni cambia sección mientras ownership de feed detail está unresolved", () => {
+    const deps = {
+      navigationFacade: {
+        normalizePath: (path) => path,
+        getRouteState: () => ({
+          routeKey: "feed-detail",
+          sectionId: "Inicio",
+          path: "/post/post-77",
+          params: { postId: "post-77" },
+          detailOrigin: null,
+        }),
+      },
+      pathname: "/post/post-77",
+      isAuthenticated: true,
+      activeSection: null,
+      activeTrendId: null,
+      activeProfileHandle: null,
+      setActiveSection: jest.fn(),
+      setActiveTrendId: jest.fn(),
+      hydrateProfileRoute: jest.fn(),
+      resetProfileNavigation: jest.fn(),
+      detailOrigin: null,
+    };
+
+    renderHook(() => useRouteStateBridge(deps));
+
+    expect(deps.setActiveSection).not.toHaveBeenCalled();
+    expect(deps.hydrateProfileRoute).not.toHaveBeenCalled();
+    expect(deps.setActiveTrendId).not.toHaveBeenCalled();
+  });
+
+  it("rehidrata perfil una sola vez por identidad de ruta", () => {
+    const deps = {
+      navigationFacade: {
+        normalizePath: (path) => path,
+        getRouteState: () => ({ routeKey: "profile:@tu_redaccion", sectionId: "Perfil", params: { handle: "@tu_redaccion" } }),
+      },
+      pathname: "/@tu_redaccion",
+      isAuthenticated: true,
+      activeSection: "Perfil",
+      activeTrendId: null,
+      setActiveSection: jest.fn(),
+      setActiveTrendId: jest.fn(),
+      hydrateProfileRoute: jest.fn(),
+      resetProfileNavigation: jest.fn(),
+    };
+
+    const { rerender } = renderHook((props) => useRouteStateBridge(props), { initialProps: deps });
+    rerender(deps);
+
+    expect(deps.hydrateProfileRoute).toHaveBeenCalledTimes(1);
+  });
+
 });
