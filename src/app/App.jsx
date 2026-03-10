@@ -72,7 +72,7 @@ export default function App() {
     [getViewState, navigateToPath, rememberViewState]
   );
 
-  const { routeInfo, resolvedActiveSection } = useRouteStateBridge({
+  const { routeInfo, resolvedActiveSection, feedSelection } = useRouteStateBridge({
     navigationFacade,
     pathname: `${location.pathname}${location.search ?? ""}`,
     activeSection,
@@ -257,6 +257,8 @@ export default function App() {
       locationPathname={`${location.pathname}${location.search ?? ""}`}
       routeContext={{
         routeInfo,
+        resolvedActiveSection,
+        feedSelection,
         currentProfileHandle: CURRENT_PROFILE_HANDLE,
         activeProfileHandle,
         profileFallbackData,

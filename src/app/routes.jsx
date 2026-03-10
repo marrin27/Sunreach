@@ -18,6 +18,10 @@ import {
   ROUTE_SECTION_IDS,
   SECTION_ROOT_PATH_BY_SECTION,
 } from "./navigation/config/routes.config";
+import {
+  isFeedDetailPath,
+  resolveFeedEntitySelection,
+} from "./navigation/core/feedDetailRouter";
 
 const ROUTE_ELEMENT_BY_KEY = {
   home: (routeElements) => routeElements.home,
@@ -99,30 +103,6 @@ function LoginRoute({ isAuthenticated, onLogin }) {
   return <LoginPage onLogin={onLogin} />;
 }
 
-function isFeedDetailPath(path) {
-  if (typeof path !== "string") return false;
-  return path.startsWith("/post/") || path.startsWith("/opinion/") || path.startsWith("/news/");
-}
-
-function resolveSectionFromOriginViewKey(originViewKey, fallbackSection = "Inicio") {
-  if (typeof originViewKey !== "string" || !originViewKey.trim()) {
-    return fallbackSection;
-  }
-
-  if (originViewKey === "home") return "Inicio";
-  if (originViewKey === "foros") return "Foros";
-  if (originViewKey === "lists") return "Listas";
-  if (originViewKey === "history") return "Historial";
-  if (originViewKey === "notifications") return "Notificaciones";
-  if (originViewKey === "following") return "Siguiendo";
-  if (originViewKey === "explore" || originViewKey === "explore-search") return "Explorar";
-  if (originViewKey.startsWith("trend-")) return "Explorar";
-  if (originViewKey.startsWith("profile:")) return "Perfil";
-
-  return fallbackSection;
-}
-
-
 function buildRouteElements(routeContext) {
   const {
     routeInfo,
@@ -146,28 +126,24 @@ function buildRouteElements(routeContext) {
     rememberTrendStateHandler,
     rememberProfileState,
     rememberViewState,
+    feedSelection,
   } = routeContext;
 
-    const isFeedDetailRoute = isFeedDetailPath(routeInfo.path);
-    const feedDetailSelectedId =
-      routeInfo.params.postId ??
-      routeInfo.params.opinionId ??
-      routeInfo.params.newsId ??
-      null;
+  const resolvedFeedSelection =
+    feedSelection ??
+    resolveFeedEntitySelection(routeInfo, {
+      detailOrigin: routeInfo.detailOrigin,
+      fallbackSection: resolvedActiveSection ?? "Inicio",
+    });
 
-    const feedDetailOriginViewKey = routeInfo.detailOrigin?.originViewKey ?? null;
-    const feedDetailSection = isFeedDetailRoute
-      ? resolveSectionFromOriginViewKey(
-          feedDetailOriginViewKey,
-          resolvedActiveSection ?? "Inicio"
-        )
-      : null;
-  
+  const isFeedDetailRoute = Boolean(resolvedFeedSelection) && isFeedDetailPath(routeInfo.path);
+  const feedDetailSelectedId = resolvedFeedSelection?.id ?? null;
+  const feedDetailType = resolvedFeedSelection?.type ?? null;
+  const feedDetailOriginViewKey = resolvedFeedSelection?.origin?.ownerViewKey ?? null;
+  const feedDetailSection =
+    resolvedFeedSelection?.origin?.ownerSection ?? resolvedActiveSection ?? "Inicio";
 
-  const isHomeOwnedFeedDetail =
-    isFeedDetailRoute &&
-    feedDetailSection === "Inicio" &&
-    (feedDetailOriginViewKey === "home" || !feedDetailOriginViewKey);
+  const isHomeOwnedFeedDetail = isFeedDetailRoute && feedDetailSection === "Inicio";
 
   const resolvedProfileHandle =
     routeInfo.params.handle ?? activeProfileHandle ?? currentProfileHandle;
@@ -179,16 +155,13 @@ function buildRouteElements(routeContext) {
     <ViewStateScopeProvider value={homeScopeValue}>
       <HomePage
         initialSelectedPostId={
-        isHomeOwnedFeedDetail &&
-          routeInfo.params.postId
-            ? feedDetailSelectedId
-            : undefined
-         }
+          isHomeOwnedFeedDetail && feedDetailType === "post" ? feedDetailSelectedId : undefined
+        }
         initialSelectedOpinionId={
-          isHomeOwnedFeedDetail ? routeInfo.params.opinionId ?? null : undefined
+          isHomeOwnedFeedDetail && feedDetailType === "opinion" ? feedDetailSelectedId : undefined
         }
         initialSelectedNewsId={
-          isHomeOwnedFeedDetail ? routeInfo.params.newsId ?? null : undefined
+          isHomeOwnedFeedDetail && feedDetailType === "news" ? feedDetailSelectedId : undefined
         }
         shouldOpenComposer={composerController.pendingComposer}
         composerPresetPost={composerController.composerPresetPost}
@@ -224,12 +197,18 @@ function buildRouteElements(routeContext) {
         forosViewState.activeTab ??
         "inicio",        
         initialActiveForumId: routeInfo.params.forumId ?? forosViewState.activeForumId ?? null,
-        initialSelectedOpinionId: forosViewState.selectedOpinionId ?? null,
-        initialSelectedNewsId: forosViewState.selectedNewsId ?? null,
-        initialSelectedPostId:
-          isFeedDetailRoute && feedDetailSection === "Foros"
+        initialSelectedOpinionId:
+          isFeedDetailRoute && feedDetailSection === "Foros" && feedDetailType === "opinion"
             ? feedDetailSelectedId
-             : (forosViewState.selectedPostId ?? null),        
+            : forosViewState.selectedOpinionId ?? null,
+        initialSelectedNewsId:
+          isFeedDetailRoute && feedDetailSection === "Foros" && feedDetailType === "news"
+            ? feedDetailSelectedId
+            : forosViewState.selectedNewsId ?? null,
+        initialSelectedPostId:
+          isFeedDetailRoute && feedDetailSection === "Foros" && feedDetailType === "post"
+            ? feedDetailSelectedId
+            : forosViewState.selectedPostId ?? null,
           onRememberState: (snapshot) => rememberViewState("foros", snapshot),
               }}
     >
@@ -245,7 +224,9 @@ function buildRouteElements(routeContext) {
         initialScrollTop: historyViewState.scrollTop ?? 0,
         initialSelectedPostId:
           isFeedDetailRoute && feedDetailSection === "Historial"
-            ? feedDetailSelectedId
+            ? feedDetailType === "post"
+              ? feedDetailSelectedId
+              : historyViewState.selectedPostId ?? null
             : historyViewState.selectedPostId ?? null,
         onRememberState: (snapshot) => rememberViewState("history", snapshot),
       }}
@@ -262,7 +243,9 @@ function buildRouteElements(routeContext) {
         initialActiveListId: routeInfo.params.listId ?? listsViewState.activeListId ?? null,
         initialSelectedPostId: 
           isFeedDetailRoute && feedDetailSection === "Listas"
-            ? feedDetailSelectedId
+            ? feedDetailType === "post"
+              ? feedDetailSelectedId
+              : listsViewState.selectedPostId ?? null
             : listsViewState.selectedPostId ?? null,
         onRememberState: (snapshot) => rememberViewState("lists", snapshot),
       }}
@@ -279,15 +262,21 @@ function buildRouteElements(routeContext) {
           initialScrollTop: profileViewState.scrollTop ?? 0,
           initialSelectedPostId: 
             isFeedDetailRoute && feedDetailSection === "Perfil"
-            ? routeInfo.params.postId ?? profileViewState.selectedPostId ?? null
+            ? feedDetailType === "post"
+              ? feedDetailSelectedId
+              : profileViewState.selectedPostId ?? null
               : profileViewState.selectedPostId ?? null,
             initialSelectedOpinionId:
             isFeedDetailRoute && feedDetailSection === "Perfil"
-              ? routeInfo.params.opinionId ?? profileViewState.selectedOpinionId ?? null
+              ? feedDetailType === "opinion"
+              ? feedDetailSelectedId
+              : profileViewState.selectedOpinionId ?? null
               : profileViewState.selectedOpinionId ?? null,
           initialSelectedNewsId:
             isFeedDetailRoute && feedDetailSection === "Perfil"
-              ? routeInfo.params.newsId ?? profileViewState.selectedNewsId ?? null
+              ? feedDetailType === "news"
+              ? feedDetailSelectedId
+              : profileViewState.selectedNewsId ?? null
               : profileViewState.selectedNewsId ?? null,
           initialActiveTab: routeInfo.params.tab ?? profileViewState.activeTab ?? "posts",
           onRememberState: rememberProfileState,
@@ -345,15 +334,21 @@ function buildRouteElements(routeContext) {
           initialScrollTop: notificationsViewState.scrollTop ?? 0,
           initialSelectedPostId:
             isFeedDetailRoute && feedDetailSection === "Notificaciones"
-              ? routeInfo.params.postId ?? notificationsViewState.selectedPostId ?? null
+              ? feedDetailType === "post"
+                ? feedDetailSelectedId
+                : notificationsViewState.selectedPostId ?? null
               : notificationsViewState.selectedPostId ?? null,
           initialSelectedOpinionId:
             isFeedDetailRoute && feedDetailSection === "Notificaciones"
-              ? routeInfo.params.opinionId ?? notificationsViewState.selectedOpinionId ?? null
+              ? feedDetailType === "opinion"
+                ? feedDetailSelectedId
+                : notificationsViewState.selectedOpinionId ?? null
               : notificationsViewState.selectedOpinionId ?? null,
           initialSelectedNewsId:
             isFeedDetailRoute && feedDetailSection === "Notificaciones"
-              ? routeInfo.params.newsId ?? notificationsViewState.selectedNewsId ?? null
+              ? feedDetailType === "news"
+                ? feedDetailSelectedId
+                : notificationsViewState.selectedNewsId ?? null
               : notificationsViewState.selectedNewsId ?? null,
           onRememberState: (snapshot) => rememberViewState("notifications", snapshot),
         }}
@@ -364,7 +359,9 @@ function buildRouteElements(routeContext) {
     listas: listasElement,
     perfil: perfilElement,
     feedDetail:
-      feedDetailSection === "Foros"
+      !isFeedDetailRoute
+        ? <NotFoundPage />
+        : feedDetailSection === "Foros"
         ? forosElement
         : feedDetailSection === "Listas"
           ? listasElement
