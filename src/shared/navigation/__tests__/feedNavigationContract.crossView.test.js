@@ -47,11 +47,15 @@ describe("feedNavigationContract cross-view regression", () => {
         expect.objectContaining({
           originViewKey: expectedOriginKey,
           postId: "post-1",
+          feedSelection: expect.objectContaining({ type: "post", id: "post-1" }),
         })
       );
       expect(rememberViewState).toHaveBeenCalledWith(
         expectedOriginKey,
-        expect.objectContaining({ selectedPostId: "post-1" })
+        expect.objectContaining({
+          selectedFeedEntity: expect.objectContaining({ type: "post", id: "post-1" }),
+          selectedPostId: "post-1",
+        })
       );
       expect(navigateToPath).toHaveBeenCalledWith(
         expectedPath,
@@ -120,12 +124,12 @@ describe("feedNavigationContract cross-view regression", () => {
     expect(resolveFeedReturnPath(detailOrigin, "/home")).toBe(expectedPath);
   });
 
-  it("closeFeedDetail sin detailOrigin no navega", () => {
+  it("closeFeedDetail sin detailOrigin navega al fallback", () => {
     const { contract, navigateToPath } = setup("Inicio");
 
     const targetPath = contract.closeFeedDetail();
 
-    expect(targetPath).toBeNull();
-    expect(navigateToPath).not.toHaveBeenCalled();
+    expect(targetPath).toBe("/home");
+    expect(navigateToPath).toHaveBeenCalledWith("/home");
   });
 });

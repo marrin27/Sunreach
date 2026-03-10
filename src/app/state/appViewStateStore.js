@@ -1,28 +1,53 @@
 import { useCallback, useMemo } from "react";
+import { fromLegacySelectionFields } from "../../shared/navigation/feedSelection";
 
-export const defaultHomeState = { scrollTop: 0, selectedPostId: null, selectedMediaId: null };
+export const defaultHomeState = {
+  scrollTop: 0,
+  selectedFeedEntity: null,
+  feedSelection: null,
+  selectedPostId: null,
+  selectedMediaId: null,
+};
 export const defaultExploreState = { activeTab: "para-ti", scrollTop: 0 };
 export const defaultExploreSearchState = {
   activeTab: "top",
   scrollTop: 0,
+  selectedFeedEntity: null,
+  feedSelection: null,
   selectedPostId: null,
   searchQuery: "",
 };
 export const defaultFollowingState = { scrollTop: 0 };
-export const defaultTrendState = { scrollTop: 0, selectedPostId: null };
-export const defaultHistoryState = { activeTab: "posts", scrollTop: 0, selectedPostId: null };
+export const defaultTrendState = { scrollTop: 0, selectedFeedEntity: null, feedSelection: null, selectedPostId: null };
+export const defaultHistoryState = {
+  activeTab: "posts",
+  scrollTop: 0,
+  selectedFeedEntity: null,
+  feedSelection: null,
+  selectedPostId: null,
+};
 export const defaultNotificationsState = { activeTab: "todos", scrollTop: 0 };
-export const defaultListsState = { scrollTop: 0, activeListId: null, selectedPostId: null };
+export const defaultListsState = {
+  scrollTop: 0,
+  activeListId: null,
+  selectedFeedEntity: null,
+  feedSelection: null,
+  selectedPostId: null,
+};
 export const defaultForosState = {
   activeTab: "inicio",
   scrollTop: 0,
   activeForumId: null,
+  selectedFeedEntity: null,
+  feedSelection: null,
   selectedOpinionId: null,
   selectedNewsId: null,
   selectedPostId: null,
 };
 export const defaultProfileState = {
   scrollTop: 0,
+  selectedFeedEntity: null,
+  feedSelection: null,
   selectedPostId: null,
   selectedOpinionId: null,
   activeTab: "posts",
@@ -75,9 +100,15 @@ export function useAppViewStateStore({
 
   const homeViewState = getViewState("home", defaultHomeState);
 
+  const homeSelection =
+    homeViewState.feedSelection ?? homeViewState.selectedFeedEntity ?? fromLegacySelectionFields(homeViewState);
+
   const homeScopeValue = {
     routeKey: "home",
     initialScrollTop: homeViewState.scrollTop ?? 0,
+    selectedFeedEntity: homeSelection,
+    feedSelection: homeSelection,
+    // @deprecated Compat temporal para vistas legacy.
     initialSelectedPostId: routeInfo.params.postId ?? homeViewState.selectedPostId ?? null,
     initialSelectedMediaId: routeInfo.params.mediaId ?? homeViewState.selectedMediaId ?? null,
     onRememberState: (snapshot) => rememberViewState("home", snapshot),
