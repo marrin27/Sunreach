@@ -13,6 +13,7 @@ import NotFoundPage from "../interfaces/NotFound";
 import { ViewStateScopeProvider } from "../shared/contexts/ViewStateScopeContext";
 import { hasProfileHandle } from "../shared/data/profiles";
 import { resolveFeedDetailOwnership } from "./navigation/core/feedDetailOwnership";
+import { isFeedDetailPath } from "./navigation/core/navigationEngine";
 import AppShell from "./AppShell";
 import {
   APP_ROUTES,
@@ -98,11 +99,6 @@ function LoginRoute({ isAuthenticated, onLogin }) {
   }
 
   return <LoginPage onLogin={onLogin} />;
-}
-
-function isFeedDetailPath(path) {
-  if (typeof path !== "string") return false;
-  return path.startsWith("/post/") || path.startsWith("/opinion/") || path.startsWith("/news/");
 }
 
 

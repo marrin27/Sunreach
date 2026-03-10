@@ -11,6 +11,7 @@ import {
   parseDetailRoute,
   parsePath,
   resolveRouteState,
+  isFeedDetailPath,
 } from "../navigationEngine";
 
 describe("routing contract", () => {
@@ -78,6 +79,34 @@ describe("routing contract", () => {
       expect(parseDetailRoute("/opinion/opinion-1")?.type).toBe("opinion");
       expect(parseDetailRoute("/news/news-1")?.type).toBe("news");
       expect(parseDetailRoute("/@tu_redaccion")?.type).toBe("profile");
+    });
+  });
+
+  describe("single source of truth: feed detail detection", () => {
+    it("usa navigationEngine para clasificar feed detail y evita reglas duplicadas", () => {
+      expect(isFeedDetailPath("/post/post-1")).toBe(true);
+      expect(isFeedDetailPath("/opinion/op-1")).toBe(true);
+      expect(isFeedDetailPath("/news/news-1?media=hero")).toBe(true);
+      expect(isFeedDetailPath("/foros")).toBe(false);
+      expect(isFeedDetailPath("/@tu_redaccion/tab/posts")).toBe(false);
+      expect(isFeedDetailPath("/explorar/trend/react")).toBe(false);
+    });
+
+    it("mantiene sincronía entre parseDetailRoute e isFeedDetailPath", () => {
+      const samples = [
+        "/post/post-1",
+        "/opinion/op-1",
+        "/news/news-1?media=hero",
+        "/foros",
+        "/listas/lista-1",
+        "/@tu_redaccion",
+      ];
+
+      samples.forEach((path) => {
+        const parsed = parseDetailRoute(path);
+        const expected = parsed ? ["post", "opinion", "news"].includes(parsed.type) : false;
+        expect(isFeedDetailPath(path)).toBe(expected);
+      });
     });
   });
 
