@@ -1,5 +1,5 @@
 /** Sincroniza URL con estado global de sección, trend y perfil activo. */
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { resolveFeedDetailOwnership } from "../core/feedDetailOwnership";
 import { isFeedDetailPath } from "../core/navigationEngine";
 
@@ -49,43 +49,74 @@ export function useRouteStateBridge({
       ? feedDetailOwnership.ownerSection
       : routeInfo.sectionId;
 
+  const hydrationIdentity = isFeedDetailRoute
+    ? `feed:${feedDetailOwnership.ownerViewKey ?? "unknown"}:${feedDetailOwnership.status}`
+    : `route:${routeInfo.routeKey}`;
+  const hydratedProfileIdentityRef = useRef(null);
+  const resetProfileIdentityRef = useRef(null);
+
   useEffect(() => {
     if (!isAuthenticated) return;
 
-    setActiveSection(resolvedSectionFromRoute);
+    if (isFeedDetailRoute && feedDetailOwnership.status !== "resolved") {
+      return;
+    }
+
+    if (activeSection !== resolvedSectionFromRoute) {
+      setActiveSection(resolvedSectionFromRoute);
+    }
 
     if (routeInfo.routeKey.startsWith("trend-")) {
-      setActiveTrendId(routeInfo.params.trendId ?? null);
+      const nextTrendId = routeInfo.params.trendId ?? null;
+      if (activeTrendId !== nextTrendId) {
+        setActiveTrendId(nextTrendId);
+      }
       return;
     }
 
     if (isFeedDetailRoute) {
       const originTrendId = resolveTrendIdFromOriginViewKey(feedDetailOwnership.ownerRouteKey) ?? activeTrendId ?? null;
-      setActiveTrendId(originTrendId);
+      if (activeTrendId !== originTrendId) {
+        setActiveTrendId(originTrendId);
+      }
       if (resolvedSectionFromRoute === "Perfil") {
         const profileHandle = feedDetailOwnership.ownerRouteKey?.replace("profile:", "");
-        if (profileHandle) {
+        const profileHydrationIdentity = `${hydrationIdentity}:${profileHandle ?? ""}`;
+        if (profileHandle && hydratedProfileIdentityRef.current !== profileHydrationIdentity) {
+          hydratedProfileIdentityRef.current = profileHydrationIdentity;
           hydrateProfileRoute(profileHandle);
         }
       }
       return;
     }
 
-    setActiveTrendId(null);
+    if (activeTrendId !== null) {
+      setActiveTrendId(null);
+    }
 
     if (routeInfo.routeKey.startsWith("profile:")) {
-      hydrateProfileRoute(routeInfo.params.handle);
+      const profileHydrationIdentity = `${hydrationIdentity}:${routeInfo.params.handle ?? ""}`;
+      if (hydratedProfileIdentityRef.current !== profileHydrationIdentity) {
+        hydratedProfileIdentityRef.current = profileHydrationIdentity;
+        hydrateProfileRoute(routeInfo.params.handle);
+      }
       return;
     }
 
     if (activeSection === "Perfil") {
-      resetProfileNavigation();
+      if (resetProfileIdentityRef.current !== hydrationIdentity) {
+        resetProfileIdentityRef.current = hydrationIdentity;
+        resetProfileNavigation();
+      }
     }
   }, [
     activeSection,
     activeTrendId,
+    feedDetailOwnership.status,
     feedDetailOwnership.ownerRouteKey,
+    feedDetailOwnership.ownerViewKey,
     hydrateProfileRoute,
+    hydrationIdentity,
     isAuthenticated,
     isFeedDetailRoute,
     resetProfileNavigation,
@@ -94,12 +125,6 @@ export function useRouteStateBridge({
     setActiveSection,
     setActiveTrendId,
   ]);
-
-  useEffect(() => {
-    if (activeSection !== "Explorar" && activeTrendId) {
-      setActiveTrendId(null);
-    }
-  }, [activeSection, activeTrendId, setActiveTrendId]);
 
   return {
     currentPath,

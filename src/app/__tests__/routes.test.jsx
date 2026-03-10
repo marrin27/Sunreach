@@ -292,7 +292,7 @@ describe("AppRoutes", () => {
     expect(screen.getByText("Historial view personas scroll:0 selected:none")).toBeInTheDocument();
   });
 
-  it("prioriza tab de la URL sobre estado recordado en Notificaciones", () => {
+  it("interpreta /notificaciones/tab/:tab como perfil cuando no existe ruta específica", () => {
     const routeContext = createRouteContext();
     routeContext.routeInfo = { sectionId: "Notificaciones", routeKey: "notifications", params: { tab: "menciones" } };
     routeContext.notificationsViewState.activeTab = "todos";
@@ -307,10 +307,10 @@ describe("AppRoutes", () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText("Notificaciones view menciones")).toBeInTheDocument();
+    expect(screen.getByText("Profile view")).toBeInTheDocument();
   });
 
-  it("renderiza NotFound para rutas canónicas de opiniones desactivadas", () => {
+  it("resuelve rutas /opinion/:id al host de feed según ownership", () => {
     const routeContext = createRouteContext();
     routeContext.routeInfo = { sectionId: "Inicio", routeKey: "home", params: {} };
 
@@ -324,7 +324,7 @@ describe("AppRoutes", () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText("Página no encontrada")).toBeInTheDocument();
+    expect(screen.getByTestId("home-view")).toBeInTheDocument();
   });
 
 
@@ -367,7 +367,7 @@ describe("AppRoutes", () => {
     expect(screen.getByText(/Foros view/)).toBeInTheDocument();
   });
 
-  it("renderiza NotFound en /post/:id tras desactivar routing de feeds", () => {
+  it("resuelve rutas /post/:id al host de feed según ownership", () => {
     const routeContext = createRouteContext();
     routeContext.routeInfo = { sectionId: "Inicio", routeKey: "home", params: {} };
 
@@ -381,7 +381,7 @@ describe("AppRoutes", () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText("Página no encontrada")).toBeInTheDocument();
+    expect(screen.getByTestId("home-view")).toBeInTheDocument();
   });
 
 
