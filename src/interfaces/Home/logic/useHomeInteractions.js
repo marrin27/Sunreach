@@ -14,6 +14,8 @@ import { parseDetailRoute } from "../../../app/navigation/core/navigationEngine"
 
 export default function useHomeInteractions({
   initialSelectedPostId,
+  initialSelectedOpinionId,
+  initialSelectedNewsId,
   posts,
   rememberHomeState,
   latestScrollTopRef,
@@ -27,37 +29,61 @@ export default function useHomeInteractions({
   const previousRoutePathRef = useRef(null);
   const detailReturnSnapshotRef = useRef(null);
 
+  const initialSelectedId =
+    initialSelectedPostId ?? initialSelectedOpinionId ?? initialSelectedNewsId ?? null;
+
   const {
     selectedId: selectedPostId,
     setSelectedId: setSelectedPostId,
     detailConversationMode,
     openDiscussion,
     closeDetail,
-  } = useDetailSelection({ initialSelectedId: initialSelectedPostId });
+    } = useDetailSelection({ initialSelectedId });
 
-  const selectedPost = useMemo(
-    () => posts.find((post) => post.id === selectedPostId) ?? null,
-    [posts, selectedPostId]
-  );
+  const selectedFeedEntityType = useMemo(() => {
+    if (initialSelectedOpinionId && selectedPostId === initialSelectedOpinionId) return "opinion";
+    if (initialSelectedNewsId && selectedPostId === initialSelectedNewsId) return "news";
+    return "post";
+  }, [initialSelectedNewsId, initialSelectedOpinionId, selectedPostId]);
+  
+  const selectedFeedEntity = useMemo(
+     () => posts.find((post) => post.id === selectedPostId) ?? null,
+     [posts, selectedPostId]
+   );
+
+  const selectedPost = selectedFeedEntity;
 
   useEffect(() => {
     const currentPath = `${location.pathname}${location.search ?? ""}`;
     const detailRoute = parseDetailRoute(currentPath);
+    const detailEntityId =
+      detailRoute?.params?.postId ??
+      detailRoute?.params?.opinionId ??
+      detailRoute?.params?.newsId ??
+      null;
+
     const routeEntityId =
-      detailRoute?.type === "post"
-        ? `post:${detailRoute.params.postId ?? ""}`
+      detailRoute?.type === "post" ||
+      detailRoute?.type === "opinion" ||
+      detailRoute?.type === "news"
+        ? `${detailRoute.type}:${detailEntityId ?? ""}`
         : location.pathname === "/home"
           ? "home"
           : "outside-home";
 
     const previousEntityId = previousRouteEntityRef.current;
 
-    if (previousEntityId === "home" && detailRoute?.type === "post") {
+     if (
+      previousEntityId === "home" &&
+      (detailRoute?.type === "post" ||
+        detailRoute?.type === "opinion" ||
+        detailRoute?.type === "news")
+    ) {
       const previousPath = previousRoutePathRef.current ?? "/home";
       detailReturnSnapshotRef.current = {
         originPath: previousPath,
         originEntityId: getFeedRouteEntityId(previousPath),
-        postId: detailRoute.params.postId ?? null,
+        postId: detailEntityId,
         scrollTop: latestScrollTopRef.current ?? 0,
       };
     }
@@ -69,16 +95,23 @@ export default function useHomeInteractions({
     }
 
     previousRouteEntityRef.current = routeEntityId;
-    if (detailRoute?.type === "post") {
-      setSelectedPostId(detailRoute.params.postId ?? null);
+    if (
+      detailRoute?.type === "post" ||
+      detailRoute?.type === "opinion" ||
+      detailRoute?.type === "news"
+    ) {
+      setSelectedPostId(detailEntityId);
       return;
     }
 
     if (location.pathname === "/home") {
-      setSelectedPostId(initialSelectedPostId ?? null);
+      setSelectedPostId(initialSelectedId);
     }  
   }, [
+    initialSelectedId,
     initialSelectedPostId,
+    initialSelectedOpinionId,
+    initialSelectedNewsId,
     latestScrollTopRef,
     location.pathname,
     location.search,
@@ -91,7 +124,7 @@ export default function useHomeInteractions({
       rememberHomeState();
       if (postId) {
         openFeedDetail?.({
-          entityType: "post",
+          entityType: post?.type === "opinion" ? "opinion" : post?.type === "news" ? "news" : "post",
           entity: post,
           options: { conversationMode: "discursion" },
         });
@@ -165,16 +198,28 @@ export default function useHomeInteractions({
         if (!post?.id) return;
         rememberHomeState();
         detailReturnSnapshotRef.current = {
-        originPath: `${location.pathname}${location.search ?? ""}`,
-        originEntityId: getFeedRouteEntityId(`${location.pathname}${location.search ?? ""}`),
-        postId: post.id,
-        scrollTop: latestScrollTopRef.current ?? 0,
-     };
+          originPath: `${location.pathname}${location.search ?? ""}`,
+          originEntityId: getFeedRouteEntityId(`${location.pathname}${location.search ?? ""}`),
+          postId: post.id,
+          scrollTop: latestScrollTopRef.current ?? 0,
+        };
         openFeedDetail?.({ entityType: "post", entity: post, options });
         setSelectedPostId(post.id);
         if (options?.conversationMode === "discursion") {
           openDiscussion(post.id);
         }
+      },
+      openOpinionDetail: (opinion, options = {}) => {
+        if (!opinion?.id) return;
+        rememberHomeState();
+        detailReturnSnapshotRef.current = {
+          originPath: `${location.pathname}${location.search ?? ""}`,
+          originEntityId: getFeedRouteEntityId(`${location.pathname}${location.search ?? ""}`),
+          postId: opinion.id,
+          scrollTop: latestScrollTopRef.current ?? 0,
+        };
+        openFeedDetail?.({ entityType: "opinion", entity: opinion, options });
+        setSelectedPostId(opinion.id);
       },
     });
   }, [
@@ -190,6 +235,8 @@ export default function useHomeInteractions({
   
   return {
     selectedPost,
+    selectedFeedEntity,
+    selectedFeedEntityType,
     detailConversationMode,
     feedItemType: FEED_ITEM_TYPE.post,
     createPostComment,

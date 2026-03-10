@@ -25,6 +25,8 @@ export default function HomePage({
   onComposerClosed,
   initialScrollTop,
   initialSelectedPostId,
+  initialSelectedOpinionId,
+  initialSelectedNewsId,
   onRememberState,
   renderOnlyComposer = false,
   composerPresetPost = null,
@@ -35,6 +37,10 @@ export default function HomePage({
     initialScrollTop ?? viewStateScope?.initialScrollTop ?? 0;
   const resolvedInitialSelectedPostId =
     initialSelectedPostId ?? viewStateScope?.initialSelectedPostId ?? null;
+  const resolvedInitialSelectedOpinionId =
+    initialSelectedOpinionId ?? viewStateScope?.initialSelectedOpinionId ?? null;
+  const resolvedInitialSelectedNewsId =
+    initialSelectedNewsId ?? viewStateScope?.initialSelectedNewsId ?? null;
   const resolvedRememberState =
     onRememberState ?? viewStateScope?.onRememberState;
   const {
@@ -48,7 +54,7 @@ export default function HomePage({
     shouldRenderFullLayout,
     scrollContainerRef,
     asideRef,
-    selectedPost,
+    selectedFeedEntity,
     detailConversationMode,
     isLoadingPosts,
     postsError,
@@ -82,6 +88,8 @@ export default function HomePage({
     onComposerClosed,
     initialScrollTop: resolvedInitialScrollTop,
     initialSelectedPostId: resolvedInitialSelectedPostId,
+    initialSelectedOpinionId: resolvedInitialSelectedOpinionId,
+    initialSelectedNewsId: resolvedInitialSelectedNewsId,
     onRememberState: resolvedRememberState,
     renderOnlyComposer,
     composerPresetPost,
@@ -113,10 +121,10 @@ export default function HomePage({
             >
               <div className={threeColumnStyles.threeColumnMain}>
                 <section className={styles.feed} aria-label="Noticias más recientes">
-                  {selectedPost ? (
+                  {selectedFeedEntity ? (
                     <PostDetailPanel
                       className={styles.feedDetail}
-                      post={selectedPost}
+                      post={selectedFeedEntity}
                       backButtonAriaLabel="Volver al inicio"
                       onBack={handleClosePostDetail}
                       onCreateComment={createPostComment}

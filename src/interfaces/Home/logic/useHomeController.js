@@ -11,6 +11,8 @@ export default function useHomeController({
   onComposerClosed,
   initialScrollTop = 0,
   initialSelectedPostId = null,
+  initialSelectedOpinionId = null,
+  initialSelectedNewsId = null,
   onRememberState,
   renderOnlyComposer = false,
   composerPresetPost = null,
@@ -36,6 +38,8 @@ export default function useHomeController({
 
   const interactions = useHomeInteractions({
     initialSelectedPostId,
+    initialSelectedOpinionId,
+    initialSelectedNewsId,
     shouldRenderFullLayout,
     posts: feedState.posts,
     rememberHomeState: navigation.rememberHomeState,
@@ -80,6 +84,8 @@ export default function useHomeController({
     scrollContainerRef: navigation.scrollContainerRef,
     asideRef: navigation.asideRef,
     selectedPost: interactions.selectedPost,
+    selectedFeedEntity: interactions.selectedFeedEntity,
+    selectedFeedEntityType: interactions.selectedFeedEntityType,
     detailConversationMode: interactions.detailConversationMode,
     isLoadingPosts: feedState.isLoadingPosts,
     postsError: feedState.postsError,

@@ -31,8 +31,11 @@ function normalizeHandle(value) {
 
 function resolveFeedEntityId(entityType, entity) {
   const normalizedEntity = asObject(entity);
-  const idCandidate = normalizedEntity.id ?? normalizedEntity.postId ?? normalizedEntity.newsId;
-  return sanitizeSegment(idCandidate);
+  const idCandidate =
+    normalizedEntity.id ??
+    normalizedEntity.postId ??
+    normalizedEntity.opinionId ??
+    normalizedEntity.newsId;  return sanitizeSegment(idCandidate);
 }
 
 function buildFeedPath(entityType, entityId, mediaId = "") {

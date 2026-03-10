@@ -164,6 +164,11 @@ function buildRouteElements(routeContext) {
       : null;
   
 
+  const isHomeOwnedFeedDetail =
+    isFeedDetailRoute &&
+    feedDetailSection === "Inicio" &&
+    (feedDetailOriginViewKey === "home" || !feedDetailOriginViewKey);
+
   const resolvedProfileHandle =
     routeInfo.params.handle ?? activeProfileHandle ?? currentProfileHandle;
   const hasKnownProfile =
@@ -174,7 +179,16 @@ function buildRouteElements(routeContext) {
     <ViewStateScopeProvider value={homeScopeValue}>
       <HomePage
         initialSelectedPostId={
-        isFeedDetailRoute && feedDetailSection === "Inicio" ? feedDetailSelectedId : undefined
+        isHomeOwnedFeedDetail &&
+          routeInfo.params.postId
+            ? feedDetailSelectedId
+            : undefined
+         }
+        initialSelectedOpinionId={
+          isHomeOwnedFeedDetail ? routeInfo.params.opinionId ?? null : undefined
+        }
+        initialSelectedNewsId={
+          isHomeOwnedFeedDetail ? routeInfo.params.newsId ?? null : undefined
         }
         shouldOpenComposer={composerController.pendingComposer}
         composerPresetPost={composerController.composerPresetPost}
@@ -265,9 +279,16 @@ function buildRouteElements(routeContext) {
           initialScrollTop: profileViewState.scrollTop ?? 0,
           initialSelectedPostId: 
             isFeedDetailRoute && feedDetailSection === "Perfil"
-              ? feedDetailSelectedId
+            ? routeInfo.params.postId ?? profileViewState.selectedPostId ?? null
               : profileViewState.selectedPostId ?? null,
-          initialSelectedOpinionId: profileViewState.selectedOpinionId ?? null,
+            initialSelectedOpinionId:
+            isFeedDetailRoute && feedDetailSection === "Perfil"
+              ? routeInfo.params.opinionId ?? profileViewState.selectedOpinionId ?? null
+              : profileViewState.selectedOpinionId ?? null,
+          initialSelectedNewsId:
+            isFeedDetailRoute && feedDetailSection === "Perfil"
+              ? routeInfo.params.newsId ?? profileViewState.selectedNewsId ?? null
+              : profileViewState.selectedNewsId ?? null,
           initialActiveTab: routeInfo.params.tab ?? profileViewState.activeTab ?? "posts",
           onRememberState: rememberProfileState,
         }}
@@ -322,6 +343,18 @@ function buildRouteElements(routeContext) {
           routeKey: "notifications",
           initialActiveTab: routeInfo.params.tab ?? notificationsViewState.activeTab ?? "todos",
           initialScrollTop: notificationsViewState.scrollTop ?? 0,
+          initialSelectedPostId:
+            isFeedDetailRoute && feedDetailSection === "Notificaciones"
+              ? routeInfo.params.postId ?? notificationsViewState.selectedPostId ?? null
+              : notificationsViewState.selectedPostId ?? null,
+          initialSelectedOpinionId:
+            isFeedDetailRoute && feedDetailSection === "Notificaciones"
+              ? routeInfo.params.opinionId ?? notificationsViewState.selectedOpinionId ?? null
+              : notificationsViewState.selectedOpinionId ?? null,
+          initialSelectedNewsId:
+            isFeedDetailRoute && feedDetailSection === "Notificaciones"
+              ? routeInfo.params.newsId ?? notificationsViewState.selectedNewsId ?? null
+              : notificationsViewState.selectedNewsId ?? null,
           onRememberState: (snapshot) => rememberViewState("notifications", snapshot),
         }}
       >
