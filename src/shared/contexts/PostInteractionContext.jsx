@@ -5,6 +5,7 @@ const noop = () => {};
 const PostInteractionContext = createContext({
   openFeedDetail: null,
   openFeedMedia: null,
+  closeFeedSelection: null,
   closeFeedDetail: null,
   closeFeedMedia: null,
   openPostDetail: null,
@@ -16,6 +17,7 @@ export function PostInteractionProvider({
   children,
   openFeedDetail = null,
   openFeedMedia = null,
+  closeFeedSelection = null,
   closeFeedDetail = null,
   closeFeedMedia = null,
   openPostDetail = null,
@@ -102,33 +104,34 @@ export function PostInteractionProvider({
     }
   }, [openFeedDetail, openFeedMedia]);
 
-  const handleCloseFeedDetail = useCallback((payload = {}) => {
+  const handleCloseFeedSelection = useCallback((payload = {}) => {
+    if (typeof closeFeedSelection === "function") {
+      return closeFeedSelection(payload);
+    }
+
     if (typeof closeFeedDetail === "function") {
       return closeFeedDetail(payload);
     }
 
-    return null;
-  }, [closeFeedDetail]);
-
-  const handleCloseFeedMedia = useCallback((payload = {}) => {
     if (typeof closeFeedMedia === "function") {
       return closeFeedMedia(payload);
     }
 
-    return handleCloseFeedDetail(payload);
-  }, [closeFeedMedia, handleCloseFeedDetail]);
+    return null;
+  }, [closeFeedDetail, closeFeedMedia, closeFeedSelection]);
 
   const value = useMemo(
     () => ({
       openFeedDetail,
       openFeedMedia: handleOpenFeedMedia,
-      closeFeedDetail: handleCloseFeedDetail,
-      closeFeedMedia: handleCloseFeedMedia,
+      closeFeedSelection: handleCloseFeedSelection,
+      closeFeedDetail: handleCloseFeedSelection,
+      closeFeedMedia: handleCloseFeedSelection,
       openPostDetail: handleOpenPostDetail,
       openOpinionDetail: handleOpenOpinionDetail,
       registerInteractionHandlers,
     }),
-    [closeFeedDetail, handleCloseFeedDetail, handleCloseFeedMedia, handleOpenFeedMedia, handleOpenOpinionDetail, handleOpenPostDetail, openFeedDetail, registerInteractionHandlers]
+    [handleCloseFeedSelection, handleOpenFeedMedia, handleOpenOpinionDetail, handleOpenPostDetail, openFeedDetail, registerInteractionHandlers]
   );
 
   return (

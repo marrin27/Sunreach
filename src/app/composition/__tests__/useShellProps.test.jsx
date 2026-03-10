@@ -1,6 +1,14 @@
 import { renderHook } from "@testing-library/react";
 import { useShellProps } from "../useShellProps";
 
+const mockLocation = { state: null };
+
+jest.mock("react-router-dom", () => ({
+  ...jest.requireActual("react-router-dom"),
+  useLocation: () => mockLocation,
+}));
+
+
 describe("useShellProps", () => {
   function createDeps(overrides = {}) {
     return {
@@ -62,6 +70,18 @@ describe("useShellProps", () => {
     expect(deps.navigationFacade.openFeed).toHaveBeenCalledWith(
       expect.objectContaining({ entityType: "opinion" }),
       expect.objectContaining({ activeSection: "Foros" })
+    );
+  });
+
+  it("expone una única API de cierre con aliases estrictos", () => {
+    const deps = createDeps();
+    const { result } = renderHook(() => useShellProps(deps));
+
+    expect(result.current.interactionHandlers.closeFeedDetail).toBe(
+      result.current.interactionHandlers.closeFeedSelection
+    );
+    expect(result.current.interactionHandlers.closeFeedMedia).toBe(
+      result.current.interactionHandlers.closeFeedSelection
     );
   });
 

@@ -65,15 +65,7 @@ export function useShellProps({
     [activeProfileHandle, activeSection, activeTrendId, navigationFacade]
   );
 
-  const closeFeedDetail = useCallback((payload = {}) => {
-    const detailOrigin = normalizeDetailOrigin(payload.detailOrigin ?? routeDetailOrigin);
-    return navigationFacade.closeFeed({
-      ...payload,
-      ...(detailOrigin ? { detailOrigin } : {}),
-    });
-  }, [navigationFacade, routeDetailOrigin]);
-
-  const closeFeedMedia = useCallback((payload = {}) => {
+  const closeFeedSelection = useCallback((payload = {}) => {
     const detailOrigin = normalizeDetailOrigin(payload.detailOrigin ?? routeDetailOrigin);
     return navigationFacade.closeFeed({
       ...payload,
@@ -108,8 +100,9 @@ export function useShellProps({
           activeTrendId,
           activeProfileHandle,
         }),
-      closeFeedDetail,
-      closeFeedMedia,
+      closeFeedSelection,
+      closeFeedDetail: closeFeedSelection,
+      closeFeedMedia: closeFeedSelection,
       openPostDetail,
       openOpinionDetail,
     },

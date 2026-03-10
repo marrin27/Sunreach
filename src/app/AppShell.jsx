@@ -22,6 +22,7 @@ export default function AppShell({
         <PostInteractionProvider
           openFeedDetail={interactionHandlers.openFeedDetail}
           openFeedMedia={interactionHandlers.openFeedMedia}
+          closeFeedSelection={interactionHandlers.closeFeedSelection}
           closeFeedDetail={interactionHandlers.closeFeedDetail}
           closeFeedMedia={interactionHandlers.closeFeedMedia}
           openPostDetail={interactionHandlers.openPostDetail}
