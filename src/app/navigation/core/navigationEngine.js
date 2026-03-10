@@ -1,5 +1,5 @@
 import { matchPath } from "react-router-dom";
-import { normalizeDetailOrigin } from "./feedDetailRouter";
+import { normalizeDetailOrigin } from "../../../shared/navigation/feedNavigationContract";
 import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../../shared/data/profiles";
 import {
   DETAIL_ROUTE_TYPES,
