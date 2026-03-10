@@ -1,12 +1,13 @@
+import {
+  normalizeDetailOrigin,
+  resolveFeedClosePolicy,
+} from "../../app/navigation/core/feedDetailRouter";
+
 function normalizePath(value, fallback = "/home") {
   if (typeof value !== "string") return fallback;
   const trimmed = value.trim();
   if (!trimmed) return fallback;
   return trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
-}
-
-function isNonEmptyString(value) {
-  return typeof value === "string" && value.trim().length > 0;
 }
 
 function asObject(value) {
@@ -16,11 +17,6 @@ function asObject(value) {
 function sanitizeSegment(value) {
   if (value === null || value === undefined) return "";
   return String(value).trim().replace(/^\/+|\/+$/g, "");
-}
-
-function normalizeOriginViewKey(value) {
-  if (typeof value !== "string") return "";
-  return value.trim();
 }
 
 function normalizeHandle(value) {
@@ -116,50 +112,9 @@ function buildPathFromOrigin(originViewKey, originSnapshot = {}) {
   return null;
 }
 
-export function normalizeDetailOrigin(detailOrigin, options = {}) {
-  const base = asObject(detailOrigin);
-  const normalizedOriginViewKey = normalizeOriginViewKey(
-    options.originViewKey ?? base.originViewKey
-  );
-
-  if (!normalizedOriginViewKey) {
-    return null;
-  }
-
-  const entityType = sanitizeSegment(options.entityType ?? base.entityType);
-  const postId = sanitizeSegment(options.postId ?? base.postId);
-  const opinionId = sanitizeSegment(options.opinionId ?? base.opinionId);
-  const newsId = sanitizeSegment(options.newsId ?? base.newsId);
-  const originPath = normalizePath(options.originPath ?? base.originPath ?? "/home");
-  const mediaId = sanitizeSegment(options.mediaId ?? base.mediaId);
-
-  return {
-    originViewKey: normalizedOriginViewKey,
-    originSnapshot: asObject(options.originSnapshot ?? base.originSnapshot),
-    ...(entityType ? { entityType } : {}),
-    ...(postId ? { postId } : {}),
-    ...(originPath ? { originPath } : {}),
-    ...(opinionId ? { opinionId } : {}),
-    ...(newsId ? { newsId } : {}),
-    ...(mediaId ? { mediaId } : {}),
-  };
-}
-
 export function resolveFeedReturnPath(detailOrigin, fallbackPath = "/home") {
-  const normalizedOrigin = normalizeDetailOrigin(detailOrigin);
-  if (!normalizedOrigin) {
-        return normalizePath(fallbackPath, "/home");
-  }
-
-  if (isNonEmptyString(normalizedOrigin.originPath)) {
-    return normalizePath(normalizedOrigin.originPath, "/home");
-  }
-
-  return (
-    buildPathFromOrigin(normalizedOrigin.originViewKey, normalizedOrigin.originSnapshot) ??
-    normalizePath(fallbackPath, "/home")
-
-  );
+  const closePolicy = resolveFeedClosePolicy({ detailOrigin, fallbackPath });
+  return closePolicy.targetPath;
 }
 
 function createDisabledFeedNavigationResult() {
@@ -241,9 +196,7 @@ export function createFeedNavigationContract({
   const closeFeedDetail = ({ detailOrigin = null, fallbackPath = "/home" } = {}) => {
     const normalizedOrigin = normalizeDetailOrigin(detailOrigin);
     if (!normalizedOrigin) {
-      const safeFallbackPath = normalizePath(fallbackPath, "/home");
-      navigateToPath(safeFallbackPath);
-      return safeFallbackPath;    
+      return null;
     }
 
     const targetPath = resolveFeedReturnPath(normalizedOrigin, fallbackPath);
@@ -260,3 +213,5 @@ export function createFeedNavigationContract({
 }
 
 export default createFeedNavigationContract;
+
+export { normalizeDetailOrigin };

@@ -1,5 +1,9 @@
 /** Sincroniza URL con estado global de sección, trend y perfil activo. */
 import { useEffect, useMemo } from "react";
+import {
+  isFeedDetailPath,
+  resolveFeedEntitySelection,
+} from "../core/feedDetailRouter";
 
 function isSupportedSection(section) {
   return (
@@ -14,49 +18,11 @@ function isSupportedSection(section) {
   );
 }
 
-
-function resolveSectionFromOriginViewKey(originViewKey, fallbackSection) {
-  if (typeof originViewKey !== "string" || !originViewKey.trim()) {
-    return fallbackSection;
-  }
-
-  if (originViewKey === "home") return "Inicio";
-  if (originViewKey === "foros") return "Foros";
-  if (originViewKey === "lists") return "Listas";
-  if (originViewKey === "history") return "Historial";
-  if (originViewKey === "notifications") return "Notificaciones";
-  if (originViewKey === "following") return "Siguiendo";
-  if (originViewKey === "explore" || originViewKey === "explore-search") return "Explorar";
-  if (originViewKey.startsWith("trend-")) return "Explorar";
-  if (originViewKey.startsWith("profile:")) return "Perfil";
-
-  return fallbackSection;
-}
-
-function resolveFeedDetailSection({
-  originViewKey,
-  fallbackSection,
-  activeSection,
-}) {
-  const sectionFromOrigin = resolveSectionFromOriginViewKey(originViewKey, null);
-  if (sectionFromOrigin) {
-    return sectionFromOrigin;
-  }
-
-  return isSupportedSection(activeSection) ? activeSection : fallbackSection;
-}
-
-
 function resolveTrendIdFromOriginViewKey(originViewKey) {
   if (typeof originViewKey !== "string") return null;
   if (!originViewKey.startsWith("trend-")) return null;
   const trendId = originViewKey.replace("trend-", "").trim();
   return trendId || null;
-}
-
-function isFeedDetailPath(path) {
-  if (typeof path !== "string") return false;
-  return path.startsWith("/post/") || path.startsWith("/opinion/") || path.startsWith("/news/");
 }
 
 export function useRouteStateBridge({
@@ -77,19 +43,25 @@ export function useRouteStateBridge({
     [currentPath, detailOrigin, navigationFacade]
   );
 
-  const detailOriginViewKey = routeInfo.detailOrigin?.originViewKey ?? null;
+  const feedSelection = useMemo(
+    () =>
+      resolveFeedEntitySelection(routeInfo, {
+        detailOrigin,
+        fallbackSection: isSupportedSection(activeSection) ? activeSection : "Inicio",
+      }),
+    [activeSection, detailOrigin, routeInfo]
+  );
+
+  const detailOriginViewKey = feedSelection?.origin?.ownerViewKey ?? null;
   const isFeedDetailRoute = isFeedDetailPath(routeInfo.path);
 
-  const resolvedSectionFromRoute = useMemo(
-    () =>
-      isFeedDetailRoute
-        ? resolveFeedDetailSection({
-            originViewKey: detailOriginViewKey,
-            fallbackSection: "Inicio",
-            activeSection,
-          }): routeInfo.sectionId,
-    [activeSection, detailOriginViewKey, isFeedDetailRoute, routeInfo.sectionId]
-  );
+  const resolvedSectionFromRoute = useMemo(() => {
+    if (feedSelection?.origin?.ownerSection) {
+      return feedSelection.origin.ownerSection;
+    }
+
+    return routeInfo.sectionId;
+  }, [feedSelection?.origin?.ownerSection, routeInfo.sectionId]);
 
   useEffect(() => {
     if (!isAuthenticated) return;
@@ -105,7 +77,7 @@ export function useRouteStateBridge({
       const originTrendId = resolveTrendIdFromOriginViewKey(detailOriginViewKey) ?? activeTrendId ?? null;
       setActiveTrendId(originTrendId);
       if (resolvedSectionFromRoute === "Perfil") {
-        const profileHandle = routeInfo.detailOrigin?.originViewKey?.replace("profile:", "");
+        const profileHandle = detailOriginViewKey?.replace("profile:", "");
         if (profileHandle) {
           hydrateProfileRoute(profileHandle);
         }
@@ -147,5 +119,6 @@ export function useRouteStateBridge({
     currentPath,
     routeInfo,
     resolvedActiveSection: resolvedSectionFromRoute,
+    feedSelection,
   };
 }
