@@ -1216,6 +1216,9 @@ export function hasProfileHandle(handle) {
 // versión mínima con los datos de respaldo entregados por la vista origen para
 // evitar pantallas vacías.
 export function getProfileByHandle(handle, fallbackProfile = {}) {
+  fallbackProfile =
+    fallbackProfile && typeof fallbackProfile === "object" ? fallbackProfile : {};
+
   const normalizedHandle = normalizeProfileHandle(handle, fallbackProfile.handle);
   if (!normalizedHandle) {
     return null;
