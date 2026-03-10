@@ -1,6 +1,7 @@
 /** Sincroniza URL con estado global de sección, trend y perfil activo. */
 import { useEffect, useMemo } from "react";
 import { resolveFeedDetailOwnership } from "../core/feedDetailOwnership";
+import { isFeedDetailPath } from "../core/navigationEngine";
 
 function resolveTrendIdFromOriginViewKey(originViewKey) {
   if (typeof originViewKey !== "string") return null;
@@ -9,10 +10,6 @@ function resolveTrendIdFromOriginViewKey(originViewKey) {
   return trendId || null;
 }
 
-function isFeedDetailPath(path) {
-  if (typeof path !== "string") return false;
-  return path.startsWith("/post/") || path.startsWith("/opinion/") || path.startsWith("/news/");
-}
 
 export function useRouteStateBridge({
   navigationFacade,

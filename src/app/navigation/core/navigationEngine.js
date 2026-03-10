@@ -216,6 +216,19 @@ export function parseDetailRoute(pathnameWithSearch) {
   };
 }
 
+export function isFeedDetailPath(pathnameWithSearch) {
+  const parsedDetailRoute = parseDetailRoute(pathnameWithSearch);
+  if (!parsedDetailRoute) {
+    return false;
+  }
+
+  return (
+    parsedDetailRoute.type === DETAIL_ROUTE_TYPES.POST ||
+    parsedDetailRoute.type === DETAIL_ROUTE_TYPES.OPINION ||
+    parsedDetailRoute.type === DETAIL_ROUTE_TYPES.NEWS
+  );
+}
+
 export function resolveRouteState(pathnameWithSearch, context = {}) {
   const parsed = parsePath(pathnameWithSearch);
   const detailOrigin = normalizeDetailOrigin(context?.detailOrigin ?? null);
