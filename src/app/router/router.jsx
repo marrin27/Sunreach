@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import AppLayout from "../layouts/AppLayout";
 import AuthLayout from "../layouts/AuthLayout";
 import RootLayout from "../layouts/RootLayout";
@@ -17,9 +17,9 @@ import FeedEntityRoute from "../pages/FeedEntityRoute";
 import LoginPageRoute from "../pages/LoginPageRoute";
 import NotFoundPageRoute from "../pages/NotFoundPageRoute";
 
-function AppRouteTree({ location }) {
+function AppRouteTree() {
   return (
-    <Routes location={location}>
+    <Routes>
       <Route element={<RootLayout />}>
         <Route element={<RedirectIfAuthenticated />}>
           <Route element={<AuthLayout />}>
@@ -58,24 +58,5 @@ function AppRouteTree({ location }) {
 }
 
 export default function AppRouter() {
-  const location = useLocation();
-  const isFeedDetailRoute = /^\/(post|opinion|news)\//.test(location.pathname);
-  const backgroundLocation = isFeedDetailRoute ? location.state?.backgroundLocation : null;
-
-  return (
-    <>
-      <AppRouteTree location={backgroundLocation || location} />
-      {backgroundLocation ? (
-        <Routes>
-          <Route element={<RequireAuth />}>
-            <Route element={<AppLayout />}>
-              <Route path={ROUTE_PATHS.postDetail()} element={<FeedEntityRoute entityType="post" />} />
-              <Route path={ROUTE_PATHS.opinionDetail()} element={<FeedEntityRoute entityType="opinion" />} />
-              <Route path={ROUTE_PATHS.newsDetail()} element={<FeedEntityRoute entityType="news" />} />
-            </Route>
-          </Route>
-        </Routes>
-      ) : null}
-    </>
-  );
+  return <AppRouteTree />;
 }

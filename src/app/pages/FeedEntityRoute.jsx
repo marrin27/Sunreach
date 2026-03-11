@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { FeedDetailPanel } from "../../components/feeds";
 import { buildMockPosts } from "../../shared/api/mocks/posts.mock";
 import { getOpinionById } from "../../shared/data/opinions";
@@ -33,7 +33,6 @@ function resolveEntity(type, id) {
 export default function FeedEntityRoute({ entityType }) {
   const params = useParams();
   const navigate = useNavigate();
-  const location = useLocation();
 
   const entityId = params.postId ?? params.opinionId ?? params.newsId;
   const entity = useMemo(() => resolveEntity(entityType, entityId), [entityId, entityType]);
@@ -46,11 +45,7 @@ export default function FeedEntityRoute({ entityType }) {
     <FeedDetailPanel
       item={entity}
       onBack={() => {
-        if (location.state?.backgroundLocation) {
-          navigate(-1);
-          return;
-        }
-        navigate(location.state?.returnTo ?? "/home", { replace: true });
+        navigate(-1);
       }}
       onOpenProfile={(profile) => {
         if (profile?.handle) {
@@ -63,15 +58,5 @@ export default function FeedEntityRoute({ entityType }) {
     />
   );
 
-  if (location.state?.backgroundLocation) {
-    return (
-      <div className={styles.overlay}>
-        <div className={styles.overlayInner}>{panel}</div>
-      </div>
-    );
-  }
-
-  return (
-    <div className={styles.page}>{panel}</div>
-  );
+  return <div className={styles.page}>{panel}</div>;
 }
