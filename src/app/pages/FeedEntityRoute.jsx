@@ -7,6 +7,7 @@ import { LISTS_OVERVIEW } from "../../shared/data/lists";
 import { notificationPosts } from "../../interfaces/Notificaciones/Notificaciones.data";
 import styles from "./FeedEntityRoute.module.css";
 import { buildProfilePath } from "../router/routeHelpers";
+import NotFoundPage from "../../interfaces/NotFound";
 
 function findPostById(postId) {
   const posts = [...buildMockPosts(), ...notificationPosts];
@@ -38,7 +39,7 @@ export default function FeedEntityRoute({ entityType }) {
   const entity = useMemo(() => resolveEntity(entityType, entityId), [entityId, entityType]);
 
   if (!entity || !entityId) {
-    return null;
+    return <NotFoundPage />;
   }
 
   const panel = (
