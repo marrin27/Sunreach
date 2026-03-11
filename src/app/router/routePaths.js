@@ -9,7 +9,7 @@ export const ROUTE_PATHS = {
   history: "/history",
   historyTab: (tab = ":tab") => `/history/${tab}`,
   lists: "/lists",
-  listDetail: (listId = ":listId") => `/lists/${listId}`,
+  listDetail: (ownerHandle = ":ownerHandle", listId = ":listId") => `/lists/${ownerHandle}/${listId}`,
   forums: "/forums",
   forumsTab: (tab = ":tab") => `/forums/${tab}`,
   forumDetail: (tab = ":tab", forumId = ":forumId") => `/forums/${tab}/${forumId}`,

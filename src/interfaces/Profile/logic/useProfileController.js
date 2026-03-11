@@ -20,7 +20,7 @@ export default function useProfileController({
     scrollContainerRef: useRef(null),
     asideRef: useRef(null),
   };
-  const [activeTab, setActiveTab] = useState(initialActiveTab);
+  const [activeTab, setActiveTab] = useState(initialActiveTab ?? "posts");
   const routeIdentity = `profile:${profileHandle ?? ""}`;
   const { showFeedback } = useFeedback();
 
@@ -38,7 +38,7 @@ export default function useProfileController({
 
   useParallelAsideScroll({ asideRef: refs.asideRef, scrollContainerRef: refs.scrollContainerRef });
 
-  const prevHandleRef = useRef(routeIdentity);
+  const prevHandleRef = useRef(null);
   useEffect(() => {
     if (prevHandleRef.current !== routeIdentity) {
       setActiveTab(initialActiveTab ?? "posts");

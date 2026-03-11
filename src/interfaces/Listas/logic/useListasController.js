@@ -123,12 +123,19 @@ export default function useListasController() {
   const handleOpenList = useCallback(
     (listId) => {
       closeListMenu();
-      navigate(buildListPath(listId));
+      const targetList = lists.find((list) => list.id === listId);
+      const ownerHandle = targetList?.createdBy?.handle ?? null;
+      navigate(buildListPath(listId, ownerHandle));
       setActiveListId(listId);
       setSelectedPostId(null);
-      rememberSnapshot({ activeListId: listId, selectedPostId: null, scrollTop: 0 });
+      rememberSnapshot({
+        activeListId: listId,
+        routeOwnerHandle: ownerHandle,
+        selectedPostId: null,
+        scrollTop: 0,
+      });
     },
-    [closeListMenu, navigate, rememberSnapshot, setSelectedPostId]
+    [closeListMenu, lists, navigate, rememberSnapshot, setSelectedPostId]
   );
 
   const handleEditPost = useCallback(
