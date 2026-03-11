@@ -4,7 +4,7 @@ export function getPathForSection(sectionLabel) {
   return ROUTE_LABEL_TO_PATH[sectionLabel] ?? ROUTE_DESTINATION_TO_PATH[sectionLabel] ?? ROUTE_PATHS.home;
 }
 
-export function buildProfilePath(handle) {
+export function buildProfilePath(handle, tab) {
   if (!handle) return ROUTE_PATHS.home;
   const clean = String(handle).replace(/^@+/, "");
   return ROUTE_PATHS.profile(`@${clean}`);
@@ -61,15 +61,8 @@ export function buildForumPath(forumId, tabId = "inicio") {
   return ROUTE_PATHS.forumDetail(tabId, forumId);
 }
 
-export function buildListPath(listId, ownerHandle) {
-  if (!listId) return ROUTE_PATHS.lists;
-
-  const normalizedOwner = String(ownerHandle ?? "").replace(/^@+/, "").trim();
-  if (!normalizedOwner) {
-    return ROUTE_PATHS.listDetail("user", listId);
-  }
-
-  return ROUTE_PATHS.listDetail(normalizedOwner, listId);
+export function buildListPath(listId) {
+  return listId ? ROUTE_PATHS.listDetail(listId) : ROUTE_PATHS.lists;
 }
 
 export function buildFeedEntityPath(type, id) {

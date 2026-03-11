@@ -13,7 +13,6 @@ export default function ListsPageRoute() {
       value={{
         routeKey: "lists",
         initialActiveListId: listId ?? memory.activeListId,
-        routeOwnerHandle: ownerHandle ?? memory.routeOwnerHandle ?? null,
         ...memory,
         initialSelectedPostId: null,
         onRememberState: remember,

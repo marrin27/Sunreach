@@ -14,6 +14,8 @@ export default function NotificationsPageRoute() {
         routeKey: "notifications",
         initialActiveTab: tab ?? memory.activeTab,
         ...memory,
+        feedSelection: null,
+        selectedFeedEntity: null,
         onRememberState: remember,
       }}
     >
