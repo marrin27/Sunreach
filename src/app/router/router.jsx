@@ -40,7 +40,6 @@ function AppRouteTree({ location }) {
             <Route path={ROUTE_PATHS.historyTab()} element={<HistoryPageRoute />} />
             <Route path={ROUTE_PATHS.lists} element={<ListsPageRoute />} />
             <Route path={ROUTE_PATHS.listDetail()} element={<ListsPageRoute />} />
-            <Route path="/lists/:listId" element={<ListsPageRoute />} />
             <Route path={ROUTE_PATHS.forums} element={<ForumsPageRoute />} />
             <Route path={ROUTE_PATHS.forumsTab()} element={<ForumsPageRoute />} />
             <Route path={ROUTE_PATHS.forumDetail()} element={<ForumsPageRoute />} />
