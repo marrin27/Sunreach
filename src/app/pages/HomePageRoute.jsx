@@ -5,7 +5,16 @@ import usePageMemory from "../state/usePageMemory";
 export default function HomePageRoute() {
   const { memory, remember } = usePageMemory("home", {});
   return (
-    <ViewStateScopeProvider value={{ routeKey: "home", ...memory, onRememberState: remember }}>
+    <ViewStateScopeProvider
+      value={{
+        routeKey: "home",
+        ...memory,
+        initialSelectedPostId: null,
+        initialSelectedOpinionId: null,
+        initialSelectedNewsId: null,
+        onRememberState: remember,
+      }}
+    >
       <HomePage />
     </ViewStateScopeProvider>
   );

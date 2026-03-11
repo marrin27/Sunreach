@@ -28,7 +28,7 @@ function AppRouteTree({ location }) {
         </Route>
 
         <Route element={<RequireAuth />}>
-        <Route path="/" element={<Navigate to={ROUTE_PATHS.home} replace />} />
+          <Route path="/" element={<Navigate to={ROUTE_PATHS.home} replace />} />
           <Route element={<AppLayout />}>
             <Route path={ROUTE_PATHS.home} element={<HomePageRoute />} />
             <Route path={ROUTE_PATHS.explore} element={<ExplorePageRoute />} />
@@ -59,7 +59,8 @@ function AppRouteTree({ location }) {
 
 export default function AppRouter() {
   const location = useLocation();
-  const backgroundLocation = location.state?.backgroundLocation;
+  const isFeedDetailRoute = /^\/(post|opinion|news)\//.test(location.pathname);
+  const backgroundLocation = isFeedDetailRoute ? location.state?.backgroundLocation : null;
 
   return (
     <>
@@ -67,7 +68,6 @@ export default function AppRouter() {
       {backgroundLocation ? (
         <Routes>
           <Route element={<RequireAuth />}>
-        <Route path="/" element={<Navigate to={ROUTE_PATHS.home} replace />} />
             <Route element={<AppLayout />}>
               <Route path={ROUTE_PATHS.postDetail()} element={<FeedEntityRoute entityType="post" />} />
               <Route path={ROUTE_PATHS.opinionDetail()} element={<FeedEntityRoute entityType="opinion" />} />

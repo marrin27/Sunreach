@@ -7,7 +7,16 @@ export default function NotificationsPageRoute() {
   const { tab } = useParams();
   const { memory, remember } = usePageMemory("notifications", {});
   return (
-    <ViewStateScopeProvider value={{ routeKey: "notifications", initialActiveTab: tab ?? memory.activeTab, ...memory, onRememberState: remember }}>
+    <ViewStateScopeProvider
+      value={{
+        routeKey: "notifications",
+        initialActiveTab: tab ?? memory.activeTab,
+        ...memory,
+        feedSelection: null,
+        selectedFeedEntity: null,
+        onRememberState: remember,
+      }}
+    >
       <NotificacionesPage />
     </ViewStateScopeProvider>
   );

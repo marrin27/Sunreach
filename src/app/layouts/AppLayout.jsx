@@ -1,4 +1,4 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import { AppShellProvider } from "../../shared/contexts/AppShellContext";
 import { PostInteractionProvider } from "../../shared/contexts/PostInteractionContext";
 import { CURRENT_PROFILE_HANDLE, getProfileByHandle } from "../../shared/data/profiles";
@@ -14,12 +14,26 @@ function resolveEntity(payload = {}) {
 }
 
 export default function AppLayout() {
+  const location = useLocation();
   const { setIsAuthenticated } = useUiStore();
   const { openComposer } = useComposer();
   const { navigate, goToSection, goToProfile, openEntity } = useNavigateTo();
 
+  const activeSection = (() => {
+    const pathname = location.pathname;
+    if (pathname.startsWith("/home")) return "Inicio";
+    if (pathname.startsWith("/explore")) return "Explorar";
+    if (pathname.startsWith("/forums")) return "Foros";
+    if (pathname.startsWith("/following")) return "Siguiendo";
+    if (pathname.startsWith("/history")) return "Historial";
+    if (pathname.startsWith("/notifications")) return "Notificaciones";
+    if (pathname.startsWith("/lists")) return "Listas";
+    if (pathname.startsWith("/@")) return "Perfil";
+    return "";
+  })();
+
   const appShellValue = {
-    activeSection: "",
+    activeSection,
     onNavigateSection: (section) => {
       if (section === "profile" || section === "Perfil") {
         goToProfile(CURRENT_PROFILE_HANDLE);
@@ -38,7 +52,14 @@ export default function AppLayout() {
       if (resolved?.handle) goToProfile(resolved.handle);
     },
     onCloseProfile: () => navigate(-1),
-    isProfileNavActive: true,
+    isProfileNavActive: activeSection === "Perfil",
+    onOpenTrend: (trendId) => navigate(`/explore/trend/${trendId}`),
+    onCloseTrend: () => navigate("/explore"),
+    pendingSearchQuery: null,
+    pendingSearchInput: null,
+    onPendingSearchHandled: () => {},
+    onPendingSearchInputHandled: () => {},
+    onExitExploreSearch: () => {},
     onPrefillExploreSearch: (query) => {
       const value = encodeURIComponent(query ?? "");
       navigate(value ? `/explore?q=${value}` : "/explore");

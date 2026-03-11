@@ -7,7 +7,15 @@ export default function ListsPageRoute() {
   const { listId } = useParams();
   const { memory, remember } = usePageMemory("lists", {});
   return (
-    <ViewStateScopeProvider value={{ routeKey: "lists", initialActiveListId: listId ?? memory.activeListId, ...memory, onRememberState: remember }}>
+    <ViewStateScopeProvider
+      value={{
+        routeKey: "lists",
+        initialActiveListId: listId ?? memory.activeListId,
+        ...memory,
+        initialSelectedPostId: null,
+        onRememberState: remember,
+      }}
+    >
       <ListasPage />
     </ViewStateScopeProvider>
   );

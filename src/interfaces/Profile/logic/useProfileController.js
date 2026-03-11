@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
 
 import { useFeedback } from "../../../shared/contexts/FeedbackContext";
 import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
@@ -9,7 +8,6 @@ import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll
 import useProfileDerivedData from "./useProfileDerivedData";
 import useProfileDetailActions from "./useProfileDetailActions";
 import useProfileNavigation from "./useProfileNavigation";
-import { buildProfilePath } from "../../../app/router/routeHelpers";
 
 export default function useProfileController({
   profileHandle,
@@ -18,7 +16,6 @@ export default function useProfileController({
   initialActiveTab = "posts",
   onRememberState,
 }) {
-  const navigate = useNavigate();
   const refs = {
     scrollContainerRef: useRef(null),
     asideRef: useRef(null),
@@ -95,9 +92,8 @@ export default function useProfileController({
   const handleTimelineTabChange = useCallback(
     (tabId) => {
       setActiveTab(tabId);
-      navigate(buildProfilePath(derivedData.normalizedHandle, tabId));
     },
-    [derivedData.normalizedHandle, navigate]
+    []
   );
 
   return {

@@ -1,0 +1,20 @@
+.page {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(15, 23, 42, 0.5);
+  overflow-y: auto;
+}
+
+.overlayInner {
+  width: min(100%, 680px);
+  margin: 0 auto;
+  min-height: 100%;
+  background: #ffffff;
+}

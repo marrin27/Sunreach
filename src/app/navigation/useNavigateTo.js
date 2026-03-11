@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { getPathForSection } from "../router/routeHelpers";
+import { buildProfilePath, getPathForSection } from "../router/routeHelpers";
 import openFeedEntity from "./openFeedEntity";
 
 export default function useNavigateTo() {
@@ -17,7 +17,7 @@ export default function useNavigateTo() {
   const goToProfile = useCallback(
     (handle) => {
       if (!handle) return;
-      navigate(`/${String(handle).replace(/^@+/, "")}`);
+      navigate(buildProfilePath(String(handle).replace(/^@+/, "")));
     },
     [navigate]
   );
