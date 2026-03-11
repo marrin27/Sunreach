@@ -1,5 +1,3 @@
-import { buildNavigationIntent } from "../../app/navigation/config/intents";
-
 const HOME_ORIGIN_VIEW = "home";
 const HOME_ORIGIN_SECTION = "Inicio";
 
@@ -18,20 +16,13 @@ export function navigateWithHomeSnapshot({
   const stateSnapshot =
     typeof rememberState === "function" ? rememberState() : undefined;
 
-  const intent = buildNavigationIntent({
-    destinationId,
+  onNavigate(destinationId, {
     originView: HOME_ORIGIN_VIEW,
     originSection,
     stateSnapshot,
     destinationPolicies,
-    basePayload,
+    ...(basePayload ?? {}),
   });
-
-  if (!intent) {
-    return stateSnapshot;
-  }
-
-  onNavigate(intent.destinationId, intent.payload);
 
   return stateSnapshot;
 }

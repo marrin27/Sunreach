@@ -1,17 +1,22 @@
-// Si usas React Query, Redux, ThemeProvider, etc., añádelos aquí.
 import { FeedbackProvider } from "../shared/contexts/FeedbackContext";
 import { UserListsProvider } from "../shared/contexts/UserListsContext";
-import { ViewStateProvider } from "../shared/contexts/ViewStateContext";
 import { MediaPlaybackProvider } from "../shared/contexts/MediaPlaybackContext";
+import { UiStoreProvider } from "./state/uiStore";
+import { PageMemoryProvider } from "./state/pageMemoryStore";
+import ComposerProvider from "./features/composer/ComposerProvider";
 
 export default function Providers({ children }) {
   return (
-    <UserListsProvider>
-      <FeedbackProvider>
-        <ViewStateProvider>
-          <MediaPlaybackProvider>{children}</MediaPlaybackProvider>
-        </ViewStateProvider>
-      </FeedbackProvider>
-    </UserListsProvider>
+    <UiStoreProvider>
+      <UserListsProvider>
+        <FeedbackProvider>
+          <MediaPlaybackProvider>
+            <PageMemoryProvider>
+              <ComposerProvider>{children}</ComposerProvider>
+            </PageMemoryProvider>
+          </MediaPlaybackProvider>
+        </FeedbackProvider>
+      </UserListsProvider>
+    </UiStoreProvider>
   );
 }
