@@ -1,4 +1,4 @@
-import { parseDetailRoute } from "../../app/navigation/core/navigationEngine";
+import { parseDetailRoute } from "../../app/router/routeHelpers";
 
 function normalizePath(path = "") {
   return typeof path === "string" ? path : "";

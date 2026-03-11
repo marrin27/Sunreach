@@ -23,7 +23,7 @@ import useForosPostActions from "./useForosPostActions";
 import {
   buildForosTabPath,
   buildForumPath,
-} from "../../../app/navigation/core/navigationEngine";
+} from "../../../app/router/routeHelpers";
 
 export function useForosController({
   onRememberState,

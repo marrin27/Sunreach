@@ -11,7 +11,7 @@ import { usePostInteraction } from "../../shared/contexts/PostInteractionContext
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
 import { historyPeople, historyPosts } from "./Historial.data";
-import { buildHistorialTabPath } from "../../app/navigation/core/navigationEngine";
+import { buildHistorialTabPath } from "../../app/router/routeHelpers";
 
 export function useHistorialController() {
   const navigate = useNavigate();

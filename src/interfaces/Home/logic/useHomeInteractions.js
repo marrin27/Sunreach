@@ -9,7 +9,7 @@ import {
   shouldRestoreFeedScroll,
 } from "../../../shared/hooks/feedRouteScrollPolicy";
 import { createPostComment } from "../data";
-import { parseDetailRoute } from "../../../app/navigation/core/navigationEngine";
+import { parseDetailRoute } from "../../../app/router/routeHelpers";
 
 export default function useHomeInteractions({
   initialSelectedPostId,

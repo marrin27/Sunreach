@@ -8,8 +8,6 @@ import {
   getProfileByHandle,
 } from "../../../shared/data/profiles";
 import { getExploreParaTiTopTrends } from "../../../shared/data/explore";
-import { NAVIGATION_DESTINATIONS } from "../../../app/navigation/adapters/destinationAdapter";
-import { HOME_DESTINATION_POLICIES } from "../../../app/navigation/config/intents";
 import { CURRENT_USER } from "../data";
 import {
   navigateWithHomeSnapshot,
@@ -63,7 +61,7 @@ export default function useHomeNavigationState({
         return;
       }
 
-      if (destinationId === NAVIGATION_DESTINATIONS.PERFIL) {
+      if (destinationId === "Perfil") {
         const currentProfile =
           getProfileByHandle(CURRENT_PROFILE_HANDLE) ?? CURRENT_USER;
         handleProfileOpen(currentProfile);
@@ -74,7 +72,6 @@ export default function useHomeNavigationState({
         rememberState: rememberHomeState,
         onNavigate: onNavigateSection,
         destinationId,
-        destinationPolicies: HOME_DESTINATION_POLICIES,
       });
     },
     [handleProfileOpen, onNavigateSection, rememberHomeState]
@@ -102,12 +99,12 @@ export default function useHomeNavigationState({
     navigateWithHomeSnapshot({
       rememberState: rememberHomeState,
       onNavigate: onNavigateSection,
-      destinationId: NAVIGATION_DESTINATIONS.SIGUIENDO,
+      destinationId: "Siguiendo",
     });
   }, [onNavigateSection, rememberHomeState]);
 
   const handleOpenExplore = useCallback(() => {
-    handleNavClick(NAVIGATION_DESTINATIONS.EXPLORAR);
+    handleNavClick("Explorar");
   }, [handleNavClick]);
 
   const handleOpenFeaturedSourceProfile = useCallback(

@@ -2,8 +2,19 @@ import { useContext } from "react";
 import { NAV_ITEMS } from "../../../shared/constants/navigation";
 import AppShellContext from "../../../shared/contexts/AppShellContext";
 import { useSidebarActions } from "../../../shared/contexts/SidebarActionsContext";
-import { resolveDestinationId } from "../../../app/navigation/adapters/destinationAdapter";
 import styles from "./NavigationSidebar.module.css";
+
+const SECTION_TO_DESTINATION = {
+  Inicio: "home",
+  Explorar: "explore",
+  Foros: "foros",
+  Siguiendo: "following",
+  Historial: "history",
+  Notificaciones: "notifications",
+  Listas: "lists",
+  Perfil: "profile",
+};
+
 
 export function NavigationSidebar({
   activeSection,
@@ -36,7 +47,7 @@ export function NavigationSidebar({
       : 0;
   const formattedUnreadCount =
     resolvedUnreadCount > 99 ? "99+" : String(resolvedUnreadCount);
-  const resolvedActiveDestination = resolveDestinationId(resolvedActiveSection);
+  const resolvedActiveDestination = SECTION_TO_DESTINATION[resolvedActiveSection] ?? resolvedActiveSection ?? null;
 
   return (
     <aside className={containerClassName}>
