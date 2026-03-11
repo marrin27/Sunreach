@@ -6,7 +6,6 @@ export default function openFeedEntity({ navigate, location, type, id, origin })
 
   navigate(targetPath, {
     state: {
-      backgroundLocation: location,
       origin: origin ?? null,
       returnTo: `${location.pathname}${location.search ?? ""}`,
     },
