@@ -4,13 +4,12 @@ import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeCont
 import usePageMemory from "../state/usePageMemory";
 
 export default function ProfilePageRoute() {
-  const { handle } = useParams();
-  const decodedHandle = decodeURIComponent(handle ?? "").replace(/^@+/, "");
-  const normalizedHandle = decodedHandle ? `@${decodedHandle}` : "@";
+  const { handle, tab } = useParams();
+  const normalizedHandle = handle?.startsWith("@") ? handle : `@${handle}`;
   const { memory, remember } = usePageMemory(`profile:${normalizedHandle}`, {});
 
   return (
-    <ViewStateScopeProvider value={{ routeKey: `profile:${normalizedHandle}`, initialActiveTab: memory.activeTab, ...memory, onRememberState: remember }}>
+    <ViewStateScopeProvider value={{ routeKey: `profile:${normalizedHandle}`, initialActiveTab: tab ?? memory.activeTab, ...memory, onRememberState: remember }}>
       <ProfilePage profileHandle={normalizedHandle} fallbackProfile={null} showProfileBackButton />
     </ViewStateScopeProvider>
   );
