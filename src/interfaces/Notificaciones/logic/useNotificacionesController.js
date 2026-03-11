@@ -102,13 +102,23 @@ export default function useNotificacionesController() {
     setActiveTab,
   });
 
+  const lastRememberedSnapshotRef = useRef(null);
+
   useEffect(() => {
     if (typeof resolvedRememberState !== "function") {
       return;
     }
 
-    resolvedRememberState(rememberSnapshot());
-  }, [activeTab, rememberSnapshot, resolvedRememberState]);
+    const snapshot = rememberSnapshot();
+    const serializedSnapshot = JSON.stringify(snapshot);
+
+    if (lastRememberedSnapshotRef.current === serializedSnapshot) {
+      return;
+    }
+
+    lastRememberedSnapshotRef.current = serializedSnapshot;
+    resolvedRememberState(snapshot);
+  }, [rememberSnapshot, resolvedRememberState]);
 
   usePersistOnUnmount({
     didRememberRef,
