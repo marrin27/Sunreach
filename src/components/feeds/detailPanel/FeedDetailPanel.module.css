@@ -64,9 +64,19 @@
 .routeMainPanel {
   display: flex;
   flex-direction: column;
+  flex: 1;
   min-height: 0;
   width: 100%;
   max-width: 840px;
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-top: none;
+  border-bottom: none;
+  border-radius: 0;
+  background-color: #fff;
+  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
+  overflow: visible;
+  --sticky-header-offset: 0px;
 }
 
 .routeAside {
