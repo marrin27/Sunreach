@@ -50,7 +50,8 @@ export function FeedDetailPanel({
   allowDiscussion = true,
   showReputation = true,
   hideConversation = false,
-  showPageLabel = true
+  showPageLabel = true,
+  withThreeColumnLayout = false
 }) {
   const resolvedConfig = config ?? postConfig;
   const resolvedPost = resolvedConfig.mapItemToPost?.(item) ?? item;
