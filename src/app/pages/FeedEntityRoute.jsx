@@ -6,6 +6,8 @@ import { getOpinionById } from "../../shared/data/opinions";
 import { LISTS_OVERVIEW } from "../../shared/data/lists";
 import { notificationPosts } from "../../interfaces/Notificaciones/Notificaciones.data";
 import { buildProfilePath } from "../router/routeHelpers";
+import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeContext";
+import usePageMemory from "../state/usePageMemory";
 import NotFoundPage from "../../interfaces/NotFound";
 
 function findPostById(postId) {
@@ -40,10 +42,12 @@ function resolveEntity(type, id) {
 }
 
 export default function FeedEntityRoute({ entityType }) {
-  const params = useParams();
   const navigate = useNavigate();
+  const params = useParams();
 
   const entityId = params.postId ?? params.opinionId ?? params.newsId;
+  const pageKey = `feed:${entityType}:${entityId}`;
+  const { memory, remember } = usePageMemory(pageKey, {});
   const entity = useMemo(
     () => resolveEntity(entityType, entityId),
     [entityId, entityType]
@@ -66,13 +70,15 @@ export default function FeedEntityRoute({ entityType }) {
   }
 
   return (
-    <FeedDetailPanel
-      item={entity}
-      onBack={handleBack}
-      onOpenProfile={handleOpenProfile}
-      onCreateComment={() => {}}
-      onPostUpdate={() => {}}
-      onEditPost={() => {}}
-    />
+    <ViewStateScopeProvider value={{ routeKey: pageKey, ...memory, onRememberState: remember }}>
+      <FeedDetailPanel
+        item={entity}
+        onBack={handleBack}
+        onOpenProfile={handleOpenProfile}
+        onCreateComment={() => {}}
+        onPostUpdate={() => {}}
+        onEditPost={() => {}}
+      />
+    </ViewStateScopeProvider>
   );
 }
