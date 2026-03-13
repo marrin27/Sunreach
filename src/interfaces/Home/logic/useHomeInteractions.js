@@ -122,13 +122,17 @@ export default function useHomeInteractions({
       const postId = post?.id ?? null;
       rememberHomeState();
       if (postId) {
-        openFeedDetail?.({
-          entityType: post?.type === "opinion" ? "opinion" : post?.type === "news" ? "news" : "post",
-          entity: post,
-          options: { conversationMode: "discursion" },
-        });
+        if (typeof openFeedDetail === "function") {
+          openFeedDetail({
+            entityType: post?.type === "opinion" ? "opinion" : post?.type === "news" ? "news" : "post",
+            entity: post,
+            options: { conversationMode: "discursion" },
+          });
+          return;
+        }
+
+        openDiscussion(postId);
       }
-      openDiscussion(postId);
     },
     [openDiscussion, openFeedDetail, rememberHomeState]
   );
@@ -196,7 +200,12 @@ export default function useHomeInteractions({
           postId: post.id,
           scrollTop: latestScrollTopRef.current ?? 0,
         };
-        openFeedDetail?.({ entityType: "post", entity: post, options });
+        const openedOnRoute = typeof openFeedDetail === "function";
+        if (openedOnRoute) {
+          openFeedDetail({ entityType: "post", entity: post, options });
+          return;
+        }
+
         setSelectedPostId(post.id);
         if (options?.conversationMode === "discursion") {
           openDiscussion(post.id);
@@ -211,7 +220,12 @@ export default function useHomeInteractions({
           postId: opinion.id,
           scrollTop: latestScrollTopRef.current ?? 0,
         };
-        openFeedDetail?.({ entityType: "opinion", entity: opinion, options });
+        const openedOnRoute = typeof openFeedDetail === "function";
+        if (openedOnRoute) {
+          openFeedDetail({ entityType: "opinion", entity: opinion, options });
+          return;
+        }
+
         setSelectedPostId(opinion.id);
       },
     });
