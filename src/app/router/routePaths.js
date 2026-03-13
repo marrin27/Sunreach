@@ -16,6 +16,24 @@ export const ROUTE_PATHS = {
   profile: (handle = ":handle") => `/${handle}`,
   profileTab: (handle = ":handle", tab = ":tab") => `/${handle}/${tab}`,
   postDetail: (postId = ":postId") => `/post/${postId}`,
+  scopedNewsDetail: (handle = ":handle", forum = ":forum", newsId = ":newsId") =>
+    `/${handle}/${forum}/news/${newsId}`,
+  scopedNewsMedia: (
+    handle = ":handle",
+    forum = ":forum",
+    newsId = ":newsId",
+    mediaType = ":mediaType",
+    mediaId = ":mediaId"
+  ) => `/${handle}/${forum}/news/${newsId}/${mediaType}/${mediaId}`,
+  scopedOpinionDetail: (handle = ":handle", forum = ":forum", opinionId = ":opinionId") =>
+    `/${handle}/${forum}/opinion/${opinionId}`,
+  scopedOpinionMedia: (
+    handle = ":handle",
+    forum = ":forum",
+    opinionId = ":opinionId",
+    mediaType = ":mediaType",
+    mediaId = ":mediaId"
+  ) => `/${handle}/${forum}/opinion/${opinionId}/${mediaType}/${mediaId}`,
   opinionDetail: (opinionId = ":opinionId") => `/opinion/${opinionId}`,
   newsDetail: (newsId = ":newsId") => `/news/${newsId}`,
 };
