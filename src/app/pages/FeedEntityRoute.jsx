@@ -34,7 +34,8 @@ function findPostById(postId) {
   return null;
 }
 
-function resolveEntity(type, id) {
+function resolveEntity(type, id, entitySnapshot = null) {
+  if (entitySnapshot?.id && String(entitySnapshot.id) === String(id)) return entitySnapshot;
   if (type === "post") return findPostById(id);
   if (type === "opinion") return getOpinionById(id);
   if (type === "news") return findPostById(id);
@@ -49,9 +50,10 @@ export default function FeedEntityRoute({ entityType }) {
   const entityId = params.postId ?? params.opinionId ?? params.newsId;
   const pageKey = `feed:${entityType}:${entityId}`;
   const { memory, remember } = usePageMemory(pageKey, {});
+  const entitySnapshot = location.state?.entitySnapshot ?? null;
   const entity = useMemo(
-    () => resolveEntity(entityType, entityId),
-    [entityId, entityType]
+    () => resolveEntity(entityType, entityId, entitySnapshot),
+    [entityId, entitySnapshot, entityType]
   );
 
   const handleBack = useCallback(() => {

@@ -9,6 +9,7 @@ describe("openFeedEntity", () => {
       state: {
         returnTo: "/@tu_redaccion/Foro/news/news-1",
         nonMediaReturnTo: "/forums/inicio/foro-alertas-urbanas",
+        entitySnapshot: null,
       },
     };
 
@@ -24,6 +25,7 @@ describe("openFeedEntity", () => {
         origin: null,
         returnTo: "/@tu_redaccion/Foro/news/news-1/video/media-1",
         nonMediaReturnTo: "/forums/inicio/foro-alertas-urbanas",
+        entitySnapshot: null,
       },
     });
   });
@@ -48,6 +50,7 @@ describe("openFeedEntity", () => {
         origin: null,
         returnTo: "/forums/inicio/foro-alertas-urbanas",
         nonMediaReturnTo: "/forums/inicio/foro-alertas-urbanas",
+        entitySnapshot: null,
       },
     });
   });

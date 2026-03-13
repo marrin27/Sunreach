@@ -4,7 +4,7 @@ function isMediaRoute(pathname = "", search = "") {
   return pathname.includes("/video/") || pathname.includes("/photo/") || search.includes("media=");
 }
 
-export default function openFeedEntity({ navigate, location, type, id, origin, routeContext = null, mediaId = null, mediaType = "photo" }) {
+export default function openFeedEntity({ navigate, location, type, id, origin, routeContext = null, mediaId = null, mediaType = "photo", entitySnapshot = null }) {
   const basePath = buildFeedEntityPath(type, id, routeContext);
   if (!basePath) return;
 
@@ -20,6 +20,7 @@ export default function openFeedEntity({ navigate, location, type, id, origin, r
       origin: origin ?? null,
       returnTo: currentPath,
       nonMediaReturnTo,
+      entitySnapshot: entitySnapshot ?? null,
     },
   });
 }

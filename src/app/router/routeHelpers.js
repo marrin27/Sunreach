@@ -11,7 +11,7 @@ export function buildProfilePath(handle, tab) {
 }
 
 export function buildPostPath(postId) {
-  return ROUTE_PATHS.newsDetail(postId);
+  return ROUTE_PATHS.postDetail(postId);
 }
 
 export function buildOpinionPath(opinionId) {
