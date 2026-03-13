@@ -2,7 +2,7 @@ import { useCallback, useMemo, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   buildFeedMediaViewerPath,
-  buildPostPath,
+  buildFeedEntityPath,
   parseDetailRoute,
 } from "../../app/router/routeHelpers";
 import {
@@ -13,6 +13,7 @@ import { normalizeDetailOrigin, resolveFeedReturnPath } from "../navigation/feed
 
 export default function useFeedRouteBridge({
   selectedPostId,
+  selectedEntityType = "post",
   scrollContainerRef,
   latestScrollTopRef,
   fallbackDetailPath,
@@ -27,18 +28,27 @@ export default function useFeedRouteBridge({
   const returnPostIdRef = useRef(null);
 
   const currentPath = `${location.pathname}${location.search ?? ""}`;
+  const routeReturnTo = typeof location.state?.returnTo === "string" ? location.state.returnTo : null;
   const currentDetailOrigin = useMemo(
     () => normalizeDetailOrigin(location.state?.detailOrigin ?? null),
     [location.state]
   );
 
+  const currentParsedDetailRoute = useMemo(() => parseDetailRoute(currentPath), [currentPath]);
+
+  const activeRouteEntityType = currentParsedDetailRoute?.type ?? selectedEntityType;
+
   const routeMediaId = useMemo(() => {
     if (!selectedPostId) return null;
-    const detailRoute = parseDetailRoute(currentPath);
-    if (detailRoute?.type !== "post") return null;
-    if (detailRoute?.params?.postId !== selectedPostId) return null;
+    const detailRoute = currentParsedDetailRoute;
+    if (!detailRoute?.type) return null;
+
+    const routeEntityId =
+      detailRoute?.params?.postId ?? detailRoute?.params?.opinionId ?? detailRoute?.params?.newsId ?? null;
+
+    if (String(routeEntityId) !== String(selectedPostId)) return null;
     return detailRoute?.params?.mediaId ?? null;
-  }, [currentPath, selectedPostId]);
+  }, [currentParsedDetailRoute, selectedPostId]);
 
   const captureRouteBeforeMediaOpen = useCallback(() => {
     if (currentPath.includes("?media=")) {
@@ -85,15 +95,30 @@ export default function useFeedRouteBridge({
   );
 
   const handleMediaViewerRouteChange = useCallback(
-    (mediaId) => {
+    (mediaId, mediaType = "photo") => {
       if (!selectedPostId || !mediaId) return;
 
       captureRouteBeforeMediaOpen();
-      navigate(buildFeedMediaViewerPath(buildPostPath(selectedPostId), mediaId), {
+
+      const currentDetailRoute = currentParsedDetailRoute;
+      const currentEntityId =
+        currentDetailRoute?.params?.postId ??
+        currentDetailRoute?.params?.opinionId ??
+        currentDetailRoute?.params?.newsId ??
+        null;
+
+      const isCurrentDetailEntity =
+        currentDetailRoute?.type && String(currentEntityId) === String(selectedPostId);
+
+      const basePath = isCurrentDetailEntity
+        ? currentPath.split("?")[0]
+        : buildFeedEntityPath(selectedEntityType, selectedPostId);
+
+      navigate(buildFeedMediaViewerPath(basePath, mediaId, mediaType), {
         state: currentDetailOrigin ? { detailOrigin: currentDetailOrigin } : undefined,
       });
     },
-    [captureRouteBeforeMediaOpen, currentDetailOrigin, navigate, selectedPostId]
+    [captureRouteBeforeMediaOpen, currentDetailOrigin, currentParsedDetailRoute, currentPath, navigate, selectedEntityType, selectedPostId]
   );
 
   const handleMediaViewerRouteClose = useCallback(() => {
@@ -127,8 +152,9 @@ export default function useFeedRouteBridge({
     }
 
     const fallbackPath =
+      routeReturnTo ??
       (typeof fallbackDetailPath === "function" ? fallbackDetailPath(selectedPostId) : fallbackDetailPath) ??
-      buildPostPath(selectedPostId);
+      buildFeedEntityPath(activeRouteEntityType, selectedPostId);
 
     const resolvedFallbackPath = currentDetailOrigin
       ? resolveFeedReturnPath(currentDetailOrigin, fallbackPath)
@@ -149,6 +175,9 @@ export default function useFeedRouteBridge({
     fallbackDetailPath,
     navigate,
     restoreCapturedScroll,
+    activeRouteEntityType,
+    routeReturnTo,
+    selectedEntityType,
     selectedPostId,
   ]);
 

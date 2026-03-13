@@ -51,7 +51,9 @@ export function FeedDetailPanel({
   showReputation = true,
   hideConversation = false,
   showPageLabel = true,
-  withThreeColumnLayout = false
+  withThreeColumnLayout = false,
+  disableInlineMediaViewer = false,
+  disableRouteShell = false
 }) {
   const resolvedConfig = config ?? postConfig;
   const resolvedPost = resolvedConfig.mapItemToPost?.(item) ?? item;
@@ -89,6 +91,7 @@ export function FeedDetailPanel({
       isCompact,
       onBack,
       activeMediaKey,
+      disableInlineMediaViewer,
     },
     onMediaSelect,
     onCreateComment,
@@ -290,7 +293,7 @@ export function FeedDetailPanel({
             allowDiscussion={resolvedAllowDiscussion}
             replyModalProps={resolvedReplyModalProps}
           />
-          {state.inlineViewerState.isOpen && state.inlineViewerState.mediaItems.length ? (
+          {!disableInlineMediaViewer && state.inlineViewerState.isOpen && state.inlineViewerState.mediaItems.length ? (
             <FeedMediaViewer
               item={state.inlineViewerState.item ?? state.currentPost ?? resolvedPost}
               mediaItems={state.inlineViewerState.mediaItems}
@@ -321,7 +324,11 @@ export function FeedDetailPanel({
     </PostProfileProvider>
   );
 
-  const shouldUseThreeColumnLayout = /^\/(post|opinion|news)\//.test(location.pathname);
+  const shouldUseThreeColumnLayout =
+    !disableRouteShell &&
+    !hideHeader &&
+    (/^\/(post|news|opinion)\//.test(location.pathname) ||
+      /^\/@[^/]+\/[^/]+\/(news|opinion)\//.test(location.pathname));
 
   if (!shouldUseThreeColumnLayout) {
     return detailPanelContent;

@@ -258,7 +258,8 @@ function BaseFeedItemCard({
 
     const selectedMediaItem = aggregatedViewerMediaItems[index] ?? normalizedMediaItems[index] ?? null;
     if (isInteractive && selectedMediaItem?.id) {
-      handlePrimarySelect(item, { mediaId: selectedMediaItem.id });
+      const mediaType = selectedMediaItem?.type === "video" ? "video" : "photo";
+      handlePrimarySelect(item, { mediaId: selectedMediaItem.id, mediaType });
       return;
     }
 

@@ -76,7 +76,14 @@ export default function AppLayout() {
         openFeedDetail={(payload = {}) => {
           const { entityType, entityId } = resolveEntity(payload);
           if (!entityType || !entityId) return;
-          openEntity({ type: entityType, id: String(entityId), origin: payload.options?.origin ?? null });
+          openEntity({
+            type: entityType,
+            id: String(entityId),
+            origin: payload.options?.origin ?? null,
+            routeContext: payload.options?.routeContext ?? null,
+            mediaId: payload.options?.mediaId ?? null,
+            mediaType: payload.options?.mediaType ?? "photo",
+          });
         }}
       >
         <Outlet />

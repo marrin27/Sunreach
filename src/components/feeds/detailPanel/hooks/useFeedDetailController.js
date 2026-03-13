@@ -42,6 +42,7 @@ export function useFeedDetailController({
     autoFocusComposer,
     isCompact,
     onBack,
+    disableInlineMediaViewer = false,
   } = panelProps;
 
   const containerRef = useRef(null);
@@ -124,8 +125,8 @@ export function useFeedDetailController({
   const mediaRouteBridge = useFeedRouteBridge({
     selectedPostId: currentPost?.id ?? resolvedPost?.id ?? null,
     scrollContainerRef: scrollRef,
-    fallbackDetailPath: (postId) => `/post/${postId}`,
-    shouldRestoreScroll: (path) => path.startsWith("/post/"),
+    fallbackDetailPath: null,
+    shouldRestoreScroll: (path) => !path.includes("/video/") && !path.includes("/photo/"),
     closeFeedMedia,
   });
   const effectiveRouteMediaId = mediaRouteBridge.routeMediaId ?? null;
@@ -580,7 +581,7 @@ export function useFeedDetailController({
 
 
   useEffect(() => {
-    if (!effectiveRouteMediaId) {
+    if (disableInlineMediaViewer || !effectiveRouteMediaId) {
       setInlineViewerState((previous) =>
         previous.isOpen ? { ...previous, isOpen: false, showComments: false } : previous
       );
@@ -615,7 +616,7 @@ export function useFeedDetailController({
         showComments: previous.showComments ?? false,
       };
     });
-  }, [buildDetailAggregatedViewerMediaItems, currentPost, effectiveRouteMediaId, resolvedPost]);
+  }, [buildDetailAggregatedViewerMediaItems, currentPost, disableInlineMediaViewer, effectiveRouteMediaId, resolvedPost]);
 
   const mediaPlaybackState = getPostPlaybackState(currentPost?.id ?? resolvedPost?.id);
 
