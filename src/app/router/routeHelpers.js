@@ -36,35 +36,51 @@ function normalizeScopedSegment(value) {
   }
 }
 
+function resolveScopeSegment(base = {}) {
+  const normalizedHandle = base?.handle
+    ? normalizeScopedSegment(`@${String(base.handle).replace(/^@+/, "")}`)
+    : null;
+  if (normalizedHandle) return normalizedHandle;
+  return base?.forum ? normalizeScopedSegment(base.forum) : null;
+}
+
 function buildScopedEntityPath(base = {}, entityType, entityId) {
-  const handle = base?.handle ? normalizeScopedSegment(String(base.handle).replace(/^@+/, "")) : null;
-  const forum = base?.forum ? normalizeScopedSegment(base.forum) : null;
-  if (!handle || !forum || !entityId) return null;
+  const scope = resolveScopeSegment(base);
+  if (!scope || !entityId) return null;
 
   if (entityType === "news") {
-    return ROUTE_PATHS.scopedNewsDetail(handle, forum, normalizeScopedSegment(entityId));
+    return ROUTE_PATHS.scopedNewsDetail(scope, normalizeScopedSegment(entityId));
   }
 
   if (entityType === "opinion") {
-    return ROUTE_PATHS.scopedOpinionDetail(handle, forum, normalizeScopedSegment(entityId));
+    return ROUTE_PATHS.scopedOpinionDetail(scope, normalizeScopedSegment(entityId));
   }
 
   return null;
 }
 
 function buildScopedMediaPath(base = {}, entityType, entityId, mediaId, mediaType = "photo") {
-  const handle = base?.handle ? normalizeScopedSegment(String(base.handle).replace(/^@+/, "")) : null;
-  const forum = base?.forum ? normalizeScopedSegment(base.forum) : null;
-  if (!handle || !forum || !entityId || !mediaId) return null;
+  const scope = resolveScopeSegment(base);
+  if (!scope || !entityId || !mediaId) return null;
 
   const normalizedMediaType = normalizeMediaType(mediaType);
 
   if (entityType === "news") {
-    return ROUTE_PATHS.scopedNewsMedia(handle, forum, normalizeScopedSegment(entityId), normalizedMediaType, normalizeScopedSegment(mediaId));
+    return ROUTE_PATHS.scopedNewsMedia(
+      scope,
+      normalizeScopedSegment(entityId),
+      normalizedMediaType,
+      normalizeScopedSegment(mediaId)
+    );
   }
 
   if (entityType === "opinion") {
-    return ROUTE_PATHS.scopedOpinionMedia(handle, forum, normalizeScopedSegment(entityId), normalizedMediaType, normalizeScopedSegment(mediaId));
+    return ROUTE_PATHS.scopedOpinionMedia(
+      scope,
+      normalizeScopedSegment(entityId),
+      normalizedMediaType,
+      normalizeScopedSegment(mediaId)
+    );
   }
 
   return null;
@@ -74,37 +90,62 @@ export function buildFeedMediaViewerPath(basePath, mediaId, mediaType = "photo")
   const path = basePath || ROUTE_PATHS.home;
   if (!mediaId) return path;
 
-  const scopedMatch = String(path).match(/^\/@?([^/]+)\/([^/]+)\/(news|opinion)\/([^/?#]+)/);
+  const normalizedMediaType = normalizeMediaType(mediaType);
+  const scopedMatch = String(path).match(/^\/([^/]+)\/(news|opinion)\/([^/?#]+)/);
   if (scopedMatch) {
-    const [, handle, forum, type, entityId] = scopedMatch;
-    const scoped = buildScopedMediaPath({ handle, forum }, type, entityId, mediaId, mediaType);
+    const [, scope, type, entityId] = scopedMatch;
+    const scoped = buildScopedMediaPath({ forum: scope }, type, entityId, mediaId, normalizedMediaType);
     if (scoped) return scoped;
   }
 
-  return `${path}?media=${encodeURIComponent(mediaId)}`;
+  const detailMatch = String(path).match(/^\/(news|opinion)\/([^/?#]+)/);
+  if (detailMatch) {
+    const [, type, entityId] = detailMatch;
+    if (type === "news") {
+      return ROUTE_PATHS.newsMedia(
+        normalizeScopedSegment(entityId),
+        normalizedMediaType,
+        normalizeScopedSegment(mediaId)
+      );
+    }
+    return ROUTE_PATHS.opinionMedia(
+      normalizeScopedSegment(entityId),
+      normalizedMediaType,
+      normalizeScopedSegment(mediaId)
+    );
+  }
+
+  return `${path.replace(/\/$/, "")}/${normalizedMediaType}/${encodeURIComponent(mediaId)}`;
 }
 
 export function parseDetailRoute(pathname = "") {
   const [path, query = ""] = String(pathname).split("?");
   const mediaId = new URLSearchParams(query).get("media");
 
-  const scopedMediaMatch = path.match(
-    /^\/@?([^/]+)\/([^/]+)\/(news|opinion)\/([^/?#]+)\/(video|photo)\/([^/?#]+)$/
-  );
+  const scopedMediaMatch = path.match(/^\/([^/]+)\/(news|opinion)\/([^/?#]+)\/(video|photo)\/([^/?#]+)$/);
   if (scopedMediaMatch) {
-    const [, handle, forum, type, id, mediaType, scopedMediaId] = scopedMediaMatch;
+    const [, scope, type, id, mediaType, scopedMediaId] = scopedMediaMatch;
     const params = type === "opinion"
-      ? { opinionId: id, mediaId: scopedMediaId, mediaType, handle, forum }
-      : { newsId: id, mediaId: scopedMediaId, mediaType, handle, forum };
+      ? { opinionId: id, mediaId: scopedMediaId, mediaType, scope }
+      : { newsId: id, mediaId: scopedMediaId, mediaType, scope };
     return { type, params };
   }
 
-  const scopedDetailMatch = path.match(/^\/@?([^/]+)\/([^/]+)\/(news|opinion)\/([^/?#]+)$/);
+  const scopedDetailMatch = path.match(/^\/([^/]+)\/(news|opinion)\/([^/?#]+)$/);
   if (scopedDetailMatch) {
-    const [, handle, forum, type, id] = scopedDetailMatch;
+    const [, scope, type, id] = scopedDetailMatch;
     const params = type === "opinion"
-      ? { opinionId: id, mediaId, handle, forum }
-      : { newsId: id, mediaId, handle, forum };
+      ? { opinionId: id, mediaId, scope }
+      : { newsId: id, mediaId, scope };
+    return { type, params };
+  }
+
+  const mediaMatch = path.match(/^\/(opinion|news)\/([^/?#]+)\/(video|photo)\/([^/?#]+)$/);
+  if (mediaMatch) {
+    const [, type, id, mediaType, pathMediaId] = mediaMatch;
+    const params = type === "opinion"
+      ? { opinionId: id, mediaId: pathMediaId, mediaType }
+      : { newsId: id, mediaId: pathMediaId, mediaType };
     return { type, params };
   }
 

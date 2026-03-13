@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { FeedDetailPanel } from "../../components/feeds";
 import { buildMockPosts } from "../../shared/api/mocks/posts.mock";
 import { getOpinionById } from "../../shared/data/opinions";
@@ -43,6 +43,7 @@ function resolveEntity(type, id) {
 
 export default function FeedEntityRoute({ entityType }) {
   const navigate = useNavigate();
+  const location = useLocation();
   const params = useParams();
 
   const entityId = params.postId ?? params.opinionId ?? params.newsId;
@@ -54,8 +55,20 @@ export default function FeedEntityRoute({ entityType }) {
   );
 
   const handleBack = useCallback(() => {
+    const rememberedPath =
+      typeof location.state?.nonMediaReturnTo === "string"
+        ? location.state.nonMediaReturnTo
+        : typeof location.state?.returnTo === "string"
+          ? location.state.returnTo
+          : null;
+
+    if (rememberedPath) {
+      navigate(rememberedPath);
+      return;
+    }
+
     navigate(-1);
-  }, [navigate]);
+  }, [location.state, navigate]);
 
   const handleOpenProfile = useCallback(
     (profile) => {
