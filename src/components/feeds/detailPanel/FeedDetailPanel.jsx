@@ -1,4 +1,5 @@
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
+import { useLocation } from "react-router-dom";
 import styles from "./FeedDetailPanel.module.css";
 import FeedItemCommentActionButton from "../comments/parts/FeedItemCommentActionButton";
 import FeedDetailHeader from "./parts/FeedDetailHeader";
@@ -11,6 +12,16 @@ import { PostProfileProvider, usePostProfileAction } from "../../../shared/conte
 import { PostThreadProvider } from "../../../shared/contexts/PostThreadContext";
 import postConfig from "../post/post.config";
 import { useFeedDetailController } from "./hooks/useFeedDetailController";
+import layoutStyles from "../../../shared/styles/AppLayout.module.css";
+import threeColumnStyles from "../../../shared/styles/ThreeColumnLayout.module.css";
+import { NavigationSidebar } from "../../menus/NavigationSidebar";
+import AsideSearch from "../../aside/AsideSearch";
+import FeaturedSourcesPanel from "../../aside/FeaturedSourcesPanel";
+import { TrendPanel } from "../../aside/TrendPanel";
+import { SidebarActionsProvider } from "../../../shared/contexts/SidebarActionsContext";
+import { useAppShell } from "../../../shared/contexts/AppShellContext";
+import { CURRENT_PROFILE_HANDLE, getProfileByHandle } from "../../../shared/data/profiles";
+import { getExploreParaTiTopTrends } from "../../../shared/data/explore";
 
 export function FeedDetailPanel({
   className = "",
@@ -88,6 +99,31 @@ export function FeedDetailPanel({
   const { state, actions, derived, refs } = controller;
   const contextOpenProfile = usePostProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
+  const asideRef = useRef(null);
+  const location = useLocation();
+  const {
+    onNavigateSection,
+    onLogout,
+    onRequestAddNews,
+    onOpenProfile: onOpenProfileFromShell,
+    onSubmitGlobalSearch,
+  } = useAppShell();
+  const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
+  const featuredSources = useMemo(
+    () =>
+      ["@BilbaoVigilante", "@SevillaMueve", "@RadioCosta"]
+        .map((handle) => getProfileByHandle(handle))
+        .filter(Boolean)
+        .map((profile) => ({
+          id: profile.id,
+          displayName: profile.displayName,
+          handle: profile.handle,
+          initials: profile.initials,
+          avatarColor: profile.avatarColor,
+          description: profile.bio,
+        })),
+    []
+  );
 
   const mergedContentComponentProps = {
     variant: resolvedContentComponentProps?.variant ?? (isCompact ? "compact" : "default"),
@@ -177,7 +213,7 @@ export function FeedDetailPanel({
 
   if (!shouldRenderContent) return null;
 
-  return (
+  const detailPanelContent = (
     <PostProfileProvider onOpenProfile={resolvedOpenProfile}>
       <PostThreadProvider value={postThreadContextValue}>
         <div ref={refs.containerRef} className={`${containerClassName}`.trim()}>
@@ -282,6 +318,74 @@ export function FeedDetailPanel({
         </div>
       </PostThreadProvider>
     </PostProfileProvider>
+  );
+
+  const shouldUseThreeColumnLayout = /^\/(post|opinion|news)\//.test(location.pathname);
+
+  if (!shouldUseThreeColumnLayout) {
+    return detailPanelContent;
+  }
+
+  const handleNavigate = (label) => {
+    if (label === "Perfil") {
+      const currentProfile = getProfileByHandle(CURRENT_PROFILE_HANDLE);
+      if (currentProfile) {
+        resolvedOpenProfile?.(currentProfile);
+      }
+      return;
+    }
+    onNavigateSection?.(label);
+  };
+
+  return (
+    <SidebarActionsProvider
+      value={{
+        onNavigate: handleNavigate,
+        onAddNews: onRequestAddNews,
+        onLogout,
+      }}
+    >
+      <PostProfileProvider onOpenProfile={onOpenProfileFromShell ?? resolvedOpenProfile}>
+        <div className={`${layoutStyles.page} ${styles.routePage}`.trim()}>
+          <div className={`${layoutStyles.layout} ${styles.routeLayout}`.trim()}>
+            <NavigationSidebar className={layoutStyles.sidebarRail} />
+
+            <div className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.routeContentArea}`.trim()}>
+              <div className={threeColumnStyles.threeColumnMain}>
+                <section className={styles.routeMainPanel} aria-label="Detalle de publicación">
+                  {detailPanelContent}
+                </section>
+              </div>
+
+              <aside
+                ref={asideRef}
+                className={`${threeColumnStyles.threeColumnAside} ${styles.routeAside}`.trim()}
+                aria-label="Panel de contexto"
+              >
+                <div className={threeColumnStyles.threeColumnAsideInner} data-aside-inner>
+                  <AsideSearch className={styles.routeAsideSearch} onSubmit={onSubmitGlobalSearch} />
+                  <TrendPanel
+                    title="Tendencias"
+                    titleId="feed-detail-trends-title"
+                    items={topExploreTrends}
+                    onAction={() => handleNavigate("Explorar")}
+                  />
+                  <FeaturedSourcesPanel
+                    title="Fuentes destacadas"
+                    titleId="feed-detail-featured-sources-title"
+                    items={featuredSources}
+                    headerActionLabel="Ver perfiles"
+                    headerActionIcon="fa-solid fa-user-group"
+                    onHeaderAction={() => handleNavigate("Siguiendo")}
+                    onItemClick={(profile) => resolvedOpenProfile?.(profile)}
+                  />
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </PostProfileProvider>
+    </SidebarActionsProvider>
   );
 }
 
