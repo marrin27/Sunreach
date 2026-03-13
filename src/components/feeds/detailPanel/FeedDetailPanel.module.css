@@ -45,3 +45,34 @@
 .postPageActive {
   border-radius: 16px;
 }
+
+.routePage {
+  overflow-x: hidden;
+}
+
+.routeLayout {
+  --layout-gap: 16px;
+}
+
+.routeContentArea {
+  --three-column-gap: 16px;
+  --three-column-main-gap: 0px;
+  --three-column-aside-gap: 24px;
+  min-height: 0;
+}
+
+.routeMainPanel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+  max-width: 840px;
+}
+
+.routeAside {
+  --three-column-aside-gap: 24px;
+}
+
+.routeAsideSearch {
+  margin-bottom: 0;
+}

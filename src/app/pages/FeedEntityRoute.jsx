@@ -78,6 +78,7 @@ export default function FeedEntityRoute({ entityType }) {
         onCreateComment={() => {}}
         onPostUpdate={() => {}}
         onEditPost={() => {}}
+        withThreeColumnLayout
       />
     </ViewStateScopeProvider>
   );
