@@ -42,6 +42,7 @@ export function useFeedDetailController({
     autoFocusComposer,
     isCompact,
     onBack,
+    disableInlineMediaViewer = false,
   } = panelProps;
 
   const containerRef = useRef(null);
@@ -580,7 +581,7 @@ export function useFeedDetailController({
 
 
   useEffect(() => {
-    if (!effectiveRouteMediaId) {
+    if (disableInlineMediaViewer || !effectiveRouteMediaId) {
       setInlineViewerState((previous) =>
         previous.isOpen ? { ...previous, isOpen: false, showComments: false } : previous
       );
@@ -615,7 +616,7 @@ export function useFeedDetailController({
         showComments: previous.showComments ?? false,
       };
     });
-  }, [buildDetailAggregatedViewerMediaItems, currentPost, effectiveRouteMediaId, resolvedPost]);
+  }, [buildDetailAggregatedViewerMediaItems, currentPost, disableInlineMediaViewer, effectiveRouteMediaId, resolvedPost]);
 
   const mediaPlaybackState = getPostPlaybackState(currentPost?.id ?? resolvedPost?.id);
 

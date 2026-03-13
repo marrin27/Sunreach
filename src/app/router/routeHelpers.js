@@ -11,7 +11,7 @@ export function buildProfilePath(handle, tab) {
 }
 
 export function buildPostPath(postId) {
-  return ROUTE_PATHS.postDetail(postId);
+  return ROUTE_PATHS.newsDetail(postId);
 }
 
 export function buildOpinionPath(opinionId) {
@@ -74,7 +74,7 @@ export function buildFeedMediaViewerPath(basePath, mediaId, mediaType = "photo")
   const path = basePath || ROUTE_PATHS.home;
   if (!mediaId) return path;
 
-  const scopedMatch = String(path).match(/^\/([^/]+)\/([^/]+)\/(news|opinion)\/([^/?#]+)/);
+  const scopedMatch = String(path).match(/^\/@?([^/]+)\/([^/]+)\/(news|opinion)\/([^/?#]+)/);
   if (scopedMatch) {
     const [, handle, forum, type, entityId] = scopedMatch;
     const scoped = buildScopedMediaPath({ handle, forum }, type, entityId, mediaId, mediaType);
@@ -89,7 +89,7 @@ export function parseDetailRoute(pathname = "") {
   const mediaId = new URLSearchParams(query).get("media");
 
   const scopedMediaMatch = path.match(
-    /^\/([^/]+)\/([^/]+)\/(news|opinion)\/([^/?#]+)\/(video|photo)\/([^/?#]+)$/
+    /^\/@?([^/]+)\/([^/]+)\/(news|opinion)\/([^/?#]+)\/(video|photo)\/([^/?#]+)$/
   );
   if (scopedMediaMatch) {
     const [, handle, forum, type, id, mediaType, scopedMediaId] = scopedMediaMatch;
@@ -99,7 +99,7 @@ export function parseDetailRoute(pathname = "") {
     return { type, params };
   }
 
-  const scopedDetailMatch = path.match(/^\/([^/]+)\/([^/]+)\/(news|opinion)\/([^/?#]+)$/);
+  const scopedDetailMatch = path.match(/^\/@?([^/]+)\/([^/]+)\/(news|opinion)\/([^/?#]+)$/);
   if (scopedDetailMatch) {
     const [, handle, forum, type, id] = scopedDetailMatch;
     const params = type === "opinion"

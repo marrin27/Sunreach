@@ -8,8 +8,9 @@ export function getFeedRouteEntityId(path) {
   const normalizedPath = normalizePath(path);
   const detailRoute = parseDetailRoute(normalizedPath);
 
-  if (detailRoute?.type === "post") {
-    return `post:${detailRoute.params.postId ?? ""}`;
+  if (detailRoute?.type === "post" || detailRoute?.type === "news" || detailRoute?.type === "opinion") {
+    const entityId = detailRoute?.params?.postId ?? detailRoute?.params?.newsId ?? detailRoute?.params?.opinionId ?? "";
+    return `${detailRoute.type}:${entityId}`;
   }
 
   const [pathname] = normalizedPath.split("?");
@@ -37,13 +38,15 @@ export function shouldRestoreFeedScroll({
 
   const fromDetailRoute = parseDetailRoute(normalizedFromPath);
 
-  if (fromDetailRoute?.type !== "post") {
+  if (!fromDetailRoute?.type || !["post", "news", "opinion"].includes(fromDetailRoute.type)) {
     return false;
   }
 
+  const fromEntityId = fromDetailRoute?.params?.postId ?? fromDetailRoute?.params?.newsId ?? fromDetailRoute?.params?.opinionId ?? "";
+
   if (
     expectedPostId &&
-    String(fromDetailRoute?.params?.postId ?? "") !== String(expectedPostId)
+    String(fromEntityId) !== String(expectedPostId)
   ) {
     return false;
   }

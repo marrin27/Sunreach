@@ -28,6 +28,7 @@ export default function useFeedRouteBridge({
   const returnPostIdRef = useRef(null);
 
   const currentPath = `${location.pathname}${location.search ?? ""}`;
+  const routeReturnTo = typeof location.state?.returnTo === "string" ? location.state.returnTo : null;
   const currentDetailOrigin = useMemo(
     () => normalizeDetailOrigin(location.state?.detailOrigin ?? null),
     [location.state]
@@ -151,6 +152,7 @@ export default function useFeedRouteBridge({
     }
 
     const fallbackPath =
+      routeReturnTo ??
       (typeof fallbackDetailPath === "function" ? fallbackDetailPath(selectedPostId) : fallbackDetailPath) ??
       buildFeedEntityPath(activeRouteEntityType, selectedPostId);
 
@@ -174,6 +176,7 @@ export default function useFeedRouteBridge({
     navigate,
     restoreCapturedScroll,
     activeRouteEntityType,
+    routeReturnTo,
     selectedEntityType,
     selectedPostId,
   ]);

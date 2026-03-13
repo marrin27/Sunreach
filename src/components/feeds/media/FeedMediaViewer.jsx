@@ -375,6 +375,8 @@ export function FeedMediaViewer({
                     showActions: true,
                     contentActionsLayout: "horizontal",
                   }}
+                  disableInlineMediaViewer
+                  disableRouteShell
                 />
               </OpinionProfileProvider>
             </PostProfileProvider>
