@@ -22,15 +22,92 @@ export function buildNewsPath(newsId) {
   return ROUTE_PATHS.newsDetail(newsId);
 }
 
-export function buildFeedMediaViewerPath(basePath, mediaId) {
+function normalizeMediaType(value) {
+  return String(value).toLowerCase() === "video" ? "video" : "photo";
+}
+
+function normalizeScopedSegment(value) {
+  if (!value) return null;
+  const raw = String(value).trim();
+  try {
+    return encodeURIComponent(decodeURIComponent(raw));
+  } catch {
+    return encodeURIComponent(raw);
+  }
+}
+
+function buildScopedEntityPath(base = {}, entityType, entityId) {
+  const handle = base?.handle ? normalizeScopedSegment(String(base.handle).replace(/^@+/, "")) : null;
+  const forum = base?.forum ? normalizeScopedSegment(base.forum) : null;
+  if (!handle || !forum || !entityId) return null;
+
+  if (entityType === "news") {
+    return ROUTE_PATHS.scopedNewsDetail(handle, forum, normalizeScopedSegment(entityId));
+  }
+
+  if (entityType === "opinion") {
+    return ROUTE_PATHS.scopedOpinionDetail(handle, forum, normalizeScopedSegment(entityId));
+  }
+
+  return null;
+}
+
+function buildScopedMediaPath(base = {}, entityType, entityId, mediaId, mediaType = "photo") {
+  const handle = base?.handle ? normalizeScopedSegment(String(base.handle).replace(/^@+/, "")) : null;
+  const forum = base?.forum ? normalizeScopedSegment(base.forum) : null;
+  if (!handle || !forum || !entityId || !mediaId) return null;
+
+  const normalizedMediaType = normalizeMediaType(mediaType);
+
+  if (entityType === "news") {
+    return ROUTE_PATHS.scopedNewsMedia(handle, forum, normalizeScopedSegment(entityId), normalizedMediaType, normalizeScopedSegment(mediaId));
+  }
+
+  if (entityType === "opinion") {
+    return ROUTE_PATHS.scopedOpinionMedia(handle, forum, normalizeScopedSegment(entityId), normalizedMediaType, normalizeScopedSegment(mediaId));
+  }
+
+  return null;
+}
+
+export function buildFeedMediaViewerPath(basePath, mediaId, mediaType = "photo") {
   const path = basePath || ROUTE_PATHS.home;
   if (!mediaId) return path;
+
+  const scopedMatch = String(path).match(/^\/([^/]+)\/([^/]+)\/(news|opinion)\/([^/?#]+)/);
+  if (scopedMatch) {
+    const [, handle, forum, type, entityId] = scopedMatch;
+    const scoped = buildScopedMediaPath({ handle, forum }, type, entityId, mediaId, mediaType);
+    if (scoped) return scoped;
+  }
+
   return `${path}?media=${encodeURIComponent(mediaId)}`;
 }
 
 export function parseDetailRoute(pathname = "") {
   const [path, query = ""] = String(pathname).split("?");
   const mediaId = new URLSearchParams(query).get("media");
+
+  const scopedMediaMatch = path.match(
+    /^\/([^/]+)\/([^/]+)\/(news|opinion)\/([^/?#]+)\/(video|photo)\/([^/?#]+)$/
+  );
+  if (scopedMediaMatch) {
+    const [, handle, forum, type, id, mediaType, scopedMediaId] = scopedMediaMatch;
+    const params = type === "opinion"
+      ? { opinionId: id, mediaId: scopedMediaId, mediaType, handle, forum }
+      : { newsId: id, mediaId: scopedMediaId, mediaType, handle, forum };
+    return { type, params };
+  }
+
+  const scopedDetailMatch = path.match(/^\/([^/]+)\/([^/]+)\/(news|opinion)\/([^/?#]+)$/);
+  if (scopedDetailMatch) {
+    const [, handle, forum, type, id] = scopedDetailMatch;
+    const params = type === "opinion"
+      ? { opinionId: id, mediaId, handle, forum }
+      : { newsId: id, mediaId, handle, forum };
+    return { type, params };
+  }
+
   const match = path.match(/^\/(post|opinion|news)\/([^/?#]+)/);
   if (!match) return null;
   const type = match[1];
@@ -65,10 +142,19 @@ export function buildListPath(listId) {
   return listId ? ROUTE_PATHS.listDetail(listId) : ROUTE_PATHS.lists;
 }
 
-export function buildFeedEntityPath(type, id) {
+export function buildScopedFeedEntityPath(type, id, routeContext = null) {
   if (!type || !id) return null;
+
   if (type === "post") return buildPostPath(id);
+
+  const scoped = buildScopedEntityPath(routeContext, type, id);
+  if (scoped) return scoped;
+
   if (type === "opinion") return buildOpinionPath(id);
   if (type === "news") return buildNewsPath(id);
   return null;
+}
+
+export function buildFeedEntityPath(type, id, routeContext = null) {
+  return buildScopedFeedEntityPath(type, id, routeContext);
 }
