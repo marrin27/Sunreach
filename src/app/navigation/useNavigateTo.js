@@ -23,8 +23,8 @@ export default function useNavigateTo() {
   );
 
   const openEntity = useCallback(
-    ({ type, id, origin, routeContext, mediaId, mediaType }) =>
-      openFeedEntity({ navigate, location, type, id, origin, routeContext, mediaId, mediaType }),
+    ({ type, id, origin, routeContext, mediaId, mediaType, entitySnapshot }) =>
+      openFeedEntity({ navigate, location, type, id, origin, routeContext, mediaId, mediaType, entitySnapshot }),
     [location, navigate]
   );
 

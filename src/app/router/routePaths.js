@@ -16,26 +16,28 @@ export const ROUTE_PATHS = {
   profile: (handle = ":handle") => `/${handle}`,
   profileTab: (handle = ":handle", tab = ":tab") => `/${handle}/${tab}`,
   postDetail: (postId = ":postId") => `/post/${postId}`,
-  scopedNewsDetail: (handle = ":handle", forum = ":forum", newsId = ":newsId") =>
-    `/@${handle}/${forum}/news/${newsId}`,
+  scopedNewsDetail: (scope = ":scope", newsId = ":newsId") =>
+    `/${scope}/news/${newsId}`,
   scopedNewsMedia: (
-    handle = ":handle",
-    forum = ":forum",
+    scope = ":scope",
     newsId = ":newsId",
     mediaType = ":mediaType",
     mediaId = ":mediaId"
-  ) => `/@${handle}/${forum}/news/${newsId}/${mediaType}/${mediaId}`,
-  scopedOpinionDetail: (handle = ":handle", forum = ":forum", opinionId = ":opinionId") =>
-    `/@${handle}/${forum}/opinion/${opinionId}`,
+  ) => `/${scope}/news/${newsId}/${mediaType}/${mediaId}`,
+  scopedOpinionDetail: (scope = ":scope", opinionId = ":opinionId") =>
+    `/${scope}/opinion/${opinionId}`,
   scopedOpinionMedia: (
-    handle = ":handle",
-    forum = ":forum",
+    scope = ":scope",
     opinionId = ":opinionId",
     mediaType = ":mediaType",
     mediaId = ":mediaId"
-  ) => `/@${handle}/${forum}/opinion/${opinionId}/${mediaType}/${mediaId}`,
+  ) => `/${scope}/opinion/${opinionId}/${mediaType}/${mediaId}`,
   opinionDetail: (opinionId = ":opinionId") => `/opinion/${opinionId}`,
+  opinionMedia: (opinionId = ":opinionId", mediaType = ":mediaType", mediaId = ":mediaId") =>
+    `/opinion/${opinionId}/${mediaType}/${mediaId}`,
   newsDetail: (newsId = ":newsId") => `/news/${newsId}`,
+  newsMedia: (newsId = ":newsId", mediaType = ":mediaType", mediaId = ":mediaId") =>
+    `/news/${newsId}/${mediaType}/${mediaId}`,
 };
 
 export const ROUTE_LABEL_TO_PATH = {
