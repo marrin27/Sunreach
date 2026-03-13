@@ -74,25 +74,15 @@ export default function AppLayout() {
     <AppShellProvider value={appShellValue}>
       <PostInteractionProvider
         openFeedDetail={(payload = {}) => {
-          const { entityType, entityId, entity } = resolveEntity(payload);
+          const { entityType, entityId } = resolveEntity(payload);
           if (!entityType || !entityId) return;
-
-          const inferredRouteContext =
-            entityType === "news" || entityType === "opinion"
-              ? payload.options?.routeContext ??
-                (entity?.handle
-                  ? { handle: String(entity.handle).replace(/^@+/, "") }
-                  : null)
-              : payload.options?.routeContext ?? null;
-
           openEntity({
             type: entityType,
             id: String(entityId),
             origin: payload.options?.origin ?? null,
-            routeContext: inferredRouteContext,
+            routeContext: payload.options?.routeContext ?? null,
             mediaId: payload.options?.mediaId ?? null,
             mediaType: payload.options?.mediaType ?? "photo",
-            entitySnapshot: entity ?? null,
           });
         }}
       >
