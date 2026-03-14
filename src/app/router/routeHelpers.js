@@ -40,8 +40,13 @@ function resolveScopeSegment(base = {}) {
   const normalizedHandle = base?.handle
     ? normalizeScopedSegment(`@${String(base.handle).replace(/^@+/, "")}`)
     : null;
-  if (normalizedHandle) return normalizedHandle;
-  return base?.forum ? normalizeScopedSegment(base.forum) : null;
+  const normalizedForum = base?.forum ? normalizeScopedSegment(base.forum) : null;
+
+  if (base?.scopeType === "forum") {
+    return normalizedForum ?? normalizedHandle;
+  }
+
+  return normalizedHandle ?? normalizedForum;
 }
 
 function buildScopedEntityPath(base = {}, entityType, entityId) {
@@ -186,11 +191,11 @@ export function buildListPath(listId) {
 export function buildScopedFeedEntityPath(type, id, routeContext = null) {
   if (!type || !id) return null;
 
-  if (type === "post") return buildPostPath(id);
-
-  const scoped = buildScopedEntityPath(routeContext, type, id);
+  const normalizedType = type === "post" ? "news" : type;
+  const scoped = buildScopedEntityPath(routeContext, normalizedType, id);
   if (scoped) return scoped;
 
+  if (type === "post") return buildPostPath(id);
   if (type === "opinion") return buildOpinionPath(id);
   if (type === "news") return buildNewsPath(id);
   return null;

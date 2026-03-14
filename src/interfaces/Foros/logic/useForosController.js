@@ -40,6 +40,7 @@ export function useForosController({
   const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = usePostInteraction();
   const viewStateScope = useViewStateScope();
   const routeIdentity = viewStateScope?.routeKey ?? "foros";
+  const hydratedTabRef = useRef(null);
 
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
@@ -82,6 +83,17 @@ export function useForosController({
     setSelectedOpinionId,
     setSelectedPostId,
   ]);
+
+  useEffect(() => {
+    const nextTab = normalizeForosTab(initialActiveTab);
+    if (hydratedTabRef.current === routeIdentity) {
+      return;
+    }
+
+    hydratedTabRef.current = routeIdentity;
+    setActiveTab(nextTab);
+    setActiveForumId(initialActiveForumId ?? null);
+  }, [initialActiveForumId, initialActiveTab, routeIdentity]);
 
   const [searchValue, setSearchValue] = useState("");
   const [submittedSearchQuery, setSubmittedSearchQuery] = useState("");
@@ -215,7 +227,7 @@ export function useForosController({
   });
 
   const handleForumRouteChange = useCallback((forumId) => {
-    navigate(forumId ? buildForumPath(forumId) : "/foros");
+    navigate(forumId ? buildForumPath(forumId) : "/forums");
   }, [navigate]);
 
   const handleTabRouteChange = useCallback(

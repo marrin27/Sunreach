@@ -20,6 +20,25 @@ describe("routeHelpers scoped feed routing", () => {
     ).toBe("/Alertas%20urbanas%20en%20tiempo%20real/opinion/op-1");
   });
 
+
+
+  it("prioriza el nombre del foro cuando routeContext indica scopeType forum", () => {
+    expect(
+      buildFeedEntityPath("news", "news-99", {
+        handle: "@tu_redaccion",
+        forum: "Alertas urbanas en tiempo real",
+        scopeType: "forum",
+      })
+    ).toBe("/Alertas%20urbanas%20en%20tiempo%20real/news/news-99");
+  });
+
+  it("usa rutas scoped para entityType post cuando hay routeContext", () => {
+    expect(
+      buildFeedEntityPath("post", "news-7", {
+        handle: "@agenciaglobal",
+      })
+    ).toBe("/%40agenciaglobal/news/news-7");
+  });
   it("buildFeedMediaViewerPath genera segmentos /video|/photo para rutas scoped y directas", () => {
     expect(
       buildFeedMediaViewerPath("/%40tu_redaccion/news/news-1", "media-1", "video")
