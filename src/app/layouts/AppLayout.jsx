@@ -79,6 +79,7 @@ export default function AppLayout() {
           openEntity({
             type: entityType,
             id: String(entityId),
+            entity: payload.entity ?? null,
             origin: payload.options?.origin ?? null,
             routeContext: payload.options?.routeContext ?? null,
             mediaId: payload.options?.mediaId ?? null,

@@ -4,8 +4,49 @@ function isMediaRoute(pathname = "", search = "") {
   return pathname.includes("/video/") || pathname.includes("/photo/") || search.includes("media=");
 }
 
-export default function openFeedEntity({ navigate, location, type, id, origin, routeContext = null, mediaId = null, mediaType = "photo" }) {
-  const basePath = buildFeedEntityPath(type, id, routeContext);
+function deriveRouteContext(type, entity = null, routeContext = null) {
+  if (routeContext) return routeContext;
+
+  if (type !== "news" && type !== "opinion") {
+    return null;
+  }
+
+  const forum = entity?.forumName ?? entity?.forumTitle ?? entity?.forum?.title ?? null;
+  const isForumScoped = Boolean(entity?.forumOnly);
+  const handle = entity?.handle ?? entity?.createdBy?.handle ?? null;
+
+  if (isForumScoped && forum) {
+    return {
+      forum,
+      handle,
+      scopeType: "forum",
+    };
+  }
+
+  if (handle || forum) {
+    return {
+      handle,
+      forum,
+      scopeType: handle ? "handle" : "forum",
+    };
+  }
+
+  return null;
+}
+
+export default function openFeedEntity({
+  navigate,
+  location,
+  type,
+  id,
+  entity = null,
+  origin,
+  routeContext = null,
+  mediaId = null,
+  mediaType = "photo",
+}) {
+  const resolvedRouteContext = deriveRouteContext(type, entity, routeContext);
+  const basePath = buildFeedEntityPath(type, id, resolvedRouteContext);
   if (!basePath) return;
 
   const targetPath = mediaId ? buildFeedMediaViewerPath(basePath, mediaId, mediaType) : basePath;

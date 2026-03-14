@@ -51,4 +51,64 @@ describe("openFeedEntity", () => {
       },
     });
   });
+
+  it("antepone el handle del autor para rutas news/opinion cuando no llega routeContext", () => {
+    const navigate = jest.fn();
+    const location = {
+      pathname: "/home",
+      search: "",
+      state: {},
+    };
+
+    openFeedEntity({
+      navigate,
+      location,
+      type: "opinion",
+      id: "op-22",
+      entity: {
+        id: "op-22",
+        handle: "@agenciaglobal",
+      },
+    });
+
+    expect(navigate).toHaveBeenCalledWith("/%40agenciaglobal/opinion/op-22", {
+      state: {
+        origin: null,
+        returnTo: "/home",
+        nonMediaReturnTo: "/home",
+      },
+    });
+  });
+
+  it("usa el nombre del foro cuando el contenido es forumOnly y aplica también en media viewer", () => {
+    const navigate = jest.fn();
+    const location = {
+      pathname: "/home",
+      search: "",
+      state: {},
+    };
+
+    openFeedEntity({
+      navigate,
+      location,
+      type: "news",
+      id: "news-44",
+      mediaId: "media-9",
+      mediaType: "video",
+      entity: {
+        id: "news-44",
+        forumOnly: true,
+        forumName: "Foro Alertas Urbanas",
+        handle: "@tu_redaccion",
+      },
+    });
+
+    expect(navigate).toHaveBeenCalledWith("/Foro%20Alertas%20Urbanas/news/news-44/video/media-9", {
+      state: {
+        origin: null,
+        returnTo: "/home",
+        nonMediaReturnTo: "/home",
+      },
+    });
+  });
 });
