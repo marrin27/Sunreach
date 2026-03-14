@@ -40,8 +40,13 @@ function resolveScopeSegment(base = {}) {
   const normalizedHandle = base?.handle
     ? normalizeScopedSegment(`@${String(base.handle).replace(/^@+/, "")}`)
     : null;
-  if (normalizedHandle) return normalizedHandle;
-  return base?.forum ? normalizeScopedSegment(base.forum) : null;
+  const normalizedForum = base?.forum ? normalizeScopedSegment(base.forum) : null;
+
+  if (base?.scopeType === "forum") {
+    return normalizedForum ?? normalizedHandle;
+  }
+
+  return normalizedHandle ?? normalizedForum;
 }
 
 function buildScopedEntityPath(base = {}, entityType, entityId) {
