@@ -191,11 +191,11 @@ export function buildListPath(listId) {
 export function buildScopedFeedEntityPath(type, id, routeContext = null) {
   if (!type || !id) return null;
 
-  const normalizedType = type === "post" ? "news" : type;
-  const scoped = buildScopedEntityPath(routeContext, normalizedType, id);
+  if (type === "post") return buildPostPath(id);
+
+  const scoped = buildScopedEntityPath(routeContext, type, id);
   if (scoped) return scoped;
 
-  if (type === "post") return buildPostPath(id);
   if (type === "opinion") return buildOpinionPath(id);
   if (type === "news") return buildNewsPath(id);
   return null;
