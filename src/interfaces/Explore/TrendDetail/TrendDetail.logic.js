@@ -29,7 +29,7 @@ import useProfileNavigation from "../../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../../shared/hooks/useRememberState";
 import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
-import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
+import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 
 export const conversationTabs = [
@@ -59,7 +59,7 @@ export default function useTrendDetailController({
     openDiscussion,
     closeDetail,
   } = useDetailSelection({ initialSelectedId: initialSelectedPostId });
-  const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = usePostInteraction();
+  const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = useFeedInteraction();
   const inlineComposerRef = useRef(null);
   const contentRegionRef = useRef(null);
   const asideRef = useRef(null);

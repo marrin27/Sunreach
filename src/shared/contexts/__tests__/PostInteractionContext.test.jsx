@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 import { render, act } from "@testing-library/react";
 
-import { PostInteractionProvider, usePostInteraction } from "../PostInteractionContext";
+import { FeedInteractionProvider, useFeedInteraction } from "../FeedInteractionContext";
 
 function MockView({ label, onPostDetail }) {
-  const { registerInteractionHandlers } = usePostInteraction();
+  const { registerInteractionHandlers } = useFeedInteraction();
 
   useEffect(() => {
     return registerInteractionHandlers({
@@ -16,7 +16,7 @@ function MockView({ label, onPostDetail }) {
 }
 
 function InteractionBridge({ onReady }) {
-  const interaction = usePostInteraction();
+  const interaction = useFeedInteraction();
 
   useEffect(() => {
     onReady(interaction);
@@ -32,22 +32,22 @@ describe("PostInteractionContext registerInteractionHandlers", () => {
     let interactionApi = null;
 
     const { rerender } = render(
-      <PostInteractionProvider>
+      <FeedInteractionProvider>
         <InteractionBridge onReady={(api) => {
           interactionApi = api;
         }} />
         <MockView label="A" onPostDetail={handlerA} />
-      </PostInteractionProvider>
+      </FeedInteractionProvider>
     );
 
     rerender(
-      <PostInteractionProvider>
+      <FeedInteractionProvider>
         <InteractionBridge onReady={(api) => {
           interactionApi = api;
         }} />
         <MockView label="A" onPostDetail={handlerA} />
         <MockView label="B" onPostDetail={handlerB} />
-      </PostInteractionProvider>
+      </FeedInteractionProvider>
     );
 
     act(() => {
@@ -64,31 +64,31 @@ describe("PostInteractionContext registerInteractionHandlers", () => {
     let interactionApi = null;
 
     const { rerender } = render(
-      <PostInteractionProvider>
+      <FeedInteractionProvider>
         <InteractionBridge onReady={(api) => {
           interactionApi = api;
         }} />
         <MockView label="A" onPostDetail={handlerA} />
-      </PostInteractionProvider>
+      </FeedInteractionProvider>
     );
 
     rerender(
-      <PostInteractionProvider>
+      <FeedInteractionProvider>
         <InteractionBridge onReady={(api) => {
           interactionApi = api;
         }} />
         <MockView label="A" onPostDetail={handlerA} />
         <MockView label="B" onPostDetail={handlerB} />
-      </PostInteractionProvider>
+      </FeedInteractionProvider>
     );
 
     rerender(
-      <PostInteractionProvider>
+      <FeedInteractionProvider>
         <InteractionBridge onReady={(api) => {
           interactionApi = api;
         }} />
         <MockView label="A" onPostDetail={handlerA} />
-      </PostInteractionProvider>
+      </FeedInteractionProvider>
     );
 
     act(() => {
@@ -105,21 +105,21 @@ describe("PostInteractionContext registerInteractionHandlers", () => {
     let interactionApi = null;
 
     const { rerender } = render(
-      <PostInteractionProvider>
+      <FeedInteractionProvider>
         <InteractionBridge onReady={(api) => {
           interactionApi = api;
         }} />
         <MockView label="A" onPostDetail={handlerA} />
-      </PostInteractionProvider>
+      </FeedInteractionProvider>
     );
 
     rerender(
-      <PostInteractionProvider>
+      <FeedInteractionProvider>
         <InteractionBridge onReady={(api) => {
           interactionApi = api;
         }} />
         <MockView label="B" onPostDetail={handlerB} />
-      </PostInteractionProvider>
+      </FeedInteractionProvider>
     );
 
     act(() => {
@@ -136,12 +136,12 @@ describe("PostInteractionContext registerInteractionHandlers", () => {
     let interactionApi = null;
 
     render(
-      <PostInteractionProvider openFeedDetail={openFeedDetail}>
+      <FeedInteractionProvider openFeedDetail={openFeedDetail}>
         <InteractionBridge onReady={(api) => {
           interactionApi = api;
         }} />
         <MockView label="A" onPostDetail={localHandler} />
-      </PostInteractionProvider>
+      </FeedInteractionProvider>
     );
 
     act(() => {

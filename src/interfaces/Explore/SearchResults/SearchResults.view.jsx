@@ -31,7 +31,7 @@ import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../../shared/hooks/useRememberState";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
-import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
+import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { SidebarActionsProvider } from "../../../shared/contexts/SidebarActionsContext";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
@@ -88,7 +88,7 @@ export default function SearchResultsView() {
     openDiscussion,
     closeDetail,
   } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedPostId });
-  const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = usePostInteraction();
+  const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = useFeedInteraction();
 
   const { rememberState: rememberSearchHook, didRememberRef, latestScrollTopRef } = useScrollRestore({
     scrollContainerRef: resultsScrollRef,

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 
-import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
+import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
 import { usePostProfileAction } from "../../../shared/contexts/PostProfileContext";
 import { getProfileByHandle } from "../../../shared/data/profiles";
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
@@ -189,7 +189,7 @@ function BaseFeedItemCard({
     return [...baseItems, ...pageItems];
   }, [item?.id, item?.pages, itemType, normalizedMediaItems]);
 
-  const { openPostDetail, openOpinionDetail } = usePostInteraction();
+  const { openPostDetail, openOpinionDetail } = useFeedInteraction();
   const contextOpenProfile = usePostProfileAction();
   const mediaViewer = useFeedItemMediaViewer(aggregatedViewerMediaItems, item?.id);
   const [isReplyModalOpen, setIsReplyModalOpen] = useState(false);

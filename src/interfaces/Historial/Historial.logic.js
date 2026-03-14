@@ -7,7 +7,7 @@ import { getProfileByHandle } from "../../shared/data/profiles";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useRememberState from "../../shared/hooks/useRememberState";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
-import { usePostInteraction } from "../../shared/contexts/PostInteractionContext";
+import { useFeedInteraction } from "../../shared/contexts/FeedInteractionContext";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
 import { historyPeople, historyPosts } from "./Historial.data";
@@ -33,7 +33,7 @@ export function useHistorialController() {
   const [selectedPostId, setSelectedPostId] = useState(resolvedInitialSelectedPostId);
   const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
 
-  const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = usePostInteraction();
+  const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = useFeedInteraction();
   const limitedHistoryPosts = useMemo(() => historyPosts.slice(0, LIMITS.historyMaxPosts), []);
   const limitedHistoryPeople = useMemo(
     () => historyPeople.slice(0, LIMITS.historyMaxPeople),

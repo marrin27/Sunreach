@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 
-import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
+import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
 
 export default function useNotificacionesDetailActions({
   detailOrigin,
@@ -9,7 +9,7 @@ export default function useNotificacionesDetailActions({
   selectedFeedSelection,
   setActiveTab,
 }) {
-  const { closeFeedDetail, openFeedDetail } = usePostInteraction();
+  const { closeFeedDetail, openFeedDetail } = useFeedInteraction();
   const [selectedCommentId, setSelectedCommentId] = useState(null);
   const selectedPostId = selectedFeedSelection?.id ?? null;
   const selectedEntityType = selectedFeedSelection?.type ?? null;

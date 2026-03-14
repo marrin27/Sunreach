@@ -11,7 +11,7 @@ import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
 import useViewNavigationActions from "../../../shared/hooks/useViewNavigationActions";
 import { useFeedback } from "../../../shared/contexts/FeedbackContext";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
-import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
+import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
 import { CURRENT_PROFILE_HANDLE, getProfileByHandle, normalizeProfileHandle } from "../../../shared/data/profiles";
 import { getExploreParaTiTopTrends } from "../../../shared/data/explore";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
@@ -37,7 +37,7 @@ export function useForosController({
   const navigate = useNavigate();
   const { onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } = useAppShell();
   const { showFeedback } = useFeedback();
-  const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = usePostInteraction();
+  const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = useFeedInteraction();
   const viewStateScope = useViewStateScope();
   const routeIdentity = viewStateScope?.routeKey ?? "foros";
   const hydratedTabRef = useRef(null);

@@ -13,7 +13,7 @@ const PostInteractionContext = createContext({
   registerInteractionHandlers: () => noop,
 });
 
-export function PostInteractionProvider({
+export function FeedInteractionProvider({
   children,
   openFeedDetail = null,
   openFeedMedia = null,
@@ -141,7 +141,7 @@ export function PostInteractionProvider({
   );
 }
 
-export function usePostInteraction() {
+export function useFeedInteraction() {
   return useContext(PostInteractionContext);
 }
 

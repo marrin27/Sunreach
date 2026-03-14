@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { useFeedback } from "../../../shared/contexts/FeedbackContext";
-import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
+import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
 import { useUserLists } from "../../../shared/contexts/UserListsContext";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
@@ -36,7 +36,7 @@ export default function useListasController() {
 
   const { lists, createList, updateList, removeList } = useUserLists();
   const { showFeedback } = useFeedback();
-  const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = usePostInteraction();
+  const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = useFeedInteraction();
 
   const [activeListId, setActiveListId] = useState(resolvedInitialActiveListId);
   const {

@@ -1,6 +1,6 @@
 import { Outlet, useLocation } from "react-router-dom";
 import { AppShellProvider } from "../../shared/contexts/AppShellContext";
-import { PostInteractionProvider } from "../../shared/contexts/PostInteractionContext";
+import { FeedInteractionProvider } from "../../shared/contexts/FeedInteractionContext";
 import { CURRENT_PROFILE_HANDLE, getProfileByHandle } from "../../shared/data/profiles";
 import useComposer from "../features/composer/useComposer";
 import { useUiStore } from "../state/uiStore";
@@ -72,7 +72,7 @@ export default function AppLayout() {
 
   return (
     <AppShellProvider value={appShellValue}>
-      <PostInteractionProvider
+      <FeedInteractionProvider
         openFeedDetail={(payload = {}) => {
           const { entityType, entityId } = resolveEntity(payload);
           if (!entityType || !entityId) return;
@@ -88,7 +88,7 @@ export default function AppLayout() {
         }}
       >
         <Outlet />
-      </PostInteractionProvider>
+      </FeedInteractionProvider>
     </AppShellProvider>
   );
 }

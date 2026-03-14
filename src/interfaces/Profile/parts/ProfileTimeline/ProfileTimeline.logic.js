@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { useFeedback } from "../../../../shared/contexts/FeedbackContext";
-import { usePostInteraction } from "../../../../shared/contexts/PostInteractionContext";
+import { useFeedInteraction } from "../../../../shared/contexts/FeedInteractionContext";
 import { useUserLists } from "../../../../shared/contexts/UserListsContext";
 import useDetailSelection from "../../../../shared/hooks/useDetailSelection";
 import { LISTS_OVERVIEW } from "../../../../shared/data/lists";
@@ -26,7 +26,7 @@ export default function useProfileTimelineLogic({
   const [selectedOpinionId, setSelectedOpinionId] = useState(null);
   const { lists: savedLists, saveList, removeList } = useUserLists();
   const { showFeedback } = useFeedback();
-  const { openFeedDetail, closeFeedDetail } = usePostInteraction();
+  const { openFeedDetail, closeFeedDetail } = useFeedInteraction();
 
   const normalizedProfileHandle = profile?.handle?.toLowerCase() ?? "";
   const isOwnProfile =

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { render, renderHook, act } from "@testing-library/react";
 
-import { PostInteractionProvider, usePostInteraction } from "../../../../shared/contexts/PostInteractionContext";
+import { FeedInteractionProvider, useFeedInteraction } from "../../../../shared/contexts/FeedInteractionContext";
 import useHomeInteractions from "../useHomeInteractions";
 
 const mockNavigate = jest.fn();
@@ -14,7 +14,7 @@ jest.mock("react-router-dom", () => ({
 }));
 
 function InteractionBridge({ onReady }) {
-  const interaction = usePostInteraction();
+  const interaction = useFeedInteraction();
 
   useEffect(() => {
     onReady(interaction);
@@ -55,14 +55,14 @@ describe("useHomeInteractions", () => {
     let interactionApi = null;
 
     render(
-      <PostInteractionProvider openPostDetail={globalOpenPostDetail}>
+      <FeedInteractionProvider openPostDetail={globalOpenPostDetail}>
         <InteractionBridge
           onReady={(api) => {
             interactionApi = api;
           }}
         />
         <HomeInteractionsHarness />
-      </PostInteractionProvider>
+      </FeedInteractionProvider>
     );
 
     act(() => {

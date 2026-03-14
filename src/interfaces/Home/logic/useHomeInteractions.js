@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 
 import { FEED_ITEM_TYPE } from "../../../components/feeds";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
-import { usePostInteraction } from "../../../shared/contexts/PostInteractionContext";
+import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
 import {
   getFeedRouteEntityId,
   shouldRestoreFeedScroll,
@@ -22,7 +22,7 @@ export default function useHomeInteractions({
   updatePostInCollection,
 }) {
   const location = useLocation();
-  const { closeFeedDetail, openFeedDetail, registerInteractionHandlers } = usePostInteraction();
+  const { closeFeedDetail, openFeedDetail, registerInteractionHandlers } = useFeedInteraction();
 
   const previousRouteEntityRef = useRef(null);
   const previousRoutePathRef = useRef(null);
