@@ -206,7 +206,7 @@ export function useHistorialController() {
     }
 
     setSelectedPostId(post.id);
-    openFeedDetail?.({ entityType: "post", entity: post, options });
+    openFeedDetail?.({ entityType: "news", entity: post, options });
     setDetailConversationMode("comentarios");
   }, [openFeedDetail]);
 
@@ -226,7 +226,7 @@ export function useHistorialController() {
 
     setSelectedPostId(post.id);
     openFeedDetail?.({
-      entityType: "post",
+      entityType: "news",
       entity: post,
       options: { conversationMode: "discursion" },
     });

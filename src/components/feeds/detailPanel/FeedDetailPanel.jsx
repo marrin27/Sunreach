@@ -1,5 +1,4 @@
 import { useMemo, useRef } from "react";
-import { useLocation } from "react-router-dom";
 import styles from "./FeedDetailPanel.module.css";
 import FeedItemCommentActionButton from "../comments/parts/FeedItemCommentActionButton";
 import FeedDetailHeader from "./parts/FeedDetailHeader";
@@ -104,7 +103,6 @@ export function FeedDetailPanel({
   const contextOpenProfile = usePostProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
   const asideRef = useRef(null);
-  const location = useLocation();
   const {
     onNavigateSection,
     onLogout,
@@ -324,13 +322,7 @@ export function FeedDetailPanel({
     </PostProfileProvider>
   );
 
-  const shouldUseThreeColumnLayout =
-    !disableRouteShell &&
-    !hideHeader &&
-    (/^\/(post|news|opinion)\//.test(location.pathname) ||
-      /^\/@[^/]+\/[^/]+\/(news|opinion)\//.test(location.pathname));
-
-  if (!shouldUseThreeColumnLayout) {
+  if (disableRouteShell) {
     return detailPanelContent;
   }
 

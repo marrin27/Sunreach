@@ -142,7 +142,7 @@ export default function useListasController() {
     return registerInteractionHandlers({
       openPostDetail: (post, options = {}) => {
         if (!post?.id) return;
-        openFeedDetail?.({ entityType: "post", entity: post, options });
+        openFeedDetail?.({ entityType: "news", entity: post, options });
         detailActions.handleSelectPost(post, options);
       },
     });
@@ -152,13 +152,13 @@ export default function useListasController() {
     onBack: detailActions.handleBackToOverview,
     onSelectPost: (post, options = {}) => {
       if (!post?.id) return;
-      openFeedDetail?.({ entityType: "post", entity: post, options });
+      openFeedDetail?.({ entityType: "news", entity: post, options });
       detailActions.handleSelectPost(post, options);
     },
     onOpenDiscussion: (post) => {
       if (!post) return;
       openFeedDetail?.({
-        entityType: "post",
+        entityType: "news",
         entity: post,
         options: { conversationMode: "discursion" },
       });

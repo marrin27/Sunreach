@@ -202,7 +202,7 @@ export default function useHomeInteractions({
         };
         const openedOnRoute = typeof openFeedDetail === "function";
         if (openedOnRoute) {
-          openFeedDetail({ entityType: "post", entity: post, options });
+          openFeedDetail({ entityType: "news", entity: post, options });
           return;
         }
 

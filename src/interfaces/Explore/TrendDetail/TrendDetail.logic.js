@@ -203,7 +203,7 @@ export default function useTrendDetailController({
       }
       rememberTrendState();
       setInlineComposerVisible(true);
-      openFeedDetail?.({ entityType: "post", entity: post, options });
+      openFeedDetail?.({ entityType: "news", entity: post, options });
       openDetail(post.id, options);
     },
     [openDetail, openFeedDetail, rememberTrendState]

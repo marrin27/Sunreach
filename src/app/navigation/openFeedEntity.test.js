@@ -71,7 +71,7 @@ describe("openFeedEntity", () => {
       },
     });
 
-    expect(navigate).toHaveBeenCalledWith("/%40agenciaglobal/opinion/op-22", {
+    expect(navigate).toHaveBeenCalledWith("/@agenciaglobal/opinion/op-22", {
       state: {
         origin: null,
         returnTo: "/home",
