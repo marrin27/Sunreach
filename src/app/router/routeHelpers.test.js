@@ -11,7 +11,7 @@ describe("routeHelpers scoped feed routing", () => {
         handle: "@tu_redaccion",
         forum: "Alertas urbanas en tiempo real",
       })
-    ).toBe("/%40tu_redaccion/news/news-1");
+    ).toBe("/@tu_redaccion/news/news-1");
 
     expect(
       buildFeedEntityPath("opinion", "op-1", {
@@ -33,8 +33,8 @@ describe("routeHelpers scoped feed routing", () => {
   });
   it("buildFeedMediaViewerPath genera segmentos /video|/photo para rutas scoped y directas", () => {
     expect(
-      buildFeedMediaViewerPath("/%40tu_redaccion/news/news-1", "media-1", "video")
-    ).toBe("/%40tu_redaccion/news/news-1/video/media-1");
+      buildFeedMediaViewerPath("/@tu_redaccion/news/news-1", "media-1", "video")
+    ).toBe("/@tu_redaccion/news/news-1/video/media-1");
 
     expect(buildFeedMediaViewerPath("/news/news-1", "media-2", "photo")).toBe(
       "/news/news-1/photo/media-2"
@@ -42,12 +42,12 @@ describe("routeHelpers scoped feed routing", () => {
   });
 
   it("parseDetailRoute reconoce rutas scoped y media por segmentos", () => {
-    expect(parseDetailRoute("/%40tu_redaccion/news/news-1")).toEqual({
+    expect(parseDetailRoute("/@tu_redaccion/news/news-1")).toEqual({
       type: "news",
       params: {
         newsId: "news-1",
         mediaId: null,
-        scope: "%40tu_redaccion",
+        scope: "@tu_redaccion",
       },
     });
 

@@ -36,10 +36,15 @@ function normalizeScopedSegment(value) {
   }
 }
 
+function normalizeHandleSegment(value) {
+  if (!value) return null;
+  const raw = String(value).trim().replace(/^@+/, "");
+  if (!raw) return null;
+  return `@${normalizeScopedSegment(raw)}`;
+}
+
 function resolveScopeSegment(base = {}) {
-  const normalizedHandle = base?.handle
-    ? normalizeScopedSegment(`@${String(base.handle).replace(/^@+/, "")}`)
-    : null;
+  const normalizedHandle = normalizeHandleSegment(base?.handle);
   const normalizedForum = base?.forum ? normalizeScopedSegment(base.forum) : null;
 
   if (base?.scopeType === "forum") {
@@ -99,7 +104,11 @@ export function buildFeedMediaViewerPath(basePath, mediaId, mediaType = "photo")
   const scopedMatch = String(path).match(/^\/([^/]+)\/(news|opinion)\/([^/?#]+)/);
   if (scopedMatch) {
     const [, scope, type, entityId] = scopedMatch;
-    const scoped = buildScopedMediaPath({ forum: scope }, type, entityId, mediaId, normalizedMediaType);
+    const decodedScope = decodeURIComponent(scope);
+    const scopeContext = decodedScope.startsWith("@")
+      ? { handle: decodedScope, scopeType: "handle" }
+      : { forum: decodedScope, scopeType: "forum" };
+    const scoped = buildScopedMediaPath(scopeContext, type, entityId, mediaId, normalizedMediaType);
     if (scoped) return scoped;
   }
 
