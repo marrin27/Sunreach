@@ -13,43 +13,6 @@ function resolveEntity(payload = {}) {
   return { entityType, entityId, entity };
 }
 
-function resolveRouteContext(entity = {}, explicitRouteContext = null) {
-  if (explicitRouteContext) {
-    return explicitRouteContext;
-  }
-
-  if (!entity) {
-    return null;
-  }
-
-  const handle = entity.handle ? String(entity.handle).replace(/^@+/, "") : null;
-  const forum = entity.forumName ?? entity.forumTitle ?? null;
-
-  if (entity.forumOnly && forum) {
-    return {
-      forum,
-      scopeType: "forum",
-    };
-  }
-
-  if (handle) {
-    return {
-      handle,
-      ...(forum ? { forum } : {}),
-      scopeType: "handle",
-    };
-  }
-
-  if (forum) {
-    return {
-      forum,
-      scopeType: "forum",
-    };
-  }
-
-  return null;
-}
-
 export default function AppLayout() {
   const location = useLocation();
   const { setIsAuthenticated } = useUiStore();
@@ -111,13 +74,13 @@ export default function AppLayout() {
     <AppShellProvider value={appShellValue}>
       <PostInteractionProvider
         openFeedDetail={(payload = {}) => {
-          const { entityType, entityId, entity } = resolveEntity(payload);
+          const { entityType, entityId } = resolveEntity(payload);
           if (!entityType || !entityId) return;
           openEntity({
             type: entityType,
             id: String(entityId),
             origin: payload.options?.origin ?? null,
-            routeContext: resolveRouteContext(entity, payload.options?.routeContext ?? null),
+            routeContext: payload.options?.routeContext ?? null,
             mediaId: payload.options?.mediaId ?? null,
             mediaType: payload.options?.mediaType ?? "photo",
           });
