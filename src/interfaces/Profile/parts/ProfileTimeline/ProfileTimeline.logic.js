@@ -70,6 +70,20 @@ export default function useProfileTimelineLogic({
     return profileOpinions.find((entry) => entry.id === selectedOpinionId) ?? null;
   }, [profileOpinions, selectedOpinionId]);
 
+  const buildProfileRouteContext = useCallback(
+    (entry) => {
+      const handleValue = entry?.handle ?? profile?.handle;
+      if (!handleValue) {
+        return null;
+      }
+
+      return {
+        handle: String(handleValue).replace(/^@+/, ""),
+      };
+    },
+    [profile?.handle]
+  );
+
   useEffect(() => {
     if (activeTab !== "posts" && selectedPostId != null) {
       closeDetail();
@@ -99,10 +113,17 @@ export default function useProfileTimelineLogic({
       }
 
       onRememberState?.({ selectedPostId: post.id, selectedOpinionId: null });
-      openFeedDetail?.({ entityType: "post", entity: post, options });
+      openFeedDetail?.({
+        entityType: "news",
+        entity: post,
+        options: {
+          ...options,
+          routeContext: buildProfileRouteContext(post),
+        },
+      });
       openDetail(post.id);
     },
-    [onRememberState, openDetail, openFeedDetail]
+    [buildProfileRouteContext, onRememberState, openDetail, openFeedDetail]
   );
 
   const handleOpenDiscussionShortcut = useCallback(
@@ -113,13 +134,16 @@ export default function useProfileTimelineLogic({
 
       onRememberState?.({ selectedPostId: post.id, selectedOpinionId: null });
       openFeedDetail?.({
-        entityType: "post",
+        entityType: "news",
         entity: post,
-        options: { conversationMode: "discursion" },
+        options: {
+          conversationMode: "discursion",
+          routeContext: buildProfileRouteContext(post),
+        },
       });
       openDiscussion(post.id);
     },
-    [onRememberState, openDiscussion, openFeedDetail]
+    [buildProfileRouteContext, onRememberState, openDiscussion, openFeedDetail]
   );
 
   const handleSelectOpinion = useCallback(
@@ -129,10 +153,14 @@ export default function useProfileTimelineLogic({
       }
 
       onRememberState?.({ selectedOpinionId: opinion.id, selectedPostId: null });
-      openFeedDetail?.({ entityType: "opinion", entity: opinion });
+      openFeedDetail?.({
+        entityType: "opinion",
+        entity: opinion,
+        options: { routeContext: buildProfileRouteContext(opinion) },
+      });
       setSelectedOpinionId(opinion.id);
     },
-    [onRememberState, openFeedDetail]
+    [buildProfileRouteContext, onRememberState, openFeedDetail]
   );
 
   const handleClosePostDetail = useCallback(() => {

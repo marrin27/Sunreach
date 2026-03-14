@@ -14,12 +14,20 @@ export default function useForosPostActions({
   closeFeedDetail,
   openFeedDetail,
 }) {
-  const buildForumRouteContext = useCallback(() => {
+  const buildForumRouteContext = useCallback((entity = null) => {
     if (!activeForum?.title || !activeForum?.createdBy) return null;
-    return {
-      handle: String(activeForum.createdBy).replace(/^@+/, ""),
-      forum: activeForum.title,
-    };
+    const prefersForumScope = Boolean(entity?.forumOnly);
+
+    return prefersForumScope
+      ? {
+          forum: activeForum.title,
+          scopeType: "forum",
+        }
+      : {
+          handle: String(activeForum.createdBy).replace(/^@+/, ""),
+          forum: activeForum.title,
+          scopeType: "handle",
+        };
   }, [activeForum?.createdBy, activeForum?.title]);
 
   const handleSelectOpinion = useCallback(
@@ -27,7 +35,7 @@ export default function useForosPostActions({
       if (!opinion) {
         return;
       }
-      openFeedDetail?.({ entityType: "opinion", entity: opinion, options: { routeContext: buildForumRouteContext() } });
+      openFeedDetail?.({ entityType: "opinion", entity: opinion, options: { routeContext: buildForumRouteContext(opinion) } });
       openOpinionDetail(opinion.id);
       setSelectedNewsId(null);
       rememberForosState({ selectedPostId: null, selectedOpinionId: opinion.id, selectedNewsId: null });
@@ -41,7 +49,7 @@ export default function useForosPostActions({
         openOpinionDetail: (opinion, options = {}) => {
           if (!opinion?.id) return;
           if (options?.mediaId) {
-            openFeedDetail?.({ entityType: "opinion", entity: opinion, options: { ...options, routeContext: buildForumRouteContext() } });
+            openFeedDetail?.({ entityType: "opinion", entity: opinion, options: { ...options, routeContext: buildForumRouteContext(opinion) } });
             openOpinionDetail(opinion.id);
             setSelectedNewsId(null);
             rememberForosState({ selectedPostId: null, selectedOpinionId: opinion.id, selectedNewsId: null });
@@ -99,7 +107,7 @@ export default function useForosPostActions({
       if (!newsItem) {
         return;
       }
-      openFeedDetail?.({ entityType: "news", entity: newsItem, options: { routeContext: buildForumRouteContext() } });
+      openFeedDetail?.({ entityType: "news", entity: newsItem, options: { routeContext: buildForumRouteContext(newsItem) } });
       setSelectedNewsId(newsItem.id);
       setSelectedOpinionId(null);
       rememberForosState({ selectedPostId: null, selectedNewsId: newsItem.id, selectedOpinionId: null });
