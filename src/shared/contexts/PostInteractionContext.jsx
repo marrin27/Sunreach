@@ -68,7 +68,7 @@ export function PostInteractionProvider({
       if (typeof openPostDetail === "function") {
         openPostDetail(post, options);
       } else if (typeof openFeedDetail === "function") {
-        openFeedDetail({ entityType: "post", entity: post, options });
+        openFeedDetail({ entityType: "news", entity: post, options });
       }
     },
     [openFeedDetail, openPostDetail, resolveLatestHandlers]

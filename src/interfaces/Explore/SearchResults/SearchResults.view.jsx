@@ -241,7 +241,7 @@ export default function SearchResultsView() {
 
     // Congelamos la posición actual antes de mostrar el panel de detalle.
     rememberSearchState();
-    openFeedDetail?.({ entityType: "post", entity: post, options });
+    openFeedDetail?.({ entityType: "news", entity: post, options });
     openDetail(post.id, options);
   }, [openDetail, openFeedDetail, rememberSearchState]);
 
