@@ -117,6 +117,7 @@ const postCardConfig = {
   buildDetailPanelProps: (post) => ({ post }),
   mapItemToPost: (item) => item,
   getPanelProps: () => ({
+    entityType: "news",
     title: "Noticia",
     backButtonAriaLabel: "Volver a la vista anterior",
     contentComponentProps: {
