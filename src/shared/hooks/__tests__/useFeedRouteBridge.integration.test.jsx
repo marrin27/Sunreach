@@ -48,6 +48,7 @@ describe("useFeedRouteBridge integración por vista", () => {
         scrollContainerRef,
         latestScrollTopRef,
         closeFeedMedia,
+        selectedEntityType: "news",
       })
     );
 
@@ -56,7 +57,7 @@ describe("useFeedRouteBridge integración por vista", () => {
     });
 
     expect(mockNavigate).toHaveBeenLastCalledWith(
-      "/news/post-1?media=post-1-media-main",
+      "/news/post-1/photo/post-1-media-main",
       expect.any(Object)
     );
 
@@ -68,7 +69,7 @@ describe("useFeedRouteBridge integración por vista", () => {
       expect.objectContaining({ fallbackPath: `${pathname}${search}` })
     );
     expect(scrollContainerRef.current.scrollTop).toBe(412);
-    expect(mockNavigate).toHaveBeenCalledWith("/news/post-1?media=post-1-media-main", expect.any(Object));
+    expect(mockNavigate).toHaveBeenCalledWith("/news/post-1/photo/post-1-media-main", expect.any(Object));
   });
 
   it("no restaura scroll cuando la ruta de retorno no coincide con el origen capturado", () => {
@@ -79,6 +80,7 @@ describe("useFeedRouteBridge integración por vista", () => {
       ({ selectedPostId }) =>
         useFeedRouteBridge({
           selectedPostId,
+          selectedEntityType: "news",
           scrollContainerRef,
           latestScrollTopRef: { current: 200 },
         }),
@@ -102,6 +104,9 @@ describe("useFeedRouteBridge integración por vista", () => {
     });
 
     expect(scrollContainerRef.current.scrollTop).toBe(0);
-    expect(mockNavigate).toHaveBeenLastCalledWith("/home?tab=latest", { replace: true });
+    expect(mockNavigate).toHaveBeenLastCalledWith("/home?tab=latest", {
+      replace: true,
+      state: { nonMediaReturnTo: "/home?tab=latest" },
+    });
   });
 });

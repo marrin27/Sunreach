@@ -171,6 +171,7 @@ const buildOpinionDetailConfig = ({
 }) => ({
   mapItemToPost: (item) => item,
   getPanelProps: () => ({
+    entityType: "opinion",
     title: panelTitle,
     backButtonAriaLabel: "Volver al foro",
     allowDiscussion: !shouldUseStanceMode && !isPoll && !isAma,

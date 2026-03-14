@@ -8,7 +8,10 @@ import { normalizeMediaCollection } from "../shared/media/normalizeMediaItem";
 
 export function buildPostFeedItem(post = {}) {
   const rootMediaItems = normalizeMediaCollection(post.media, {
-    idFactory: (_, index) => `${post.id ?? "post"}-media-${index}`,
+    idFactory: (_, index) =>
+      index === 0
+        ? `${post.id ?? "post"}-media-main`
+        : `${post.id ?? "post"}-media-${index}`,
     defaultAlt: "Contenido adjunto",
   });
   const attachmentMediaItems = normalizeMediaCollection(post.attachments?.media ?? [], {
@@ -114,6 +117,7 @@ const postCardConfig = {
   buildDetailPanelProps: (post) => ({ post }),
   mapItemToPost: (item) => item,
   getPanelProps: () => ({
+    entityType: "news",
     title: "Noticia",
     backButtonAriaLabel: "Volver a la vista anterior",
     contentComponentProps: {

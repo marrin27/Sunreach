@@ -124,6 +124,7 @@ export function useFeedDetailController({
 
   const mediaRouteBridge = useFeedRouteBridge({
     selectedPostId: currentPost?.id ?? resolvedPost?.id ?? null,
+    selectedEntityType: panelProps?.entityType ?? "news",
     scrollContainerRef: scrollRef,
     fallbackDetailPath: null,
     shouldRestoreScroll: (path) => !path.includes("/video/") && !path.includes("/photo/"),
