@@ -37,6 +37,13 @@ export default function useFeedRouteBridge({
   );
 
   const currentParsedDetailRoute = useMemo(() => parseDetailRoute(currentPath), [currentPath]);
+  const isCurrentPathMediaViewerRoute = useMemo(() => {
+    if (currentPath.includes("/video/") || currentPath.includes("/photo/") || currentPath.includes("?media=")) {
+      return true;
+    }
+
+    return Boolean(currentParsedDetailRoute?.params?.mediaId && currentParsedDetailRoute?.params?.mediaType);
+  }, [currentParsedDetailRoute?.params?.mediaId, currentParsedDetailRoute?.params?.mediaType, currentPath]);
 
   const activeRouteEntityType = currentParsedDetailRoute?.type ?? selectedEntityType;
 
@@ -53,7 +60,17 @@ export default function useFeedRouteBridge({
   }, [currentParsedDetailRoute, selectedPostId]);
 
   const captureRouteBeforeMediaOpen = useCallback(() => {
-    if (currentPath.includes("?media=")) {
+    if (isCurrentPathMediaViewerRoute) {
+      if (!returnPathRef.current) {
+        const preservedPath = nonMediaReturnTo ?? routeReturnTo ?? null;
+        if (preservedPath) {
+          returnPathRef.current = preservedPath;
+          returnEntityIdRef.current = getFeedRouteEntityId(preservedPath);
+          returnPostIdRef.current = selectedPostId;
+          returnScrollTopRef.current =
+            scrollContainerRef?.current?.scrollTop ?? latestScrollTopRef?.current ?? 0;
+        }
+      }
       return;
     }
 
@@ -62,7 +79,15 @@ export default function useFeedRouteBridge({
     returnPostIdRef.current = selectedPostId;
     returnScrollTopRef.current =
       scrollContainerRef?.current?.scrollTop ?? latestScrollTopRef?.current ?? 0;
-  }, [currentPath, latestScrollTopRef, scrollContainerRef, selectedPostId]);
+  }, [
+    currentPath,
+    isCurrentPathMediaViewerRoute,
+    latestScrollTopRef,
+    nonMediaReturnTo,
+    routeReturnTo,
+    scrollContainerRef,
+    selectedPostId,
+  ]);
 
   const restoreCapturedScroll = useCallback(
     (path, context = {}) => {

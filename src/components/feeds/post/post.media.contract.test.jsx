@@ -70,6 +70,7 @@ describe("Contrato de normalización de media", () => {
 
     expect(feedItem.media[0]?.url).toBe(expectedUrl);
     expect(detailItems[0]?.url).toBe(expectedUrl);
+    expect(feedItem.media[0]?.id).toBe(detailItems[0]?.id);
     expect(detailItems[0]?.type).toBe(feedItem.media[0]?.type);
   });
 
