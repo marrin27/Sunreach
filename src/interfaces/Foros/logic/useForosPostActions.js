@@ -66,7 +66,7 @@ export default function useForosPostActions({
       if (!post?.id) {
         return;
       }
-      openFeedDetail?.({ entityType: "post", entity: post });
+      openFeedDetail?.({ entityType: "news", entity: post });
       openPostDetail(post.id);
       rememberForosState({ selectedPostId: post.id, selectedOpinionId: null, selectedNewsId: null });
     },
@@ -88,7 +88,7 @@ export default function useForosPostActions({
       openPostDetail: (post, options = {}) => {
         if (!post?.id) return;
         if (options?.mediaId) {
-          openFeedDetail?.({ entityType: "post", entity: post, options });
+          openFeedDetail?.({ entityType: "news", entity: post, options });
           rememberForosState({ selectedPostId: post.id, selectedOpinionId: null, selectedNewsId: null });
           return;
         }

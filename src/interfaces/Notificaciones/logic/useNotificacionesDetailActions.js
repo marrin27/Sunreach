@@ -35,7 +35,7 @@ export default function useNotificacionesDetailActions({
 
       const post = postsById.get(postId);
       rememberSnapshot?.();
-      openFeedDetail?.({ entityType: "post", entity: post });
+      openFeedDetail?.({ entityType: "news", entity: post });
       setSelectedCommentId(notification.targetCommentId ?? null);
     },
     [openFeedDetail, postsById, rememberSnapshot]
