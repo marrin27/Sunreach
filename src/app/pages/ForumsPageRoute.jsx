@@ -7,14 +7,17 @@ export default function ForumsPageRoute() {
   const { tab, forumId } = useParams();
   const { memory, remember } = usePageMemory("forums", {});
   const location = useLocation();
+  const resolvedTab = tab ?? memory.activeTab;
+  const resolvedForumId = forumId ?? memory.activeForumId;
+
   return (
     <ViewStateScopeProvider
       key={location.pathname}
       value={{
         routeKey: "forums",
-        initialActiveTab: tab ?? memory.activeTab,
-        initialActiveForumId: forumId ?? memory.activeForumId,
         ...memory,
+        initialActiveTab: resolvedTab,
+        initialActiveForumId: resolvedForumId,
         onRememberState: remember
       }}
     >

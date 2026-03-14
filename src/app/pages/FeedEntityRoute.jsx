@@ -4,6 +4,7 @@ import { FeedDetailPanel } from "../../components/feeds";
 import { buildMockPosts } from "../../shared/api/mocks/posts.mock";
 import { getOpinionById } from "../../shared/data/opinions";
 import { LISTS_OVERVIEW } from "../../shared/data/lists";
+import { getForoNewsItems, getForoOpinionItems, getForosForTab } from "../../interfaces/Foros/data";
 import { notificationPosts } from "../../interfaces/Notificaciones/Notificaciones.data";
 import { buildProfilePath } from "../router/routeHelpers";
 import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeContext";
@@ -34,10 +35,38 @@ function findPostById(postId) {
   return null;
 }
 
+function findForumNewsGroupById(newsId) {
+  const forumTabs = ["inicio", "mis-foros", "sugeridos"];
+  const forumIds = new Set(
+    forumTabs.flatMap((tabId) => (getForosForTab(tabId) ?? []).map((forum) => forum?.id).filter(Boolean))
+  );
+
+  for (const forumId of forumIds) {
+    const match = (getForoNewsItems(forumId) ?? []).find((item) => String(item.id) === String(newsId));
+    if (match) return match;
+  }
+
+  return null;
+}
+
+function findForumOpinionGroupById(opinionId) {
+  const forumTabs = ["inicio", "mis-foros", "sugeridos"];
+  const forumIds = new Set(
+    forumTabs.flatMap((tabId) => (getForosForTab(tabId) ?? []).map((forum) => forum?.id).filter(Boolean))
+  );
+
+  for (const forumId of forumIds) {
+    const match = (getForoOpinionItems(forumId) ?? []).find((item) => String(item.id) === String(opinionId));
+    if (match) return match;
+  }
+
+  return null;
+}
+
 function resolveEntity(type, id) {
   if (type === "post") return findPostById(id);
-  if (type === "opinion") return getOpinionById(id);
-  if (type === "news") return findPostById(id);
+  if (type === "opinion") return getOpinionById(id) ?? findForumOpinionGroupById(id);
+  if (type === "news") return findPostById(id) ?? findForumNewsGroupById(id);
   return null;
 }
 
