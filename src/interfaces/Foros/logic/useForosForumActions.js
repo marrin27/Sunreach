@@ -2,6 +2,13 @@ import { useCallback } from "react";
 
 import { getForumMemberLimit, moderateForumMember, setForumMemberRole, toggleForumMembership, transferForumAdmin } from "../data";
 
+const FOROS_DEBUG_PREFIX = "[foros-debug][tabs]";
+
+function logForosDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log(`${FOROS_DEBUG_PREFIX} ${step}`, payload);
+}
+
 export default function useForosForumActions({
   currentUserHandle,
   rememberForosState,
@@ -90,7 +97,10 @@ export default function useForosForumActions({
 
   const handleSelectTab = useCallback(
     (tabId, activeTab) => {
+      logForosDebug("handleSelectTab:input", { tabId, activeTab });
+
       if (tabId === activeTab) {
+        logForosDebug("handleSelectTab:skip-same-tab", { tabId });
         return;
       }
 
@@ -99,6 +109,8 @@ export default function useForosForumActions({
       setSearchValue("");
       rememberForosState({ activeTab: tabId });
       onTabRouteChange?.(tabId);
+
+      logForosDebug("handleSelectTab:applied", { tabId });
     },
     [onTabRouteChange, rememberForosState, setActiveTab, setSearchValue, setSubmittedSearchQuery]
   );
