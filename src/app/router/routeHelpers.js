@@ -190,6 +190,10 @@ export function buildHistorialTabPath(tabId) {
   return tabId ? ROUTE_PATHS.historyTab(tabId) : ROUTE_PATHS.history;
 }
 
+export function buildExploreTabPath(tabId) {
+  return tabId ? ROUTE_PATHS.exploreTab(tabId) : ROUTE_PATHS.explore;
+}
+
 export function buildForosTabPath(tabId) {
   return tabId ? ROUTE_PATHS.forumsTab(tabId) : ROUTE_PATHS.forums;
 }

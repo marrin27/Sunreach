@@ -2,6 +2,7 @@ export const ROUTE_PATHS = {
   login: "/login",
   home: "/home",
   explore: "/explore",
+  exploreTab: (tab = ":tab") => `/explore/tabs/${tab}`,
   trend: (trendId = ":trendId") => `/explore/trend/${trendId}`,
   following: "/following",
   notifications: "/notifications",

@@ -274,7 +274,12 @@ export function useForosController({
   });
 
   const handleForumRouteChange = useCallback((forumId) => {
-    navigate(forumId ? buildForumPath(forumId) : "/forums");
+    const targetPath = forumId ? buildForumPath(forumId) : "/forums";
+    logForosDebug("handleForumRouteChange:navigate", {
+      forumId,
+      targetPath,
+    });
+    navigate(targetPath);
   }, [navigate]);
 
   const handleTabRouteChange = useCallback(

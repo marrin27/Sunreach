@@ -32,6 +32,7 @@ function AppRouteTree() {
           <Route element={<AppLayout />}>
             <Route path={ROUTE_PATHS.home} element={<HomePageRoute />} />
             <Route path={ROUTE_PATHS.explore} element={<ExplorePageRoute />} />
+            <Route path={ROUTE_PATHS.exploreTab()} element={<ExplorePageRoute />} />
             <Route path={ROUTE_PATHS.trend()} element={<TrendPageRoute />} />
             <Route path={ROUTE_PATHS.following} element={<FollowingPageRoute />} />
             <Route path={ROUTE_PATHS.notifications} element={<NotificationsPageRoute />} />

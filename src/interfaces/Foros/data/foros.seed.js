@@ -13,7 +13,7 @@ export const FORUM_ROLE = {
 
 export const FOROS_BASE = [
   {
-    id: "alertas-urbanas",
+    id: "alertas-urbanas-en-tiempo-real",
     title: "Alertas urbanas en tiempo real",
     description:
       "Red coordinada para reportar cortes de tráfico, incidencias vecinales y servicios esenciales en cada distrito.",
@@ -31,7 +31,7 @@ export const FOROS_BASE = [
     ],
   },
   {
-    id: "economia-diaria",
+    id: "economia-cotidiana-y-consumo",
     title: "Economía cotidiana y consumo",
     description:
       "Seguimiento compartido de precios, consumo responsable y cambios en tarifas energéticas que afectan al día a día.",
@@ -49,7 +49,7 @@ export const FOROS_BASE = [
     ],
   },
   {
-    id: "clima-alertas",
+    id: "clima-extremo-y-emergencias",
     title: "Clima extremo y emergencias",
     description:
       "Canal para alertas meteorológicas, rutas seguras y reportes de daños tras tormentas.",
@@ -67,7 +67,7 @@ export const FOROS_BASE = [
     ],
   },
   {
-    id: "movilidad-urbana",
+    id: "movilidad-urbana-y-transporte",
     title: "Movilidad urbana y transporte",
     description:
       "Mesa abierta para analizar cambios en líneas de transporte, cortes y planes de movilidad sostenible.",
@@ -85,7 +85,7 @@ export const FOROS_BASE = [
     ],
   },
   {
-    id: "internacional-escala",
+    id: "escala-internacional",
     title: "Escala internacional",
     description:
       "Cobertura colaborativa de cumbres, acuerdos multilaterales y coyunturas que impactan en Europa.",
@@ -121,7 +121,7 @@ export const FOROS_BASE = [
     ],
   },
   {
-    id: "cultura-local",
+    id: "cultura-local-y-agendas",
     title: "Cultura local y agendas",
     description:
       "Agenda compartida de festivales, exposiciones y encuentros culturales con verificación de horarios.",
@@ -139,7 +139,7 @@ export const FOROS_BASE = [
     ],
   },
   {
-    id: "deporte-comunidad",
+    id: "deporte-comunitario",
     title: "Deporte comunitario",
     description:
       "Seguimiento de ligas locales, clubes de barrio y cobertura de eventos deportivos con participación ciudadana.",
@@ -175,7 +175,7 @@ export const FOROS_BASE = [
     ],
   },
   {
-    id: "vivienda-urbana",
+    id: "vivienda-y-ciudad",
     title: "Vivienda y ciudad",
     description:
       "Conversación sobre alquileres, vivienda pública y reportes de nuevas promociones urbanas.",
@@ -193,7 +193,7 @@ export const FOROS_BASE = [
     ],
   },
   {
-    id: "salud-publica",
+    id: "salud-publica-y-bienestar",
     title: "Salud pública y bienestar",
     description:
       "Resumenes diarios de campañas, alertas sanitarias y recursos comunitarios verificados.",
@@ -229,7 +229,7 @@ export const FOROS_BASE = [
     ],
   },
   {
-    id: "deportes-elite",
+    id: "deportes-de-elite",
     title: "Deportes de élite",
     description:
       "Cobertura cruzada de competiciones internacionales, análisis de rendimiento y agenda de partidos.",
@@ -250,33 +250,33 @@ export const FOROS_BASE = [
 
 export const FOROS_BY_TAB = {
   "para-ti": [
-    "alertas-urbanas",
-    "economia-diaria",
-    "clima-alertas",
+    "alertas-urbanas-en-tiempo-real",
+    "economia-cotidiana-y-consumo",
+    "clima-extremo-y-emergencias",
     "investigacion-publica",
     "innovacion-local",
-    "deporte-comunidad",
+    "deporte-comunitario",
   ],
-  internacional: ["internacional-escala", "clima-alertas", "deportes-elite"],
+  internacional: ["escala-internacional", "clima-extremo-y-emergencias", "deportes-de-elite"],
   nacional: [
-    "alertas-urbanas",
-    "economia-diaria",
-    "movilidad-urbana",
+    "alertas-urbanas-en-tiempo-real",
+    "economia-cotidiana-y-consumo",
+    "movilidad-urbana-y-transporte",
     "barrios-seguros",
-    "vivienda-urbana",
+    "vivienda-y-ciudad",
     "investigacion-publica",
   ],
   sociedad: [
-    "alertas-urbanas",
-    "clima-alertas",
-    "movilidad-urbana",
+    "alertas-urbanas-en-tiempo-real",
+    "clima-extremo-y-emergencias",
+    "movilidad-urbana-y-transporte",
     "barrios-seguros",
-    "vivienda-urbana",
-    "salud-publica",
+    "vivienda-y-ciudad",
+    "salud-publica-y-bienestar",
     "innovacion-local",
   ],
-  cultura: ["cultura-local", "innovacion-local"],
-  deportes: ["deporte-comunidad", "deportes-elite"],
+  cultura: ["cultura-local-y-agendas", "innovacion-local"],
+  deportes: ["deporte-comunitario", "deportes-de-elite"],
 };
 
 const hydrateForum = (forum) => {
@@ -328,7 +328,7 @@ export const FORO_DRAFT_OPINIONS = [];
 
 export const FORO_DRAFT_COMMUNICATIONS = [
   {
-    id: "alertas-urbanas-communication-seed-1",
+    id: "alertas-urbanas-en-tiempo-real-communication-seed-1",
     context:
       "Comunicado de moderación: durante la alerta de tráfico priorizaremos incidencias verificadas con ubicación exacta para evitar duplicados.",
     postedAt: "2026-01-12T08:30:00.000Z",
@@ -341,11 +341,11 @@ export const FORO_DRAFT_COMMUNICATIONS = [
     avatarUrl: getProfileByHandle("@BilbaoVigilante")?.avatarUrl,
     stats: { replies: 6, retweets: 2, likes: 18, dislikes: 1, views: 243 },
     comments: [],
-    forumId: "alertas-urbanas",
+    forumId: "alertas-urbanas-en-tiempo-real",
     forumOnly: true,
   },
   {
-    id: "economia-diaria-communication-seed-1",
+    id: "economia-cotidiana-y-consumo-communication-seed-1",
     context:
       "Comunicado oficial: el hilo de tarifas energéticas se centraliza en una sola publicación para consolidar fuentes y actualizaciones horarias.",
     postedAt: "2026-01-11T16:10:00.000Z",
@@ -358,11 +358,11 @@ export const FORO_DRAFT_COMMUNICATIONS = [
     avatarUrl: getProfileByHandle("@agenciaglobal")?.avatarUrl,
     stats: { replies: 9, retweets: 4, likes: 27, dislikes: 0, views: 512 },
     comments: [],
-    forumId: "economia-diaria",
+    forumId: "economia-cotidiana-y-consumo",
     forumOnly: true,
   },
   {
-    id: "clima-alertas-communication-seed-1",
+    id: "clima-extremo-y-emergencias-communication-seed-1",
     context:
       "Comunicación de moderación: en episodios de viento fuerte marcad si la vía está cortada o solo parcialmente afectada para mejorar el mapa compartido.",
     postedAt: "2026-01-10T11:45:00.000Z",
@@ -375,7 +375,7 @@ export const FORO_DRAFT_COMMUNICATIONS = [
     avatarUrl: getProfileByHandle("@tu_redaccion")?.avatarUrl,
     stats: { replies: 4, retweets: 1, likes: 14, dislikes: 0, views: 188 },
     comments: [],
-    forumId: "clima-alertas",
+    forumId: "clima-extremo-y-emergencias",
     forumOnly: true,
   },
 ];
