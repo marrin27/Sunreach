@@ -11,6 +11,7 @@ import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
 import useViewNavigationActions from "../../../shared/hooks/useViewNavigationActions";
 import { useFeedback } from "../../../shared/contexts/FeedbackContext";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
+import { resolveViewStateScopeInitials } from "../../../shared/contexts/viewStateScope.helpers";
 import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
 import { CURRENT_PROFILE_HANDLE, getProfileByHandle, normalizeProfileHandle } from "../../../shared/data/profiles";
 import { getExploreParaTiTopTrends } from "../../../shared/data/explore";
@@ -46,6 +47,25 @@ export function useForosController({
   const { showFeedback } = useFeedback();
   const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = useFeedInteraction();
   const viewStateScope = useViewStateScope();
+
+  const scopedInitials = resolveViewStateScopeInitials(viewStateScope, {
+    initialScrollTop,
+    initialActiveTab,
+    initialActiveForumId,
+    initialSelectedOpinionId,
+    initialSelectedNewsId,
+    initialSelectedPostId,
+    onRememberState,
+  });
+
+  const resolvedInitialScrollTop = scopedInitials.initialScrollTop;
+  const resolvedInitialActiveTab = scopedInitials.initialActiveTab;
+  const resolvedInitialActiveForumId = scopedInitials.initialActiveForumId;
+  const resolvedInitialSelectedOpinionId = scopedInitials.initialSelectedOpinionId;
+  const resolvedInitialSelectedNewsId = scopedInitials.initialSelectedNewsId;
+  const resolvedInitialSelectedPostId = scopedInitials.initialSelectedPostId;
+  const resolvedRememberState = scopedInitials.onRememberState;
+
   const routeIdentity = viewStateScope?.routeKey ?? "foros";
   const hydratedTabRef = useRef(null);
 
@@ -58,7 +78,7 @@ export function useForosController({
     setSelectedId: setSelectedOpinionId,
     openDetail: openOpinionDetail,
     closeDetail: closeOpinionDetail,
-  } = useDetailSelection({ initialSelectedId: initialSelectedOpinionId });
+  } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedOpinionId });
 
   const {
     selectedId: selectedPostId,
@@ -66,10 +86,10 @@ export function useForosController({
     detailConversationMode: postDetailConversationMode,
     openDetail: openPostDetail,
     closeDetail: closePostDetail,
-  } = useDetailSelection({ initialSelectedId: initialSelectedPostId });
+  } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedPostId });
 
-  const [selectedNewsId, setSelectedNewsId] = useState(initialSelectedNewsId);
-  const [activeTab, setActiveTab] = useState(normalizeForosTab(initialActiveTab));
+  const [selectedNewsId, setSelectedNewsId] = useState(resolvedInitialSelectedNewsId);
+  const [activeTab, setActiveTab] = useState(normalizeForosTab(resolvedInitialActiveTab));
 
   const hydratedRouteRef = useRef(null);
 
@@ -79,25 +99,25 @@ export function useForosController({
     }
 
     hydratedRouteRef.current = routeIdentity;
-    setSelectedOpinionId(initialSelectedOpinionId ?? null);
-    setSelectedPostId(initialSelectedPostId ?? null);
-    setSelectedNewsId(initialSelectedNewsId ?? null);
+    setSelectedOpinionId(resolvedInitialSelectedOpinionId ?? null);
+    setSelectedPostId(resolvedInitialSelectedPostId ?? null);
+    setSelectedNewsId(resolvedInitialSelectedNewsId ?? null);
   }, [
-    initialSelectedNewsId,
-    initialSelectedOpinionId,
-    initialSelectedPostId,
+    resolvedInitialSelectedNewsId,
+    resolvedInitialSelectedOpinionId,
+    resolvedInitialSelectedPostId,
     routeIdentity,
     setSelectedOpinionId,
     setSelectedPostId,
   ]);
 
   useEffect(() => {
-    const nextTab = normalizeForosTab(initialActiveTab);
+    const nextTab = normalizeForosTab(resolvedInitialActiveTab);
     logForosDebug("hydrateTab:effect", {
       routeIdentity,
-      initialActiveTab,
+      initialActiveTab: resolvedInitialActiveTab,
       nextTab,
-      initialActiveForumId,
+      initialActiveForumId: resolvedInitialActiveForumId,
       hydratedTabRoute: hydratedTabRef.current,
     });
 
@@ -108,20 +128,20 @@ export function useForosController({
 
     hydratedTabRef.current = routeIdentity;
     setActiveTab(nextTab);
-    setActiveForumId(initialActiveForumId ?? null);
+    setActiveForumId(resolvedInitialActiveForumId ?? null);
 
     logForosDebug("hydrateTab:applied", {
       routeIdentity,
       appliedTab: nextTab,
-      appliedForumId: initialActiveForumId ?? null,
+      appliedForumId: resolvedInitialActiveForumId ?? null,
     });
-  }, [initialActiveForumId, initialActiveTab, routeIdentity]);
+  }, [resolvedInitialActiveForumId, resolvedInitialActiveTab, routeIdentity]);
 
   const [searchValue, setSearchValue] = useState("");
   const [submittedSearchQuery, setSubmittedSearchQuery] = useState("");
   const [activeTopicFilter, setActiveTopicFilter] = useState("para-ti");
   const [activeForumFeedId, setActiveForumFeedId] = useState(null);
-  const [activeForumId, setActiveForumId] = useState(initialActiveForumId);
+  const [activeForumId, setActiveForumId] = useState(resolvedInitialActiveForumId);
   const [forumContentVersion, setForumContentVersion] = useState(0);
 
 
@@ -131,7 +151,7 @@ export function useForosController({
 
   const { rememberState: rememberForosStateHook, didRememberRef } = useScrollRestore({
     scrollContainerRef,
-    initialScrollTop,
+    initialScrollTop: resolvedInitialScrollTop,
     isDetailOpen: !!selectedPostId || !!selectedOpinionId || !!selectedNewsId,
   });
 
@@ -182,7 +202,7 @@ export function useForosController({
   const { remember: rememberForosState } = useRememberState({
     rememberState: rememberForosStateHook,
     didRememberRef,
-    onRememberState,
+    onRememberState: resolvedRememberState,
     getBasePayload: () => ({
       activeTab,
       activeForumId,
