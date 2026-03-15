@@ -12,10 +12,17 @@ export default function ForumList({ forums, getCurrentRoleLabel, handleOpenForum
 
         return (
           <li key={forum.id} className={styles.forumCard}>
-            <button
-              type="button"
+            <div
               className={styles.forumCardButton}
+              role="button"
+              tabIndex={0}
               onClick={() => handleOpenForumDetail(forum.routeId ?? forum.id)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  handleOpenForumDetail(forum.routeId ?? forum.id);
+                }
+              }}
             >
               <div className={styles.forumBanner}>
                 <img src={forum.bannerUrl} alt={forum.bannerAlt ?? ""} loading="lazy" />
@@ -52,7 +59,7 @@ export default function ForumList({ forums, getCurrentRoleLabel, handleOpenForum
                 </div>
               </div>
               <p className={styles.forumDescription}>{forum.description}</p>
-            </button>
+            </div>
           </li>
         );
       })}

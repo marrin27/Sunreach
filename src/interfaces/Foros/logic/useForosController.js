@@ -102,6 +102,7 @@ export function useForosController({
   const [activeForumId, setActiveForumId] = useState(initialActiveForumId);
   const [forumContentVersion, setForumContentVersion] = useState(0);
 
+
   const currentUserHandle = useMemo(() => normalizeProfileHandle(CURRENT_PROFILE_HANDLE), []);
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const featuredSources = useMemo(() => FOROS_FEATURED_SOURCES, []);
