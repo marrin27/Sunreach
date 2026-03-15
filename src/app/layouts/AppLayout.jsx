@@ -6,6 +6,13 @@ import useComposer from "../features/composer/useComposer";
 import { useUiStore } from "../state/uiStore";
 import useNavigateTo from "../navigation/useNavigateTo";
 
+const APP_LAYOUT_FEED_DEBUG_PREFIX = "[feed-debug][app-layout]";
+
+function logAppLayoutFeedDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log(`${APP_LAYOUT_FEED_DEBUG_PREFIX} ${step}`, payload);
+}
+
 function resolveEntity(payload = {}) {
   const entityType = payload.entityType ?? payload.type;
   const entity = payload.entity ?? {};
@@ -74,7 +81,15 @@ export default function AppLayout() {
     <AppShellProvider value={appShellValue}>
       <FeedInteractionProvider
         openFeedDetail={(payload = {}) => {
-          const { entityType, entityId } = resolveEntity(payload);
+          const { entityType, entityId, entity } = resolveEntity(payload);
+
+          logAppLayoutFeedDebug("openFeedDetail:input", {
+            payload,
+            entityType,
+            entityId,
+            hasEntity: Boolean(entity),
+          });
+
           if (!entityType || !entityId) return;
           openEntity({
             type: entityType,
