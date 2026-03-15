@@ -11,6 +11,7 @@ import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
 import useViewNavigationActions from "../../../shared/hooks/useViewNavigationActions";
 import { useFeedback } from "../../../shared/contexts/FeedbackContext";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
+import { resolveViewStateScopeInitials } from "../../../shared/contexts/viewStateScope.helpers";
 import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
 import { CURRENT_PROFILE_HANDLE, getProfileByHandle, normalizeProfileHandle } from "../../../shared/data/profiles";
 import { getExploreParaTiTopTrends } from "../../../shared/data/explore";
@@ -47,13 +48,23 @@ export function useForosController({
   const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = useFeedInteraction();
   const viewStateScope = useViewStateScope();
 
-  const resolvedInitialScrollTop = viewStateScope?.initialScrollTop ?? initialScrollTop;
-  const resolvedInitialActiveTab = viewStateScope?.initialActiveTab ?? initialActiveTab;
-  const resolvedInitialActiveForumId = viewStateScope?.initialActiveForumId ?? initialActiveForumId;
-  const resolvedInitialSelectedOpinionId = viewStateScope?.initialSelectedOpinionId ?? initialSelectedOpinionId;
-  const resolvedInitialSelectedNewsId = viewStateScope?.initialSelectedNewsId ?? initialSelectedNewsId;
-  const resolvedInitialSelectedPostId = viewStateScope?.initialSelectedPostId ?? initialSelectedPostId;
-  const resolvedRememberState = viewStateScope?.onRememberState ?? onRememberState;
+  const scopedInitials = resolveViewStateScopeInitials(viewStateScope, {
+    initialScrollTop,
+    initialActiveTab,
+    initialActiveForumId,
+    initialSelectedOpinionId,
+    initialSelectedNewsId,
+    initialSelectedPostId,
+    onRememberState,
+  });
+
+  const resolvedInitialScrollTop = scopedInitials.initialScrollTop;
+  const resolvedInitialActiveTab = scopedInitials.initialActiveTab;
+  const resolvedInitialActiveForumId = scopedInitials.initialActiveForumId;
+  const resolvedInitialSelectedOpinionId = scopedInitials.initialSelectedOpinionId;
+  const resolvedInitialSelectedNewsId = scopedInitials.initialSelectedNewsId;
+  const resolvedInitialSelectedPostId = scopedInitials.initialSelectedPostId;
+  const resolvedRememberState = scopedInitials.onRememberState;
 
   const routeIdentity = viewStateScope?.routeKey ?? "foros";
   const hydratedTabRef = useRef(null);
