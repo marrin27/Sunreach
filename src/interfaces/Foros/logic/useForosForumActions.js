@@ -2,6 +2,7 @@ import { useCallback } from "react";
 
 import { getForumMemberLimit, moderateForumMember, setForumMemberRole, toggleForumMembership, transferForumAdmin } from "../data";
 
+
 export default function useForosForumActions({
   currentUserHandle,
   rememberForosState,
@@ -26,7 +27,7 @@ export default function useForosForumActions({
       setActiveForumId(forumId);
       setSelectedOpinionId(null);
       setSelectedNewsId(null);
-      rememberForosState({ activeForumId: forumId, selectedPostId: null, selectedOpinionId: null, selectedNewsId: null });
+      rememberForosState({ activeForumId: forumId, selectedPostId: null, selectedOpinionId: null, selectedNewsId: null }, { markRemembered: true });
     },
     [onForumRouteChange, rememberForosState, setActiveForumId, setSelectedNewsId, setSelectedOpinionId]
   );
@@ -85,7 +86,7 @@ export default function useForosForumActions({
     setActiveForumId(null);
     setSelectedOpinionId(null);
     setSelectedNewsId(null);
-    rememberForosState({ activeForumId: null, selectedPostId: null, selectedOpinionId: null, selectedNewsId: null });
+    rememberForosState({ activeForumId: null, selectedPostId: null, selectedOpinionId: null, selectedNewsId: null }, { markRemembered: true });
   }, [onForumRouteChange, rememberForosState, setActiveForumId, setSelectedNewsId, setSelectedOpinionId]);
 
   const handleSelectTab = useCallback(
@@ -97,7 +98,7 @@ export default function useForosForumActions({
       setActiveTab(tabId);
       setSubmittedSearchQuery("");
       setSearchValue("");
-      rememberForosState({ activeTab: tabId });
+      rememberForosState({ activeTab: tabId }, { markRemembered: true });
       onTabRouteChange?.(tabId);
     },
     [onTabRouteChange, rememberForosState, setActiveTab, setSearchValue, setSubmittedSearchQuery]
