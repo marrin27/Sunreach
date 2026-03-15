@@ -62,6 +62,7 @@ describe("feedNavigationContract cross-view regression", () => {
         expect.objectContaining({
           state: expect.objectContaining({
             detailOrigin: expect.objectContaining({ originViewKey: expectedOriginKey }),
+            feedEntity: expect.objectContaining({ id: "post-1" }),
           }),
         })
       );

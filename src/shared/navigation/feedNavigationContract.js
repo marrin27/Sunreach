@@ -310,6 +310,7 @@ export function createFeedNavigationContract({
     navigateToPath(targetPath, {
       state: {
         detailOrigin,
+        feedEntity: asObject(entity || options.entity),
       },
     });
 
