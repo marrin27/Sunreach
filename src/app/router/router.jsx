@@ -32,6 +32,7 @@ function AppRouteTree() {
           <Route element={<AppLayout />}>
             <Route path={ROUTE_PATHS.home} element={<HomePageRoute />} />
             <Route path={ROUTE_PATHS.explore} element={<ExplorePageRoute />} />
+            <Route path={ROUTE_PATHS.exploreTab()} element={<ExplorePageRoute />} />
             <Route path={ROUTE_PATHS.trend()} element={<TrendPageRoute />} />
             <Route path={ROUTE_PATHS.following} element={<FollowingPageRoute />} />
             <Route path={ROUTE_PATHS.notifications} element={<NotificationsPageRoute />} />
@@ -42,6 +43,7 @@ function AppRouteTree() {
             <Route path={ROUTE_PATHS.listDetail()} element={<ListsPageRoute />} />
             <Route path={ROUTE_PATHS.forums} element={<ForumsPageRoute />} />
             <Route path={ROUTE_PATHS.forumsTab()} element={<ForumsPageRoute />} />
+            <Route path={ROUTE_PATHS.forumDetailTab()} element={<ForumsPageRoute />} />
             <Route path={ROUTE_PATHS.forumDetail()} element={<ForumsPageRoute />} />
             <Route path={ROUTE_PATHS.postDetail()} element={<FeedEntityRoute entityType="post" />} />
             <Route path={ROUTE_PATHS.opinionDetail()} element={<FeedEntityRoute entityType="opinion" />} />

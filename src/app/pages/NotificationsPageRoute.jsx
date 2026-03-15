@@ -12,8 +12,8 @@ export default function NotificationsPageRoute() {
     key={location.pathname}
       value={{
         routeKey: "notifications",
-        initialActiveTab: tab ?? memory.activeTab,
         ...memory,
+        initialActiveTab: tab ?? memory.activeTab,
         feedSelection: null,
         selectedFeedEntity: null,
         onRememberState: remember,

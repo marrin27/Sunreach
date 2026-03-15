@@ -21,8 +21,8 @@ export default function ProfilePageRoute() {
       key={location.pathname}
       value={{
         routeKey: `profile:${normalizedHandle}`,
-        initialActiveTab: tab ?? memory.activeTab,
         ...memory,
+        initialActiveTab: tab ?? memory.activeTab,
         onRememberState: remember,
       }}
     >      

@@ -28,12 +28,12 @@ describe("useFeedRouteBridge integración por vista", () => {
     { view: "Home", pathname: "/home", search: "" },
     { view: "Foros", pathname: "/foros", search: "" },
     { view: "ForosDetail", pathname: "/foros/post/foro-1", search: "" },
-    { view: "Historial", pathname: "/historial/tab/posts", search: "" },
+    { view: "Historial", pathname: "/historial/tabs/posts", search: "" },
     { view: "Listas", pathname: "/listas", search: "" },
     { view: "Explore/SearchResults", pathname: "/explorar", search: "?q=ia" },
     { view: "TrendDetail", pathname: "/explorar/trend/trend-1", search: "" },
-    { view: "Notificaciones", pathname: "/notificaciones/tab/todos", search: "" },
-    { view: "ProfileTimeline", pathname: "/@tu_redaccion/tab/posts", search: "" },
+    { view: "Notificaciones", pathname: "/notificaciones/tabs/todos", search: "" },
+    { view: "ProfileTimeline", pathname: "/@tu_redaccion/tabs/posts", search: "" },
   ];
 
   it.each(cases)("$view: cierre de media viewer restaura ruta y scroll previos", ({ view, pathname, search }) => {

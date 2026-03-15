@@ -13,8 +13,8 @@ export default function HistoryPageRoute() {
       key={location.pathname}
       value={{
         routeKey: "history",
-        initialActiveTab: tab ?? memory.activeTab,
         ...memory,
+        initialActiveTab: tab ?? memory.activeTab,
         onRememberState: remember,
       }}
     >      

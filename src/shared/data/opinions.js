@@ -280,7 +280,7 @@ const buildAmaComments = (opinionId) =>
 const OPINIONS_BASE = [
   {
     id: "opinion-alertas-001",
-    forumId: "foro-alertas-urbanas",
+    forumId: "alertas-urbanas-en-tiempo-real",
     context:
       "Se propone coordinar la instalación de sensores en semáforos para reducir tiempos de espera durante emergencias. Compartamos reportes de congestión y datos de tiempos actuales para ajustar la propuesta.",
     createdBy: "@tu_redaccion",
@@ -301,7 +301,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-alertas-002",
-    forumId: "foro-alertas-urbanas",
+    forumId: "alertas-urbanas-en-tiempo-real",
     context:
       "Necesitamos definir mensajes coordinados cuando haya cortes inesperados. Propongo un repositorio de avisos verificados y un canal único de alertas vecinales.",
     createdBy: "@BilbaoVigilante",
@@ -322,7 +322,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-alertas-003",
-    forumId: "foro-alertas-urbanas",
+    forumId: "alertas-urbanas-en-tiempo-real",
     context:
       "El mapa actual no refleja reportes de madrugada. Compartamos patrones y puntos críticos para reforzar cobertura y verificación.",
     createdBy: "@SevillaMueve",
@@ -345,7 +345,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-alertas-007",
-    forumId: "foro-alertas-urbanas",
+    forumId: "alertas-urbanas-en-tiempo-real",
     context:
       "Necesitamos acordar un criterio único para decidir qué alertas salen primero en el canal principal.",
     createdBy: "@tu_redaccion",
@@ -366,7 +366,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-alertas-008",
-    forumId: "foro-alertas-urbanas",
+    forumId: "alertas-urbanas-en-tiempo-real",
     context:
       "Hoy respondo preguntas sobre cómo estamos organizando las coberturas simultáneas y la verificación de alertas en tiempo real.",
     createdBy: "@tu_redaccion",
@@ -426,7 +426,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-alertas-009",
-    forumId: "foro-alertas-urbanas",
+    forumId: "alertas-urbanas-en-tiempo-real",
     context:
       "Centralizamos actualizaciones rápidas sobre incidencias menores para evitar duplicidades en el canal principal.",
     createdBy: "@agenciaglobal",
@@ -439,7 +439,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-alertas-004",
-    forumId: "foro-alertas-urbanas",
+    forumId: "alertas-urbanas-en-tiempo-real",
     context:
       "Se han registrado retrasos sin confirmación oficial. ¿Cómo unificar fuentes para confirmar y evitar duplicados?",
     createdBy: "@RadioCosta",
@@ -456,7 +456,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-alertas-005",
-    forumId: "foro-alertas-urbanas",
+    forumId: "alertas-urbanas-en-tiempo-real",
     context:
       "Se sugiere un checklist rápido antes de publicar una alerta. Revisemos criterios para no saturar el canal.",
     createdBy: "@tu_redaccion",
@@ -468,7 +468,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-alertas-006",
-    forumId: "foro-alertas-urbanas",
+    forumId: "alertas-urbanas-en-tiempo-real",
     context:
       "Las alertas llegan tarde en zonas periféricas. Compartan turnos y recursos para cubrir estas áreas con mayor rapidez.",
     createdBy: "@BilbaoVigilante",
@@ -485,7 +485,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-economia-001",
-    forumId: "foro-economia-diaria",
+    forumId: "economia-cotidiana-y-consumo",
     context:
       "Reunamos datos de facturas para entender la variación de tarifas. Solo compartiremos rangos para respetar la privacidad.",
     createdBy: "@agenciaglobal",
@@ -511,7 +511,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-economia-002",
-    forumId: "foro-economia-diaria",
+    forumId: "economia-cotidiana-y-consumo",
     context:
       "Necesitamos un tablero común para registrar cambios de precio en productos básicos. Propongo una lista de 12 productos y rotación semanal.",
     createdBy: "@RadioCosta",
@@ -528,7 +528,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-economia-003",
-    forumId: "foro-economia-diaria",
+    forumId: "economia-cotidiana-y-consumo",
     context:
       "Analicemos el impacto del transporte en el gasto familiar. Recojamos datos anónimos y estrategias de ahorro.",
     createdBy: "@tu_redaccion",
@@ -540,7 +540,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-economia-004",
-    forumId: "foro-economia-diaria",
+    forumId: "economia-cotidiana-y-consumo",
     context:
       "Se propone un kit de compras básicas para comedores escolares. Compartamos proveedores locales y métricas de ahorro.",
     createdBy: "@SevillaMueve",
@@ -557,7 +557,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-economia-005",
-    forumId: "foro-economia-diaria",
+    forumId: "economia-cotidiana-y-consumo",
     context:
       "Tenemos discrepancias entre provincias. Centralicemos comprobaciones y fuentes para mantener transparencia.",
     createdBy: "@agenciaglobal",
@@ -574,7 +574,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-economia-006",
-    forumId: "foro-economia-diaria",
+    forumId: "economia-cotidiana-y-consumo",
     context:
       "Se propone un formato de encuesta de 4 preguntas para identificar prioridades de ahorro en hogares vulnerables.",
     createdBy: "@RadioCosta",
@@ -586,7 +586,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-clima-001",
-    forumId: "foro-clima-alertas",
+    forumId: "clima-extremo-y-emergencias",
     context:
       "Necesitamos mapear rutas peatonales seguras para lluvias severas. Compartan fotos y puntos de evacuación usados.",
     createdBy: "@RadioCosta",
@@ -612,7 +612,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-clima-002",
-    forumId: "foro-clima-alertas",
+    forumId: "clima-extremo-y-emergencias",
     context:
       "Se requiere un inventario actualizado de refugios disponibles y su capacidad real durante emergencias.",
     createdBy: "@tu_redaccion",
@@ -629,7 +629,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-clima-003",
-    forumId: "foro-clima-alertas",
+    forumId: "clima-extremo-y-emergencias",
     context:
       "Necesitamos recopilar reportes estructurados de daños tras tormentas para acelerar las reparaciones.",
     createdBy: "@BilbaoVigilante",
@@ -641,7 +641,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-clima-004",
-    forumId: "foro-clima-alertas",
+    forumId: "clima-extremo-y-emergencias",
     context:
       "¿Podemos coordinar sensores de viento comunitarios? Compartamos modelos de bajo coste y protocolos de reporte.",
     createdBy: "@SevillaMueve",
@@ -664,7 +664,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-clima-005",
-    forumId: "foro-clima-alertas",
+    forumId: "clima-extremo-y-emergencias",
     context:
       "Proponemos un formato estándar para reportes en apps comunitarias. Necesitamos consensuar etiquetas comunes.",
     createdBy: "@RadioCosta",
@@ -676,7 +676,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-clima-006",
-    forumId: "foro-clima-alertas",
+    forumId: "clima-extremo-y-emergencias",
     context:
       "Recopilemos niveles de cauce y puntos críticos antes de cada episodio de lluvia intensa.",
     createdBy: "@tu_redaccion",
@@ -688,7 +688,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-movilidad-001",
-    forumId: "foro-movilidad-urbana",
+    forumId: "movilidad-urbana-y-transporte",
     context:
       "Se evalúa habilitar carriles temporales para buses en las avenidas principales. Necesitamos datos de flujo por tramo.",
     createdBy: "@SevillaMueve",
@@ -705,7 +705,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-movilidad-002",
-    forumId: "foro-movilidad-urbana",
+    forumId: "movilidad-urbana-y-transporte",
     context:
       "Compilamos ubicaciones de paradas con poca accesibilidad. Necesitamos fotos y tiempos estimados de intervención.",
     createdBy: "@BilbaoVigilante",
@@ -722,7 +722,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-movilidad-003",
-    forumId: "foro-movilidad-urbana",
+    forumId: "movilidad-urbana-y-transporte",
     context:
       "¿Cómo conectar estaciones de bicicleta pública con nodos de metro? Compartamos datos de demanda.",
     createdBy: "@tu_redaccion",
@@ -734,7 +734,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-movilidad-004",
-    forumId: "foro-movilidad-urbana",
+    forumId: "movilidad-urbana-y-transporte",
     context:
       "Se reconfigurarán tres calles principales. Necesitamos validar alternativas y señalizaciones temporales.",
     createdBy: "@RadioCosta",
@@ -751,7 +751,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-movilidad-005",
-    forumId: "foro-movilidad-urbana",
+    forumId: "movilidad-urbana-y-transporte",
     context:
       "Propuesta de rutas seguras para centros educativos. Compartamos puntos críticos y recomendaciones.",
     createdBy: "@SevillaMueve",
@@ -768,7 +768,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-movilidad-006",
-    forumId: "foro-movilidad-urbana",
+    forumId: "movilidad-urbana-y-transporte",
     context:
       "Necesitamos correlacionar datos de tráfico con mediciones de calidad del aire. Se buscan estaciones ciudadanas.",
     createdBy: "@BilbaoVigilante",
@@ -780,7 +780,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-internacional-001",
-    forumId: "foro-internacional-escala",
+    forumId: "escala-internacional",
     context:
       "Compartamos resúmenes verificables de los acuerdos internacionales recientes y sus implicaciones locales.",
     createdBy: "@agenciaglobal",
@@ -802,7 +802,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-internacional-002",
-    forumId: "foro-internacional-escala",
+    forumId: "escala-internacional",
     context:
       "Necesitamos un tablero de cronogramas y compromisos de las próximas cumbres multilaterales.",
     createdBy: "@RadioCosta",
@@ -814,7 +814,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-internacional-003",
-    forumId: "foro-internacional-escala",
+    forumId: "escala-internacional",
     context:
       "Lista compartida de fuentes fiables para validar datos geopolíticos en tiempo real.",
     createdBy: "@tu_redaccion",
@@ -831,7 +831,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-internacional-004",
-    forumId: "foro-internacional-escala",
+    forumId: "escala-internacional",
     context:
       "Necesitamos un protocolo de alerta rápida para crisis humanitarias. Compartamos contactos y criterios.",
     createdBy: "@agenciaglobal",
@@ -848,7 +848,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-internacional-005",
-    forumId: "foro-internacional-escala",
+    forumId: "escala-internacional",
     context:
       "Se requiere un calendario actualizado con hitos electorales relevantes en Europa y LATAM.",
     createdBy: "@RadioCosta",
@@ -860,7 +860,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-internacional-006",
-    forumId: "foro-internacional-escala",
+    forumId: "escala-internacional",
     context:
       "Debatamos impactos en comercio local tras nuevas regulaciones internacionales. Necesitamos cifras y casos.",
     createdBy: "@tu_redaccion",
@@ -872,7 +872,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-barrios-001",
-    forumId: "foro-barrios-seguros",
+    forumId: "barrios-seguros",
     context:
       "Propongo un calendario común para patrullajes voluntarios y coordinación con fuerzas de seguridad.",
     createdBy: "@BilbaoVigilante",
@@ -884,7 +884,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-barrios-002",
-    forumId: "foro-barrios-seguros",
+    forumId: "barrios-seguros",
     context:
       "Necesitamos definir canales de alerta específicos para personas mayores que viven solas.",
     createdBy: "@SevillaMueve",
@@ -901,7 +901,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-barrios-003",
-    forumId: "foro-barrios-seguros",
+    forumId: "barrios-seguros",
     context:
       "Identifiquemos parques con iluminación deficiente y definamos prioridades de intervención.",
     createdBy: "@tu_redaccion",
@@ -918,7 +918,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-barrios-004",
-    forumId: "foro-barrios-seguros",
+    forumId: "barrios-seguros",
     context:
       "Se buscan rutas alternativas y bien iluminadas para bicicletas por la noche.",
     createdBy: "@BilbaoVigilante",
@@ -930,7 +930,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-barrios-005",
-    forumId: "foro-barrios-seguros",
+    forumId: "barrios-seguros",
     context:
       "Listado de comercios que ofrecen apoyo a vecinos en situaciones de emergencia.",
     createdBy: "@RadioCosta",
@@ -942,7 +942,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-barrios-006",
-    forumId: "foro-barrios-seguros",
+    forumId: "barrios-seguros",
     context:
       "Analicemos herramientas de mensajería segura para alertas comunitarias.",
     createdBy: "@SevillaMueve",
@@ -959,7 +959,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-cultura-001",
-    forumId: "foro-cultura-local",
+    forumId: "cultura-local-y-agendas",
     context:
       "Construyamos un tablero semanal con horarios verificados para eventos culturales locales.",
     createdBy: "@RadioCosta",
@@ -976,7 +976,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-cultura-002",
-    forumId: "foro-cultura-local",
+    forumId: "cultura-local-y-agendas",
     context:
       "Necesitamos definir criterios para cubrir festivales locales y validar asistencia real.",
     createdBy: "@tu_redaccion",
@@ -988,7 +988,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-cultura-003",
-    forumId: "foro-cultura-local",
+    forumId: "cultura-local-y-agendas",
     context:
       "Recojamos información sobre exposiciones itinerantes para evitar duplicidades.",
     createdBy: "@agenciaglobal",
@@ -1000,7 +1000,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-cultura-004",
-    forumId: "foro-cultura-local",
+    forumId: "cultura-local-y-agendas",
     context:
       "Se requiere una lista de contactos de salas para verificar aforos antes de publicar.",
     createdBy: "@RadioCosta",
@@ -1012,7 +1012,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-cultura-005",
-    forumId: "foro-cultura-local",
+    forumId: "cultura-local-y-agendas",
     context:
       "Generemos un directorio básico de artistas locales para entrevistas comunitarias.",
     createdBy: "@tu_redaccion",
@@ -1024,7 +1024,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-cultura-006",
-    forumId: "foro-cultura-local",
+    forumId: "cultura-local-y-agendas",
     context:
       "Mapear ferias editoriales con fechas confirmadas y contactos de prensa.",
     createdBy: "@agenciaglobal",
@@ -1036,7 +1036,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-deporte-001",
-    forumId: "foro-deporte-comunidad",
+    forumId: "deporte-comunitario",
     context:
       "Necesitamos un calendario unificado con horarios confirmados de ligas locales.",
     createdBy: "@tu_redaccion",
@@ -1057,7 +1057,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-deporte-002",
-    forumId: "foro-deporte-comunidad",
+    forumId: "deporte-comunitario",
     context:
       "Coordinar equipos para cubrir torneos escolares sin solapamientos.",
     createdBy: "@SevillaMueve",
@@ -1069,7 +1069,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-deporte-003",
-    forumId: "foro-deporte-comunidad",
+    forumId: "deporte-comunitario",
     context:
       "Listado de instalaciones con horarios, tarifas y accesibilidad.",
     createdBy: "@BilbaoVigilante",
@@ -1081,7 +1081,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-deporte-004",
-    forumId: "foro-deporte-comunidad",
+    forumId: "deporte-comunitario",
     context:
       "Actualizar protocolos de seguridad para eventos deportivos comunitarios.",
     createdBy: "@tu_redaccion",
@@ -1093,7 +1093,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-deporte-005",
-    forumId: "foro-deporte-comunidad",
+    forumId: "deporte-comunitario",
     context:
       "Reunamos información sobre becas deportivas para jóvenes en barrios con menos recursos.",
     createdBy: "@RadioCosta",
@@ -1105,7 +1105,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-deporte-006",
-    forumId: "foro-deporte-comunidad",
+    forumId: "deporte-comunitario",
     context:
       "Necesitamos más visibilidad para equipos femeninos. Propuesta de cobertura semanal.",
     createdBy: "@SevillaMueve",
@@ -1117,7 +1117,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-investigacion-001",
-    forumId: "foro-investigacion-publica",
+    forumId: "investigacion-publica",
     context:
       "Organizar un repositorio con documentos abiertos para investigaciones públicas en curso.",
     createdBy: "@agenciaglobal",
@@ -1134,7 +1134,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-investigacion-002",
-    forumId: "foro-investigacion-publica",
+    forumId: "investigacion-publica",
     context:
       "Definamos un checklist para validación de datos públicos antes de publicar.",
     createdBy: "@RadioCosta",
@@ -1146,7 +1146,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-investigacion-003",
-    forumId: "foro-investigacion-publica",
+    forumId: "investigacion-publica",
     context:
       "Necesitamos un tablero de seguimiento de contrataciones públicas recientes y enlaces oficiales.",
     createdBy: "@tu_redaccion",
@@ -1163,7 +1163,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-investigacion-004",
-    forumId: "foro-investigacion-publica",
+    forumId: "investigacion-publica",
     context:
       "Compartamos fuentes municipales que tengan datos abiertos actualizados.",
     createdBy: "@agenciaglobal",
@@ -1175,7 +1175,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-investigacion-005",
-    forumId: "foro-investigacion-publica",
+    forumId: "investigacion-publica",
     context:
       "Debatamos prácticas para proteger fuentes ciudadanas en investigaciones sensibles.",
     createdBy: "@RadioCosta",
@@ -1187,7 +1187,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-investigacion-006",
-    forumId: "foro-investigacion-publica",
+    forumId: "investigacion-publica",
     context:
       "Consolidemos solicitudes de transparencia en curso para evitar duplicidades.",
     createdBy: "@tu_redaccion",
@@ -1199,7 +1199,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-vivienda-001",
-    forumId: "foro-vivienda-urbana",
+    forumId: "vivienda-y-ciudad",
     context:
       "Se propone un mapa con rangos de alquiler por distrito. Compartamos datos verificados y fuentes oficiales.",
     createdBy: "@BilbaoVigilante",
@@ -1216,7 +1216,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-vivienda-002",
-    forumId: "foro-vivienda-urbana",
+    forumId: "vivienda-y-ciudad",
     context:
       "Se necesita un registro de promociones públicas con fechas de inscripción.",
     createdBy: "@SevillaMueve",
@@ -1228,7 +1228,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-vivienda-003",
-    forumId: "foro-vivienda-urbana",
+    forumId: "vivienda-y-ciudad",
     context:
       "Revisemos protocolos de acompañamiento en casos de desalojo.",
     createdBy: "@tu_redaccion",
@@ -1240,7 +1240,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-vivienda-004",
-    forumId: "foro-vivienda-urbana",
+    forumId: "vivienda-y-ciudad",
     context:
       "Compartamos experiencias de vivienda cooperativa y contactos clave.",
     createdBy: "@RadioCosta",
@@ -1252,7 +1252,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-vivienda-005",
-    forumId: "foro-vivienda-urbana",
+    forumId: "vivienda-y-ciudad",
     context:
       "Necesitamos datos de impacto de vivienda turística en barrios céntricos.",
     createdBy: "@BilbaoVigilante",
@@ -1264,7 +1264,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-vivienda-006",
-    forumId: "foro-vivienda-urbana",
+    forumId: "vivienda-y-ciudad",
     context:
       "Debatamos mecanismos de mediación para conflictos vecinales en comunidades.",
     createdBy: "@tu_redaccion",
@@ -1276,7 +1276,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-salud-001",
-    forumId: "foro-salud-publica",
+    forumId: "salud-publica-y-bienestar",
     context:
       "Centralicemos alertas tempranas sobre brotes locales con datos verificados.",
     createdBy: "@RadioCosta",
@@ -1288,7 +1288,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-salud-002",
-    forumId: "foro-salud-publica",
+    forumId: "salud-publica-y-bienestar",
     context:
       "Necesitamos mapear canales de atención primaria con horarios y contactos.",
     createdBy: "@agenciaglobal",
@@ -1300,7 +1300,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-salud-003",
-    forumId: "foro-salud-publica",
+    forumId: "salud-publica-y-bienestar",
     context:
       "Definamos una red de voluntariado sanitario con protocolos de actuación.",
     createdBy: "@tu_redaccion",
@@ -1312,7 +1312,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-salud-004",
-    forumId: "foro-salud-publica",
+    forumId: "salud-publica-y-bienestar",
     context:
       "Listado de recursos comunitarios de bienestar y salud mental.",
     createdBy: "@RadioCosta",
@@ -1324,7 +1324,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-salud-005",
-    forumId: "foro-salud-publica",
+    forumId: "salud-publica-y-bienestar",
     context:
       "Coordinar centros de apoyo para emergencias con capacidad y ubicación.",
     createdBy: "@agenciaglobal",
@@ -1336,7 +1336,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-salud-006",
-    forumId: "foro-salud-publica",
+    forumId: "salud-publica-y-bienestar",
     context:
       "Compartamos datos de campañas de vacunación y cobertura en barrios.",
     createdBy: "@tu_redaccion",
@@ -1348,7 +1348,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-innovacion-001",
-    forumId: "foro-innovacion-local",
+    forumId: "innovacion-local",
     context:
       "Consolidemos pilotos tecnológicos en barrios y criterios de evaluación.",
     createdBy: "@tu_redaccion",
@@ -1365,7 +1365,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-innovacion-002",
-    forumId: "foro-innovacion-local",
+    forumId: "innovacion-local",
     context:
       "Definamos un calendario de laboratorios ciudadanos con objetivos claros.",
     createdBy: "@agenciaglobal",
@@ -1377,7 +1377,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-innovacion-003",
-    forumId: "foro-innovacion-local",
+    forumId: "innovacion-local",
     context:
       "Listado de mentores disponibles para proyectos cívicos innovadores.",
     createdBy: "@RadioCosta",
@@ -1389,7 +1389,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-innovacion-004",
-    forumId: "foro-innovacion-local",
+    forumId: "innovacion-local",
     context:
       "Se propone un ciclo de eventos de prototipado rápido para soluciones cívicas.",
     createdBy: "@tu_redaccion",
@@ -1401,7 +1401,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-innovacion-005",
-    forumId: "foro-innovacion-local",
+    forumId: "innovacion-local",
     context:
       "Compartamos casos de éxito de innovación local para inspirar nuevos proyectos.",
     createdBy: "@agenciaglobal",
@@ -1413,7 +1413,7 @@ const OPINIONS_BASE = [
   },
   {
     id: "opinion-innovacion-006",
-    forumId: "foro-innovacion-local",
+    forumId: "innovacion-local",
     context:
       "Identifiquemos necesidades tecnológicas prioritarias en comunidades locales.",
     createdBy: "@RadioCosta",
@@ -1424,8 +1424,8 @@ const OPINIONS_BASE = [
     links: [],
   },
   {
-    id: "opinion-deportes-elite-001",
-    forumId: "foro-deportes-elite",
+    id: "opinion-deportes-de-elite-001",
+    forumId: "deportes-de-elite",
     context:
       "Necesitamos un calendario con competencias internacionales y responsables de cobertura.",
     createdBy: "@agenciaglobal",
@@ -1441,8 +1441,8 @@ const OPINIONS_BASE = [
     links: [],
   },
   {
-    id: "opinion-deportes-elite-002",
-    forumId: "foro-deportes-elite",
+    id: "opinion-deportes-de-elite-002",
+    forumId: "deportes-de-elite",
     context:
       "Compartamos métricas públicas de rendimiento para análisis comparativos.",
     createdBy: "@tu_redaccion",
@@ -1453,8 +1453,8 @@ const OPINIONS_BASE = [
     links: [],
   },
   {
-    id: "opinion-deportes-elite-003",
-    forumId: "foro-deportes-elite",
+    id: "opinion-deportes-de-elite-003",
+    forumId: "deportes-de-elite",
     context:
       "Identifiquemos partidos clave para cobertura en tiempo real.",
     createdBy: "@RadioCosta",
@@ -1465,8 +1465,8 @@ const OPINIONS_BASE = [
     links: [],
   },
   {
-    id: "opinion-deportes-elite-004",
-    forumId: "foro-deportes-elite",
+    id: "opinion-deportes-de-elite-004",
+    forumId: "deportes-de-elite",
     context:
       "Debatamos protocolos de prensa para acceso a competiciones internacionales.",
     createdBy: "@agenciaglobal",
@@ -1477,8 +1477,8 @@ const OPINIONS_BASE = [
     links: [],
   },
   {
-    id: "opinion-deportes-elite-005",
-    forumId: "foro-deportes-elite",
+    id: "opinion-deportes-de-elite-005",
+    forumId: "deportes-de-elite",
     context:
       "Necesitamos mayor cobertura de deportes emergentes en circuitos internacionales.",
     createdBy: "@tu_redaccion",
@@ -1489,8 +1489,8 @@ const OPINIONS_BASE = [
     links: [],
   },
   {
-    id: "opinion-deportes-elite-006",
-    forumId: "foro-deportes-elite",
+    id: "opinion-deportes-de-elite-006",
+    forumId: "deportes-de-elite",
     context:
       "Propuesta para coordinar entrevistas con atletas tras eventos clave.",
     createdBy: "@RadioCosta",
