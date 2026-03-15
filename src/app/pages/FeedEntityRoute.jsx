@@ -78,10 +78,19 @@ export default function FeedEntityRoute({ entityType }) {
   const entityId = params.postId ?? params.opinionId ?? params.newsId;
   const pageKey = `feed:${entityType}:${entityId}`;
   const { memory, remember } = usePageMemory(pageKey, {});
-  const entity = useMemo(
-    () => resolveEntity(entityType, entityId),
-    [entityId, entityType]
-  );
+  const routeEntity = useMemo(() => {
+    if (location.state?.feedEntity && typeof location.state.feedEntity === "object") {
+      return location.state.feedEntity;
+    }
+
+    return null;
+  }, [location.state]);
+
+  const entity = useMemo(() => routeEntity ?? resolveEntity(entityType, entityId), [
+    entityId,
+    entityType,
+    routeEntity,
+  ]);
 
   const handleBack = useCallback(() => {
     const rememberedPath =
