@@ -16,7 +16,7 @@ import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionCont
 import { CURRENT_PROFILE_HANDLE, getProfileByHandle, normalizeProfileHandle } from "../../../shared/data/profiles";
 import { getExploreParaTiTopTrends } from "../../../shared/data/explore";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
-import { normalizeForosTab } from "./forosLogic.helpers";
+import { normalizeForosTab, normalizeForumDetailTab } from "./forosLogic.helpers";
 import useForosDerivedData from "./useForosDerivedData";
 import useForumEditorController from "./useForumEditorController";
 import useForosForumActions from "./useForosForumActions";
@@ -41,6 +41,7 @@ export function useForosController({
   initialSelectedOpinionId = null,
   initialSelectedNewsId = null,
   initialSelectedPostId = null,
+  initialActiveForumTab = "opiniones",
 }) {
   const navigate = useNavigate();
   const { onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } = useAppShell();
@@ -55,6 +56,7 @@ export function useForosController({
     initialSelectedOpinionId,
     initialSelectedNewsId,
     initialSelectedPostId,
+    initialActiveForumTab,
     onRememberState,
   });
 
@@ -64,6 +66,7 @@ export function useForosController({
   const resolvedInitialSelectedOpinionId = scopedInitials.initialSelectedOpinionId;
   const resolvedInitialSelectedNewsId = scopedInitials.initialSelectedNewsId;
   const resolvedInitialSelectedPostId = scopedInitials.initialSelectedPostId;
+  const resolvedInitialActiveForumTab = normalizeForumDetailTab(scopedInitials.initialActiveForumTab);
   const resolvedRememberState = scopedInitials.onRememberState;
 
   const routeIdentity = viewStateScope?.routeKey ?? "foros";
@@ -206,6 +209,7 @@ export function useForosController({
     getBasePayload: () => ({
       activeTab,
       activeForumId,
+      activeForumTab: resolvedInitialActiveForumTab,
       selectedPostId,
       selectedOpinionId,
       selectedNewsId,
@@ -283,6 +287,18 @@ export function useForosController({
       navigate(targetPath);
     },
     [navigate]
+  );
+
+  const handleForumDetailTabRouteChange = useCallback(
+    (forumTab) => {
+      if (!activeForumId) {
+        return;
+      }
+
+      const targetPath = buildForumPath(activeForumId, forumTab);
+      navigate(targetPath);
+    },
+    [activeForumId, navigate]
   );
 
 
@@ -374,6 +390,8 @@ export function useForosController({
         onUpdateMemberRole: handleUpdateMemberRole,
         onTransferAdmin: handleTransferAdmin,
         onModerateMember: handleModerateMember,
+        initialActiveTab: resolvedInitialActiveForumTab,
+        onTabRouteChange: handleForumDetailTabRouteChange,
       }
     : null;
 

@@ -8,7 +8,7 @@ describe("openFeedEntity", () => {
       search: "",
       state: {
         returnTo: "/@tu_redaccion/Foro/news/news-1",
-        nonMediaReturnTo: "/forums/inicio/foro-alertas-urbanas",
+        nonMediaReturnTo: "/forums/alertas-urbanas",
         feedEntity: null,
       },
     };
@@ -24,7 +24,7 @@ describe("openFeedEntity", () => {
       state: {
         origin: null,
         returnTo: "/@tu_redaccion/Foro/news/news-1/video/media-1",
-        nonMediaReturnTo: "/forums/inicio/foro-alertas-urbanas",
+        nonMediaReturnTo: "/forums/alertas-urbanas",
         feedEntity: null,
       },
     });
@@ -33,7 +33,7 @@ describe("openFeedEntity", () => {
   it("usa la ruta actual como nonMediaReturnTo cuando no es media", () => {
     const navigate = jest.fn();
     const location = {
-      pathname: "/forums/inicio/foro-alertas-urbanas",
+      pathname: "/forums/alertas-urbanas",
       search: "",
       state: {},
     };
@@ -48,8 +48,8 @@ describe("openFeedEntity", () => {
     expect(navigate).toHaveBeenCalledWith("/news/news-2", {
       state: {
         origin: null,
-        returnTo: "/forums/inicio/foro-alertas-urbanas",
-        nonMediaReturnTo: "/forums/inicio/foro-alertas-urbanas",
+        returnTo: "/forums/alertas-urbanas",
+        nonMediaReturnTo: "/forums/alertas-urbanas",
         feedEntity: null,
       },
     });

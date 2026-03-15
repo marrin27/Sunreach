@@ -5,7 +5,7 @@ describe("resolveViewStateScopeInitials", () => {
     const result = resolveViewStateScopeInitials(
       {
         initialActiveTab: "mis-foros",
-        initialActiveForumId: "foro-alertas",
+        initialActiveForumId: "alertas",
       },
       {
         initialActiveTab: "inicio",
@@ -16,7 +16,7 @@ describe("resolveViewStateScopeInitials", () => {
 
     expect(result).toEqual({
       initialActiveTab: "mis-foros",
-      initialActiveForumId: "foro-alertas",
+      initialActiveForumId: "alertas",
       initialSelectedPostId: null,
     });
   });

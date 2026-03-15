@@ -23,6 +23,7 @@ export function useForumDetailController({
   onUpdateMemberRole,
   onTransferAdmin,
   onModerateMember,
+  onTabRouteChange,
 }) {
   const [activeTab, setActiveTab] = useState(initialActiveTab);
   const [selectedNewsPostId, setSelectedNewsPostId] = useState(null);
@@ -117,6 +118,15 @@ export function useForumDetailController({
 
     return memberRole !== FORUM_ROLE.ADMIN;
   };
+  const handleTabChange = (tabId) => {
+    if (tabId === activeTab) {
+      return;
+    }
+
+    setActiveTab(tabId);
+    onTabRouteChange?.(tabId);
+  };
+
 
   const forumMenuItems = useMemo(
     () => [
@@ -300,7 +310,7 @@ export function useForumDetailController({
 
   return {
     activeTab,
-    setActiveTab,
+    handleTabChange,
     selectedNewsPostId,
     setSelectedNewsPostId,
     selectedOpinionItemId,
