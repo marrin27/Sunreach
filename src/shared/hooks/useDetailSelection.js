@@ -8,6 +8,13 @@ function logFeedDebug(step, payload) {
   console.log(`${FEED_DEBUG_PREFIX} ${step}`, payload);
 }
 
+const FEED_DEBUG_PREFIX = "[feed-debug][detail-selection]";
+
+function logFeedDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log(`${FEED_DEBUG_PREFIX} ${step}`, payload);
+}
+
 export function useDetailSelection({
   initialSelectedId = null,
   initialConversationMode = "comentarios",
