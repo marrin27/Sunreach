@@ -5,6 +5,13 @@ import {
   toLegacySelectionFields,
 } from "./feedSelection";
 
+const FEED_DEBUG_PREFIX = "[feed-debug][contract]";
+
+function logFeedDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log(`${FEED_DEBUG_PREFIX} ${step}`, payload);
+}
+
 function normalizePath(value, fallback = "/home") {
   if (typeof value !== "string") return fallback;
   const trimmed = value.trim();
@@ -257,7 +264,20 @@ export function createFeedNavigationContract({
     const normalizedEntityType = sanitizeSegment(entityType);
     const entityId = resolveFeedEntityId(normalizedEntityType, entity || options.entity);
 
+    logFeedDebug("openFeedDetail:input", {
+      entityType,
+      normalizedEntityType,
+      entityId,
+      hasEntity: Boolean(entity || options.entity),
+      options,
+    });
+
     if (!normalizedEntityType || !entityId) {
+      logFeedDebug("openFeedDetail:aborted-invalid-entity", {
+        entityType,
+        normalizedEntityType,
+        entityId,
+      });
       return null;
     }
 
@@ -291,6 +311,16 @@ export function createFeedNavigationContract({
       mediaId,
     });
 
+    logFeedDebug("openFeedDetail:resolved", {
+      targetType: normalizedEntityType,
+      entityId,
+      originViewKey,
+      originPath,
+      mediaId,
+      feedSelection,
+      detailOrigin,
+    });
+
     if (typeof rememberViewState === "function") {
       const legacySelection = toLegacySelectionFields(feedSelection);
       rememberViewState(originViewKey, {
@@ -304,12 +334,28 @@ export function createFeedNavigationContract({
 
     const targetPath = buildFeedPath(normalizedEntityType, entityId, mediaId);
     if (!targetPath) {
+      logFeedDebug("openFeedDetail:missing-target-path", {
+        targetType: normalizedEntityType,
+        entityId,
+        mediaId,
+      });
       return detailOrigin;
     }
+
+    const feedEntity = asObject(entity || options.entity);
+
+    logFeedDebug("openFeedDetail:navigate", {
+      targetPath,
+      state: {
+        detailOrigin,
+        feedEntity,
+      },
+    });
 
     navigateToPath(targetPath, {
       state: {
         detailOrigin,
+        feedEntity,
       },
     });
 
@@ -318,13 +364,25 @@ export function createFeedNavigationContract({
 
   const closeFeedSelection = ({ detailOrigin = null, fallbackPath = "/home" } = {}) => {
     const normalizedOrigin = normalizeDetailOrigin(detailOrigin);
+    logFeedDebug("closeFeedSelection:input", {
+      detailOrigin,
+      normalizedOrigin,
+      fallbackPath,
+    });
+
     if (!normalizedOrigin) {
       const safeFallbackPath = normalizePath(fallbackPath, "/home");
+      logFeedDebug("closeFeedSelection:navigate-fallback", {
+        safeFallbackPath,
+      });
       navigateToPath(safeFallbackPath);
       return safeFallbackPath;
     }
 
     const targetPath = resolveFeedReturnPath(normalizedOrigin, fallbackPath);
+    logFeedDebug("closeFeedSelection:navigate-resolved", {
+      targetPath,
+    });
     navigateToPath(targetPath);
     return targetPath;
   };
