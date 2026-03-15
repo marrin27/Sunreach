@@ -8,7 +8,9 @@ export default function ForumsPageRoute() {
   const { memory, remember } = usePageMemory("forums", {});
   const resolvedTab = tab ?? memory.activeTab;
   const resolvedForumId = forumId ?? memory.activeForumId;
-  const routeKey = resolvedForumId ? `forums:detail:${resolvedForumId}` : "forums:overview";
+  const routeKey = resolvedForumId
+    ? `forums:detail:${resolvedForumId}`
+    : `forums:overview:${resolvedTab ?? "inicio"}`;
 
   return (
     <ViewStateScopeProvider
