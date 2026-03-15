@@ -124,13 +124,6 @@ export function useForosController({
   const [activeForumId, setActiveForumId] = useState(initialActiveForumId);
   const [forumContentVersion, setForumContentVersion] = useState(0);
 
-  useEffect(() => {
-    logForosDebug("activeTab:state-change", {
-      activeTab,
-      routeIdentity,
-      initialActiveTab,
-    });
-  }, [activeTab, initialActiveTab, routeIdentity]);
 
   const currentUserHandle = useMemo(() => normalizeProfileHandle(CURRENT_PROFILE_HANDLE), []);
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
