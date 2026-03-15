@@ -25,6 +25,13 @@ import {
   buildForumPath,
 } from "../../../app/router/routeHelpers";
 
+const FOROS_DEBUG_PREFIX = "[foros-debug][tabs]";
+
+function logForosDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log(`${FOROS_DEBUG_PREFIX} ${step}`, payload);
+}
+
 export function useForosController({
   onRememberState,
   initialScrollTop = 0,
@@ -86,13 +93,28 @@ export function useForosController({
 
   useEffect(() => {
     const nextTab = normalizeForosTab(initialActiveTab);
+    logForosDebug("hydrateTab:effect", {
+      routeIdentity,
+      initialActiveTab,
+      nextTab,
+      initialActiveForumId,
+      hydratedTabRoute: hydratedTabRef.current,
+    });
+
     if (hydratedTabRef.current === routeIdentity) {
+      logForosDebug("hydrateTab:skip-same-route", { routeIdentity });
       return;
     }
 
     hydratedTabRef.current = routeIdentity;
     setActiveTab(nextTab);
     setActiveForumId(initialActiveForumId ?? null);
+
+    logForosDebug("hydrateTab:applied", {
+      routeIdentity,
+      appliedTab: nextTab,
+      appliedForumId: initialActiveForumId ?? null,
+    });
   }, [initialActiveForumId, initialActiveTab, routeIdentity]);
 
   const [searchValue, setSearchValue] = useState("");
@@ -101,6 +123,14 @@ export function useForosController({
   const [activeForumFeedId, setActiveForumFeedId] = useState(null);
   const [activeForumId, setActiveForumId] = useState(initialActiveForumId);
   const [forumContentVersion, setForumContentVersion] = useState(0);
+
+  useEffect(() => {
+    logForosDebug("activeTab:state-change", {
+      activeTab,
+      routeIdentity,
+      initialActiveTab,
+    });
+  }, [activeTab, initialActiveTab, routeIdentity]);
 
   const currentUserHandle = useMemo(() => normalizeProfileHandle(CURRENT_PROFILE_HANDLE), []);
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
@@ -232,7 +262,12 @@ export function useForosController({
 
   const handleTabRouteChange = useCallback(
     (tabId) => {
-      navigate(buildForosTabPath(tabId));
+      const targetPath = buildForosTabPath(tabId);
+      logForosDebug("handleTabRouteChange:navigate", {
+        tabId,
+        targetPath,
+      });
+      navigate(targetPath);
     },
     [navigate]
   );
