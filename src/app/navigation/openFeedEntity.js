@@ -1,5 +1,12 @@
 import { buildFeedEntityPath, buildFeedMediaViewerPath } from "../router/routeHelpers";
 
+const OPEN_FEED_ENTITY_DEBUG_PREFIX = "[feed-debug][open-feed-entity]";
+
+function logOpenFeedEntityDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log(`${OPEN_FEED_ENTITY_DEBUG_PREFIX} ${step}`, payload);
+}
+
 function isMediaRoute(pathname = "", search = "") {
   return pathname.includes("/video/") || pathname.includes("/photo/") || search.includes("media=");
 }
@@ -56,11 +63,23 @@ export default function openFeedEntity({
     ? location.state?.nonMediaReturnTo ?? location.state?.returnTo ?? null
     : currentPath;
 
+  const nextState = {
+    origin: origin ?? null,
+    returnTo: currentPath,
+    nonMediaReturnTo,
+    feedEntity: entity ?? null,
+  };
+
+  logOpenFeedEntityDebug("navigate", {
+    type,
+    id,
+    routeContext,
+    resolvedRouteContext,
+    targetPath,
+    nextState,
+  });
+
   navigate(targetPath, {
-    state: {
-      origin: origin ?? null,
-      returnTo: currentPath,
-      nonMediaReturnTo,
-    },
+    state: nextState,
   });
 }
