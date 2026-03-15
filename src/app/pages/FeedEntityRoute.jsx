@@ -11,6 +11,13 @@ import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeCont
 import usePageMemory from "../state/usePageMemory";
 import NotFoundPage from "../../interfaces/NotFound";
 
+const FEED_DEBUG_PREFIX = "[feed-debug][route]";
+
+function logFeedDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log(`${FEED_DEBUG_PREFIX} ${step}`, payload);
+}
+
 function findPostById(postId) {
   const posts = [...buildMockPosts(), ...notificationPosts];
 
@@ -92,6 +99,18 @@ export default function FeedEntityRoute({ entityType }) {
     routeEntity,
   ]);
 
+  logFeedDebug("render", {
+    entityType,
+    params,
+    entityId,
+    pathname: location.pathname,
+    hasRouteEntity: Boolean(routeEntity),
+    routeEntityId: routeEntity?.id ?? null,
+    resolvedEntityId: entity?.id ?? null,
+    hasEntity: Boolean(entity),
+    locationState: location.state ?? null,
+  });
+
   const handleBack = useCallback(() => {
     const rememberedPath =
       typeof location.state?.nonMediaReturnTo === "string"
@@ -117,6 +136,12 @@ export default function FeedEntityRoute({ entityType }) {
   );
 
   if (!entity || !entityId) {
+    logFeedDebug("render:not-found", {
+      entityType,
+      entityId,
+      hasEntity: Boolean(entity),
+      routeEntity,
+    });
     return <NotFoundPage />;
   }
 
