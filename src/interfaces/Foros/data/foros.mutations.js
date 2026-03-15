@@ -184,8 +184,16 @@ export const createForum = ({ title, description, bannerUrl, createdBy, rules = 
 
   const createdAt = nowIso();
   const creatorProfile = getProfileByHandle(createdBy);
+  const baseForumId = normalizeForumId(title);
+  let forumId = baseForumId;
+  let suffix = 2;
+  while (FOROS_INDEX.has(forumId)) {
+    forumId = `${baseForumId}-${suffix}`;
+    suffix += 1;
+  }
+
   const forum = {
-    id: normalizeForumId(title),
+    id: forumId,
     title,
     description,
     bannerUrl:

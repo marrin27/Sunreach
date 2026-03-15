@@ -70,12 +70,12 @@ export const sortByPostedAtDesc = (a, b) =>
 export const annotateRelativeDate = (postedAt) => formatRelativeTime(postedAt) || "";
 
 export const normalizeForumId = (title = "") =>
-  `foro-${title
+  title
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")}-${Date.now()}`;
+    .replace(/^-+|-+$/g, "");
 
 export const getEligibleAdminReplacement = ({ forum, forumRole }) => {
   const members = [...(forum?.members ?? [])];

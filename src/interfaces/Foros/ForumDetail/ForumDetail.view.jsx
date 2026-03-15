@@ -21,7 +21,6 @@ import { useForumDetailController } from "./ForumDetail.logic";
 
 export default function ForumDetailView({
   forum,
-  initialActiveTab = "opiniones",
 }) {
   const {
     opinionItems = [],
@@ -43,13 +42,15 @@ export default function ForumDetailView({
     onUpdateMemberRole,
     onTransferAdmin,
     onModerateMember,
+    onTabRouteChange,
+    initialActiveTab = "opiniones",
   } = useForumDetailContext();
 
   const resolvedOpenProfile = useForumProfileAction();
 
   const {
     activeTab,
-    setActiveTab,
+    handleTabChange,
     setSelectedNewsPostId,
     setSelectedOpinionItemId,
     setSelectedCommunicationItemId,
@@ -83,6 +84,7 @@ export default function ForumDetailView({
     onUpdateMemberRole,
     onTransferAdmin,
     onModerateMember,
+    onTabRouteChange,
   });
 
   if (selectedOpinion) {
@@ -214,7 +216,7 @@ export default function ForumDetailView({
       <ForumDetailTabs
         tabs={FORUM_DETAIL_TABS}
         activeTab={activeTab}
-        onTabChange={setActiveTab}
+        onTabChange={handleTabChange}
       />
 
       <div className={styles.detailPanel}>
