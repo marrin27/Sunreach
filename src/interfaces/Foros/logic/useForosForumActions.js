@@ -91,10 +91,8 @@ export default function useForosForumActions({
 
   const handleSelectTab = useCallback(
     (tabId, activeTab) => {
-      logForosDebug("handleSelectTab:input", { tabId, activeTab });
 
       if (tabId === activeTab) {
-        logForosDebug("handleSelectTab:skip-same-tab", { tabId });
         return;
       }
 
@@ -104,7 +102,6 @@ export default function useForosForumActions({
       rememberForosState({ activeTab: tabId }, { markRemembered: true });
       onTabRouteChange?.(tabId);
 
-      logForosDebug("handleSelectTab:applied", { tabId });
     },
     [onTabRouteChange, rememberForosState, setActiveTab, setSearchValue, setSubmittedSearchQuery]
   );
