@@ -1,5 +1,12 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 
+const SCROLL_RESTORE_DEBUG_PREFIX = "[scroll-debug][restore]";
+
+function logScrollRestoreDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log(`${SCROLL_RESTORE_DEBUG_PREFIX} ${step}`, payload);
+}
+
 /**
  * Hook reutilizable para persistir y restaurar la posición de scroll de un
  * contenedor. Recibe `scrollContainerRef`, `initialScrollTop` y `isDetailOpen`.
@@ -18,6 +25,7 @@ export function useScrollRestore({
   useEffect(() => {
     didRestoreScrollRef.current = false;
     pendingScrollTopRef.current = Number.isFinite(initialScrollTop) ? initialScrollTop : 0;
+    logScrollRestoreDebug("init", { restoreKey: restoreKey ?? null, initialScrollTop, pendingScrollTop: pendingScrollTopRef.current });
   }, [initialScrollTop, restoreKey]);
 
   useEffect(() => {
@@ -53,6 +61,7 @@ export function useScrollRestore({
     if (didRestoreScrollRef.current) return undefined;
 
     const targetScrollTop = pendingScrollTopRef.current ?? 0;
+    logScrollRestoreDebug("restore:attempt", { restoreKey: restoreKey ?? null, targetScrollTop, currentScrollTop: node.scrollTop ?? 0 });
     const currentScrollTop = node.scrollTop ?? 0;
 
     if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
@@ -67,6 +76,7 @@ export function useScrollRestore({
     node.style.scrollBehavior = previousBehavior;
     latestScrollTopRef.current = node.scrollTop ?? targetScrollTop;
     didRestoreScrollRef.current = true;
+    logScrollRestoreDebug("restore:applied", { restoreKey: restoreKey ?? null, appliedScrollTop: latestScrollTopRef.current });
 
     return undefined;
   }, [isDetailOpen, scrollContainerRef]);
@@ -81,8 +91,9 @@ export function useScrollRestore({
     latestScrollTopRef.current = snapshot.scrollTop;
     pendingScrollTopRef.current = snapshot.scrollTop;
     onRememberState?.(snapshot);
+    logScrollRestoreDebug("remember", { restoreKey: restoreKey ?? null, snapshot });
     return snapshot;
-  }, [scrollContainerRef]);
+  }, [restoreKey, scrollContainerRef]);
 
   return {
     latestScrollTopRef,

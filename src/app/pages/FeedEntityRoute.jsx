@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
-import { FeedDetailPanel } from "../../components/feeds";
+import { FeedDetailPanel, OpinionDetailPanel } from "../../components/feeds";
 import { buildMockPosts } from "../../shared/api/mocks/posts.mock";
 import { getOpinionById } from "../../shared/data/opinions";
 import { LISTS_OVERVIEW } from "../../shared/data/lists";
@@ -72,7 +72,18 @@ function findForumOpinionGroupById(opinionId) {
 
 function resolveEntity(type, id) {
   if (type === "post") return findPostById(id);
-  if (type === "opinion") return getOpinionById(id) ?? findForumOpinionGroupById(id);
+  if (type === "opinion") {
+    const profileOpinion = getOpinionById(id);
+    const forumOpinion = findForumOpinionGroupById(id);
+    logFeedDebug("resolveEntity:opinion", {
+      id,
+      profileOpinionFound: Boolean(profileOpinion),
+      forumOpinionFound: Boolean(forumOpinion),
+      profileOpinionKeys: profileOpinion ? Object.keys(profileOpinion).slice(0, 20) : [],
+      forumOpinionKeys: forumOpinion ? Object.keys(forumOpinion).slice(0, 20) : [],
+    });
+    return profileOpinion ?? forumOpinion;
+  }
   if (type === "news") return findPostById(id) ?? findForumNewsGroupById(id);
   return null;
 }
@@ -147,14 +158,22 @@ export default function FeedEntityRoute({ entityType }) {
 
   return (
     <ViewStateScopeProvider value={{ routeKey: pageKey, ...memory, onRememberState: remember }}>
-      <FeedDetailPanel
-        item={entity}
-        onBack={handleBack}
-        onOpenProfile={handleOpenProfile}
-        onCreateComment={() => {}}
-        onPostUpdate={() => {}}
-        onEditPost={() => {}}
-      />
+      {entityType === "opinion" ? (
+        <OpinionDetailPanel
+          opinion={entity}
+          onBack={handleBack}
+          onOpenProfile={handleOpenProfile}
+        />
+      ) : (
+        <FeedDetailPanel
+          item={entity}
+          onBack={handleBack}
+          onOpenProfile={handleOpenProfile}
+          onCreateComment={() => {}}
+          onPostUpdate={() => {}}
+          onEditPost={() => {}}
+        />
+      )}
     </ViewStateScopeProvider>
   );
 }

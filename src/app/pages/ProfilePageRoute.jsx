@@ -1,4 +1,4 @@
-import { useLocation, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import ProfilePage from "../../interfaces/Profile";
 import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeContext";
 import usePageMemory from "../state/usePageMemory";
@@ -6,7 +6,6 @@ import NotFoundPage from "../../interfaces/NotFound";
 
 export default function ProfilePageRoute() {
   const { handle, tab } = useParams();
-  const location = useLocation();  
   const rawHandle = decodeURIComponent(handle ?? "");
   const decodedHandle = rawHandle.replace(/^@+/, "");  
   const normalizedHandle = decodedHandle ? `@${decodedHandle}` : "@";
@@ -18,7 +17,6 @@ export default function ProfilePageRoute() {
 
   return (
     <ViewStateScopeProvider
-      key={location.pathname}
       value={{
         routeKey: `profile:${normalizedHandle}`,
         ...memory,
