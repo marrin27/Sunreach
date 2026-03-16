@@ -3,6 +3,7 @@ import { useCallback, useMemo, useRef } from "react";
 import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
 import useRememberState from "../../../shared/hooks/useRememberState";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
+import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
 import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
@@ -25,7 +26,7 @@ export default function useHomeNavigationState({
 }) {
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
-  const { rememberState: rememberHomeHook, latestScrollTopRef } = useScrollRestore({
+  const { rememberState: rememberHomeHook, latestScrollTopRef, didRememberRef } = useScrollRestore({
     scrollContainerRef,
     initialScrollTop,
     isDetailOpen: !!selectedPostId,
@@ -40,6 +41,9 @@ export default function useHomeNavigationState({
       selectedPostId,
     }),
   });
+
+
+  usePersistOnUnmount({ didRememberRef, persist: rememberHomeState });
 
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
 
