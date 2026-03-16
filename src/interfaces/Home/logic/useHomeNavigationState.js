@@ -3,6 +3,7 @@ import { useCallback, useMemo, useRef } from "react";
 import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
 import useRememberState from "../../../shared/hooks/useRememberState";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
+import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
 import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
@@ -13,6 +14,13 @@ import {
   navigateWithHomeSnapshot,
   openProfileFromHome,
 } from "../Home.navigation";
+
+const HOME_VIEWPORT_DEBUG_PREFIX = "[viewport-debug][home]";
+
+function logHomeViewportDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log(`${HOME_VIEWPORT_DEBUG_PREFIX} ${step}`, payload);
+}
 
 export default function useHomeNavigationState({
   initialScrollTop,
@@ -25,7 +33,7 @@ export default function useHomeNavigationState({
 }) {
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
-  const { rememberState: rememberHomeHook, latestScrollTopRef } = useScrollRestore({
+  const { rememberState: rememberHomeHook, latestScrollTopRef, didRememberRef } = useScrollRestore({
     scrollContainerRef,
     initialScrollTop,
     isDetailOpen: !!selectedPostId,
@@ -41,12 +49,23 @@ export default function useHomeNavigationState({
     }),
   });
 
+  usePersistOnUnmount({
+    didRememberRef,
+    persist: () => {
+      const snapshot = rememberHomeState();
+      logHomeViewportDebug("persist-on-unmount", { snapshot });
+      return snapshot;
+    },
+  });
+
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
 
   const handleProfileOpen = useCallback(
     (profile, navigationState = {}) => {
+      const snapshot = rememberHomeState();
+      logHomeViewportDebug("open-profile", { profileHandle: profile?.handle ?? null, snapshot });
       openProfileFromHome({
-        rememberState: rememberHomeState,
+        rememberState: () => snapshot,
         onOpenProfile,
         profile,
         navigationState,
