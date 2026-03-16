@@ -95,10 +95,11 @@ export default function useProfileController({
 
   const handleTimelineTabChange = useCallback(
     (tabId) => {
+      rememberProfileState({ activeTab: tabId });
       setActiveTab(tabId);
       navigate(buildProfileTabPath(profileHandle, tabId));
     },
-    [navigate, profileHandle]
+    [navigate, profileHandle, rememberProfileState]
   );
 
   return {
