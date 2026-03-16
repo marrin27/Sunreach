@@ -190,6 +190,11 @@ export function buildHistorialTabPath(tabId) {
   return tabId ? ROUTE_PATHS.historyTab(tabId) : ROUTE_PATHS.history;
 }
 
+export function buildSearchResultsPath(searchId) {
+  if (!searchId) return ROUTE_PATHS.explore;
+  return ROUTE_PATHS.search(encodeURIComponent(String(searchId)));
+}
+
 export function buildExploreTabPath(tabId) {
   return tabId ? ROUTE_PATHS.exploreTab(tabId) : ROUTE_PATHS.explore;
 }

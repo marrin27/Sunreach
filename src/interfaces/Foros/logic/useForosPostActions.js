@@ -1,5 +1,12 @@
 import { useCallback, useEffect } from "react";
 
+const FOROS_FEED_DEBUG_PREFIX = "[feed-debug][foros-post-actions]";
+
+function logForosFeedDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log(`${FOROS_FEED_DEBUG_PREFIX} ${step}`, payload);
+}
+
 export default function useForosPostActions({
   activeForum,
   activeTab,
@@ -35,7 +42,9 @@ export default function useForosPostActions({
       if (!opinion) {
         return;
       }
-      openFeedDetail?.({ entityType: "opinion", entity: opinion, options: { routeContext: buildForumRouteContext(opinion) } });
+      const routeContext = buildForumRouteContext(opinion);
+      logForosFeedDebug("select-opinion", { opinionId: opinion.id, routeContext, forumId: activeForum?.id ?? null });
+      openFeedDetail?.({ entityType: "opinion", entity: opinion, options: { routeContext } });
       openOpinionDetail(opinion.id);
       setSelectedNewsId(null);
       rememberForosState({ selectedPostId: null, selectedOpinionId: opinion.id, selectedNewsId: null });
@@ -49,7 +58,9 @@ export default function useForosPostActions({
         openOpinionDetail: (opinion, options = {}) => {
           if (!opinion?.id) return;
           if (options?.mediaId) {
-            openFeedDetail?.({ entityType: "opinion", entity: opinion, options: { ...options, routeContext: buildForumRouteContext(opinion) } });
+            const routeContext = buildForumRouteContext(opinion);
+            logForosFeedDebug("select-opinion-media", { opinionId: opinion.id, routeContext, options });
+            openFeedDetail?.({ entityType: "opinion", entity: opinion, options: { ...options, routeContext } });
             openOpinionDetail(opinion.id);
             setSelectedNewsId(null);
             rememberForosState({ selectedPostId: null, selectedOpinionId: opinion.id, selectedNewsId: null });

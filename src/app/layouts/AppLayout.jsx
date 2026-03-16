@@ -5,6 +5,7 @@ import { CURRENT_PROFILE_HANDLE, getProfileByHandle } from "../../shared/data/pr
 import useComposer from "../features/composer/useComposer";
 import { useUiStore } from "../state/uiStore";
 import useNavigateTo from "../navigation/useNavigateTo";
+import { buildSearchResultsPath } from "../router/routeHelpers";
 
 const APP_LAYOUT_FEED_DEBUG_PREFIX = "[feed-debug][app-layout]";
 
@@ -68,12 +69,12 @@ export default function AppLayout() {
     onPendingSearchInputHandled: () => {},
     onExitExploreSearch: () => {},
     onPrefillExploreSearch: (query) => {
-      const value = encodeURIComponent(query ?? "");
-      navigate(value ? `/explore?q=${value}` : "/explore");
+      const normalizedQuery = String(query ?? "").trim();
+      navigate(normalizedQuery ? buildSearchResultsPath(normalizedQuery) : "/explore");
     },
     onSubmitGlobalSearch: (query) => {
-      const value = encodeURIComponent(query ?? "");
-      navigate(value ? `/explore?q=${value}` : "/explore");
+      const normalizedQuery = String(query ?? "").trim();
+      navigate(normalizedQuery ? buildSearchResultsPath(normalizedQuery) : "/explore");
     },
   };
 

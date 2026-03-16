@@ -15,6 +15,13 @@ import {
   openProfileFromHome,
 } from "../Home.navigation";
 
+const HOME_VIEWPORT_DEBUG_PREFIX = "[viewport-debug][home]";
+
+function logHomeViewportDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log(`${HOME_VIEWPORT_DEBUG_PREFIX} ${step}`, payload);
+}
+
 export default function useHomeNavigationState({
   initialScrollTop,
   selectedPostId,
@@ -42,15 +49,23 @@ export default function useHomeNavigationState({
     }),
   });
 
-
-  usePersistOnUnmount({ didRememberRef, persist: rememberHomeState });
+  usePersistOnUnmount({
+    didRememberRef,
+    persist: () => {
+      const snapshot = rememberHomeState();
+      logHomeViewportDebug("persist-on-unmount", { snapshot });
+      return snapshot;
+    },
+  });
 
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
 
   const handleProfileOpen = useCallback(
     (profile, navigationState = {}) => {
+      const snapshot = rememberHomeState();
+      logHomeViewportDebug("open-profile", { profileHandle: profile?.handle ?? null, snapshot });
       openProfileFromHome({
-        rememberState: rememberHomeState,
+        rememberState: () => snapshot,
         onOpenProfile,
         profile,
         navigationState,
