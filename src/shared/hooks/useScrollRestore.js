@@ -48,7 +48,7 @@ export function useScrollRestore({
     }
 
     return () => node.removeEventListener("scroll", handleScroll);
-  }, [isDetailOpen, scrollContainerRef]);
+  }, [initialScrollTop, isDetailOpen, restoreKey, scrollContainerRef]);
 
   useLayoutEffect(() => {
     if (isDetailOpen) {
