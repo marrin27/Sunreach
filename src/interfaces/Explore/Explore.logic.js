@@ -5,6 +5,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useNavigate } from "react-router-dom";
 
 import { LIMITS } from "../../shared/config/constants";
 import useRememberState from "../../shared/hooks/useRememberState";
@@ -12,8 +13,16 @@ import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useQueryHydration from "../../shared/hooks/useQueryHydration";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import { searchSuggestionProfiles, searchSuggestionQuickActions } from "./SearchSuggestions.data";
+import { buildExploreTabPath } from "../../app/router/routeHelpers";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
+
+const EXPLORE_DEBUG_PREFIX = "[explore-debug][tabs]";
+
+function logExploreDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log(`${EXPLORE_DEBUG_PREFIX} ${step}`, payload);
+}
 
 const buildSearchSegments = (value = "") =>
   value
@@ -38,6 +47,7 @@ export default function useExploreController({
   onExitExploreSearch,
   scrollContainerRef,
 }) {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState(initialActiveTab);
   const [isSearchActive, setSearchActive] = useState(false);
   const [searchInputValue, setSearchInputValue] = useState("");
@@ -62,11 +72,13 @@ export default function useExploreController({
   });
 
   useEffect(() => {
+    logExploreDebug("hydrateTab:effect", { initialActiveTab, entityId: activeSection || "explore" });
     hydrateOncePerEntity(() => {
       setActiveTab(initialActiveTab);
       latestStateRef.current.activeTab = initialActiveTab;
+      logExploreDebug("hydrateTab:applied", { appliedTab: initialActiveTab });
     });
-  }, [hydrateOncePerEntity, initialActiveTab]);
+  }, [activeSection, hydrateOncePerEntity, initialActiveTab]);
 
   useEffect(() => {
     latestStateRef.current.activeTab = activeTab;
@@ -219,8 +231,11 @@ export default function useExploreController({
     (tabId) => {
       setActiveTab(tabId);
       rememberExploreState({ activeTab: tabId });
+      const targetPath = buildExploreTabPath(tabId);
+      logExploreDebug("handleTabRouteChange:navigate", { tabId, targetPath });
+      navigate(targetPath);
     },
-    [rememberExploreState]
+    [navigate, rememberExploreState]
   );
 
   const handleCloseSearch = useCallback(() => {

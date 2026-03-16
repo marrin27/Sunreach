@@ -13,6 +13,8 @@ import { getProfileByHandle } from "../../shared/data/profiles";
 import { ProfileAsideRail, ProfileHeader, ProfileTimeline } from "./parts";
 import ProfileEditorModal from "./parts/ProfileEditorModal";
 import useProfileController from "./logic/useProfileController";
+import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
+import { resolveViewStateScopeInitials } from "../../shared/contexts/viewStateScope.helpers";
 
 export default function ProfilePage({
   showProfileBackButton = false,
@@ -22,12 +24,19 @@ export default function ProfilePage({
   initialActiveTab = "posts",
   onRememberState,
 }) {
-  const controller = useProfileController({
-    profileHandle,
-    fallbackProfile,
+  const viewStateScope = useViewStateScope();
+  const scopedInitials = resolveViewStateScopeInitials(viewStateScope, {
     initialScrollTop,
     initialActiveTab,
     onRememberState,
+  });
+
+  const controller = useProfileController({
+    profileHandle,
+    fallbackProfile,
+    initialScrollTop: scopedInitials.initialScrollTop,
+    initialActiveTab: scopedInitials.initialActiveTab,
+    onRememberState: scopedInitials.onRememberState,
   });
 
   const { refs, activeTab, rememberProfileState, derivedData, detailActions, navigation, handlers } =

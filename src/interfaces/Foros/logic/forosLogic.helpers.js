@@ -30,3 +30,9 @@ export const EMPTY_FORUM_DRAFT = {
   bannerPreview: null,
   bannerCrop: null,
 };
+
+
+export const normalizeForumDetailTab = (tabId) =>
+  tabId === "opiniones" || tabId === "noticias" || tabId === "comunicaciones" || tabId === "miembros"
+    ? tabId
+    : "opiniones";

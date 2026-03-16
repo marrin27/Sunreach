@@ -4,10 +4,16 @@ export function getPathForSection(sectionLabel) {
   return ROUTE_LABEL_TO_PATH[sectionLabel] ?? ROUTE_DESTINATION_TO_PATH[sectionLabel] ?? ROUTE_PATHS.home;
 }
 
-export function buildProfilePath(handle, tab) {
+export function buildProfilePath(handle) {
   if (!handle) return ROUTE_PATHS.home;
   const clean = String(handle).replace(/^@+/, "");
   return ROUTE_PATHS.profile(`@${clean}`);
+}
+
+export function buildProfileTabPath(handle, tabId) {
+  if (!handle) return ROUTE_PATHS.home;
+  const clean = String(handle).replace(/^@+/, "");
+  return tabId ? ROUTE_PATHS.profileTab(`@${clean}`, tabId) : ROUTE_PATHS.profile(`@${clean}`);
 }
 
 export function buildPostPath(postId) {
@@ -184,13 +190,17 @@ export function buildHistorialTabPath(tabId) {
   return tabId ? ROUTE_PATHS.historyTab(tabId) : ROUTE_PATHS.history;
 }
 
+export function buildExploreTabPath(tabId) {
+  return tabId ? ROUTE_PATHS.exploreTab(tabId) : ROUTE_PATHS.explore;
+}
+
 export function buildForosTabPath(tabId) {
   return tabId ? ROUTE_PATHS.forumsTab(tabId) : ROUTE_PATHS.forums;
 }
 
-export function buildForumPath(forumId, tabId = "inicio") {
+export function buildForumPath(forumId, tabId = null) {
   if (!forumId) return ROUTE_PATHS.forums;
-  return ROUTE_PATHS.forumDetail(tabId, forumId);
+  return tabId ? ROUTE_PATHS.forumDetailTab(forumId, tabId) : ROUTE_PATHS.forumDetail(forumId);
 }
 
 export function buildListPath(listId) {
