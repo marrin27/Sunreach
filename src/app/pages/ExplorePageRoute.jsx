@@ -43,6 +43,7 @@ export default function ExplorePageRoute() {
       value={{
         routeKey: `explore:${resolvedTab ?? "para-ti"}`,
         ...resolvedMemory,
+        initialScrollTop: resolvedMemory.scrollTop ?? 0,
         initialActiveTab: resolvedTab,
         onRememberState: remember,
       }}
