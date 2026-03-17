@@ -4,7 +4,10 @@ import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeCont
 import usePageMemory from "../state/usePageMemory";
 import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.helpers";
 
-function logForosRouteDebug() {}
+function logForosRouteDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log("[viewport-debug][foros-route] " + step, payload);
+}
 
 export default function ForumsPageRoute() {
   const { tab, forumId, forumTab } = useParams();

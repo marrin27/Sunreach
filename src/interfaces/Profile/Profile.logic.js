@@ -4,6 +4,11 @@ import { CURRENT_PROFILE_HANDLE, getProfileByHandle } from "../../shared/data/pr
 import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 
+function logProfileDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log("[viewport-debug][profile] " + step, payload);
+}
+
 export default function useProfileController({
   normalizedHandle,
   profile,

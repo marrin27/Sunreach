@@ -7,7 +7,10 @@ import { useUiStore } from "../state/uiStore";
 import useNavigateTo from "../navigation/useNavigateTo";
 import { buildSearchResultsPath } from "../router/routeHelpers";
 
-function logAppLayoutFeedDebug() {}
+function logAppLayoutFeedDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log("[viewport-debug][app-layout] " + step, payload);
+}
 
 function resolveEntity(payload = {}) {
   const entityType = payload.entityType ?? payload.type;

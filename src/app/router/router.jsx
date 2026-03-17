@@ -35,7 +35,7 @@ function AppRouteTree() {
             <Route path={ROUTE_PATHS.explore} element={<ExplorePageRoute />} />
             <Route path={ROUTE_PATHS.exploreTab()} element={<ExplorePageRoute />} />
             <Route path={ROUTE_PATHS.trend()} element={<TrendPageRoute />} />
-            <Route path={ROUTE_PATHS.search()} element={<SearchPageRoute />} />
+            <Route path={ROUTE_PATHS.search} element={<SearchPageRoute />} />
             <Route path={ROUTE_PATHS.following} element={<FollowingPageRoute />} />
             <Route path={ROUTE_PATHS.notifications} element={<NotificationsPageRoute />} />
             <Route path={ROUTE_PATHS.notificationsTab()} element={<NotificationsPageRoute />} />

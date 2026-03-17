@@ -16,6 +16,7 @@ export default function useForosForumActions({
   setSubmittedSearchQuery,
   onForumRouteChange,
   onTabRouteChange,
+  onSearchRouteChange,
 }) {
   const handleOpenForumDetail = useCallback(
     (forumId) => {
@@ -109,9 +110,15 @@ export default function useForosForumActions({
   const handleSearchSubmit = useCallback(
     (event, searchValue) => {
       event.preventDefault();
-      setSubmittedSearchQuery(searchValue.trim());
+      const normalizedQuery = searchValue.trim();
+      setSubmittedSearchQuery(normalizedQuery);
+      if (!normalizedQuery) {
+        return;
+      }
+
+      onSearchRouteChange?.(normalizedQuery);
     },
-    [setSubmittedSearchQuery]
+    [onSearchRouteChange, setSubmittedSearchQuery]
   );
 
   const buildLimitMessage = useCallback(
