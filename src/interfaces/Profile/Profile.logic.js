@@ -4,6 +4,8 @@ import { CURRENT_PROFILE_HANDLE, getProfileByHandle } from "../../shared/data/pr
 import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 
+function logProfileDebug() {}
+
 export default function useProfileController({
   normalizedHandle,
   profile,
@@ -84,9 +86,17 @@ export default function useProfileController({
       return;
     }
 
+    const searchQuery = `\\from:${profileHandle}`;
     const snapshot = rememberProfileState();
     didRememberRef.current = true;
-    onPrefillExploreSearch?.(`\\from: ${profileHandle}`, {
+
+    logProfileDebug("header-search", {
+      normalizedHandle,
+      profileHandle,
+      searchQuery,
+    });
+
+    onPrefillExploreSearch?.(searchQuery, {
       originView: `profile:${normalizedHandle}`,
       originSection: "Perfil",
       stateSnapshot: snapshot,
