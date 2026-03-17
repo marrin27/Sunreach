@@ -151,7 +151,7 @@ export default function useProfileTimelineLogic({
   );
 
   const handleSelectOpinion = useCallback(
-    (opinion) => {
+    (opinion, options = {}) => {
       if (!opinion?.id) {
         return;
       }
@@ -160,7 +160,10 @@ export default function useProfileTimelineLogic({
       openFeedDetail?.({
         entityType: "opinion",
         entity: opinion,
-        options: { routeContext: buildProfileRouteContext(opinion) },
+        options: {
+          ...options,
+          routeContext: buildProfileRouteContext(opinion),
+        },
       });
       openOpinionDetail(opinion.id);
     },

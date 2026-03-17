@@ -24,9 +24,13 @@ import useForosPostActions from "./useForosPostActions";
 import {
   buildForosTabPath,
   buildForumPath,
+  buildForumsSearchPath,
 } from "../../../app/router/routeHelpers";
 
-function logForosDebug() {}
+function logForosDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log("[viewport-debug][foros] " + step, payload);
+}
 
 export function useForosController({
   onRememberState,
@@ -301,6 +305,21 @@ export function useForosController({
     [activeForumId, navigate]
   );
 
+  const handleSearchRouteChange = useCallback((query) => {
+    const targetPath = buildForumsSearchPath(query, {
+      queryParams: {
+        source: "foros",
+      },
+    });
+
+    logForosDebug("search:submit", {
+      query,
+      targetPath,
+    });
+
+    navigate(targetPath);
+  }, [navigate]);
+
 
   const {
     handleOpenForumDetail,
@@ -324,6 +343,7 @@ export function useForosController({
     setSubmittedSearchQuery,
     onForumRouteChange: handleForumRouteChange,
     onTabRouteChange: handleTabRouteChange,
+    onSearchRouteChange: handleSearchRouteChange,
   });
 
   const handleSelectTab = useCallback((tabId) => onSelectTab(tabId, activeTab), [activeTab, onSelectTab]);

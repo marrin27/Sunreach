@@ -28,63 +28,6 @@ export function buildNewsPath(newsId) {
   return ROUTE_PATHS.newsDetail(newsId);
 }
 
-function safeDecodeURIComponent(value = "") {
-  if (value == null) return "";
-  if (typeof value === "object") return "";
-
-  try {
-    return decodeURIComponent(String(value));
-  } catch {
-    return String(value);
-  }
-}
-
-function encodeSearchRouteSegment(value = "") {
-  const decoded = safeDecodeURIComponent(value).trim();
-  if (!decoded) return "";
-
-  return decoded
-    .replace(/~/g, "~~")
-    .replace(/-/g, "~d")
-    .replace(/\//g, "~s")
-    .replace(/\s+/g, "-");
-}
-
-export function decodeSearchRouteSegment(value = "") {
-  const raw = String(value ?? "");
-  if (!raw) return "";
-
-  let cursor = 0;
-  let decoded = "";
-
-  while (cursor < raw.length) {
-    const char = raw[cursor];
-    const nextChar = raw[cursor + 1] ?? "";
-
-    if (char === "~" && nextChar === "~") {
-      decoded += "~";
-      cursor += 2;
-      continue;
-    }
-
-    if (char === "~" && nextChar === "d") {
-      decoded += "-";
-      cursor += 2;
-      continue;
-    }
-
-    if (char === "~" && nextChar === "s") {
-      decoded += "/";
-      cursor += 2;
-      continue;
-    }
-
-    decoded += char === "-" ? " " : char;
-    cursor += 1;
-  }
-
-  return safeDecodeURIComponent(decoded).trim();
-}
 
 function normalizeMediaType(value) {
   return String(value).toLowerCase() === "video" ? "video" : "photo";
@@ -103,12 +46,14 @@ function decodeRouteLikeValue(value) {
 
 function collapseToRouteSegment(value) {
   const decodedValue = decodeRouteLikeValue(value)
-    .replace(/\s+/g, "-")
-    .replace(/\//g, "-")
-    .replace(/-+/g, "-")
-    .replace(/^-|-$/g, "");
+    .replace(/\//g, " ")
+    .trim();
 
-  return decodedValue || null;
+  if (!decodedValue) {
+    return null;
+  }
+
+  return encodeURIComponent(decodedValue).replace(/%40/g, "@");
 }
 
 function normalizeScopedSegment(value) {
@@ -267,8 +212,29 @@ export function buildHistorialTabPath(tabId) {
 }
 
 export function buildSearchResultsPath(searchId, options = {}) {
-  const normalizedSearchSegment = encodeSearchRouteSegment(searchId);
-  const basePath = normalizedSearchSegment ? ROUTE_PATHS.search(normalizedSearchSegment) : ROUTE_PATHS.search("");
+  const basePath = ROUTE_PATHS.search;
+
+  const params = new URLSearchParams();
+  const normalizedQuery = String(searchId ?? "").trim();
+  if (normalizedQuery) {
+    params.set("q", normalizedQuery);
+  }
+
+  const queryParams = options?.queryParams;
+  if (queryParams && typeof queryParams === "object") {
+    Object.entries(queryParams).forEach(([key, value]) => {
+      if (value == null || value === "") return;
+      params.set(String(key), String(value));
+    });
+  }
+
+  const queryString = params.toString();
+  return queryString ? `${basePath}?${queryString}` : basePath;
+}
+
+
+export function buildForumsSearchPath(searchId, options = {}) {
+  const basePath = ROUTE_PATHS.forumsSearch;
 
   const params = new URLSearchParams();
   const normalizedQuery = String(searchId ?? "").trim();
