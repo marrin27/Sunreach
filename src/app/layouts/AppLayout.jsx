@@ -17,10 +17,6 @@ function isMediaPath(path = "") {
   return path.includes("/video/") || path.includes("/photo/");
 }
 
-function isMediaPath(path = "") {
-  return path.includes("/video/") || path.includes("/photo/") || path.includes("media=");
-}
-
 function resolveEntity(payload = {}) {
   const entityType = payload.entityType ?? payload.type;
   const entity = payload.entity ?? {};
