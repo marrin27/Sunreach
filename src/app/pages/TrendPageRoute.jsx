@@ -3,6 +3,13 @@ import TrendDetailPage from "../../interfaces/Explore/TrendDetail";
 import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeContext";
 import usePageMemory from "../state/usePageMemory";
 
+const TREND_ROUTE_DEBUG_PREFIX = "[viewport-debug][trend-route]";
+
+function logTrendRouteDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log(`${TREND_ROUTE_DEBUG_PREFIX} ${step}`, payload);
+}
+
 export default function TrendPageRoute() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -10,12 +17,17 @@ export default function TrendPageRoute() {
   const { memory, remember } = usePageMemory(`trend:${trendId}`, {});
 
   const handleCloseTrend = () => {
+    const restoreSnapshot = location.state?.exploreSnapshot ?? null;
+    logTrendRouteDebug("close-trend", { trendId, restoreSnapshot, routeState: location.state ?? null });
+
     navigate("/explore", {
       state: {
-        restoreSnapshot: location.state?.exploreSnapshot ?? null,
+        restoreSnapshot,
       },
     });
   };
+
+  logTrendRouteDebug("render", { trendId, routeState: location.state ?? null, memory });
 
   return (
     <ViewStateScopeProvider value={{ routeKey: `trend:${trendId}`, ...memory, onRememberState: remember }}>
