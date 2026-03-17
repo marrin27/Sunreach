@@ -294,7 +294,6 @@ export default function useFeedRouteBridge({
     restoreCapturedScroll,
     activeRouteEntityType,
     routeReturnTo,
-    selectedEntityType,
     selectedPostId,
   ]);
 
