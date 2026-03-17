@@ -11,6 +11,13 @@ function logTrendRouteDebug(step, payload) {
   console.log(`${TREND_ROUTE_DEBUG_PREFIX} ${step}`, payload);
 }
 
+const TREND_ROUTE_DEBUG_PREFIX = "[viewport-debug][trend-route]";
+
+function logTrendRouteDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log(`${TREND_ROUTE_DEBUG_PREFIX} ${step}`, payload);
+}
+
 export default function TrendPageRoute() {
   const navigate = useNavigate();
   const location = useLocation();

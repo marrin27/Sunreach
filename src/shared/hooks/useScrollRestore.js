@@ -95,7 +95,7 @@ export function useScrollRestore({
     logScrollRestoreDebug("restore:applied", { restoreKey: restoreKey ?? null, appliedScrollTop: latestScrollTopRef.current });
 
     return undefined;
-  }, [isDetailOpen, scrollContainerRef]);
+  }, [isDetailOpen, scrollContainerRef, restoreKey]);
 
   const rememberState = useCallback((overrides = {}, onRememberState) => {
     const node = scrollContainerRef.current;
