@@ -1,11 +1,11 @@
 import { useMemo, useState } from "react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import SearchResultsView from "../../interfaces/Explore/SearchResults";
 import { ExploreSearchProvider } from "../../shared/contexts/ExploreSearchContext";
 import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeContext";
 import usePageMemory from "../state/usePageMemory";
 import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.helpers";
-import { buildSearchResultsPath, decodeSearchRouteSegment } from "../router/routeHelpers";
+import { buildSearchResultsPath } from "../router/routeHelpers";
 
 const SEARCH_ROUTE_DEBUG_PREFIX = "[viewport-debug][search-route]";
 
@@ -14,21 +14,20 @@ function logSearchRouteDebug(step, payload) {
   console.log(`${SEARCH_ROUTE_DEBUG_PREFIX} ${step}`, payload);
 }
 
-function normalizeSearchRouteValue(routeSegment = "", searchParams = "") {
+function normalizeSearchRouteValue(searchParams = "") {
   const params = new URLSearchParams(searchParams);
   const queryParamValue = params.get("q");
   if (queryParamValue && queryParamValue.trim()) {
     return queryParamValue.trim();
   }
 
-  return decodeSearchRouteSegment(routeSegment);
+  return "";
 }
 
 export default function SearchPageRoute() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { searchId } = useParams();
-  const decodedSearchId = normalizeSearchRouteValue(searchId, location.search ?? "");
+  const decodedSearchId = normalizeSearchRouteValue(location.search ?? "");
   const normalizedSearchId = decodedSearchId || "resultados";
   const pageKey = `search:${normalizedSearchId}`;
   const { memory, remember } = usePageMemory(pageKey, {});

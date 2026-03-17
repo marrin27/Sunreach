@@ -13,6 +13,11 @@ import useNotificacionesDetailActions from "./useNotificacionesDetailActions";
 import useNotificacionesNavigation from "./useNotificacionesNavigation";
 import { buildNotificacionesTabPath } from "../../../app/router/routeHelpers";
 
+function logNotificationsControllerDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log("[viewport-debug][notifications-controller] " + step, payload);
+}
+
 export default function useNotificacionesController() {
   const navigate = useNavigate();
   const { onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } =
@@ -57,7 +62,9 @@ export default function useNotificacionesController() {
     };
   }, [routeFeedSelection]);
   const handleTabRouteChange = (tabId) => {
-    navigate(buildNotificacionesTabPath(tabId));
+    const targetPath = buildNotificacionesTabPath(tabId);
+    logNotificationsControllerDebug("tab-route-change", { tabId, targetPath });
+    navigate(targetPath);
   };
 
   const { rememberState, didRememberRef } = useScrollRestore({
@@ -128,6 +135,15 @@ export default function useNotificacionesController() {
     onSubmitGlobalSearch,
     onOpenProfile,
   });
+
+  useEffect(() => {
+    logNotificationsControllerDebug("selection-state", {
+      routeIdentity,
+      routeFeedSelection,
+      selectedFeedSelection,
+      hasSelectedPost: Boolean(selectedPost),
+    });
+  }, [routeFeedSelection, routeIdentity, selectedFeedSelection, selectedPost]);
 
   return {
     refs: { scrollContainerRef, contentRegionRef, asideRef },
