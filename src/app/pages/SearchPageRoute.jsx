@@ -14,11 +14,24 @@ function logSearchRouteDebug(step, payload) {
   console.log(`${SEARCH_ROUTE_DEBUG_PREFIX} ${step}`, payload);
 }
 
+function normalizeSearchRouteValue(value = "") {
+  const rawValue = String(value ?? "");
+  const decodedValue = (() => {
+    try {
+      return decodeURIComponent(rawValue);
+    } catch {
+      return rawValue;
+    }
+  })();
+
+  return decodedValue.replace(/-/g, " ").trim();
+}
+
 export default function SearchPageRoute() {
   const navigate = useNavigate();
   const location = useLocation();
   const { searchId } = useParams();
-  const decodedSearchId = decodeURIComponent(searchId ?? "").trim();
+  const decodedSearchId = normalizeSearchRouteValue(searchId);
   const normalizedSearchId = decodedSearchId || "resultados";
   const pageKey = `search:${normalizedSearchId}`;
   const { memory, remember } = usePageMemory(pageKey, {});

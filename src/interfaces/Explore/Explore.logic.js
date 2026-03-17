@@ -13,7 +13,7 @@ import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useQueryHydration from "../../shared/hooks/useQueryHydration";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import { searchSuggestionProfiles, searchSuggestionQuickActions } from "./SearchSuggestions.data";
-import { buildExploreTabPath } from "../../app/router/routeHelpers";
+import { buildExploreTabPath, buildSearchResultsPath } from "../../app/router/routeHelpers";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
@@ -137,11 +137,14 @@ export default function useExploreController({
       rememberExploreState();
       const effectiveValue = query ?? searchInputValue;
       const normalizedQuery = effectiveValue.trim();
-      setSearchInputValue(effectiveValue);
-      setSubmittedQuery(normalizedQuery);
-      setSearchActive(true);
+      if (!normalizedQuery) {
+        navigate("/explore");
+        return;
+      }
+
+      navigate(buildSearchResultsPath(normalizedQuery));
     },
-    [rememberExploreState, searchInputValue]
+    [navigate, rememberExploreState, searchInputValue]
   );
 
   const handleSearchSubmit = useCallback(
@@ -159,11 +162,13 @@ export default function useExploreController({
 
     rememberExploreState();
     const normalizedQuery = pendingSearchQuery.trim();
-    setSearchInputValue(pendingSearchQuery);
-    setSubmittedQuery(normalizedQuery);
-    setSearchActive(true);
+    if (normalizedQuery) {
+      navigate(buildSearchResultsPath(normalizedQuery));
+    } else {
+      navigate("/explore");
+    }
     onPendingSearchHandled?.();
-  }, [pendingSearchQuery, rememberExploreState, onPendingSearchHandled]);
+  }, [navigate, onPendingSearchHandled, pendingSearchQuery, rememberExploreState]);
 
   useEffect(() => {
     if (pendingSearchInput == null) {
