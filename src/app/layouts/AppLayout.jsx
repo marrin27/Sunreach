@@ -63,13 +63,29 @@ export default function AppLayout() {
     onPendingSearchHandled: () => {},
     onPendingSearchInputHandled: () => {},
     onExitExploreSearch: () => {},
-    onPrefillExploreSearch: (query) => {
+    onPrefillExploreSearch: (query, options = {}) => {
       const normalizedQuery = String(query ?? "").trim();
-      navigate(normalizedQuery ? buildSearchResultsPath(normalizedQuery) : "/explore");
+      navigate(
+        normalizedQuery
+          ? buildSearchResultsPath(normalizedQuery, {
+              queryParams: {
+                source: options?.originView ?? activeSection?.toLowerCase?.() ?? "app",
+              },
+            })
+          : "/explore"
+      );
     },
-    onSubmitGlobalSearch: (query) => {
+    onSubmitGlobalSearch: (query, options = {}) => {
       const normalizedQuery = String(query ?? "").trim();
-      navigate(normalizedQuery ? buildSearchResultsPath(normalizedQuery) : "/explore");
+      navigate(
+        normalizedQuery
+          ? buildSearchResultsPath(normalizedQuery, {
+              queryParams: {
+                source: options?.originView ?? activeSection?.toLowerCase?.() ?? "app",
+              },
+            })
+          : "/explore"
+      );
     },
   };
 
