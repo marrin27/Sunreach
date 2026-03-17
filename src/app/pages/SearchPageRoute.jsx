@@ -1,11 +1,11 @@
 import { useMemo, useState } from "react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import SearchResultsView from "../../interfaces/Explore/SearchResults";
 import { ExploreSearchProvider } from "../../shared/contexts/ExploreSearchContext";
 import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeContext";
 import usePageMemory from "../state/usePageMemory";
 import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.helpers";
-import { buildSearchResultsPath, decodeSearchRouteSegment } from "../router/routeHelpers";
+import { buildForumsSearchPath, buildSearchResultsPath } from "../router/routeHelpers";
 
 const SEARCH_ROUTE_DEBUG_PREFIX = "[viewport-debug][search-route]";
 
@@ -14,23 +14,24 @@ function logSearchRouteDebug(step, payload) {
   console.log(`${SEARCH_ROUTE_DEBUG_PREFIX} ${step}`, payload);
 }
 
-function normalizeSearchRouteValue(routeSegment = "", searchParams = "") {
+function normalizeSearchRouteValue(searchParams = "") {
   const params = new URLSearchParams(searchParams);
   const queryParamValue = params.get("q");
   if (queryParamValue && queryParamValue.trim()) {
     return queryParamValue.trim();
   }
 
-  return decodeSearchRouteSegment(routeSegment);
+  return "";
 }
 
-export default function SearchPageRoute() {
+export default function SearchPageRoute({ scope = "explore" }) {
   const navigate = useNavigate();
   const location = useLocation();
-  const { searchId } = useParams();
-  const decodedSearchId = normalizeSearchRouteValue(searchId, location.search ?? "");
+  const decodedSearchId = normalizeSearchRouteValue(location.search ?? "");
   const normalizedSearchId = decodedSearchId || "resultados";
-  const pageKey = `search:${normalizedSearchId}`;
+  const isForumsScope = scope === "forums";
+  const buildSearchPath = isForumsScope ? buildForumsSearchPath : buildSearchResultsPath;
+  const pageKey = `${scope}:search:${normalizedSearchId}`;
   const { memory, remember } = usePageMemory(pageKey, {});
 
   const [searchValue, setSearchValue] = useState(memory.initialSearchQuery ?? decodedSearchId);
@@ -44,14 +45,14 @@ export default function SearchPageRoute() {
   const handleSubmitSearch = () => {
     const normalizedQuery = String(searchValue ?? "").trim();
     if (!normalizedQuery) {
-      navigate("/explore");
+      navigate(isForumsScope ? "/forums" : "/explore");
       return;
     }
 
     setSubmittedQuery(normalizedQuery);
     const existingParams = new URLSearchParams(location.search ?? "");
     existingParams.delete("q");
-    const targetPath = buildSearchResultsPath(normalizedQuery, {
+    const targetPath = buildSearchPath(normalizedQuery, {
       queryParams: Object.fromEntries(existingParams.entries()),
     });
     logSearchRouteDebug("submit-search", {
@@ -66,12 +67,13 @@ export default function SearchPageRoute() {
     const restoreSnapshot = location.state?.exploreSnapshot ?? null;
     logSearchRouteDebug("close-search", {
       searchId: normalizedSearchId,
+      scope,
       restoreSnapshot,
       queryParams: location.search ?? "",
       routeState: location.state ?? null,
     });
 
-    navigate("/explore", {
+    navigate(isForumsScope ? "/forums" : "/explore", {
       state: {
         restoreSnapshot,
       },
@@ -80,6 +82,7 @@ export default function SearchPageRoute() {
 
   logSearchRouteDebug("render", {
     searchId: normalizedSearchId,
+    scope,
     queryParams: location.search ?? "",
     routeState: location.state ?? null,
     memory,

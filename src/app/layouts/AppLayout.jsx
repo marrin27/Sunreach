@@ -1,4 +1,5 @@
 import { Outlet, useLocation } from "react-router-dom";
+import { useState } from "react";
 import { AppShellProvider } from "../../shared/contexts/AppShellContext";
 import { FeedInteractionProvider } from "../../shared/contexts/FeedInteractionContext";
 import { CURRENT_PROFILE_HANDLE, getProfileByHandle } from "../../shared/data/profiles";
@@ -7,7 +8,10 @@ import { useUiStore } from "../state/uiStore";
 import useNavigateTo from "../navigation/useNavigateTo";
 import { buildSearchResultsPath } from "../router/routeHelpers";
 
-function logAppLayoutFeedDebug() {}
+function logAppLayoutFeedDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log("[viewport-debug][app-layout] " + step, payload);
+}
 
 function resolveEntity(payload = {}) {
   const entityType = payload.entityType ?? payload.type;
@@ -21,6 +25,8 @@ export default function AppLayout() {
   const { setIsAuthenticated } = useUiStore();
   const { openComposer } = useComposer();
   const { navigate, goToSection, goToProfile, openEntity } = useNavigateTo();
+  const [pendingSearchQuery, setPendingSearchQuery] = useState(null);
+  const [pendingSearchInput, setPendingSearchInput] = useState(null);
 
   const activeSection = (() => {
     const pathname = location.pathname;
@@ -58,25 +64,20 @@ export default function AppLayout() {
     isProfileNavActive: activeSection === "Perfil",
     onOpenTrend: (trendId) => navigate(`/explore/trend/${trendId}`),
     onCloseTrend: () => navigate("/explore"),
-    pendingSearchQuery: null,
-    pendingSearchInput: null,
-    onPendingSearchHandled: () => {},
-    onPendingSearchInputHandled: () => {},
+    pendingSearchQuery,
+    pendingSearchInput,
+    onPendingSearchHandled: () => setPendingSearchQuery(null),
+    onPendingSearchInputHandled: () => setPendingSearchInput(null),
     onExitExploreSearch: () => {},
-    onPrefillExploreSearch: (query, options = {}) => {
+    onPrefillExploreSearch: (query) => {
       const normalizedQuery = String(query ?? "").trim();
-      navigate(
-        normalizedQuery
-          ? buildSearchResultsPath(normalizedQuery, {
-              queryParams: {
-                source: options?.originView ?? activeSection?.toLowerCase?.() ?? "app",
-              },
-            })
-          : "/explore"
-      );
+      setPendingSearchInput(normalizedQuery || null);
+      navigate("/explore");
     },
     onSubmitGlobalSearch: (query, options = {}) => {
       const normalizedQuery = String(query ?? "").trim();
+      setPendingSearchInput(null);
+      setPendingSearchQuery(normalizedQuery || null);
       navigate(
         normalizedQuery
           ? buildSearchResultsPath(normalizedQuery, {
