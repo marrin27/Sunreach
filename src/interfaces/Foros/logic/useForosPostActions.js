@@ -124,21 +124,38 @@ export default function useForosPostActions({
   }, [closeOpinionDetail, rememberForosState]);
 
   const handleSelectNews = useCallback(
-    (newsItem) => {
+    (newsItem, options = {}) => {
       if (!newsItem) {
         return;
       }
 
-      logForosFeedDebug("news-group:select", {
-        newsItemId: newsItem.id,
+      const previewPost = newsItem.posts?.[0] ?? newsItem;
+      if (!previewPost?.id) {
+        return;
+      }
+
+      const routeContext = buildForumRouteContext(previewPost);
+      logForosFeedDebug("news:select", {
+        newsItemId: newsItem.id ?? null,
+        postId: previewPost.id,
         activeForumId: activeForum?.id ?? null,
+        routeContext,
+        options,
       });
 
-      setSelectedNewsId(newsItem.id);
+      openFeedDetail?.({
+        entityType: "news",
+        entity: previewPost,
+        options: {
+          ...options,
+          ...(routeContext ? { routeContext } : {}),
+        },
+      });
       setSelectedOpinionId(null);
-      rememberForosState({ selectedPostId: null, selectedNewsId: newsItem.id, selectedOpinionId: null });
+      setSelectedNewsId(null);
+      rememberForosState({ selectedPostId: null, selectedNewsId: null, selectedOpinionId: null });
     },
-    [rememberForosState, setSelectedNewsId, setSelectedOpinionId]
+    [activeForum?.id, buildForumRouteContext, openFeedDetail, rememberForosState, setSelectedNewsId, setSelectedOpinionId]
   );
 
   const handleCloseNewsDetail = useCallback(() => {

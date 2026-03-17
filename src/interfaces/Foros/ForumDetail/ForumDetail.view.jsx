@@ -1,5 +1,5 @@
 import styles from "./ForumDetail.module.css";
-import { FEED_ITEM_TYPE, FeedItemList, OpinionDetailPanel, PostDetailPanel } from "../../../components/feeds";
+import { FEED_ITEM_TYPE, FeedItemList, OpinionDetailPanel } from "../../../components/feeds";
 import { FORUM_DETAIL_TABS } from "./ForumDetail.data";
 import { reportForumContent } from "../data";
 import { formatNumber } from "../../../shared/utils/date";
@@ -13,8 +13,6 @@ import {
   ForumDetailInfoPanel,
   ForumDetailItemPanel,
   ForumDetailMembersPanel,
-  ForumDetailNewsList,
-  ForumDetailOpinionList,
   ForumDetailTabs,
 } from "./parts";
 import { useForumDetailController } from "./ForumDetail.logic";
@@ -51,22 +49,18 @@ export default function ForumDetailView({
   const {
     activeTab,
     handleTabChange,
-    setSelectedNewsPostId,
-    setSelectedOpinionItemId,
     setSelectedCommunicationItemId,
     notificationsEnabled,
     setNotificationsEnabled,
-    selectedOpinionItem,
     selectedCommunicationItem,
     selectedOpinion,
-    selectedNews,
-    selectedNewsPost,
     isCurrentUserMember,
     currentMemberRole,
     canModerateForum,
     memberSections,
     forumMenuItems,
     getMemberMenuItems,
+    newsPosts,
   } = useForumDetailController({
     forum,
     initialActiveTab,
@@ -99,72 +93,7 @@ export default function ForumDetailView({
     );
   }
 
-  if (selectedNewsPost && selectedNews) {
-    return (
-      <PostProfileProvider onOpenProfile={resolvedOpenProfile}>
-        <PostDetailPanel
-          title={selectedNews.title}
-          post={selectedNewsPost}
-          onBack={() => setSelectedNewsPostId(null)}
-          visibilityRootRef={visibilityRootRef}
-        />
-      </PostProfileProvider>
-    );
-  }
 
-  if (selectedNews) {
-    return (
-      <ForumDetailItemPanel
-        title={selectedNews.title}
-        countLabel={`${formatNumber(selectedNews.postCount)} noticias`}
-        ariaLabel={`Noticias agrupadas: ${selectedNews.title}`}
-        backLabel="Volver a noticias"
-        onBack={() => onCloseNewsDetail?.()}
-      >
-        {selectedNews.forumOnly && !isCurrentUserMember ? (
-          <p className={styles.accessNotice}>Solo miembros del foro pueden interactuar.</p>
-        ) : (
-          <FeedItemList
-            type={FEED_ITEM_TYPE.post}
-            items={selectedNews.posts}
-            onSelect={(post) => setSelectedNewsPostId(post.id)}
-            onReportToForum={(post) =>
-              reportForumContent({ forumId: forum.id, contentId: post.id, contentType: "noticia" })
-            }
-            canModerateForumContent={canModerateForum}
-          />
-        )}
-      </ForumDetailItemPanel>
-    );
-  }
-
-  if (selectedOpinionItem) {
-    return (
-      <ForumDetailItemPanel
-        title={selectedOpinionItem.title}
-        countLabel={`${formatNumber(selectedOpinionItem.opinionCount)} opiniones`}
-        ariaLabel={`Opiniones agrupadas: ${selectedOpinionItem.title}`}
-        backLabel="Volver a opiniones"
-        onBack={() => setSelectedOpinionItemId(null)}
-      >
-        {selectedOpinionItem.forumOnly && !isCurrentUserMember ? (
-          <p className={styles.accessNotice}>Solo miembros del foro pueden interactuar.</p>
-        ) : (
-          <OpinionProfileProvider onOpenProfile={resolvedOpenProfile}>
-            <FeedItemList
-              type={FEED_ITEM_TYPE.opinion}
-              items={selectedOpinionItem.opinions}
-              onSelect={onSelectOpinion}
-              onReportToForum={(opinion) =>
-                reportForumContent({ forumId: forum.id, contentId: opinion.id, contentType: "opinion" })
-              }
-              canModerateForumContent={canModerateForum}
-            />
-          </OpinionProfileProvider>
-        )}
-      </ForumDetailItemPanel>
-    );
-  }
 
   if (selectedCommunicationItem) {
     return (
@@ -221,16 +150,26 @@ export default function ForumDetailView({
 
       <div className={styles.detailPanel}>
         {activeTab === "opiniones" ? (
-          <ForumDetailOpinionList
-            items={opinionItems}
-            isCurrentUserMember={isCurrentUserMember}
-            onSelectItem={setSelectedOpinionItemId}
-          />
+          <OpinionProfileProvider onOpenProfile={resolvedOpenProfile}>
+            <FeedItemList
+              type={FEED_ITEM_TYPE.opinion}
+              items={opinionItems.flatMap((item) => item.opinions ?? [])}
+              onSelect={onSelectOpinion}
+              onReportToForum={(opinion) =>
+                reportForumContent({ forumId: forum.id, contentId: opinion.id, contentType: "opinion" })
+              }
+              canModerateForumContent={canModerateForum}
+            />
+          </OpinionProfileProvider>
         ) : activeTab === "noticias" ? (
-          <ForumDetailNewsList
-            items={newsItems}
-            isCurrentUserMember={isCurrentUserMember}
-            onSelectItem={onSelectNews}
+          <FeedItemList
+            type={FEED_ITEM_TYPE.post}
+            items={newsPosts}
+            onSelect={onSelectNews}
+            onReportToForum={(post) =>
+              reportForumContent({ forumId: forum.id, contentId: post.id, contentType: "noticia" })
+            }
+            canModerateForumContent={canModerateForum}
           />
         ) : activeTab === "comunicaciones" ? (
           <ForumDetailCommunicationList

@@ -86,6 +86,11 @@ export function useForumDetailController({
     [newsItems, selectedNewsId]
   );
 
+  const newsPosts = useMemo(
+    () => newsItems.flatMap((item) => item.posts ?? []),
+    [newsItems]
+  );
+
   const selectedNewsPost = useMemo(
     () => selectedNews?.posts?.find((entry) => entry.id === selectedNewsPostId) ?? null,
     [selectedNews, selectedNewsPostId]
@@ -333,6 +338,7 @@ export function useForumDetailController({
     selectedNews,
     selectedNewsId,
     selectedNewsPost,
+    newsPosts,
     selectedNewsPostId,
     selectedOpinion,
     selectedOpinionId,
@@ -355,6 +361,7 @@ export function useForumDetailController({
     selectedOpinion,
     selectedNews,
     selectedNewsPost,
+    newsPosts,
     isCurrentUserMember,
     currentMemberRole,
     canModerateForum,
