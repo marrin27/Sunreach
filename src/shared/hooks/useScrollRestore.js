@@ -37,9 +37,20 @@ export function useScrollRestore({
       const currentScrollTop = node.scrollTop ?? 0;
       latestScrollTopRef.current = currentScrollTop;
       pendingScrollTopRef.current = currentScrollTop;
+      logScrollRestoreDebug("scroll:update", {
+        restoreKey: restoreKey ?? null,
+        currentScrollTop,
+      });
     };
 
     node.addEventListener("scroll", handleScroll, { passive: true });
+    logScrollRestoreDebug("observer:bind", {
+      restoreKey: restoreKey ?? null,
+      isDetailOpen,
+      initialScrollTop,
+      nodeScrollTop: node.scrollTop ?? 0,
+      pendingScrollTop: pendingScrollTopRef.current ?? 0,
+    });
 
     if (!isDetailOpen) {
       const currentScrollTop = node.scrollTop ?? pendingScrollTopRef.current ?? 0;
@@ -67,6 +78,11 @@ export function useScrollRestore({
     if (Math.abs(currentScrollTop - targetScrollTop) <= 1) {
       latestScrollTopRef.current = currentScrollTop;
       didRestoreScrollRef.current = true;
+      logScrollRestoreDebug("restore:skipped-same-position", {
+        restoreKey: restoreKey ?? null,
+        currentScrollTop,
+        targetScrollTop,
+      });
       return undefined;
     }
 
@@ -91,7 +107,13 @@ export function useScrollRestore({
     latestScrollTopRef.current = snapshot.scrollTop;
     pendingScrollTopRef.current = snapshot.scrollTop;
     onRememberState?.(snapshot);
-    logScrollRestoreDebug("remember", { restoreKey: restoreKey ?? null, snapshot });
+    logScrollRestoreDebug("remember", {
+      restoreKey: restoreKey ?? null,
+      snapshot,
+      nodeScrollTop: node?.scrollTop ?? null,
+      latestScrollTop: latestScrollTopRef.current ?? null,
+      pendingScrollTop: pendingScrollTopRef.current ?? null,
+    });
     return snapshot;
   }, [restoreKey, scrollContainerRef]);
 
