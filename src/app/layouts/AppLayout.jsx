@@ -8,7 +8,14 @@ import { useUiStore } from "../state/uiStore";
 import useNavigateTo from "../navigation/useNavigateTo";
 import { buildSearchResultsPath } from "../router/routeHelpers";
 
-function logAppLayoutFeedDebug() {}
+function logAppLayoutFeedDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log("[viewport-debug][app-layout] " + step, payload);
+}
+
+function isMediaPath(path = "") {
+  return path.includes("/video/") || path.includes("/photo/");
+}
 
 function isMediaPath(path = "") {
   return path.includes("/video/") || path.includes("/photo/") || path.includes("media=");
