@@ -44,6 +44,7 @@ function AppRouteTree() {
             <Route path={ROUTE_PATHS.lists} element={<ListsPageRoute />} />
             <Route path={ROUTE_PATHS.listDetail()} element={<ListsPageRoute />} />
             <Route path={ROUTE_PATHS.forums} element={<ForumsPageRoute />} />
+            <Route path={ROUTE_PATHS.forumsSearch} element={<SearchPageRoute scope="forums" />} />
             <Route path={ROUTE_PATHS.forumsTab()} element={<ForumsPageRoute />} />
             <Route path={ROUTE_PATHS.forumDetailTab()} element={<ForumsPageRoute />} />
             <Route path={ROUTE_PATHS.forumDetail()} element={<ForumsPageRoute />} />

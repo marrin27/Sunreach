@@ -5,7 +5,7 @@ import { ExploreSearchProvider } from "../../shared/contexts/ExploreSearchContex
 import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeContext";
 import usePageMemory from "../state/usePageMemory";
 import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.helpers";
-import { buildSearchResultsPath } from "../router/routeHelpers";
+import { buildForumsSearchPath, buildSearchResultsPath } from "../router/routeHelpers";
 
 const SEARCH_ROUTE_DEBUG_PREFIX = "[viewport-debug][search-route]";
 
@@ -24,12 +24,14 @@ function normalizeSearchRouteValue(searchParams = "") {
   return "";
 }
 
-export default function SearchPageRoute() {
+export default function SearchPageRoute({ scope = "explore" }) {
   const navigate = useNavigate();
   const location = useLocation();
   const decodedSearchId = normalizeSearchRouteValue(location.search ?? "");
   const normalizedSearchId = decodedSearchId || "resultados";
-  const pageKey = `search:${normalizedSearchId}`;
+  const isForumsScope = scope === "forums";
+  const buildSearchPath = isForumsScope ? buildForumsSearchPath : buildSearchResultsPath;
+  const pageKey = `${scope}:search:${normalizedSearchId}`;
   const { memory, remember } = usePageMemory(pageKey, {});
 
   const [searchValue, setSearchValue] = useState(memory.initialSearchQuery ?? decodedSearchId);
@@ -43,14 +45,14 @@ export default function SearchPageRoute() {
   const handleSubmitSearch = () => {
     const normalizedQuery = String(searchValue ?? "").trim();
     if (!normalizedQuery) {
-      navigate("/explore");
+      navigate(isForumsScope ? "/forums" : "/explore");
       return;
     }
 
     setSubmittedQuery(normalizedQuery);
     const existingParams = new URLSearchParams(location.search ?? "");
     existingParams.delete("q");
-    const targetPath = buildSearchResultsPath(normalizedQuery, {
+    const targetPath = buildSearchPath(normalizedQuery, {
       queryParams: Object.fromEntries(existingParams.entries()),
     });
     logSearchRouteDebug("submit-search", {
@@ -65,12 +67,13 @@ export default function SearchPageRoute() {
     const restoreSnapshot = location.state?.exploreSnapshot ?? null;
     logSearchRouteDebug("close-search", {
       searchId: normalizedSearchId,
+      scope,
       restoreSnapshot,
       queryParams: location.search ?? "",
       routeState: location.state ?? null,
     });
 
-    navigate("/explore", {
+    navigate(isForumsScope ? "/forums" : "/explore", {
       state: {
         restoreSnapshot,
       },
@@ -79,6 +82,7 @@ export default function SearchPageRoute() {
 
   logSearchRouteDebug("render", {
     searchId: normalizedSearchId,
+    scope,
     queryParams: location.search ?? "",
     routeState: location.state ?? null,
     memory,

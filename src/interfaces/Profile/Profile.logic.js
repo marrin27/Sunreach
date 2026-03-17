@@ -89,9 +89,17 @@ export default function useProfileController({
       return;
     }
 
+    const searchQuery = `\\from:${profileHandle}`;
     const snapshot = rememberProfileState();
     didRememberRef.current = true;
-    onPrefillExploreSearch?.(`\\from: ${profileHandle}`, {
+
+    logProfileDebug("header-search", {
+      normalizedHandle,
+      profileHandle,
+      searchQuery,
+    });
+
+    onPrefillExploreSearch?.(searchQuery, {
       originView: `profile:${normalizedHandle}`,
       originSection: "Perfil",
       stateSnapshot: snapshot,

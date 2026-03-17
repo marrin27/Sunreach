@@ -13,6 +13,7 @@ export const ROUTE_PATHS = {
   lists: "/lists",
   listDetail: (listId = ":listId") => `/lists/${listId}`,
   forums: "/forums",
+  forumsSearch: "/forums/search",
   forumsTab: (tab = ":tab") => `/forums/tabs/${tab}`,
   forumDetail: (forumId = ":forumId") => `/forums/${forumId}`,
   forumDetailTab: (forumId = ":forumId", forumTab = ":forumTab") => `/forums/${forumId}/tabs/${forumTab}`,

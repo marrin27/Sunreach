@@ -232,6 +232,28 @@ export function buildSearchResultsPath(searchId, options = {}) {
   return queryString ? `${basePath}?${queryString}` : basePath;
 }
 
+
+export function buildForumsSearchPath(searchId, options = {}) {
+  const basePath = ROUTE_PATHS.forumsSearch;
+
+  const params = new URLSearchParams();
+  const normalizedQuery = String(searchId ?? "").trim();
+  if (normalizedQuery) {
+    params.set("q", normalizedQuery);
+  }
+
+  const queryParams = options?.queryParams;
+  if (queryParams && typeof queryParams === "object") {
+    Object.entries(queryParams).forEach(([key, value]) => {
+      if (value == null || value === "") return;
+      params.set(String(key), String(value));
+    });
+  }
+
+  const queryString = params.toString();
+  return queryString ? `${basePath}?${queryString}` : basePath;
+}
+
 export function buildExploreTabPath(tabId) {
   return tabId ? ROUTE_PATHS.exploreTab(tabId) : ROUTE_PATHS.explore;
 }

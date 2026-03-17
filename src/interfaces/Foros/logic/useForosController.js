@@ -24,7 +24,7 @@ import useForosPostActions from "./useForosPostActions";
 import {
   buildForosTabPath,
   buildForumPath,
-  buildSearchResultsPath,
+  buildForumsSearchPath,
 } from "../../../app/router/routeHelpers";
 
 function logForosDebug(step, payload) {
@@ -306,7 +306,7 @@ export function useForosController({
   );
 
   const handleSearchRouteChange = useCallback((query) => {
-    const targetPath = buildSearchResultsPath(query, {
+    const targetPath = buildForumsSearchPath(query, {
       queryParams: {
         source: "foros",
       },
