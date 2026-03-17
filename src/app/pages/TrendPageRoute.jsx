@@ -4,19 +4,7 @@ import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeCont
 import usePageMemory from "../state/usePageMemory";
 import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.helpers";
 
-const TREND_ROUTE_DEBUG_PREFIX = "[viewport-debug][trend-route]";
-
-function logTrendRouteDebug(step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  console.log(`${TREND_ROUTE_DEBUG_PREFIX} ${step}`, payload);
-}
-
-const TREND_ROUTE_DEBUG_PREFIX = "[viewport-debug][trend-route]";
-
-function logTrendRouteDebug(step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  console.log(`${TREND_ROUTE_DEBUG_PREFIX} ${step}`, payload);
-}
+function logTrendRouteDebug() {}
 
 export default function TrendPageRoute() {
   const navigate = useNavigate();

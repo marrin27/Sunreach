@@ -1,11 +1,6 @@
 import { useCallback, useEffect } from "react";
 
-const FOROS_FEED_DEBUG_PREFIX = "[feed-debug][foros-post-actions]";
-
-function logForosFeedDebug(step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  console.log(`${FOROS_FEED_DEBUG_PREFIX} ${step}`, payload);
-}
+function logForosFeedDebug() {}
 
 export default function useForosPostActions({
   activeForum,

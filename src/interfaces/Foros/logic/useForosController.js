@@ -26,12 +26,7 @@ import {
   buildForumPath,
 } from "../../../app/router/routeHelpers";
 
-const FOROS_DEBUG_PREFIX = "[foros-debug][tabs]";
-
-function logForosDebug(step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  console.log(`${FOROS_DEBUG_PREFIX} ${step}`, payload);
-}
+function logForosDebug() {}
 
 export function useForosController({
   onRememberState,

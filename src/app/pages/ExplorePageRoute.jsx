@@ -5,12 +5,7 @@ import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeCont
 import usePageMemory from "../state/usePageMemory";
 import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.helpers";
 
-const EXPLORE_ROUTE_DEBUG_PREFIX = "[viewport-debug][explore-route]";
-
-function logExploreRouteDebug(step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  console.log(`${EXPLORE_ROUTE_DEBUG_PREFIX} ${step}`, payload);
-}
+function logExploreRouteDebug() {}
 
 export default function ExplorePageRoute() {
   const navigate = useNavigate();
