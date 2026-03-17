@@ -27,7 +27,10 @@ import {
   buildForumsSearchPath,
 } from "../../../app/router/routeHelpers";
 
-function logForosDebug() {}
+function logForosDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log("[viewport-debug][foros] " + step, payload);
+}
 
 export function useForosController({
   onRememberState,
