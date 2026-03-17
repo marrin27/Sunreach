@@ -4,6 +4,7 @@ import SearchResultsView from "../../interfaces/Explore/SearchResults";
 import { ExploreSearchProvider } from "../../shared/contexts/ExploreSearchContext";
 import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeContext";
 import usePageMemory from "../state/usePageMemory";
+import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.helpers";
 import { buildSearchResultsPath } from "../router/routeHelpers";
 
 export default function SearchPageRoute() {
@@ -49,12 +50,12 @@ export default function SearchPageRoute() {
       }}
     >
       <ViewStateScopeProvider
-        value={{
+        value={buildViewStateScopeValue({
           routeKey,
-          ...memory,
+          memory,
           initialSearchQuery: submittedQuery,
           onRememberState: remember,
-        }}
+        })}
       >
         <SearchResultsView />
       </ViewStateScopeProvider>

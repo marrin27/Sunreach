@@ -3,6 +3,7 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import ExplorePage from "../../interfaces/Explore";
 import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeContext";
 import usePageMemory from "../state/usePageMemory";
+import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.helpers";
 
 const EXPLORE_ROUTE_DEBUG_PREFIX = "[viewport-debug][explore-route]";
 
@@ -40,12 +41,12 @@ export default function ExplorePageRoute() {
 
   return (
     <ViewStateScopeProvider
-      value={{
+      value={buildViewStateScopeValue({
         routeKey: `explore:${resolvedTab ?? "para-ti"}`,
-        ...resolvedMemory,
+        memory: resolvedMemory,
         initialActiveTab: resolvedTab,
         onRememberState: remember,
-      }}
+      })}
     >
       <ExplorePage
         onOpenTrend={(trendId, stateSnapshot) => {

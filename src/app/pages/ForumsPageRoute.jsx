@@ -2,6 +2,7 @@ import { useParams } from "react-router-dom";
 import ForosPage from "../../interfaces/Foros";
 import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeContext";
 import usePageMemory from "../state/usePageMemory";
+import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.helpers";
 
 const FOROS_ROUTE_DEBUG_PREFIX = "[foros-debug][route]";
 
@@ -24,14 +25,14 @@ export default function ForumsPageRoute() {
 
   return (
     <ViewStateScopeProvider
-      value={{
+      value={buildViewStateScopeValue({
         routeKey,
-        ...memory,
+        memory,
         initialActiveTab: resolvedTab,
         initialActiveForumId: resolvedForumId,
         initialActiveForumTab: resolvedForumTab,
         onRememberState: remember,
-      }}
+      })}
     >
       <ForosPage />
     </ViewStateScopeProvider>
