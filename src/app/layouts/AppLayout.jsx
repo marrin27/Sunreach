@@ -14,11 +14,7 @@ function logAppLayoutFeedDebug(step, payload) {
 }
 
 function isMediaPath(path = "") {
-  return path.includes("/video/") || path.includes("/photo/") || path.includes("media=");
-}
-
-function isMediaPath(path = "") {
-  return path.includes("/video/") || path.includes("/photo/") || path.includes("media=");
+  return path.includes("/video/") || path.includes("/photo/");
 }
 
 function resolveEntity(payload = {}) {
