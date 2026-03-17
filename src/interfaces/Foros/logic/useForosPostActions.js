@@ -35,18 +35,18 @@ export default function useForosPostActions({
   }, [activeForum?.createdBy, activeForum?.title]);
 
   const handleSelectOpinion = useCallback(
-    (opinion) => {
+    (opinion, options = {}) => {
       if (!opinion) {
         return;
       }
       const routeContext = buildForumRouteContext(opinion);
-      logForosFeedDebug("select-opinion", { opinionId: opinion.id, routeContext, forumId: activeForum?.id ?? null });
-      openFeedDetail?.({ entityType: "opinion", entity: opinion, options: { routeContext } });
+      logForosFeedDebug("select-opinion", { opinionId: opinion.id, routeContext, forumId: activeForum?.id ?? null, options });
+      openFeedDetail?.({ entityType: "opinion", entity: opinion, options: { ...options, routeContext } });
       openOpinionDetail(opinion.id);
       setSelectedNewsId(null);
       rememberForosState({ selectedPostId: null, selectedOpinionId: opinion.id, selectedNewsId: null });
     },
-    [buildForumRouteContext, openFeedDetail, openOpinionDetail, rememberForosState, setSelectedNewsId]
+    [activeForum?.id, buildForumRouteContext, openFeedDetail, openOpinionDetail, rememberForosState, setSelectedNewsId]
   );
 
   useEffect(
