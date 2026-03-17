@@ -24,26 +24,6 @@ function normalizeSearchRouteValue(routeSegment = "", searchParams = "") {
   return decodeSearchRouteSegment(routeSegment);
 }
 
-const SEARCH_ROUTE_DEBUG_PREFIX = "[viewport-debug][search-route]";
-
-function logSearchRouteDebug(step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  console.log(`${SEARCH_ROUTE_DEBUG_PREFIX} ${step}`, payload);
-}
-
-function normalizeSearchRouteValue(value = "") {
-  const rawValue = String(value ?? "");
-  const decodedValue = (() => {
-    try {
-      return decodeURIComponent(rawValue);
-    } catch {
-      return rawValue;
-    }
-  })();
-
-  return decodedValue.replace(/-/g, " ").trim();
-}
-
 export default function SearchPageRoute() {
   const navigate = useNavigate();
   const location = useLocation();
