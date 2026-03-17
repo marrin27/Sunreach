@@ -9,6 +9,7 @@ import { notificationPosts } from "../../interfaces/Notificaciones/Notificacione
 import { buildProfilePath } from "../router/routeHelpers";
 import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeContext";
 import usePageMemory from "../state/usePageMemory";
+import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.helpers";
 import NotFoundPage from "../../interfaces/NotFound";
 
 const FEED_DEBUG_PREFIX = "[feed-debug][route]";
@@ -157,7 +158,7 @@ export default function FeedEntityRoute({ entityType }) {
   }
 
   return (
-    <ViewStateScopeProvider value={{ routeKey: pageKey, ...memory, onRememberState: remember }}>
+    <ViewStateScopeProvider value={buildViewStateScopeValue({ routeKey: pageKey, memory, onRememberState: remember })}>
       {entityType === "opinion" ? (
         <OpinionDetailPanel
           opinion={entity}

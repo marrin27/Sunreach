@@ -2,6 +2,7 @@ import { useParams } from "react-router-dom";
 import ProfilePage from "../../interfaces/Profile";
 import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeContext";
 import usePageMemory from "../state/usePageMemory";
+import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.helpers";
 import NotFoundPage from "../../interfaces/NotFound"; 
 
 export default function ProfilePageRoute() {
@@ -17,12 +18,12 @@ export default function ProfilePageRoute() {
 
   return (
     <ViewStateScopeProvider
-      value={{
+      value={buildViewStateScopeValue({
         routeKey: `profile:${normalizedHandle}`,
-        ...memory,
+        memory,
         initialActiveTab: tab ?? memory.activeTab,
         onRememberState: remember,
-      }}
+      })}
     >      
     <ProfilePage profileHandle={normalizedHandle} fallbackProfile={null} showProfileBackButton />
     </ViewStateScopeProvider>
