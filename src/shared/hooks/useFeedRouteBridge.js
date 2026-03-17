@@ -11,12 +11,7 @@ import {
 } from "./feedRouteScrollPolicy";
 import { normalizeDetailOrigin, resolveFeedReturnPath } from "../navigation/feedNavigationContract";
 
-const FEED_DEBUG_PREFIX = "[feed-debug][route-bridge]";
-
-function logFeedDebug(step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  console.log(`${FEED_DEBUG_PREFIX} ${step}`, payload);
-}
+function logFeedDebug() {}
 
 export default function useFeedRouteBridge({
   selectedPostId,

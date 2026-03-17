@@ -32,21 +32,39 @@ function normalizeMediaType(value) {
   return String(value).toLowerCase() === "video" ? "video" : "photo";
 }
 
+function decodeRouteLikeValue(value) {
+  const raw = String(value ?? "").trim();
+  if (!raw) return "";
+
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+}
+
+function collapseToRouteSegment(value) {
+  const decodedValue = decodeRouteLikeValue(value)
+    .replace(/\s+/g, "-")
+    .replace(/\//g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+
+  return decodedValue || null;
+}
+
 function normalizeScopedSegment(value) {
   if (!value) return null;
-  const raw = String(value).trim();
-  try {
-    return encodeURIComponent(decodeURIComponent(raw));
-  } catch {
-    return encodeURIComponent(raw);
-  }
+  return collapseToRouteSegment(value);
 }
 
 function normalizeHandleSegment(value) {
   if (!value) return null;
-  const raw = String(value).trim().replace(/^@+/, "");
+  const raw = decodeRouteLikeValue(value).replace(/^@+/, "").trim();
   if (!raw) return null;
-  return `@${normalizeScopedSegment(raw)}`;
+  const normalized = collapseToRouteSegment(raw);
+  if (!normalized) return null;
+  return `@${normalized}`;
 }
 
 function resolveScopeSegment(base = {}) {
@@ -135,7 +153,7 @@ export function buildFeedMediaViewerPath(basePath, mediaId, mediaType = "photo")
     );
   }
 
-  return `${path.replace(/\/$/, "")}/${normalizedMediaType}/${encodeURIComponent(mediaId)}`;
+  return `${path.replace(/\/$/, "")}/${normalizedMediaType}/${normalizeScopedSegment(mediaId)}`;
 }
 
 export function parseDetailRoute(pathname = "") {
@@ -191,8 +209,9 @@ export function buildHistorialTabPath(tabId) {
 }
 
 export function buildSearchResultsPath(searchId) {
-  if (!searchId) return ROUTE_PATHS.explore;
-  return ROUTE_PATHS.search(encodeURIComponent(String(searchId)));
+  if (!searchId) return ROUTE_PATHS.search("");
+  const normalizedSearchSegment = collapseToRouteSegment(searchId);
+  return ROUTE_PATHS.search(normalizedSearchSegment ?? "");
 }
 
 export function buildExploreTabPath(tabId) {

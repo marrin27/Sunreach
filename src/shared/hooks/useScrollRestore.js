@@ -1,11 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 
-const SCROLL_RESTORE_DEBUG_PREFIX = "[scroll-debug][restore]";
-
-function logScrollRestoreDebug(step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  console.log(`${SCROLL_RESTORE_DEBUG_PREFIX} ${step}`, payload);
-}
+function logScrollRestoreDebug() {}
 
 /**
  * Hook reutilizable para persistir y restaurar la posición de scroll de un
