@@ -15,12 +15,7 @@ import {
   openProfileFromHome,
 } from "../Home.navigation";
 
-const HOME_VIEWPORT_DEBUG_PREFIX = "[viewport-debug][home]";
-
-function logHomeViewportDebug(step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  console.log(`${HOME_VIEWPORT_DEBUG_PREFIX} ${step}`, payload);
-}
+function logHomeViewportDebug() {}
 
 export default function useHomeNavigationState({
   initialScrollTop,

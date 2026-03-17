@@ -1,11 +1,6 @@
 import { useCallback, useEffect } from "react";
 
-const FOROS_FEED_DEBUG_PREFIX = "[feed-debug][foros-post-actions]";
-
-function logForosFeedDebug(step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  console.log(`${FOROS_FEED_DEBUG_PREFIX} ${step}`, payload);
-}
+function logForosFeedDebug() {}
 
 export default function useForosPostActions({
   activeForum,
@@ -31,7 +26,9 @@ export default function useForosPostActions({
           scopeType: "forum",
         }
       : {
-          handle: String(activeForum.createdBy).replace(/^@+/, ""),
+          handle:
+            activeForum.createdBy?.handle ??
+            (typeof activeForum.createdBy === "string" ? activeForum.createdBy : null),
           forum: activeForum.title,
           scopeType: "handle",
         };
@@ -90,23 +87,42 @@ export default function useForosPostActions({
     rememberForosState({ selectedPostId: null });
   }, [closeFeedDetail, closePostDetail, rememberForosState]);
 
-  useEffect(() => {
-    if (activeForum || activeTab !== "inicio") {
-      return undefined;
-    }
-
-    return registerInteractionHandlers({
+  useEffect(() =>
+    registerInteractionHandlers({
       openPostDetail: (post, options = {}) => {
         if (!post?.id) return;
+
+        const routeContext = activeForum ? buildForumRouteContext(post) : options?.routeContext ?? null;
+
         if (options?.mediaId) {
-          openFeedDetail?.({ entityType: "news", entity: post, options });
-          rememberForosState({ selectedPostId: post.id, selectedOpinionId: null, selectedNewsId: null });
+          openFeedDetail?.({
+            entityType: "news",
+            entity: post,
+            options: {
+              ...options,
+              ...(routeContext ? { routeContext } : {}),
+            },
+          });
+
+          if (!activeForum && activeTab === "inicio") {
+            rememberForosState({ selectedPostId: post.id, selectedOpinionId: null, selectedNewsId: null });
+          }
           return;
         }
-        handleSelectHomeFeedPost(post);
+
+        if (!activeForum && activeTab === "inicio") {
+          handleSelectHomeFeedPost(post);
+          return;
+        }
+
+        openFeedDetail?.({
+          entityType: "news",
+          entity: post,
+          options: routeContext ? { routeContext } : options,
+        });
       },
-    });
-  }, [activeForum, activeTab, handleSelectHomeFeedPost, openFeedDetail, registerInteractionHandlers, rememberForosState]);
+    }),
+  [activeForum, activeTab, buildForumRouteContext, handleSelectHomeFeedPost, openFeedDetail, registerInteractionHandlers, rememberForosState]);
 
   const handleCloseOpinionDetail = useCallback(() => {
     closeOpinionDetail();
@@ -118,7 +134,12 @@ export default function useForosPostActions({
       if (!newsItem) {
         return;
       }
-      openFeedDetail?.({ entityType: "news", entity: newsItem, options: { routeContext: buildForumRouteContext(newsItem) } });
+      const previewPost = newsItem.posts?.[0] ?? newsItem;
+      openFeedDetail?.({
+        entityType: "news",
+        entity: previewPost,
+        options: { routeContext: buildForumRouteContext(previewPost) },
+      });
       setSelectedNewsId(newsItem.id);
       setSelectedOpinionId(null);
       rememberForosState({ selectedPostId: null, selectedNewsId: newsItem.id, selectedOpinionId: null });

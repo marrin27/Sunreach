@@ -7,12 +7,7 @@ import { useUiStore } from "../state/uiStore";
 import useNavigateTo from "../navigation/useNavigateTo";
 import { buildSearchResultsPath } from "../router/routeHelpers";
 
-const APP_LAYOUT_FEED_DEBUG_PREFIX = "[feed-debug][app-layout]";
-
-function logAppLayoutFeedDebug(step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  console.log(`${APP_LAYOUT_FEED_DEBUG_PREFIX} ${step}`, payload);
-}
+function logAppLayoutFeedDebug() {}
 
 function resolveEntity(payload = {}) {
   const entityType = payload.entityType ?? payload.type;
@@ -68,13 +63,29 @@ export default function AppLayout() {
     onPendingSearchHandled: () => {},
     onPendingSearchInputHandled: () => {},
     onExitExploreSearch: () => {},
-    onPrefillExploreSearch: (query) => {
+    onPrefillExploreSearch: (query, options = {}) => {
       const normalizedQuery = String(query ?? "").trim();
-      navigate(normalizedQuery ? buildSearchResultsPath(normalizedQuery) : "/explore");
+      navigate(
+        normalizedQuery
+          ? buildSearchResultsPath(normalizedQuery, {
+              queryParams: {
+                source: options?.originView ?? activeSection?.toLowerCase?.() ?? "app",
+              },
+            })
+          : "/explore"
+      );
     },
-    onSubmitGlobalSearch: (query) => {
+    onSubmitGlobalSearch: (query, options = {}) => {
       const normalizedQuery = String(query ?? "").trim();
-      navigate(normalizedQuery ? buildSearchResultsPath(normalizedQuery) : "/explore");
+      navigate(
+        normalizedQuery
+          ? buildSearchResultsPath(normalizedQuery, {
+              queryParams: {
+                source: options?.originView ?? activeSection?.toLowerCase?.() ?? "app",
+              },
+            })
+          : "/explore"
+      );
     },
   };
 

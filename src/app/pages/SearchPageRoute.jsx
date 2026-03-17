@@ -5,13 +5,30 @@ import { ExploreSearchProvider } from "../../shared/contexts/ExploreSearchContex
 import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeContext";
 import usePageMemory from "../state/usePageMemory";
 import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.helpers";
-import { buildSearchResultsPath } from "../router/routeHelpers";
+import { buildSearchResultsPath, decodeSearchRouteSegment } from "../router/routeHelpers";
+
+const SEARCH_ROUTE_DEBUG_PREFIX = "[viewport-debug][search-route]";
+
+function logSearchRouteDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log(`${SEARCH_ROUTE_DEBUG_PREFIX} ${step}`, payload);
+}
+
+function normalizeSearchRouteValue(routeSegment = "", searchParams = "") {
+  const params = new URLSearchParams(searchParams);
+  const queryParamValue = params.get("q");
+  if (queryParamValue && queryParamValue.trim()) {
+    return queryParamValue.trim();
+  }
+
+  return decodeSearchRouteSegment(routeSegment);
+}
 
 export default function SearchPageRoute() {
   const navigate = useNavigate();
   const location = useLocation();
   const { searchId } = useParams();
-  const decodedSearchId = decodeURIComponent(searchId ?? "").trim();
+  const decodedSearchId = normalizeSearchRouteValue(searchId, location.search ?? "");
   const normalizedSearchId = decodedSearchId || "resultados";
   const pageKey = `search:${normalizedSearchId}`;
   const { memory, remember } = usePageMemory(pageKey, {});
@@ -32,12 +49,41 @@ export default function SearchPageRoute() {
     }
 
     setSubmittedQuery(normalizedQuery);
-    navigate(`${buildSearchResultsPath(normalizedQuery)}${location.search ?? ""}`);
+    const existingParams = new URLSearchParams(location.search ?? "");
+    existingParams.delete("q");
+    const targetPath = buildSearchResultsPath(normalizedQuery, {
+      queryParams: Object.fromEntries(existingParams.entries()),
+    });
+    logSearchRouteDebug("submit-search", {
+      normalizedQuery,
+      targetPath,
+      queryParams: existingParams.toString(),
+    });
+    navigate(targetPath);
   };
 
   const handleBack = () => {
-    navigate("/explore");
+    const restoreSnapshot = location.state?.exploreSnapshot ?? null;
+    logSearchRouteDebug("close-search", {
+      searchId: normalizedSearchId,
+      restoreSnapshot,
+      queryParams: location.search ?? "",
+      routeState: location.state ?? null,
+    });
+
+    navigate("/explore", {
+      state: {
+        restoreSnapshot,
+      },
+    });
   };
+
+  logSearchRouteDebug("render", {
+    searchId: normalizedSearchId,
+    queryParams: location.search ?? "",
+    routeState: location.state ?? null,
+    memory,
+  });
 
   return (
     <ExploreSearchProvider

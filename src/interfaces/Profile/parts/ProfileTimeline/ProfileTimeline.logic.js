@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 
 import { useFeedback } from "../../../../shared/contexts/FeedbackContext";
 import { useFeedInteraction } from "../../../../shared/contexts/FeedInteractionContext";
@@ -23,7 +23,11 @@ export default function useProfileTimelineLogic({
     openDiscussion,
     closeDetail,
   } = useDetailSelection();
-  const [selectedOpinionId, setSelectedOpinionId] = useState(null);
+  const {
+    selectedId: selectedOpinionId,
+    openDetail: openOpinionDetail,
+    closeDetail: closeOpinionDetail,
+  } = useDetailSelection();
   const { lists: savedLists, saveList, removeList } = useUserLists();
   const { showFeedback } = useFeedback();
   const { openFeedDetail, closeFeedDetail } = useFeedInteraction();
@@ -92,9 +96,9 @@ export default function useProfileTimelineLogic({
 
   useEffect(() => {
     if (activeTab !== "opiniones" && selectedOpinionId != null) {
-      setSelectedOpinionId(null);
+      closeOpinionDetail();
     }
-  }, [activeTab, selectedOpinionId]);
+  }, [activeTab, closeOpinionDetail, selectedOpinionId]);
 
 
   const isDetailOpen = Boolean(
@@ -158,9 +162,9 @@ export default function useProfileTimelineLogic({
         entity: opinion,
         options: { routeContext: buildProfileRouteContext(opinion) },
       });
-      setSelectedOpinionId(opinion.id);
+      openOpinionDetail(opinion.id);
     },
-    [buildProfileRouteContext, onRememberState, openFeedDetail]
+    [buildProfileRouteContext, onRememberState, openFeedDetail, openOpinionDetail]
   );
 
   const handleClosePostDetail = useCallback(() => {
@@ -170,9 +174,9 @@ export default function useProfileTimelineLogic({
 
   const handleCloseOpinionDetail = useCallback(() => {
     closeFeedDetail?.();
-    setSelectedOpinionId(null);
+    closeOpinionDetail();
     onRememberState?.({ selectedOpinionId: null });
-  }, [closeFeedDetail, onRememberState]);
+  }, [closeFeedDetail, closeOpinionDetail, onRememberState]);
 
   const handleTabChange = useCallback(
     (tabId) => {
@@ -182,7 +186,7 @@ export default function useProfileTimelineLogic({
 
       closeDetail();
       setSelectedPostId(null);
-      setSelectedOpinionId(null);
+      closeOpinionDetail();
       onTabChange?.(tabId);
       onRememberState?.({
         activeTab: tabId,
@@ -190,7 +194,7 @@ export default function useProfileTimelineLogic({
         selectedOpinionId: null,
       });
     },
-    [activeTab, closeDetail, onRememberState, onTabChange, setSelectedPostId]
+    [activeTab, closeDetail, closeOpinionDetail, onRememberState, onTabChange, setSelectedPostId]
   );
 
   const savedListIds = useMemo(

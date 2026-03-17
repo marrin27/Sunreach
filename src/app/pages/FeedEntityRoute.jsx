@@ -12,12 +12,7 @@ import usePageMemory from "../state/usePageMemory";
 import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.helpers";
 import NotFoundPage from "../../interfaces/NotFound";
 
-const FEED_DEBUG_PREFIX = "[feed-debug][route]";
-
-function logFeedDebug(step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  console.log(`${FEED_DEBUG_PREFIX} ${step}`, payload);
-}
+function logFeedDebug() {}
 
 function findPostById(postId) {
   const posts = [...buildMockPosts(), ...notificationPosts];

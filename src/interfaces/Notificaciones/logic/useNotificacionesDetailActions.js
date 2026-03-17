@@ -15,7 +15,7 @@ export default function useNotificacionesDetailActions({
   const selectedEntityType = selectedFeedSelection?.type ?? null;
 
   const selectedPost = useMemo(() => {
-    if (!selectedPostId || selectedEntityType !== "post") {
+    if (!selectedPostId || !["post", "news"].includes(selectedEntityType)) {
       return null;
     }
 

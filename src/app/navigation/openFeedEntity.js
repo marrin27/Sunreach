@@ -1,11 +1,6 @@
 import { buildFeedEntityPath, buildFeedMediaViewerPath } from "../router/routeHelpers";
 
-const OPEN_FEED_ENTITY_DEBUG_PREFIX = "[feed-debug][open-feed-entity]";
-
-function logOpenFeedEntityDebug(step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  console.log(`${OPEN_FEED_ENTITY_DEBUG_PREFIX} ${step}`, payload);
-}
+function logOpenFeedEntityDebug() {}
 
 function isMediaRoute(pathname = "", search = "") {
   return pathname.includes("/video/") || pathname.includes("/photo/") || search.includes("media=");
