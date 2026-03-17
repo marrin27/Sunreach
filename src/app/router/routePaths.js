@@ -4,7 +4,7 @@ export const ROUTE_PATHS = {
   explore: "/explore",
   exploreTab: (tab = ":tab") => `/explore/tabs/${tab}`,
   trend: (trendId = ":trendId") => `/explore/trend/${trendId}`,
-  search: (searchId = ":searchId") => `/explore/search/${searchId}`,
+  search: (searchId = ":searchId?") => `/explore/search/${searchId}`,
   following: "/following",
   notifications: "/notifications",
   notificationsTab: (tab = ":tab") => `/notifications/tabs/${tab}`,

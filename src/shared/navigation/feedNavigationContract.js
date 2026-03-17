@@ -5,12 +5,7 @@ import {
   toLegacySelectionFields,
 } from "./feedSelection";
 
-const FEED_DEBUG_PREFIX = "[feed-debug][contract]";
-
-function logFeedDebug(step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  console.log(`${FEED_DEBUG_PREFIX} ${step}`, payload);
-}
+function logFeedDebug() {}
 
 function normalizePath(value, fallback = "/home") {
   if (typeof value !== "string") return fallback;

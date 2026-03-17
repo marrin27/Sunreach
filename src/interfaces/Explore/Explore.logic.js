@@ -17,12 +17,7 @@ import { buildExploreTabPath } from "../../app/router/routeHelpers";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
-const EXPLORE_DEBUG_PREFIX = "[explore-debug][tabs]";
-
-function logExploreDebug(step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  console.log(`${EXPLORE_DEBUG_PREFIX} ${step}`, payload);
-}
+function logExploreDebug() {}
 
 const buildSearchSegments = (value = "") =>
   value

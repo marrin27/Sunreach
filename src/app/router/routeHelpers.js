@@ -191,7 +191,7 @@ export function buildHistorialTabPath(tabId) {
 }
 
 export function buildSearchResultsPath(searchId) {
-  if (!searchId) return ROUTE_PATHS.explore;
+  if (!searchId) return ROUTE_PATHS.search("");
   return ROUTE_PATHS.search(encodeURIComponent(String(searchId)));
 }
 
