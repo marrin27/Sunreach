@@ -13,10 +13,7 @@ import useNotificacionesDetailActions from "./useNotificacionesDetailActions";
 import useNotificacionesNavigation from "./useNotificacionesNavigation";
 import { buildNotificacionesTabPath } from "../../../app/router/routeHelpers";
 
-function logNotificationsControllerDebug(step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  console.log("[viewport-debug][notifications-controller] " + step, payload);
-}
+function logNotificationsControllerDebug() {}
 
 export default function useNotificacionesController() {
   const navigate = useNavigate();

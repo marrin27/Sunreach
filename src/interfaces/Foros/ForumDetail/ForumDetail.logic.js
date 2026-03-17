@@ -6,6 +6,11 @@ import {
   normalizeProfileHandle,
 } from "../../../shared/data/profiles";
 
+function logForumDetailDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log("[viewport-debug][forum-detail-feed] " + step, payload);
+}
+
 export function useForumDetailController({
   forum,
   initialActiveTab = "opiniones",
@@ -307,6 +312,32 @@ export function useForumDetailController({
   useEffect(() => {
     setSelectedNewsPostId(null);
   }, [selectedNewsId]);
+
+  useEffect(() => {
+    logForumDetailDebug("state", {
+      forumId: forum?.id ?? null,
+      activeTab,
+      selectedOpinionId,
+      selectedNewsId,
+      selectedOpinionItemId,
+      selectedCommunicationItemId,
+      selectedNewsPostId,
+      hasSelectedOpinion: Boolean(selectedOpinion),
+      hasSelectedNews: Boolean(selectedNews),
+      hasSelectedNewsPost: Boolean(selectedNewsPost),
+    });
+  }, [
+    activeTab,
+    forum?.id,
+    selectedCommunicationItemId,
+    selectedNews,
+    selectedNewsId,
+    selectedNewsPost,
+    selectedNewsPostId,
+    selectedOpinion,
+    selectedOpinionId,
+    selectedOpinionItemId,
+  ]);
 
   return {
     activeTab,

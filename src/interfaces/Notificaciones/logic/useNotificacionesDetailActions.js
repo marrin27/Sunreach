@@ -2,10 +2,7 @@ import { useCallback, useMemo, useState } from "react";
 
 import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
 
-function logNotificationsDebug(step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  console.log("[viewport-debug][notifications] " + step, payload);
-}
+function logNotificationsDebug() {}
 
 export default function useNotificacionesDetailActions({
   detailOrigin,

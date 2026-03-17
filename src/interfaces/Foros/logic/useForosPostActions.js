@@ -1,6 +1,9 @@
 import { useCallback, useEffect } from "react";
 
-function logForosFeedDebug() {}
+function logForosFeedDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log("[viewport-debug][forum-detail-feed] " + step, payload);
+}
 
 export default function useForosPostActions({
   activeForum,
@@ -126,6 +129,11 @@ export default function useForosPostActions({
         return;
       }
 
+      logForosFeedDebug("news-group:select", {
+        newsItemId: newsItem.id,
+        activeForumId: activeForum?.id ?? null,
+      });
+
       setSelectedNewsId(newsItem.id);
       setSelectedOpinionId(null);
       rememberForosState({ selectedPostId: null, selectedNewsId: newsItem.id, selectedOpinionId: null });
@@ -134,9 +142,12 @@ export default function useForosPostActions({
   );
 
   const handleCloseNewsDetail = useCallback(() => {
+    logForosFeedDebug("news-group:close", {
+      activeForumId: activeForum?.id ?? null,
+    });
     setSelectedNewsId(null);
     rememberForosState({ selectedNewsId: null });
-  }, [rememberForosState, setSelectedNewsId]);
+  }, [activeForum?.id, rememberForosState, setSelectedNewsId]);
 
   return {
     handleSelectOpinion,

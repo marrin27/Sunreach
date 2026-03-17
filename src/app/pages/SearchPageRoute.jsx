@@ -7,12 +7,7 @@ import usePageMemory from "../state/usePageMemory";
 import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.helpers";
 import { buildForumsSearchPath, buildSearchResultsPath } from "../router/routeHelpers";
 
-const SEARCH_ROUTE_DEBUG_PREFIX = "[viewport-debug][search-route]";
-
-function logSearchRouteDebug(step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  console.log(`${SEARCH_ROUTE_DEBUG_PREFIX} ${step}`, payload);
-}
+function logSearchRouteDebug() {}
 
 function normalizeSearchRouteValue(searchParams = "") {
   const params = new URLSearchParams(searchParams);
