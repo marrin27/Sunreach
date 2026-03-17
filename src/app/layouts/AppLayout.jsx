@@ -13,6 +13,10 @@ function logAppLayoutFeedDebug(step, payload) {
   console.log("[viewport-debug][app-layout] " + step, payload);
 }
 
+function isMediaPath(path = "") {
+  return path.includes("/video/") || path.includes("/photo/") || path.includes("media=");
+}
+
 function resolveEntity(payload = {}) {
   const entityType = payload.entityType ?? payload.type;
   const entity = payload.entity ?? {};
@@ -58,9 +62,34 @@ export default function AppLayout() {
     onRequestAddNews: (options = {}) => openComposer(options),
     onOpenProfile: (profile) => {
       const resolved = profile?.handle ? profile : getProfileByHandle(profile?.handle, profile);
-      if (resolved?.handle) goToProfile(resolved.handle);
+      if (!resolved?.handle) return;
+
+      const currentPath = `${location.pathname}${location.search ?? ""}`;
+      const fallbackReturnPath = location.state?.nonMediaReturnTo ?? location.state?.returnTo ?? "/home";
+      const nonMediaReturnTo = isMediaPath(currentPath) ? fallbackReturnPath : currentPath;
+
+      goToProfile(resolved.handle, {
+        state: {
+          returnTo: currentPath,
+          nonMediaReturnTo,
+        },
+      });
     },
-    onCloseProfile: () => navigate(-1),
+    onCloseProfile: () => {
+      const rememberedPath =
+        typeof location.state?.nonMediaReturnTo === "string"
+          ? location.state.nonMediaReturnTo
+          : typeof location.state?.returnTo === "string"
+            ? location.state.returnTo
+            : null;
+
+      if (rememberedPath) {
+        navigate(rememberedPath, { replace: true });
+        return;
+      }
+
+      navigate(-1);
+    },
     isProfileNavActive: activeSection === "Perfil",
     onOpenTrend: (trendId) => navigate(`/explore/trend/${trendId}`),
     onCloseTrend: () => navigate("/explore"),

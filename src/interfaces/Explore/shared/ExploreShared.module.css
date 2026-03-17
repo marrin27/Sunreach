@@ -97,7 +97,7 @@
 
 .searchCommandToken {
   color: #2563eb;
-  font-weight: 600;
+  font-weight: inherit;
 }
 
 .search:focus-within {
