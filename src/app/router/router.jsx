@@ -35,7 +35,7 @@ function AppRouteTree() {
             <Route path={ROUTE_PATHS.explore} element={<ExplorePageRoute />} />
             <Route path={ROUTE_PATHS.exploreTab()} element={<ExplorePageRoute />} />
             <Route path={ROUTE_PATHS.trend()} element={<TrendPageRoute />} />
-            <Route path={ROUTE_PATHS.search()} element={<SearchPageRoute />} />
+            <Route path={ROUTE_PATHS.search} element={<SearchPageRoute />} />
             <Route path={ROUTE_PATHS.following} element={<FollowingPageRoute />} />
             <Route path={ROUTE_PATHS.notifications} element={<NotificationsPageRoute />} />
             <Route path={ROUTE_PATHS.notificationsTab()} element={<NotificationsPageRoute />} />
@@ -44,6 +44,7 @@ function AppRouteTree() {
             <Route path={ROUTE_PATHS.lists} element={<ListsPageRoute />} />
             <Route path={ROUTE_PATHS.listDetail()} element={<ListsPageRoute />} />
             <Route path={ROUTE_PATHS.forums} element={<ForumsPageRoute />} />
+            <Route path={ROUTE_PATHS.forumsSearch} element={<SearchPageRoute scope="forums" />} />
             <Route path={ROUTE_PATHS.forumsTab()} element={<ForumsPageRoute />} />
             <Route path={ROUTE_PATHS.forumDetailTab()} element={<ForumsPageRoute />} />
             <Route path={ROUTE_PATHS.forumDetail()} element={<ForumsPageRoute />} />

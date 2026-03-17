@@ -13,6 +13,8 @@ import useNotificacionesDetailActions from "./useNotificacionesDetailActions";
 import useNotificacionesNavigation from "./useNotificacionesNavigation";
 import { buildNotificacionesTabPath } from "../../../app/router/routeHelpers";
 
+function logNotificationsControllerDebug() {}
+
 export default function useNotificacionesController() {
   const navigate = useNavigate();
   const { onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } =
@@ -27,6 +29,7 @@ export default function useNotificacionesController() {
   const routeFeedSelection = viewStateScope?.feedSelection ?? viewStateScope?.selectedFeedEntity ?? null;
 
   const [activeTab, setActiveTab] = useState(resolvedInitialActiveTab);
+  const snapshotSignatureRef = useRef(null);
   const scrollContainerRef = useRef(null);
   const hydratedRouteRef = useRef(null);
   const contentRegionRef = useRef(null);
@@ -57,7 +60,9 @@ export default function useNotificacionesController() {
     };
   }, [routeFeedSelection]);
   const handleTabRouteChange = (tabId) => {
-    navigate(buildNotificacionesTabPath(tabId));
+    const targetPath = buildNotificacionesTabPath(tabId);
+    logNotificationsControllerDebug("tab-route-change", { tabId, targetPath });
+    navigate(targetPath);
   };
 
   const { rememberState, didRememberRef } = useScrollRestore({
@@ -107,8 +112,23 @@ export default function useNotificacionesController() {
       return;
     }
 
-    resolvedRememberState(rememberSnapshot());
-  }, [activeTab, rememberSnapshot, resolvedRememberState]);
+    const snapshot = {
+      activeTab,
+      selectedPostId: selectedFeedSelection?.type === "post" ? selectedFeedSelection.id : null,
+      selectedOpinionId: selectedFeedSelection?.type === "opinion" ? selectedFeedSelection.id : null,
+      selectedNewsId: selectedFeedSelection?.type === "news" ? selectedFeedSelection.id : null,
+      feedSelection: selectedFeedSelection,
+      selectedFeedEntity: selectedFeedSelection,
+    };
+    const signature = JSON.stringify(snapshot);
+
+    if (snapshotSignatureRef.current === signature) {
+      return;
+    }
+
+    snapshotSignatureRef.current = signature;
+    resolvedRememberState(snapshot);
+  }, [activeTab, resolvedRememberState, selectedFeedSelection]);
 
   usePersistOnUnmount({
     didRememberRef,
@@ -128,6 +148,15 @@ export default function useNotificacionesController() {
     onSubmitGlobalSearch,
     onOpenProfile,
   });
+
+  useEffect(() => {
+    logNotificationsControllerDebug("selection-state", {
+      routeIdentity,
+      routeFeedSelection,
+      selectedFeedSelection,
+      hasSelectedPost: Boolean(selectedPost),
+    });
+  }, [routeIdentity, selectedFeedSelection, selectedPost]);
 
   return {
     refs: { scrollContainerRef, contentRegionRef, asideRef },

@@ -15,9 +15,9 @@ export default function useNavigateTo() {
   );
 
   const goToProfile = useCallback(
-    (handle) => {
+    (handle, options = undefined) => {
       if (!handle) return;
-      navigate(buildProfilePath(String(handle).replace(/^@+/, "")));
+      navigate(buildProfilePath(String(handle).replace(/^@+/, "")), options);
     },
     [navigate]
   );

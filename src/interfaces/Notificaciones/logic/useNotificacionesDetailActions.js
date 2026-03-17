@@ -2,6 +2,8 @@ import { useCallback, useMemo, useState } from "react";
 
 import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
 
+function logNotificationsDebug() {}
+
 export default function useNotificacionesDetailActions({
   detailOrigin,
   postsById,
@@ -24,17 +26,30 @@ export default function useNotificacionesDetailActions({
 
   const handleOpenNotification = useCallback(
     (notification) => {
+      logNotificationsDebug("open-notification:input", { notification });
+
       if (!notification || notification.type === "foros") {
+        logNotificationsDebug("open-notification:skip", { reason: "invalid-or-foros", notification });
         return;
       }
 
       const postId = notification.targetPostId ? String(notification.targetPostId) : null;
       if (!postId || !postsById.has(postId)) {
+        logNotificationsDebug("open-notification:skip", {
+          reason: "missing-post",
+          postId,
+          hasInMap: postsById.has(postId),
+        });
         return;
       }
 
       const post = postsById.get(postId);
       rememberSnapshot?.();
+      logNotificationsDebug("open-notification:navigate", {
+        postId,
+        targetCommentId: notification.targetCommentId ?? null,
+        entityType: "news",
+      });
       openFeedDetail?.({ entityType: "news", entity: post });
       setSelectedCommentId(notification.targetCommentId ?? null);
     },
