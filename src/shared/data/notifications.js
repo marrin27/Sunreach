@@ -1,5 +1,6 @@
 import { buildMockPosts } from "../api/mocks/posts.mock";
 import { getProfileByHandle, hydrateProfileEntry } from "./profiles";
+import { FORUM_NOTIFICATION_ACTORS } from "./entities/notifications";
 
 export const NOTIFICATION_TABS = [
   { id: "todos", label: "Todos" },
@@ -49,7 +50,6 @@ const commentInvestigacion = findComment(postInvestigacion, "3-2");
 const replyInvestigacion = findReply(commentInvestigacion, "3-2-1");
 const commentAgencia = findComment(postAgencia, "7-1");
 const replyAgencia = findReply(commentAgencia, "7-1-1");
-
 const notificationsRaw = [
   {
     id: "notif-001",
@@ -138,7 +138,7 @@ const notificationsRaw = [
   {
     id: "notif-010",
     type: "foros",
-    handle: "@SalaSituacion",
+    ...FORUM_NOTIFICATION_ACTORS.salaSituacion,
     postedAt: postCultura?.postedAt,
     eventText: "Nueva actualización en tu foro",
     contentText: postCultura?.text,
@@ -147,7 +147,7 @@ const notificationsRaw = [
   {
     id: "notif-011",
     type: "foros",
-    handle: "@MonitorCiudad",
+    ...FORUM_NOTIFICATION_ACTORS.monitorCiudad,
     postedAt: postClima?.postedAt,
     eventText: "Nuevo aviso en tu foro",
     contentText: postClima?.text,

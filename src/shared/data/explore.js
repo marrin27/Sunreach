@@ -1,3 +1,6 @@
+import { getProfileByHandle } from "./profiles";
+import { COMMUNITY_VOICE_BLUEPRINTS } from "./entities/trends";
+
 export const exploreVoiceProfiles = {
   "marina-sola": {
     name: "Marina Solà",
@@ -514,36 +517,20 @@ export const exploreTimelines = {
   },
 };
 
-export const communityVoices = [
-  {
-    id: "voice-1",
-    name: "María Ruiz",
-    handle: "@MariaCuenta",
-    bio: "Periodista especializada en mercados municipales de Sevilla.",
-    accent: "linear-gradient(135deg, #2563eb, #2563eb)", // Azul corporativo unificado
-  },
-  {
-    id: "voice-2",
-    name: "Raúl Pacheco",
-    handle: "@ReporteroKM0",
-    bio: "Técnico de emergencias que analiza operativos de protección civil.",
-    accent: "linear-gradient(135deg, #f97316, #fb7185)",
-  },
-  {
-    id: "voice-3",
-    name: "Sandra Delgado",
-    handle: "@NotasDeTeatro",
-    bio: "Crítica de artes escénicas y programadora independiente.",
-    accent: "linear-gradient(135deg, #a855f7, #2563eb)", // Azul corporativo unificado
-  },
-  {
-    id: "voice-4",
-    name: "Óscar Benítez",
-    handle: "@HuertoEnAzotea",
-    bio: "Consultor en agricultura urbana y eficiencia hídrica.",
-    accent: "linear-gradient(135deg, #22c55e, #14b8a6)",
-  },
-];
+export const communityVoices = COMMUNITY_VOICE_BLUEPRINTS.map((voice, index) => {
+  const profile = getProfileByHandle(voice.handle, voice) ?? voice;
+
+  return {
+    id: `voice-${index + 1}`,
+    handle: profile.handle,
+    name: profile.displayName,
+    displayName: profile.displayName,
+    initials: profile.initials,
+    avatarUrl: profile.avatarUrl ?? null,
+    bio: profile.bio ?? "",
+    accent: voice.accent,
+  };
+});
 
 export const livePanels = [
   {
