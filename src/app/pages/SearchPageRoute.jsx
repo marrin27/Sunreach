@@ -2,9 +2,8 @@ import { useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import SearchResultsView from "../../interfaces/Explore/SearchResults";
 import { ExploreSearchProvider } from "../../shared/contexts/ExploreSearchContext";
-import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeContext";
+import PageViewStateScope from "../state/PageViewStateScope";
 import usePageMemory from "../state/usePageMemory";
-import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.helpers";
 import { buildForumsSearchPath, buildSearchResultsPath } from "../router/routeHelpers";
 import { parseRouteTextToken } from "../../shared/navigation/routeText";
 
@@ -28,7 +27,7 @@ export default function SearchPageRoute({ scope = "explore" }) {
   const isForumsScope = scope === "forums";
   const buildSearchPath = isForumsScope ? buildForumsSearchPath : buildSearchResultsPath;
   const pageKey = `${scope}:search:${normalizedSearchId}`;
-  const { memory, remember } = usePageMemory(pageKey, {});
+  const { memory } = usePageMemory(pageKey, {});
 
   const [searchValue, setSearchValue] = useState(memory.initialSearchQuery ?? decodedSearchId);
   const [submittedQuery, setSubmittedQuery] = useState(memory.initialSearchQuery ?? decodedSearchId);
@@ -94,16 +93,15 @@ export default function SearchPageRoute({ scope = "explore" }) {
         onBack: handleBack,
       }}
     >
-      <ViewStateScopeProvider
-        value={buildViewStateScopeValue({
+      <PageViewStateScope
+        pageKey={pageKey}
+        scope={{
           routeKey,
-          memory,
           initialSearchQuery: submittedQuery,
-          onRememberState: remember,
-        })}
+        }}
       >
         <SearchResultsView />
-      </ViewStateScopeProvider>
+      </PageViewStateScope>
     </ExploreSearchProvider>
   );
 }

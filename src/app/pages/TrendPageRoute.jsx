@@ -1,8 +1,6 @@
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import TrendDetailPage from "../../interfaces/Explore/TrendDetail";
-import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeContext";
-import usePageMemory from "../state/usePageMemory";
-import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.helpers";
+import PageViewStateScope from "../state/PageViewStateScope";
 
 function logTrendRouteDebug() {}
 
@@ -10,7 +8,6 @@ export default function TrendPageRoute() {
   const navigate = useNavigate();
   const location = useLocation();
   const { trendId } = useParams();
-  const { memory, remember } = usePageMemory(`trend:${trendId}`, {});
 
   const handleCloseTrend = () => {
     const restoreSnapshot = location.state?.exploreSnapshot ?? null;
@@ -23,11 +20,11 @@ export default function TrendPageRoute() {
     });
   };
 
-  logTrendRouteDebug("render", { trendId, routeState: location.state ?? null, memory });
+  logTrendRouteDebug("render", { trendId, routeState: location.state ?? null });
 
   return (
-    <ViewStateScopeProvider value={buildViewStateScopeValue({ routeKey: `trend:${trendId}`, memory, onRememberState: remember })}>
+    <PageViewStateScope pageKey={`trend:${trendId}`} scope={{ routeKey: `trend:${trendId}` }}>
       <TrendDetailPage trendId={trendId} onCloseTrend={handleCloseTrend} />
-    </ViewStateScopeProvider>
+    </PageViewStateScope>
   );
 }

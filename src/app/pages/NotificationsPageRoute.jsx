@@ -1,24 +1,20 @@
 import { useLocation, useParams } from "react-router-dom";
 import NotificacionesPage from "../../interfaces/Notificaciones";
-import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeContext";
-import usePageMemory from "../state/usePageMemory";
-import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.helpers";
+import PageViewStateScope from "../state/PageViewStateScope";
 
 export default function NotificationsPageRoute() {
   const { tab } = useParams();
   const location = useLocation();
-  const { memory, remember } = usePageMemory("notifications", {});
   return (
-    <ViewStateScopeProvider
-    key={location.pathname}
-      value={buildViewStateScopeValue({
+    <PageViewStateScope
+      pageKey="notifications"
+      providerKey={location.pathname}
+      scope={{
         routeKey: "notifications",
-        memory,
-        initialActiveTab: tab ?? memory.activeTab,
-        onRememberState: remember,
-      })}
+        initialActiveTab: tab,
+      }}
     >
       <NotificacionesPage />
-    </ViewStateScopeProvider>
+    </PageViewStateScope>
   );
 }
