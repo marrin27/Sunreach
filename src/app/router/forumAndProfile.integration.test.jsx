@@ -50,15 +50,15 @@ describe("forum and profile integration", () => {
     expect(screen.getByRole("tablist", { name: "Secciones del foro" })).toBeInTheDocument();
   });
 
-  it("mantiene el sidebar en la sección previa y oculta la flecha al abrir mi perfil desde el menú", async () => {
+  it("marca Perfil en el sidebar y oculta la flecha al abrir mi perfil desde el menú", async () => {
     renderApp(["/home"]);
 
     await userEvent.click(screen.getByRole("button", { name: "Perfil" }));
 
     expect(await screen.findByLabelText(/Perfil de/)).toBeInTheDocument();
     expect(screen.queryByLabelText("Volver a la vista anterior")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Inicio" })).toHaveAttribute("aria-current", "page");
-    expect(screen.getByRole("button", { name: "Perfil" })).not.toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("button", { name: "Perfil" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("button", { name: "Inicio" })).not.toHaveAttribute("aria-current", "page");
   });
 
   it("mantiene la sección previa activa también en perfiles ajenos", async () => {

@@ -47,6 +47,10 @@ export default function AppLayout() {
   const activeSection = (() => {
     const pathname = location.pathname;
     if (pathname.startsWith("/@")) {
+      if (location.state?.profileEntryPoint === "sidebar-menu") {
+        return "Perfil";
+      }
+
       return location.state?.sidebarSection
         ?? resolveSectionFromPath(location.state?.nonMediaReturnTo ?? location.state?.returnTo ?? "")
         ?? "";
@@ -109,7 +113,7 @@ export default function AppLayout() {
 
       navigate(-1);
     },
-    isProfileNavActive: false,
+    isProfileNavActive: location.pathname.startsWith("/@") && location.state?.profileEntryPoint === "sidebar-menu",
     onOpenTrend: (trendId) => navigate(`/explore/trend/${trendId}`),
     onCloseTrend: () => navigate("/explore"),
     pendingSearchQuery,
