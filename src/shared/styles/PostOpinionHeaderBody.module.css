@@ -1,3 +1,4 @@
+/* Canonical shared source for compact post/opinion header/body primitives. */
 .compactHeader {
   display: flex;
   align-items: flex-start;

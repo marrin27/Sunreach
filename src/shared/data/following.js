@@ -65,7 +65,39 @@ const FOLLOWING_PROFILES_BASE = [
   },
 ];
 
+const FOLLOWING_SUGGESTIONS_BASE = [
+  {
+    id: "laboratorio-clima",
+    displayName: "Laboratorio Clima Urbano",
+    handle: "@climaurbano",
+    reason: "Comparte alertas hiperlocales sobre eventos meteorológicos extremos",
+    initials: "LC",
+    avatarColor: "#7c3aed",
+  },
+  {
+    id: "datosmovilidad",
+    displayName: "Datos de Movilidad",
+    handle: "@datosmovilidad",
+    reason: "Publica tableros abiertos de transporte y tráfico en grandes ciudades",
+    initials: "DM",
+    avatarColor: "#0f766e",
+  },
+  {
+    id: "rescate-costero",
+    displayName: "Rescate Costero",
+    handle: "@rescatecostero",
+    reason: "Organiza cadenas de voluntariado para litoral y comunidades pesqueras",
+    initials: "RC",
+    avatarColor: "#2563eb",
+  },
+];
+
 export const FOLLOWING_PROFILES = FOLLOWING_PROFILES_BASE.map((profile) => ({
+  ...profile,
+  ...hydrateProfileEntry(profile),
+}));
+
+export const FOLLOWING_SUGGESTIONS = FOLLOWING_SUGGESTIONS_BASE.map((profile) => ({
   ...profile,
   ...hydrateProfileEntry(profile),
 }));

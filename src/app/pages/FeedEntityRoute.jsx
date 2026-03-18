@@ -4,18 +4,16 @@ import { FeedDetailPanel, OpinionDetailPanel } from "../../components/feeds";
 import { buildMockPosts } from "../../shared/api/mocks/posts.mock";
 import { getOpinionById } from "../../shared/data/opinions";
 import { LISTS_OVERVIEW } from "../../shared/data/lists";
+import { NOTIFICATION_POSTS } from "../../shared/data/notifications";
 import { getForoNewsItems, getForoOpinionItems, getForosForTab } from "../../interfaces/Foros/data";
-import { notificationPosts } from "../../interfaces/Notificaciones/Notificaciones.data";
 import { buildProfilePath } from "../router/routeHelpers";
-import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeContext";
-import usePageMemory from "../state/usePageMemory";
-import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.helpers";
+import PageViewStateScope from "../state/PageViewStateScope";
 import NotFoundPage from "../../interfaces/NotFound";
 
 function logFeedDebug() {}
 
 function findPostById(postId) {
-  const posts = [...buildMockPosts(), ...notificationPosts];
+  const posts = [...buildMockPosts(), ...NOTIFICATION_POSTS];
 
   for (const post of posts) {
     if (String(post.id) === String(postId)) return post;
@@ -91,7 +89,6 @@ export default function FeedEntityRoute({ entityType }) {
 
   const entityId = params.postId ?? params.opinionId ?? params.newsId;
   const pageKey = `feed:${entityType}:${entityId}`;
-  const { memory, remember } = usePageMemory(pageKey, {});
   const routeEntity = useMemo(() => {
     if (location.state?.feedEntity && typeof location.state.feedEntity === "object") {
       return location.state.feedEntity;
@@ -153,7 +150,7 @@ export default function FeedEntityRoute({ entityType }) {
   }
 
   return (
-    <ViewStateScopeProvider value={buildViewStateScopeValue({ routeKey: pageKey, memory, onRememberState: remember })}>
+    <PageViewStateScope pageKey={pageKey} scope={{ routeKey: pageKey }}>
       {entityType === "opinion" ? (
         <OpinionDetailPanel
           opinion={entity}
@@ -170,6 +167,6 @@ export default function FeedEntityRoute({ entityType }) {
           onEditPost={() => {}}
         />
       )}
-    </ViewStateScopeProvider>
+    </PageViewStateScope>
   );
 }
