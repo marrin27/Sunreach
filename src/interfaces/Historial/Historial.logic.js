@@ -44,7 +44,7 @@ export function useHistorialController() {
   const contentRegionRef = useRef(null);
   const asideRef = useRef(null);
 
-  const { rememberState: rememberSnapshotHook, didRememberRef } = useScrollRestore({
+  const { latestScrollTopRef, rememberState: rememberSnapshotHook, didRememberRef } = useScrollRestore({
     scrollContainerRef,
     initialScrollTop: resolvedInitialScrollTop,
     isDetailOpen: !!selectedPostId,
@@ -52,6 +52,7 @@ export function useHistorialController() {
 
   const hydratedRouteRef = useRef(null);
   const didHydrateSelectedPostRef = useRef(false);
+  const snapshotSignatureRef = useRef(null);
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
 
   useEffect(() => {
@@ -79,11 +80,16 @@ export function useHistorialController() {
     didHydrateSelectedPostRef.current = true;
   }, [resolvedInitialSelectedPostId]);
 
+  const buildHistorySnapshotPayload = useCallback(
+    () => ({ activeTab, selectedPostId }),
+    [activeTab, selectedPostId]
+  );
+
   const { remember: buildHistorySnapshot } = useRememberState({
     rememberState: rememberSnapshotHook,
     didRememberRef,
     onRememberState: resolvedRememberState,
-    getBasePayload: () => ({ activeTab, selectedPostId }),
+    getBasePayload: buildHistorySnapshotPayload,
   });
 
   useEffect(() => {
@@ -91,8 +97,19 @@ export function useHistorialController() {
       return;
     }
 
-    resolvedRememberState(buildHistorySnapshot());
-  }, [activeTab, buildHistorySnapshot, resolvedRememberState]);
+    const snapshot = {
+      scrollTop: scrollContainerRef.current?.scrollTop ?? latestScrollTopRef.current ?? 0,
+      ...buildHistorySnapshotPayload(),
+    };
+    const signature = JSON.stringify(snapshot);
+
+    if (snapshotSignatureRef.current === signature) {
+      return;
+    }
+
+    snapshotSignatureRef.current = signature;
+    resolvedRememberState(snapshot);
+  }, [buildHistorySnapshotPayload, latestScrollTopRef, resolvedRememberState, selectedPostId]);
 
   usePersistOnUnmount({
     didRememberRef,
@@ -135,14 +152,20 @@ export function useHistorialController() {
   };
 
   const handleNavigate = (section) => {
-    const snapshot = buildHistorySnapshot();
+    const snapshot = {
+      scrollTop: scrollContainerRef.current?.scrollTop ?? latestScrollTopRef.current ?? 0,
+      ...buildHistorySnapshotPayload(),
+    };
     didRememberRef.current = true;
     resolvedRememberState?.(snapshot);
     onNavigateSection?.(section);
   };
 
   const handleAddNews = () => {
-    const snapshot = buildHistorySnapshot();
+    const snapshot = {
+      scrollTop: scrollContainerRef.current?.scrollTop ?? latestScrollTopRef.current ?? 0,
+      ...buildHistorySnapshotPayload(),
+    };
     didRememberRef.current = true;
     resolvedRememberState?.(snapshot);
     onRequestAddNews?.({
@@ -163,7 +186,10 @@ export function useHistorialController() {
     }
 
     const resolvedProfile = getProfileByHandle(profile.handle, profile) ?? profile;
-    const snapshot = buildHistorySnapshot();
+    const snapshot = {
+      scrollTop: scrollContainerRef.current?.scrollTop ?? latestScrollTopRef.current ?? 0,
+      ...buildHistorySnapshotPayload(),
+    };
     didRememberRef.current = true;
     resolvedRememberState?.(snapshot);
     onOpenProfile?.(
@@ -182,7 +208,10 @@ export function useHistorialController() {
   };
 
   const handleAsideSearchSubmit = (query) => {
-    const snapshot = buildHistorySnapshot();
+    const snapshot = {
+      scrollTop: scrollContainerRef.current?.scrollTop ?? latestScrollTopRef.current ?? 0,
+      ...buildHistorySnapshotPayload(),
+    };
     didRememberRef.current = true;
     resolvedRememberState?.(snapshot);
     onSubmitGlobalSearch?.(query, {
@@ -238,7 +267,10 @@ export function useHistorialController() {
       return;
     }
 
-    const snapshot = buildHistorySnapshot();
+    const snapshot = {
+      scrollTop: scrollContainerRef.current?.scrollTop ?? latestScrollTopRef.current ?? 0,
+      ...buildHistorySnapshotPayload(),
+    };
     didRememberRef.current = true;
     resolvedRememberState?.(snapshot);
     onRequestAddNews?.({

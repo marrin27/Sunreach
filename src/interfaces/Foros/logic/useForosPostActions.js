@@ -1,3 +1,4 @@
+import { getForoById } from "../data";
 import { useCallback, useEffect } from "react";
 
 function logForosFeedDebug(step, payload) {
@@ -20,13 +21,16 @@ export default function useForosPostActions({
   openFeedDetail,
 }) {
   const buildForumRouteContext = useCallback((entity = null) => {
-    if (!activeForum?.title) return null;
+    const entityForum = entity?.forumId ? getForoById(entity.forumId) : null;
+    const targetForum = activeForum ?? entityForum ?? null;
+    const forumScope = targetForum?.routeId ?? targetForum?.id ?? null;
+    if (!forumScope) return null;
 
     return {
-      forum: activeForum.title,
+      forum: forumScope,
       scopeType: "forum",
     };
-  }, [activeForum?.title]);
+  }, [activeForum]);
 
   const handleSelectOpinion = useCallback(
     (opinion, options = {}) => {
@@ -68,11 +72,16 @@ export default function useForosPostActions({
       if (!post?.id) {
         return;
       }
-      openFeedDetail?.({ entityType: "news", entity: post });
+      const routeContext = buildForumRouteContext(post);
+      openFeedDetail?.({
+        entityType: "news",
+        entity: post,
+        options: routeContext ? { routeContext } : undefined,
+      });
       openPostDetail(post.id);
       rememberForosState({ selectedPostId: post.id, selectedOpinionId: null, selectedNewsId: null });
     },
-    [openFeedDetail, openPostDetail, rememberForosState]
+    [buildForumRouteContext, openFeedDetail, openPostDetail, rememberForosState]
   );
 
   const handleCloseHomeFeedPostDetail = useCallback(() => {

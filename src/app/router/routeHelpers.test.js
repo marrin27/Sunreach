@@ -1,6 +1,8 @@
 import {
   buildFeedEntityPath,
   buildFeedMediaViewerPath,
+  buildForumsSearchPath,
+  buildSearchResultsPath,
   parseDetailRoute,
 } from "./routeHelpers";
 
@@ -17,7 +19,7 @@ describe("routeHelpers scoped feed routing", () => {
       buildFeedEntityPath("opinion", "op-1", {
         forum: "Alertas urbanas en tiempo real",
       })
-    ).toBe("/Alertas%20urbanas%20en%20tiempo%20real/opinion/op-1");
+    ).toBe("/alertas+urbanas+en+tiempo+real/opinion/op-1");
   });
 
 
@@ -29,7 +31,7 @@ describe("routeHelpers scoped feed routing", () => {
         forum: "Alertas urbanas en tiempo real",
         scopeType: "forum",
       })
-    ).toBe("/Alertas%20urbanas%20en%20tiempo%20real/news/news-99");
+    ).toBe("/alertas+urbanas+en+tiempo+real/news/news-99");
   });
   it("buildFeedMediaViewerPath genera segmentos /video|/photo para rutas scoped y directas", () => {
     expect(
@@ -38,6 +40,14 @@ describe("routeHelpers scoped feed routing", () => {
 
     expect(buildFeedMediaViewerPath("/news/news-1", "media-2", "photo")).toBe(
       "/news/news-1/photo/media-2"
+    );
+  });
+
+
+  it("serializa búsquedas con separador centralizado para espacios", () => {
+    expect(buildSearchResultsPath("alerta urbana urgente")).toBe("/explore/search?q=alerta+urbana+urgente");
+    expect(buildForumsSearchPath("debate abierto", { queryParams: { tab: "para ti" } })).toBe(
+      "/forums/search?q=debate+abierto&tab=para%20ti"
     );
   });
 
@@ -51,13 +61,13 @@ describe("routeHelpers scoped feed routing", () => {
       },
     });
 
-    expect(parseDetailRoute("/Alertas%20urbanas/opinion/op-1/photo/media-9")).toEqual({
+    expect(parseDetailRoute("/alertas+urbanas/opinion/op-1/photo/media-9")).toEqual({
       type: "opinion",
       params: {
         opinionId: "op-1",
         mediaId: "media-9",
         mediaType: "photo",
-        scope: "Alertas%20urbanas",
+        scope: "alertas+urbanas",
       },
     });
 

@@ -1,4 +1,5 @@
 import { ROUTE_DESTINATION_TO_PATH, ROUTE_LABEL_TO_PATH, ROUTE_PATHS } from "./routePaths";
+import { buildRouteQueryString, buildRouteTextToken } from "../../shared/navigation/routeText";
 
 export function getPathForSection(sectionLabel) {
   return ROUTE_LABEL_TO_PATH[sectionLabel] ?? ROUTE_DESTINATION_TO_PATH[sectionLabel] ?? ROUTE_PATHS.home;
@@ -33,37 +34,30 @@ function normalizeMediaType(value) {
   return String(value).toLowerCase() === "video" ? "video" : "photo";
 }
 
-function decodeRouteLikeValue(value) {
-  const raw = String(value ?? "").trim();
-  if (!raw) return "";
-
-  try {
-    return decodeURIComponent(raw);
-  } catch {
-    return raw;
-  }
-}
-
 function collapseToRouteSegment(value) {
-  const decodedValue = decodeRouteLikeValue(value)
-    .replace(/\//g, " ")
-    .trim();
+  const normalizedValue = buildRouteTextToken(value, {
+    lowercase: false,
+    normalizeDiacritics: false,
+    preserveSlash: false,
+  });
 
-  if (!decodedValue) {
+  if (!normalizedValue) {
     return null;
   }
 
-  return encodeURIComponent(decodedValue).replace(/%40/g, "@");
+  return normalizedValue.replace(/^%40/g, "@");
 }
 
-function normalizeScopedSegment(value) {
+function normalizeScopedSegment(value, options = {}) {
   if (!value) return null;
-  return collapseToRouteSegment(value);
+  const normalized = collapseToRouteSegment(value);
+  if (!normalized) return null;
+  return options.lowercase ? normalized.toLowerCase() : normalized;
 }
 
 function normalizeHandleSegment(value) {
   if (!value) return null;
-  const raw = decodeRouteLikeValue(value).replace(/^@+/, "").trim();
+  const raw = String(value ?? "").replace(/^@+/, "").trim();
   if (!raw) return null;
   const normalized = collapseToRouteSegment(raw);
   if (!normalized) return null;
@@ -72,7 +66,7 @@ function normalizeHandleSegment(value) {
 
 function resolveScopeSegment(base = {}) {
   const normalizedHandle = normalizeHandleSegment(base?.handle);
-  const normalizedForum = base?.forum ? normalizeScopedSegment(base.forum) : null;
+  const normalizedForum = base?.forum ? normalizeScopedSegment(base.forum, { lowercase: true }) : null;
 
   if (base?.scopeType === "forum") {
     return normalizedForum ?? normalizedHandle;
@@ -211,47 +205,29 @@ export function buildHistorialTabPath(tabId) {
   return tabId ? ROUTE_PATHS.historyTab(tabId) : ROUTE_PATHS.history;
 }
 
-export function buildSearchResultsPath(searchId, options = {}) {
-  const basePath = ROUTE_PATHS.search;
-
-  const params = new URLSearchParams();
+function buildSearchLikePath(basePath, searchId, options = {}) {
   const normalizedQuery = String(searchId ?? "").trim();
-  if (normalizedQuery) {
-    params.set("q", normalizedQuery);
-  }
+  const queryParams = options?.queryParams && typeof options.queryParams === "object"
+    ? options.queryParams
+    : {};
 
-  const queryParams = options?.queryParams;
-  if (queryParams && typeof queryParams === "object") {
-    Object.entries(queryParams).forEach(([key, value]) => {
-      if (value == null || value === "") return;
-      params.set(String(key), String(value));
-    });
-  }
+  const queryString = buildRouteQueryString(
+    {
+      ...(normalizedQuery ? { q: normalizedQuery } : {}),
+      ...queryParams,
+    },
+    { textParamKeys: ["q"] }
+  );
 
-  const queryString = params.toString();
   return queryString ? `${basePath}?${queryString}` : basePath;
 }
 
+export function buildSearchResultsPath(searchId, options = {}) {
+  return buildSearchLikePath(ROUTE_PATHS.search, searchId, options);
+}
 
 export function buildForumsSearchPath(searchId, options = {}) {
-  const basePath = ROUTE_PATHS.forumsSearch;
-
-  const params = new URLSearchParams();
-  const normalizedQuery = String(searchId ?? "").trim();
-  if (normalizedQuery) {
-    params.set("q", normalizedQuery);
-  }
-
-  const queryParams = options?.queryParams;
-  if (queryParams && typeof queryParams === "object") {
-    Object.entries(queryParams).forEach(([key, value]) => {
-      if (value == null || value === "") return;
-      params.set(String(key), String(value));
-    });
-  }
-
-  const queryString = params.toString();
-  return queryString ? `${basePath}?${queryString}` : basePath;
+  return buildSearchLikePath(ROUTE_PATHS.forumsSearch, searchId, options);
 }
 
 export function buildExploreTabPath(tabId) {
