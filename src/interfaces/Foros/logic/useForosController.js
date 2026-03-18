@@ -273,13 +273,15 @@ export function useForosController({
   });
 
   const handleForumRouteChange = useCallback((forumId) => {
-    const targetPath = forumId ? buildForumPath(forumId) : "/forums";
+    const targetForum = forumId ? forosHomeForums.find((forum) => forum.id === forumId) ?? activeForum ?? null : null;
+    const targetPath = targetForum ? buildForumPath(targetForum.routeId ?? targetForum.id) : "/forums";
     logForosDebug("handleForumRouteChange:navigate", {
       forumId,
       targetPath,
+      routeForumId: targetForum?.routeId ?? null,
     });
     navigate(targetPath);
-  }, [navigate]);
+  }, [activeForum, forosHomeForums, navigate]);
 
   const handleTabRouteChange = useCallback(
     (tabId) => {
@@ -288,7 +290,9 @@ export function useForosController({
         tabId,
         targetPath,
       });
-      navigate(targetPath);
+      if (targetPath) {
+        navigate(targetPath);
+      }
     },
     [navigate]
   );
@@ -299,10 +303,12 @@ export function useForosController({
         return;
       }
 
-      const targetPath = buildForumPath(activeForumId, forumTab);
-      navigate(targetPath);
+      const targetPath = activeForum ? buildForumPath(activeForum.routeId ?? activeForum.id, forumTab) : null;
+      if (targetPath) {
+        navigate(targetPath);
+      }
     },
-    [activeForumId, navigate]
+    [activeForum, activeForumId, navigate]
   );
 
   const handleSearchRouteChange = useCallback((query) => {

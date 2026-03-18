@@ -20,13 +20,14 @@ export default function useForosPostActions({
   openFeedDetail,
 }) {
   const buildForumRouteContext = useCallback((entity = null) => {
-    if (!activeForum?.title) return null;
+    const forumScope = activeForum?.routeId ?? activeForum?.id ?? null;
+    if (!forumScope) return null;
 
     return {
-      forum: activeForum.title,
+      forum: forumScope,
       scopeType: "forum",
     };
-  }, [activeForum?.title]);
+  }, [activeForum?.id, activeForum?.routeId]);
 
   const handleSelectOpinion = useCallback(
     (opinion, options = {}) => {

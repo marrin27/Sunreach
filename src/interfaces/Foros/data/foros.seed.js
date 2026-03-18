@@ -1,6 +1,6 @@
 import { getProfileByHandle } from "../../../shared/data/profiles";
 import { MAX_FORUM_RULES } from "../Foros.constants";
-import { buildForumRules, hydrateForumMember, nowIso } from "./foros.helpers";
+import { buildForumRouteId, buildForumRules, hydrateForumMember, nowIso } from "./foros.helpers";
 
 export const FORUM_MEMBER_LIMIT = 20;
 export const FORO_NEWS_GROUP_SIZE = 2;
@@ -288,7 +288,7 @@ const hydrateForum = (forum) => {
 
   return {
     ...forum,
-    routeId: String(forum.routeId ?? forum.id),
+    routeId: String(forum.routeId ?? buildForumRouteId(forum.title) ?? forum.id),
     rules,
     createdAt: forum.createdAt ?? "2024-01-15T09:00:00.000Z",
     createdBy: createdByProfile,

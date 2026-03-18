@@ -6,6 +6,7 @@ import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeCont
 import usePageMemory from "../state/usePageMemory";
 import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.helpers";
 import { buildForumsSearchPath, buildSearchResultsPath } from "../router/routeHelpers";
+import { parseRouteTextToken } from "../../shared/navigation/routeText";
 
 function logSearchRouteDebug() {}
 
@@ -13,7 +14,7 @@ function normalizeSearchRouteValue(searchParams = "") {
   const params = new URLSearchParams(searchParams);
   const queryParamValue = params.get("q");
   if (queryParamValue && queryParamValue.trim()) {
-    return queryParamValue.trim();
+    return parseRouteTextToken(queryParamValue);
   }
 
   return "";
