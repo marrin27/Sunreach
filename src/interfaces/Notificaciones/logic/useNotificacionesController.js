@@ -156,7 +156,7 @@ export default function useNotificacionesController() {
       selectedFeedSelection,
       hasSelectedPost: Boolean(selectedPost),
     });
-  }, [routeIdentity, selectedFeedSelection, selectedPost]);
+  }, [routeIdentity, selectedFeedSelection, selectedPost, routeFeedSelection ]);
 
   return {
     refs: { scrollContainerRef, contentRegionRef, asideRef },
