@@ -5,7 +5,6 @@ import { reportForumContent } from "../data";
 import { formatNumber } from "../../../shared/utils/date";
 import { useForumProfileAction } from "../../../shared/contexts/ForumProfileContext";
 import { useForumDetailContext } from "../../../shared/contexts/ForumDetailContext";
-import { PostProfileProvider } from "../../../shared/contexts/PostProfileContext";
 import { OpinionProfileProvider } from "../../../shared/contexts/OpinionProfileContext";
 import {
   ForumDetailCommunicationList,
