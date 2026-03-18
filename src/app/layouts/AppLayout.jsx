@@ -17,6 +17,18 @@ function isMediaPath(path = "") {
   return path.includes("/video/") || path.includes("/photo/");
 }
 
+function resolveSectionFromPath(path = "") {
+  const pathname = String(path).split("?")[0];
+  if (pathname.startsWith("/home")) return "Inicio";
+  if (pathname.startsWith("/explore")) return "Explorar";
+  if (pathname.startsWith("/forums")) return "Foros";
+  if (pathname.startsWith("/following")) return "Siguiendo";
+  if (pathname.startsWith("/history")) return "Historial";
+  if (pathname.startsWith("/notifications")) return "Notificaciones";
+  if (pathname.startsWith("/lists")) return "Listas";
+  return "";
+}
+
 function resolveEntity(payload = {}) {
   const entityType = payload.entityType ?? payload.type;
   const entity = payload.entity ?? {};
@@ -34,22 +46,32 @@ export default function AppLayout() {
 
   const activeSection = (() => {
     const pathname = location.pathname;
-    if (pathname.startsWith("/home")) return "Inicio";
-    if (pathname.startsWith("/explore")) return "Explorar";
-    if (pathname.startsWith("/forums")) return "Foros";
-    if (pathname.startsWith("/following")) return "Siguiendo";
-    if (pathname.startsWith("/history")) return "Historial";
-    if (pathname.startsWith("/notifications")) return "Notificaciones";
-    if (pathname.startsWith("/lists")) return "Listas";
-    if (pathname.startsWith("/@")) return "Perfil";
-    return "";
+    if (pathname.startsWith("/@")) {
+      if (location.state?.profileEntryPoint === "sidebar-menu") {
+        return "Perfil";
+      }
+
+      return location.state?.sidebarSection
+        ?? resolveSectionFromPath(location.state?.nonMediaReturnTo ?? location.state?.returnTo ?? "")
+        ?? "";
+    }
+
+    return resolveSectionFromPath(pathname);
   })();
 
   const appShellValue = {
     activeSection,
     onNavigateSection: (section) => {
       if (section === "profile" || section === "Perfil") {
-        goToProfile(CURRENT_PROFILE_HANDLE);
+        const currentPath = `${location.pathname}${location.search ?? ""}`;
+        goToProfile(CURRENT_PROFILE_HANDLE, {
+          state: {
+            returnTo: currentPath,
+            nonMediaReturnTo: currentPath,
+            profileEntryPoint: "sidebar-menu",
+            sidebarSection: activeSection || resolveSectionFromPath(currentPath) || "Inicio",
+          },
+        });
         return;
       }
       goToSection(section);
@@ -72,6 +94,7 @@ export default function AppLayout() {
         state: {
           returnTo: currentPath,
           nonMediaReturnTo,
+          sidebarSection: activeSection || resolveSectionFromPath(nonMediaReturnTo) || "",
         },
       });
     },
@@ -90,7 +113,7 @@ export default function AppLayout() {
 
       navigate(-1);
     },
-    isProfileNavActive: activeSection === "Perfil",
+    isProfileNavActive: location.pathname.startsWith("/@") && location.state?.profileEntryPoint === "sidebar-menu",
     onOpenTrend: (trendId) => navigate(`/explore/trend/${trendId}`),
     onCloseTrend: () => navigate("/explore"),
     pendingSearchQuery,

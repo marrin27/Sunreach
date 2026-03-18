@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useLocation, useParams } from "react-router-dom";
 import ProfilePage from "../../interfaces/Profile";
 import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeContext";
 import usePageMemory from "../state/usePageMemory";
@@ -9,6 +9,7 @@ function logProfileRouteDebug() {}
 
 export default function ProfilePageRoute() {
   const { handle, tab } = useParams();
+  const location = useLocation();
   const rawHandle = decodeURIComponent(handle ?? "");
   const decodedHandle = rawHandle.replace(/^@+/, "");  
   const normalizedHandle = decodedHandle ? `@${decodedHandle}` : "@";
@@ -35,7 +36,11 @@ export default function ProfilePageRoute() {
         onRememberState: remember,
       })}
     >      
-    <ProfilePage profileHandle={normalizedHandle} fallbackProfile={null} showProfileBackButton />
+    <ProfilePage
+      profileHandle={normalizedHandle}
+      fallbackProfile={null}
+      showProfileBackButton={location.state?.profileEntryPoint !== "sidebar-menu"}
+    />
     </ViewStateScopeProvider>
   );
 }

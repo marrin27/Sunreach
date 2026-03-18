@@ -1,5 +1,6 @@
 import { formatRelativeTime } from "../../../shared/utils/date";
 import { getProfileByHandle, normalizeProfileHandle } from "../../../shared/data/profiles";
+import { buildRouteTextToken } from "../../../shared/navigation/routeText";
 
 export const nowIso = () => new Date().toISOString();
 
@@ -69,13 +70,15 @@ export const sortByPostedAtDesc = (a, b) =>
 
 export const annotateRelativeDate = (postedAt) => formatRelativeTime(postedAt) || "";
 
+export const buildForumRouteId = (title = "") =>
+  buildRouteTextToken(title, {
+    lowercase: true,
+    normalizeDiacritics: true,
+    stripInvalidChars: true,
+  });
+
 export const normalizeForumId = (title = "") =>
-  title
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+  buildForumRouteId(title).replace(/\+/g, "-");
 
 export const getEligibleAdminReplacement = ({ forum, forumRole }) => {
   const members = [...(forum?.members ?? [])];
