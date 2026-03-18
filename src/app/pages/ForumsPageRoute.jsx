@@ -3,6 +3,7 @@ import ForosPage from "../../interfaces/Foros";
 import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeContext";
 import usePageMemory from "../state/usePageMemory";
 import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.helpers";
+import { getForoByRouteId } from "../../interfaces/Foros/data";
 
 function logForosRouteDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
@@ -13,7 +14,8 @@ export default function ForumsPageRoute() {
   const { tab, forumId, forumTab } = useParams();
   const { memory, remember } = usePageMemory("forums", {});
   const resolvedTab = tab ?? memory.activeTab;
-  const resolvedForumId = forumId ?? memory.activeForumId;
+  const resolvedRouteForum = forumId ? getForoByRouteId(forumId) : null;
+  const resolvedForumId = resolvedRouteForum?.id ?? forumId ?? memory.activeForumId;
   const resolvedForumTab = forumTab ?? memory.activeForumTab;
   const routeKey = resolvedForumId
     ? `forums:detail:${resolvedForumId}:${resolvedForumTab ?? "opiniones"}`
