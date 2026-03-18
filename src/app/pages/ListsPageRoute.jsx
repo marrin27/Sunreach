@@ -1,25 +1,21 @@
 import { useLocation, useParams } from "react-router-dom";
 import ListasPage from "../../interfaces/Listas";
-import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeContext";
-import usePageMemory from "../state/usePageMemory";
-import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.helpers";
+import PageViewStateScope from "../state/PageViewStateScope";
 
 export default function ListsPageRoute() {
   const location = useLocation();
   const { listId } = useParams();
-  const { memory, remember } = usePageMemory("lists", {});
   return (
-    <ViewStateScopeProvider
-      key={location.pathname}
-      value={buildViewStateScopeValue({
+    <PageViewStateScope
+      pageKey="lists"
+      providerKey={location.pathname}
+      scope={{
         routeKey: "lists",
-        memory,
-        initialActiveListId: listId ?? memory.activeListId,
+        initialActiveListId: listId,
         initialSelectedPostId: null,
-        onRememberState: remember,
-      })}
+      }}
     >
       <ListasPage />
-    </ViewStateScopeProvider>
+    </PageViewStateScope>
   );
 }

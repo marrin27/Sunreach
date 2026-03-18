@@ -1,8 +1,7 @@
 import { useParams } from "react-router-dom";
 import ForosPage from "../../interfaces/Foros";
-import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeContext";
+import PageViewStateScope from "../state/PageViewStateScope";
 import usePageMemory from "../state/usePageMemory";
-import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.helpers";
 import { getForoByRouteId } from "../../interfaces/Foros/data";
 
 function logForosRouteDebug(step, payload) {
@@ -12,7 +11,7 @@ function logForosRouteDebug(step, payload) {
 
 export default function ForumsPageRoute() {
   const { tab, forumId, forumTab } = useParams();
-  const { memory, remember } = usePageMemory("forums", {});
+  const { memory } = usePageMemory("forums", {});
   const resolvedTab = tab ?? memory.activeTab;
   const resolvedRouteForum = forumId ? getForoByRouteId(forumId) : null;
   const resolvedForumId = resolvedRouteForum?.id ?? forumId ?? memory.activeForumId;
@@ -24,17 +23,16 @@ export default function ForumsPageRoute() {
   logForosRouteDebug("render", { tab, forumId, forumTab, resolvedTab, resolvedForumId, resolvedForumTab, routeKey });
 
   return (
-    <ViewStateScopeProvider
-      value={buildViewStateScopeValue({
+    <PageViewStateScope
+      pageKey="forums"
+      scope={{
         routeKey,
-        memory,
         initialActiveTab: resolvedTab,
         initialActiveForumId: resolvedForumId,
         initialActiveForumTab: resolvedForumTab,
-        onRememberState: remember,
-      })}
+      }}
     >
       <ForosPage />
-    </ViewStateScopeProvider>
+    </PageViewStateScope>
   );
 }

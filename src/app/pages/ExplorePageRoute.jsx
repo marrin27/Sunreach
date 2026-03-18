@@ -1,9 +1,8 @@
 import { useMemo } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import ExplorePage from "../../interfaces/Explore";
-import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeContext";
+import PageViewStateScope from "../state/PageViewStateScope";
 import usePageMemory from "../state/usePageMemory";
-import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.helpers";
 
 function logExploreRouteDebug() {}
 
@@ -11,7 +10,7 @@ export default function ExplorePageRoute() {
   const navigate = useNavigate();
   const location = useLocation();
   const { tab } = useParams();
-  const { memory, remember } = usePageMemory("explore", {});
+  const { memory } = usePageMemory("explore", {});
 
   const restoreSnapshot = useMemo(() => {
     const snapshot = location.state?.restoreSnapshot;
@@ -35,13 +34,13 @@ export default function ExplorePageRoute() {
   });
 
   return (
-    <ViewStateScopeProvider
-      value={buildViewStateScopeValue({
+    <PageViewStateScope
+      pageKey="explore"
+      memoryOverride={resolvedMemory}
+      scope={{
         routeKey: `explore:${resolvedTab ?? "para-ti"}`,
-        memory: resolvedMemory,
         initialActiveTab: resolvedTab,
-        onRememberState: remember,
-      })}
+      }}
     >
       <ExplorePage
         onOpenTrend={(trendId, stateSnapshot) => {
@@ -51,6 +50,6 @@ export default function ExplorePageRoute() {
           });
         }}
       />
-    </ViewStateScopeProvider>
+    </PageViewStateScope>
   );
 }

@@ -7,9 +7,7 @@ import { LISTS_OVERVIEW } from "../../shared/data/lists";
 import { NOTIFICATION_POSTS } from "../../shared/data/notifications";
 import { getForoNewsItems, getForoOpinionItems, getForosForTab } from "../../interfaces/Foros/data";
 import { buildProfilePath } from "../router/routeHelpers";
-import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeContext";
-import usePageMemory from "../state/usePageMemory";
-import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.helpers";
+import PageViewStateScope from "../state/PageViewStateScope";
 import NotFoundPage from "../../interfaces/NotFound";
 
 function logFeedDebug() {}
@@ -91,7 +89,6 @@ export default function FeedEntityRoute({ entityType }) {
 
   const entityId = params.postId ?? params.opinionId ?? params.newsId;
   const pageKey = `feed:${entityType}:${entityId}`;
-  const { memory, remember } = usePageMemory(pageKey, {});
   const routeEntity = useMemo(() => {
     if (location.state?.feedEntity && typeof location.state.feedEntity === "object") {
       return location.state.feedEntity;
@@ -153,7 +150,7 @@ export default function FeedEntityRoute({ entityType }) {
   }
 
   return (
-    <ViewStateScopeProvider value={buildViewStateScopeValue({ routeKey: pageKey, memory, onRememberState: remember })}>
+    <PageViewStateScope pageKey={pageKey} scope={{ routeKey: pageKey }}>
       {entityType === "opinion" ? (
         <OpinionDetailPanel
           opinion={entity}
@@ -170,6 +167,6 @@ export default function FeedEntityRoute({ entityType }) {
           onEditPost={() => {}}
         />
       )}
-    </ViewStateScopeProvider>
+    </PageViewStateScope>
   );
 }

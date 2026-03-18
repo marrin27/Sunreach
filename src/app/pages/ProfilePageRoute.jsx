@@ -1,8 +1,7 @@
 import { useLocation, useParams } from "react-router-dom";
 import ProfilePage from "../../interfaces/Profile";
-import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeContext";
+import PageViewStateScope from "../state/PageViewStateScope";
 import usePageMemory from "../state/usePageMemory";
-import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.helpers";
 import NotFoundPage from "../../interfaces/NotFound"; 
 
 function logProfileRouteDebug() {}
@@ -13,7 +12,7 @@ export default function ProfilePageRoute() {
   const rawHandle = decodeURIComponent(handle ?? "");
   const decodedHandle = rawHandle.replace(/^@+/, "");  
   const normalizedHandle = decodedHandle ? `@${decodedHandle}` : "@";
-  const { memory, remember } = usePageMemory(`profile:${normalizedHandle}`, {});
+  const { memory } = usePageMemory(`profile:${normalizedHandle}`, {});
 
   logProfileRouteDebug("render", {
     handle,
@@ -28,19 +27,18 @@ export default function ProfilePageRoute() {
   }
 
   return (
-    <ViewStateScopeProvider
-      value={buildViewStateScopeValue({
+    <PageViewStateScope
+      pageKey={`profile:${normalizedHandle}`}
+      scope={{
         routeKey: `profile:${normalizedHandle}`,
-        memory,
         initialActiveTab: tab ?? memory.activeTab,
-        onRememberState: remember,
-      })}
-    >      
-    <ProfilePage
-      profileHandle={normalizedHandle}
-      fallbackProfile={null}
-      showProfileBackButton={location.state?.profileEntryPoint !== "sidebar-menu"}
-    />
-    </ViewStateScopeProvider>
+      }}
+    >
+      <ProfilePage
+        profileHandle={normalizedHandle}
+        fallbackProfile={null}
+        showProfileBackButton={location.state?.profileEntryPoint !== "sidebar-menu"}
+      />
+    </PageViewStateScope>
   );
 }

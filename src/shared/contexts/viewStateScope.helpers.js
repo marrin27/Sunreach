@@ -28,13 +28,16 @@ export function buildViewStateScopeValue({
   ...overrides
 } = {}) {
   const resolvedMemory = memory && typeof memory === "object" ? memory : {};
+  const resolvedOverrides = Object.fromEntries(
+    Object.entries(overrides).filter(([, value]) => value !== undefined)
+  );
   const explicitInitialScrollTop = overrides.initialScrollTop;
   const fallbackInitialScrollTop = resolvedMemory.initialScrollTop ?? resolvedMemory.scrollTop ?? 0;
 
   return {
     routeKey,
     ...resolvedMemory,
-    ...overrides,
+    ...resolvedOverrides,
     initialScrollTop:
       explicitInitialScrollTop !== undefined
         ? explicitInitialScrollTop
