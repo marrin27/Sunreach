@@ -9,7 +9,7 @@ import styles from "./ProfileHeader.module.css";
 export default function ProfileHeader({
   profile,
   showProfileBackButton,
-  isProfileNavActive,
+  isOwnProfile,
   isFollowing,
   notificationsEnabled,
   profileMenuItems,
@@ -103,7 +103,7 @@ export default function ProfileHeader({
             )}
           </div>
           <div className={styles.summaryActions}>
-            {isProfileNavActive ? (
+            {isOwnProfile ? (
               <button
                 type="button"
                 className={styles.editProfileButton}

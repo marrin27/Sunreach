@@ -16,11 +16,11 @@ export default function ForumList({ forums, getCurrentRoleLabel, handleOpenForum
               className={styles.forumCardButton}
               role="button"
               tabIndex={0}
-              onClick={() => handleOpenForumDetail(forum.routeId ?? forum.id)}
+              onClick={() => handleOpenForumDetail(forum.id)}
               onKeyDown={(event) => {
                 if (event.key === "Enter" || event.key === " ") {
                   event.preventDefault();
-                  handleOpenForumDetail(forum.routeId ?? forum.id);
+                  handleOpenForumDetail(forum.id);
                 }
               }}
             >

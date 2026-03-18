@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { FOROS_FEATURED_SOURCES } from "../data";
+import { FOROS_FEATURED_SOURCES, getForoById } from "../data";
 import { FOROS_MAIN_TABS, FOROS_TOPIC_FILTERS } from "../Foros.constants";
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
@@ -273,7 +273,7 @@ export function useForosController({
   });
 
   const handleForumRouteChange = useCallback((forumId) => {
-    const targetForum = forumId ? forosHomeForums.find((forum) => forum.id === forumId) ?? activeForum ?? null : null;
+    const targetForum = forumId ? getForoById(forumId) ?? activeForum ?? null : null;
     const targetPath = targetForum ? buildForumPath(targetForum.routeId ?? targetForum.id) : "/forums";
     logForosDebug("handleForumRouteChange:navigate", {
       forumId,
@@ -281,7 +281,7 @@ export function useForosController({
       routeForumId: targetForum?.routeId ?? null,
     });
     navigate(targetPath);
-  }, [activeForum, forosHomeForums, navigate]);
+  }, [activeForum, navigate]);
 
   const handleTabRouteChange = useCallback(
     (tabId) => {

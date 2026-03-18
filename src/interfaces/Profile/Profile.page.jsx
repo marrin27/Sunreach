@@ -100,7 +100,7 @@ export default function ProfilePage({
                         <ProfileHeader
                         profile={profile}
                         showProfileBackButton={showProfileBackButton}
-                        isProfileNavActive={navigation.isProfileNavActive}
+                        isOwnProfile={derivedData.isOwnProfile}
                         isFollowing={detailActions.isFollowing}
                         notificationsEnabled={detailActions.notificationsEnabled}
                         profileMenuItems={derivedData.profileMenuItems}

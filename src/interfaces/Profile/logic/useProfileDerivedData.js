@@ -22,6 +22,7 @@ export default function useProfileDerivedData({
     [normalizedHandle, fallbackProfile]
   );
 
+  const isOwnProfile = normalizedHandle === normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
   const profileDisplayName = profile?.displayName ?? "este perfil";
   const profileInitialFollowing = profile?.isFollowing ?? false;
   const profileNotificationsEnabled = profile?.notificationsEnabled ?? false;
@@ -48,6 +49,7 @@ export default function useProfileDerivedData({
   return {
     normalizedHandle,
     profile,
+    isOwnProfile,
     profileDisplayName,
     profileInitialFollowing,
     profileNotificationsEnabled,
