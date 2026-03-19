@@ -4,7 +4,7 @@ import { FORUM_ROLE } from "../data";
 import {
   CURRENT_PROFILE_HANDLE,
   normalizeProfileHandle,
-} from "../../../shared/data/profiles";
+} from "../../../shared/repositories/profileRepository";
 
 function logForumDetailDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;

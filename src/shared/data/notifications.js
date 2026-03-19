@@ -1,4 +1,6 @@
 import { buildMockPosts } from "../api/mocks/posts.mock";
+import { hydrateProfileCollection } from "./hydration";
+import { normalizeNotificationShape } from "./normalizers";
 import { getProfileByHandle, hydrateProfileEntry } from "./profiles";
 import { FORUM_NOTIFICATION_ACTORS } from "./entities/notifications";
 
@@ -155,7 +157,7 @@ const notificationsRaw = [
   },
 ];
 
-const hydrateNotification = (notification) => ({
+const hydrateNotification = (notification) => normalizeNotificationShape({
   ...notification,
   ...hydrateProfileEntry(notification),
 });
@@ -188,15 +190,18 @@ const notificationSourcesHandles = [
   "@SaludMetro",
 ];
 
-export const NOTIFICATION_SOURCES = notificationSourcesHandles
-  .map((handle) => getProfileByHandle(handle))
-  .filter(Boolean)
-  .map((profile) => ({
-    id: profile.id,
-    displayName: profile.displayName,
-    handle: profile.handle,
-    initials: profile.initials,
-    avatarUrl: profile.avatarUrl ?? null,
-    avatarColor: profile.avatarColor,
-    description: profile.bio,
-  }));
+export const NOTIFICATION_SOURCES = hydrateProfileCollection(
+  notificationSourcesHandles
+    .map((handle) => getProfileByHandle(handle))
+    .filter(Boolean)
+    .map((profile) => ({
+      id: profile.id,
+      displayName: profile.displayName,
+      handle: profile.handle,
+      initials: profile.initials,
+      avatarUrl: profile.avatarUrl ?? null,
+      avatarColor: profile.avatarColor,
+      description: profile.bio,
+    })),
+  hydrateProfileEntry
+);

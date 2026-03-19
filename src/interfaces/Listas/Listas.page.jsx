@@ -3,7 +3,7 @@ import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css"
 import styles from "./Listas.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import { PostDetailPanel } from "../../components/feeds";
-import ListDetail from "./ListDetail/ListDetail";
+import ListDetail from "./ListDetail";
 import AddNewsToListView from "./AddNewsToList";
 import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";

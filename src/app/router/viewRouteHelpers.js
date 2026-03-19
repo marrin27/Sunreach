@@ -1,0 +1,68 @@
+import { ROUTE_DESTINATION_TO_PATH, ROUTE_LABEL_TO_PATH, ROUTE_PATHS } from "./routePaths";
+import { buildRouteQueryString } from "../../shared/navigation/routeText";
+
+export function getPathForSection(sectionLabel) {
+  return ROUTE_LABEL_TO_PATH[sectionLabel] ?? ROUTE_DESTINATION_TO_PATH[sectionLabel] ?? ROUTE_PATHS.home;
+}
+
+export function buildProfilePath(handle) {
+  if (!handle) return ROUTE_PATHS.home;
+  const clean = String(handle).replace(/^@+/, "");
+  return ROUTE_PATHS.profile(`@${clean}`);
+}
+
+export function buildProfileTabPath(handle, tabId) {
+  if (!handle) return ROUTE_PATHS.home;
+  const clean = String(handle).replace(/^@+/, "");
+  return tabId ? ROUTE_PATHS.profileTab(`@${clean}`, tabId) : ROUTE_PATHS.profile(`@${clean}`);
+}
+
+export function buildNotificacionesTabPath(tabId) {
+  return tabId ? ROUTE_PATHS.notificationsTab(tabId) : ROUTE_PATHS.notifications;
+}
+
+export function buildHistorialTabPath(tabId) {
+  return tabId ? ROUTE_PATHS.historyTab(tabId) : ROUTE_PATHS.history;
+}
+
+function buildSearchLikePath(basePath, searchId, options = {}) {
+  const normalizedQuery = String(searchId ?? "").trim();
+  const queryParams = options?.queryParams && typeof options.queryParams === "object"
+    ? options.queryParams
+    : {};
+
+  const queryString = buildRouteQueryString(
+    {
+      ...(normalizedQuery ? { q: normalizedQuery } : {}),
+      ...queryParams,
+    },
+    { textParamKeys: ["q"] }
+  );
+
+  return queryString ? `${basePath}?${queryString}` : basePath;
+}
+
+export function buildSearchResultsPath(searchId, options = {}) {
+  return buildSearchLikePath(ROUTE_PATHS.search, searchId, options);
+}
+
+export function buildForumsSearchPath(searchId, options = {}) {
+  return buildSearchLikePath(ROUTE_PATHS.forumsSearch, searchId, options);
+}
+
+export function buildExploreTabPath(tabId) {
+  return tabId ? ROUTE_PATHS.exploreTab(tabId) : ROUTE_PATHS.explore;
+}
+
+export function buildForosTabPath(tabId) {
+  return tabId ? ROUTE_PATHS.forumsTab(tabId) : ROUTE_PATHS.forums;
+}
+
+export function buildForumPath(forumId, tabId = null) {
+  if (!forumId) return ROUTE_PATHS.forums;
+  return tabId ? ROUTE_PATHS.forumDetailTab(forumId, tabId) : ROUTE_PATHS.forumDetail(forumId);
+}
+
+export function buildListPath(listId) {
+  return listId ? ROUTE_PATHS.listDetail(listId) : ROUTE_PATHS.lists;
+}

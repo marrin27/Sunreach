@@ -1,6 +1,6 @@
 import { getLinkLabel } from "../../../../shared/utils/links";
-import { buildListPreviewModel } from "../../Listas.logic";
-import { getListPermissions } from "../../listActions";
+import { buildListPreviewModel } from "../../Listas.helpers";
+import { getListPermissions } from "../../listActions.helpers";
 import ListContextMenu from "../ListContextMenu/ListContextMenu";
 import styles from "./ListsOverviewItem.module.css";
 

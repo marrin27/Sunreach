@@ -8,7 +8,7 @@ export {
   findCropOptionByAspect,
   resolveComposerLinkItems,
   resolveComposerMediaItems,
-} from "./NewsComposerModal.js";
+} from "./NewsComposerModal.helpers.js";
 export {
   NEWS_COMPOSER_MODAL_TITLE,
   NEWS_COMPOSER_MODAL_ARIA_LABEL,

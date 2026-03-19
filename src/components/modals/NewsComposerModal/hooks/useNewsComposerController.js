@@ -19,7 +19,7 @@ import {
   createComposerDraft,
   createComposerEntry,
   findCropOptionByAspect,
-} from "../NewsComposerModal.js";
+} from "../NewsComposerModal.helpers.js";
 
 export function useNewsComposerController({
   isOpen,

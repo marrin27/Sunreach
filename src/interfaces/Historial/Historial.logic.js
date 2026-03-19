@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 import { getExploreParaTiTopTrends } from "../../shared/data/explore";
 import { LIMITS } from "../../shared/config/constants";
-import { getProfileByHandle } from "../../shared/data/profiles";
+import { getProfileByHandle } from "../../shared/repositories/profileRepository";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useRememberState from "../../shared/hooks/useRememberState";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";

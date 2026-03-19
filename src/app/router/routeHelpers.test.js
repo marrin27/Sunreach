@@ -1,10 +1,12 @@
 import {
   buildFeedEntityPath,
   buildFeedMediaViewerPath,
+  parseDetailRoute,
+} from "./feedRouteHelpers";
+import {
   buildForumsSearchPath,
   buildSearchResultsPath,
-  parseDetailRoute,
-} from "./routeHelpers";
+} from "./viewRouteHelpers";
 
 describe("routeHelpers scoped feed routing", () => {
   it("buildFeedEntityPath usa un scope único (@handle o foro) para news/opinion", () => {
@@ -22,8 +24,6 @@ describe("routeHelpers scoped feed routing", () => {
     ).toBe("/alertas+urbanas+en+tiempo+real/opinion/op-1");
   });
 
-
-
   it("prioriza el nombre del foro cuando routeContext indica scopeType forum", () => {
     expect(
       buildFeedEntityPath("news", "news-99", {
@@ -33,6 +33,7 @@ describe("routeHelpers scoped feed routing", () => {
       })
     ).toBe("/alertas+urbanas+en+tiempo+real/news/news-99");
   });
+
   it("buildFeedMediaViewerPath genera segmentos /video|/photo para rutas scoped y directas", () => {
     expect(
       buildFeedMediaViewerPath("/@tu_redaccion/news/news-1", "media-1", "video")
@@ -42,7 +43,6 @@ describe("routeHelpers scoped feed routing", () => {
       "/news/news-1/photo/media-2"
     );
   });
-
 
   it("serializa búsquedas con separador centralizado para espacios", () => {
     expect(buildSearchResultsPath("alerta urbana urgente")).toBe("/explore/search?q=alerta+urbana+urgente");
