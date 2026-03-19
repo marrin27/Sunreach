@@ -3,4 +3,4 @@ export {
   NOTIFICATION_POSTS as notificationPosts,
   NOTIFICATION_SOURCES as notificationSources,
   NOTIFICATION_TABS as notificationsTabs,
-} from "../../shared/data/notifications";
+} from "../../shared/repositories/notificationRepository";

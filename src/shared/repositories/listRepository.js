@@ -1,15 +1,18 @@
-import { LISTS_OVERVIEW, LISTS_FEATURED_SOURCES } from "../data/lists";
+import * as listsData from "../data/lists";
 
 export function getListsOverview() {
-  return LISTS_OVERVIEW;
+  return listsData.LISTS_OVERVIEW;
 }
 
 export function findListById(id) {
   if (!id) return null;
 
-  return LISTS_OVERVIEW.find((list) => String(list.id) === String(id)) ?? null;
+  return listsData.LISTS_OVERVIEW.find((list) => String(list.id) === String(id)) ?? null;
 }
 
 export function getFeaturedSources() {
-  return LISTS_FEATURED_SOURCES;
+  return listsData.LISTS_FEATURED_SOURCES;
 }
+
+export const LISTS_OVERVIEW = listsData.LISTS_OVERVIEW;
+export const LISTS_FEATURED_SOURCES = listsData.LISTS_FEATURED_SOURCES;

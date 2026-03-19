@@ -1,17 +1,13 @@
 import { buildMockPosts } from "../api/mocks/posts.mock";
-import { NOTIFICATION_POSTS } from "../data/notifications";
-import { LISTS_OVERVIEW } from "../data/lists";
 import { getOpinionById } from "../data/opinions";
-import {
-  getForosForTab,
-  getForoNewsItems,
-  getForoOpinionItems,
-} from "../../interfaces/Foros/data";
+import { getListsOverview } from "./listRepository";
+import { getNotificationPosts } from "./notificationRepository";
+import { getForoNewsItems, getForoOpinionItems, getForosForTab } from "./forumRepository";
 
 function findPostById(postId) {
   if (!postId) return null;
 
-  const posts = [...buildMockPosts(), ...NOTIFICATION_POSTS];
+  const posts = [...buildMockPosts(), ...getNotificationPosts()];
 
   for (const post of posts) {
     if (String(post.id) === String(postId)) return post;
@@ -23,7 +19,7 @@ function findPostById(postId) {
     if (pageMatch) return pageMatch;
   }
 
-  for (const list of LISTS_OVERVIEW) {
+  for (const list of getListsOverview()) {
     const match = (list.posts ?? []).find(
       (item) => String(item.id) === String(postId)
     );
