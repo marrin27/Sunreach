@@ -1,3 +1,5 @@
+import { hydrateCommentThread, hydratePostCollection } from "../../data/hydration";
+import { normalizePostShape } from "../../data/normalizers";
 import { hydrateProfileEntry } from "../../data/profiles";
 
 export function buildMockPosts(referenceDate = Date.now()) {
@@ -28,30 +30,19 @@ export function buildMockPosts(referenceDate = Date.now()) {
     };
   };
 
-  const hydrateReply = (reply) => ({
-    ...reply,
-    ...hydrateProfileEntry(reply),
-  });
-
-  const hydrateComment = (comment) => ({
-    ...comment,
-    ...hydrateProfileEntry(comment),
-    replies: Array.isArray(comment.replies) ? comment.replies.map(hydrateReply) : [],
-  });
-
   const hydratePost = (post, index = 0) => ({
-    ...post,
+    ...normalizePostShape(post),
     routeId: String(post.routeId ?? post.id),
     reputation: buildReputation(post, index),
     ...hydrateProfileEntry(post),
-    comments: Array.isArray(post.comments) ? post.comments.map(hydrateComment) : [],
+    comments: hydrateCommentThread(post.comments, hydrateProfileEntry),
     pages: Array.isArray(post.pages)
-      ? post.pages.map((page, pageIndex) => ({
+      ? hydratePostCollection(post.pages, hydrateProfileEntry).map((page, pageIndex) => ({
           ...page,
+          ...normalizePostShape(page),
           routeId: String(page.routeId ?? page.id),
           reputation: buildReputation(page, pageIndex),
-          ...hydrateProfileEntry(page),
-          comments: Array.isArray(page.comments) ? page.comments.map(hydrateComment) : [],
+          comments: hydrateCommentThread(page.comments, hydrateProfileEntry),
         }))
       : [],
   });

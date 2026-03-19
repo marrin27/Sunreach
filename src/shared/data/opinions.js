@@ -1,3 +1,5 @@
+import { hydrateCommentThread } from "./hydration";
+import { normalizeCommentShape } from "./normalizers";
 import {
   getProfileByHandle,
   hydrateProfileEntry,
@@ -9,16 +11,16 @@ import {
   POLL_COMMENT_BLUEPRINTS,
 } from "./entities/comments";
 
-const hydrateOpinionReply = (reply) => ({
+const hydrateOpinionReply = (reply) => normalizeCommentShape({
   ...reply,
   ...hydrateProfileEntry(reply),
-  replies: Array.isArray(reply.replies) ? reply.replies.map(hydrateOpinionReply) : [],
+  replies: hydrateCommentThread(reply.replies, hydrateProfileEntry),
 });
 
-const hydrateOpinionComment = (comment) => ({
+const hydrateOpinionComment = (comment) => normalizeCommentShape({
   ...comment,
   ...hydrateProfileEntry(comment),
-  replies: Array.isArray(comment.replies) ? comment.replies.map(hydrateOpinionReply) : [],
+  replies: hydrateCommentThread(comment.replies, hydrateProfileEntry),
 });
 
 const BASE_OPINION_COMMENTS = OPINION_COMMENT_BLUEPRINTS;

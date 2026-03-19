@@ -4,8 +4,8 @@ import { useFeedback } from "../../../../shared/contexts/FeedbackContext";
 import { useFeedInteraction } from "../../../../shared/contexts/FeedInteractionContext";
 import { useUserLists } from "../../../../shared/contexts/UserListsContext";
 import useDetailSelection from "../../../../shared/hooks/useDetailSelection";
-import { LISTS_OVERVIEW } from "../../../../shared/data/lists";
-import { CURRENT_PROFILE_HANDLE } from "../../../../shared/data/profiles";
+import { LISTS_OVERVIEW } from "../../../../shared/repositories/listRepository";
+import { CURRENT_PROFILE_HANDLE } from "../../../../shared/repositories/profileRepository";
 import { getOpinionsByProfileHandle } from "../../../../shared/data/opinions";
 
 export default function useProfileTimelineLogic({

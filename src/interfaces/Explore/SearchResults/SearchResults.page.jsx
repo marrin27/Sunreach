@@ -25,7 +25,7 @@ import { LIMITS } from "../../../shared/config/constants";
 import ExploreSearchBar from "../../../components/search/ExploreSearchBar";
 import {
   getProfileByHandle,
-} from "../../../shared/data/profiles";
+} from "../../../shared/repositories/profileRepository";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../../shared/hooks/useProfileNavigation";

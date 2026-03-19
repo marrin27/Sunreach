@@ -1,4 +1,4 @@
-import { CURRENT_PROFILE_HANDLE } from "../../../../../shared/data/profiles";
+import { CURRENT_PROFILE_HANDLE } from "../../../../../shared/repositories/profileRepository";
 import partStyles from "./FeedItemBody.module.css";
 import FeedItemActions from "../../../actions/FeedItemActionsBar";
 import { buildFeedItemActions } from "../../../actions/actionsFactory";
