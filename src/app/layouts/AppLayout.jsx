@@ -6,7 +6,7 @@ import { CURRENT_PROFILE_HANDLE, getProfileByHandle } from "../../shared/reposit
 import useComposer from "../features/composer/useComposer";
 import { useUiStore } from "../state/uiStore";
 import useNavigateTo from "../navigation/useNavigateTo";
-import { buildSearchResultsPath } from "../router/routeHelpers";
+import { buildSearchResultsPath } from "../router/viewRouteHelpers";
 
 function logAppLayoutFeedDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;

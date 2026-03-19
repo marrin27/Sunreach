@@ -1,4 +1,4 @@
-import { buildFeedEntityPath, buildFeedMediaViewerPath } from "../router/routeHelpers";
+import { buildFeedEntityPath, buildFeedMediaViewerPath } from "../router/feedRouteHelpers";
 
 function logOpenFeedEntityDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;

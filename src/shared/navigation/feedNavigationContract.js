@@ -1,18 +1,19 @@
+import { createFeedSelection, normalizeFeedSelection } from "./feedSelection";
 import {
-  createFeedSelection,
-  fromLegacySelectionFields,
-  normalizeFeedSelection,
-  toLegacySelectionFields,
-} from "./feedSelection";
+  buildLegacyFeedPath,
+  buildPathFromLegacyOrigin,
+  normalizeLegacyOriginViewKey,
+  normalizeLegacyPath,
+  resolveLegacyOriginViewKey,
+  sanitizeLegacySegment,
+} from "./legacyFeedNavigation";
+import {
+  buildLegacyDetailOriginFields,
+  buildLegacySelectionPayload,
+  readLegacySelection,
+} from "./feedNavigationLegacyCompat";
 
 function logFeedDebug() {}
-
-function normalizePath(value, fallback = "/home") {
-  if (typeof value !== "string") return fallback;
-  const trimmed = value.trim();
-  if (!trimmed) return fallback;
-  return trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
-}
 
 function isNonEmptyString(value) {
   return typeof value === "string" && value.trim().length > 0;
@@ -22,107 +23,15 @@ function asObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : {};
 }
 
-function sanitizeSegment(value) {
-  if (value === null || value === undefined) return "";
-  return String(value).trim().replace(/^\/+|\/+$/g, "");
-}
-
-function normalizeOriginViewKey(value) {
-  if (typeof value !== "string") return "";
-  return value.trim();
-}
-
-function normalizeHandle(value) {
-  const normalized = sanitizeSegment(value);
-  if (!normalized) return "";
-  return normalized.startsWith("@") ? normalized : `@${normalized}`;
-}
-
 function resolveFeedEntityId(entityType, entity) {
   const normalizedEntity = asObject(entity);
   const idCandidate =
     normalizedEntity.id ??
     normalizedEntity.postId ??
     normalizedEntity.opinionId ??
-    normalizedEntity.newsId;  return sanitizeSegment(idCandidate);
-}
+    normalizedEntity.newsId;
 
-function buildFeedPath(entityType, entityId, mediaId = "") {
-  const normalizedType = sanitizeSegment(entityType);
-  const normalizedEntityId = sanitizeSegment(entityId);
-  if (!normalizedType || !normalizedEntityId) {
-    return null;
-  }
-
-  const path = `/${normalizedType}/${normalizedEntityId}`;
-  const normalizedMediaId = sanitizeSegment(mediaId);
-
-  if (!normalizedMediaId) {
-    return path;
-  }
-
-  return `${path}?media=${encodeURIComponent(normalizedMediaId)}`;
-}
-
-function resolveOriginViewKey(activeSection, activeProfileHandle, activeTrendId) {
-  switch (activeSection) {
-    case "Inicio":
-      return "home";
-    case "Foros":
-      return "foros";
-    case "Listas":
-      return "lists";
-    case "Historial":
-      return "history";
-    case "Notificaciones":
-      return "notifications";
-    case "Siguiendo":
-      return "following";
-    case "Explorar":
-      return activeTrendId ? `trend-${sanitizeSegment(activeTrendId)}` : "explore";
-    case "Perfil": {
-      const handle = normalizeHandle(activeProfileHandle);
-      return handle ? `profile:${handle}` : "profile:@tu_redaccion";
-    }
-    default:
-      return "home";
-  }
-}
-
-function buildPathFromOrigin(originViewKey, originSnapshot = {}) {
-  if (!originViewKey) return null;
-
-  if (originViewKey === "home") return "/home";
-  if (originViewKey === "foros") {
-    const tab = sanitizeSegment(originSnapshot.activeTab) || "inicio";
-    return `/foros/tab/${tab}`;
-  }
-  if (originViewKey === "lists") {
-    const listId = sanitizeSegment(originSnapshot.activeListId);
-    return listId ? `/listas/${listId}` : "/listas";
-  }
-  if (originViewKey === "history") {
-    const tab = sanitizeSegment(originSnapshot.activeTab) || "posts";
-    return `/historial/tab/${tab}`;
-  }
-  if (originViewKey === "notifications") {
-    const tab = sanitizeSegment(originSnapshot.activeTab) || "todos";
-    return `/notificaciones/tab/${tab}`;
-  }
-  if (originViewKey === "following") return "/siguiendo";
-  if (originViewKey === "explore" || originViewKey === "explore-search") return "/explorar";
-  if (originViewKey.startsWith("trend-")) {
-    const trendId = sanitizeSegment(originViewKey.replace("trend-", ""));
-    return trendId ? `/explorar/trend/${trendId}` : "/explorar";
-  }
-  if (originViewKey.startsWith("profile:")) {
-    const handle = normalizeHandle(originViewKey.replace("profile:", ""));
-    const tab = sanitizeSegment(originSnapshot.activeTab) || "posts";
-    if (!handle) return "/home";
-    return `/${handle}/tab/${tab}`;
-  }
-
-  return null;
+  return sanitizeLegacySegment(idCandidate);
 }
 
 export function normalizeDetailOrigin(detailOrigin, options = {}) {
@@ -130,10 +39,10 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
   const feedSelection = normalizeFeedSelection(
     options.feedSelection ??
       base.feedSelection ??
-      fromLegacySelectionFields({
-        selectedPostId: options.postId ?? base.postId,
-        selectedOpinionId: options.opinionId ?? base.opinionId,
-        selectedNewsId: options.newsId ?? base.newsId,
+      readLegacySelection({
+        postId: options.postId ?? base.postId,
+        opinionId: options.opinionId ?? base.opinionId,
+        newsId: options.newsId ?? base.newsId,
       }),
     {
       type: options.entityType ?? base.entityType,
@@ -156,7 +65,7 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
       mediaId: options.mediaId ?? base.mediaId,
     }
   );
-  const normalizedOriginViewKey = normalizeOriginViewKey(
+  const normalizedOriginViewKey = normalizeLegacyOriginViewKey(
     options.originViewKey ??
       base.originViewKey ??
       feedSelection?.ownerViewKey ??
@@ -167,13 +76,13 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
     return null;
   }
 
-  const entityType = sanitizeSegment(options.entityType ?? base.entityType);
-  const postId = sanitizeSegment(options.postId ?? base.postId);
-  const opinionId = sanitizeSegment(options.opinionId ?? base.opinionId);
-  const newsId = sanitizeSegment(options.newsId ?? base.newsId);
+  const entityType = sanitizeLegacySegment(options.entityType ?? base.entityType);
+  const postId = sanitizeLegacySegment(options.postId ?? base.postId);
+  const opinionId = sanitizeLegacySegment(options.opinionId ?? base.opinionId);
+  const newsId = sanitizeLegacySegment(options.newsId ?? base.newsId);
   const rawOriginPath = options.originPath ?? base.originPath;
-  const originPath = rawOriginPath ? normalizePath(rawOriginPath, "/home") : "";
-  const mediaId = sanitizeSegment(options.mediaId ?? base.mediaId);
+  const originPath = rawOriginPath ? normalizeLegacyPath(rawOriginPath, "/home") : "";
+  const mediaId = sanitizeLegacySegment(options.mediaId ?? base.mediaId);
   const normalizedFeedSelection = feedSelection
     ? normalizeFeedSelection(feedSelection, {
         ownerViewKey: normalizedOriginViewKey,
@@ -183,7 +92,7 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
       })
     : null;
 
-  const legacySelection = toLegacySelectionFields(normalizedFeedSelection);
+  const legacyDetailOriginFields = buildLegacyDetailOriginFields(normalizedFeedSelection);
 
   return {
     ...(normalizedOriginViewKey ? { originViewKey: normalizedOriginViewKey } : {}),
@@ -192,9 +101,7 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
     ...(normalizedFeedSelection?.type ? { entityType: normalizedFeedSelection.type } : {}),
     ...(normalizedFeedSelection?.id ? { entityId: normalizedFeedSelection.id } : {}),
     ...(originPath ? { originPath } : {}),
-    ...(legacySelection.selectedPostId ? { postId: legacySelection.selectedPostId } : {}),
-    ...(legacySelection.selectedOpinionId ? { opinionId: legacySelection.selectedOpinionId } : {}),
-    ...(legacySelection.selectedNewsId ? { newsId: legacySelection.selectedNewsId } : {}),
+    ...legacyDetailOriginFields,
     ...(entityType && !normalizedFeedSelection ? { entityType } : {}),
     ...(postId && !normalizedFeedSelection ? { postId } : {}),
     ...(opinionId && !normalizedFeedSelection ? { opinionId } : {}),
@@ -206,29 +113,29 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
 export function resolveFeedReturnPath(detailOrigin, fallbackPath = "/home") {
   const normalizedOrigin = normalizeDetailOrigin(detailOrigin);
   if (!normalizedOrigin) {
-    return normalizePath(fallbackPath, "/home");
+    return normalizeLegacyPath(fallbackPath, "/home");
   }
 
   if (isNonEmptyString(normalizedOrigin.originPath)) {
-    return normalizePath(normalizedOrigin.originPath, "/home");
+    return normalizeLegacyPath(normalizedOrigin.originPath, "/home");
   }
 
   const ownerViewKey =
-    normalizeOriginViewKey(normalizedOrigin.feedSelection?.ownerViewKey) ||
-    normalizeOriginViewKey(normalizedOrigin.originViewKey);
+    normalizeLegacyOriginViewKey(normalizedOrigin.feedSelection?.ownerViewKey) ||
+    normalizeLegacyOriginViewKey(normalizedOrigin.originViewKey);
   const feedSelectionSnapshot = asObject(normalizedOrigin.feedSelection?.snapshot);
   const ownerSnapshot =
     Object.keys(feedSelectionSnapshot).length > 0
       ? feedSelectionSnapshot
       : asObject(normalizedOrigin.originSnapshot);
-  const reconstructedPath = buildPathFromOrigin(ownerViewKey, ownerSnapshot);
+  const reconstructedPath = buildPathFromLegacyOrigin(ownerViewKey, ownerSnapshot);
   if (reconstructedPath) {
     return reconstructedPath;
   }
 
-  const ownerFallbackPath = buildPathFromOrigin(ownerViewKey, {});
+  const ownerFallbackPath = buildPathFromLegacyOrigin(ownerViewKey, {});
 
-  return normalizePath(fallbackPath, ownerFallbackPath || "/home");
+  return normalizeLegacyPath(fallbackPath, ownerFallbackPath || "/home");
 }
 
 function createDisabledFeedNavigationResult() {
@@ -256,7 +163,7 @@ export function createFeedNavigationContract({
   }
 
   const openFeedDetail = ({ entityType, entity, options = {} } = {}) => {
-    const normalizedEntityType = sanitizeSegment(entityType);
+    const normalizedEntityType = sanitizeLegacySegment(entityType);
     const entityId = resolveFeedEntityId(normalizedEntityType, entity || options.entity);
 
     logFeedDebug("openFeedDetail:input", {
@@ -276,15 +183,15 @@ export function createFeedNavigationContract({
       return null;
     }
 
-    const originViewKey = resolveOriginViewKey(activeSection, activeProfileHandle, activeTrendId);
+    const originViewKey = resolveLegacyOriginViewKey(activeSection, activeProfileHandle, activeTrendId);
     const originSnapshot =
       typeof getViewState === "function" ? asObject(getViewState(originViewKey, {})) : {};
-    const mediaId = sanitizeSegment(options.mediaId);
-    const originPath = normalizePath(
+    const mediaId = sanitizeLegacySegment(options.mediaId);
+    const originPath = normalizeLegacyPath(
       options.originPath ??
         options.currentPath ??
         options.fromPath ??
-        buildPathFromOrigin(originViewKey, originSnapshot) ??
+        buildPathFromLegacyOrigin(originViewKey, originSnapshot) ??
         "/home",
       "/home"
     );
@@ -317,17 +224,14 @@ export function createFeedNavigationContract({
     });
 
     if (typeof rememberViewState === "function") {
-      const legacySelection = toLegacySelectionFields(feedSelection);
       rememberViewState(originViewKey, {
         ...originSnapshot,
-        selectedFeedEntity: feedSelection,
-        feedSelection,
         // @deprecated Compat temporal para vistas legacy que aún leen selectedPostId/selectedOpinionId/selectedNewsId.
-        ...legacySelection,
+        ...buildLegacySelectionPayload(feedSelection),
       });
     }
 
-    const targetPath = buildFeedPath(normalizedEntityType, entityId, mediaId);
+    const targetPath = buildLegacyFeedPath(normalizedEntityType, entityId, mediaId);
     if (!targetPath) {
       logFeedDebug("openFeedDetail:missing-target-path", {
         targetType: normalizedEntityType,
@@ -366,7 +270,7 @@ export function createFeedNavigationContract({
     });
 
     if (!normalizedOrigin) {
-      const safeFallbackPath = normalizePath(fallbackPath, "/home");
+      const safeFallbackPath = normalizeLegacyPath(fallbackPath, "/home");
       logFeedDebug("closeFeedSelection:navigate-fallback", {
         safeFallbackPath,
       });

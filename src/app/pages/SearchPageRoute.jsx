@@ -4,7 +4,7 @@ import SearchResultsView from "../../interfaces/Explore/SearchResults";
 import { ExploreSearchProvider } from "../../shared/contexts/ExploreSearchContext";
 import PageViewStateScope from "../state/PageViewStateScope";
 import usePageMemory from "../state/usePageMemory";
-import { buildForumsSearchPath, buildSearchResultsPath } from "../router/routeHelpers";
+import { buildForumsSearchPath, buildSearchResultsPath } from "../router/viewRouteHelpers";
 import { parseRouteTextToken } from "../../shared/navigation/routeText";
 
 function logSearchRouteDebug() {}
