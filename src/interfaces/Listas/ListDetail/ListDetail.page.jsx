@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import styles from "./ListDetail.module.css";
 import { LIMITS } from "../../../shared/config/constants";
 import { useListDetailContext } from "../../../shared/contexts/ListDetailContext";
-import { buildListMetaLabel, getListPermissions } from "../listActions";
+import { buildListMetaLabel, getListPermissions } from "../listActions.helpers";
 import ListDetailHeader from "./parts/ListDetailHeader/ListDetailHeader";
 import ListDetailPosts from "./parts/ListDetailPosts/ListDetailPosts";
 

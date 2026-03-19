@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { getListPermissions } from "../listActions";
+import { getListPermissions } from "../listActions.helpers";
 
 export { getListPermissions };
 

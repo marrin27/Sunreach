@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 
 describe("Explore feed navigation ownership", () => {
-  const searchResultsPath = path.resolve(__dirname, "../SearchResults/SearchResults.jsx");
+  const searchResultsPath = path.resolve(__dirname, "../SearchResults/SearchResults.page.jsx");
   const trendDetailPath = path.resolve(__dirname, "../TrendDetail/TrendDetail.logic.js");
 
   it("does not pass local fallbackPath for feed detail close", () => {

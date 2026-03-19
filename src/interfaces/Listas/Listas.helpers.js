@@ -1,5 +1,5 @@
 import { LIMITS } from "../../shared/config/constants";
-import { buildListMetaLabel } from "./listActions";
+import { buildListMetaLabel } from "./listActions.helpers";
 
 export function buildListsIndex(lists = []) {
   return lists.reduce((map, list) => {
