@@ -1,47 +1,39 @@
-import { useMemo } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import ExplorePage from "../../interfaces/Explore";
-import PageViewStateScope from "../state/PageViewStateScope";
-import usePageMemory from "../state/usePageMemory";
+import createScopedPageRoute from "../state/createScopedPageRoute";
 
 function logExploreRouteDebug() {}
 
-export default function ExplorePageRoute() {
+function useExploreRouteConfig() {
   const navigate = useNavigate();
   const location = useLocation();
   const { tab } = useParams();
-  const { memory } = usePageMemory("explore", {});
+  const restoreSnapshot = location.state?.restoreSnapshot;
+  const resolvedSnapshot = restoreSnapshot && typeof restoreSnapshot === "object"
+    ? restoreSnapshot
+    : null;
 
-  const restoreSnapshot = useMemo(() => {
-    const snapshot = location.state?.restoreSnapshot;
-    if (!snapshot || typeof snapshot !== "object") {
-      return null;
-    }
+  return {
+    pageKey: "explore",
+    readMemory: true,
+    memoryOverride: resolvedSnapshot,
+    scope: ({ memory }) => {
+      const resolvedTab = tab ?? memory.activeTab;
 
-    return snapshot;
-  }, [location.state]);
+      logExploreRouteDebug("render", {
+        tab,
+        routeState: location.state ?? null,
+        memory,
+        restoreSnapshot: resolvedSnapshot,
+        resolvedTab,
+      });
 
-  const resolvedMemory = restoreSnapshot ? { ...memory, ...restoreSnapshot } : memory;
-  const resolvedTab = tab ?? resolvedMemory.activeTab;
-
-  logExploreRouteDebug("render", {
-    tab,
-    routeState: location.state ?? null,
-    memory,
-    restoreSnapshot,
-    resolvedMemory,
-    resolvedTab,
-  });
-
-  return (
-    <PageViewStateScope
-      pageKey="explore"
-      memoryOverride={resolvedMemory}
-      scope={{
+      return {
         routeKey: `explore:${resolvedTab ?? "para-ti"}`,
         initialActiveTab: resolvedTab,
-      }}
-    >
+      };
+    },
+    children: (
       <ExplorePage
         onOpenTrend={(trendId, stateSnapshot) => {
           logExploreRouteDebug("open-trend", { trendId, stateSnapshot });
@@ -50,6 +42,13 @@ export default function ExplorePageRoute() {
           });
         }}
       />
-    </PageViewStateScope>
-  );
+    ),
+  };
 }
+
+const ExplorePageRoute = createScopedPageRoute({
+  displayName: "ExplorePageRoute",
+  useRouteConfig: useExploreRouteConfig,
+});
+
+export default ExplorePageRoute;

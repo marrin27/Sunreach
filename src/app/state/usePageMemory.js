@@ -1,14 +1,23 @@
 import { useMemo } from "react";
 import { usePageMemoryStore } from "./pageMemoryStore";
 
-export default function usePageMemory(pageKey, fallback = {}) {
+const NOOP = () => {};
+
+export default function usePageMemory(pageKey, fallback = {}, options = {}) {
+  const { enabled = true } = options;
   const { getPageMemory, setPageMemory, clearPageMemory } = usePageMemoryStore();
 
-  const memory = useMemo(() => getPageMemory(pageKey, fallback), [fallback, getPageMemory, pageKey]);
+  const memory = useMemo(() => {
+    if (!enabled || !pageKey) {
+      return fallback;
+    }
+
+    return getPageMemory(pageKey, fallback);
+  }, [enabled, fallback, getPageMemory, pageKey]);
 
   return {
     memory,
-    remember: (patch) => setPageMemory(pageKey, patch),
-    clear: () => clearPageMemory(pageKey),
+    remember: enabled && pageKey ? (patch) => setPageMemory(pageKey, patch) : NOOP,
+    clear: enabled && pageKey ? () => clearPageMemory(pageKey) : NOOP,
   };
 }

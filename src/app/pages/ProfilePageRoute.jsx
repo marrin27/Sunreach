@@ -1,44 +1,55 @@
 import { useLocation, useParams } from "react-router-dom";
 import ProfilePage from "../../interfaces/Profile";
-import PageViewStateScope from "../state/PageViewStateScope";
-import usePageMemory from "../state/usePageMemory";
-import NotFoundPage from "../../interfaces/NotFound"; 
+import createScopedPageRoute from "../state/createScopedPageRoute";
+import NotFoundPage from "../../interfaces/NotFound";
 
 function logProfileRouteDebug() {}
 
-export default function ProfilePageRoute() {
+function useProfileRouteConfig() {
   const { handle, tab } = useParams();
   const location = useLocation();
   const rawHandle = decodeURIComponent(handle ?? "");
-  const decodedHandle = rawHandle.replace(/^@+/, "");  
+  const decodedHandle = rawHandle.replace(/^@+/, "");
   const normalizedHandle = decodedHandle ? `@${decodedHandle}` : "@";
-  const { memory } = usePageMemory(`profile:${normalizedHandle}`, {});
+  const isValidProfileRoute = rawHandle.startsWith("@");
 
   logProfileRouteDebug("render", {
     handle,
     tab,
     rawHandle,
     normalizedHandle,
-    isValidProfileRoute: rawHandle.startsWith("@"),
+    isValidProfileRoute,
   });
 
-  if (!rawHandle.startsWith("@")) {
-    return <NotFoundPage />;
+  if (!isValidProfileRoute) {
+    return {
+      skipScope: true,
+      children: <NotFoundPage />,
+    };
   }
 
-  return (
-    <PageViewStateScope
-      pageKey={`profile:${normalizedHandle}`}
-      scope={{
-        routeKey: `profile:${normalizedHandle}`,
-        initialActiveTab: tab ?? memory.activeTab,
-      }}
-    >
+  const pageKey = `profile:${normalizedHandle}`;
+
+  return {
+    pageKey,
+    readMemory: true,
+    scope: ({ memory }) => ({
+      routeKey: pageKey,
+      initialActiveTab: tab ?? memory.activeTab,
+    }),
+    children: (
       <ProfilePage
         profileHandle={normalizedHandle}
         fallbackProfile={null}
         showProfileBackButton={location.state?.profileEntryPoint !== "sidebar-menu"}
       />
-    </PageViewStateScope>
-  );
+    ),
+  };
 }
+
+const ProfilePageRoute = createScopedPageRoute({
+  displayName: "ProfilePageRoute",
+  useRouteConfig: useProfileRouteConfig,
+});
+
+export default ProfilePageRoute;
