@@ -1,10 +1,8 @@
 -Añadir funcionalidad que permita hacer directos (tras backend).
 
-*Mejorar FOROS DE DEBATE (falta botones de forumDetails, limites de foros, opciones de administrador de foros para admins y modders, "mis foros" )
-
 -Mejorar la visualización de enlaces adjuntados en un post/noticia y opinion (tras backend)
 
--Menu de opciones para cada noticia, comentario, perfil y foro. Opciones secundarias.
+-Menú de opciones para cada noticia, comentario, perfil y foro. Opciones secundarias.
 
 -Interfaz de configuración y ajustes. IDIOMAS.
 
@@ -18,21 +16,11 @@
 
 -Replicar identicamente la interfaz de inicio de foros en home y añadir tabs Nav. Pero no de copiar y pegar, sino "reutilizar" lo que ya hay hecho.
 
--Pensarme lo de quitar la interfaz de siguiendo. No completamente, sino dejara de ser accesible desde el menú 
+-Pensarme lo de quitar la interfaz de siguiendo. No completamente, sino dejara de ser accesible desde el menú.
+
+-Estructura de tres columna. Refactorizarla para que sea un jsx "layout" del resto. 
+
+----------------------------------------------------------------------------------------------------
 
 
-------------------------------------------------------------------------------------------------------------------------------
-
-HOOKS EXTRAIBLES
-
-Te digo donde he encontrado donde se puede extraer pero tal vez me haya dejado alguno que haga lo mismo pero con el nombre cambiado, etc. Tenlo en consideración
-
-
-**useConfirmAction: maneja pendingXId, handleConfirm, handleCancel y texto/props del diálogo de confirmación. (Falta Profile)
-
-**useQueryHydration: encapsula initialStateAppliedRef, restoredQueryRef y la rehidratación segura de tabs/inputs (SearchResults, Explore)
-
-
-useEscToClose: Para dialogs/modales pendientes (ya aparece al menos en Siguiendo y en useFollowState).
-
-useNotificationSeenOnScroll (específico, pero reusable si hay más listas de “seen on leave viewport”): La lógica de IntersectionObserver + set de vistos en Notificaciones está bastante autocontenida.
+Hay algo de la estructura y filosofía de la app que se pueda mejorar? Me refiero a elementos repetidos que se puedan centralizar y estandarizar en una única fuente de verdad, estructura de directorios y archivos que pueden llegar a ser confusa, nomenclaturas liosas, archivos largos o/y mucha carga y su contrapartes (archivos pequeños y/o muy paca carga) etc. Algo del estilo lo que te he comentado y más cosas que se te ocurran a ti del estilo. Sería mas o menos cosas a mejorar de la app a nivel arquitectónico. No toques codigo eh, es solo investigación y análisis

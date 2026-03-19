@@ -1,20 +1,20 @@
 import { useLocation, useParams } from "react-router-dom";
 import NotificacionesPage from "../../interfaces/Notificaciones";
-import PageViewStateScope from "../state/PageViewStateScope";
+import { createScopedPageRoute } from "../state/createScopedPageRoute";
 
 export default function NotificationsPageRoute() {
   const { tab } = useParams();
   const location = useLocation();
-  return (
-    <PageViewStateScope
-      pageKey="notifications"
-      providerKey={location.pathname}
-      scope={{
-        routeKey: "notifications",
-        initialActiveTab: tab,
-      }}
-    >
-      <NotificacionesPage />
-    </PageViewStateScope>
-  );
+
+  const NotificationsRoute = createScopedPageRoute({
+    component: NotificacionesPage,
+    pageKey: "notifications",
+    providerKey: () => location.pathname,
+    scope: {
+      routeKey: "notifications",
+      initialActiveTab: tab,
+    },
+  });
+
+  return <NotificationsRoute />;
 }

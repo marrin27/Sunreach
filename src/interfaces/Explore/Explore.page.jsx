@@ -1,4 +1,5 @@
 import { useMemo, useRef } from "react";
+import { Navigate } from "react-router-dom";
 
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
@@ -7,7 +8,6 @@ import sharedStyles from "./shared/ExploreShared.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import { TabsNav } from "../../components/menus/TabsNav";
-import SearchResultsView from "./SearchResults";
 import {
   communityVoices,
   exploreTabs,
@@ -21,16 +21,13 @@ import {
   getProfileByHandle,
 } from "../../shared/data/profiles";
 import { LIMITS } from "../../shared/config/constants";
+import { buildSearchResultsPath } from "../../app/router/routeHelpers";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
-import {
-  useViewStateScope,
-  ViewStateScopeProvider,
-} from "../../shared/contexts/ViewStateScopeContext";
-import { ExploreSearchProvider } from "../../shared/contexts/ExploreSearchContext";
+import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
 import useExploreController from "./Explore.logic";
 
 export default function ExplorePage({
@@ -86,8 +83,6 @@ export default function ExplorePage({
     highlightedSuggestionIndex,
     suggestionEntries,
     limitSearchMaxLength,
-    initialSearchState,
-    onRememberSearchState,
     setSearchInputValue,
     handleSearchSubmit,
     handleSearchFocus,
@@ -95,7 +90,6 @@ export default function ExplorePage({
     handleSearchKeyDown,
     handleSuggestionClick,
     handleSelectTab,
-    handleCloseSearch,
     rememberExploreState,
     didRememberRef,
   } = controller;
@@ -206,28 +200,13 @@ export default function ExplorePage({
   };
 
   if (isSearchActive) {
+    const searchTerm = submittedQuery || searchInputValue || "";
     return (
-      <ExploreSearchProvider
-        value={{
-          searchValue: searchInputValue,
-          submittedQuery,
-          onSearchValueChange: setSearchInputValue,
-          onSubmitSearch: handleSearchSubmit,
-          onBack: handleCloseSearch,
-        }}
-      >
-        <ViewStateScopeProvider
-          value={{
-            initialActiveTab: initialSearchState?.activeTab,
-            initialScrollTop: initialSearchState?.scrollTop,
-            initialSelectedPostId: initialSearchState?.selectedPostId,
-            initialSearchQuery: initialSearchState?.searchQuery,
-            onRememberState: onRememberSearchState,
-          }}
-        >
-          <SearchResultsView />
-        </ViewStateScopeProvider>
-      </ExploreSearchProvider>
+      <Navigate
+        to={buildSearchResultsPath(searchTerm)}
+        replace={false}
+        state={{ exploreSnapshot: { activeTab, scrollTop: viewStateScope?.scrollTop } }}
+      />
     );
   }
 

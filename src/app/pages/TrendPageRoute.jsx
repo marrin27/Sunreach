@@ -1,8 +1,6 @@
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import TrendDetailPage from "../../interfaces/Explore/TrendDetail";
-import PageViewStateScope from "../state/PageViewStateScope";
-
-function logTrendRouteDebug() {}
+import { createScopedPageRoute } from "../state/createScopedPageRoute";
 
 export default function TrendPageRoute() {
   const navigate = useNavigate();
@@ -11,7 +9,6 @@ export default function TrendPageRoute() {
 
   const handleCloseTrend = () => {
     const restoreSnapshot = location.state?.exploreSnapshot ?? null;
-    logTrendRouteDebug("close-trend", { trendId, restoreSnapshot, routeState: location.state ?? null });
 
     navigate("/explore", {
       state: {
@@ -20,11 +17,15 @@ export default function TrendPageRoute() {
     });
   };
 
-  logTrendRouteDebug("render", { trendId, routeState: location.state ?? null });
+  const TrendRoute = createScopedPageRoute({
+    component: TrendDetailPage,
+    pageKey: `trend:${trendId}`,
+    scope: { routeKey: `trend:${trendId}` },
+    getPageProps: () => ({
+      trendId,
+      onCloseTrend: handleCloseTrend,
+    }),
+  });
 
-  return (
-    <PageViewStateScope pageKey={`trend:${trendId}`} scope={{ routeKey: `trend:${trendId}` }}>
-      <TrendDetailPage trendId={trendId} onCloseTrend={handleCloseTrend} />
-    </PageViewStateScope>
-  );
+  return <TrendRoute />;
 }

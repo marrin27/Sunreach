@@ -1,10 +1,12 @@
 import SiguiendoPage from "../../interfaces/Siguiendo";
-import PageViewStateScope from "../state/PageViewStateScope";
+import { createScopedPageRoute } from "../state/createScopedPageRoute";
 
 export default function FollowingPageRoute() {
-  return (
-    <PageViewStateScope pageKey="following" scope={{ routeKey: "following" }}>
-      <SiguiendoPage />
-    </PageViewStateScope>
-  );
+  const FollowingRoute = createScopedPageRoute({
+    component: SiguiendoPage,
+    pageKey: "following",
+    scope: { routeKey: "following" },
+  });
+
+  return <FollowingRoute />;
 }

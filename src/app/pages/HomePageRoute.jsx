@@ -1,18 +1,17 @@
 import HomePage from "../../interfaces/Home";
-import PageViewStateScope from "../state/PageViewStateScope";
+import { createScopedPageRoute } from "../state/createScopedPageRoute";
 
 export default function HomePageRoute() {
-  return (
-    <PageViewStateScope
-      pageKey="home"
-      scope={{
-        routeKey: "home",
-        initialSelectedPostId: null,
-        initialSelectedOpinionId: null,
-        initialSelectedNewsId: null,
-      }}
-    >
-      <HomePage />
-    </PageViewStateScope>
-  );
+  const HomeRoute = createScopedPageRoute({
+    component: HomePage,
+    pageKey: "home",
+    scope: {
+      routeKey: "home",
+      initialSelectedPostId: null,
+      initialSelectedOpinionId: null,
+      initialSelectedNewsId: null,
+    },
+  });
+
+  return <HomeRoute />;
 }
