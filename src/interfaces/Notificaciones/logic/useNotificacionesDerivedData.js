@@ -5,7 +5,7 @@ import {
   NOTIFICATION_ITEMS,
   NOTIFICATION_POSTS,
   NOTIFICATION_SOURCES,
-} from "../../../shared/data/notifications";
+} from "../../../shared/repositories/notificationRepository";
 import {
   buildNotifications,
   buildPostsById,

@@ -13,7 +13,7 @@ import { useFeedback } from "../../../shared/contexts/FeedbackContext";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
 import { resolveViewStateScopeInitials } from "../../../shared/contexts/viewStateScope.helpers";
 import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
-import { CURRENT_PROFILE_HANDLE, getProfileByHandle, normalizeProfileHandle } from "../../../shared/data/profiles";
+import { CURRENT_PROFILE_HANDLE, getProfileByHandle, normalizeProfileHandle } from "../../../shared/repositories/profileRepository";
 import { getExploreParaTiTopTrends } from "../../../shared/data/explore";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
 import { normalizeForosTab, normalizeForumDetailTab } from "./forosLogic.helpers";

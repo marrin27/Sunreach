@@ -6,7 +6,7 @@ import FeedItemLinkPreviews from "../../../feedCard/parts/FeedItemLinkPreviews";
 //feedCard/parts/FeedItemLinkPreviews";
 import FeedItemSecondaryMenu from "../../../feedCard/parts/FeedItemSecondaryMenu";
 import { formatAbsoluteTime, formatRelativeTime } from "../../../../../shared/utils/date";
-import { getProfileByHandle } from "../../../../../shared/data/profiles";
+import { getProfileByHandle } from "../../../../../shared/repositories/profileRepository";
 import { getReputationState } from "../../../../../shared/utils/reputation";
 import PostStatusLabel from "../../../shared/PostStatusLabel";
 import FeedCommunityNote from "../../../shared/FeedCommunityNote";

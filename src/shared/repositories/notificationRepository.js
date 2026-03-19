@@ -1,22 +1,27 @@
-import {
-  NOTIFICATION_ITEMS,
-  NOTIFICATION_POSTS,
-  NOTIFICATION_SOURCES,
-} from "../data/notifications";
+import * as notificationsData from "../data/notifications";
 
 export function getNotificationItems() {
-  return NOTIFICATION_ITEMS;
+  return notificationsData.NOTIFICATION_ITEMS;
 }
 
 export function getNotificationPosts() {
-  return NOTIFICATION_POSTS;
+  return notificationsData.NOTIFICATION_POSTS;
 }
 
 export function getNotificationSources() {
-  return NOTIFICATION_SOURCES;
+  return notificationsData.NOTIFICATION_SOURCES;
+}
+
+export function getNotificationTabs() {
+  return notificationsData.NOTIFICATION_TABS;
 }
 
 export function findNotificationById(id) {
   if (!id) return null;
-  return NOTIFICATION_ITEMS.find((item) => item.id === id) ?? null;
+  return notificationsData.NOTIFICATION_ITEMS.find((item) => item.id === id) ?? null;
 }
+
+export const NOTIFICATION_ITEMS = notificationsData.NOTIFICATION_ITEMS;
+export const NOTIFICATION_POSTS = notificationsData.NOTIFICATION_POSTS;
+export const NOTIFICATION_SOURCES = notificationsData.NOTIFICATION_SOURCES;
+export const NOTIFICATION_TABS = notificationsData.NOTIFICATION_TABS;

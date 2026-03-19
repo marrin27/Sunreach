@@ -7,7 +7,7 @@ import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
 import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
-} from "../../../shared/data/profiles";
+} from "../../../shared/repositories/profileRepository";
 import { getExploreParaTiTopTrends } from "../../../shared/data/explore";
 import { CURRENT_USER } from "../data";
 import {

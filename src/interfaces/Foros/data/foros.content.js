@@ -1,4 +1,4 @@
-import { CURRENT_PROFILE_HANDLE, getProfileByHandle } from "../../../shared/data/profiles";
+import { CURRENT_PROFILE_HANDLE, getProfileByHandle } from "../../../shared/repositories/profileRepository";
 import { getOpinionsByForumId } from "../../../shared/data/opinions";
 import {
   annotateOpinionWithRole,

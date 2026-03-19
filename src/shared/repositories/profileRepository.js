@@ -1,22 +1,29 @@
-import {
-  PROFILE_DATASET,
-  getProfileByHandle,
-  hasProfileHandle,
-  normalizeProfileHandle,
-} from "../data/profiles";
+import * as profilesData from "../data/profiles";
+
+export const CURRENT_PROFILE_HANDLE = profilesData.CURRENT_PROFILE_HANDLE;
+export const hydrateProfileEntry = profilesData.hydrateProfileEntry;
+export const normalizeProfileHandle = profilesData.normalizeProfileHandle;
 
 export function getAllProfiles() {
-  return Object.values(PROFILE_DATASET);
+  return Object.values(profilesData.PROFILE_DATASET);
 }
 
-export function findProfileByHandle(handle) {
-  return getProfileByHandle(handle);
+export function getProfileByHandle(handle, fallbackProfile) {
+  return profilesData.getProfileByHandle(handle, fallbackProfile);
+}
+
+export function findProfileByHandle(handle, fallbackProfile) {
+  return getProfileByHandle(handle, fallbackProfile);
 }
 
 export function findProfileById(id) {
   if (!id) return null;
 
   return getAllProfiles().find((profile) => profile.id === String(id)) ?? null;
+}
+
+export function hasProfileHandle(handle) {
+  return profilesData.hasProfileHandle(handle);
 }
 
 export function profileExists(handle) {

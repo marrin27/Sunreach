@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
 import { getExploreParaTiTopTrends } from "../../../shared/data/explore";
-import { LISTS_FEATURED_SOURCES } from "../../../shared/data/lists";
+import { LISTS_FEATURED_SOURCES } from "../../../shared/repositories/listRepository";
 import { buildListsIndex } from "../Listas.logic";
 
 export default function useListasDerivedData({ lists, activeListId, selectedPostId, listSearchValue }) {
