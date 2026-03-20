@@ -1,5 +1,3 @@
-import { getProfileByHandle } from "./profiles";
-import { COMMUNITY_VOICE_BLUEPRINTS } from "./entities/trends";
 
 export const exploreVoiceProfiles = {
   "marina-sola": {
@@ -516,50 +514,3 @@ export const exploreTimelines = {
     ],
   },
 };
-
-export const communityVoices = COMMUNITY_VOICE_BLUEPRINTS.map((voice, index) => {
-  const profile = getProfileByHandle(voice.handle, voice) ?? voice;
-
-  return {
-    id: `voice-${index + 1}`,
-    handle: profile.handle,
-    name: profile.displayName,
-    displayName: profile.displayName,
-    initials: profile.initials,
-    avatarUrl: profile.avatarUrl ?? null,
-    bio: profile.bio ?? "",
-    accent: voice.accent,
-  };
-});
-
-export const livePanels = [
-  {
-    id: "live-1",
-    title: "Mesa técnica sobre transporte público",
-    meta: "Hoy · 20:00",
-  },
-  {
-    id: "live-2",
-    title: "Foro virtual de comunidades energéticas",
-    meta: "Mañana · 18:30",
-  },
-  {
-    id: "live-3",
-    title: "Seguimiento meteorológico del temporal en Girona",
-    meta: "En directo",
-  },
-];
-
-/**
- * Obtiene las primeras tendencias de la sección "Para ti" para reutilizarlas
- * en los paneles laterales compactos.
- */
-export function getExploreParaTiTopTrends(limit = 3) {
-  const paraTiEntries = exploreTimelines["para-ti"]?.entries ?? [];
-
-  return paraTiEntries.slice(0, limit).map((trend) => ({
-    id: trend.id,
-    topic: trend.topic,
-    meta: trend.activity ?? trend.description ?? "",
-  }));
-}

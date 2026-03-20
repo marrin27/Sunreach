@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 
-import { getForumMemberLimit, moderateForumMember, setForumMemberRole, toggleForumMembership, transferForumAdmin } from "../data";
+import { getForumMemberLimit, moderateForumMember, setForumMemberRole, toggleForumMembership, transferForumAdmin } from "../../../shared/repositories/forum";
 
 
 export default function useForosForumActions({

@@ -1,5 +1,5 @@
 import { formatRelativeTime } from "./date";
-import { exploreVoiceProfiles } from "../data/explore";
+import { exploreVoiceProfiles } from "../repositories/exploreRepository";
 
 // Duraciones ficticias reutilizables para mostrar etiquetas del tipo "Hace …".
 const DEFAULT_SINCE_LABELS = [

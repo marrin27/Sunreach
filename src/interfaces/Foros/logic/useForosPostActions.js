@@ -1,4 +1,4 @@
-import { getForoById } from "../data";
+import { getForoById } from "../../../shared/repositories/forum";
 import { useCallback, useEffect } from "react";
 
 function logForosFeedDebug(step, payload) {

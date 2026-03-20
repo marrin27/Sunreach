@@ -1,7 +1,7 @@
-import { SEARCH_PEOPLE_RESULTS, SEARCH_SUGGESTION_PROFILES } from "../search";
-import { communityVoices } from "../explore";
-import { LISTS_FEATURED_SOURCES, LISTS_OVERVIEW } from "../lists";
-import { NOTIFICATION_ITEMS } from "../notifications";
+import { SEARCH_PEOPLE_RESULTS, SEARCH_SUGGESTION_PROFILES } from "../../repositories/searchRepository";
+import { communityVoices } from "../../repositories/exploreRepository";
+import { LISTS_FEATURED_SOURCES, LISTS_OVERVIEW } from "../../repositories/listRepository";
+import { NOTIFICATION_ITEMS } from "../../repositories/notificationRepository";
 import { getOpinionById } from "../opinions";
 import { getProfileByHandle } from "../profiles";
 

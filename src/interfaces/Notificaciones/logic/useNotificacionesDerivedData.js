@@ -1,11 +1,11 @@
 import { useMemo } from "react";
 
-import { getExploreParaTiTopTrends } from "../../../shared/data/explore";
+import { getExploreParaTiTopTrends } from "../../../shared/repositories/exploreRepository";
 import {
   NOTIFICATION_ITEMS,
   NOTIFICATION_POSTS,
   NOTIFICATION_SOURCES,
-} from "../../../shared/data/repositories/notificationRepository";
+} from "../../../shared/repositories/notificationRepository";
 import {
   buildNotifications,
   buildPostsById,

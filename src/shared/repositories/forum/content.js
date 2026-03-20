@@ -1,5 +1,5 @@
-import { CURRENT_PROFILE_HANDLE, getProfileByHandle } from "../../../shared/data/repositories/profileRepository";
-import { getOpinionsByForumId } from "../../../shared/data/opinions";
+import { CURRENT_PROFILE_HANDLE, getProfileByHandle } from "../profileRepository";
+import { getOpinionsByForumId } from "../opinionRepository";
 import {
   annotateOpinionWithRole,
   annotatePostWithRole,
@@ -7,15 +7,15 @@ import {
   getForumMemberRoleMap,
   nowIso,
   sortByPostedAtDesc,
-} from "./foros.helpers";
+} from "./helpers";
 import {
   FORO_DRAFT_COMMUNICATIONS,
   FORO_DRAFT_OPINIONS,
   FORO_DRAFT_PUBLICATIONS,
   FORO_NEWS_GROUP_SIZE,
   FORUM_ROLE,
-} from "./foros.seed";
-import { getForoById, getForumRoleForHandle } from "./foros.selectors";
+} from "./seed";
+import { getForoById, getForumRoleForHandle } from "./selectors";
 
 export const publishForoDraftPublication = ({ forumId, post, forumOnly = false } = {}) => {
   if (!forumId || !post?.id) {

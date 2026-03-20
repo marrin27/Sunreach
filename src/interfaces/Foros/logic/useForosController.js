@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { FOROS_FEATURED_SOURCES, getForoById } from "../data";
+import { FOROS_FEATURED_SOURCES, getForoById } from "../../../shared/repositories/forum";
 import { FOROS_MAIN_TABS, FOROS_TOPIC_FILTERS } from "../Foros.constants";
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
@@ -13,8 +13,8 @@ import { useFeedback } from "../../../shared/contexts/FeedbackContext";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
 import { resolveViewStateScopeInitials } from "../../../shared/contexts/viewStateScope.helpers";
 import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
-import { CURRENT_PROFILE_HANDLE, getProfileByHandle, normalizeProfileHandle } from "../../../shared/data/repositories/profileRepository";
-import { getExploreParaTiTopTrends } from "../../../shared/data/explore";
+import { CURRENT_PROFILE_HANDLE, getProfileByHandle, normalizeProfileHandle } from "../../../shared/repositories/profileRepository";
+import { getExploreParaTiTopTrends } from "../../../shared/repositories/exploreRepository";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
 import { normalizeForosTab, normalizeForumDetailTab } from "./forosLogic.helpers";
 import useForosDerivedData from "./useForosDerivedData";

@@ -1,8 +1,6 @@
-import { hydrateProfileEntry } from "./profiles";
-
-// Conjunto de perfiles seguidos por la redacción para reutilizarlo en
-// múltiples interfaces sin duplicar definiciones ni perder consistencia.
-const FOLLOWING_PROFILES_BASE = [
+// Datasets mock crudos para la experiencia de Siguiendo.
+// La hidratación/lectura vive en `shared/repositories/followingRepository`.
+export const FOLLOWING_PROFILES_DATASET = [
   {
     id: "agencia-global",
     displayName: "Agencia Global",
@@ -65,7 +63,7 @@ const FOLLOWING_PROFILES_BASE = [
   },
 ];
 
-const FOLLOWING_SUGGESTIONS_BASE = [
+export const FOLLOWING_SUGGESTIONS_DATASET = [
   {
     id: "laboratorio-clima",
     displayName: "Laboratorio Clima Urbano",
@@ -91,13 +89,3 @@ const FOLLOWING_SUGGESTIONS_BASE = [
     avatarColor: "#2563eb",
   },
 ];
-
-export const FOLLOWING_PROFILES = FOLLOWING_PROFILES_BASE.map((profile) => ({
-  ...profile,
-  ...hydrateProfileEntry(profile),
-}));
-
-export const FOLLOWING_SUGGESTIONS = FOLLOWING_SUGGESTIONS_BASE.map((profile) => ({
-  ...profile,
-  ...hydrateProfileEntry(profile),
-}));
