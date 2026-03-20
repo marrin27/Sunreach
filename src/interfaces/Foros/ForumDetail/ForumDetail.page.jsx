@@ -1,7 +1,7 @@
 import styles from "./ForumDetail.module.css";
 import { FEED_ITEM_TYPE, FeedItemList, OpinionDetailPanel } from "../../../components/feeds";
 import { FORUM_DETAIL_TABS } from "./ForumDetail.data";
-import { reportForumContent } from "../data";
+import { reportForumContent } from "../../../shared/repositories/forum";
 import { formatNumber } from "../../../shared/utils/date";
 import { useForumProfileAction } from "../../../shared/contexts/ForumProfileContext";
 import { useForumDetailContext } from "../../../shared/contexts/ForumDetailContext";

@@ -10,7 +10,7 @@ import {
   communityVoices,
   exploreTimelines,
   exploreVoiceProfiles,
-} from "../../../shared/data/explore";
+} from "../../../shared/repositories/exploreRepository";
 import {
   buildTrendDetailNarrative,
   buildTrendPosts,
@@ -21,7 +21,7 @@ import {
 import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
-} from "../../../shared/data/repositories/profileRepository";
+} from "../../../shared/repositories/profileRepository";
 import { LIMITS } from "../../../shared/config/constants";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";

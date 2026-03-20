@@ -1,8 +1,9 @@
-import { buildMockPosts } from "../../api/mocks/posts.mock";
-import { getOpinionById } from "../opinions";
+// Resolución transversal de entidades del feed a partir de repositorios de dominio.
+import { buildMockPosts } from "../api/mocks/posts.mock";
+import { getOpinionById } from "../data/opinions";
 import { getListsOverview } from "./listRepository";
 import { getNotificationPosts } from "./notificationRepository";
-import { getForoNewsItems, getForoOpinionItems, getForosForTab } from "./forumRepository";
+import { getForoNewsItems, getForoOpinionItems, getForosForTab } from "./forum";
 
 function findPostById(postId) {
   if (!postId) return null;

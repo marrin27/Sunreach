@@ -4,9 +4,9 @@ import { useFeedback } from "../../../../shared/contexts/FeedbackContext";
 import { useFeedInteraction } from "../../../../shared/contexts/FeedInteractionContext";
 import { useUserLists } from "../../../../shared/contexts/UserListsContext";
 import useDetailSelection from "../../../../shared/hooks/useDetailSelection";
-import { LISTS_OVERVIEW } from "../../../../shared/data/repositories/listRepository";
-import { CURRENT_PROFILE_HANDLE } from "../../../../shared/data/repositories/profileRepository";
-import { getOpinionsByProfileHandle } from "../../../../shared/data/opinions";
+import { LISTS_OVERVIEW } from "../../../../shared/repositories/listRepository";
+import { CURRENT_PROFILE_HANDLE } from "../../../../shared/repositories/profileRepository";
+import { getOpinionsByProfileHandle } from "../../../../shared/repositories/opinionRepository";
 
 export default function useProfileTimelineLogic({
   profile,

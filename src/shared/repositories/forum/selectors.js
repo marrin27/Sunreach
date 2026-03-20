@@ -1,6 +1,6 @@
-import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../../shared/data/repositories/profileRepository";
-import { MAX_FORUM_RULES } from "../Foros.constants";
-import { FOROS_BY_TAB, FOROS_INDEX, FORUM_ROLE, FORUM_MEMBER_LIMIT } from "./foros.seed";
+import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../profileRepository";
+import { MAX_FORUM_RULES } from "../../../interfaces/Foros/Foros.constants";
+import { FOROS_BY_TAB, FOROS_INDEX, FORUM_ROLE, FORUM_MEMBER_LIMIT } from "./seed";
 
 export const getForosForTab = (tabId) => {
   const orderedIds = FOROS_BY_TAB[tabId] ?? [];

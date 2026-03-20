@@ -1,6 +1,6 @@
-import { getProfileByHandle } from "../../../shared/data/repositories/profileRepository";
-import { MAX_FORUM_RULES } from "../Foros.constants";
-import { buildForumRouteId, buildForumRules, hydrateForumMember, nowIso } from "./foros.helpers";
+import { getProfileByHandle } from "../profileRepository";
+import { MAX_FORUM_RULES } from "../../../interfaces/Foros/Foros.constants";
+import { buildForumRouteId, buildForumRules, hydrateForumMember, nowIso } from "./helpers";
 
 export const FORUM_MEMBER_LIMIT = 20;
 export const FORO_NEWS_GROUP_SIZE = 2;

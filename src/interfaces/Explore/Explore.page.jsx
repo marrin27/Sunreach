@@ -19,7 +19,7 @@ import ExploreSearchBar from "../../components/uiUtils/ExploreSearchBar";
 import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
-} from "../../shared/data/repositories/profileRepository";
+} from "../../shared/repositories/profileRepository";
 import { LIMITS } from "../../shared/config/constants";
 import { buildSearchResultsPath } from "../../app/router/routeHelpers";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";

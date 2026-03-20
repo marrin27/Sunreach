@@ -5,7 +5,7 @@ import {
   getForosByMemberHandle,
   publishForoDraftOpinion,
   publishForoDraftPublication,
-} from "../../Foros/data";
+} from "../../../shared/repositories/forum";
 import { createPost, CURRENT_USER, publishHomeComposerDraft } from "../data";
 
 export default function useHomeComposer({

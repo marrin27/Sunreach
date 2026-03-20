@@ -1,4 +1,4 @@
-import { getProfileByHandle } from "../../shared/data/repositories/profileRepository";
+import { getProfileByHandle } from "../../shared/repositories/profileRepository";
 
 const VALID_EMAIL = "redaccion@247.com";
 const VALID_PASSWORD = "demo1234";

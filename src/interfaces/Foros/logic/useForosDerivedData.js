@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { getForoById, getForoCommunicationItems, getForoNewsItems, getForoOpinionItems, getForoPublications, getForosByMemberHandle, getForosForTab, getForumRoleForHandle } from "../data";
+import { getForoById, getForoCommunicationItems, getForoNewsItems, getForoOpinionItems, getForoPublications, getForosByMemberHandle, getForosForTab, getForumRoleForHandle } from "../../../shared/repositories/forum";
 import { FOROS_TOPIC_FILTERS, MAX_FORUM_RULES } from "../Foros.constants";
 import { decoratePost } from "./forosLogic.helpers";
 

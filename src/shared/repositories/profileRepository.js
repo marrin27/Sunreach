@@ -1,4 +1,5 @@
-import * as profilesData from "../profiles";
+// Capa de acceso a dominio para perfiles.
+import * as profilesData from "../data/profiles";
 
 export const CURRENT_PROFILE_HANDLE = profilesData.CURRENT_PROFILE_HANDLE;
 export const hydrateProfileEntry = profilesData.hydrateProfileEntry;
