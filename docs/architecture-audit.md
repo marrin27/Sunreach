@@ -108,7 +108,7 @@ Ahora mismo conviven varias capas de datos con responsabilidades que se solapan:
 
 - `shared/data/*`,
 - `shared/data/entities/*`,
-- `shared/data/repositories/*`,
+- `shared/repositories/*`,
 - `shared/api/mocks/*`,
 - `interfaces/*/data/*`,
 - y archivos `*.data.js` sueltos dentro de algunas interfaces.
