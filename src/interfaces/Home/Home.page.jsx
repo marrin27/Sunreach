@@ -4,7 +4,7 @@ import { FeedItemList, PostDetailPanel } from "../../components/feeds";
 import AsideSearch from "../../components/aside/AsideSearch";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/aside/TrendPanel";
-import AppThreeColumnScreen from "../../components/layout/AppThreeColumnScreen";
+import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
 import NewsComposerModal from "../../components/modals/NewsComposerModal";
 import EntityFilterBar from "../../components/uiUtils/EntityFilterBar";
 import ContextNoticeBar from "../../components/uiUtils/ContextNoticeBar";
