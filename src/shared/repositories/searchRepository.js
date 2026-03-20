@@ -1,18 +1,38 @@
 // Capa de acceso a dominio: concentra la lectura del buscador.
-import * as searchData from "../data/search";
+import {
+  SEARCH_PEOPLE_RESULTS_DATASET,
+  SEARCH_SUGGESTION_QUICK_ACTIONS,
+} from "../data/search";
+import { getProfileByHandle } from "./profileRepository";
+
+function hydrateSearchPerson(entry) {
+  const profile = getProfileByHandle(entry.handle, entry) ?? entry;
+
+  return {
+    id: profile.id ?? entry.handle,
+    name: profile.displayName,
+    displayName: profile.displayName,
+    handle: profile.handle,
+    initials: profile.initials,
+    avatarUrl: profile.avatarUrl ?? null,
+    avatarColor: profile.avatarColor,
+    role: entry.role,
+    bio: entry.bio ?? profile.bio ?? "",
+  };
+}
 
 export function getSearchPeopleResults() {
-  return searchData.SEARCH_PEOPLE_RESULTS;
+  return SEARCH_PEOPLE_RESULTS_DATASET.map(hydrateSearchPerson);
 }
 
 export function getSearchSuggestionProfiles() {
-  return searchData.SEARCH_SUGGESTION_PROFILES;
+  return getSearchPeopleResults().slice(0, 4);
 }
 
 export function getSearchSuggestionQuickActions() {
-  return searchData.SEARCH_SUGGESTION_QUICK_ACTIONS;
+  return SEARCH_SUGGESTION_QUICK_ACTIONS;
 }
 
-export const SEARCH_PEOPLE_RESULTS = searchData.SEARCH_PEOPLE_RESULTS;
-export const SEARCH_SUGGESTION_PROFILES = searchData.SEARCH_SUGGESTION_PROFILES;
-export const SEARCH_SUGGESTION_QUICK_ACTIONS = searchData.SEARCH_SUGGESTION_QUICK_ACTIONS;
+export const SEARCH_PEOPLE_RESULTS = getSearchPeopleResults();
+export const SEARCH_SUGGESTION_PROFILES = getSearchSuggestionProfiles();
+export { SEARCH_SUGGESTION_QUICK_ACTIONS };

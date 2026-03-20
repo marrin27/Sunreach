@@ -1,13 +1,23 @@
 // Capa de acceso a dominio: desacopla a la UI del origen mock actual.
-import * as followingData from "../data/following";
+import {
+  FOLLOWING_PROFILES_DATASET,
+  FOLLOWING_SUGGESTIONS_DATASET,
+} from "../data/following";
+import { hydrateProfileEntry } from "./profileRepository";
 
 export function getFollowingProfiles() {
-  return followingData.FOLLOWING_PROFILES;
+  return FOLLOWING_PROFILES_DATASET.map((profile) => ({
+    ...profile,
+    ...hydrateProfileEntry(profile),
+  }));
 }
 
 export function getFollowingSuggestions() {
-  return followingData.FOLLOWING_SUGGESTIONS;
+  return FOLLOWING_SUGGESTIONS_DATASET.map((profile) => ({
+    ...profile,
+    ...hydrateProfileEntry(profile),
+  }));
 }
 
-export const FOLLOWING_PROFILES = followingData.FOLLOWING_PROFILES;
-export const FOLLOWING_SUGGESTIONS = followingData.FOLLOWING_SUGGESTIONS;
+export const FOLLOWING_PROFILES = getFollowingProfiles();
+export const FOLLOWING_SUGGESTIONS = getFollowingSuggestions();
