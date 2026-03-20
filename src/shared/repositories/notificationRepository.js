@@ -1,4 +1,5 @@
-import * as notificationsData from "../notifications";
+// Capa de acceso a dominio para notificaciones.
+import * as notificationsData from "../data/notifications";
 
 export function getNotificationItems() {
   return notificationsData.NOTIFICATION_ITEMS;

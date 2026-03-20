@@ -19,13 +19,13 @@ import {
 import { PostDetailPanel } from "../../../components/feeds";
 import { NavigationSidebar } from "../../../components/menus/NavigationSidebar";
 import FeaturedSourcesPanel from "../../../components/aside/FeaturedSourcesPanel";
-import { communityVoices } from "../../../shared/data/explore";
+import { communityVoices } from "../../../shared/repositories/exploreRepository";
 import { getInitials } from "../../../shared/utils/trends";
 import { LIMITS } from "../../../shared/config/constants";
 import ExploreSearchBar from "../../../components/uiUtils/ExploreSearchBar";
 import {
   getProfileByHandle,
-} from "../../../shared/data/repositories/profileRepository";
+} from "../../../shared/repositories/profileRepository";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../../shared/hooks/useProfileNavigation";

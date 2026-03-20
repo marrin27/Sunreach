@@ -17,7 +17,7 @@ import {
   getMediaValidationMessage,
   validateMediaFile,
 } from "../../../../shared/utils/mediaValidation";
-import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../../../shared/data/repositories/profileRepository";
+import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../../../shared/repositories/profileRepository";
 import { useMediaPlayback } from "../../../../shared/contexts/MediaPlaybackContext";
 import { useFeedInteraction } from "../../../../shared/contexts/FeedInteractionContext";
 import useFeedRouteBridge from "../../../../shared/hooks/useFeedRouteBridge";
