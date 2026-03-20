@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { FORUM_ROLE } from "../data";
+import { FORUM_ROLE } from "../../../shared/repositories/forum";
 import {
   CURRENT_PROFILE_HANDLE,
   normalizeProfileHandle,

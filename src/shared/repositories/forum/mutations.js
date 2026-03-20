@@ -2,25 +2,25 @@ import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
   normalizeProfileHandle,
-} from "../../../shared/repositories/profileRepository";
+} from "../profileRepository";
 import {
   buildForumRules,
   getEligibleAdminReplacement,
   normalizeForumId,
   nowIso,
-} from "./foros.helpers";
-import { MAX_FORUM_RULES } from "../Foros.constants";
+} from "./helpers";
+import { MAX_FORUM_RULES } from "../../../interfaces/Foros/Foros.constants";
 import {
   FOROS_BY_TAB,
   FOROS_INDEX,
   FORUM_ROLE,
   FORUM_MEMBER_LIMIT,
-} from "./foros.seed";
+} from "./seed";
 import {
   canCreateOrJoinMoreForums,
   getForoById,
   getForumRoleForHandle,
-} from "./foros.selectors";
+} from "./selectors";
 
 export const setForumMemberRole = ({
   forumId,

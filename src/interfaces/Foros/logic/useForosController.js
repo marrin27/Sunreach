@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { FOROS_FEATURED_SOURCES, getForoById } from "../data";
+import { FOROS_FEATURED_SOURCES, getForoById } from "../../../shared/repositories/forum";
 import { FOROS_MAIN_TABS, FOROS_TOPIC_FILTERS } from "../Foros.constants";
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";

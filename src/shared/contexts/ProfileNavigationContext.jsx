@@ -4,7 +4,7 @@ import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
   normalizeProfileHandle,
-} from "../data/profiles";
+} from "../repositories/profileRepository";
 
 const ProfileNavigationContext = createContext(null);
 
