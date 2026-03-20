@@ -8,7 +8,7 @@ import {
   getFeedRouteEntityId,
   shouldRestoreFeedScroll,
 } from "../../../shared/hooks/feedRouteScrollPolicy";
-import { createPostComment } from "../data";
+import { createPostComment } from "../feature-data";
 import { parseDetailRoute } from "../../../app/router/routeHelpers";
 
 export default function useHomeInteractions({

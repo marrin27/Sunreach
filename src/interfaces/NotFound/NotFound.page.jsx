@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { notFoundContent } from "./NotFound.data";
+import { notFoundContent } from "./feature-data";
 import styles from "./NotFound.module.css";
 
 export default function NotFoundPage() {

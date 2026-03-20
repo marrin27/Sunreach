@@ -4,7 +4,7 @@ import styles from "./OpinionDetailPanel.module.css";
 import FeedDetailPanel from "../../detailPanel/FeedDetailPanel";
 import { PostProfileProvider } from "../../../../shared/contexts/PostProfileContext";
 import { useOpinionProfileAction } from "../../../../shared/contexts/OpinionProfileContext";
-import { buildInitials } from "./OpinionDetailPanel.data";
+import { buildInitials } from "./feature-data";
 import buildOpinionDetailConfig from "../opinion.config";
 import { useOpinionDetailState } from "../hooks/useOpinionDetailState";
 import { buildOpinionAfterPost, buildPollOptionToggler } from "../parts/buildOpinionAfterPost";

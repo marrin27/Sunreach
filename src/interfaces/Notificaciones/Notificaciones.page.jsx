@@ -3,7 +3,7 @@ import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css"
 import styles from "./Notificaciones.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import { PostDetailPanel } from "../../components/feeds";
-import { notificationsTabs } from "./Notificaciones.data";
+import { notificationsTabs } from "./feature-data";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
 import NotificationsTabs from "./parts/NotificationsTabs/NotificationsTabs";

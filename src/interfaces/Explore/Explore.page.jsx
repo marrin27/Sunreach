@@ -13,7 +13,7 @@ import {
   exploreTabs,
   exploreTimelines,
   exploreVoiceProfiles,
-} from "./Explore.data";
+} from "./feature-data/Explore";
 import { getInitials, getTrendSinceLabel } from "../../shared/utils/trends";
 import ExploreSearchBar from "../../components/uiUtils/ExploreSearchBar";
 import {

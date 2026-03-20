@@ -12,7 +12,7 @@ import useRememberState from "../../shared/hooks/useRememberState";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useQueryHydration from "../../shared/hooks/useQueryHydration";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
-import { searchSuggestionProfiles, searchSuggestionQuickActions } from "./SearchSuggestions.data";
+import { searchSuggestionProfiles, searchSuggestionQuickActions } from "./feature-data/SearchSuggestions";
 import { buildExploreTabPath, buildSearchResultsPath } from "../../app/router/routeHelpers";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;

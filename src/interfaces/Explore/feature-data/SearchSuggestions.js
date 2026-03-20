@@ -4,7 +4,7 @@
 import {
   SEARCH_SUGGESTION_PROFILES,
   SEARCH_SUGGESTION_QUICK_ACTIONS,
-} from "../../shared/repositories/searchRepository";
+} from "../../../shared/repositories/searchRepository";
 
 // Los atajos dinámicos añaden iconos y plantillas de texto reutilizables para
 // transformar el término actual en distintas variantes de búsqueda.

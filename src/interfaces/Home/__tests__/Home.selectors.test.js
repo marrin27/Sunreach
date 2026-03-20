@@ -2,7 +2,7 @@ import {
   buildFollowingProfileIndex,
   buildSubscriptions,
   filterTimelinePosts,
-} from "../data/home.selectors";
+} from "../feature-data/home.selectors";
 
 describe("home.selectors", () => {
   it("buildSubscriptions maneja posts sin handle", () => {
