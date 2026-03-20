@@ -1,4 +1,4 @@
-import { getProfileByHandle } from "../../../shared/data/repositories/profileRepository";
+import { getProfileByHandle } from "../../../shared/repositories/profileRepository";
 import { MAX_FORUM_RULES } from "../Foros.constants";
 import { buildForumRouteId, buildForumRules, hydrateForumMember, nowIso } from "./foros.helpers";
 

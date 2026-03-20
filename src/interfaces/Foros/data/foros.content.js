@@ -1,5 +1,5 @@
-import { CURRENT_PROFILE_HANDLE, getProfileByHandle } from "../../../shared/data/repositories/profileRepository";
-import { getOpinionsByForumId } from "../../../shared/data/opinions";
+import { CURRENT_PROFILE_HANDLE, getProfileByHandle } from "../../../shared/repositories/profileRepository";
+import { getOpinionsByForumId } from "../../../shared/repositories/opinionRepository";
 import {
   annotateOpinionWithRole,
   annotatePostWithRole,

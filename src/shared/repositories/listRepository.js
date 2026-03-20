@@ -1,4 +1,5 @@
-import * as listsData from "../lists";
+// Capa de acceso a dominio para listas.
+import * as listsData from "../data/lists";
 
 export function getListsOverview() {
   return listsData.LISTS_OVERVIEW;

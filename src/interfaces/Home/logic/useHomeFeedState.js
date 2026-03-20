@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { LIMITS } from "../../../shared/config/constants";
-import { FOLLOWING_PROFILES } from "../../../shared/data/following";
-import { normalizeProfileHandle } from "../../../shared/data/repositories/profileRepository";
+import { FOLLOWING_PROFILES } from "../../../shared/repositories/followingRepository";
+import { normalizeProfileHandle } from "../../../shared/repositories/profileRepository";
 import {
   buildFollowingProfileIndex,
   buildSubscriptions,

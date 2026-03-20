@@ -1,4 +1,4 @@
-import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../../shared/data/repositories/profileRepository";
+import { CURRENT_PROFILE_HANDLE, normalizeProfileHandle } from "../../../shared/repositories/profileRepository";
 import { MAX_FORUM_RULES } from "../Foros.constants";
 import { FOROS_BY_TAB, FOROS_INDEX, FORUM_ROLE, FORUM_MEMBER_LIMIT } from "./foros.seed";
 

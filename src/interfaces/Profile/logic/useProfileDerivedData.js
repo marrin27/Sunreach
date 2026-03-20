@@ -4,7 +4,7 @@ import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
   normalizeProfileHandle,
-} from "../../../shared/data/repositories/profileRepository";
+} from "../../../shared/repositories/profileRepository";
 import { buildSecondaryMenuItems } from "../../../components/feeds/secondaryMenuOptions";
 
 export default function useProfileDerivedData({

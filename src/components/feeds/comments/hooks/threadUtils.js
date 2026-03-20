@@ -1,5 +1,5 @@
 import { formatRelativeTime } from "../../../../shared/utils/date";
-import { getProfileByHandle } from "../../../../shared/data/repositories/profileRepository";
+import { getProfileByHandle } from "../../../../shared/repositories/profileRepository";
 
 export const CURRENT_USER_INITIALS = "TU";
 export const CURRENT_USER_AVATAR_URL = "";
