@@ -1,5 +1,5 @@
 import { getInitials } from "../../../../shared/utils/trends";
-import { getProfileByHandle } from "../../../../shared/repositories/profileRepository";
+import { getProfileByHandle } from "../../../../shared/data/repositories/profileRepository";
 import styles from "./PeopleResultsList.module.css";
 
 export default function PeopleResultsList({ people, onOpenProfile }) {

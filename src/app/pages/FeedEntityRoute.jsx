@@ -4,7 +4,7 @@ import { FeedDetailPanel, OpinionDetailPanel } from "../../components/feeds";
 import { buildProfilePath } from "../router/viewRouteHelpers";
 import PageViewStateScope from "../state/PageViewStateScope";
 import NotFoundPage from "../../interfaces/NotFound";
-import { resolveFeedEntity } from "../../shared/repositories/feedEntityRepository";
+import { resolveFeedEntity } from "../../shared/data/repositories/feedEntityRepository";
 
 
 export default function FeedEntityRoute({ entityType }) {

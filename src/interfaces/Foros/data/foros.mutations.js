@@ -2,7 +2,7 @@ import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
   normalizeProfileHandle,
-} from "../../../shared/repositories/profileRepository";
+} from "../../../shared/data/repositories/profileRepository";
 import {
   buildForumRules,
   getEligibleAdminReplacement,

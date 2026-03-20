@@ -24,7 +24,7 @@ import {
   toggleForumMembership,
   transferForumAdmin,
   updateForum,
-} from "../../interfaces/Foros/data";
+} from "../../../interfaces/Foros/data";
 
 export { FOROS_FEATURED_SOURCES, FORUM_ROLE };
 

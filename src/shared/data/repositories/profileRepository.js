@@ -1,4 +1,4 @@
-import * as profilesData from "../data/profiles";
+import * as profilesData from "../profiles";
 
 export const CURRENT_PROFILE_HANDLE = profilesData.CURRENT_PROFILE_HANDLE;
 export const hydrateProfileEntry = profilesData.hydrateProfileEntry;

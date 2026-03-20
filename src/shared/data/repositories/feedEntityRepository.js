@@ -1,5 +1,5 @@
-import { buildMockPosts } from "../api/mocks/posts.mock";
-import { getOpinionById } from "../data/opinions";
+import { buildMockPosts } from "../../api/mocks/posts.mock";
+import { getOpinionById } from "../opinions";
 import { getListsOverview } from "./listRepository";
 import { getNotificationPosts } from "./notificationRepository";
 import { getForoNewsItems, getForoOpinionItems, getForosForTab } from "./forumRepository";

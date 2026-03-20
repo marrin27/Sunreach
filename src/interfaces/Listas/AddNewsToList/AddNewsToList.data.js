@@ -2,7 +2,7 @@ import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
   hydrateProfileEntry,
-} from "../../../shared/repositories/profileRepository";
+} from "../../../shared/data/repositories/profileRepository";
 import { LIMITS } from "../../../shared/config/constants";
 
 export const addNewsTabs = [

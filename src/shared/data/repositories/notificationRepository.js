@@ -1,4 +1,4 @@
-import * as notificationsData from "../data/notifications";
+import * as notificationsData from "../notifications";
 
 export function getNotificationItems() {
   return notificationsData.NOTIFICATION_ITEMS;

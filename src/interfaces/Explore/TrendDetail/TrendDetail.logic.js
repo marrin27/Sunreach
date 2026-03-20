@@ -21,7 +21,7 @@ import {
 import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
-} from "../../../shared/repositories/profileRepository";
+} from "../../../shared/data/repositories/profileRepository";
 import { LIMITS } from "../../../shared/config/constants";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";

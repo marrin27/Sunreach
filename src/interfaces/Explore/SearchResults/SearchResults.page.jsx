@@ -25,7 +25,7 @@ import { LIMITS } from "../../../shared/config/constants";
 import ExploreSearchBar from "../../../components/uiUtils/ExploreSearchBar";
 import {
   getProfileByHandle,
-} from "../../../shared/repositories/profileRepository";
+} from "../../../shared/data/repositories/profileRepository";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../../shared/hooks/useProfileNavigation";

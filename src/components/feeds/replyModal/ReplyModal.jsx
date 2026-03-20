@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import IconButton from "../../uiUtils/IconButton/IconButton";
 import styles from "./ReplyModal.module.css";
 import { formatRelativeTime } from "../../../shared/utils/date";
-import { getProfileByHandle } from "../../../shared/repositories/profileRepository";
+import { getProfileByHandle } from "../../../shared/data/repositories/profileRepository";
 import { usePostProfileAction } from "../../../shared/contexts/PostProfileContext";
 
 const CURRENT_USER_INITIALS = "TU";

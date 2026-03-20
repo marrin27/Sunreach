@@ -1,4 +1,4 @@
-import * as listsData from "../data/lists";
+import * as listsData from "../lists";
 
 export function getListsOverview() {
   return listsData.LISTS_OVERVIEW;

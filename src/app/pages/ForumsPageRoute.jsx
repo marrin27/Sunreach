@@ -2,7 +2,7 @@ import { useParams } from "react-router-dom";
 import ForosPage from "../../interfaces/Foros";
 import PageViewStateScope from "../state/PageViewStateScope";
 import usePageMemory from "../state/usePageMemory";
-import { getForoByRouteId } from "../../shared/repositories/forumRepository";
+import { getForoByRouteId } from "../../shared/data/repositories/forumRepository";
 
 function logForosRouteDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
