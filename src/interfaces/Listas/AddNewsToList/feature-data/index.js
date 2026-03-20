@@ -2,8 +2,8 @@ import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
   hydrateProfileEntry,
-} from "../../../shared/data/profiles";
-import { LIMITS } from "../../../shared/config/constants";
+} from "../../../../shared/repositories/profileRepository";
+import { LIMITS } from "../../../../shared/config/constants";
 
 export const addNewsTabs = [
   { id: "top", label: "Top" },

@@ -1,16 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { getExploreParaTiTopTrends } from "../../shared/data/explore";
+import { getExploreParaTiTopTrends } from "../../shared/repositories/exploreRepository";
 import { LIMITS } from "../../shared/config/constants";
-import { getProfileByHandle } from "../../shared/data/profiles";
+import { getProfileByHandle } from "../../shared/repositories/profileRepository";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useRememberState from "../../shared/hooks/useRememberState";
 import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import { useFeedInteraction } from "../../shared/contexts/FeedInteractionContext";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
-import { historyPeople, historyPosts } from "./Historial.data";
+import { historyPeople, historyPosts } from "./feature-data";
 import { buildHistorialTabPath } from "../../app/router/routeHelpers";
 
 export function useHistorialController() {

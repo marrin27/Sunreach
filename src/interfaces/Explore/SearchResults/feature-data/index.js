@@ -1,4 +1,4 @@
-import { SEARCH_PEOPLE_RESULTS } from "../../../shared/data/search";
+import { SEARCH_PEOPLE_RESULTS } from "../../../../shared/repositories/searchRepository";
 
 export const searchResultPeople = SEARCH_PEOPLE_RESULTS;
 

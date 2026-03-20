@@ -1,4 +1,4 @@
-import { getProfileByHandle, normalizeProfileHandle } from "./profiles";
+import { getProfileByHandle, normalizeProfileHandle } from "../profiles";
 
 const BASE_OPINION_COMMENTS = [
   {

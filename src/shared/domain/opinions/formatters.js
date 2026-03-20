@@ -1,4 +1,4 @@
-import { formatNumber } from "../utils/date";
+import { formatNumber } from "../../utils/date";
 
 export const formatOpinionStatus = ({ status, participantCount }) => {
   if (status === "active") {

@@ -1,4 +1,4 @@
-import { hydrateProfileEntry } from "../../shared/data/profiles";
+import { hydrateProfileEntry } from "../../../shared/repositories/profileRepository";
 
 export const historyTabs = [
   { id: "posts", label: "Noticias" },

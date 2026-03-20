@@ -1,11 +1,10 @@
 import { useCallback, useMemo } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { FeedDetailPanel, OpinionDetailPanel } from "../../components/feeds";
-import { buildMockPosts } from "../../shared/api/mocks/posts.mock";
-import { getOpinionById } from "../../shared/data/opinions";
-import { LISTS_OVERVIEW } from "../../shared/data/lists";
+import { findFeedPostById } from "../../shared/repositories/feedEntityRepository";
+import { getOpinionById } from "../../shared/repositories/opinionRepository";
 import { getForoNewsItems, getForoOpinionItems, getForosForTab } from "../../interfaces/Foros/data";
-import { notificationPosts } from "../../interfaces/Notificaciones/Notificaciones.data";
+import { notificationPosts } from "../../interfaces/Notificaciones/feature-data";
 import { buildProfilePath } from "../router/routeHelpers";
 import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeContext";
 import usePageMemory from "../state/usePageMemory";
@@ -13,30 +12,6 @@ import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.h
 import NotFoundPage from "../../interfaces/NotFound";
 
 function logFeedDebug() {}
-
-function findPostById(postId) {
-  const posts = [...buildMockPosts(), ...notificationPosts];
-
-  for (const post of posts) {
-    if (String(post.id) === String(postId)) return post;
-
-    const pageMatch = (post.pages ?? []).find(
-      (page) => String(page.id) === String(postId)
-    );
-
-    if (pageMatch) return pageMatch;
-  }
-
-  for (const list of LISTS_OVERVIEW) {
-    const match = (list.posts ?? []).find(
-      (post) => String(post.id) === String(postId)
-    );
-
-    if (match) return match;
-  }
-
-  return null;
-}
 
 function findForumNewsGroupById(newsId) {
   const forumTabs = ["inicio", "mis-foros", "sugeridos"];
@@ -67,7 +42,7 @@ function findForumOpinionGroupById(opinionId) {
 }
 
 function resolveEntity(type, id) {
-  if (type === "post") return findPostById(id);
+  if (type === "post") return findFeedPostById(id, notificationPosts);
   if (type === "opinion") {
     const profileOpinion = getOpinionById(id);
     const forumOpinion = findForumOpinionGroupById(id);
@@ -80,7 +55,7 @@ function resolveEntity(type, id) {
     });
     return profileOpinion ?? forumOpinion;
   }
-  if (type === "news") return findPostById(id) ?? findForumNewsGroupById(id);
+  if (type === "news") return findFeedPostById(id, notificationPosts) ?? findForumNewsGroupById(id);
   return null;
 }
 
@@ -155,11 +130,7 @@ export default function FeedEntityRoute({ entityType }) {
   return (
     <ViewStateScopeProvider value={buildViewStateScopeValue({ routeKey: pageKey, memory, onRememberState: remember })}>
       {entityType === "opinion" ? (
-        <OpinionDetailPanel
-          opinion={entity}
-          onBack={handleBack}
-          onOpenProfile={handleOpenProfile}
-        />
+        <OpinionDetailPanel opinion={entity} onBack={handleBack} onOpenProfile={handleOpenProfile} />
       ) : (
         <FeedDetailPanel
           item={entity}

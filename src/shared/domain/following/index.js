@@ -1,4 +1,4 @@
-import { hydrateProfileEntry } from "./profiles";
+import { hydrateProfileEntry } from "../profiles";
 
 // Conjunto de perfiles seguidos por la redacción para reutilizarlo en
 // múltiples interfaces sin duplicar definiciones ni perder consistencia.

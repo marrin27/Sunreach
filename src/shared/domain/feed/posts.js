@@ -1,4 +1,4 @@
-import { hydrateProfileEntry } from "../../data/profiles";
+import { hydrateProfileEntry } from "../profiles";
 
 export function buildMockPosts(referenceDate = Date.now()) {
   const referenceTime = typeof referenceDate === "number" ? referenceDate : new Date(referenceDate).getTime();

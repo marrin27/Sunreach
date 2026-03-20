@@ -1,7 +1,7 @@
 import threeColumnStyles from "../../../../shared/styles/ThreeColumnLayout.module.css";
 import AsideSearch from "../../../../components/aside/AsideSearch";
 import { TrendPanel } from "../../../../components/aside/TrendPanel";
-import { FOLLOWING_SUGGESTIONS } from "../../Siguiendo.data";
+import { FOLLOWING_SUGGESTIONS } from "../../feature-data";
 import styles from "./FollowingAside.module.css";
 
 export default function FollowingAside({

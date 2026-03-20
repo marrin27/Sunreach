@@ -1,5 +1,5 @@
-import { buildMockPosts } from "../../shared/api/mocks/posts.mock";
-import { getProfileByHandle, hydrateProfileEntry } from "../../shared/data/profiles";
+import { buildMockPosts } from "../../../shared/repositories/feedRepository";
+import { getProfileByHandle, hydrateProfileEntry } from "../../../shared/repositories/profileRepository";
 
 export const notificationsTabs = [
   { id: "todos", label: "Todos" },

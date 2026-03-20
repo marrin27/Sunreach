@@ -1,4 +1,4 @@
-import { hydrateProfileEntry } from "./profiles";
+import { hydrateProfileEntry } from "../profiles";
 
 const hydrateListReply = (reply) => ({
   ...reply,

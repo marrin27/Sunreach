@@ -7,8 +7,8 @@ import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
 import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
-} from "../../../shared/data/profiles";
-import { getExploreParaTiTopTrends } from "../../../shared/data/explore";
+} from "../../../shared/repositories/profileRepository";
+import { getExploreParaTiTopTrends } from "../../../shared/repositories/exploreRepository";
 import { CURRENT_USER } from "../data";
 import {
   navigateWithHomeSnapshot,

@@ -6,7 +6,7 @@ import {
 } from "react";
 
 import styles from "./AddNewsToList.module.css";
-import { addNewsSearchDataset, addNewsTabs, buildUserDefaultDataset } from "./AddNewsToList.data";
+import { addNewsSearchDataset, addNewsTabs, buildUserDefaultDataset } from "./feature-data";
 import { LIMITS } from "../../../shared/config/constants";
 import { TabsNav } from "../../../components/menus/TabsNav";
 import IconButton from "../../../components/uiUtils/IconButton";

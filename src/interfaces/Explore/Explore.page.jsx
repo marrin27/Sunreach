@@ -13,13 +13,13 @@ import {
   exploreTabs,
   exploreTimelines,
   exploreVoiceProfiles,
-} from "./Explore.data";
+} from "./feature-data";
 import { getInitials, getTrendSinceLabel } from "../../shared/utils/trends";
 import ExploreSearchBar from "../../components/search/ExploreSearchBar";
 import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
-} from "../../shared/data/profiles";
+} from "../../shared/repositories/profileRepository";
 import { LIMITS } from "../../shared/config/constants";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
