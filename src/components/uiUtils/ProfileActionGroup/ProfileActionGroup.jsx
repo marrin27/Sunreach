@@ -1,5 +1,5 @@
 import styles from "./ProfileActionGroup.module.css";
-import { SecondaryOptionsMenu } from "../menus/SecondaryOptionsMenu";
+import { SecondaryOptionsMenu } from "../../menus/SecondaryOptionsMenu";
 
 export default function ProfileActionGroup({
   notificationsEnabled = false,

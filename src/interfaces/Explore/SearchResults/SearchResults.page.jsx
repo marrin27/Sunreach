@@ -22,7 +22,7 @@ import FeaturedSourcesPanel from "../../../components/aside/FeaturedSourcesPanel
 import { communityVoices } from "../../../shared/data/explore";
 import { getInitials } from "../../../shared/utils/trends";
 import { LIMITS } from "../../../shared/config/constants";
-import ExploreSearchBar from "../../../components/search/ExploreSearchBar";
+import ExploreSearchBar from "../../../components/uiUtils/ExploreSearchBar";
 import {
   getProfileByHandle,
 } from "../../../shared/repositories/profileRepository";

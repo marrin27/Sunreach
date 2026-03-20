@@ -15,7 +15,7 @@ import {
   exploreVoiceProfiles,
 } from "./Explore.data";
 import { getInitials, getTrendSinceLabel } from "../../shared/utils/trends";
-import ExploreSearchBar from "../../components/search/ExploreSearchBar";
+import ExploreSearchBar from "../../components/uiUtils/ExploreSearchBar";
 import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,

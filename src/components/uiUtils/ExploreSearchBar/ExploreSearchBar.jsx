@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import IconButton from "../../uiUtils/IconButton";
+import IconButton from "../IconButton";
 import { getInitials } from "../../../shared/utils/trends";
 import localStyles from "./ExploreSearchBar.module.css";
 import { buildSearchSegments, hasCommandSegments } from "./ExploreSearchBar.helpers";

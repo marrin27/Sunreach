@@ -1,5 +1,5 @@
 import TagChip from "../../../../../components/uiUtils/TagChip";
-import ProfileActionGroup from "../../../../../components/ProfileActionGroup";
+import ProfileActionGroup from "../../../../../components/uiUtils/ProfileActionGroup";
 import { formatCreatedMonthYear, formatNumber } from "../../../../../shared/utils/date";
 import styles from "./ForumDetailInfoPanel.module.css";
 
