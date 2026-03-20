@@ -1,5 +1,5 @@
 import NewsComposerModal from "../../../components/modals/NewsComposerModal";
-import { CURRENT_USER } from "../../../interfaces/Home/data";
+import { CURRENT_USER } from "../../../interfaces/Home/feature-data";
 import useComposer from "./useComposer";
 
 export default function ComposerHost() {

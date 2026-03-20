@@ -10,7 +10,7 @@ import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import { useFeedInteraction } from "../../shared/contexts/FeedInteractionContext";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
-import { historyPeople, historyPosts } from "./Historial.data";
+import { historyPeople, historyPosts } from "./feature-data";
 import { buildHistorialTabPath } from "../../app/router/routeHelpers";
 
 export function useHistorialController() {

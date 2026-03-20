@@ -2,9 +2,9 @@
 import {
   LISTS_FEATURED_SOURCES_DATASET,
   LISTS_OVERVIEW_DATASET,
-} from "../data/lists";
-import { hydratePostCollection, hydrateProfileCollection } from "../data/hydration";
-import { normalizeListShape } from "../data/normalizers";
+} from "../domain/lists";
+import { hydratePostCollection, hydrateProfileCollection } from "../domain/hydration";
+import { normalizeListShape } from "../domain/normalizers";
 import { hydrateProfileEntry } from "./profileRepository";
 
 function hydrateListEntry(list) {

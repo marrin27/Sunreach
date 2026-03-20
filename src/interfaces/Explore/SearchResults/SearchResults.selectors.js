@@ -1,4 +1,4 @@
-import { searchResultPeople, searchResultPosts } from "./SearchResults.data";
+import { searchResultPeople, searchResultPosts } from "./feature-data";
 
 export const searchResultTabs = [
   { id: "top", label: "Top" },

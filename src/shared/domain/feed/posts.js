@@ -1,6 +1,6 @@
-import { hydrateCommentThread, hydratePostCollection } from "../../data/hydration";
-import { normalizePostShape } from "../../data/normalizers";
-import { hydrateProfileEntry } from "../../data/profiles";
+import { hydrateCommentThread, hydratePostCollection } from "../../domain/hydration";
+import { normalizePostShape } from "../../domain/normalizers";
+import { hydrateProfileEntry } from "../../domain/profiles";
 
 export function buildMockPosts(referenceDate = Date.now()) {
   const referenceTime = typeof referenceDate === "number" ? referenceDate : new Date(referenceDate).getTime();

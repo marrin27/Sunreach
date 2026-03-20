@@ -21,7 +21,7 @@ import {
   syncProfilePreviews,
 } from "./ProfileEditorModal.logic";
 import partStyles from "./ProfileEditorModal.module.css";
-import { AVATAR_CROP_OPTIONS, COVER_CROP_OPTIONS } from "./ProfileEditorModal.data";
+import { AVATAR_CROP_OPTIONS, COVER_CROP_OPTIONS } from "./feature-data";
 
 export default function ProfileEditorModal({ isOpen, onRequestClose, profile, onSave }) {
   const avatarFileInputRef = useRef(null);

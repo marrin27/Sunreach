@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { loginWithEmail } from "./login.api";
 import styles from "./Login.module.css";
-import { highlights } from "./Login.data";
+import { highlights } from "./feature-data";
 
 export default function LoginPage({ onLogin } = {}) {
   const [email, setEmail] = useState("");

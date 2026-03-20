@@ -2,7 +2,7 @@ import { MediaCropModal } from "../MediaCropModal";
 import {
   NEWS_COMPOSER_MODAL_ARIA_LABEL,
   NEWS_COMPOSER_MODAL_TITLE,
-} from "./NewsComposerModal.data";
+} from "./feature-data";
 import styles from "./NewsComposerModal.module.css";
 import { NewsComposerProvider } from "./context/NewsComposerContext";
 import useNewsComposerController from "./hooks/useNewsComposerController";

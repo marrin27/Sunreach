@@ -9,7 +9,7 @@ import {
   decoratePost,
   filterTimelinePosts,
   listPosts,
-} from "../data";
+} from "../feature-data";
 
 export default function useHomeFeedState({ shouldRenderFullLayout }) {
   const [postCollection, setPostCollection] = useState([]);

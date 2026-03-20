@@ -2,7 +2,7 @@
 import {
   FOLLOWING_PROFILES_DATASET,
   FOLLOWING_SUGGESTIONS_DATASET,
-} from "../data/following";
+} from "../domain/following";
 import { hydrateProfileEntry } from "./profileRepository";
 
 export function getFollowingProfiles() {
