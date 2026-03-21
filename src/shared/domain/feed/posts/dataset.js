@@ -1,53 +1,10 @@
-import { hydrateCommentThread, hydratePostCollection } from "../../repositories/utils/hydration";
-import { normalizePostShape } from "../../repositories/utils/normalizers";
-import { hydrateProfileEntry } from "../../repositories/profileRepository";
-
-export function buildMockPosts(referenceDate = Date.now()) {
+export function createPostsDataset(referenceDate = Date.now()) {
   const referenceTime = typeof referenceDate === "number" ? referenceDate : new Date(referenceDate).getTime();
 
   const minutesAgo = (value) => new Date(referenceTime - value * 60 * 1000).toISOString();
   const hoursAgo = (value) => new Date(referenceTime - value * 60 * 60 * 1000).toISOString();
   const daysAgo = (value) => new Date(referenceTime - value * 24 * 60 * 60 * 1000).toISOString();
-  const reputationStates = ["veraz", "no-verificada", "dudosa", "falsa"];
-
-  const buildReputation = (post, index = 0) => {
-    if (!post) return { status: "no-verificada", updatedAt: null };
-
-    const rawStatus =
-      post.reputation?.status ??
-      post.reputationStatus ??
-      post.trustStatus ??
-      reputationStates[index % reputationStates.length];
-    const status = reputationStates.includes(rawStatus) ? rawStatus : "no-verificada";
-    const updatedAt =
-      status === "no-verificada"
-        ? null
-        : post.reputation?.updatedAt ?? post.reputationUpdatedAt ?? hoursAgo(6 + index * 3);
-
-    return {
-      status,
-      updatedAt,
-    };
-  };
-
-  const hydratePost = (post, index = 0) => ({
-    ...normalizePostShape(post),
-    routeId: String(post.routeId ?? post.id),
-    reputation: buildReputation(post, index),
-    ...hydrateProfileEntry(post),
-    comments: hydrateCommentThread(post.comments, hydrateProfileEntry),
-    pages: Array.isArray(post.pages)
-      ? hydratePostCollection(post.pages, hydrateProfileEntry).map((page, pageIndex) => ({
-          ...page,
-          ...normalizePostShape(page),
-          routeId: String(page.routeId ?? page.id),
-          reputation: buildReputation(page, pageIndex),
-          comments: hydrateCommentThread(page.comments, hydrateProfileEntry),
-        }))
-      : [],
-  });
-
-  const posts = [
+  return [
   {
     id: 1,
     displayName: "Agencia Global",
@@ -1327,6 +1284,4 @@ export function buildMockPosts(referenceDate = Date.now()) {
     },
   },
   ];
-
-  return posts.map(hydratePost);
 }

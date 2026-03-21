@@ -9,7 +9,7 @@ Esta carpeta define la **frontera de acceso a datos** que consume el frontend.
 - `interfaces/**/feature-data/**` y `components/**/feature-data.js`: datos, selectores, adapters o configuración estrictamente locales a una pantalla o componente.
 
 ## Regla aplicada en esta reestructuración
-`posts.mock.js` dejó de tratarse como mock de infraestructura y pasó a `shared/domain/feed/posts.js`, porque hoy alimenta repositorios transversales y participa en el modelo principal del feed.
+`posts.mock.js` dejó de tratarse como mock de infraestructura y pasó a `shared/domain/feed/posts/`, porque hoy alimenta repositorios transversales y participa en el modelo principal del feed.
 
 ## Objetivo
 Separar con claridad:
