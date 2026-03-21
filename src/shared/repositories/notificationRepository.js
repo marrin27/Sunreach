@@ -1,13 +1,13 @@
 // Capa de acceso a dominio para notificaciones.
-import { buildMockPosts } from "../api/mocks/posts.mock";
+import { buildMockPosts } from "../domain/feed/posts";
 import {
   NOTIFICATION_POSTS_SEED_DATE,
   NOTIFICATION_SOURCE_HANDLES,
   NOTIFICATION_TABS,
   NOTIFICATION_TEMPLATES,
-} from "../data/notifications";
-import { hydrateProfileCollection } from "../data/hydration";
-import { normalizeNotificationShape } from "../data/normalizers";
+} from "../domain/notifications";
+import { hydrateProfileCollection } from "./utils/hydration";
+import { normalizeNotificationShape } from "./utils/normalizers";
 import { getProfileByHandle, hydrateProfileEntry } from "./profileRepository";
 
 function findPost(posts, postId) {

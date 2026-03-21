@@ -1,7 +1,4 @@
-import { FORUM_NOTIFICATION_ACTORS } from "./entities/notifications";
-
-// Datos mock crudos para notificaciones.
-// La resolución contra posts/comentarios y la hidratación viven en `shared/repositories/notificationRepository`.
+// Datos canónicos simulados para notificaciones.
 export const NOTIFICATION_TABS = [
   { id: "todos", label: "Todos" },
   { id: "suscripciones", label: "Siguiendo" },
@@ -22,8 +19,8 @@ export const NOTIFICATION_TEMPLATES = [
   { id: "notif-007", type: "menciones", source: { kind: "post", postId: 4 }, eventText: "Te mencionó en una publicación" },
   { id: "notif-008", type: "menciones", source: { kind: "post", postId: 5 }, eventText: "Te mencionó en una publicación" },
   { id: "notif-009", type: "suscripciones", source: { kind: "post", postId: 7 }, eventText: "Nueva publicación" },
-  { id: "notif-010", type: "foros", actor: FORUM_NOTIFICATION_ACTORS.salaSituacion, source: { kind: "post", postId: 6 }, eventText: "Nueva actualización en tu foro" },
-  { id: "notif-011", type: "foros", actor: FORUM_NOTIFICATION_ACTORS.monitorCiudad, source: { kind: "post", postId: 4 }, eventText: "Nuevo aviso en tu foro" },
+  { id: "notif-010", type: "foros", actor: { handle: "@SalaSituacion" }, source: { kind: "post", postId: 6 }, eventText: "Nueva actualización en tu foro" },
+  { id: "notif-011", type: "foros", actor: { handle: "@MonitorCiudad" }, source: { kind: "post", postId: 4 }, eventText: "Nuevo aviso en tu foro" },
 ];
 
 export const NOTIFICATION_SOURCE_HANDLES = [

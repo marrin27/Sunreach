@@ -2,7 +2,7 @@
 import {
   SEARCH_PEOPLE_RESULTS_DATASET,
   SEARCH_SUGGESTION_QUICK_ACTIONS,
-} from "../data/search";
+} from "../domain/search";
 import { getProfileByHandle } from "./profileRepository";
 
 function hydrateSearchPerson(entry) {

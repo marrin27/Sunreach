@@ -6,7 +6,7 @@ import {
   publishForoDraftOpinion,
   publishForoDraftPublication,
 } from "../../../shared/repositories/forum";
-import { createPost, CURRENT_USER, publishHomeComposerDraft } from "../data";
+import { createPost, CURRENT_USER, publishHomeComposerDraft } from "../feature-data";
 
 export default function useHomeComposer({
   shouldOpenComposer,

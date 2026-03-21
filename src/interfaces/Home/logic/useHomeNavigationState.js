@@ -9,7 +9,7 @@ import {
   getProfileByHandle,
 } from "../../../shared/repositories/profileRepository";
 import { getExploreParaTiTopTrends } from "../../../shared/repositories/exploreRepository";
-import { CURRENT_USER } from "../data";
+import { CURRENT_USER } from "../feature-data";
 import {
   navigateWithHomeSnapshot,
   openProfileFromHome,
