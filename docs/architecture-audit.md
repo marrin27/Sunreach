@@ -144,7 +144,7 @@ Algunos ficheros concentran mucho peso:
 
 - `profiles.js`,
 - `opinions.js`,
-- `posts.mock.js`.
+- `posts.js`.
 
 ### Qué mezclan hoy
 
