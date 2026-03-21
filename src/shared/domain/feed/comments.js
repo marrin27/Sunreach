@@ -1,4 +1,4 @@
-import { authoredEntry } from "./profileRefs";
+import { authoredEntry } from "./entities/profileRefs";
 
 export const OPINION_COMMENT_BLUEPRINTS = [
   {

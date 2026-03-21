@@ -3,12 +3,12 @@ import {
   DEFAULT_OPINION_CONCLUSIONS,
   DEFAULT_OPINION_POSITIONS,
   OPINIONS_DATASET,
-} from "../domain/opinions";
+} from "../domain/feed/opinions";
 import {
   AMA_COMMENT_BLUEPRINTS,
   OPINION_COMMENT_BLUEPRINTS,
   POLL_COMMENT_BLUEPRINTS,
-} from "../domain/opinionComments";
+} from "../domain/feed/opinionComments";
 import { hydrateCommentThread } from "./utils/hydration";
 import { normalizeCommentShape } from "./utils/normalizers";
 import {
