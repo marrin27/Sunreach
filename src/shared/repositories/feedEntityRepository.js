@@ -1,6 +1,6 @@
 // Resolución transversal de entidades del feed a partir de repositorios de dominio.
 import { buildMockPosts } from "../domain/feed/posts";
-import { getOpinionById } from "../domain/opinions";
+import { getOpinionById } from "./opinionRepository";
 import { getListsOverview } from "./listRepository";
 import { getNotificationPosts } from "./notificationRepository";
 import { getForoNewsItems, getForoOpinionItems, getForosForTab } from "./forum";

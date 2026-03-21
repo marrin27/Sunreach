@@ -6,8 +6,8 @@ import {
   NOTIFICATION_TABS,
   NOTIFICATION_TEMPLATES,
 } from "../domain/notifications";
-import { hydrateProfileCollection } from "../domain/hydration";
-import { normalizeNotificationShape } from "../domain/normalizers";
+import { hydrateProfileCollection } from "./utils/hydration";
+import { normalizeNotificationShape } from "./utils/normalizers";
 import { getProfileByHandle, hydrateProfileEntry } from "./profileRepository";
 
 function findPost(posts, postId) {

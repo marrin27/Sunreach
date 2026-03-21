@@ -2,8 +2,8 @@ import { SEARCH_PEOPLE_RESULTS, SEARCH_SUGGESTION_PROFILES } from "../../reposit
 import { communityVoices } from "../../repositories/exploreRepository";
 import { LISTS_FEATURED_SOURCES, LISTS_OVERVIEW } from "../../repositories/listRepository";
 import { NOTIFICATION_ITEMS } from "../../repositories/notificationRepository";
-import { getOpinionById } from "../opinions";
-import { getProfileByHandle } from "../profiles";
+import { getOpinionById } from "../../repositories/opinionRepository";
+import { getProfileByHandle } from "../../repositories/profileRepository";
 
 describe("identity hydration datasets", () => {
   test("hidrata resultados de búsqueda desde el registro de perfiles", () => {
