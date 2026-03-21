@@ -1,4 +1,4 @@
-import { LIMITS } from "../../../../shared/config/constants";
+import { LIMITS } from "../../../../shared/constants/constants";
 import styles from "./ListsOverviewToolbar.module.css";
 
 export default function ListsOverviewToolbar({

@@ -1,5 +1,5 @@
 import TagChip from "../../../../uiUtils/TagChip";
-import { LIMITS } from "../../../../../shared/config/constants";
+import { LIMITS } from "../../../../../shared/constants/constants";
 import styles from "./NewsComposerEntryEditor.module.css";
 import NewsComposerFooter from "../NewsComposerFooter/NewsComposerFooter";
 import NewsComposerLinkList from "../NewsComposerLinkList/NewsComposerLinkList";

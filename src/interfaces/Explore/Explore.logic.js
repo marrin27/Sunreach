@@ -7,7 +7,7 @@ import {
 } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { LIMITS } from "../../shared/config/constants";
+import { LIMITS } from "../../shared/constants/constants";
 import useRememberState from "../../shared/hooks/useRememberState";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useQueryHydration from "../../shared/hooks/useQueryHydration";

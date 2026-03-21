@@ -6,7 +6,7 @@ import EntityEditorModal, {
 } from "../../../../components/modals/EntityEditorModal";
 import { MediaCropModal } from "../../../../components/modals/MediaCropModal";
 import TagChip from "../../../../components/uiUtils/TagChip";
-import { LIMITS } from "../../../../shared/config/constants";
+import { LIMITS } from "../../../../shared/constants/constants";
 import useModalState from "../../../../shared/hooks/useModalState";
 import tagChipStyles from "../../../../shared/styles/TagList.module.css";
 import entityEditorPatterns from "../../../../shared/styles/EntityEditorPatterns.module.css";

@@ -7,7 +7,7 @@ import {
 
 import styles from "./AddNewsToList.module.css";
 import { addNewsSearchDataset, addNewsTabs, buildUserDefaultDataset } from "./feature-data";
-import { LIMITS } from "../../../shared/config/constants";
+import { LIMITS } from "../../../shared/constants/constants";
 import { TabsNav } from "../../../components/menus/TabsNav";
 import IconButton from "../../../components/uiUtils/IconButton";
 import { FEED_ITEM_TYPE, FeedItemList } from "../../../components/feeds";

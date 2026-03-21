@@ -22,7 +22,7 @@ import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
 } from "../../../shared/repositories/profileRepository";
-import { LIMITS } from "../../../shared/config/constants";
+import { LIMITS } from "../../../shared/constants/constants";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../../shared/hooks/useProfileNavigation";

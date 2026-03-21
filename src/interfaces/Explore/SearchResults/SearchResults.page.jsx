@@ -21,7 +21,7 @@ import { NavigationSidebar } from "../../../components/menus/NavigationSidebar";
 import FeaturedSourcesPanel from "../../../components/aside/FeaturedSourcesPanel";
 import { communityVoices } from "../../../shared/repositories/exploreRepository";
 import { getInitials } from "../../../shared/utils/trends";
-import { LIMITS } from "../../../shared/config/constants";
+import { LIMITS } from "../../../shared/constants/constants";
 import ExploreSearchBar from "../../../components/uiUtils/ExploreSearchBar";
 import {
   getProfileByHandle,

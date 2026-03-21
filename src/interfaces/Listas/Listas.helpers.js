@@ -1,4 +1,4 @@
-import { LIMITS } from "../../shared/config/constants";
+import { LIMITS } from "../../shared/constants/constants";
 import { buildListMetaLabel } from "./listActions.helpers";
 
 export function buildListsIndex(lists = []) {

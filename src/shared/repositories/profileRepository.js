@@ -1,5 +1,5 @@
 // Capa de acceso a dominio para perfiles.
-import { LIMITS } from "../config/constants";
+import { LIMITS } from "../constants/constants";
 import { CURRENT_PROFILE_HANDLE, PROFILE_DATASET } from "../domain/profiles";
 import { normalizeProfileShape } from "./utils/normalizers";
 

@@ -3,7 +3,7 @@ import {
   getProfileByHandle,
   hydrateProfileEntry,
 } from "../../../shared/repositories/profileRepository";
-import { LIMITS } from "../../../shared/config/constants";
+import { LIMITS } from "../../../shared/constants/constants";
 
 export const addNewsTabs = [
   { id: "top", label: "Top" },

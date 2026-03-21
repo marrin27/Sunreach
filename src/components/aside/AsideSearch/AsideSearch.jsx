@@ -11,7 +11,7 @@ import {
   SEARCH_SUGGESTION_QUICK_ACTIONS,
 } from "../../../shared/repositories/searchRepository";
 import { getInitials } from "../../../shared/utils/trends";
-import { LIMITS } from "../../../shared/config/constants";
+import { LIMITS } from "../../../shared/constants/constants";
 
 /**
  * Buscador reutilizable pensado para los paneles laterales.

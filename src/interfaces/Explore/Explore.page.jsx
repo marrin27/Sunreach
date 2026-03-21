@@ -20,7 +20,7 @@ import {
   CURRENT_PROFILE_HANDLE,
   getProfileByHandle,
 } from "../../shared/repositories/profileRepository";
-import { LIMITS } from "../../shared/config/constants";
+import { LIMITS } from "../../shared/constants/constants";
 import { buildSearchResultsPath } from "../../app/router/routeHelpers";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import useProfileNavigation from "../../shared/hooks/useProfileNavigation";

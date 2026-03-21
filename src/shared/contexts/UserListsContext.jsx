@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 
-import { LIMITS } from "../config/constants";
+import { LIMITS } from "../constants/constants";
 import { LISTS_OVERVIEW } from "../repositories/listRepository";
 import { CURRENT_PROFILE_HANDLE, getProfileByHandle } from "../repositories/profileRepository";
 

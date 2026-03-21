@@ -1,5 +1,5 @@
 import EntityEditorModal, { EntityEditorForm } from "../EntityEditorModal";
-import { LIMITS } from "../../../shared/config/constants";
+import { LIMITS } from "../../../shared/constants/constants";
 
 export default function ListEditorModal({
   isOpen,

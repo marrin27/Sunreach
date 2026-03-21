@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 
-import { LIMITS } from "../../../shared/config/constants";
+import { LIMITS } from "../../../shared/constants/constants";
 import { FOLLOWING_PROFILES } from "../../../shared/repositories/followingRepository";
 import { normalizeProfileHandle } from "../../../shared/repositories/profileRepository";
 import {

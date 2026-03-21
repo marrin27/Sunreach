@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { getExploreParaTiTopTrends } from "../../shared/repositories/exploreRepository";
-import { LIMITS } from "../../shared/config/constants";
+import { LIMITS } from "../../shared/constants/constants";
 import { getProfileByHandle } from "../../shared/repositories/profileRepository";
 import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
 import useRememberState from "../../shared/hooks/useRememberState";

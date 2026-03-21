@@ -1,4 +1,4 @@
-import { MEDIA_SPECS } from "../config/constants";
+import { MEDIA_SPECS } from "../constants/constants";
 
 const {
   images: imageSpecs,
