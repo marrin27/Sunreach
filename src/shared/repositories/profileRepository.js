@@ -1,13 +1,21 @@
 // Capa de acceso a dominio para perfiles.
+import { CURRENT_PROFILE_HANDLE } from "../domain/profiles";
+
+export { CURRENT_PROFILE_HANDLE };
+export { normalizeProfileHandle } from "./profile/normalizers";
+export {
+  buildFallbackProfile,
+  hydrateProfileEntryWithResolver,
+  resolveRegisteredProfile,
+  withForumMemberships,
+} from "./profile/hydration";
 export {
   createProfileRef,
-  CURRENT_PROFILE_HANDLE,
   findProfileByHandle,
   findProfileById,
   getAllProfiles,
   getProfileByHandle,
   hasProfileHandle,
   hydrateProfileEntry,
-  normalizeProfileHandle,
   profileExists,
-} from "../domain/profiles";
+} from "./profile/selectors";

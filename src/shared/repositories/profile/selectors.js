@@ -1,6 +1,11 @@
-import { PROFILE_DATASET } from "./dataset";
-import { normalizeProfileShape } from "../../repositories/utils/normalizers";
-import { buildFallbackProfile, hydrateProfileEntryWithResolver, resolveRegisteredProfile, withForumMemberships } from "./hydration";
+import { PROFILE_DATASET } from "../../domain/profiles";
+import { normalizeProfileShape } from "../utils/normalizers";
+import {
+  buildFallbackProfile,
+  hydrateProfileEntryWithResolver,
+  resolveRegisteredProfile,
+  withForumMemberships,
+} from "./hydration";
 import { normalizeProfileHandle } from "./normalizers";
 
 export function getAllProfiles() {

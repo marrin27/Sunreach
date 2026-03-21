@@ -1,6 +1,6 @@
-import { OPINIONS_DATASET } from "./dataset";
+import { OPINIONS_DATASET } from "../../domain/feed/opinions";
+import { normalizeProfileHandle } from "../profileRepository";
 import { hydrateOpinion } from "./hydration";
-import { normalizeProfileHandle } from "../../../repositories/profileRepository";
 
 const OPINIONS_INDEX = new Map(
   OPINIONS_DATASET.map((opinion) => [opinion.id, hydrateOpinion(opinion)])

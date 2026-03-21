@@ -1,5 +1,5 @@
-import { PROFILE_DATASET } from "./dataset";
-import { normalizeProfileShape } from "../../repositories/utils/normalizers";
+import { PROFILE_DATASET } from "../../domain/profiles";
+import { normalizeProfileShape } from "../utils/normalizers";
 
 const hashToRange = (input, maxExclusive) => {
   let hash = 0;
@@ -79,6 +79,11 @@ export function buildFallbackProfile(normalizedHandle, fallbackProfile = {}) {
   });
 }
 
+export function resolveRegisteredProfile(normalizedHandle) {
+  const registryEntry = PROFILE_DATASET[normalizedHandle];
+  return registryEntry ? normalizeProfileShape(withForumMemberships(registryEntry)) : null;
+}
+
 export function hydrateProfileEntryWithResolver(entry = {}, getProfileByHandle) {
   const resolvedProfile = getProfileByHandle(entry?.handle, entry ?? {});
 
@@ -97,9 +102,4 @@ export function hydrateProfileEntryWithResolver(entry = {}, getProfileByHandle) 
     initials: resolvedProfile.initials,
     avatarUrl: resolvedProfile.avatarUrl ?? entry?.avatarUrl ?? null,
   };
-}
-
-export function resolveRegisteredProfile(normalizedHandle) {
-  const registryEntry = PROFILE_DATASET[normalizedHandle];
-  return registryEntry ? normalizeProfileShape(withForumMemberships(registryEntry)) : null;
 }

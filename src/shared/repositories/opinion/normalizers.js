@@ -1,4 +1,7 @@
-import { DEFAULT_OPINION_CONCLUSIONS, DEFAULT_OPINION_POSITIONS } from "./dataset";
+import {
+  DEFAULT_OPINION_CONCLUSIONS,
+  DEFAULT_OPINION_POSITIONS,
+} from "../../domain/feed/opinions";
 
 export function resolveOpinionPositions(opinion = {}, { hasPoll = false, isAma = false, isDefaultFormat = false } = {}) {
   const basePositions =

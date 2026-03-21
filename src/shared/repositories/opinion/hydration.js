@@ -2,10 +2,10 @@ import {
   AMA_COMMENT_BLUEPRINTS,
   OPINION_COMMENT_BLUEPRINTS,
   POLL_COMMENT_BLUEPRINTS,
-} from "../opinionComments";
-import { hydrateCommentThread } from "../../../repositories/utils/hydration";
-import { normalizeCommentShape } from "../../../repositories/utils/normalizers";
-import { getProfileByHandle, hydrateProfileEntry } from "../../../repositories/profileRepository";
+} from "../../domain/feed/opinionComments";
+import { hydrateCommentThread } from "../utils/hydration";
+import { normalizeCommentShape } from "../utils/normalizers";
+import { getProfileByHandle, hydrateProfileEntry } from "../profileRepository";
 import {
   resolveAmaQuestions,
   resolveOpinionConclusions,
