@@ -1,5 +1,5 @@
 import http from "../../../shared/api/http";
-import { buildMockPosts } from "../../../shared/domain/feed/posts";
+import { buildMockPosts } from "../../../shared/repositories/postRepository";
 import { CURRENT_USER } from "./home.data";
 
 function simulateLatency(result, delay = 400) {

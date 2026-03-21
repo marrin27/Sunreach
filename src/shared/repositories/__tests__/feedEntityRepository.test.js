@@ -1,6 +1,6 @@
 import { resolveFeedEntity } from "../feedEntityRepository";
 import { getOpinionById } from "../opinionRepository";
-import { buildMockPosts } from "../../domain/feed/posts";
+import { buildMockPosts } from "../../repositories/postRepository";
 import { getForosForTab, getForoNewsItems, getForoOpinionItems } from "../forum";
 
 describe("feedEntityRepository", () => {
