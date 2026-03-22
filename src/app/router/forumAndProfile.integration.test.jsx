@@ -1,8 +1,11 @@
+/**
+ * @file Utilidad de enrutado y contratos de rutas: forumAndProfile.integration.test.
+ */
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import Providers from "../providers";
-import AppRouter from "./router";
+import AppRouter from "../App";
 
 function renderApp(initialEntries = ["/home"]) {
   window.localStorage.setItem("token", "test-token");

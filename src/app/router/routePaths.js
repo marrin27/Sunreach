@@ -1,3 +1,6 @@
+/**
+ * @file Utilidad de enrutado y contratos de rutas: routePaths.
+ */
 export const ROUTE_PATHS = {
   login: "/login",
   home: "/home",

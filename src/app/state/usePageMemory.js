@@ -1,3 +1,6 @@
+/**
+ * @file Estado y persistencia de vista para la aplicación: usePageMemory.
+ */
 import { useMemo } from "react";
 import { usePageMemoryStore } from "./pageMemoryStore";
 

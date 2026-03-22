@@ -1,3 +1,6 @@
+/**
+ * @file Estado y persistencia de vista para la aplicación: uiStore.
+ */
 import { createContext, useContext, useMemo, useState } from "react";
 
 const UiStoreContext = createContext(null);

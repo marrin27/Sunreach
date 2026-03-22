@@ -1,3 +1,6 @@
+/**
+ * @file Estado y persistencia de vista para la aplicación: pageMemoryStore.
+ */
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 
 const PageMemoryContext = createContext(null);

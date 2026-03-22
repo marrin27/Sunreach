@@ -1,3 +1,6 @@
+/**
+ * @file Ruta de aplicación para HistoryPage.
+ */
 import { useLocation, useParams } from "react-router-dom";
 import HistorialPage from "../../interfaces/Historial";
 import ScopedPageRoute from "../state/createScopedPageRoute";

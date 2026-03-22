@@ -1,3 +1,6 @@
+/**
+ * @file Módulo de app: providers.
+ */
 import { FeedbackProvider } from "../shared/contexts/FeedbackContext";
 import { UserListsProvider } from "../shared/contexts/UserListsContext";
 import { MediaPlaybackProvider } from "../shared/contexts/MediaPlaybackContext";

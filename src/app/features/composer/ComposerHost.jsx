@@ -1,9 +1,12 @@
+/**
+ * @file Feature local de app para ComposerHost.
+ */
 import NewsComposerModal from "../../../components/modals/NewsComposerModal";
 import { CURRENT_USER } from "../../../interfaces/Home/feature-data";
-import useComposer from "./useComposer";
+import { useComposerContext } from "./ComposerProvider";
 
 export default function ComposerHost() {
-  const { composerState, closeComposer } = useComposer();
+  const { composerState, closeComposer } = useComposerContext();
 
   return (
     <NewsComposerModal

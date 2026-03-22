@@ -1,3 +1,6 @@
+/**
+ * @file Ruta de aplicación para FeedEntity.
+ */
 import { useCallback, useMemo } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { FeedDetailPanel, OpinionDetailPanel } from "../../components/feeds";
