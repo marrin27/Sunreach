@@ -1,3 +1,6 @@
+/**
+ * @file Ruta de aplicación para NotificationsPage.
+ */
 import { useLocation, useParams } from "react-router-dom";
 import NotificacionesPage from "../../interfaces/Notificaciones";
 import ScopedPageRoute from "../state/createScopedPageRoute";

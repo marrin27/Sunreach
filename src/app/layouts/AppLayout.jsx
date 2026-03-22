@@ -1,9 +1,12 @@
+/**
+ * @file Layout de aplicación para AppLayout.
+ */
 import { Outlet, useLocation } from "react-router-dom";
 import { useState } from "react";
 import { AppShellProvider } from "../../shared/contexts/AppShellContext";
 import { FeedInteractionProvider } from "../../shared/contexts/FeedInteractionContext";
 import { CURRENT_PROFILE_HANDLE, getProfileByHandle } from "../../shared/repositories/profileRepository";
-import useComposer from "../features/composer/useComposer";
+import { useComposerContext } from "../features/composer/ComposerProvider";
 import { useUiStore } from "../state/uiStore";
 import useNavigateTo from "../navigation/useNavigateTo";
 import { buildSearchResultsPath } from "../router/viewRouteHelpers";
@@ -39,7 +42,7 @@ function resolveEntity(payload = {}) {
 export default function AppLayout() {
   const location = useLocation();
   const { setIsAuthenticated } = useUiStore();
-  const { openComposer } = useComposer();
+  const { openComposer } = useComposerContext();
   const { navigate, goToSection, goToProfile, openEntity } = useNavigateTo();
   const [pendingSearchQuery, setPendingSearchQuery] = useState(null);
   const [pendingSearchInput, setPendingSearchInput] = useState(null);

@@ -1,3 +1,6 @@
+/**
+ * @file Ruta de aplicación para SearchPage.
+ */
 import { useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import SearchResultsView from "../../interfaces/Explore/SearchResults";

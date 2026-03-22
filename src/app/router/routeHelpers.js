@@ -1,3 +1,6 @@
+/**
+ * @file Utilidad de enrutado y contratos de rutas: routeHelpers.
+ */
 export {
   buildFeedEntityPath,
   buildFeedMediaViewerPath,

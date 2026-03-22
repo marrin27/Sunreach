@@ -1,3 +1,6 @@
+/**
+ * @file Ruta de aplicación para LoginPage.
+ */
 import { useLocation, useNavigate } from "react-router-dom";
 import LoginPage from "../../interfaces/Login";
 import { useUiStore } from "../state/uiStore";

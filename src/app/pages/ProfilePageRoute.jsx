@@ -1,3 +1,6 @@
+/**
+ * @file Ruta de aplicación para ProfilePage.
+ */
 import { useLocation, useParams } from "react-router-dom";
 import ProfilePage from "../../interfaces/Profile";
 import ScopedPageRoute from "../state/createScopedPageRoute";

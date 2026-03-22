@@ -1,3 +1,6 @@
+/**
+ * @file Utilidad de enrutado y contratos de rutas: feedRouteHelpers.
+ */
 import { ROUTE_PATHS } from "./routePaths";
 import { buildRouteTextToken } from "../../shared/navigation/routeText";
 

@@ -1,3 +1,6 @@
+/**
+ * @file Ruta de aplicación para TrendPage.
+ */
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import TrendDetailPage from "../../interfaces/Explore/TrendDetail";
 import ScopedPageRoute from "../state/createScopedPageRoute";

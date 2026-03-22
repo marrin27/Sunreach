@@ -1,5 +1,5 @@
 // Capa de acceso a dominio para notificaciones.
-import { buildMockPosts } from "./postRepository";
+import { buildMockPosts } from "./post/selectors";
 import {
   NOTIFICATION_POSTS_SEED_DATE,
   NOTIFICATION_SOURCE_HANDLES,
