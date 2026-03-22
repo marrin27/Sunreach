@@ -1,4 +1,4 @@
-import { hydrateProfileEntry } from "../../../shared/repositories/profileRepository";
+import { hydrateProfileEntry } from "../../../shared/repositories/profile/selectors";
 
 const CURRENT_USER_BASE = {
   displayName: "Redacción 24/7",

@@ -1,10 +1,8 @@
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 
-import {
-  CURRENT_PROFILE_HANDLE,
-  getProfileByHandle,
-  normalizeProfileHandle,
-} from "../repositories/profileRepository";
+import { CURRENT_PROFILE_HANDLE } from "../domain/profiles";
+import { getProfileByHandle } from "../repositories/profile/selectors";
+import { normalizeProfileHandle } from "../repositories/profile/normalizers";
 
 const ProfileNavigationContext = createContext(null);
 

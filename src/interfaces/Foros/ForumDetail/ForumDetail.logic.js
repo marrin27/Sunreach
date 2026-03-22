@@ -1,10 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { FORUM_ROLE } from "../../../shared/repositories/forum";
-import {
-  CURRENT_PROFILE_HANDLE,
-  normalizeProfileHandle,
-} from "../../../shared/repositories/profileRepository";
+import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
+import { normalizeProfileHandle } from "../../../shared/repositories/profile/normalizers";
 
 function logForumDetailDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;

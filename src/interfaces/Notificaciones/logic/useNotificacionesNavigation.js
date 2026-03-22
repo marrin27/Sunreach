@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 
-import { getProfileByHandle } from "../../../shared/repositories/profileRepository";
+import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
 import useViewNavigationActions from "../../../shared/hooks/useViewNavigationActions";
 
 export default function useNotificacionesNavigation({

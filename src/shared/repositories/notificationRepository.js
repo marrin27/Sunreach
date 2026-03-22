@@ -8,7 +8,7 @@ import {
 } from "../domain/notifications";
 import { hydrateProfileCollection } from "./utils/hydration";
 import { normalizeNotificationShape } from "./utils/normalizers";
-import { getProfileByHandle, hydrateProfileEntry } from "./profileRepository";
+import { getProfileByHandle, hydrateProfileEntry } from "./profile/selectors";
 
 function findPost(posts, postId) {
   if (!postId) {

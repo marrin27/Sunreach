@@ -23,9 +23,7 @@ import { communityVoices } from "../../../shared/repositories/exploreRepository"
 import { getInitials } from "../../../shared/utils/trends";
 import { LIMITS } from "../../../shared/constants/constants";
 import ExploreSearchBar from "../../../components/uiUtils/ExploreSearchBar";
-import {
-  getProfileByHandle,
-} from "../../../shared/repositories/profileRepository";
+import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../../shared/hooks/useProfileNavigation";

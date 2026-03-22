@@ -1,6 +1,7 @@
 import { useCallback } from "react";
 
-import { CURRENT_PROFILE_HANDLE, getProfileByHandle } from "../../shared/repositories/profileRepository";
+import { CURRENT_PROFILE_HANDLE } from "../../shared/domain/profiles";
+import { getProfileByHandle } from "../../shared/repositories/profile/selectors";
 import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 

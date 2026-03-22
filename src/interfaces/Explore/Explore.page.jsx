@@ -16,10 +16,8 @@ import {
 } from "../../shared/repositories/exploreRepository";
 import { getInitials, getTrendSinceLabel } from "../../shared/utils/trends";
 import ExploreSearchBar from "../../components/uiUtils/ExploreSearchBar";
-import {
-  CURRENT_PROFILE_HANDLE,
-  getProfileByHandle,
-} from "../../shared/repositories/profileRepository";
+import { CURRENT_PROFILE_HANDLE } from "../../shared/domain/profiles";
+import { getProfileByHandle } from "../../shared/repositories/profile/selectors";
 import { LIMITS } from "../../shared/constants/constants";
 import { buildSearchResultsPath } from "../../app/routes/routeHelpers";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";

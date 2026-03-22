@@ -4,10 +4,8 @@ import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
 import useRememberState from "../../../shared/hooks/useRememberState";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
 import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
-import {
-  CURRENT_PROFILE_HANDLE,
-  getProfileByHandle,
-} from "../../../shared/repositories/profileRepository";
+import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
+import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
 import { getExploreParaTiTopTrends } from "../../../shared/repositories/exploreRepository";
 import { CURRENT_USER } from "../feature-data";
 import {
