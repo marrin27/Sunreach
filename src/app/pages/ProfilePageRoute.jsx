@@ -1,6 +1,6 @@
 import { useLocation, useParams } from "react-router-dom";
 import ProfilePage from "../../interfaces/Profile";
-import { createScopedPageRoute } from "../state/createScopedPageRoute";
+import ScopedPageRoute from "../state/createScopedPageRoute";
 import usePageMemory from "../state/usePageMemory";
 import NotFoundPage from "../../interfaces/NotFound";
 
@@ -26,19 +26,19 @@ export default function ProfilePageRoute() {
     return <NotFoundPage />;
   }
 
-  const ProfileRoute = createScopedPageRoute({
-    component: ProfilePage,
-    pageKey: `profile:${normalizedHandle}`,
-    scope: {
-      routeKey: `profile:${normalizedHandle}`,
-      initialActiveTab: tab ?? memory.activeTab,
-    },
-    getPageProps: () => ({
-      profileHandle: normalizedHandle,
-      fallbackProfile: null,
-      showProfileBackButton: location.state?.profileEntryPoint !== "sidebar-menu",
-    }),
-  });
-
-  return <ProfileRoute />;
+  return (
+    <ScopedPageRoute
+      component={ProfilePage}
+      pageKey={`profile:${normalizedHandle}`}
+      scope={{
+        routeKey: `profile:${normalizedHandle}`,
+        initialActiveTab: tab ?? memory.activeTab,
+      }}
+      getPageProps={() => ({
+        profileHandle: normalizedHandle,
+        fallbackProfile: null,
+        showProfileBackButton: location.state?.profileEntryPoint !== "sidebar-menu",
+      })}
+    />
+  );
 }

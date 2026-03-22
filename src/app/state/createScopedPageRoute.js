@@ -1,32 +1,27 @@
 import PageViewStateScope from "./PageViewStateScope";
 
-export function createScopedPageRoute({
+export default function ScopedPageRoute({
   component: RouteComponent,
   pageKey,
   providerKey,
   scope = {},
   getPageProps,
+  routeProps = {},
 }) {
-  function ScopedPageRoute(props) {
-    const computedProviderKey =
-      typeof providerKey === "function"
-        ? providerKey()
-        : providerKey ?? pageKey;
+  const computedProviderKey =
+    typeof providerKey === "function"
+      ? providerKey(routeProps)
+      : providerKey ?? pageKey;
 
-    const pageProps = typeof getPageProps === "function" ? getPageProps(props) : {};
+  const pageProps = typeof getPageProps === "function" ? getPageProps(routeProps) : {};
 
-    return (
-      <PageViewStateScope
-        pageKey={pageKey}
-        providerKey={computedProviderKey}
-        scope={scope}
-      >
-        <RouteComponent {...pageProps} {...props} />
-      </PageViewStateScope>
-    );
-  }
-
-  ScopedPageRoute.displayName = `ScopedPageRoute(${RouteComponent.displayName || RouteComponent.name || "Component"})`;
-
-  return ScopedPageRoute;
+  return (
+    <PageViewStateScope
+      pageKey={pageKey}
+      providerKey={computedProviderKey}
+      scope={scope}
+    >
+      <RouteComponent {...pageProps} {...routeProps} />
+    </PageViewStateScope>
+  );
 }

@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import ExplorePage from "../../interfaces/Explore";
-import { createScopedPageRoute } from "../state/createScopedPageRoute";
+import ScopedPageRoute from "../state/createScopedPageRoute";
 import usePageMemory from "../state/usePageMemory";
 
 function logExploreRouteDebug() {}
@@ -33,23 +33,23 @@ export default function ExplorePageRoute() {
     resolvedTab,
   });
 
-  const ExploreRoute = createScopedPageRoute({
-    component: ExplorePage,
-    pageKey: "explore",
-    providerKey: () => location.pathname,
-    scope: {
-      routeKey: `explore:${resolvedTab ?? "para-ti"}`,
-      initialActiveTab: resolvedTab,
-    },
-    getPageProps: () => ({
-      onOpenTrend: (trendId, stateSnapshot) => {
-        logExploreRouteDebug("open-trend", { trendId, stateSnapshot });
-        navigate(`/explore/trend/${trendId}`, {
-          state: { exploreSnapshot: stateSnapshot ?? null },
-        });
-      },
-    }),
-  });
-
-  return <ExploreRoute />;
+  return (
+    <ScopedPageRoute
+      component={ExplorePage}
+      pageKey="explore"
+      providerKey={() => location.pathname}
+      scope={{
+        routeKey: `explore:${resolvedTab ?? "para-ti"}`,
+        initialActiveTab: resolvedTab,
+      }}
+      getPageProps={() => ({
+        onOpenTrend: (trendId, stateSnapshot) => {
+          logExploreRouteDebug("open-trend", { trendId, stateSnapshot });
+          navigate(`/explore/trend/${trendId}`, {
+            state: { exploreSnapshot: stateSnapshot ?? null },
+          });
+        },
+      })}
+    />
+  );
 }
