@@ -1,5 +1,5 @@
 import { OPINIONS_DATASET } from "../../domain/feed/opinions";
-import { normalizeProfileHandle } from "../profileRepository";
+import { normalizeProfileHandle } from "../profile/normalizers";
 import { hydrateOpinion } from "./hydration";
 
 const OPINIONS_INDEX = new Map(

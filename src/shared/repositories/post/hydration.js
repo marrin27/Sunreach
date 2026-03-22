@@ -1,6 +1,6 @@
 import { hydrateCommentThread, hydratePostCollection } from "../utils/hydration";
 import { normalizePostShape } from "../utils/normalizers";
-import { hydrateProfileEntry } from "../profileRepository";
+import { hydrateProfileEntry } from "../profile/selectors";
 import { buildPostReputation } from "./normalizers";
 
 export function hydratePost(post, { index = 0, referenceTime } = {}) {

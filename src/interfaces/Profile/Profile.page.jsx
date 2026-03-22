@@ -9,7 +9,7 @@ import ConfirmationDialog from "../../components/uiUtils/ConfirmationDialog";
 import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
 import { OpinionProfileProvider } from "../../shared/contexts/OpinionProfileContext";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
-import { getProfileByHandle } from "../../shared/repositories/profileRepository";
+import { getProfileByHandle } from "../../shared/repositories/profile/selectors";
 import { ProfileAsideRail, ProfileHeader, ProfileTimeline } from "./parts";
 import ProfileEditorModal from "./parts/ProfileEditorModal";
 import useProfileController from "./logic/useProfileController";

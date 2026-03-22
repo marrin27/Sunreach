@@ -18,10 +18,8 @@ import {
   getInitials,
   getTrendSinceLabel,
 } from "../../../shared/utils/trends";
-import {
-  CURRENT_PROFILE_HANDLE,
-  getProfileByHandle,
-} from "../../../shared/repositories/profileRepository";
+import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
+import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
 import { LIMITS } from "../../../shared/constants/constants";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";

@@ -1,10 +1,8 @@
 import { useMemo } from "react";
 
-import {
-  CURRENT_PROFILE_HANDLE,
-  getProfileByHandle,
-  normalizeProfileHandle,
-} from "../../../shared/repositories/profileRepository";
+import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
+import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
+import { normalizeProfileHandle } from "../../../shared/repositories/profile/normalizers";
 import { buildSecondaryMenuItems } from "../../../components/feeds/secondaryMenuOptions";
 
 export default function useProfileDerivedData({

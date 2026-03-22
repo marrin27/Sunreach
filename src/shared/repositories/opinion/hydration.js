@@ -5,7 +5,7 @@ import {
 } from "../../domain/feed/opinionComments";
 import { hydrateCommentThread } from "../utils/hydration";
 import { normalizeCommentShape } from "../utils/normalizers";
-import { getProfileByHandle, hydrateProfileEntry } from "../profileRepository";
+import { getProfileByHandle, hydrateProfileEntry } from "../profile/selectors";
 import {
   resolveAmaQuestions,
   resolveOpinionConclusions,

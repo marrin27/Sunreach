@@ -19,7 +19,8 @@ import FeaturedSourcesPanel from "../../aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../aside/TrendPanel";
 import { SidebarActionsProvider } from "../../../shared/contexts/SidebarActionsContext";
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
-import { CURRENT_PROFILE_HANDLE, getProfileByHandle } from "../../../shared/repositories/profileRepository";
+import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
+import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
 import { getExploreParaTiTopTrends } from "../../../shared/repositories/exploreRepository";
 
 export function FeedDetailPanel({

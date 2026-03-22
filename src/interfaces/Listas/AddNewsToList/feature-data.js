@@ -1,8 +1,5 @@
-import {
-  CURRENT_PROFILE_HANDLE,
-  getProfileByHandle,
-  hydrateProfileEntry,
-} from "../../../shared/repositories/profileRepository";
+import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
+import { getProfileByHandle, hydrateProfileEntry } from "../../../shared/repositories/profile/selectors";
 import { LIMITS } from "../../../shared/constants/constants";
 
 export const addNewsTabs = [

@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 
 import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
 import { usePostProfileAction } from "../../../shared/contexts/PostProfileContext";
-import { getProfileByHandle } from "../../../shared/repositories/profileRepository";
+import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
 import FeedItemHeader from "./parts/FeedItemHeader";
 import FeedItemBody from "./parts/FeedItemBody";
