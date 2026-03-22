@@ -5,7 +5,7 @@ import {
 } from "../domain/lists";
 import { hydratePostCollection, hydrateProfileCollection } from "./utils/hydration";
 import { normalizeListShape } from "./utils/normalizers";
-import { hydrateProfileEntry } from "./profileRepository";
+import { hydrateProfileEntry } from "./profile/selectors";
 
 function hydrateListEntry(list) {
   const hydratedList = {

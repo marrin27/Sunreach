@@ -5,8 +5,8 @@ import { useFeedInteraction } from "../../../../shared/contexts/FeedInteractionC
 import { useUserLists } from "../../../../shared/contexts/UserListsContext";
 import useDetailSelection from "../../../../shared/hooks/useDetailSelection";
 import { LISTS_OVERVIEW } from "../../../../shared/repositories/listRepository";
-import { CURRENT_PROFILE_HANDLE } from "../../../../shared/repositories/profileRepository";
-import { getOpinionsByProfileHandle } from "../../../../shared/repositories/opinionRepository";
+import { CURRENT_PROFILE_HANDLE } from "../../../../shared/domain/profiles";
+import { getOpinionsByProfileHandle } from "../../../../shared/repositories/opinion/selectors";
 
 export default function useProfileTimelineLogic({
   profile,

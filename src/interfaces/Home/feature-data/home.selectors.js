@@ -1,5 +1,5 @@
 import { formatRelativeTime } from "../../../shared/utils/date";
-import { normalizeProfileHandle as normalizeProfileHandleFromDataset } from "../../../shared/repositories/profileRepository";
+import { normalizeProfileHandle as normalizeProfileHandleFromDataset } from "../../../shared/repositories/profile/normalizers";
 
 export function decorateComment(comment, currentNow) {
   return {

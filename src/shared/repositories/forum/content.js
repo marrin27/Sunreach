@@ -1,5 +1,6 @@
-import { CURRENT_PROFILE_HANDLE, getProfileByHandle } from "../profileRepository";
-import { getOpinionsByForumId } from "../opinionRepository";
+import { CURRENT_PROFILE_HANDLE } from "../../domain/profiles";
+import { getProfileByHandle } from "../profile/selectors";
+import { getOpinionsByForumId } from "../opinion/selectors";
 import {
   annotateOpinionWithRole,
   annotatePostWithRole,

@@ -1,5 +1,6 @@
 import { formatRelativeTime } from "../../../shared/utils/date";
-import { getProfileByHandle, normalizeProfileHandle } from "../profileRepository";
+import { getProfileByHandle } from "../profile/selectors";
+import { normalizeProfileHandle } from "../profile/normalizers";
 import { buildRouteTextToken } from "../../../shared/navigation/routeText";
 
 export const nowIso = () => new Date().toISOString();
