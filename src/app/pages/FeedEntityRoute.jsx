@@ -4,7 +4,7 @@
 import { useCallback, useMemo } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { FeedDetailPanel, OpinionDetailPanel } from "../../components/feeds";
-import { buildProfilePath } from "../router/viewRouteHelpers";
+import { buildProfilePath } from "../routes/viewRouteHelpers";
 import PageViewStateScope from "../state/PageViewStateScope";
 import NotFoundPage from "../../interfaces/NotFound";
 import { resolveFeedEntity } from "../../shared/repositories/feedEntityRepository";

@@ -11,7 +11,7 @@ import { useFeedInteraction } from "../../shared/contexts/FeedInteractionContext
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
 import { historyPeople, historyPosts } from "./feature-data";
-import { buildHistorialTabPath } from "../../app/router/routeHelpers";
+import { buildHistorialTabPath } from "../../app/routes/routeHelpers";
 
 export function useHistorialController() {
   const navigate = useNavigate();

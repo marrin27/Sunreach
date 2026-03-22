@@ -17,7 +17,7 @@ import useListSelection from "../hooks/useListSelection";
 import useListasDerivedData from "./useListasDerivedData";
 import useListasDetailActions from "./useListasDetailActions";
 import useListasNavigation from "./useListasNavigation";
-import { buildListPath } from "../../../app/router/routeHelpers";
+import { buildListPath } from "../../../app/routes/routeHelpers";
 
 export default function useListasController() {
   const navigate = useNavigate();

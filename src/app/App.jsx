@@ -4,8 +4,8 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import AppLayout from "./layouts/AppLayout";
 import RootLayout from "./layouts/RootLayout";
-import { RedirectIfAuthenticated, RequireAuth } from "./router/routeGuards";
-import { ROUTE_PATHS } from "./router/routePaths";
+import { RedirectIfAuthenticated, RequireAuth } from "./routes/routeGuards";
+import { ROUTE_PATHS } from "./routes/routePaths";
 import HomePageRoute from "./pages/HomePageRoute";
 import ExplorePageRoute from "./pages/ExplorePageRoute";
 import TrendPageRoute from "./pages/TrendPageRoute";

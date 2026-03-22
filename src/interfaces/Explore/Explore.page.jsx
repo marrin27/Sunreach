@@ -21,7 +21,7 @@ import {
   getProfileByHandle,
 } from "../../shared/repositories/profileRepository";
 import { LIMITS } from "../../shared/constants/constants";
-import { buildSearchResultsPath } from "../../app/router/routeHelpers";
+import { buildSearchResultsPath } from "../../app/routes/routeHelpers";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";

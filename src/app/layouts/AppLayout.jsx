@@ -9,7 +9,7 @@ import { CURRENT_PROFILE_HANDLE, getProfileByHandle } from "../../shared/reposit
 import { useComposerContext } from "../features/composer/ComposerProvider";
 import { useUiStore } from "../state/uiStore";
 import useNavigateTo from "../navigation/useNavigateTo";
-import { buildSearchResultsPath } from "../router/viewRouteHelpers";
+import { buildSearchResultsPath } from "../routes/viewRouteHelpers";
 
 function logAppLayoutFeedDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
