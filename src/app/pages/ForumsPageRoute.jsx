@@ -1,3 +1,6 @@
+/**
+ * @file Ruta de aplicación para ForumsPage.
+ */
 import { useParams } from "react-router-dom";
 import ForosPage from "../../interfaces/Foros";
 import PageViewStateScope from "../state/PageViewStateScope";

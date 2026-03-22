@@ -1,3 +1,6 @@
+/**
+ * @file Estado y persistencia de vista para la aplicación: createScopedPageRoute.
+ */
 import PageViewStateScope from "./PageViewStateScope";
 
 export default function ScopedPageRoute({

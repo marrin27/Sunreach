@@ -1,3 +1,6 @@
+/**
+ * @file Ruta de aplicación para ExplorePage.
+ */
 import { useMemo } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import ExplorePage from "../../interfaces/Explore";

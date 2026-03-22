@@ -1,3 +1,6 @@
+/**
+ * @file Ruta de aplicación para ListsPage.
+ */
 import { useLocation, useParams } from "react-router-dom";
 import ListasPage from "../../interfaces/Listas";
 import ScopedPageRoute from "../state/createScopedPageRoute";

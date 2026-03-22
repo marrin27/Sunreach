@@ -1,3 +1,6 @@
+/**
+ * @file Utilidad de enrutado y contratos de rutas: routeGuards.
+ */
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { ROUTE_PATHS } from "./routePaths";
 import { useUiStore } from "../state/uiStore";

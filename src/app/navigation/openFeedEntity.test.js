@@ -1,3 +1,6 @@
+/**
+ * @file Helper de navegación de aplicación: openFeedEntity.test.
+ */
 import openFeedEntity from "./openFeedEntity";
 
 describe("openFeedEntity", () => {

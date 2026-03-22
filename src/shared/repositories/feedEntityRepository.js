@@ -1,5 +1,5 @@
 // Resolución transversal de entidades del feed a partir de repositorios de dominio.
-import { buildMockPosts } from "./postRepository";
+import { buildMockPosts } from "./post/selectors";
 import { getOpinionById } from "./opinionRepository";
 import { getListsOverview } from "./listRepository";
 import { getNotificationPosts } from "./notificationRepository";

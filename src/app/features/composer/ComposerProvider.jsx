@@ -1,3 +1,6 @@
+/**
+ * @file Feature local de app para ComposerProvider.
+ */
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 
 const ComposerContext = createContext(null);

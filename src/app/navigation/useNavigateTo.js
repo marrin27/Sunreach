@@ -1,3 +1,6 @@
+/**
+ * @file Helper de navegación de aplicación: useNavigateTo.
+ */
 import { useCallback } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { buildProfilePath, getPathForSection } from "../router/viewRouteHelpers";

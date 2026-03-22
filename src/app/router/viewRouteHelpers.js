@@ -1,3 +1,6 @@
+/**
+ * @file Utilidad de enrutado y contratos de rutas: viewRouteHelpers.
+ */
 import { ROUTE_DESTINATION_TO_PATH, ROUTE_LABEL_TO_PATH, ROUTE_PATHS } from "./routePaths";
 import { buildRouteQueryString } from "../../shared/navigation/routeText";
 
