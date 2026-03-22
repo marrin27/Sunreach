@@ -3,7 +3,6 @@
  */
 import { Navigate, Route, Routes } from "react-router-dom";
 import AppLayout from "./layouts/AppLayout";
-import AuthLayout from "./layouts/AuthLayout";
 import RootLayout from "./layouts/RootLayout";
 import { RedirectIfAuthenticated, RequireAuth } from "./router/routeGuards";
 import { ROUTE_PATHS } from "./router/routePaths";
@@ -19,16 +18,14 @@ import ForumsPageRoute from "./pages/ForumsPageRoute";
 import ProfilePageRoute from "./pages/ProfilePageRoute";
 import FeedEntityRoute from "./pages/FeedEntityRoute";
 import LoginPageRoute from "./pages/LoginPageRoute";
-import NotFoundPageRoute from "./pages/NotFoundPageRoute";
+import NotFoundPage from "../interfaces/NotFound";
 
 function AppRouteTree() {
   return (
     <Routes>
       <Route element={<RootLayout />}>
         <Route element={<RedirectIfAuthenticated />}>
-          <Route element={<AuthLayout />}>
-            <Route path={ROUTE_PATHS.login} element={<LoginPageRoute />} />
-          </Route>
+          <Route path={ROUTE_PATHS.login} element={<LoginPageRoute />} />
         </Route>
 
         <Route element={<RequireAuth />}>
@@ -65,7 +62,7 @@ function AppRouteTree() {
           </Route>
         </Route>
 
-        <Route path="*" element={<NotFoundPageRoute />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
   );
