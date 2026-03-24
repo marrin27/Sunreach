@@ -5,9 +5,10 @@ import styles from "./ReplyModal.module.css";
 import { formatRelativeTime } from "../../../shared/utils/date";
 import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
 import { usePostProfileAction } from "../../../shared/contexts/PostProfileContext";
-
-const CURRENT_USER_INITIALS = "TU";
-const CURRENT_USER_AVATAR_URL = "";
+import {
+  CURRENT_USER_AVATAR_URL,
+  CURRENT_USER_INITIALS,
+} from "../../../shared/repositories/currentUserRepository";
 const DISCUSSION_INTENT_OPTIONS = [
   { id: "aclarar", label: "Aclarar", icon: "fa-regular fa-lightbulb" },
   { id: "refutar", label: "Refutar", icon: "fa-regular fa-shield-halved" },

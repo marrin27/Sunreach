@@ -4,7 +4,7 @@ import { FEED_ITEM_TYPE, FeedItemList, PostDetailPanel } from "../../components/
 import AsideSearch from "../../components/aside/AsideSearch";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/aside/TrendPanel";
-import { historySources, historyTabs } from "./feature-data";
+import { HISTORY_SOURCES, HISTORY_TABS_DATA } from "../../shared/repositories/historyRepository";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
@@ -65,7 +65,7 @@ export default function HistorialPage() {
                 ) : (
                   <>
                     <HistoryTabs
-                      tabs={historyTabs}
+                      tabs={HISTORY_TABS_DATA}
                       activeTab={activeTab}
                       onTabChange={handleTabChange}
                     />
@@ -133,7 +133,7 @@ export default function HistorialPage() {
               <FeaturedSourcesPanel
                 title="Fuentes que te mantienen al día"
                 titleId="history-featured-sources"
-                items={historySources}
+                items={HISTORY_SOURCES}
                 headerActionLabel="Gestionar listas"
                 headerActionIcon="fa-solid fa-list-check"
                 onHeaderAction={() => handleNavigate("Listas")}

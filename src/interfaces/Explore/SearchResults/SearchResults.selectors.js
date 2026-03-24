@@ -1,4 +1,4 @@
-import { searchResultPeople, searchResultPosts } from "./feature-data";
+import { SEARCH_PEOPLE_RESULTS, SEARCH_POST_RESULTS } from "../../../shared/repositories/searchRepository";
 
 export const searchResultTabs = [
   { id: "top", label: "Top" },
@@ -7,8 +7,8 @@ export const searchResultTabs = [
 ];
 
 export function buildSearchResultDataset({
-  people = searchResultPeople,
-  posts = searchResultPosts,
+  people = SEARCH_PEOPLE_RESULTS,
+  posts = SEARCH_POST_RESULTS,
 } = {}) {
   const recentPosts = [...posts].sort(
     (firstPost, secondPost) =>
