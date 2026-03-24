@@ -1,36 +1,18 @@
-import { hydrateProfileEntry } from "../../shared/repositories/profile/selectors";
-
-export const historyTabs = [
+export const HISTORY_TABS = [
   { id: "posts", label: "Noticias" },
   { id: "directo", label: "Directo" },
   { id: "personas", label: "Personas" },
 ];
 
-const hydrateThreadEntry = (entry) => ({
-  ...entry,
-  ...hydrateProfileEntry(entry),
-});
-
-const hydrateHistoryComment = (comment) => ({
-  ...comment,
-  ...hydrateProfileEntry(comment),
-  replies: Array.isArray(comment.replies) ? comment.replies.map(hydrateThreadEntry) : [],
-});
-
-const hydrateHistoryPost = (post) => ({
-  ...post,
-  ...hydrateProfileEntry(post),
-  comments: Array.isArray(post.comments) ? post.comments.map(hydrateHistoryComment) : [],
-});
-
-const historyPostsRaw = [
+export const HISTORY_POSTS_DATASET = [
   {
     id: "historial-post-1",
     displayName: "Redacción Metropolitana",
     handle: "@Metropolitana24h",
     initials: "RM",
     avatarUrl: null,
-    tone: "Cobertura metropolitana",    text:
+    tone: "Cobertura metropolitana",
+    text:
       "Actualizamos el mapa interactivo con los desvíos confirmados para el operativo de esta noche. Revisa tu barrio y planifica el regreso a casa.",
     media:
       "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=600&q=80",
@@ -41,7 +23,7 @@ const historyPostsRaw = [
         displayName: "Lucía Farías",
         handle: "@LuFarias",
         initials: "LF",
-    avatarUrl: null,
+        avatarUrl: null,
         text:
           "Gracias por aclarar los desvíos calle por calle. Ayer fue imposible coordinar el regreso del equipo.",
         postedAt: "2024-06-11T19:52:00-03:00",
@@ -53,8 +35,9 @@ const historyPostsRaw = [
             displayName: "Redacción Metropolitana",
             handle: "@Metropolitana24h",
             initials: "RM",
-    avatarUrl: null,
-            text: "Actualizamos la capa cada 15 minutos. Si detectan un nuevo corte avisen por DM para sumarlo.",
+            avatarUrl: null,
+            text:
+              "Actualizamos la capa cada 15 minutos. Si detectan un nuevo corte avisen por DM para sumarlo.",
             postedAt: "2024-06-11T19:55:00-03:00",
             likes: 6,
             dislikes: 0,
@@ -66,7 +49,7 @@ const historyPostsRaw = [
         displayName: "Operativo Centro",
         handle: "@OperativoCentro",
         initials: "OC",
-    avatarUrl: null,
+        avatarUrl: null,
         text:
           "Coordinamos con tránsito liberar una mano adicional sobre la Av. Costanera entre las 20:00 y 22:00.",
         postedAt: "2024-06-11T19:47:00-03:00",
@@ -78,9 +61,8 @@ const historyPostsRaw = [
             displayName: "Julia Monte",
             handle: "@JuliMonte",
             initials: "JM",
-    avatarUrl: null,
-            text:
-              "¿La guardia urbana va a señalizar el desvío alternativo hacia el bajo?",
+            avatarUrl: null,
+            text: "¿La guardia urbana va a señalizar el desvío alternativo hacia el bajo?",
             postedAt: "2024-06-11T19:50:00-03:00",
             likes: 3,
             dislikes: 0,
@@ -102,7 +84,8 @@ const historyPostsRaw = [
     handle: "@Alertaciudad",
     initials: "AC",
     avatarUrl: null,
-    tone: "Boletín en vivo",    text:
+    tone: "Boletín en vivo",
+    text:
       "El cuerpo de bomberos confirma que el incendio de depósito está controlado. Mantendrán una guardia preventiva hasta las 2:00.",
     postedAt: "2024-06-11T19:15:00-03:00",
     comments: [
@@ -111,7 +94,7 @@ const historyPostsRaw = [
         displayName: "Observatorio Vecinal",
         handle: "@ObservaBarrio",
         initials: "OV",
-    avatarUrl: null,
+        avatarUrl: null,
         text:
           "En el perímetro aún se percibe humo bajo. ¿Se mantiene la recomendación de cerrar ventanas?",
         postedAt: "2024-06-11T19:28:00-03:00",
@@ -123,8 +106,9 @@ const historyPostsRaw = [
             displayName: "Alerta Ciudadana",
             handle: "@Alertaciudad",
             initials: "AC",
-    avatarUrl: null,
-            text: "Sí, hasta que terminen de ventilar. Defensa Civil avisará cuando se levante la alerta.",
+            avatarUrl: null,
+            text:
+              "Sí, hasta que terminen de ventilar. Defensa Civil avisará cuando se levante la alerta.",
             postedAt: "2024-06-11T19:30:00-03:00",
             likes: 5,
             dislikes: 0,
@@ -136,7 +120,7 @@ const historyPostsRaw = [
         displayName: "Guardia Norte",
         handle: "@GuardiaNorte",
         initials: "GN",
-    avatarUrl: null,
+        avatarUrl: null,
         text:
           "Reforzamos el monitoreo en los depósitos linderos por precaución. Sin novedades por ahora.",
         postedAt: "2024-06-11T19:22:00-03:00",
@@ -159,7 +143,8 @@ const historyPostsRaw = [
     handle: "@MovilidadHoy",
     initials: "MH",
     avatarUrl: null,
-    tone: "Seguimiento en ruta",    text:
+    tone: "Seguimiento en ruta",
+    text:
       "Los carriles reversibles del corredor norte quedan habilitados desde las 19:00. Personal de tránsito acompaña el operativo para agilizar el egreso.",
     postedAt: "2024-06-11T18:45:00-03:00",
     comments: [
@@ -168,7 +153,7 @@ const historyPostsRaw = [
         displayName: "Colectivo Barrios Conectados",
         handle: "@BarriosConecta",
         initials: "BC",
-    avatarUrl: null,
+        avatarUrl: null,
         text:
           "Compartimos en los grupos barriales el mapa con los accesos peatonales habilitados.",
         postedAt: "2024-06-11T18:58:00-03:00",
@@ -180,7 +165,7 @@ const historyPostsRaw = [
             displayName: "Movilidad Hoy",
             handle: "@MovilidadHoy",
             initials: "MH",
-    avatarUrl: null,
+            avatarUrl: null,
             text:
               "Excelente. Si detectan congestión en alguna bajada avisen para redirigir personal.",
             postedAt: "2024-06-11T19:02:00-03:00",
@@ -194,7 +179,7 @@ const historyPostsRaw = [
         displayName: "Lucía Farías",
         handle: "@LuFarias",
         initials: "LF",
-    avatarUrl: null,
+        avatarUrl: null,
         text:
           "¿Se mantiene la frecuencia reforzada del subte hasta el cierre del operativo?",
         postedAt: "2024-06-11T18:52:00-03:00",
@@ -206,7 +191,7 @@ const historyPostsRaw = [
             displayName: "Movilidad Hoy",
             handle: "@MovilidadHoy",
             initials: "MH",
-    avatarUrl: null,
+            avatarUrl: null,
             text: "Sí, confirmaron intervalos de 8 minutos hasta las 23:30.",
             postedAt: "2024-06-11T18:55:00-03:00",
             likes: 3,
@@ -225,9 +210,7 @@ const historyPostsRaw = [
   },
 ];
 
-export const historyPosts = historyPostsRaw.map(hydrateHistoryPost);
-
-const historyPeopleRaw = [
+export const HISTORY_PEOPLE_DATASET = [
   {
     id: "historial-person-1",
     displayName: "Camila Antúnez",
@@ -254,9 +237,7 @@ const historyPeopleRaw = [
   },
 ];
 
-export const historyPeople = historyPeopleRaw.map(hydrateThreadEntry);
-
-const historySourcesRaw = [
+export const HISTORY_SOURCES_DATASET = [
   {
     id: "fuente-monitor-ciudad",
     displayName: "Monitor Ciudad",
@@ -282,5 +263,3 @@ const historySourcesRaw = [
     description: "Equipo de prensa que difunde partes médicos y preventivos.",
   },
 ];
-
-export const historySources = historySourcesRaw.map(hydrateThreadEntry);
