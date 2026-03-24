@@ -229,12 +229,22 @@ Esto suele indicar una de dos cosas:
 
 ### Recomendación
 
-Definir solo dos patrones oficiales:
+Definir solo dos patrones oficiales y documentar el checklist de decisión en `architecture-audit.md` y en la futura `architecture.md`:
 
-- uno simple para pantallas estándar,
-- y otro dinámico para pantallas con params, memory, restore state o navegación especializada.
+1. `createScopedPageRoute` (estándar)
+   - la vista se monta con `component={...}` (sin `render` inline).
+   - `pageKey` es estable/literal para la ruta (o pre-calculado antes de invocar).
+   - no se necesita `memoryOverride`.
+   - no hay necesidad de composiciones extra de providers en el wrapper.
+   - ejemplos: Home, Following, Profile, Explore, Trend, History, Notifications, Lists.
 
-Todo lo demás debería considerarse excepción explícita.
+2. `createDynamicScopedPageRoute` (dinámico)
+   - necesitas resolver `pageKey` y/o `scope` desde `routeProps` (función via `resolveValue`).
+   - necesitas `memoryOverride` explícito.
+   - necesitas `render` para envolver la UI con providers adicionales (e.g. `ExploreSearchProvider`).
+   - necesitas devolver ramas de UI distintas en la misma ruta sin un componente intermediario adicional (ej. `FeedEntityRoute`).
+
+Todo lo demás debería considerarse excepción explícita y explicar en comentarios de la ruta por qué no aplica ninguno de los patrones.
 
 ---
 
