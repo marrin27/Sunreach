@@ -10,7 +10,7 @@ import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import { useFeedInteraction } from "../../shared/contexts/FeedInteractionContext";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
-import { historyPeople, historyPosts } from "./feature-data";
+import { HISTORY_PEOPLE, HISTORY_POSTS } from "../../shared/repositories/historyRepository";
 import { buildHistorialTabPath } from "../../app/routes/viewRouteHelpers";
 
 export function useHistorialController() {
@@ -34,9 +34,9 @@ export function useHistorialController() {
   const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
 
   const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = useFeedInteraction();
-  const limitedHistoryPosts = useMemo(() => historyPosts.slice(0, LIMITS.historyMaxPosts), []);
+  const limitedHistoryPosts = useMemo(() => HISTORY_POSTS.slice(0, LIMITS.historyMaxPosts), []);
   const limitedHistoryPeople = useMemo(
-    () => historyPeople.slice(0, LIMITS.historyMaxPeople),
+    () => HISTORY_PEOPLE.slice(0, LIMITS.historyMaxPeople),
     []
   );
 
