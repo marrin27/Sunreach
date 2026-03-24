@@ -98,7 +98,6 @@ export const PROFILE_DATASET = {
         initials: "TU",
         avatarUrl:
           "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
-        time: "1 h",
         postedAt: "2024-10-18T09:10:00.000Z",
         text:
           "Agenda de la tarde: verificaciones climáticas con vecindarios costeros y cobertura de transporte alternativo.",
@@ -112,7 +111,6 @@ export const PROFILE_DATASET = {
         initials: "TU",
         avatarUrl:
           "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
-        time: "3 h",
         postedAt: "2024-10-18T07:20:00.000Z",
         text:
           "Enlace abierto al panel de incidencias. Añadimos capa colaborativa con responsables de cada barrio para agilizar respuesta.",
@@ -275,7 +273,6 @@ export const PROFILE_DATASET = {
             avatarUrl:
               "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=200&q=80",
             postedAt: "2024-10-18T08:05:00.000Z",
-            time: "35 m",
             text:
               "Ojo al impacto regional del mecanismo. Están revisando contratos marco con comercializadoras locales en menos de 48 h.",
             likes: 214,
@@ -412,7 +409,6 @@ export const PROFILE_DATASET = {
             avatarUrl:
               "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
             postedAt: "2024-10-18T08:02:00.000Z",
-            time: "38 m",
             text:
               "Confirmado: la cláusula de emergencia contempla revisar los cupos de importación LNG cada 90 días.",
             likes: 87,
@@ -549,7 +545,6 @@ export const PROFILE_DATASET = {
         initials: "AG",
         avatarUrl:
           "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
-        time: "1 h",
         postedAt: "2024-10-18T09:20:00.000Z",
         text:
           "Nueva alerta de movilidad: la línea 6 de metro reduce frecuencia por mantenimiento. Compartimos alternativas y mapa actualizado.",
@@ -563,7 +558,6 @@ export const PROFILE_DATASET = {
             avatarUrl:
               "https://images.unsplash.com/photo-1528892952291-009c663ce843?auto=format&fit=crop&w=200&q=80",
             postedAt: "2024-10-18T09:05:00.000Z",
-            time: "15 m",
             text:
               "Añadimos mapa colaborativo con las paradas en servicio y los refuerzos de autobús lanzadera.",
             likes: 54,
@@ -579,7 +573,6 @@ export const PROFILE_DATASET = {
         initials: "AG",
         avatarUrl:
           "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
-        time: "3 h",
         postedAt: "2024-10-18T07:00:00.000Z",
         media:
           "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
@@ -595,7 +588,6 @@ export const PROFILE_DATASET = {
         initials: "AG",
         avatarUrl:
           "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
-        time: "Ayer",
         postedAt: "2024-10-17T19:10:00.000Z",
         text:
           "Abrimos tablero colaborativo para recopilar preguntas ciudadanas sobre el plan energético. Únete al documento compartido y aporta tus dudas.",
@@ -691,7 +683,6 @@ export const PROFILE_DATASET = {
         initials: "RD",
         avatarUrl:
           "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80",
-        time: "2 h",
         postedAt: "2024-10-18T08:10:00.000Z",
         text:
           "McLaren mantiene la especificación aerodinámica de Singapur. Norris prioriza estabilidad en curvas medias. Subimos gráfico interactivo.",
@@ -705,7 +696,6 @@ export const PROFILE_DATASET = {
         initials: "RD",
         avatarUrl:
           "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80",
-        time: "5 h",
         postedAt: "2024-10-18T05:20:00.000Z",
         media:
           "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80",
@@ -800,7 +790,6 @@ export const PROFILE_DATASET = {
         initials: "AB",
         avatarUrl:
           "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=200&q=80",
-        time: "35 m",
         postedAt: "2024-10-18T09:45:00.000Z",
         text:
           "Voluntariado confirma retirada de ramas en Avenida Universidades. Mantén precaución por charcos profundos.",
@@ -891,7 +880,6 @@ export const PROFILE_DATASET = {
         initials: "MS",
         avatarUrl:
           "https://images.unsplash.com/photo-1536148935331-408321065b18?auto=format&fit=crop&w=200&q=80",
-        time: "1 h",
         postedAt: "2024-10-18T09:20:00.000Z",
         text:
           "Refuerzo de Tussam en líneas C1 y C2 por partido en el estadio. Sumamos voluntariado para señalizar paradas temporales.",
@@ -982,7 +970,6 @@ export const PROFILE_DATASET = {
         initials: "RC",
         avatarUrl:
           "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=200&q=80",
-        time: "50 m",
         postedAt: "2024-10-18T09:30:00.000Z",
         text:
           "Abrimos micro abierto para coordinar transporte solidario hacia el festival comunitario. Envía tu disponibilidad.",
