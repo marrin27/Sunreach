@@ -1,11 +1,12 @@
 /**
  * @file Utilidad de enrutado y contratos de rutas: viewRouteHelpers.
  */
-import { ROUTE_DESTINATION_TO_PATH, ROUTE_LABEL_TO_PATH, ROUTE_PATHS } from "./routePaths";
+import { ROUTE_PATHS } from "./routePaths";
+import { getNavigationPath } from "./navigationRegistry";
 import { buildRouteQueryString } from "../../shared/navigation/routeText";
 
 export function getPathForSection(sectionLabel) {
-  return ROUTE_LABEL_TO_PATH[sectionLabel] ?? ROUTE_DESTINATION_TO_PATH[sectionLabel] ?? ROUTE_PATHS.home;
+  return getNavigationPath(sectionLabel);
 }
 
 export function buildProfilePath(handle) {
