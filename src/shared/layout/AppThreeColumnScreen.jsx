@@ -1,7 +1,7 @@
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
 import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 
-// Scaffold general para pantallas de 3 columnas.
+// Scaffold general (obligatorio) para pantallas de 3 columnas.
 // slots:
 // - sidebar: componente de navegación lateral
 // - main: contenido principal
