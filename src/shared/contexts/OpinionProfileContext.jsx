@@ -1,19 +1,11 @@
-import { createCascadingActionContext } from "./createCascadingActionContext";
+import { createProfileOpenContext } from "./createProfileOpenContext";
 
 const {
-  ActionContext: OpinionProfileContext,
-  ActionProvider: BaseOpinionProfileProvider,
-  useAction: useOpinionProfileAction,
-} = createCascadingActionContext();
+  ProfileOpenContext: OpinionProfileContext,
+  ProfileOpenProvider: OpinionProfileProvider,
+  useProfileOpenAction: useOpinionProfileAction,
+} = createProfileOpenContext();
 
-export function OpinionProfileProvider({ onOpenProfile = null, children }) {
-  return (
-    <BaseOpinionProfileProvider action={onOpenProfile}>
-      {children}
-    </BaseOpinionProfileProvider>
-  );
-}
-
-export { useOpinionProfileAction };
+export { OpinionProfileProvider, useOpinionProfileAction };
 
 export default OpinionProfileContext;

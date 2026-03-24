@@ -1,19 +1,11 @@
-import { createCascadingActionContext } from "./createCascadingActionContext";
+import { createProfileOpenContext } from "./createProfileOpenContext";
 
 const {
-  ActionContext: PostProfileContext,
-  ActionProvider: BasePostProfileProvider,
-  useAction: usePostProfileAction,
-} = createCascadingActionContext();
+  ProfileOpenContext: PostProfileContext,
+  ProfileOpenProvider: PostProfileProvider,
+  useProfileOpenAction: usePostProfileAction,
+} = createProfileOpenContext();
 
-export function PostProfileProvider({ onOpenProfile = null, children }) {
-  return (
-    <BasePostProfileProvider action={onOpenProfile}>
-      {children}
-    </BasePostProfileProvider>
-  );
-}
-
-export { usePostProfileAction };
+export { PostProfileProvider, usePostProfileAction };
 
 export default PostProfileContext;
