@@ -1,16 +1,19 @@
 # `src/app` structure
 
-Este módulo centraliza el arranque de la aplicación y su infraestructura de rutas.
+Este módulo centraliza el arranque de la aplicación y su infraestructura de enrutado.
 
 ## Convenciones
 
 - **Nombres explícitos** para archivos de entrada:
   - `AppRouter.jsx`: árbol de rutas principal.
   - `AppProviders.jsx`: composición global de providers.
-- **Tests fuera del código productivo** en `src/app/__tests__/...` para reducir ruido al navegar.
-- **Una sola fuente de verdad** para rutas y navegación:
-  - `routes/`: contratos de paths, guards y helpers de rutas.
-  - `navigation/`: helpers de navegación imperativa reutilizables.
+- **Tests fuera del código productivo** en `src/app/__tests__/...`.
+- **Una sola fuente de verdad de navegación** dentro de `routes/`:
+  - `routePaths.js`: contrato de paths.
+  - `routeGuards.jsx`: guards de autenticación.
+  - `navigationRegistry.js`: mapeo sidebar/path.
+  - `feedRouteHelpers.js` y `viewRouteHelpers.js`: helpers de construcción/parseo.
+  - `useNavigateTo.js` y `openFeedEntity.js`: navegación imperativa reutilizable.
 
 ## Mapa rápido
 
@@ -19,7 +22,6 @@ Este módulo centraliza el arranque de la aplicación y su infraestructura de ru
 - `layouts/`
 - `pages/`
 - `routes/`
-- `navigation/`
 - `state/`
 - `features/`
 - `__tests__/`

@@ -27,7 +27,7 @@ import {
   buildForosTabPath,
   buildForumPath,
   buildForumsSearchPath,
-} from "../../../app/routes/routeHelpers";
+} from "../../../app/routes/viewRouteHelpers";
 
 function logForosDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;

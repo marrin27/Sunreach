@@ -9,7 +9,7 @@ import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll
 import useProfileDerivedData from "./useProfileDerivedData";
 import useProfileDetailActions from "./useProfileDetailActions";
 import useProfileNavigation from "../Profile.logic";
-import { buildProfileTabPath } from "../../../app/routes/routeHelpers";
+import { buildProfileTabPath } from "../../../app/routes/viewRouteHelpers";
 
 export default function useProfileController({
   profileHandle,

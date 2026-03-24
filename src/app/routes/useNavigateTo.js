@@ -3,7 +3,7 @@
  */
 import { useCallback } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { buildProfilePath, getPathForSection } from "../routes/viewRouteHelpers";
+import { buildProfilePath, getPathForSection } from "./viewRouteHelpers";
 import openFeedEntity from "./openFeedEntity";
 
 export default function useNavigateTo() {

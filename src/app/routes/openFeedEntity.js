@@ -1,7 +1,7 @@
 /**
  * @file Helper de navegación de aplicación: openFeedEntity.
  */
-import { buildFeedEntityPath, buildFeedMediaViewerPath } from "../routes/feedRouteHelpers";
+import { buildFeedEntityPath, buildFeedMediaViewerPath } from "./feedRouteHelpers";
 
 function logOpenFeedEntityDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
