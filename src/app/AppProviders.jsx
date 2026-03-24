@@ -1,5 +1,5 @@
 /**
- * @file Módulo de app: providers.
+ * @file Módulo de app: AppProviders.
  */
 import { FeedbackProvider } from "../shared/contexts/FeedbackContext";
 import { UserListsProvider } from "../shared/contexts/UserListsContext";
@@ -12,7 +12,7 @@ import ComposerProvider from "./features/composer/ComposerProvider";
 // - Global app providers: se montan aquí y mantienen estado cross-screen.
 // - Screen providers: se montan en cada interfaz interna (home, explore, etc.)
 // - Feature providers: se montan en componentes que requieren fluidez específica.
-export default function Providers({ children }) {
+export default function AppProviders({ children }) {
   return (
     <UiStoreProvider>
       <UserListsProvider>

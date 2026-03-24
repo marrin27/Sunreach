@@ -5,11 +5,11 @@ import {
   buildFeedEntityPath,
   buildFeedMediaViewerPath,
   parseDetailRoute,
-} from "./feedRouteHelpers";
+} from "../../routes/feedRouteHelpers";
 import {
   buildForumsSearchPath,
   buildSearchResultsPath,
-} from "./viewRouteHelpers";
+} from "../../routes/viewRouteHelpers";
 
 describe("routeHelpers scoped feed routing", () => {
   it("buildFeedEntityPath usa un scope único (@handle o foro) para news/opinion", () => {
