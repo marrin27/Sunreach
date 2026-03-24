@@ -3,7 +3,7 @@
  */
 import { useParams } from "react-router-dom";
 import ForosPage from "../../interfaces/Foros";
-import PageViewStateScope from "../state/PageViewStateScope";
+import DynamicScopedPageRoute from "../state/createDynamicScopedPageRoute";
 import usePageMemory from "../state/usePageMemory";
 import { getForoByRouteId } from "../../shared/repositories/forum";
 
@@ -26,7 +26,7 @@ export default function ForumsPageRoute() {
   logForosRouteDebug("render", { tab, forumId, forumTab, resolvedTab, resolvedForumId, resolvedForumTab, routeKey });
 
   return (
-    <PageViewStateScope
+    <DynamicScopedPageRoute
       pageKey="forums"
       scope={{
         routeKey,
@@ -34,8 +34,7 @@ export default function ForumsPageRoute() {
         initialActiveForumId: resolvedForumId,
         initialActiveForumTab: resolvedForumTab,
       }}
-    >
-      <ForosPage />
-    </PageViewStateScope>
+      render={() => <ForosPage />}
+    />
   );
 }

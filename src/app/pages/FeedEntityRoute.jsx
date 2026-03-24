@@ -5,10 +5,9 @@ import { useCallback, useMemo } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { FeedDetailPanel, OpinionDetailPanel } from "../../components/feeds";
 import { buildProfilePath } from "../routes/viewRouteHelpers";
-import PageViewStateScope from "../state/PageViewStateScope";
+import DynamicScopedPageRoute from "../state/createDynamicScopedPageRoute";
 import NotFoundPage from "../../interfaces/NotFound";
 import { resolveFeedEntity } from "../../shared/repositories/feedEntityRepository";
-
 
 export default function FeedEntityRoute({ entityType }) {
   const navigate = useNavigate();
@@ -30,7 +29,6 @@ export default function FeedEntityRoute({ entityType }) {
     entityType,
     routeEntity,
   ]);
-
 
   const handleBack = useCallback(() => {
     const rememberedPath =
@@ -61,23 +59,27 @@ export default function FeedEntityRoute({ entityType }) {
   }
 
   return (
-    <PageViewStateScope pageKey={pageKey} scope={{ routeKey: pageKey }}>
-      {entityType === "opinion" ? (
-        <OpinionDetailPanel
-          opinion={entity}
-          onBack={handleBack}
-          onOpenProfile={handleOpenProfile}
-        />
-      ) : (
-        <FeedDetailPanel
-          item={entity}
-          onBack={handleBack}
-          onOpenProfile={handleOpenProfile}
-          onCreateComment={() => {}}
-          onPostUpdate={() => {}}
-          onEditPost={() => {}}
-        />
-      )}
-    </PageViewStateScope>
+    <DynamicScopedPageRoute
+      pageKey={pageKey}
+      scope={{ routeKey: pageKey }}
+      render={() =>
+        entityType === "opinion" ? (
+          <OpinionDetailPanel
+            opinion={entity}
+            onBack={handleBack}
+            onOpenProfile={handleOpenProfile}
+          />
+        ) : (
+          <FeedDetailPanel
+            item={entity}
+            onBack={handleBack}
+            onOpenProfile={handleOpenProfile}
+            onCreateComment={() => {}}
+            onPostUpdate={() => {}}
+            onEditPost={() => {}}
+          />
+        )
+      }
+    />
   );
 }
