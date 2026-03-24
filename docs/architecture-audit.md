@@ -83,9 +83,9 @@ Se ve en:
 
 **Problema:** Hay mezcla de español/inglés y convenciones coexistiendo:
 
-- carpetas/interfaces en español (`Foros`, `Listas`, `Siguiendo`),
-- rutas en inglés (`/forums`, `/lists`),
-- sufijos variados (`.logic.js`, `useXController`, `.helpers.js`, `.page.jsx`).
+- carpetas/interfaces en español (Por ejemplo `Foros`, `Listas`, `Siguiendo`),
+- rutas en inglés (por ejemplo `/forums`, `/lists`),
+- sufijos variados (por ejemplo `.logic.js`, `useXController`, `.helpers.js`, `.page.jsx`).
 
 **Mejora:** Definir convención oficial (p.ej. rutas/ids internos en inglés, labels UI en español, y estructura `Page + controller + selectors + parts` homogénea).
 
