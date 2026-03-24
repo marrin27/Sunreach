@@ -4,17 +4,17 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
-import Providers from "../providers";
-import AppRouter from "../App";
+import AppProviders from "../../AppProviders";
+import AppRouter from "../../AppRouter";
 
 function renderApp(initialEntries = ["/home"]) {
   window.localStorage.setItem("token", "test-token");
   return render(
-    <Providers>
+    <AppProviders>
       <MemoryRouter initialEntries={initialEntries}>
         <AppRouter />
       </MemoryRouter>
-    </Providers>
+    </AppProviders>
   );
 }
 
