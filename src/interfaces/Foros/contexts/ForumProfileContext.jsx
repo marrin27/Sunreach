@@ -1,20 +1,19 @@
-import { createContext, useContext } from "react";
+import { createCascadingActionContext } from "../../../shared/contexts/createCascadingActionContext";
 
-const ForumProfileContext = createContext(null);
+const {
+  ActionContext: ForumProfileContext,
+  ActionProvider: BaseForumProfileProvider,
+  useAction: useForumProfileAction,
+} = createCascadingActionContext();
 
 export function ForumProfileProvider({ onOpenProfile = null, children }) {
-  const parentAction = useContext(ForumProfileContext);
-  const resolvedAction = onOpenProfile ?? parentAction ?? null;
-
   return (
-    <ForumProfileContext.Provider value={resolvedAction}>
+    <BaseForumProfileProvider action={onOpenProfile}>
       {children}
-    </ForumProfileContext.Provider>
+    </BaseForumProfileProvider>
   );
 }
 
-export function useForumProfileAction() {
-  return useContext(ForumProfileContext);
-}
+export { useForumProfileAction };
 
 export default ForumProfileContext;

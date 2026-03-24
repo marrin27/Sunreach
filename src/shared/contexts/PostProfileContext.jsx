@@ -1,20 +1,19 @@
-import { createContext, useContext } from "react";
+import { createCascadingActionContext } from "./createCascadingActionContext";
 
-const PostProfileContext = createContext(null);
+const {
+  ActionContext: PostProfileContext,
+  ActionProvider: BasePostProfileProvider,
+  useAction: usePostProfileAction,
+} = createCascadingActionContext();
 
 export function PostProfileProvider({ onOpenProfile = null, children }) {
-  const parentAction = useContext(PostProfileContext);
-  const resolvedAction = onOpenProfile ?? parentAction ?? null;
-
   return (
-    <PostProfileContext.Provider value={resolvedAction}>
+    <BasePostProfileProvider action={onOpenProfile}>
       {children}
-    </PostProfileContext.Provider>
+    </BasePostProfileProvider>
   );
 }
 
-export function usePostProfileAction() {
-  return useContext(PostProfileContext);
-}
+export { usePostProfileAction };
 
 export default PostProfileContext;

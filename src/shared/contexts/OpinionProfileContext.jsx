@@ -1,20 +1,19 @@
-import { createContext, useContext } from "react";
+import { createCascadingActionContext } from "./createCascadingActionContext";
 
-const OpinionProfileContext = createContext(null);
+const {
+  ActionContext: OpinionProfileContext,
+  ActionProvider: BaseOpinionProfileProvider,
+  useAction: useOpinionProfileAction,
+} = createCascadingActionContext();
 
 export function OpinionProfileProvider({ onOpenProfile = null, children }) {
-  const parentAction = useContext(OpinionProfileContext);
-  const resolvedAction = onOpenProfile ?? parentAction ?? null;
-
   return (
-    <OpinionProfileContext.Provider value={resolvedAction}>
+    <BaseOpinionProfileProvider action={onOpenProfile}>
       {children}
-    </OpinionProfileContext.Provider>
+    </BaseOpinionProfileProvider>
   );
 }
 
-export function useOpinionProfileAction() {
-  return useContext(OpinionProfileContext);
-}
+export { useOpinionProfileAction };
 
 export default OpinionProfileContext;
