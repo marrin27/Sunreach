@@ -263,20 +263,61 @@ El riesgo aparece cuando el número de contextos especializados crece y cuesta v
 ### Síntoma arquitectónico
 
 Cuando una app acumula muchos contextos en `shared/contexts`, existe el peligro de que `shared/` pase a ser un contenedor de cosas “repartidas por todo el sistema” sin un mapa claro de alcance.
+### Auditoría realizada
 
+Se mapearon **15 contextos** actuales en `src/shared/contexts`, clasificados así:
+
+#### **App-Wide (5 contextos — mounted en root)**
+
+Son servicios globales que trascienden una sola pantalla:
+
+1. `FeedbackContext.jsx` — notificaciones de feedback con auto-dismiss
+2. `UserListsContext.jsx` — gestión global de listas del usuario
+3. `MediaPlaybackContext.jsx` — estado de reproducción de media por post
+4. `AppShellContext.jsx` — navegación, visibilidad de sidebar, comandos app-level
+5. `FeedInteractionContext.jsx` — registro centralizado de handlers de feed
+
+Están en `src/app/providers.jsx` y se montan en la raíz. **Estado actual:** bien clasificados.
+
+#### **Screen-Scoped (8 contextos — mounted en interfaces concretas)**
+
+Gestión de estado por pantalla, normalmente dentro de `PageViewStateScope`:
+
+1. `ViewStateScopeContext.jsx` — persistencia de tab/scroll/filter por interfaz
+2. `SidebarActionsContext.jsx` — acciones del sidebar por interfaz (con cascading)
+3. `AddNewsToListContext.jsx` — Listas solamente
+4. `ListDetailContext.jsx` — Listas detail solamente
+5. `ForumDetailContext.jsx` — Foros detail solamente
+6. `ForumProfileContext.jsx` — Foros cascading a subcomponentes
+7. `PostProfileContext.jsx` — Perfil → feed cascading
+8. `OpinionProfileContext.jsx` — Perfil → opiniones cascading
+
+Algunos ya están bien scoped (Listas, Foros), otros cascadan a componentes compartidos (PostProfile, OpinionProfile).
+
+**Acción necesaria:** revisar PostProfileContext y OpinionProfileContext; si solo se usan en Profile + sus subcomponentes de feed, podrían pasar de `shared/contexts` a `interfaces/Profile/contexts/`.
+
+#### **Interaction-Scoped (2 contextos — mounted a nivel de componente)**
+
+Efímeros, creados alrededor de una interacción específica:
+
+1. `PostThreadContext.jsx` — estado de thread dentro de detail panel
+2. `PostItemActionsContext.jsx` — acciones a nivel de post item
+
+**Estado actual:** bien scoped, pero PostItemActionsContext es muy pequeño.
 ### Recomendación
 
-Hacer una auditoría de contextos y clasificarlos en tres grupos:
+Aplicar esta clasificación y hacer cumplir:
 
-- **app-wide**,
-- **screen-scoped**,
-- **interaction-scoped**.
+1. **No añadir nuevos contextos a `shared/contexts` sin justificar su alcance.**
+2. **Si un contexto solo se usa en una interfaz concreta, vive en `interfaces/Feature/contexts/` o en feature-local.**
+3. **Screen-scoped pero compartido entre componentes (ej. PostProfileContext):** usar cascading providers, no single global.
+4. **Para alcances transitorios:** mantener en nivel de componente, no en `shared/`.
 
-Y mover cada contexto al menor alcance posible.
+Regla operativa:
 
-Regla útil:
-
-- si solo lo usa una interfaz concreta, quizá no debería vivir en `shared/contexts`.
+- si solo lo usa una interfaz concreta, no debería vivir en `shared/contexts`,
+- si cascada a componentes compartidos, usa `Provider` + `Hook` con `useContext(null)` fallback,
+- si no existe en la documentación de un contexto, asumir que es "a revisar".
 
 ---
 
