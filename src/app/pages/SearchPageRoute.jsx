@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import SearchResultsView from "../../interfaces/Explore/SearchResults";
 import { ExploreSearchProvider } from "../../shared/contexts/ExploreSearchContext";
-import PageViewStateScope from "../state/PageViewStateScope";
+import DynamicScopedPageRoute from "../state/createDynamicScopedPageRoute";
 import usePageMemory from "../state/usePageMemory";
 import { buildForumsSearchPath, buildSearchResultsPath } from "../routes/viewRouteHelpers";
 import { parseRouteTextToken } from "../../shared/navigation/routeText";
@@ -87,24 +87,25 @@ export default function SearchPageRoute({ scope = "explore" }) {
   });
 
   return (
-    <ExploreSearchProvider
-      value={{
-        searchValue,
-        submittedQuery,
-        onSearchValueChange: setSearchValue,
-        onSubmitSearch: handleSubmitSearch,
-        onBack: handleBack,
+    <DynamicScopedPageRoute
+      pageKey={pageKey}
+      scope={{
+        routeKey,
+        initialSearchQuery: submittedQuery,
       }}
-    >
-      <PageViewStateScope
-        pageKey={pageKey}
-        scope={{
-          routeKey,
-          initialSearchQuery: submittedQuery,
-        }}
-      >
-        <SearchResultsView />
-      </PageViewStateScope>
-    </ExploreSearchProvider>
+      render={() => (
+        <ExploreSearchProvider
+          value={{
+            searchValue,
+            submittedQuery,
+            onSearchValueChange: setSearchValue,
+            onSubmitSearch: handleSubmitSearch,
+            onBack: handleBack,
+          }}
+        >
+          <SearchResultsView />
+        </ExploreSearchProvider>
+      )}
+    />
   );
 }

@@ -16,7 +16,7 @@ Este documento declara la taxonomía y estándares globales para el proyecto, at
 - Nivel persistente: `PageMemoryProvider` + `usePageMemory`.
 - Nivel contextual: `ViewStateScopeProvider` + `useViewStateScope`.
 - NO debe existir otra fuente canónica global comparable en `src/app`.
-- Rutas deben usar helper `createScopedPageRoute` en `src/app/state/createScopedPageRoute.js` para homologar wrapper.
+- Rutas deben usar solo dos patrones oficiales de wrapper: `createScopedPageRoute` para pantallas estándar y `createDynamicScopedPageRoute` para rutas con params, memory, restore state o navegación especializada.
 
 ## Repositorios de datos
 
