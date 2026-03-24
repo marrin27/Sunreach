@@ -11,7 +11,7 @@ import { LIMITS } from "../../../shared/constants/constants";
 import { TabsNav } from "../../../components/menus/TabsNav";
 import IconButton from "../../../components/uiUtils/IconButton";
 import { FEED_ITEM_TYPE, FeedItemList } from "../../../components/feeds";
-import { useAddNewsToListContext } from "../../../shared/contexts/AddNewsToListContext";
+import { useAddNewsToListContext } from "../contexts/AddNewsToListContext";
 
 /**
  * Vista de "Añadir noticias a una lista".

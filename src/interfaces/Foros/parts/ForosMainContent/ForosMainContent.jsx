@@ -1,7 +1,7 @@
 import { PostDetailPanel } from "../../../../components/feeds";
 import ContextNoticeBar from "../../../../components/uiUtils/ContextNoticeBar";
 import { LIMITS } from "../../../../shared/constants/constants";
-import { ForumDetailProvider } from "../../../../shared/contexts/ForumDetailContext";
+import { ForumDetailProvider } from "../../contexts/ForumDetailContext";
 import ForumDetailView from "../../ForumDetail";
 import { ForosHomeTab } from "../ForosHomeTab";
 import { ForosTopControls } from "../ForosTopControls";
