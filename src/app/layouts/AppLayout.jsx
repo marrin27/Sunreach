@@ -11,6 +11,7 @@ import { useComposerContext } from "../features/composer/ComposerProvider";
 import { useUiStore } from "../state/uiStore";
 import useNavigateTo from "../navigation/useNavigateTo";
 import { buildSearchResultsPath } from "../routes/viewRouteHelpers";
+import { resolveNavigationSectionLabelFromPath } from "../routes/navigationRegistry";
 
 function logAppLayoutFeedDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
@@ -19,18 +20,6 @@ function logAppLayoutFeedDebug(step, payload) {
 
 function isMediaPath(path = "") {
   return path.includes("/video/") || path.includes("/photo/");
-}
-
-function resolveSectionFromPath(path = "") {
-  const pathname = String(path).split("?")[0];
-  if (pathname.startsWith("/home")) return "Inicio";
-  if (pathname.startsWith("/explore")) return "Explorar";
-  if (pathname.startsWith("/forums")) return "Foros";
-  if (pathname.startsWith("/following")) return "Siguiendo";
-  if (pathname.startsWith("/history")) return "Historial";
-  if (pathname.startsWith("/notifications")) return "Notificaciones";
-  if (pathname.startsWith("/lists")) return "Listas";
-  return "";
 }
 
 function resolveEntity(payload = {}) {
@@ -56,11 +45,11 @@ export default function AppLayout() {
       }
 
       return location.state?.sidebarSection
-        ?? resolveSectionFromPath(location.state?.nonMediaReturnTo ?? location.state?.returnTo ?? "")
+        ?? resolveNavigationSectionLabelFromPath(location.state?.nonMediaReturnTo ?? location.state?.returnTo ?? "")
         ?? "";
     }
 
-    return resolveSectionFromPath(pathname);
+    return resolveNavigationSectionLabelFromPath(pathname);
   })();
 
   const appShellValue = {
@@ -73,7 +62,7 @@ export default function AppLayout() {
             returnTo: currentPath,
             nonMediaReturnTo: currentPath,
             profileEntryPoint: "sidebar-menu",
-            sidebarSection: activeSection || resolveSectionFromPath(currentPath) || "Inicio",
+            sidebarSection: activeSection || resolveNavigationSectionLabelFromPath(currentPath) || "Inicio",
           },
         });
         return;
@@ -98,7 +87,7 @@ export default function AppLayout() {
         state: {
           returnTo: currentPath,
           nonMediaReturnTo,
-          sidebarSection: activeSection || resolveSectionFromPath(nonMediaReturnTo) || "",
+          sidebarSection: activeSection || resolveNavigationSectionLabelFromPath(nonMediaReturnTo) || "",
         },
       });
     },

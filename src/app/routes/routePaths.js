@@ -47,23 +47,3 @@ export const ROUTE_PATHS = {
     `/news/${newsId}/${mediaType}/${mediaId}`,
 };
 
-export const ROUTE_LABEL_TO_PATH = {
-  Inicio: ROUTE_PATHS.home,
-  Explorar: ROUTE_PATHS.explore,
-  Siguiendo: ROUTE_PATHS.following,
-  Notificaciones: ROUTE_PATHS.notifications,
-  Historial: ROUTE_PATHS.history,
-  Listas: ROUTE_PATHS.lists,
-  Foros: ROUTE_PATHS.forums,
-};
-
-export const ROUTE_DESTINATION_TO_PATH = {
-  home: ROUTE_PATHS.home,
-  explore: ROUTE_PATHS.explore,
-  foros: ROUTE_PATHS.forums,
-  following: ROUTE_PATHS.following,
-  history: ROUTE_PATHS.history,
-  notifications: ROUTE_PATHS.notifications,
-  lists: ROUTE_PATHS.lists,
-  profile: null,
-};
