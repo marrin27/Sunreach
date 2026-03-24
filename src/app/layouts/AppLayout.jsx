@@ -9,7 +9,7 @@ import { CURRENT_PROFILE_HANDLE } from "../../shared/domain/profiles";
 import { getProfileByHandle } from "../../shared/repositories/profile/selectors";
 import { useComposerContext } from "../features/composer/ComposerProvider";
 import { useUiStore } from "../state/uiStore";
-import useNavigateTo from "../navigation/useNavigateTo";
+import useNavigateTo from "../routes/useNavigateTo";
 import { buildSearchResultsPath } from "../routes/viewRouteHelpers";
 import { resolveNavigationSectionLabelFromPath } from "../routes/navigationRegistry";
 

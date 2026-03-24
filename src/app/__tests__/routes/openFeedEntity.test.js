@@ -1,7 +1,7 @@
 /**
  * @file Helper de navegación de aplicación: openFeedEntity.test.
  */
-import openFeedEntity from "./openFeedEntity";
+import openFeedEntity from "../../routes/openFeedEntity";
 
 describe("openFeedEntity", () => {
   it("propaga nonMediaReturnTo cuando se abre detalle desde una ruta media", () => {
@@ -113,7 +113,7 @@ describe("openFeedEntity", () => {
       },
     });
 
-    expect(navigate).toHaveBeenCalledWith("/Foro%20Alertas%20Urbanas/news/news-44/video/media-9", {
+    expect(navigate).toHaveBeenCalledWith("/foro+alertas+urbanas/news/news-44/video/media-9", {
       state: {
         origin: null,
         returnTo: "/home",

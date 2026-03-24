@@ -16,7 +16,7 @@ import {
   SEARCH_SUGGESTION_PROFILES as searchSuggestionProfiles,
   SEARCH_SUGGESTION_QUICK_ACTIONS as searchSuggestionQuickActions,
 } from "../../shared/repositories/searchRepository";
-import { buildExploreTabPath, buildSearchResultsPath } from "../../app/routes/routeHelpers";
+import { buildExploreTabPath, buildSearchResultsPath } from "../../app/routes/viewRouteHelpers";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
