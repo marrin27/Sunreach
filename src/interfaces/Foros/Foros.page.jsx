@@ -6,7 +6,7 @@ import AsideSearch from "../../components/aside/AsideSearch";
 import { TrendPanel } from "../../components/aside/TrendPanel";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
-import { ForumProfileProvider } from "../../shared/contexts/ForumProfileContext";
+import { ForumProfileProvider } from "./contexts/ForumProfileContext";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { ForosMainContent } from "./parts/ForosMainContent";
 import { ForumEditorModal } from "./parts/ForumEditorModal";
