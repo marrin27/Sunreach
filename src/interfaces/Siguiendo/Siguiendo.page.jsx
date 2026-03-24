@@ -1,8 +1,7 @@
-import layoutStyles from "../../shared/styles/AppLayout.module.css";
-import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./Siguiendo.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import ConfirmationDialog from "../../components/uiUtils/ConfirmationDialog";
+import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import FollowingProfilesSection from "./parts/FollowingProfilesSection/FollowingProfilesSection";
 import FollowingAside from "./parts/FollowingAside/FollowingAside";
@@ -33,38 +32,37 @@ export default function SiguiendoPage() {
         onLogout: navigation.handleLogout,
       }}
     >
-      <div className={`${layoutStyles.page} ${styles.followingPage}`}>
-        <div className={`${layoutStyles.layout} ${styles.followingLayout}`}>
-          <NavigationSidebar className={layoutStyles.sidebarRail} />
-
-          <div
-            ref={refs.scrollContainerRef}
-            className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
-          >
-            <div className={threeColumnStyles.threeColumnMain}>
-              <FollowingProfilesSection
-                profiles={profiles}
-                followingLimit={followingLimit}
-                showFollowLimitNotice={detailActions.showFollowLimitNotice}
-                canFollowMore={canFollowMore}
-                hasFeedback={detailActions.hasFeedback}
-                onRowClick={handleRowClick}
-                onOpenProfile={navigation.handleOpenProfile}
-                onToggleNotifications={detailActions.handleToggleNotifications}
-                onToggleFollowing={detailActions.handleToggleFollowing}
-              />
-            </div>
-
+      <>
+        <AppThreeColumnScreen
+          sidebar={<NavigationSidebar />}
+          main={
+            <FollowingProfilesSection
+              profiles={profiles}
+              followingLimit={followingLimit}
+              showFollowLimitNotice={detailActions.showFollowLimitNotice}
+              canFollowMore={canFollowMore}
+              hasFeedback={detailActions.hasFeedback}
+              onRowClick={handleRowClick}
+              onOpenProfile={navigation.handleOpenProfile}
+              onToggleNotifications={detailActions.handleToggleNotifications}
+              onToggleFollowing={detailActions.handleToggleFollowing}
+            />
+          }
+          aside={
             <FollowingAside
-              asideRef={refs.asideRef}
               topExploreTrends={topExploreTrends}
               onNavigate={navigation.handleNavigate}
               onOpenProfile={navigation.handleOpenProfile}
               onAsideSearchSubmit={navigation.handleAsideSearchSubmit}
             />
-          </div>
-        </div>
-
+          }
+          scrollContainerRef={refs.scrollContainerRef}
+          asideRef={refs.asideRef}
+          pageClassName={styles.followingPage}
+          layoutClassName={styles.followingLayout}
+          contentClassName={styles.contentArea}
+          asideClassName={styles.asideRail}
+        />
         <ConfirmationDialog
           isOpen={detailActions.isUnfollowConfirmOpen}
           title={`Dejar de seguir a ${detailActions.pendingUnfollowProfile?.displayName ?? ""}`}
@@ -74,7 +72,7 @@ export default function SiguiendoPage() {
           onCancel={detailActions.cancelUnfollowConfirm}
           onConfirm={detailActions.confirmUnfollow}
         />
-      </div>
+      </>
     </SidebarActionsProvider>
   );
 }

@@ -1,5 +1,3 @@
-import layoutStyles from "../../shared/styles/AppLayout.module.css";
-import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./Historial.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import { FEED_ITEM_TYPE, FeedItemList, PostDetailPanel } from "../../components/feeds";
@@ -10,6 +8,7 @@ import { historySources, historyTabs } from "./feature-data";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
+import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
 import { useHistorialController } from "./Historial.logic";
 import { HistoryTabs } from "./parts/HistoryTabs";
 import { HistoryPeoplePanel } from "./parts/HistoryPeoplePanel";
@@ -47,115 +46,108 @@ export default function HistorialPage() {
       }}
     >
       <PostProfileProvider onOpenProfile={handleOpenProfile}>
-        <div className={`${layoutStyles.page} ${styles.historyPage}`}>
-          <div className={`${layoutStyles.layout} ${styles.historyLayout}`}>
-            <NavigationSidebar className={layoutStyles.sidebarRail} />
+        <AppThreeColumnScreen
+          sidebar={<NavigationSidebar />}
+          main={
+            <section className={styles.historyMain} aria-label="Actividad reciente">
+              <div className={styles.historyScrollArea} ref={scrollContainerRef}>
+                {selectedPost ? (
+                  <PostDetailPanel
+                    className={styles.historyDetailPanel}
+                    post={selectedPost}
+                    onBack={handleClosePostDetail}
+                    backButtonAriaLabel="Volver al historial"
+                    onEditPost={handleEditPost}
+                    visibilityRootRef={contentRegionRef}
+                    initialConversationMode={detailConversationMode}
+                    autoFocusComposer={detailConversationMode === "discursion"}
+                  />
+                ) : (
+                  <>
+                    <HistoryTabs
+                      tabs={historyTabs}
+                      activeTab={activeTab}
+                      onTabChange={handleTabChange}
+                    />
 
-            <div
-              ref={contentRegionRef}
-              className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
-            >
-              <div className={threeColumnStyles.threeColumnMain}>
-                <section className={styles.historyMain} aria-label="Actividad reciente">
-                  <div className={styles.historyScrollArea} ref={scrollContainerRef}>
-                    {selectedPost ? (
-                      <PostDetailPanel
-                        className={styles.historyDetailPanel}
-                        post={selectedPost}
-                        onBack={handleClosePostDetail}
-                        backButtonAriaLabel="Volver al historial"
-                        onEditPost={handleEditPost}
-                        visibilityRootRef={contentRegionRef}
-                        initialConversationMode={detailConversationMode}
-                        autoFocusComposer={detailConversationMode === "discursion"}
-                      />
-                    ) : (
-                      <>
-                        <HistoryTabs
-                          tabs={historyTabs}
-                          activeTab={activeTab}
-                          onTabChange={handleTabChange}
-                        />
+                    <div className={styles.historyBody}>
+                      {activeTab === "posts" ? (
+                        <section
+                          id="history-panel-posts"
+                          aria-label="Historial de publicaciones"
+                          role="tabpanel"
+                          tabIndex={0}
+                        >
+                          <FeedItemList
+                            type={FEED_ITEM_TYPE.post}
+                            items={activePosts}
+                            emptyMessage="Todavía no guardaste publicaciones aquí."
+                            onOpenDiscussion={handleOpenDiscussionShortcut}
+                            onEditPost={handleEditPost}
+                          />
+                        </section>
+                      ) : null}
 
-                        <div className={styles.historyBody}>
-                          {activeTab === "posts" ? (
-                            <section
-                              id="history-panel-posts"
-                              aria-label="Historial de publicaciones"
-                              role="tabpanel"
-                              tabIndex={0}
-                            >
-                              <FeedItemList
-                                type={FEED_ITEM_TYPE.post}
-                                items={activePosts}
-                                emptyMessage="Todavía no guardaste publicaciones aquí."
-                                onOpenDiscussion={handleOpenDiscussionShortcut}
-                                onEditPost={handleEditPost}
-                              />
-                            </section>
-                          ) : null}
+                      {activeTab === "personas" ? (
+                        <section
+                          id="history-panel-personas"
+                          aria-label="Perfiles seguidos recientemente"
+                          role="tabpanel"
+                          tabIndex={0}
+                        >
+                          <HistoryPeoplePanel
+                            people={activePeople}
+                            onOpenProfile={handleOpenProfile}
+                          />
+                        </section>
+                      ) : null}
 
-                          {activeTab === "personas" ? (
-                            <section
-                              id="history-panel-personas"
-                              aria-label="Perfiles seguidos recientemente"
-                              role="tabpanel"
-                              tabIndex={0}
-                            >
-                              <HistoryPeoplePanel
-                                people={activePeople}
-                                onOpenProfile={handleOpenProfile}
-                              />
-                            </section>
-                          ) : null}
-
-                          {activeTab === "directo" ? (
-                            <section
-                              id="history-panel-directo"
-                              aria-label="Historial de directos"
-                              role="tabpanel"
-                              tabIndex={0}
-                            >
-                              <p className={styles.emptyState}>
-                                Los directos estarán disponibles próximamente en esta sección.
-                              </p>
-                            </section>
-                          ) : null}
-                        </div>
-                      </>
-                    )}
-                  </div>
-                </section>
+                      {activeTab === "directo" ? (
+                        <section
+                          id="history-panel-directo"
+                          aria-label="Historial de directos"
+                          role="tabpanel"
+                          tabIndex={0}
+                        >
+                          <p className={styles.emptyState}>
+                            Los directos estarán disponibles próximamente en esta sección.
+                          </p>
+                        </section>
+                      ) : null}
+                    </div>
+                  </>
+                )}
               </div>
+            </section>
+          }
+          aside={
+            <>
+              <AsideSearch className={styles.asideSearch} onSubmit={handleAsideSearchSubmit} />
+              <TrendPanel
+                title="Tendencias que sigues"
+                titleId="history-trends-title"
+                items={topExploreTrends}
+                onAction={() => handleNavigate("Explorar")}
+              />
 
-              <aside
-                ref={asideRef}
-                className={`${threeColumnStyles.threeColumnAside} ${styles.asideRail}`.trim()}
-                aria-label="Panel de contexto"
-              >
-                <div className={threeColumnStyles.threeColumnAsideInner} data-aside-inner>
-                  <AsideSearch className={styles.asideSearch} onSubmit={handleAsideSearchSubmit} />
-                  <TrendPanel
-                    title="Tendencias que sigues"
-                    titleId="history-trends-title"
-                    items={topExploreTrends}
-                    onAction={() => handleNavigate("Explorar")}
-                  />
-
-                  <FeaturedSourcesPanel
-                    title="Fuentes que te mantienen al día"
-                    titleId="history-featured-sources"
-                    items={historySources}
-                    headerActionLabel="Gestionar listas"
-                    headerActionIcon="fa-solid fa-list-check"
-                    onHeaderAction={() => handleNavigate("Listas")}
-                    onItemClick={handleOpenProfile}
-                  />
-                </div>
-              </aside>
-            </div>
-          </div>
-        </div>
+              <FeaturedSourcesPanel
+                title="Fuentes que te mantienen al día"
+                titleId="history-featured-sources"
+                items={historySources}
+                headerActionLabel="Gestionar listas"
+                headerActionIcon="fa-solid fa-list-check"
+                onHeaderAction={() => handleNavigate("Listas")}
+                onItemClick={handleOpenProfile}
+              />
+            </>
+          }
+          scrollContainerRef={contentRegionRef}
+          asideRef={asideRef}
+          pageClassName={styles.historyPage}
+          layoutClassName={styles.historyLayout}
+          contentClassName={styles.contentArea}
+          asideClassName={styles.asideRail}
+        />
       </PostProfileProvider>
     </SidebarActionsProvider>
   );
