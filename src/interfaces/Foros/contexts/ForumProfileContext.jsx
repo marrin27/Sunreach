@@ -1,19 +1,11 @@
-import { createCascadingActionContext } from "../../../shared/contexts/createCascadingActionContext";
+import { createProfileOpenContext } from "../../../shared/contexts/createProfileOpenContext";
 
 const {
-  ActionContext: ForumProfileContext,
-  ActionProvider: BaseForumProfileProvider,
-  useAction: useForumProfileAction,
-} = createCascadingActionContext();
+  ProfileOpenContext: ForumProfileContext,
+  ProfileOpenProvider: ForumProfileProvider,
+  useProfileOpenAction: useForumProfileAction,
+} = createProfileOpenContext();
 
-export function ForumProfileProvider({ onOpenProfile = null, children }) {
-  return (
-    <BaseForumProfileProvider action={onOpenProfile}>
-      {children}
-    </BaseForumProfileProvider>
-  );
-}
-
-export { useForumProfileAction };
+export { ForumProfileProvider, useForumProfileAction };
 
 export default ForumProfileContext;
