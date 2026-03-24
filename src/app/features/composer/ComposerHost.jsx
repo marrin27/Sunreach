@@ -2,7 +2,7 @@
  * @file Feature local de app para ComposerHost.
  */
 import NewsComposerModal from "../../../components/modals/NewsComposerModal";
-import { CURRENT_USER_PROFILE } from "../../../shared/repositories/currentUserRepository";
+import { CURRENT_USER } from "../../../interfaces/Home/feature-data";
 import { useComposerContext } from "./ComposerProvider";
 
 export default function ComposerHost() {
@@ -14,7 +14,7 @@ export default function ComposerHost() {
       onClose={closeComposer}
       onPublish={closeComposer}
       presetPost={composerState.presetPost}
-      currentUser={CURRENT_USER_PROFILE}
+      currentUser={CURRENT_USER}
       forumContext={composerState.forumContext}
       availableForums={composerState.availableForums}
     />

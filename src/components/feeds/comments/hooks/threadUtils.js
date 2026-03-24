@@ -1,9 +1,8 @@
 import { formatRelativeTime } from "../../../../shared/utils/date";
 import { getProfileByHandle } from "../../../../shared/repositories/profile/selectors";
-import {
-  CURRENT_USER_AVATAR_URL,
-  CURRENT_USER_INITIALS,
-} from "../../../../shared/repositories/currentUserRepository";
+
+export const CURRENT_USER_INITIALS = "TU";
+export const CURRENT_USER_AVATAR_URL = "";
 export const EMPTY_REPLIES = [];
 
 export function combineClassNames(...classes) {

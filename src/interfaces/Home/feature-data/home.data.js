@@ -1,6 +1,15 @@
+import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
 import { LISTS_FEATURED_SOURCES } from "../../../shared/repositories/listRepository";
-import { CURRENT_USER_PROFILE } from "../../../shared/repositories/currentUserRepository";
+import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
 
-export const CURRENT_USER = CURRENT_USER_PROFILE;
+const FALLBACK_CURRENT_USER = {
+  displayName: "Redacción 24/7",
+  handle: "@tu_redaccion",
+  initials: "TU",
+};
+
+export const CURRENT_USER =
+  getProfileByHandle(CURRENT_PROFILE_HANDLE, FALLBACK_CURRENT_USER) ??
+  FALLBACK_CURRENT_USER;
 
 export const HOME_SOURCES = LISTS_FEATURED_SOURCES;

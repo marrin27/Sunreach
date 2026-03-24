@@ -22,10 +22,10 @@ import { normalizeProfileHandle } from "../../../../shared/repositories/profile/
 import { useMediaPlayback } from "../../../../shared/contexts/MediaPlaybackContext";
 import { useFeedInteraction } from "../../../../shared/contexts/FeedInteractionContext";
 import useFeedRouteBridge from "../../../../shared/hooks/useFeedRouteBridge";
-import {
-  CURRENT_USER_AVATAR_URL,
-  CURRENT_USER_INITIALS,
-} from "../../../../shared/repositories/currentUserRepository";
+
+const CURRENT_USER_INITIALS = "TU";
+const CURRENT_USER_AVATAR_URL =
+  "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80";
 
 export function useFeedDetailController({
   resolvedPost,
