@@ -1,5 +1,3 @@
-import layoutStyles from "../../../shared/styles/AppLayout.module.css";
-import threeColumnStyles from "../../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./TrendDetail.module.css";
 import { NavigationSidebar } from "../../../components/menus/NavigationSidebar";
 import FeaturedSourcesPanel from "../../../components/aside/FeaturedSourcesPanel";
@@ -8,6 +6,7 @@ import { FEED_ITEM_TYPE, FeedItemList, NewsDetailPanel } from "../../../componen
 import IconButton from "../../../components/uiUtils/IconButton";
 import { SidebarActionsProvider } from "../../../shared/contexts/SidebarActionsContext";
 import { NewsProfileProvider } from "../../../shared/contexts/NewsProfileContext";
+import AppThreeColumnScreen from "../../../shared/layout/AppThreeColumnScreen";
 import useTrendDetailController, { conversationTabs } from "./TrendDetail.logic";
 
 /**
@@ -59,34 +58,16 @@ export default function TrendDetailPage({
     onRememberState,
   });
 
-  return (
-    <SidebarActionsProvider
-      value={{
-        onNavigate: handleNavigate,
-        onAddNews: handleAddNews,
-        onLogout: handleLogout,
-      }}
+  const mainContent = !selectedNews ? (
+    <section
+      className={styles.detailMain}
+      aria-label={
+        resolvedTrend
+          ? `Detalle ampliado de ${resolvedTrend.topic}`
+          : "Detalle de tendencia"
+      }
     >
-      <NewsProfileProvider onOpenProfile={handleProfileOpen}>
-        <div className={`${layoutStyles.page} ${styles.detailPage}`}>
-          <div className={`${layoutStyles.layout} ${styles.detailLayout}`}>
-            <NavigationSidebar className={layoutStyles.sidebarRail} />
-
-            <div
-              ref={contentRegionRef}
-              className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
-            >
-              <div className={threeColumnStyles.threeColumnMain}>
-                {!selectedNews ? (
-                  <section
-                    className={styles.detailMain}
-                    aria-label={
-                      resolvedTrend
-                        ? `Detalle ampliado de ${resolvedTrend.topic}`
-                        : "Detalle de tendencia"
-                    }
-                  >
-                    <div className={styles.scrollArea} ref={scrollAreaRef}>
+      <div className={styles.scrollArea} ref={scrollAreaRef}>
                       <header className={styles.detailHeader}>
                         <IconButton
                           className={styles.backButton}
@@ -143,52 +124,60 @@ export default function TrendDetailPage({
                           </div>
                         </section>
                       ) : null}
-                    </div>
-                  </section>
-                ) : (
-                  <NewsDetailPanel
-                    news={selectedNews}
-                    title="Noticia"
-                    onBack={handleCloseNewsDetail}
-                    backButtonAriaLabel="Volver a la conversación de la tendencia"
-                    showReplyButton={!isInlineComposerVisible}
-                    onReply={handleFocusInlineComposer}
-                    onEditNews={handleEditNews}
-                    contentComponentProps={{
-                      onOpenReply: handleFocusInlineComposer,
-                      inlineComposerRef,
-                      onComposerVisibilityChange: setInlineComposerVisible,
-                    }}
-                    visibilityRootRef={contentRegionRef}
-                    initialConversationMode={detailConversationMode}
-                    autoFocusComposer={detailConversationMode === "discursion"}
-                  />
-                )}
-              </div>
+      </div>
+    </section>
+  ) : (
+    <NewsDetailPanel
+      news={selectedNews}
+      title="Noticia"
+      onBack={handleCloseNewsDetail}
+      backButtonAriaLabel="Volver a la conversación de la tendencia"
+      showReplyButton={!isInlineComposerVisible}
+      onReply={handleFocusInlineComposer}
+      onEditNews={handleEditNews}
+      contentComponentProps={{
+        onOpenReply: handleFocusInlineComposer,
+        inlineComposerRef,
+        onComposerVisibilityChange: setInlineComposerVisible,
+      }}
+      visibilityRootRef={contentRegionRef}
+      initialConversationMode={detailConversationMode}
+      autoFocusComposer={detailConversationMode === "discursion"}
+    />
+  );
 
-              <aside
-                ref={asideRef}
-                className={`${threeColumnStyles.threeColumnAside} ${styles.rightRail}`.trim()}
-                aria-label="foro"
-              >
-                <div
-                  className={threeColumnStyles.threeColumnAsideInner}
-                  data-aside-inner
-                >
-                  <FeaturedSourcesPanel
-                    title="Fuentes destacadas"
-                    titleId="trend-detail-featured-sources-title"
-                    items={featuredVoices}
-                    headerActionLabel="Ver todas las recomendaciones"
-                    onItemClick={(item) => {
-                      handleProfileOpen(item);
-                    }}
-                  />
-                </div>
-              </aside>
-            </div>
-          </div>
-        </div>
+  const asideContent = (
+    <FeaturedSourcesPanel
+      title="Fuentes destacadas"
+      titleId="trend-detail-featured-sources-title"
+      items={featuredVoices}
+      headerActionLabel="Ver todas las recomendaciones"
+      onItemClick={(item) => {
+        handleProfileOpen(item);
+      }}
+    />
+  );
+
+  return (
+    <SidebarActionsProvider
+      value={{
+        onNavigate: handleNavigate,
+        onAddNews: handleAddNews,
+        onLogout: handleLogout,
+      }}
+    >
+      <NewsProfileProvider onOpenProfile={handleProfileOpen}>
+        <AppThreeColumnScreen
+          sidebar={<NavigationSidebar />}
+          main={mainContent}
+          aside={asideContent}
+          scrollContainerRef={contentRegionRef}
+          asideRef={asideRef}
+          pageClassName={styles.detailPage}
+          layoutClassName={styles.detailLayout}
+          contentClassName={styles.contentArea}
+          asideClassName={styles.rightRail}
+        />
       </NewsProfileProvider>
     </SidebarActionsProvider>
   );

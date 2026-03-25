@@ -1,4 +1,4 @@
-export const EXPLORE_VOICE_PROFILES = {
+export const exploreVoiceProfiles = {
   "marina-sola": {
     "name": "Marina Solà",
     "role": "Corresponsal en Diario Horizonte",
