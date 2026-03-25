@@ -1,4 +1,4 @@
-export const EXPLORE_TIMELINES = {
+export const exploreTimelines = {
   "para-ti": {
     "entries": [
       {
