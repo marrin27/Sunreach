@@ -3,17 +3,17 @@ import { useMemo } from "react";
 import { getExploreParaTiTopTrends } from "../../../shared/repositories/exploreRepository";
 import {
   NOTIFICATION_ITEMS,
-  NOTIFICATION_POSTS,
+  NOTIFICATION_NEWS,
   NOTIFICATION_SOURCES,
 } from "../../../shared/repositories/notificationRepository";
 import {
   buildNotifications,
-  buildPostsById,
+  buildNewsById,
   filterNotificationsByTab,
 } from "../notificationsController";
 
 export default function useNotificationsDerivedData({ activeTab }) {
-  const postsById = useMemo(() => buildPostsById(NOTIFICATION_POSTS), []);
+  const newsById = useMemo(() => buildNewsById(NOTIFICATION_NEWS), []);
   const timeReference = useMemo(() => Date.now(), []);
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
 
@@ -28,7 +28,7 @@ export default function useNotificationsDerivedData({ activeTab }) {
   );
 
   return {
-    postsById,
+    newsById,
     filteredNotifications,
     topExploreTrends,
     notificationSources: NOTIFICATION_SOURCES,

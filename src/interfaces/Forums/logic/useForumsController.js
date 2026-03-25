@@ -22,7 +22,7 @@ import { normalizeForosTab, normalizeForumDetailTab } from "./forumsLogic.helper
 import useForumsDerivedData from "./useForumsDerivedData";
 import useForumEditorController from "./useForumEditorController";
 import useForumsForumActions from "./useForumsForumActions";
-import useForumsPostActions from "./useForumsPostActions";
+import useForumsNewsActions from "./useForumsNewsActions";
 import {
   buildForosTabPath,
   buildForumPath,
@@ -41,7 +41,6 @@ export function useForumsController({
   initialActiveForumId = null,
   initialSelectedOpinionId = null,
   initialSelectedNewsId = null,
-  initialSelectedPostId = null,
   initialActiveForumTab = "opiniones",
 }) {
   const navigate = useNavigate();
@@ -56,7 +55,6 @@ export function useForumsController({
     initialActiveForumId,
     initialSelectedOpinionId,
     initialSelectedNewsId,
-    initialSelectedPostId,
     initialActiveForumTab,
     onRememberState,
   });
@@ -66,7 +64,6 @@ export function useForumsController({
   const resolvedInitialActiveForumId = scopedInitials.initialActiveForumId;
   const resolvedInitialSelectedOpinionId = scopedInitials.initialSelectedOpinionId;
   const resolvedInitialSelectedNewsId = scopedInitials.initialSelectedNewsId;
-  const resolvedInitialSelectedPostId = scopedInitials.initialSelectedPostId;
   const resolvedInitialActiveForumTab = normalizeForumDetailTab(scopedInitials.initialActiveForumTab);
   const resolvedRememberState = scopedInitials.onRememberState;
 
@@ -85,14 +82,12 @@ export function useForumsController({
   } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedOpinionId });
 
   const {
-    selectedId: selectedPostId,
-    setSelectedId: setSelectedPostId,
-    detailConversationMode: postDetailConversationMode,
-    openDetail: openPostDetail,
-    closeDetail: closePostDetail,
-  } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedPostId });
-
-  const [selectedNewsId, setSelectedNewsId] = useState(resolvedInitialSelectedNewsId);
+    selectedId: selectedNewsId,
+    setSelectedId: setSelectedNewsId,
+    detailConversationMode: newsDetailConversationMode,
+    openDetail: openNewsDetail,
+    closeDetail: closeNewsDetail,
+  } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedNewsId });
   const [activeTab, setActiveTab] = useState(normalizeForosTab(resolvedInitialActiveTab));
 
   const hydratedRouteRef = useRef(null);
@@ -104,15 +99,13 @@ export function useForumsController({
 
     hydratedRouteRef.current = routeIdentity;
     setSelectedOpinionId(resolvedInitialSelectedOpinionId ?? null);
-    setSelectedPostId(resolvedInitialSelectedPostId ?? null);
     setSelectedNewsId(resolvedInitialSelectedNewsId ?? null);
   }, [
-    resolvedInitialSelectedNewsId,
     resolvedInitialSelectedOpinionId,
-    resolvedInitialSelectedPostId,
+    resolvedInitialSelectedNewsId,
     routeIdentity,
     setSelectedOpinionId,
-    setSelectedPostId,
+    setSelectedNewsId,
   ]);
 
   useEffect(() => {
@@ -156,7 +149,7 @@ export function useForumsController({
   const { rememberState: rememberForosStateHook, didRememberRef } = useScrollRestore({
     scrollContainerRef,
     initialScrollTop: resolvedInitialScrollTop,
-    isDetailOpen: !!selectedPostId || !!selectedOpinionId || !!selectedNewsId,
+    isDetailOpen: !!selectedNewsId || !!selectedOpinionId,
   });
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
@@ -165,8 +158,8 @@ export function useForumsController({
     forosHomeForums,
     activeForumFeed,
     feedForumItems,
-    homeFeedPosts,
-    selectedHomePost,
+    homeFeedNews,
+    selectedHomeNews,
     suggestedForums,
     searchedForums,
     activeForum,
@@ -182,7 +175,7 @@ export function useForumsController({
     activeTopicFilter,
     activeTab,
     submittedSearchQuery,
-    selectedPostId,
+    selectedNewsId,
     activeForumId,
   });
 
@@ -211,9 +204,8 @@ export function useForumsController({
       activeTab,
       activeForumId,
       activeForumTab: resolvedInitialActiveForumTab,
-      selectedPostId,
-      selectedOpinionId,
       selectedNewsId,
+      selectedOpinionId,
     }),
   });
 
@@ -360,16 +352,16 @@ export function useForumsController({
   const {
     handleSelectOpinion,
     handleCloseOpinionDetail,
-    handleCloseHomeFeedPostDetail,
+    handleCloseHomeFeedNewsDetail,
     handleSelectNews,
     handleCloseNewsDetail,
-  } = useForumsPostActions({
+  } = useForumsNewsActions({
     activeForum,
     activeTab,
     closeOpinionDetail,
-    closePostDetail,
+    closeNewsDetail,
     openOpinionDetail,
-    openPostDetail,
+    openNewsDetail,
     registerInteractionHandlers,
     rememberForosState,
     setSelectedNewsId,
@@ -470,12 +462,12 @@ export function useForumsController({
       forosHomeForums,
       suggestedForums,
       searchedForums,
-      homeFeedPosts,
-      selectedHomePost,
-      postDetailConversationMode,
+      homeFeedNews,
+      selectedHomeNews,
+      newsDetailConversationMode,
       forumDetailContextValue,
       handleOpenForumDetail,
-      handleCloseHomeFeedPostDetail,
+      handleCloseHomeFeedNewsDetail,
       handleOpenCreateForumModal,
     },
     editorState: forumEditorState,

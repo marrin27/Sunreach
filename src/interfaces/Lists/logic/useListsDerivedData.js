@@ -4,13 +4,13 @@ import { getExploreParaTiTopTrends } from "../../../shared/repositories/exploreR
 import { LISTS_FEATURED_SOURCES } from "../../../shared/repositories/listRepository";
 import { buildListsIndex } from "../lists.helpers";
 
-export default function useListsDerivedData({ lists, activeListId, selectedPostId, listSearchValue }) {
+export default function useListsDerivedData({ lists, activeListId, selectedNewsId, listSearchValue }) {
   const listsById = useMemo(() => buildListsIndex(lists), [lists]);
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const featuredSources = useMemo(() => LISTS_FEATURED_SOURCES, []);
 
   const activeList = activeListId ? listsById.get(activeListId) : null;
-  const selectedPost = activeList?.posts?.find((post) => post.id === selectedPostId) ?? null;
+  const selectedNews = activeList?.news?.find((news) => news.id === selectedNewsId) ?? null;
 
   const filteredLists = useMemo(() => {
     const normalizedQuery = listSearchValue.trim().toLowerCase();
@@ -27,7 +27,7 @@ export default function useListsDerivedData({ lists, activeListId, selectedPostI
     topExploreTrends,
     featuredSources,
     activeList,
-    selectedPost,
+    selectedNews,
     filteredLists,
   };
 }

@@ -3,11 +3,11 @@ import { buildListMetaLabel } from "./listActions.helpers";
 
 export function buildListsIndex(lists = []) {
   return lists.reduce((map, list) => {
-    const limitedPosts = Array.isArray(list.posts)
-      ? list.posts.slice(0, LIMITS.listPostsMaxCount)
+    const limitedNews = Array.isArray(list.news)
+      ? list.news.slice(0, LIMITS.listNewsMaxCount)
       : [];
 
-    map.set(list.id, { ...list, posts: limitedPosts });
+    map.set(list.id, { ...list, news: limitedNews });
     return map;
   }, new Map());
 }
@@ -17,14 +17,14 @@ export function formatListMeta(list) {
 }
 
 export function buildListPreviewModel(list) {
-  const previewPost = list.posts?.[0] ?? null;
-  const previewText = previewPost?.text ?? "";
+  const previewNews = list.news?.[0] ?? null;
+  const previewText = previewNews?.text ?? "";
 
   return {
-    previewPost,
+    previewNews,
     previewLineClamp: Math.min(14, Math.max(3, Math.ceil(previewText.length / 70))),
     canShowMediaPreview: Boolean(
-      (previewPost?.media || previewPost?.video || previewPost?.links?.length) &&
+      (previewNews?.media || previewNews?.video || previewNews?.links?.length) &&
         previewText.length < 650
     ),
     metaLabel: formatListMeta(list),

@@ -29,7 +29,7 @@ export function useForumDetailController({
   onTabRouteChange,
 }) {
   const [activeTab, setActiveTab] = useState(initialActiveTab);
-  const [selectedNewsPostId, setSelectedNewsPostId] = useState(null);
+  const [selectedNewsNewsId, setSelectedNewsNewsId] = useState(null);
   const [selectedOpinionItemId, setSelectedOpinionItemId] = useState(null);
   const [selectedCommunicationItemId, setSelectedCommunicationItemId] = useState(null);
   const [notificationsEnabled, setNotificationsEnabled] = useState(false);
@@ -84,14 +84,14 @@ export function useForumDetailController({
     [newsItems, selectedNewsId]
   );
 
-  const newsPosts = useMemo(
-    () => newsItems.flatMap((item) => item.posts ?? []),
+  const newsNews = useMemo(
+    () => newsItems.flatMap((item) => item.news ?? []),
     [newsItems]
   );
 
-  const selectedNewsPost = useMemo(
-    () => selectedNews?.posts?.find((entry) => entry.id === selectedNewsPostId) ?? null,
-    [selectedNews, selectedNewsPostId]
+  const selectedNewsNews = useMemo(
+    () => selectedNews?.news?.find((entry) => entry.id === selectedNewsNewsId) ?? null,
+    [selectedNews, selectedNewsNewsId]
   );
 
   const isCurrentUserMember = useMemo(() => {
@@ -313,7 +313,7 @@ export function useForumDetailController({
   }, [activeTab, onCloseNewsDetail, selectedNewsId]);
 
   useEffect(() => {
-    setSelectedNewsPostId(null);
+    setSelectedNewsNewsId(null);
   }, [selectedNewsId]);
 
   useEffect(() => {
@@ -324,10 +324,10 @@ export function useForumDetailController({
       selectedNewsId,
       selectedOpinionItemId,
       selectedCommunicationItemId,
-      selectedNewsPostId,
+      selectedNewsNewsId,
       hasSelectedOpinion: Boolean(selectedOpinion),
       hasSelectedNews: Boolean(selectedNews),
-      hasSelectedNewsPost: Boolean(selectedNewsPost),
+      hasSelectedNewsNews: Boolean(selectedNewsNews),
     });
   }, [
     activeTab,
@@ -335,9 +335,9 @@ export function useForumDetailController({
     selectedCommunicationItemId,
     selectedNews,
     selectedNewsId,
-    selectedNewsPost,
-    newsPosts,
-    selectedNewsPostId,
+    selectedNewsNews,
+    newsNews,
+    selectedNewsNewsId,
     selectedOpinion,
     selectedOpinionId,
     selectedOpinionItemId,
@@ -346,8 +346,8 @@ export function useForumDetailController({
   return {
     activeTab,
     handleTabChange,
-    selectedNewsPostId,
-    setSelectedNewsPostId,
+    selectedNewsNewsId,
+    setSelectedNewsNewsId,
     selectedOpinionItemId,
     setSelectedOpinionItemId,
     selectedCommunicationItemId,
@@ -358,8 +358,8 @@ export function useForumDetailController({
     selectedCommunicationItem,
     selectedOpinion,
     selectedNews,
-    selectedNewsPost,
-    newsPosts,
+    selectedNewsNews,
+    newsNews,
     isCurrentUserMember,
     currentMemberRole,
     canModerateForum,

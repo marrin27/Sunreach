@@ -3,14 +3,14 @@ import path from "path";
 
 describe("Foros feed navigation ownership", () => {
   const controllerPath = path.resolve(__dirname, "../useForumsController.js");
-  const postActionsPath = path.resolve(__dirname, "../useForumsPostActions.js");
+  const newsActionsPath = path.resolve(__dirname, "../useForumsNewsActions.js");
 
   it("does not navigate directly to feed detail routes from Foros logic", () => {
     const controllerSource = fs.readFileSync(controllerPath, "utf8");
-    const postActionsSource = fs.readFileSync(postActionsPath, "utf8");
-    const source = `${controllerSource}\n${postActionsSource}`;
+    const newsActionsSource = fs.readFileSync(newsActionsPath, "utf8");
+    const source = `${controllerSource}\n${newsActionsSource}`;
 
-    expect(source).not.toMatch(/navigate\(buildPostPath\(/);
+    expect(source).not.toMatch(/navigate\(buildNewsPath\(/);
     expect(source).not.toMatch(/navigate\(buildOpinionPath\(/);
     expect(source).not.toMatch(/navigate\(buildNewsPath\(/);
   });

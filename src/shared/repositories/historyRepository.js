@@ -1,6 +1,6 @@
 import {
   HISTORY_PEOPLE_DATASET,
-  HISTORY_POSTS_DATASET,
+  HISTORY_NEWS_DATASET,
   HISTORY_SOURCES_DATASET,
   HISTORY_TABS,
 } from "../domain/history";
@@ -21,11 +21,11 @@ function hydrateHistoryComment(comment) {
   };
 }
 
-function hydrateHistoryPost(post) {
+function hydrateHistoryNews(news) {
   return {
-    ...post,
-    ...hydrateProfileEntry(post),
-    comments: Array.isArray(post.comments) ? post.comments.map(hydrateHistoryComment) : [],
+    ...news,
+    ...hydrateProfileEntry(news),
+    comments: Array.isArray(news.comments) ? news.comments.map(hydrateHistoryComment) : [],
   };
 }
 
@@ -33,8 +33,8 @@ export function getHistoryTabs() {
   return HISTORY_TABS;
 }
 
-export function getHistoryPosts() {
-  return HISTORY_POSTS_DATASET.map(hydrateHistoryPost);
+export function getHistoryNews() {
+  return HISTORY_NEWS_DATASET.map(hydrateHistoryNews);
 }
 
 export function getHistoryPeople() {
@@ -46,6 +46,6 @@ export function getHistorySources() {
 }
 
 export const HISTORY_TABS_DATA = getHistoryTabs();
-export const HISTORY_POSTS = getHistoryPosts();
+export const HISTORY_NEWS = getHistoryNews();
 export const HISTORY_PEOPLE = getHistoryPeople();
 export const HISTORY_SOURCES = getHistorySources();

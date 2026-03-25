@@ -28,12 +28,12 @@ const CURRENT_USER_AVATAR_URL =
   "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80";
 
 export function useFeedDetailController({
-  resolvedPost,
+  resolvedNews,
   panelProps,
   onMediaSelect,
   onCreateComment,
-  onPostUpdate,
-  onEditPost,
+  onNewsUpdate,
+  onEditNews,
   visibilityRootRef,
 }) {
   const {
@@ -54,7 +54,7 @@ export function useFeedDetailController({
   const replyTargetSelectHandlerRef = useRef(null);
   const restoredScrollKeysRef = useRef(new Set());
 
-  const [currentPost, setCurrentPost] = useState(resolvedPost ?? null);
+  const [currentNews, setCurrentNews] = useState(resolvedNews ?? null);
   const [inlineCommentValue, setInlineCommentValue] = useState("");
   const [isSubmittingInlineComment, setIsSubmittingInlineComment] = useState(false);
   const [conversationMode, setConversationMode] = useState(initialConversationMode);
@@ -76,7 +76,7 @@ export function useFeedDetailController({
     showComments: false,
   });
 
-  const { getPostPlaybackState, updateMediaPlaybackState: updatePostMediaPlaybackState } =
+  const { getNewsPlaybackState, updateMediaPlaybackState: updateNewsMediaPlaybackState } =
     useMediaPlayback();
   const { closeFeedMedia } = useFeedInteraction();
 
@@ -85,7 +85,7 @@ export function useFeedDetailController({
   }, []);
 
   const commentDetails = useFeedDetailComments({
-    currentPost,
+    currentNews,
     localReplies,
     resolvedAllowDiscussion,
     conversationMode,
@@ -113,18 +113,18 @@ export function useFeedDetailController({
       onDockedChange: setIsThreadNoticeDocked,
     });
 
-  const scrollKey = `post-detail-scroll:${currentPost?.id ?? "unknown"}`;
+  const scrollKey = `news-detail-scroll:${currentNews?.id ?? "unknown"}`;
   const isDiscussionMode = resolvedAllowDiscussion && conversationMode === "discursion";
 
   const { visibilityRootEl, visibilityRootMargin } = useFeedDetailVisibilityRoot({
-    postId: currentPost?.id,
+    newsId: currentNews?.id,
     visibilityRootRef,
     scrollRef,
     containerRef,
   });
 
   const mediaRouteBridge = useFeedRouteBridge({
-    selectedPostId: currentPost?.id ?? resolvedPost?.id ?? null,
+    selectedNewsId: currentNews?.id ?? resolvedNews?.id ?? null,
     selectedEntityType: panelProps?.entityType ?? "news",
     scrollContainerRef: scrollRef,
     fallbackDetailPath: null,
@@ -134,9 +134,9 @@ export function useFeedDetailController({
   const effectiveRouteMediaId = mediaRouteBridge.routeMediaId ?? null;
 
   const normalizedCurrentHandle = normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
-  const normalizedPostHandle = normalizeProfileHandle(currentPost?.handle, currentPost?.id);
-  const isCurrentUserPost = normalizedPostHandle && normalizedPostHandle === normalizedCurrentHandle;
-  const shouldShowEditShortcut = isCurrentUserPost && typeof onEditPost === "function";
+  const normalizedNewsHandle = normalizeProfileHandle(currentNews?.handle, currentNews?.id);
+  const isCurrentUserNews = normalizedNewsHandle && normalizedNewsHandle === normalizedCurrentHandle;
+  const shouldShowEditShortcut = isCurrentUserNews && typeof onEditNews === "function";
 
   const focusInlineComposer = useCallback(() => {
     if (!inlineComposerRef?.current) return;
@@ -174,7 +174,7 @@ export function useFeedDetailController({
     );
     observer.observe(targetEl);
     return () => observer.disconnect();
-  }, [currentPost?.id, visibilityRootRef]);
+  }, [currentNews?.id, visibilityRootRef]);
 
     useEffect(() => {
     const el = scrollRef.current;
@@ -214,8 +214,8 @@ export function useFeedDetailController({
     if (!node) return;
     const updateHeaderBounds = () => {
       const rect = node.getBoundingClientRect();
-      node.style.setProperty("--post-detail-header-left", `${rect.left}px`);
-      node.style.setProperty("--post-detail-header-width", `${rect.width}px`);
+      node.style.setProperty("--news-detail-header-left", `${rect.left}px`);
+      node.style.setProperty("--news-detail-header-width", `${rect.width}px`);
     };
     updateHeaderBounds();
     window.addEventListener("resize", updateHeaderBounds);
@@ -224,7 +224,7 @@ export function useFeedDetailController({
 
   useEffect(() => {
     const nextMode = initialConversationMode === "discursion" ? "discursion" : "comentarios";
-    setCurrentPost(resolvedPost ?? null);
+    setCurrentNews(resolvedNews ?? null);
     setInlineCommentValue("");
     setConversationMode(nextMode);
     setIsSubmittingInlineComment(false);
@@ -247,7 +247,7 @@ export function useFeedDetailController({
     handleCommentOrderChange,
     initialConversationMode,
     initialSelectedCommentId,
-    resolvedPost,
+    resolvedNews,
     setSelectedCommentId,
   ]);
 
@@ -299,10 +299,10 @@ export function useFeedDetailController({
 
   const handleBackClick = useCallback(() => {
     persistScrollPosition();
-    if (typeof onBack === "function") return onBack(currentPost);
+    if (typeof onBack === "function") return onBack(currentNews);
     if (window.history.length > 1) return window.history.back();
     window.location.assign("/");
-  }, [currentPost, onBack, persistScrollPosition]);
+  }, [currentNews, onBack, persistScrollPosition]);
 
   const handleConversationModeToggle = useCallback(() => {
     if (!resolvedAllowDiscussion) return;
@@ -348,12 +348,12 @@ export function useFeedDetailController({
     }));
   }, []);
 
-  const handleInlineCommentSubmit = useCallback(async (event, sourcePost) => {
+  const handleInlineCommentSubmit = useCallback(async (event, sourceNews) => {
     event?.preventDefault?.();
-    const basePost = sourcePost ?? currentPost;
-    const targetPostId = basePost?.id;
+    const baseNews = sourceNews ?? currentNews;
+    const targetNewsId = baseNews?.id;
     const trimmedValue = (inlineCommentValue ?? "").trim();
-    if (!targetPostId || !trimmedValue) return;
+    if (!targetNewsId || !trimmedValue) return;
 
     const nextMode = resolvedAllowDiscussion ? conversationMode : "comentarios";
     const isDiscussion = resolvedAllowDiscussion && nextMode === "discursion";
@@ -373,7 +373,7 @@ export function useFeedDetailController({
     try {
       let newComment = null;
       if (typeof onCreateComment === "function") {
-        newComment = await onCreateComment(targetPostId, {
+        newComment = await onCreateComment(targetNewsId, {
           text: trimmedValue,
           mode: nextMode,
           intent: isDiscussion ? intentPayload : undefined,
@@ -391,15 +391,15 @@ export function useFeedDetailController({
           replies: [],
         };
       }
-      const updatedPost = {
-        ...basePost,
-        comments: [...(basePost.comments ?? []), newComment],
-        stats: basePost.stats
-          ? { ...basePost.stats, replies: (basePost.stats.replies ?? 0) + 1 }
-          : basePost.stats,
+      const updatedNews = {
+        ...baseNews,
+        comments: [...(baseNews.comments ?? []), newComment],
+        stats: baseNews.stats
+          ? { ...baseNews.stats, replies: (baseNews.stats.replies ?? 0) + 1 }
+          : baseNews.stats,
       };
-      setCurrentPost(updatedPost);
-      onPostUpdate?.(updatedPost);
+      setCurrentNews(updatedNews);
+      onNewsUpdate?.(updatedNews);
       setInlineCommentValue("");
       setDiscussionAttachments({ media: [], links: [] });
       setDiscussionError(false);
@@ -407,7 +407,7 @@ export function useFeedDetailController({
     } finally {
       setIsSubmittingInlineComment(false);
     }
-  }, [conversationMode, currentPost, discussionAttachments, discussionIntent, inlineCommentValue, onCreateComment, onPostUpdate, resolvedAllowDiscussion]);
+  }, [conversationMode, currentNews, discussionAttachments, discussionIntent, inlineCommentValue, onCreateComment, onNewsUpdate, resolvedAllowDiscussion]);
 
   const handleDiscussionFilesSelected = useCallback(async (event) => {
     const files = Array.from(event?.target?.files ?? []);
@@ -483,13 +483,13 @@ export function useFeedDetailController({
     isSubmittingInlineComment || !inlineCommentValue.trim() || (isDiscussionMode && !hasDiscussionEvidence);
 
   const buildDetailInlineMediaItems = useCallback((entry, entryIndex = 0) => buildInlineMediaItems(entry, entryIndex), []);
-  const buildDetailAggregatedViewerMediaItems = useCallback((targetPost) => buildAggregatedViewerMediaItems(targetPost), []);
+  const buildDetailAggregatedViewerMediaItems = useCallback((targetNews) => buildAggregatedViewerMediaItems(targetNews), []);
 
-  const postPages = useMemo(() => {
-    if (Array.isArray(currentPost?.pages)) return currentPost.pages;
-    if (Array.isArray(resolvedPost?.pages)) return resolvedPost.pages;
+  const newsPages = useMemo(() => {
+    if (Array.isArray(currentNews?.pages)) return currentNews.pages;
+    if (Array.isArray(resolvedNews?.pages)) return resolvedNews.pages;
     return [];
-  }, [currentPost?.pages, resolvedPost?.pages]);
+  }, [currentNews?.pages, resolvedNews?.pages]);
 
   const handleInlineMediaSelect = useCallback((payload = {}) => {
     setInlineViewerState((previous) => {
@@ -511,12 +511,12 @@ export function useFeedDetailController({
     });
   }, [mediaRouteBridge]);
 
-  const handleInlineMediaClick = useCallback((targetPost, entryIndex, payload = {}) => {
+  const handleInlineMediaClick = useCallback((targetNews, entryIndex, payload = {}) => {
     if (typeof onMediaSelect === "function") return onMediaSelect(payload);
-    const viewerSourcePost = currentPost ?? resolvedPost ?? targetPost;
-    const viewerMediaItems = buildDetailAggregatedViewerMediaItems(viewerSourcePost);
+    const viewerSourceNews = currentNews ?? resolvedNews ?? targetNews;
+    const viewerMediaItems = buildDetailAggregatedViewerMediaItems(viewerSourceNews);
     if (!viewerMediaItems.length) return;
-    const entryMediaItems = buildDetailInlineMediaItems(targetPost, entryIndex);
+    const entryMediaItems = buildDetailInlineMediaItems(targetNews, entryIndex);
     const nextIndex = resolveViewerMediaIndex({ viewerMediaItems, payload, entryMediaItems });
     const selectedMediaItem = viewerMediaItems[nextIndex] ?? null;
     if (selectedMediaItem?.id) {
@@ -526,10 +526,10 @@ export function useFeedDetailController({
       isOpen: true,
       mediaItems: viewerMediaItems,
       activeIndex: nextIndex,
-      item: viewerSourcePost ?? null,
+      item: viewerSourceNews ?? null,
       showComments: false,
     }));
-  }, [buildDetailAggregatedViewerMediaItems, buildDetailInlineMediaItems, currentPost, mediaRouteBridge, onMediaSelect, resolvedPost]);
+  }, [buildDetailAggregatedViewerMediaItems, buildDetailInlineMediaItems, currentNews, mediaRouteBridge, onMediaSelect, resolvedNews]);
 
   const handleInlineViewerClose = useCallback(() => {
     mediaRouteBridge.handleMediaViewerRouteClose();
@@ -561,10 +561,10 @@ export function useFeedDetailController({
   }, [mediaRouteBridge]);
 
   const updateInlineViewerMediaPlaybackState = useCallback((mediaId, payload = {}) => {
-    const postId = currentPost?.id ?? resolvedPost?.id;
-    if (!mediaId || !postId) return;
-    updatePostMediaPlaybackState(postId, mediaId, payload);
-  }, [currentPost?.id, resolvedPost?.id, updatePostMediaPlaybackState]);
+    const newsId = currentNews?.id ?? resolvedNews?.id;
+    if (!mediaId || !newsId) return;
+    updateNewsMediaPlaybackState(newsId, mediaId, payload);
+  }, [currentNews?.id, resolvedNews?.id, updateNewsMediaPlaybackState]);
 
   useFeedDetailActiveMediaAutoScroll({
     activeMediaKey: panelProps?.activeMediaKey,
@@ -575,8 +575,8 @@ export function useFeedDetailController({
 
   useFeedDetailAutoScrollToComment({
     selectedCommentId: commentDetails.selectedCommentId,
-    currentPostId: currentPost?.id,
-    resolvedPostId: resolvedPost?.id,
+    currentNewsId: currentNews?.id,
+    resolvedNewsId: resolvedNews?.id,
     scrollRef,
   });
 
@@ -590,8 +590,8 @@ export function useFeedDetailController({
       return;
     }
 
-    const viewerSourcePost = currentPost ?? resolvedPost;
-    const viewerMediaItems = buildDetailAggregatedViewerMediaItems(viewerSourcePost);
+    const viewerSourceNews = currentNews ?? resolvedNews;
+    const viewerMediaItems = buildDetailAggregatedViewerMediaItems(viewerSourceNews);
     if (!viewerMediaItems.length) return;
 
     const matchedIndex = viewerMediaItems.findIndex((item) => item.id === effectiveRouteMediaId);
@@ -605,7 +605,7 @@ export function useFeedDetailController({
         previous.isOpen &&
         hasSameItems &&
         previous.activeIndex === matchedIndex &&
-        previous.item?.id === (viewerSourcePost?.id ?? null)
+        previous.item?.id === (viewerSourceNews?.id ?? null)
       ) {
         return previous;
       }
@@ -614,23 +614,23 @@ export function useFeedDetailController({
         isOpen: true,
         mediaItems: viewerMediaItems,
         activeIndex: matchedIndex,
-        item: viewerSourcePost ?? null,
+        item: viewerSourceNews ?? null,
         showComments: previous.showComments ?? false,
       };
     });
-  }, [buildDetailAggregatedViewerMediaItems, currentPost, disableInlineMediaViewer, effectiveRouteMediaId, resolvedPost]);
+  }, [buildDetailAggregatedViewerMediaItems, currentNews, disableInlineMediaViewer, effectiveRouteMediaId, resolvedNews]);
 
-  const mediaPlaybackState = getPostPlaybackState(currentPost?.id ?? resolvedPost?.id);
+  const mediaPlaybackState = getNewsPlaybackState(currentNews?.id ?? resolvedNews?.id);
 
   const discussionShortcutProps = shouldShowEditShortcut
-    ? { showEditShortcut: true, onEditPost }
+    ? { showEditShortcut: true, onEditNews }
     : resolvedAllowDiscussion
       ? { showDiscussionShortcut: true, onOpenDiscussion: handleOpenReplyModal }
       : {};
 
   return {
     state: {
-      currentPost,
+      currentNews,
       inlineCommentValue,
       isSubmittingInlineComment,
       conversationMode,
@@ -697,7 +697,7 @@ export function useFeedDetailController({
       selectedComment: commentDetails.selectedComment,
       selectedReplies: commentDetails.selectedReplies,
       commentThreadContextValue: commentDetails.commentThreadContextValue,
-      postPages,
+      newsPages,
       discussionShortcutProps,
       buildDetailInlineMediaItems,
     },

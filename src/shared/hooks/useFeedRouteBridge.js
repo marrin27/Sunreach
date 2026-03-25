@@ -14,8 +14,8 @@ import { normalizeDetailOrigin, resolveFeedReturnPath } from "../navigation/feed
 function logFeedDebug() {}
 
 export default function useFeedRouteBridge({
-  selectedPostId,
-  selectedEntityType = "post",
+  selectedNewsId,
+  selectedEntityType = "news",
   scrollContainerRef,
   latestScrollTopRef,
   fallbackDetailPath,
@@ -27,7 +27,7 @@ export default function useFeedRouteBridge({
   const returnPathRef = useRef(null);
   const returnScrollTopRef = useRef(0);
   const returnEntityIdRef = useRef(null);
-  const returnPostIdRef = useRef(null);
+  const returnNewsIdRef = useRef(null);
 
   const currentPath = `${location.pathname}${location.search ?? ""}`;
   const routeReturnTo = typeof location.state?.returnTo === "string" ? location.state.returnTo : null;
@@ -50,22 +50,22 @@ export default function useFeedRouteBridge({
   const activeRouteEntityType = currentParsedDetailRoute?.type ?? selectedEntityType;
 
   const routeMediaId = useMemo(() => {
-    if (!selectedPostId) return null;
+    if (!selectedNewsId) return null;
     const detailRoute = currentParsedDetailRoute;
     if (!detailRoute?.type) return null;
 
     const routeEntityId =
-      detailRoute?.params?.postId ?? detailRoute?.params?.opinionId ?? detailRoute?.params?.newsId ?? null;
+      detailRoute?.params?.newsId ?? detailRoute?.params?.opinionId ?? detailRoute?.params?.newsId ?? null;
 
-    if (String(routeEntityId) !== String(selectedPostId)) return null;
+    if (String(routeEntityId) !== String(selectedNewsId)) return null;
     return detailRoute?.params?.mediaId ?? null;
-  }, [currentParsedDetailRoute, selectedPostId]);
+  }, [currentParsedDetailRoute, selectedNewsId]);
 
   const captureRouteBeforeMediaOpen = useCallback(() => {
     logFeedDebug("captureRouteBeforeMediaOpen:start", {
       isCurrentPathMediaViewerRoute,
       currentPath,
-      selectedPostId,
+      selectedNewsId,
       routeReturnTo,
       nonMediaReturnTo,
     });
@@ -76,7 +76,7 @@ export default function useFeedRouteBridge({
         if (preservedPath) {
           returnPathRef.current = preservedPath;
           returnEntityIdRef.current = getFeedRouteEntityId(preservedPath);
-          returnPostIdRef.current = selectedPostId;
+          returnNewsIdRef.current = selectedNewsId;
           returnScrollTopRef.current =
             scrollContainerRef?.current?.scrollTop ?? latestScrollTopRef?.current ?? 0;
         }
@@ -86,14 +86,14 @@ export default function useFeedRouteBridge({
 
     returnPathRef.current = currentPath;
     returnEntityIdRef.current = getFeedRouteEntityId(currentPath);
-    returnPostIdRef.current = selectedPostId;
+    returnNewsIdRef.current = selectedNewsId;
     returnScrollTopRef.current =
       scrollContainerRef?.current?.scrollTop ?? latestScrollTopRef?.current ?? 0;
 
     logFeedDebug("captureRouteBeforeMediaOpen:captured", {
       returnPath: returnPathRef.current,
       returnEntityId: returnEntityIdRef.current,
-      returnPostId: returnPostIdRef.current,
+      returnNewsId: returnNewsIdRef.current,
       returnScrollTop: returnScrollTopRef.current,
     });
   }, [
@@ -103,7 +103,7 @@ export default function useFeedRouteBridge({
     nonMediaReturnTo,
     routeReturnTo,
     scrollContainerRef,
-    selectedPostId,
+    selectedNewsId,
   ]);
 
   const restoreCapturedScroll = useCallback(
@@ -112,7 +112,7 @@ export default function useFeedRouteBridge({
       const {
         expectedOriginPath = returnPathRef.current,
         expectedOriginEntityId = returnEntityIdRef.current,
-        expectedPostId = returnPostIdRef.current,
+        expectedNewsId = returnNewsIdRef.current,
         expectedScrollTop = returnScrollTopRef.current,
       } = context;
 
@@ -120,7 +120,7 @@ export default function useFeedRouteBridge({
         fromPath: currentPath,
         toPath: path,
         expectedOriginPath,
-        expectedPostId,
+        expectedNewsId,
         shouldRestoreScroll,
       });
 
@@ -140,12 +140,12 @@ export default function useFeedRouteBridge({
 
   const handleMediaViewerRouteChange = useCallback(
     (mediaId, mediaType = "photo") => {
-      if (!selectedPostId || !mediaId) return;
+      if (!selectedNewsId || !mediaId) return;
 
       logFeedDebug("handleMediaViewerRouteChange:input", {
         mediaId,
         mediaType,
-        selectedPostId,
+        selectedNewsId,
         currentPath,
         currentParsedDetailRoute,
       });
@@ -154,17 +154,17 @@ export default function useFeedRouteBridge({
 
       const currentDetailRoute = currentParsedDetailRoute;
       const currentEntityId =
-        currentDetailRoute?.params?.postId ??
+        currentDetailRoute?.params?.newsId ??
         currentDetailRoute?.params?.opinionId ??
         currentDetailRoute?.params?.newsId ??
         null;
 
       const isCurrentDetailEntity =
-        currentDetailRoute?.type && String(currentEntityId) === String(selectedPostId);
+        currentDetailRoute?.type && String(currentEntityId) === String(selectedNewsId);
 
       const basePath = isCurrentDetailEntity
         ? currentPath.split("?")[0]
-        : buildFeedEntityPath(selectedEntityType, selectedPostId);
+        : buildFeedEntityPath(selectedEntityType, selectedNewsId);
 
       navigate(buildFeedMediaViewerPath(basePath, mediaId, mediaType), {
         state: {
@@ -184,17 +184,17 @@ export default function useFeedRouteBridge({
         },
       });
     },
-    [captureRouteBeforeMediaOpen, currentDetailOrigin, currentParsedDetailRoute, currentPath, navigate, nonMediaReturnTo, selectedEntityType, selectedPostId]
+    [captureRouteBeforeMediaOpen, currentDetailOrigin, currentParsedDetailRoute, currentPath, navigate, nonMediaReturnTo, selectedEntityType, selectedNewsId]
   );
 
   const handleMediaViewerRouteClose = useCallback(() => {
-    if (!selectedPostId) return;
+    if (!selectedNewsId) return;
 
     logFeedDebug("handleMediaViewerRouteClose:start", {
-      selectedPostId,
+      selectedNewsId,
       returnPath: returnPathRef.current,
       returnEntityId: returnEntityIdRef.current,
-      returnPostId: returnPostIdRef.current,
+      returnNewsId: returnNewsIdRef.current,
       returnScrollTop: returnScrollTopRef.current,
       routeReturnTo,
       fallbackDetailPath,
@@ -204,12 +204,12 @@ export default function useFeedRouteBridge({
 
     const returnPath = returnPathRef.current;
     const returnEntityId = returnEntityIdRef.current;
-    const returnPostId = returnPostIdRef.current;
+    const returnNewsId = returnNewsIdRef.current;
     const returnScrollTop = returnScrollTopRef.current;
 
     returnPathRef.current = null;
     returnEntityIdRef.current = null;
-    returnPostIdRef.current = null;
+    returnNewsIdRef.current = null;
 
     if (returnPath) {
       let handledByInteraction = false;
@@ -243,7 +243,7 @@ export default function useFeedRouteBridge({
       restoreCapturedScroll(returnPath, {
         expectedOriginPath: returnPath,
         expectedOriginEntityId: returnEntityId,
-        expectedPostId: returnPostId,
+        expectedNewsId: returnNewsId,
         expectedScrollTop: returnScrollTop,
       });
       return;
@@ -251,8 +251,8 @@ export default function useFeedRouteBridge({
 
     const fallbackPath =
       routeReturnTo ??
-      (typeof fallbackDetailPath === "function" ? fallbackDetailPath(selectedPostId) : fallbackDetailPath) ??
-      buildFeedEntityPath(activeRouteEntityType, selectedPostId);
+      (typeof fallbackDetailPath === "function" ? fallbackDetailPath(selectedNewsId) : fallbackDetailPath) ??
+      buildFeedEntityPath(activeRouteEntityType, selectedNewsId);
 
     const resolvedFallbackPath = currentDetailOrigin
       ? resolveFeedReturnPath(currentDetailOrigin, fallbackPath)
@@ -294,7 +294,7 @@ export default function useFeedRouteBridge({
     restoreCapturedScroll,
     activeRouteEntityType,
     routeReturnTo,
-    selectedPostId,
+    selectedNewsId,
   ]);
 
   return {

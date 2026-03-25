@@ -1,4 +1,4 @@
-import { SEARCH_PEOPLE_RESULTS, SEARCH_POST_RESULTS } from "../../../shared/repositories/searchRepository";
+import { SEARCH_PEOPLE_RESULTS, SEARCH_NEWS_RESULTS } from "../../../shared/repositories/searchRepository";
 
 export const searchResultTabs = [
   { id: "top", label: "Top" },
@@ -8,25 +8,25 @@ export const searchResultTabs = [
 
 export function buildSearchResultDataset({
   people = SEARCH_PEOPLE_RESULTS,
-  posts = SEARCH_POST_RESULTS,
+  news = SEARCH_NEWS_RESULTS,
 } = {}) {
-  const recentPosts = [...posts].sort(
-    (firstPost, secondPost) =>
-      new Date(firstPost.postedAt) - new Date(secondPost.postedAt)
+  const recentNews = [...news].sort(
+    (firstNews, secondNews) =>
+      new Date(firstNews.postedAt) - new Date(secondNews.postedAt)
   );
 
   return {
     top: {
       people: people.slice(0, 3),
-      posts,
+      news,
     },
     recientes: {
       people: [],
-      posts: recentPosts,
+      news: recentNews,
     },
     personas: {
       people,
-      posts: [],
+      news: [],
     },
   };
 }
@@ -34,26 +34,26 @@ export function buildSearchResultDataset({
 export function selectSearchTabResultSet({
   activeTab,
   dataset,
-  maxPosts,
+  maxNews,
 }) {
-  const sourceSet = dataset[activeTab] ?? dataset.top ?? { people: [], posts: [] };
+  const sourceSet = dataset[activeTab] ?? dataset.top ?? { people: [], news: [] };
 
   return {
     people: sourceSet.people ?? [],
-    posts:
-      typeof maxPosts === "number"
-        ? (sourceSet.posts ?? []).slice(0, maxPosts)
-        : sourceSet.posts ?? [],
+    news:
+      typeof maxNews === "number"
+        ? (sourceSet.news ?? []).slice(0, maxNews)
+        : sourceSet.news ?? [],
   };
 }
 
 export function getSearchTabCounters(dataset) {
   return searchResultTabs.reduce((counters, tab) => {
-    const tabDataset = dataset[tab.id] ?? { people: [], posts: [] };
+    const tabDataset = dataset[tab.id] ?? { people: [], news: [] };
 
     counters[tab.id] = {
       people: (tabDataset.people ?? []).length,
-      posts: (tabDataset.posts ?? []).length,
+      news: (tabDataset.news ?? []).length,
     };
 
     return counters;
@@ -62,25 +62,25 @@ export function getSearchTabCounters(dataset) {
 
 export function getSearchActiveSections({ activeTab, resultSet }) {
   const hasPeopleResults = (resultSet.people ?? []).length > 0;
-  const hasPostResults = (resultSet.posts ?? []).length > 0;
+  const hasNewsResults = (resultSet.news ?? []).length > 0;
 
   const showPeopleSection =
     (activeTab === "top" || activeTab === "personas") && hasPeopleResults;
-  const showPostsSection = hasPostResults;
+  const showNewsSection = hasNewsResults;
 
   const sections = [];
   if (showPeopleSection) {
     sections.push("people");
   }
-  if (showPostsSection) {
-    sections.push("posts");
+  if (showNewsSection) {
+    sections.push("news");
   }
 
   return {
     hasPeopleResults,
-    hasPostResults,
+    hasNewsResults,
     showPeopleSection,
-    showPostsSection,
+    showNewsSection,
     sections,
     isEmpty: sections.length === 0,
   };

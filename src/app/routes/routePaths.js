@@ -22,7 +22,7 @@ export const ROUTE_PATHS = {
   forumDetailTab: (forumId = ":forumId", forumTab = ":forumTab") => `/forums/${forumId}/tabs/${forumTab}`,
   profile: (handle = ":handle") => `/${handle}`,
   profileTab: (handle = ":handle", tab = ":tab") => `/${handle}/tabs/${tab}`,
-  postDetail: (postId = ":postId") => `/post/${postId}`,
+  newsDetail: (newsId = ":newsId") => `/news/${newsId}`,
   scopedNewsDetail: (scope = ":scope", newsId = ":newsId") =>
     `/${scope}/news/${newsId}`,
   scopedNewsMedia: (
@@ -42,8 +42,6 @@ export const ROUTE_PATHS = {
   opinionDetail: (opinionId = ":opinionId") => `/opinion/${opinionId}`,
   opinionMedia: (opinionId = ":opinionId", mediaType = ":mediaType", mediaId = ":mediaId") =>
     `/opinion/${opinionId}/${mediaType}/${mediaId}`,
-  newsDetail: (newsId = ":newsId") => `/news/${newsId}`,
   newsMedia: (newsId = ":newsId", mediaType = ":mediaType", mediaId = ":mediaId") =>
     `/news/${newsId}/${mediaType}/${mediaId}`,
 };
-

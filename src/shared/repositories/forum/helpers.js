@@ -45,13 +45,13 @@ export const annotateCommentWithRole = (comment, roleMap) => {
   };
 };
 
-export const annotatePostWithRole = (post, roleMap) => {
-  const normalizedHandle = normalizeProfileHandle(post?.handle);
+export const annotateNewsWithRole = (news, roleMap) => {
+  const normalizedHandle = normalizeProfileHandle(news?.handle);
   const authorForumRole = normalizedHandle ? roleMap.get(normalizedHandle) ?? null : null;
   return {
-    ...post,
+    ...news,
     authorForumRole,
-    comments: (post?.comments ?? []).map((comment) => annotateCommentWithRole(comment, roleMap)),
+    comments: (news?.comments ?? []).map((comment) => annotateCommentWithRole(comment, roleMap)),
   };
 };
 

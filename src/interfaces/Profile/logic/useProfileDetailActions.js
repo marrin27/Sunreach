@@ -84,7 +84,7 @@ export default function useProfileDetailActions({
   }, []);
 
 
-  const profileViewerPost = useMemo(() => {
+  const profileViewerNews = useMemo(() => {
     if (!profileMediaViewer || !profile) {
       return null;
     }
@@ -158,7 +158,7 @@ export default function useProfileDetailActions({
     isUnfollowConfirmOpen,
     isReputationDialogOpen,
     isEditModalOpen,
-    profileViewerPost,
+    profileViewerNews,
     profileViewerMediaItems,
     handlers,
   };

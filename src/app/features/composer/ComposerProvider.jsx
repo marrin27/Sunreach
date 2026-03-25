@@ -6,19 +6,19 @@ import { createContext, useCallback, useContext, useMemo, useState } from "react
 const ComposerContext = createContext(null);
 
 export default function ComposerProvider({ children }) {
-  const [composerState, setComposerState] = useState({ isOpen: false, presetPost: null });
+  const [composerState, setComposerState] = useState({ isOpen: false, presetNews: null });
 
   const openComposer = useCallback((payload = {}) => {
     setComposerState({
       isOpen: true,
-      presetPost: payload.presetPost ?? null,
+      presetNews: payload.presetNews ?? null,
       forumContext: payload.forumContext ?? null,
       availableForums: payload.availableForums ?? [],
     });
   }, []);
 
   const closeComposer = useCallback(() => {
-    setComposerState({ isOpen: false, presetPost: null, forumContext: null, availableForums: [] });
+    setComposerState({ isOpen: false, presetNews: null, forumContext: null, availableForums: [] });
   }, []);
 
   const value = useMemo(() => ({ composerState, openComposer, closeComposer }), [closeComposer, composerState, openComposer]);

@@ -53,7 +53,7 @@ export default function NewsComposerEntryEditor({ state, derived, actions, refs,
           className={styles.composerTextarea}
           placeholder="¿Qué está pasando?"
           rows={1}
-          maxLength={LIMITS.postContentMaxLength}
+          maxLength={LIMITS.newsContentMaxLength}
           value={entry.contentValue}
           onChange={(event) => {
             const { value } = event.target;

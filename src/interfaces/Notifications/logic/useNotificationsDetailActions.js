@@ -6,23 +6,23 @@ function logNotificationsDebug() {}
 
 export default function useNotificationsDetailActions({
   detailOrigin,
-  postsById,
+  newsById,
   rememberSnapshot,
   selectedFeedSelection,
   setActiveTab,
 }) {
   const { closeFeedDetail, openFeedDetail } = useFeedInteraction();
   const [selectedCommentId, setSelectedCommentId] = useState(null);
-  const selectedPostId = selectedFeedSelection?.id ?? null;
+  const selectedNewsId = selectedFeedSelection?.id ?? null;
   const selectedEntityType = selectedFeedSelection?.type ?? null;
 
-  const selectedPost = useMemo(() => {
-    if (!selectedPostId || !["post", "news"].includes(selectedEntityType)) {
+  const selectedNews = useMemo(() => {
+    if (!selectedNewsId || !["news", "news"].includes(selectedEntityType)) {
       return null;
     }
 
-    return postsById.get(String(selectedPostId)) ?? null;
-  }, [postsById, selectedEntityType, selectedPostId]);
+    return newsById.get(String(selectedNewsId)) ?? null;
+  }, [newsById, selectedEntityType, selectedNewsId]);
 
   const handleOpenNotification = useCallback(
     (notification) => {
@@ -33,27 +33,27 @@ export default function useNotificationsDetailActions({
         return;
       }
 
-      const postId = notification.targetPostId ? String(notification.targetPostId) : null;
-      if (!postId || !postsById.has(postId)) {
+      const newsId = notification.targetNewsId ? String(notification.targetNewsId) : null;
+      if (!newsId || !newsById.has(newsId)) {
         logNotificationsDebug("open-notification:skip", {
-          reason: "missing-post",
-          postId,
-          hasInMap: postsById.has(postId),
+          reason: "missing-news",
+          newsId,
+          hasInMap: newsById.has(newsId),
         });
         return;
       }
 
-      const post = postsById.get(postId);
+      const news = newsById.get(newsId);
       rememberSnapshot?.();
       logNotificationsDebug("open-notification:navigate", {
-        postId,
+        newsId,
         targetCommentId: notification.targetCommentId ?? null,
         entityType: "news",
       });
-      openFeedDetail?.({ entityType: "news", entity: post });
+      openFeedDetail?.({ entityType: "news", entity: news });
       setSelectedCommentId(notification.targetCommentId ?? null);
     },
-    [openFeedDetail, postsById, rememberSnapshot]
+    [openFeedDetail, newsById, rememberSnapshot]
   );
 
   const handleNotificationKeyDown = useCallback(
@@ -68,9 +68,8 @@ export default function useNotificationsDetailActions({
 
   const handleCloseDetail = useCallback(() => {
     const hostSnapshot = rememberSnapshot?.({
-      selectedPostId: null,
-      selectedOpinionId: null,
       selectedNewsId: null,
+      selectedOpinionId: null,
       feedSelection: null,
       selectedFeedEntity: null,
     });
@@ -104,7 +103,7 @@ export default function useNotificationsDetailActions({
   );
 
   return {
-    selectedPost,
+    selectedNews,
     selectedCommentId,
     handleOpenNotification,
     handleNotificationKeyDown,

@@ -52,19 +52,19 @@ Cuando se reestructure una interfaz o componente grande (por ejemplo feeds, comm
    - `*.config.js`: mapea datos y clases del contrato.
    - `parts/*.jsx`: render de cada bloque.
    - `parts/*.module.css`: estilo local del bloque.
-   - CSS central: estructura común entre tipos (post/opinion).
+   - CSS central: estructura común entre tipos (news/opinion).
 
 5. **Checklist antes de cerrar una reestructuración**
    - ¿Cada JSX en `parts/` tiene su CSS propio?
    - ¿El CSS central no absorbió estilos locales de un part?
-   - ¿Post y Opinion comparten base visual y solo cambian contenido específico?
+   - ¿News y Opinion comparten base visual y solo cambian contenido específico?
    - ¿Se mantiene navegación de perfil (avatar + nombre) y estados hover/focus?
    - ¿No se introdujo prop drilling largo (preferir contexto en `shared/contexts`)?
 
-## PostDetailPanel y posts
+## NewsDetailPanel y news
 
-- Siempre que haya un listado de posts en la columna principal, al seleccionar uno debe abrirse `PostDetailPanel` ocupando toda la columna.
-- Seleccionar un comentario debe abrir el `PostDetailPanel` con el comentario enfocado.
+- Siempre que haya un listado de news en la columna principal, al seleccionar uno debe abrirse `NewsDetailPanel` ocupando toda la columna.
+- Seleccionar un comentario debe abrir el `NewsDetailPanel` con el comentario enfocado.
 
 ## Sistema de layout y scroll (NUEVO)
 
@@ -168,7 +168,7 @@ contentRegion
 
 ## Cirugía para componentes nuevos
 
-### Si necesita scroll propio (como PostDetailPanel):
+### Si necesita scroll propio (como NewsDetailPanel):
 ```jsx
 <div className={panel}>
   <header className={panelHeader}></header>

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
-import { usePostProfileAction } from "../../../shared/contexts/PostProfileContext";
-import { PostThreadProvider, usePostThread } from "../../../shared/contexts/PostThreadContext";
+import { useNewsProfileAction } from "../../../shared/contexts/NewsProfileContext";
+import { NewsThreadProvider, useNewsThread } from "../../../shared/contexts/NewsThreadContext";
 import ContextNoticeBar from "../../uiUtils/ContextNoticeBar";
 import FeedItemCommentComposer from "./parts/FeedItemCommentComposer";
 import FeedItemCommentThread from "./parts/FeedItemCommentThread";
@@ -42,7 +42,7 @@ function FeedItemCommentsContent({
   visibilityRootMargin = "-72px 0px 0px 0px",
   variant = "default",
 }) {
-  const threadContext = usePostThread();
+  const threadContext = useNewsThread();
   const selectedCommentId = selectedCommentIdProp ?? threadContext?.selectedCommentId;
   const selectedComment = selectedCommentProp ?? threadContext?.selectedComment;
   const selectedReplies = selectedRepliesProp ?? threadContext?.selectedReplies;
@@ -56,7 +56,7 @@ function FeedItemCommentsContent({
   const onReplyDislike = onReplyDislikeProp ?? threadContext?.onReplyDislike;
   const renderReactionButtons = renderReactionButtonsProp ?? threadContext?.renderReactionButtons;
 
-  const contextOpenProfile = usePostProfileAction();
+  const contextOpenProfile = useNewsProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
 
   const {
@@ -390,7 +390,7 @@ export default function FeedItemComments({ comments = [], threadContextValue, us
   const content = <FeedItemCommentsContent comments={comments} {...props} />;
 
   if (useThreadProvider) {
-    return <PostThreadProvider value={threadContextValue}>{content}</PostThreadProvider>;
+    return <NewsThreadProvider value={threadContextValue}>{content}</NewsThreadProvider>;
   }
 
   return content;

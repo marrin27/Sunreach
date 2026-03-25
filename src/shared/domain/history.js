@@ -1,12 +1,12 @@
 export const HISTORY_TABS = [
-  { id: "posts", label: "Noticias" },
+  { id: "news", label: "Noticias" },
   { id: "directo", label: "Directo" },
   { id: "personas", label: "Personas" },
 ];
 
-export const HISTORY_POSTS_DATASET = [
+export const HISTORY_NEWS_DATASET = [
   {
-    id: "historial-post-1",
+    id: "historial-news-1",
     displayName: "Redacción Metropolitana",
     handle: "@Metropolitana24h",
     initials: "RM",
@@ -19,7 +19,7 @@ export const HISTORY_POSTS_DATASET = [
     postedAt: "2024-06-11T19:40:00-03:00",
     comments: [
       {
-        id: "historial-post-1-comment-1",
+        id: "historial-news-1-comment-1",
         displayName: "Lucía Farías",
         handle: "@LuFarias",
         initials: "LF",
@@ -31,7 +31,7 @@ export const HISTORY_POSTS_DATASET = [
         dislikes: 0,
         replies: [
           {
-            id: "historial-post-1-reply-1",
+            id: "historial-news-1-reply-1",
             displayName: "Redacción Metropolitana",
             handle: "@Metropolitana24h",
             initials: "RM",
@@ -45,7 +45,7 @@ export const HISTORY_POSTS_DATASET = [
         ],
       },
       {
-        id: "historial-post-1-comment-2",
+        id: "historial-news-1-comment-2",
         displayName: "Operativo Centro",
         handle: "@OperativoCentro",
         initials: "OC",
@@ -57,7 +57,7 @@ export const HISTORY_POSTS_DATASET = [
         dislikes: 1,
         replies: [
           {
-            id: "historial-post-1-reply-2",
+            id: "historial-news-1-reply-2",
             displayName: "Julia Monte",
             handle: "@JuliMonte",
             initials: "JM",
@@ -79,7 +79,7 @@ export const HISTORY_POSTS_DATASET = [
     },
   },
   {
-    id: "historial-post-2",
+    id: "historial-news-2",
     displayName: "Alerta Ciudadana",
     handle: "@Alertaciudad",
     initials: "AC",
@@ -90,7 +90,7 @@ export const HISTORY_POSTS_DATASET = [
     postedAt: "2024-06-11T19:15:00-03:00",
     comments: [
       {
-        id: "historial-post-2-comment-1",
+        id: "historial-news-2-comment-1",
         displayName: "Observatorio Vecinal",
         handle: "@ObservaBarrio",
         initials: "OV",
@@ -102,7 +102,7 @@ export const HISTORY_POSTS_DATASET = [
         dislikes: 0,
         replies: [
           {
-            id: "historial-post-2-reply-1",
+            id: "historial-news-2-reply-1",
             displayName: "Alerta Ciudadana",
             handle: "@Alertaciudad",
             initials: "AC",
@@ -116,7 +116,7 @@ export const HISTORY_POSTS_DATASET = [
         ],
       },
       {
-        id: "historial-post-2-comment-2",
+        id: "historial-news-2-comment-2",
         displayName: "Guardia Norte",
         handle: "@GuardiaNorte",
         initials: "GN",
@@ -138,7 +138,7 @@ export const HISTORY_POSTS_DATASET = [
     },
   },
   {
-    id: "historial-post-3",
+    id: "historial-news-3",
     displayName: "Movilidad Hoy",
     handle: "@MovilidadHoy",
     initials: "MH",
@@ -149,7 +149,7 @@ export const HISTORY_POSTS_DATASET = [
     postedAt: "2024-06-11T18:45:00-03:00",
     comments: [
       {
-        id: "historial-post-3-comment-1",
+        id: "historial-news-3-comment-1",
         displayName: "Colectivo Barrios Conectados",
         handle: "@BarriosConecta",
         initials: "BC",
@@ -161,7 +161,7 @@ export const HISTORY_POSTS_DATASET = [
         dislikes: 0,
         replies: [
           {
-            id: "historial-post-3-reply-1",
+            id: "historial-news-3-reply-1",
             displayName: "Movilidad Hoy",
             handle: "@MovilidadHoy",
             initials: "MH",
@@ -175,7 +175,7 @@ export const HISTORY_POSTS_DATASET = [
         ],
       },
       {
-        id: "historial-post-3-comment-2",
+        id: "historial-news-3-comment-2",
         displayName: "Lucía Farías",
         handle: "@LuFarias",
         initials: "LF",
@@ -187,7 +187,7 @@ export const HISTORY_POSTS_DATASET = [
         dislikes: 0,
         replies: [
           {
-            id: "historial-post-3-reply-2",
+            id: "historial-news-3-reply-2",
             displayName: "Movilidad Hoy",
             handle: "@MovilidadHoy",
             initials: "MH",

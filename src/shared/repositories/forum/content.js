@@ -3,7 +3,7 @@ import { getProfileByHandle } from "../profile/selectors";
 import { getOpinionsByForumId } from "../opinion/selectors";
 import {
   annotateOpinionWithRole,
-  annotatePostWithRole,
+  annotateNewsWithRole,
   annotateRelativeDate,
   getForumMemberRoleMap,
   nowIso,
@@ -18,12 +18,12 @@ import {
 } from "./seed";
 import { getForoById, getForumRoleForHandle } from "./selectors";
 
-export const publishForoDraftPublication = ({ forumId, post, forumOnly = false } = {}) => {
-  if (!forumId || !post?.id) {
+export const publishForoDraftPublication = ({ forumId, news, forumOnly = false } = {}) => {
+  if (!forumId || !news?.id) {
     return null;
   }
 
-  const entry = { ...post, forumId, forumOnly: Boolean(forumOnly) };
+  const entry = { ...news, forumId, forumOnly: Boolean(forumOnly) };
   FORO_DRAFT_PUBLICATIONS.unshift(entry);
   return entry;
 };
@@ -61,15 +61,15 @@ export const getForoPublications = (forumId) => {
   forum.members.forEach((member) => {
     const profile = member.profile ?? getProfileByHandle(member.handle);
     const timeline = Array.isArray(profile?.timeline) ? profile.timeline : [];
-    timeline.forEach((post) => {
-      if (!post?.id || publicationsIndex.has(post.id)) {
+    timeline.forEach((news) => {
+      if (!news?.id || publicationsIndex.has(news.id)) {
         return;
       }
       publicationsIndex.set(
-        post.id,
-        annotatePostWithRole(
+        news.id,
+        annotateNewsWithRole(
           {
-            ...post,
+            ...news,
             forumId,
           },
           roleMap
@@ -82,7 +82,7 @@ export const getForoPublications = (forumId) => {
     if (!entry?.id || publicationsIndex.has(entry.id)) {
       return;
     }
-    publicationsIndex.set(entry.id, annotatePostWithRole(entry, roleMap));
+    publicationsIndex.set(entry.id, annotateNewsWithRole(entry, roleMap));
   });
 
   return Array.from(publicationsIndex.values()).sort(sortByPostedAtDesc);
@@ -95,19 +95,19 @@ const buildForoNewsItems = (forumId, publications = []) => {
 
   const items = [];
   for (let index = 0; index < publications.length; index += FORO_NEWS_GROUP_SIZE) {
-    const posts = publications.slice(index, index + FORO_NEWS_GROUP_SIZE);
-    if (!posts.length) {
+    const news = publications.slice(index, index + FORO_NEWS_GROUP_SIZE);
+    if (!news.length) {
       continue;
     }
 
-    const headline = posts[0]?.text ?? "";
+    const headline = news[0]?.text ?? "";
     items.push({
       id: `${forumId}-news-${index + 1}`,
       title: headline,
-      posts,
-      postCount: posts.length,
-      relativeDateLabel: annotateRelativeDate(posts[0]?.postedAt),
-      forumOnly: posts.every((post) => post.forumOnly),
+      news,
+      newsCount: news.length,
+      relativeDateLabel: annotateRelativeDate(news[0]?.postedAt),
+      forumOnly: news.every((news) => news.forumOnly),
     });
   }
 

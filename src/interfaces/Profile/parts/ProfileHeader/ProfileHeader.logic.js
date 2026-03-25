@@ -14,8 +14,8 @@ export function buildProfileHeaderData(profile) {
       : null,
     statsItems: [
       {
-        id: "posts",
-        value: formatNumber(stats.posts ?? 0),
+        id: "news",
+        value: formatNumber(stats.news ?? 0),
         label: "Publicaciones",
       },
       {

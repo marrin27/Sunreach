@@ -108,7 +108,7 @@
 }
 
 .notificationName {
-  composes: compactDisplayName from "../../../../shared/styles/PostOpinionHeaderBody.module.css";
+  composes: compactDisplayName from "../../../../shared/styles/NewsOpinionHeaderBody.module.css";
   font-weight: 700;
   color: var(--secondary-color);
   white-space: nowrap;
@@ -117,7 +117,7 @@
 }
 
 .notificationHandle {
-  composes: compactHandle from "../../../../shared/styles/PostOpinionHeaderBody.module.css";
+  composes: compactHandle from "../../../../shared/styles/NewsOpinionHeaderBody.module.css";
   color: var(--muted-text);
   font-size: 0.95rem;
   white-space: nowrap;

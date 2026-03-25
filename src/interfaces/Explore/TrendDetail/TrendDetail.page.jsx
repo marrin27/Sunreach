@@ -4,10 +4,10 @@ import styles from "./TrendDetail.module.css";
 import { NavigationSidebar } from "../../../components/menus/NavigationSidebar";
 import FeaturedSourcesPanel from "../../../components/aside/FeaturedSourcesPanel";
 import { TabsNav } from "../../../components/menus/TabsNav";
-import { FEED_ITEM_TYPE, FeedItemList, PostDetailPanel } from "../../../components/feeds";
+import { FEED_ITEM_TYPE, FeedItemList, NewsDetailPanel } from "../../../components/feeds";
 import IconButton from "../../../components/uiUtils/IconButton";
 import { SidebarActionsProvider } from "../../../shared/contexts/SidebarActionsContext";
-import { PostProfileProvider } from "../../../shared/contexts/PostProfileContext";
+import { NewsProfileProvider } from "../../../shared/contexts/NewsProfileContext";
 import useTrendDetailController, { conversationTabs } from "./TrendDetail.logic";
 
 /**
@@ -21,7 +21,7 @@ import useTrendDetailController, { conversationTabs } from "./TrendDetail.logic"
 export default function TrendDetailPage({
   trendId,
   onCloseTrend,
-  initialSelectedPostId = null,
+  initialSelectedNewsId = null,
   initialScrollTop = 0,
   onRememberState,
 }) {
@@ -36,8 +36,8 @@ export default function TrendDetailPage({
     handleAddNews,
     handleBack,
     handleChangeConversationTab,
-    handleClosePostDetail,
-    handleEditPost,
+    handleCloseNewsDetail,
+    handleEditNews,
     handleFocusInlineComposer,
     handleLogout,
     handleNavigate,
@@ -45,16 +45,16 @@ export default function TrendDetailPage({
     handleProfileOpen,
     inlineComposerRef,
     isInlineComposerVisible,
-    orderedPosts,
+    orderedNews,
     resolvedTrend,
     scrollAreaRef,
-    selectedPost,
+    selectedNews,
     setInlineComposerVisible,
-    trendPosts,
+    trendNews,
   } = useTrendDetailController({
     trendId,
     onCloseTrend,
-    initialSelectedPostId,
+    initialSelectedNewsId,
     initialScrollTop,
     onRememberState,
   });
@@ -67,7 +67,7 @@ export default function TrendDetailPage({
         onLogout: handleLogout,
       }}
     >
-      <PostProfileProvider onOpenProfile={handleProfileOpen}>
+      <NewsProfileProvider onOpenProfile={handleProfileOpen}>
         <div className={`${layoutStyles.page} ${styles.detailPage}`}>
           <div className={`${layoutStyles.layout} ${styles.detailLayout}`}>
             <NavigationSidebar className={layoutStyles.sidebarRail} />
@@ -77,7 +77,7 @@ export default function TrendDetailPage({
               className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
             >
               <div className={threeColumnStyles.threeColumnMain}>
-                {!selectedPost ? (
+                {!selectedNews ? (
                   <section
                     className={styles.detailMain}
                     aria-label={
@@ -116,29 +116,29 @@ export default function TrendDetailPage({
                         </p>
                       )}
 
-                      {trendPosts.length > 0 ? (
+                      {trendNews.length > 0 ? (
                         <section
-                          className={styles.detailPosts}
+                          className={styles.detailNews}
                           aria-label="Publicaciones vinculadas a la tendencia"
                         >
-                          <header className={styles.postsHeader}>
-                            <h2 className={styles.postsTitle}>Conversación</h2>
+                          <header className={styles.newsHeader}>
+                            <h2 className={styles.newsTitle}>Conversación</h2>
                             <TabsNav
                               ariaLabel="Filtro de publicaciones de la tendencia"
-                              className={styles.postsTabs}
+                              className={styles.newsTabs}
                               tabs={conversationTabs}
                               activeTab={activeConversationTab}
                               onTabChange={(tabId) => handleChangeConversationTab(tabId)}
                             />
                           </header>
 
-                          <div className={styles.postsBody}>
+                          <div className={styles.newsBody}>
                             <FeedItemList
-                              type={FEED_ITEM_TYPE.post}
-                              items={orderedPosts}
+                              type={FEED_ITEM_TYPE.news}
+                              items={orderedNews}
                               showEmptyState={false}
                               onOpenDiscussion={handleOpenDiscussionShortcut}
-                              onEditPost={handleEditPost}
+                              onEditNews={handleEditNews}
                             />
                           </div>
                         </section>
@@ -146,14 +146,14 @@ export default function TrendDetailPage({
                     </div>
                   </section>
                 ) : (
-                  <PostDetailPanel
-                    post={selectedPost}
+                  <NewsDetailPanel
+                    news={selectedNews}
                     title="Noticia"
-                    onBack={handleClosePostDetail}
+                    onBack={handleCloseNewsDetail}
                     backButtonAriaLabel="Volver a la conversación de la tendencia"
                     showReplyButton={!isInlineComposerVisible}
                     onReply={handleFocusInlineComposer}
-                    onEditPost={handleEditPost}
+                    onEditNews={handleEditNews}
                     contentComponentProps={{
                       onOpenReply: handleFocusInlineComposer,
                       inlineComposerRef,
@@ -189,7 +189,7 @@ export default function TrendDetailPage({
             </div>
           </div>
         </div>
-      </PostProfileProvider>
+      </NewsProfileProvider>
     </SidebarActionsProvider>
   );
 }

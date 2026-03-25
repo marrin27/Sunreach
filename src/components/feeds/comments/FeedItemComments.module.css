@@ -334,7 +334,7 @@
   --p: var(--thread-notice-progress, 0);
   --gap-p: var(--thread-notice-gap-progress, var(--p));
   position: relative;
-  height: calc(var(--post-detail-notice-height, 48px) * var(--p));
+  height: calc(var(--news-detail-notice-height, 48px) * var(--p));
   display: flex;
   align-items: center;
   gap: 8px;

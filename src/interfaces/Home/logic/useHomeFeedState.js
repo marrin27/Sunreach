@@ -6,21 +6,21 @@ import { normalizeProfileHandle } from "../../../shared/repositories/profile/nor
 import {
   buildFollowingProfileIndex,
   buildSubscriptions,
-  decoratePost,
-  filterTimelinePosts,
-  listPosts,
+  decorateNews,
+  filterTimelineNews,
+  listNews,
 } from "../feature-data";
 
 export default function useHomeFeedState({ shouldRenderFullLayout }) {
-  const [postCollection, setPostCollection] = useState([]);
-  const [isLoadingPosts, setIsLoadingPosts] = useState(true);
-  const [postsError, setPostsError] = useState(null);
+  const [newsCollection, setNewsCollection] = useState([]);
+  const [isLoadingNews, setIsLoadingNews] = useState(true);
+  const [newsError, setNewsError] = useState(null);
   const [timeReference, setTimeReference] = useState(() => Date.now());
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
 
-  const posts = useMemo(
-    () => postCollection.map((post) => decoratePost(post, timeReference)),
-    [postCollection, timeReference]
+  const news = useMemo(
+    () => newsCollection.map((news) => decorateNews(news, timeReference)),
+    [newsCollection, timeReference]
   );
 
   const followingProfileIndex = useMemo(
@@ -31,11 +31,11 @@ export default function useHomeFeedState({ shouldRenderFullLayout }) {
   const subscriptions = useMemo(
     () =>
       buildSubscriptions(
-        postCollection,
+        newsCollection,
         followingProfileIndex,
         normalizeProfileHandle
       ),
-    [postCollection, followingProfileIndex]
+    [newsCollection, followingProfileIndex]
   );
 
   const activeSubscription = useMemo(
@@ -43,9 +43,9 @@ export default function useHomeFeedState({ shouldRenderFullLayout }) {
     [subscriptions, activeSubscriptionId]
   );
 
-  const timelinePosts = useMemo(
-    () => filterTimelinePosts(posts, activeSubscriptionId),
-    [posts, activeSubscriptionId]
+  const timelineNews = useMemo(
+    () => filterTimelineNews(news, activeSubscriptionId),
+    [news, activeSubscriptionId]
   );
 
   useEffect(() => {
@@ -55,17 +55,17 @@ export default function useHomeFeedState({ shouldRenderFullLayout }) {
 
     let isActive = true;
 
-    const loadPosts = async () => {
-      setIsLoadingPosts(true);
-      setPostsError(null);
+    const loadNews = async () => {
+      setIsLoadingNews(true);
+      setNewsError(null);
 
       try {
-        const data = await listPosts();
+        const data = await listNews();
         if (!isActive) {
           return;
         }
 
-        setPostCollection(data.slice(0, LIMITS.postFeedMaxPosts));
+        setNewsCollection(data.slice(0, LIMITS.newsFeedMaxNews));
         setTimeReference(Date.now());
       } catch (error) {
         if (!isActive) {
@@ -73,51 +73,51 @@ export default function useHomeFeedState({ shouldRenderFullLayout }) {
         }
 
         console.error("Error al cargar las noticias", error);
-        setPostsError("No se pudieron cargar las noticias. Inténtalo de nuevo más tarde.");
+        setNewsError("No se pudieron cargar las noticias. Inténtalo de nuevo más tarde.");
       } finally {
         if (isActive) {
-          setIsLoadingPosts(false);
+          setIsLoadingNews(false);
         }
       }
     };
 
-    loadPosts();
+    loadNews();
 
     return () => {
       isActive = false;
     };
   }, [shouldRenderFullLayout]);
 
-  const appendPublishedPost = (createdPost) => {
-    if (!createdPost?.id) {
+  const appendPublishedNews = (createdNews) => {
+    if (!createdNews?.id) {
       return;
     }
 
-    setPostCollection((previous) => [createdPost, ...previous]);
+    setNewsCollection((previous) => [createdNews, ...previous]);
     setTimeReference(Date.now());
   };
 
-  const updatePostInCollection = (updatedPost) => {
-    if (!updatedPost?.id) {
+  const updateNewsInCollection = (updatedNews) => {
+    if (!updatedNews?.id) {
       return;
     }
 
-    setPostCollection((previous) =>
-      previous.map((entry) => (entry.id === updatedPost.id ? updatedPost : entry))
+    setNewsCollection((previous) =>
+      previous.map((entry) => (entry.id === updatedNews.id ? updatedNews : entry))
     );
     setTimeReference(Date.now());
   };
 
   return {
-    isLoadingPosts,
-    postsError,
-    posts,
+    isLoadingNews,
+    newsError,
+    news,
     subscriptions,
     activeSubscription,
     activeSubscriptionId,
-    timelinePosts,
+    timelineNews,
     setActiveSubscriptionId,
-    appendPublishedPost,
-    updatePostInCollection,
+    appendPublishedNews,
+    updateNewsInCollection,
   };
 }

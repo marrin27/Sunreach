@@ -1,6 +1,6 @@
 -Añadir funcionalidad que permita hacer directos (tras backend).
 
--Mejorar la visualización de enlaces adjuntados en un post/noticia y opinion (tras backend)
+-Mejorar la visualización de enlaces adjuntados en un news/noticia y opinion (tras backend)
 
 -Menú de opciones para cada noticia, comentario, perfil y foro. Opciones secundarias.
 

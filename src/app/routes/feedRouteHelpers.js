@@ -91,16 +91,12 @@ function buildScopedMediaPath(base = {}, entityType, entityId, mediaId, mediaTyp
   return null;
 }
 
-export function buildPostPath(postId) {
-  return ROUTE_PATHS.postDetail(postId);
+export function buildNewsPath(newsId) {
+  return ROUTE_PATHS.newsDetail(newsId);
 }
 
 export function buildOpinionPath(opinionId) {
   return ROUTE_PATHS.opinionDetail(opinionId);
-}
-
-export function buildNewsPath(newsId) {
-  return ROUTE_PATHS.newsDetail(newsId);
 }
 
 export function buildFeedMediaViewerPath(basePath, mediaId, mediaType = "photo") {
@@ -170,13 +166,13 @@ export function parseDetailRoute(pathname = "") {
     return { type, params };
   }
 
-  const match = path.match(/^\/(post|opinion|news)\/([^/?#]+)/);
+  const match = path.match(/^\/(news|opinion|news)\/([^/?#]+)/);
   if (!match) return null;
   const type = match[1];
   const id = match[2];
   const params =
-    type === "post"
-      ? { postId: id, mediaId }
+    type === "news"
+      ? { newsId: id, mediaId }
       : type === "opinion"
         ? { opinionId: id, mediaId }
         : { newsId: id, mediaId };
@@ -186,7 +182,7 @@ export function parseDetailRoute(pathname = "") {
 export function buildScopedFeedEntityPath(type, id, routeContext = null) {
   if (!type || !id) return null;
 
-  if (type === "post") return buildPostPath(id);
+  if (type === "news") return buildNewsPath(id);
 
   const scoped = buildScopedEntityPath(routeContext, type, id);
   if (scoped) return scoped;

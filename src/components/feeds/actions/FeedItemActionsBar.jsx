@@ -16,7 +16,7 @@ const ACTION_ITEMS = [
   },
   {
     key: "retweets",
-    label: "Repostear",
+    label: "Renewsear",
     icon: "fa-regular fa-share-from-square",
     activeIcon: "fa-solid fa-share-from-square",
     interactive: true,
@@ -58,7 +58,7 @@ export default function FeedItemActionsBar({
   showDiscussionShortcut = false,
   onOpenDiscussion,
   showEditShortcut = false,
-  onEditPost,
+  onEditNews,
   replyActive = false,
   layout = "horizontal",
   variant = "default",
@@ -73,11 +73,11 @@ export default function FeedItemActionsBar({
   }));
   const {
     ownedLists,
-    addPostToList,
-    removePostFromList,
+    addNewsToList,
+    removeNewsFromList,
     createList,
-    isPostSaved,
-    isPostInList,
+    isNewsSaved,
+    isNewsInList,
   } = useUserLists();
   const { showFeedback } = useFeedback();
   const [isSaveMenuOpen, setIsSaveMenuOpen] = useState(false);
@@ -91,11 +91,11 @@ export default function FeedItemActionsBar({
   const saveButtonRef = useRef(null);
 
   const saveOptions = useMemo(() => {
-    const postId = feedItem?.id;
+    const newsId = feedItem?.id;
 
     return [...ownedLists].sort((first, second) => {
-      const firstSaved = postId ? isPostInList(postId, first.id) : false;
-      const secondSaved = postId ? isPostInList(postId, second.id) : false;
+      const firstSaved = newsId ? isNewsInList(newsId, first.id) : false;
+      const secondSaved = newsId ? isNewsInList(newsId, second.id) : false;
 
       if (firstSaved !== secondSaved) {
         return firstSaved ? -1 : 1;
@@ -106,7 +106,7 @@ export default function FeedItemActionsBar({
 
       return first.name.localeCompare(second.name, "es", { sensitivity: "base" });
     });
-  }, [ownedLists, isPostInList, feedItem?.id]);
+  }, [ownedLists, isNewsInList, feedItem?.id]);
 
   const getListById = useCallback(
     (listId) => saveOptions.find((list) => list.id === listId) ?? null,
@@ -149,7 +149,7 @@ export default function FeedItemActionsBar({
     };
   }, [isSaveMenuOpen]);
 
-  const isSaved = feedItem?.id ? isPostSaved(feedItem.id) : false;
+  const isSaved = feedItem?.id ? isNewsSaved(feedItem.id) : false;
 
   const toggleInteraction = (key) => {
     setInteractions((previous) => {
@@ -223,23 +223,23 @@ export default function FeedItemActionsBar({
 
   const handleSaveToList = (listId) => {
     if (!feedItem?.id) return;
-    const isAlreadySaved = isPostInList(feedItem.id, listId);
+    const isAlreadySaved = isNewsInList(feedItem.id, listId);
     const targetList = getListById(listId);
     const listName = targetList?.name ?? "lista";
 
     if (isAlreadySaved) {
-      removePostFromList(feedItem.id, listId);
+      removeNewsFromList(feedItem.id, listId);
       showFeedback({
         message: `Quitado de "${listName}"`,
         actionLabel: "Deshacer",
-        onAction: () => addPostToList(feedItem, listId),
+        onAction: () => addNewsToList(feedItem, listId),
       });
     } else {
-      addPostToList(feedItem, listId);
+      addNewsToList(feedItem, listId);
       showFeedback({
         message: `Guardado en "${listName}"`,
         actionLabel: "Deshacer",
-        onAction: () => removePostFromList(feedItem.id, listId),
+        onAction: () => removeNewsFromList(feedItem.id, listId),
       });
     }
 
@@ -268,22 +268,22 @@ export default function FeedItemActionsBar({
   };
 
   const rowClassName = [
-    styles.postActionsRow,
-    layout === "vertical" ? styles.postActionsRowVertical : "",
-    isCompact ? styles.postActionsRowCompact : "",
+    styles.newsActionsRow,
+    layout === "vertical" ? styles.newsActionsRowVertical : "",
+    isCompact ? styles.newsActionsRowCompact : "",
   ]
     .filter(Boolean)
     .join(" ");
 
   const actionsClassName = [
-    styles.postActions,
-    layout === "vertical" ? styles.postActionsVertical : "",
-    isCompact ? styles.postActionsCompact : "",
+    styles.newsActions,
+    layout === "vertical" ? styles.newsActionsVertical : "",
+    isCompact ? styles.newsActionsCompact : "",
   ]
     .filter(Boolean)
     .join(" ");
   const shouldShowEditShortcut =
-    showEditShortcut && typeof onEditPost === "function";
+    showEditShortcut && typeof onEditNews === "function";
   const shouldShowDiscussionShortcut =
     showDiscussionShortcut && !shouldShowEditShortcut;
 
@@ -318,9 +318,9 @@ export default function FeedItemActionsBar({
             <li key={key}>
               <button
                 type="button"
-                className={`${styles.postActionButton} ${
-                  isActive ? styles.postActionButtonActive : ""
-                } ${isCompact ? styles.postActionButtonCompact : ""}`.trim()}
+                className={`${styles.newsActionButton} ${
+                  isActive ? styles.newsActionButtonActive : ""
+                } ${isCompact ? styles.newsActionButtonCompact : ""}`.trim()}
                 aria-label={`${label} (${formatCount(count)})`}
                 title={label}
                 onClick={handleClick}
@@ -328,8 +328,8 @@ export default function FeedItemActionsBar({
                 aria-haspopup={isReplyAction ? "dialog" : undefined}
                 data-action={key}
               >
-                <i className={`${iconClass} ${styles.postActionIcon}`} aria-hidden="true"></i>
-                <span className={styles.postActionCount}>{formatCount(count)}</span>
+                <i className={`${iconClass} ${styles.newsActionIcon}`} aria-hidden="true"></i>
+                <span className={styles.newsActionCount}>{formatCount(count)}</span>
               </button>
             </li>
           );
@@ -345,12 +345,12 @@ export default function FeedItemActionsBar({
           {shouldShowEditShortcut ? (
             <button
               type="button"
-              className={`${styles.postActionButton} ${styles.discussionShortcutButton}`.trim()}
+              className={`${styles.newsActionButton} ${styles.discussionShortcutButton}`.trim()}
               aria-label="Editar noticia"
               title="Editar noticia"
               onClick={(event) => {
                 event.stopPropagation();
-                onEditPost?.(feedItem);
+                onEditNews?.(feedItem);
               }}
             >
               <i className="fa-solid fa-pen-to-square" aria-hidden="true"></i>
@@ -359,7 +359,7 @@ export default function FeedItemActionsBar({
           {shouldShowDiscussionShortcut ? (
             <button
               type="button"
-              className={`${styles.postActionButton} ${styles.discussionShortcutButton}`.trim()}
+              className={`${styles.newsActionButton} ${styles.discussionShortcutButton}`.trim()}
               aria-label="Añadir aportacion"
               title="Añadir aportacion"
               onClick={(event) => {
@@ -372,8 +372,8 @@ export default function FeedItemActionsBar({
           ) : null}
           <button
             type="button"
-            className={`${styles.postActionButton} ${styles.saveButton} ${
-              isSaved ? styles.postActionButtonActive : ""
+            className={`${styles.newsActionButton} ${styles.saveButton} ${
+              isSaved ? styles.newsActionButtonActive : ""
             }`.trim()}
             aria-label="Guardar en listas"
             aria-haspopup="true"
@@ -398,7 +398,7 @@ export default function FeedItemActionsBar({
                     key={list.id}
                     type="button"
                     className={`${styles.saveMenuItem} ${
-                      isPostInList(feedItem?.id, list.id) ? styles.saveMenuItemActive : ""
+                      isNewsInList(feedItem?.id, list.id) ? styles.saveMenuItemActive : ""
                     }`}
                     onClick={(event) => {
                       event.stopPropagation();
@@ -407,7 +407,7 @@ export default function FeedItemActionsBar({
                   >
                     <i
                       className={`${
-                        isPostInList(feedItem?.id, list.id)
+                        isNewsInList(feedItem?.id, list.id)
                           ? "fa-solid fa-bookmark"
                           : "fa-regular fa-bookmark"
                       } ${styles.saveMenuItemIcon}`}

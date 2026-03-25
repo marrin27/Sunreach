@@ -13,14 +13,14 @@ describe("resolveViewStateScopeInitials", () => {
       {
         initialActiveTab: "inicio",
         initialActiveForumId: null,
-        initialSelectedPostId: null,
+        initialSelectedNewsId: null,
       }
     );
 
     expect(result).toEqual({
       initialActiveTab: "mis-foros",
       initialActiveForumId: "alertas",
-      initialSelectedPostId: null,
+      initialSelectedNewsId: null,
     });
   });
 

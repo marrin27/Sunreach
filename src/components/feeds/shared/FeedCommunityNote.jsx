@@ -82,15 +82,15 @@ function normalizeCommunityMediaItems(highlightedContribution) {
 }
 
 export default function FeedCommunityNote({
-  post,
+  news,
   onClick,
   onOpenContribution,
   reputationState: reputationStateProp = null,
 }) {
-  const reputationState = reputationStateProp ?? getReputationState(post);
+  const reputationState = reputationStateProp ?? getReputationState(news);
   const hasNegativeReputation = reputationState?.status === "dudosa" || reputationState?.status === "falsa";
-  const communityContributions = Array.isArray(post?.comments)
-    ? post.comments.filter(
+  const communityContributions = Array.isArray(news?.comments)
+    ? news.comments.filter(
         (comment) =>
           comment?.mode === "discursion" &&
           typeof comment?.text === "string" &&

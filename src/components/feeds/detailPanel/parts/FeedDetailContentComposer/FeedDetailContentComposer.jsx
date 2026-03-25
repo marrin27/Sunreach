@@ -1,14 +1,14 @@
 import FeedDetailBody from "../FeedDetailBody";
 import FeedDetailConversationHeader from "../FeedDetailConversationHeader";
-import FeedDetailMiniPostSection from "../FeedDetailMiniPostSection";
+import FeedDetailMiniNewsSection from "../FeedDetailMiniNewsSection";
 import FeedDetailCommentComposer from "../FeedDetailCommentComposer";
-import FeedDetailPrimaryPostBlock from "../FeedDetailPrimaryPostBlock";
+import FeedDetailPrimaryNewsBlock from "../FeedDetailPrimaryNewsBlock";
 import FeedDetailPagesList from "../FeedDetailPagesList";
 
 export default function FeedDetailContentComposer({
   scrollRef,
-  currentPost,
-  resolvedPost,
+  currentNews,
+  resolvedNews,
   isCompact,
   mergedContentComponentProps,
   resolvedShowReputation,
@@ -16,7 +16,7 @@ export default function FeedDetailContentComposer({
   resolvedAllowDiscussion,
   resolvedHideConversation,
   resolvedCommentComposerExtras,
-  resolvedRenderAfterPost,
+  resolvedRenderAfterNews,
   preparedComments,
   commentThreadVisibilityProps,
   threadNotice,
@@ -25,8 +25,8 @@ export default function FeedDetailContentComposer({
   isDiscussionMode,
   conversationMode,
   commentOrder,
-  postPages,
-  isActivePost,
+  newsPages,
+  isActiveNews,
   isActivePage,
   setActiveItemRef,
   onOpenProfile,
@@ -51,16 +51,16 @@ export default function FeedDetailContentComposer({
   onCommentOrderChange,
   onOpenContributionSection,
 }) {
-  const renderMiniHeader = (targetPost, options = {}) => (
-    <FeedDetailMiniPostSection
-      post={targetPost ?? currentPost ?? resolvedPost}
+  const renderMiniHeader = (targetNews, options = {}) => (
+    <FeedDetailMiniNewsSection
+      news={targetNews ?? currentNews ?? resolvedNews}
       pageLabel={options.pageLabel ?? null}
       showActions={options.showActions ?? mergedContentComponentProps?.showActions}
       entryIndex={options.entryIndex ?? 0}
       hideTimestampDivider={options.hideTimestampDivider ?? false}
       showReputation={options.resolvedShowReputationRow ?? resolvedShowReputation}
       onOpenProfile={onOpenProfile}
-      onMediaSelect={(payload) => onMiniMediaSelect(targetPost, options.entryIndex ?? 0, payload)}
+      onMediaSelect={(payload) => onMiniMediaSelect(targetNews, options.entryIndex ?? 0, payload)}
       buildInlineMediaItems={buildInlineMediaItems}
       mediaPlaybackState={mediaPlaybackState}
       onMediaPlaybackStateChange={onMediaPlaybackStateChange}
@@ -73,13 +73,13 @@ export default function FeedDetailContentComposer({
     />
   );
 
-  const postBlock = (
-    <FeedDetailPrimaryPostBlock
-      isActivePost={isActivePost}
+  const newsBlock = (
+    <FeedDetailPrimaryNewsBlock
+      isActiveNews={isActiveNews}
       setActiveItemRef={setActiveItemRef}
       renderMiniHeader={renderMiniHeader}
-      currentPost={currentPost}
-      resolvedPost={resolvedPost}
+      currentNews={currentNews}
+      resolvedNews={resolvedNews}
       resolvedShowPageLabel={resolvedShowPageLabel}
       mergedContentComponentProps={mergedContentComponentProps}
     />
@@ -87,8 +87,8 @@ export default function FeedDetailContentComposer({
 
   const pages = (
     <FeedDetailPagesList
-      postPages={postPages}
-      currentPost={currentPost}
+      newsPages={newsPages}
+      currentNews={currentNews}
       isActivePage={isActivePage}
       setActiveItemRef={setActiveItemRef}
       renderMiniHeader={renderMiniHeader}
@@ -128,12 +128,12 @@ export default function FeedDetailContentComposer({
   return (
     <FeedDetailBody
       scrollRef={scrollRef}
-      postBlock={postBlock}
-      afterPost={
-        resolvedRenderAfterPost
-          ? typeof resolvedRenderAfterPost === "function"
-            ? resolvedRenderAfterPost({ post: currentPost ?? resolvedPost })
-            : resolvedRenderAfterPost
+      newsBlock={newsBlock}
+      afterNews={
+        resolvedRenderAfterNews
+          ? typeof resolvedRenderAfterNews === "function"
+            ? resolvedRenderAfterNews({ news: currentNews ?? resolvedNews })
+            : resolvedRenderAfterNews
           : null
       }
       pages={pages}

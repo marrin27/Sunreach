@@ -1,4 +1,4 @@
-import { PostDetailPanel } from "../../../../components/feeds";
+import { NewsDetailPanel } from "../../../../components/feeds";
 import ContextNoticeBar from "../../../../components/uiUtils/ContextNoticeBar";
 import { LIMITS } from "../../../../shared/constants/constants";
 import { ForumDetailProvider } from "../../contexts/ForumDetailContext";
@@ -17,15 +17,15 @@ export default function ForumsMainContent({ detailSelection, filters, forosMainT
     );
   }
 
-  if (detailSelection.selectedHomePost) {
+  if (detailSelection.selectedHomeNews) {
     return (
-      <PostDetailPanel
-        post={detailSelection.selectedHomePost}
+      <NewsDetailPanel
+        news={detailSelection.selectedHomeNews}
         backButtonAriaLabel="Volver al inicio de foros"
-        onBack={detailSelection.handleCloseHomeFeedPostDetail}
+        onBack={detailSelection.handleCloseHomeFeedNewsDetail}
         visibilityRootRef={refs.scrollContainerRef}
-        initialConversationMode={detailSelection.postDetailConversationMode}
-        autoFocusComposer={detailSelection.postDetailConversationMode === "discursion"}
+        initialConversationMode={detailSelection.newsDetailConversationMode}
+        autoFocusComposer={detailSelection.newsDetailConversationMode === "discursion"}
       />
     );
   }
@@ -69,7 +69,7 @@ export default function ForumsMainContent({ detailSelection, filters, forosMainT
           activeForumFeedId={filters.activeForumFeedId}
           feedForumItems={filters.feedForumItems}
           handleSelectTab={filters.handleSelectTab}
-          homeFeedPosts={detailSelection.homeFeedPosts}
+          homeFeedNews={detailSelection.homeFeedNews}
           setActiveForumFeedId={filters.setActiveForumFeedId}
         />
       ) : filters.activeTab === "mis-foros" ? (

@@ -2,7 +2,7 @@ import { useMemo } from "react";
 
 import { getForoById, getForoCommunicationItems, getForoNewsItems, getForoOpinionItems, getForoPublications, getForosByMemberHandle, getForosForTab, getForumRoleForHandle } from "../../../shared/repositories/forum";
 import { FOROS_TOPIC_FILTERS, MAX_FORUM_RULES } from "../forums.constants";
-import { decoratePost } from "./forumsLogic.helpers";
+import { decorateNews } from "./forumsLogic.helpers";
 
 export default function useForumsDerivedData({
   currentUserHandle,
@@ -11,7 +11,7 @@ export default function useForumsDerivedData({
   activeTopicFilter,
   activeTab,
   submittedSearchQuery,
-  selectedPostId,
+  selectedNewsId,
   activeForumId,
 }) {
   const forosHomeForums = useMemo(() => {
@@ -42,26 +42,26 @@ export default function useForumsDerivedData({
     [forosHomeForums]
   );
 
-  const homeFeedPosts = useMemo(() => {
+  const homeFeedNews = useMemo(() => {
     const nowRef = Date.now();
     const targetForumIds = activeForumFeedId ? [activeForumFeedId] : forosHomeForums.map((forum) => forum.id);
 
     const index = new Map();
     targetForumIds.forEach((forumId) => {
-      getForoPublications(forumId).forEach((post) => {
-        if (!post?.id || index.has(post.id)) {
+      getForoPublications(forumId).forEach((news) => {
+        if (!news?.id || index.has(news.id)) {
           return;
         }
-        index.set(post.id, decoratePost(post, nowRef));
+        index.set(news.id, decorateNews(news, nowRef));
       });
     });
 
     return Array.from(index.values()).sort((a, b) => new Date(b.postedAt).getTime() - new Date(a.postedAt).getTime());
   }, [activeForumFeedId, forosHomeForums]);
 
-  const selectedHomePost = useMemo(
-    () => homeFeedPosts.find((post) => post.id === selectedPostId) ?? null,
-    [homeFeedPosts, selectedPostId]
+  const selectedHomeNews = useMemo(
+    () => homeFeedNews.find((news) => news.id === selectedNewsId) ?? null,
+    [homeFeedNews, selectedNewsId]
   );
 
   const suggestedForums = useMemo(() => {
@@ -98,8 +98,8 @@ export default function useForumsDerivedData({
     forosHomeForums,
     activeForumFeed,
     feedForumItems,
-    homeFeedPosts,
-    selectedHomePost,
+    homeFeedNews,
+    selectedHomeNews,
     suggestedForums,
     searchedForums,
     activeForum,

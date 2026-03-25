@@ -24,7 +24,7 @@ export default function FeedItemBody({
   mediaPlaybackState,
   onMediaPlaybackStateChange,
   onOpenCommunityContribution,
-  onEditPost,
+  onEditNews,
 }) {
   const reputationState = getReputationState(item);
   const normalizedAuthorHandle =
@@ -78,7 +78,7 @@ export default function FeedItemBody({
       ) : null}
 
       <FeedCommunityNote
-        post={item}
+        news={item}
         reputationState={reputationState}
         onClick={(event) => event.stopPropagation()}
         onOpenContribution={onOpenCommunityContribution}
@@ -87,13 +87,13 @@ export default function FeedItemBody({
       <div className={`${styles.actionsRow} ${partStyles.actionsRow}`.trim()}>
         <FeedItemActions
           item={mappedItem}
-          actionItems={buildFeedItemActions("post")}
+          actionItems={buildFeedItemActions("news")}
           stats={mappedItem.stats}
           onReply={isInteractive ? () => handlePrimarySelect(item) : undefined}
           showDiscussionShortcut={isInteractive}
           onOpenDiscussion={isInteractive ? handleDiscussionShortcut : undefined}
           showEditShortcut={isInteractive && isCurrentUserItem}
-          onEditPost={isInteractive ? onEditPost : undefined}
+          onEditNews={isInteractive ? onEditNews : undefined}
         />
       </div>
     </div>

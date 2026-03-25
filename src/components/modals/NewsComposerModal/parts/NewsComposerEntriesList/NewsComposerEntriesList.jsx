@@ -11,7 +11,7 @@ export default function NewsComposerEntriesList({ state, derived, actions, refs 
 
   return composerEntries.map(({ entry, pageIndex }) => {
     const isActive = composerDraft.activePageIndex === pageIndex;
-    const limitedMediaItems = entry.mediaItems.slice(0, LIMITS.postMediaMaxItems);
+    const limitedMediaItems = entry.mediaItems.slice(0, LIMITS.newsMediaMaxItems);
     const entryLabel = pageIndex == null ? "Página 1" : `Página ${pageIndex + 2}`;
     const entryBadgeClassName =
       pageIndex == null ? styles.composerEntryBadgeMaster : styles.composerEntryBadgePage;

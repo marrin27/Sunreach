@@ -1,5 +1,5 @@
 export const commentsConfig = {
-  post: {
+  news: {
     canReply: true,
     maxDepth: 3,
     placeholderText: "Responder...",

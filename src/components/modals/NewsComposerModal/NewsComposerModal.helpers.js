@@ -18,7 +18,7 @@ export const createComposerDraft = () => ({
   isPublishing: false,
 });
 
-export const resolveComposerMediaItems = (media, attachments = [], prefix = "post") => {
+export const resolveComposerMediaItems = (media, attachments = [], prefix = "news") => {
   const items = [];
   const pushItem = (source, index, isPrimary = false) => {
     if (!source) return;
@@ -58,7 +58,7 @@ export const resolveComposerMediaItems = (media, attachments = [], prefix = "pos
   return items;
 };
 
-export const resolveComposerLinkItems = (links = [], prefix = "post") =>
+export const resolveComposerLinkItems = (links = [], prefix = "news") =>
   links
     .map((link, index) => {
       const url = typeof link === "string" ? link : link?.url;
@@ -70,7 +70,7 @@ export const resolveComposerLinkItems = (links = [], prefix = "post") =>
     })
     .filter(Boolean);
 
-const buildComposerEntryFromPost = (entry, prefix = "post") => {
+const buildComposerEntryFromNews = (entry, prefix = "news") => {
   const entryText = entry?.text ?? entry?.context ?? "";
   const entryTopic = entry?.tone ?? "";
   const rawMedia = Array.isArray(entry?.media) ? entry.media : [entry?.media].filter(Boolean);
@@ -89,11 +89,11 @@ const buildComposerEntryFromPost = (entry, prefix = "post") => {
   };
 };
 
-export const buildComposerDraftFromPost = (post) => ({
-  ...buildComposerEntryFromPost(post, post?.id ?? "post"),
-  pages: Array.isArray(post?.pages)
-    ? post.pages.map((page, index) =>
-        buildComposerEntryFromPost(page, `${post?.id ?? "post"}-page-${index}`)
+export const buildComposerDraftFromNews = (news) => ({
+  ...buildComposerEntryFromNews(news, news?.id ?? "news"),
+  pages: Array.isArray(news?.pages)
+    ? news.pages.map((page, index) =>
+        buildComposerEntryFromNews(page, `${news?.id ?? "news"}-page-${index}`)
       )
     : [],
   activePageIndex: null,

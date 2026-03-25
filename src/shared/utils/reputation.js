@@ -29,8 +29,8 @@ const STATUS_CONFIG = {
 
 const DEFAULT_STATUS = "no-verificada";
 
-export function getReputationState(post, { now = Date.now() } = {}) {
-  if (!post) {
+export function getReputationState(news, { now = Date.now() } = {}) {
+  if (!news) {
     return {
       status: DEFAULT_STATUS,
       ...STATUS_CONFIG[DEFAULT_STATUS],
@@ -38,17 +38,17 @@ export function getReputationState(post, { now = Date.now() } = {}) {
     };
   }
 
-  const reputation = post.reputation ?? post.reputationStatus ?? post.trustStatus ?? {};
+  const reputation = news.reputation ?? news.reputationStatus ?? news.trustStatus ?? {};
   const rawStatus =
     (typeof reputation === "string" ? reputation : reputation?.status) ||
-    post.reputationStatus ||
-    post.trustStatus ||
+    news.reputationStatus ||
+    news.trustStatus ||
     DEFAULT_STATUS;
   const status = STATUS_CONFIG[rawStatus] ? rawStatus : DEFAULT_STATUS;
   const updatedAt =
     (typeof reputation === "object" ? reputation?.updatedAt : null) ||
-    post.reputationUpdatedAt ||
-    post.trustUpdatedAt ||
+    news.reputationUpdatedAt ||
+    news.trustUpdatedAt ||
     null;
   const updatedLabel =
     status === "no-verificada" || !updatedAt

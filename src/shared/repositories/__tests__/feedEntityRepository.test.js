@@ -1,15 +1,15 @@
 import { resolveFeedEntity } from "../feedEntityRepository";
 import { getOpinionById } from "../opinion/selectors";
-import { buildMockPosts } from "../../repositories/post/selectors";
+import { buildMockNews } from "../../repositories/news/selectors";
 import { getForosForTab, getForoNewsItems, getForoOpinionItems } from "../forum";
 
 describe("feedEntityRepository", () => {
-  it("resolves a post by id", () => {
-    const firstPost = buildMockPosts()[0];
-    const result = resolveFeedEntity("post", firstPost.id);
+  it("resolves a news by id", () => {
+    const firstNews = buildMockNews()[0];
+    const result = resolveFeedEntity("news", firstNews.id);
 
     expect(result).toBeTruthy();
-    expect(result.id).toBe(firstPost.id);
+    expect(result.id).toBe(firstNews.id);
   });
 
   it("resolves an opinion by id from global opinions", () => {
@@ -31,7 +31,7 @@ describe("feedEntityRepository", () => {
     expect(result).toEqual(opinionGroup);
   });
 
-  it("resolves news by id from foro news groups when not post-level", () => {
+  it("resolves news by id from foro news groups when not news-level", () => {
     const foroId = getForosForTab("inicio")[0]?.id;
     expect(foroId).toBeTruthy();
 
@@ -44,6 +44,6 @@ describe("feedEntityRepository", () => {
 
   it("returns null for unknown type or id", () => {
     expect(resolveFeedEntity("invalid", "x")).toBeNull();
-    expect(resolveFeedEntity("post", "nonexistent-id")).toBeNull();
+    expect(resolveFeedEntity("news", "nonexistent-id")).toBeNull();
   });
 });

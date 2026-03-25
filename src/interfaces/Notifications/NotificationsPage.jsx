@@ -1,9 +1,9 @@
 import styles from "./NotificationsPage.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
-import { PostDetailPanel } from "../../components/feeds";
+import { NewsDetailPanel } from "../../components/feeds";
 import { NOTIFICATION_TABS as notificationsTabs } from "../../shared/repositories/notificationRepository";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
-import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
+import { NewsProfileProvider } from "../../shared/contexts/NewsProfileContext";
 import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
 import NotificationsTabs from "./parts/NotificationsTabs/NotificationsTabs";
 import NotificationsList from "./parts/NotificationsList/NotificationsList";
@@ -16,7 +16,7 @@ export default function NotificacionesPage() {
     refs,
     activeTab,
     filteredNotifications,
-    selectedPost,
+    selectedNews,
     selectedCommentId,
     seenNotificationIds,
     topExploreTrends,
@@ -33,16 +33,16 @@ export default function NotificacionesPage() {
         onLogout: navigation.handleLogout,
       }}
     >
-      <PostProfileProvider onOpenProfile={(profile) => navigation.handleOpenProfile(null, profile)}>
+      <NewsProfileProvider onOpenProfile={(profile) => navigation.handleOpenProfile(null, profile)}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
           main={
             <section className={styles.notificationsMain} aria-label="Notificaciones">
               <div className={styles.notificationsScrollArea} ref={refs.scrollContainerRef}>
-                {selectedPost ? (
-                  <PostDetailPanel
+                {selectedNews ? (
+                  <NewsDetailPanel
                     className={styles.notificationsDetailPanel}
-                    post={selectedPost}
+                    news={selectedNews}
                     onBack={detailActions.handleCloseDetail}
                     backButtonAriaLabel="Volver a notificaciones"
                     visibilityRootRef={refs.contentRegionRef}
@@ -88,7 +88,7 @@ export default function NotificacionesPage() {
           contentClassName={styles.contentArea}
           asideClassName={styles.asideRail}
         />
-      </PostProfileProvider>
+      </NewsProfileProvider>
     </SidebarActionsProvider>
   );
 }

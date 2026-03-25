@@ -7,7 +7,7 @@ describe("Historial feed navigation ownership", () => {
   it("does not navigate directly to feed detail routes from local logic", () => {
     const source = fs.readFileSync(logicPath, "utf8");
 
-    expect(source).not.toMatch(/navigate\(buildPostPath\(/);
+    expect(source).not.toMatch(/navigate\(buildNewsPath\(/);
     expect(source).not.toMatch(/navigate\(buildOpinionPath\(/);
     expect(source).not.toMatch(/navigate\(buildNewsPath\(/);
   });

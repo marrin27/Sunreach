@@ -59,7 +59,7 @@ export default function ForumDetailView({
     memberSections,
     forumMenuItems,
     getMemberMenuItems,
-    newsPosts,
+    newsNews,
   } = useForumDetailController({
     forum,
     initialActiveTab,
@@ -162,11 +162,11 @@ export default function ForumDetailView({
           </OpinionProfileProvider>
         ) : activeTab === "noticias" ? (
           <FeedItemList
-            type={FEED_ITEM_TYPE.post}
-            items={newsPosts}
+            type={FEED_ITEM_TYPE.news}
+            items={newsNews}
             onSelect={onSelectNews}
-            onReportToForum={(post) =>
-              reportForumContent({ forumId: forum.id, contentId: post.id, contentType: "noticia" })
+            onReportToForum={(news) =>
+              reportForumContent({ forumId: forum.id, contentId: news.id, contentType: "noticia" })
             }
             canModerateForumContent={canModerateForum}
           />

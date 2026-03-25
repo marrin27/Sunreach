@@ -16,10 +16,10 @@ export const decorateComment = (comment, nowRef) => ({
   })),
 });
 
-export const decoratePost = (post, nowRef) => ({
-  ...post,
-  time: formatRelativeTime(post.postedAt, { now: nowRef }),
-  comments: (post.comments ?? []).map((comment) => decorateComment(comment, nowRef)),
+export const decorateNews = (news, nowRef) => ({
+  ...news,
+  time: formatRelativeTime(news.postedAt, { now: nowRef }),
+  comments: (news.comments ?? []).map((comment) => decorateComment(comment, nowRef)),
 });
 
 export const EMPTY_FORUM_DRAFT = {

@@ -15,7 +15,7 @@ export default function useProfileController({
   profileHandle,
   fallbackProfile,
   initialScrollTop = 0,
-  initialActiveTab = "posts",
+  initialActiveTab = "news",
   onRememberState,
 }) {
   const navigate = useNavigate();
@@ -45,7 +45,7 @@ export default function useProfileController({
   const prevHandleRef = useRef(routeIdentity);
   useEffect(() => {
     if (prevHandleRef.current !== routeIdentity) {
-      setActiveTab(initialActiveTab ?? "posts");
+      setActiveTab(initialActiveTab ?? "news");
       prevHandleRef.current = routeIdentity;
     }
   }, [initialActiveTab, routeIdentity]);
@@ -88,7 +88,7 @@ export default function useProfileController({
         return;
       }
 
-      handleAddNews({ presetPost: entry });
+      handleAddNews({ presetNews: entry });
     },
     [handleAddNews]
   );

@@ -104,13 +104,13 @@
 }
 
 .suggestionTitle {
-  composes: compactDisplayName from "../../../shared/styles/PostOpinionHeaderBody.module.css";
+  composes: compactDisplayName from "../../../shared/styles/NewsOpinionHeaderBody.module.css";
   font-weight: 600;
   color: var(--secondary-color);
 }
 
 .suggestionSubtitle {
-  composes: compactHandle from "../../../shared/styles/PostOpinionHeaderBody.module.css";
+  composes: compactHandle from "../../../shared/styles/NewsOpinionHeaderBody.module.css";
   font-size: 0.9rem;
   color: var(--muted-text);
 }

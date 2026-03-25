@@ -199,9 +199,8 @@ export default function useForumEditorController({
     rememberForosState({
       activeForumId: createdForum.id,
       activeTab: "inicio",
-      selectedPostId: null,
-      selectedOpinionId: null,
       selectedNewsId: null,
+      selectedOpinionId: null,
     });
   }, [
     createForumDraft,

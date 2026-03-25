@@ -16,8 +16,8 @@ export default function useProfileTimelineLogic({
   onDetailVisibilityChange,
 }) {
   const {
-    selectedId: selectedPostId,
-    setSelectedId: setSelectedPostId,
+    selectedId: selectedNewsId,
+    setSelectedId: setSelectedNewsId,
     detailConversationMode,
     openDetail,
     openDiscussion,
@@ -58,13 +58,13 @@ export default function useProfileTimelineLogic({
     );
   }, [isOwnProfile, normalizedProfileHandle, savedLists]);
 
-  const selectedPost = useMemo(() => {
-    if (!selectedPostId) {
+  const selectedNews = useMemo(() => {
+    if (!selectedNewsId) {
       return null;
     }
 
-    return timelineEntries.find((entry) => entry.id === selectedPostId) ?? null;
-  }, [selectedPostId, timelineEntries]);
+    return timelineEntries.find((entry) => entry.id === selectedNewsId) ?? null;
+  }, [selectedNewsId, timelineEntries]);
 
   const selectedOpinion = useMemo(() => {
     if (!selectedOpinionId) {
@@ -89,10 +89,10 @@ export default function useProfileTimelineLogic({
   );
 
   useEffect(() => {
-    if (activeTab !== "posts" && selectedPostId != null) {
+    if (activeTab !== "news" && selectedNewsId != null) {
       closeDetail();
     }
-  }, [activeTab, closeDetail, selectedPostId]);
+  }, [activeTab, closeDetail, selectedNewsId]);
 
   useEffect(() => {
     if (activeTab !== "opiniones" && selectedOpinionId != null) {
@@ -102,7 +102,7 @@ export default function useProfileTimelineLogic({
 
 
   const isDetailOpen = Boolean(
-    (activeTab === "posts" && selectedPost) ||
+    (activeTab === "news" && selectedNews) ||
       (activeTab === "opiniones" && selectedOpinion)
   );
 
@@ -110,42 +110,42 @@ export default function useProfileTimelineLogic({
     onDetailVisibilityChange?.(isDetailOpen);
   }, [isDetailOpen, onDetailVisibilityChange]);
 
-  const handleSelectPost = useCallback(
-    (post, options = {}) => {
-      if (!post?.id) {
+  const handleSelectNews = useCallback(
+    (news, options = {}) => {
+      if (!news?.id) {
         return;
       }
 
-      onRememberState?.({ selectedPostId: post.id, selectedOpinionId: null });
+      onRememberState?.({ selectedNewsId: news.id, selectedOpinionId: null });
       openFeedDetail?.({
         entityType: "news",
-        entity: post,
+        entity: news,
         options: {
           ...options,
-          routeContext: buildProfileRouteContext(post),
+          routeContext: buildProfileRouteContext(news),
         },
       });
-      openDetail(post.id);
+      openDetail(news.id);
     },
     [buildProfileRouteContext, onRememberState, openDetail, openFeedDetail]
   );
 
   const handleOpenDiscussionShortcut = useCallback(
-    (post) => {
-      if (!post?.id) {
+    (news) => {
+      if (!news?.id) {
         return;
       }
 
-      onRememberState?.({ selectedPostId: post.id, selectedOpinionId: null });
+      onRememberState?.({ selectedNewsId: news.id, selectedOpinionId: null });
       openFeedDetail?.({
         entityType: "news",
-        entity: post,
+        entity: news,
         options: {
           conversationMode: "discursion",
-          routeContext: buildProfileRouteContext(post),
+          routeContext: buildProfileRouteContext(news),
         },
       });
-      openDiscussion(post.id);
+      openDiscussion(news.id);
     },
     [buildProfileRouteContext, onRememberState, openDiscussion, openFeedDetail]
   );
@@ -156,7 +156,7 @@ export default function useProfileTimelineLogic({
         return;
       }
 
-      onRememberState?.({ selectedOpinionId: opinion.id, selectedPostId: null });
+      onRememberState?.({ selectedOpinionId: opinion.id, selectedNewsId: null });
       openFeedDetail?.({
         entityType: "opinion",
         entity: opinion,
@@ -170,7 +170,7 @@ export default function useProfileTimelineLogic({
     [buildProfileRouteContext, onRememberState, openFeedDetail, openOpinionDetail]
   );
 
-  const handleClosePostDetail = useCallback(() => {
+  const handleCloseNewsDetail = useCallback(() => {
     closeFeedDetail?.();
     closeDetail();
   }, [closeDetail, closeFeedDetail]);
@@ -188,16 +188,16 @@ export default function useProfileTimelineLogic({
       }
 
       closeDetail();
-      setSelectedPostId(null);
+      setSelectedNewsId(null);
       closeOpinionDetail();
       onTabChange?.(tabId);
       onRememberState?.({
         activeTab: tabId,
-        selectedPostId: null,
+        selectedNewsId: null,
         selectedOpinionId: null,
       });
     },
-    [activeTab, closeDetail, closeOpinionDetail, onRememberState, onTabChange, setSelectedPostId]
+    [activeTab, closeDetail, closeOpinionDetail, onRememberState, onTabChange, setSelectedNewsId]
   );
 
   const savedListIds = useMemo(
@@ -226,17 +226,17 @@ export default function useProfileTimelineLogic({
 
   return {
     detailConversationMode,
-    selectedPost,
+    selectedNews,
     selectedOpinion,
     timelineEntries,
     profileOpinions,
     profileLists,
     isOwnProfile,
     savedListIds,
-    handleSelectPost,
+    handleSelectNews,
     handleSelectOpinion,
     handleOpenDiscussionShortcut,
-    handleClosePostDetail,
+    handleCloseNewsDetail,
     handleCloseOpinionDetail,
     handleTabChange,
     handleToggleSaveList,

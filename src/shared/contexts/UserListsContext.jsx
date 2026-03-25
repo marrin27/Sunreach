@@ -8,11 +8,11 @@ import { getProfileByHandle } from "../repositories/profile/selectors";
 const UserListsContext = createContext();
 
 function normalizeList(list) {
-  const limitedPosts = Array.isArray(list.posts)
-    ? list.posts.slice(0, LIMITS.listPostsMaxCount)
+  const limitedNews = Array.isArray(list.news)
+    ? list.news.slice(0, LIMITS.listNewsMaxCount)
     : [];
 
-  return { ...list, posts: limitedPosts };
+  return { ...list, news: limitedNews };
 }
 
 function generateListId(name) {
@@ -47,58 +47,58 @@ export function UserListsProvider({ children }) {
     [lists]
   );
 
-  const isPostSaved = useCallback(
-    (postId) =>
+  const isNewsSaved = useCallback(
+    (newsId) =>
       ownedLists.some((list) =>
-        (list.posts ?? []).some((post) => post.id === postId)
+        (list.news ?? []).some((news) => news.id === newsId)
       ),
     [ownedLists]
   );
 
-  const isPostInList = useCallback(
-    (postId, listId) =>
+  const isNewsInList = useCallback(
+    (newsId, listId) =>
       lists.some(
         (list) =>
-          list.id === listId && (list.posts ?? []).some((post) => post.id === postId)
+          list.id === listId && (list.news ?? []).some((news) => news.id === newsId)
       ),
     [lists]
   );
 
-  const addPostToList = useCallback((post, listId) => {
-    if (!post || !listId) return;
+  const addNewsToList = useCallback((news, listId) => {
+    if (!news || !listId) return;
 
     setLists((previousLists) =>
       previousLists.map((list) => {
         if (list.id !== listId) return list;
 
-        const alreadySaved = (list.posts ?? []).some(
-          (item) => item.id === post.id
+        const alreadySaved = (list.news ?? []).some(
+          (item) => item.id === news.id
         );
 
         if (alreadySaved) {
           return list;
         }
 
-        const updatedPosts = [post, ...(list.posts ?? [])].slice(
+        const updatedNews = [news, ...(list.news ?? [])].slice(
           0,
-          LIMITS.listPostsMaxCount
+          LIMITS.listNewsMaxCount
         );
 
-        return { ...list, posts: updatedPosts };
+        return { ...list, news: updatedNews };
       })
     );
   }, []);
 
-  const removePostFromList = useCallback((postId, listId) => {
-    if (!postId || !listId) return;
+  const removeNewsFromList = useCallback((newsId, listId) => {
+    if (!newsId || !listId) return;
 
     setLists((previousLists) =>
       previousLists.map((list) => {
         if (list.id !== listId) return list;
 
-        const filteredPosts = (list.posts ?? []).filter((post) => post.id !== postId);
+        const filteredNews = (list.news ?? []).filter((news) => news.id !== newsId);
 
-        return { ...list, posts: filteredPosts };
+        return { ...list, news: filteredNews };
       })
     );
   }, []);
@@ -133,7 +133,7 @@ export function UserListsProvider({ children }) {
   }, []);
 
   const createList = useCallback(
-    (values, initialPost = null) => {
+    (values, initialNews = null) => {
       const baseValues = values ?? {};
       const nextId = generateListId(baseValues.name || "lista");
       const creator = currentProfile
@@ -150,7 +150,7 @@ export function UserListsProvider({ children }) {
         description: baseValues.description?.trim() || "",
         visibility: baseValues.visibility || "public",
         createdBy: creator,
-        posts: initialPost ? [initialPost] : [],
+        news: initialNews ? [initialNews] : [],
       });
 
       setLists((previousLists) => [nextList, ...previousLists]);
@@ -163,24 +163,24 @@ export function UserListsProvider({ children }) {
     () => ({
       lists,
       ownedLists,
-      isPostSaved,
-      isPostInList,
-      addPostToList,
-      removePostFromList,
+      isNewsSaved,
+      isNewsInList,
+      addNewsToList,
+      removeNewsFromList,
       createList,
       saveList,
       updateList,
       removeList,
     }),
     [
-      addPostToList,
+      addNewsToList,
       createList,
-      isPostInList,
-      isPostSaved,
+      isNewsInList,
+      isNewsSaved,
       lists,
       ownedLists,
       removeList,
-      removePostFromList,
+      removeNewsFromList,
       saveList,
       updateList,
     ]

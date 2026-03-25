@@ -7,12 +7,12 @@ import useModalState from "./useModalState";
  * sincronización con intents externos.
  *
  * Contrato esperado de `onPublish`:
- * - Debe resolver con la entidad creada (`post` u `opinion`) o `null`.
+ * - Debe resolver con la entidad creada (`news` u `opinion`) o `null`.
  * - `publishComposer` devuelve ese valor para que la UI confirme publicación.
  */
 export function useComposerState({
   shouldOpen = false,
-  presetPost = null,
+  presetNews = null,
   onIntentHandled,
   onClosed,
   onPublish,
@@ -29,8 +29,8 @@ export function useComposerState({
   }, [openModal]);
 
   const openComposerWithPreset = useCallback(
-    (post) => {
-      openModal(post ?? null);
+    (news) => {
+      openModal(news ?? null);
     },
     [openModal]
   );
@@ -53,13 +53,13 @@ export function useComposerState({
       return;
     }
 
-    openModal(presetPost ?? null);
+    openModal(presetNews ?? null);
     onIntentHandled?.();
-  }, [onIntentHandled, openModal, presetPost, shouldOpen]);
+  }, [onIntentHandled, openModal, presetNews, shouldOpen]);
 
   return {
     isOpen,
-    presetPost: preset,
+    presetNews: preset,
     openComposer,
     openComposerWithPreset,
     closeComposer,

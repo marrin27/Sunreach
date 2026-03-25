@@ -6,14 +6,14 @@ import {
   publishForoDraftOpinion,
   publishForoDraftPublication,
 } from "../../../shared/repositories/forum";
-import { createPost, CURRENT_USER, publishHomeComposerDraft } from "../feature-data";
+import { createNews, CURRENT_USER, publishHomeComposerDraft } from "../feature-data";
 
 export default function useHomeComposer({
   shouldOpenComposer,
   onComposerIntentHandled,
   onComposerClosed,
-  composerPresetPost,
-  appendPublishedPost,
+  composerPresetNews,
+  appendPublishedNews,
 }) {
   const availableForumTargets = useMemo(
     () =>
@@ -29,7 +29,7 @@ export default function useHomeComposer({
   const handlePublishNews = useCallback(
     async (payload) => {
       const result = await publishHomeComposerDraft(payload, {
-        createPost,
+        createNews,
         currentUser: CURRENT_USER,
         publishForoDraftOpinion,
         publishForoDraftPublication,
@@ -40,27 +40,27 @@ export default function useHomeComposer({
 
       if (
         result?.shouldAppendToTimeline &&
-        result?.createdType === "post" &&
+        result?.createdType === "news" &&
         result?.createdItem
       ) {
-        appendPublishedPost(result.createdItem);
+        appendPublishedNews(result.createdItem);
       }
 
       return result?.createdItem ?? null;
     },
-    [appendPublishedPost]
+    [appendPublishedNews]
   );
 
   const {
     isOpen: isModalOpen,
-    presetPost: activeComposerPreset,
+    presetNews: activeComposerPreset,
     openComposer,
     openComposerWithPreset,
     closeComposer,
     publishComposer,
   } = useComposerState({
     shouldOpen: shouldOpenComposer,
-    presetPost: composerPresetPost,
+    presetNews: composerPresetNews,
     onIntentHandled: onComposerIntentHandled,
     onClosed: onComposerClosed,
     onPublish: handlePublishNews,

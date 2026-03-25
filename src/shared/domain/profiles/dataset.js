@@ -1,7 +1,7 @@
 // Registro compartido de perfiles utilizado por la aplicación para poblar
 // la vista dedicada y enriquecer los datos mínimos que llegan desde otras
 // interfaces. Cada entrada describe la información pública del perfil y su
-// actividad reciente en un formato compatible con el componente Post.
+// actividad reciente en un formato compatible con el componente News.
 export const PROFILE_DATASET = {
   // Perfil completo de la cuenta autenticada. Alimenta el botón "Perfil" del
   // sidebar y la experiencia dedicada cuando la persona usuaria consulta su
@@ -28,7 +28,7 @@ export const PROFILE_DATASET = {
     stats: {
       following: 402,
       followers: 78200,
-      posts: 2154,
+      news: 2154,
       highlights: 33,
     },
     reputation: 92,
@@ -195,7 +195,7 @@ export const PROFILE_DATASET = {
     stats: {
       following: 812,
       followers: 125400,
-      posts: 3402,
+      news: 3402,
       highlights: 56,
     },
     reputation: 108,
@@ -616,7 +616,7 @@ export const PROFILE_DATASET = {
     stats: {
       following: 423,
       followers: 98200,
-      posts: 2860,
+      news: 2860,
       highlights: 41,
     },
     reputation: 78,
@@ -729,7 +729,7 @@ export const PROFILE_DATASET = {
     stats: {
       following: 188,
       followers: 21400,
-      posts: 1234,
+      news: 1234,
       highlights: 12,
     },
     reputation: 64,
@@ -819,7 +819,7 @@ export const PROFILE_DATASET = {
     stats: {
       following: 164,
       followers: 15600,
-      posts: 842,
+      news: 842,
       highlights: 18,
     },
     reputation: 83,
@@ -909,7 +909,7 @@ export const PROFILE_DATASET = {
     stats: {
       following: 238,
       followers: 36500,
-      posts: 1680,
+      news: 1680,
       highlights: 27,
     },
     reputation: 88,
@@ -997,7 +997,7 @@ export const PROFILE_DATASET = {
     stats: {
       following: 312,
       followers: 58400,
-      posts: 1420,
+      news: 1420,
       highlights: 22,
     },
     highlights: [
@@ -1027,7 +1027,7 @@ export const PROFILE_DATASET = {
     stats: {
       following: 198,
       followers: 42100,
-      posts: 980,
+      news: 980,
       highlights: 19,
     },
     highlights: ["Festival Sonidos del Barrio", "Guía de espacios comunitarios"],
@@ -1054,7 +1054,7 @@ export const PROFILE_DATASET = {
     stats: {
       following: 154,
       followers: 67200,
-      posts: 2040,
+      news: 2040,
       highlights: 31,
     },
     highlights: ["Panel de alertas costeras", "Mapas de precipitaciones"],
@@ -1081,7 +1081,7 @@ export const PROFILE_DATASET = {
     stats: {
       following: 287,
       followers: 45800,
-      posts: 1290,
+      news: 1290,
       highlights: 17,
     },
     highlights: ["Etiquetado IA en redes", "Guías de ciberseguridad pública"],
@@ -1108,7 +1108,7 @@ export const PROFILE_DATASET = {
     stats: {
       following: 96,
       followers: 18800,
-      posts: 640,
+      news: 640,
       highlights: 11,
     },
     highlights: ["Dashboard de consumo europeo"],
@@ -1135,7 +1135,7 @@ export const PROFILE_DATASET = {
     stats: {
       following: 204,
       followers: 35200,
-      posts: 1120,
+      news: 1120,
       highlights: 15,
     },
     highlights: ["Asambleas abiertas semanales"],

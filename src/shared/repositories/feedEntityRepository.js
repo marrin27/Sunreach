@@ -1,28 +1,28 @@
 // Resolución transversal de entidades del feed a partir de repositorios de dominio.
-import { buildMockPosts } from "./post/selectors";
+import { buildMockNews } from "./news/selectors";
 import { getOpinionById } from "./opinion/selectors";
 import { getListsOverview } from "./listRepository";
-import { getNotificationPosts } from "./notificationRepository";
+import { getNotificationNews } from "./notificationRepository";
 import { getForoNewsItems, getForoOpinionItems, getForosForTab } from "./forum";
 
-function findPostById(postId) {
-  if (!postId) return null;
+function findNewsById(newsId) {
+  if (!newsId) return null;
 
-  const posts = [...buildMockPosts(), ...getNotificationPosts()];
+  const newsCollection = [...buildMockNews(), ...getNotificationNews()];
 
-  for (const post of posts) {
-    if (String(post.id) === String(postId)) return post;
+  for (const news of newsCollection) {
+    if (String(news.id) === String(newsId)) return news;
 
-    const pageMatch = (post.pages ?? []).find(
-      (page) => String(page.id) === String(postId)
+    const pageMatch = (news.pages ?? []).find(
+      (page) => String(page.id) === String(newsId)
     );
 
     if (pageMatch) return pageMatch;
   }
 
   for (const list of getListsOverview()) {
-    const match = (list.posts ?? []).find(
-      (item) => String(item.id) === String(postId)
+    const match = (list.news ?? []).find(
+      (item) => String(item.id) === String(newsId)
     );
     if (match) return match;
   }
@@ -67,8 +67,8 @@ function findForumOpinionGroupById(opinionId) {
 export function resolveFeedEntity(type, id) {
   if (!type || !id) return null;
 
-  if (type === "post") {
-    return findPostById(id);
+  if (type === "news") {
+    return findNewsById(id);
   }
 
   if (type === "opinion") {
@@ -76,7 +76,7 @@ export function resolveFeedEntity(type, id) {
   }
 
   if (type === "news") {
-    return findPostById(id) ?? findForumNewsGroupById(id);
+    return findNewsById(id) ?? findForumNewsGroupById(id);
   }
 
   return null;

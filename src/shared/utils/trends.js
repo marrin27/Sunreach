@@ -93,7 +93,7 @@ export function findTrendById(timelines, trendId) {
  * Construye publicaciones ficticias que reutilizan los perfiles de voz de la
  * tendencia para poblar la conversación con comentarios y respuestas.
  */
-export function buildTrendPosts(trend, { now = Date.now() } = {}) {
+export function buildTrendNews(trend, { now = Date.now() } = {}) {
   if (!trend) {
     return [];
   }
@@ -125,7 +125,7 @@ export function buildTrendPosts(trend, { now = Date.now() } = {}) {
     const replyAuthor = participants[(index + 2) % participants.length];
 
     return {
-      id: `${trend.id}-post-${index + 1}`,
+      id: `${trend.id}-news-${index + 1}`,
       displayName: profile.name,
       handle: buildHandle(profile.name),
       initials: getInitials(profile.name),
@@ -145,7 +145,7 @@ export function buildTrendPosts(trend, { now = Date.now() } = {}) {
       },
       comments: [
         {
-          id: `${trend.id}-post-${index + 1}-comment-1`,
+          id: `${trend.id}-news-${index + 1}-comment-1`,
           displayName: commentAuthor.name,
           handle: buildHandle(commentAuthor.name),
           initials: getInitials(commentAuthor.name),
@@ -155,7 +155,7 @@ export function buildTrendPosts(trend, { now = Date.now() } = {}) {
           dislikes: 0,
           replies: [
             {
-              id: `${trend.id}-post-${index + 1}-reply-1`,
+              id: `${trend.id}-news-${index + 1}-reply-1`,
               displayName: replyAuthor.name,
               handle: buildHandle(replyAuthor.name),
               initials: getInitials(replyAuthor.name),

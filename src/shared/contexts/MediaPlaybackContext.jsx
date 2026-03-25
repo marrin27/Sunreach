@@ -3,41 +3,41 @@ import { createContext, useCallback, useContext, useMemo, useState } from "react
 const EMPTY_PLAYBACK_STATE = Object.freeze({ time: 0, isPlaying: false });
 
 const MediaPlaybackContext = createContext({
-  getPostPlaybackState: () => ({}),
+  getNewsPlaybackState: () => ({}),
   getMediaPlaybackState: () => EMPTY_PLAYBACK_STATE,
   updateMediaPlaybackState: () => {},
 });
 
 export function MediaPlaybackProvider({ children }) {
-  const [playbackByPost, setPlaybackByPost] = useState({});
+  const [playbackByNews, setPlaybackByNews] = useState({});
 
-  const getPostPlaybackState = useCallback(
-    (postId) => {
-      if (!postId) return {};
-      return playbackByPost[postId] ?? {};
+  const getNewsPlaybackState = useCallback(
+    (newsId) => {
+      if (!newsId) return {};
+      return playbackByNews[newsId] ?? {};
     },
-    [playbackByPost]
+    [playbackByNews]
   );
 
   const getMediaPlaybackState = useCallback(
-    (postId, mediaId) => {
-      if (!postId || !mediaId) return EMPTY_PLAYBACK_STATE;
-      return playbackByPost[postId]?.[mediaId] ?? EMPTY_PLAYBACK_STATE;
+    (newsId, mediaId) => {
+      if (!newsId || !mediaId) return EMPTY_PLAYBACK_STATE;
+      return playbackByNews[newsId]?.[mediaId] ?? EMPTY_PLAYBACK_STATE;
     },
-    [playbackByPost]
+    [playbackByNews]
   );
 
-  const updateMediaPlaybackState = useCallback((postId, mediaId, payload = {}) => {
-    if (!postId || !mediaId) return;
+  const updateMediaPlaybackState = useCallback((newsId, mediaId, payload = {}) => {
+    if (!newsId || !mediaId) return;
 
-    setPlaybackByPost((previous) => {
-      const previousPostState = previous[postId] ?? {};
-      const previousMediaState = previousPostState[mediaId] ?? EMPTY_PLAYBACK_STATE;
+    setPlaybackByNews((previous) => {
+      const previousNewsState = previous[newsId] ?? {};
+      const previousMediaState = previousNewsState[mediaId] ?? EMPTY_PLAYBACK_STATE;
 
       return {
         ...previous,
-        [postId]: {
-          ...previousPostState,
+        [newsId]: {
+          ...previousNewsState,
           [mediaId]: {
             ...previousMediaState,
             ...payload,
@@ -49,11 +49,11 @@ export function MediaPlaybackProvider({ children }) {
 
   const value = useMemo(
     () => ({
-      getPostPlaybackState,
+      getNewsPlaybackState,
       getMediaPlaybackState,
       updateMediaPlaybackState,
     }),
-    [getMediaPlaybackState, getPostPlaybackState, updateMediaPlaybackState]
+    [getMediaPlaybackState, getNewsPlaybackState, updateMediaPlaybackState]
   );
 
   return <MediaPlaybackContext.Provider value={value}>{children}</MediaPlaybackContext.Provider>;

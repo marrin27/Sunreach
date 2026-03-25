@@ -17,7 +17,7 @@ export default function ListsOverviewItem({
   onDelete,
   onRemoveSaved,
 }) {
-  const { previewPost, previewLineClamp, canShowMediaPreview, metaLabel } = buildListPreviewModel(list);
+  const { previewNews, previewLineClamp, canShowMediaPreview, metaLabel } = buildListPreviewModel(list);
   const { isWatchLater, ...menuPermissions } = getListPermissions(list);
 
   return (
@@ -75,20 +75,20 @@ export default function ListsOverviewItem({
             </div>
           </div>
           <div className={styles.previewFrame}>
-            {previewPost ? (
+            {previewNews ? (
               <>
                 <div className={styles.previewHeadline}>
-                  <span className={styles.previewSource}>{previewPost.displayName}</span>
-                  <span className={styles.previewHandle}>{previewPost.handle}</span>
+                  <span className={styles.previewSource}>{previewNews.displayName}</span>
+                  <span className={styles.previewHandle}>{previewNews.handle}</span>
                 </div>
-                <p className={styles.previewExcerpt} style={{ WebkitLineClamp: previewLineClamp }}>{previewPost.text}</p>
+                <p className={styles.previewExcerpt} style={{ WebkitLineClamp: previewLineClamp }}>{previewNews.text}</p>
                 {canShowMediaPreview && (
                   <div className={styles.previewMedia} aria-hidden>
-                    {previewPost.media && <div className={styles.previewImage} style={{ backgroundImage: `url(${previewPost.media})` }} />}
-                    {previewPost.video && <div className={styles.previewVideoPlaceholder}><i className="fa-solid fa-video"></i><span>Video</span></div>}
-                    {Array.isArray(previewPost.links) && previewPost.links.length > 0 && (
+                    {previewNews.media && <div className={styles.previewImage} style={{ backgroundImage: `url(${previewNews.media})` }} />}
+                    {previewNews.video && <div className={styles.previewVideoPlaceholder}><i className="fa-solid fa-video"></i><span>Video</span></div>}
+                    {Array.isArray(previewNews.links) && previewNews.links.length > 0 && (
                       <div className={styles.previewLinks}>
-                        {previewPost.links.slice(0, 2).map((link) => {
+                        {previewNews.links.slice(0, 2).map((link) => {
                           const label = getLinkLabel(link);
                           return label ? <span key={label} className={styles.previewLinkItem}>{label}</span> : null;
                         })}

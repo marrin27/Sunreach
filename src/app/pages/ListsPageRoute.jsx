@@ -17,7 +17,7 @@ export default function ListsPageRoute() {
       scope={{
         routeKey: "lists",
         initialActiveListId: listId,
-        initialSelectedPostId: null,
+        initialSelectedNewsId: null,
       }}
     />
   );

@@ -6,7 +6,7 @@ import shared from "../../shared/styles/PageScaffold.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import { FeedMediaViewer } from "../../components/feeds";
 import ConfirmationDialog from "../../components/uiUtils/ConfirmationDialog";
-import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
+import { NewsProfileProvider } from "../../shared/contexts/NewsProfileContext";
 import { OpinionProfileProvider } from "../../shared/contexts/OpinionProfileContext";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { getProfileByHandle } from "../../shared/repositories/profile/selectors";
@@ -21,7 +21,7 @@ export default function ProfilePage({
   profileHandle,
   fallbackProfile,
   initialScrollTop = 0,
-  initialActiveTab = "posts",
+  initialActiveTab = "news",
   onRememberState,
 }) {
   const viewStateScope = useViewStateScope();
@@ -83,7 +83,7 @@ export default function ProfilePage({
         onLogout: navigation.onLogout,
       }}
     >
-      <PostProfileProvider onOpenProfile={navigation.handleProfileOpen}>
+      <NewsProfileProvider onOpenProfile={navigation.handleProfileOpen}>
         <OpinionProfileProvider onOpenProfile={navigation.handleProfileOpen}>
           <div className={`${layoutStyles.page} ${shared.page}`.trim()}>
             <div className={`${layoutStyles.layout} ${shared.layout}`.trim()}>
@@ -125,7 +125,7 @@ export default function ProfilePage({
                         onTabChange={handlers.handleTimelineTabChange}
                         onRememberState={rememberProfileState}
                         profile={profile}
-                        onEditPost={handlers.handleEditTimelineEntry}
+                        onEditNews={handlers.handleEditTimelineEntry}
                         onDetailVisibilityChange={setIsTimelineDetailOpen}
                       />
                     </div>
@@ -152,9 +152,9 @@ export default function ProfilePage({
                 />
               </div>
             </div>
-            {detailActions.profileMediaViewer && detailActions.profileViewerPost ? (
+            {detailActions.profileMediaViewer && detailActions.profileViewerNews ? (
               <FeedMediaViewer
-                item={detailActions.profileViewerPost}
+                item={detailActions.profileViewerNews}
                 mediaItems={detailActions.profileViewerMediaItems}
                 activeIndex={0}
                 showComments={false}
@@ -181,7 +181,7 @@ export default function ProfilePage({
             />
           </div>
         </OpinionProfileProvider>
-      </PostProfileProvider>
+      </NewsProfileProvider>
     </SidebarActionsProvider>
   );
 }

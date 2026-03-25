@@ -62,7 +62,7 @@ export default function useProfileController({
       stateSnapshot: snapshot,
       originProfileHandle: normalizedHandle,
       originProfileFallback: profile ?? fallbackProfile ?? null,
-      presetPost: options?.presetPost ?? null,
+      presetNews: options?.presetNews ?? null,
     });
   }, [didRememberRef, fallbackProfile, normalizedHandle, onRequestAddNews, profile, rememberProfileState]);
 

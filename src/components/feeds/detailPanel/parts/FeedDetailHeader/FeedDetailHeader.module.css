@@ -1,8 +1,8 @@
-.postDetailHeader {
+.newsDetailHeader {
   position: fixed;
   top: var(--layout-offset, 0px);
-  left: var(--post-detail-header-left, 0px);
-  width: var(--post-detail-header-width, 100%);
+  left: var(--news-detail-header-left, 0px);
+  width: var(--news-detail-header-width, 100%);
   z-index: 12;
   display: flex;
   align-items: center;
@@ -13,18 +13,18 @@
   box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
 }
 
-.postDetailBack { 
+.newsDetailBack { 
   --icon-button-size: 40px; 
   --icon-button-icon-size: 1.1rem; 
 }
 
-.postDetailTitle { 
+.newsDetailTitle { 
   color: #0f172a; 
   font-size: 1.1rem; 
   font-weight: 700; 
 }
 
-.postDetailReplyButton { 
+.newsDetailReplyButton { 
   display: inline-flex; 
   align-items: center; 
   justify-content: center; 
@@ -38,12 +38,12 @@
   color: var(--button-primary-text-color, #ffffff); 
 }
 
-.postDetailReplyButton:hover,.postDetailReplyButton:focus-visible { 
+.newsDetailReplyButton:hover,.newsDetailReplyButton:focus-visible { 
   background-color: #1d4ed8; 
   outline: none; 
 }
 
-:global(.postDetailCompact) .postDetailHeader { 
+:global(.newsDetailCompact) .newsDetailHeader { 
   position: sticky; 
   top: 0; 
   left: auto; 
@@ -52,11 +52,11 @@
   box-shadow: none; 
 }
 
-:global(.postDetailCompact) .postDetailBack { 
+:global(.newsDetailCompact) .newsDetailBack { 
   --icon-button-size: 36px; 
   --icon-button-icon-size: 1rem; 
 }
 
-:global(.postDetailCompact) .postDetailTitle { 
+:global(.newsDetailCompact) .newsDetailTitle { 
   font-size: 1rem; 
 }

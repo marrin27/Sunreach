@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 
 import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
-import { usePostProfileAction } from "../../../shared/contexts/PostProfileContext";
+import { useNewsProfileAction } from "../../../shared/contexts/NewsProfileContext";
 import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
 import FeedItemHeader from "./parts/FeedItemHeader";
@@ -63,7 +63,7 @@ function validateFeedStylesContract(styles, itemType) {
 }
 
 const ITEM_TYPE = {
-  post: "post",
+  news: "news",
   opinion: "opinion",
 };
 
@@ -76,7 +76,7 @@ export default function FeedItemCard({
   onReportToForum,
   canModerateForumContent = false,
   className = "",
-  onEditPost,
+  onEditNews,
 }) {
   if (!item || !config || !feedItem) {
     return null;
@@ -92,7 +92,7 @@ export default function FeedItemCard({
       onReportToForum={onReportToForum}
       canModerateForumContent={canModerateForumContent}
       className={className}
-      onEditPost={onEditPost}
+      onEditNews={onEditNews}
     />
   );
 }
@@ -106,10 +106,10 @@ function BaseFeedItemCard({
   onReportToForum,
   canModerateForumContent,
   className,
-  onEditPost,
+  onEditNews,
 }) {
   const styles = config.styles;
-  const itemType = config.type ?? "post";
+  const itemType = config.type ?? "news";
 
   validateFeedStylesContract(styles, itemType);
   const mediaItems = useMemo(
@@ -128,7 +128,7 @@ function BaseFeedItemCard({
   const aggregatedViewerMediaItems = useMemo(() => {
     const baseItems = normalizedMediaItems.map((mediaItem, index) => ({
       ...mediaItem,
-      origin: "post",
+      origin: "news",
       pageId: null,
       pageIndex: null,
       localIndex: index,
@@ -189,12 +189,12 @@ function BaseFeedItemCard({
     return [...baseItems, ...pageItems];
   }, [item?.id, item?.pages, itemType, normalizedMediaItems]);
 
-  const { openPostDetail, openOpinionDetail } = useFeedInteraction();
-  const contextOpenProfile = usePostProfileAction();
+  const { openNewsDetail, openOpinionDetail } = useFeedInteraction();
+  const contextOpenProfile = useNewsProfileAction();
   const mediaViewer = useFeedItemMediaViewer(aggregatedViewerMediaItems, item?.id);
   const [isReplyModalOpen, setIsReplyModalOpen] = useState(false);
   const defaultSelectHandler =
-    itemType === ITEM_TYPE.opinion ? openOpinionDetail : openPostDetail;
+    itemType === ITEM_TYPE.opinion ? openOpinionDetail : openNewsDetail;
   const handlePrimarySelect =
     typeof onSelect === "function"
       ? onSelect
@@ -338,7 +338,7 @@ function BaseFeedItemCard({
         mediaPlaybackState={mediaViewer.mediaPlaybackState}
         onMediaPlaybackStateChange={handleMediaPlaybackStateChange}
         onOpenCommunityContribution={handleOpenCommunityContribution}
-        onEditPost={onEditPost}
+        onEditNews={onEditNews}
       />
 
       {mediaViewer.isMediaViewerOpen && config.DetailPanelComponent ? (
@@ -364,7 +364,7 @@ function BaseFeedItemCard({
         isOpen={isReplyModalOpen}
         onClose={handleCloseReplyModal}
         onSubmit={handleCloseReplyModal}
-        post={mappedItem}
+        news={mappedItem}
         allowDiscussion
         initialMode="discursion"
         onOpenProfile={handleOpenProfile}

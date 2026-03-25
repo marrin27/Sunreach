@@ -25,12 +25,12 @@ function InteractionBridge({ onReady }) {
 
 function HomeInteractionsHarness() {
   useHomeInteractions({
-    initialSelectedPostId: null,
-    posts: [{ id: "post-1" }],
+    initialSelectedNewsId: null,
+    news: [{ id: "news-1" }],
     rememberHomeState: jest.fn(),
     latestScrollTopRef: { current: 0 },
     scrollContainerRef: { current: null },
-    updatePostInCollection: jest.fn(),
+    updateNewsInCollection: jest.fn(),
   });
 
   return null;
@@ -50,12 +50,12 @@ describe("useHomeInteractions", () => {
     jest.restoreAllMocks();
   });
 
-  it("integración: Home registra openPostDetail local y prioriza su detail panel", () => {
-    const globalOpenPostDetail = jest.fn();
+  it("integración: Home registra openNewsDetail local y prioriza su detail panel", () => {
+    const globalOpenNewsDetail = jest.fn();
     let interactionApi = null;
 
     render(
-      <FeedInteractionProvider openPostDetail={globalOpenPostDetail}>
+      <FeedInteractionProvider openNewsDetail={globalOpenNewsDetail}>
         <InteractionBridge
           onReady={(api) => {
             interactionApi = api;
@@ -66,37 +66,37 @@ describe("useHomeInteractions", () => {
     );
 
     act(() => {
-      interactionApi.openPostDetail({ id: "post-1" }, { mediaId: "post-1-media-main" });
+      interactionApi.openNewsDetail({ id: "news-1" }, { mediaId: "news-1-media-main" });
     });
 
-    expect(globalOpenPostDetail).not.toHaveBeenCalled();
+    expect(globalOpenNewsDetail).not.toHaveBeenCalled();
   });
 
-  it("no pisa el detail abierto cuando cambia initialSelectedPostId sin cambiar entidad de ruta", () => {
-    mockLocation = { pathname: "/post/post-1", search: "" };
+  it("no pisa el detail abierto cuando cambia initialSelectedNewsId sin cambiar entidad de ruta", () => {
+    mockLocation = { pathname: "/news/news-1", search: "" };
 
     const { result, rerender } = renderHook(
-      ({ initialSelectedPostId }) =>
+      ({ initialSelectedNewsId }) =>
         useHomeInteractions({
-          initialSelectedPostId,
-          posts: [{ id: "post-1" }],
+          initialSelectedNewsId,
+          news: [{ id: "news-1" }],
           rememberHomeState: jest.fn(),
           latestScrollTopRef: { current: 0 },
           scrollContainerRef: { current: null },
-          updatePostInCollection: jest.fn(),
+          updateNewsInCollection: jest.fn(),
         }),
       {
         initialProps: {
-          initialSelectedPostId: "post-1",
+          initialSelectedNewsId: "news-1",
         },
       }
     );
 
-    expect(result.current.selectedPost?.id).toBe("post-1");
+    expect(result.current.selectedNews?.id).toBe("news-1");
 
-    rerender({ initialSelectedPostId: null });
+    rerender({ initialSelectedNewsId: null });
 
-    expect(result.current.selectedPost?.id).toBe("post-1");
+    expect(result.current.selectedNews?.id).toBe("news-1");
   });
 
   it("restaura el scroll al cerrar detail solo cuando vuelve al origen capturado", () => {
@@ -104,27 +104,27 @@ describe("useHomeInteractions", () => {
     const latestScrollTopRef = { current: 320 };
 
     const { result, rerender } = renderHook(
-      ({ initialSelectedPostId }) =>
+      ({ initialSelectedNewsId }) =>
         useHomeInteractions({
-          initialSelectedPostId,
-          posts: [{ id: "post-1" }],
+          initialSelectedNewsId,
+          news: [{ id: "news-1" }],
           rememberHomeState: jest.fn(),
           latestScrollTopRef,
           scrollContainerRef,
-          updatePostInCollection: jest.fn(),
+          updateNewsInCollection: jest.fn(),
         }),
       {
         initialProps: {
-          initialSelectedPostId: null,
+          initialSelectedNewsId: null,
         },
       }
     );
 
-    mockLocation = { pathname: "/post/post-1", search: "" };
-    rerender({ initialSelectedPostId: "post-1" });
+    mockLocation = { pathname: "/news/news-1", search: "" };
+    rerender({ initialSelectedNewsId: "news-1" });
 
     act(() => {
-      result.current.handleClosePostDetail();
+      result.current.handleCloseNewsDetail();
     });
 
     expect(mockNavigate).not.toHaveBeenCalled();
@@ -136,7 +136,7 @@ describe("useHomeInteractions", () => {
     const path = require("path");
     const source = fs.readFileSync(path.resolve(__dirname, "../useHomeInteractions.js"), "utf8");
 
-    expect(source).not.toMatch(/navigate\(buildPostPath\(/);
+    expect(source).not.toMatch(/navigate\(buildNewsPath\(/);
   });
 
 });
