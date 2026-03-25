@@ -7,8 +7,8 @@ import {
 } from "react";
 
 import exploreSharedStyles from "../shared/ExploreShared.module.css";
-import layoutStyles from "../../../shared/styles/AppLayout.module.css";
-import threeColumnStyles from "../../../shared/styles/ThreeColumnLayout.module.css";
+import layoutStyles from "../../../shared/layout/AppLayout.module.css";
+import threeColumnStyles from "../../../shared/layout/ThreeColumnLayout.module.css";
 import styles from "./SearchResults.module.css";
 import {
   buildSearchResultDataset,

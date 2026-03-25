@@ -1,5 +1,5 @@
-import layoutStyles from "../../shared/styles/AppLayout.module.css";
-import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
+import layoutStyles from "../../shared/layout/AppLayout.module.css";
+import threeColumnStyles from "../../shared/layout/ThreeColumnLayout.module.css";
 
 // Scaffold general (obligatorio) para pantallas de 3 columnas.
 // slots:
