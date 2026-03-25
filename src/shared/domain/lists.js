@@ -1,6 +1,0 @@
-import { LISTS_FEATURED_SOURCES_DATASET_PART } from "./lists/parts/featuredSources";
-import { LISTS_OVERVIEW_DATASET_PART } from "./lists/parts/overview";
-
-export const LISTS_OVERVIEW_DATASET = LISTS_OVERVIEW_DATASET_PART;
-
-export const LISTS_FEATURED_SOURCES_DATASET = LISTS_FEATURED_SOURCES_DATASET_PART;

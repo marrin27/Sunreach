@@ -1,4 +1,4 @@
-export const EXPLORE_TABS = [
+export const exploreTabs = [
   {
     "id": "para-ti",
     "label": "Para ti"
