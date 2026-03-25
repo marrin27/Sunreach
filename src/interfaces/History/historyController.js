@@ -12,6 +12,7 @@ import { useAppShell } from "../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
 import { HISTORY_PEOPLE, HISTORY_NEWS } from "../../shared/repositories/historyRepository";
 import { buildHistorialTabPath } from "../../app/routes/viewRouteHelpers";
+import { createHistorySnapshot, persistHistorySnapshot } from "./historyController.helpers";
 
 export function useHistorialController() {
   const navigate = useNavigate();
@@ -152,22 +153,22 @@ export function useHistorialController() {
   };
 
   const handleNavigate = (section) => {
-    const snapshot = {
-      scrollTop: scrollContainerRef.current?.scrollTop ?? latestScrollTopRef.current ?? 0,
-      ...buildHistorySnapshotPayload(),
-    };
-    didRememberRef.current = true;
-    resolvedRememberState?.(snapshot);
+    const snapshot = createHistorySnapshot({
+      scrollContainerRef,
+      latestScrollTopRef,
+      buildHistorySnapshotPayload,
+    });
+    persistHistorySnapshot({ snapshot, didRememberRef, resolvedRememberState });
     onNavigateSection?.(section);
   };
 
   const handleAddNews = () => {
-    const snapshot = {
-      scrollTop: scrollContainerRef.current?.scrollTop ?? latestScrollTopRef.current ?? 0,
-      ...buildHistorySnapshotPayload(),
-    };
-    didRememberRef.current = true;
-    resolvedRememberState?.(snapshot);
+    const snapshot = createHistorySnapshot({
+      scrollContainerRef,
+      latestScrollTopRef,
+      buildHistorySnapshotPayload,
+    });
+    persistHistorySnapshot({ snapshot, didRememberRef, resolvedRememberState });
     onRequestAddNews?.({
       originView: "history",
       originSection: "Historial",
@@ -186,12 +187,12 @@ export function useHistorialController() {
     }
 
     const resolvedProfile = getProfileByHandle(profile.handle, profile) ?? profile;
-    const snapshot = {
-      scrollTop: scrollContainerRef.current?.scrollTop ?? latestScrollTopRef.current ?? 0,
-      ...buildHistorySnapshotPayload(),
-    };
-    didRememberRef.current = true;
-    resolvedRememberState?.(snapshot);
+    const snapshot = createHistorySnapshot({
+      scrollContainerRef,
+      latestScrollTopRef,
+      buildHistorySnapshotPayload,
+    });
+    persistHistorySnapshot({ snapshot, didRememberRef, resolvedRememberState });
     onOpenProfile?.(
       {
         id: resolvedProfile.handle ?? resolvedProfile.id ?? resolvedProfile.displayName,
@@ -208,12 +209,12 @@ export function useHistorialController() {
   };
 
   const handleAsideSearchSubmit = (query) => {
-    const snapshot = {
-      scrollTop: scrollContainerRef.current?.scrollTop ?? latestScrollTopRef.current ?? 0,
-      ...buildHistorySnapshotPayload(),
-    };
-    didRememberRef.current = true;
-    resolvedRememberState?.(snapshot);
+    const snapshot = createHistorySnapshot({
+      scrollContainerRef,
+      latestScrollTopRef,
+      buildHistorySnapshotPayload,
+    });
+    persistHistorySnapshot({ snapshot, didRememberRef, resolvedRememberState });
     onSubmitGlobalSearch?.(query, {
       originView: "history",
       originSection: "Historial",
@@ -267,12 +268,12 @@ export function useHistorialController() {
       return;
     }
 
-    const snapshot = {
-      scrollTop: scrollContainerRef.current?.scrollTop ?? latestScrollTopRef.current ?? 0,
-      ...buildHistorySnapshotPayload(),
-    };
-    didRememberRef.current = true;
-    resolvedRememberState?.(snapshot);
+    const snapshot = createHistorySnapshot({
+      scrollContainerRef,
+      latestScrollTopRef,
+      buildHistorySnapshotPayload,
+    });
+    persistHistorySnapshot({ snapshot, didRememberRef, resolvedRememberState });
     onRequestAddNews?.({
       originView: "history",
       originSection: "Historial",

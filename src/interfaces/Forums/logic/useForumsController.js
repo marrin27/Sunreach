@@ -23,6 +23,7 @@ import useForumsDerivedData from "./useForumsDerivedData";
 import useForumEditorController from "./useForumEditorController";
 import useForumsForumActions from "./useForumsForumActions";
 import useForumsNewsActions from "./useForumsNewsActions";
+import useForumsHydration from "./useForumsHydration";
 import {
   buildForosTabPath,
   buildForumPath,
@@ -89,56 +90,30 @@ export function useForumsController({
     closeDetail: closeNewsDetail,
   } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedNewsId });
   const [activeTab, setActiveTab] = useState(normalizeForosTab(resolvedInitialActiveTab));
+  const [activeForumId, setActiveForumId] = useState(resolvedInitialActiveForumId);
 
   const hydratedRouteRef = useRef(null);
 
-  useEffect(() => {
-    if (hydratedRouteRef.current === routeIdentity) {
-      return;
-    }
-
-    hydratedRouteRef.current = routeIdentity;
-    setSelectedOpinionId(resolvedInitialSelectedOpinionId ?? null);
-    setSelectedNewsId(resolvedInitialSelectedNewsId ?? null);
-  }, [
+  useForumsHydration({
+    routeIdentity,
     resolvedInitialSelectedOpinionId,
     resolvedInitialSelectedNewsId,
-    routeIdentity,
     setSelectedOpinionId,
     setSelectedNewsId,
-  ]);
-
-  useEffect(() => {
-    const nextTab = normalizeForosTab(resolvedInitialActiveTab);
-    logForosDebug("hydrateTab:effect", {
-      routeIdentity,
-      initialActiveTab: resolvedInitialActiveTab,
-      nextTab,
-      initialActiveForumId: resolvedInitialActiveForumId,
-      hydratedTabRoute: hydratedTabRef.current,
-    });
-
-    if (hydratedTabRef.current === routeIdentity) {
-      logForosDebug("hydrateTab:skip-same-route", { routeIdentity });
-      return;
-    }
-
-    hydratedTabRef.current = routeIdentity;
-    setActiveTab(nextTab);
-    setActiveForumId(resolvedInitialActiveForumId ?? null);
-
-    logForosDebug("hydrateTab:applied", {
-      routeIdentity,
-      appliedTab: nextTab,
-      appliedForumId: resolvedInitialActiveForumId ?? null,
-    });
-  }, [resolvedInitialActiveForumId, resolvedInitialActiveTab, routeIdentity]);
+    hydratedRouteRef,
+    resolvedInitialActiveTab,
+    resolvedInitialActiveForumId,
+    normalizeForosTab,
+    hydratedTabRef,
+    setActiveTab,
+    setActiveForumId,
+    onHydrationDebug: logForosDebug,
+  });
 
   const [searchValue, setSearchValue] = useState("");
   const [submittedSearchQuery, setSubmittedSearchQuery] = useState("");
   const [activeTopicFilter, setActiveTopicFilter] = useState("para-ti");
   const [activeForumFeedId, setActiveForumFeedId] = useState(null);
-  const [activeForumId, setActiveForumId] = useState(resolvedInitialActiveForumId);
   const [forumContentVersion, setForumContentVersion] = useState(0);
 
 
