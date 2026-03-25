@@ -1,4 +1,3 @@
-import layoutStyles from "../../shared/layout/AppLayout.module.css";
 import styles from "./ForumsPage.module.css";
 import shared from "../../shared/styles/PageScaffold.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
@@ -67,7 +66,7 @@ export default function ForosPage(props) {
     >
       <ForumProfileProvider onOpenProfile={navigation.handleOpenProfile}>
         <AppThreeColumnScreen
-          sidebar={<NavigationSidebar className={layoutStyles.sidebarRail} />}
+          sidebar={<NavigationSidebar />}
           main={mainContent}
           aside={asideContent}
           scrollContainerRef={refs.scrollContainerRef}

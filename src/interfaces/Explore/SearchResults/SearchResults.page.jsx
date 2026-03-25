@@ -7,8 +7,6 @@ import {
 } from "react";
 
 import exploreSharedStyles from "../shared/ExploreShared.module.css";
-import layoutStyles from "../../../shared/layout/AppLayout.module.css";
-import threeColumnStyles from "../../../shared/layout/ThreeColumnLayout.module.css";
 import styles from "./SearchResults.module.css";
 import {
   buildSearchResultDataset,
@@ -41,6 +39,7 @@ import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
 import SearchResultsHeader from "./SearchResultsHeader/SearchResultsHeader";
 import PeopleResultsList from "./PeopleResultsList/PeopleResultsList";
 import NewsResultsList from "./NewsResultsList/NewsResultsList";
+import AppThreeColumnScreen from "../../../shared/layout/AppThreeColumnScreen";
 
 /**
  * Vista dedicada a mostrar resultados ficticios de búsqueda dentro de Explorar.
@@ -287,6 +286,104 @@ export default function SearchResultsView() {
     resultsScrollClassName.push(styles.resultsScrollLocked);
   }
 
+  const mainContent = (
+    <section
+      className={`${exploreSharedStyles.exploreFeed} ${styles.searchResults}`.trim()}
+      aria-label="Resultados de búsqueda"
+    >
+      <div className={resultsScrollClassName.join(" ")} ref={resultsScrollRef}>
+        {selectedNews ? (
+          <NewsDetailPanel
+            news={selectedNews}
+            className={styles.resultsDetailPanel}
+            onBack={handleCloseNewsDetail}
+            backButtonAriaLabel="Volver a los resultados"
+            onEditNews={handleEditNews}
+            visibilityRootRef={contentRegionRef}
+            initialConversationMode={detailConversationMode}
+            autoFocusComposer={detailConversationMode === "discursion"}
+          />
+        ) : (
+          <>
+            <div className={styles.resultsSticky}>
+              <ExploreSearchBar
+                mode="search-results"
+                value={searchValue}
+                onValueChange={onSearchValueChange}
+                onSubmit={handleSubmit}
+                onClose={onBack}
+                maxLength={LIMITS.searchMaxLength}
+                filterAriaLabel="Abrir filtros de búsqueda"
+                classNames={{
+                  searchRow: exploreSharedStyles.searchRow,
+                  searchRowSearchResults: styles.searchHeader,
+                  backButton: styles.backButton,
+                  filterButton: exploreSharedStyles.filterButton,
+                  search: exploreSharedStyles.search,
+                  searchField: exploreSharedStyles.searchField,
+                  searchInput: exploreSharedStyles.searchInput,
+                  searchInputCommandMode: exploreSharedStyles.searchInputCommandMode,
+                  searchValueOverlay: exploreSharedStyles.searchValueOverlay,
+                  searchCommandToken: exploreSharedStyles.searchCommandToken,
+                }}
+              />
+            </div>
+
+            <div className={styles.resultsBody}>
+              <SearchResultsHeader
+                submittedQuery={submittedQuery}
+                tabs={searchResultTabs}
+                activeTab={activeTab}
+                onTabChange={handleTabChange}
+              />
+
+              {activeSections.showPeopleSection ? (
+                <PeopleResultsList
+                  people={activeResultSet.people}
+                  onOpenProfile={handleProfileOpen}
+                />
+              ) : null}
+
+              {activeSections.showNewsSection ? (
+                <NewsResultsList
+                  news={activeResultSet.news}
+                  onOpenDiscussion={handleOpenDiscussionShortcut}
+                  onEditNews={handleEditNews}
+                />
+              ) : null}
+
+              {activeSections.isEmpty ? (
+                <p className={styles.emptyState}>
+                  No hay resultados disponibles en esta pestaña todavía.
+                </p>
+              ) : null}
+            </div>
+          </>
+        )}
+      </div>
+    </section>
+  );
+
+  const asideContent = (
+    <FeaturedSourcesPanel
+      title="Fuentes destacadas"
+      titleId="explore-search-featured-sources-title"
+      items={communityVoices.map((voice) => ({
+        id: voice.id,
+        displayName: voice.name,
+        handle: voice.handle,
+        initials: getInitials(voice.name),
+        description: voice.bio,
+        avatarColor: voice.accent,
+      }))}
+      headerActionLabel="Ver todas las recomendaciones"
+      onItemClick={(item) => {
+        const resolvedProfile = getProfileByHandle(item.handle, item);
+        handleProfileOpen(resolvedProfile ?? item);
+      }}
+    />
+  );
+
   return (
     <SidebarActionsProvider
       value={{
@@ -296,130 +393,18 @@ export default function SearchResultsView() {
       }}
     >
       <NewsProfileProvider onOpenProfile={handleProfileOpen}>
-      <div className={`${layoutStyles.page} ${exploreSharedStyles.explorePage}`}>
-      <div className={`${layoutStyles.layout} ${exploreSharedStyles.exploreLayout}`}>
-        <NavigationSidebar
-          className={layoutStyles.sidebarRail}
+        <AppThreeColumnScreen
+          sidebar={<NavigationSidebar />}
+          main={mainContent}
+          aside={asideContent}
+          scrollContainerRef={contentRegionRef}
+          asideRef={asideRef}
+          pageClassName={exploreSharedStyles.explorePage}
+          layoutClassName={exploreSharedStyles.exploreLayout}
+          contentClassName={exploreSharedStyles.contentArea}
+          asideClassName={exploreSharedStyles.rightRail}
         />
-
-        <div
-          ref={contentRegionRef}
-          className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${exploreSharedStyles.contentArea}`.trim()}
-        >
-          <div className={threeColumnStyles.threeColumnMain}>
-            <section
-              className={`${exploreSharedStyles.exploreFeed} ${styles.searchResults}`.trim()}
-              aria-label="Resultados de búsqueda"
-            >
-<div
-  className={resultsScrollClassName.join(" ")}
-  ref={resultsScrollRef}
->
-  {selectedNews ? (
-    <NewsDetailPanel
-      news={selectedNews}
-      className={styles.resultsDetailPanel}
-      onBack={handleCloseNewsDetail}
-      backButtonAriaLabel="Volver a los resultados"
-      onEditNews={handleEditNews}
-      visibilityRootRef={contentRegionRef}
-      initialConversationMode={detailConversationMode}
-      autoFocusComposer={detailConversationMode === "discursion"}
-    />
-  ) : (
-    <>
-      <div className={styles.resultsSticky}>
-        <ExploreSearchBar
-          mode="search-results"
-          value={searchValue}
-          onValueChange={onSearchValueChange}
-          onSubmit={handleSubmit}
-          onClose={onBack}
-          maxLength={LIMITS.searchMaxLength}
-          filterAriaLabel="Abrir filtros de búsqueda"
-          classNames={{
-            searchRow: exploreSharedStyles.searchRow,
-            searchRowSearchResults: styles.searchHeader,
-            backButton: styles.backButton,
-            filterButton: exploreSharedStyles.filterButton,
-            search: exploreSharedStyles.search,
-            searchField: exploreSharedStyles.searchField,
-            searchInput: exploreSharedStyles.searchInput,
-            searchInputCommandMode: exploreSharedStyles.searchInputCommandMode,
-            searchValueOverlay: exploreSharedStyles.searchValueOverlay,
-            searchCommandToken: exploreSharedStyles.searchCommandToken,
-          }}
-        />
-      </div>
-
-      <div className={styles.resultsBody}>
-        <SearchResultsHeader
-          submittedQuery={submittedQuery}
-          tabs={searchResultTabs}
-          activeTab={activeTab}
-          onTabChange={handleTabChange}
-        />
-
-        {activeSections.showPeopleSection ? (
-          <PeopleResultsList
-            people={activeResultSet.people}
-            onOpenProfile={handleProfileOpen}
-          />
-        ) : null}
-
-        {activeSections.showNewsSection ? (
-          <NewsResultsList
-            news={activeResultSet.news}
-            onOpenDiscussion={handleOpenDiscussionShortcut}
-            onEditNews={handleEditNews}
-          />
-        ) : null}
-
-        {activeSections.isEmpty ? (
-          <p className={styles.emptyState}>
-            No hay resultados disponibles en esta pestaña todavía.
-          </p>
-        ) : null}
-      </div>
-    </>
-  )}
-</div>
-            </section>
-          </div>
-
-          <aside
-            ref={asideRef}
-            className={`${threeColumnStyles.threeColumnAside} ${exploreSharedStyles.rightRail}`.trim()}
-            aria-label="foro"
-          >
-            <div
-              className={threeColumnStyles.threeColumnAsideInner}
-              data-aside-inner
-            >
-              {/* Reutilizamos el panel de fuentes destacadas para los resultados de búsqueda. */}
-              <FeaturedSourcesPanel
-                title="Fuentes destacadas"
-                titleId="explore-search-featured-sources-title"
-                items={communityVoices.map((voice) => ({
-                  id: voice.id,
-                  displayName: voice.name,
-                  handle: voice.handle,
-                  initials: getInitials(voice.name),
-                  description: voice.bio,
-                  avatarColor: voice.accent,
-                }))}
-                headerActionLabel="Ver todas las recomendaciones"
-                onItemClick={(item) => {
-                  const resolvedProfile = getProfileByHandle(item.handle, item);
-                  handleProfileOpen(resolvedProfile ?? item);
-                }}
-              />
-            </div>
-          </aside>
-        </div>
-      </div>
-      </div>
-    </NewsProfileProvider>
+      </NewsProfileProvider>
     </SidebarActionsProvider>
   );
 }

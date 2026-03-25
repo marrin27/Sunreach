@@ -1,5 +1,4 @@
-import layoutStyles from "../../shared/layout/AppLayout.module.css";
-import threeColumnStyles from "../../shared/layout/ThreeColumnLayout.module.css";
+import screenLayoutStyles from "./AppThreeColumnScreen.module.css";
 
 // Scaffold general (obligatorio) para pantallas de 3 columnas.
 // slots:
@@ -18,24 +17,33 @@ export default function AppThreeColumnScreen({
   layoutClassName = "",
   contentClassName = "",
   asideClassName = "",
+  sidebarClassName = "",
+  asideInnerClassName = "",
 }) {
   return (
-    <div className={`${layoutStyles.page} ${pageClassName}`.trim()}>
-      <div className={`${layoutStyles.layout} ${layoutClassName}`.trim()}>
-        {sidebar}
+    <div className={`${screenLayoutStyles.page} ${pageClassName}`.trim()}>
+      <div className={`${screenLayoutStyles.layout} ${layoutClassName}`.trim()}>
+        {sidebar ? (
+          <div className={`${screenLayoutStyles.sidebarRail} ${sidebarClassName}`.trim()}>
+            {sidebar}
+          </div>
+        ) : null}
 
         <div
           ref={scrollContainerRef}
-          className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${contentClassName}`.trim()}
+          className={`${screenLayoutStyles.contentRegion} ${screenLayoutStyles.threeColumnLayout} ${contentClassName}`.trim()}
         >
-          <div className={threeColumnStyles.threeColumnMain}>{main}</div>
+          <div className={screenLayoutStyles.threeColumnMain}>{main}</div>
 
           <aside
             ref={asideRef}
-            className={`${threeColumnStyles.threeColumnAside} ${asideClassName}`.trim()}
+            className={`${screenLayoutStyles.threeColumnAside} ${asideClassName}`.trim()}
             aria-label="Panel de contexto"
           >
-            <div className={threeColumnStyles.threeColumnAsideInner} data-aside-inner>
+            <div
+              className={`${screenLayoutStyles.threeColumnAsideInner} ${asideInnerClassName}`.trim()}
+              data-aside-inner
+            >
               {aside}
             </div>
           </aside>

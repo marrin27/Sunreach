@@ -77,13 +77,13 @@
 }
 
 .memberName {
-  composes: compactDisplayName from "../../../../../shared/styles/NewsOpinionHeaderBody.module.css";
+  composes: compactDisplayName from "../../../../../components/feeds/styles/NewsOpinionHeaderBody.module.css";
   font-weight: 700;
   font-size: 0.95rem;
 }
 
 .memberHandle {
-  composes: compactHandle from "../../../../../shared/styles/NewsOpinionHeaderBody.module.css";
+  composes: compactHandle from "../../../../../components/feeds/styles/NewsOpinionHeaderBody.module.css";
   font-size: 0.88rem;
   color: var(--muted-text);
 }

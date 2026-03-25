@@ -7,7 +7,7 @@ Todas las vistas de 3 columnas deben usar `AppThreeColumnScreen` como única fue
 - `layoutStyles.page`
 - `layoutStyles.layout`
 - `layoutStyles.contentRegion`
-- `ThreeColumnLayout.module.css` (`threeColumnLayout`, `threeColumnMain`, `threeColumnAside`, `threeColumnAsideInner`)
+- `AppThreeColumnScreen.module.css` (`threeColumnLayout`, `threeColumnMain`, `threeColumnAside`, `threeColumnAsideInner`)
 
 Esto evita divergencias de scroll/sticky/anchos entre interfaces.
 
