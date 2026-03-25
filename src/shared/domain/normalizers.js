@@ -27,16 +27,11 @@ function normalizeNewsStats(stats = {}) {
   };
 }
 
-function normalizeAttachments(attachments = {}, mediaFallback = null) {
+function normalizeAttachments(attachments = {}) {
   const safeAttachments = toObject(attachments);
-  const media = [];
-
-  if (mediaFallback) {
-    media.push(mediaFallback);
-  }
 
   return {
-    media: [...media, ...toArray(safeAttachments.media)],
+    media: toArray(safeAttachments.media),
     links: toArray(safeAttachments.links),
   };
 }
@@ -82,7 +77,7 @@ export function normalizeNewsShape(news = {}) {
     media: safeNews.media ?? null,
     stats: normalizeNewsStats(safeNews.stats),
     comments: toArray(safeNews.comments).map(normalizeCommentShape),
-    attachments: normalizeAttachments(safeNews.attachments, safeNews.media ?? null),
+    attachments: normalizeAttachments(safeNews.attachments),
   };
 }
 
