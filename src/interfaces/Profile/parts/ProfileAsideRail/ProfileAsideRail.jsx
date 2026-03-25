@@ -1,7 +1,7 @@
 import AsideSearch from "../../../../components/aside/AsideSearch";
 import FeaturedSourcesPanel from "../../../../components/aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../../../components/aside/TrendPanel";
-import threeColumnStyles from "../../../../shared/styles/ThreeColumnLayout.module.css";
+import threeColumnStyles from "../../../../shared/layout/ThreeColumnLayout.module.css";
 import styles from "./ProfileAsideRail.module.css";
 import {
   buildProfileAsideTrends,

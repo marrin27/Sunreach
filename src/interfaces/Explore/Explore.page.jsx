@@ -1,8 +1,8 @@
 import { useMemo, useRef } from "react";
 import { Navigate } from "react-router-dom";
 
-import layoutStyles from "../../shared/styles/AppLayout.module.css";
-import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
+import layoutStyles from "../../shared/layout/AppLayout.module.css";
+import threeColumnStyles from "../../shared/layout/ThreeColumnLayout.module.css";
 import styles from "./Explore.module.css";
 import sharedStyles from "./shared/ExploreShared.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";

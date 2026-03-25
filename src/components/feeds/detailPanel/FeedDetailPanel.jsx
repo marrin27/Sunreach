@@ -11,8 +11,8 @@ import { NewsProfileProvider, useNewsProfileAction } from "../../../shared/conte
 import { NewsThreadProvider } from "../../../shared/contexts/NewsThreadContext";
 import newsConfig from "../news/news.config";
 import { useFeedDetailController } from "./hooks/useFeedDetailController";
-import layoutStyles from "../../../shared/styles/AppLayout.module.css";
-import threeColumnStyles from "../../../shared/styles/ThreeColumnLayout.module.css";
+import layoutStyles from "../../../shared/layout/AppLayout.module.css";
+import threeColumnStyles from "../../../shared/layout/ThreeColumnLayout.module.css";
 import { NavigationSidebar } from "../../menus/NavigationSidebar";
 import AsideSearch from "../../aside/AsideSearch";
 import FeaturedSourcesPanel from "../../aside/FeaturedSourcesPanel";

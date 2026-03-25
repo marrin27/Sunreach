@@ -1,4 +1,4 @@
-import layoutStyles from "../../shared/styles/AppLayout.module.css";
+import layoutStyles from "../../shared/layout/AppLayout.module.css";
 import styles from "./ForumsPage.module.css";
 import shared from "../../shared/styles/PageScaffold.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";

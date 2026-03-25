@@ -1,5 +1,5 @@
 import styles from "./Home.module.css";
-import layoutStyles from "../../shared/styles/AppLayout.module.css";
+import layoutStyles from "../../shared/layout/AppLayout.module.css";
 import { FeedItemList, NewsDetailPanel } from "../../components/feeds";
 import AsideSearch from "../../components/aside/AsideSearch";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
