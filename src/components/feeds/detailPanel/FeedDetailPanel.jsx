@@ -11,8 +11,6 @@ import { NewsProfileProvider, useNewsProfileAction } from "../../../shared/conte
 import { NewsThreadProvider } from "../../../shared/contexts/NewsThreadContext";
 import newsConfig from "../news/news.config";
 import { useFeedDetailController } from "./hooks/useFeedDetailController";
-import layoutStyles from "../../../shared/styles/AppLayout.module.css";
-import threeColumnStyles from "../../../shared/styles/ThreeColumnLayout.module.css";
 import { NavigationSidebar } from "../../menus/NavigationSidebar";
 import AsideSearch from "../../aside/AsideSearch";
 import FeaturedSourcesPanel from "../../aside/FeaturedSourcesPanel";
@@ -22,6 +20,7 @@ import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
 import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
 import { getExploreParaTiTopTrends } from "../../../shared/repositories/exploreRepository";
+import AppThreeColumnScreen from "../../../shared/layout/AppThreeColumnScreen";
 
 export function FeedDetailPanel({
   className = "",
@@ -104,6 +103,7 @@ export function FeedDetailPanel({
   const contextOpenProfile = useNewsProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
   const asideRef = useRef(null);
+  const scrollContainerRef = useRef(null);
   const {
     onNavigateSection,
     onLogout,
@@ -347,44 +347,40 @@ export function FeedDetailPanel({
       }}
     >
       <NewsProfileProvider onOpenProfile={onOpenProfileFromShell ?? resolvedOpenProfile}>
-        <div className={`${layoutStyles.page} ${styles.routePage}`.trim()}>
-          <div className={`${layoutStyles.layout} ${styles.routeLayout}`.trim()}>
-            <NavigationSidebar className={layoutStyles.sidebarRail} />
-
-            <div className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.routeContentArea}`.trim()}>
-              <div className={threeColumnStyles.threeColumnMain}>
-                <section className={styles.routeMainPanel} aria-label="Detalle de publicación">
-                  {detailPanelContent}
-                </section>
-              </div>
-
-              <aside
-                ref={asideRef}
-                className={`${threeColumnStyles.threeColumnAside} ${styles.routeAside}`.trim()}
-                aria-label="Panel de contexto"
-              >
-                <div className={threeColumnStyles.threeColumnAsideInner} data-aside-inner>
-                  <AsideSearch className={styles.routeAsideSearch} onSubmit={onSubmitGlobalSearch} />
-                  <TrendPanel
-                    title="Tendencias"
-                    titleId="feed-detail-trends-title"
-                    items={topExploreTrends}
-                    onAction={() => handleNavigate("Explorar")}
-                  />
-                  <FeaturedSourcesPanel
-                    title="Fuentes destacadas"
-                    titleId="feed-detail-featured-sources-title"
-                    items={featuredSources}
-                    headerActionLabel="Ver perfiles"
-                    headerActionIcon="fa-solid fa-user-group"
-                    onHeaderAction={() => handleNavigate("Siguiendo")}
-                    onItemClick={(profile) => resolvedOpenProfile?.(profile)}
-                  />
-                </div>
-              </aside>
-            </div>
-          </div>
-        </div>
+        <AppThreeColumnScreen
+          sidebar={<NavigationSidebar />}
+          main={(
+            <section className={styles.routeMainPanel} aria-label="Detalle de publicación">
+              {detailPanelContent}
+            </section>
+          )}
+          aside={(
+            <>
+              <AsideSearch className={styles.routeAsideSearch} onSubmit={onSubmitGlobalSearch} />
+              <TrendPanel
+                title="Tendencias"
+                titleId="feed-detail-trends-title"
+                items={topExploreTrends}
+                onAction={() => handleNavigate("Explorar")}
+              />
+              <FeaturedSourcesPanel
+                title="Fuentes destacadas"
+                titleId="feed-detail-featured-sources-title"
+                items={featuredSources}
+                headerActionLabel="Ver perfiles"
+                headerActionIcon="fa-solid fa-user-group"
+                onHeaderAction={() => handleNavigate("Siguiendo")}
+                onItemClick={(profile) => resolvedOpenProfile?.(profile)}
+              />
+            </>
+          )}
+          scrollContainerRef={scrollContainerRef}
+          asideRef={asideRef}
+          pageClassName={styles.routePage}
+          layoutClassName={styles.routeLayout}
+          contentClassName={styles.routeContentArea}
+          asideClassName={styles.routeAside}
+        />
       </NewsProfileProvider>
     </SidebarActionsProvider>
   );

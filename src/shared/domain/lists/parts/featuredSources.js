@@ -1,4 +1,4 @@
-export const LISTS_FEATURED_SOURCES_DATASET_PART = [
+export const LISTS_FEATURED_SOURCES_DATASET = [
   {
     "id": "listas-renovables",
     "handle": "@radar_vecinal",
