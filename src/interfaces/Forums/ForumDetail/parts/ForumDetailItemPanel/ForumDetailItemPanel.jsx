@@ -23,7 +23,7 @@ export function ForumDetailItemPanel({
           <p className={styles.newsDetailCount}>{countLabel}</p>
         </div>
       </header>
-      <div className={styles.newsDetailPosts}>{children}</div>
+      <div className={styles.newsDetailNews}>{children}</div>
     </section>
   );
 }

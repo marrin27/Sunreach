@@ -2,11 +2,11 @@
   --p: var(--thread-notice-progress, 0);
   --dockY: var(--thread-notice-dock-y, 0px);
   position: fixed;
-  top: calc(var(--layout-offset, 0px) + var(--post-detail-header-height));
-  left: var(--post-detail-header-left, 0px);
-  width: var(--post-detail-header-width, 100%);
+  top: calc(var(--layout-offset, 0px) + var(--news-detail-header-height));
+  left: var(--news-detail-header-left, 0px);
+  width: var(--news-detail-header-width, 100%);
   z-index: 11;
-  height: var(--post-detail-notice-height);
+  height: var(--news-detail-notice-height);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -25,9 +25,9 @@
   pointer-events: auto; 
 }
 
-:global(.postDetailCompact) .threadNoticeBar { 
+:global(.newsDetailCompact) .threadNoticeBar { 
   position: sticky; 
-  top: var(--post-detail-header-height); 
+  top: var(--news-detail-header-height); 
   left: auto; 
   width: 100%; 
   box-shadow: none; 

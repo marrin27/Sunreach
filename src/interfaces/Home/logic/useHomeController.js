@@ -10,12 +10,11 @@ export default function useHomeController({
   onComposerIntentHandled,
   onComposerClosed,
   initialScrollTop = 0,
-  initialSelectedPostId = null,
-  initialSelectedOpinionId = null,
   initialSelectedNewsId = null,
+  initialSelectedOpinionId = null,
   onRememberState,
   renderOnlyComposer = false,
-  composerPresetPost = null,
+  composerPresetNews = null,
   composerForumContext = null,
   onNavigateSection,
   onLogout,
@@ -26,7 +25,7 @@ export default function useHomeController({
 
   const navigation = useHomeNavigationState({
     initialScrollTop,
-    selectedPostId: initialSelectedPostId,
+    selectedNewsId: initialSelectedNewsId,
     onRememberState,
     onOpenProfile,
     onNavigateSection,
@@ -37,23 +36,22 @@ export default function useHomeController({
   const feedState = useHomeFeedState({ shouldRenderFullLayout });
 
   const interactions = useHomeInteractions({
-    initialSelectedPostId,
-    initialSelectedOpinionId,
     initialSelectedNewsId,
+    initialSelectedOpinionId,
     shouldRenderFullLayout,
-    posts: feedState.posts,
+    news: feedState.news,
     rememberHomeState: navigation.rememberHomeState,
     latestScrollTopRef: navigation.latestScrollTopRef,
     scrollContainerRef: navigation.scrollContainerRef,
-    updatePostInCollection: feedState.updatePostInCollection,
+    updateNewsInCollection: feedState.updateNewsInCollection,
   });
 
   const composer = useHomeComposer({
     shouldOpenComposer,
     onComposerIntentHandled,
     onComposerClosed,
-    composerPresetPost,
-    appendPublishedPost: feedState.appendPublishedPost,
+    composerPresetNews,
+    appendPublishedNews: feedState.appendPublishedNews,
   });
 
   const handleToggleSubscription = useCallback((subscriptionId) => {
@@ -66,12 +64,12 @@ export default function useHomeController({
     composer.openComposer();
   }, [composer]);
 
-  const handleEditPost = useCallback((postToEdit) => {
-    if (!postToEdit) {
+  const handleEditNews = useCallback((newsToEdit) => {
+    if (!newsToEdit) {
       return;
     }
 
-    composer.openComposerWithPreset(postToEdit);
+    composer.openComposerWithPreset(newsToEdit);
   }, [composer]);
 
   const handleCloseModal = useCallback((options = {}) => {
@@ -83,28 +81,28 @@ export default function useHomeController({
     composerForumContext,
     scrollContainerRef: navigation.scrollContainerRef,
     asideRef: navigation.asideRef,
-    selectedPost: interactions.selectedPost,
+    selectedNews: interactions.selectedNews,
     selectedFeedEntity: interactions.selectedFeedEntity,
     selectedFeedEntityType: interactions.selectedFeedEntityType,
     detailConversationMode: interactions.detailConversationMode,
-    isLoadingPosts: feedState.isLoadingPosts,
-    postsError: feedState.postsError,
+    isLoadingNews: feedState.isLoadingNews,
+    newsError: feedState.newsError,
     subscriptions: feedState.subscriptions,
     activeSubscription: feedState.activeSubscription,
     activeSubscriptionId: feedState.activeSubscriptionId,
-    timelinePosts: feedState.timelinePosts,
+    timelineNews: feedState.timelineNews,
     topExploreTrends: navigation.topExploreTrends,
     isModalOpen: composer.isModalOpen,
     activeComposerPreset: composer.activeComposerPreset,
     availableForumTargets: composer.availableForumTargets,
     feedItemType: interactions.feedItemType,
-    createPostComment: interactions.createPostComment,
+    createNewsComment: interactions.createNewsComment,
     handleNavClick: navigation.handleNavClick,
     handleOpenModal,
     handleLogout: navigation.handleLogout,
-    handleClosePostDetail: interactions.handleClosePostDetail,
-    handleDetailPostUpdate: interactions.handleDetailPostUpdate,
-    handleEditPost,
+    handleCloseNewsDetail: interactions.handleCloseNewsDetail,
+    handleDetailNewsUpdate: interactions.handleDetailNewsUpdate,
+    handleEditNews,
     handleToggleSubscription,
     handleOpenSubscriptionsPanel: navigation.handleOpenSubscriptionsPanel,
     handleOpenExplore: navigation.handleOpenExplore,

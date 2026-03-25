@@ -14,7 +14,7 @@ describe("legacyFeedNavigation helpers", () => {
   it("reconstruye rutas legacy por snapshot", () => {
     expect(buildPathFromLegacyOrigin("foros", { activeTab: "mis-foros" })).toBe("/foros/tab/mis-foros");
     expect(buildPathFromLegacyOrigin("lists", { activeListId: "lista-1" })).toBe("/listas/lista-1");
-    expect(buildPathFromLegacyOrigin("profile:@tu_redaccion", { activeTab: "posts" })).toBe("/@tu_redaccion/tab/posts");
+    expect(buildPathFromLegacyOrigin("profile:@tu_redaccion", { activeTab: "news" })).toBe("/@tu_redaccion/tab/news");
   });
 
   it("normaliza fallbacks de path legacy", () => {

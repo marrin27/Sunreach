@@ -28,7 +28,7 @@ export default function useForumsForumActions({
       setActiveForumId(forumId);
       setSelectedOpinionId(null);
       setSelectedNewsId(null);
-      rememberForosState({ activeForumId: forumId, selectedPostId: null, selectedOpinionId: null, selectedNewsId: null }, { markRemembered: true });
+      rememberForosState({ activeForumId: forumId, selectedNewsId: null, selectedOpinionId: null }, { markRemembered: true });
     },
     [onForumRouteChange, rememberForosState, setActiveForumId, setSelectedNewsId, setSelectedOpinionId]
   );
@@ -87,7 +87,7 @@ export default function useForumsForumActions({
     setActiveForumId(null);
     setSelectedOpinionId(null);
     setSelectedNewsId(null);
-    rememberForosState({ activeForumId: null, selectedPostId: null, selectedOpinionId: null, selectedNewsId: null }, { markRemembered: true });
+    rememberForosState({ activeForumId: null, selectedNewsId: null, selectedOpinionId: null }, { markRemembered: true });
   }, [onForumRouteChange, rememberForosState, setActiveForumId, setSelectedNewsId, setSelectedOpinionId]);
 
   const handleSelectTab = useCallback(

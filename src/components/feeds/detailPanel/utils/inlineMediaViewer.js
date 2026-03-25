@@ -7,7 +7,7 @@ export function buildInlineMediaItems(entry, entryIndex = 0) {
   let localIndex = 0;
   const entryId = entry?.id ?? `page-${entryIndex}`;
   const isPageEntry = Boolean(entry?.isPage);
-  const mediaOrigin = isPageEntry ? "page" : "post";
+  const mediaOrigin = isPageEntry ? "page" : "news";
   const pageId = isPageEntry ? entry?.id ?? null : null;
   const pageIndex = isPageEntry ? entryIndex : null;
 
@@ -46,11 +46,11 @@ export function buildInlineMediaItems(entry, entryIndex = 0) {
   return items;
 }
 
-export function buildAggregatedViewerMediaItems(targetPost) {
-  if (!targetPost) return [];
+export function buildAggregatedViewerMediaItems(targetNews) {
+  if (!targetNews) return [];
 
-  const rootItems = buildInlineMediaItems(targetPost, 0);
-  const pages = Array.isArray(targetPost.pages) ? targetPost.pages : [];
+  const rootItems = buildInlineMediaItems(targetNews, 0);
+  const pages = Array.isArray(targetNews.pages) ? targetNews.pages : [];
   if (!pages.length) {
     return rootItems;
   }
@@ -91,7 +91,7 @@ export function resolveViewerMediaIndex({ viewerMediaItems, payload = {}, entryM
         }
       }
 
-      if (payload.origin === "post") {
+      if (payload.origin === "news") {
         return mediaItem.localIndex === payload.localIndex;
       }
 

@@ -2,9 +2,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import FeedVideoPlayer from "./FeedVideoPlayer";
 import styles from "./FeedMediaViewer.module.css";
 import {
-  PostProfileProvider,
-  usePostProfileAction,
-} from "../../../shared/contexts/PostProfileContext";
+  NewsProfileProvider,
+  useNewsProfileAction,
+} from "../../../shared/contexts/NewsProfileContext";
 import { OpinionProfileProvider } from "../../../shared/contexts/OpinionProfileContext";
 
 function normalizeIndex(index, total) {
@@ -44,7 +44,7 @@ export function FeedMediaViewer({
   );
   const currentItem = totalMedia ? validMedia[currentIndex] : null;
   const overlayRef = useRef(null);
-  const contextOpenProfile = usePostProfileAction();
+  const contextOpenProfile = useNewsProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
   const videoElementRef = useRef(null);
   const [activeMediaState, setActiveMediaState] = useState(null);
@@ -73,7 +73,7 @@ export function FeedMediaViewer({
 
     const derivedOrigin =
       currentItem.origin ??
-      (currentItem.pageId != null || currentItem.pageIndex != null ? "page" : "post");
+      (currentItem.pageId != null || currentItem.pageIndex != null ? "page" : "news");
 
     setActiveMediaState({
       id: currentItem.id ?? currentItem.url ?? null,
@@ -360,13 +360,13 @@ export function FeedMediaViewer({
             className={styles.commentsColumn}
             aria-label="Detalle y comentarios de la publicación"
           >
-            <PostProfileProvider onOpenProfile={handleOpenProfile}>
+            <NewsProfileProvider onOpenProfile={handleOpenProfile}>
               <OpinionProfileProvider onOpenProfile={handleOpenProfile}>
                 <DetailPanel
                   {...resolvedDetailProps}
                   className={styles.commentsPanel}
                   hideHeader
-                  useMiniPostHeader
+                  useMiniNewsHeader
                   variant="compact"
                   onMediaSelect={handleSelectMedia}
                   activeMediaState={activeMediaState}
@@ -379,7 +379,7 @@ export function FeedMediaViewer({
                   disableRouteShell
                 />
               </OpinionProfileProvider>
-            </PostProfileProvider>
+            </NewsProfileProvider>
           </aside>
         )}
       </div>

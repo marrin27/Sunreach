@@ -27,13 +27,13 @@ describe("useFeedRouteBridge integración por vista", () => {
   const cases = [
     { view: "Home", pathname: "/home", search: "" },
     { view: "Foros", pathname: "/foros", search: "" },
-    { view: "ForosDetail", pathname: "/foros/post/foro-1", search: "" },
-    { view: "Historial", pathname: "/historial/tabs/posts", search: "" },
+    { view: "ForosDetail", pathname: "/foros/news/foro-1", search: "" },
+    { view: "Historial", pathname: "/historial/tabs/news", search: "" },
     { view: "Listas", pathname: "/listas", search: "" },
     { view: "Explore/SearchResults", pathname: "/explorar", search: "?q=ia" },
     { view: "TrendDetail", pathname: "/explorar/trend/trend-1", search: "" },
     { view: "Notificaciones", pathname: "/notificaciones/tabs/todos", search: "" },
-    { view: "ProfileTimeline", pathname: "/@tu_redaccion/tabs/posts", search: "" },
+    { view: "ProfileTimeline", pathname: "/@tu_redaccion/tabs/news", search: "" },
   ];
 
   it.each(cases)("$view: cierre de media viewer restaura ruta y scroll previos", ({ view, pathname, search }) => {
@@ -44,7 +44,7 @@ describe("useFeedRouteBridge integración por vista", () => {
     const closeFeedMedia = jest.fn();
     const { result } = renderHook(() =>
       useFeedRouteBridge({
-        selectedPostId: "post-1",
+        selectedNewsId: "news-1",
         scrollContainerRef,
         latestScrollTopRef,
         closeFeedMedia,
@@ -53,11 +53,11 @@ describe("useFeedRouteBridge integración por vista", () => {
     );
 
     act(() => {
-      result.current.handleMediaViewerRouteChange("post-1-media-main");
+      result.current.handleMediaViewerRouteChange("news-1-media-main");
     });
 
     expect(mockNavigate).toHaveBeenLastCalledWith(
-      "/news/post-1/photo/post-1-media-main",
+      "/news/news-1/photo/news-1-media-main",
       expect.any(Object)
     );
 
@@ -69,7 +69,7 @@ describe("useFeedRouteBridge integración por vista", () => {
       expect.objectContaining({ fallbackPath: `${pathname}${search}` })
     );
     expect(scrollContainerRef.current.scrollTop).toBe(412);
-    expect(mockNavigate).toHaveBeenCalledWith("/news/post-1/photo/post-1-media-main", expect.any(Object));
+    expect(mockNavigate).toHaveBeenCalledWith("/news/news-1/photo/news-1-media-main", expect.any(Object));
   });
 
   it("no restaura scroll cuando la ruta de retorno no coincide con el origen capturado", () => {
@@ -77,27 +77,27 @@ describe("useFeedRouteBridge integración por vista", () => {
     const scrollContainerRef = { current: { scrollTop: 200 } };
 
     const { result, rerender } = renderHook(
-      ({ selectedPostId }) =>
+      ({ selectedNewsId }) =>
         useFeedRouteBridge({
-          selectedPostId,
+          selectedNewsId,
           selectedEntityType: "news",
           scrollContainerRef,
           latestScrollTopRef: { current: 200 },
         }),
       {
         initialProps: {
-          selectedPostId: "post-1",
+          selectedNewsId: "news-1",
         },
       }
     );
 
     act(() => {
-      result.current.handleMediaViewerRouteChange("post-1-media-main");
+      result.current.handleMediaViewerRouteChange("news-1-media-main");
     });
 
-    mockLocation = { pathname: "/news/post-2", search: "?media=post-1-media-main" };
+    mockLocation = { pathname: "/news/news-2", search: "?media=news-1-media-main" };
     scrollContainerRef.current.scrollTop = 0;
-    rerender({ selectedPostId: "post-2" });
+    rerender({ selectedNewsId: "news-2" });
 
     act(() => {
       result.current.handleMediaViewerRouteClose();

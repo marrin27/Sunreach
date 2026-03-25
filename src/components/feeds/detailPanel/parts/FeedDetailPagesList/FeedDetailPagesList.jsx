@@ -1,26 +1,26 @@
 import styles from "../../FeedDetailPanel.module.css";
 
 export default function FeedDetailPagesList({
-  postPages,
-  currentPost,
+  newsPages,
+  currentNews,
   isActivePage,
   setActiveItemRef,
   renderMiniHeader,
   resolvedShowPageLabel,
 }) {
-  if (!postPages.length) {
+  if (!newsPages.length) {
     return null;
   }
 
   return (
-    <div className={styles.postPagesList}>
-      {postPages.map((page, index) => {
-        const pageKey = page.id ?? `${currentPost?.id ?? "post"}-page-${index}`;
+    <div className={styles.newsPagesList}>
+      {newsPages.map((page, index) => {
+        const pageKey = page.id ?? `${currentNews?.id ?? "news"}-page-${index}`;
         const isPageActive = isActivePage(page, index);
         const pageClassName = [
-          styles.postDetailItem,
+          styles.newsDetailItem,
           isPageActive ? styles.activeMediaItem : "",
-          isPageActive ? styles.postPageActive : "",
+          isPageActive ? styles.newsPageActive : "",
         ]
           .filter(Boolean)
           .join(" ");

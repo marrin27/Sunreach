@@ -26,7 +26,7 @@ export default function useListsController() {
   const viewStateScope = useViewStateScope();
   const resolvedInitialScrollTop = viewStateScope?.initialScrollTop ?? 0;
   const resolvedInitialActiveListId = viewStateScope?.initialActiveListId ?? null;
-  const resolvedInitialSelectedPostId = viewStateScope?.initialSelectedPostId ?? null;
+  const resolvedInitialSelectedNewsId = viewStateScope?.initialSelectedNewsId ?? null;
   const resolvedRememberState = viewStateScope?.onRememberState;
 
   const refs = {
@@ -40,13 +40,13 @@ export default function useListsController() {
 
   const [activeListId, setActiveListId] = useState(resolvedInitialActiveListId);
   const {
-    selectedId: selectedPostId,
-    setSelectedId: setSelectedPostId,
+    selectedId: selectedNewsId,
+    setSelectedId: setSelectedNewsId,
     detailConversationMode,
     openDetail,
     openDiscussion,
     closeDetail,
-  } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedPostId });
+  } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedNewsId });
 
   const [listSearchValue, setListSearchValue] = useState("");
   const { isBulkDeleteMode, selectedListIds, startBulkDelete, cancelBulkDelete, toggleListSelection } =
@@ -66,14 +66,14 @@ export default function useListsController() {
   const derivedData = useListsDerivedData({
     lists,
     activeListId,
-    selectedPostId,
+    selectedNewsId,
     listSearchValue,
   });
 
   const { rememberState: rememberSnapshotHook, didRememberRef } = useScrollRestore({
     scrollContainerRef: refs.scrollContainerRef,
     initialScrollTop: resolvedInitialScrollTop,
-    isDetailOpen: !!derivedData.selectedPost,
+    isDetailOpen: !!derivedData.selectedNews,
   });
 
   useParallelAsideScroll({ asideRef: refs.asideRef, scrollContainerRef: refs.scrollContainerRef });
@@ -82,7 +82,7 @@ export default function useListsController() {
     rememberState: rememberSnapshotHook,
     didRememberRef,
     onRememberState: resolvedRememberState,
-    getBasePayload: () => ({ scrollTop: undefined, activeListId, selectedPostId }),
+    getBasePayload: () => ({ scrollTop: undefined, activeListId, selectedNewsId }),
   });
 
   usePersistOnUnmount({ didRememberRef, persist: rememberSnapshot });
@@ -114,7 +114,7 @@ export default function useListsController() {
     selectedListIds,
     setActiveListId,
     setEditValues,
-    setSelectedPostId,
+    setSelectedNewsId,
     showFeedback,
     updateList,
     cancelBulkDelete,
@@ -125,47 +125,47 @@ export default function useListsController() {
       closeListMenu();
       navigate(buildListPath(listId));
       setActiveListId(listId);
-      setSelectedPostId(null);
-      rememberSnapshot({ activeListId: listId, selectedPostId: null, scrollTop: 0 });
+      setSelectedNewsId(null);
+      rememberSnapshot({ activeListId: listId, selectedNewsId: null, scrollTop: 0 });
     },
-    [closeListMenu, navigate, rememberSnapshot, setSelectedPostId]
+    [closeListMenu, navigate, rememberSnapshot, setSelectedNewsId]
   );
 
-  const handleEditPost = useCallback(
-    (post) => {
-      detailActions.handleEditPost(post, onRequestAddNews, didRememberRef);
+  const handleEditNews = useCallback(
+    (news) => {
+      detailActions.handleEditNews(news, onRequestAddNews, didRememberRef);
     },
     [detailActions, didRememberRef, onRequestAddNews]
   );
 
   useEffect(() => {
     return registerInteractionHandlers({
-      openPostDetail: (post, options = {}) => {
-        if (!post?.id) return;
-        openFeedDetail?.({ entityType: "news", entity: post, options });
-        detailActions.handleSelectPost(post, options);
+      openNewsDetail: (news, options = {}) => {
+        if (!news?.id) return;
+        openFeedDetail?.({ entityType: "news", entity: news, options });
+        detailActions.handleSelectNews(news, options);
       },
     });
   }, [detailActions, openFeedDetail, registerInteractionHandlers]);
 
   const listDetailContextValue = {
     onBack: detailActions.handleBackToOverview,
-    onSelectPost: (post, options = {}) => {
-      if (!post?.id) return;
-      openFeedDetail?.({ entityType: "news", entity: post, options });
-      detailActions.handleSelectPost(post, options);
+    onSelectNews: (news, options = {}) => {
+      if (!news?.id) return;
+      openFeedDetail?.({ entityType: "news", entity: news, options });
+      detailActions.handleSelectNews(news, options);
     },
-    onOpenDiscussion: (post) => {
-      if (!post) return;
+    onOpenDiscussion: (news) => {
+      if (!news) return;
       openFeedDetail?.({
         entityType: "news",
-        entity: post,
+        entity: news,
         options: { conversationMode: "discursion" },
       });
-      detailActions.openDiscussion(post.id);
-      rememberSnapshot({ selectedPostId: post.id });
+      detailActions.openDiscussion(news.id);
+      rememberSnapshot({ selectedNewsId: news.id });
     },
-    onEditPost: handleEditPost,
+    onEditNews: handleEditNews,
     onOpenProfile: navigation.handleOpenProfile,
     onOpenMenu: toggleListMenu,
     onEditList: (list) => {
@@ -184,29 +184,29 @@ export default function useListsController() {
     openMenuListId,
   };
 
-  const handleCloseSelectedPostDetail = useCallback(() => {
+  const handleCloseSelectedNewsDetail = useCallback(() => {
     closeFeedDetail?.();
     detailActions.closeDetail();
-    rememberSnapshot({ selectedPostId: null });
+    rememberSnapshot({ selectedNewsId: null });
   }, [closeFeedDetail, detailActions, rememberSnapshot]);
 
   const addNewsToListContextValue = {
     onBack: () => {
       detailActions.setLocalAddingNewsForList(null);
-      detailActions.setLocalSelectedAddNewsPost(null);
+      detailActions.setLocalSelectedAddNewsNews(null);
       rememberSnapshot({ addingNewsForList: null });
     },
-    onSelectPost: (post) => {
-      if (!post) return;
-      detailActions.setLocalSelectedAddNewsPost(post);
+    onSelectNews: (news) => {
+      if (!news) return;
+      detailActions.setLocalSelectedAddNewsNews(news);
       detailActions.setLocalAddNewsConversationMode("comentarios");
     },
-    onOpenDiscussion: (post) => {
-      if (!post) return;
-      detailActions.setLocalSelectedAddNewsPost(post);
+    onOpenDiscussion: (news) => {
+      if (!news) return;
+      detailActions.setLocalSelectedAddNewsNews(news);
       detailActions.setLocalAddNewsConversationMode("discursion");
     },
-    onEditPost: handleEditPost,
+    onEditNews: handleEditNews,
     onOpenProfile: navigation.handleOpenProfile,
   };
 
@@ -234,12 +234,12 @@ export default function useListsController() {
     openCreate,
     openEdit,
     handleOpenList,
-    selectedPostId,
-    setSelectedPostId,
+    selectedNewsId,
+    setSelectedNewsId,
     detailConversationMode,
     rememberSnapshot,
     listDetailContextValue,
     addNewsToListContextValue,
-    handleCloseSelectedPostDetail,
+    handleCloseSelectedNewsDetail,
   };
 }

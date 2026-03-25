@@ -47,7 +47,7 @@ export default function useNotificationsController() {
     hydratedRouteRef.current = routeIdentity;
   }, [resolvedInitialActiveTab, routeIdentity]);
 
-  const { postsById, filteredNotifications, topExploreTrends, notificationSources } =
+  const { newsById, filteredNotifications, topExploreTrends, notificationSources } =
     useNotificationsDerivedData({ activeTab });
   const selectedFeedSelection = useMemo(() => {
     if (!routeFeedSelection?.type || !routeFeedSelection?.id) {
@@ -84,16 +84,15 @@ export default function useNotificationsController() {
     didRememberRef,
     getBasePayload: () => ({
       activeTab,
-      selectedPostId: selectedFeedSelection?.type === "post" ? selectedFeedSelection.id : null,
-      selectedOpinionId: selectedFeedSelection?.type === "opinion" ? selectedFeedSelection.id : null,
       selectedNewsId: selectedFeedSelection?.type === "news" ? selectedFeedSelection.id : null,
+      selectedOpinionId: selectedFeedSelection?.type === "opinion" ? selectedFeedSelection.id : null,
       feedSelection: selectedFeedSelection,
       selectedFeedEntity: selectedFeedSelection,
     }),
   });
 
   const {
-    selectedPost,
+    selectedNews,
     selectedCommentId,
     handleOpenNotification,
     handleNotificationKeyDown,
@@ -101,7 +100,7 @@ export default function useNotificationsController() {
     handleTabChange,
   } = useNotificationsDetailActions({
     detailOrigin: routeDetailOrigin,
-    postsById,
+    newsById,
     rememberSnapshot,
     selectedFeedSelection,
     setActiveTab,
@@ -114,9 +113,8 @@ export default function useNotificationsController() {
 
     const snapshot = {
       activeTab,
-      selectedPostId: selectedFeedSelection?.type === "post" ? selectedFeedSelection.id : null,
-      selectedOpinionId: selectedFeedSelection?.type === "opinion" ? selectedFeedSelection.id : null,
       selectedNewsId: selectedFeedSelection?.type === "news" ? selectedFeedSelection.id : null,
+      selectedOpinionId: selectedFeedSelection?.type === "opinion" ? selectedFeedSelection.id : null,
       feedSelection: selectedFeedSelection,
       selectedFeedEntity: selectedFeedSelection,
     };
@@ -154,16 +152,16 @@ export default function useNotificationsController() {
       routeIdentity,
       routeFeedSelection,
       selectedFeedSelection,
-      hasSelectedPost: Boolean(selectedPost),
+      hasSelectedNews: Boolean(selectedNews),
     });
-  }, [routeIdentity, selectedFeedSelection, selectedPost, routeFeedSelection ]);
+  }, [routeIdentity, selectedFeedSelection, selectedNews, routeFeedSelection ]);
 
   return {
     refs: { scrollContainerRef, contentRegionRef, asideRef },
     activeTab,
     setActiveTab,
     filteredNotifications,
-    selectedPost,
+    selectedNews,
     selectedCommentId,
     seenNotificationIds,
     topExploreTrends,

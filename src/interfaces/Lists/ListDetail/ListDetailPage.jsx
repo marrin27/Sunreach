@@ -5,19 +5,19 @@ import { LIMITS } from "../../../shared/constants/constants";
 import { useListDetailContext } from "../contexts/ListDetailContext";
 import { buildListMetaLabel, getListPermissions } from "../listActions.helpers";
 import ListDetailHeader from "./parts/ListDetailHeader/ListDetailHeader";
-import ListDetailPosts from "./parts/ListDetailPosts/ListDetailPosts";
+import ListDetailNews from "./parts/ListDetailNews/ListDetailNews";
 
 /**
  * Encapsula la vista detallada de una lista reutilizando la disposición
- * del TrendDetail: cabecera fija, descripción y cronología de posts que
+ * del TrendDetail: cabecera fija, descripción y cronología de news que
  * ocupan toda la columna principal.
  */
 export default function ListDetail({ list }) {
   const {
     onBack,
-    onSelectPost,
+    onSelectNews,
     onOpenDiscussion,
-    onEditPost,
+    onEditNews,
     onOpenMenu,
     onEditList,
     onDeleteList,
@@ -32,26 +32,26 @@ export default function ListDetail({ list }) {
     name: "",
     createdBy: {},
     visibility: "public",
-    posts: [],
+    news: [],
     description: "",
   };
 
-  const limitedPosts = useMemo(
+  const limitedNews = useMemo(
     () =>
-      Array.isArray(safeList.posts)
-        ? safeList.posts.slice(0, LIMITS.listPostsMaxCount)
+      Array.isArray(safeList.news)
+        ? safeList.news.slice(0, LIMITS.listNewsMaxCount)
         : [],
-    [safeList.posts]
+    [safeList.news]
   );
 
-  const metaLabel = buildListMetaLabel({ ...safeList, posts: limitedPosts });
+  const metaLabel = buildListMetaLabel({ ...safeList, news: limitedNews });
   const permissions = getListPermissions(safeList);
   const isMenuOpen = openMenuListId === safeList.id;
   const [sortMode, setSortMode] = useState("added-desc");
 
-  const sortedPosts = useMemo(() => {
-    const base = [...limitedPosts];
-    const getPostedAtTimestamp = (post) => Date.parse(post.postedAt) || 0;
+  const sortedNews = useMemo(() => {
+    const base = [...limitedNews];
+    const getPostedAtTimestamp = (news) => Date.parse(news.postedAt) || 0;
 
     switch (sortMode) {
       case "recent":
@@ -72,7 +72,7 @@ export default function ListDetail({ list }) {
       default:
         return base;
     }
-  }, [limitedPosts, sortMode]);
+  }, [limitedNews, sortMode]);
 
   if (!hasList) {
     return null;
@@ -108,15 +108,15 @@ export default function ListDetail({ list }) {
         )}
       </div>
 
-      <ListDetailPosts
+      <ListDetailNews
         listName={safeList.name}
-        hasPosts={limitedPosts.length > 0}
-        posts={sortedPosts}
+        hasNews={limitedNews.length > 0}
+        news={sortedNews}
         sortMode={sortMode}
         onSortChange={setSortMode}
-        onSelectPost={onSelectPost}
+        onSelectNews={onSelectNews}
         onOpenDiscussion={onOpenDiscussion}
-        onEditPost={onEditPost}
+        onEditNews={onEditNews}
       />
     </section>
   );

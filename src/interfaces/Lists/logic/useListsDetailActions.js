@@ -21,21 +21,21 @@ export default function useListsDetailActions({
   setAddingNewsForList,
   setAddNewsConversationMode,
   setEditValues,
-  setSelectedAddNewsPost,
-  setSelectedPostId,
+  setSelectedAddNewsNews,
+  setSelectedNewsId,
   showFeedback,
   updateList,
   cancelBulkDelete,
 }) {
-  const [selectedAddNewsPost, setLocalSelectedAddNewsPost] = useState(null);
+  const [selectedAddNewsNews, setLocalSelectedAddNewsNews] = useState(null);
   const [addNewsConversationMode, setLocalAddNewsConversationMode] = useState("comentarios");
   const [addingNewsForList, setLocalAddingNewsForList] = useState(null);
 
-  const handleSelectPost = useCallback(
-    (post, options = {}) => {
-      if (!post) return;
-      openDetail(post.id, options);
-      rememberSnapshot({ selectedPostId: post.id });
+  const handleSelectNews = useCallback(
+    (news, options = {}) => {
+      if (!news) return;
+      openDetail(news.id, options);
+      rememberSnapshot({ selectedNewsId: news.id });
     },
     [openDetail, rememberSnapshot]
   );
@@ -43,13 +43,13 @@ export default function useListsDetailActions({
   const handleBackToOverview = useCallback(() => {
     closeListMenu();
     setActiveListId(null);
-    setSelectedPostId(null);
+    setSelectedNewsId(null);
     setLocalAddingNewsForList(null);
-    setLocalSelectedAddNewsPost(null);
+    setLocalSelectedAddNewsNews(null);
     setAddingNewsForList?.(null);
-    setSelectedAddNewsPost?.(null);
-    rememberSnapshot({ activeListId: null, selectedPostId: null, addingNewsForList: null });
-  }, [closeListMenu, rememberSnapshot, setActiveListId, setAddingNewsForList, setSelectedAddNewsPost, setSelectedPostId]);
+    setSelectedAddNewsNews?.(null);
+    rememberSnapshot({ activeListId: null, selectedNewsId: null, addingNewsForList: null });
+  }, [closeListMenu, rememberSnapshot, setActiveListId, setAddingNewsForList, setSelectedAddNewsNews, setSelectedNewsId]);
 
   const handleAddNewsToList = useCallback(
     (list) => {
@@ -57,18 +57,18 @@ export default function useListsDetailActions({
       const target = list ?? activeList ?? null;
       rememberSnapshot({ addingNewsForList: target?.id ?? null });
       setLocalAddingNewsForList(target);
-      setLocalSelectedAddNewsPost(null);
+      setLocalSelectedAddNewsNews(null);
       setAddingNewsForList?.(target);
-      setSelectedAddNewsPost?.(null);
+      setSelectedAddNewsNews?.(null);
     },
-    [activeList, closeListMenu, rememberSnapshot, setAddingNewsForList, setSelectedAddNewsPost]
+    [activeList, closeListMenu, rememberSnapshot, setAddingNewsForList, setSelectedAddNewsNews]
   );
 
-  const handleEditPost = useCallback((post, onRequestAddNews, didRememberRef) => {
-    if (!post) return;
+  const handleEditNews = useCallback((news, onRequestAddNews, didRememberRef) => {
+    if (!news) return;
     const snapshot = rememberSnapshot();
     didRememberRef.current = true;
-    onRequestAddNews?.({ originView: "lists", originSection: "Listas", stateSnapshot: snapshot, presetPost: post });
+    onRequestAddNews?.({ originView: "lists", originSection: "Listas", stateSnapshot: snapshot, presetNews: news });
   }, [rememberSnapshot]);
 
   const { pendingValue: deleteConfirmList, isOpen: isDeleteConfirmOpen, requestConfirm: requestDeleteConfirm, cancelConfirm: cancelDeleteConfirm, confirmAction: confirmDelete } = useConfirmAction({
@@ -77,8 +77,8 @@ export default function useListsDetailActions({
       removeList(list.id);
       if (activeListId === list.id) {
         setActiveListId(null);
-        setSelectedPostId(null);
-        rememberSnapshot({ activeListId: null, selectedPostId: null });
+        setSelectedNewsId(null);
+        rememberSnapshot({ activeListId: null, selectedNewsId: null });
       }
       closeListMenu();
       showFeedback({ message: `Lista "${list.name}" eliminada` });
@@ -91,8 +91,8 @@ export default function useListsDetailActions({
       removeList(list.id);
       if (activeListId === list.id) {
         setActiveListId(null);
-        setSelectedPostId(null);
-        rememberSnapshot({ activeListId: null, selectedPostId: null });
+        setSelectedNewsId(null);
+        rememberSnapshot({ activeListId: null, selectedNewsId: null });
       }
       closeListMenu();
       showFeedback({ message: `Lista "${list.name}" quitada de guardadas` });
@@ -107,10 +107,10 @@ export default function useListsDetailActions({
         removeList(listId);
         if (activeListId === listId) {
           setActiveListId(null);
-          setSelectedPostId(null);
+          setSelectedNewsId(null);
         }
       });
-      rememberSnapshot({ activeListId: null, selectedPostId: null });
+      rememberSnapshot({ activeListId: null, selectedNewsId: null });
       cancelBulkDelete();
       closeBulkDeleteConfirm();
     },
@@ -141,23 +141,23 @@ export default function useListsDetailActions({
 
   const addNewsState = useMemo(
     () => ({
-      selectedAddNewsPost: selectedAddNewsPost ?? null,
+      selectedAddNewsNews: selectedAddNewsNews ?? null,
       addNewsConversationMode,
       addingNewsForList: addingNewsForList ?? null,
     }),
-    [addNewsConversationMode, addingNewsForList, selectedAddNewsPost]
+    [addNewsConversationMode, addingNewsForList, selectedAddNewsNews]
   );
 
   return {
     addNewsState,
-    setLocalSelectedAddNewsPost,
+    setLocalSelectedAddNewsNews,
     setLocalAddNewsConversationMode,
     setLocalAddingNewsForList,
     closeDetail,
-    handleSelectPost,
+    handleSelectNews,
     handleBackToOverview,
     handleAddNewsToList,
-    handleEditPost,
+    handleEditNews,
     handleSaveList,
     handleCloseAllModals,
     confirms: {

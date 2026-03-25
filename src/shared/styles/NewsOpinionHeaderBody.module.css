@@ -1,0 +1,73 @@
+/* Canonical shared source for compact news/opinion header/body primitives. */
+.compactHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.compactAvatar {
+  width: 44px;
+  height: 44px;
+}
+
+.compactAvatarInitials {
+  font-size: 0.92rem;
+}
+
+.compactContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.compactMetaPrimary {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.compactMetaSecondary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-weight: 500;
+
+  /* Metadata secundaria: más pequeña y compacta para no competir con el body */
+  font-size: 0.88rem;
+  line-height: 1.25;
+  color: var(--muted-text, #657786);
+}
+
+
+.compactBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bodyText {
+  color: #0f172a;
+  line-height: 1.58;
+}
+
+.compactText {
+  margin: 0;
+  color: #0f172a;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+.compactDisplayName {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.compactHandle,
+.compactTime {
+  color: var(--muted-text, #657786);
+  font-weight: 500;
+}

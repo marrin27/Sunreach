@@ -4,7 +4,7 @@ import IconButton from "../../uiUtils/IconButton/IconButton";
 import styles from "./ReplyModal.module.css";
 import { formatRelativeTime } from "../../../shared/utils/date";
 import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
-import { usePostProfileAction } from "../../../shared/contexts/PostProfileContext";
+import { useNewsProfileAction } from "../../../shared/contexts/NewsProfileContext";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL = "";
@@ -18,7 +18,7 @@ export default function ReplyModal({
   onClose,
   onOpenProfile,
   onSubmit,
-  post,
+  news,
   allowDiscussion = true,
   showComposerAttachments = false,
   stanceOptions = [],
@@ -35,7 +35,7 @@ export default function ReplyModal({
   const [isComposerFocused, setIsComposerFocused] = useState(false);
   const [isOtherStanceSelected, setIsOtherStanceSelected] = useState(false);
   const [stanceDraft, setStanceDraft] = useState("");
-  const contextOpenProfile = usePostProfileAction();
+  const contextOpenProfile = useNewsProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
   const textareaRef = useRef(null);
   const otherStanceOption = useMemo(() => ({ id: "__stance-other__", label: "Otra" }), []);
@@ -86,11 +86,11 @@ export default function ReplyModal({
 
   if (!isOpen) return null;
 
-  const resolvedProfile = getProfileByHandle(post?.handle, post ?? {});
-  const postAuthor = resolvedProfile?.displayName || post?.displayName || post?.handle || "Autor";
-  const postHandle = resolvedProfile?.handle || post?.handle || "";
-  const postAvatar = resolvedProfile?.avatarUrl ?? post?.avatarUrl;
-  const postTime = post?.relativeTime ?? (post?.postedAt ? formatRelativeTime(post.postedAt) : "");
+  const resolvedProfile = getProfileByHandle(news?.handle, news ?? {});
+  const newsAuthor = resolvedProfile?.displayName || news?.displayName || news?.handle || "Autor";
+  const newsHandle = resolvedProfile?.handle || news?.handle || "";
+  const newsAvatar = resolvedProfile?.avatarUrl ?? news?.avatarUrl;
+  const newsTime = news?.relativeTime ?? (news?.postedAt ? formatRelativeTime(news.postedAt) : "");
   const composerClassName = `${styles.replyComposer} ${isComposerFocused ? styles.replyComposerFocused : ""}`.trim();
   const isDiscussionMode = allowDiscussion && mode === "discursion";
   const hasStanceOptions = stanceSelectOptions.length > 0;
@@ -131,28 +131,28 @@ export default function ReplyModal({
               className={`${styles.replyPreviewAvatar} ${styles.replyPreviewAvatarButton}`.trim()}
               onClick={(event) => {
                 event.stopPropagation();
-                resolvedOpenProfile?.(resolvedProfile ?? post);
+                resolvedOpenProfile?.(resolvedProfile ?? news);
               }}
-              aria-label={`Abrir perfil de ${postAuthor}`}
+              aria-label={`Abrir perfil de ${newsAuthor}`}
             >
-              {postAvatar ? (
-                <img src={postAvatar} alt={`Avatar de ${postAuthor}`} className={styles.replyPreviewAvatarImage} />
+              {newsAvatar ? (
+                <img src={newsAvatar} alt={`Avatar de ${newsAuthor}`} className={styles.replyPreviewAvatarImage} />
               ) : (
-                <span>{postAuthor?.[0]}</span>
+                <span>{newsAuthor?.[0]}</span>
               )}
             </button>
             <div className={styles.replyPreviewContent}>
               <div className={styles.replyPreviewMeta}>
-                <span className={styles.replyPreviewAuthor}>{postAuthor}</span>
-                {postHandle ? <span className={styles.replyPreviewHandle}>{postHandle}</span> : null}
-                {postTime ? (
+                <span className={styles.replyPreviewAuthor}>{newsAuthor}</span>
+                {newsHandle ? <span className={styles.replyPreviewHandle}>{newsHandle}</span> : null}
+                {newsTime ? (
                   <>
                     <span aria-hidden="true">·</span>
-                    <time className={styles.replyPreviewTime}>{postTime}</time>
+                    <time className={styles.replyPreviewTime}>{newsTime}</time>
                   </>
                 ) : null}
               </div>
-              <p className={styles.replyPreviewText}>{post?.text}</p>
+              <p className={styles.replyPreviewText}>{news?.text}</p>
             </div>
           </article>
 
@@ -276,7 +276,7 @@ export default function ReplyModal({
                         <div className={styles.replyComposerStanceRow}>
                           <select
                             className={styles.replyComposerStanceSelect}
-                            aria-label="Seleccionar postura"
+                            aria-label="Seleccionar newsura"
                             value={
                               isOtherStanceSelected
                                 ? otherStanceOption.id
@@ -308,7 +308,7 @@ export default function ReplyModal({
                                   type="button"
                                   className={styles.replyComposerStanceOtherClear}
                                   onClick={() => setStanceDraft("")}
-                                  aria-label="Borrar postura"
+                                  aria-label="Borrar newsura"
                                 >
                                   <i className="fa-solid fa-xmark" aria-hidden="true"></i>
                                 </button>

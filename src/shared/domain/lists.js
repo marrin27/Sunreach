@@ -8,9 +8,9 @@ export const LISTS_OVERVIEW_DATASET = [
       "handle": "@agenda_personal",
       "isCurrentUser": true
     },
-    "posts": [
+    "news": [
       {
-        "id": "post-ver-1",
+        "id": "news-ver-1",
         "postedAt": "2024-04-17T07:55:00Z",
         "text": "Entrevista con la gerencia del distrito sobre el plan de arbolado 2030. Explican por qué retrasaron la licitación original, los cambios en el riego inteligente y el cronograma completo por barrios.",
         "tags": [
@@ -37,7 +37,7 @@ export const LISTS_OVERVIEW_DATASET = [
         "handle": "@urbanaBCN"
       },
       {
-        "id": "post-ver-2",
+        "id": "news-ver-2",
         "postedAt": "2024-04-16T21:10:00Z",
         "text": "Publicamos el informe comparativo de tarifas eléctricas para comunidades autogestionadas. Incluye escenarios de autoconsumo, baterías compartidas y recomendaciones legales actualizadas. Añadimos un anexo con calculadoras descargables y una tabla rápida para detectar penalizaciones ocultas.",
         "media": "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80",
@@ -55,7 +55,7 @@ export const LISTS_OVERVIEW_DATASET = [
         "handle": "@energia_vecinal"
       },
       {
-        "id": "post-ver-3",
+        "id": "news-ver-3",
         "postedAt": "2024-04-16T18:15:00Z",
         "text": "Podcast completo con las portavoces del colectivo marítimo. Explican cómo afectará la nueva normativa de pesca artesanal y qué apoyo reclaman a Puertos del Estado.",
         "tags": [
@@ -72,7 +72,7 @@ export const LISTS_OVERVIEW_DATASET = [
         "handle": "@RadioCosta"
       },
       {
-        "id": "post-ver-4",
+        "id": "news-ver-4",
         "postedAt": "2024-04-15T10:35:00Z",
         "text": "Resumen técnico del nuevo protocolo de atención primaria para pacientes crónicos. Incluye cifras de cobertura, ratios de enfermería y la hoja de ruta de digitalización.",
         "tags": [
@@ -89,7 +89,7 @@ export const LISTS_OVERVIEW_DATASET = [
         "handle": "@Salud_24h"
       },
       {
-        "id": "post-ver-5",
+        "id": "news-ver-5",
         "postedAt": "2024-04-14T19:40:00Z",
         "text": "Crónica extensa de la asamblea ciudadana de vivienda en Zaragoza. Detalla propuestas de alquiler social, plazos para cesiones de suelo y acuerdos alcanzados con el ayuntamiento.",
         "tags": [
@@ -116,9 +116,9 @@ export const LISTS_OVERVIEW_DATASET = [
       "handle": "@SevillaMueve",
       "isCurrentUser": false
     },
-    "posts": [
+    "news": [
       {
-        "id": "post-movilidad-1",
+        "id": "news-movilidad-1",
         "postedAt": "2024-04-17T06:45:00Z",
         "text": "Línea 27 con retrasos de hasta 15 minutos por acumulación de viajeros en Kansas City. Refuerzo progresivo desde las 07:20 y reajuste en Plaza del Duque. Comparte también desvíos sugeridos por la policía local para quienes vayan hacia la estación de Santa Justa.",
         "media": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80",
@@ -136,7 +136,7 @@ export const LISTS_OVERVIEW_DATASET = [
         "handle": "@SevillaMueve"
       },
       {
-        "id": "post-movilidad-2",
+        "id": "news-movilidad-2",
         "postedAt": "2024-04-16T19:20:00Z",
         "text": "Accidente leve en SE-30 sentido Huelva a la altura de la salida 9. Retenciones de 4 km; equipos de conservación trabajando en carril derecho.",
         "tags": [
@@ -153,7 +153,7 @@ export const LISTS_OVERVIEW_DATASET = [
         "handle": "@DGTA_Andalucia"
       },
       {
-        "id": "post-movilidad-3",
+        "id": "news-movilidad-3",
         "postedAt": "2024-04-16T05:50:00Z",
         "text": "Mantenimiento programado en San Bernardo este sábado de 22:00 a 06:00. Servicio con trenes cada 20 minutos y refuerzo de personal en Puerta de Jerez.",
         "tags": [
@@ -170,7 +170,7 @@ export const LISTS_OVERVIEW_DATASET = [
         "handle": "@MetroSev"
       },
       {
-        "id": "post-movilidad-4",
+        "id": "news-movilidad-4",
         "postedAt": "2024-04-15T17:05:00Z",
         "text": "Mapa interactivo con los nuevos cortes en el carril bici del Prado por obras del tranvía. Incluimos desvíos sugeridos y nivel estimado de congestión.",
         "tags": [
@@ -187,7 +187,7 @@ export const LISTS_OVERVIEW_DATASET = [
         "handle": "@sevilla_bici"
       },
       {
-        "id": "post-movilidad-5",
+        "id": "news-movilidad-5",
         "postedAt": "2024-04-15T09:15:00Z",
         "text": "Tarifas nocturnas especiales activas por la Feria. Detallamos suplementos, paradas de refuerzo y teléfonos de contacto para reservas anticipadas.",
         "tags": [
@@ -214,9 +214,9 @@ export const LISTS_OVERVIEW_DATASET = [
       "handle": "@ritah_foto",
       "isCurrentUser": false
     },
-    "posts": [
+    "news": [
       {
-        "id": "post-cultura-1",
+        "id": "news-cultura-1",
         "postedAt": "2024-04-17T09:30:00Z",
         "text": "Inauguración de la muestra fotográfica 'Ciudades mínimas' en el Centro Cívico Alameda. El curador cuenta cómo se montaron las salas y qué piezas llegan por primera vez a Sevilla. Incluimos un mini video de montaje y una infografía sobre horarios especiales del fin de semana.",
         "media": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
@@ -234,7 +234,7 @@ export const LISTS_OVERVIEW_DATASET = [
         "handle": "@AgendaCultural"
       },
       {
-        "id": "post-cultura-2",
+        "id": "news-cultura-2",
         "postedAt": "2024-04-16T18:15:00Z",
         "text": "Entrevista con la autora de 'Puertos invisibles'. Habla de su investigación en barrios portuarios y comparte lecturas recomendadas para el club de lectura municipal.",
         "tags": [
@@ -251,7 +251,7 @@ export const LISTS_OVERVIEW_DATASET = [
         "handle": "@RadioCosta"
       },
       {
-        "id": "post-cultura-3",
+        "id": "news-cultura-3",
         "postedAt": "2024-04-16T12:05:00Z",
         "text": "Line up definitivo para el ciclo de conciertos en patios de Córdoba. Incluye horarios, ubicaciones y enlace para reservar pases gratuitos.",
         "tags": [
@@ -268,7 +268,7 @@ export const LISTS_OVERVIEW_DATASET = [
         "handle": "@festival_cercano"
       },
       {
-        "id": "post-cultura-4",
+        "id": "news-cultura-4",
         "postedAt": "2024-04-15T11:20:00Z",
         "text": "Reseña con spoilers controlados de la obra 'Las que regresan'. Analiza puesta en escena, escenografía y recepción del público en su estreno.",
         "tags": [
@@ -295,9 +295,9 @@ export const LISTS_OVERVIEW_DATASET = [
       "handle": "@civico_alameda",
       "isCurrentUser": false
     },
-    "posts": [
+    "news": [
       {
-        "id": "post-emergencias-1",
+        "id": "news-emergencias-1",
         "postedAt": "2024-04-17T05:40:00Z",
         "text": "Intervención en nave industrial del Polígono Navisa. Se controló un conato en cámara de pinturas y se ventila el recinto durante 30 minutos.",
         "tags": [
@@ -314,7 +314,7 @@ export const LISTS_OVERVIEW_DATASET = [
         "handle": "@BomberosSevilla"
       },
       {
-        "id": "post-emergencias-2",
+        "id": "news-emergencias-2",
         "postedAt": "2024-04-16T22:10:00Z",
         "text": "Simulacro nocturno en el entorno del río. Se probaron sirenas, mensajes push y coordinación con centros cívicos. Compartimos checklist completo.",
         "tags": [
@@ -331,7 +331,7 @@ export const LISTS_OVERVIEW_DATASET = [
         "handle": "@PCSevilla"
       },
       {
-        "id": "post-emergencias-3",
+        "id": "news-emergencias-3",
         "postedAt": "2024-04-16T16:25:00Z",
         "text": "Vecinas reportan apagón parcial en León XIII. Señalamos comercios afectados y pasos alternativos para personas dependientes.",
         "tags": [
@@ -348,7 +348,7 @@ export const LISTS_OVERVIEW_DATASET = [
         "handle": "@red_maca"
       },
       {
-        "id": "post-emergencias-4",
+        "id": "news-emergencias-4",
         "postedAt": "2024-04-15T14:50:00Z",
         "text": "Riesgo amarillo por vientos en litoral onubense. Avisamos a cofradías que viajan para programar descansos y rutas alternativas.",
         "tags": [
@@ -375,9 +375,9 @@ export const LISTS_OVERVIEW_DATASET = [
       "handle": "@marcosvidal",
       "isCurrentUser": false
     },
-    "posts": [
+    "news": [
       {
-        "id": "post-investigacion-1",
+        "id": "news-investigacion-1",
         "postedAt": "2024-04-17T08:05:00Z",
         "text": "Primera entrega de la investigación sobre transporte escolar subcontratado. Analiza expedientes, multas y declaraciones de las empresas sancionadas.",
         "tags": [
@@ -394,7 +394,7 @@ export const LISTS_OVERVIEW_DATASET = [
         "handle": "@DiarioFrontera"
       },
       {
-        "id": "post-investigacion-2",
+        "id": "news-investigacion-2",
         "postedAt": "2024-04-16T20:40:00Z",
         "text": "Mapa interactivo con los contratos de mantenimiento urbano adjudicados desde 2019. Permite filtrar por distrito, importe y empresa responsable.",
         "tags": [
@@ -411,7 +411,7 @@ export const LISTS_OVERVIEW_DATASET = [
         "handle": "@datapublica"
       },
       {
-        "id": "post-investigacion-3",
+        "id": "news-investigacion-3",
         "postedAt": "2024-04-16T13:25:00Z",
         "text": "Crónica de tribunales sobre el caso cooperativas. Incluye cronología, actores implicados y próximos hitos judiciales.",
         "tags": [
@@ -428,7 +428,7 @@ export const LISTS_OVERVIEW_DATASET = [
         "handle": "@RevistaAgora"
       },
       {
-        "id": "post-investigacion-4",
+        "id": "news-investigacion-4",
         "postedAt": "2024-04-15T23:10:00Z",
         "text": "Segunda parte del reportaje sobre abastecimiento de agua. Explican cómo se priorizan los cortes programados y ofrecen documentos en PDF descargables.",
         "tags": [
@@ -445,7 +445,7 @@ export const LISTS_OVERVIEW_DATASET = [
         "handle": "@lamiravecinal"
       },
       {
-        "id": "post-investigacion-5",
+        "id": "news-investigacion-5",
         "postedAt": "2024-04-15T16:30:00Z",
         "text": "Entrevista con especialistas en ciberseguridad municipal. Revisan contratos, brechas recientes y protocolos recomendados para ayuntamientos medianos.",
         "tags": [

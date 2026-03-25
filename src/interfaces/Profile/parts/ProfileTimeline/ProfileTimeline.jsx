@@ -3,7 +3,7 @@ import {
   FEED_ITEM_TYPE,
   FeedItemList,
   OpinionDetailPanel,
-  PostDetailPanel,
+  NewsDetailPanel,
 } from "../../../../components/feeds";
 import { getLinkLabel } from "../../../../shared/utils/links";
 import timelineStyles from "./ProfileTimeline.module.css";
@@ -14,22 +14,22 @@ export default function ProfileTimeline({
   onTabChange,
   onRememberState,
   profile,
-  onEditPost,
+  onEditNews,
   onDetailVisibilityChange,
 }) {
   const {
     detailConversationMode,
-    selectedPost,
+    selectedNews,
     selectedOpinion,
     timelineEntries,
     profileOpinions,
     profileLists,
     isOwnProfile,
     savedListIds,
-    handleSelectPost,
+    handleSelectNews,
     handleSelectOpinion,
     handleOpenDiscussionShortcut,
-    handleClosePostDetail,
+    handleCloseNewsDetail,
     handleCloseOpinionDetail,
     handleTabChange,
     handleToggleSaveList,
@@ -42,14 +42,14 @@ export default function ProfileTimeline({
   });
 
   const renderListPreview = (list) => {
-    const previewPost = list.posts?.[0] ?? null;
-    const previewText = previewPost?.text ?? "";
+    const previewNews = list.news?.[0] ?? null;
+    const previewText = previewNews?.text ?? "";
     const previewLineClamp = Math.min(14, Math.max(3, Math.ceil(previewText.length / 70)));
     const canShowMediaPreview = Boolean(
-      (previewPost?.media || previewPost?.video || previewPost?.links?.length) &&
+      (previewNews?.media || previewNews?.video || previewNews?.links?.length) &&
         previewText.length < 650
     );
-    const postCountLabel = `${list.posts?.length ?? 0} noticias`;
+    const newsCountLabel = `${list.news?.length ?? 0} noticias`;
     const isSaved = savedListIds.has(list.id);
 
     return (
@@ -63,7 +63,7 @@ export default function ProfileTimeline({
             <div className={timelineStyles.listHeader}>
               <div className={timelineStyles.listInfo}>
                 <h3 className={timelineStyles.listTitle}>{list.name}</h3>
-                <p className={timelineStyles.listMeta}>{postCountLabel}</p>
+                <p className={timelineStyles.listMeta}>{newsCountLabel}</p>
               </div>
               {!isOwnProfile ? (
                 <div className={timelineStyles.listHeaderActions}>
@@ -79,11 +79,11 @@ export default function ProfileTimeline({
               ) : null}
             </div>
             <div className={timelineStyles.previewFrame}>
-              {previewPost ? (
+              {previewNews ? (
                 <>
                   <div className={timelineStyles.previewHeadline}>
-                    <span className={timelineStyles.previewSource}>{previewPost.displayName}</span>
-                    <span className={timelineStyles.previewHandle}>{previewPost.handle}</span>
+                    <span className={timelineStyles.previewSource}>{previewNews.displayName}</span>
+                    <span className={timelineStyles.previewHandle}>{previewNews.handle}</span>
                   </div>
                   <p
                     className={timelineStyles.previewExcerpt}
@@ -91,25 +91,25 @@ export default function ProfileTimeline({
                       WebkitLineClamp: previewLineClamp,
                     }}
                   >
-                    {previewPost.text}
+                    {previewNews.text}
                   </p>
                   {canShowMediaPreview && (
                     <div className={timelineStyles.previewMedia} aria-hidden>
-                      {previewPost.media && (
+                      {previewNews.media && (
                         <div
                           className={timelineStyles.previewImage}
-                          style={{ backgroundImage: `url(${previewPost.media})` }}
+                          style={{ backgroundImage: `url(${previewNews.media})` }}
                         />
                       )}
-                      {previewPost.video && (
+                      {previewNews.video && (
                         <div className={timelineStyles.previewVideoPlaceholder}>
                           <i className="fa-solid fa-video"></i>
                           <span>Video</span>
                         </div>
                       )}
-                      {Array.isArray(previewPost.links) && previewPost.links.length > 0 && (
+                      {Array.isArray(previewNews.links) && previewNews.links.length > 0 && (
                         <div className={timelineStyles.previewLinks}>
-                          {previewPost.links.slice(0, 2).map((link) => {
+                          {previewNews.links.slice(0, 2).map((link) => {
                             const label = getLinkLabel(link);
                             return label ? (
                               <span key={label} className={timelineStyles.previewLinkItem}>
@@ -133,12 +133,12 @@ export default function ProfileTimeline({
     );
   };
 
-  if (selectedPost && activeTab === "posts") {
+  if (selectedNews && activeTab === "news") {
     return (
-      <PostDetailPanel
+      <NewsDetailPanel
         className={timelineStyles.timelineDetail}
-        post={selectedPost}
-        onBack={handleClosePostDetail}
+        news={selectedNews}
+        onBack={handleCloseNewsDetail}
         backButtonAriaLabel="Volver al perfil"
         initialConversationMode={detailConversationMode}
         autoFocusComposer={detailConversationMode === "discursion"}
@@ -162,9 +162,9 @@ export default function ProfileTimeline({
         variant="menu-panel"
         tabs={[
           {
-            id: "posts",
+            id: "news",
             label: "Noticias",
-            ariaControls: "profile-panel-posts",
+            ariaControls: "profile-panel-news",
           },
           {
             id: "opiniones",
@@ -181,20 +181,20 @@ export default function ProfileTimeline({
         onTabChange={handleTabChange}
       />
       <div className={timelineStyles.timelineSection}>
-        {activeTab === "posts" ? (
+        {activeTab === "news" ? (
           <section
-            id="profile-panel-posts"
+            id="profile-panel-news"
             role="tabpanel"
             tabIndex={0}
             aria-label="Publicaciones del perfil"
           >
             {timelineEntries.length > 0 ? (
               <FeedItemList
-                type={FEED_ITEM_TYPE.post}
+                type={FEED_ITEM_TYPE.news}
                 items={timelineEntries}
-                onSelect={handleSelectPost}
+                onSelect={handleSelectNews}
                 onOpenDiscussion={handleOpenDiscussionShortcut}
-                onEditPost={onEditPost}
+                onEditNews={onEditNews}
               />
             ) : (
               <div className={timelineStyles.emptyMessage}>Aún no hay actividad pública para mostrar.</div>
@@ -212,7 +212,7 @@ export default function ProfileTimeline({
                 type={FEED_ITEM_TYPE.opinion}
                 items={profileOpinions}
                 onSelect={handleSelectOpinion}
-                onEditPost={onEditPost}
+                onEditNews={onEditNews}
               />
             ) : (
               <div className={timelineStyles.emptyMessage}>Aún no hay actividad pública para mostrar.</div>

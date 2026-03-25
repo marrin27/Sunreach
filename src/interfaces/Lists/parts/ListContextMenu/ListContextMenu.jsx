@@ -22,7 +22,7 @@ export default function ListContextMenu({
             onAddNews?.(list);
           }}
         >
-          <i className="fa-solid fa-circle-plus"></i> Añadir Post
+          <i className="fa-solid fa-circle-plus"></i> Añadir News
         </button>
       )}
 

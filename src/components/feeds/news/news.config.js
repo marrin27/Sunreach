@@ -1,0 +1,132 @@
+import { formatNewsRelativeTimeLabel } from "../../../shared/utils/date";
+import { getReputationState } from "../../../shared/utils/reputation";
+import NewsDetailPanel from "./NewsDetailPanel";
+import NewsStatusLabel from "../shared/NewsStatusLabel";
+import TagChip from "../../uiUtils/TagChip";
+import styles from "../feedCard/FeedItemCard.module.css";
+import { normalizeMediaCollection } from "../shared/media/normalizeMediaItem";
+
+export function buildNewsFeedItem(news = {}) {
+  const rootMediaItems = normalizeMediaCollection(news.media, {
+    idFactory: (_, index) =>
+      index === 0
+        ? `${news.id ?? "news"}-media-main`
+        : `${news.id ?? "news"}-media-${index}`,
+    defaultAlt: "Contenido adjunto",
+  });
+  const attachmentMediaItems = normalizeMediaCollection(news.attachments?.media ?? [], {
+    idFactory: (_, index) => `${news.id ?? "news"}-attachment-${index}`,
+    defaultAlt: "Contenido adjunto",
+  });
+
+  return {
+    id: news.id,
+    author: {
+      displayName: news.displayName,
+      handle: news.handle,
+      initials: news.initials,
+      avatarUrl: news.avatarUrl ?? news.avatar,
+      avatarColor: news.avatarColor,
+    },
+    createdAt: news.postedAt,
+    text: news.text,
+    media: [...rootMediaItems, ...attachmentMediaItems],
+    links: news.attachments?.links ?? [],
+    poll: null,
+    metaBadges: [],
+    actionsData: news.stats ?? {},
+    raw: news,
+  };
+}
+
+const newsCardConfig = {
+  type: "news",
+  styles: {
+    card: styles.card,
+    cardInteractive: styles.cardInteractive,
+    menuWrapper: styles.menuWrapper,
+    body: styles.body,
+    bodyText: styles.bodyText,
+    actionsRow: styles.actionsRow,
+    headerClasses: {
+      container: styles.headerContainer,
+      avatarButton: styles.avatarButton,
+      metaWrapper: styles.headerMetaWrapper,
+      primaryRow: styles.headerPrimaryRow,
+      secondaryRow: styles.headerSecondaryRow,
+      displayName: styles.displayName,
+      handle: styles.handle,
+      time: styles.time,
+      authorButton: styles.authorButton,
+      forumRoleBadge: styles.forumRoleBadge,
+    },
+    mediaClasses: {
+      container: styles.media,
+      containerGrid: styles.mediaGridContainer,
+      singleMedia: `${styles.mediaButton} ${styles.singleMedia}`.trim(),
+      mediaGrid: styles.mediaGrid,
+      mediaGridItem: styles.mediaGridItem,
+      mediaGridButton: `${styles.mediaButton} ${styles.mediaGridButton}`.trim(),
+      mediaGridCountClass: (count) => styles[`mediaGridCount${count}`],
+    },
+    linkClasses: {
+      list: styles.linkPreviewList,
+      card: styles.linkPreviewCard,
+      media: styles.linkPreviewMedia,
+      content: styles.linkPreviewContent,
+      domain: styles.linkPreviewDomain,
+      title: styles.linkPreviewTitle,
+    },
+  },
+  buildHeader: ({ item, feedItem }) => {
+    const relativeTimeLabel = formatNewsRelativeTimeLabel(feedItem.createdAt);
+    const reputationState = getReputationState(item);
+    const totalPages = Array.isArray(item?.pages) ? item.pages.length + 1 : 1;
+
+    return {
+      displayName: feedItem.author?.displayName,
+      handle: feedItem.author?.handle,
+      forumRole: item?.authorForumRole ?? null,
+      timeLabel: relativeTimeLabel,
+      renderPrimaryExtra: () => (item?.tone ? <TagChip label={item.tone} variant="static" /> : null),
+      renderSecondary: () => (
+        <>
+          <NewsStatusLabel status={reputationState?.status} label={reputationState?.label} icon={reputationState?.icon} />
+          {totalPages > 1 ? <span className={styles.secondaryMetaText}>{totalPages} páginas</span> : null}
+        </>
+      ),
+    };
+  },
+  renderAvatar: ({ feedItem }) => {
+    if (feedItem.author?.avatarUrl) {
+      return (
+        <span className={styles.avatar}>
+          <img className={styles.avatarImage} src={feedItem.author.avatarUrl} alt={feedItem.author.displayName ?? ""} loading="lazy" />
+        </span>
+      );
+    }
+
+    return (
+      <span className={styles.avatar} style={{ backgroundColor: feedItem.author?.avatarColor ?? "#2563eb" }}>
+        <span className={styles.avatarInitials}>{feedItem.author?.initials}</span>
+      </span>
+    );
+  },
+  mapToActionsItem: (item) => item,
+  DetailPanelComponent: NewsDetailPanel,
+  buildDetailPanelProps: (news) => ({ news }),
+  mapItemToNews: (item) => item,
+  getPanelProps: () => ({
+    entityType: "news",
+    title: "Noticia",
+    backButtonAriaLabel: "Volver a la vista anterior",
+    contentComponentProps: {
+      showActions: true,
+    },
+    replyModalProps: {
+      initialMode: "discursion",
+    },
+  }),
+};
+
+export default newsCardConfig;

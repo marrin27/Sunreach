@@ -14,7 +14,7 @@ export default function FeedEntityRoute({ entityType }) {
   const location = useLocation();
   const params = useParams();
 
-  const entityId = params.postId ?? params.opinionId ?? params.newsId;
+  const entityId = params.newsId ?? params.opinionId ?? params.newsId;
   const pageKey = `feed:${entityType}:${entityId}`;
   const routeEntity = useMemo(() => {
     if (location.state?.feedEntity && typeof location.state.feedEntity === "object") {
@@ -75,8 +75,8 @@ export default function FeedEntityRoute({ entityType }) {
             onBack={handleBack}
             onOpenProfile={handleOpenProfile}
             onCreateComment={() => {}}
-            onPostUpdate={() => {}}
-            onEditPost={() => {}}
+            onNewsUpdate={() => {}}
+            onEditNews={() => {}}
           />
         )
       }

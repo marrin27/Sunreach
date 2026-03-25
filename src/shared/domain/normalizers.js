@@ -1,4 +1,4 @@
-const LEGACY_POST_FIELDS = ["createdAt", "minutesAgo", "time"];
+const LEGACY_NEWS_FIELDS = ["createdAt", "minutesAgo", "time"];
 
 function toObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : {};
@@ -8,15 +8,15 @@ function toArray(value) {
   return Array.isArray(value) ? value : [];
 }
 
-function withoutLegacyPostFields(entry = {}) {
+function withoutLegacyNewsFields(entry = {}) {
   const next = { ...entry };
-  LEGACY_POST_FIELDS.forEach((field) => {
+  LEGACY_NEWS_FIELDS.forEach((field) => {
     delete next[field];
   });
   return next;
 }
 
-function normalizePostStats(stats = {}) {
+function normalizeNewsStats(stats = {}) {
   const safeStats = toObject(stats);
   return {
     replies: Number(safeStats.replies ?? 0),
@@ -67,22 +67,22 @@ export function normalizeCommentShape(comment = {}) {
   return normalized;
 }
 
-export function normalizePostShape(post = {}) {
-  const safePost = withoutLegacyPostFields(toObject(post));
+export function normalizeNewsShape(news = {}) {
+  const safeNews = withoutLegacyNewsFields(toObject(news));
   return {
-    ...safePost,
-    id: String(safePost.id ?? ""),
-    displayName: safePost.displayName ?? "",
-    handle: safePost.handle ?? "",
-    initials: safePost.initials ?? "",
-    avatarUrl: safePost.avatarUrl ?? null,
-    tone: safePost.tone ?? "",
-    text: safePost.text ?? "",
-    postedAt: safePost.postedAt ?? null,
-    media: safePost.media ?? null,
-    stats: normalizePostStats(safePost.stats),
-    comments: toArray(safePost.comments).map(normalizeCommentShape),
-    attachments: normalizeAttachments(safePost.attachments, safePost.media ?? null),
+    ...safeNews,
+    id: String(safeNews.id ?? ""),
+    displayName: safeNews.displayName ?? "",
+    handle: safeNews.handle ?? "",
+    initials: safeNews.initials ?? "",
+    avatarUrl: safeNews.avatarUrl ?? null,
+    tone: safeNews.tone ?? "",
+    text: safeNews.text ?? "",
+    postedAt: safeNews.postedAt ?? null,
+    media: safeNews.media ?? null,
+    stats: normalizeNewsStats(safeNews.stats),
+    comments: toArray(safeNews.comments).map(normalizeCommentShape),
+    attachments: normalizeAttachments(safeNews.attachments, safeNews.media ?? null),
   };
 }
 
@@ -105,14 +105,14 @@ export function normalizeProfileShape(profile = {}) {
     stats: {
       following: Number(safeProfile.stats?.following ?? 0),
       followers: Number(safeProfile.stats?.followers ?? 0),
-      posts: Number(safeProfile.stats?.posts ?? 0),
+      news: Number(safeProfile.stats?.news ?? 0),
       highlights: Number(safeProfile.stats?.highlights ?? 0),
       forumMemberships: Number(safeProfile.stats?.forumMemberships ?? 0),
     },
     highlights: toArray(safeProfile.highlights),
     mutualConnections: toArray(safeProfile.mutualConnections),
     recommendedProfiles: toArray(safeProfile.recommendedProfiles),
-    timeline: toArray(safeProfile.timeline).map(normalizePostShape),
+    timeline: toArray(safeProfile.timeline).map(normalizeNewsShape),
   };
 }
 
@@ -126,7 +126,7 @@ export function normalizeListShape(list = {}) {
     description: safeList.description ?? "",
     visibility: safeList.visibility ?? "public",
     createdBy: toObject(safeList.createdBy),
-    posts: toArray(safeList.posts).map(normalizePostShape),
+    news: toArray(safeList.news).map(normalizeNewsShape),
   };
 }
 
@@ -140,7 +140,7 @@ export function normalizeNotificationShape(notification = {}) {
     postedAt: safeNotification.postedAt ?? null,
     eventText: safeNotification.eventText ?? "",
     contentText: safeNotification.contentText ?? "",
-    targetPostId: safeNotification.targetPostId ?? null,
+    targetNewsId: safeNotification.targetNewsId ?? null,
     targetCommentId: safeNotification.targetCommentId ?? null,
   };
 }

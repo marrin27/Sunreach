@@ -24,9 +24,9 @@ export default function AddNewsToListView({
 }) {
   const {
     onBack,
-    onSelectPost,
+    onSelectNews,
     onOpenDiscussion,
-    onEditPost,
+    onEditNews,
   } = useAddNewsToListContext();
   const [searchValue, setSearchValue] = useState("");
   const [submittedQuery, setSubmittedQuery] = useState("");
@@ -40,8 +40,8 @@ export default function AddNewsToListView({
 
   const activeResultSet = useMemo(() => {
     const dataset = datasetByMode[activeTab] ?? datasetByMode.top;
-    const limitedPosts = (dataset.posts ?? []).slice(0, LIMITS.searchResultsMaxPosts);
-    return { ...dataset, posts: limitedPosts };
+    const limitedNews = (dataset.news ?? []).slice(0, LIMITS.searchResultsMaxNews);
+    return { ...dataset, news: limitedNews };
   }, [activeTab, datasetByMode]);
 
   // Reset pestaña al hacer nueva búsqueda
@@ -128,16 +128,16 @@ export default function AddNewsToListView({
             />
           </header>
 
-          {/* LISTADO DE POSTS */}
-          {activeResultSet.posts.length > 0 ? (
+          {/* LISTADO DE NEWS */}
+          {activeResultSet.news.length > 0 ? (
             <section aria-label="Publicaciones disponibles">
               <FeedItemList
-                type={FEED_ITEM_TYPE.post}
-                items={activeResultSet.posts}
+                type={FEED_ITEM_TYPE.news}
+                items={activeResultSet.news}
                 showEmptyState={false}
-                onSelect={onSelectPost}
+                onSelect={onSelectNews}
                 onOpenDiscussion={onOpenDiscussion}
-                onEditPost={onEditPost}
+                onEditNews={onEditNews}
               />
             </section>
           ) : (

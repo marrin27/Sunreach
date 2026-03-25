@@ -31,10 +31,10 @@ export function filterNotificationsByTab(items, activeTab) {
   return items.filter((notification) => notification.type === activeTab);
 }
 
-export function buildPostsById(posts) {
+export function buildNewsById(news) {
   const map = new Map();
-  posts.forEach((post) => {
-    map.set(String(post.id), post);
+  news.forEach((news) => {
+    map.set(String(news.id), news);
   });
   return map;
 }

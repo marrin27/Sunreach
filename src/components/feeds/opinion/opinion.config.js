@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { formatPostRelativeTimeLabel } from "../../../shared/utils/date";
+import { formatNewsRelativeTimeLabel } from "../../../shared/utils/date";
 import { formatOpinionFormat, formatOpinionStatus } from "./opinionFormatting";
 import {
   buildPollInfoLabel,
@@ -103,7 +103,7 @@ export function useOpinionCardConfig(opinion) {
         displayName: feedItem.author?.displayName,
         handle: feedItem.author?.handle,
         forumRole: opinion?.authorForumRole ?? null,
-        timeLabel: formatPostRelativeTimeLabel(feedItem.createdAt),
+        timeLabel: formatNewsRelativeTimeLabel(feedItem.createdAt),
         renderSecondary: () => (
           <>
             <span className={`${styles.metaBadge} ${opinion?.status === "active" ? styles.statusActive : styles.statusInactive}`.trim()}>
@@ -166,10 +166,10 @@ const buildOpinionDetailConfig = ({
   isAma,
   renderComposerExtras,
   replyModalProps,
-  renderAfterPost,
+  renderAfterNews,
   contentComponentProps,
 }) => ({
-  mapItemToPost: (item) => item,
+  mapItemToNews: (item) => item,
   getPanelProps: () => ({
     entityType: "opinion",
     title: panelTitle,
@@ -180,7 +180,7 @@ const buildOpinionDetailConfig = ({
     showPageLabel: false,
     commentComposerExtras: shouldUseStanceMode ? renderComposerExtras : null,
     replyModalProps: shouldUseStanceMode ? replyModalProps : null,
-    renderAfterPost,
+    renderAfterNews,
     contentComponentProps: {
       showActions: true,
       showTone: false,
@@ -194,7 +194,7 @@ const buildOpinionDetailConfig = ({
         detailPanelProps: {
           variant: "compact",
           hideHeader: true,
-          useMiniPostHeader: true,
+          useMiniNewsHeader: true,
         },
         ...(contentComponentProps?.mediaViewerProps ?? {}),
       },

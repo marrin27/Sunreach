@@ -3,7 +3,7 @@ import {
   LISTS_FEATURED_SOURCES_DATASET,
   LISTS_OVERVIEW_DATASET,
 } from "../domain/lists";
-import { hydratePostCollection, hydrateProfileCollection } from "./utils/hydration";
+import { hydrateNewsCollection, hydrateProfileCollection } from "./utils/hydration";
 import { normalizeListShape } from "./utils/normalizers";
 import { hydrateProfileEntry } from "./profile/selectors";
 
@@ -15,7 +15,7 @@ function hydrateListEntry(list) {
       ...list.createdBy,
       ...hydrateProfileEntry(list.createdBy),
     },
-    posts: hydratePostCollection(list.posts, hydrateProfileEntry),
+    news: hydrateNewsCollection(list.news, hydrateProfileEntry),
   };
 
   return normalizeListShape(hydratedList);

@@ -4,7 +4,7 @@ import { buildSecondaryMenuItems } from "../../../secondaryMenuOptions";
 import { useFeedback } from "../../../../../shared/contexts/FeedbackContext";
 
 export default function FeedItemSecondaryMenu({
-  type = "post",
+  type = "news",
   item,
   onReportToForum,
   canModerateForumContent = false,

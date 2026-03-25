@@ -21,7 +21,7 @@ export function resolveOpinionPositions(opinion = {}, { hasPoll = false, isAma =
 
   return basePositions.map((position, index) => ({
     id: position.id ?? `pos-${index + 1}`,
-    label: position.label ?? position.name ?? `Postura ${index + 1}`,
+    label: position.label ?? position.name ?? `Newsura ${index + 1}`,
     supportCount:
       Number.isFinite(position.supportCount)
         ? position.supportCount

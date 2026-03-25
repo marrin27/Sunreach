@@ -114,7 +114,7 @@
   outline-offset: 2px;
 }
 
-.postButton {
+.newsButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -130,12 +130,12 @@
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.postButton i {
+.newsButton i {
   font-size: 1.15rem;
 }
 
-.postButton:hover,
-.postButton:focus-visible {
+.newsButton:hover,
+.newsButton:focus-visible {
   background-color: #1d4ed8;
   outline: none;
 }
@@ -180,7 +180,7 @@
     display: none;
   }
 
-  .postButton {
+  .newsButton {
     width: 64px;
     height: 64px;
     padding: 0;
@@ -188,7 +188,7 @@
     gap: 0;
   }
 
-  .postButton .navLabel {
+  .newsButton .navLabel {
     display: none;
   }
 

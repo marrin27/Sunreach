@@ -8,6 +8,6 @@ describe("Listas feed navigation ownership", () => {
     const source = fs.readFileSync(logicPath, "utf8");
 
     expect(source).not.toMatch(/fallbackPath\s*:/);
-    expect(source).not.toMatch(/navigate\(buildPostPath\(/);
+    expect(source).not.toMatch(/navigate\(buildNewsPath\(/);
   });
 });

@@ -1,6 +1,6 @@
 import styles from "./Home.module.css";
 import layoutStyles from "../../shared/styles/AppLayout.module.css";
-import { FeedItemList, PostDetailPanel } from "../../components/feeds";
+import { FeedItemList, NewsDetailPanel } from "../../components/feeds";
 import AsideSearch from "../../components/aside/AsideSearch";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/aside/TrendPanel";
@@ -10,7 +10,7 @@ import EntityFilterBar from "../../components/uiUtils/EntityFilterBar";
 import ContextNoticeBar from "../../components/uiUtils/ContextNoticeBar";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
-import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
+import { NewsProfileProvider } from "../../shared/contexts/NewsProfileContext";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import {
@@ -24,23 +24,20 @@ export default function HomePage({
   onComposerIntentHandled,
   onComposerClosed,
   initialScrollTop,
-  initialSelectedPostId,
-  initialSelectedOpinionId,
   initialSelectedNewsId,
+  initialSelectedOpinionId,
   onRememberState,
   renderOnlyComposer = false,
-  composerPresetPost = null,
+  composerPresetNews = null,
   composerForumContext = null,
 } = {}) {
   const viewStateScope = useViewStateScope();
   const resolvedInitialScrollTop =
     initialScrollTop ?? viewStateScope?.initialScrollTop ?? 0;
-  const resolvedInitialSelectedPostId =
-    initialSelectedPostId ?? viewStateScope?.initialSelectedPostId ?? null;
-  const resolvedInitialSelectedOpinionId =
-    initialSelectedOpinionId ?? viewStateScope?.initialSelectedOpinionId ?? null;
   const resolvedInitialSelectedNewsId =
     initialSelectedNewsId ?? viewStateScope?.initialSelectedNewsId ?? null;
+  const resolvedInitialSelectedOpinionId =
+    initialSelectedOpinionId ?? viewStateScope?.initialSelectedOpinionId ?? null;
   const resolvedRememberState =
     onRememberState ?? viewStateScope?.onRememberState;
   const {
@@ -56,23 +53,23 @@ export default function HomePage({
     asideRef,
     selectedFeedEntity,
     detailConversationMode,
-    isLoadingPosts,
-    postsError,
+    isLoadingNews,
+    newsError,
     subscriptions,
     activeSubscription,
-    timelinePosts,
+    timelineNews,
     topExploreTrends,
     isModalOpen,
     activeComposerPreset,
     availableForumTargets,
     feedItemType,
-    createPostComment,
+    createNewsComment,
     handleNavClick,
     handleOpenModal,
     handleLogout,
-    handleClosePostDetail,
-    handleDetailPostUpdate,
-    handleEditPost,
+    handleCloseNewsDetail,
+    handleDetailNewsUpdate,
+    handleEditNews,
     handleToggleSubscription,
     handleOpenSubscriptionsPanel,
     handleOpenExplore,
@@ -87,12 +84,11 @@ export default function HomePage({
     onComposerIntentHandled,
     onComposerClosed,
     initialScrollTop: resolvedInitialScrollTop,
-    initialSelectedPostId: resolvedInitialSelectedPostId,
-    initialSelectedOpinionId: resolvedInitialSelectedOpinionId,
     initialSelectedNewsId: resolvedInitialSelectedNewsId,
+    initialSelectedOpinionId: resolvedInitialSelectedOpinionId,
     onRememberState: resolvedRememberState,
     renderOnlyComposer,
-    composerPresetPost,
+    composerPresetNews,
     composerForumContext,
     onNavigateSection,
     onLogout,
@@ -103,14 +99,14 @@ export default function HomePage({
   const mainContent = (
     <section className={styles.feed} aria-label="Noticias más recientes">
       {selectedFeedEntity ? (
-        <PostDetailPanel
+        <NewsDetailPanel
           className={styles.feedDetail}
-          post={selectedFeedEntity}
+          news={selectedFeedEntity}
           backButtonAriaLabel="Volver al inicio"
-          onBack={handleClosePostDetail}
-          onCreateComment={createPostComment}
-          onPostUpdate={handleDetailPostUpdate}
-          onEditPost={handleEditPost}
+          onBack={handleCloseNewsDetail}
+          onCreateComment={createNewsComment}
+          onNewsUpdate={handleDetailNewsUpdate}
+          onEditNews={handleEditNews}
           visibilityRootRef={scrollContainerRef}
           initialConversationMode={detailConversationMode}
           autoFocusComposer={detailConversationMode === "discursion"}
@@ -162,9 +158,9 @@ export default function HomePage({
             ) : null}
             <FeedItemList
               type={feedItemType}
-              items={timelinePosts}
-              isLoading={isLoadingPosts}
-              error={postsError}
+              items={timelineNews}
+              isLoading={isLoadingNews}
+              error={newsError}
               loadingMessage="Cargando noticias..."
               emptyMessage={
                 activeSubscription
@@ -172,7 +168,7 @@ export default function HomePage({
                   : "Aún no hay noticias disponibles."
               }
               onOpenDiscussion={handleOpenDiscussionShortcut}
-              onEditPost={handleEditPost}
+              onEditNews={handleEditNews}
             />
           </div>
         </>
@@ -208,7 +204,7 @@ export default function HomePage({
         onLogout: handleLogout,
       }}
     >
-      <PostProfileProvider onOpenProfile={handleProfileOpen}>
+      <NewsProfileProvider onOpenProfile={handleProfileOpen}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar className={layoutStyles.sidebarRail} />}
           main={mainContent}
@@ -220,7 +216,7 @@ export default function HomePage({
           contentClassName={styles.contentArea}
           asideClassName={styles.asideRail}
         />
-      </PostProfileProvider>
+      </NewsProfileProvider>
     </SidebarActionsProvider>
   ) : null;
 
@@ -229,7 +225,7 @@ export default function HomePage({
       isOpen={isModalOpen}
       onClose={handleCloseModal}
       onPublish={publishComposer}
-      presetPost={activeComposerPreset}
+      presetNews={activeComposerPreset}
       currentUser={CURRENT_USER}
       forumContext={composerForumContext}
       availableForums={availableForumTargets}

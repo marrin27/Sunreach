@@ -155,13 +155,13 @@
   font-style: italic;
 }
 
-.detailPosts {
+.detailNews {
   display: flex;
   flex-direction: column;
   padding: 0 0 24px;
 }
 
-.postsHeader {
+.newsHeader {
   top: calc(
     var(--sticky-header-offset, 0px) + var(--detail-header-safe-area, 112px)
   );
@@ -175,7 +175,7 @@
   backdrop-filter: blur(10px);
 }
 
-.postsTitle {
+.newsTitle {
   margin: 0;
   font-size: 1.2rem;
   font-weight: 700;
@@ -221,7 +221,7 @@
   color: #2563eb;
 }
 
-.postsBody {
+.newsBody {
   display: flex;
   padding-top: 0px;
 }
@@ -241,7 +241,7 @@
     padding: 20px 16px;
   }
 
-  .postsHeader {
+  .newsHeader {
     padding: 12px 16px 10px;
   }
 

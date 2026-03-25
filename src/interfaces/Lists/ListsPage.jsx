@@ -1,10 +1,10 @@
 import styles from "./ListsPage.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
-import { PostDetailPanel } from "../../components/feeds";
+import { NewsDetailPanel } from "../../components/feeds";
 import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
 import ListDetail from "./ListDetail";
 import AddNewsToListView from "./AddNewsToList";
-import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
+import { NewsProfileProvider } from "../../shared/contexts/NewsProfileContext";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { ListDetailProvider } from "./contexts/ListDetailContext";
 import { AddNewsToListProvider } from "./contexts/AddNewsToListContext";
@@ -18,13 +18,13 @@ export default function ListasPage() {
   const controller = useListsController();
 
   const addingNewsForList = controller.detailActions.addNewsState.addingNewsForList;
-  const selectedAddNewsPost = controller.detailActions.addNewsState.selectedAddNewsPost;
+  const selectedAddNewsNews = controller.detailActions.addNewsState.selectedAddNewsNews;
 
   const scrollAreaClassName = [
     styles.listsScrollArea,
-    !controller.derivedData.activeList && !controller.derivedData.selectedPost ? styles.overviewScrollArea : "",
-    controller.derivedData.activeList && !controller.derivedData.selectedPost ? styles.detailScrollArea : "",
-    controller.derivedData.selectedPost ? styles.postDetailMode : "",
+    !controller.derivedData.activeList && !controller.derivedData.selectedNews ? styles.overviewScrollArea : "",
+    controller.derivedData.activeList && !controller.derivedData.selectedNews ? styles.detailScrollArea : "",
+    controller.derivedData.selectedNews ? styles.newsDetailMode : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -37,21 +37,21 @@ export default function ListasPage() {
         onLogout: controller.navigation.handleLogout,
       }}
     >
-      <PostProfileProvider onOpenProfile={controller.navigation.handleOpenProfile}>
+      <NewsProfileProvider onOpenProfile={controller.navigation.handleOpenProfile}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
           main={
             addingNewsForList ? (
               <section className={styles.addNewsMain} aria-label="Añadir noticias a una lista">
-                {selectedAddNewsPost ? (
-                  <PostDetailPanel
-                    post={selectedAddNewsPost}
+                {selectedAddNewsNews ? (
+                  <NewsDetailPanel
+                    news={selectedAddNewsNews}
                     onBack={() => {
-                      controller.detailActions.setLocalSelectedAddNewsPost(null);
+                      controller.detailActions.setLocalSelectedAddNewsNews(null);
                       controller.detailActions.setLocalAddNewsConversationMode("comentarios");
                     }}
                     backButtonAriaLabel="Volver a los resultados"
-                    onEditPost={controller.listDetailContextValue.onEditPost}
+                    onEditNews={controller.listDetailContextValue.onEditNews}
                     visibilityRootRef={controller.refs.scrollContainerRef}
                     initialConversationMode={controller.detailActions.addNewsState.addNewsConversationMode}
                     autoFocusComposer={controller.detailActions.addNewsState.addNewsConversationMode === "discursion"}
@@ -66,13 +66,13 @@ export default function ListasPage() {
               <section className={styles.listsMain} aria-label="Listas guardadas">
                 <div className={styles.listsColumn}>
                   <div className={scrollAreaClassName}>
-                    {controller.derivedData.selectedPost ? (
-                      <PostDetailPanel
-                        className={styles.postDetailPanel}
-                        post={controller.derivedData.selectedPost}
-                        onBack={controller.handleCloseSelectedPostDetail}
+                    {controller.derivedData.selectedNews ? (
+                      <NewsDetailPanel
+                        className={styles.newsDetailPanel}
+                        news={controller.derivedData.selectedNews}
+                        onBack={controller.handleCloseSelectedNewsDetail}
                         backButtonAriaLabel="Volver a la lista"
-                        onEditPost={controller.listDetailContextValue.onEditPost}
+                        onEditNews={controller.listDetailContextValue.onEditNews}
                         visibilityRootRef={controller.refs.scrollContainerRef}
                         initialConversationMode={controller.detailConversationMode}
                         autoFocusComposer={controller.detailConversationMode === "discursion"}
@@ -170,7 +170,7 @@ export default function ListasPage() {
           closeBulkDeleteConfirm={controller.detailActions.confirms.closeBulkDeleteConfirm}
           confirmBulkDelete={controller.detailActions.confirms.confirmBulkDelete}
         />
-      </PostProfileProvider>
+      </NewsProfileProvider>
     </SidebarActionsProvider>
   );
 }

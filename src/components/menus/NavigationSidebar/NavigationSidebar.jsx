@@ -88,7 +88,7 @@ export function NavigationSidebar({
 
       <button
         type="button"
-        className={styles.postButton}
+        className={styles.newsButton}
         onClick={() => resolvedOnAddNews?.()}
         aria-label="Añadir noticia"
         title="Añadir noticia"

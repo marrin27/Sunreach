@@ -52,7 +52,7 @@ Reglas adicionales:
   Se utilizará esta carpeta únicamente cuando se confirme que un elemento será reutilizado en distintas interfaces.
 
 - Las interfaces jamás deben importarse entre sí.
-- La lista de comentarios se construye en `PostDetailPanel`; `PostComments` solo se encarga del hilo seleccionado.
+- La lista de comentarios se construye en `NewsDetailPanel`; `NewsComments` solo se encarga del hilo seleccionado.
 
 ## Recordatorios del usuario
 
@@ -62,17 +62,17 @@ Reglas adicionales:
 * En Listas la información textual (nombre, autor/privacidad, conteo) va fuera del recuadro de previsualización. No se muestra la descripción ni etiquetas de visibilidad en listas ajenas.
 * Cuando añadas nuevas secciones navegables (como Listas) recuerda actualizar el manejador del sidebar de Inicio para que todas las entradas compatibles cambien de vista al hacer clic y se guarde el estado antes de salir.
 * La vista detallada de Listas debe ocupar toda la columna principal igual que TrendDetail y se implementa en el componente `ListDetail` con el mismo patrón de cabecera fija, descripción y listado.
-* Las listas del overview se maquetan como los posts/trend items: sin tarjetas ni bordes decorativos, solo separadores. La miniatura y la información forman un único objetivo interactivo con el efecto hover aplicado al conjunto.
+* Las listas del overview se maquetan como los news/trend items: sin tarjetas ni bordes decorativos, solo separadores. La miniatura y la información forman un único objetivo interactivo con el efecto hover aplicado al conjunto.
 * El TrendPanel de cada interfaz (salvo Explore) debe reutilizar el contenido completo que ya existe en otras vistas; nunca debe quedar vacío.
 * Los datos de prueba que añadas a nuevas interfaces deben incluir suficientes filas para probar el scroll de esa vista.
 * En la interfaz de Listas evita dejar huecos grandes: minimiza los márgenes y separadores para que el main quede aprovechado al máximo.
 * La información textual de cada lista se sitúa encima de la miniatura y ambos forman un único objetivo interactivo; la miniatura debe ganar altura para mostrar contenido realista.
 * El detalle de listas replica el cascarón de TrendDetail: cabecera fija sin cromados extra, fondo limpio y sin márgenes inesperados.
-* En los metadatos de las listas solo se muestran creador, visibilidad (Pública/Privada) y número de posts, sin prefijos ni chips.
-* Los datos simulados deben mezclar posts largos y cortos, con y sin imágenes, para validar el scroll y las miniaturas amplias.
+* En los metadatos de las listas solo se muestran creador, visibilidad (Pública/Privada) y número de news, sin prefijos ni chips.
+* Los datos simulados deben mezclar news largos y cortos, con y sin imágenes, para validar el scroll y las miniaturas amplias.
 * Las vistas de Listas deben aprovechar toda la columna principal: márgenes y rellenos al mínimo imprescindible y sin dejar huecos grandes.
 * El encabezado del detalle de listas debe permanecer fijo durante el scroll igual que TrendDetail; evita cualquier overflow o padding extra que lo desancle.
-* Evita añadir padding o márgenes horizontales extra en listados principales (posts, debates, etc.); replica únicamente los insets que existan en la vista de referencia.
+* Evita añadir padding o márgenes horizontales extra en listados principales (news, debates, etc.); replica únicamente los insets que existan en la vista de referencia.
 
 
 ---
@@ -82,7 +82,7 @@ Reglas adicionales:
 Todo dato usado en cualquier vista debe provenir o estar reflejado en el backend simulado:
 
 - Perfiles reales y únicos en `profiles.js`
-- Posts siguiendo el modelo global de posts (sin createdAt, sin time)
+- News siguiendo el modelo global de news (sin createdAt, sin time)
 - Comentarios siguiendo el modelo único
 - Tendencias solo con handles existentes
 - Listas solo con creadores reales
@@ -112,7 +112,7 @@ joined,
 stats: {
   following,
   followers,
-  posts,
+  news,
   highlights,
 },
 highlights,
@@ -123,9 +123,9 @@ timeline
 
 ---
 
-# 7. Estructura Única para Posts (Nuevo)
+# 7. Estructura Única para News (Nuevo)
 
-Posts deben incluir:
+News deben incluir:
 
 ```
 id,
@@ -135,7 +135,7 @@ initials,
 avatarUrl,
 tone,
 text,
-postedAt, // obligatorio
+newsedAt, // obligatorio
 media,
 stats: {
   replies,
@@ -164,7 +164,7 @@ handle,
 initials,
 avatarUrl,
 text,
-postedAt,
+newsedAt,
 likes,
 dislikes,
 replies
@@ -199,7 +199,7 @@ replies
 # 12. Reglas para Datos Mock (Nuevo)
 
 - Suficientes filas para scroll.
-- Mezcla de posts largos, cortos, con y sin imágenes.
+- Mezcla de news largos, cortos, con y sin imágenes.
 - Imágenes realistas.
 - Sin identidades inventadas.
 - Estructura estricta.
@@ -222,7 +222,7 @@ Cuando una vista tenga un estado local (por ejemplo `activeTab`) que se “hidra
 - **Patrón recomendado: rehidratación solo al cambiar de entidad (guard con `ref`).**  
   Para cumplir `react-hooks/exhaustive-deps` sin introducir flickering:
   - Mantener un `prevEntityRef`.
-  - Ejecutar `setActiveTab(initialActiveTab ?? "posts")` solo si `prevEntityRef.current !== entityId`.
+  - Ejecutar `setActiveTab(initialActiveTab ?? "news")` solo si `prevEntityRef.current !== entityId`.
   - Usar dependencias completas en el efecto:  
     ```js
     [entityId, initialActiveTab]
@@ -250,7 +250,7 @@ Si se necesita cumplir exhaustive-deps sin introducir flicker, se usa un guard:
 
 Mantener un prevIdRef.
 
-Ejecutar setActiveTab(initialActiveTab ?? "posts") únicamente si prevIdRef.current !== entityId.
+Ejecutar setActiveTab(initialActiveTab ?? "news") únicamente si prevIdRef.current !== entityId.
 
 Dependencias completas en el efecto: [entityId, initialActiveTab].
 
@@ -271,10 +271,10 @@ Objetivo: el tab cambia por interacción del usuario sin ser “pisado” por re
 # Recordatorio adicional
 
 - No añadir etiquetas o textos explicativos nuevos a menos que el usuario lo solicite de forma explícita.
-- Evitar el uso de estilos de “carta” en modales o composiciones nuevas; mantener superficies lisas y consistentes con el compositor de PostDetailPanel.
-- Al crear compositores (incluidos modales), replica la estructura y comportamiento del compositor de PostDetailPanel: línea separadora pegada al campo, crecimiento automático del textarea y acciones alineadas.
+- Evitar el uso de estilos de “carta” en modales o composiciones nuevas; mantener superficies lisas y consistentes con el compositor de NewsDetailPanel.
+- Al crear compositores (incluidos modales), replica la estructura y comportamiento del compositor de NewsDetailPanel: línea separadora pegada al campo, crecimiento automático del textarea y acciones alineadas.
 - En notificaciones, el texto principal debe ser automático y genérico (evento + origen), nunca un resumen interpretativo del contenido.
-- Cada notificación navegable debe apuntar a contenido que ya exista en la app (posts/comentarios reales); no se inventa contenido nuevo solo para notificaciones.
+- Cada notificación navegable debe apuntar a contenido que ya exista en la app (news/comentarios reales); no se inventa contenido nuevo solo para notificaciones.
 - Los datos dummy deben ser realistas y variados; si el contenido es largo se muestra solo la primera línea con puntos suspensivos, sin recortar el contenido original para “que quepa”.
 - Las notificaciones de suscripciones o menciones no incluyen fotos ni videos del contenido referenciado.
 
@@ -334,7 +334,7 @@ a:
 - Botones
 - Footers
 - CTAs
-- Acciones de posts
+- Acciones de news
 - Elementos interactivos dentro de un scroller
 
 Motivo:
@@ -351,7 +351,7 @@ Está prohibido aplicar composición (`transform`, `will-change`) o aislamiento 
 
 Motivo:
 Promover contenedores grandes provoca:
-- Bombeo del post completo
+- Bombeo del news completo
 - Jitter en acciones
 - Diferencias sub-pixel según dirección o velocidad del scroll
 

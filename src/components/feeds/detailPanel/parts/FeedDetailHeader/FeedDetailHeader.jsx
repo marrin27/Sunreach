@@ -9,16 +9,16 @@ export default function FeedDetailHeader({
   onReply,
 }) {
   return (
-    <header data-feed-detail-header="true" className={styles.postDetailHeader}>
+    <header data-feed-detail-header="true" className={styles.newsDetailHeader}>
       <IconButton
-        className={styles.postDetailBack}
+        className={styles.newsDetailBack}
         icon="fa-solid fa-arrow-left"
         label={backButtonAriaLabel}
         onClick={onBack}
       />
-      <span className={styles.postDetailTitle}>{title}</span>
+      <span className={styles.newsDetailTitle}>{title}</span>
       {shouldShowReply ? (
-        <button type="button" className={styles.postDetailReplyButton} onClick={onReply}>
+        <button type="button" className={styles.newsDetailReplyButton} onClick={onReply}>
           Comentar
         </button>
       ) : null}

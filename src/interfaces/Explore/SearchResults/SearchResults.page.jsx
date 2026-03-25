@@ -16,7 +16,7 @@ import {
   selectSearchTabResultSet,
   searchResultTabs,
 } from "./SearchResults.selectors";
-import { PostDetailPanel } from "../../../components/feeds";
+import { NewsDetailPanel } from "../../../components/feeds";
 import { NavigationSidebar } from "../../../components/menus/NavigationSidebar";
 import FeaturedSourcesPanel from "../../../components/aside/FeaturedSourcesPanel";
 import { communityVoices } from "../../../shared/repositories/exploreRepository";
@@ -34,13 +34,13 @@ import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { SidebarActionsProvider } from "../../../shared/contexts/SidebarActionsContext";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
 import { useExploreSearchContext } from "../../../shared/contexts/ExploreSearchContext";
-import { PostProfileProvider } from "../../../shared/contexts/PostProfileContext";
+import { NewsProfileProvider } from "../../../shared/contexts/NewsProfileContext";
 import useQueryHydration from "../../../shared/hooks/useQueryHydration";
 import useViewNavigationActions from "../../../shared/hooks/useViewNavigationActions";
 import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
 import SearchResultsHeader from "./SearchResultsHeader/SearchResultsHeader";
 import PeopleResultsList from "./PeopleResultsList/PeopleResultsList";
-import PostsResultsList from "./PostsResultsList/PostsResultsList";
+import NewsResultsList from "./NewsResultsList/NewsResultsList";
 
 /**
  * Vista dedicada a mostrar resultados ficticios de búsqueda dentro de Explorar.
@@ -60,8 +60,8 @@ export default function SearchResultsView() {
     viewStateScope?.initialActiveTab ?? "top";
   const resolvedInitialScrollTop =
     viewStateScope?.initialScrollTop ?? 0;
-  const resolvedInitialSelectedPostId =
-    viewStateScope?.initialSelectedPostId ?? null;
+  const resolvedInitialSelectedNewsId =
+    viewStateScope?.initialSelectedNewsId ?? null;
   const resolvedInitialSearchQuery =
     viewStateScope?.initialSearchQuery ?? "";
   const resolvedRememberState =
@@ -79,19 +79,19 @@ export default function SearchResultsView() {
   const contentRegionRef = useRef(null);
   const asideRef = useRef(null);
   const {
-    selectedId: selectedPostId,
-    setSelectedId: setSelectedPostId,
+    selectedId: selectedNewsId,
+    setSelectedId: setSelectedNewsId,
     detailConversationMode,
     openDetail,
     openDiscussion,
     closeDetail,
-  } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedPostId });
+  } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedNewsId });
   const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = useFeedInteraction();
 
   const { rememberState: rememberSearchHook, didRememberRef, latestScrollTopRef } = useScrollRestore({
     scrollContainerRef: resultsScrollRef,
     initialScrollTop: resolvedInitialScrollTop,
-    isDetailOpen: !!selectedPostId,
+    isDetailOpen: !!selectedNewsId,
   });
   const {
     hydrateOncePerEntity,
@@ -110,7 +110,7 @@ export default function SearchResultsView() {
       selectSearchTabResultSet({
         activeTab,
         dataset: searchDataset,
-        maxPosts: LIMITS.searchResultsMaxPosts,
+        maxNews: LIMITS.searchResultsMaxNews,
       }),
     [activeTab, searchDataset]
   );
@@ -119,13 +119,13 @@ export default function SearchResultsView() {
     [activeResultSet, activeTab]
   );
 
-  const selectedPost = useMemo(() => {
-    if (!selectedPostId) {
+  const selectedNews = useMemo(() => {
+    if (!selectedNewsId) {
       return null;
     }
 
-    const activeMatch = (activeResultSet.posts ?? []).find(
-      (post) => post.id === selectedPostId
+    const activeMatch = (activeResultSet.news ?? []).find(
+      (news) => news.id === selectedNewsId
     );
     if (activeMatch) {
       return activeMatch;
@@ -133,10 +133,10 @@ export default function SearchResultsView() {
 
     return (
       Object.values(searchDataset)
-        .flatMap((set) => set.posts ?? [])
-        .find((post) => post.id === selectedPostId) ?? null
+        .flatMap((set) => set.news ?? [])
+        .find((news) => news.id === selectedNewsId) ?? null
     );
-  }, [activeResultSet, searchDataset, selectedPostId]);
+  }, [activeResultSet, searchDataset, selectedNewsId]);
 
   // Siempre que cambie el texto confirmado volvemos a la pestaña principal.
   useEffect(() => {
@@ -145,22 +145,22 @@ export default function SearchResultsView() {
     }
 
     setActiveTab("top");
-    setSelectedPostId(null);
-  }, [setSelectedPostId, shouldSkipSubmittedReset, submittedQuery]);
+    setSelectedNewsId(null);
+  }, [setSelectedNewsId, shouldSkipSubmittedReset, submittedQuery]);
 
   useEffect(() => {
     hydrateOncePerEntity(() => {
       setActiveTab(resolvedInitialActiveTab);
-      setSelectedPostId(resolvedInitialSelectedPostId);
+      setSelectedNewsId(resolvedInitialSelectedNewsId);
       latestScrollTopRef.current = resolvedInitialScrollTop ?? 0;
     });
   }, [
     hydrateOncePerEntity,
     resolvedInitialActiveTab,
     resolvedInitialScrollTop,
-    resolvedInitialSelectedPostId,
+    resolvedInitialSelectedNewsId,
     latestScrollTopRef,
-    setSelectedPostId,
+    setSelectedNewsId,
   ]);
 
   const { remember: rememberSearchState } = useRememberState({
@@ -169,7 +169,7 @@ export default function SearchResultsView() {
     onRememberState: resolvedRememberState,
     getBasePayload: () => ({
       activeTab,
-      selectedPostId,
+      selectedNewsId,
       searchQuery: submittedQuery,
     }),
   });
@@ -180,20 +180,20 @@ export default function SearchResultsView() {
   });
 
   useEffect(() => {
-    if (!selectedPostId) {
+    if (!selectedNewsId) {
       return;
     }
 
     // Si la pestaña activa cambia a un conjunto sin la publicación abierta
     // forzamos el cierre para evitar referencias inválidas.
     const stillExists = Object.values(searchDataset).some((set) =>
-      (set.posts ?? []).some((post) => post.id === selectedPostId)
+      (set.news ?? []).some((news) => news.id === selectedNewsId)
     );
 
     if (!stillExists) {
-      setSelectedPostId(null);
+      setSelectedNewsId(null);
     }
-  }, [activeTab, searchDataset, selectedPostId, setSelectedPostId]);
+  }, [activeTab, searchDataset, selectedNewsId, setSelectedNewsId]);
 
   // useScrollRestore observes and restores the scroll; no manual listeners needed here.
 
@@ -232,37 +232,37 @@ export default function SearchResultsView() {
     }),
   });
 
-  const handleSelectPost = useCallback((post, options = {}) => {
-    if (!post) {
+  const handleSelectNews = useCallback((news, options = {}) => {
+    if (!news) {
       return;
     }
 
     // Congelamos la posición actual antes de mostrar el panel de detalle.
     rememberSearchState();
-    openFeedDetail?.({ entityType: "news", entity: post, options });
-    openDetail(post.id, options);
+    openFeedDetail?.({ entityType: "news", entity: news, options });
+    openDetail(news.id, options);
   }, [openDetail, openFeedDetail, rememberSearchState]);
 
   useEffect(() => {
     return registerInteractionHandlers({
-      openPostDetail: (post, options = {}) => {
-        if (!post?.id) return;
-        handleSelectPost(post, options);
+      openNewsDetail: (news, options = {}) => {
+        if (!news?.id) return;
+        handleSelectNews(news, options);
       },
     });
-  }, [handleSelectPost, registerInteractionHandlers]);
+  }, [handleSelectNews, registerInteractionHandlers]);
 
-  const handleOpenDiscussionShortcut = (post) => {
-    if (!post) {
+  const handleOpenDiscussionShortcut = (news) => {
+    if (!news) {
       return;
     }
 
     rememberSearchState();
-    openDiscussion(post.id);
+    openDiscussion(news.id);
   };
 
-  const handleEditPost = (post) => {
-    if (!post) {
+  const handleEditNews = (news) => {
+    if (!news) {
       return;
     }
 
@@ -273,17 +273,17 @@ export default function SearchResultsView() {
       originSection: "Explorar",
       stateSnapshot: snapshot,
       searchQuery: submittedQuery,
-      presetPost: post,
+      presetNews: news,
     });
   };
 
-  const handleClosePostDetail = () => {
+  const handleCloseNewsDetail = () => {
     closeFeedDetail?.();
     closeDetail();
   };
 
   const resultsScrollClassName = [styles.resultsScrollArea];
-  if (selectedPost) {
+  if (selectedNews) {
     resultsScrollClassName.push(styles.resultsScrollLocked);
   }
 
@@ -295,7 +295,7 @@ export default function SearchResultsView() {
         onLogout: handleLogout,
       }}
     >
-      <PostProfileProvider onOpenProfile={handleProfileOpen}>
+      <NewsProfileProvider onOpenProfile={handleProfileOpen}>
       <div className={`${layoutStyles.page} ${exploreSharedStyles.explorePage}`}>
       <div className={`${layoutStyles.layout} ${exploreSharedStyles.exploreLayout}`}>
         <NavigationSidebar
@@ -315,13 +315,13 @@ export default function SearchResultsView() {
   className={resultsScrollClassName.join(" ")}
   ref={resultsScrollRef}
 >
-  {selectedPost ? (
-    <PostDetailPanel
-      post={selectedPost}
+  {selectedNews ? (
+    <NewsDetailPanel
+      news={selectedNews}
       className={styles.resultsDetailPanel}
-      onBack={handleClosePostDetail}
+      onBack={handleCloseNewsDetail}
       backButtonAriaLabel="Volver a los resultados"
-      onEditPost={handleEditPost}
+      onEditNews={handleEditNews}
       visibilityRootRef={contentRegionRef}
       initialConversationMode={detailConversationMode}
       autoFocusComposer={detailConversationMode === "discursion"}
@@ -367,11 +367,11 @@ export default function SearchResultsView() {
           />
         ) : null}
 
-        {activeSections.showPostsSection ? (
-          <PostsResultsList
-            posts={activeResultSet.posts}
+        {activeSections.showNewsSection ? (
+          <NewsResultsList
+            news={activeResultSet.news}
             onOpenDiscussion={handleOpenDiscussionShortcut}
-            onEditPost={handleEditPost}
+            onEditNews={handleEditNews}
           />
         ) : null}
 
@@ -419,7 +419,7 @@ export default function SearchResultsView() {
         </div>
       </div>
       </div>
-    </PostProfileProvider>
+    </NewsProfileProvider>
     </SidebarActionsProvider>
   );
 }

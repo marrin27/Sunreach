@@ -12,11 +12,11 @@ export function decorateComment(comment, currentNow) {
   };
 }
 
-export function decoratePost(post, currentNow) {
+export function decorateNews(news, currentNow) {
   return {
-    ...post,
-    time: formatRelativeTime(post.postedAt, { now: currentNow }),
-    comments: (post.comments ?? []).map((comment) =>
+    ...news,
+    time: formatRelativeTime(news.postedAt, { now: currentNow }),
+    comments: (news.comments ?? []).map((comment) =>
       decorateComment(comment, currentNow)
     ),
   };
@@ -44,13 +44,13 @@ export function buildFollowingProfileIndex(followingProfiles) {
 }
 
 export function buildSubscriptions(
-  postCollection,
+  newsCollection,
   followingProfileIndex,
   normalizeProfileHandle
 ) {
   const map = new Map();
 
-  postCollection.forEach((entry) => {
+  newsCollection.forEach((entry) => {
     const key = entry.handle ?? entry.displayName ?? entry.id;
     if (!key || map.has(key)) {
       return;
@@ -87,13 +87,13 @@ export function buildSubscriptions(
   return Array.from(map.values());
 }
 
-export function filterTimelinePosts(posts, activeSubscriptionId) {
+export function filterTimelineNews(news, activeSubscriptionId) {
   if (!activeSubscriptionId) {
-    return posts;
+    return news;
   }
 
-  return posts.filter((post) => {
-    const key = post.handle ?? post.displayName ?? post.id;
+  return news.filter((news) => {
+    const key = news.handle ?? news.displayName ?? news.id;
     return key === activeSubscriptionId;
   });
 }

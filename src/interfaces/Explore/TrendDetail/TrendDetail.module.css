@@ -110,14 +110,14 @@
   font-style: italic;
 }
 
-.detailPosts {
+.detailNews {
   display: flex;
   flex-direction: column;
   padding: 0px 0 32px;
 }
 
 /* Encabezado de la sección de conversación con las pestañas alineadas a la derecha. */
-.postsHeader {
+.newsHeader {
   /*
    * La cabecera de la conversación se apoya justo debajo del encabezado
    * principal cuando ambos permanecen fijos durante el scroll.
@@ -137,20 +137,20 @@
   backdrop-filter: blur(10px);
 }
 
-.postsTitle {
+.newsTitle {
   margin: 0;
   font-size: 1.2rem;
   font-weight: 700;
   color: var(--primary-color);
 }
 
-.postsTabs {
+.newsTabs {
   display: flex;
   gap: 24px;
   margin-left: auto;
 }
 
-.postsBody {
+.newsBody {
   display: flex;
 }
 
@@ -171,7 +171,7 @@
     padding: 20px 24px;
   }
 
-  .detailPosts h2 {
+  .detailNews h2 {
     padding: 0 24px;
   }
 

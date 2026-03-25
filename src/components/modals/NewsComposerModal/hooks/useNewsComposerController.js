@@ -15,7 +15,7 @@ import {
 } from "../../../../shared/utils/mediaValidation";
 import {
   CROP_RATIO_OPTIONS,
-  buildComposerDraftFromPost,
+  buildComposerDraftFromNews,
   createComposerDraft,
   createComposerEntry,
   findCropOptionByAspect,
@@ -25,7 +25,7 @@ export function useNewsComposerController({
   isOpen,
   onClose,
   onPublish,
-  presetPost,
+  presetNews,
   forumContext,
   availableForums,
 }) {
@@ -240,12 +240,12 @@ export function useNewsComposerController({
       return;
     }
 
-    if (presetPost) {
+    if (presetNews) {
       const isOpinionPreset = Boolean(
-        presetPost?.context != null ||
-          (presetPost?.type && String(presetPost.type).toLowerCase() === "opinion")
+        presetNews?.context != null ||
+          (presetNews?.type && String(presetNews.type).toLowerCase() === "opinion")
       );
-      resetComposerState(buildComposerDraftFromPost(presetPost), {
+      resetComposerState(buildComposerDraftFromNews(presetNews), {
         composerMode: isOpinionPreset ? "opinion" : "noticia",
       });
       return;
@@ -254,7 +254,7 @@ export function useNewsComposerController({
     resetComposerState(createComposerDraft(), {
       composerMode: forcedComposerMode ?? "noticia",
     });
-  }, [forcedComposerMode, isOpen, presetPost, resetComposerState]);
+  }, [forcedComposerMode, isOpen, presetNews, resetComposerState]);
 
   const updateComposerDraft = useCallback((recipe) => {
     setComposerDraft((previous) => recipe(previous));
@@ -318,7 +318,7 @@ export function useNewsComposerController({
   const getComposerEntries = useCallback((draft) => [draft, ...(draft.pages ?? [])], []);
 
   const evaluateComposerEntry = useCallback((entry) => {
-    const limitedMediaItems = entry.mediaItems.slice(0, LIMITS.postMediaMaxItems);
+    const limitedMediaItems = entry.mediaItems.slice(0, LIMITS.newsMediaMaxItems);
     const hasAttachments = limitedMediaItems.length > 0 || entry.linkItems.length > 0;
     const contentIsEmpty = !entry.contentValue.trim();
     const attachmentsAreEmpty = !hasAttachments;
@@ -425,7 +425,7 @@ export function useNewsComposerController({
     }
 
     updateComposerEntry((draft) => {
-      const remainingSlots = Math.max(0, LIMITS.postMediaMaxItems - draft.mediaItems.length);
+      const remainingSlots = Math.max(0, LIMITS.newsMediaMaxItems - draft.mediaItems.length);
       const filesToInclude = validFiles.slice(0, remainingSlots);
 
       return {

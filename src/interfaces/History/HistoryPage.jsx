@@ -1,13 +1,13 @@
 import styles from "./HistoryPage.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
-import { FEED_ITEM_TYPE, FeedItemList, PostDetailPanel } from "../../components/feeds";
+import { FEED_ITEM_TYPE, FeedItemList, NewsDetailPanel } from "../../components/feeds";
 import AsideSearch from "../../components/aside/AsideSearch";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/aside/TrendPanel";
 import { HISTORY_SOURCES, HISTORY_TABS_DATA } from "../../shared/repositories/historyRepository";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
-import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
+import { NewsProfileProvider } from "../../shared/contexts/NewsProfileContext";
 import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
 import { useHistorialController } from "./historyController";
 import { HistoryTabs } from "./parts/HistoryTabs";
@@ -17,21 +17,21 @@ export default function HistorialPage() {
   const {
     activeTab,
     activePeople,
-    activePosts,
+    activeNews,
     asideRef,
     contentRegionRef,
     detailConversationMode,
     handleAddNews,
     handleAsideSearchSubmit,
-    handleClosePostDetail,
-    handleEditPost,
+    handleCloseNewsDetail,
+    handleEditNews,
     handleLogout,
     handleNavigate,
     handleOpenDiscussionShortcut,
     handleOpenProfile,
     handleTabChange,
     scrollContainerRef,
-    selectedPost,
+    selectedNews,
     topExploreTrends,
   } = useHistorialController();
 
@@ -45,19 +45,19 @@ export default function HistorialPage() {
         onLogout: handleLogout,
       }}
     >
-      <PostProfileProvider onOpenProfile={handleOpenProfile}>
+      <NewsProfileProvider onOpenProfile={handleOpenProfile}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
           main={
             <section className={styles.historyMain} aria-label="Actividad reciente">
               <div className={styles.historyScrollArea} ref={scrollContainerRef}>
-                {selectedPost ? (
-                  <PostDetailPanel
+                {selectedNews ? (
+                  <NewsDetailPanel
                     className={styles.historyDetailPanel}
-                    post={selectedPost}
-                    onBack={handleClosePostDetail}
+                    news={selectedNews}
+                    onBack={handleCloseNewsDetail}
                     backButtonAriaLabel="Volver al historial"
-                    onEditPost={handleEditPost}
+                    onEditNews={handleEditNews}
                     visibilityRootRef={contentRegionRef}
                     initialConversationMode={detailConversationMode}
                     autoFocusComposer={detailConversationMode === "discursion"}
@@ -71,19 +71,19 @@ export default function HistorialPage() {
                     />
 
                     <div className={styles.historyBody}>
-                      {activeTab === "posts" ? (
+                      {activeTab === "news" ? (
                         <section
-                          id="history-panel-posts"
+                          id="history-panel-news"
                           aria-label="Historial de publicaciones"
                           role="tabpanel"
                           tabIndex={0}
                         >
                           <FeedItemList
-                            type={FEED_ITEM_TYPE.post}
-                            items={activePosts}
+                            type={FEED_ITEM_TYPE.news}
+                            items={activeNews}
                             emptyMessage="Todavía no guardaste publicaciones aquí."
                             onOpenDiscussion={handleOpenDiscussionShortcut}
-                            onEditPost={handleEditPost}
+                            onEditNews={handleEditNews}
                           />
                         </section>
                       ) : null}
@@ -148,7 +148,7 @@ export default function HistorialPage() {
           contentClassName={styles.contentArea}
           asideClassName={styles.asideRail}
         />
-      </PostProfileProvider>
+      </NewsProfileProvider>
     </SidebarActionsProvider>
   );
 }

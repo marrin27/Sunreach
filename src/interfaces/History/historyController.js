@@ -10,7 +10,7 @@ import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
 import { useFeedInteraction } from "../../shared/contexts/FeedInteractionContext";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
-import { HISTORY_PEOPLE, HISTORY_POSTS } from "../../shared/repositories/historyRepository";
+import { HISTORY_PEOPLE, HISTORY_NEWS } from "../../shared/repositories/historyRepository";
 import { buildHistorialTabPath } from "../../app/routes/viewRouteHelpers";
 
 export function useHistorialController() {
@@ -23,18 +23,18 @@ export function useHistorialController() {
     onSubmitGlobalSearch,
   } = useAppShell();
   const viewStateScope = useViewStateScope();
-  const resolvedInitialActiveTab = viewStateScope?.initialActiveTab ?? "posts";
-  const resolvedInitialSelectedPostId = viewStateScope?.initialSelectedPostId ?? null;
+  const resolvedInitialActiveTab = viewStateScope?.initialActiveTab ?? "news";
+  const resolvedInitialSelectedNewsId = viewStateScope?.initialSelectedNewsId ?? null;
   const resolvedInitialScrollTop = viewStateScope?.initialScrollTop ?? 0;
   const resolvedRememberState = viewStateScope?.onRememberState;
   const routeIdentity = viewStateScope?.routeKey ?? "history";
 
   const [activeTab, setActiveTab] = useState(resolvedInitialActiveTab);
-  const [selectedPostId, setSelectedPostId] = useState(resolvedInitialSelectedPostId);
+  const [selectedNewsId, setSelectedNewsId] = useState(resolvedInitialSelectedNewsId);
   const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
 
   const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = useFeedInteraction();
-  const limitedHistoryPosts = useMemo(() => HISTORY_POSTS.slice(0, LIMITS.historyMaxPosts), []);
+  const limitedHistoryNews = useMemo(() => HISTORY_NEWS.slice(0, LIMITS.historyMaxNews), []);
   const limitedHistoryPeople = useMemo(
     () => HISTORY_PEOPLE.slice(0, LIMITS.historyMaxPeople),
     []
@@ -47,11 +47,11 @@ export function useHistorialController() {
   const { latestScrollTopRef, rememberState: rememberSnapshotHook, didRememberRef } = useScrollRestore({
     scrollContainerRef,
     initialScrollTop: resolvedInitialScrollTop,
-    isDetailOpen: !!selectedPostId,
+    isDetailOpen: !!selectedNewsId,
   });
 
   const hydratedRouteRef = useRef(null);
-  const didHydrateSelectedPostRef = useRef(false);
+  const didHydrateSelectedNewsRef = useRef(false);
   const snapshotSignatureRef = useRef(null);
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
 
@@ -60,7 +60,7 @@ export function useHistorialController() {
       return;
     }
 
-    const normalizedInitialTab = resolvedInitialActiveTab ?? "posts";
+    const normalizedInitialTab = resolvedInitialActiveTab ?? "news";
     setActiveTab((previousTab) =>
       previousTab === normalizedInitialTab ? previousTab : normalizedInitialTab
     );
@@ -68,21 +68,21 @@ export function useHistorialController() {
   }, [resolvedInitialActiveTab, routeIdentity]);
 
   useEffect(() => {
-    if (didHydrateSelectedPostRef.current) {
+    if (didHydrateSelectedNewsRef.current) {
       return;
     }
 
-    if (resolvedInitialSelectedPostId == null) {
+    if (resolvedInitialSelectedNewsId == null) {
       return;
     }
 
-    setSelectedPostId((current) => (current == null ? resolvedInitialSelectedPostId : current));
-    didHydrateSelectedPostRef.current = true;
-  }, [resolvedInitialSelectedPostId]);
+    setSelectedNewsId((current) => (current == null ? resolvedInitialSelectedNewsId : current));
+    didHydrateSelectedNewsRef.current = true;
+  }, [resolvedInitialSelectedNewsId]);
 
   const buildHistorySnapshotPayload = useCallback(
-    () => ({ activeTab, selectedPostId }),
-    [activeTab, selectedPostId]
+    () => ({ activeTab, selectedNewsId }),
+    [activeTab, selectedNewsId]
   );
 
   const { remember: buildHistorySnapshot } = useRememberState({
@@ -109,24 +109,24 @@ export function useHistorialController() {
 
     snapshotSignatureRef.current = signature;
     resolvedRememberState(snapshot);
-  }, [buildHistorySnapshotPayload, latestScrollTopRef, resolvedRememberState, selectedPostId]);
+  }, [buildHistorySnapshotPayload, latestScrollTopRef, resolvedRememberState, selectedNewsId]);
 
   usePersistOnUnmount({
     didRememberRef,
     persist: buildHistorySnapshot,
   });
 
-  const postsById = useMemo(() => {
+  const newsById = useMemo(() => {
     const map = new Map();
-    limitedHistoryPosts.forEach((post) => {
-      map.set(post.id, post);
+    limitedHistoryNews.forEach((news) => {
+      map.set(news.id, news);
     });
     return map;
-  }, [limitedHistoryPosts]);
+  }, [limitedHistoryNews]);
 
-  const activePosts = useMemo(
-    () => (activeTab === "posts" ? limitedHistoryPosts : []),
-    [activeTab, limitedHistoryPosts]
+  const activeNews = useMemo(
+    () => (activeTab === "news" ? limitedHistoryNews : []),
+    [activeTab, limitedHistoryNews]
   );
   const activePeople = useMemo(
     () => (activeTab === "personas" ? limitedHistoryPeople : []),
@@ -139,7 +139,7 @@ export function useHistorialController() {
     }
 
     setActiveTab(tabId);
-    setSelectedPostId(null);
+    setSelectedNewsId(null);
     navigate(buildHistorialTabPath(tabId));
 
     const node = scrollContainerRef.current;
@@ -221,49 +221,49 @@ export function useHistorialController() {
     });
   };
 
-  const selectedPost = useMemo(() => {
-    if (!selectedPostId) {
+  const selectedNews = useMemo(() => {
+    if (!selectedNewsId) {
       return null;
     }
 
-    return postsById.get(selectedPostId) ?? null;
-  }, [postsById, selectedPostId]);
+    return newsById.get(selectedNewsId) ?? null;
+  }, [newsById, selectedNewsId]);
 
-  const handleSelectPost = useCallback((post, options = {}) => {
-    if (!post) {
+  const handleSelectNews = useCallback((news, options = {}) => {
+    if (!news) {
       return;
     }
 
-    setSelectedPostId(post.id);
-    openFeedDetail?.({ entityType: "news", entity: post, options });
+    setSelectedNewsId(news.id);
+    openFeedDetail?.({ entityType: "news", entity: news, options });
     setDetailConversationMode("comentarios");
   }, [openFeedDetail]);
 
   useEffect(() => {
     return registerInteractionHandlers({
-      openPostDetail: (post, options = {}) => {
-        if (!post?.id) return;
-        handleSelectPost(post, options);
+      openNewsDetail: (news, options = {}) => {
+        if (!news?.id) return;
+        handleSelectNews(news, options);
       },
     });
-  }, [handleSelectPost, registerInteractionHandlers]);
+  }, [handleSelectNews, registerInteractionHandlers]);
 
-  const handleOpenDiscussionShortcut = (post) => {
-    if (!post) {
+  const handleOpenDiscussionShortcut = (news) => {
+    if (!news) {
       return;
     }
 
-    setSelectedPostId(post.id);
+    setSelectedNewsId(news.id);
     openFeedDetail?.({
       entityType: "news",
-      entity: post,
+      entity: news,
       options: { conversationMode: "discursion" },
     });
     setDetailConversationMode("discursion");
   };
 
-  const handleEditPost = (post) => {
-    if (!post) {
+  const handleEditNews = (news) => {
+    if (!news) {
       return;
     }
 
@@ -277,12 +277,12 @@ export function useHistorialController() {
       originView: "history",
       originSection: "Historial",
       stateSnapshot: snapshot,
-      presetPost: post,
+      presetNews: news,
     });
   };
 
-  const handleClosePostDetail = () => {
-    setSelectedPostId(null);
+  const handleCloseNewsDetail = () => {
+    setSelectedNewsId(null);
     closeFeedDetail?.();
     setDetailConversationMode("comentarios");
   };
@@ -290,22 +290,22 @@ export function useHistorialController() {
   return {
     activeTab,
     activePeople,
-    activePosts,
+    activeNews,
     asideRef,
     contentRegionRef,
     detailConversationMode,
     didRememberRef,
     handleAddNews,
     handleAsideSearchSubmit,
-    handleClosePostDetail,
-    handleEditPost,
+    handleCloseNewsDetail,
+    handleEditNews,
     handleLogout,
     handleNavigate,
     handleOpenDiscussionShortcut,
     handleOpenProfile,
     handleTabChange,
     scrollContainerRef,
-    selectedPost,
+    selectedNews,
     topExploreTrends,
   };
 }

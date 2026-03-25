@@ -1,5 +1,5 @@
 import http from "../../../shared/api/http";
-import { buildMockPosts } from "../../../shared/repositories/post/selectors";
+import { buildMockNews } from "../../../shared/repositories/news/selectors";
 import { CURRENT_USER } from "./home.data";
 
 function simulateLatency(result, delay = 400) {
@@ -12,9 +12,9 @@ export async function fetchStatus() {
   return http.get("/status");
 }
 
-export async function listPosts() {
+export async function listNews() {
   try {
-    const data = await http.get("/posts");
+    const data = await http.get("/news");
     if (!Array.isArray(data)) {
       throw new Error("La respuesta de la API no es válida");
     }
@@ -22,16 +22,16 @@ export async function listPosts() {
     return data;
   } catch (error) {
     if (process.env.NODE_ENV !== "production") {
-      console.warn("Falling back to mock posts list", error);
+      console.warn("Falling back to mock news list", error);
     }
 
-    return simulateLatency(buildMockPosts());
+    return simulateLatency(buildMockNews());
   }
 }
 
-export async function createPost(payload) {
+export async function createNews(payload) {
   try {
-    const data = await http.post("/posts", payload);
+    const data = await http.post("/news", payload);
     if (!data) {
       throw new Error("La respuesta de la API no es válida");
     }
@@ -39,12 +39,12 @@ export async function createPost(payload) {
     return data;
   } catch (error) {
     if (process.env.NODE_ENV !== "production") {
-      console.warn("Using mock createPost implementation", error);
+      console.warn("Using mock createNews implementation", error);
     }
 
     const createdAt = new Date().toISOString();
-    const mockPost = {
-      id: `mock-post-${Date.now()}`,
+    const mockNews = {
+      id: `mock-news-${Date.now()}`,
       displayName: CURRENT_USER.displayName,
       handle: CURRENT_USER.handle,
       initials: CURRENT_USER.initials,
@@ -67,7 +67,7 @@ export async function createPost(payload) {
       },
       pages: Array.isArray(payload?.pages)
         ? payload.pages.map((page, index) => ({
-            id: page.id ?? `mock-post-${Date.now()}-page-${index}`,
+            id: page.id ?? `mock-news-${Date.now()}-page-${index}`,
             displayName: CURRENT_USER.displayName,
             handle: CURRENT_USER.handle,
             initials: CURRENT_USER.initials,
@@ -92,13 +92,13 @@ export async function createPost(payload) {
         : [],
     };
 
-    return simulateLatency(mockPost);
+    return simulateLatency(mockNews);
   }
 }
 
-export async function createPostComment(postId, payload) {
+export async function createNewsComment(newsId, payload) {
   try {
-    const data = await http.post(`/posts/${postId}/comments`, payload);
+    const data = await http.post(`/news/${newsId}/comments`, payload);
     if (!data) {
       throw new Error("La respuesta de la API no es válida");
     }
@@ -106,7 +106,7 @@ export async function createPostComment(postId, payload) {
     return data;
   } catch (error) {
     if (process.env.NODE_ENV !== "production") {
-      console.warn("Using mock createPostComment implementation", error);
+      console.warn("Using mock createNewsComment implementation", error);
     }
 
     const createdAt = new Date().toISOString();

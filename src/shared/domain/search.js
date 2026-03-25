@@ -48,7 +48,7 @@ export const SEARCH_PEOPLE_RESULTS_DATASET = [
 ];
 
 
-export const SEARCH_POST_RESULTS_DATASET = [
+export const SEARCH_NEWS_RESULTS_DATASET = [
   {
     id: "noticia-movilidad-1",
     displayName: "Alba Novoa",

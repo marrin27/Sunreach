@@ -1,7 +1,7 @@
 // Capa de acceso a dominio para notificaciones.
-import { buildMockPosts } from "./post/selectors";
+import { buildMockNews } from "./news/selectors";
 import {
-  NOTIFICATION_POSTS_SEED_DATE,
+  NOTIFICATION_NEWS_SEED_DATE,
   NOTIFICATION_SOURCE_HANDLES,
   NOTIFICATION_TABS,
   NOTIFICATION_TEMPLATES,
@@ -10,20 +10,20 @@ import { hydrateProfileCollection } from "./utils/hydration";
 import { normalizeNotificationShape } from "./utils/normalizers";
 import { getProfileByHandle, hydrateProfileEntry } from "./profile/selectors";
 
-function findPost(posts, postId) {
-  if (!postId) {
+function findNews(news, newsId) {
+  if (!newsId) {
     return null;
   }
 
-  return posts.find((post) => String(post.id) === String(postId)) ?? null;
+  return news.find((news) => String(news.id) === String(newsId)) ?? null;
 }
 
-function findComment(post, commentId) {
-  if (!post || !commentId) {
+function findComment(news, commentId) {
+  if (!news || !commentId) {
     return null;
   }
 
-  return (post.comments ?? []).find((comment) => comment.id === commentId) ?? null;
+  return (news.comments ?? []).find((comment) => comment.id === commentId) ?? null;
 }
 
 function findReply(comment, replyId) {
@@ -34,11 +34,11 @@ function findReply(comment, replyId) {
   return (comment.replies ?? []).find((reply) => reply.id === replyId) ?? null;
 }
 
-function resolveNotificationPayload(template, posts) {
-  const sourcePost = findPost(posts, template.source?.postId);
+function resolveNotificationPayload(template, news) {
+  const sourceNews = findNews(news, template.source?.newsId);
 
   if (template.source?.kind === "reply") {
-    const sourceComment = findComment(sourcePost, template.source.commentId);
+    const sourceComment = findComment(sourceNews, template.source.commentId);
     const sourceReply = findReply(sourceComment, template.source.replyId);
 
     return {
@@ -48,7 +48,7 @@ function resolveNotificationPayload(template, posts) {
       postedAt: sourceReply?.postedAt,
       eventText: template.eventText,
       contentText: sourceReply?.text,
-      targetPostId: sourcePost?.id,
+      targetNewsId: sourceNews?.id,
       targetCommentId: sourceComment?.id,
     };
   }
@@ -58,21 +58,21 @@ function resolveNotificationPayload(template, posts) {
       id: template.id,
       type: template.type,
       ...template.actor,
-      postedAt: sourcePost?.postedAt,
+      postedAt: sourceNews?.postedAt,
       eventText: template.eventText,
-      contentText: sourcePost?.text,
-      targetPostId: null,
+      contentText: sourceNews?.text,
+      targetNewsId: null,
     };
   }
 
   return {
     id: template.id,
     type: template.type,
-    handle: sourcePost?.handle,
-    postedAt: sourcePost?.postedAt,
+    handle: sourceNews?.handle,
+    postedAt: sourceNews?.postedAt,
     eventText: template.eventText,
-    contentText: sourcePost?.text,
-    targetPostId: sourcePost?.id,
+    contentText: sourceNews?.text,
+    targetNewsId: sourceNews?.id,
   };
 }
 
@@ -89,28 +89,28 @@ function isNotificationValid(notification) {
   }
 
   if (notification.type === "respuestas") {
-    return Boolean(notification.targetPostId && notification.targetCommentId);
+    return Boolean(notification.targetNewsId && notification.targetCommentId);
   }
 
   if (notification.type === "foros") {
     return true;
   }
 
-  return Boolean(notification.targetPostId);
+  return Boolean(notification.targetNewsId);
 }
 
 export function getNotificationTabs() {
   return NOTIFICATION_TABS;
 }
 
-export function getNotificationPosts() {
-  return buildMockPosts(NOTIFICATION_POSTS_SEED_DATE);
+export function getNotificationNews() {
+  return buildMockNews(NOTIFICATION_NEWS_SEED_DATE);
 }
 
 export function getNotificationItems() {
-  const posts = getNotificationPosts();
+  const news = getNotificationNews();
 
-  return NOTIFICATION_TEMPLATES.map((template) => resolveNotificationPayload(template, posts))
+  return NOTIFICATION_TEMPLATES.map((template) => resolveNotificationPayload(template, news))
     .filter(isNotificationValid)
     .map(hydrateNotification);
 }
@@ -139,6 +139,6 @@ export function findNotificationById(id) {
 }
 
 export const NOTIFICATION_ITEMS = getNotificationItems();
-export const NOTIFICATION_POSTS = getNotificationPosts();
+export const NOTIFICATION_NEWS = getNotificationNews();
 export const NOTIFICATION_SOURCES = getNotificationSources();
 export { NOTIFICATION_TABS };

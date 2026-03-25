@@ -50,7 +50,7 @@ Se ve en:
 
 **Problema:** Existen reglas estrictas de modelo (sin `time`, sin duplicar perfiles fuera del dataset), pero en datos canónicos aún aparecen campos legacy (`time`).
 
-**Mejora:** Añadir validación de schema en tests o en capa de repositorio (Zod/Yup/validators propios) para `profiles`, `posts`, `comments`, `lists`, etc.
+**Mejora:** Añadir validación de schema en tests o en capa de repositorio (Zod/Yup/validators propios) para `profiles`, `news`, `comments`, `lists`, etc.
 
 **Beneficio:** La “fuente de verdad” deja de ser sólo documental y pasa a ser técnica/enforced.
 
@@ -62,7 +62,7 @@ Se ve en:
 
 **Mejora:** Política simple:
 
-- Si el dato representa entidad global (perfil/post/lista/notificación): `shared/domain` + acceso por `shared/repositories`.
+- Si el dato representa entidad global (perfil/news/lista/notificación): `shared/domain` + acceso por `shared/repositories`.
 - `feature-data` sólo para configuración visual/UX local no canónica.
 
 **Beneficio:** Menos drift entre pantallas y mejor coherencia de identidad.
@@ -71,9 +71,9 @@ Se ve en:
 
 ## 5) Reducir duplicación de contextos “wrapper”
 
-**Problema:** `PostProfileContext`, `OpinionProfileContext` y `ForumProfileContext` repiten prácticamente el mismo patrón sobre `createCascadingActionContext`.
+**Problema:** `NewsProfileContext`, `OpinionProfileContext` y `ForumProfileContext` repiten prácticamente el mismo patrón sobre `createCascadingActionContext`.
 
-**Mejora:** Factory central declarativa (`createProfileOpenContext("post")`, etc.) o consolidar en un solo contexto semántico con scope.
+**Mejora:** Factory central declarativa (`createProfileOpenContext("news")`, etc.) o consolidar en un solo contexto semántico con scope.
 
 **Beneficio:** Menos boilerplate y menos puntos de divergencia.
 
@@ -97,7 +97,7 @@ Se ve en:
 
 **Problema:** Hay ficheros muy cargados (datasets/controladores), lo que penaliza mantenibilidad.
 
-**Mejora:** Particionar por subdominio (p.ej. `profiles/core`, `profiles/timeline`, `profiles/recommendations`; idem posts/comments/media) y exponer índice único.
+**Mejora:** Particionar por subdominio (p.ej. `profiles/core`, `profiles/timeline`, `profiles/recommendations`; idem news/comments/media) y exponer índice único.
 
 **Beneficio:** Cambios más aislados, reviews más pequeños, menos riesgo de regresión.
 

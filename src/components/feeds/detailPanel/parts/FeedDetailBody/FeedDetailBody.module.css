@@ -1,4 +1,4 @@
-.postDetailContent { 
+.newsDetailContent { 
     display: flex; 
     flex-direction: 
     column; 
@@ -6,14 +6,14 @@
     min-height: 0; 
 }
 
-.postDetailScroll { 
+.newsDetailScroll { 
     flex: 1; 
     padding-bottom: 40px; 
     overflow-y: visible; 
     min-height: 0; 
 }
 
-.postDetailCompact .postDetailScroll { 
+.newsDetailCompact .newsDetailScroll { 
     overflow-y: auto; 
     padding-bottom: 20px; 
     overflow-anchor: none; 
@@ -21,7 +21,7 @@
     -webkit-overflow-scrolling: touch; 
 }
 
-.postDetailComments { 
+.newsDetailComments { 
     padding: 12px 24px 20px; 
     margin-top: 8px; 
 }
@@ -37,7 +37,7 @@
     font-weight: 600; 
 }
 
-.postDetailCompact .postDetailComments { 
+.newsDetailCompact .newsDetailComments { 
     padding: 10px 16px 16px; 
     margin-top: 4px; 
 }

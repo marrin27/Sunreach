@@ -1,7 +1,7 @@
 /* ========================================
-   Post actions
+   News actions
    ======================================== */
-.postActionsRow {
+.newsActionsRow {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -12,18 +12,18 @@
   container-type: inline-size;
 }
 
-.postActionsRowVertical {
+.newsActionsRowVertical {
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 12px;
 }
 
-.postActionsRowCompact {
+.newsActionsRowCompact {
   gap: 10px;
 }
 
-.postActions {
+.newsActions {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(94px, 1fr));
   gap: 10px;
@@ -35,14 +35,14 @@
 }
 
 /* =============================
-   Compact mode (mini post-detail panels)
+   Compact mode (mini news-detail panels)
    =============================
 
    En una columna estrecha (~400px) el grid de "pills" queda feo (se parte en 2-3 filas).
    Aquí lo convertimos en una barra compacta tipo Twitter: una sola fila, icono + contador.
 */
 
-.postActionsVertical {
+.newsActionsVertical {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -50,12 +50,12 @@
   width: auto;
 }
 
-.postActionsCompact {
+.newsActionsCompact {
   grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
   gap: 8px;
 }
 
-.postActionButton {
+.newsActionButton {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -71,35 +71,35 @@
   transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.postActionButtonCompact {
+.newsActionButtonCompact {
   padding: 6px 10px;
   font-size: 0.85rem;
 }
 
-.postActionButton:hover,
-.postActionButton:focus-visible {
+.newsActionButton:hover,
+.newsActionButton:focus-visible {
   color: #2563eb;
   background-color: rgba(37, 99, 235, 0.12);
 }
 
-.postActionButton:focus-visible {
+.newsActionButton:focus-visible {
   outline: none;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
 }
 
-.postActionButtonActive {
+.newsActionButtonActive {
   color: #2563eb;
 }
 
-.postActionIcon {
+.newsActionIcon {
   font-size: 1rem;
 }
 
-.postActionButtonActive .postActionCount {
+.newsActionButtonActive .newsActionCount {
   color: currentColor;
 }
 
-.postActionCount {
+.newsActionCount {
   font-variant-numeric: tabular-nums;
 }
 
@@ -216,14 +216,14 @@
    ======================================== */
 
 @container (max-width: 440px) {
-  .postActionsRow {
+  .newsActionsRow {
     gap: 10px;
     flex-wrap: nowrap;
     align-items: center;
   }
 
   /* En columna estrecha queremos una barra real (una fila), no un grid de “píldoras”. */
-  .postActions {
+  .newsActions {
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
@@ -234,18 +234,18 @@
     scrollbar-width: none;
   }
 
-  .postActions::-webkit-scrollbar {
+  .newsActions::-webkit-scrollbar {
     display: none;
   }
 
-  .postActionButton {
+  .newsActionButton {
     padding: 6px 8px;
     gap: 6px;
     font-size: 0.88rem;
     white-space: nowrap;
   }
 
-  .postActionIcon {
+  .newsActionIcon {
     font-size: 0.95rem;
   }
 

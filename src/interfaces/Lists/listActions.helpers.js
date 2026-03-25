@@ -17,7 +17,7 @@ export function buildListMetaLabel(list) {
     ? list?.createdBy?.displayName || "Tú"
     : list?.createdBy?.displayName || "Autor desconocido";
   const visibilityLabel = list?.visibility === "public" ? "Pública" : "Privada";
-  const postCountLabel = `${list?.posts?.length ?? 0} noticias`;
+  const newsCountLabel = `${list?.news?.length ?? 0} noticias`;
 
-  return [creatorLabel, visibilityLabel, postCountLabel].join(" · ");
+  return [creatorLabel, visibilityLabel, newsCountLabel].join(" · ");
 }

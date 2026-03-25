@@ -8,7 +8,7 @@ export default function ForumsHomeTab({
   activeForumFeedId,
   feedForumItems,
   handleSelectTab,
-  homeFeedPosts,
+  homeFeedNews,
   setActiveForumFeedId,
 }) {
   return (
@@ -41,8 +41,8 @@ export default function ForumsHomeTab({
       ) : null}
 
       <FeedItemList
-        type={FEED_ITEM_TYPE.post}
-        items={homeFeedPosts}
+        type={FEED_ITEM_TYPE.news}
+        items={homeFeedNews}
         isLoading={false}
         error={null}
         emptyMessage="Aún no hay noticias en tus foros."

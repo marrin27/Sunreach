@@ -36,12 +36,12 @@
   padding-bottom: 20px;
 }
 
-.postDetailMode {
+.newsDetailMode {
   padding: 0;
   overflow-y: hidden;
 }
 
-.postDetailPanel {
+.newsDetailPanel {
   border-left: 1px solid var(--border-color);
   border-right: 1px solid var(--border-color);
   border-radius: 0;

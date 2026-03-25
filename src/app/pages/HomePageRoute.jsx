@@ -11,9 +11,8 @@ export default function HomePageRoute() {
       pageKey="home"
       scope={{
         routeKey: "home",
-        initialSelectedPostId: null,
-        initialSelectedOpinionId: null,
         initialSelectedNewsId: null,
+        initialSelectedOpinionId: null,
       }}
     />
   );

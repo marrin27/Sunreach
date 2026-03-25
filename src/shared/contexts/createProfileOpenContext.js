@@ -2,7 +2,7 @@ import { createCascadingActionContext } from "./createCascadingActionContext";
 
 /**
  * Factory declarativa para contextos de apertura de perfil.
- * Mantiene una API consistente en distintos scopes (post, opinion, forum, etc.).
+ * Mantiene una API consistente en distintos scopes (news, opinion, forum, etc.).
  */
 export function createProfileOpenContext() {
   const {

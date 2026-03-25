@@ -2,12 +2,12 @@ import { useMemo } from "react";
 
 import styles from "./OpinionDetailPanel.module.css";
 import FeedDetailPanel from "../../detailPanel/FeedDetailPanel";
-import { PostProfileProvider } from "../../../../shared/contexts/PostProfileContext";
+import { NewsProfileProvider } from "../../../../shared/contexts/NewsProfileContext";
 import { useOpinionProfileAction } from "../../../../shared/contexts/OpinionProfileContext";
 import { buildInitials } from "./feature-data";
 import buildOpinionDetailConfig from "../opinion.config";
 import { useOpinionDetailState } from "../hooks/useOpinionDetailState";
-import { buildOpinionAfterPost, buildPollOptionToggler } from "../parts/buildOpinionAfterPost";
+import { buildOpinionAfterNews, buildPollOptionToggler } from "../parts/buildOpinionAfterNews";
 
 export default function OpinionDetailPanel({
   opinion,
@@ -15,7 +15,7 @@ export default function OpinionDetailPanel({
   onOpenProfile,
   visibilityRootRef,
   hideHeader = false,
-  useMiniPostHeader = false,
+  useMiniNewsHeader = false,
   variant = "default",
   contentComponentProps = {},
   onMediaSelect,
@@ -133,7 +133,7 @@ export default function OpinionDetailPanel({
           <div className={styles.commentComposerStanceRow}>
             <select
               className={styles.commentComposerStanceSelect}
-              aria-label="Seleccionar postura"
+              aria-label="Seleccionar newsura"
               value={
                 isOtherStanceSelected
                   ? otherStanceOption.id
@@ -165,7 +165,7 @@ export default function OpinionDetailPanel({
                     type="button"
                     className={styles.commentComposerStanceOtherClear}
                     onClick={() => setStanceDraft("")}
-                    aria-label="Borrar postura"
+                    aria-label="Borrar newsura"
                   >
                     <i className="fa-solid fa-xmark" aria-hidden="true"></i>
                   </button>
@@ -178,7 +178,7 @@ export default function OpinionDetailPanel({
     </div>
   );
 
-  const mappedPost = {
+  const mappedNews = {
     ...(opinion ?? {}),
     id: opinion.id,
     displayName: displayName ?? "",
@@ -253,7 +253,7 @@ export default function OpinionDetailPanel({
     pollOptions,
   });
 
-  const renderAfterPost = buildOpinionAfterPost({
+  const renderAfterNews = buildOpinionAfterNews({
     isPoll,
     styles,
     pollOptions,
@@ -285,7 +285,7 @@ export default function OpinionDetailPanel({
       stanceValue: isOtherStanceSelected ? otherStanceOption.id : composerPositionId,
       onStanceChange: handleStanceSelectChange,
     },
-    renderAfterPost,
+    renderAfterNews,
     contentComponentProps: {
       ...contentComponentProps,
       mediaViewerProps: {
@@ -296,19 +296,19 @@ export default function OpinionDetailPanel({
   });
 
   return (
-    <PostProfileProvider onOpenProfile={resolvedOpenProfile}>
+    <NewsProfileProvider onOpenProfile={resolvedOpenProfile}>
       <FeedDetailPanel
       className={panelClassName}
       onBack={onBack}
-      item={mappedPost}
+      item={mappedNews}
       config={detailConfig}
       visibilityRootRef={visibilityRootRef}
       hideHeader={hideHeader}
-      useMiniPostHeader={useMiniPostHeader}
+      useMiniNewsHeader={useMiniNewsHeader}
       variant={variant}
       onMediaSelect={onMediaSelect}
       activeMediaState={activeMediaState}
       />
-    </PostProfileProvider>
+    </NewsProfileProvider>
   );
 }
