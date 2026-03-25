@@ -165,7 +165,7 @@
 }
 
 .profileHandle {
-  composes: compactHandle from "../../../../components/feeds/styles/NewsOpinionHeaderBody.module.css";
+  composes: compactHandle from "../../../../shared/styles/NewsOpinionHeaderBody.module.css";
   color: var(--muted-text, #657786);
   font-size: 0.96rem;
 }

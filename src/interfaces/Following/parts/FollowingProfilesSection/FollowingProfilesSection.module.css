@@ -104,7 +104,7 @@
 }
 
 .profileName {
-  composes: compactDisplayName from "../../../../components/feeds/styles/NewsOpinionHeaderBody.module.css";
+  composes: compactDisplayName from "../../../../shared/styles/NewsOpinionHeaderBody.module.css";
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--secondary-color);
@@ -116,7 +116,7 @@
 }
 
 .profileHandle {
-  composes: compactHandle from "../../../../components/feeds/styles/NewsOpinionHeaderBody.module.css";
+  composes: compactHandle from "../../../../shared/styles/NewsOpinionHeaderBody.module.css";
   font-size: 0.9rem;
   color: var(--muted-text);
 }
