@@ -34,11 +34,11 @@
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: inherit;
   font-size: 1.1rem;
   font-weight: 500;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color var(--transition-base), color var(--transition-base);
   width: 100%;
   border: none;
   background: none;
@@ -67,8 +67,8 @@
   right: -2px;
   width: 8px;
   height: 8px;
-  border-radius: 999px;
-  background: #2563eb;
+  border-radius: var(--radius-pill);
+  background: var(--color-brand-primary);
   box-shadow: 0 0 0 2px #ffffff;
 }
 
@@ -79,8 +79,8 @@
   min-width: 18px;
   height: 18px;
   padding: 0 4px;
-  border-radius: 999px;
-  background: #2563eb;
+  border-radius: var(--radius-pill);
+  background: var(--color-brand-primary);
   color: #ffffff;
   font-size: 0.65rem;
   font-weight: 700;
@@ -110,7 +110,7 @@
 }
 
 .navItem:focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid var(--color-brand-primary);
   outline-offset: 2px;
 }
 
@@ -121,13 +121,13 @@
   gap: 10px;
   padding: 12px 0;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 1.1rem;
   font-weight: 600;
   cursor: pointer;
-  background: var(--button-primary-gradient, #2563eb);
+  background: var(--button-primary-gradient, var(--color-brand-primary));
   color: var(--button-primary-text-color, #ffffff);
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color var(--transition-base), color var(--transition-base);
 }
 
 .newsButton i {
@@ -136,7 +136,7 @@
 
 .newsButton:hover,
 .newsButton:focus-visible {
-  background-color: #1d4ed8;
+  background-color: var(--color-brand-primary-strong);
   outline: none;
 }
 
@@ -184,7 +184,7 @@
     width: 64px;
     height: 64px;
     padding: 0;
-    border-radius: 50%;
+    border-radius: var(--radius-round);
     gap: 0;
   }
 

@@ -7,7 +7,7 @@
   flex-direction: column;
   gap: 12px;
   padding: 16px;
-  border: 1px solid var(--border-color);
+  border: var(--border-default);
   border-radius: 16px;
   background-color: #ffffff;
 }
@@ -25,7 +25,7 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .secondaryActionButton {
@@ -34,7 +34,7 @@
   background: transparent;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   color: var(--primary-color);
   cursor: pointer;
   padding: 8px 4px;

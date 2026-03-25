@@ -9,16 +9,16 @@
   height: var(--news-detail-notice-height);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   padding: 0 24px;
-  background: var(--button-primary-gradient, #2563eb);
+  background: var(--button-primary-gradient, var(--color-brand-primary));
   color: #fff;
   font-size: 1rem;
   font-weight: 600;
   opacity: var(--p);
   transform: translateY(var(--dockY));
   clip-path: inset(calc((1 - var(--p)) * 100%) 0 0 0);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity var(--transition-base), transform var(--transition-base);
   pointer-events: none;
 }
 .threadNoticeBar[data-interactive="true"] { 

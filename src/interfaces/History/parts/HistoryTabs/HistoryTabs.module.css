@@ -24,7 +24,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   padding: 12px 8px 10px;
   border: none;
   background: none;
@@ -36,7 +36,7 @@
   flex: 1 1 0;
   min-width: 0;
   white-space: nowrap;
-  transition: color 0.2s ease;
+  transition: color var(--transition-base);
 }
 
 .historyTabButton::after {
@@ -60,26 +60,26 @@
 
 .historyTabButton:hover:not(.historyTabButtonActive)::after {
   transform: scaleX(1);
-  background-color: rgba(37, 99, 235, 0.15);
+  background-color: rgba(var(--color-brand-primary-rgb), 0.15);
 }
 
 .historyTabButton:focus-visible {
-  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline: 2px solid rgba(var(--color-brand-primary-rgb), 0.35);
   outline-offset: 3px;
 }
 
 .historyTabButton:focus-visible:not(.historyTabButtonActive)::after {
   transform: scaleX(1);
-  background-color: rgba(37, 99, 235, 0.2);
+  background-color: rgba(var(--color-brand-primary-rgb), 0.2);
 }
 
 .historyTabButtonActive {
-  color: #2563eb;
+  color: var(--color-brand-primary);
   font-weight: 700;
 }
 
 .historyTabButtonActive::after {
   transform: scaleX(1);
-  background: linear-gradient(90deg, #2563eb, #2563eb);
-  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
+  background: linear-gradient(90deg, var(--color-brand-primary), var(--color-brand-primary));
+  box-shadow: 0 6px 14px rgba(var(--color-brand-primary-rgb), 0.3);
 }

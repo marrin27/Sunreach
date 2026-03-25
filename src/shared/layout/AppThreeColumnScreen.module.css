@@ -4,14 +4,14 @@
   min-height: 100vh;
   color: var(--color-text-primary);
   font-family: var(--font-family-base);
-  background-color: var(--color-surface-muted);
+  background-color: var(--background-muted);
   --page-padding-y: 0px;
-  padding-inline: 8px;
+  padding-inline: var(--layout-page-padding-inline);
 }
 
 .layout {
-  --sidebar-width: 264px;
-  --layout-gap: 16px;
+  --sidebar-width: var(--layout-sidebar-width);
+  --layout-gap: var(--layout-main-gap);
   --layout-offset: 0px;
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
@@ -48,12 +48,12 @@
 }
 
 .contentRegion::-webkit-scrollbar-thumb {
-  background-color: rgba(15, 23, 42, 0.18);
-  border-radius: 999px;
+  background-color: var(--scrollbar-thumb);
+  border-radius: var(--radius-pill);
 }
 
 .contentRegion:hover::-webkit-scrollbar-thumb {
-  background-color: rgba(15, 23, 42, 0.28);
+  background-color: var(--scrollbar-thumb-hover);
 }
 
 .threeColumnLayout {
@@ -106,7 +106,7 @@
 @media (max-width: 1280px) {
   .layout {
     --sidebar-width: clamp(72px, 16vw, 96px);
-    --layout-gap: 16px;
+    --layout-gap: var(--layout-main-gap);
     width: 100%;
   }
 

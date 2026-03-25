@@ -57,7 +57,7 @@
   display: block;
   width: 52px;
   height: 52px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   object-fit: cover;
   box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
 }
@@ -68,11 +68,11 @@
   justify-content: center;
   width: 52px;
   height: 52px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   font-weight: 700;
   font-size: 1.05rem;
   color: #ffffff;
-  background-color: var(--avatar-color, #2563eb);
+  background-color: var(--avatar-color, var(--color-brand-primary));
   box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
   flex-shrink: 0;
 }
@@ -92,7 +92,7 @@
 }
 
 .profileIdentityButton:focus-visible {
-  outline: 3px solid rgba(37, 99, 235, 0.35);
+  outline: 3px solid rgba(var(--color-brand-primary-rgb), 0.35);
   outline-offset: 4px;
 }
 
@@ -104,7 +104,7 @@
 }
 
 .profileName {
-  composes: compactDisplayName from "../../../../components/feeds/styles/NewsOpinionHeaderBody.module.css";
+  composes: compactDisplayName from "../../../../shared/styles/NewsOpinionHeaderBody.module.css";
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--secondary-color);
@@ -116,8 +116,8 @@
 }
 
 .profileHandle {
-  composes: compactHandle from "../../../../components/feeds/styles/NewsOpinionHeaderBody.module.css";
-  font-size: 0.9rem;
+  composes: compactHandle from "../../../../shared/styles/NewsOpinionHeaderBody.module.css";
+  font-size: var(--font-size-sm);
   color: var(--muted-text);
 }
 
@@ -146,25 +146,25 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   border: 1px solid transparent;
   background-color: rgba(15, 23, 42, 0.08);
   color: var(--secondary-color);
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
 }
 
 .profileToggle[data-active="true"] {
   background-color: #ffffff;
-  color: #2563eb;
-  border: 1.5px solid #2563eb;
+  color: var(--color-brand-primary);
+  border: 1.5px solid var(--color-brand-primary);
   box-shadow: none;
 }
 
 .profileToggle:hover,
 .profileToggle:focus-visible {
   outline: none;
-  border-color: #2563eb;
+  border-color: var(--color-brand-primary);
   background-color: #ffffff;
 }
 
@@ -182,20 +182,20 @@
   justify-content: center;
   min-width: 156px;
   height: 44px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: none;
-  background-color: #2563eb;
+  background-color: var(--color-brand-primary);
   color: #ffffff;
   font-size: 0.98rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
 }
 
 .profileFollowButton[data-following="true"] {
   background-color: #ffffff;
-  color: #2563eb;
-  border: 1.5px solid #2563eb;
+  color: var(--color-brand-primary);
+  border: 1.5px solid var(--color-brand-primary);
   box-shadow: none;
 }
 
@@ -229,7 +229,7 @@
 
 .profileFollowButton:hover:not([data-following="true"]),
 .profileFollowButton:focus-visible:not([data-following="true"]) {
-  background-color: #1d4ed8;
+  background-color: var(--color-brand-primary-strong);
   outline: none;
 }
 
@@ -244,17 +244,17 @@
 
 @keyframes controlFlash {
   0% {
-    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45);
+    box-shadow: 0 0 0 0 rgba(var(--color-brand-primary-rgb), 0.45);
   }
 
   100% {
-    box-shadow: 0 0 0 18px rgba(37, 99, 235, 0);
+    box-shadow: 0 0 0 18px rgba(var(--color-brand-primary-rgb), 0);
   }
 }
 
 @keyframes rowFlash {
   0% {
-    background-color: rgba(37, 99, 235, 0.12);
+    background-color: rgba(var(--color-brand-primary-rgb), 0.12);
   }
 
   100% {

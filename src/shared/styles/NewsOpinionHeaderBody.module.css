@@ -1,9 +1,9 @@
-/* Canonical shared source for compact news/opinion header/body primitives. */
+/* Primitivas compartidas para cabeceras y body compactos en news/opinión/perfiles. */
 .compactHeader {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 0.9rem;
+  font-size: var(--font-size-sm);
 }
 
 .compactAvatar {
@@ -25,7 +25,7 @@
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-2);
   min-width: 0;
 }
 
@@ -33,41 +33,38 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-2);
   font-weight: 500;
-
-  /* Metadata secundaria: más pequeña y compacta para no competir con el body */
-  font-size: 0.88rem;
+  font-size: var(--font-size-meta);
   line-height: 1.25;
-  color: var(--muted-text, #657786);
+  color: var(--muted-text);
 }
-
 
 .compactBody {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .bodyText {
-  color: #0f172a;
-  line-height: 1.58;
+  color: var(--color-text-primary);
+  line-height: var(--line-height-relaxed);
 }
 
 .compactText {
   margin: 0;
-  color: #0f172a;
-  line-height: 1.5;
+  color: var(--color-text-primary);
+  line-height: var(--line-height-body);
   font-size: 0.95rem;
 }
 
 .compactDisplayName {
-  color: #0f172a;
+  color: var(--color-text-primary);
   font-weight: 700;
 }
 
 .compactHandle,
 .compactTime {
-  color: var(--muted-text, #657786);
+  color: var(--muted-text);
   font-weight: 500;
 }

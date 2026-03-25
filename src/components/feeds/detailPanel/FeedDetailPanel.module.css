@@ -39,7 +39,7 @@
 
 .activeMediaItem {
   border-radius: 16px;
-  box-shadow: 0 0 0 2px #2563eb;
+  box-shadow: 0 0 0 2px var(--color-brand-primary);
 }
 
 .newsPageActive {

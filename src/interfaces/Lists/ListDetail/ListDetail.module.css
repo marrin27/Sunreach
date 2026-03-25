@@ -66,7 +66,7 @@
 .listEntryMenuButton {
   width: 36px;
   height: 36px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background-color: rgba(15, 23, 42, 0.06);
   border: 1px solid transparent;
   cursor: pointer;
@@ -78,7 +78,7 @@
 .listEntryMenuButton:hover,
 .listEntryMenuButton:focus-visible {
   background-color: #ffffff;
-  border-color: #2563eb;
+  border-color: var(--color-brand-primary);
   outline: none;
 }
 
@@ -110,7 +110,7 @@
 }
 
 .contextMenuItem:hover {
-  background-color: rgba(37, 99, 235, 0.08);
+  background-color: rgba(var(--color-brand-primary-rgb), 0.08);
 }
 
 .contextMenuItemDanger {
@@ -188,8 +188,8 @@
   align-items: center;
   gap: 6px;
   font-size: 0.95rem;
-  color: #2563eb;
-  border-radius: 999px;
+  color: var(--color-brand-primary);
+  border-radius: var(--radius-pill);
 }
 
 .sortSelect {
@@ -199,13 +199,13 @@
   appearance: none;
   outline: none;
   min-width: 190px;
-  color: #2563eb; /* Igual que cuando está cerrado */
+  color: var(--color-brand-primary); /* Igual que cuando está cerrado */
 }
 
 /* Fuerza el estilo de las opciones del dropdown */
 .sortSelect option {
   background-color: #ffffff;      /* Misma estética clara */
-  color: #2563eb;                 /* Azul consistente */
+  color: var(--color-brand-primary);                 /* Azul consistente */
   font-weight: 700;               /* Igual que el seleccionado */
   font-size: 0.95rem;
   padding: 10px;                  /* Mejora la percepción visual */
@@ -218,7 +218,7 @@
 .sortIcon {
   display: inline-flex;
   align-items: center;
-  color: #2563eb;
+  color: var(--color-brand-primary);
 }
 
 .newsBody {

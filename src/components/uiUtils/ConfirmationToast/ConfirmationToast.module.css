@@ -23,7 +23,7 @@
   gap: 6px;
   width: 100%;
   padding: 10px 12px 10px 11px;
-  background: var(--button-primary-gradient, #2563eb);
+  background: var(--button-primary-gradient, var(--color-brand-primary));
   color: #ffffff;
   border-radius: 14px;
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
@@ -60,13 +60,13 @@
   font-weight: 600;
 
   background-color: #ffffff;
-  color: #2563eb;
+  color: var(--color-brand-primary);
 
   border: 1.5px solid #ffffff;  /* queda perfecto sobre fondo azul */
   border-radius: 10px;          /* rectangular con esquinas suavemente redondeadas */
 
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
 }
 
 .actionButton:hover,

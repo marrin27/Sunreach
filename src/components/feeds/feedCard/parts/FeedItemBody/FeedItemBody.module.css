@@ -5,7 +5,7 @@
 .communityNote {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
   padding: 10px 12px;
   border: 1px solid #dbeafe;
   border-radius: 12px;
@@ -15,8 +15,8 @@
 .communityNoteHeader {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: #1d4ed8;
+  gap: var(--space-2);
+  color: var(--color-brand-primary-strong);
   font-size: 0.82rem;
   font-weight: 700;
 }
@@ -31,7 +31,7 @@
 .communityNoteMediaList {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .communityNoteImage,
@@ -52,7 +52,7 @@
 }
 
 .communityNoteLinks a {
-  color: #1d4ed8;
+  color: var(--color-brand-primary-strong);
   text-decoration: none;
   font-size: 0.84rem;
 }
