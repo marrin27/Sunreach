@@ -1,6 +1,6 @@
-import { PROFILE_CORE_DATASET } from "./parts/core";
-import { PROFILE_TIMELINES } from "./parts/timeline";
-import { PROFILE_RECOMMENDATIONS } from "./parts/recommendations";
+import { PROFILE_CORE_DATASET } from "./core";
+import { PROFILE_TIMELINES } from "./timeline";
+import { PROFILE_RECOMMENDATIONS } from "./recommendations";
 
 export const PROFILE_DATASET = Object.fromEntries(
   Object.entries(PROFILE_CORE_DATASET).map(([handle, coreProfile]) => {

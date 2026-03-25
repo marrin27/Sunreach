@@ -1,6 +1,6 @@
-import { OPINIONS_CORE_DATASET } from "./parts/core";
-import { OPINION_LINKS_BY_ID } from "./parts/links";
-import { OPINION_MEDIA_BY_ID } from "./parts/media";
+import { OPINIONS_CORE_DATASET } from "./core";
+import { OPINION_LINKS_BY_ID } from "./links";
+import { OPINION_MEDIA_BY_ID } from "./media";
 
 export const DEFAULT_OPINION_POSITIONS = [
   {

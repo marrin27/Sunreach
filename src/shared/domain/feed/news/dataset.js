@@ -1,6 +1,6 @@
-import { NEWS_ATTACHMENTS_BY_ID } from "./parts/attachments";
-import { NEWS_COMMENTS_BY_ID } from "./parts/comments";
-import { NEWS_CORE_DATASET } from "./parts/core";
+import { NEWS_ATTACHMENTS_BY_ID } from "./attachments";
+import { NEWS_COMMENTS_BY_ID } from "./comments";
+import { NEWS_CORE_DATASET } from "./core";
 
 export const NEWS_REFERENCE_DATE = "2024-10-18T10:15:00.000Z";
 
