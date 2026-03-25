@@ -7,7 +7,7 @@ import {
   normalizeForumId,
   nowIso,
 } from "./helpers";
-import { MAX_FORUM_RULES } from "../../../interfaces/Foros/Foros.constants";
+import { MAX_FORUM_RULES } from "../../../interfaces/Forums/forums.constants";
 import {
   FOROS_BY_TAB,
   FOROS_INDEX,

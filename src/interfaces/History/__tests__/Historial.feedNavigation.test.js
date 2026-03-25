@@ -1,0 +1,14 @@
+import fs from "fs";
+import path from "path";
+
+describe("Historial feed navigation ownership", () => {
+  const logicPath = path.resolve(__dirname, "../historyController.js");
+
+  it("does not navigate directly to feed detail routes from local logic", () => {
+    const source = fs.readFileSync(logicPath, "utf8");
+
+    expect(source).not.toMatch(/navigate\(buildPostPath\(/);
+    expect(source).not.toMatch(/navigate\(buildOpinionPath\(/);
+    expect(source).not.toMatch(/navigate\(buildNewsPath\(/);
+  });
+});

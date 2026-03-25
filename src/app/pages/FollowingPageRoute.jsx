@@ -1,7 +1,7 @@
 /**
  * @file Ruta de aplicación para FollowingPage.
  */
-import SiguiendoPage from "../../interfaces/Siguiendo";
+import SiguiendoPage from "../../interfaces/Following";
 import ScopedPageRoute from "../state/createScopedPageRoute";
 
 export default function FollowingPageRoute() {
