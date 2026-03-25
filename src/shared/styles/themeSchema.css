@@ -1,0 +1,22 @@
+:root {
+  --color-brand-primary: #2563eb;
+  --color-brand-primary-rgb: 37, 99, 235;
+  --color-text-primary: #0f172a;
+  --color-text-muted: #657786;
+  --color-border-default: #e5e7eb;
+  --color-surface-muted: #f5f8fa;
+  --color-white: #ffffff;
+  --primary-color: var(--color-text-primary);
+  --secondary-color: var(--color-text-primary);
+  --muted-text: var(--color-text-muted);
+  --border-color: var(--color-border-default);
+  --background-muted: var(--color-surface-muted);
+
+  --font-family-base: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --button-primary-color-start: var(--color-brand-primary);
+  --button-primary-color-end: var(--color-brand-primary);
+  --button-primary-gradient: var(--color-brand-primary);
+  --button-primary-text-color: var(--color-white);
+  --avatar-color: var(--color-brand-primary);
+}

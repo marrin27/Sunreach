@@ -1,4 +1,4 @@
-export const LISTS_OVERVIEW_DATASET_PART = [
+export const LISTS_OVERVIEW_DATASET = [
   {
     "id": "ver-mas-tarde",
     "name": "Ver más tarde",
