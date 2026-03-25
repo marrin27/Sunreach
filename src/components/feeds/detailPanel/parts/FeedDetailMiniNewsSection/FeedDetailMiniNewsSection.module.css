@@ -20,7 +20,7 @@
 .miniNewsAvatar,.miniNewsAvatarFallback { 
     width:44px; 
     height:44px; 
-    border-radius:999px; 
+    border-radius: var(--radius-pill); 
 }
 
 .miniNewsAvatar{
@@ -66,13 +66,13 @@
     padding: 0;
     display: inline-flex;
     align-items: baseline;
-    gap: 8px;
+    gap: var(--space-2);
     cursor: pointer;
 }
 
 .miniNewsAuthorButton:focus-visible {
-    outline: 3px solid rgba(37, 99, 235, 0.28);
-    border-radius: 999px;
+    outline: 3px solid rgba(var(--color-brand-primary-rgb), 0.28);
+    border-radius: var(--radius-pill);
     outline-offset: 4px;
 }
 

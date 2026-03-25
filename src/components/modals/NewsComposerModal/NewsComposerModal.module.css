@@ -33,12 +33,12 @@
   width: var(--composer-avatar-size);
   height: var(--composer-avatar-size);
   flex-shrink: 0;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   font-weight: 700;
   text-transform: uppercase;
   color: #ffffff;
-  background: linear-gradient(135deg, #2563eb, #2563eb);
-  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.2);
+  background: linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-primary));
+  box-shadow: 0 12px 24px rgba(var(--color-brand-primary-rgb), 0.2);
 }
 
 .composerFields {

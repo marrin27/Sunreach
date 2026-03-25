@@ -56,14 +56,14 @@
 }
 
 .memberIdentityButton:focus-visible {
-  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline: 2px solid rgba(var(--color-brand-primary-rgb), 0.35);
   outline-offset: 4px;
 }
 
 .memberListAvatar {
   width: 34px;
   height: 34px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   object-fit: cover;
   background-color: rgba(15, 23, 42, 0.08);
   display: block;

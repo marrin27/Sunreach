@@ -49,7 +49,7 @@
 
 .contentRegion::-webkit-scrollbar-thumb {
   background-color: var(--scrollbar-thumb);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .contentRegion:hover::-webkit-scrollbar-thumb {

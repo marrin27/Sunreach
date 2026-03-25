@@ -3,6 +3,7 @@
 
   --color-brand-primary: #2563eb;
   --color-brand-primary-rgb: 37, 99, 235;
+  --color-brand-primary-strong: #1d4ed8;
   --color-text-primary: #0f172a;
   --color-text-muted: #657786;
   --color-border-default: #e5e7eb;
@@ -17,6 +18,16 @@
   --background-muted: var(--color-surface-muted);
   --avatar-color: var(--color-brand-primary);
 
+
+  /* Superficies y estados */
+  --color-overlay-backdrop: rgba(15, 23, 42, 0.55);
+  --color-scrim-strong: rgba(15, 20, 25, 0.82);
+  --color-input-border: #cfd9de;
+  --color-input-bg: #f8fafc;
+  --color-danger: #d92d20;
+  --color-primary-soft: rgba(var(--color-brand-primary-rgb), 0.08);
+  --color-primary-ring: rgba(var(--color-brand-primary-rgb), 0.15);
+
   /* Layout */
   --layout-page-padding-inline: 8px;
   --layout-main-gap: 16px;
@@ -25,6 +36,17 @@
   /* Tipografía */
   --font-size-body: 1rem;
   --font-size-meta: 0.88rem;
+
+  --font-size-sm: 0.9rem;
+  --font-size-caption: 0.85rem;
+
+  --space-2: 8px;
+
+  --radius-round: 50%;
+
+  --border-default: 1px solid var(--border-color);
+
+  --transition-base: 0.2s ease;
   --line-height-body: 1.5;
   --line-height-relaxed: 1.58;
 
@@ -32,11 +54,15 @@
   --radius-xs: 6px;
   --radius-sm: 8px;
   --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-modal: 20px;
   --radius-pill: 999px;
 
   /* Sombras y transiciones */
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08);
-  --transition-fast: 160ms ease;
+  --shadow-modal: 0 30px 60px rgba(15, 23, 42, 0.18);
+  --transition-fast: var(--transition-base);
 
   /* Botones */
   --button-primary-color-start: var(--color-brand-primary);

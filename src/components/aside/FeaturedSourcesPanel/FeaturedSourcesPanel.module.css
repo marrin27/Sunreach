@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: 20px;
   padding: 24px;
-  border: 1px solid var(--border-color);
+  border: var(--border-default);
   border-radius: 28px;
   background-color: #ffffff;
   box-shadow: 0 22px 48px rgba(15, 23, 42, 0.08);
@@ -27,9 +27,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.9rem;
+  font-size: var(--font-size-sm);
   font-weight: 600;
-  color: #2563eb;
+  color: var(--color-brand-primary);
   text-decoration: none;
   background: none;
   border: none;
@@ -43,7 +43,7 @@
 }
 
 .actionButton i {
-  font-size: 0.85rem;
+  font-size: var(--font-size-caption);
 }
 
 .list {
@@ -65,8 +65,8 @@
 }
 
 .item:focus-visible {
-  outline: 3px solid rgba(37, 99, 235, 0.32);
-  border-radius: 999px;
+  outline: 3px solid rgba(var(--color-brand-primary-rgb), 0.32);
+  border-radius: var(--radius-pill);
   outline-offset: 4px;
 }
 
@@ -76,10 +76,10 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   font-weight: 700;
   color: #ffffff;
-  background: var(--avatar-color, #2563eb);
+  background: var(--avatar-color, var(--color-brand-primary));
   box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
 }
 
@@ -102,13 +102,13 @@
 
 .handle {
   composes: compactHandle from "../../../shared/styles/NewsOpinionHeaderBody.module.css";
-  font-size: 0.85rem;
+  font-size: var(--font-size-caption);
   color: var(--muted-text);
 }
 
 .description {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--font-size-caption);
   color: var(--muted-text);
 }
 
@@ -117,17 +117,17 @@
   align-items: center;
   justify-content: center;
   padding: 8px 16px;
-  border: 1.5px solid #2563eb;
-  border-radius: 999px;
+  border: 1.5px solid var(--color-brand-primary);
+  border-radius: var(--radius-pill);
   font-size: 0.88rem;
   font-weight: 600;
-  color: #2563eb;
+  color: var(--color-brand-primary);
   background-color: #ffffff;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
 }
 
 .item:hover .itemAction,
 .item:focus-visible .itemAction {
-  border-color: #2563eb;
-  background-color: rgba(37, 99, 235, 0.16);
+  border-color: var(--color-brand-primary);
+  background-color: rgba(var(--color-brand-primary-rgb), 0.16);
 }

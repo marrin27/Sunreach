@@ -2,9 +2,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   overflow: hidden;
-  background-color: var(--avatar-color, #2563eb);
+  background-color: var(--avatar-color, var(--color-brand-primary));
   color: #fff;
   composes: compactAvatar from "../../../shared/styles/NewsOpinionHeaderBody.module.css";
 }
@@ -17,9 +17,9 @@
 }
 
 .avatarButton:focus-visible {
-  outline: 3px solid rgba(37, 99, 235, 0.32);
+  outline: 3px solid rgba(var(--color-brand-primary-rgb), 0.32);
   outline-offset: 4px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .avatarImage {
@@ -128,7 +128,7 @@
   text-decoration: none;
   color: inherit;
   background-color: #fff;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color var(--transition-base), box-shadow var(--transition-base);
 }
 
 .linkPreviewCard:hover {
@@ -136,7 +136,7 @@
 }
 
 .linkPreviewCard:focus-visible {
-  outline: 3px solid rgba(37, 99, 235, 0.28);
+  outline: 3px solid rgba(var(--color-brand-primary-rgb), 0.28);
   outline-offset: 2px;
 }
 
@@ -180,7 +180,7 @@
 
 .cardInteractive {
   cursor: pointer;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color var(--transition-base), box-shadow var(--transition-base);
 }
 
 .cardInteractive:hover {
@@ -219,7 +219,7 @@
 .authorButton {
   display: inline-flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--space-2);
   border: none;
   padding: 0;
   background: none;
@@ -227,8 +227,8 @@
 }
 
 .authorButton:focus-visible {
-  outline: 3px solid rgba(37, 99, 235, 0.28);
-  border-radius: 999px;
+  outline: 3px solid rgba(var(--color-brand-primary-rgb), 0.28);
+  border-radius: var(--radius-pill);
   outline-offset: 4px;
 }
 
@@ -247,7 +247,7 @@
 }
 
 .secondaryMetaText {
-  font-size: 0.85rem;
+  font-size: var(--font-size-caption);
   color: var(--muted-text, #64748b);
   font-weight: 500;
 }

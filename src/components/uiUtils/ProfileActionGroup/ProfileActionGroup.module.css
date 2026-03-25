@@ -14,25 +14,25 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   border: 1px solid transparent;
   background-color: rgba(15, 23, 42, 0.08);
   color: var(--secondary-color);
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
 }
 
 .iconButton:hover,
 .iconButton:focus-visible {
   outline: none;
-  border-color: #2563eb;
+  border-color: var(--color-brand-primary);
   background-color: #ffffff;
 }
 
 .iconButton[data-active="true"] {
   background-color: #ffffff;
-  color: #2563eb;
-  border: 1.5px solid #2563eb;
+  color: var(--color-brand-primary);
+  border: 1.5px solid var(--color-brand-primary);
   box-shadow: none;
 }
 
@@ -42,27 +42,27 @@
   justify-content: center;
   padding: 0 24px;
   height: 44px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-weight: 600;
   font-size: 0.98rem;
   border: none;
   cursor: pointer;
-  background-color: #2563eb;
+  background-color: var(--color-brand-primary);
   color: #ffffff;
   box-shadow: none;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
 }
 
 .primaryButton:hover,
 .primaryButton:focus-visible {
-  background-color: #1d4ed8;
+  background-color: var(--color-brand-primary-strong);
   outline: none;
 }
 
 .primaryButton[data-active="true"] {
   background-color: #ffffff;
-  color: #2563eb;
-  border: 1.5px solid #2563eb;
+  color: var(--color-brand-primary);
+  border: 1.5px solid var(--color-brand-primary);
 }
 
 .primaryButton[data-active="true"]:hover,

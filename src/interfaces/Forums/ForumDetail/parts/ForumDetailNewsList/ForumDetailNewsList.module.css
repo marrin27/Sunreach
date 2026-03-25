@@ -37,7 +37,7 @@
 }
 
 .newsItemButton:focus-visible .newsItem {
-  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline: 2px solid rgba(var(--color-brand-primary-rgb), 0.35);
   outline-offset: -2px;
 }
 
@@ -52,7 +52,7 @@
 }
 
 .newsCount {
-  font-size: 0.85rem;
+  font-size: var(--font-size-caption);
   font-weight: 600;
   color: var(--muted-text);
 }

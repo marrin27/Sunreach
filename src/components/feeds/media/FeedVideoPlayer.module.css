@@ -63,12 +63,12 @@
   position: absolute;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   padding: 6px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: rgba(15, 23, 42, 0.72);
   color: #fff;
-  font-size: 0.85rem;
+  font-size: var(--font-size-caption);
   font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -77,7 +77,7 @@
 }
 
 .videoLabel i {
-  font-size: 0.9rem;
+  font-size: var(--font-size-sm);
 }
 
 .videoOverlayButton,
@@ -163,7 +163,7 @@
 .volumeSliderWrapper {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   position: absolute;
   bottom: 130%;
   left: 50%;
@@ -177,7 +177,7 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  transition: opacity var(--transition-base), transform var(--transition-base), visibility var(--transition-base);
   transform-origin: bottom center;
   z-index: 5;
 }
@@ -193,8 +193,8 @@
   width: 140px;
   appearance: none;
   height: 5px;
-  background: linear-gradient(90deg, #2563eb 0%, #cbd5e1 100%);
-  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-brand-primary) 0%, #cbd5e1 100%);
+  border-radius: var(--radius-pill);
   outline: none;
   cursor: pointer;
 }
@@ -203,20 +203,20 @@
   appearance: none;
   width: 12px;
   height: 12px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   background: #fff;
-  border: 2px solid #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+  border: 2px solid var(--color-brand-primary);
+  box-shadow: 0 0 0 3px rgba(var(--color-brand-primary-rgb), 0.16);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .volumeSlider::-moz-range-thumb {
   width: 12px;
   height: 12px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   background: #fff;
-  border: 2px solid #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+  border: 2px solid var(--color-brand-primary);
+  box-shadow: 0 0 0 3px rgba(var(--color-brand-primary-rgb), 0.16);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -229,7 +229,7 @@
 }
 
 .volumeValue {
-  font-size: 0.85rem;
+  font-size: var(--font-size-caption);
   font-weight: 700;
   color: #000;
 }
@@ -250,7 +250,7 @@
 
 .controlButton:hover,
 .controlButton:focus-visible {
-  color: #2563eb; /* azul corporativo */
+  color: var(--color-brand-primary); /* azul corporativo */
   outline: none;
 }
 
@@ -279,34 +279,34 @@
   width: 100%;
   max-width: none;
   appearance: none;
-  background: linear-gradient(90deg, #2563eb 0%, #2563eb 0%);
+  background: linear-gradient(90deg, var(--color-brand-primary) 0%, var(--color-brand-primary) 0%);
   height: 5px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   outline: none;
   cursor: pointer;
   position: relative;
 }
 
 .timeline::-webkit-slider-runnable-track {
-  background: linear-gradient(90deg, #2563eb 0%, #cbd5e1 100%);
+  background: linear-gradient(90deg, var(--color-brand-primary) 0%, #cbd5e1 100%);
   height: 5px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .timeline::-moz-range-track {
-  background: linear-gradient(90deg, #2563eb 0%, #cbd5e1 100%);
+  background: linear-gradient(90deg, var(--color-brand-primary) 0%, #cbd5e1 100%);
   height: 5px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .timeline::-webkit-slider-thumb {
   appearance: none;
   width: 12px;
   height: 12px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   background: #fff;
-  border: 2px solid #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+  border: 2px solid var(--color-brand-primary);
+  box-shadow: 0 0 0 3px rgba(var(--color-brand-primary-rgb), 0.16);
   margin-top: -4px;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
@@ -314,10 +314,10 @@
 .timeline::-moz-range-thumb {
   width: 12px;
   height: 12px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   background: #fff;
-  border: 2px solid #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+  border: 2px solid var(--color-brand-primary);
+  box-shadow: 0 0 0 3px rgba(var(--color-brand-primary-rgb), 0.16);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -335,7 +335,7 @@
   gap: 6px;
   color: #0f172a;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: var(--font-size-sm);
   white-space: nowrap;
 }
 

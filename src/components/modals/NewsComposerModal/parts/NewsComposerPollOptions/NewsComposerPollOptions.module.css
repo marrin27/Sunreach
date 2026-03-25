@@ -13,7 +13,7 @@
   align-items: center;
   gap: 10px;
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--font-size-caption);
   color: var(--news-composer-color-muted);
   font-weight: 600;
 }
@@ -48,7 +48,7 @@
   color: #94a3b8;
   width: 26px;
   height: 26px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -85,14 +85,14 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.85rem;
+  font-size: var(--font-size-caption);
   color: var(--news-composer-color-muted);
   font-weight: 600;
 }
 
 .composerPollDuration input {
   border: 1px solid rgba(148, 163, 184, 0.4);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 4px 10px;
   font: inherit;
   color: var(--news-composer-color-text);

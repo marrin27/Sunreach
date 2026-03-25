@@ -30,7 +30,7 @@
   background-color: #ffffff;
   box-shadow: 0 20px 46px rgba(15, 23, 42, 0.22);
   overflow: hidden;
-  animation: suggestionFadeIn 0.2s ease;
+  animation: suggestionFadeIn var(--transition-base);
 }
 
 .searchSuggestions ul {
@@ -60,7 +60,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   background-color: rgba(15, 23, 42, 0.06);
   color: var(--secondary-color);
   font-size: 0.95rem;
@@ -72,11 +72,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #2563eb, #2563eb);
+  border-radius: var(--radius-round);
+  background: linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-primary));
   color: #ffffff;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: var(--font-size-sm);
 }
 
 .suggestionContent {
@@ -115,12 +115,12 @@
 .suggestionItem:focus-visible,
 .suggestionItemActive {
   background-color: #ffffff;
-  border: 1px solid #2563eb;
+  border: 1px solid var(--color-brand-primary);
   outline: none;
 }
 
 .suggestionItem:focus-visible {
-  box-shadow: inset 0 0 0 2px rgba(37, 99, 235, 0.35);
+  box-shadow: inset 0 0 0 2px rgba(var(--color-brand-primary-rgb), 0.35);
   border-radius: 12px;
 }
 
@@ -200,14 +200,14 @@
 }
 
 .trendItem:focus-visible {
-  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline: 2px solid rgba(var(--color-brand-primary-rgb), 0.35);
   outline-offset: -2px;
 }
 
 .trendAvatars {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   margin: 0;
 }
 
@@ -217,7 +217,7 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -230,7 +230,7 @@
 .trendText {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
   min-width: 0;
 }
 
@@ -262,7 +262,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.85rem;
+  font-size: var(--font-size-caption);
   font-weight: 600;
   color: rgba(15, 23, 42, 0.65);
 }
@@ -339,16 +339,16 @@
   border: none;
   border-top: 1px solid var(--border-color);
   background: #ffffff;
-  color: #2563eb;
+  color: var(--color-brand-primary);
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color var(--transition-base), color var(--transition-base);
 }
 
 .showMore:hover,
 .showMore:focus-visible {
-  background: rgba(37, 99, 235, 0.12);
-  color: #2563eb;
+  background: rgba(var(--color-brand-primary-rgb), 0.12);
+  color: var(--color-brand-primary);
   outline: none;
 }
 

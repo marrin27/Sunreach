@@ -24,7 +24,7 @@
 
 .composerEntryInactive:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 0 0 2px rgba(var(--color-brand-primary-rgb), 0.25);
   border-radius: 12px;
   background-color: #eff6ff;
   opacity: 1;
@@ -42,7 +42,7 @@
   display: inline-flex;
   align-items: center;
   padding: 2px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -50,8 +50,8 @@
 }
 
 .composerEntryBadgeMaster {
-  background-color: rgba(37, 99, 235, 0.12);
-  color: #1d4ed8;
+  background-color: rgba(var(--color-brand-primary-rgb), 0.12);
+  color: var(--color-brand-primary-strong);
 }
 
 .composerEntryBadgePage {
@@ -70,8 +70,8 @@
   color: #94a3b8;
   cursor: pointer;
   padding: 0;
-  border-radius: 999px;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  border-radius: var(--radius-pill);
+  transition: background-color var(--transition-base), color var(--transition-base);
 }
 
 .composerEntryRemovePage:hover,
@@ -93,9 +93,9 @@
   align-items: center;
   width: fit-content;
   padding: 4px 12px;
-  border-radius: 999px;
-  background-color: rgba(37, 99, 235, 0.12);
-  color: #2563eb;
+  border-radius: var(--radius-pill);
+  background-color: rgba(var(--color-brand-primary-rgb), 0.12);
+  color: var(--color-brand-primary);
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: var(--font-size-caption);
 }

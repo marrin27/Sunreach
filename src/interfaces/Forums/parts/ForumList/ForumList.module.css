@@ -24,7 +24,7 @@
   padding: 0;
   text-align: left;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color var(--transition-base);
   width: 100%;
   border-radius: 12px;
 }
@@ -36,7 +36,7 @@
 }
 
 .forumCardButton:focus-visible {
-  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline: 2px solid rgba(var(--color-brand-primary-rgb), 0.35);
   outline-offset: 4px;
 }
 
@@ -70,7 +70,7 @@
 .forumTitleRow {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-width: 0;
 }
 
@@ -83,7 +83,7 @@
 
 .forumMeta {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: var(--font-size-sm);
   color: var(--muted-text);
 }
 
@@ -123,15 +123,15 @@
 }
 
 .memberAvatarButton:focus-visible {
-  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline: 2px solid rgba(var(--color-brand-primary-rgb), 0.35);
   outline-offset: 2px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .memberAvatar {
   width: 28px;
   height: 28px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   object-fit: cover;
   background-color: rgba(15, 23, 42, 0.08);
   border: 2px solid #ffffff;

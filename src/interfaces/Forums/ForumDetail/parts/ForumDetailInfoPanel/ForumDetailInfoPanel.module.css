@@ -37,7 +37,7 @@
 .detailMetaInfoItem {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   padding-top: 2px;
 }
 
@@ -83,15 +83,15 @@
 }
 
 .memberAvatarButton:focus-visible {
-  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline: 2px solid rgba(var(--color-brand-primary-rgb), 0.35);
   outline-offset: 3px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .memberAvatar {
   width: 32px;
   height: 32px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   object-fit: cover;
   background-color: rgba(15, 23, 42, 0.08);
   flex-shrink: 0;
@@ -102,14 +102,14 @@
 .memberListAvatar {
   width: 32px;
   height: 32px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   background-color: rgba(15, 23, 42, 0.08);
 }
 
 .memberCountButton {
   display: inline-flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--space-2);
   padding: 0;
   margin-left: 14px;
   color: #0f172a;
