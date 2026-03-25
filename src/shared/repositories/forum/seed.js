@@ -1,5 +1,5 @@
 import { getProfileByHandle } from "../profile/selectors";
-import { MAX_FORUM_RULES } from "../../../interfaces/Foros/Foros.constants";
+import { MAX_FORUM_RULES } from "../../../interfaces/Forums/forums.constants";
 import { buildForumRouteId, buildForumRules, hydrateForumMember, nowIso } from "./helpers";
 
 export const FORUM_MEMBER_LIMIT = 20;

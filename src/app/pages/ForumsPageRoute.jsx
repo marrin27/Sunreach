@@ -2,7 +2,7 @@
  * @file Ruta de aplicación para ForumsPage.
  */
 import { useParams } from "react-router-dom";
-import ForosPage from "../../interfaces/Foros";
+import ForosPage from "../../interfaces/Forums";
 import DynamicScopedPageRoute from "../state/createDynamicScopedPageRoute";
 import usePageMemory from "../state/usePageMemory";
 import { getForoByRouteId } from "../../shared/repositories/forum";
