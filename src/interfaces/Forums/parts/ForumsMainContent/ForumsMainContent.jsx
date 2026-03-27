@@ -32,19 +32,19 @@ export default function ForumsMainContent({ detailSelection, filters, forosMainT
 
   return (
     <div className={styles.mainContent}>
-      <ForumsTopControls
-        activeTab={filters.activeTab}
-        activeTopicFilter={filters.activeTopicFilter}
-        forosMainTabs={forosMainTabs}
-        forosTopicFilters={forosTopicFilters}
+        <ForumsTopControls
+          activeTab={filters.activeTab}
+          activeTopicFilter={filters.activeTopicFilter}
+          forosMainTabs={forosMainTabs}
+          forosTopicFilters={forosTopicFilters}
         handleOpenCreateForumModal={detailSelection.handleOpenCreateForumModal}
-        handleSearchSubmit={filters.handleSearchSubmit}
-        handleSelectTab={filters.handleSelectTab}
-        searchValue={filters.searchValue}
-        setActiveTopicFilter={filters.setActiveTopicFilter}
-        setSearchValue={filters.setSearchValue}
-        searchMaxLength={LIMITS.searchMaxLength}
-      />
+          handleSearchSubmit={filters.handleSearchSubmit}
+          handleSelectTab={filters.handleSelectTab}
+          searchValue={filters.searchValue}
+          onSelectTopicFilter={filters.setActiveTopicFilter}
+          setSearchValue={filters.setSearchValue}
+          searchMaxLength={LIMITS.searchMaxLength}
+        />
 
       {filters.forumLimitNotice ? (
         <ContextNoticeBar
@@ -71,6 +71,7 @@ export default function ForumsMainContent({ detailSelection, filters, forosMainT
           handleSelectTab={filters.handleSelectTab}
           homeFeedNews={detailSelection.homeFeedNews}
           setActiveForumFeedId={filters.setActiveForumFeedId}
+          onOpenProfile={navigation.handleOpenProfile}
         />
       ) : filters.activeTab === "mis-foros" ? (
         <ForumList

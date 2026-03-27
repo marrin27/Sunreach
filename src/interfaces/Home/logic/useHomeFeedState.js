@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { LIMITS } from "../../../shared/constants/constants";
+import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
 import { FOLLOWING_PROFILES } from "../../../shared/repositories/followingRepository";
+import { buildForumHomeFeedData } from "../../../shared/repositories/forum";
 import { normalizeProfileHandle } from "../../../shared/repositories/profile/normalizers";
 import {
   buildFollowingProfileIndex,
@@ -17,6 +19,8 @@ export default function useHomeFeedState({ shouldRenderFullLayout }) {
   const [newsError, setNewsError] = useState(null);
   const [timeReference, setTimeReference] = useState(() => Date.now());
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
+  const [activeFeedTab, setActiveFeedTab] = useState("suscripciones");
+  const [activeForumFeedId, setActiveForumFeedId] = useState(null);
 
   const news = useMemo(
     () => newsCollection.map((news) => decorateNews(news, timeReference)),
@@ -47,6 +51,16 @@ export default function useHomeFeedState({ shouldRenderFullLayout }) {
     () => filterTimelineNews(news, activeSubscriptionId),
     [news, activeSubscriptionId]
   );
+  const forumHomeFeedData = useMemo(
+    () =>
+      buildForumHomeFeedData({
+        currentUserHandle: normalizeProfileHandle(CURRENT_PROFILE_HANDLE),
+        activeForumFeedId,
+        nowRef: timeReference,
+      }),
+    [activeForumFeedId, timeReference]
+  );
+  const { activeForumFeed, feedForumItems, homeFeedNews } = forumHomeFeedData;
 
   useEffect(() => {
     if (!shouldRenderFullLayout) {
@@ -116,6 +130,13 @@ export default function useHomeFeedState({ shouldRenderFullLayout }) {
     activeSubscription,
     activeSubscriptionId,
     timelineNews,
+    activeFeedTab,
+    setActiveFeedTab,
+    activeForumFeed,
+    activeForumFeedId,
+    feedForumItems,
+    homeFeedNews,
+    setActiveForumFeedId,
     setActiveSubscriptionId,
     appendPublishedNews,
     updateNewsInCollection,

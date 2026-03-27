@@ -58,8 +58,14 @@ export function buildExploreTabPath(tabId) {
   return tabId ? ROUTE_PATHS.exploreTab(tabId) : ROUTE_PATHS.explore;
 }
 
-export function buildForosTabPath(tabId) {
-  return tabId ? ROUTE_PATHS.forumsTab(tabId) : ROUTE_PATHS.forums;
+export function buildForosTabPath(tabId, options = {}) {
+  const basePath = tabId ? ROUTE_PATHS.forumsTab(tabId) : ROUTE_PATHS.forums;
+  if (tabId !== "sugeridos") {
+    return basePath;
+  }
+  return buildSearchLikePath(basePath, "", {
+    queryParams: { topic: options?.topicId ?? null },
+  });
 }
 
 export function buildForumPath(forumId, tabId = null) {
