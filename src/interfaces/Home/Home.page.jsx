@@ -1,5 +1,6 @@
 import styles from "./Home.module.css";
 import { FeedItemList, NewsDetailPanel } from "../../components/feeds";
+import ForumHomeFeedSection from "../../components/feeds/forumHome";
 import AsideSearch from "../../components/aside/AsideSearch";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/aside/TrendPanel";
@@ -7,6 +8,7 @@ import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
 import NewsComposerModal from "../../components/modals/NewsComposerModal";
 import EntityFilterBar from "../../components/uiUtils/EntityFilterBar";
 import ContextNoticeBar from "../../components/uiUtils/ContextNoticeBar";
+import { TabsNav } from "../../components/menus/TabsNav";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
 import { NewsProfileProvider } from "../../shared/contexts/NewsProfileContext";
@@ -39,6 +41,8 @@ export default function HomePage({
     initialSelectedOpinionId ?? viewStateScope?.initialSelectedOpinionId ?? null;
   const resolvedRememberState =
     onRememberState ?? viewStateScope?.onRememberState;
+  const resolvedInitialActiveFeedTab =
+    viewStateScope?.initialActiveFeedTab ?? "suscripciones";
   const {
     onNavigateSection,
     onLogout,
@@ -57,6 +61,11 @@ export default function HomePage({
     subscriptions,
     activeSubscription,
     timelineNews,
+    activeFeedTab,
+    activeForumFeed,
+    activeForumFeedId,
+    feedForumItems,
+    homeFeedNews,
     topExploreTrends,
     isModalOpen,
     activeComposerPreset,
@@ -70,6 +79,8 @@ export default function HomePage({
     handleDetailNewsUpdate,
     handleEditNews,
     handleToggleSubscription,
+    handleSelectFeedTab,
+    setActiveForumFeedId,
     handleOpenSubscriptionsPanel,
     handleOpenExplore,
     handleOpenFeaturedSourceProfile,
@@ -89,10 +100,12 @@ export default function HomePage({
     renderOnlyComposer,
     composerPresetNews,
     composerForumContext,
+    routeIdentity: viewStateScope?.routeKey ?? "home:suscripciones",
     onNavigateSection,
     onLogout,
     onOpenProfile,
     onSubmitGlobalSearch,
+    initialActiveFeedTab: resolvedInitialActiveFeedTab,
   });
 
   const mainContent = (
@@ -134,41 +147,65 @@ export default function HomePage({
                 ¿Qué está pasando?
               </span>
             </button>
-            <EntityFilterBar
-              items={subscriptions}
-              activeId={activeSubscription?.id ?? null}
-              onToggle={handleToggleSubscription}
-              actionLabel="Siguiendo"
-              actionIcon="fa-solid fa-user-check"
-              onAction={handleOpenSubscriptionsPanel}
-              emptyLabel="Aún no sigues a ningún medio."
+            <TabsNav
+              tabs={[
+                { id: "suscripciones", label: "Suscripciones" },
+                { id: "foros", label: "Foros" },
+              ]}
+              variant="menu-panel"
+              activeTab={activeFeedTab}
+              onTabChange={handleSelectFeedTab}
+              ariaLabel="Tipo de feed en inicio"
             />
-            {activeSubscription ? (
-              <ContextNoticeBar
-                text={
-                  <>
-                    Mostrando noticias de <strong>{activeSubscription.displayName}</strong>.
-                  </>
-                }
-                actionLabel="Quitar filtro"
-                actionAriaLabel="Quitar filtro de noticias"
-                onAction={() => handleToggleSubscription(activeSubscription.id)}
+            {activeFeedTab === "suscripciones" ? (
+              <>
+                <EntityFilterBar
+                  items={subscriptions}
+                  activeId={activeSubscription?.id ?? null}
+                  onToggle={handleToggleSubscription}
+                  actionLabel="Siguiendo"
+                  actionIcon="fa-solid fa-user-check"
+                  onAction={handleOpenSubscriptionsPanel}
+                  emptyLabel="Aún no sigues a ningún medio."
+                />
+                {activeSubscription ? (
+                  <ContextNoticeBar
+                    text={
+                      <>
+                        Mostrando noticias de <strong>{activeSubscription.displayName}</strong>.
+                      </>
+                    }
+                    actionLabel="Quitar filtro"
+                    actionAriaLabel="Quitar filtro de noticias"
+                    onAction={() => handleToggleSubscription(activeSubscription.id)}
+                  />
+                ) : null}
+                <FeedItemList
+                  type={feedItemType}
+                  items={timelineNews}
+                  isLoading={isLoadingNews}
+                  error={newsError}
+                  loadingMessage="Cargando noticias..."
+                  emptyMessage={
+                    activeSubscription
+                      ? "No hay noticias recientes de esta suscripción."
+                      : "Aún no hay noticias disponibles."
+                  }
+                  onOpenDiscussion={handleOpenDiscussionShortcut}
+                  onEditNews={handleEditNews}
+                />
+              </>
+            ) : (
+              <ForumHomeFeedSection
+                activeForumFeed={activeForumFeed}
+                activeForumFeedId={activeForumFeedId}
+                feedForumItems={feedForumItems}
+                setActiveForumFeedId={setActiveForumFeedId}
+                homeFeedNews={homeFeedNews}
+                onOpenProfile={handleProfileOpen}
+                emptyMessage="Aún no hay noticias en tus foros."
               />
-            ) : null}
-            <FeedItemList
-              type={feedItemType}
-              items={timelineNews}
-              isLoading={isLoadingNews}
-              error={newsError}
-              loadingMessage="Cargando noticias..."
-              emptyMessage={
-                activeSubscription
-                  ? "No hay noticias recientes de esta suscripción."
-                  : "Aún no hay noticias disponibles."
-              }
-              onOpenDiscussion={handleOpenDiscussionShortcut}
-              onEditNews={handleEditNews}
-            />
+            )}
           </div>
         </>
       )}

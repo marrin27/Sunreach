@@ -28,3 +28,5 @@ export {
   publishForoDraftPublication,
   reportForumContent,
 } from "./content";
+
+export { buildForumHomeFeedData, decorateForumNewsForFeed } from "./homeFeed";

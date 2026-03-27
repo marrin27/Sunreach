@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { LIMITS } from "../../../shared/constants/constants";
+import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
 import { FOLLOWING_PROFILES } from "../../../shared/repositories/followingRepository";
+import { buildForumHomeFeedData } from "../../../shared/repositories/forum";
 import { normalizeProfileHandle } from "../../../shared/repositories/profile/normalizers";
 import {
   buildFollowingProfileIndex,
@@ -11,12 +13,19 @@ import {
   listNews,
 } from "../feature-data";
 
-export default function useHomeFeedState({ shouldRenderFullLayout }) {
+export default function useHomeFeedState({
+  shouldRenderFullLayout,
+  initialActiveFeedTab = "suscripciones",
+  routeIdentity = "home:suscripciones",
+}) {
   const [newsCollection, setNewsCollection] = useState([]);
   const [isLoadingNews, setIsLoadingNews] = useState(true);
   const [newsError, setNewsError] = useState(null);
   const [timeReference, setTimeReference] = useState(() => Date.now());
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
+  const [activeFeedTab, setActiveFeedTab] = useState(initialActiveFeedTab);
+  const [activeForumFeedId, setActiveForumFeedId] = useState(null);
+  const hydratedFeedRouteRef = useRef(null);
 
   const news = useMemo(
     () => newsCollection.map((news) => decorateNews(news, timeReference)),
@@ -47,6 +56,25 @@ export default function useHomeFeedState({ shouldRenderFullLayout }) {
     () => filterTimelineNews(news, activeSubscriptionId),
     [news, activeSubscriptionId]
   );
+  const forumHomeFeedData = useMemo(
+    () =>
+      buildForumHomeFeedData({
+        currentUserHandle: normalizeProfileHandle(CURRENT_PROFILE_HANDLE),
+        activeForumFeedId,
+        nowRef: timeReference,
+      }),
+    [activeForumFeedId, timeReference]
+  );
+  const { activeForumFeed, feedForumItems, homeFeedNews } = forumHomeFeedData;
+
+  useEffect(() => {
+    if (hydratedFeedRouteRef.current === routeIdentity) {
+      return;
+    }
+
+    hydratedFeedRouteRef.current = routeIdentity;
+    setActiveFeedTab(initialActiveFeedTab ?? "suscripciones");
+  }, [initialActiveFeedTab, routeIdentity]);
 
   useEffect(() => {
     if (!shouldRenderFullLayout) {
@@ -116,6 +144,13 @@ export default function useHomeFeedState({ shouldRenderFullLayout }) {
     activeSubscription,
     activeSubscriptionId,
     timelineNews,
+    activeFeedTab,
+    setActiveFeedTab,
+    activeForumFeed,
+    activeForumFeedId,
+    feedForumItems,
+    homeFeedNews,
+    setActiveForumFeedId,
     setActiveSubscriptionId,
     appendPublishedNews,
     updateNewsInCollection,
