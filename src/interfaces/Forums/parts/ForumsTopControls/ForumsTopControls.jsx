@@ -1,3 +1,4 @@
+import SecondaryTopicFilterBar from "../../../../components/uiUtils/SecondaryTopicFilterBar";
 import styles from "./ForumsTopControls.module.css";
 
 export default function ForumsTopControls({
@@ -9,7 +10,7 @@ export default function ForumsTopControls({
   handleSearchSubmit,
   handleSelectTab,
   searchValue,
-  setActiveTopicFilter,
+  onSelectTopicFilter,
   setSearchValue,
   searchMaxLength,
 }) {
@@ -62,21 +63,12 @@ export default function ForumsTopControls({
       </div>
 
       {activeTab === "sugeridos" ? (
-        <div className={styles.topicFilters} aria-label="Temáticas sugeridas">
-          {forosTopicFilters.map((topic) => {
-            const isActive = topic.id === activeTopicFilter;
-            return (
-              <button
-                key={topic.id}
-                type="button"
-                className={`${styles.topicChip} ${isActive ? styles.topicChipActive : ""}`.trim()}
-                onClick={() => setActiveTopicFilter(topic.id)}
-              >
-                {topic.label}
-              </button>
-            );
-          })}
-        </div>
+        <SecondaryTopicFilterBar
+          items={forosTopicFilters}
+          activeId={activeTopicFilter}
+          ariaLabel="Temáticas sugeridas"
+          onSelect={onSelectTopicFilter}
+        />
       ) : null}
     </div>
   );
