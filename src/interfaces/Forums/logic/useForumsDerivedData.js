@@ -1,8 +1,7 @@
 import { useMemo } from "react";
 
-import { getForoById, getForoCommunicationItems, getForoNewsItems, getForoOpinionItems, getForoPublications, getForosByMemberHandle, getForosForTab, getForumRoleForHandle } from "../../../shared/repositories/forum";
+import { buildForumHomeFeedData, getForoById, getForoCommunicationItems, getForoNewsItems, getForoOpinionItems, getForosForTab, getForumRoleForHandle } from "../../../shared/repositories/forum";
 import { FOROS_TOPIC_FILTERS, MAX_FORUM_RULES } from "../forums.constants";
-import { decorateNews } from "./forumsLogic.helpers";
 
 export default function useForumsDerivedData({
   currentUserHandle,
@@ -14,50 +13,11 @@ export default function useForumsDerivedData({
   selectedNewsId,
   activeForumId,
 }) {
-  const forosHomeForums = useMemo(() => {
-    void forumContentVersion;
-    return getForosByMemberHandle(currentUserHandle);
-  }, [currentUserHandle, forumContentVersion]);
-
-  const activeForumFeed = useMemo(() => {
-    if (!activeForumFeedId) {
-      return null;
-    }
-    return forosHomeForums.find((forum) => forum.id === activeForumFeedId) ?? null;
-  }, [activeForumFeedId, forosHomeForums]);
-
-  const feedForumItems = useMemo(
-    () =>
-      forosHomeForums.map((forum) => ({
-        id: forum.id,
-        displayName: forum.title,
-        initials: forum.title
-          .split(" ")
-          .slice(0, 2)
-          .map((token) => token[0])
-          .join("")
-          .toUpperCase(),
-        avatarUrl: forum.bannerUrl,
-      })),
-    [forosHomeForums]
+  const forumHomeFeedData = useMemo(
+    () => buildForumHomeFeedData({ currentUserHandle, activeForumFeedId, nowRef: Date.now() }),
+    [activeForumFeedId, currentUserHandle, forumContentVersion]
   );
-
-  const homeFeedNews = useMemo(() => {
-    const nowRef = Date.now();
-    const targetForumIds = activeForumFeedId ? [activeForumFeedId] : forosHomeForums.map((forum) => forum.id);
-
-    const index = new Map();
-    targetForumIds.forEach((forumId) => {
-      getForoPublications(forumId).forEach((news) => {
-        if (!news?.id || index.has(news.id)) {
-          return;
-        }
-        index.set(news.id, decorateNews(news, nowRef));
-      });
-    });
-
-    return Array.from(index.values()).sort((a, b) => new Date(b.postedAt).getTime() - new Date(a.postedAt).getTime());
-  }, [activeForumFeedId, forosHomeForums]);
+  const { forosHomeForums, activeForumFeed, feedForumItems, homeFeedNews } = forumHomeFeedData;
 
   const selectedHomeNews = useMemo(
     () => homeFeedNews.find((news) => news.id === selectedNewsId) ?? null,

@@ -1,9 +1,11 @@
 import { useCallback } from "react";
+import { useNavigate } from "react-router-dom";
 
 import useHomeComposer from "./useHomeComposer";
 import useHomeFeedState from "./useHomeFeedState";
 import useHomeInteractions from "./useHomeInteractions";
 import useHomeNavigationState from "./useHomeNavigationState";
+import { buildHomeFeedPath } from "../../../app/routes/viewRouteHelpers";
 
 export default function useHomeController({
   shouldOpenComposer = false,
@@ -16,11 +18,14 @@ export default function useHomeController({
   renderOnlyComposer = false,
   composerPresetNews = null,
   composerForumContext = null,
+  initialActiveFeedTab = "siguiendo",
+  routeIdentity = "home:siguiendo",
   onNavigateSection,
   onLogout,
   onOpenProfile,
   onSubmitGlobalSearch,
 } = {}) {
+  const navigate = useNavigate();
   const shouldRenderFullLayout = !renderOnlyComposer;
 
   const navigation = useHomeNavigationState({
@@ -33,7 +38,11 @@ export default function useHomeController({
     onLogout,
   });
 
-  const feedState = useHomeFeedState({ shouldRenderFullLayout });
+  const feedState = useHomeFeedState({
+    shouldRenderFullLayout,
+    initialActiveFeedTab,
+    routeIdentity,
+  });
 
   const interactions = useHomeInteractions({
     initialSelectedNewsId,
@@ -59,6 +68,17 @@ export default function useHomeController({
       current === subscriptionId ? null : subscriptionId
     );
   }, [feedState]);
+  const handleSelectFeedTab = useCallback(
+    (tabId) => {
+      if (!tabId || tabId === feedState.activeFeedTab) {
+        return;
+      }
+      feedState.setActiveFeedTab(tabId);
+      navigation.rememberHomeState({ activeFeedTab: tabId }, { markRemembered: true });
+      navigate(buildHomeFeedPath(tabId));
+    },
+    [feedState, navigate, navigation]
+  );
 
   const handleOpenModal = useCallback(() => {
     composer.openComposer();
@@ -91,6 +111,11 @@ export default function useHomeController({
     activeSubscription: feedState.activeSubscription,
     activeSubscriptionId: feedState.activeSubscriptionId,
     timelineNews: feedState.timelineNews,
+    activeFeedTab: feedState.activeFeedTab,
+    activeForumFeed: feedState.activeForumFeed,
+    activeForumFeedId: feedState.activeForumFeedId,
+    feedForumItems: feedState.feedForumItems,
+    homeFeedNews: feedState.homeFeedNews,
     topExploreTrends: navigation.topExploreTrends,
     isModalOpen: composer.isModalOpen,
     activeComposerPreset: composer.activeComposerPreset,
@@ -104,6 +129,8 @@ export default function useHomeController({
     handleDetailNewsUpdate: interactions.handleDetailNewsUpdate,
     handleEditNews,
     handleToggleSubscription,
+    handleSelectFeedTab,
+    setActiveForumFeedId: feedState.setActiveForumFeedId,
     handleOpenSubscriptionsPanel: navigation.handleOpenSubscriptionsPanel,
     handleOpenExplore: navigation.handleOpenExplore,
     handleOpenFeaturedSourceProfile: navigation.handleOpenFeaturedSourceProfile,

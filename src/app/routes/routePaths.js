@@ -4,6 +4,7 @@
 export const ROUTE_PATHS = {
   login: "/login",
   home: "/home",
+  homeTab: (tab = ":tab") => `/home/tabs/${tab}`,
   explore: "/explore",
   exploreTab: (tab = ":tab") => `/explore/tabs/${tab}`,
   trend: (trendId = ":trendId") => `/explore/trend/${trendId}`,

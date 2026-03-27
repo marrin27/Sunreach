@@ -15,6 +15,13 @@ export function buildProfilePath(handle) {
   return ROUTE_PATHS.profile(`@${clean}`);
 }
 
+export function buildHomeFeedPath(feedTabId) {
+  if (!feedTabId || feedTabId === "siguiendo") {
+    return ROUTE_PATHS.home;
+  }
+  return ROUTE_PATHS.homeTab(feedTabId);
+}
+
 export function buildProfileTabPath(handle, tabId) {
   if (!handle) return ROUTE_PATHS.home;
   const clean = String(handle).replace(/^@+/, "");
@@ -58,8 +65,14 @@ export function buildExploreTabPath(tabId) {
   return tabId ? ROUTE_PATHS.exploreTab(tabId) : ROUTE_PATHS.explore;
 }
 
-export function buildForosTabPath(tabId) {
-  return tabId ? ROUTE_PATHS.forumsTab(tabId) : ROUTE_PATHS.forums;
+export function buildForosTabPath(tabId, options = {}) {
+  const basePath = tabId ? ROUTE_PATHS.forumsTab(tabId) : ROUTE_PATHS.forums;
+  if (tabId !== "sugeridos") {
+    return basePath;
+  }
+  return buildSearchLikePath(basePath, "", {
+    queryParams: { topic: options?.topicId ?? null },
+  });
 }
 
 export function buildForumPath(forumId, tabId = null) {
