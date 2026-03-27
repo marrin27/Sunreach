@@ -13,6 +13,8 @@ export default function useForumsHydration({
   hydratedTabRef,
   setActiveTab,
   setActiveForumId,
+  resolvedInitialActiveTopicFilter,
+  setActiveTopicFilter,
   onHydrationDebug,
 }) {
   useEffect(() => {
@@ -50,6 +52,7 @@ export default function useForumsHydration({
     hydratedTabRef.current = routeIdentity;
     setActiveTab(nextTab);
     setActiveForumId(resolvedInitialActiveForumId ?? null);
+    setActiveTopicFilter(resolvedInitialActiveTopicFilter ?? "para-ti");
 
     onHydrationDebug?.("hydrateTab:applied", {
       routeIdentity,
@@ -62,8 +65,10 @@ export default function useForumsHydration({
     onHydrationDebug,
     resolvedInitialActiveForumId,
     resolvedInitialActiveTab,
+    resolvedInitialActiveTopicFilter,
     routeIdentity,
     setActiveForumId,
     setActiveTab,
+    setActiveTopicFilter,
   ]);
 }

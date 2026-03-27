@@ -59,6 +59,15 @@ export default function useHomeController({
       current === subscriptionId ? null : subscriptionId
     );
   }, [feedState]);
+  const handleSelectFeedTab = useCallback(
+    (tabId) => {
+      if (!tabId || tabId === feedState.activeFeedTab) {
+        return;
+      }
+      feedState.setActiveFeedTab(tabId);
+    },
+    [feedState]
+  );
 
   const handleOpenModal = useCallback(() => {
     composer.openComposer();
@@ -91,6 +100,11 @@ export default function useHomeController({
     activeSubscription: feedState.activeSubscription,
     activeSubscriptionId: feedState.activeSubscriptionId,
     timelineNews: feedState.timelineNews,
+    activeFeedTab: feedState.activeFeedTab,
+    activeForumFeed: feedState.activeForumFeed,
+    activeForumFeedId: feedState.activeForumFeedId,
+    feedForumItems: feedState.feedForumItems,
+    homeFeedNews: feedState.homeFeedNews,
     topExploreTrends: navigation.topExploreTrends,
     isModalOpen: composer.isModalOpen,
     activeComposerPreset: composer.activeComposerPreset,
@@ -104,6 +118,8 @@ export default function useHomeController({
     handleDetailNewsUpdate: interactions.handleDetailNewsUpdate,
     handleEditNews,
     handleToggleSubscription,
+    handleSelectFeedTab,
+    setActiveForumFeedId: feedState.setActiveForumFeedId,
     handleOpenSubscriptionsPanel: navigation.handleOpenSubscriptionsPanel,
     handleOpenExplore: navigation.handleOpenExplore,
     handleOpenFeaturedSourceProfile: navigation.handleOpenFeaturedSourceProfile,

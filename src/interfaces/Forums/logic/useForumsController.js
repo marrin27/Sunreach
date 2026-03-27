@@ -43,6 +43,7 @@ export function useForumsController({
   initialSelectedOpinionId = null,
   initialSelectedNewsId = null,
   initialActiveForumTab = "opiniones",
+  initialActiveTopicFilter = "para-ti",
 }) {
   const navigate = useNavigate();
   const { onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } = useAppShell();
@@ -57,6 +58,7 @@ export function useForumsController({
     initialSelectedOpinionId,
     initialSelectedNewsId,
     initialActiveForumTab,
+    initialActiveTopicFilter,
     onRememberState,
   });
 
@@ -66,6 +68,7 @@ export function useForumsController({
   const resolvedInitialSelectedOpinionId = scopedInitials.initialSelectedOpinionId;
   const resolvedInitialSelectedNewsId = scopedInitials.initialSelectedNewsId;
   const resolvedInitialActiveForumTab = normalizeForumDetailTab(scopedInitials.initialActiveForumTab);
+  const resolvedInitialActiveTopicFilter = scopedInitials.initialActiveTopicFilter ?? "para-ti";
   const resolvedRememberState = scopedInitials.onRememberState;
 
   const routeIdentity = viewStateScope?.routeKey ?? "foros";
@@ -91,6 +94,11 @@ export function useForumsController({
   } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedNewsId });
   const [activeTab, setActiveTab] = useState(normalizeForosTab(resolvedInitialActiveTab));
   const [activeForumId, setActiveForumId] = useState(resolvedInitialActiveForumId);
+  const [searchValue, setSearchValue] = useState("");
+  const [submittedSearchQuery, setSubmittedSearchQuery] = useState("");
+  const [activeTopicFilter, setActiveTopicFilter] = useState(resolvedInitialActiveTopicFilter);
+  const [activeForumFeedId, setActiveForumFeedId] = useState(null);
+  const [forumContentVersion, setForumContentVersion] = useState(0);
 
   const hydratedRouteRef = useRef(null);
 
@@ -107,14 +115,10 @@ export function useForumsController({
     hydratedTabRef,
     setActiveTab,
     setActiveForumId,
+    resolvedInitialActiveTopicFilter,
+    setActiveTopicFilter,
     onHydrationDebug: logForosDebug,
   });
-
-  const [searchValue, setSearchValue] = useState("");
-  const [submittedSearchQuery, setSubmittedSearchQuery] = useState("");
-  const [activeTopicFilter, setActiveTopicFilter] = useState("para-ti");
-  const [activeForumFeedId, setActiveForumFeedId] = useState(null);
-  const [forumContentVersion, setForumContentVersion] = useState(0);
 
 
   const currentUserHandle = useMemo(() => normalizeProfileHandle(CURRENT_PROFILE_HANDLE), []);
@@ -178,6 +182,7 @@ export function useForumsController({
     getBasePayload: () => ({
       activeTab,
       activeForumId,
+      activeTopicFilter,
       activeForumTab: resolvedInitialActiveForumTab,
       selectedNewsId,
       selectedOpinionId,
@@ -253,8 +258,10 @@ export function useForumsController({
   }, [activeForum, navigate]);
 
   const handleTabRouteChange = useCallback(
-    (tabId) => {
-      const targetPath = buildForosTabPath(tabId);
+    (tabId, topicId = null) => {
+      const targetPath = buildForosTabPath(tabId, {
+        topicId: tabId === "sugeridos" ? topicId ?? activeTopicFilter : null,
+      });
       logForosDebug("handleTabRouteChange:navigate", {
         tabId,
         targetPath,
@@ -263,7 +270,7 @@ export function useForumsController({
         navigate(targetPath);
       }
     },
-    [navigate]
+    [activeTopicFilter, navigate]
   );
 
   const handleForumDetailTabRouteChange = useCallback(
@@ -323,6 +330,17 @@ export function useForumsController({
 
   const handleSelectTab = useCallback((tabId) => onSelectTab(tabId, activeTab), [activeTab, onSelectTab]);
   const handleSearchSubmit = useCallback((event) => onSearchSubmit(event, searchValue), [onSearchSubmit, searchValue]);
+  const handleSelectTopicFilter = useCallback(
+    (topicId) => {
+      if (!topicId || topicId === activeTopicFilter) {
+        return;
+      }
+      setActiveTopicFilter(topicId);
+      rememberForosState({ activeTopicFilter: topicId }, { markRemembered: true });
+      handleTabRouteChange("sugeridos", topicId);
+    },
+    [activeTopicFilter, handleTabRouteChange, rememberForosState]
+  );
 
   const {
     handleSelectOpinion,
@@ -424,7 +442,7 @@ export function useForumsController({
       activeForumFeedId,
       feedForumItems,
       setSearchValue,
-      setActiveTopicFilter,
+      setActiveTopicFilter: handleSelectTopicFilter,
       setActiveForumFeedId,
       clearForumLimitNotice: () => setForumLimitNotice(""),
       handleSearchSubmit,
