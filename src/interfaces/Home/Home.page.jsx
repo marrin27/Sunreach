@@ -8,7 +8,7 @@ import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
 import NewsComposerModal from "../../components/modals/NewsComposerModal";
 import EntityFilterBar from "../../components/uiUtils/EntityFilterBar";
 import ContextNoticeBar from "../../components/uiUtils/ContextNoticeBar";
-import { TabsNav } from "../../components/menus/TabsNav/TabsNav";
+import { TabsNav } from "../../components/menus/TabsNav";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
 import { NewsProfileProvider } from "../../shared/contexts/NewsProfileContext";
@@ -41,6 +41,8 @@ export default function HomePage({
     initialSelectedOpinionId ?? viewStateScope?.initialSelectedOpinionId ?? null;
   const resolvedRememberState =
     onRememberState ?? viewStateScope?.onRememberState;
+  const resolvedInitialActiveFeedTab =
+    viewStateScope?.initialActiveFeedTab ?? "suscripciones";
   const {
     onNavigateSection,
     onLogout,
@@ -98,10 +100,12 @@ export default function HomePage({
     renderOnlyComposer,
     composerPresetNews,
     composerForumContext,
+    routeIdentity: viewStateScope?.routeKey ?? "home:suscripciones",
     onNavigateSection,
     onLogout,
     onOpenProfile,
     onSubmitGlobalSearch,
+    initialActiveFeedTab: resolvedInitialActiveFeedTab,
   });
 
   const mainContent = (
@@ -148,6 +152,7 @@ export default function HomePage({
                 { id: "suscripciones", label: "Suscripciones" },
                 { id: "foros", label: "Foros" },
               ]}
+              variant="menu-panel"
               activeTab={activeFeedTab}
               onTabChange={handleSelectFeedTab}
               ariaLabel="Tipo de feed en inicio"

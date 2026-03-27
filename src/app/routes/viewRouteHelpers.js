@@ -15,6 +15,16 @@ export function buildProfilePath(handle) {
   return ROUTE_PATHS.profile(`@${clean}`);
 }
 
+export function buildHomeFeedPath(feedTabId) {
+  if (!feedTabId || feedTabId === "suscripciones") {
+    return ROUTE_PATHS.home;
+  }
+
+  return buildSearchLikePath(ROUTE_PATHS.home, "", {
+    queryParams: { feed: feedTabId },
+  });
+}
+
 export function buildProfileTabPath(handle, tabId) {
   if (!handle) return ROUTE_PATHS.home;
   const clean = String(handle).replace(/^@+/, "");

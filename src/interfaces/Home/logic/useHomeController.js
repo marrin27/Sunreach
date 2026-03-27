@@ -1,9 +1,11 @@
 import { useCallback } from "react";
+import { useNavigate } from "react-router-dom";
 
 import useHomeComposer from "./useHomeComposer";
 import useHomeFeedState from "./useHomeFeedState";
 import useHomeInteractions from "./useHomeInteractions";
 import useHomeNavigationState from "./useHomeNavigationState";
+import { buildHomeFeedPath } from "../../../app/routes/viewRouteHelpers";
 
 export default function useHomeController({
   shouldOpenComposer = false,
@@ -16,11 +18,14 @@ export default function useHomeController({
   renderOnlyComposer = false,
   composerPresetNews = null,
   composerForumContext = null,
+  initialActiveFeedTab = "suscripciones",
+  routeIdentity = "home:suscripciones",
   onNavigateSection,
   onLogout,
   onOpenProfile,
   onSubmitGlobalSearch,
 } = {}) {
+  const navigate = useNavigate();
   const shouldRenderFullLayout = !renderOnlyComposer;
 
   const navigation = useHomeNavigationState({
@@ -33,7 +38,11 @@ export default function useHomeController({
     onLogout,
   });
 
-  const feedState = useHomeFeedState({ shouldRenderFullLayout });
+  const feedState = useHomeFeedState({
+    shouldRenderFullLayout,
+    initialActiveFeedTab,
+    routeIdentity,
+  });
 
   const interactions = useHomeInteractions({
     initialSelectedNewsId,
@@ -65,8 +74,10 @@ export default function useHomeController({
         return;
       }
       feedState.setActiveFeedTab(tabId);
+      navigation.rememberHomeState({ activeFeedTab: tabId }, { markRemembered: true });
+      navigate(buildHomeFeedPath(tabId));
     },
-    [feedState]
+    [feedState, navigate, navigation]
   );
 
   const handleOpenModal = useCallback(() => {
