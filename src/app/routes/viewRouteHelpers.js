@@ -16,13 +16,10 @@ export function buildProfilePath(handle) {
 }
 
 export function buildHomeFeedPath(feedTabId) {
-  if (!feedTabId || feedTabId === "suscripciones") {
+  if (!feedTabId || feedTabId === "siguiendo") {
     return ROUTE_PATHS.home;
   }
-
-  return buildSearchLikePath(ROUTE_PATHS.home, "", {
-    queryParams: { feed: feedTabId },
-  });
+  return ROUTE_PATHS.homeTab(feedTabId);
 }
 
 export function buildProfileTabPath(handle, tabId) {

@@ -13,17 +13,21 @@ import {
   listNews,
 } from "../feature-data";
 
+function normalizeHomeFeedTab(tabId) {
+  return tabId === "foros" || tabId === "siguiendo" ? tabId : "siguiendo";
+}
+
 export default function useHomeFeedState({
   shouldRenderFullLayout,
-  initialActiveFeedTab = "suscripciones",
-  routeIdentity = "home:suscripciones",
+  initialActiveFeedTab = "siguiendo",
+  routeIdentity = "home:siguiendo",
 }) {
   const [newsCollection, setNewsCollection] = useState([]);
   const [isLoadingNews, setIsLoadingNews] = useState(true);
   const [newsError, setNewsError] = useState(null);
   const [timeReference, setTimeReference] = useState(() => Date.now());
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
-  const [activeFeedTab, setActiveFeedTab] = useState(initialActiveFeedTab);
+  const [activeFeedTab, setActiveFeedTab] = useState(normalizeHomeFeedTab(initialActiveFeedTab));
   const [activeForumFeedId, setActiveForumFeedId] = useState(null);
   const hydratedFeedRouteRef = useRef(null);
 
@@ -73,7 +77,7 @@ export default function useHomeFeedState({
     }
 
     hydratedFeedRouteRef.current = routeIdentity;
-    setActiveFeedTab(initialActiveFeedTab ?? "suscripciones");
+    setActiveFeedTab(normalizeHomeFeedTab(initialActiveFeedTab));
   }, [initialActiveFeedTab, routeIdentity]);
 
   useEffect(() => {

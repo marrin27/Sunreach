@@ -42,7 +42,7 @@ export default function HomePage({
   const resolvedRememberState =
     onRememberState ?? viewStateScope?.onRememberState;
   const resolvedInitialActiveFeedTab =
-    viewStateScope?.initialActiveFeedTab ?? "suscripciones";
+    viewStateScope?.initialActiveFeedTab ?? "siguiendo";
   const {
     onNavigateSection,
     onLogout,
@@ -100,7 +100,7 @@ export default function HomePage({
     renderOnlyComposer,
     composerPresetNews,
     composerForumContext,
-    routeIdentity: viewStateScope?.routeKey ?? "home:suscripciones",
+    routeIdentity: viewStateScope?.routeKey ?? "home:siguiendo",
     onNavigateSection,
     onLogout,
     onOpenProfile,
@@ -149,7 +149,7 @@ export default function HomePage({
             </button>
             <TabsNav
               tabs={[
-                { id: "suscripciones", label: "Suscripciones" },
+                { id: "siguiendo", label: "Siguiendo" },
                 { id: "foros", label: "Foros" },
               ]}
               variant="menu-panel"
@@ -157,7 +157,7 @@ export default function HomePage({
               onTabChange={handleSelectFeedTab}
               ariaLabel="Tipo de feed en inicio"
             />
-            {activeFeedTab === "suscripciones" ? (
+            {activeFeedTab === "siguiendo" ? (
               <>
                 <EntityFilterBar
                   items={subscriptions}
