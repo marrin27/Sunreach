@@ -29,7 +29,7 @@
 .listEntryContent {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
   padding: 4px 4px 8px;
   border-radius: 10px;
   transition: background-color 0.16s ease, box-shadow 0.16s ease;
@@ -38,8 +38,8 @@
 
 .listEntryButton:hover .listEntryContent,
 .listEntryButton:focus-visible .listEntryContent {
-  background-color: rgba(37, 99, 235, 0.05);
-  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.12);
+  background-color: rgba(var(--color-brand-primary-rgb), 0.05);
+  box-shadow: inset 0 0 0 1px rgba(var(--color-brand-primary-rgb), 0.12);
   outline: none;
 }
 
@@ -63,7 +63,7 @@
 
 .listMeta {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--font-size-caption);
   color: var(--muted-text);
 }
 
@@ -78,7 +78,7 @@
 .listEntryMenuButton {
   width: 34px;
   height: 34px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background-color: rgba(15, 23, 42, 0.06);
   border: 1px solid transparent;
   cursor: pointer;
@@ -91,7 +91,7 @@
 .listEntryMenuButton:hover,
 .listEntryMenuButton:focus-visible {
   background-color: #ffffff;
-  border-color: #2563eb;
+  border-color: var(--color-brand-primary);
   outline: none;
 }
 
@@ -101,7 +101,7 @@
   gap: 12px;
   padding: 12px 14px;
   max-height: 420px;
-  border: 1px solid var(--border-color);
+  border: var(--border-default);
   border-radius: 10px;
   background: #ffffff;
   overflow: hidden;
@@ -110,7 +110,7 @@
 .previewHeadline {
   display: flex;
   flex-direction: column;
-  font-size: 0.9rem;
+  font-size: var(--font-size-sm);
   color: var(--muted-text);
 }
 
@@ -120,7 +120,7 @@
 }
 
 .previewHandle {
-  font-size: 0.85rem;
+  font-size: var(--font-size-caption);
 }
 
 .previewExcerpt {
@@ -158,7 +158,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   padding: 12px;
   min-height: 80px;
   font-weight: 600;
@@ -174,7 +174,7 @@
   display: block;
   padding: 8px 10px;
   border-radius: 8px;
-  background: rgba(37, 99, 235, 0.06);
+  background: rgba(var(--color-brand-primary-rgb), 0.06);
   color: #0f172a;
   font-weight: 600;
   overflow: hidden;
@@ -183,9 +183,9 @@
 }
 
 .previewHint {
-  font-size: 0.85rem;
+  font-size: var(--font-size-caption);
   font-weight: 600;
-  color: #2563eb;
+  color: var(--color-brand-primary);
 }
 
 .previewEmpty {

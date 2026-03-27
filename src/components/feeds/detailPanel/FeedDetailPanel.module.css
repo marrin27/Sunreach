@@ -1,48 +1,48 @@
 /* Estilos del contenedor central de FeedDetailPanel */
-.postDetail {
+.newsDetail {
   position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
   min-height: 100%;
-  --post-detail-header-height: 64px;
-  --post-detail-notice-height: 56px;
-  --post-detail-notice-offset: 0px;
-  --post-detail-sticky-offset: calc(var(--post-detail-header-height) + var(--layout-offset, 0px));
-  padding-top: calc(var(--post-detail-header-height) + var(--post-detail-notice-offset));
+  --news-detail-header-height: 64px;
+  --news-detail-notice-height: 56px;
+  --news-detail-notice-offset: 0px;
+  --news-detail-sticky-offset: calc(var(--news-detail-header-height) + var(--layout-offset, 0px));
+  padding-top: calc(var(--news-detail-header-height) + var(--news-detail-notice-offset));
   overflow-x: hidden;
   overflow-y: visible;
   background-color: #ffffff;
 }
 
-.postDetailCompact {
+.newsDetailCompact {
   --layout-offset: 0px;
-  --post-detail-header-height: 56px;
-  --post-detail-notice-height: 48px;
+  --news-detail-header-height: 56px;
+  --news-detail-notice-height: 48px;
   padding-top: 0;
   min-height: 0;
   height: 100%;
 }
 
-.postDetailNoHeader {
-  --post-detail-header-height: 0px;
+.newsDetailNoHeader {
+  --news-detail-header-height: 0px;
 }
 
-.postPagesList {
+.newsPagesList {
   display: flex;
   flex-direction: column;
 }
 
-.postDetailItem {
+.newsDetailItem {
   position: relative;
 }
 
 .activeMediaItem {
   border-radius: 16px;
-  box-shadow: 0 0 0 2px #2563eb;
+  box-shadow: 0 0 0 2px var(--color-brand-primary);
 }
 
-.postPageActive {
+.newsPageActive {
   border-radius: 16px;
 }
 

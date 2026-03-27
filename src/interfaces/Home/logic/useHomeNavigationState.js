@@ -17,7 +17,7 @@ function logHomeViewportDebug() {}
 
 export default function useHomeNavigationState({
   initialScrollTop,
-  selectedPostId,
+  selectedNewsId,
   onRememberState,
   onOpenProfile,
   onNavigateSection,
@@ -29,7 +29,7 @@ export default function useHomeNavigationState({
   const { rememberState: rememberHomeHook, latestScrollTopRef, didRememberRef } = useScrollRestore({
     scrollContainerRef,
     initialScrollTop,
-    isDetailOpen: !!selectedPostId,
+    isDetailOpen: !!selectedNewsId,
   });
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
@@ -38,7 +38,7 @@ export default function useHomeNavigationState({
     rememberState: rememberHomeHook,
     onRememberState,
     getBasePayload: () => ({
-      selectedPostId,
+      selectedNewsId,
     }),
   });
 

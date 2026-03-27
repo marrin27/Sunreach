@@ -22,9 +22,9 @@
     justify-content:center;
     width:var(--comment-composer-avatar-size);
     height:var(--comment-composer-avatar-size);
-    border-radius:50%;
+    border-radius: var(--radius-round);
     overflow:hidden;
-    background:linear-gradient(135deg,#2563eb,#2563eb)
+    background:linear-gradient(135deg,var(--color-brand-primary),var(--color-brand-primary))
 }
 
 .commentComposerAvatarImage{
@@ -80,9 +80,9 @@
 .commentSubmitButton{
     margin-left:auto;
     padding:8px 18px;
-    border-radius:999px;
+    border-radius: var(--radius-pill);
     border:none;
-    background:#2563eb;
+    background:var(--color-brand-primary);
     color:#fff;
     font-weight:600
 }

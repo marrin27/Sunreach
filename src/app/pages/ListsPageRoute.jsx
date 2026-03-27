@@ -2,7 +2,7 @@
  * @file Ruta de aplicación para ListsPage.
  */
 import { useLocation, useParams } from "react-router-dom";
-import ListasPage from "../../interfaces/Listas";
+import ListasPage from "../../interfaces/Lists";
 import ScopedPageRoute from "../state/createScopedPageRoute";
 
 export default function ListsPageRoute() {
@@ -17,7 +17,7 @@ export default function ListsPageRoute() {
       scope={{
         routeKey: "lists",
         initialActiveListId: listId,
-        initialSelectedPostId: null,
+        initialSelectedNewsId: null,
       }}
     />
   );

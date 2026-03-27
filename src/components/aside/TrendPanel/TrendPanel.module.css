@@ -1,7 +1,7 @@
 .trendPanel {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--border-color);
+  border: var(--border-default);
   border-radius: 28px;
   background-color: #ffffff;
   box-shadow: none;
@@ -27,9 +27,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.9rem;
+  font-size: var(--font-size-sm);
   font-weight: 600;
-  color: #2563eb;
+  color: var(--color-brand-primary);
   text-decoration: none;
   background: none;
   border: none;
@@ -65,5 +65,5 @@
 }
 
 .trendMeta {
-  font-size: 0.9rem;
+  font-size: var(--font-size-sm);
 }

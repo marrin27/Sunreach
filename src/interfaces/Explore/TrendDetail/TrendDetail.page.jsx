@@ -1,13 +1,12 @@
-import layoutStyles from "../../../shared/styles/AppLayout.module.css";
-import threeColumnStyles from "../../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./TrendDetail.module.css";
 import { NavigationSidebar } from "../../../components/menus/NavigationSidebar";
 import FeaturedSourcesPanel from "../../../components/aside/FeaturedSourcesPanel";
 import { TabsNav } from "../../../components/menus/TabsNav";
-import { FEED_ITEM_TYPE, FeedItemList, PostDetailPanel } from "../../../components/feeds";
+import { FEED_ITEM_TYPE, FeedItemList, NewsDetailPanel } from "../../../components/feeds";
 import IconButton from "../../../components/uiUtils/IconButton";
 import { SidebarActionsProvider } from "../../../shared/contexts/SidebarActionsContext";
-import { PostProfileProvider } from "../../../shared/contexts/PostProfileContext";
+import { NewsProfileProvider } from "../../../shared/contexts/NewsProfileContext";
+import AppThreeColumnScreen from "../../../shared/layout/AppThreeColumnScreen";
 import useTrendDetailController, { conversationTabs } from "./TrendDetail.logic";
 
 /**
@@ -21,7 +20,7 @@ import useTrendDetailController, { conversationTabs } from "./TrendDetail.logic"
 export default function TrendDetailPage({
   trendId,
   onCloseTrend,
-  initialSelectedPostId = null,
+  initialSelectedNewsId = null,
   initialScrollTop = 0,
   onRememberState,
 }) {
@@ -36,8 +35,8 @@ export default function TrendDetailPage({
     handleAddNews,
     handleBack,
     handleChangeConversationTab,
-    handleClosePostDetail,
-    handleEditPost,
+    handleCloseNewsDetail,
+    handleEditNews,
     handleFocusInlineComposer,
     handleLogout,
     handleNavigate,
@@ -45,48 +44,30 @@ export default function TrendDetailPage({
     handleProfileOpen,
     inlineComposerRef,
     isInlineComposerVisible,
-    orderedPosts,
+    orderedNews,
     resolvedTrend,
     scrollAreaRef,
-    selectedPost,
+    selectedNews,
     setInlineComposerVisible,
-    trendPosts,
+    trendNews,
   } = useTrendDetailController({
     trendId,
     onCloseTrend,
-    initialSelectedPostId,
+    initialSelectedNewsId,
     initialScrollTop,
     onRememberState,
   });
 
-  return (
-    <SidebarActionsProvider
-      value={{
-        onNavigate: handleNavigate,
-        onAddNews: handleAddNews,
-        onLogout: handleLogout,
-      }}
+  const mainContent = !selectedNews ? (
+    <section
+      className={styles.detailMain}
+      aria-label={
+        resolvedTrend
+          ? `Detalle ampliado de ${resolvedTrend.topic}`
+          : "Detalle de tendencia"
+      }
     >
-      <PostProfileProvider onOpenProfile={handleProfileOpen}>
-        <div className={`${layoutStyles.page} ${styles.detailPage}`}>
-          <div className={`${layoutStyles.layout} ${styles.detailLayout}`}>
-            <NavigationSidebar className={layoutStyles.sidebarRail} />
-
-            <div
-              ref={contentRegionRef}
-              className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.contentArea}`.trim()}
-            >
-              <div className={threeColumnStyles.threeColumnMain}>
-                {!selectedPost ? (
-                  <section
-                    className={styles.detailMain}
-                    aria-label={
-                      resolvedTrend
-                        ? `Detalle ampliado de ${resolvedTrend.topic}`
-                        : "Detalle de tendencia"
-                    }
-                  >
-                    <div className={styles.scrollArea} ref={scrollAreaRef}>
+      <div className={styles.scrollArea} ref={scrollAreaRef}>
                       <header className={styles.detailHeader}>
                         <IconButton
                           className={styles.backButton}
@@ -116,80 +97,88 @@ export default function TrendDetailPage({
                         </p>
                       )}
 
-                      {trendPosts.length > 0 ? (
+                      {trendNews.length > 0 ? (
                         <section
-                          className={styles.detailPosts}
+                          className={styles.detailNews}
                           aria-label="Publicaciones vinculadas a la tendencia"
                         >
-                          <header className={styles.postsHeader}>
-                            <h2 className={styles.postsTitle}>Conversación</h2>
+                          <header className={styles.newsHeader}>
+                            <h2 className={styles.newsTitle}>Conversación</h2>
                             <TabsNav
                               ariaLabel="Filtro de publicaciones de la tendencia"
-                              className={styles.postsTabs}
+                              className={styles.newsTabs}
                               tabs={conversationTabs}
                               activeTab={activeConversationTab}
                               onTabChange={(tabId) => handleChangeConversationTab(tabId)}
                             />
                           </header>
 
-                          <div className={styles.postsBody}>
+                          <div className={styles.newsBody}>
                             <FeedItemList
-                              type={FEED_ITEM_TYPE.post}
-                              items={orderedPosts}
+                              type={FEED_ITEM_TYPE.news}
+                              items={orderedNews}
                               showEmptyState={false}
                               onOpenDiscussion={handleOpenDiscussionShortcut}
-                              onEditPost={handleEditPost}
+                              onEditNews={handleEditNews}
                             />
                           </div>
                         </section>
                       ) : null}
-                    </div>
-                  </section>
-                ) : (
-                  <PostDetailPanel
-                    post={selectedPost}
-                    title="Noticia"
-                    onBack={handleClosePostDetail}
-                    backButtonAriaLabel="Volver a la conversación de la tendencia"
-                    showReplyButton={!isInlineComposerVisible}
-                    onReply={handleFocusInlineComposer}
-                    onEditPost={handleEditPost}
-                    contentComponentProps={{
-                      onOpenReply: handleFocusInlineComposer,
-                      inlineComposerRef,
-                      onComposerVisibilityChange: setInlineComposerVisible,
-                    }}
-                    visibilityRootRef={contentRegionRef}
-                    initialConversationMode={detailConversationMode}
-                    autoFocusComposer={detailConversationMode === "discursion"}
-                  />
-                )}
-              </div>
+      </div>
+    </section>
+  ) : (
+    <NewsDetailPanel
+      news={selectedNews}
+      title="Noticia"
+      onBack={handleCloseNewsDetail}
+      backButtonAriaLabel="Volver a la conversación de la tendencia"
+      showReplyButton={!isInlineComposerVisible}
+      onReply={handleFocusInlineComposer}
+      onEditNews={handleEditNews}
+      contentComponentProps={{
+        onOpenReply: handleFocusInlineComposer,
+        inlineComposerRef,
+        onComposerVisibilityChange: setInlineComposerVisible,
+      }}
+      visibilityRootRef={contentRegionRef}
+      initialConversationMode={detailConversationMode}
+      autoFocusComposer={detailConversationMode === "discursion"}
+    />
+  );
 
-              <aside
-                ref={asideRef}
-                className={`${threeColumnStyles.threeColumnAside} ${styles.rightRail}`.trim()}
-                aria-label="foro"
-              >
-                <div
-                  className={threeColumnStyles.threeColumnAsideInner}
-                  data-aside-inner
-                >
-                  <FeaturedSourcesPanel
-                    title="Fuentes destacadas"
-                    titleId="trend-detail-featured-sources-title"
-                    items={featuredVoices}
-                    headerActionLabel="Ver todas las recomendaciones"
-                    onItemClick={(item) => {
-                      handleProfileOpen(item);
-                    }}
-                  />
-                </div>
-              </aside>
-            </div>
-          </div>
-        </div>
-      </PostProfileProvider>
+  const asideContent = (
+    <FeaturedSourcesPanel
+      title="Fuentes destacadas"
+      titleId="trend-detail-featured-sources-title"
+      items={featuredVoices}
+      headerActionLabel="Ver todas las recomendaciones"
+      onItemClick={(item) => {
+        handleProfileOpen(item);
+      }}
+    />
+  );
+
+  return (
+    <SidebarActionsProvider
+      value={{
+        onNavigate: handleNavigate,
+        onAddNews: handleAddNews,
+        onLogout: handleLogout,
+      }}
+    >
+      <NewsProfileProvider onOpenProfile={handleProfileOpen}>
+        <AppThreeColumnScreen
+          sidebar={<NavigationSidebar />}
+          main={mainContent}
+          aside={asideContent}
+          scrollContainerRef={contentRegionRef}
+          asideRef={asideRef}
+          pageClassName={styles.detailPage}
+          layoutClassName={styles.detailLayout}
+          contentClassName={styles.contentArea}
+          asideClassName={styles.rightRail}
+        />
+      </NewsProfileProvider>
     </SidebarActionsProvider>
   );
 }

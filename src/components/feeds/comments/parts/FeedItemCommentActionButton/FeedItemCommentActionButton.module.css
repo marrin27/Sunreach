@@ -4,25 +4,25 @@
   gap: 6px;
   padding: 6px 14px;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--muted-text, #657786);
-  font-size: 0.85rem;
+  font-size: var(--font-size-caption);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
 }
 
 .commentActionButton:hover,
 .commentActionButton:focus-visible {
-  background-color: rgba(37, 99, 235, 0.12);
-  color: #2563eb;
+  background-color: rgba(var(--color-brand-primary-rgb), 0.12);
+  color: var(--color-brand-primary);
   outline: none;
 }
 
 .commentActionButtonActive {
-  color: #2563eb;
+  color: var(--color-brand-primary);
 }
 
 .commentActionIcon {

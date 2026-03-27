@@ -7,12 +7,10 @@ import FeedDetailContentComposer from "./parts/FeedDetailContentComposer";
 import FeedDetailFooter from "./parts/FeedDetailFooter";
 import FeedDetailDiscussionToolbar from "./parts/FeedDetailDiscussionToolbar";
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
-import { PostProfileProvider, usePostProfileAction } from "../../../shared/contexts/PostProfileContext";
-import { PostThreadProvider } from "../../../shared/contexts/PostThreadContext";
-import postConfig from "../post/post.config";
+import { NewsProfileProvider, useNewsProfileAction } from "../../../shared/contexts/NewsProfileContext";
+import { NewsThreadProvider } from "../../../shared/contexts/NewsThreadContext";
+import newsConfig from "../news/news.config";
 import { useFeedDetailController } from "./hooks/useFeedDetailController";
-import layoutStyles from "../../../shared/styles/AppLayout.module.css";
-import threeColumnStyles from "../../../shared/styles/ThreeColumnLayout.module.css";
 import { NavigationSidebar } from "../../menus/NavigationSidebar";
 import AsideSearch from "../../aside/AsideSearch";
 import FeaturedSourcesPanel from "../../aside/FeaturedSourcesPanel";
@@ -22,6 +20,7 @@ import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
 import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
 import { getExploreParaTiTopTrends } from "../../../shared/repositories/exploreRepository";
+import AppThreeColumnScreen from "../../../shared/layout/AppThreeColumnScreen";
 
 export function FeedDetailPanel({
   className = "",
@@ -31,8 +30,8 @@ export function FeedDetailPanel({
   item,
   config,
   onCreateComment,
-  onPostUpdate,
-  onEditPost,
+  onNewsUpdate,
+  onEditNews,
   onOpenProfile,
   contentComponentProps = {},
   visibilityRootRef,
@@ -42,11 +41,11 @@ export function FeedDetailPanel({
   autoFocusComposer = false,
   onMediaSelect,
   activeMediaState = null,
-  renderAfterPost = null,
+  renderAfterNews = null,
   commentComposerExtras = null,
   replyModalProps = null,
   hideHeader = false,
-  useMiniPostHeader = false,
+  useMiniNewsHeader = false,
   allowDiscussion = true,
   showReputation = true,
   hideConversation = false,
@@ -55,9 +54,9 @@ export function FeedDetailPanel({
   disableInlineMediaViewer = false,
   disableRouteShell = false
 }) {
-  const resolvedConfig = config ?? postConfig;
-  const resolvedPost = resolvedConfig.mapItemToPost?.(item) ?? item;
-  const panelProps = resolvedConfig.getPanelProps?.({ item: resolvedPost, post: resolvedPost }) ?? {};
+  const resolvedConfig = config ?? newsConfig;
+  const resolvedNews = resolvedConfig.mapItemToNews?.(item) ?? item;
+  const panelProps = resolvedConfig.getPanelProps?.({ item: resolvedNews, news: resolvedNews }) ?? {};
   const resolvedTitle = panelProps.title ?? title;
   const resolvedBackButtonAriaLabel = panelProps.backButtonAriaLabel ?? backButtonAriaLabel;
   const resolvedAllowDiscussion = panelProps.allowDiscussion ?? allowDiscussion;
@@ -66,7 +65,7 @@ export function FeedDetailPanel({
   const resolvedShowPageLabel = panelProps.showPageLabel ?? showPageLabel;
   const resolvedCommentComposerExtras = panelProps.commentComposerExtras ?? commentComposerExtras;
   const resolvedReplyModalProps = panelProps.replyModalProps ?? replyModalProps;
-  const resolvedRenderAfterPost = panelProps.renderAfterPost ?? renderAfterPost;
+  const resolvedRenderAfterNews = panelProps.renderAfterNews ?? renderAfterNews;
   const resolvedContentComponentProps = {
     ...contentComponentProps,
     ...(panelProps.contentComponentProps ?? {}),
@@ -75,14 +74,14 @@ export function FeedDetailPanel({
 
   const activeMediaKey = useMemo(() => {
     if (!activeMediaState?.origin) return null;
-    if (activeMediaState.origin === "post") return `post:${resolvedPost?.id ?? "post"}`;
+    if (activeMediaState.origin === "news") return `news:${resolvedNews?.id ?? "news"}`;
     if (activeMediaState.pageId) return `page:${activeMediaState.pageId}`;
     if (Number.isFinite(activeMediaState.pageIndex)) return `page:index:${activeMediaState.pageIndex}`;
     return null;
-  }, [activeMediaState, resolvedPost?.id]);
+  }, [activeMediaState, resolvedNews?.id]);
 
   const controller = useFeedDetailController({
-    resolvedPost,
+    resolvedNews,
     panelProps: {
       resolvedAllowDiscussion,
       initialConversationMode,
@@ -95,15 +94,16 @@ export function FeedDetailPanel({
     },
     onMediaSelect,
     onCreateComment,
-    onPostUpdate,
-    onEditPost,
+    onNewsUpdate,
+    onEditNews,
     visibilityRootRef,
   });
 
   const { state, actions, derived, refs } = controller;
-  const contextOpenProfile = usePostProfileAction();
+  const contextOpenProfile = useNewsProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
   const asideRef = useRef(null);
+  const scrollContainerRef = useRef(null);
   const {
     onNavigateSection,
     onLogout,
@@ -140,7 +140,7 @@ export function FeedDetailPanel({
     allowDiscussion: resolvedContentComponentProps?.allowDiscussion ?? resolvedAllowDiscussion,
   };
 
-  const shouldRenderContent = Boolean(state.currentPost);
+  const shouldRenderContent = Boolean(state.currentNews);
 
   const renderDiscussionToolbar = () => (
     <FeedDetailDiscussionToolbar
@@ -183,15 +183,15 @@ export function FeedDetailPanel({
     </>
   );
 
-  const postThreadContextValue = {
+  const newsThreadContextValue = {
     ...derived.commentThreadContextValue,
     renderReactionButtons,
   };
 
   const containerClassName = [
-    styles.postDetail,
-    isCompact ? styles.postDetailCompact : "",
-    hideHeader ? styles.postDetailNoHeader : "",
+    styles.newsDetail,
+    isCompact ? styles.newsDetailCompact : "",
+    hideHeader ? styles.newsDetailNoHeader : "",
     className,
   ]
     .filter(Boolean)
@@ -206,7 +206,7 @@ export function FeedDetailPanel({
       }
     : {};
 
-  const isActivePost = activeMediaState?.origin === "post";
+  const isActiveNews = activeMediaState?.origin === "news";
   const isActivePage = (page, index) => {
     if (activeMediaState?.origin !== "page") return false;
     if (activeMediaState.pageId && page?.id) return page.id === activeMediaState.pageId;
@@ -217,8 +217,8 @@ export function FeedDetailPanel({
   if (!shouldRenderContent) return null;
 
   const detailPanelContent = (
-    <PostProfileProvider onOpenProfile={resolvedOpenProfile}>
-      <PostThreadProvider value={postThreadContextValue}>
+    <NewsProfileProvider onOpenProfile={resolvedOpenProfile}>
+      <NewsThreadProvider value={newsThreadContextValue}>
         <div ref={refs.containerRef} className={`${containerClassName}`.trim()}>
           {!hideHeader ? (
             <FeedDetailHeader
@@ -239,8 +239,8 @@ export function FeedDetailPanel({
 
           <FeedDetailContentComposer
             scrollRef={refs.scrollRef}
-            currentPost={state.currentPost}
-            resolvedPost={resolvedPost}
+            currentNews={state.currentNews}
+            resolvedNews={resolvedNews}
             isCompact={isCompact}
             mergedContentComponentProps={mergedContentComponentProps}
             resolvedShowReputation={resolvedShowReputation}
@@ -248,7 +248,7 @@ export function FeedDetailPanel({
             resolvedAllowDiscussion={resolvedAllowDiscussion}
             resolvedHideConversation={resolvedHideConversation}
             resolvedCommentComposerExtras={resolvedCommentComposerExtras}
-            resolvedRenderAfterPost={resolvedRenderAfterPost}
+            resolvedRenderAfterNews={resolvedRenderAfterNews}
             preparedComments={derived.preparedComments}
             commentThreadVisibilityProps={commentThreadVisibilityProps}
             threadNotice={state.threadNotice}
@@ -257,8 +257,8 @@ export function FeedDetailPanel({
             isDiscussionMode={derived.isDiscussionMode}
             conversationMode={state.conversationMode}
             commentOrder={state.commentOrder}
-            postPages={derived.postPages}
-            isActivePost={isActivePost}
+            newsPages={derived.newsPages}
+            isActiveNews={isActiveNews}
             isActivePage={isActivePage}
             setActiveItemRef={actions.setActiveItemRef}
             onOpenProfile={resolvedOpenProfile}
@@ -288,13 +288,13 @@ export function FeedDetailPanel({
             isReplyModalOpen={state.isReplyModalOpen}
             onCloseReplyModal={actions.handleCloseReplyModal}
             onReplySubmit={actions.handleReplySubmit}
-            post={state.currentPost}
+            news={state.currentNews}
             allowDiscussion={resolvedAllowDiscussion}
             replyModalProps={resolvedReplyModalProps}
           />
           {!disableInlineMediaViewer && state.inlineViewerState.isOpen && state.inlineViewerState.mediaItems.length ? (
             <FeedMediaViewer
-              item={state.inlineViewerState.item ?? state.currentPost ?? resolvedPost}
+              item={state.inlineViewerState.item ?? state.currentNews ?? resolvedNews}
               mediaItems={state.inlineViewerState.mediaItems}
               activeIndex={state.inlineViewerState.activeIndex}
               totalMediaCount={state.inlineViewerState.mediaItems.length}
@@ -311,7 +311,7 @@ export function FeedDetailPanel({
               onSelectMedia={actions.handleInlineMediaSelect}
               DetailPanelComponent={resolvedConfig.DetailPanelComponent}
               detailPanelProps={
-                resolvedConfig.buildDetailPanelProps?.(state.inlineViewerState.item ?? state.currentPost ?? resolvedPost) ?? {}
+                resolvedConfig.buildDetailPanelProps?.(state.inlineViewerState.item ?? state.currentNews ?? resolvedNews) ?? {}
               }
               variant="compact"
               activeMediaState={activeMediaState}
@@ -319,8 +319,8 @@ export function FeedDetailPanel({
             />
           ) : null}
         </div>
-      </PostThreadProvider>
-    </PostProfileProvider>
+      </NewsThreadProvider>
+    </NewsProfileProvider>
   );
 
   if (disableRouteShell) {
@@ -346,46 +346,42 @@ export function FeedDetailPanel({
         onLogout,
       }}
     >
-      <PostProfileProvider onOpenProfile={onOpenProfileFromShell ?? resolvedOpenProfile}>
-        <div className={`${layoutStyles.page} ${styles.routePage}`.trim()}>
-          <div className={`${layoutStyles.layout} ${styles.routeLayout}`.trim()}>
-            <NavigationSidebar className={layoutStyles.sidebarRail} />
-
-            <div className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.routeContentArea}`.trim()}>
-              <div className={threeColumnStyles.threeColumnMain}>
-                <section className={styles.routeMainPanel} aria-label="Detalle de publicación">
-                  {detailPanelContent}
-                </section>
-              </div>
-
-              <aside
-                ref={asideRef}
-                className={`${threeColumnStyles.threeColumnAside} ${styles.routeAside}`.trim()}
-                aria-label="Panel de contexto"
-              >
-                <div className={threeColumnStyles.threeColumnAsideInner} data-aside-inner>
-                  <AsideSearch className={styles.routeAsideSearch} onSubmit={onSubmitGlobalSearch} />
-                  <TrendPanel
-                    title="Tendencias"
-                    titleId="feed-detail-trends-title"
-                    items={topExploreTrends}
-                    onAction={() => handleNavigate("Explorar")}
-                  />
-                  <FeaturedSourcesPanel
-                    title="Fuentes destacadas"
-                    titleId="feed-detail-featured-sources-title"
-                    items={featuredSources}
-                    headerActionLabel="Ver perfiles"
-                    headerActionIcon="fa-solid fa-user-group"
-                    onHeaderAction={() => handleNavigate("Siguiendo")}
-                    onItemClick={(profile) => resolvedOpenProfile?.(profile)}
-                  />
-                </div>
-              </aside>
-            </div>
-          </div>
-        </div>
-      </PostProfileProvider>
+      <NewsProfileProvider onOpenProfile={onOpenProfileFromShell ?? resolvedOpenProfile}>
+        <AppThreeColumnScreen
+          sidebar={<NavigationSidebar />}
+          main={(
+            <section className={styles.routeMainPanel} aria-label="Detalle de publicación">
+              {detailPanelContent}
+            </section>
+          )}
+          aside={(
+            <>
+              <AsideSearch className={styles.routeAsideSearch} onSubmit={onSubmitGlobalSearch} />
+              <TrendPanel
+                title="Tendencias"
+                titleId="feed-detail-trends-title"
+                items={topExploreTrends}
+                onAction={() => handleNavigate("Explorar")}
+              />
+              <FeaturedSourcesPanel
+                title="Fuentes destacadas"
+                titleId="feed-detail-featured-sources-title"
+                items={featuredSources}
+                headerActionLabel="Ver perfiles"
+                headerActionIcon="fa-solid fa-user-group"
+                onHeaderAction={() => handleNavigate("Siguiendo")}
+                onItemClick={(profile) => resolvedOpenProfile?.(profile)}
+              />
+            </>
+          )}
+          scrollContainerRef={scrollContainerRef}
+          asideRef={asideRef}
+          pageClassName={styles.routePage}
+          layoutClassName={styles.routeLayout}
+          contentClassName={styles.routeContentArea}
+          asideClassName={styles.routeAside}
+        />
+      </NewsProfileProvider>
     </SidebarActionsProvider>
   );
 }

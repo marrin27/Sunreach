@@ -2,18 +2,18 @@ import { render } from "@testing-library/react";
 
 import { FeedbackProvider } from "../../../shared/contexts/FeedbackContext";
 import { UserListsProvider } from "../../../shared/contexts/UserListsContext";
-import PostCard from "../post/PostCard";
+import NewsCard from "../news/NewsCard";
 import OpinionCard from "../opinion/card/OpinionCard";
 
-const basePost = {
-  id: "post-contract-1",
+const baseNews = {
+  id: "news-contract-1",
   displayName: "Ana Pérez",
   handle: "@anaperez",
   initials: "AP",
   avatarUrl: "",
   avatarColor: "#2563eb",
   postedAt: "2026-01-20T10:00:00.000Z",
-  text: "Post de prueba para contrato de estilos",
+  text: "News de prueba para contrato de estilos",
   media: null,
   attachments: {
     media: [],
@@ -67,8 +67,8 @@ const renderWithProviders = (ui) =>
   );
 
 describe("Feed styles contract", () => {
-  test("post usa clases new-only de card y header", () => {
-    const { container } = renderWithProviders(<PostCard post={basePost} onSelect={() => {}} />);
+  test("news usa clases new-only de card y header", () => {
+    const { container } = renderWithProviders(<NewsCard news={baseNews} onSelect={() => {}} />);
 
     const article = container.querySelector("article");
     expect(article).toBeTruthy();
@@ -80,10 +80,10 @@ describe("Feed styles contract", () => {
   });
 
 
-  test("post renderiza nota de comunidad sin errores de reputación", () => {
-    const postWithCommunityNote = {
-      ...basePost,
-      id: "post-contract-community",
+  test("news renderiza nota de comunidad sin errores de reputación", () => {
+    const newsWithCommunityNote = {
+      ...baseNews,
+      id: "news-contract-community",
       reputationStatus: "dudosa",
       comments: [
         {
@@ -106,7 +106,7 @@ describe("Feed styles contract", () => {
       ],
     };
 
-    const { getByText } = renderWithProviders(<PostCard post={postWithCommunityNote} onSelect={() => {}} />);
+    const { getByText } = renderWithProviders(<NewsCard news={newsWithCommunityNote} onSelect={() => {}} />);
 
     expect(getByText("Los lectores añadieron contexto")).toBeTruthy();
   });

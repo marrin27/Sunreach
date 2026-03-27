@@ -2,32 +2,32 @@
   --p: var(--thread-notice-progress, 0);
   --dockY: var(--thread-notice-dock-y, 0px);
   position: fixed;
-  top: calc(var(--layout-offset, 0px) + var(--post-detail-header-height));
-  left: var(--post-detail-header-left, 0px);
-  width: var(--post-detail-header-width, 100%);
+  top: calc(var(--layout-offset, 0px) + var(--news-detail-header-height));
+  left: var(--news-detail-header-left, 0px);
+  width: var(--news-detail-header-width, 100%);
   z-index: 11;
-  height: var(--post-detail-notice-height);
+  height: var(--news-detail-notice-height);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   padding: 0 24px;
-  background: var(--button-primary-gradient, #2563eb);
+  background: var(--button-primary-gradient, var(--color-brand-primary));
   color: #fff;
   font-size: 1rem;
   font-weight: 600;
   opacity: var(--p);
   transform: translateY(var(--dockY));
   clip-path: inset(calc((1 - var(--p)) * 100%) 0 0 0);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity var(--transition-base), transform var(--transition-base);
   pointer-events: none;
 }
 .threadNoticeBar[data-interactive="true"] { 
   pointer-events: auto; 
 }
 
-:global(.postDetailCompact) .threadNoticeBar { 
+:global(.newsDetailCompact) .threadNoticeBar { 
   position: sticky; 
-  top: var(--post-detail-header-height); 
+  top: var(--news-detail-header-height); 
   left: auto; 
   width: 100%; 
   box-shadow: none; 

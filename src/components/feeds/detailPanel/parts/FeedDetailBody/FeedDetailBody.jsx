@@ -4,8 +4,8 @@ import styles from "./FeedDetailBody.module.css";
 
 export default function FeedDetailBody({
   scrollRef,
-  postBlock,
-  afterPost,
+  newsBlock,
+  afterNews,
   pages,
   hideConversation,
   conversationHeader,
@@ -26,13 +26,13 @@ export default function FeedDetailBody({
   }, [conversationMode]);
 
   return (
-    <div className={styles.postDetailContent}>
-      <div ref={scrollRef} className={styles.postDetailScroll}>
-        {postBlock}
-        {afterPost}
+    <div className={styles.newsDetailContent}>
+      <div ref={scrollRef} className={styles.newsDetailScroll}>
+        {newsBlock}
+        {afterNews}
         {pages}
         {!hideConversation ? (
-          <div ref={contributionsSectionRef} className={styles.postDetailComments}>
+          <div ref={contributionsSectionRef} className={styles.newsDetailComments}>
             {conversationHeader}
             {commentComposer}
             {preparedComments.length ? (

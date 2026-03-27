@@ -2,11 +2,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   overflow: hidden;
-  background-color: var(--avatar-color, #2563eb);
+  background-color: var(--avatar-color, var(--color-brand-primary));
   color: #fff;
-  composes: compactAvatar from "../../../shared/styles/PostOpinionHeaderBody.module.css";
+  composes: compactAvatar from "../../../shared/styles/NewsOpinionHeaderBody.module.css";
 }
 
 .avatarButton {
@@ -17,9 +17,9 @@
 }
 
 .avatarButton:focus-visible {
-  outline: 3px solid rgba(37, 99, 235, 0.32);
+  outline: 3px solid rgba(var(--color-brand-primary-rgb), 0.32);
   outline-offset: 4px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .avatarImage {
@@ -38,28 +38,28 @@
   font-weight: 700;
   color: #fff;
   text-transform: uppercase;
-  composes: compactAvatarInitials from "../../../shared/styles/PostOpinionHeaderBody.module.css";
+  composes: compactAvatarInitials from "../../../shared/styles/NewsOpinionHeaderBody.module.css";
 }
 
 .headerPrimaryRow {
-  composes: compactMetaPrimary from "../../../shared/styles/PostOpinionHeaderBody.module.css";
+  composes: compactMetaPrimary from "../../../shared/styles/NewsOpinionHeaderBody.module.css";
 }
 
 .headerSecondaryRow {
-  composes: compactMetaSecondary from "../../../shared/styles/PostOpinionHeaderBody.module.css";
+  composes: compactMetaSecondary from "../../../shared/styles/NewsOpinionHeaderBody.module.css";
   gap: 10px;
 }
 
 .displayName {
-  composes: compactDisplayName from "../../../shared/styles/PostOpinionHeaderBody.module.css";
+  composes: compactDisplayName from "../../../shared/styles/NewsOpinionHeaderBody.module.css";
 }
 
 .handle {
-  composes: compactHandle from "../../../shared/styles/PostOpinionHeaderBody.module.css";
+  composes: compactHandle from "../../../shared/styles/NewsOpinionHeaderBody.module.css";
 }
 
 .time {
-  composes: compactTime from "../../../shared/styles/PostOpinionHeaderBody.module.css";
+  composes: compactTime from "../../../shared/styles/NewsOpinionHeaderBody.module.css";
 }
 
 .mediaGrid {
@@ -128,7 +128,7 @@
   text-decoration: none;
   color: inherit;
   background-color: #fff;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color var(--transition-base), box-shadow var(--transition-base);
 }
 
 .linkPreviewCard:hover {
@@ -136,7 +136,7 @@
 }
 
 .linkPreviewCard:focus-visible {
-  outline: 3px solid rgba(37, 99, 235, 0.28);
+  outline: 3px solid rgba(var(--color-brand-primary-rgb), 0.28);
   outline-offset: 2px;
 }
 
@@ -180,7 +180,7 @@
 
 .cardInteractive {
   cursor: pointer;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color var(--transition-base), box-shadow var(--transition-base);
 }
 
 .cardInteractive:hover {
@@ -199,11 +199,11 @@
 }
 
 .body {
-  composes: compactContent from "../../../shared/styles/PostOpinionHeaderBody.module.css";
+  composes: compactContent from "../../../shared/styles/NewsOpinionHeaderBody.module.css";
 }
 
 .headerContainer {
-  composes: compactHeader from "../../../shared/styles/PostOpinionHeaderBody.module.css";
+  composes: compactHeader from "../../../shared/styles/NewsOpinionHeaderBody.module.css";
   display: flex;
   align-items: flex-start;
   gap: 12px;
@@ -211,7 +211,7 @@
 }
 
 .headerMetaWrapper {
-  composes: compactContent from "../../../shared/styles/PostOpinionHeaderBody.module.css";
+  composes: compactContent from "../../../shared/styles/NewsOpinionHeaderBody.module.css";
   min-width: 0;
   flex: 1;
 }
@@ -219,7 +219,7 @@
 .authorButton {
   display: inline-flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--space-2);
   border: none;
   padding: 0;
   background: none;
@@ -227,8 +227,8 @@
 }
 
 .authorButton:focus-visible {
-  outline: 3px solid rgba(37, 99, 235, 0.28);
-  border-radius: 999px;
+  outline: 3px solid rgba(var(--color-brand-primary-rgb), 0.28);
+  border-radius: var(--radius-pill);
   outline-offset: 4px;
 }
 
@@ -239,7 +239,7 @@
 }
 
 .bodyText {
-  composes: bodyText from "../../../shared/styles/PostOpinionHeaderBody.module.css";
+  composes: bodyText from "../../../shared/styles/NewsOpinionHeaderBody.module.css";
 }
 
 .actionsRow {
@@ -247,7 +247,7 @@
 }
 
 .secondaryMetaText {
-  font-size: 0.85rem;
+  font-size: var(--font-size-caption);
   color: var(--muted-text, #64748b);
   font-weight: 500;
 }

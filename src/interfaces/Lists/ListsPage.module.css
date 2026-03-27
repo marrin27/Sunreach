@@ -1,0 +1,55 @@
+.listsPage {
+  overflow-x: hidden;
+}
+
+.listsLayout {
+  --layout-gap: 16px;
+}
+
+.contentArea {
+  --three-column-gap: 16px;
+  --three-column-main-gap: 12px;
+  --three-column-aside-gap: 20px;
+  min-height: 0;
+}
+
+.listsMain,
+.listsColumn,
+.listsScrollArea {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.listsColumn,
+.listsScrollArea {
+  flex: 1;
+  width: 100%;
+}
+
+.listsScrollArea {
+  scrollbar-gutter: stable both-edges;
+  position: relative;
+}
+
+.detailScrollArea {
+  padding-bottom: 20px;
+}
+
+.newsDetailMode {
+  padding: 0;
+  overflow-y: hidden;
+}
+
+.newsDetailPanel {
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-radius: 0;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.1);
+}
+
+@media (max-width: 768px) {
+  .overviewScrollArea {
+    padding: 0 12px 32px;
+  }
+}

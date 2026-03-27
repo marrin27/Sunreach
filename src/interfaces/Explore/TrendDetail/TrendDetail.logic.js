@@ -13,7 +13,7 @@ import {
 } from "../../../shared/repositories/exploreRepository";
 import {
   buildTrendDetailNarrative,
-  buildTrendPosts,
+  buildTrendNews,
   findTrendById,
   getInitials,
   getTrendSinceLabel,
@@ -38,7 +38,7 @@ export const conversationTabs = [
 export default function useTrendDetailController({
   trendId,
   onCloseTrend,
-  initialSelectedPostId = null,
+  initialSelectedNewsId = null,
   initialScrollTop = 0,
   onRememberState,
 }) {
@@ -50,13 +50,13 @@ export default function useTrendDetailController({
   } = useAppShell();
   const [activeConversationTab, setActiveConversationTab] = useState("top");
   const {
-    selectedId: selectedPostId,
-    setSelectedId: setSelectedPostId,
+    selectedId: selectedNewsId,
+    setSelectedId: setSelectedNewsId,
     detailConversationMode,
     openDetail,
     openDiscussion,
     closeDetail,
-  } = useDetailSelection({ initialSelectedId: initialSelectedPostId });
+  } = useDetailSelection({ initialSelectedId: initialSelectedNewsId });
   const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = useFeedInteraction();
   const inlineComposerRef = useRef(null);
   const contentRegionRef = useRef(null);
@@ -88,20 +88,20 @@ export default function useTrendDetailController({
     };
   }, [trendContext]);
 
-  const trendPosts = useMemo(
-    () => buildTrendPosts(resolvedTrend).slice(0, LIMITS.trendDetailMaxPosts),
+  const trendNews = useMemo(
+    () => buildTrendNews(resolvedTrend).slice(0, LIMITS.trendDetailMaxNews),
     [resolvedTrend]
   );
 
-  const selectedPost = useMemo(
-    () => trendPosts.find((post) => post.id === selectedPostId) ?? null,
-    [trendPosts, selectedPostId]
+  const selectedNews = useMemo(
+    () => trendNews.find((news) => news.id === selectedNewsId) ?? null,
+    [trendNews, selectedNewsId]
   );
 
   const { rememberState: rememberTrendHook, didRememberRef } = useScrollRestore({
     scrollContainerRef: scrollAreaRef,
     initialScrollTop,
-    isDetailOpen: !!selectedPost,
+    isDetailOpen: !!selectedNews,
   });
 
   const sinceLabel = getTrendSinceLabel(trendContext?.trend, trendContext?.index ?? 0);
@@ -114,7 +114,7 @@ export default function useTrendDetailController({
       lastTrendIdRef.current = trendId;
       didHydrateSelectionRef.current = true;
       setActiveConversationTab("top");
-      setSelectedPostId(initialSelectedPostId ?? null);
+      setSelectedNewsId(initialSelectedNewsId ?? null);
       setInlineComposerVisible(true);
       return;
     }
@@ -123,28 +123,28 @@ export default function useTrendDetailController({
       return;
     }
 
-    if (initialSelectedPostId == null) {
+    if (initialSelectedNewsId == null) {
       return;
     }
 
-    setSelectedPostId((current) => (current == null ? initialSelectedPostId : current));
+    setSelectedNewsId((current) => (current == null ? initialSelectedNewsId : current));
     didHydrateSelectionRef.current = true;
-  }, [initialSelectedPostId, setSelectedPostId, trendId]);
+  }, [initialSelectedNewsId, setSelectedNewsId, trendId]);
 
-  const orderedPosts = useMemo(() => {
+  const orderedNews = useMemo(() => {
     if (activeConversationTab === "recientes") {
-      return [...trendPosts].reverse();
+      return [...trendNews].reverse();
     }
 
-    return trendPosts;
-  }, [trendPosts, activeConversationTab]);
+    return trendNews;
+  }, [trendNews, activeConversationTab]);
 
   const { remember: rememberTrendState } = useRememberState({
     rememberState: rememberTrendHook,
     didRememberRef,
     onRememberState,
     getBasePayload: () => ({
-      selectedPostId,
+      selectedNewsId,
     }),
   });
 
@@ -194,36 +194,36 @@ export default function useTrendDetailController({
     onCloseTrend?.();
   };
 
-  const handleSelectPost = useCallback(
-    (post, options = {}) => {
-      if (!post?.id) {
+  const handleSelectNews = useCallback(
+    (news, options = {}) => {
+      if (!news?.id) {
         return;
       }
       rememberTrendState();
       setInlineComposerVisible(true);
-      openFeedDetail?.({ entityType: "news", entity: post, options });
-      openDetail(post.id, options);
+      openFeedDetail?.({ entityType: "news", entity: news, options });
+      openDetail(news.id, options);
     },
     [openDetail, openFeedDetail, rememberTrendState]
   );
 
   useEffect(() => {
     return registerInteractionHandlers({
-      openPostDetail: (post, options = {}) => {
-        if (!post?.id) return;
-        handleSelectPost(post, options);
+      openNewsDetail: (news, options = {}) => {
+        if (!news?.id) return;
+        handleSelectNews(news, options);
       },
     });
-  }, [handleSelectPost, registerInteractionHandlers]);
+  }, [handleSelectNews, registerInteractionHandlers]);
 
-  const handleOpenDiscussionShortcut = (post) => {
+  const handleOpenDiscussionShortcut = (news) => {
     rememberTrendState();
     setInlineComposerVisible(true);
-    openDiscussion(post.id);
+    openDiscussion(news.id);
   };
 
-  const handleEditPost = (post) => {
-    if (!post) {
+  const handleEditNews = (news) => {
+    if (!news) {
       return;
     }
     const snapshot = rememberTrendState();
@@ -233,11 +233,11 @@ export default function useTrendDetailController({
       originSection: "Explorar",
       stateSnapshot: snapshot,
       originTrendId: trendId,
-      presetPost: post,
+      presetNews: news,
     });
   };
 
-  const handleClosePostDetail = () => {
+  const handleCloseNewsDetail = () => {
     setInlineComposerVisible(true);
     closeFeedDetail?.();
     closeDetail();
@@ -275,8 +275,8 @@ export default function useTrendDetailController({
     handleAddNews,
     handleBack,
     handleChangeConversationTab,
-    handleClosePostDetail,
-    handleEditPost,
+    handleCloseNewsDetail,
+    handleEditNews,
     handleFocusInlineComposer,
     handleLogout,
     handleNavigate,
@@ -284,11 +284,11 @@ export default function useTrendDetailController({
     handleProfileOpen,
     inlineComposerRef,
     isInlineComposerVisible,
-    orderedPosts,
+    orderedNews,
     resolvedTrend,
     scrollAreaRef,
-    selectedPost,
+    selectedNews,
     setInlineComposerVisible,
-    trendPosts,
+    trendNews,
   };
 }

@@ -1,7 +1,7 @@
 import { LISTS_FEATURED_SOURCES_DATASET, LISTS_OVERVIEW_DATASET } from "../lists";
-import { normalizeListShape, normalizePostShape, normalizeProfileShape } from "../normalizers";
+import { normalizeListShape, normalizeNewsShape, normalizeProfileShape } from "../../repositories/utils/normalizers";
 import { PROFILE_DATASET } from "../profiles";
-import { POSTS_DATASET } from "../feed/posts";
+import { NEWS_DATASET } from "../feed/news";
 
 const FORBIDDEN_LEGACY_FIELDS = new Set(["time", "createdAt", "minutesAgo"]);
 
@@ -63,36 +63,36 @@ function expectCommentContract(comment, path, options = {}) {
   });
 }
 
-function expectPostContract(post, path, options = {}) {
+function expectNewsContract(news, path, options = {}) {
   const { requireHydratedIdentity = true } = options;
 
-  expectStringField(post, "id", path);
+  expectStringField(news, "id", path);
   if (requireHydratedIdentity) {
-    expectStringField(post, "displayName", path);
-    expectStringField(post, "handle", path);
-    expectStringField(post, "initials", path);
+    expectStringField(news, "displayName", path);
+    expectStringField(news, "handle", path);
+    expectStringField(news, "initials", path);
   } else {
-    expect(typeof post.displayName).toBe("string");
-    expectStringField(post, "handle", path);
-    expect(typeof post.initials).toBe("string");
+    expect(typeof news.displayName).toBe("string");
+    expectStringField(news, "handle", path);
+    expect(typeof news.initials).toBe("string");
   }
-  expectStringField(post, "text", path);
-  expectStringField(post, "postedAt", path);
-  expect(typeof post.tone).toBe("string");
-  expect(isObject(post.stats)).toBe(true);
+  expectStringField(news, "text", path);
+  expectStringField(news, "postedAt", path);
+  expect(typeof news.tone).toBe("string");
+  expect(isObject(news.stats)).toBe(true);
 
   ["replies", "retweets", "likes", "dislikes", "views"].forEach((statKey) => {
-    expectNumberField(post.stats, statKey, `${path}.stats`);
+    expectNumberField(news.stats, statKey, `${path}.stats`);
   });
 
-  expect(Array.isArray(post.comments)).toBe(true);
-  post.comments.forEach((comment, commentIndex) => {
+  expect(Array.isArray(news.comments)).toBe(true);
+  news.comments.forEach((comment, commentIndex) => {
     expectCommentContract(comment, `${path}.comments[${commentIndex}]`, options);
   });
 
-  expect(isObject(post.attachments)).toBe(true);
-  expect(Array.isArray(post.attachments.media)).toBe(true);
-  expect(Array.isArray(post.attachments.links)).toBe(true);
+  expect(isObject(news.attachments)).toBe(true);
+  expect(Array.isArray(news.attachments.media)).toBe(true);
+  expect(Array.isArray(news.attachments.links)).toBe(true);
 }
 
 function expectProfileContract(profile, path) {
@@ -112,7 +112,7 @@ function expectProfileContract(profile, path) {
   });
 
   expect(isObject(profile.stats)).toBe(true);
-  ["following", "followers", "posts", "highlights"].forEach((statKey) => {
+  ["following", "followers", "news", "highlights"].forEach((statKey) => {
     expectNumberField(profile.stats, statKey, `${path}.stats`);
   });
 
@@ -121,8 +121,8 @@ function expectProfileContract(profile, path) {
   expect(Array.isArray(profile.recommendedProfiles)).toBe(true);
   expect(Array.isArray(profile.timeline)).toBe(true);
 
-  profile.timeline.forEach((timelinePost, postIndex) => {
-    expectPostContract(timelinePost, `${path}.timeline[${postIndex}]`);
+  profile.timeline.forEach((timelineNews, newsIndex) => {
+    expectNewsContract(timelineNews, `${path}.timeline[${newsIndex}]`);
   });
 }
 
@@ -134,9 +134,9 @@ function expectListContract(list, path) {
   expect(isObject(list.createdBy)).toBe(true);
   expectStringField(list.createdBy, "handle", `${path}.createdBy`);
 
-  expect(Array.isArray(list.posts)).toBe(true);
-  list.posts.forEach((post, postIndex) => {
-    expectPostContract(post, `${path}.posts[${postIndex}]`, { requireHydratedIdentity: false });
+  expect(Array.isArray(list.news)).toBe(true);
+  list.news.forEach((news, newsIndex) => {
+    expectNewsContract(news, `${path}.news[${newsIndex}]`, { requireHydratedIdentity: false });
   });
 }
 
@@ -144,7 +144,7 @@ describe("schema governance contract", () => {
   test("rechaza campos legacy en datasets canónicos", () => {
     const canonicalSources = {
       profiles: PROFILE_DATASET,
-      posts: POSTS_DATASET,
+      news: NEWS_DATASET,
       listsOverview: LISTS_OVERVIEW_DATASET,
       listsFeaturedSources: LISTS_FEATURED_SOURCES_DATASET,
     };
@@ -163,10 +163,10 @@ describe("schema governance contract", () => {
     });
   });
 
-  test("valida contrato normalizado de posts y comentarios", () => {
-    POSTS_DATASET.forEach((post, postIndex) => {
-      const normalized = normalizePostShape(post);
-      expectPostContract(normalized, `posts[${postIndex}]`);
+  test("valida contrato normalizado de news y comentarios", () => {
+    NEWS_DATASET.forEach((news, newsIndex) => {
+      const normalized = normalizeNewsShape(news);
+      expectNewsContract(normalized, `news[${newsIndex}]`);
     });
   });
 

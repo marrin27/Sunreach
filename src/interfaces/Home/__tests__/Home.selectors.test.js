@@ -1,22 +1,22 @@
 import {
   buildFollowingProfileIndex,
   buildSubscriptions,
-  filterTimelinePosts,
+  filterTimelineNews,
 } from "../feature-data/home.selectors";
 
 describe("home.selectors", () => {
-  it("buildSubscriptions maneja posts sin handle", () => {
+  it("buildSubscriptions maneja news sin handle", () => {
     const followingProfileIndex = buildFollowingProfileIndex([]);
-    const postCollection = [
+    const newsCollection = [
       {
-        id: "post-1",
+        id: "news-1",
         displayName: "Canal Central",
         postedAt: "2026-01-15T10:00:00.000Z",
       },
     ];
 
     const subscriptions = buildSubscriptions(
-      postCollection,
+      newsCollection,
       followingProfileIndex,
       (handle, fallbackId) => handle ?? fallbackId
     );
@@ -43,29 +43,29 @@ describe("home.selectors", () => {
     ];
 
     const followingProfileIndex = buildFollowingProfileIndex(followingProfiles);
-    const postCollection = [
+    const newsCollection = [
       {
-        id: "post-1",
+        id: "news-1",
         displayName: "Agencia Uno",
         handle: "@agenciauno",
       },
       {
-        id: "post-2",
+        id: "news-2",
         displayName: "Agencia Uno",
         handle: "@agenciauno",
       },
       {
-        id: "post-3",
+        id: "news-3",
         displayName: "Editorial Local",
       },
       {
-        id: "post-4",
+        id: "news-4",
         displayName: "Editorial Local",
       },
     ];
 
     const subscriptions = buildSubscriptions(
-      postCollection,
+      newsCollection,
       followingProfileIndex,
       (handle) => (handle ? handle.replace(/^@/, "").toLowerCase() : null)
     );
@@ -82,17 +82,17 @@ describe("home.selectors", () => {
     });
   });
 
-  it("filterTimelinePosts respeta suscripción activa y sin filtro", () => {
-    const posts = [
-      { id: "post-1", displayName: "Agencia Uno", handle: "@agenciauno" },
-      { id: "post-2", displayName: "Editorial Local" },
-      { id: "post-3", displayName: "Agencia Uno", handle: "@agenciauno" },
+  it("filterTimelineNews respeta suscripción activa y sin filtro", () => {
+    const news = [
+      { id: "news-1", displayName: "Agencia Uno", handle: "@agenciauno" },
+      { id: "news-2", displayName: "Editorial Local" },
+      { id: "news-3", displayName: "Agencia Uno", handle: "@agenciauno" },
     ];
 
-    expect(filterTimelinePosts(posts, null)).toEqual(posts);
-    expect(filterTimelinePosts(posts, "@agenciauno")).toEqual([
-      posts[0],
-      posts[2],
+    expect(filterTimelineNews(news, null)).toEqual(news);
+    expect(filterTimelineNews(news, "@agenciauno")).toEqual([
+      news[0],
+      news[2],
     ]);
   });
 });

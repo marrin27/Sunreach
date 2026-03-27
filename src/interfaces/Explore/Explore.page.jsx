@@ -1,8 +1,6 @@
 import { useMemo, useRef } from "react";
 import { Navigate } from "react-router-dom";
 
-import layoutStyles from "../../shared/styles/AppLayout.module.css";
-import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./Explore.module.css";
 import sharedStyles from "./shared/ExploreShared.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
@@ -27,6 +25,7 @@ import { useAppShell } from "../../shared/contexts/AppShellContext";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
 import useExploreController from "./Explore.logic";
+import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
 
 export default function ExplorePage({
   onOpenTrend,
@@ -208,28 +207,10 @@ export default function ExplorePage({
     );
   }
 
-  return (
-    <SidebarActionsProvider
-      value={{
-        onNavigate: handleNavigate,
-        onAddNews: handleAddNews,
-        onLogout: handleLogout,
-      }}
-    >
-      <div className={`${layoutStyles.page} ${sharedStyles.explorePage}`}>
-      <div className={`${layoutStyles.layout} ${sharedStyles.exploreLayout}`}>
-        <NavigationSidebar
-          className={layoutStyles.sidebarRail}
-        />
-
-        <div
-          ref={scrollContainerRef}
-          className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${sharedStyles.contentArea}`.trim()}
-        >
-          <div className={threeColumnStyles.threeColumnMain}>
-            <section className={sharedStyles.exploreFeed} aria-label="Descubrimiento">
-              <div className={styles.scrollArea}>
-                <div className={styles.stickyRegion}>
+  const mainContent = (
+    <section className={sharedStyles.exploreFeed} aria-label="Descubrimiento">
+      <div className={styles.scrollArea}>
+        <div className={styles.stickyRegion}>
                   <ExploreSearchBar
                     mode="explore"
                     value={searchInputValue}
@@ -271,12 +252,12 @@ export default function ExplorePage({
                     activeTab={activeTab}
                     onTabChange={(tabId) => handleSelectTab(tabId)}
                   />
-                </div>
+        </div>
 
-                <div className={styles.timeline}>
-                  <div className={styles.mainColumn}>
-                    <section className={styles.trendSection} aria-label="Temas destacados">
-                      <ul className={styles.trendList}>
+        <div className={styles.timeline}>
+          <div className={styles.mainColumn}>
+            <section className={styles.trendSection} aria-label="Temas destacados">
+              <ul className={styles.trendList}>
                           {decoratedTimelineEntries.map((trend) => {
                             const voiceProfiles = trend.voiceProfiles;
                             const hasVoiceProfiles = voiceProfiles.length > 0;
@@ -362,48 +343,56 @@ export default function ExplorePage({
                               </li>
                             );
                           })}
-                        </ul>
-                        <button type="button" className={styles.showMore}>
-                          Mostrar más
-                        </button>
-                    </section>
-                  </div>
-                </div>
-              </div>
+              </ul>
+              <button type="button" className={styles.showMore}>
+                Mostrar más
+              </button>
             </section>
           </div>
-
-          <aside
-            ref={asideRef}
-            className={`${threeColumnStyles.threeColumnAside} ${sharedStyles.rightRail}`.trim()}
-            aria-label="foro"
-          >
-            <div
-              className={threeColumnStyles.threeColumnAsideInner}
-              data-aside-inner
-            >
-              <FeaturedSourcesPanel
-                title="Fuentes destacadas"
-                titleId="explore-featured-sources-title"
-                items={communityVoices.map((voice) => ({
-                  id: voice.id,
-                  displayName: voice.name,
-                  handle: voice.handle,
-                  initials: getInitials(voice.name),
-                  description: voice.bio,
-                  avatarColor: voice.accent,
-                }))}
-                headerActionLabel="Ver todas las recomendaciones"
-                onItemClick={(item) => {
-                  const resolvedProfile = getProfileByHandle(item.handle, item);
-                  handleProfileOpen(resolvedProfile ?? item);
-                }}
-              />
-            </div>
-          </aside>
         </div>
       </div>
-      </div>
+    </section>
+  );
+
+  const asideContent = (
+    <FeaturedSourcesPanel
+      title="Fuentes destacadas"
+      titleId="explore-featured-sources-title"
+      items={communityVoices.map((voice) => ({
+        id: voice.id,
+        displayName: voice.name,
+        handle: voice.handle,
+        initials: getInitials(voice.name),
+        description: voice.bio,
+        avatarColor: voice.accent,
+      }))}
+      headerActionLabel="Ver todas las recomendaciones"
+      onItemClick={(item) => {
+        const resolvedProfile = getProfileByHandle(item.handle, item);
+        handleProfileOpen(resolvedProfile ?? item);
+      }}
+    />
+  );
+
+  return (
+    <SidebarActionsProvider
+      value={{
+        onNavigate: handleNavigate,
+        onAddNews: handleAddNews,
+        onLogout: handleLogout,
+      }}
+    >
+      <AppThreeColumnScreen
+        sidebar={<NavigationSidebar />}
+        main={mainContent}
+        aside={asideContent}
+        scrollContainerRef={scrollContainerRef}
+        asideRef={asideRef}
+        pageClassName={sharedStyles.explorePage}
+        layoutClassName={sharedStyles.exploreLayout}
+        contentClassName={sharedStyles.contentArea}
+        asideClassName={sharedStyles.rightRail}
+      />
     </SidebarActionsProvider>
   );
 }

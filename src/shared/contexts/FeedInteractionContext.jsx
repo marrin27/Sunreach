@@ -2,13 +2,13 @@ import { createContext, useCallback, useContext, useMemo, useRef } from "react";
 
 const noop = () => {};
 
-const PostInteractionContext = createContext({
+const NewsInteractionContext = createContext({
   openFeedDetail: null,
   openFeedMedia: null,
   closeFeedSelection: null,
   closeFeedDetail: null,
   closeFeedMedia: null,
-  openPostDetail: null,
+  openNewsDetail: null,
   openOpinionDetail: null,
   registerInteractionHandlers: () => noop,
 });
@@ -20,18 +20,18 @@ export function FeedInteractionProvider({
   closeFeedSelection = null,
   closeFeedDetail = null,
   closeFeedMedia = null,
-  openPostDetail = null,
+  openNewsDetail = null,
   openOpinionDetail = null,
 }) {
   const handlersRegistryRef = useRef(new Map());
 
   const resolveLatestHandlers = useCallback(() => {
-    let nextPostHandler = null;
+    let nextNewsHandler = null;
     let nextOpinionHandler = null;
 
     handlersRegistryRef.current.forEach((handlers) => {
-      if (typeof handlers?.openPostDetail === "function") {
-        nextPostHandler = handlers.openPostDetail;
+      if (typeof handlers?.openNewsDetail === "function") {
+        nextNewsHandler = handlers.openNewsDetail;
       }
       if (typeof handlers?.openOpinionDetail === "function") {
         nextOpinionHandler = handlers.openOpinionDetail;
@@ -39,14 +39,14 @@ export function FeedInteractionProvider({
     });
 
     return {
-      openPostDetail: nextPostHandler,
+      openNewsDetail: nextNewsHandler,
       openOpinionDetail: nextOpinionHandler,
     };
   }, []);
 
   const registerInteractionHandlers = useCallback(
     (handlers = {}) => {
-      const token = Symbol("post-interaction-handler");
+      const token = Symbol("news-interaction-handler");
       handlersRegistryRef.current.set(token, handlers);
 
       return () => {
@@ -56,22 +56,22 @@ export function FeedInteractionProvider({
     []
   );
 
-  const handleOpenPostDetail = useCallback(
-    (post, options = {}) => {
+  const handleOpenNewsDetail = useCallback(
+    (news, options = {}) => {
       const activeHandlers = resolveLatestHandlers();
 
-      if (typeof activeHandlers.openPostDetail === "function") {
-        activeHandlers.openPostDetail(post, options);
+      if (typeof activeHandlers.openNewsDetail === "function") {
+        activeHandlers.openNewsDetail(news, options);
         return;
       }
 
-      if (typeof openPostDetail === "function") {
-        openPostDetail(post, options);
+      if (typeof openNewsDetail === "function") {
+        openNewsDetail(news, options);
       } else if (typeof openFeedDetail === "function") {
-        openFeedDetail({ entityType: "news", entity: post, options });
+        openFeedDetail({ entityType: "news", entity: news, options });
       }
     },
-    [openFeedDetail, openPostDetail, resolveLatestHandlers]
+    [openFeedDetail, openNewsDetail, resolveLatestHandlers]
   );
 
   const handleOpenOpinionDetail = useCallback(
@@ -127,22 +127,22 @@ export function FeedInteractionProvider({
       closeFeedSelection: handleCloseFeedSelection,
       closeFeedDetail: handleCloseFeedSelection,
       closeFeedMedia: handleCloseFeedSelection,
-      openPostDetail: handleOpenPostDetail,
+      openNewsDetail: handleOpenNewsDetail,
       openOpinionDetail: handleOpenOpinionDetail,
       registerInteractionHandlers,
     }),
-    [handleCloseFeedSelection, handleOpenFeedMedia, handleOpenOpinionDetail, handleOpenPostDetail, openFeedDetail, registerInteractionHandlers]
+    [handleCloseFeedSelection, handleOpenFeedMedia, handleOpenOpinionDetail, handleOpenNewsDetail, openFeedDetail, registerInteractionHandlers]
   );
 
   return (
-    <PostInteractionContext.Provider value={value}>
+    <NewsInteractionContext.Provider value={value}>
       {children}
-    </PostInteractionContext.Provider>
+    </NewsInteractionContext.Provider>
   );
 }
 
 export function useFeedInteraction() {
-  return useContext(PostInteractionContext);
+  return useContext(NewsInteractionContext);
 }
 
-export default PostInteractionContext;
+export default NewsInteractionContext;

@@ -1,7 +1,7 @@
 .modalBackdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.55);
+  background: var(--color-overlay-backdrop);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: flex-start;
@@ -12,11 +12,11 @@
 }
 
 .modalContent {
-  background: #ffffff;
-  border-radius: 20px;
+  background: var(--color-white);
+  border-radius: var(--radius-modal);
   width: min(740px, 100%);
   max-height: calc(100vh - 96px);
-  box-shadow: 0 30px 60px rgba(15, 23, 42, 0.18);
+  box-shadow: var(--shadow-modal);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -35,7 +35,7 @@
   margin: 0;
   font-size: 1.25rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-text-primary);
 }
 
 .modalCloseButton {
@@ -58,7 +58,7 @@
   gap: 12px;
   padding: 16px 24px 24px;
   border-top: 1px solid var(--border-color);
-  background: #ffffff;
+  background: var(--color-white);
 }
 
 .modalCancelButton {
@@ -66,20 +66,20 @@
   align-items: center;
   justify-content: center;
   padding: 10px 24px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid rgba(148, 163, 184, 0.6);
-  background: #ffffff;
-  color: #0f172a;
+  background: var(--color-white);
+  color: var(--color-text-primary);
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
 }
 
 .modalCancelButton:hover,
 .modalCancelButton:focus-visible {
-  color: #2563eb;
-  border-color: rgba(37, 99, 235, 0.45);
-  background-color: rgba(37, 99, 235, 0.08);
+  color: var(--color-brand-primary);
+  border-color: rgba(var(--color-brand-primary-rgb), 0.45);
+  background-color: var(--color-primary-soft);
   outline: none;
 }
 
@@ -88,18 +88,18 @@
   align-items: center;
   justify-content: center;
   padding: 10px 26px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: none;
-  background-color: #2563eb;
-  color: #ffffff;
+  background-color: var(--color-brand-primary);
+  color: var(--color-white);
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color var(--transition-base), color var(--transition-base);
 }
 
 .modalSaveButton:hover,
 .modalSaveButton:focus-visible {
-  background-color: #1d4ed8;
+  background-color: var(--color-brand-primary-strong);
   outline: none;
 }
 
@@ -116,7 +116,7 @@
   }
 
   .modalContent {
-    border-radius: 16px;
+    border-radius: var(--radius-xl);
     max-height: none;
   }
 

@@ -16,7 +16,7 @@ export default function NewsComposerModal({
   ariaLabel = NEWS_COMPOSER_MODAL_ARIA_LABEL,
   onClose,
   onPublish,
-  presetPost,
+  presetNews,
   currentUser,
   forumContext = null,
   availableForums = [],
@@ -25,7 +25,7 @@ export default function NewsComposerModal({
     isOpen,
     onClose,
     onPublish,
-    presetPost,
+    presetNews,
     forumContext,
     availableForums,
   });

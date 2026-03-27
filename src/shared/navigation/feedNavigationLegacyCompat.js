@@ -8,9 +8,8 @@ export function readLegacySelection(source = {}) {
   const input = asObject(source);
 
   return fromLegacySelectionFields({
-    selectedPostId: input.postId ?? input.selectedPostId,
-    selectedOpinionId: input.opinionId ?? input.selectedOpinionId,
     selectedNewsId: input.newsId ?? input.selectedNewsId,
+    selectedOpinionId: input.opinionId ?? input.selectedOpinionId,
   });
 }
 
@@ -28,7 +27,7 @@ export function buildLegacyDetailOriginFields(selection) {
   const legacySelection = toLegacySelectionFields(selection);
 
   return {
-    ...(legacySelection.selectedPostId ? { postId: legacySelection.selectedPostId } : {}),
+    ...(legacySelection.selectedNewsId ? { newsId: legacySelection.selectedNewsId } : {}),
     ...(legacySelection.selectedOpinionId ? { opinionId: legacySelection.selectedOpinionId } : {}),
     ...(legacySelection.selectedNewsId ? { newsId: legacySelection.selectedNewsId } : {}),
   };

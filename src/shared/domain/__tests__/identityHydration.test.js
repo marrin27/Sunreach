@@ -68,8 +68,8 @@ describe("identity hydration datasets", () => {
   test("las listas usan referencias de perfil y se hidratan desde el registro compartido", () => {
     const list = LISTS_OVERVIEW.find((entry) => entry.id === "movilidad-diaria");
     const listOwner = getProfileByHandle("@SevillaMueve");
-    const post = list.posts[0];
-    const postAuthor = getProfileByHandle(post.handle);
+    const news = list.news[0];
+    const newsAuthor = getProfileByHandle(news.handle);
     const featuredSource = LISTS_FEATURED_SOURCES.find((entry) => entry.handle === "@radar_vecinal");
     const featuredProfile = getProfileByHandle("@radar_vecinal");
 
@@ -81,12 +81,12 @@ describe("identity hydration datasets", () => {
       })
     );
 
-    expect(post).toEqual(
+    expect(news).toEqual(
       expect.objectContaining({
-        handle: postAuthor.handle,
-        displayName: postAuthor.displayName,
-        initials: postAuthor.initials,
-        avatarUrl: postAuthor.avatarUrl,
+        handle: newsAuthor.handle,
+        displayName: newsAuthor.displayName,
+        initials: newsAuthor.initials,
+        avatarUrl: newsAuthor.avatarUrl,
       })
     );
 

@@ -1,0 +1,32 @@
+import { LIMITS } from "../../shared/constants/constants";
+import { buildListMetaLabel } from "./listActions.helpers";
+
+export function buildListsIndex(lists = []) {
+  return lists.reduce((map, list) => {
+    const limitedNews = Array.isArray(list.news)
+      ? list.news.slice(0, LIMITS.listNewsMaxCount)
+      : [];
+
+    map.set(list.id, { ...list, news: limitedNews });
+    return map;
+  }, new Map());
+}
+
+export function formatListMeta(list) {
+  return buildListMetaLabel(list);
+}
+
+export function buildListPreviewModel(list) {
+  const previewNews = list.news?.[0] ?? null;
+  const previewText = previewNews?.text ?? "";
+
+  return {
+    previewNews,
+    previewLineClamp: Math.min(14, Math.max(3, Math.ceil(previewText.length / 70))),
+    canShowMediaPreview: Boolean(
+      (previewNews?.media || previewNews?.video || previewNews?.links?.length) &&
+        previewText.length < 650
+    ),
+    metaLabel: formatListMeta(list),
+  };
+}

@@ -1,9 +1,9 @@
 .noticeBar {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   padding: 10px 24px;
-  background: var(--button-primary-gradient, #2563eb);
+  background: var(--button-primary-gradient, var(--color-brand-primary));
   color: #ffffff;
   font-size: 1rem;
   font-weight: 600;
@@ -41,11 +41,11 @@
   font-size: 1rem;
   font-weight: 600;
   background-color: #ffffff;
-  color: #2563eb;
+  color: var(--color-brand-primary);
   border: 1.5px solid #ffffff;
   border-radius: 10px;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
   flex-shrink: 0;
 }
 

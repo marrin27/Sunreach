@@ -18,7 +18,7 @@ export function withForumMemberships(profile = {}) {
     stats: {
       following: stats.following ?? 0,
       followers: stats.followers ?? 0,
-      posts: stats.posts ?? 0,
+      news: stats.news ?? 0,
       highlights: stats.highlights ?? 0,
       forumMemberships:
         typeof stats.forumMemberships === "number"
@@ -67,7 +67,7 @@ export function buildFallbackProfile(normalizedHandle, fallbackProfile = {}) {
     stats: {
       following: fallbackProfile.stats?.following ?? 0,
       followers: fallbackProfile.stats?.followers ?? 0,
-      posts: fallbackProfile.stats?.posts ?? 0,
+      news: fallbackProfile.stats?.news ?? 0,
       highlights: fallbackProfile.stats?.highlights ?? 0,
       forumMemberships: fallbackProfile.stats?.forumMemberships,
     },

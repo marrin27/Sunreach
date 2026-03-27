@@ -2,9 +2,9 @@ import { render, screen } from "@testing-library/react";
 
 import { FeedItemList } from "./index";
 
-jest.mock("./post/PostCard", () => ({
+jest.mock("./news/NewsCard", () => ({
   __esModule: true,
-  default: ({ post }) => <article data-testid="post-card">{post.id}</article>,
+  default: ({ news }) => <article data-testid="news-card">{news.id}</article>,
 }));
 
 jest.mock("./opinion/card/OpinionCard", () => ({
@@ -15,14 +15,14 @@ jest.mock("./opinion/card/OpinionCard", () => ({
 describe("FeedItemList layout", () => {
   test("renderiza un contenedor vertical para los items", () => {
     const items = [{ id: "p1" }, { id: "p2" }];
-    const { container } = render(<FeedItemList type="post" items={items} />);
+    const { container } = render(<FeedItemList type="news" items={items} />);
 
     expect(container.firstChild).toHaveClass("feedItemList");
-    expect(screen.getAllByTestId("post-card")).toHaveLength(2);
+    expect(screen.getAllByTestId("news-card")).toHaveLength(2);
   });
 
   test("muestra loading con clase de estado", () => {
-    const { container } = render(<FeedItemList type="post" items={[]} isLoading loadingMessage="Cargando noticias..." />);
+    const { container } = render(<FeedItemList type="news" items={[]} isLoading loadingMessage="Cargando noticias..." />);
 
     expect(container.firstChild).toHaveClass("statusMessage");
     expect(screen.getByText("Cargando noticias...")).toBeInTheDocument();

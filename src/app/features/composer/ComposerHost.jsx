@@ -13,7 +13,7 @@ export default function ComposerHost() {
       isOpen={composerState.isOpen}
       onClose={closeComposer}
       onPublish={closeComposer}
-      presetPost={composerState.presetPost}
+      presetNews={composerState.presetNews}
       currentUser={CURRENT_USER}
       forumContext={composerState.forumContext}
       availableForums={composerState.availableForums}

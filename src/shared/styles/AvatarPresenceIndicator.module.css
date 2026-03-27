@@ -11,9 +11,9 @@
   right: -2px;
   width: 12px;
   height: 12px;
-  border-radius: 50%;
-  background-color: #2563eb;
-  border: 2px solid #ffffff;
+  border-radius: var(--radius-round);
+  background-color: var(--color-brand-primary);
+  border: 2px solid var(--color-white);
   box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.12);
 }
 

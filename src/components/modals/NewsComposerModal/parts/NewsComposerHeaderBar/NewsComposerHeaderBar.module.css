@@ -34,14 +34,14 @@
   display: inline-flex;
   align-items: center;
   gap: var(--news-composer-space-2);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid rgba(148, 163, 184, 0.4);
   background: rgba(148, 163, 184, 0.12);
   color: var(--news-composer-color-muted);
   font-weight: 600;
   padding: 6px var(--news-composer-space-3);
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
 }
 
 .composerModeButton i,
@@ -54,15 +54,15 @@
 .composerOpinionTypeButton:hover,
 .composerOpinionTypeButton:focus-visible {
   outline: none;
-  border-color: rgba(37, 99, 235, 0.4);
-  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(var(--color-brand-primary-rgb), 0.4);
+  background: rgba(var(--color-brand-primary-rgb), 0.08);
   color: var(--news-composer-color-primary-strong);
 }
 
 .composerModeButtonActive,
 .composerOpinionTypeButtonActive {
-  border-color: rgba(37, 99, 235, 0.45);
-  background: rgba(37, 99, 235, 0.12);
+  border-color: rgba(var(--color-brand-primary-rgb), 0.45);
+  background: rgba(var(--color-brand-primary-rgb), 0.12);
   color: var(--news-composer-color-primary-strong);
 }
 

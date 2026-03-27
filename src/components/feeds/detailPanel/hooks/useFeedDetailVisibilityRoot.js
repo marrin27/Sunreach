@@ -2,14 +2,14 @@ import { useLayoutEffect, useState } from "react";
 
 /**
  * Contrato:
- * - Entradas: refs externos de scroll/root/container y un identificador de entidad (`postId`) para recalcular.
+ * - Entradas: refs externos de scroll/root/container y un identificador de entidad (`newsId`) para recalcular.
  * - Salidas: `visibilityRootEl` y `visibilityRootMargin` para observers de visibilidad.
  * - Casos borde:
  *   - Sin root explícito: usa `scrollRef.current`.
  *   - Sin target (`containerRef.current`): mantiene margen por defecto.
  *   - React StrictMode: el efecto es idempotente, evita setState redundante.
  */
-export function useFeedDetailVisibilityRoot({ postId, visibilityRootRef, scrollRef, containerRef }) {
+export function useFeedDetailVisibilityRoot({ newsId, visibilityRootRef, scrollRef, containerRef }) {
   const [visibilityRootEl, setVisibilityRootEl] = useState(null);
   const [visibilityRootMargin, setVisibilityRootMargin] = useState("0px 0px 0px 0px");
 
@@ -26,13 +26,13 @@ export function useFeedDetailVisibilityRoot({ postId, visibilityRootRef, scrollR
     }
 
     const computed = getComputedStyle(containerEl);
-    const headerHeight = parseFloat(computed.getPropertyValue("--post-detail-header-height")) || 64;
+    const headerHeight = parseFloat(computed.getPropertyValue("--news-detail-header-height")) || 64;
     const layoutOffset = parseFloat(computed.getPropertyValue("--layout-offset")) || 0;
     const occludedTop = headerHeight + layoutOffset + 4;
     const nextMargin = `${-occludedTop}px 0px 0px 0px`;
 
     setVisibilityRootMargin((previous) => (previous === nextMargin ? previous : nextMargin));
-  }, [containerRef, postId, scrollRef, visibilityRootRef]);
+  }, [containerRef, newsId, scrollRef, visibilityRootRef]);
 
   return { visibilityRootEl, visibilityRootMargin };
 }

@@ -76,7 +76,7 @@ export function buildPathFromLegacyOrigin(originViewKey, originSnapshot = {}) {
     return listId ? `/listas/${listId}` : "/listas";
   }
   if (originViewKey === "history") {
-    const tab = sanitizeLegacySegment(originSnapshot.activeTab) || "posts";
+    const tab = sanitizeLegacySegment(originSnapshot.activeTab) || "news";
     return `/historial/tab/${tab}`;
   }
   if (originViewKey === "notifications") {
@@ -91,7 +91,7 @@ export function buildPathFromLegacyOrigin(originViewKey, originSnapshot = {}) {
   }
   if (originViewKey.startsWith("profile:")) {
     const handle = normalizeLegacyHandle(originViewKey.replace("profile:", ""));
-    const tab = sanitizeLegacySegment(originSnapshot.activeTab) || "posts";
+    const tab = sanitizeLegacySegment(originSnapshot.activeTab) || "news";
     if (!handle) return "/home";
     return `/${handle}/tab/${tab}`;
   }

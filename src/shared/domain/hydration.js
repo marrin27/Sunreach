@@ -17,13 +17,13 @@ export function hydrateCommentThread(comments = [], hydrateProfileEntry) {
   }));
 }
 
-export function hydratePostCollection(posts = [], hydrateProfileEntry, options = {}) {
+export function hydrateNewsCollection(news = [], hydrateProfileEntry, options = {}) {
   const { withRouteId = true } = options;
 
-  return toArray(posts).map((post) => ({
-    ...post,
-    ...(withRouteId ? { routeId: String(post.routeId ?? post.id ?? "") } : {}),
-    ...hydrateProfileEntry(post),
-    comments: hydrateCommentThread(post.comments, hydrateProfileEntry),
+  return toArray(news).map((news) => ({
+    ...news,
+    ...(withRouteId ? { routeId: String(news.routeId ?? news.id ?? "") } : {}),
+    ...hydrateProfileEntry(news),
+    comments: hydrateCommentThread(news.comments, hydrateProfileEntry),
   }));
 }

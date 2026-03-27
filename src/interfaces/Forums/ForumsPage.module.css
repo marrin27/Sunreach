@@ -1,0 +1,67 @@
+/* ========================================
+   Foros layout shell
+   ======================================== */
+
+.contentArea {
+  --three-column-gap: 16px;
+  --three-column-main-gap: 24px;
+  --three-column-aside-gap: 24px;
+  min-height: 0;
+}
+
+.forosFeed {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  max-width: 840px;
+  width: 100%;
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-top: none;
+  border-bottom: none;
+  border-radius: 0;
+  background-color: #ffffff;
+  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
+  --sticky-header-offset: 0px;
+}
+
+.rightRail {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.forumRulesCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: var(--border-default);
+  border-radius: 16px;
+  background-color: #ffffff;
+}
+
+.forumRulesCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.forumRulesCardTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.forumRulesList {
+  margin: 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: var(--secondary-color);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}

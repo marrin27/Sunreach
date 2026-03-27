@@ -1,12 +1,10 @@
 import { useState } from "react";
-import layoutStyles from "../../shared/styles/AppLayout.module.css";
-import threeColumnStyles from "../../shared/styles/ThreeColumnLayout.module.css";
 import styles from "./Profile.module.css";
 import shared from "../../shared/styles/PageScaffold.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import { FeedMediaViewer } from "../../components/feeds";
 import ConfirmationDialog from "../../components/uiUtils/ConfirmationDialog";
-import { PostProfileProvider } from "../../shared/contexts/PostProfileContext";
+import { NewsProfileProvider } from "../../shared/contexts/NewsProfileContext";
 import { OpinionProfileProvider } from "../../shared/contexts/OpinionProfileContext";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { getProfileByHandle } from "../../shared/repositories/profile/selectors";
@@ -15,13 +13,14 @@ import ProfileEditorModal from "./parts/ProfileEditorModal";
 import useProfileController from "./logic/useProfileController";
 import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
 import { resolveViewStateScopeInitials } from "../../shared/contexts/viewStateScope.helpers";
+import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
 
 export default function ProfilePage({
   showProfileBackButton = false,
   profileHandle,
   fallbackProfile,
   initialScrollTop = 0,
-  initialActiveTab = "posts",
+  initialActiveTab = "news",
   onRememberState,
 }) {
   const viewStateScope = useViewStateScope();
@@ -46,6 +45,14 @@ export default function ProfilePage({
   const profile = derivedData.profile;
 
   if (!profile) {
+    const emptyMain = (
+      <section className={styles.layoutProfileFeed} aria-label="Perfil no disponible">
+        <div className={shared.scrollArea}>
+          <div className={styles.viewEmptyMessage}>No se pudo localizar el perfil solicitado.</div>
+        </div>
+      </section>
+    );
+
     return (
       <SidebarActionsProvider
         value={{
@@ -54,26 +61,69 @@ export default function ProfilePage({
           onLogout: navigation.onLogout,
         }}
       >
-        <div className={`${layoutStyles.page} ${shared.page}`.trim()}>
-          <div className={`${layoutStyles.layout} ${shared.layout}`.trim()}>
-            <NavigationSidebar className={layoutStyles.sidebarRail} />
-            <div
-              ref={refs.scrollContainerRef}
-              className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.layoutContentArea}`.trim()}
-            >
-              <div className={threeColumnStyles.threeColumnMain}>
-                <section className={styles.layoutProfileFeed} aria-label="Perfil no disponible">
-                  <div className={shared.scrollArea}>
-                    <div className={styles.viewEmptyMessage}>No se pudo localizar el perfil solicitado.</div>
-                  </div>
-                </section>
-              </div>
-            </div>
-          </div>
-        </div>
+        <AppThreeColumnScreen
+          sidebar={<NavigationSidebar />}
+          main={emptyMain}
+          aside={null}
+          scrollContainerRef={refs.scrollContainerRef}
+          pageClassName={shared.page}
+          layoutClassName={shared.layout}
+          contentClassName={styles.layoutContentArea}
+        />
       </SidebarActionsProvider>
     );
   }
+
+  const profileMain = (
+    <section className={styles.layoutProfileFeed} aria-label={`Perfil de ${profile.displayName}`}>
+      <div className={shared.scrollArea}>
+        {!isTimelineDetailOpen ? (
+          <ProfileHeader
+            profile={profile}
+            showProfileBackButton={showProfileBackButton}
+            isOwnProfile={derivedData.isOwnProfile}
+            isFollowing={detailActions.isFollowing}
+            notificationsEnabled={detailActions.notificationsEnabled}
+            hasProfileTags={derivedData.hasProfileTags}
+            profileTags={derivedData.profileTags}
+            reputationValue={derivedData.reputationValue}
+            reputationPercent={derivedData.reputationPercent}
+            reputationFrac={derivedData.reputationFrac}
+            onBack={handlers.handleBackClick}
+            onHeaderSearch={navigation.handleHeaderSearch}
+            onOpenCover={() => detailActions.handlers.handleOpenProfileMediaViewer("cover")}
+            onOpenAvatar={() => detailActions.handlers.handleOpenProfileMediaViewer("avatar")}
+            onOpenEditModal={detailActions.handlers.handleOpenEditModal}
+            onToggleNotifications={detailActions.handlers.handleToggleNotifications}
+            onToggleFollow={detailActions.handlers.handleToggleFollow}
+            onOpenReputationDialog={detailActions.handlers.handleOpenReputationDialog}
+            buildCropImageStyle={detailActions.handlers.buildCropImageStyle}
+          />
+        ) : null}
+        <ProfileTimeline
+          activeTab={activeTab}
+          onTabChange={handlers.handleTimelineTabChange}
+          onRememberState={rememberProfileState}
+          profile={profile}
+          onEditNews={handlers.handleEditTimelineEntry}
+          onDetailVisibilityChange={setIsTimelineDetailOpen}
+        />
+      </div>
+    </section>
+  );
+
+  const profileAside = (
+    <ProfileAsideRail
+      profile={profile}
+      layoutStyles={styles}
+      onSearchSubmit={navigation.handleAsideSearchSubmit}
+      onNavigate={navigation.handleNavigate}
+      onOpenProfile={(recommended) => {
+        const resolvedProfile = getProfileByHandle(recommended?.handle, recommended);
+        navigation.handleProfileOpen(resolvedProfile ?? recommended);
+      }}
+    />
+  );
 
   return (
     <SidebarActionsProvider
@@ -83,78 +133,27 @@ export default function ProfilePage({
         onLogout: navigation.onLogout,
       }}
     >
-      <PostProfileProvider onOpenProfile={navigation.handleProfileOpen}>
+      <NewsProfileProvider onOpenProfile={navigation.handleProfileOpen}>
         <OpinionProfileProvider onOpenProfile={navigation.handleProfileOpen}>
-          <div className={`${layoutStyles.page} ${shared.page}`.trim()}>
-            <div className={`${layoutStyles.layout} ${shared.layout}`.trim()}>
-              <NavigationSidebar className={layoutStyles.sidebarRail} />
-
-              <div
-                ref={refs.scrollContainerRef}
-                className={`${layoutStyles.contentRegion} ${threeColumnStyles.threeColumnLayout} ${styles.layoutContentArea}`.trim()}
-              >
-                <div className={threeColumnStyles.threeColumnMain}>
-                  <section className={styles.layoutProfileFeed} aria-label={`Perfil de ${profile.displayName}`}>
-                    <div className={shared.scrollArea}>
-                      {!isTimelineDetailOpen ? (
-                        <ProfileHeader
-                        profile={profile}
-                        showProfileBackButton={showProfileBackButton}
-                        isOwnProfile={derivedData.isOwnProfile}
-                        isFollowing={detailActions.isFollowing}
-                        notificationsEnabled={detailActions.notificationsEnabled}
-                        profileMenuItems={derivedData.profileMenuItems}
-                        hasProfileTags={derivedData.hasProfileTags}
-                        profileTags={derivedData.profileTags}
-                        reputationValue={derivedData.reputationValue}
-                        reputationPercent={derivedData.reputationPercent}
-                        reputationFrac={derivedData.reputationFrac}
-                        onBack={handlers.handleBackClick}
-                        onHeaderSearch={navigation.handleHeaderSearch}
-                        onOpenCover={() => detailActions.handlers.handleOpenProfileMediaViewer("cover")}
-                        onOpenAvatar={() => detailActions.handlers.handleOpenProfileMediaViewer("avatar")}
-                        onOpenEditModal={detailActions.handlers.handleOpenEditModal}
-                        onToggleNotifications={detailActions.handlers.handleToggleNotifications}
-                        onToggleFollow={detailActions.handlers.handleToggleFollow}
-                        onOpenReputationDialog={detailActions.handlers.handleOpenReputationDialog}
-                        buildCropImageStyle={detailActions.handlers.buildCropImageStyle}
-                        />
-                      ) : null}
-                      <ProfileTimeline
-                        activeTab={activeTab}
-                        onTabChange={handlers.handleTimelineTabChange}
-                        onRememberState={rememberProfileState}
-                        profile={profile}
-                        onEditPost={handlers.handleEditTimelineEntry}
-                        onDetailVisibilityChange={setIsTimelineDetailOpen}
-                      />
-                    </div>
-                  </section>
-                </div>
-
-                <ProfileAsideRail
-                  asideRef={refs.asideRef}
-                  profile={profile}
-                  layoutStyles={styles}
-                  profileMenuItems={derivedData.profileMenuItems}
-                  onSearchSubmit={navigation.handleAsideSearchSubmit}
-                  onNavigate={navigation.handleNavigate}
-                  onOpenProfile={(recommended) => {
-                    const resolvedProfile = getProfileByHandle(recommended?.handle, recommended);
-                    navigation.handleProfileOpen(resolvedProfile ?? recommended);
-                  }}
-                />
-                <ProfileEditorModal
-                  isOpen={detailActions.isEditModalOpen}
-                  onRequestClose={detailActions.handlers.handleCloseEditModal}
-                  profile={profile}
-                  onSave={detailActions.handlers.handleSaveProfileChanges}
-                />
-              </div>
-            </div>
-            {detailActions.profileMediaViewer && detailActions.profileViewerPost ? (
+          <AppThreeColumnScreen
+            sidebar={<NavigationSidebar />}
+            main={profileMain}
+            aside={profileAside}
+            scrollContainerRef={refs.scrollContainerRef}
+            asideRef={refs.asideRef}
+            pageClassName={shared.page}
+            layoutClassName={shared.layout}
+            contentClassName={styles.layoutContentArea}
+          />
+          <ProfileEditorModal
+            isOpen={detailActions.isEditModalOpen}
+            onRequestClose={detailActions.handlers.handleCloseEditModal}
+            profile={profile}
+            onSave={detailActions.handlers.handleSaveProfileChanges}
+          />
+            {detailActions.profileMediaViewer && detailActions.profileViewerNews ? (
               <FeedMediaViewer
-                item={detailActions.profileViewerPost}
+                item={detailActions.profileViewerNews}
                 mediaItems={detailActions.profileViewerMediaItems}
                 activeIndex={0}
                 showComments={false}
@@ -179,9 +178,8 @@ export default function ProfilePage({
               closeLabel="Cerrar"
               onClose={detailActions.handlers.handleCloseReputationDialog}
             />
-          </div>
         </OpinionProfileProvider>
-      </PostProfileProvider>
+      </NewsProfileProvider>
     </SidebarActionsProvider>
   );
 }

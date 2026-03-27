@@ -27,7 +27,7 @@ function resolveFeedEntityId(entityType, entity) {
   const normalizedEntity = asObject(entity);
   const idCandidate =
     normalizedEntity.id ??
-    normalizedEntity.postId ??
+    normalizedEntity.newsId ??
     normalizedEntity.opinionId ??
     normalizedEntity.newsId;
 
@@ -40,17 +40,16 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
     options.feedSelection ??
       base.feedSelection ??
       readLegacySelection({
-        postId: options.postId ?? base.postId,
-        opinionId: options.opinionId ?? base.opinionId,
         newsId: options.newsId ?? base.newsId,
+        opinionId: options.opinionId ?? base.opinionId,
       }),
     {
       type: options.entityType ?? base.entityType,
       id:
         options.entityId ??
         base.entityId ??
-        options.postId ??
-        base.postId ??
+        options.newsId ??
+        base.newsId ??
         options.opinionId ??
         base.opinionId ??
         options.newsId ??
@@ -77,9 +76,8 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
   }
 
   const entityType = sanitizeLegacySegment(options.entityType ?? base.entityType);
-  const postId = sanitizeLegacySegment(options.postId ?? base.postId);
-  const opinionId = sanitizeLegacySegment(options.opinionId ?? base.opinionId);
   const newsId = sanitizeLegacySegment(options.newsId ?? base.newsId);
+  const opinionId = sanitizeLegacySegment(options.opinionId ?? base.opinionId);
   const rawOriginPath = options.originPath ?? base.originPath;
   const originPath = rawOriginPath ? normalizeLegacyPath(rawOriginPath, "/home") : "";
   const mediaId = sanitizeLegacySegment(options.mediaId ?? base.mediaId);
@@ -103,7 +101,7 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
     ...(originPath ? { originPath } : {}),
     ...legacyDetailOriginFields,
     ...(entityType && !normalizedFeedSelection ? { entityType } : {}),
-    ...(postId && !normalizedFeedSelection ? { postId } : {}),
+    ...(newsId && !normalizedFeedSelection ? { newsId } : {}),
     ...(opinionId && !normalizedFeedSelection ? { opinionId } : {}),
     ...(newsId && !normalizedFeedSelection ? { newsId } : {}),
     ...(mediaId ? { mediaId } : {}),
@@ -226,7 +224,7 @@ export function createFeedNavigationContract({
     if (typeof rememberViewState === "function") {
       rememberViewState(originViewKey, {
         ...originSnapshot,
-        // @deprecated Compat temporal para vistas legacy que aún leen selectedPostId/selectedOpinionId/selectedNewsId.
+        // @deprecated Compat temporal para vistas legacy que aún leen selectedNewsId/selectedOpinionId/selectedNewsId.
         ...buildLegacySelectionPayload(feedSelection),
       });
     }

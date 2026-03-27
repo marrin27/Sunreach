@@ -22,7 +22,7 @@ const buildReplyCollections = (comments = [], localReplies = {}) => {
 };
 
 export function useFeedDetailComments({
-  currentPost,
+  currentNews,
   localReplies,
   resolvedAllowDiscussion,
   conversationMode,
@@ -34,21 +34,21 @@ export function useFeedDetailComments({
   const [selectedCommentId, setSelectedCommentId] = useState(initialSelectedCommentId ?? null);
   const [commentReactions, setCommentReactions] = useState({});
   const [replyReactions, setReplyReactions] = useState({});
-  const previousPostIdRef = useRef(currentPost?.id ?? null);
+  const previousNewsIdRef = useRef(currentNews?.id ?? null);
 
   useEffect(() => {
-    const nextPostId = currentPost?.id ?? null;
-    if (previousPostIdRef.current === nextPostId) return;
+    const nextNewsId = currentNews?.id ?? null;
+    if (previousNewsIdRef.current === nextNewsId) return;
 
-    previousPostIdRef.current = nextPostId;
+    previousNewsIdRef.current = nextNewsId;
     setCommentOrder("recientes");
     setSelectedCommentId(initialSelectedCommentId ?? null);
     setCommentReactions({});
     setReplyReactions({});
-  }, [currentPost?.id, initialSelectedCommentId]);
+  }, [currentNews?.id, initialSelectedCommentId]);
 
   useEffect(() => {
-    const comments = currentPost?.comments ?? [];
+    const comments = currentNews?.comments ?? [];
     setCommentReactions((prev) => {
       const next = {};
       let hasChanges = false;
@@ -92,13 +92,13 @@ export function useFeedDetailComments({
       if (Object.keys(prev).length !== Object.keys(next).length) hasChanges = true;
       return hasChanges ? next : prev;
     });
-  }, [currentPost, localReplies]);
+  }, [currentNews, localReplies]);
 
   useEffect(() => {
     if (conversationMode === "discursion") setSelectedCommentId(null);
   }, [conversationMode]);
 
-  const allComments = useMemo(() => currentPost?.comments ?? [], [currentPost]);
+  const allComments = useMemo(() => currentNews?.comments ?? [], [currentNews]);
 
   const filteredComments = useMemo(() => {
     if (!resolvedAllowDiscussion) return allComments;
@@ -107,8 +107,8 @@ export function useFeedDetailComments({
   }, [allComments, conversationMode, resolvedAllowDiscussion]);
 
   const replyCollections = useMemo(
-    () => buildReplyCollections(currentPost?.comments ?? [], localReplies),
-    [currentPost?.comments, localReplies]
+    () => buildReplyCollections(currentNews?.comments ?? [], localReplies),
+    [currentNews?.comments, localReplies]
   );
 
   const orderedComments = useMemo(() => {

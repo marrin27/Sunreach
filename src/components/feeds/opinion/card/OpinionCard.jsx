@@ -1,5 +1,5 @@
 import { useOpinionProfileAction } from "../../../../shared/contexts/OpinionProfileContext";
-import { PostProfileProvider } from "../../../../shared/contexts/PostProfileContext";
+import { NewsProfileProvider } from "../../../../shared/contexts/NewsProfileContext";
 import { buildOpinionFeedItem, useOpinionCardConfig } from "../opinion.config";
 import FeedItemCard from "../../feedCard/FeedItemCard";
 
@@ -14,7 +14,7 @@ export default function OpinionCard({ opinion, onOpenProfile, onSelect, ...props
   }
 
   return (
-    <PostProfileProvider onOpenProfile={resolvedOpenProfile}>
+    <NewsProfileProvider onOpenProfile={resolvedOpenProfile}>
       <FeedItemCard
         item={opinion}
         feedItem={feedItem}
@@ -23,6 +23,6 @@ export default function OpinionCard({ opinion, onOpenProfile, onSelect, ...props
         onSelect={onSelect}
         {...props}
       />
-    </PostProfileProvider>
+    </NewsProfileProvider>
   );
 }

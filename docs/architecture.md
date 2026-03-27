@@ -40,7 +40,7 @@ Este documento declara la taxonomía y estándares globales para el proyecto, at
 ## Providers histórico
 
 - `src/app/providers.jsx` es el nivel "global".
-- Screen providers (p.ej. `SidebarActionsProvider`, `PostProfileProvider`, `ForumProfileProvider`) se deben instanciar dentro de cada pantalla.
+- Screen providers (p.ej. `SidebarActionsProvider`, `NewsProfileProvider`, `ForumProfileProvider`) se deben instanciar dentro de cada pantalla.
 - Feature providers (p.ej. `ExploreSearchProvider`) se usan en sub-lógica dedicada.
 
 ## Nomenclatura de carpetas

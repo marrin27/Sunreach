@@ -1,0 +1,137 @@
+:root {
+  --secondary-color: #0f172a;
+  --muted-text: #657786;
+  --border-color: #e5e7eb;
+  --background-muted: #f5f8fa;
+}
+
+.page {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  color: #0f172a;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background-color: var(--background-muted);
+  --page-padding-y: 0px; /* mantenla */
+  padding-inline: 8px;
+}
+
+.layout {
+  --sidebar-width: 264px;
+  --layout-gap: 16px;
+  --layout-offset: 0px;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  gap: var(--layout-gap);
+  width: 100%;
+  max-width: none;
+  align-items: stretch;
+  min-height: 100vh;
+  height: auto;
+
+}
+
+.sidebarRail {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  box-sizing: border-box;
+  /* Mantiene el margen interior sin alterar el alto del rail pegajoso. */
+  padding-block-start: var(--layout-offset, 8px);
+  /* Ajusta el alto visible para compensar el relleno superior y ocupar todo el viewport. */
+  height: calc(100vh - var(--layout-offset, 8px));
+  display: flex;
+}
+
+.contentRegion {
+  height: calc(100vh - (var(--page-padding-y) * 2));
+  min-height: 0;
+  /*
+   * Restablecemos el desplazamiento en el contenedor compartido para que el
+   * documento no genere una segunda barra externa y evitar el salto visual
+   * que el usuario describía.
+   */
+  overflow-y: auto;
+  /*
+   * Reservar el canal del scrollbar estabiliza el ancho y reduce micro saltos
+   * cuando aparece o desaparece la barra.
+   */
+  scrollbar-gutter: stable both-edges;
+  /* Mantiene la respiración lateral original compensando el ancho del scroll. */
+  padding-right: 4px;
+  /* Evita el rebote del scroll al alcanzar los extremos en navegadores modernos. */
+  overscroll-behavior: contain;
+  /* Habilita el desplazamiento con inercia en dispositivos iOS. */
+  -webkit-overflow-scrolling: touch;
+}
+
+.contentRegion::-webkit-scrollbar {
+  width: 10px;
+}
+
+.contentRegion::-webkit-scrollbar-thumb {
+  background-color: rgba(15, 23, 42, 0.18);
+  border-radius: var(--radius-pill);
+}
+
+.contentRegion:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(15, 23, 42, 0.28);
+}
+
+@media (max-width: 1400px) {
+  .layout {
+    width: 100%;
+  }
+}
+
+@media (max-width: 1280px) {
+  .layout {
+    --sidebar-width: clamp(72px, 16vw, 96px);
+    --layout-gap: 16px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .layout {
+    --layout-gap: 14px;
+    --layout-offset: 0px;
+  }
+}
+
+@media (max-width: 768px) {
+  .page {
+    --page-padding-y: 0px;
+    padding: var(--page-padding-y) 8px;
+  }
+
+  .layout {
+    height: calc(100vh - (var(--page-padding-y) * 2));
+  }
+}
+
+@media (max-width: 700px) {
+  .contentRegion {
+    padding-right: 2px;
+  }
+}
+
+@media (max-width: 600px) {
+  .layout {
+    height: auto;
+  }
+
+  .sidebarRail {
+    position: static;
+    height: auto;
+    padding-block-start: 0;
+  }
+
+  .contentRegion {
+    height: auto;
+    overflow: visible;
+    padding-right: 0;
+    scrollbar-gutter: auto;
+    overscroll-behavior: auto;
+  }
+}

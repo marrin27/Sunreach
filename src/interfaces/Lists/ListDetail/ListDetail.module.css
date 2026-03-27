@@ -1,0 +1,248 @@
+.detailMain {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  max-width: 840px;
+  margin-inline: auto;
+  width: 100%;
+  min-height: 0;
+  --sticky-header-offset: 0px;
+  --detail-header-safe-area: var(--detail-header-height, 112px);
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  background-color: #ffffff;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+  overflow: visible;
+}
+
+.detailHeader {
+  position: sticky;
+  top: 0px;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 22px 10px;
+  min-height: var(--detail-header-height, 80px);
+  border-bottom: 1px solid var(--border-color);
+  background-color: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+}
+
+.backButton {
+  --icon-button-size: 40px;
+  --icon-button-icon-size: 1.05rem;
+}
+
+.headerContent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.headerTopRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.listEntryMenuButton {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(15, 23, 42, 0.06);
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.listEntryMenuButton:hover,
+.listEntryMenuButton:focus-visible {
+  background-color: #ffffff;
+  border-color: var(--color-brand-primary);
+  outline: none;
+}
+
+.contextMenu {
+  position: absolute;
+  top: 42px;
+  right: 0;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 8px 0;
+  box-shadow: 0 14px 42px rgba(15, 23, 42, 0.16);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  z-index: 120;
+  min-width: 210px;
+}
+
+.contextMenuItem,
+.contextMenuItemDanger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+
+.contextMenuItem:hover {
+  background-color: rgba(var(--color-brand-primary-rgb), 0.08);
+}
+
+.contextMenuItemDanger {
+  color: #b91c1c;
+}
+
+.contextMenuItemDanger:hover {
+  background-color: rgba(185, 28, 28, 0.12);
+}
+
+.detailTitle {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--secondary-color);
+}
+
+.detailMeta {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted-text);
+}
+
+.detailBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 26px 10px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #1f2937;
+}
+
+.detailBody p {
+  margin: 0;
+}
+
+.detailBodyFallback {
+  padding: 18px 26px 10px;
+  color: var(--muted-text);
+  font-style: italic;
+}
+
+.detailNews {
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 24px;
+}
+
+.newsHeader {
+  top: calc(
+    var(--sticky-header-offset, 0px) + var(--detail-header-safe-area, 112px)
+  );
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 26px 8px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  background-color: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+}
+
+.newsTitle {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.sortControl {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+  color: var(--color-brand-primary);
+  border-radius: var(--radius-pill);
+}
+
+.sortSelect {
+  background-color: transparent;
+  font-size: 0.95rem;
+  font-weight: 700;
+  appearance: none;
+  outline: none;
+  min-width: 190px;
+  color: var(--color-brand-primary); /* Igual que cuando está cerrado */
+}
+
+/* Fuerza el estilo de las opciones del dropdown */
+.sortSelect option {
+  background-color: #ffffff;      /* Misma estética clara */
+  color: var(--color-brand-primary);                 /* Azul consistente */
+  font-weight: 700;               /* Igual que el seleccionado */
+  font-size: 0.95rem;
+  padding: 10px;                  /* Mejora la percepción visual */
+}
+
+.sortSelect:focus-visible {
+  outline: none;
+}
+
+.sortIcon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-brand-primary);
+}
+
+.newsBody {
+  display: flex;
+  padding-top: 0px;
+}
+
+.emptyListMessage {
+  padding: 20px 26px 24px;
+  color: var(--muted-text);
+  font-style: italic;
+}
+
+@media (max-width: 640px) {
+  .detailHeader {
+    padding: 16px;
+  }
+
+  .detailBody {
+    padding: 20px 16px;
+  }
+
+  .newsHeader {
+    padding: 12px 16px 10px;
+  }
+
+}

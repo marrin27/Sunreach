@@ -2,7 +2,7 @@ export { default } from "./NewsComposerModal.jsx";
 export { default as NewsComposerModal } from "./NewsComposerModal.jsx";
 export {
   CROP_RATIO_OPTIONS,
-  buildComposerDraftFromPost,
+  buildComposerDraftFromNews,
   createComposerDraft,
   createComposerEntry,
   findCropOptionByAspect,

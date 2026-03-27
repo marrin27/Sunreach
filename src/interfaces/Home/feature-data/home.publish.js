@@ -2,14 +2,14 @@
  * Publica el borrador del compositor de Home y devuelve el contenido creado.
  *
  * Contrato de retorno para consumidores como `useComposerState`:
- * - `createdItem`: entidad creada (`post` u `opinion`).
- * - `createdType`: "post" | "opinion".
+ * - `createdItem`: entidad creada (`news` u `opinion`).
+ * - `createdType`: "news" | "opinion".
  * - `forumOnly`: `true` cuando el contenido se publica solo en foro.
- * - `shouldAppendToTimeline`: `true` cuando Home debe añadir el resultado al `postCollection`.
+ * - `shouldAppendToTimeline`: `true` cuando Home debe añadir el resultado al `newsCollection`.
  */
 export async function publishHomeComposerDraft(payload, deps = {}) {
   const {
-    createPost,
+    createNews,
     currentUser,
     publishForoDraftOpinion,
     publishForoDraftPublication,
@@ -67,13 +67,13 @@ export async function publishHomeComposerDraft(payload, deps = {}) {
     };
   }
 
-  const newPost = await createPost(payload);
+  const newNews = await createNews(payload);
 
   if (targetForumIds.length) {
     targetForumIds.forEach((forumId) => {
       publishForoDraftPublication?.({
         forumId,
-        post: newPost,
+        news: newNews,
         forumOnly,
       });
     });
@@ -81,8 +81,8 @@ export async function publishHomeComposerDraft(payload, deps = {}) {
   }
 
   return {
-    createdItem: newPost,
-    createdType: "post",
+    createdItem: newNews,
+    createdType: "news",
     forumOnly,
     shouldAppendToTimeline: !forumOnly,
   };

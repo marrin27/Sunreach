@@ -1,13 +1,4 @@
-/* ========================================
-   Global theme tokens
-   ======================================== */
-:root {
-  --button-primary-color-start: #2563eb;
-  --button-primary-color-end: #2563eb;
-  --button-primary-gradient: #2563eb;
-  --button-primary-text-color: #ffffff;
-  --avatar-color: #2563eb;
-}
+@import "./themeSchema.css";
 
 /* ========================================
    Base document styles
@@ -24,7 +15,16 @@ body,
 
 body {
   margin: 0;
-  color: #0f172a;
-  background-color: #ffffff;
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--color-text-primary);
+  background-color: var(--color-white);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
 }

@@ -5,7 +5,7 @@ export default function FeedDetailFooter({
   isReplyModalOpen,
   onCloseReplyModal,
   onReplySubmit,
-  post,
+  news,
   allowDiscussion,
   replyModalProps,
 }) {
@@ -18,7 +18,7 @@ export default function FeedDetailFooter({
       isOpen={isReplyModalOpen}
       onClose={onCloseReplyModal}
       onSubmit={onReplySubmit}
-      post={post}
+      news={news}
       allowDiscussion={allowDiscussion}
       {...(replyModalProps ?? {})}
     />

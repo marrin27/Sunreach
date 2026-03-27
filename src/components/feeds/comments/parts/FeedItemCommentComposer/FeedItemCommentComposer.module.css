@@ -19,9 +19,9 @@
     justify-content:center; 
     width:var(--inline-reply-avatar-size); 
     height:var(--inline-reply-avatar-size); 
-    border-radius:50%; 
+    border-radius: var(--radius-round); 
     overflow:hidden; 
-    background:linear-gradient(135deg,#2563eb,#2563eb); 
+    background:linear-gradient(135deg,var(--color-brand-primary),var(--color-brand-primary)); 
 }
 
 .inlineReplyComposerAvatarImage { 
@@ -70,9 +70,9 @@
 
 .inlineReplySubmit { 
     padding:8px 16px; 
-    border-radius:999px; 
+    border-radius: var(--radius-pill); 
     border:none; 
-    background:var(--button-primary-gradient,#2563eb); 
+    background:var(--button-primary-gradient,var(--color-brand-primary)); 
     color:#fff; 
     font-weight:700; 
 }

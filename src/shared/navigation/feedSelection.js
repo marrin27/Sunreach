@@ -75,23 +75,21 @@ export function toLegacySelectionFields(selection) {
   const normalized = normalizeFeedSelection(selection);
   if (!normalized) {
     return {
-      selectedPostId: null,
-      selectedOpinionId: null,
       selectedNewsId: null,
+      selectedOpinionId: null,
     };
   }
 
   return {
-    selectedPostId: normalized.type === "post" ? normalized.id : null,
-    selectedOpinionId: normalized.type === "opinion" ? normalized.id : null,
     selectedNewsId: normalized.type === "news" ? normalized.id : null,
+    selectedOpinionId: normalized.type === "opinion" ? normalized.id : null,
   };
 }
 
 export function fromLegacySelectionFields(source = {}) {
   const input = asObject(source);
-  if (sanitizeSegment(input.selectedPostId)) {
-    return createFeedSelection({ type: "post", id: input.selectedPostId });
+  if (sanitizeSegment(input.selectedNewsId)) {
+    return createFeedSelection({ type: "news", id: input.selectedNewsId });
   }
 
   if (sanitizeSegment(input.selectedOpinionId)) {

@@ -1,26 +1,26 @@
 export const LIMITS = {
-  postContentMaxLength: 1000,
-  postMediaMaxItems: 4,
-  postTagsMax: 1,
-  postFeedMaxPosts: 50,
+  newsContentMaxLength: 1000,
+  newsMediaMaxItems: 4,
+  newsTagsMax: 1,
+  newsFeedMaxNews: 50,
 
   searchMaxLength: 1000,
 
   trendItemsMax: 10,
-  searchResultsMaxPosts: 50,
-  trendDetailMaxPosts: 50,
-  postDetailPanelMaxPosts: 50,
+  searchResultsMaxNews: 50,
+  trendDetailMaxNews: 50,
+  newsDetailPanelMaxNews: 50,
 
   followingMaxProfiles: 500,
 
-  historyMaxPosts: 50,
+  historyMaxNews: 50,
   historyMaxPeople: 50,
   historyMaxComments: 500,
 
   listsMaxCount: 100,
   listTitleMaxLength: 100,
   listDescriptionMaxLength: 500,
-  listPostsMaxCount: 1000,
+  listNewsMaxCount: 1000,
 
   profileNameMaxLength: 100,
   profileHandleMaxLength: 100,

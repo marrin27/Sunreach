@@ -1,0 +1,85 @@
+.notificationsSticky {
+  position: sticky;
+  top: var(--layout-offset, 0px);
+  z-index: 5;
+  background-color: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.notificationsTablist {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  column-gap: 16px;
+  row-gap: 0;
+  padding: 0 24px 12px;
+  min-height: 56px;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.notificationsTabButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 12px 8px 10px;
+  border: none;
+  background: none;
+  color: var(--muted-text);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.98rem;
+  cursor: pointer;
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: nowrap;
+  transition: color var(--transition-base);
+}
+
+.notificationsTabButton::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 4px;
+  border-radius: 999px 999px 0 0;
+  background: transparent;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease, background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.notificationsTabButton:hover {
+  color: var(--secondary-color);
+}
+
+.notificationsTabButton:hover:not(.notificationsTabButtonActive)::after {
+  transform: scaleX(1);
+  background-color: rgba(var(--color-brand-primary-rgb), 0.15);
+}
+
+.notificationsTabButton:focus-visible {
+  outline: 2px solid rgba(var(--color-brand-primary-rgb), 0.35);
+  outline-offset: 3px;
+}
+
+.notificationsTabButton:focus-visible:not(.notificationsTabButtonActive)::after {
+  transform: scaleX(1);
+  background-color: rgba(var(--color-brand-primary-rgb), 0.2);
+}
+
+.notificationsTabButtonActive {
+  color: var(--color-brand-primary);
+  font-weight: 700;
+}
+
+.notificationsTabButtonActive::after {
+  transform: scaleX(1);
+  background: linear-gradient(90deg, var(--color-brand-primary), var(--color-brand-primary));
+  box-shadow: 0 6px 14px rgba(var(--color-brand-primary-rgb), 0.3);
+}
