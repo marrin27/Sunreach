@@ -5,6 +5,7 @@ import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
 import { FOLLOWING_PROFILES } from "../../../shared/repositories/followingRepository";
 import { buildForumHomeFeedData } from "../../../shared/repositories/forum";
 import { normalizeProfileHandle } from "../../../shared/repositories/profile/normalizers";
+import { normalizeHomeFeedTab } from "../../../shared/navigation/homeFeedTabs";
 import {
   buildFollowingProfileIndex,
   buildSubscriptions,
@@ -13,14 +14,10 @@ import {
   listNews,
 } from "../feature-data";
 
-function normalizeHomeFeedTab(tabId) {
-  return tabId === "foros" || tabId === "siguiendo" ? tabId : "siguiendo";
-}
-
 export default function useHomeFeedState({
   shouldRenderFullLayout,
-  initialActiveFeedTab = "siguiendo",
-  routeIdentity = "home:siguiendo",
+  initialActiveFeedTab = "following",
+  routeIdentity = "home:following",
 }) {
   const [newsCollection, setNewsCollection] = useState([]);
   const [isLoadingNews, setIsLoadingNews] = useState(true);

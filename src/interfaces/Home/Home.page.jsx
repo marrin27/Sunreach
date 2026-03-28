@@ -14,6 +14,7 @@ import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
 import { NewsProfileProvider } from "../../shared/contexts/NewsProfileContext";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
+import { HOME_FEED_TABS, normalizeHomeFeedTab } from "../../shared/navigation/homeFeedTabs";
 import {
   CURRENT_USER,
   HOME_SOURCES,
@@ -41,8 +42,9 @@ export default function HomePage({
     initialSelectedOpinionId ?? viewStateScope?.initialSelectedOpinionId ?? null;
   const resolvedRememberState =
     onRememberState ?? viewStateScope?.onRememberState;
-  const resolvedInitialActiveFeedTab =
-    viewStateScope?.initialActiveFeedTab ?? "siguiendo";
+  const resolvedInitialActiveFeedTab = normalizeHomeFeedTab(
+    viewStateScope?.initialActiveFeedTab ?? "following"
+  );
   const {
     onNavigateSection,
     onLogout,
@@ -100,7 +102,7 @@ export default function HomePage({
     renderOnlyComposer,
     composerPresetNews,
     composerForumContext,
-    routeIdentity: viewStateScope?.routeKey ?? "home:siguiendo",
+    routeIdentity: viewStateScope?.routeKey ?? "home:following",
     onNavigateSection,
     onLogout,
     onOpenProfile,
@@ -148,16 +150,13 @@ export default function HomePage({
               </span>
             </button>
             <TabsNav
-              tabs={[
-                { id: "siguiendo", label: "Siguiendo" },
-                { id: "foros", label: "Foros" },
-              ]}
+              tabs={HOME_FEED_TABS}
               variant="menu-panel"
               activeTab={activeFeedTab}
               onTabChange={handleSelectFeedTab}
               ariaLabel="Tipo de feed en inicio"
             />
-            {activeFeedTab === "siguiendo" ? (
+            {activeFeedTab === "following" ? (
               <>
                 <EntityFilterBar
                   items={subscriptions}

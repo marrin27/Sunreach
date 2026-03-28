@@ -4,6 +4,7 @@
 import { ROUTE_PATHS } from "./routePaths";
 import { getNavigationPath } from "./navigationRegistry";
 import { buildRouteQueryString } from "../../shared/navigation/routeText";
+import { HOME_FEED_TAB_IDS, normalizeHomeFeedTab } from "../../shared/navigation/homeFeedTabs";
 
 export function getPathForSection(sectionLabel) {
   return getNavigationPath(sectionLabel);
@@ -16,10 +17,11 @@ export function buildProfilePath(handle) {
 }
 
 export function buildHomeFeedPath(feedTabId) {
-  if (!feedTabId || feedTabId === "siguiendo") {
+  const normalizedFeedTab = normalizeHomeFeedTab(feedTabId);
+  if (normalizedFeedTab === HOME_FEED_TAB_IDS.following) {
     return ROUTE_PATHS.home;
   }
-  return ROUTE_PATHS.homeTab(feedTabId);
+  return ROUTE_PATHS.homeTab(normalizedFeedTab);
 }
 
 export function buildProfileTabPath(handle, tabId) {
