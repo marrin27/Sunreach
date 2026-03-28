@@ -62,7 +62,7 @@ export default function ForumsTopControls({
         })}
       </div>
 
-      {activeTab === "sugeridos" ? (
+      {activeTab === "suggested" ? (
         <SecondaryTopicFilterBar
           items={forosTopicFilters}
           activeId={activeTopicFilter}

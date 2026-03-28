@@ -1,7 +1,7 @@
 export const FOROS_MAIN_TABS = [
-  { id: "inicio", label: "Inicio" },
-  { id: "mis-foros", label: "Mis foros" },
-  { id: "sugeridos", label: "Sugeridos" },
+  { id: "home", label: "Inicio" },
+  { id: "my-forums", label: "Mis foros" },
+  { id: "suggested", label: "Sugeridos" },
 ];
 
 export const FOROS_TOPIC_FILTERS = [

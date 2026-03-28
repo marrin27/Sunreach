@@ -4,6 +4,9 @@
 }
 
 .tabsMenuBase {
+  position: sticky;
+  top: var(--layout-offset, 0px);
+  z-index: 5;
   display: flex;
   flex-wrap: nowrap;
   align-items: flex-end;

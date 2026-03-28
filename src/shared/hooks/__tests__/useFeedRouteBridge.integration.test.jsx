@@ -26,13 +26,13 @@ describe("useFeedRouteBridge integración por vista", () => {
 
   const cases = [
     { view: "Home", pathname: "/home", search: "" },
-    { view: "Foros", pathname: "/foros", search: "" },
-    { view: "ForosDetail", pathname: "/foros/news/foro-1", search: "" },
-    { view: "Historial", pathname: "/historial/tabs/news", search: "" },
-    { view: "Listas", pathname: "/listas", search: "" },
-    { view: "Explore/SearchResults", pathname: "/explorar", search: "?q=ia" },
-    { view: "TrendDetail", pathname: "/explorar/trend/trend-1", search: "" },
-    { view: "Notificaciones", pathname: "/notificaciones/tabs/todos", search: "" },
+    { view: "Foros", pathname: "/forums", search: "" },
+    { view: "ForosDetail", pathname: "/forums/news/forum-1", search: "" },
+    { view: "Historial", pathname: "/history/tabs/news", search: "" },
+    { view: "Listas", pathname: "/lists", search: "" },
+    { view: "Explore/SearchResults", pathname: "/explore", search: "?q=ia" },
+    { view: "TrendDetail", pathname: "/explore/trend/trend-1", search: "" },
+    { view: "Notificaciones", pathname: "/notifications/tabs/all", search: "" },
     { view: "ProfileTimeline", pathname: "/@tu_redaccion/tabs/news", search: "" },
   ];
 

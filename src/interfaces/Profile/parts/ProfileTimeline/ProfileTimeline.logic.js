@@ -95,7 +95,7 @@ export default function useProfileTimelineLogic({
   }, [activeTab, closeDetail, selectedNewsId]);
 
   useEffect(() => {
-    if (activeTab !== "opiniones" && selectedOpinionId != null) {
+    if (activeTab !== "opinions" && selectedOpinionId != null) {
       closeOpinionDetail();
     }
   }, [activeTab, closeOpinionDetail, selectedOpinionId]);
@@ -103,7 +103,7 @@ export default function useProfileTimelineLogic({
 
   const isDetailOpen = Boolean(
     (activeTab === "news" && selectedNews) ||
-      (activeTab === "opiniones" && selectedOpinion)
+      (activeTab === "opinions" && selectedOpinion)
   );
 
   useEffect(() => {

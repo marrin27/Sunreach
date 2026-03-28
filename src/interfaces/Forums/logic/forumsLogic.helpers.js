@@ -2,9 +2,9 @@ import { formatRelativeTime } from "../../../shared/utils/date";
 
 export const normalizeForosTab = (tabId) => {
   if (tabId === "para-ti") {
-    return "sugeridos";
+    return "suggested";
   }
-  return tabId === "inicio" || tabId === "sugeridos" || tabId === "mis-foros" ? tabId : "inicio";
+  return tabId === "home" || tabId === "suggested" || tabId === "my-forums" ? tabId : "home";
 };
 
 export const decorateComment = (comment, nowRef) => ({

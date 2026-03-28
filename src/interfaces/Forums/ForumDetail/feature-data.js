@@ -1,6 +1,6 @@
 export const FORUM_DETAIL_TABS = [
-  { id: "opiniones", label: "Opiniones" },
-  { id: "noticias", label: "Noticias" },
-  { id: "comunicaciones", label: "Comunicaciones" },
-  { id: "miembros", label: "Miembros" },
+  { id: "opinions", label: "Opiniones" },
+  { id: "news", label: "Noticias" },
+  { id: "communications", label: "Comunicaciones" },
+  { id: "members", label: "Miembros" },
 ];

@@ -2,8 +2,8 @@ import { SEARCH_PEOPLE_RESULTS, SEARCH_NEWS_RESULTS } from "../../../shared/repo
 
 export const searchResultTabs = [
   { id: "top", label: "Top" },
-  { id: "recientes", label: "Recientes" },
-  { id: "personas", label: "Personas" },
+  { id: "recent", label: "Recientes" },
+  { id: "people", label: "Personas" },
 ];
 
 export function buildSearchResultDataset({
@@ -20,11 +20,11 @@ export function buildSearchResultDataset({
       people: people.slice(0, 3),
       news,
     },
-    recientes: {
+    recent: {
       people: [],
       news: recentNews,
     },
-    personas: {
+    people: {
       people,
       news: [],
     },

@@ -167,14 +167,14 @@ export default function ProfileTimeline({
             ariaControls: "profile-panel-news",
           },
           {
-            id: "opiniones",
+            id: "opinions",
             label: "Opiniones",
-            ariaControls: "profile-panel-opiniones",
+            ariaControls: "profile-panel-opinions",
           },
           {
-            id: "listas",
+            id: "lists",
             label: "Listas",
-            ariaControls: "profile-panel-listas",
+            ariaControls: "profile-panel-lists",
           },
         ]}
         activeTab={activeTab}
@@ -200,9 +200,9 @@ export default function ProfileTimeline({
               <div className={timelineStyles.emptyMessage}>Aún no hay actividad pública para mostrar.</div>
             )}
           </section>
-        ) : activeTab === "opiniones" ? (
+        ) : activeTab === "opinions" ? (
           <section
-            id="profile-panel-opiniones"
+            id="profile-panel-opinions"
             role="tabpanel"
             tabIndex={0}
             aria-label="Opiniones del perfil"
@@ -220,7 +220,7 @@ export default function ProfileTimeline({
           </section>
         ) : (
           <section
-            id="profile-panel-listas"
+            id="profile-panel-lists"
             role="tabpanel"
             tabIndex={0}
             aria-label="Listas del perfil"

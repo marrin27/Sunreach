@@ -58,12 +58,12 @@ export default function ForumsMainContent({ detailSelection, filters, forosMainT
       {filters.submittedSearchQuery ? (
         <ForumList
           forums={detailSelection.searchedForums}
-          showRoleChip={filters.activeTab !== "sugeridos"}
+          showRoleChip={filters.activeTab !== "suggested"}
           getCurrentRoleLabel={filters.getCurrentRoleLabel}
           handleOpenForumDetail={detailSelection.handleOpenForumDetail}
           handleOpenProfile={navigation.handleOpenProfile}
         />
-      ) : filters.activeTab === "inicio" ? (
+      ) : filters.activeTab === "home" ? (
         <ForumsHomeTab
           activeForumFeed={filters.activeForumFeed}
           activeForumFeedId={filters.activeForumFeedId}
@@ -73,7 +73,7 @@ export default function ForumsMainContent({ detailSelection, filters, forosMainT
           setActiveForumFeedId={filters.setActiveForumFeedId}
           onOpenProfile={navigation.handleOpenProfile}
         />
-      ) : filters.activeTab === "mis-foros" ? (
+      ) : filters.activeTab === "my-forums" ? (
         <ForumList
           forums={detailSelection.forosHomeForums}
           showRoleChip

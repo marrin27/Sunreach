@@ -15,7 +15,7 @@ export default function useForumsDerivedData({
 }) {
   const forumHomeFeedData = useMemo(
     () => buildForumHomeFeedData({ currentUserHandle, activeForumFeedId, nowRef: Date.now() }),
-    [activeForumFeedId, currentUserHandle, forumContentVersion]
+    [activeForumFeedId, currentUserHandle]
   );
   const { forosHomeForums, activeForumFeed, feedForumItems, homeFeedNews } = forumHomeFeedData;
 
@@ -29,7 +29,7 @@ export default function useForumsDerivedData({
     return getForosForTab(selectedTopic?.sourceTab ?? "para-ti");
   }, [activeTopicFilter]);
 
-  const forumsForSearch = activeTab === "inicio" || activeTab === "mis-foros" ? forosHomeForums : suggestedForums;
+  const forumsForSearch = activeTab === "home" || activeTab === "my-forums" ? forosHomeForums : suggestedForums;
 
   const searchedForums = useMemo(() => {
     const normalizedQuery = submittedSearchQuery.trim().toLowerCase();

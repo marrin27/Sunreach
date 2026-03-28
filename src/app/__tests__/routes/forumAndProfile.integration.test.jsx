@@ -45,7 +45,7 @@ describe("forum and profile integration", () => {
   });
 
   it("abre el forum detail desde la lista de foros", async () => {
-    renderApp(["/forums/tabs/mis-foros"]);
+    renderApp(["/forums/tabs/my-forums"]);
 
     await userEvent.click(screen.getByRole("heading", { name: "Alertas urbanas en tiempo real" }));
 

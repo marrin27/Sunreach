@@ -107,7 +107,7 @@ export default function useForumsNewsActions({
             },
           });
 
-          if (!activeForum && activeTab === "inicio") {
+          if (!activeForum && activeTab === "home") {
             rememberForosState({ selectedNewsId: news.id, selectedOpinionId: null });
           }
           return;

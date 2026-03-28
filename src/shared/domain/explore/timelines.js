@@ -1,5 +1,5 @@
 export const exploreTimelines = {
-  "para-ti": {
+  "for-you": {
     "entries": [
       {
         "id": "para-ti-spotlight",
@@ -71,7 +71,7 @@ export const exploreTimelines = {
       }
     ]
   },
-  "internacional": {
+  "international": {
     "entries": [
       {
         "id": "internacional-spotlight",
@@ -149,7 +149,7 @@ export const exploreTimelines = {
       }
     ]
   },
-  "nacional": {
+  "national": {
     "entries": [
       {
         "id": "nacional-spotlight",
@@ -225,7 +225,7 @@ export const exploreTimelines = {
       }
     ]
   },
-  "sociedad": {
+  "society": {
     "entries": [
       {
         "id": "sociedad-spotlight",
@@ -288,7 +288,7 @@ export const exploreTimelines = {
       }
     ]
   },
-  "cultura": {
+  "culture": {
     "entries": [
       {
         "id": "cultura-spotlight",
@@ -364,7 +364,7 @@ export const exploreTimelines = {
       }
     ]
   },
-  "deportes": {
+  "sports": {
     "entries": [
       {
         "id": "deportes-spotlight",

@@ -32,7 +32,7 @@ import { useAppShell } from "../../../shared/contexts/AppShellContext";
 
 export const conversationTabs = [
   { id: "top", label: "Top" },
-  { id: "recientes", label: "Recientes" },
+  { id: "recent", label: "Recientes" },
 ];
 
 export default function useTrendDetailController({
@@ -132,7 +132,7 @@ export default function useTrendDetailController({
   }, [initialSelectedNewsId, setSelectedNewsId, trendId]);
 
   const orderedNews = useMemo(() => {
-    if (activeConversationTab === "recientes") {
+    if (activeConversationTab === "recent") {
       return [...trendNews].reverse();
     }
 

@@ -260,7 +260,7 @@ export function useForumsController({
   const handleTabRouteChange = useCallback(
     (tabId, topicId = null) => {
       const targetPath = buildForosTabPath(tabId, {
-        topicId: tabId === "sugeridos" ? topicId ?? activeTopicFilter : null,
+        topicId: tabId === "suggested" ? topicId ?? activeTopicFilter : null,
       });
       logForosDebug("handleTabRouteChange:navigate", {
         tabId,

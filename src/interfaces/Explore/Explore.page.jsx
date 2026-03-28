@@ -32,7 +32,7 @@ export default function ExplorePage({
 }) {
   const viewStateScope = useViewStateScope();
   const resolvedInitialActiveTab =
-    viewStateScope?.initialActiveTab ?? "para-ti";
+    viewStateScope?.initialActiveTab ?? "for-you";
   const resolvedInitialScrollTop =
     viewStateScope?.initialScrollTop ?? 0;
   const resolvedInitialSearchState =
@@ -94,7 +94,7 @@ export default function ExplorePage({
   useParallelAsideScroll({ asideRef, scrollContainerRef });
 
   const activeTimeline = useMemo(
-    () => exploreTimelines[activeTab] ?? exploreTimelines["para-ti"],
+    () => exploreTimelines[activeTab] ?? exploreTimelines["for-you"],
     [activeTab]
   );
 
@@ -105,12 +105,12 @@ export default function ExplorePage({
       return cappedEntries;
     }
 
-    if (activeTab !== "para-ti") {
+    if (activeTab !== "for-you") {
       return [];
     }
 
     return exploreTabs
-      .filter((tab) => tab.id !== "para-ti")
+      .filter((tab) => tab.id !== "for-you")
       .map((tab) => {
         const [topEntry] = exploreTimelines[tab.id]?.entries ?? [];
         if (!topEntry) {
@@ -119,7 +119,7 @@ export default function ExplorePage({
 
         return {
           ...topEntry,
-          id: `para-ti-fallback-${tab.id}-${topEntry.id}`,
+          id: `for-you-fallback-${tab.id}-${topEntry.id}`,
           originalTrendId: topEntry.id,
         };
       })
@@ -134,7 +134,7 @@ export default function ExplorePage({
           .map((id) => exploreVoiceProfiles[id])
           .filter(Boolean);
         const firstSeenLabel = getTrendSinceLabel(trend, index);
-        const shouldIncludeSinceLabel = activeTab !== "para-ti";
+        const shouldIncludeSinceLabel = activeTab !== "for-you";
         const activityLabelParts = [];
         if (shouldIncludeSinceLabel && firstSeenLabel) {
           activityLabelParts.push(firstSeenLabel);
