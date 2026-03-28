@@ -62,7 +62,7 @@ export default function useHomeInteractions({
       detailRoute?.type === "news" ||
       detailRoute?.type === "opinion"
         ? `${detailRoute.type}:${detailEntityId ?? ""}`
-        : location.pathname === "/home"
+        : location.pathname.startsWith("/home")
           ? "home"
           : "outside-home";
 
@@ -99,7 +99,7 @@ export default function useHomeInteractions({
       return;
     }
 
-    if (location.pathname === "/home") {
+    if (location.pathname.startsWith("/home")) {
       setSelectedNewsId(initialSelectedId);
     }  
   }, [

@@ -3,15 +3,9 @@ export const HOME_FEED_TAB_IDS = {
   forums: "forums",
 };
 
-const LEGACY_HOME_FEED_TAB_IDS = {
-  siguiendo: HOME_FEED_TAB_IDS.following,
-  suscripciones: HOME_FEED_TAB_IDS.following,
-  foros: HOME_FEED_TAB_IDS.forums,
-};
-
 export const HOME_FEED_TABS = [
-  { id: HOME_FEED_TAB_IDS.following, label: "Following" },
-  { id: HOME_FEED_TAB_IDS.forums, label: "Forums" },
+  { id: HOME_FEED_TAB_IDS.following, label: "Siguiendo" },
+  { id: HOME_FEED_TAB_IDS.forums, label: "Foros" },
 ];
 
 export function normalizeHomeFeedTab(tabId) {
@@ -25,5 +19,5 @@ export function normalizeHomeFeedTab(tabId) {
     return normalized;
   }
 
-  return LEGACY_HOME_FEED_TAB_IDS[normalized] ?? HOME_FEED_TAB_IDS.following;
+  return HOME_FEED_TAB_IDS.following;
 }
