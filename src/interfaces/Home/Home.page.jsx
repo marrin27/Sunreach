@@ -19,7 +19,7 @@ import {
   CURRENT_USER,
   HOME_SOURCES,
 } from "./feature-data";
-import useHomeController from "./logic/useHomeController";
+import { useHomeController } from "./logic";
 
 export default function HomePage({
   shouldOpenComposer = false,

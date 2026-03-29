@@ -12,7 +12,7 @@ import ListsOverviewToolbar from "./parts/ListsOverviewToolbar/ListsOverviewTool
 import ListsOverview from "./parts/ListsOverview/ListsOverview";
 import ListsAside from "./parts/ListsAside/ListsAside";
 import ListsModalHost from "./parts/ListsModalHost/ListsModalHost";
-import useListsController from "./logic/useListsController";
+import { useListsController } from "./logic";
 
 export default function ListasPage() {
   const controller = useListsController();

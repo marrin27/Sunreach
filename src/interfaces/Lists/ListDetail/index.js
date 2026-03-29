@@ -1,1 +1,1 @@
-export { default } from "./ListDetailPage";
+export { default } from "./ListDetail.page";

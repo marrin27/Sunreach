@@ -1,1 +1,1 @@
-export { default } from "./ListsPage";
+export { default } from "./Lists.page";

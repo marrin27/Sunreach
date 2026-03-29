@@ -435,3 +435,76 @@ Para módulos de gran tamaño, se define una organización obligatoria por respo
 
 ## Nota de seguimiento (refactor Foros)
 - En refactors modulares de Foros, eliminar `src/interfaces/Foros/Foros.data.js` cuando ya exista `src/interfaces/Foros/data/index.js` y actualizar todos los imports consumidores a `../Foros/data` o `../data` según corresponda.
+
+---
+
+# 17. Contrato Arquitectónico Unificado (Nuevo)
+
+Para evitar inconsistencias estructurales, **todas las interfaces deben seguir un patrón único**:
+
+## Naming Consistente
+
+- **Archivo principal:** SIEMPRE `{NombreVista}.page.jsx` (nunca `{NombreVista}Page.jsx`)
+- **Lógica:** `logic/use{NombreVista}Controller.js` (nunca `*.logic.js` suelto en raíz)
+- **Datos:** `feature-data/{nombreVista}.*.js` (selectors, api, repository)
+- **Componentes internos:** `parts/{Componente}/{Componente}.jsx` (nunca en raíz)
+
+## Estructura Recomendada
+
+```
+src/interfaces/{NombreVista}/
+├── {NombreVista}.page.jsx          # Componente principal
+├── {NombreVista}.module.css
+├── index.js
+├── logic/
+│   ├── index.js                    # Barrel export
+│   ├── use{NombreVista}Controller.js
+│   ├── use{NombreVista}State.js
+│   ├── use{NombreVista}Actions.js
+│   └── ...
+├── feature-data/
+│   ├── index.js
+│   ├── {nombreVista}.selectors.js
+│   ├── {nombreVista}.api.js
+│   └── {nombreVista}.repository.js
+└── parts/
+    ├── {Componente}/
+    │   ├── {Componente}.jsx
+    │   └── {Componente}.module.css
+    └── ...
+```
+
+## Regla de Migraciones
+
+- Fase 1: Unificar naming (`.page.jsx` para todas)
+- Fase 2: Mover lógica dispersa a `logic/` con barrel exports
+- Fase 3: Simplificar wrappers `app/pages/*Route.jsx` (eliminar ceremoniales)
+- Fase 4: Linting anti-regresión (detectar desviaciones del patrón)
+
+**Referencia:** Ver `docs/ARCHITECTURE_CONTRACT.md` para detalles completos.
+
+---
+
+# 18. Scope en Feeds: Regla Explícita (Nuevo)
+
+Para prevenir bugs de navegación en feeds de foros, se establece regla clara en `openFeedEntity.js`:
+
+## Derivación de Scope (Orden de Precedencia)
+
+1. Si `routeContext` explícito → usar ese
+2. **Si `feed.forumOnly === true` → SIEMPRE usar `scope.forum`** (aunque haya handle de autor)
+3. Si hay `handle` → usar `scope.handle`
+4. Si solo hay `forum` → usar `scope.forum`
+5. Si ninguno → sin scope
+
+## Objetivo
+
+Impedir que feeds exclusivos de foro (publicaciones sin autor específico, solo en foro)
+usen handle de autor como scope, lo que causa rutas **incorrectas** tipo `/@juan-admin/news/123`
+en lugar de `/mi-foro-tech/news/123`.
+
+## Validación
+
+- Code review obligatoria de cambios en `openFeedEntity.js`
+- Tests unitarios que validen `deriveRouteContext` con `forumOnly: true`
+- En PR: verificar que no se añaden nuevas ramas que rompan esta precedencia

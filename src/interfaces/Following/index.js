@@ -4,4 +4,4 @@
  * - `logic/`: estado de dominio, handlers y navegación.
  * - `parts/`: bloques visuales específicos de la interfaz.
  */
-export { default } from "./FollowingPage";
+export { default } from "./Following.page";

@@ -4,6 +4,4 @@
  * - `logic/`: estado de dominio, navegación y acciones.
  * - `parts/`: header, timeline, aside y modales del perfil.
  */
-import ProfilePage from "./Profile.page";
-
-export default ProfilePage;
+export { default } from "./Profile.page";

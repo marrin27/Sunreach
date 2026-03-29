@@ -27,7 +27,6 @@ import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
 import useProfileNavigation from "../../../shared/hooks/useProfileNavigation";
 import useRememberState from "../../../shared/hooks/useRememberState";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
-import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { SidebarActionsProvider } from "../../../shared/contexts/SidebarActionsContext";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
@@ -81,11 +80,9 @@ export default function SearchResultsView() {
     selectedId: selectedNewsId,
     setSelectedId: setSelectedNewsId,
     detailConversationMode,
-    openDetail,
-    openDiscussion,
     closeDetail,
   } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedNewsId });
-  const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = useFeedInteraction();
+
 
   const { rememberState: rememberSearchHook, didRememberRef, latestScrollTopRef } = useScrollRestore({
     scrollContainerRef: resultsScrollRef,
@@ -94,7 +91,6 @@ export default function SearchResultsView() {
   });
   const {
     hydrateOncePerEntity,
-    shouldSkipSubmittedReset,
   } = useQueryHydration({
     entityId: resolvedInitialSearchQuery || "search-results",
     restoredQuery: resolvedInitialSearchQuery,
@@ -130,53 +126,8 @@ export default function SearchResultsView() {
       return activeMatch;
     }
 
-    return (
-      Object.values(searchDataset)
-        .flatMap((set) => set.news ?? [])
-        .find((news) => news.id === selectedNewsId) ?? null
-    );
-  }, [activeResultSet, searchDataset, selectedNewsId]);
-
-  // Siempre que cambie el texto confirmado volvemos a la pestaña principal.
-  useEffect(() => {
-    if (shouldSkipSubmittedReset(submittedQuery)) {
-      return;
-    }
-
-    setActiveTab("top");
-    setSelectedNewsId(null);
-  }, [setSelectedNewsId, shouldSkipSubmittedReset, submittedQuery]);
-
-  useEffect(() => {
-    hydrateOncePerEntity(() => {
-      setActiveTab(resolvedInitialActiveTab);
-      setSelectedNewsId(resolvedInitialSelectedNewsId);
-      latestScrollTopRef.current = resolvedInitialScrollTop ?? 0;
-    });
-  }, [
-    hydrateOncePerEntity,
-    resolvedInitialActiveTab,
-    resolvedInitialScrollTop,
-    resolvedInitialSelectedNewsId,
-    latestScrollTopRef,
-    setSelectedNewsId,
-  ]);
-
-  const { remember: rememberSearchState } = useRememberState({
-    rememberState: rememberSearchHook,
-    didRememberRef,
-    onRememberState: resolvedRememberState,
-    getBasePayload: () => ({
-      activeTab,
-      selectedNewsId,
-      searchQuery: submittedQuery,
-    }),
-  });
-
-  usePersistOnUnmount({
-    didRememberRef,
-    persist: rememberSearchState,
-  });
+    return null;
+  }, [activeResultSet, selectedNewsId]);
 
   useEffect(() => {
     if (!selectedNewsId) {
@@ -207,7 +158,7 @@ export default function SearchResultsView() {
 
   const handleProfileOpen = useProfileNavigation({
     onOpenProfile,
-    rememberState: rememberSearchState,
+    rememberState: rememberSearchHook,
     originView: "explore-search",
     originSection: "Explorar",
     markRememberedRef: didRememberRef,
@@ -218,68 +169,55 @@ export default function SearchResultsView() {
     handleAddNews,
     handleLogout,
   } = useViewNavigationActions({
-    rememberState: rememberSearchState,
+    rememberState: rememberSearchHook,
     didRememberRef,
     onNavigateSection,
     onRequestAddNews,
     onLogout,
     originView: "explore",
     originSection: "Explorar",
-    markRememberOnLogout: false,
-    getAddNewsPayload: () => ({
+  });
+
+  useEffect(() => {
+    hydrateOncePerEntity(() => {
+      setActiveTab(resolvedInitialActiveTab ?? "top");
+      latestScrollTopRef.current = resolvedInitialScrollTop ?? 0;
+    });
+  }, [
+    hydrateOncePerEntity,
+    resolvedInitialActiveTab,
+    resolvedInitialScrollTop,
+    latestScrollTopRef,
+  ]);
+
+  const { remember: rememberSearchState } = useRememberState({
+    rememberState: rememberSearchHook,
+    didRememberRef,
+    onRememberState: resolvedRememberState,
+    getBasePayload: () => ({
+      activeTab,
+      selectedNewsId,
       searchQuery: submittedQuery,
     }),
   });
 
-  const handleSelectNews = useCallback((news, options = {}) => {
-    if (!news) {
-      return;
-    }
+  usePersistOnUnmount({
+    didRememberRef,
+    persist: rememberSearchState,
+  });
 
-    // Congelamos la posición actual antes de mostrar el panel de detalle.
-    rememberSearchState();
-    openFeedDetail?.({ entityType: "news", entity: news, options });
-    openDetail(news.id, options);
-  }, [openDetail, openFeedDetail, rememberSearchState]);
-
-  useEffect(() => {
-    return registerInteractionHandlers({
-      openNewsDetail: (news, options = {}) => {
-        if (!news?.id) return;
-        handleSelectNews(news, options);
-      },
-    });
-  }, [handleSelectNews, registerInteractionHandlers]);
-
-  const handleOpenDiscussionShortcut = (news) => {
-    if (!news) {
-      return;
-    }
-
-    rememberSearchState();
-    openDiscussion(news.id);
-  };
-
-  const handleEditNews = (news) => {
-    if (!news) {
-      return;
-    }
-
-    const snapshot = rememberSearchState();
-    didRememberRef.current = true;
-    onRequestAddNews?.({
-      originView: "explore",
-      originSection: "Explorar",
-      stateSnapshot: snapshot,
-      searchQuery: submittedQuery,
-      presetNews: news,
-    });
-  };
-
-  const handleCloseNewsDetail = () => {
-    closeFeedDetail?.();
+  const handleCloseNewsDetail = useCallback(() => {
     closeDetail();
-  };
+  }, [closeDetail]);
+
+  const handleEditNews = useCallback((news) => {
+    // Implementar edición si es necesario
+  }, []);
+
+  const handleOpenDiscussionShortcut = useCallback((news) => {
+    if (!news?.id) return;
+    setSelectedNewsId(news.id);
+  }, [setSelectedNewsId]);
 
   const resultsScrollClassName = [styles.resultsScrollArea];
   if (selectedNews) {

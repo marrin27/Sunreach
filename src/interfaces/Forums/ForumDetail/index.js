@@ -5,4 +5,4 @@
  * - `feature-data.js`: datos auxiliares/fixtures del detalle.
  * - `parts/`: secciones visuales del detalle del foro.
  */
-export { default } from "./ForumDetailPage";
+export { default } from "./ForumDetail.page";

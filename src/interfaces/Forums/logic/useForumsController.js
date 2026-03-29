@@ -35,7 +35,7 @@ function logForosDebug(step, payload) {
   console.log("[viewport-debug][foros] " + step, payload);
 }
 
-export function useForumsController({
+export default function useForumsController({
   onRememberState,
   initialScrollTop = 0,
   initialActiveTab = "inicio",

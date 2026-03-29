@@ -12,6 +12,19 @@ function isMediaRoute(pathname = "", search = "") {
   return pathname.includes("/video/") || pathname.includes("/photo/") || search.includes("media=");
 }
 
+/**
+ * Resuelve el contexto de scope (handle/forum) para un feed.
+ *
+ * Regla de decisión (en orden de precedencia):
+ * 1. Si hay routeContext explícito, usarlo (ej: navegación imperativa con contexto)
+ * 2. Si el feed es forumOnly → SIEMPRE usar forum como scope (aunque hay handle)
+ * 3. Si hay handle → usar handle como scope
+ * 4. Si solo hay forum → usar forum como scope
+ * 5. Si ninguno → no hay scope
+ *
+ * Objetivo: Evitar que feeds exclusivos de foro usen handle de autor,
+ * lo que causaría rutas incorrectas tipo /@juan/news/123 en lugar de /mi-foro/news/123
+ */
 function deriveRouteContext(type, entity = null, routeContext = null) {
   if (routeContext) return routeContext;
 
@@ -23,6 +36,7 @@ function deriveRouteContext(type, entity = null, routeContext = null) {
   const isForumScoped = Boolean(entity?.forumOnly);
   const handle = entity?.handle ?? entity?.createdBy?.handle ?? null;
 
+  // Regla 2: Si es forumOnly, SIEMPRE usar forum como scope
   if (isForumScoped && forum) {
     return {
       forum,
@@ -31,11 +45,21 @@ function deriveRouteContext(type, entity = null, routeContext = null) {
     };
   }
 
-  if (handle || forum) {
+  // Regla 3: Preferir handle si existe y no es forumOnly
+  if (handle) {
     return {
       handle,
       forum,
-      scopeType: handle ? "handle" : "forum",
+      scopeType: "handle",
+    };
+  }
+
+  // Regla 4: Fallback a forum si no hay handle
+  if (forum) {
+    return {
+      handle,
+      forum,
+      scopeType: "forum",
     };
   }
 

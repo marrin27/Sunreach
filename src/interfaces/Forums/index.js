@@ -1,1 +1,1 @@
-export { default } from "./ForumsPage";
+export { default } from "./Forums.page";

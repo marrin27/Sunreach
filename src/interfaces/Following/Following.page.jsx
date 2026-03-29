@@ -5,7 +5,7 @@ import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import FollowingProfilesSection from "./parts/FollowingProfilesSection/FollowingProfilesSection";
 import FollowingAside from "./parts/FollowingAside/FollowingAside";
-import useFollowingController from "./logic/useFollowingController";
+import { useFollowingController } from "./logic";
 
 export default function SiguiendoPage() {
   const controller = useFollowingController();

@@ -10,7 +10,7 @@ import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsCont
 import { getProfileByHandle } from "../../shared/repositories/profile/selectors";
 import { ProfileAsideRail, ProfileHeader, ProfileTimeline } from "./parts";
 import ProfileEditorModal from "./parts/ProfileEditorModal";
-import useProfileController from "./logic/useProfileController";
+import { useProfileController } from "./logic";
 import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
 import { resolveViewStateScopeInitials } from "../../shared/contexts/viewStateScope.helpers";
 import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";

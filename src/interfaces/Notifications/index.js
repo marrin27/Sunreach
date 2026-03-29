@@ -5,4 +5,4 @@
  * - `logic/`: hooks/controladores del flujo.
  * - `parts/`: bloques visuales específicos de notificaciones.
  */
-export { default } from "./NotificationsPage";
+export { default } from "./Notifications.page";

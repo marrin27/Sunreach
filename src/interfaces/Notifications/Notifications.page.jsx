@@ -8,7 +8,7 @@ import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
 import NotificationsTabs from "./parts/NotificationsTabs/NotificationsTabs";
 import NotificationsList from "./parts/NotificationsList/NotificationsList";
 import NotificationsAside from "./parts/NotificationsAside/NotificationsAside";
-import useNotificationsController from "./logic/useNotificationsController";
+import { useNotificationsController } from "./logic";
 
 export default function NotificacionesPage() {
   const controller = useNotificationsController();
