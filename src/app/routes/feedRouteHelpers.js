@@ -166,16 +166,14 @@ export function parseDetailRoute(pathname = "") {
     return { type, params };
   }
 
-  const match = path.match(/^\/(news|opinion|news)\/([^/?#]+)/);
+  const match = path.match(/^\/(news|opinion)\/([^/?#]+)/);
   if (!match) return null;
   const type = match[1];
   const id = match[2];
   const params =
-    type === "news"
-      ? { newsId: id, mediaId }
-      : type === "opinion"
-        ? { opinionId: id, mediaId }
-        : { newsId: id, mediaId };
+    type === "opinion"
+      ? { opinionId: id, mediaId }
+      : { newsId: id, mediaId };
   return { type, params };
 }
 

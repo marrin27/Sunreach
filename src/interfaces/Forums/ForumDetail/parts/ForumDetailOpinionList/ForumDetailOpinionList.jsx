@@ -1,4 +1,4 @@
-import { formatNumber } from "../../../../../shared/utils/date";
+import { formatNumber } from "../../../../../shared/utils/numbers";
 import styles from "./ForumDetailOpinionList.module.css";
 
 export function ForumDetailOpinionList({ items, isCurrentUserMember, onSelectItem }) {

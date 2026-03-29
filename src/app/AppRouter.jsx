@@ -51,7 +51,6 @@ function AppRouteTree() {
             <Route path={ROUTE_PATHS.forumDetail()} element={<ForumsPageRoute />} />
             <Route path={ROUTE_PATHS.newsDetail()} element={<FeedEntityRoute entityType="news" />} />
             <Route path={ROUTE_PATHS.opinionDetail()} element={<FeedEntityRoute entityType="opinion" />} />
-            <Route path={ROUTE_PATHS.newsDetail()} element={<FeedEntityRoute entityType="news" />} />
             <Route path={ROUTE_PATHS.newsMedia()} element={<FeedEntityRoute entityType="news" />} />
             <Route path={ROUTE_PATHS.scopedNewsDetail()} element={<FeedEntityRoute entityType="news" />} />
             <Route path={ROUTE_PATHS.scopedNewsMedia()} element={<FeedEntityRoute entityType="news" />} />

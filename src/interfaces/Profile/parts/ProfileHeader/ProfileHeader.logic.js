@@ -1,4 +1,4 @@
-import { formatNumber } from "../../../../shared/utils/date";
+import { formatNumber } from "../../../../shared/utils/numbers";
 
 export function buildProfileHeaderData(profile) {
   const safeProfile = profile ?? {};

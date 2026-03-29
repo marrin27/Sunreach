@@ -1,4 +1,4 @@
-import { formatNumber } from "./date";
+import { formatNumber } from "./numbers";
 
 export const buildPollVoteState = (pollOptions = []) =>
   pollOptions.reduce((acc, option) => {

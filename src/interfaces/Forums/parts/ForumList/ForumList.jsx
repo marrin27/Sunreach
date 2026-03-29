@@ -1,5 +1,5 @@
 import TagChip from "../../../../components/uiUtils/TagChip";
-import { formatNumber } from "../../../../shared/utils/date";
+import { formatNumber } from "../../../../shared/utils/numbers";
 
 import styles from "./ForumList.module.css";
 

@@ -4,7 +4,7 @@ import styles from "./FeedItemActions.module.css";
 import ListEditorModal from "../../modals/ListEditorModal";
 import { useFeedback } from "../../../shared/contexts/FeedbackContext";
 import { useUserLists } from "../../../shared/contexts/UserListsContext";
-import { formatNumber } from "../../../shared/utils/date";
+import { formatNumber } from "../../../shared/utils/numbers";
 
 const ACTION_ITEMS = [
   {

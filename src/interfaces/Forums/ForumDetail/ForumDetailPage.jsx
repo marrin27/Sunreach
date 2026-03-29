@@ -2,7 +2,7 @@ import styles from "./ForumDetail.module.css";
 import { FEED_ITEM_TYPE, FeedItemList, OpinionDetailPanel } from "../../../components/feeds";
 import { FORUM_DETAIL_TABS } from "./feature-data";
 import { reportForumContent } from "../../../shared/repositories/forum";
-import { formatNumber } from "../../../shared/utils/date";
+import { formatNumber } from "../../../shared/utils/numbers";
 import { useForumProfileAction } from "../contexts/ForumProfileContext";
 import { useForumDetailContext } from "../contexts/ForumDetailContext";
 import { OpinionProfileProvider } from "../../../shared/contexts/OpinionProfileContext";
