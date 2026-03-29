@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 
 import useConfirmAction from "../../../shared/hooks/useConfirmAction";
-import useTransientFeedback from "../../../shared/hooks/useTransientFeedback";
+import useTransientFeedback from "./useTransientFeedback";
 
 export default function useFollowingDetailActions({
   profilePreferences,

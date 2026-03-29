@@ -1,85 +1,23 @@
+/**
+ * @deprecated Reubicado a src/interfaces/Following/logic/useTransientFeedback.js
+ * Este hook tiene consumo único (Following) y no debe estar en shared/.
+ * Mantener solo para compatibilidad progresiva durante transición.
+ * Se eliminará en el siguiente refactor.
+ */
+
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
  * Gestiona feedback visual transitorio por entidad + clave usando timeouts.
  */
 export function useTransientFeedback({ durationMs = 700 } = {}) {
-  const timeoutsRef = useRef(new Map());
-  const [feedbackMap, setFeedbackMap] = useState({});
-
-  const clearFeedback = useCallback((entityId, key) => {
-    if (!entityId || !key) {
-      return;
-    }
-
-    setFeedbackMap((previous) => {
-      const next = { ...previous };
-      const entry = { ...(next[entityId] ?? {}) };
-      delete entry[key];
-
-      if (Object.keys(entry).length === 0) {
-        delete next[entityId];
-      } else {
-        next[entityId] = entry;
-      }
-
-      return next;
-    });
-
-    timeoutsRef.current.delete(`${entityId}:${key}`);
-  }, []);
-
-  const triggerFeedback = useCallback(
-    (entityId, key) => {
-      if (!entityId || !key) {
-        return;
-      }
-
-      setFeedbackMap((previous) => {
-        const next = { ...previous };
-        const entry = { ...(next[entityId] ?? {}) };
-        entry[key] = true;
-        next[entityId] = entry;
-        return next;
-      });
-
-      const timeoutKey = `${entityId}:${key}`;
-      const existingTimeout = timeoutsRef.current.get(timeoutKey);
-      if (existingTimeout) {
-        clearTimeout(existingTimeout);
-      }
-
-      const timeoutId = setTimeout(() => {
-        clearFeedback(entityId, key);
-      }, durationMs);
-
-      timeoutsRef.current.set(timeoutKey, timeoutId);
-    },
-    [clearFeedback, durationMs]
+  console.warn(
+    "[DEPRECATED] useTransientFeedback está en shared/ pero tiene consumo único. Use src/interfaces/Following/logic/useTransientFeedback.js"
   );
-
-  const hasFeedback = useCallback(
-    (entityId, key) => Boolean(feedbackMap[entityId]?.[key]),
-    [feedbackMap]
-  );
-
-  useEffect(() => {
-    const pendingTimeouts = timeoutsRef.current;
-
-    return () => {
-      pendingTimeouts.forEach((timeoutId) => {
-        clearTimeout(timeoutId);
-      });
-      pendingTimeouts.clear();
-    };
-  }, []);
-
-  return {
-    feedbackMap,
-    triggerFeedback,
-    hasFeedback,
-    clearFeedback,
-  };
+  
+  // Re-exportar desde la nueva ubicación
+  const { useTransientFeedback: useTransientFeedbackNew } = require("../../interfaces/Following/logic/useTransientFeedback");
+  return useTransientFeedbackNew({ durationMs });
 }
 
 export default useTransientFeedback;

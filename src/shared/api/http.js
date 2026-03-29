@@ -1,3 +1,10 @@
+/**
+ * @deprecated Reubicado a src/interfaces/Home/feature-data/http.js
+ * Este módulo tiene consumo único (Home.api.js) y no debe estar en shared/.
+ * Mantener solo para compatibilidad progresiva durante transición.
+ * Se eliminará en el siguiente refactor.
+ */
+
 import { getEnv } from "../config/env";
 
 const BASE_URL = getEnv("REACT_APP_API_URL", "http://localhost:3001/api");
@@ -66,10 +73,16 @@ async function parseJson(response) {
 
 const http = {
   async get(path, config = {}) {
+    console.warn(
+      "[DEPRECATED] http.js está en shared/api/ pero tiene consumo único. Use src/interfaces/Home/feature-data/http.js"
+    );
     const response = await request(path, { ...config, method: "GET" });
     return parseJson(response);
   },
   async post(path, data, config = {}) {
+    console.warn(
+      "[DEPRECATED] http.js está en shared/api/ pero tiene consumo único. Use src/interfaces/Home/feature-data/http.js"
+    );
     const response = await request(path, { ...config, method: "POST", body: data });
     return parseJson(response);
   },

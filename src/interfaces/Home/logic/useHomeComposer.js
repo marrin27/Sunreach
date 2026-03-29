@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from "react";
 
-import useComposerState from "../../../shared/hooks/useComposerState";
+import useComposerState from "./useComposerState";
 import {
   getForosByMemberHandle,
   publishForoDraftOpinion,

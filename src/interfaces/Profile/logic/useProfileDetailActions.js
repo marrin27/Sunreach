@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 
-import { useFollowState } from "../../../shared/hooks/useFollowState";
+import { useFollowState } from "./useFollowState";
 import useModalState from "../../../shared/hooks/useModalState";
 
 export default function useProfileDetailActions({

@@ -180,13 +180,13 @@ export function parseDetailRoute(pathname = "") {
 export function buildScopedFeedEntityPath(type, id, routeContext = null) {
   if (!type || !id) return null;
 
-  if (type === "news") return buildNewsPath(id);
-
+  // Intentar construir ruta scoped primero (si hay contexto)
   const scoped = buildScopedEntityPath(routeContext, type, id);
   if (scoped) return scoped;
 
-  if (type === "opinion") return buildOpinionPath(id);
+  // Fallback a ruta sin scope si no hay contexto
   if (type === "news") return buildNewsPath(id);
+  if (type === "opinion") return buildOpinionPath(id);
   return null;
 }
 

@@ -1,3 +1,10 @@
+/**
+ * @deprecated Reubicado a src/interfaces/Home/logic/useComposerState.js
+ * Este hook tiene consumo único (Home) y no debe estar en shared/.
+ * Mantener solo para compatibilidad progresiva durante transición.
+ * Se eliminará en el siguiente refactor.
+ */
+
 import { useCallback, useEffect } from "react";
 
 import useModalState from "./useModalState";
@@ -17,54 +24,19 @@ export function useComposerState({
   onClosed,
   onPublish,
 } = {}) {
-  const {
-    isOpen,
-    preset,
-    openModal,
-    closeModal,
-  } = useModalState();
-
-  const openComposer = useCallback(() => {
-    openModal();
-  }, [openModal]);
-
-  const openComposerWithPreset = useCallback(
-    (news) => {
-      openModal(news ?? null);
-    },
-    [openModal]
+  console.warn(
+    "[DEPRECATED] useComposerState está en shared/ pero tiene consumo único. Use src/interfaces/Home/logic/useComposerState.js"
   );
-
-  const closeComposer = useCallback(
-    (options = {}) => {
-      closeModal();
-      onClosed?.(options);
-    },
-    [closeModal, onClosed]
-  );
-
-  const publishComposer = useCallback(
-    async (payload) => onPublish?.(payload),
-    [onPublish]
-  );
-
-  useEffect(() => {
-    if (!shouldOpen) {
-      return;
-    }
-
-    openModal(presetNews ?? null);
-    onIntentHandled?.();
-  }, [onIntentHandled, openModal, presetNews, shouldOpen]);
-
-  return {
-    isOpen,
-    presetNews: preset,
-    openComposer,
-    openComposerWithPreset,
-    closeComposer,
-    publishComposer,
-  };
+  
+  // Re-exportar desde la nueva ubicación
+  const { useComposerState: useComposerStateNew } = require("../../interfaces/Home/logic/useComposerState");
+  return useComposerStateNew({
+    shouldOpen,
+    presetNews,
+    onIntentHandled,
+    onClosed,
+    onPublish,
+  });
 }
 
 export default useComposerState;

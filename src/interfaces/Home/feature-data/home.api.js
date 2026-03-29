@@ -1,4 +1,4 @@
-import http from "../../../shared/api/http";
+import http from "./http";
 import { buildMockNews } from "../../../shared/repositories/news/selectors";
 import { CURRENT_USER } from "./home.data";
 
