@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { CURRENT_PROFILE_HANDLE } from "../../../../shared/domain/profiles";
 import { normalizeProfileHandle } from "../../../../shared/repositories/profile/normalizers";
-import { formatOpinionFormat, formatOpinionStatus } from "../opinionFormatting";
+import { formatOpinionFormat, formatOpinionStatus } from "../../../../shared/feature-data/opinionFormatting";
 import {
   buildPollInfoLabel,
   getPollPercentages,

@@ -4,7 +4,7 @@ import styles from "./FeedItemActions.module.css";
 import ListEditorModal from "../../modals/ListEditorModal";
 import { useFeedback } from "../../../shared/contexts/FeedbackContext";
 import { useUserLists } from "../../../shared/contexts/UserListsContext";
-import { formatCompactNumber } from "../../../shared/utils/numbers";
+import { formatNumber } from "../../../shared/utils/date";
 
 const ACTION_ITEMS = [
   {
@@ -48,7 +48,7 @@ const TOGGLABLE_KEYS = new Set(["retweets", "likes", "dislikes"]);
 
 const DEFAULT_ACTION_ITEMS = ACTION_ITEMS;
 
-const formatCount = (value = 0) => formatCompactNumber(value);
+const formatCount = (value = 0) => formatNumber(value);
 
 export default function FeedItemActionsBar({
   item,
