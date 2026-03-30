@@ -1,60 +1,8 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+// DEPRECATED: Controller moved to logic/useHistoryController.js
+// This file is kept for backwards compatibility during transition.
+// Use logic/useHistoryController.js directly.
 
-import { getExploreParaTiTopTrends } from "../../shared/repositories/exploreRepository";
-import { LIMITS } from "../../shared/constants/constants";
-import { getProfileByHandle } from "../../shared/repositories/profile/selectors";
-import { useScrollRestore } from "../../shared/hooks/useScrollRestore";
-import useRememberState from "../../shared/hooks/useRememberState";
-import usePersistOnUnmount from "../../shared/hooks/usePersistOnUnmount";
-import { useFeedInteraction } from "../../shared/contexts/FeedInteractionContext";
-import { useAppShell } from "../../shared/contexts/AppShellContext";
-import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
-import { HISTORY_PEOPLE, HISTORY_NEWS } from "../../shared/repositories/historyRepository";
-import { buildHistorialTabPath } from "../../app/routes/viewRouteHelpers";
-import { createHistorySnapshot, persistHistorySnapshot } from "./historyController.helpers";
-
-export function useHistorialController() {
-  const navigate = useNavigate();
-  const {
-    onNavigateSection,
-    onLogout,
-    onRequestAddNews,
-    onOpenProfile,
-    onSubmitGlobalSearch,
-  } = useAppShell();
-  const viewStateScope = useViewStateScope();
-  const resolvedInitialActiveTab = viewStateScope?.initialActiveTab ?? "news";
-  const resolvedInitialSelectedNewsId = viewStateScope?.initialSelectedNewsId ?? null;
-  const resolvedInitialScrollTop = viewStateScope?.initialScrollTop ?? 0;
-  const resolvedRememberState = viewStateScope?.onRememberState;
-  const routeIdentity = viewStateScope?.routeKey ?? "history";
-
-  const [activeTab, setActiveTab] = useState(resolvedInitialActiveTab);
-  const [selectedNewsId, setSelectedNewsId] = useState(resolvedInitialSelectedNewsId);
-  const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
-
-  const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = useFeedInteraction();
-  const limitedHistoryNews = useMemo(() => HISTORY_NEWS.slice(0, LIMITS.historyMaxNews), []);
-  const limitedHistoryPeople = useMemo(
-    () => HISTORY_PEOPLE.slice(0, LIMITS.historyMaxPeople),
-    []
-  );
-
-  const scrollContainerRef = useRef(null);
-  const contentRegionRef = useRef(null);
-  const asideRef = useRef(null);
-
-  const { latestScrollTopRef, rememberState: rememberSnapshotHook, didRememberRef } = useScrollRestore({
-    scrollContainerRef,
-    initialScrollTop: resolvedInitialScrollTop,
-    isDetailOpen: !!selectedNewsId,
-  });
-
-  const hydratedRouteRef = useRef(null);
-  const didHydrateSelectedNewsRef = useRef(false);
-  const snapshotSignatureRef = useRef(null);
-  const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
+export { default as useHistorialController } from "./logic/useHistoryController";
 
   useEffect(() => {
     if (hydratedRouteRef.current === routeIdentity) {

@@ -1,4 +1,4 @@
-import styles from "./ListsPage.module.css";
+import styles from "./Lists.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import { NewsDetailPanel } from "../../components/feeds";
 import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";

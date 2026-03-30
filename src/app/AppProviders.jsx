@@ -4,6 +4,7 @@
 import { FeedbackProvider } from "../shared/contexts/FeedbackContext";
 import { UserListsProvider } from "../shared/contexts/UserListsContext";
 import { MediaPlaybackProvider } from "../shared/contexts/MediaPlaybackContext";
+import { AppStateProvider } from "../shared/contexts/AppStateContext";
 import { UiStoreProvider } from "./state/uiStore";
 import { PageMemoryProvider } from "./state/pageMemoryStore";
 import ComposerProvider from "./features/composer/ComposerProvider";
@@ -14,16 +15,18 @@ import ComposerProvider from "./features/composer/ComposerProvider";
 // - Feature providers: se montan en componentes que requieren fluidez específica.
 export default function AppProviders({ children }) {
   return (
-    <UiStoreProvider>
-      <UserListsProvider>
-        <FeedbackProvider>
-          <MediaPlaybackProvider>
-            <PageMemoryProvider>
-              <ComposerProvider>{children}</ComposerProvider>
-            </PageMemoryProvider>
-          </MediaPlaybackProvider>
-        </FeedbackProvider>
-      </UserListsProvider>
-    </UiStoreProvider>
+    <AppStateProvider>
+      <UiStoreProvider>
+        <UserListsProvider>
+          <FeedbackProvider>
+            <MediaPlaybackProvider>
+              <PageMemoryProvider>
+                <ComposerProvider>{children}</ComposerProvider>
+              </PageMemoryProvider>
+            </MediaPlaybackProvider>
+          </FeedbackProvider>
+        </UserListsProvider>
+      </UiStoreProvider>
+    </AppStateProvider>
   );
 }

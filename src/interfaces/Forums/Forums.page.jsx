@@ -1,4 +1,4 @@
-import styles from "./ForumsPage.module.css";
+import styles from "./Forums.module.css";
 import shared from "../../shared/styles/PageScaffold.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import AsideSearch from "../../components/aside/AsideSearch";
