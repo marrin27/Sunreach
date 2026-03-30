@@ -14,6 +14,7 @@ import FollowingPageRoute from "./pages/FollowingPageRoute";
 import NotificationsPageRoute from "./pages/NotificationsPageRoute";
 import HistoryPageRoute from "./pages/HistoryPageRoute";
 import ListsPageRoute from "./pages/ListsPageRoute";
+import SettingsPageRoute from "./pages/SettingsPageRoute";
 import ForumsPageRoute from "./pages/ForumsPageRoute";
 import ProfilePageRoute from "./pages/ProfilePageRoute";
 import FeedEntityRoute from "./pages/FeedEntityRoute";
@@ -44,6 +45,7 @@ function AppRouteTree() {
             <Route path={ROUTE_PATHS.historyTab()} element={<HistoryPageRoute />} />
             <Route path={ROUTE_PATHS.lists} element={<ListsPageRoute />} />
             <Route path={ROUTE_PATHS.listDetail()} element={<ListsPageRoute />} />
+            <Route path={ROUTE_PATHS.settings} element={<SettingsPageRoute />} />
             <Route path={ROUTE_PATHS.forums} element={<ForumsPageRoute />} />
             <Route path={ROUTE_PATHS.forumsSearch} element={<SearchPageRoute scope="forums" />} />
             <Route path={ROUTE_PATHS.forumsTab()} element={<ForumsPageRoute />} />

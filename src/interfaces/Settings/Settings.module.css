@@ -1,0 +1,157 @@
+.settingsPage {
+  overflow-x: hidden;
+}
+
+.settingsLayout {
+  --layout-gap: 16px;
+}
+
+.contentArea {
+  --three-column-gap: 16px;
+  --three-column-main-gap: 18px;
+  --three-column-aside-gap: 20px;
+  min-height: 0;
+}
+
+.settingsMain {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  background: #ffffff;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border-color);
+  background: #ffffff;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.settingsScrollArea {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.settingsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sectionHeader h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.sectionHeader p {
+  margin: 4px 0 0;
+  color: var(--muted-color);
+  font-size: 0.92rem;
+}
+
+.sectionItems {
+  display: flex;
+  flex-direction: column;
+}
+
+.settingItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-color-soft, rgba(15, 23, 42, 0.08));
+}
+
+.settingItem:last-child {
+  border-bottom: none;
+}
+
+.settingHint {
+  margin: 0;
+  color: var(--muted-color);
+  font-size: 0.9rem;
+}
+
+.toggleControl {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.toggleLabel {
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.toggleTrack {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.2);
+  transition: background-color var(--transition-base);
+}
+
+.toggleTrackActive {
+  background: var(--color-brand-primary);
+}
+
+.toggleThumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #ffffff;
+  transition: transform var(--transition-base);
+}
+
+.toggleTrackActive .toggleThumb {
+  transform: translateX(18px);
+}
+
+.selectField {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.selectLabel {
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.selectField select {
+  min-width: 168px;
+  min-height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  padding: 0 12px;
+  font-size: 0.9rem;
+  background: #ffffff;
+}

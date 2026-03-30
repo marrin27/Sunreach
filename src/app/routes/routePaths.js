@@ -16,6 +16,7 @@ export const ROUTE_PATHS = {
   historyTab: (tab = ":tab") => `/history/tabs/${tab}`,
   lists: "/lists",
   listDetail: (listId = ":listId") => `/lists/${listId}`,
+  settings: "/settings",
   forums: "/forums",
   forumsSearch: "/forums/search",
   forumsTab: (tab = ":tab") => `/forums/tabs/${tab}`,
