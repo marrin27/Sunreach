@@ -60,20 +60,20 @@ export const NAVIGATION_REGISTRY = [
     matchers: [buildPathMatcher("/lists")],
   },
   {
+    id: "settings",
+    label: "Configuración",
+    icon: "fa-solid fa-gear",
+    sidebar: true,
+    path: ROUTE_PATHS.settings,
+    matchers: [buildPathMatcher("/settings")],
+  },
+  {
     id: "profile",
     label: "Perfil",
     icon: "fa-solid fa-user",
     sidebar: true,
     path: null,
     matchers: [buildPathMatcher("/@")],
-  },
-  {
-    id: "more",
-    label: "Más",
-    icon: "fa-solid fa-ellipsis",
-    sidebar: true,
-    path: null,
-    matchers: [],
   },
 ];
 
