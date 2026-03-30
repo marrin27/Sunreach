@@ -1,4 +1,4 @@
-import styles from "./NotificationsPage.module.css";
+import styles from "./Notifications.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import { NewsDetailPanel } from "../../components/feeds";
 import { NOTIFICATION_TABS as notificationsTabs } from "../../shared/repositories/notificationRepository";

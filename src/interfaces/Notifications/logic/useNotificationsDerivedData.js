@@ -10,7 +10,7 @@ import {
   buildNotifications,
   buildNewsById,
   filterNotificationsByTab,
-} from "../notificationsController";
+} from "../feature-data/notifications.repository";
 
 export default function useNotificationsDerivedData({ activeTab }) {
   const newsById = useMemo(() => buildNewsById(NOTIFICATION_NEWS), []);

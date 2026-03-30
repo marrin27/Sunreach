@@ -1,4 +1,4 @@
-import styles from "./FollowingPage.module.css";
+import styles from "./Following.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import ConfirmationDialog from "../../components/uiUtils/ConfirmationDialog";
 import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";

@@ -1,4 +1,4 @@
-import styles from "./HistoryPage.module.css";
+import styles from "./History.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import { FEED_ITEM_TYPE, FeedItemList, NewsDetailPanel } from "../../components/feeds";
 import AsideSearch from "../../components/aside/AsideSearch";
@@ -9,7 +9,7 @@ import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { NewsProfileProvider } from "../../shared/contexts/NewsProfileContext";
 import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
-import { useHistorialController } from "./historyController";
+import useHistorialController from "./logic/useHistoryController";
 import { HistoryTabs } from "./parts/HistoryTabs";
 import { HistoryPeoplePanel } from "./parts/HistoryPeoplePanel";
 
