@@ -11,6 +11,7 @@ import {
   SEARCH_SUGGESTION_QUICK_ACTIONS,
 } from "../../../shared/repositories/searchRepository";
 import { getInitials } from "../../../shared/utils/trends";
+import { buildSearchSuggestionEntries } from "../../../shared/utils/searchSuggestions";
 import { LIMITS } from "../../../shared/constants/constants";
 import { useI18n } from "../../../shared/contexts/I18nContext";
 
@@ -44,34 +45,13 @@ export default function AsideSearch({
   // Genera las sugerencias combinando los atajos dinámicos con los perfiles
   // destacados, exactamente igual que en la vista de Explorar.
   const suggestionEntries = useMemo(() => {
-    const normalizedQuery = searchValue.trim();
-    const fallbackLabel = normalizedQuery || t("aside.searchFallbackQuery", {}, "tu búsqueda");
-
-    const actionEntries = SEARCH_SUGGESTION_QUICK_ACTIONS.map((action) => {
-      const displayLabel = action.labelTemplate.replace(
-        /\{query\}/g,
-        fallbackLabel
-      );
-      const queryValue = action.queryTemplate.replace(
-        /\{query\}/g,
-        normalizedQuery
-      );
-
-      return {
-        ...action,
-        type: "action",
-        displayLabel,
-        queryValue,
-      };
+    return buildSearchSuggestionEntries({
+      query: searchValue,
+      actions: SEARCH_SUGGESTION_QUICK_ACTIONS,
+      profiles: SEARCH_SUGGESTION_PROFILES,
+      t,
+      fallbackQueryLabel: t("aside.searchFallbackQuery", {}, "tu búsqueda"),
     });
-
-    const profileEntries = SEARCH_SUGGESTION_PROFILES.map((profile) => ({
-      ...profile,
-      type: "profile",
-      queryValue: profile.handle,
-    }));
-
-    return [...actionEntries, ...profileEntries];
   }, [searchValue, t]);
 
   // Reinicia la sugerencia resaltada cada vez que cambia el texto para evitar

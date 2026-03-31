@@ -17,6 +17,7 @@ import {
   SEARCH_SUGGESTION_QUICK_ACTIONS as searchSuggestionQuickActions,
 } from "../../../shared/repositories/searchRepository";
 import { buildExploreTabPath, buildSearchResultsPath } from "../../../app/routes/viewRouteHelpers";
+import { buildSearchSuggestionEntries } from "../../../shared/utils/searchSuggestions";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
@@ -112,23 +113,12 @@ export default function useExploreController({
   const hasCommandTokens = searchSegments.some((segment) => segment.isCommand);
 
   const suggestionEntries = useMemo(() => {
-    const normalizedQuery = searchInputValue.trim();
-    const fallbackLabel = normalizedQuery || "tu búsqueda";
-
-    const actionEntries = searchSuggestionQuickActions.map((action) => ({
-      ...action,
-      type: "action",
-      displayLabel: action.labelTemplate.replace(/\{query\}/g, fallbackLabel),
-      queryValue: action.queryTemplate.replace(/\{query\}/g, normalizedQuery),
-    }));
-
-    const profileEntries = searchSuggestionProfiles.map((profile) => ({
-      ...profile,
-      type: "profile",
-      queryValue: profile.handle,
-    }));
-
-    return [...actionEntries, ...profileEntries];
+    return buildSearchSuggestionEntries({
+      query: searchInputValue,
+      actions: searchSuggestionQuickActions,
+      profiles: searchSuggestionProfiles,
+      fallbackQueryLabel: "tu búsqueda",
+    });
   }, [searchInputValue]);
 
   useEffect(() => {
