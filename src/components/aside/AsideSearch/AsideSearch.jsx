@@ -12,6 +12,7 @@ import {
 } from "../../../shared/repositories/searchRepository";
 import { getInitials } from "../../../shared/utils/trends";
 import { LIMITS } from "../../../shared/constants/constants";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 
 /**
  * Buscador reutilizable pensado para los paneles laterales.
@@ -20,10 +21,13 @@ import { LIMITS } from "../../../shared/constants/constants";
  */
 export default function AsideSearch({
   className = "",
-  placeholder = "Buscar noticias",
-  ariaLabel = "Buscar noticias",
+  placeholder,
+  ariaLabel,
   onSubmit,
 }) {
+  const { t } = useI18n();
+  const resolvedPlaceholder = placeholder ?? t("aside.searchPlaceholder", {}, "Buscar noticias");
+  const resolvedAriaLabel = ariaLabel ?? t("aside.searchAria", {}, "Buscar noticias");
   // Valor controlado del campo de búsqueda. Se mantiene en el componente para
   // que cada interfaz conserve su estado de forma independiente.
   const [searchValue, setSearchValue] = useState("");
@@ -41,7 +45,7 @@ export default function AsideSearch({
   // destacados, exactamente igual que en la vista de Explorar.
   const suggestionEntries = useMemo(() => {
     const normalizedQuery = searchValue.trim();
-    const fallbackLabel = normalizedQuery || "tu búsqueda";
+    const fallbackLabel = normalizedQuery || t("aside.searchFallbackQuery", {}, "tu búsqueda");
 
     const actionEntries = SEARCH_SUGGESTION_QUICK_ACTIONS.map((action) => {
       const displayLabel = action.labelTemplate.replace(
@@ -68,13 +72,13 @@ export default function AsideSearch({
     }));
 
     return [...actionEntries, ...profileEntries];
-  }, [searchValue]);
+  }, [searchValue, t]);
 
   // Reinicia la sugerencia resaltada cada vez que cambia el texto para evitar
   // que quede anclada a una posición incoherente.
   useEffect(() => {
     setHighlightedIndex(0);
-  }, [searchValue]);
+  }, [searchValue, t]);
 
   // Limpia el temporizador al desmontar el componente y evita fugas de memoria.
   useEffect(() => {
@@ -160,8 +164,8 @@ export default function AsideSearch({
         <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
         <input
           type="search"
-          placeholder={placeholder}
-          aria-label={ariaLabel}
+          placeholder={resolvedPlaceholder}
+          aria-label={resolvedAriaLabel}
           value={searchValue}
           maxLength={LIMITS.searchMaxLength}
           onChange={(event) => setSearchValue(event.target.value)}
@@ -217,7 +221,7 @@ export default function AsideSearch({
                             {suggestion.displayLabel}
                           </span>
                           <span className={styles.suggestionMeta}>
-                            Explora resultados relacionados
+                            {t("aside.searchRelated", {}, "Explora resultados relacionados")}
                           </span>
                         </>
                       )}
