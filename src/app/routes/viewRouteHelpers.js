@@ -82,3 +82,7 @@ export function buildForumPath(forumId, tabId = null) {
 export function buildListPath(listId) {
   return listId ? ROUTE_PATHS.listDetail(listId) : ROUTE_PATHS.lists;
 }
+
+export function buildSettingsPath(sectionId) {
+  return sectionId ? ROUTE_PATHS.settingsSection(sectionId) : ROUTE_PATHS.settings;
+}
