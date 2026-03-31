@@ -1,4 +1,5 @@
 import IconButton from "../../../../../components/uiUtils/IconButton";
+import { useI18n } from "../../../../../shared/contexts/I18nContext";
 import ListContextMenu from "../../../parts/ListContextMenu/ListContextMenu";
 import styles from "../../ListDetail.module.css";
 
@@ -14,12 +15,13 @@ export default function ListDetailHeader({
   onRemoveSavedList,
   onAddNewsToList,
 }) {
+  const { t } = useI18n();
   return (
     <header className={styles.detailHeader}>
       <IconButton
         className={styles.backButton}
         icon="fa-solid fa-arrow-left"
-        label="Volver a tus listas"
+        label={t("lists.backToLists", {}, "Volver a tus listas")}
         onClick={onBack}
       />
       <div className={styles.headerContent}>
@@ -33,7 +35,7 @@ export default function ListDetailHeader({
             <button
               type="button"
               className={styles.listEntryMenuButton}
-              aria-label="Abrir menú de opciones"
+              aria-label={t("common.moreOptions", {}, "Abrir menú de opciones")}
               aria-expanded={isMenuOpen}
               onClick={(event) => {
                 event.stopPropagation();

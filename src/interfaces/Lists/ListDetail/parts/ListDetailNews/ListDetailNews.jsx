@@ -1,4 +1,5 @@
 import { FEED_ITEM_TYPE, FeedItemList } from "../../../../../components/feeds";
+import { useI18n } from "../../../../../shared/contexts/I18nContext";
 import styles from "../../ListDetail.module.css";
 
 export default function ListDetailNews({
@@ -11,16 +12,17 @@ export default function ListDetailNews({
   onOpenDiscussion,
   onEditNews,
 }) {
+  const { t } = useI18n();
   if (!hasNews) {
     return (
-      <p className={styles.emptyListMessage}>Aún no has guardado publicaciones en esta lista.</p>
+      <p className={styles.emptyListMessage}>{t("lists.emptyListDetail", {}, "Aún no has guardado publicaciones en esta lista.")}</p>
     );
   }
 
   return (
-    <section className={styles.detailNews} aria-label={`Publicaciones guardadas en ${listName}`}>
+    <section className={styles.detailNews} aria-label={t("lists.savedPostsIn", { name: listName }, `Publicaciones guardadas en ${listName}`)}>
       <header className={styles.newsHeader}>
-        <h2 className={styles.newsTitle}>Publicaciones guardadas</h2>
+        <h2 className={styles.newsTitle}>{t("lists.savedPosts", {}, "Publicaciones guardadas")}</h2>
         <div className={styles.sortControl}>
           <span className={styles.sortIcon} aria-hidden>
             <i className="fa-solid fa-caret-down"></i>
@@ -29,14 +31,14 @@ export default function ListDetailNews({
             className={styles.sortSelect}
             value={sortMode}
             onChange={(event) => onSortChange(event.target.value)}
-            aria-label="Ordenar publicaciones"
+            aria-label={t("lists.sortPosts", {}, "Ordenar publicaciones")}
           >
-            <option value="recent">Más recientes primero</option>
-            <option value="oldest">Más antiguos primero</option>
-            <option value="added-desc">Incluidas recientemente</option>
-            <option value="added-asc">Incluidas primero</option>
-            <option value="popular">Más populares</option>
-            <option value="manual">Manual</option>
+            <option value="recent">{t("lists.sort.recent", {}, "Más recientes primero")}</option>
+            <option value="oldest">{t("lists.sort.oldest", {}, "Más antiguos primero")}</option>
+            <option value="added-desc">{t("lists.sort.addedRecent", {}, "Incluidas recientemente")}</option>
+            <option value="added-asc">{t("lists.sort.addedFirst", {}, "Incluidas primero")}</option>
+            <option value="popular">{t("lists.sort.popular", {}, "Más populares")}</option>
+            <option value="manual">{t("lists.sort.manual", {}, "Manual")}</option>
           </select>
         </div>
       </header>

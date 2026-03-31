@@ -1,4 +1,5 @@
 import SecondaryTopicFilterBar from "../../../../components/uiUtils/SecondaryTopicFilterBar";
+import { useI18n } from "../../../../shared/contexts/I18nContext";
 import styles from "./ForumsTopControls.module.css";
 
 export default function ForumsTopControls({
@@ -14,10 +15,11 @@ export default function ForumsTopControls({
   setSearchValue,
   searchMaxLength,
 }) {
+  const { t } = useI18n();
   return (
     <div className={styles.stickyRegion}>
       <form className={styles.searchRow} onSubmit={handleSearchSubmit}>
-        <button type="button" className={styles.filterButton} aria-label="Abrir filtros de foros">
+        <button type="button" className={styles.filterButton} aria-label={t("forums.openFilters", {}, "Abrir filtros de foros")}>
           <i className="fa-solid fa-sliders" aria-hidden="true"></i>
         </button>
         <label className={styles.search}>
@@ -25,8 +27,8 @@ export default function ForumsTopControls({
           <div className={styles.searchField}>
             <input
               type="search"
-              placeholder="Buscar foros"
-              aria-label="Buscar foros"
+              placeholder={t("forums.searchForums", {}, "Buscar foros")}
+              aria-label={t("forums.searchForums", {}, "Buscar foros")}
               value={searchValue}
               maxLength={searchMaxLength}
               onChange={(event) => setSearchValue(event.target.value)}
@@ -37,14 +39,14 @@ export default function ForumsTopControls({
         <button
           type="button"
           className={styles.createForumButton}
-          aria-label="Crear foro"
+          aria-label={t("forums.createForum", {}, "Crear foro")}
           onClick={handleOpenCreateForumModal}
         >
           <i className="fa-solid fa-plus" aria-hidden="true"></i>
         </button>
       </form>
 
-      <div className={styles.tablist} role="tablist" aria-label="Secciones de foros">
+      <div className={styles.tablist} role="tablist" aria-label={t("forums.sections", {}, "Secciones de foros")}>
         {forosMainTabs.map((tab) => {
           const isActive = tab.id === activeTab;
           return (
@@ -66,7 +68,7 @@ export default function ForumsTopControls({
         <SecondaryTopicFilterBar
           items={forosTopicFilters}
           activeId={activeTopicFilter}
-          ariaLabel="Temáticas sugeridas"
+          ariaLabel={t("forums.suggestedTopics", {}, "Temáticas sugeridas")}
           onSelect={onSelectTopicFilter}
         />
       ) : null}

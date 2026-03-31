@@ -1,7 +1,9 @@
 import styles from "./NewsComposerHeaderBar.module.css";
 import sharedStyles from "../../styles/NewsComposerShared.module.css";
+import { useI18n } from "../../../../../shared/contexts/I18nContext";
 
 export default function NewsComposerHeaderBar({ state, derived, actions, refs, data }) {
+  const { t } = useI18n();
   const { composerMode, isForumListOpen, forumListStyle, selectedForumIds } = state;
   const { hasAvailableForums, forumSelectionLabel, isComposerModeLocked, isForumAudienceLocked } =
     derived;
@@ -23,7 +25,7 @@ export default function NewsComposerHeaderBar({ state, derived, actions, refs, d
           aria-pressed={composerMode === "noticia"}
         >
           <i className="fa-regular fa-newspaper" aria-hidden="true"></i>
-          <span>Noticia</span>
+          <span>{t("tabs.news", {}, "Noticia")}</span>
         </button>
         <button
           type="button"
@@ -36,7 +38,7 @@ export default function NewsComposerHeaderBar({ state, derived, actions, refs, d
           aria-pressed={composerMode === "opinion"}
         >
           <i className="fa-regular fa-comment-dots" aria-hidden="true"></i>
-          <span>Opinión</span>
+          <span>{t("tabs.opinions", {}, "Opinión")}</span>
         </button>
       </div>
       {hasAvailableForums ? (
@@ -59,7 +61,7 @@ export default function NewsComposerHeaderBar({ state, derived, actions, refs, d
               role="listbox"
               ref={forumListRef}
               className={`${sharedStyles.composerOpinionTypeList} ${styles.composerForumList}`.trim()}
-              aria-label="A quién va dirigido"
+              aria-label={t("composer.audience", {}, "A quién va dirigido")}
               style={forumListStyle ?? undefined}
             >
               {!isForumAudienceLocked ? (
@@ -75,7 +77,7 @@ export default function NewsComposerHeaderBar({ state, derived, actions, refs, d
                   <span className={styles.composerForumOptionMedia} aria-hidden="true">
                     <i className="fa-solid fa-globe"></i>
                   </span>
-                  <span className={styles.composerForumOptionText}>Todas</span>
+                  <span className={styles.composerForumOptionText}>{t("composer.allAudiences", {}, "Todas")}</span>
                 </button>
               ) : null}
               {availableForums.map((forum) => (

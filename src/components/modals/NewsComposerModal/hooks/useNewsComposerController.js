@@ -9,6 +9,7 @@ import {
 
 import { LIMITS } from "../../../../shared/constants/constants";
 import { useFeedback } from "../../../../shared/contexts/FeedbackContext";
+import { useI18n } from "../../../../shared/contexts/I18nContext";
 import {
   getMediaValidationMessage,
   validateMediaFile,
@@ -30,6 +31,7 @@ export function useNewsComposerController({
   availableForums,
 }) {
   const pollOptionLimit = 5;
+  const { t } = useI18n();
   const { showFeedback } = useFeedback();
   const [composerDraft, setComposerDraft] = useState(() => createComposerDraft());
   const [isFocused, setIsFocused] = useState(false);
@@ -768,13 +770,13 @@ export function useNewsComposerController({
   const hasAvailableForums = Array.isArray(availableForums) && availableForums.length > 0;
   const forumSelectionLabel = useMemo(() => {
     if (!selectedForumIds.length) {
-      return "Todas";
+      return t("composer.allAudiences", {}, "Todas");
     }
 
     const selectedForum = availableForums.find((forum) => forum.id === selectedForumIds[0]);
 
-    return selectedForum?.title ?? "Todas";
-  }, [availableForums, selectedForumIds]);
+    return selectedForum?.title ?? t("composer.allAudiences", {}, "Todas");
+  }, [availableForums, selectedForumIds, t]);
 
   const handleSelectForumTarget = useCallback(
     (forumId) => {
@@ -811,8 +813,8 @@ export function useNewsComposerController({
   const canAddPage = shouldRequireAttachments ? !contentIsEmpty && !attachmentsAreEmpty : !contentIsEmpty;
   const hasPages = composerDraft.pages.length > 0;
   const topicButtonTitle = activeEntry.topicValue
-    ? "Editar temática (opcional)"
-    : "Añadir temática (opcional)";
+    ? t("composer.editTopicOptional", {}, "Editar temática (opcional)")
+    : t("composer.addTopicOptional", {}, "Añadir temática (opcional)");
   const composerEntries = [
     { entry: composerDraft, pageIndex: null },
     ...composerDraft.pages.map((page, index) => ({

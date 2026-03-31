@@ -1,3 +1,5 @@
+import { useI18n } from "../../../../shared/contexts/I18nContext";
+
 export default function ListContextMenu({
   list,
   permissions,
@@ -9,6 +11,7 @@ export default function ListContextMenu({
   itemClassName,
   dangerItemClassName,
 }) {
+  const { t } = useI18n();
   const { canAddNews, canEdit, canDelete, canRemoveSaved } = permissions;
 
   return (
@@ -22,7 +25,7 @@ export default function ListContextMenu({
             onAddNews?.(list);
           }}
         >
-          <i className="fa-solid fa-circle-plus"></i> Añadir News
+          <i className="fa-solid fa-circle-plus"></i> {t("profile.addNews", {}, "Añadir News")}
         </button>
       )}
 
@@ -35,7 +38,7 @@ export default function ListContextMenu({
             onEdit?.(list);
           }}
         >
-          <i className="fa-solid fa-pen"></i> Editar
+          <i className="fa-solid fa-pen"></i> {t("buttons.edit", {}, "Editar")}
         </button>
       )}
 
@@ -48,7 +51,7 @@ export default function ListContextMenu({
             onDelete?.(list);
           }}
         >
-          <i className="fa-solid fa-trash"></i> Eliminar
+          <i className="fa-solid fa-trash"></i> {t("buttons.delete", {}, "Eliminar")}
         </button>
       )}
 
@@ -61,7 +64,7 @@ export default function ListContextMenu({
             onRemoveSaved?.(list);
           }}
         >
-          <i className="fa-solid fa-xmark"></i> Quitar de guardadas
+          <i className="fa-solid fa-xmark"></i> {t("lists.removeSavedList", {}, "Quitar lista de guardadas")}
         </button>
       )}
     </div>

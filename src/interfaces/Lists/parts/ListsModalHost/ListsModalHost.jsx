@@ -1,5 +1,6 @@
 import ConfirmationDialog from "../../../../components/uiUtils/ConfirmationDialog";
 import ListEditorModal from "../../../../components/modals/ListEditorModal";
+import { useI18n } from "../../../../shared/contexts/I18nContext";
 
 export default function ListsModalHost({
   isListEditorOpen,
@@ -20,12 +21,13 @@ export default function ListsModalHost({
   closeBulkDeleteConfirm,
   confirmBulkDelete,
 }) {
+  const { t } = useI18n();
   return (
     <>
       <ListEditorModal
         isOpen={isListEditorOpen}
-        title={editingList ? "Editar lista" : "Nueva lista"}
-        confirmLabel={editingList ? "Guardar cambios" : "Crear lista"}
+        title={editingList ? t("lists.editList", {}, "Editar lista") : t("lists.newList", {}, "Nueva lista")}
+        confirmLabel={editingList ? t("lists.saveChanges", {}, "Guardar cambios") : t("lists.createList", {}, "Crear lista")}
         values={editValues}
         onChange={setEditValues}
         onCancel={onCloseAllModals}
@@ -34,30 +36,30 @@ export default function ListsModalHost({
 
       <ConfirmationDialog
         isOpen={isDeleteConfirmOpen}
-        title={`Eliminar lista "${deleteConfirmList?.name ?? ""}"`}
-        description="Esta acción no se puede deshacer. ¿Quieres eliminar la lista?"
-        confirmLabel="Eliminar"
-        cancelLabel="Cancelar"
+        title={t("lists.deleteListTitle", { name: deleteConfirmList?.name ?? "" }, `Eliminar lista "${deleteConfirmList?.name ?? ""}"`)}
+        description={t("lists.deleteListDescription", {}, "Esta acción no se puede deshacer. ¿Quieres eliminar la lista?")}
+        confirmLabel={t("buttons.delete", {}, "Eliminar")}
+        cancelLabel={t("buttons.cancel", {}, "Cancelar")}
         onCancel={cancelDeleteConfirm}
         onConfirm={confirmDelete}
       />
 
       <ConfirmationDialog
         isOpen={isRemoveSavedConfirmOpen}
-        title={`Quitar lista "${removeSavedConfirmList?.name ?? ""}"`}
-        description="Esta lista dejará de aparecer en tu colección guardada. ¿Seguro que quieres continuar?"
-        confirmLabel="Quitar"
-        cancelLabel="Cancelar"
+        title={t("lists.removeListTitle", { name: removeSavedConfirmList?.name ?? "" }, `Quitar lista "${removeSavedConfirmList?.name ?? ""}"`)}
+        description={t("lists.removeListDescription", {}, "Esta lista dejará de aparecer en tu colección guardada. ¿Seguro que quieres continuar?")}
+        confirmLabel={t("buttons.remove", {}, "Quitar")}
+        cancelLabel={t("buttons.cancel", {}, "Cancelar")}
         onCancel={cancelRemoveSavedConfirm}
         onConfirm={confirmRemoveSaved}
       />
 
       <ConfirmationDialog
         isOpen={isBulkDeleteConfirmOpen}
-        title="Eliminar listas seleccionadas"
-        description="¿Quieres continuar?"
-        confirmLabel="Eliminar"
-        cancelLabel="Cancelar"
+        title={t("lists.deleteSelectedTitle", {}, "Eliminar listas seleccionadas")}
+        description={t("modals.areYouSure", {}, "¿Quieres continuar?")}
+        confirmLabel={t("buttons.delete", {}, "Eliminar")}
+        cancelLabel={t("buttons.cancel", {}, "Cancelar")}
         onCancel={closeBulkDeleteConfirm}
         onConfirm={confirmBulkDelete}
       />

@@ -1,4 +1,5 @@
 import { LIMITS } from "../../../../shared/constants/constants";
+import { useI18n } from "../../../../shared/contexts/I18nContext";
 import styles from "./ListsOverviewToolbar.module.css";
 
 export default function ListsOverviewToolbar({
@@ -11,17 +12,18 @@ export default function ListsOverviewToolbar({
   onOpenCreateList,
   onStartBulkDelete,
 }) {
+  const { t } = useI18n();
   return (
     <div className={styles.listsSearchRow}>
-      <button type="button" className={styles.listsFilterButton} aria-label="Abrir filtros de listas">
+      <button type="button" className={styles.listsFilterButton} aria-label={t("lists.openFilters", {}, "Abrir filtros de listas")}>
         <i className="fa-solid fa-sliders" aria-hidden="true"></i>
       </button>
       <label className={styles.listsSearch}>
         <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
         <input
           type="search"
-          placeholder="Buscar listas guardadas"
-          aria-label="Buscar listas guardadas"
+          placeholder={t("lists.searchSaved", {}, "Buscar listas guardadas")}
+          aria-label={t("lists.searchSaved", {}, "Buscar listas guardadas")}
           value={listSearchValue}
           maxLength={LIMITS.searchMaxLength}
           onChange={(event) => onChangeSearch(event.target.value)}
@@ -33,7 +35,7 @@ export default function ListsOverviewToolbar({
             <button
               type="button"
               className={styles.listsActionButton}
-              aria-label="Cancelar selección"
+              aria-label={t("lists.cancelSelection", {}, "Cancelar selección")}
               onClick={onCancelBulkDelete}
             >
               <i className="fa-solid fa-xmark" aria-hidden="true"></i>
@@ -41,7 +43,7 @@ export default function ListsOverviewToolbar({
             <button
               type="button"
               className={styles.listsActionButton}
-              aria-label="Confirmar selección"
+              aria-label={t("lists.confirmSelection", {}, "Confirmar selección")}
               onClick={onConfirmBulkDelete}
               disabled={selectedCount === 0}
             >
@@ -53,7 +55,7 @@ export default function ListsOverviewToolbar({
             <button
               type="button"
               className={styles.listsActionButton}
-              aria-label="Crear nueva lista"
+              aria-label={t("lists.createNew", {}, "Crear nueva lista")}
               onClick={onOpenCreateList}
             >
               <i className="fa-solid fa-plus" aria-hidden="true"></i>
@@ -61,7 +63,7 @@ export default function ListsOverviewToolbar({
             <button
               type="button"
               className={styles.listsActionButton}
-              aria-label="Eliminar listas"
+              aria-label={t("lists.deleteLists", {}, "Eliminar listas")}
               onClick={onStartBulkDelete}
             >
               <i className="fa-solid fa-trash" aria-hidden="true"></i>

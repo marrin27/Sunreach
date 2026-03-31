@@ -12,11 +12,11 @@ export function buildListsIndex(lists = []) {
   }, new Map());
 }
 
-export function formatListMeta(list) {
-  return buildListMetaLabel(list);
+export function formatListMeta(list, t) {
+  return buildListMetaLabel(list, t);
 }
 
-export function buildListPreviewModel(list) {
+export function buildListPreviewModel(list, t) {
   const previewNews = list.news?.[0] ?? null;
   const previewText = previewNews?.text ?? "";
 
@@ -27,6 +27,6 @@ export function buildListPreviewModel(list) {
       (previewNews?.media || previewNews?.video || previewNews?.links?.length) &&
         previewText.length < 650
     ),
-    metaLabel: formatListMeta(list),
+    metaLabel: formatListMeta(list, t),
   };
 }

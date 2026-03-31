@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 
 import styles from "./ListDetail.module.css";
 import { LIMITS } from "../../../shared/constants/constants";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 import { useListDetailContext } from "../contexts/ListDetailContext";
 import { buildListMetaLabel, getListPermissions } from "../listActions.helpers";
 import ListDetailHeader from "./parts/ListDetailHeader/ListDetailHeader";
@@ -13,6 +14,7 @@ import ListDetailNews from "./parts/ListDetailNews/ListDetailNews";
  * ocupan toda la columna principal.
  */
 export default function ListDetail({ list }) {
+  const { t } = useI18n();
   const {
     onBack,
     onSelectNews,
@@ -44,7 +46,7 @@ export default function ListDetail({ list }) {
     [safeList.news]
   );
 
-  const metaLabel = buildListMetaLabel({ ...safeList, news: limitedNews });
+  const metaLabel = buildListMetaLabel({ ...safeList, news: limitedNews }, t);
   const permissions = getListPermissions(safeList);
   const isMenuOpen = openMenuListId === safeList.id;
   const [sortMode, setSortMode] = useState("added-desc");
@@ -84,7 +86,7 @@ export default function ListDetail({ list }) {
     .filter(Boolean);
 
   return (
-    <section className={styles.detailMain} aria-label={`Detalle de ${safeList.name}`}>
+    <section className={styles.detailMain} aria-label={t("lists.detailOf", { name: safeList.name }, `Detalle de ${safeList.name}`)}>
       <ListDetailHeader
         list={safeList}
         metaLabel={metaLabel}
@@ -104,7 +106,7 @@ export default function ListDetail({ list }) {
             <p key={`${safeList.id}-paragraph-${index}`}>{paragraph}</p>
           ))
         ) : (
-          <p className={styles.detailBodyFallback}>Esta lista todavía no tiene descripción.</p>
+          <p className={styles.detailBodyFallback}>{t("lists.noDescription", {}, "Esta lista todavía no tiene descripción.")}</p>
         )}
       </div>
 

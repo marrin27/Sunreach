@@ -1,11 +1,13 @@
 import EntityEditorModal, { EntityEditorForm } from "../../../../components/modals/EntityEditorModal";
 import { MediaCropModal } from "../../../../components/modals/MediaCropModal";
+import { useI18n } from "../../../../shared/contexts/I18nContext";
 import styles from "./ForumEditorModal.module.css";
 import ForumEditorBannerField from "./ForumEditorBannerField";
 import { ForumEditorModalProvider } from "./ForumEditorModalContext";
 import ForumEditorRulesField from "./ForumEditorRulesField";
 
 export default function ForumEditorModal({ editorState, refs }) {
+  const { t } = useI18n();
   const bannerState = {
     draft: editorState.createForumDraft,
     onRequestFile: editorState.handleRequestForumBannerFile,
@@ -35,20 +37,20 @@ export default function ForumEditorModal({ editorState, refs }) {
       <ForumEditorModalProvider value={{ bannerState, rulesState, formState }}>
         <EntityEditorModal
           isOpen={formState.isOpen}
-          title={formState.mode === "edit" ? "Editar foro" : "Crear foro"}
+          title={formState.mode === "edit" ? t("forums.editForum", {}, "Editar foro") : t("forums.createForum", {}, "Crear foro")}
           titleId="create-forum-title"
           onRequestClose={formState.onClose}
           primaryAction={{
-            label: formState.mode === "edit" ? "Guardar cambios" : "Crear foro",
+            label: formState.mode === "edit" ? t("lists.saveChanges", {}, "Guardar cambios") : t("forums.createForum", {}, "Crear foro"),
             onClick: formState.onSave,
             disabled: !formState.canSave,
           }}
           secondaryAction={{
-            label: "Cancelar",
+            label: t("buttons.cancel", {}, "Cancelar"),
             onClick: formState.onClose,
           }}
-          closeConfirmTitle="Descartar cambios"
-          closeConfirmDescription="Si cierras ahora, se perderán los cambios del foro. ¿Quieres continuar?"
+          closeConfirmTitle={t("modals.discardChanges", {}, "Descartar cambios")}
+          closeConfirmDescription={t("forums.closeEditorConfirm", {}, "Si cierras ahora, se perderán los cambios del foro. ¿Quieres continuar?")}
         >
           <div className={styles.modalBody}>
             <ForumEditorBannerField />

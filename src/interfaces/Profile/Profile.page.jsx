@@ -166,10 +166,10 @@ export default function ProfilePage({
             ) : null}
             <ConfirmationDialog
               isOpen={detailActions.isUnfollowConfirmOpen}
-              title={`Dejar de seguir a ${derivedData.profileDisplayName}`}
-              description="Esta acción detendrá los avisos y la actividad destacada de este perfil en tu inicio. Podrás volver a seguirlo en cualquier momento desde aquí."
-              confirmLabel="Dejar de seguir"
-              cancelLabel="Cancelar"
+              title={t("profile.unfollowTitle", { name: derivedData.profileDisplayName }, `Dejar de seguir a ${derivedData.profileDisplayName}`)}
+              description={t("profile.unfollowDescription", {}, "Esta acción detendrá los avisos y la actividad destacada de este perfil en tu inicio. Podrás volver a seguirlo en cualquier momento desde aquí.")}
+              confirmLabel={t("profile.unfollow", {}, "Dejar de seguir")}
+              cancelLabel={t("buttons.cancel", {}, "Cancelar")}
               onCancel={detailActions.handlers.handleCancelUnfollow}
               onConfirm={detailActions.handlers.handleConfirmUnfollow}
             />
@@ -177,7 +177,7 @@ export default function ProfilePage({
               isOpen={detailActions.isReputationDialogOpen}
               title={t("profile.userReputation", {}, "Reputación del usuario")}
               description={t("profile.reputationDescription", {}, "La reputación va de 0 a 120. Un valor bajo indica noticias falsas o de mala calidad, mientras que un valor alto indica noticias fiables y de buena calidad.")}
-              closeLabel="Cerrar"
+              closeLabel={t("buttons.close", {}, "Cerrar")}
               onClose={detailActions.handlers.handleCloseReputationDialog}
             />
         </OpinionProfileProvider>
