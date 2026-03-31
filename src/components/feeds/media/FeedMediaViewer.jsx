@@ -6,6 +6,7 @@ import {
   useNewsProfileAction,
 } from "../../../shared/contexts/NewsProfileContext";
 import { OpinionProfileProvider } from "../../../shared/contexts/OpinionProfileContext";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 
 function normalizeIndex(index, total) {
   if (!total) return 0;
@@ -32,6 +33,7 @@ export function FeedMediaViewer({
   config,
   allowNavigation = true,
 }) {
+  const { t } = useI18n();
   const validMedia = Array.isArray(mediaItems) ? mediaItems : [];
   const totalMedia = validMedia.length;
   const aggregatedTotal =
@@ -295,7 +297,7 @@ export function FeedMediaViewer({
         type="button"
         className={[styles.closeButton, styles.overlayButtonWithBackground].join(" ")}
         onClick={handleClose}
-        aria-label="Cerrar visor"
+        aria-label={t("aria.closeViewer", {}, "Cerrar visor")}
       >
         <i className="fa-solid fa-xmark" aria-hidden="true"></i>
       </button>
@@ -312,8 +314,8 @@ export function FeedMediaViewer({
             .filter(Boolean)
             .join(" ")}
           onClick={handleToggleComments}
-          aria-label={resolvedShowComments ? "Ocultar comentarios" : "Mostrar comentarios"}
-          title={resolvedShowComments ? "Ocultar comentarios" : "Mostrar"}
+          aria-label={resolvedShowComments ? t("aria.hideComments", {}, "Ocultar comentarios") : t("aria.showComments", {}, "Mostrar comentarios")}
+          title={resolvedShowComments ? t("aria.hideComments", {}, "Ocultar comentarios") : t("buttons.next", {}, "Siguiente")}
         >
           <i
             className={`fa-solid ${resolvedShowComments ? "fa-chevron-right" : "fa-chevron-left"}`}

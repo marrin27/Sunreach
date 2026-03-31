@@ -4,6 +4,7 @@ import IconButton from "../IconButton";
 import { getInitials } from "../../../shared/utils/trends";
 import localStyles from "./ExploreSearchBar.module.css";
 import { buildSearchSegments, hasCommandSegments } from "./ExploreSearchBar.helpers";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 
 export default function ExploreSearchBar({
   mode = "explore",
@@ -22,6 +23,7 @@ export default function ExploreSearchBar({
   classNames,
   filterAriaLabel,
 }) {
+  const { t } = useI18n();
   const searchSegments = useMemo(() => buildSearchSegments(value), [value]);
   const hasCommandTokens = hasCommandSegments(searchSegments);
   const shouldShowSuggestions =
@@ -41,7 +43,7 @@ export default function ExploreSearchBar({
         <IconButton
           className={classNames.backButton}
           icon="fa-solid fa-arrow-left"
-          label="Volver a la vista anterior"
+          label={t("aria.backButton", {}, "Volver a la vista anterior")}
           onClick={onClose}
         />
       ) : null}

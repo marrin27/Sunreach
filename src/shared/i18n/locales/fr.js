@@ -147,7 +147,91 @@ const fr = {
     showContent: "Réafficher {{contentLabel}}",
     unsubscribeAuthor: "Se désabonner de {{authorLabel}}",
     unmuteAuthor: "Ne plus masquer l’utilisateur",
+  },  explore: {
+    tabs: {
+      forYou: "Pour vous",
+      international: "International",
+      national: "National",
+      society: "Société",
+      culture: "Culture",
+      sports: "Sports",
+    },
   },
-};
+  history: {
+    tabs: {
+      news: "News",
+      live: "En direct",
+      people: "Personnes",
+    },
+  },
+  notifications: {
+    tabs: {
+      all: "Tous",
+      subscriptions: "Abonnements",
+      replies: "Réponses",
+      mentions: "Mentions",
+      forums: "Forums",
+    },
+  },
+  feed: {
+    actions: {
+      reply: "Répondre",
+      renews: "Renouveler",
+      like: "J'aime",
+      dislike: "Je n'aime pas",
+      views: "Vues",
+    },
+    opinions: {
+      positions: {
+        favor: "Favorable",
+        against: "Contre",
+        neutral: "Neutre",
+      },
+      coreLabels: {
+        immediateImpact: "Impact immédiat sur les services",
+        estimatedAffected: "Nombre estimé de personnes affectées",
+        verificationLevel: "Niveau de vérification disponible",
+      },
+      links: {
+        transportCommunication: "Centre de communication des transports",
+        energyData: "Données publiques sur l'énergie",
+        ipcReferences: "Références de l'IPC",
+        energyObservatory: "Observatoire de l'énergie",
+        weatherAlerts: "Alertes météorologiques officielles",
+        civilProtection: "Protection civile",
+        mobilityData: "Données de mobilité",
+        workNotices: "Avis de travaux",
+        climatePanel: "Comité sur le changement climatique",
+        oecdData: "Données OCDE",
+        reliefWeb: "ReliefWeb",
+        elderlyResources: "Ressources pour les seniors",
+        digitalSecurityGuides: "Guides de cybersécurité",
+        contractingPlatform: "Plateforme d'appels d'offres",
+      },
+    },
+  },
+  profile: {
+    crop: {
+      squareLabel: "Recadrage carré (1:1)",
+      squareAspect: "1 / 1",
+      bannerLabel: "Recadrage paysage (3:1)",
+      bannerAspect: "3 / 1",
+    },
+  },
+  time: {
+    ago: {
+      eightHours: "Il y a 8 heures",
+      sixHours: "Il y a 6 heures",
+      fiveHours: "Il y a 5 heures",
+      threeHours: "Il y a 3 heures",
+      twoHours: "Il y a 2 heures",
+      oneHour: "Il y a 1 heure",
+      fortyFiveMinutes: "Il y a 45 minutes",
+      thirtyMinutes: "Il y a 30 minutes",
+    },
+  },
+  search: {
+    suggestionsLabel: "Personnes correspondant à {{query}}",
+  },};
 
 export default fr;

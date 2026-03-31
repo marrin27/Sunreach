@@ -141,7 +141,7 @@ export default function ProfileTimeline({
         className={timelineStyles.timelineDetail}
         news={selectedNews}
         onBack={handleCloseNewsDetail}
-        backButtonAriaLabel="Volver al perfil"
+        backButtonAriaLabel={t("aria.backButton", {}, "Volver a la vista anterior")}
         initialConversationMode={detailConversationMode}
         autoFocusComposer={detailConversationMode === "discursion"}
       />
@@ -188,7 +188,7 @@ export default function ProfileTimeline({
             id="profile-panel-news"
             role="tabpanel"
             tabIndex={0}
-            aria-label="Publicaciones del perfil"
+            aria-label={t("profile.aria.publications")}
           >
             {timelineEntries.length > 0 ? (
               <FeedItemList
@@ -199,7 +199,7 @@ export default function ProfileTimeline({
                 onEditNews={onEditNews}
               />
             ) : (
-              <div className={timelineStyles.emptyMessage}>Aún no hay actividad pública para mostrar.</div>
+              <div className={timelineStyles.emptyMessage}>{t("profile.emptyActivity")}</div>
             )}
           </section>
         ) : activeTab === "opinions" ? (
@@ -207,7 +207,7 @@ export default function ProfileTimeline({
             id="profile-panel-opinions"
             role="tabpanel"
             tabIndex={0}
-            aria-label="Opiniones del perfil"
+            aria-label={t("profile.aria.opinions")}
           >
             {profileOpinions.length > 0 ? (
               <FeedItemList
@@ -217,7 +217,7 @@ export default function ProfileTimeline({
                 onEditNews={onEditNews}
               />
             ) : (
-              <div className={timelineStyles.emptyMessage}>Aún no hay actividad pública para mostrar.</div>
+              <div className={timelineStyles.emptyMessage}>{t("profile.emptyActivity")}</div>
             )}
           </section>
         ) : (
@@ -225,7 +225,7 @@ export default function ProfileTimeline({
             id="profile-panel-lists"
             role="tabpanel"
             tabIndex={0}
-            aria-label="Listas del perfil"
+            aria-label={t("profile.aria.lists")}
           >
             {profileLists.length > 0 ? (
               <div className={timelineStyles.profileListsOverview}>
@@ -234,7 +234,7 @@ export default function ProfileTimeline({
                 </div>
               </div>
             ) : (
-              <div className={timelineStyles.emptyMessage}>Aún no hay listas públicas para mostrar.</div>
+              <div className={timelineStyles.emptyMessage}>{t("profile.emptyLists")}</div>
             )}
           </section>
         )}

@@ -64,7 +64,7 @@ export default function ProfileHeader({
           type="button"
           className={styles.coverPreviewButton}
           onClick={onOpenCover}
-          aria-label="Ver banner en grande"
+          aria-label={t("aria.openBannerFullscreen", {}, "Ver banner en grande")}
         >
           <img
             className={styles.coverImage}
@@ -84,7 +84,7 @@ export default function ProfileHeader({
                 type="button"
                 className={styles.avatarPreviewButton}
                 onClick={onOpenAvatar}
-                aria-label={`Ver avatar de ${profile.displayName}`}
+                aria-label={t("aria.openAvatarProfile", { name: profile.displayName }, `Ver avatar de ${profile.displayName}`)}
               >
                 <img
                   className={styles.avatarImage}
@@ -140,7 +140,7 @@ export default function ProfileHeader({
               {profile.isVerified ? (
                 <i
                   className={`fa-solid fa-circle-check ${styles.verifiedIcon}`.trim()}
-                  aria-label="Cuenta verificada"
+                  aria-label={t("aria.verifiedAccount", {}, "Cuenta verificada")}
                 ></i>
               ) : null}
             </div>

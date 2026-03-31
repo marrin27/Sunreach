@@ -1,7 +1,7 @@
 export const HISTORY_TABS = [
-  { id: "news", label: "Noticias" },
-  { id: "direct", label: "Directo" },
-  { id: "people", label: "Personas" },
+  { id: "news", labelKey: "history.tabs.news" },
+  { id: "direct", labelKey: "history.tabs.live" },
+  { id: "people", labelKey: "history.tabs.people" },
 ];
 
 export const HISTORY_NEWS_DATASET = [

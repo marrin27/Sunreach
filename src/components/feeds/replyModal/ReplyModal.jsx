@@ -5,6 +5,7 @@ import styles from "./ReplyModal.module.css";
 import { formatRelativeTime } from "../../../shared/utils/date";
 import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
 import { useNewsProfileAction } from "../../../shared/contexts/NewsProfileContext";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL = "";
@@ -28,6 +29,7 @@ export default function ReplyModal({
   onStanceChange,
   initialMode = "comentarios",
 }) {
+  const { t } = useI18n();
   const [mode, setMode] = useState("comentarios");
   const [text, setText] = useState("");
   const [discussionIntent, setDiscussionIntent] = useState("aclarar");
@@ -38,7 +40,7 @@ export default function ReplyModal({
   const contextOpenProfile = useNewsProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
   const textareaRef = useRef(null);
-  const otherStanceOption = useMemo(() => ({ id: "__stance-other__", label: "Otra" }), []);
+  const otherStanceOption = useMemo(() => ({ id: "__stance-other__", label: t("common.other", {}, "Otra") }), [t]);
   const stanceSelectOptions = useMemo(
     () => (stanceOptions.length ? [...stanceOptions, otherStanceOption] : []),
     [stanceOptions, otherStanceOption]
@@ -116,11 +118,11 @@ export default function ReplyModal({
     >
       <div className={styles.replyModalSurface} onClick={(event) => event.stopPropagation()}>
         <header className={styles.replyModalHeader}>
-          <h2 className={styles.replyModalTitle}>Responder</h2>
+          <h2 className={styles.replyModalTitle}>{t("feed.actions.reply", {}, "Responder")}</h2>
           <IconButton
             className={styles.replyModalClose}
             icon="fa-solid fa-xmark"
-            label="Cerrar"
+            label={t("buttons.close", {}, "Cerrar")}
             onClick={onClose}
           />
         </header>

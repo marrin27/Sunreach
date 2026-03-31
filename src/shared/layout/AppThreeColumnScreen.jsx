@@ -1,4 +1,5 @@
 import screenLayoutStyles from "./AppThreeColumnScreen.module.css";
+import { useI18n } from "../contexts/I18nContext";
 
 // Scaffold general (obligatorio) para pantallas de 3 columnas.
 // slots:
@@ -20,6 +21,7 @@ export default function AppThreeColumnScreen({
   sidebarClassName = "",
   asideInnerClassName = "",
 }) {
+  const { t } = useI18n();
   return (
     <div className={`${screenLayoutStyles.page} ${pageClassName}`.trim()}>
       <div className={`${screenLayoutStyles.layout} ${layoutClassName}`.trim()}>
@@ -38,7 +40,7 @@ export default function AppThreeColumnScreen({
           <aside
             ref={asideRef}
             className={`${screenLayoutStyles.threeColumnAside} ${asideClassName}`.trim()}
-            aria-label="Panel de contexto"
+            aria-label={t("aria.contextPanel", {}, "Panel de contexto")}
           >
             <div
               className={`${screenLayoutStyles.threeColumnAsideInner} ${asideInnerClassName}`.trim()}

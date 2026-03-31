@@ -4,6 +4,7 @@ import styles from "./OpinionDetailPanel.module.css";
 import FeedDetailPanel from "../../detailPanel/FeedDetailPanel";
 import { NewsProfileProvider } from "../../../../shared/contexts/NewsProfileContext";
 import { useOpinionProfileAction } from "../../../../shared/contexts/OpinionProfileContext";
+import { useI18n } from "../../../../shared/contexts/I18nContext";
 import { buildInitials } from "./feature-data";
 import buildOpinionDetailConfig from "../opinion.config";
 import { useOpinionDetailState } from "../hooks/useOpinionDetailState";
@@ -22,6 +23,7 @@ export default function OpinionDetailPanel({
   activeMediaState,
   className = "",
 }) {
+  const { t } = useI18n();
   const safeOpinion = opinion ?? {};
   const contextOpenProfile = useOpinionProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
@@ -270,6 +272,7 @@ export default function OpinionDetailPanel({
     activeCommentFilter,
     setActiveCommentFilter,
     opinion,
+    t,
   });
 
   const detailConfig = buildOpinionDetailConfig({

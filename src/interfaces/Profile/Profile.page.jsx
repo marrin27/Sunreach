@@ -14,6 +14,7 @@ import { useProfileController } from "./logic";
 import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
 import { resolveViewStateScopeInitials } from "../../shared/contexts/viewStateScope.helpers";
 import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
+import { useI18n } from "../../shared/contexts/I18nContext";
 
 export default function ProfilePage({
   showProfileBackButton = false,
@@ -23,6 +24,7 @@ export default function ProfilePage({
   initialActiveTab = "news",
   onRememberState,
 }) {
+  const { t } = useI18n();
   const viewStateScope = useViewStateScope();
   const scopedInitials = resolveViewStateScopeInitials(viewStateScope, {
     initialScrollTop,
@@ -46,9 +48,9 @@ export default function ProfilePage({
 
   if (!profile) {
     const emptyMain = (
-      <section className={styles.layoutProfileFeed} aria-label="Perfil no disponible">
+      <section className={styles.layoutProfileFeed} aria-label={t("messages.unavailableProfile", {}, "Perfil no disponible")}>
         <div className={shared.scrollArea}>
-          <div className={styles.viewEmptyMessage}>No se pudo localizar el perfil solicitado.</div>
+          <div className={styles.viewEmptyMessage}>{t("messages.profileNotFound", {}, "No se pudo localizar el perfil solicitado.")}</div>
         </div>
       </section>
     );
@@ -75,7 +77,7 @@ export default function ProfilePage({
   }
 
   const profileMain = (
-    <section className={styles.layoutProfileFeed} aria-label={`Perfil de ${profile.displayName}`}>
+    <section className={styles.layoutProfileFeed} aria-label={`${t("nav.items.profile", {}, "Perfil")} ${t("common.of", { name: profile.displayName }, `de ${profile.displayName}`)}`}>
       <div className={shared.scrollArea}>
         {!isTimelineDetailOpen ? (
           <ProfileHeader

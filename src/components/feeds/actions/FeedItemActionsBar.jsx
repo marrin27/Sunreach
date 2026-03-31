@@ -4,40 +4,41 @@ import styles from "./FeedItemActions.module.css";
 import ListEditorModal from "../../modals/ListEditorModal";
 import { useFeedback } from "../../../shared/contexts/FeedbackContext";
 import { useUserLists } from "../../../shared/contexts/UserListsContext";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 import { formatNumber } from "../../../shared/utils/numbers";
 
-const ACTION_ITEMS = [
+const ACTION_ITEMS_BASE = [
   {
     key: "replies",
-    label: "Responder",
+    labelKey: "feed.actions.reply",
     icon: "fa-regular fa-comment-dots",
     activeIcon: "fa-solid fa-comment-dots",
     interactive: true,
   },
   {
     key: "retweets",
-    label: "Renewsear",
+    labelKey: "feed.actions.renews",
     icon: "fa-regular fa-share-from-square",
     activeIcon: "fa-solid fa-share-from-square",
     interactive: true,
   },
   {
     key: "likes",
-    label: "Me gusta",
+    labelKey: "feed.actions.like",
     icon: "fa-regular fa-thumbs-up",
     activeIcon: "fa-solid fa-thumbs-up",
     interactive: true,
   },
   {
     key: "dislikes",
-    label: "No me gusta",
+    labelKey: "feed.actions.dislike",
     icon: "fa-regular fa-thumbs-down",
     activeIcon: "fa-solid fa-thumbs-down",
     interactive: true,
   },
   {
     key: "views",
-    label: "Visualizaciones",
+    labelKey: "feed.actions.views",
     icon: "fa-solid fa-chart-simple",
     activeIcon: "fa-solid fa-chart-simple",
     interactive: false,
@@ -45,8 +46,6 @@ const ACTION_ITEMS = [
 ];
 
 const TOGGLABLE_KEYS = new Set(["retweets", "likes", "dislikes"]);
-
-const DEFAULT_ACTION_ITEMS = ACTION_ITEMS;
 
 const formatCount = (value = 0) => formatNumber(value);
 
@@ -64,6 +63,7 @@ export default function FeedItemActionsBar({
   variant = "default",
   actionItems,
 }) {
+  const { t } = useI18n();
   const feedItem = item;
   const isCompact = variant === "compact";
   const [interactions, setInteractions] = useState(() => ({
@@ -89,6 +89,14 @@ export default function FeedItemActionsBar({
   });
   const menuRef = useRef(null);
   const saveButtonRef = useRef(null);
+
+  const hydratedActionItems = useMemo(() => {
+    const baseItems = actionItems ?? ACTION_ITEMS_BASE;
+    return baseItems.map((item) => ({
+      ...item,
+      label: item.labelKey ? t(item.labelKey, {}, item.key) : (item.label || item.key),
+    }));
+  }, [actionItems, t]);
 
   const saveOptions = useMemo(() => {
     const newsId = feedItem?.id;

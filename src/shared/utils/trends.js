@@ -2,15 +2,15 @@ import { formatRelativeTime } from "./date";
 import { exploreVoiceProfiles } from "../repositories/exploreRepository";
 
 // Duraciones ficticias reutilizables para mostrar etiquetas del tipo "Hace …".
-const DEFAULT_SINCE_LABELS = [
-  "Hace 8 horas",
-  "Hace 6 horas",
-  "Hace 5 horas",
-  "Hace 3 horas",
-  "Hace 2 horas",
-  "Hace 1 hora",
-  "Hace 45 minutos",
-  "Hace 30 minutos",
+const DEFAULT_SINCE_LABELS_KEYS = [
+  "time.ago.eightHours",
+  "time.ago.sixHours",
+  "time.ago.fiveHours",
+  "time.ago.threeHours",
+  "time.ago.twoHours",
+  "time.ago.oneHour",
+  "time.ago.fortyFiveMinutes",
+  "time.ago.thirtyMinutes",
 ];
 
 /**
@@ -28,20 +28,20 @@ export function getInitials(name) {
 }
 
 /**
- * Devuelve una etiqueta estática con el tiempo aproximado transcurrido desde que
+ * Devuelve una clave i18n para la etiqueta del tiempo aproximado transcurrido desde que
  * apareció la tendencia. Si el dato ya viene definido en el objeto lo respeta,
- * en caso contrario toma un valor prefijado en función de la posición recibida.
+ * en caso contrario toma una clave prefijada en función de la posición recibida.
  */
-export function getTrendSinceLabel(trend, position = 0) {
+export function getTrendSinceLabelKey(trend, position = 0) {
   if (!trend) {
-    return "";
+    return "time.ago.oneHour"; // default fallback
   }
 
-  if (trend.sinceLabel) {
-    return trend.sinceLabel;
+  if (trend.sinceLabelKey) {
+    return trend.sinceLabelKey;
   }
 
-  return DEFAULT_SINCE_LABELS[position % DEFAULT_SINCE_LABELS.length];
+  return DEFAULT_SINCE_LABELS_KEYS[position % DEFAULT_SINCE_LABELS_KEYS.length];
 }
 
 /**

@@ -1,4 +1,5 @@
 import styles from "./History.module.css";
+import { useMemo } from "react";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import { FEED_ITEM_TYPE, FeedItemList, NewsDetailPanel } from "../../components/feeds";
 import AsideSearch from "../../components/aside/AsideSearch";
@@ -8,12 +9,14 @@ import { HISTORY_SOURCES, HISTORY_TABS_DATA } from "../../shared/repositories/hi
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { NewsProfileProvider } from "../../shared/contexts/NewsProfileContext";
+import { useI18n } from "../../shared/contexts/I18nContext";
 import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
 import useHistorialController from "./logic/useHistoryController";
 import { HistoryTabs } from "./parts/HistoryTabs";
 import { HistoryPeoplePanel } from "./parts/HistoryPeoplePanel";
 
 export default function HistorialPage() {
+  const { t } = useI18n();
   const {
     activeTab,
     activePeople,
@@ -34,6 +37,14 @@ export default function HistorialPage() {
     selectedNews,
     topExploreTrends,
   } = useHistorialController();
+
+  const hydratedHistoryTabs = useMemo(
+    () => HISTORY_TABS_DATA.map((tab) => ({
+      ...tab,
+      label: t(tab.labelKey, {}, tab.id),
+    })),
+    [t]
+  );
 
   useParallelAsideScroll({ asideRef, scrollContainerRef: contentRegionRef });
 
@@ -65,7 +76,7 @@ export default function HistorialPage() {
                 ) : (
                   <>
                     <HistoryTabs
-                      tabs={HISTORY_TABS_DATA}
+                      tabs={hydratedHistoryTabs}
                       activeTab={activeTab}
                       onTabChange={handleTabChange}
                     />

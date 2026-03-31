@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import IconButton from "../../uiUtils/IconButton";
 import ConfirmationDialog from "../../uiUtils/ConfirmationDialog";
 import styles from "./MediaCropModal.module.css";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 
 /**
  * Cropper REAL (estilo Instagram):
@@ -91,6 +92,7 @@ export default function MediaCropModal({
   onConfirm,
   onClose,
 }) {
+  const { t } = useI18n();
   const [isCloseConfirmOpen, setIsCloseConfirmOpen] = useState(false);
 
   const stageRef = useRef(null);
@@ -467,10 +469,10 @@ export default function MediaCropModal({
       <ConfirmationDialog
         isOpen={isCloseConfirmOpen}
         title="Descartar ajustes"
-        description="Si cierras ahora, se perderán los cambios del recorte. ¿Quieres continuar?"
-        confirmLabel="Cerrar"
-        cancelLabel="Cancelar"
-        closeLabel="Cerrar"
+        description={t("modals.loseChangesConfirm", {}, "Si cierras ahora, se perderán los cambios del recorte. ¿Quieres continuar?")}
+        confirmLabel={t("buttons.close", {}, "Cerrar")}
+        cancelLabel={t("buttons.cancel", {}, "Cancelar")}
+        closeLabel={t("buttons.close", {}, "Cerrar")}
         onCancel={handleCancelClose}
         onConfirm={handleConfirmClose}
         onClose={handleCancelClose}

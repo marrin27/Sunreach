@@ -1,26 +1,26 @@
 export const exploreTabs = [
   {
     "id": "for-you",
-    "label": "Para ti"
+    "labelKey": "explore.tabs.forYou"
   },
   {
     "id": "international",
-    "label": "Internacional"
+    "labelKey": "explore.tabs.international"
   },
   {
     "id": "national",
-    "label": "Nacional"
+    "labelKey": "explore.tabs.national"
   },
   {
     "id": "society",
-    "label": "Sociedad"
+    "labelKey": "explore.tabs.society"
   },
   {
     "id": "culture",
-    "label": "Cultura"
+    "labelKey": "explore.tabs.culture"
   },
   {
     "id": "sports",
-    "label": "Deportes"
+    "labelKey": "explore.tabs.sports"
   }
 ];

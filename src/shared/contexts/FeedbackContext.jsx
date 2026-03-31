@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useI18n } from "./I18nContext";
 
 import ConfirmationToast from "../../components/uiUtils/ConfirmationToast";
 import toastStyles from "../../components/uiUtils/ConfirmationToast/ConfirmationToast.module.css";
@@ -29,6 +30,7 @@ function buildFeedbackItem(payload) {
 }
 
 export function FeedbackProvider({ children }) {
+  const { t } = useI18n();
   const [messages, setMessages] = useState([]);
   const timersRef = useRef(new Map());
 
@@ -106,7 +108,7 @@ export function FeedbackProvider({ children }) {
         className={toastStyles.stack}
         role="region"
         aria-live="polite"
-        aria-label="Mensajes de confirmación"
+        aria-label={t("aria.confirmationMessages", {}, "Mensajes de confirmación")}
       >
         {messages.map((item) => (
           <ConfirmationToast

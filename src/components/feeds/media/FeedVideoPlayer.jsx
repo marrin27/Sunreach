@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import styles from "./FeedVideoPlayer.module.css";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 
 export default function FeedVideoPlayer({
   source,
@@ -473,7 +474,8 @@ export default function FeedVideoPlayer({
   const volumeProgress = Math.min(100, Math.max(0, displayedVolume * 100));
   const hasEnded = duration > 0 && currentTime >= duration - 0.05;
   const isCollapseButton = isViewer;
-  const expandLabel = isCollapseButton ? "Cerrar visor" : "Ampliar video";
+  const { t } = useI18n();
+  const expandLabel = isCollapseButton ? t("aria.collapseViewer", {}, "Cerrar visor") : t("aria.expandVideo", {}, "Ampliar video");
   const expandIcon = isCollapseButton
     ? "fa-down-left-and-up-right-to-center"
     : "fa-up-right-and-down-left-from-center";
@@ -487,7 +489,7 @@ export default function FeedVideoPlayer({
   const labelContent = (
     <span className={styles.videoLabel}>
       <i className="fa-solid fa-video" aria-hidden="true"></i>
-      <span>video</span>
+      <span>{t("common.video", {}, "video")}</span>
     </span>
   );
 

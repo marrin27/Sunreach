@@ -1,8 +1,10 @@
 import IconButton from "../../../../uiUtils/IconButton";
 import shellStyles from "./NewsComposerModalShell.module.css";
 import sharedStyles from "../../styles/NewsComposerShared.module.css";
+import { useI18n } from "../../../../../shared/contexts/I18nContext";
 
 export default function NewsComposerModalShell({ ariaLabel, title, onClose, children }) {
+  const { t } = useI18n();
   return (
     <div className={shellStyles.modalOverlay} role="presentation" onClick={onClose}>
       <div
@@ -20,7 +22,7 @@ export default function NewsComposerModalShell({ ariaLabel, title, onClose, chil
             <IconButton
               className={sharedStyles.modalClose}
               icon="fa-solid fa-xmark"
-              label="Cerrar"
+              label={t("buttons.close", {}, "Cerrar")}
               onClick={onClose}
             />
           </header>

@@ -1,8 +1,8 @@
 export const AVATAR_CROP_OPTIONS = [
   {
     id: "square",
-    label: "Recorte cuadrado (1:1)",
-    aspectLabel: "1 / 1",
+    labelKey: "profile.crop.squareLabel",
+    aspectLabelKey: "profile.crop.squareAspect",
     ratio: 1,
   },
 ];
@@ -10,8 +10,8 @@ export const AVATAR_CROP_OPTIONS = [
 export const COVER_CROP_OPTIONS = [
   {
     id: "banner",
-    label: "Recorte horizontal (3:1)",
-    aspectLabel: "3 / 1",
+    labelKey: "profile.crop.bannerLabel",
+    aspectLabelKey: "profile.crop.bannerAspect",
     ratio: 3,
   },
 ];

@@ -1,7 +1,9 @@
 import { useNewsComposerActions, useNewsComposerState } from "../../context/NewsComposerContext";
 import styles from "./NewsComposerPollOptions.module.css";
+import { useI18n } from "../../../../../../shared/contexts/I18nContext";
 
 export default function NewsComposerPollOptions(props) {
+  const { t } = useI18n();
   const contextState = useNewsComposerState();
   const contextActions = useNewsComposerActions();
 
@@ -38,14 +40,14 @@ export default function NewsComposerPollOptions(props) {
             checked={pollAllowsMultiple}
             onChange={(event) => onToggleAllowsMultiple?.(event.target.checked)}
           />
-          <span>{"Respuesta múltiple"}</span>
+          <span>{t("composer.multipleAnswer", {}, "Respuesta múltiple")}</span>
         </label>
         {pollOptions.map((option, index) => (
           <div key={`poll-option-${index}`} className={styles.composerPollRow}>
             <input
               type="text"
               className={styles.composerPollInput}
-              placeholder={`Opción ${index + 1}`}
+              placeholder={t("composer.optionNumber", { number: index + 1 }, `Opción ${index + 1}`)}
               value={option}
               onChange={(event) => onPollOptionChange?.(index, event.target.value)}
             />
@@ -54,7 +56,7 @@ export default function NewsComposerPollOptions(props) {
                 type="button"
                 className={styles.composerPollRemove}
                 onClick={() => onRemovePollOption?.(index)}
-                aria-label="Eliminar opción"
+                aria-label={t("aria.deleteOption", {}, "Eliminar opción")}
               >
                 <i className="fa-solid fa-xmark" aria-hidden="true"></i>
               </button>
@@ -71,7 +73,7 @@ export default function NewsComposerPollOptions(props) {
       ) : null}
       <div className={styles.composerPollFooterRow}>
         <label className={styles.composerPollDuration}>
-          <span>Duración (días)</span>
+          <span>{t("composer.durationDays", {}, "Duración (días)")}</span>
           <input
             type="number"
             min={1}

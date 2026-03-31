@@ -17,6 +17,7 @@ export function buildOpinionAfterNews({
   activeCommentFilter,
   setActiveCommentFilter,
   opinion,
+  t,
 }) {
   if (isPoll) {
     return () => (
@@ -136,10 +137,10 @@ export function buildOpinionAfterNews({
 
         {conclusions.length ? (
           <section className={styles.opinionSection}>
-            <h2 className={styles.opinionSectionTitle}>Conclusiones</h2>
+            <h2 className={styles.opinionSectionTitle}>{t("feed.opinions.conclusions")}</h2>
             <ul className={styles.opinionConclusionList}>
               {conclusions.map((item, index) => (
-                <li key={`${opinion.id}-conclusion-${index}`}>{item}</li>
+                <li key={`${opinion.id}-conclusion-${index}`}>{t(item.labelKey)}</li>
               ))}
             </ul>
           </section>

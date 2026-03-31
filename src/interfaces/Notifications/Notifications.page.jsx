@@ -1,7 +1,9 @@
 import styles from "./Notifications.module.css";
+import { useMemo } from "react";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import { NewsDetailPanel } from "../../components/feeds";
 import { NOTIFICATION_TABS as notificationsTabs } from "../../shared/repositories/notificationRepository";
+import { useI18n } from "../../shared/contexts/I18nContext";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { NewsProfileProvider } from "../../shared/contexts/NewsProfileContext";
 import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
@@ -11,6 +13,7 @@ import NotificationsAside from "./parts/NotificationsAside/NotificationsAside";
 import { useNotificationsController } from "./logic";
 
 export default function NotificacionesPage() {
+  const { t } = useI18n();
   const controller = useNotificationsController();
   const {
     refs,
@@ -24,6 +27,14 @@ export default function NotificacionesPage() {
     navigation,
     detailActions,
   } = controller;
+
+  const hydratedNotificationsTabs = useMemo(
+    () => notificationsTabs.map((tab) => ({
+      ...tab,
+      label: t(tab.labelKey, {}, tab.id),
+    })),
+    [t]
+  );
 
   return (
     <SidebarActionsProvider
@@ -52,7 +63,7 @@ export default function NotificacionesPage() {
                 ) : (
                   <>
                     <NotificationsTabs
-                      tabs={notificationsTabs}
+                      tabs={hydratedNotificationsTabs}
                       activeTab={activeTab}
                       onTabChange={(tabId) => {
                         detailActions.handleTabChange({ tabId, activeTab, scrollContainerRef: refs.scrollContainerRef });

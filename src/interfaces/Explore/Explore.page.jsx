@@ -12,7 +12,7 @@ import {
   exploreTimelines,
   exploreVoiceProfiles,
 } from "../../shared/repositories/exploreRepository";
-import { getInitials, getTrendSinceLabel } from "../../shared/utils/trends";
+import { getInitials, getTrendSinceLabelKey } from "../../shared/utils/trends";
 import ExploreSearchBar from "../../components/uiUtils/ExploreSearchBar";
 import { CURRENT_PROFILE_HANDLE } from "../../shared/domain/profiles";
 import { getProfileByHandle } from "../../shared/repositories/profile/selectors";
@@ -24,12 +24,14 @@ import useViewNavigationActions from "../../shared/hooks/useViewNavigationAction
 import { useAppShell } from "../../shared/contexts/AppShellContext";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
+import { useI18n } from "../../shared/contexts/I18nContext";
 import useExploreController from "./logic/useExploreController";
 import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
 
 export default function ExplorePage({
   onOpenTrend,
 }) {
+  const { t } = useI18n();
   const viewStateScope = useViewStateScope();
   const resolvedInitialActiveTab =
     viewStateScope?.initialActiveTab ?? "for-you";
@@ -98,6 +100,14 @@ export default function ExplorePage({
     [activeTab]
   );
 
+  const hydratedExploreTabs = useMemo(
+    () => exploreTabs.map((tab) => ({
+      ...tab,
+      label: t(tab.labelKey, {}, tab.id),
+    })),
+    [t]
+  );
+
   const entriesToDisplay = useMemo(() => {
     const baseEntries = activeTimeline?.entries ?? [];
     const cappedEntries = baseEntries.slice(0, LIMITS.trendItemsMax);
@@ -133,7 +143,8 @@ export default function ExplorePage({
         const voiceProfiles = (trend.voices ?? [])
           .map((id) => exploreVoiceProfiles[id])
           .filter(Boolean);
-        const firstSeenLabel = getTrendSinceLabel(trend, index);
+        const firstSeenLabelKey = getTrendSinceLabelKey(trend, index);
+        const firstSeenLabel = t(firstSeenLabelKey, {}, "");
         const shouldIncludeSinceLabel = activeTab !== "for-you";
         const activityLabelParts = [];
         if (shouldIncludeSinceLabel && firstSeenLabel) {
@@ -153,7 +164,7 @@ export default function ExplorePage({
         };
       });
     },
-    [entriesToDisplay, activeTab]
+    [entriesToDisplay, activeTab, t]
   );
 
   const handleProfileOpen = useProfileNavigation({
@@ -248,7 +259,7 @@ export default function ExplorePage({
                   <TabsNav
                     ariaLabel="Secciones de exploración"
                     variant="menu-line"
-                    tabs={exploreTabs}
+                    tabs={hydratedExploreTabs}
                     activeTab={activeTab}
                     onTabChange={(tabId) => handleSelectTab(tabId)}
                   />

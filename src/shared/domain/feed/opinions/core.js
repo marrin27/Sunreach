@@ -40,17 +40,17 @@ export const OPINIONS_CORE_DATASET = [
       "options": [
         {
           "id": "impacto",
-          "label": "Impacto inmediato en servicios",
+          "labelKey": "feed.opinions.coreLabels.immediateImpact",
           "votes": 36
         },
         {
           "id": "poblacion",
-          "label": "Número estimado de afectados",
+          "labelKey": "feed.opinions.coreLabels.estimatedAffected",
           "votes": 58
         },
         {
           "id": "verificacion",
-          "label": "Nivel de verificación disponible",
+          "labelKey": "feed.opinions.coreLabels.verificationLevel",
           "votes": 44
         }
       ]

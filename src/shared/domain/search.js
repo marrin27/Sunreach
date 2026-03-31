@@ -14,7 +14,7 @@ export const SEARCH_SUGGESTION_QUICK_ACTIONS = [
   {
     id: "profile-query",
     icon: "fa-user",
-    labelTemplate: "Personas que coinciden con {query}",
+    labelKeyTemplate: "search.suggestionsLabel",
     queryTemplate: "{query}",
   },
 ];
