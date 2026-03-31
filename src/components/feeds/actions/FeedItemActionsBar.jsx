@@ -298,7 +298,7 @@ export default function FeedItemActionsBar({
   return (
     <div className={rowClassName}>
       <ul className={actionsClassName}>
-        {(actionItems ?? DEFAULT_ACTION_ITEMS).map(({ key, label, icon, activeIcon, interactive }) => {
+        {hydratedActionItems.map(({ key, label, icon, activeIcon, interactive }) => {
           const isTogglable = TOGGLABLE_KEYS.has(key) && interactive;
           const isReplyAction = key === "replies" && interactive;
           const state = interactions[key] ?? { active: false, count: stats?.[key] ?? 0 };
