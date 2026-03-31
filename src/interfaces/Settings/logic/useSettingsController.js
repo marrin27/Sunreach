@@ -40,6 +40,7 @@ export default function useSettingsController() {
   const asideRef = useRef(null);
   const [activeSectionId, setActiveSectionId] = useState(SETTINGS_MENU[0]?.id ?? "cuenta");
   const [activeDrilldownId, setActiveDrilldownId] = useState(null);
+  const [activeLevel, setActiveLevel] = useState("menu");
   const [settingsState, setSettingsState] = useState(() => buildInitialSettingsState());
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
@@ -95,6 +96,7 @@ export default function useSettingsController() {
     if (!sectionId) return;
     setActiveDrilldownId(null);
     setActiveSectionId(sectionId);
+    setActiveLevel("detail");
   };
 
   const handleOpenDrilldown = (drilldownId) => {
@@ -103,10 +105,17 @@ export default function useSettingsController() {
     }
 
     setActiveDrilldownId(drilldownId);
+    setActiveLevel("drilldown");
   };
 
   const handleCloseDrilldown = () => {
     setActiveDrilldownId(null);
+    setActiveLevel("detail");
+  };
+
+  const handleBackToMenu = () => {
+    setActiveDrilldownId(null);
+    setActiveLevel("menu");
   };
 
   const handleToggle = (settingId) => {
@@ -126,12 +135,14 @@ export default function useSettingsController() {
     activeSection,
     activeSectionItems,
     activeDrilldown,
+    activeLevel,
     topExploreTrends: SETTINGS_TRENDS,
     featuredSources: SETTINGS_FEATURED_SOURCES,
     actions: {
       handleSelectSection,
       handleOpenDrilldown,
       handleCloseDrilldown,
+      handleBackToMenu,
       handleToggle,
       handleSelect,
       handleNavigate: (destination) => onNavigateSection?.(destination),

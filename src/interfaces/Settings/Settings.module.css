@@ -41,16 +41,12 @@
 }
 
 .settingsScrollArea {
-  display: grid;
-  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   min-height: 0;
 }
 
-.menuColumn {
-  border-right: 1px solid var(--border-color);
-}
-
-.menuColumn ul {
+.menuScreen ul {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -85,11 +81,7 @@
   color: #64748b;
 }
 
-.menuItemActive {
-  background: rgba(15, 23, 42, 0.08);
-}
-
-.detailColumn {
+.detailScreen {
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -200,15 +192,4 @@
   padding: 0 12px;
   font-size: 0.9rem;
   background: #ffffff;
-}
-
-@media (max-width: 1100px) {
-  .settingsScrollArea {
-    grid-template-columns: 1fr;
-  }
-
-  .menuColumn {
-    border-right: none;
-    border-bottom: 1px solid var(--border-color);
-  }
 }

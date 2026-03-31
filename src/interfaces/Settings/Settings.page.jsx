@@ -74,6 +74,7 @@ export default function SettingsPage() {
     activeSection,
     activeSectionItems,
     activeDrilldown,
+    activeLevel,
     topExploreTrends,
     featuredSources,
     actions,
@@ -95,18 +96,15 @@ export default function SettingsPage() {
               <h1>Configuración</h1>
             </header>
             <div className={styles.settingsScrollArea} ref={refs.scrollContainerRef}>
-              <nav className={styles.menuColumn} aria-label="Menú de configuración">
-                <ul>
-                  {menuItems.map((item) => {
-                    const isActive = item.id === activeSection?.id;
-
-                    return (
+              {activeLevel === "menu" ? (
+                <nav className={styles.menuScreen} aria-label="Menú de configuración">
+                  <ul>
+                    {menuItems.map((item) => (
                       <li key={item.id}>
                         <button
                           type="button"
-                          className={`${styles.menuItem} ${isActive ? styles.menuItemActive : ""}`.trim()}
+                          className={styles.menuItem}
                           onClick={() => actions.handleSelectSection(item.id)}
-                          aria-current={isActive ? "page" : undefined}
                         >
                           <span className={styles.menuItemMain}>
                             <i className={item.icon} aria-hidden="true"></i>
@@ -115,37 +113,22 @@ export default function SettingsPage() {
                           <i className="fa-solid fa-chevron-right" aria-hidden="true"></i>
                         </button>
                       </li>
-                    );
-                  })}
-                </ul>
-              </nav>
+                    ))}
+                  </ul>
+                </nav>
+              ) : null}
 
-              <section className={styles.detailColumn} aria-label={`Ajustes de ${activeSection?.label ?? "sección"}`}>
-                {activeDrilldown ? (
-                  <>
-                    <button
-                      type="button"
-                      className={styles.backButton}
-                      onClick={actions.handleCloseDrilldown}
-                      aria-label="Volver a los ajustes de la sección"
-                    >
-                      <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                      <span>{activeDrilldown.title}</span>
-                    </button>
-                    <div className={styles.detailList}>
-                      {activeDrilldown.controls.map((item) => (
-                        <article key={item.id} className={styles.settingItem}>
-                          <SettingsControl
-                            item={item}
-                            onToggle={actions.handleToggle}
-                            onSelect={actions.handleSelect}
-                            onOpenDrilldown={actions.handleOpenDrilldown}
-                          />
-                        </article>
-                      ))}
-                    </div>
-                  </>
-                ) : (
+              {activeLevel === "detail" ? (
+                <section className={styles.detailScreen} aria-label={`Ajustes de ${activeSection?.label ?? "sección"}`}>
+                  <button
+                    type="button"
+                    className={styles.backButton}
+                    onClick={actions.handleBackToMenu}
+                    aria-label="Volver al menú de configuración"
+                  >
+                    <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    <span>{activeSection?.label}</span>
+                  </button>
                   <div className={styles.detailList}>
                     {activeSectionItems.map((item) => (
                       <article key={item.id} className={styles.settingItem}>
@@ -158,8 +141,34 @@ export default function SettingsPage() {
                       </article>
                     ))}
                   </div>
-                )}
-              </section>
+                </section>
+              ) : null}
+
+              {activeLevel === "drilldown" && activeDrilldown ? (
+                <section className={styles.detailScreen} aria-label={activeDrilldown.title}>
+                  <button
+                    type="button"
+                    className={styles.backButton}
+                    onClick={actions.handleCloseDrilldown}
+                    aria-label="Volver a los ajustes de la sección"
+                  >
+                    <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    <span>{activeDrilldown.title}</span>
+                  </button>
+                  <div className={styles.detailList}>
+                    {activeDrilldown.controls.map((item) => (
+                      <article key={item.id} className={styles.settingItem}>
+                        <SettingsControl
+                          item={item}
+                          onToggle={actions.handleToggle}
+                          onSelect={actions.handleSelect}
+                          onOpenDrilldown={actions.handleOpenDrilldown}
+                        />
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              ) : null}
             </div>
           </section>
         }
