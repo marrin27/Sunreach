@@ -92,6 +92,10 @@ const es = {
     video: "Video",
     of: "de {{name}}",
     other: "Otra",
+    openProfile: "Abrir ficha",
+    conversation: "Conversación",
+    backToResults: "Volver a los resultados",
+    backToConversation: "Volver a la conversación de la tendencia",
   },
   tabs: {
     following: "Siguiendo",
@@ -122,6 +126,34 @@ const es = {
     unfollowAria: "Dejar de seguir a {{name}}",
     notifyNewPosts: "Notificar nuevas publicaciones",
     sections: "Secciones del perfil",
+    crop: {
+      squareLabel: "Recorte cuadrado (1:1)",
+      squareAspect: "1 / 1",
+      bannerLabel: "Recorte horizontal (3:1)",
+      bannerAspect: "3 / 1",
+    },
+    reputation: "Reputación",
+    reputationLevel: "Nivel de reputación",
+    userReputation: "Reputación del usuario",
+    reputationDescription:
+      "La reputación va de 0 a 120. Un valor bajo indica noticias falsas o de mala calidad, mientras que un valor alto indica noticias fiables y de buena calidad.",
+    highlights: "Coberturas destacadas",
+    addHighlight: "Añadir",
+    addNews: "Añadir News",
+    addToList: "Añadir a una lista",
+    emptyFollowedRecently: "Sin seguimientos recientes de personas.",
+    recognitions: "Reconocimientos",
+    addRecognition: "Añade tu primer reconocimiento.",
+    recognitionPlaceholder: "Reconocimiento obtenido",
+    removeRecognition: "Eliminar reconocimiento",
+    emptyCoverTags: "Añade tus coberturas más relevantes.",
+    emptyActivity: "Aún no hay actividad pública para mostrar.",
+    emptyLists: "Aún no hay listas públicas para mostrar.",
+    aria: {
+      publications: "Publicaciones del perfil",
+      opinions: "Opiniones del perfil",
+      lists: "Listas del perfil",
+    },
   },
   following: {
     followedProfiles: "Perfiles que sigues",
@@ -215,28 +247,10 @@ const es = {
         contractingPlatform: "Plataforma de contratación",
       },
     },
-  },
-  profile: {
-    crop: {
-      squareLabel: "Recorte cuadrado (1:1)",
-      squareAspect: "1 / 1",
-      bannerLabel: "Recorte horizontal (3:1)",
-      bannerAspect: "3 / 1",
+    conclusions: {
+      alignSources: "Alinear las fuentes antes de publicar.",
+      defineResponsibles: "Definir responsables por turno para validar incidencias.",
     },
-    reputation: "Reputación",
-    reputationLevel: "Nivel de reputación",
-    userReputation: "Reputación del usuario",
-    reputationDescription: "La reputación va de 0 a 120. Un valor bajo indica noticias falsas o de mala calidad, mientras que un valor alto indica noticias fiables y de buena calidad.",
-    highlights: "Coberturas destacadas",
-    addHighlight: "Añadir",
-    addNews: "Añadir News",
-    addToList: "Añadir a una lista",
-    emptyFollowedRecently: "Sin seguimientos recientes de personas.",
-    recognitions: "Reconocimientos",
-    addRecognition: "Añade tu primer reconocimiento.",
-    recognitionPlaceholder: "Reconocimiento obtenido",
-    removeRecognition: "Eliminar reconocimiento",
-    emptyCoverTags: "Añade tus coberturas más relevantes.",
   },
   search: {
     results: "Resultados",
@@ -248,18 +262,13 @@ const es = {
     addResultsTo: "Añadir a \"{{listName}}\"",
     addResultsDefault: "Añadir a la lista",
     showingResults: "Mostrando resultados para \"{{query}}\"",
+    suggestionsLabel: "Personas que coinciden con {{query}}",
   },
   forum: {
     rules: "Normas",
     addRule: "Añadir",
     addRuleEmpty: "Añade la primera norma del foro.",
     forumRules: "Normas del foro",
-  },
-  common: {
-    openProfile: "Abrir ficha",
-    conversation: "Conversación",
-    backToResults: "Volver a los resultados",
-    backToConversation: "Volver a la conversación de la tendencia",
   },
   time: {
     ago: {
@@ -272,9 +281,6 @@ const es = {
       fortyFiveMinutes: "Hace 45 minutos",
       thirtyMinutes: "Hace 30 minutos",
     },
-  },
-  search: {
-    suggestionsLabel: "Personas que coinciden con {{query}}",
   },
   buttons: {
     save: "Guardar",
@@ -334,21 +340,6 @@ const es = {
     multipleAnswer: "Respuesta múltiple",
     optionNumber: "Opción {{number}}",
     durationDays: "Duración (días)",
-  },
-  feed: {
-    conclusions: {
-      alignSources: "Alinear las fuentes antes de publicar.",
-      defineResponsibles: "Definir responsables por turno para validar incidencias.",
-    },
-  },
-  profile: {
-    emptyActivity: "Aún no hay actividad pública para mostrar.",
-    emptyLists: "Aún no hay listas públicas para mostrar.",
-    aria: {
-      publications: "Publicaciones del perfil",
-      opinions: "Opiniones del perfil",
-      lists: "Listas del perfil",
-    },
   },
 };
 

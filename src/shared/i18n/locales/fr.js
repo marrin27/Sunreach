@@ -88,6 +88,12 @@ const fr = {
     moreOptions: "Plus d’options",
     newsCount: "{{count}} news",
     video: "Vidéo",
+    of: "de {{name}}",
+    other: "Autre",
+    openProfile: "Ouvrir le profil",
+    conversation: "Conversation",
+    backToResults: "Retour aux résultats",
+    backToConversation: "Retour à la conversation de la tendance",
   },
   tabs: {
     following: "Abonnements",
@@ -118,6 +124,34 @@ const fr = {
     unfollowAria: "Ne plus suivre {{name}}",
     notifyNewPosts: "Notifier les nouvelles publications",
     sections: "Sections du profil",
+    crop: {
+      squareLabel: "Recadrage carré (1:1)",
+      squareAspect: "1 / 1",
+      bannerLabel: "Recadrage paysage (3:1)",
+      bannerAspect: "3 / 1",
+    },
+    reputation: "Réputation",
+    reputationLevel: "Niveau de réputation",
+    userReputation: "Réputation de l’utilisateur",
+    reputationDescription:
+      "La réputation va de 0 à 120. Une valeur faible indique des news fausses ou de mauvaise qualité, tandis qu’une valeur élevée indique des news fiables et de bonne qualité.",
+    highlights: "Couvertures mises en avant",
+    addHighlight: "Ajouter",
+    addNews: "Ajouter une news",
+    addToList: "Ajouter à une liste",
+    emptyFollowedRecently: "Aucun suivi récent de personnes.",
+    recognitions: "Reconnaissances",
+    addRecognition: "Ajoutez votre première reconnaissance.",
+    recognitionPlaceholder: "Reconnaissance obtenue",
+    removeRecognition: "Supprimer la reconnaissance",
+    emptyCoverTags: "Ajoutez vos couvertures les plus pertinentes.",
+    emptyActivity: "Aucune activité publique à afficher pour le moment.",
+    emptyLists: "Aucune liste publique à afficher pour le moment.",
+    aria: {
+      publications: "Publications du profil",
+      opinions: "Opinions du profil",
+      lists: "Listes du profil",
+    },
   },
   following: {
     followedProfiles: "Profils suivis",
@@ -147,7 +181,8 @@ const fr = {
     showContent: "Réafficher {{contentLabel}}",
     unsubscribeAuthor: "Se désabonner de {{authorLabel}}",
     unmuteAuthor: "Ne plus masquer l’utilisateur",
-  },  explore: {
+  },
+  explore: {
     tabs: {
       forYou: "Pour vous",
       international: "International",
@@ -187,6 +222,7 @@ const fr = {
         against: "Contre",
         neutral: "Neutre",
       },
+      conclusions: "Conclusions",
       coreLabels: {
         immediateImpact: "Impact immédiat sur les services",
         estimatedAffected: "Nombre estimé de personnes affectées",
@@ -209,14 +245,29 @@ const fr = {
         contractingPlatform: "Plateforme d'appels d'offres",
       },
     },
-  },
-  profile: {
-    crop: {
-      squareLabel: "Recadrage carré (1:1)",
-      squareAspect: "1 / 1",
-      bannerLabel: "Recadrage paysage (3:1)",
-      bannerAspect: "3 / 1",
+    conclusions: {
+      alignSources: "Aligner les sources avant de publier.",
+      defineResponsibles:
+        "Définir les responsables par créneau pour valider les incidents.",
     },
+  },
+  search: {
+    results: "Résultats",
+    noResults: "Aucun résultat disponible dans cet onglet pour le moment.",
+    filterResults: "Filtrer les résultats",
+    searchResults: "Résultats de recherche",
+    people: "Personnes",
+    relatedPeople: "Personnes liées",
+    addResultsTo: "Ajouter à \"{{listName}}\"",
+    addResultsDefault: "Ajouter à la liste",
+    showingResults: "Affichage des résultats pour \"{{query}}\"",
+    suggestionsLabel: "Personnes correspondant à {{query}}",
+  },
+  forum: {
+    rules: "Règles",
+    addRule: "Ajouter",
+    addRuleEmpty: "Ajoutez la première règle du forum.",
+    forumRules: "Règles du forum",
   },
   time: {
     ago: {
@@ -230,8 +281,66 @@ const fr = {
       thirtyMinutes: "Il y a 30 minutes",
     },
   },
-  search: {
-    suggestionsLabel: "Personnes correspondant à {{query}}",
-  },};
+  buttons: {
+    save: "Enregistrer",
+    cancel: "Annuler",
+    close: "Fermer",
+    delete: "Supprimer",
+    back: "Retour",
+    next: "Suivant",
+    previous: "Précédent",
+    accept: "Accepter",
+    reject: "Rejeter",
+    apply: "Appliquer",
+    loading: "Chargement",
+    remove: "Retirer",
+    add: "Ajouter",
+    edit: "Modifier",
+    confirm: "Confirmer",
+    retry: "Réessayer",
+    done: "Terminé",
+  },
+  messages: {
+    profileNotFound: "Impossible de localiser le profil demandé.",
+    unavailableProfile: "Profil indisponible",
+    noData: "Aucune donnée disponible",
+    loading: "Chargement...",
+    error: "Une erreur est survenue",
+    empty: "Vide",
+  },
+  aria: {
+    closeButton: "Fermer",
+    backButton: "Retour à la vue précédente",
+    openBannerFullscreen: "Voir la bannière en plein écran",
+    openAvatarProfile: "Voir l’avatar de {{name}}",
+    verifiedAccount: "Compte vérifié",
+    deleteOption: "Supprimer l’option",
+    removeItem: "Retirer l’élément",
+    expandVideo: "Agrandir la vidéo",
+    collapseViewer: "Fermer le visualiseur",
+    closeViewer: "Fermer le visualiseur",
+    hideComments: "Masquer les commentaires",
+    showComments: "Afficher les commentaires",
+    contextPanel: "Panneau de contexte",
+    feedApprovedComments: "Commentaires approuvés",
+    feedPublications: "Publications du profil",
+    feedOpinions: "Opinions du profil",
+    feedLists: "Listes du profil",
+    confirmationMessages: "Messages de confirmation",
+    openListName: "Ouvrir la liste {{name}}",
+  },
+  modals: {
+    confirmDelete: "Êtes-vous sûr de vouloir supprimer ceci ?",
+    areYouSure: "Êtes-vous sûr ?",
+    deletingWillRemoveContent: "Tout le contenu associé sera supprimé",
+    loseChangesConfirm:
+      "Si vous fermez maintenant, les modifications de recadrage seront perdues. Voulez-vous continuer ?",
+  },
+  composer: {
+    multipleAnswer: "Réponse multiple",
+    optionNumber: "Option {{number}}",
+    durationDays: "Durée (jours)",
+  },
+};
 
 export default fr;

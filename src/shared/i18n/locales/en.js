@@ -90,6 +90,10 @@ const en = {
     video: "Video",
     of: "of {{name}}",
     other: "Other",
+    openProfile: "Open profile",
+    conversation: "Conversation",
+    backToResults: "Back to results",
+    backToConversation: "Back to trend conversation",
   },
   tabs: {
     following: "Following",
@@ -120,6 +124,34 @@ const en = {
     unfollowAria: "Unfollow {{name}}",
     notifyNewPosts: "Notify new posts",
     sections: "Profile sections",
+    crop: {
+      squareLabel: "Square crop (1:1)",
+      squareAspect: "1 / 1",
+      bannerLabel: "Landscape crop (3:1)",
+      bannerAspect: "3 / 1",
+    },
+    reputation: "Reputation",
+    reputationLevel: "Reputation level",
+    userReputation: "User reputation",
+    reputationDescription:
+      "Reputation ranges from 0 to 120. A low value indicates false or poor quality news, while a high value indicates reliable and good quality news.",
+    highlights: "Featured coverage",
+    addHighlight: "Add",
+    addNews: "Add News",
+    addToList: "Add to a list",
+    emptyFollowedRecently: "No recent people follow-ups.",
+    recognitions: "Recognitions",
+    addRecognition: "Add your first recognition.",
+    recognitionPlaceholder: "Recognition obtained",
+    removeRecognition: "Remove recognition",
+    emptyCoverTags: "Add your most relevant coverage.",
+    emptyActivity: "No public activity to display yet.",
+    emptyLists: "No public lists to display yet.",
+    aria: {
+      publications: "Profile publications",
+      opinions: "Profile opinions",
+      lists: "Profile lists",
+    },
   },
   following: {
     followedProfiles: "Profiles you follow",
@@ -213,28 +245,10 @@ const en = {
         contractingPlatform: "Contracting platform",
       },
     },
-  },
-  profile: {
-    crop: {
-      squareLabel: "Square crop (1:1)",
-      squareAspect: "1 / 1",
-      bannerLabel: "Landscape crop (3:1)",
-      bannerAspect: "3 / 1",
+    conclusions: {
+      alignSources: "Align sources before publishing.",
+      defineResponsibles: "Define responsible parties per shift for incident validation.",
     },
-    reputation: "Reputation",
-    reputationLevel: "Reputation level",
-    userReputation: "User reputation",
-    reputationDescription: "Reputation ranges from 0 to 120. A low value indicates false or poor quality news, while a high value indicates reliable and good quality news.",
-    highlights: "Featured coverage",
-    addHighlight: "Add",
-    addNews: "Add News",
-    addToList: "Add to a list",
-    emptyFollowedRecently: "No recent people follow-ups.",
-    recognitions: "Recognitions",
-    addRecognition: "Add your first recognition.",
-    recognitionPlaceholder: "Recognition obtained",
-    removeRecognition: "Remove recognition",
-    emptyCoverTags: "Add your most relevant coverage.",
   },
   search: {
     results: "Results",
@@ -246,18 +260,13 @@ const en = {
     addResultsTo: "Add to \"{{listName}}\"",
     addResultsDefault: "Add to list",
     showingResults: "Showing results for \"{{query}}\"",
+    suggestionsLabel: "People matching {{query}}",
   },
   forum: {
     rules: "Rules",
     addRule: "Add",
     addRuleEmpty: "Add the first forum rule.",
     forumRules: "Forum rules",
-  },
-  common: {
-    openProfile: "Open profile",
-    conversation: "Conversation",
-    backToResults: "Back to results",
-    backToConversation: "Back to trend conversation",
   },
   time: {
     ago: {
@@ -270,9 +279,6 @@ const en = {
       fortyFiveMinutes: "45 minutes ago",
       thirtyMinutes: "30 minutes ago",
     },
-  },
-  search: {
-    suggestionsLabel: "People matching {{query}}",
   },
   buttons: {
     save: "Save",
@@ -332,21 +338,6 @@ const en = {
     multipleAnswer: "Multiple choice",
     optionNumber: "Option {{number}}",
     durationDays: "Duration (days)",
-  },
-  feed: {
-    conclusions: {
-      alignSources: "Align sources before publishing.",
-      defineResponsibles: "Define responsible parties per shift for incident validation.",
-    },
-  },
-  profile: {
-    emptyActivity: "No public activity to display yet.",
-    emptyLists: "No public lists to display yet.",
-    aria: {
-      publications: "Profile publications",
-      opinions: "Profile opinions",
-      lists: "Profile lists",
-    },
   },
 };
 
