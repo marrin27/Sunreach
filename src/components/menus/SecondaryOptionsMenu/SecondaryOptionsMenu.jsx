@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import styles from "./SecondaryOptionsMenu.module.css";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 
 const VIEWPORT_MARGIN = 8;
 
@@ -13,6 +14,7 @@ export default function SecondaryOptionsMenu({
   menuClassName = "",
   buttonClassName = "",
 }) {
+  const { t } = useI18n();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [menuPosition, setMenuPosition] = useState({ top: 0, left: 0, maxHeight: 0 });
   const wrapperRef = useRef(null);
@@ -126,7 +128,7 @@ export default function SecondaryOptionsMenu({
         onClick={() => setIsMenuOpen((current) => !current)}
         aria-haspopup="menu"
         aria-expanded={isMenuOpen}
-        aria-label={buttonAriaLabel ?? buttonLabel ?? "Más opciones"}
+        aria-label={buttonAriaLabel ?? buttonLabel ?? t("common.moreOptions", {}, "Más opciones")}
       >
         <i className="fa-solid fa-ellipsis-vertical" aria-hidden="true" />
       </button>
@@ -160,7 +162,7 @@ export default function SecondaryOptionsMenu({
                     }}
                   >
                     {item.icon ? <i className={`${item.icon} menuIcon`} aria-hidden="true" /> : null}
-                    {item.label}
+                    {item.labelKey ? t(item.labelKey, item.labelParams ?? {}, item.label ?? item.id) : item.label}
                   </button>
                 );
               })}

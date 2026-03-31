@@ -1,4 +1,5 @@
 import styles from "./TabsNav.module.css";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 
 /**
  * Conjunto reutilizable de pestañas con subrayado. Replica el estilo observado
@@ -14,6 +15,7 @@ export function TabsNav({
   variant = "default",
   flushOnNarrow = false,
 }) {
+  const { t } = useI18n();
   const isMenuLine = variant === "menu-line";
   const isMenuPanel = variant === "menu-panel";
   const isMenuVariant = isMenuLine || isMenuPanel;
@@ -53,7 +55,7 @@ export function TabsNav({
               onTabChange?.(tab.id, tab);
             }}
           >
-            {tab.label}
+            {t(`tabs.${tab.id}`, {}, tab.label)}
           </button>
         );
       })}

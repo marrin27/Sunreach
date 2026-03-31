@@ -9,46 +9,48 @@ export function buildSecondaryMenuItems({
     {
       id: "mute-content",
       icon: "fa-solid fa-bell-slash",
-      label: `Silenciar ${contentLabel}`,
+      labelKey: "secondaryMenu.muteContent",
+      labelParams: { contentLabel },
       onClick: safeClose,
     },
     {
       id: "hide-content",
       icon: "fa-solid fa-eye-slash",
-      label: `No mostrar más esta ${contentLabel}`,
+      labelKey: "secondaryMenu.hideContent",
+      labelParams: { contentLabel },
       onClick: safeClose,
     },
     { id: "divider-network", type: "divider" },
     {
       id: "subscribe-author",
       icon: "fa-solid fa-user-plus",
-      label: `Suscribirse a ${authorLabel}`,
+      labelKey: "secondaryMenu.subscribeAuthor",
+      labelParams: { authorLabel },
       onClick: safeClose,
     },
     {
       id: "view-contributions",
       icon: "fa-solid fa-layer-group",
-      label: "Ver aportaciones",
+      labelKey: "secondaryMenu.viewContributions",
       onClick: safeClose,
     },
     {
       id: "mute-author",
       icon: "fa-solid fa-user-slash",
-      label: "Silenciar usuario",
+      labelKey: "secondaryMenu.muteAuthor",
       onClick: safeClose,
     },
     {
       id: "translate",
       icon: "fa-solid fa-language",
-      label: "Traducir",
+      labelKey: "secondaryMenu.translate",
       onClick: safeClose,
     },
     {
       id: "search-similar",
       icon: "fa-solid fa-magnifying-glass",
-      label: "Buscar noticias similares",
+      labelKey: "secondaryMenu.searchSimilar",
       onClick: safeClose,
     },
   ];
 }
-

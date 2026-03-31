@@ -5,6 +5,7 @@ import shared from "../../../../shared/styles/PageScaffold.module.css";
 import tagChipStyles from "../../../../shared/styles/TagList.module.css";
 import { buildProfileHeaderData } from "./ProfileHeader.logic";
 import styles from "./ProfileHeader.module.css";
+import { useI18n } from "../../../../shared/contexts/I18nContext";
 
 export default function ProfileHeader({
   profile,
@@ -28,6 +29,7 @@ export default function ProfileHeader({
   onOpenReputationDialog,
   buildCropImageStyle,
 }) {
+  const { t } = useI18n();
   const { profileDisplayName, coverAlt, avatarAlt, websiteHref, statsItems } =
     buildProfileHeaderData(profile);
 
@@ -38,7 +40,7 @@ export default function ProfileHeader({
           <IconButton
             className={styles.backButton}
             icon="fa-solid fa-arrow-left"
-            label="Volver a la vista anterior"
+            label={t("profile.back", {}, "Volver a la vista anterior")}
             onClick={onBack}
           />
         ) : null}
@@ -50,7 +52,7 @@ export default function ProfileHeader({
         <IconButton
           className={styles.headerSearchButton}
           icon="fa-solid fa-magnifying-glass"
-          label="Buscar en el perfil"
+          label={t("profile.searchInProfile", {}, "Buscar en el perfil")}
           onClick={onHeaderSearch}
         />
       </div>
@@ -109,22 +111,22 @@ export default function ProfileHeader({
                 className={styles.editProfileButton}
                 onClick={onOpenEditModal}
               >
-                <i className="fa-solid fa-pen" aria-hidden="true"></i> Editar perfil
+                <i className="fa-solid fa-pen" aria-hidden="true"></i> {t("profile.editProfile", {}, "Editar perfil")}
               </button>
             ) : (
               <ProfileActionGroup
                 notificationsEnabled={notificationsEnabled}
                 onToggleNotifications={onToggleNotifications}
-                notificationsAriaLabel="Activar notificaciones del perfil"
+                notificationsAriaLabel={t("profile.enableProfileNotifications", {}, "Activar notificaciones del perfil")}
                 menuItems={profileMenuItems}
-                menuAriaLabel="Abrir menú del perfil"
-                primaryLabel={isFollowing ? "Siguiendo" : "Seguir"}
+                menuAriaLabel={t("profile.openProfileMenu", {}, "Abrir menú del perfil")}
+                primaryLabel={isFollowing ? t("profile.following", {}, "Siguiendo") : t("profile.follow", {}, "Seguir")}
                 onPrimaryAction={onToggleFollow}
                 primaryActive={isFollowing}
                 primaryAriaLabel={
                   isFollowing
-                    ? `Dejar de seguir a ${profileDisplayName}`
-                    : `Seguir a ${profileDisplayName}`
+                    ? t("profile.unfollowAria", { name: profileDisplayName }, `Dejar de seguir a ${profileDisplayName}`)
+                    : t("profile.followAria", { name: profileDisplayName }, `Seguir a ${profileDisplayName}`)
                 }
               />
             )}
