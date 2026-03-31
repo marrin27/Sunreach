@@ -8,6 +8,7 @@ import {
 import { getLinkLabel } from "../../../../shared/utils/links";
 import timelineStyles from "./ProfileTimeline.module.css";
 import useProfileTimelineLogic from "./ProfileTimeline.logic";
+import { useI18n } from "../../../../shared/contexts/I18nContext";
 
 export default function ProfileTimeline({
   activeTab,
@@ -17,6 +18,7 @@ export default function ProfileTimeline({
   onEditNews,
   onDetailVisibilityChange,
 }) {
+  const { t } = useI18n();
   const {
     detailConversationMode,
     selectedNews,
@@ -49,7 +51,7 @@ export default function ProfileTimeline({
       (previewNews?.media || previewNews?.video || previewNews?.links?.length) &&
         previewText.length < 650
     );
-    const newsCountLabel = `${list.news?.length ?? 0} noticias`;
+    const newsCountLabel = t("common.newsCount", { count: list.news?.length ?? 0 }, `${list.news?.length ?? 0} noticias`);
     const isSaved = savedListIds.has(list.id);
 
     return (
@@ -57,7 +59,7 @@ export default function ProfileTimeline({
         <button
           type="button"
           className={timelineStyles.listEntryButton}
-          aria-label={`Abrir la lista ${list.name}`}
+          aria-label={t("lists.openList", { name: list.name }, `Abrir la lista ${list.name}`)}
         >
           <div className={timelineStyles.listEntryContent}>
             <div className={timelineStyles.listHeader}>
@@ -70,7 +72,7 @@ export default function ProfileTimeline({
                   <button
                     type="button"
                     className={timelineStyles.listEntryMenuButton}
-                    aria-label={isSaved ? "Quitar lista de guardadas" : "Guardar lista"}
+                    aria-label={isSaved ? t("lists.removeSavedList", {}, "Quitar lista de guardadas") : t("lists.saveList", {}, "Guardar lista")}
                     onClick={(event) => handleToggleSaveList(event, list)}
                   >
                     <i className={`${isSaved ? "fa-solid" : "fa-regular"} fa-bookmark`}></i>
@@ -104,7 +106,7 @@ export default function ProfileTimeline({
                       {previewNews.video && (
                         <div className={timelineStyles.previewVideoPlaceholder}>
                           <i className="fa-solid fa-video"></i>
-                          <span>Video</span>
+                          <span>{t("common.video", {}, "Video")}</span>
                         </div>
                       )}
                       {Array.isArray(previewNews.links) && previewNews.links.length > 0 && (
@@ -121,10 +123,10 @@ export default function ProfileTimeline({
                       )}
                     </div>
                   )}
-                  <span className={timelineStyles.previewHint}>Abrir lista completa</span>
+                  <span className={timelineStyles.previewHint}>{t("lists.openFullList", {}, "Abrir lista completa")}</span>
                 </>
               ) : (
-                <span className={timelineStyles.previewEmpty}>Aún no hay publicaciones guardadas</span>
+                <span className={timelineStyles.previewEmpty}>{t("lists.noSavedPosts", {}, "Aún no hay publicaciones guardadas")}</span>
               )}
             </div>
           </div>
@@ -158,22 +160,22 @@ export default function ProfileTimeline({
   return (
     <>
       <TabsNav
-        ariaLabel="Secciones del perfil"
+        ariaLabel={t("profile.sections", {}, "Secciones del perfil")}
         variant="menu-panel"
         tabs={[
           {
             id: "news",
-            label: "Noticias",
+            label: t("tabs.news", {}, "Noticias"),
             ariaControls: "profile-panel-news",
           },
           {
             id: "opinions",
-            label: "Opiniones",
+            label: t("tabs.opinions", {}, "Opiniones"),
             ariaControls: "profile-panel-opinions",
           },
           {
             id: "lists",
-            label: "Listas",
+            label: t("tabs.lists", {}, "Listas"),
             ariaControls: "profile-panel-lists",
           },
         ]}

@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { SecondaryOptionsMenu } from "../../../../menus/SecondaryOptionsMenu";
 import { buildSecondaryMenuItems } from "../../../secondaryMenuOptions";
 import { useFeedback } from "../../../../../shared/contexts/FeedbackContext";
+import { useI18n } from "../../../../../shared/contexts/I18nContext";
 
 export default function FeedItemSecondaryMenu({
   type = "news",
@@ -9,6 +10,7 @@ export default function FeedItemSecondaryMenu({
   onReportToForum,
   canModerateForumContent = false,
 }) {
+  const { t } = useI18n();
   const [isContentMuted, setIsContentMuted] = useState(false);
   const [isContentHidden, setIsContentHidden] = useState(false);
   const [isAuthorSubscribed, setIsAuthorSubscribed] = useState(false);
@@ -22,7 +24,9 @@ export default function FeedItemSecondaryMenu({
       {
         id: `report-${type}`,
         icon: "fa-solid fa-flag",
-        label: `Denunciar / reportar ${contentLabel}`,
+        labelKey: "secondaryMenu.reportContent",
+        labelParams: { contentLabel },
+        label: t("secondaryMenu.reportContent", { contentLabel }, `Denunciar / reportar ${contentLabel}`),
         onClick: () => showFeedback?.({ message: "Reporte enviado para revisión." }),
       },
       ...(typeof onReportToForum === "function"
@@ -30,7 +34,8 @@ export default function FeedItemSecondaryMenu({
             {
               id: `forum-report-${type}`,
               icon: "fa-solid fa-triangle-exclamation",
-              label: "Avisar infracción de normas del foro",
+              labelKey: "secondaryMenu.reportForumViolation",
+              label: t("secondaryMenu.reportForumViolation", {}, "Avisar infracción de normas del foro"),
               onClick: () => onReportToForum(item),
             },
           ]
@@ -40,7 +45,8 @@ export default function FeedItemSecondaryMenu({
             {
               id: `moderate-${type}`,
               icon: "fa-solid fa-gavel",
-              label: "Aplicar medida de moderación",
+              labelKey: "secondaryMenu.applyModeration",
+              label: t("secondaryMenu.applyModeration", {}, "Aplicar medida de moderación"),
               onClick: () => showFeedback?.({ message: "Se abrió moderación para revisión." }),
             },
           ]
@@ -53,7 +59,9 @@ export default function FeedItemSecondaryMenu({
         if (menuItem.id === "mute-content") {
           return {
             ...menuItem,
-            label: isContentMuted ? `Dejar de silenciar ${contentLabel}` : menuItem.label,
+            label: isContentMuted
+              ? t("secondaryMenu.unmuteContent", { contentLabel }, `Dejar de silenciar ${contentLabel}`)
+              : t(menuItem.labelKey, menuItem.labelParams ?? {}, menuItem.label ?? ""),
             onClick: () => setIsContentMuted((current) => !current),
           };
         }
@@ -61,7 +69,9 @@ export default function FeedItemSecondaryMenu({
         if (menuItem.id === "hide-content") {
           return {
             ...menuItem,
-            label: isContentHidden ? `Volver a mostrar ${contentLabel}` : menuItem.label,
+            label: isContentHidden
+              ? t("secondaryMenu.showContent", { contentLabel }, `Volver a mostrar ${contentLabel}`)
+              : t(menuItem.labelKey, menuItem.labelParams ?? {}, menuItem.label ?? ""),
             onClick: () => setIsContentHidden((current) => !current),
           };
         }
@@ -69,7 +79,9 @@ export default function FeedItemSecondaryMenu({
         if (menuItem.id === "subscribe-author") {
           return {
             ...menuItem,
-            label: isAuthorSubscribed ? `Dejar de suscribirse a ${authorLabel}` : menuItem.label,
+            label: isAuthorSubscribed
+              ? t("secondaryMenu.unsubscribeAuthor", { authorLabel }, `Dejar de suscribirse a ${authorLabel}`)
+              : t(menuItem.labelKey, menuItem.labelParams ?? {}, menuItem.label ?? ""),
             onClick: () => setIsAuthorSubscribed((current) => !current),
           };
         }
@@ -77,14 +89,16 @@ export default function FeedItemSecondaryMenu({
         if (menuItem.id === "mute-author") {
           return {
             ...menuItem,
-            label: isAuthorMuted ? "Dejar de silenciar usuario" : menuItem.label,
+            label: isAuthorMuted
+              ? t("secondaryMenu.unmuteAuthor", {}, "Dejar de silenciar usuario")
+              : t(menuItem.labelKey, menuItem.labelParams ?? {}, menuItem.label ?? ""),
             onClick: () => setIsAuthorMuted((current) => !current),
           };
         }
 
         return {
           ...menuItem,
-          onClick: () => showFeedback?.({ message: `${menuItem.label}.` }),
+          onClick: () => showFeedback?.({ message: `${t(menuItem.labelKey, menuItem.labelParams ?? {}, menuItem.label ?? "")}.` }),
         };
       }),
     ];
@@ -99,8 +113,9 @@ export default function FeedItemSecondaryMenu({
     item,
     onReportToForum,
     showFeedback,
+    t,
     type,
   ]);
 
-  return <SecondaryOptionsMenu items={menuItems} buttonLabel="Más opciones" />;
+  return <SecondaryOptionsMenu items={menuItems} buttonLabel={t("common.moreOptions", {}, "Más opciones")} />;
 }

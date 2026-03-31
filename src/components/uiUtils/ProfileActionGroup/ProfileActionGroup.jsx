@@ -1,5 +1,6 @@
 import styles from "./ProfileActionGroup.module.css";
 import { SecondaryOptionsMenu } from "../../menus/SecondaryOptionsMenu";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 
 export default function ProfileActionGroup({
   notificationsEnabled = false,
@@ -12,6 +13,7 @@ export default function ProfileActionGroup({
   primaryAriaLabel,
   primaryActive = false,
 }) {
+  const { t } = useI18n();
   return (
     <div className={styles.actions}>
       <SecondaryOptionsMenu
@@ -25,7 +27,7 @@ export default function ProfileActionGroup({
         type="button"
         className={styles.iconButton}
         aria-label={notificationsAriaLabel}
-        title="Notificar nuevas publicaciones"
+        title={t("profile.notifyNewPosts", {}, "Notificar nuevas publicaciones")}
         onClick={onToggleNotifications}
         data-active={notificationsEnabled ? "true" : "false"}
       >

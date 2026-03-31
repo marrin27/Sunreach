@@ -2,6 +2,7 @@ import { useContext } from "react";
 import { NAV_ITEMS, resolveNavigationId } from "../../../app/routes/navigationRegistry";
 import AppShellContext from "../../../shared/contexts/AppShellContext";
 import { useSidebarActions } from "../../../shared/contexts/SidebarActionsContext";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 import styles from "./NavigationSidebar.module.css";
 
 
@@ -17,6 +18,7 @@ export function NavigationSidebar({
   unreadNotificationsCount = 3,
 }) {
   const appShellContext = useContext(AppShellContext);
+  const { t } = useI18n();
   const sidebarActions = useSidebarActions();
   const resolvedActiveSection = activeSection ?? appShellContext?.activeSection;
   const resolvedIsProfileNavActive =
@@ -42,10 +44,10 @@ export function NavigationSidebar({
     <aside className={containerClassName}>
       <div className={styles.brand}>
         <i className="fa-solid fa-newspaper" aria-hidden="true"></i>
-        <span>Noticias 24/7</span>
+        <span>{t("app.brand", {}, "Noticias 24/7")}</span>
       </div>
 
-      <nav aria-label="Secciones principales">
+      <nav aria-label={t("nav.ariaLabel", {}, "Secciones principales")}>
         <ul className={styles.navList}>
           {navItems.map((item) => {
             // El botón de perfil solo debe aparecer activo cuando se está
@@ -66,8 +68,8 @@ export function NavigationSidebar({
                   }`.trim()}
                   onClick={() => resolvedOnNavigate?.(item.destinationId)}
                   aria-current={isActive ? "page" : undefined}
-                  aria-label={item.label}
-                  title={item.label}
+                  aria-label={t(`nav.items.${item.destinationId}`, {}, item.label)}
+                  title={t(`nav.items.${item.destinationId}`, {}, item.label)}
                 >
                   <span className={styles.navIcon} aria-hidden="true">
                     <i className={item.icon}></i>
@@ -78,7 +80,7 @@ export function NavigationSidebar({
                       <span className={styles.navBadge}>{formattedUnreadCount}</span>
                     ) : null}
                   </span>
-                  <span className={styles.navLabel}>{item.label}</span>
+                  <span className={styles.navLabel}>{t(`nav.items.${item.destinationId}`, {}, item.label)}</span>
                 </button>
               </li>
             );
@@ -90,21 +92,21 @@ export function NavigationSidebar({
         type="button"
         className={styles.newsButton}
         onClick={() => resolvedOnAddNews?.()}
-        aria-label="Añadir noticia"
-        title="Añadir noticia"
+        aria-label={t("nav.addNews", {}, "Añadir noticia")}
+        title={t("nav.addNews", {}, "Añadir noticia")}
       >
         <i className="fa-solid fa-pen-to-square" aria-hidden="true"></i>
-        <span className={styles.navLabel}>Añadir noticia</span>
+        <span className={styles.navLabel}>{t("nav.addNews", {}, "Añadir noticia")}</span>
       </button>
       <button
         type="button"
         className={`${styles.navItem} ${styles.logoutButton}`.trim()}
         onClick={() => resolvedOnLogout?.()}
-        aria-label="Cerrar sesión"
-        title="Cerrar sesión"
+        aria-label={t("nav.logout", {}, "Cerrar sesión")}
+        title={t("nav.logout", {}, "Cerrar sesión")}
       >
         <i className="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
-        <span className={styles.navLabel}>Cerrar sesión</span>
+        <span className={styles.navLabel}>{t("nav.logout", {}, "Cerrar sesión")}</span>
       </button>
     </aside>
   );

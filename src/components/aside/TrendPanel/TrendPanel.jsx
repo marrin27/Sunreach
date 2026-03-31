@@ -1,4 +1,5 @@
 import styles from "./TrendPanel.module.css";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 
 /**
  * Panel compacto de tendencias reutilizable para los laterales.
@@ -9,12 +10,14 @@ export default function TrendPanel({
   title,
   titleId,
   items = [],
-  actionLabel = "Ver más",
+  actionLabel,
   actionIcon = "fa-solid fa-arrow-up-right-from-square",
   onAction,
   className = "",
   ariaLabel,
 }) {
+  const { t } = useI18n();
+  const resolvedActionLabel = actionLabel ?? t("aside.trendAction", {}, "Ver más");
   const sectionClassName = [styles.trendPanel, className].filter(Boolean).join(" ");
   const resolvedAriaLabel = titleId ? undefined : ariaLabel ?? title;
   const resolvedTitleId = titleId || undefined;
@@ -33,7 +36,7 @@ export default function TrendPanel({
         </h2>
         {hasAction ? (
           <button type="button" className={styles.trendAction} onClick={onAction}>
-            {actionLabel}
+            {resolvedActionLabel}
             {actionIcon ? <i className={actionIcon} aria-hidden="true"></i> : null}
           </button>
         ) : null}
@@ -48,7 +51,7 @@ export default function TrendPanel({
           ))
         ) : (
           <li className={styles.trendItem}>
-            <span className={styles.trendTopic}>Sin tendencias disponibles</span>
+            <span className={styles.trendTopic}>{t("aside.noTrends", {}, "Sin tendencias disponibles")}</span>
           </li>
         )}
       </ol>

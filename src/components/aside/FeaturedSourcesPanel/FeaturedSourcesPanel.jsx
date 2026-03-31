@@ -1,4 +1,5 @@
 import styles from "./FeaturedSourcesPanel.module.css";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 
 /**
  * Panel reutilizable para mostrar fuentes destacadas en el aside.
@@ -13,10 +14,12 @@ export default function FeaturedSourcesPanel({
   headerActionLabel,
   headerActionIcon = "fa-solid fa-users",
   onHeaderAction,
-  itemActionLabel = "Ver perfil",
+  itemActionLabel,
   onItemClick,
   className = "",
 }) {
+  const { t } = useI18n();
+  const resolvedItemActionLabel = itemActionLabel ?? t("aside.viewProfile", {}, "Ver perfil");
   const sectionClassName = [styles.panel, className].filter(Boolean).join(" ");
   const sectionAriaProps = titleId ? { "aria-labelledby": titleId } : {};
 
@@ -52,7 +55,7 @@ export default function FeaturedSourcesPanel({
               type="button"
               className={styles.item}
               onClick={() => onItemClick?.(item)}
-              aria-label={`Abrir perfil de ${item.displayName}`}
+              aria-label={t("aside.openProfileAria", { name: item.displayName }, `Abrir perfil de ${item.displayName}`)}
             >
               <span
                 className={styles.avatar}
@@ -68,8 +71,8 @@ export default function FeaturedSourcesPanel({
                   <p className={styles.description}>{item.description}</p>
                 ) : null}
               </div>
-              {itemActionLabel ? (
-                <span className={styles.itemAction}>{itemActionLabel}</span>
+              {resolvedItemActionLabel ? (
+                <span className={styles.itemAction}>{resolvedItemActionLabel}</span>
               ) : null}
             </button>
           );
