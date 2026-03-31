@@ -2,23 +2,23 @@ import { getExploreParaTiTopTrends } from "../../../shared/repositories/exploreR
 import { LISTS_FEATURED_SOURCES } from "../../../shared/repositories/listRepository";
 
 export const SETTINGS_MENU = [
-  { id: "cuenta", label: "Cuenta", icon: "fa-regular fa-user" },
-  { id: "privacidad", label: "Privacidad y seguridad", icon: "fa-solid fa-lock" },
-  { id: "notificaciones", label: "Notificaciones", icon: "fa-regular fa-bell" },
-  { id: "contenido", label: "Contenido y medios", icon: "fa-regular fa-window-maximize" },
-  { id: "apariencia", label: "Aparencia", icon: "fa-solid fa-desktop" },
-  { id: "accesibilidad", label: "Accesibilidad", icon: "fa-solid fa-universal-access" },
-  { id: "idiomas", label: "Idiomas", icon: "fa-solid fa-language" },
-  { id: "ayuda", label: "Ayuda", icon: "fa-regular fa-circle-question" },
-  { id: "acerca", label: "Acerca de", icon: "fa-regular fa-message" },
+  { id: "account", label: "Cuenta", icon: "fa-regular fa-user" },
+  { id: "privacy", label: "Privacidad y seguridad", icon: "fa-solid fa-lock" },
+  { id: "notifications", label: "Notificaciones", icon: "fa-regular fa-bell" },
+  { id: "content", label: "Contenido y medios", icon: "fa-regular fa-window-maximize" },
+  { id: "appearance", label: "Aparencia", icon: "fa-solid fa-desktop" },
+  { id: "accessibility", label: "Accesibilidad", icon: "fa-solid fa-universal-access" },
+  { id: "languages", label: "Idiomas", icon: "fa-solid fa-language" },
+  { id: "help", label: "Ayuda", icon: "fa-regular fa-circle-question" },
+  { id: "about", label: "Acerca de", icon: "fa-regular fa-message" },
 ];
 
 export const SETTINGS_BY_SECTION = {
-  cuenta: [
+  account: [
     { id: "private-profile", label: "Perfil privado", type: "toggle", defaultValue: false },
     { id: "activity-status", label: "Mostrar estado de actividad", type: "toggle", defaultValue: true },
   ],
-  privacidad: [
+  privacy: [
     { id: "two-factor-auth", label: "Autenticación en dos pasos", type: "toggle", defaultValue: true },
     { id: "content-visibility", label: "Quién puede responder tus news", type: "select", defaultValue: "followers", options: [
       { id: "everyone", label: "Todos" },
@@ -26,7 +26,7 @@ export const SETTINGS_BY_SECTION = {
       { id: "nobody", label: "Nadie" },
     ] },
   ],
-  notificaciones: [
+  notifications: [
     { id: "mentions-notifications", label: "Menciones", type: "toggle", defaultValue: true },
     { id: "digest-frequency", label: "Resumen diario", type: "select", defaultValue: "daily", options: [
       { id: "off", label: "Desactivado" },
@@ -34,11 +34,11 @@ export const SETTINGS_BY_SECTION = {
       { id: "twice", label: "Dos veces al día" },
     ] },
   ],
-  contenido: [
+  content: [
     { id: "autoplay-video", label: "Reproducción automática de video", type: "toggle", defaultValue: false },
     { id: "sensitive-media", label: "Mostrar contenido sensible", type: "toggle", defaultValue: false },
   ],
-  apariencia: [
+  appearance: [
     { id: "theme", label: "Tema", type: "select", defaultValue: "system", options: [
       { id: "system", label: "Seguir sistema" },
       { id: "light", label: "Claro" },
@@ -46,11 +46,11 @@ export const SETTINGS_BY_SECTION = {
     ] },
     { id: "compact-mode", label: "Modo compacto", type: "toggle", defaultValue: false },
   ],
-  accesibilidad: [
+  accessibility: [
     { id: "reduce-motion", label: "Reducir movimiento", type: "toggle", defaultValue: false },
     { id: "high-contrast", label: "Contraste alto", type: "toggle", defaultValue: false },
   ],
-  idiomas: [
+  languages: [
     { id: "interface-language", label: "Idioma de la interfaz de usuario", type: "select", defaultValue: "es", options: [
       { id: "es", label: "Español" },
       { id: "en", label: "English" },
@@ -58,14 +58,14 @@ export const SETTINGS_BY_SECTION = {
     ] },
     { id: "translation-preferences", label: "Preferencias de traducción", type: "drilldown", defaultValue: null },
   ],
-  ayuda: [
+  help: [
     { id: "help-center", label: "Centro de ayuda", type: "select", defaultValue: "general", options: [
       { id: "general", label: "General" },
       { id: "account", label: "Cuenta" },
       { id: "security", label: "Seguridad" },
     ] },
   ],
-  acerca: [
+  about: [
     { id: "app-version", label: "Versión de la app", type: "static", value: "Noticias 24/7 · v1.0.0" },
   ],
 };

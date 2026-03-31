@@ -1,7 +1,10 @@
 import { useMemo, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
+import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
+import { buildSettingsPath } from "../../../app/routes/viewRouteHelpers";
 import {
   SETTINGS_BY_SECTION,
   SETTINGS_DRILLDOWN,
@@ -33,14 +36,20 @@ function buildInitialSettingsState() {
 }
 
 export default function useSettingsController() {
+  const navigate = useNavigate();
+  const viewStateScope = useViewStateScope();
+  const initialSectionId = viewStateScope?.initialSectionId ?? null;
   const { onNavigateSection, onRequestAddNews, onLogout, onSubmitGlobalSearch, onOpenProfile } =
     useAppShell();
 
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
-  const [activeSectionId, setActiveSectionId] = useState(SETTINGS_MENU[0]?.id ?? "cuenta");
+  const [activeSectionId, setActiveSectionId] = useState(() => {
+    const hasMatchingSection = SETTINGS_MENU.some((section) => section.id === initialSectionId);
+    return hasMatchingSection ? initialSectionId : SETTINGS_MENU[0]?.id ?? "account";
+  });
   const [activeDrilldownId, setActiveDrilldownId] = useState(null);
-  const [activeLevel, setActiveLevel] = useState("menu");
+  const [activeLevel, setActiveLevel] = useState(() => (initialSectionId ? "detail" : "menu"));
   const [settingsState, setSettingsState] = useState(() => buildInitialSettingsState());
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
@@ -97,6 +106,7 @@ export default function useSettingsController() {
     setActiveDrilldownId(null);
     setActiveSectionId(sectionId);
     setActiveLevel("detail");
+    navigate(buildSettingsPath(sectionId));
   };
 
   const handleOpenDrilldown = (drilldownId) => {
@@ -116,6 +126,7 @@ export default function useSettingsController() {
   const handleBackToMenu = () => {
     setActiveDrilldownId(null);
     setActiveLevel("menu");
+    navigate(buildSettingsPath());
   };
 
   const handleToggle = (settingId) => {

@@ -17,6 +17,7 @@ export const ROUTE_PATHS = {
   lists: "/lists",
   listDetail: (listId = ":listId") => `/lists/${listId}`,
   settings: "/settings",
+  settingsSection: (section = ":section") => `/settings/${section}`,
   forums: "/forums",
   forumsSearch: "/forums/search",
   forumsTab: (tab = ":tab") => `/forums/tabs/${tab}`,
