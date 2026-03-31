@@ -1,4 +1,5 @@
 import entityEditorPatterns from "../../../../shared/styles/EntityEditorPatterns.module.css";
+import { useI18n } from "../../../../shared/contexts/I18nContext";
 import { useForumEditorBannerState } from "./ForumEditorModalContext";
 import styles from "./ForumEditorBannerField.module.css";
 
@@ -21,6 +22,7 @@ const buildCropImageStyle = (crop) => {
 };
 
 export default function ForumEditorBannerField() {
+  const { t } = useI18n();
   const { draft, onRequestFile, onFileChange, fileInputRef } = useForumEditorBannerState();
 
   return (
@@ -31,7 +33,7 @@ export default function ForumEditorBannerField() {
             {draft.bannerPreview ? (
               <img
                 src={draft.bannerPreview}
-                alt="Previsualización del banner del foro"
+                alt={t("forum.bannerPreviewAlt", {}, "Previsualización del banner del foro")}
                 className={entityEditorPatterns.modalCoverImage}
                 style={buildCropImageStyle(draft.bannerCrop)}
               />
@@ -40,7 +42,7 @@ export default function ForumEditorBannerField() {
               type="button"
               className={entityEditorPatterns.coverActionButton}
               onClick={onRequestFile}
-              aria-label="Cambiar banner del foro"
+              aria-label={t("forum.changeBanner", {}, "Cambiar banner del foro")}
             >
               <span className={entityEditorPatterns.coverCameraBadge} aria-hidden="true">
                 <i className="fa-solid fa-camera"></i>

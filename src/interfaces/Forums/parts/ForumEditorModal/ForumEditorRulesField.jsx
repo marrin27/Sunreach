@@ -1,15 +1,17 @@
 import { EditorField } from "../../../../components/modals/EntityEditorModal";
+import { useI18n } from "../../../../shared/contexts/I18nContext";
 import entityEditorPatterns from "../../../../shared/styles/EntityEditorPatterns.module.css";
 import { useForumEditorRulesState } from "./ForumEditorModalContext";
 import styles from "./ForumEditorRulesField.module.css";
 
 export default function ForumEditorRulesField() {
+  const { t } = useI18n();
   const { rules, maxRules, onAddRule, onRuleChange, onRemoveRule } = useForumEditorRulesState();
 
   return (
     <EditorField>
       <div className={`${entityEditorPatterns.fieldLabelRow} ${styles.rulesHeader}`.trim()}>
-        <span>Normas</span>
+        <span>{t("forum.rules", {}, "Normas")}</span>
         <button
           type="button"
           className={entityEditorPatterns.addItemButton}
@@ -17,12 +19,12 @@ export default function ForumEditorRulesField() {
           disabled={(rules ?? []).length >= maxRules}
           aria-disabled={(rules ?? []).length >= maxRules || undefined}
         >
-          <i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir
+          <i className="fa-solid fa-plus" aria-hidden="true"></i> {t("forum.addRule", {}, "Añadir")}
         </button>
       </div>
       <ul className={entityEditorPatterns.editableList}>
         {(rules ?? []).length === 0 ? (
-          <li className={entityEditorPatterns.editableEmpty}>Añade la primera norma del foro.</li>
+          <li className={entityEditorPatterns.editableEmpty}>{t("forum.addRuleEmpty", {}, "Añade la primera norma del foro.")}</li>
         ) : (
           rules.map((rule, index) => (
             <li key={`forum-rule-${index}`} className={entityEditorPatterns.editableItem}>
@@ -30,7 +32,7 @@ export default function ForumEditorRulesField() {
                 type="text"
                 value={rule}
                 onChange={(event) => onRuleChange(index, event.target.value)}
-                placeholder="Norma del foro"
+                placeholder={t("forum.forumRules", {}, "Norma del foro")}
                 className={entityEditorPatterns.editableInput}
               />
               <div className={entityEditorPatterns.editableActions}>
@@ -38,7 +40,7 @@ export default function ForumEditorRulesField() {
                   type="button"
                   className={entityEditorPatterns.removeItemButton}
                   onClick={() => onRemoveRule(index)}
-                  aria-label="Eliminar norma"
+                  aria-label={t("forum.removeRule", {}, "Eliminar norma")}
                 >
                   <i className="fa-solid fa-trash" aria-hidden="true"></i>
                 </button>

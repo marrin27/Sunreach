@@ -1,10 +1,12 @@
 import { LIMITS } from "../../../../../shared/constants/constants";
+import { useI18n } from "../../../../../shared/contexts/I18nContext";
 import styles from "./NewsComposerEntriesList.module.css";
 import NewsComposerEntryEditor from "../NewsComposerEntryEditor/NewsComposerEntryEditor";
 import NewsComposerLinkList from "../NewsComposerLinkList/NewsComposerLinkList";
 import NewsComposerMediaGrid from "../NewsComposerMediaGrid/NewsComposerMediaGrid";
 
 export default function NewsComposerEntriesList({ state, derived, actions, refs }) {
+  const { t } = useI18n();
   const { composerDraft } = state;
   const { composerEntries, hasPages } = derived;
   const { handleSelectComposerPage, handleRemoveActiveComposerPage } = actions;
@@ -12,7 +14,7 @@ export default function NewsComposerEntriesList({ state, derived, actions, refs 
   return composerEntries.map(({ entry, pageIndex }) => {
     const isActive = composerDraft.activePageIndex === pageIndex;
     const limitedMediaItems = entry.mediaItems.slice(0, LIMITS.newsMediaMaxItems);
-    const entryLabel = pageIndex == null ? "Página 1" : `Página ${pageIndex + 2}`;
+    const entryLabel = pageIndex == null ? t("composer.pageLabel", { number: 1 }, "Página 1") : t("composer.pageLabel", { number: pageIndex + 2 }, `Página ${pageIndex + 2}`);
     const entryBadgeClassName =
       pageIndex == null ? styles.composerEntryBadgeMaster : styles.composerEntryBadgePage;
     const entryClassName = `${styles.composerEntry} ${
@@ -54,7 +56,7 @@ export default function NewsComposerEntriesList({ state, derived, actions, refs 
                   event.stopPropagation();
                   handleRemoveActiveComposerPage();
                 }}
-                aria-label="Eliminar página"
+                aria-label={t("composer.deletePage", {}, "Eliminar página")}
               >
                 <i className="fa-solid fa-xmark" aria-hidden="true"></i>
               </button>

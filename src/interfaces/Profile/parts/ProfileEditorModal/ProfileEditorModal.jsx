@@ -249,7 +249,7 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
   const profileFields = [
     {
       id: "profile-display-name",
-      label: "Nombre",
+      label: t("profile.fieldName", {}, "Nombre"),
       type: "text",
       value: editableProfile.displayName,
       maxLength: LIMITS.profileNameMaxLength,
@@ -258,7 +258,7 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
     },
     {
       id: "profile-bio",
-      label: "Biografía",
+      label: t("profile.fieldBio", {}, "Biografía"),
       type: "textarea",
       value: editableProfile.bio,
       rows: 4,
@@ -267,7 +267,7 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
     },
     {
       id: "profile-location",
-      label: "Ubicación",
+      label: t("profile.fieldLocation", {}, "Ubicación"),
       type: "text",
       value: editableProfile.location,
       maxLength: LIMITS.profileLocationMaxLength,
@@ -275,7 +275,7 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
     },
     {
       id: "profile-website",
-      label: "Sitio web",
+      label: t("profile.fieldWebsite", {}, "Sitio web"),
       type: "url",
       value: editableProfile.website,
       maxLength: LIMITS.profileWebsiteMaxLength,
@@ -283,7 +283,7 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
     },
     {
       id: "profile-email",
-      label: "Correo",
+      label: t("profile.fieldEmail", {}, "Correo"),
       type: "email",
       value: editableProfile.email,
       maxLength: LIMITS.profileEmailMaxLength,
@@ -296,23 +296,23 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
       {isOpen ? (
         <EntityEditorModal
           isOpen={isOpen}
-          title="Editar perfil"
+          title={t("profile.editProfile", {}, "Editar perfil")}
           titleId="edit-profile-title"
           onRequestClose={handleClose}
           primaryAction={{
-            label: "Guardar cambios",
+            label: t("lists.saveChanges", {}, "Guardar cambios"),
             onClick: handleSave,
           }}
           secondaryAction={{
-            label: "Cancelar",
+            label: t("buttons.cancel", {}, "Cancelar"),
             onClick: handleClose,
           }}
-          closeConfirmTitle="Descartar cambios"
-          closeConfirmDescription="Si cierras ahora, se perderán los cambios del perfil. ¿Quieres continuar?"
+          closeConfirmTitle={t("modals.discardChanges", {}, "Descartar cambios")}
+          closeConfirmDescription={t("profile.closeEditorConfirm", {}, "Si cierras ahora, se perderán los cambios del perfil. ¿Quieres continuar?")}
         >
           <section
             className={`${entityEditorPatterns.mediaEditor} ${entityEditorPatterns.mediaEditorFullBleed}`.trim()}
-            aria-label="Personaliza las imágenes principales de tu perfil"
+            aria-label={t("profile.customizeMediaAria", {}, "Personaliza las imágenes principales de tu perfil")}
           >
             <div className={entityEditorPatterns.mediaPreviewStage}>
               <div className={entityEditorPatterns.mediaCoverContainer} data-has-image={currentCoverPreview ? "true" : "false"}>
@@ -320,12 +320,12 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
                   {currentCoverPreview ? (
                     <img
                       src={currentCoverPreview}
-                      alt="Previsualización del banner"
+                      alt={t("profile.bannerPreviewAlt", {}, "Previsualización del banner")}
                       className={entityEditorPatterns.modalCoverImage}
                       style={buildCropImageStyle(editableProfile.coverCrop)}
                     />
                   ) : null}
-                  <button type="button" className={entityEditorPatterns.coverActionButton} onClick={() => coverFileInputRef.current?.click()} aria-label="Cambiar banner">
+                  <button type="button" className={entityEditorPatterns.coverActionButton} onClick={() => coverFileInputRef.current?.click()} aria-label={t("profile.changeBanner", {}, "Cambiar banner")}>
                     <span className={entityEditorPatterns.coverCameraBadge} aria-hidden="true"><i className="fa-solid fa-camera"></i></span>
                   </button>
                 </div>
@@ -338,12 +338,12 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
                   style={{ "--profile-editor-avatar-accent": profile?.avatarColor ?? undefined }}
                 >
                   {currentAvatarPreview ? (
-                    <img src={currentAvatarPreview} alt="Previsualización del avatar" className={partStyles.avatarImage} style={buildCropImageStyle(editableProfile.avatarCrop)} />
+                    <img src={currentAvatarPreview} alt={t("profile.avatarPreviewAlt", {}, "Previsualización del avatar")} className={partStyles.avatarImage} style={buildCropImageStyle(editableProfile.avatarCrop)} />
                   ) : (
                     <div className={partStyles.avatarFallback} aria-hidden="true"><i className={`fa-solid fa-camera ${partStyles.avatarFallbackIcon}`.trim()}></i></div>
                   )}
                 </div>
-                <button type="button" className={entityEditorPatterns.avatarActionButton} onClick={() => avatarFileInputRef.current?.click()} aria-label="Cambiar avatar">
+                <button type="button" className={entityEditorPatterns.avatarActionButton} onClick={() => avatarFileInputRef.current?.click()} aria-label={t("profile.changeAvatar", {}, "Cambiar avatar")}>
                   <span className={entityEditorPatterns.avatarCameraBadge} aria-hidden="true"><i className="fa-solid fa-camera"></i></span>
                 </button>
                 <input ref={avatarFileInputRef} type="file" accept="image/*" className={entityEditorPatterns.hiddenFileInput} onChange={handleAvatarFileChange} />
@@ -385,7 +385,7 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
                   return (
                     <li key={`editable-tag-${index}`} className={tagChipStyles.chipListItem}>
                       <TagChip
-                        label={label || "Cobertura"}
+                        label={label || t("profile.coverageLabel", {}, "Cobertura")}
                         isEditing={isEditingTag}
                         draftValue={tagDraft}
                         onDraftChange={setTagDraft}
@@ -393,12 +393,12 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
                         onCancel={handleCancelCoverTagEditing}
                         onRemove={() => handleRemoveCoverTag(index)}
                         onEditRequest={() => handleStartEditingCoverTag(index)}
-                        placeholder="Cobertura..."
+                        placeholder={t("profile.coveragePlaceholder", {}, "Cobertura...")}
                         maxLength={LIMITS.tagChipMaxLength}
-                        confirmLabel="Guardar"
-                        cancelLabel="Cancelar"
-                        removeAriaLabel={`Eliminar cobertura ${label || index + 1}`}
-                        chipAriaLabel={`Haz clic para editar la cobertura ${label || index + 1}`}
+                        confirmLabel={t("buttons.save", {}, "Guardar")}
+                        cancelLabel={t("buttons.cancel", {}, "Cancelar")}
+                        removeAriaLabel={t("profile.removeCoverageAria", { name: label || index + 1 }, `Eliminar cobertura ${label || index + 1}`)}
+                        chipAriaLabel={t("profile.editCoverageAria", { name: label || index + 1 }, `Haz clic para editar la cobertura ${label || index + 1}`)}
                         inputRef={isEditingTag ? coverTagInputRef : undefined}
                       />
                     </li>

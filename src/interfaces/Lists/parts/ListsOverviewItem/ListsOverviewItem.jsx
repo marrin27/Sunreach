@@ -1,4 +1,5 @@
 import { getLinkLabel } from "../../../../shared/utils/links";
+import { useI18n } from "../../../../shared/contexts/I18nContext";
 import { buildListPreviewModel } from "../../lists.helpers";
 import { getListPermissions } from "../../listActions.helpers";
 import ListContextMenu from "../ListContextMenu/ListContextMenu";
@@ -17,12 +18,13 @@ export default function ListsOverviewItem({
   onDelete,
   onRemoveSaved,
 }) {
-  const { previewNews, previewLineClamp, canShowMediaPreview, metaLabel } = buildListPreviewModel(list);
+  const { t } = useI18n();
+  const { previewNews, previewLineClamp, canShowMediaPreview, metaLabel } = buildListPreviewModel(list, t);
   const { isWatchLater, ...menuPermissions } = getListPermissions(list);
 
   return (
     <article className={styles.listEntry}>
-      <button type="button" className={styles.listEntryButton} onClick={() => onOpenList(list.routeId ?? list.id)} aria-label={`Abrir la lista ${list.name}`}>
+      <button type="button" className={styles.listEntryButton} onClick={() => onOpenList(list.routeId ?? list.id)} aria-label={t("lists.openList", { name: list.name }, `Abrir la lista ${list.name}`)}>
         <div className={styles.listEntryContent}>
           <div className={styles.listHeader}>
             <div className={styles.listInfo}>
@@ -38,7 +40,7 @@ export default function ListsOverviewItem({
                     checked={isSelected}
                     disabled={isWatchLater}
                     onChange={() => onToggleSelection(list)}
-                    aria-label={isWatchLater ? "Lista no disponible para eliminar" : `Seleccionar ${list.name}`}
+                    aria-label={isWatchLater ? t("lists.unavailableForDelete", {}, "Lista no disponible para eliminar") : t("lists.selectList", { name: list.name }, `Seleccionar ${list.name}`)}
                   />
                   <span className={styles.listEntryCheckboxIndicator}></span>
                 </label>
@@ -49,7 +51,7 @@ export default function ListsOverviewItem({
                     className={styles.listEntryMenuButton}
                     aria-haspopup="menu"
                     aria-expanded={isMenuOpen}
-                    aria-label={`Acciones para ${list.name}`}
+                    aria-label={t("lists.actionsFor", { name: list.name }, `Acciones para ${list.name}`)}
                     onClick={(event) => {
                       event.stopPropagation();
                       onToggleMenu(list);
@@ -85,7 +87,7 @@ export default function ListsOverviewItem({
                 {canShowMediaPreview && (
                   <div className={styles.previewMedia} aria-hidden>
                     {previewNews.media && <div className={styles.previewImage} style={{ backgroundImage: `url(${previewNews.media})` }} />}
-                    {previewNews.video && <div className={styles.previewVideoPlaceholder}><i className="fa-solid fa-video"></i><span>Video</span></div>}
+                    {previewNews.video && <div className={styles.previewVideoPlaceholder}><i className="fa-solid fa-video"></i><span>{t("common.video", {}, "Video")}</span></div>}
                     {Array.isArray(previewNews.links) && previewNews.links.length > 0 && (
                       <div className={styles.previewLinks}>
                         {previewNews.links.slice(0, 2).map((link) => {
@@ -96,10 +98,10 @@ export default function ListsOverviewItem({
                     )}
                   </div>
                 )}
-                <span className={styles.previewHint}>Abrir lista completa</span>
+                <span className={styles.previewHint}>{t("lists.openFullList", {}, "Abrir lista completa")}</span>
               </>
             ) : (
-              <span className={styles.previewEmpty}>Aún no hay publicaciones guardadas</span>
+              <span className={styles.previewEmpty}>{t("lists.noSavedPosts", {}, "Aún no hay publicaciones guardadas")}</span>
             )}
           </div>
         </div>

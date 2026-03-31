@@ -1,5 +1,6 @@
 import TagChip from "../../../../uiUtils/TagChip";
 import { LIMITS } from "../../../../../shared/constants/constants";
+import { useI18n } from "../../../../../shared/contexts/I18nContext";
 import styles from "./NewsComposerEntryEditor.module.css";
 import NewsComposerFooter from "../NewsComposerFooter/NewsComposerFooter";
 import NewsComposerLinkList from "../NewsComposerLinkList/NewsComposerLinkList";
@@ -7,6 +8,7 @@ import NewsComposerMediaGrid from "../NewsComposerMediaGrid/NewsComposerMediaGri
 import NewsComposerPollOptions from "../NewsComposerPollOptions/NewsComposerPollOptions";
 
 export default function NewsComposerEntryEditor({ state, derived, actions, refs, entryContext }) {
+  const { t } = useI18n();
   const { composerDraft, isFocused, composerMode, opinionType, pollOptions, pollDurationDays, pollAllowsMultiple, pollError, isOpinionTypeListOpen, opinionTypeListStyle } =
     state;
   const {
@@ -51,7 +53,7 @@ export default function NewsComposerEntryEditor({ state, derived, actions, refs,
             }
           }}
           className={styles.composerTextarea}
-          placeholder="¿Qué está pasando?"
+          placeholder={t("composer.whatsHappening", {}, "¿Qué está pasando?")}
           rows={1}
           maxLength={LIMITS.newsContentMaxLength}
           value={entry.contentValue}
@@ -75,7 +77,7 @@ export default function NewsComposerEntryEditor({ state, derived, actions, refs,
       </label>
       {entry.contentError ? (
         <span className={`${styles.composerError} ${styles.composerFieldMessage}`.trim()} role="alert">
-          Describe la noticia. Este campo no puede quedar vacío.
+          {t("composer.describeNewsRequired", {}, "Describe la noticia. Este campo no puede quedar vacío.")}
         </span>
       ) : null}
       <span
@@ -100,12 +102,12 @@ export default function NewsComposerEntryEditor({ state, derived, actions, refs,
         onCancel={handleCancelTopicEditing}
         onRemove={handleRemoveTopic}
         onEditRequest={handleStartTopicEditing}
-        placeholder="Escribe la temática..."
+        placeholder={t("composer.topicPlaceholder", {}, "Escribe la temática...")}
         maxLength={LIMITS.tagChipMaxLength}
-        confirmLabel="Guardar"
-        cancelLabel="Cancelar"
-        removeAriaLabel="Quitar temática"
-        chipAriaLabel="Haz clic para editar la temática"
+        confirmLabel={t("buttons.save", {}, "Guardar")}
+        cancelLabel={t("buttons.cancel", {}, "Cancelar")}
+        removeAriaLabel={t("composer.removeTopic", {}, "Quitar temática")}
+        chipAriaLabel={t("composer.editTopicAria", {}, "Haz clic para editar la temática")}
         inputRef={topicInputRef}
       />
 
@@ -121,7 +123,7 @@ export default function NewsComposerEntryEditor({ state, derived, actions, refs,
                 linkValue: event.target.value,
               }))
             }
-            placeholder="Pega aquí el enlace..."
+            placeholder={t("composer.linkPlaceholder", {}, "Pega aquí el enlace...")}
             onKeyDown={(event) => {
               if (event.key === "Enter") {
                 event.preventDefault();
@@ -139,7 +141,7 @@ export default function NewsComposerEntryEditor({ state, derived, actions, refs,
               className={styles.composerLinkCancel}
               onClick={handleToggleLinkInput}
             >
-              Cancelar
+              {t("buttons.cancel", {}, "Cancelar")}
             </button>
             <button
               type="button"
@@ -147,7 +149,7 @@ export default function NewsComposerEntryEditor({ state, derived, actions, refs,
               onClick={handleAddLink}
               disabled={!entry.linkValue.trim()}
             >
-              Añadir
+              {t("buttons.add", {}, "Añadir")}
             </button>
           </div>
         </div>

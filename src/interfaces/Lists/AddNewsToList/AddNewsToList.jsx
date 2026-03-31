@@ -12,6 +12,7 @@ import { TabsNav } from "../../../components/menus/TabsNav";
 import IconButton from "../../../components/uiUtils/IconButton";
 import { FEED_ITEM_TYPE, FeedItemList } from "../../../components/feeds";
 import { useAddNewsToListContext } from "../contexts/AddNewsToListContext";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 
 /**
  * Vista de "Añadir noticias a una lista".
@@ -22,6 +23,7 @@ import { useAddNewsToListContext } from "../contexts/AddNewsToListContext";
 export default function AddNewsToListView({
   targetList,
 }) {
+  const { t } = useI18n();
   const {
     onBack,
     onSelectNews,
@@ -67,15 +69,15 @@ export default function AddNewsToListView({
   const scrollClasses = [styles.resultsScrollArea].join(" ");
 
   const listHeadline = targetList?.name
-    ? `Añadir a "${targetList.name}"`
-    : "Añadir a la lista";
+    ? t("search.addResultsTo", { listName: targetList.name }, `Añadir a "${targetList.name}"`)
+    : t("search.addResultsDefault", {}, "Añadir a la lista");
 
   const queryLabel = isSearchMode
-    ? `Mostrando resultados para "${submittedQuery}"`
-    : "Mostrando publicaciones de tu perfil";
+    ? t("search.showingResults", { query: submittedQuery }, `Mostrando resultados para "${submittedQuery}"`)
+    : t("lists.showingProfilePosts", {}, "Mostrando publicaciones de tu perfil");
 
   return (
-    <section className={styles.searchResults} aria-label="Añadir noticias a una lista">
+    <section className={styles.searchResults} aria-label={t("lists.addNewsAria", {}, "Añadir noticias a una lista")}>
       <div className={scrollClasses} ref={resultsScrollRef}>
         
         {/* HEADER FIJO */}
@@ -87,13 +89,13 @@ export default function AddNewsToListView({
             <IconButton
               className={styles.backButton}
               icon="fa-solid fa-arrow-left"
-              label="Volver a la lista"
+              label={t("lists.backToList", {}, "Volver a la lista")}
               onClick={onBack}
             />
             <button
               type="button"
               className={styles.filterButton}
-              aria-label="Abrir filtros de búsqueda"
+              aria-label={t("search.filterResults", {}, "Filtrar resultados")}
             >
               <i className="fa-solid fa-sliders" aria-hidden="true"></i>
             </button>
@@ -101,8 +103,8 @@ export default function AddNewsToListView({
               <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
               <input
                 type="search"
-                placeholder="Buscar noticias"
-                aria-label="Buscar noticias"
+                placeholder={t("aside.searchPlaceholder", {}, "Buscar noticias")}
+                aria-label={t("aside.searchAria", {}, "Buscar noticias")}
                 value={searchValue}
                 maxLength={LIMITS.searchMaxLength}
                 onChange={(e) => setSearchValue(e.target.value)}
@@ -120,7 +122,7 @@ export default function AddNewsToListView({
             </div>
 
             <TabsNav
-              ariaLabel="Filtrar resultados"
+              ariaLabel={t("search.filterResults", {}, "Filtrar resultados")}
               className={styles.resultsNav}
               tabs={addNewsTabs}
               activeTab={activeTab}
@@ -130,7 +132,7 @@ export default function AddNewsToListView({
 
           {/* LISTADO DE NEWS */}
           {activeResultSet.news.length > 0 ? (
-            <section aria-label="Publicaciones disponibles">
+            <section aria-label={t("lists.availablePosts", {}, "Publicaciones disponibles")}>
               <FeedItemList
                 type={FEED_ITEM_TYPE.news}
                 items={activeResultSet.news}
@@ -141,7 +143,7 @@ export default function AddNewsToListView({
               />
             </section>
           ) : (
-            <p className={styles.emptyState}>No hay publicaciones para mostrar todavía.</p>
+            <p className={styles.emptyState}>{t("search.noResults", {}, "No hay publicaciones para mostrar todavía.")}</p>
           )}
         </div>
       </div>

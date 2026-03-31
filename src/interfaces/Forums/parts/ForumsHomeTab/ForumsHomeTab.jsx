@@ -1,4 +1,5 @@
 import ForumHomeFeedSection from "../../../../components/feeds/forumHome";
+import { useI18n } from "../../../../shared/contexts/I18nContext";
 
 export default function ForumsHomeTab({
   activeForumFeed,
@@ -9,6 +10,7 @@ export default function ForumsHomeTab({
   setActiveForumFeedId,
   onOpenProfile,
 }) {
+  const { t } = useI18n();
   return (
     <ForumHomeFeedSection
       activeForumFeed={activeForumFeed}
@@ -17,7 +19,7 @@ export default function ForumsHomeTab({
       setActiveForumFeedId={setActiveForumFeedId}
       handleSelectForumsTab={handleSelectTab}
       homeFeedNews={homeFeedNews}
-      emptyMessage="Aún no hay noticias en tus foros."
+      emptyMessage={t("forums.emptyHomeNews", {}, "Aún no hay noticias en tus foros.")}
       onOpenProfile={onOpenProfile}
     />
   );

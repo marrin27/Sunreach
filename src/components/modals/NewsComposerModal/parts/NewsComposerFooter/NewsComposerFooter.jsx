@@ -3,10 +3,12 @@ import {
   useNewsComposerRefs,
   useNewsComposerState,
 } from "../../context/NewsComposerContext";
+import { useI18n } from "../../../../../shared/contexts/I18nContext";
 import styles from "./NewsComposerFooter.module.css";
 import sharedStyles from "../../styles/NewsComposerShared.module.css";
 
 export default function NewsComposerFooter(props) {
+  const { t } = useI18n();
   const contextState = useNewsComposerState();
   const contextActions = useNewsComposerActions();
   const contextRefs = useNewsComposerRefs();
@@ -67,8 +69,8 @@ export default function NewsComposerFooter(props) {
           type="button"
           className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
           onClick={onAddMediaClick}
-          title="Añadir imagen o vídeo"
-          aria-label="Añadir imagen o vídeo"
+          title={t("composer.addMedia", {}, "Añadir imagen o vídeo")}
+          aria-label={t("composer.addMedia", {}, "Añadir imagen o vídeo")}
         >
           <i className="fa-regular fa-image" aria-hidden="true"></i>
         </button>
@@ -85,8 +87,8 @@ export default function NewsComposerFooter(props) {
           type="button"
           className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
           onClick={onToggleLinkInput}
-          title="Añadir enlace"
-          aria-label="Añadir enlace"
+          title={t("composer.addLink", {}, "Añadir enlace")}
+          aria-label={t("composer.addLink", {}, "Añadir enlace")}
           aria-pressed={activeEntry.isAddingLink}
         >
           <i className="fa-solid fa-link" aria-hidden="true"></i>
@@ -111,12 +113,11 @@ export default function NewsComposerFooter(props) {
       {shouldRequireAttachments ? (
         <div className={styles.composerAttachmentFeedback}>
           <span className={styles.composerHelper}>
-            Añade al menos un recurso multimedia o un enlace.
+            {t("composer.attachmentsRequired", {}, "Añade al menos un recurso multimedia o un enlace.")}
           </span>
           {activeEntry.attachmentError ? (
             <span className={styles.composerError} role="alert">
-              Añade al menos un recurso multimedia o un enlace. Este campo no puede
-              quedar vacío.
+              {t("composer.attachmentsRequiredError", {}, "Añade al menos un recurso multimedia o un enlace. Este campo no puede quedar vacío.")}
             </span>
           ) : null}
         </div>
@@ -141,7 +142,7 @@ export default function NewsComposerFooter(props) {
                 role="listbox"
                 ref={opinionTypeListRef}
                 className={sharedStyles.composerOpinionTypeList}
-                aria-label="Formato de opinión"
+                aria-label={t("composer.opinionFormat", {}, "Formato de opinión")}
                 style={opinionTypeListStyle ?? undefined}
               >
                 {opinionTypeOptions.map((opt) => (
@@ -171,8 +172,8 @@ export default function NewsComposerFooter(props) {
           type="button"
           className={styles.composerAddPage}
           onClick={onAddPage}
-          title="Añade una nueva página a esta noticia"
-          aria-label="Añadir página"
+          title={t("composer.addPageTitle", {}, "Añade una nueva página a esta noticia")}
+          aria-label={t("composer.addPage", {}, "Añadir página")}
           aria-disabled={!canAddPage}
           disabled={!canAddPage}
         >
@@ -184,7 +185,7 @@ export default function NewsComposerFooter(props) {
           disabled={!canPublish || isPublishing}
           aria-disabled={!canPublish || isPublishing}
         >
-          {isPublishing ? "Publicando..." : "Publicar"}
+          {isPublishing ? t("composer.publishing", {}, "Publicando...") : t("composer.publish", {}, "Publicar")}
         </button>
       </div>
     </div>
