@@ -7,11 +7,11 @@ import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { useSettingsController } from "./logic";
 
-function SettingsControl({ item, onToggle, onSelect }) {
+function SettingsControl({ item, onToggle, onSelect, onOpenDrilldown }) {
   if (item.type === "select") {
     return (
       <label className={styles.selectField}>
-        <span className={styles.selectLabel}>{item.label}</span>
+        <span className={styles.settingLabel}>{item.label}</span>
         <select
           value={item.value}
           onChange={(event) => onSelect(item.id, event.target.value)}
@@ -27,6 +27,29 @@ function SettingsControl({ item, onToggle, onSelect }) {
     );
   }
 
+  if (item.type === "drilldown") {
+    return (
+      <button
+        type="button"
+        className={styles.drilldownButton}
+        onClick={() => onOpenDrilldown(item.id)}
+        aria-label={item.label}
+      >
+        <span className={styles.settingLabel}>{item.label}</span>
+        <i className="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </button>
+    );
+  }
+
+  if (item.type === "static") {
+    return (
+      <div className={styles.staticField}>
+        <span className={styles.settingLabel}>{item.label}</span>
+        <span className={styles.staticValue}>{item.value}</span>
+      </div>
+    );
+  }
+
   return (
     <button
       type="button"
@@ -36,7 +59,7 @@ function SettingsControl({ item, onToggle, onSelect }) {
       aria-checked={Boolean(item.value)}
       aria-label={item.label}
     >
-      <span className={styles.toggleLabel}>{item.label}</span>
+      <span className={styles.settingLabel}>{item.label}</span>
       <span className={`${styles.toggleTrack} ${item.value ? styles.toggleTrackActive : ""}`.trim()}>
         <span className={styles.toggleThumb} />
       </span>
@@ -45,7 +68,16 @@ function SettingsControl({ item, onToggle, onSelect }) {
 }
 
 export default function SettingsPage() {
-  const { sections, refs, topExploreTrends, featuredSources, actions } = useSettingsController();
+  const {
+    refs,
+    menuItems,
+    activeSection,
+    activeSectionItems,
+    activeDrilldown,
+    topExploreTrends,
+    featuredSources,
+    actions,
+  } = useSettingsController();
 
   return (
     <SidebarActionsProvider
@@ -58,32 +90,76 @@ export default function SettingsPage() {
       <AppThreeColumnScreen
         sidebar={<NavigationSidebar />}
         main={
-          <section className={styles.settingsMain} aria-label="Configuración de la cuenta">
+          <section className={styles.settingsMain} aria-label="Configuración">
             <header className={styles.header}>
               <h1>Configuración</h1>
             </header>
             <div className={styles.settingsScrollArea} ref={refs.scrollContainerRef}>
-              {sections.map((section) => (
-                <section key={section.id} className={styles.settingsSection} aria-label={section.title}>
-                  <header className={styles.sectionHeader}>
-                    <h2>{section.title}</h2>
-                    <p>{section.description}</p>
-                  </header>
+              <nav className={styles.menuColumn} aria-label="Menú de configuración">
+                <ul>
+                  {menuItems.map((item) => {
+                    const isActive = item.id === activeSection?.id;
 
-                  <div className={styles.sectionItems}>
-                    {section.items.map((item) => (
+                    return (
+                      <li key={item.id}>
+                        <button
+                          type="button"
+                          className={`${styles.menuItem} ${isActive ? styles.menuItemActive : ""}`.trim()}
+                          onClick={() => actions.handleSelectSection(item.id)}
+                          aria-current={isActive ? "page" : undefined}
+                        >
+                          <span className={styles.menuItemMain}>
+                            <i className={item.icon} aria-hidden="true"></i>
+                            <span>{item.label}</span>
+                          </span>
+                          <i className="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+
+              <section className={styles.detailColumn} aria-label={`Ajustes de ${activeSection?.label ?? "sección"}`}>
+                {activeDrilldown ? (
+                  <>
+                    <button
+                      type="button"
+                      className={styles.backButton}
+                      onClick={actions.handleCloseDrilldown}
+                      aria-label="Volver a los ajustes de la sección"
+                    >
+                      <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                      <span>{activeDrilldown.title}</span>
+                    </button>
+                    <div className={styles.detailList}>
+                      {activeDrilldown.controls.map((item) => (
+                        <article key={item.id} className={styles.settingItem}>
+                          <SettingsControl
+                            item={item}
+                            onToggle={actions.handleToggle}
+                            onSelect={actions.handleSelect}
+                            onOpenDrilldown={actions.handleOpenDrilldown}
+                          />
+                        </article>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <div className={styles.detailList}>
+                    {activeSectionItems.map((item) => (
                       <article key={item.id} className={styles.settingItem}>
                         <SettingsControl
                           item={item}
                           onToggle={actions.handleToggle}
                           onSelect={actions.handleSelect}
+                          onOpenDrilldown={actions.handleOpenDrilldown}
                         />
-                        <p className={styles.settingHint}>{item.hint}</p>
                       </article>
                     ))}
                   </div>
-                </section>
-              ))}
+                )}
+              </section>
             </div>
           </section>
         }

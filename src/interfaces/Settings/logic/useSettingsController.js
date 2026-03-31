@@ -3,19 +3,33 @@ import { useMemo, useRef, useState } from "react";
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
 import {
+  SETTINGS_BY_SECTION,
+  SETTINGS_DRILLDOWN,
   SETTINGS_FEATURED_SOURCES,
-  SETTINGS_SECTIONS,
+  SETTINGS_MENU,
   SETTINGS_TRENDS,
 } from "../feature-data/settings.data";
 
 function buildInitialSettingsState() {
-  return SETTINGS_SECTIONS.reduce((acc, section) => {
-    section.items.forEach((item) => {
-      acc[item.id] = item.defaultValue;
-    });
+  const baseState = {};
 
-    return acc;
-  }, {});
+  Object.values(SETTINGS_BY_SECTION).forEach((items) => {
+    items.forEach((item) => {
+      if (Object.prototype.hasOwnProperty.call(item, "defaultValue")) {
+        baseState[item.id] = item.defaultValue;
+      }
+    });
+  });
+
+  Object.values(SETTINGS_DRILLDOWN).forEach((group) => {
+    group.controls.forEach((control) => {
+      if (Object.prototype.hasOwnProperty.call(control, "defaultValue")) {
+        baseState[control.id] = control.defaultValue;
+      }
+    });
+  });
+
+  return baseState;
 }
 
 export default function useSettingsController() {
@@ -24,25 +38,49 @@ export default function useSettingsController() {
 
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
+  const [activeSectionId, setActiveSectionId] = useState(SETTINGS_MENU[0]?.id ?? "cuenta");
+  const [activeDrilldownId, setActiveDrilldownId] = useState(null);
   const [settingsState, setSettingsState] = useState(() => buildInitialSettingsState());
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
 
-  const sections = useMemo(
-    () =>
-      SETTINGS_SECTIONS.map((section) => ({
-        ...section,
-        items: section.items.map((item) => ({
-          ...item,
-          value: settingsState[item.id],
-        })),
-      })),
-    [settingsState]
+  const activeSection = useMemo(
+    () => SETTINGS_MENU.find((section) => section.id === activeSectionId) ?? SETTINGS_MENU[0],
+    [activeSectionId]
   );
+
+  const activeSectionItems = useMemo(() => {
+    const items = SETTINGS_BY_SECTION[activeSection?.id] ?? [];
+    return items.map((item) => ({
+      ...item,
+      value: Object.prototype.hasOwnProperty.call(item, "value")
+        ? item.value
+        : settingsState[item.id],
+    }));
+  }, [activeSection?.id, settingsState]);
+
+  const activeDrilldown = useMemo(() => {
+    if (!activeDrilldownId) {
+      return null;
+    }
+
+    const group = SETTINGS_DRILLDOWN[activeDrilldownId];
+    if (!group) {
+      return null;
+    }
+
+    return {
+      ...group,
+      controls: group.controls.map((control) => ({
+        ...control,
+        value: settingsState[control.id],
+      })),
+    };
+  }, [activeDrilldownId, settingsState]);
 
   const updateSetting = (settingId, value) => {
     setSettingsState((previous) => {
-      if (!(settingId in previous)) {
+      if (!Object.prototype.hasOwnProperty.call(previous, settingId)) {
         return previous;
       }
 
@@ -53,6 +91,24 @@ export default function useSettingsController() {
     });
   };
 
+  const handleSelectSection = (sectionId) => {
+    if (!sectionId) return;
+    setActiveDrilldownId(null);
+    setActiveSectionId(sectionId);
+  };
+
+  const handleOpenDrilldown = (drilldownId) => {
+    if (!SETTINGS_DRILLDOWN[drilldownId]) {
+      return;
+    }
+
+    setActiveDrilldownId(drilldownId);
+  };
+
+  const handleCloseDrilldown = () => {
+    setActiveDrilldownId(null);
+  };
+
   const handleToggle = (settingId) => {
     updateSetting(settingId, !settingsState[settingId]);
   };
@@ -61,35 +117,28 @@ export default function useSettingsController() {
     updateSetting(settingId, value);
   };
 
-  const handleNavigate = (destination) => {
-    onNavigateSection?.(destination);
-  };
-
-  const handleAddNews = () => {
-    onRequestAddNews?.();
-  };
-
-  const handleFeaturedSourceClick = (source) => {
-    if (!source) return;
-    onOpenProfile?.(source);
-  };
-
   return {
-    sections,
     refs: {
       scrollContainerRef,
       asideRef,
     },
+    menuItems: SETTINGS_MENU,
+    activeSection,
+    activeSectionItems,
+    activeDrilldown,
     topExploreTrends: SETTINGS_TRENDS,
     featuredSources: SETTINGS_FEATURED_SOURCES,
     actions: {
+      handleSelectSection,
+      handleOpenDrilldown,
+      handleCloseDrilldown,
       handleToggle,
       handleSelect,
-      handleNavigate,
-      handleAddNews,
+      handleNavigate: (destination) => onNavigateSection?.(destination),
+      handleAddNews: () => onRequestAddNews?.(),
       handleLogout: () => onLogout?.(),
       handleAsideSearchSubmit: (query) => onSubmitGlobalSearch?.(query),
-      handleFeaturedSourceClick,
+      handleFeaturedSourceClick: (source) => onOpenProfile?.(source),
     },
   };
 }
