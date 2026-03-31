@@ -6,6 +6,7 @@ import { TrendPanel } from "../../components/aside/TrendPanel";
 import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { useSettingsController } from "./logic";
+import { useI18n } from "../../shared/contexts/I18nContext";
 
 function SettingsControl({ item, onToggle, onSelect, onOpenDrilldown }) {
   if (item.type === "select") {
@@ -68,6 +69,7 @@ function SettingsControl({ item, onToggle, onSelect, onOpenDrilldown }) {
 }
 
 export default function SettingsPage() {
+  const { t } = useI18n();
   const {
     refs,
     menuItems,
@@ -84,7 +86,7 @@ export default function SettingsPage() {
       ? activeDrilldown.title
       : activeLevel === "detail"
         ? activeSection?.label
-        : "Configuración";
+        : t("settings.pageTitle", {}, "Configuración");
   const shouldShowHeaderBack = activeLevel !== "menu";
   const handleHeaderBack = activeLevel === "drilldown"
     ? actions.handleCloseDrilldown
@@ -101,14 +103,14 @@ export default function SettingsPage() {
       <AppThreeColumnScreen
         sidebar={<NavigationSidebar />}
         main={
-          <section className={styles.settingsMain} aria-label="Configuración">
+          <section className={styles.settingsMain} aria-label={t("settings.pageTitle", {}, "Configuración")}>
             <header className={styles.header}>
               {shouldShowHeaderBack ? (
                 <button
                   type="button"
                   className={styles.headerBackButton}
                   onClick={handleHeaderBack}
-                  aria-label="Volver"
+                  aria-label={t("settings.back", {}, "Volver")}
                 >
                   <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
                 </button>
@@ -117,7 +119,7 @@ export default function SettingsPage() {
             </header>
             <div className={styles.settingsScrollArea} ref={refs.scrollContainerRef}>
               {activeLevel === "menu" ? (
-                <nav className={styles.menuScreen} aria-label="Menú de configuración">
+                <nav className={styles.menuScreen} aria-label={t("settings.menuAria", {}, "Menú de configuración")}>
                   <ul>
                     {menuItems.map((item) => (
                       <li key={item.id}>
@@ -139,7 +141,7 @@ export default function SettingsPage() {
               ) : null}
 
               {activeLevel === "detail" ? (
-                <section className={styles.detailScreen} aria-label={`Ajustes de ${activeSection?.label ?? "sección"}`}>
+                <section className={styles.detailScreen} aria-label={t("settings.sectionAria", { section: activeSection?.label ?? t("settings.sectionFallback", {}, "sección") }, `Ajustes de ${activeSection?.label ?? "sección"}`)}>
                   <div className={styles.detailList}>
                     {activeSectionItems.map((item) => (
                       <article key={item.id} className={styles.settingItem}>
@@ -178,16 +180,16 @@ export default function SettingsPage() {
           <>
             <AsideSearch className={styles.asideSearch} onSubmit={actions.handleAsideSearchSubmit} />
             <TrendPanel
-              title="Tendencias del vecindario"
+              title={t("settings.trendsTitle", {}, "Tendencias del vecindario")}
               titleId="settings-trends-title"
               items={topExploreTrends}
               onAction={() => actions.handleNavigate("Explorar")}
             />
             <FeaturedSourcesPanel
-              title="Fuentes destacadas"
+              title={t("settings.featuredSourcesTitle", {}, "Fuentes destacadas")}
               titleId="settings-featured-sources-title"
               items={featuredSources}
-              headerActionLabel="Ver listas"
+              headerActionLabel={t("settings.viewLists", {}, "Ver listas")}
               onHeaderAction={() => actions.handleNavigate("Listas")}
               onItemClick={actions.handleFeaturedSourceClick}
             />

@@ -5,6 +5,7 @@ import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
 import { buildSettingsPath } from "../../../app/routes/viewRouteHelpers";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 import {
   SETTINGS_BY_SECTION,
   SETTINGS_DRILLDOWN,
@@ -35,9 +36,32 @@ function buildInitialSettingsState() {
   return baseState;
 }
 
+function resolveOptionLabel(t, option) {
+  if (!option) return "";
+  return t(option.labelKey, {}, option.id);
+}
+
+function hydrateItemLabel(t, item) {
+  if (!item) return item;
+  const label = t(item.labelKey, {}, item.id);
+  if (!Array.isArray(item.options)) {
+    return { ...item, label };
+  }
+
+  return {
+    ...item,
+    label,
+    options: item.options.map((option) => ({
+      ...option,
+      label: resolveOptionLabel(t, option),
+    })),
+  };
+}
+
 export default function useSettingsController() {
   const navigate = useNavigate();
   const viewStateScope = useViewStateScope();
+  const { locale, setLocale, supportedLocales, t } = useI18n();
   const initialSectionId = viewStateScope?.initialSectionId ?? null;
   const { onNavigateSection, onRequestAddNews, onLogout, onSubmitGlobalSearch, onOpenProfile } =
     useAppShell();
@@ -50,24 +74,36 @@ export default function useSettingsController() {
   });
   const [activeDrilldownId, setActiveDrilldownId] = useState(null);
   const [activeLevel, setActiveLevel] = useState(() => (initialSectionId ? "detail" : "menu"));
-  const [settingsState, setSettingsState] = useState(() => buildInitialSettingsState());
+  const [settingsState, setSettingsState] = useState(() => {
+    const baseState = buildInitialSettingsState();
+    baseState["interface-language"] = supportedLocales.includes(locale) ? locale : "es";
+    return baseState;
+  });
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
 
+  const menuItems = useMemo(
+    () => SETTINGS_MENU.map((item) => ({ ...item, label: t(item.labelKey, {}, item.id) })),
+    [t]
+  );
+
   const activeSection = useMemo(
-    () => SETTINGS_MENU.find((section) => section.id === activeSectionId) ?? SETTINGS_MENU[0],
-    [activeSectionId]
+    () => menuItems.find((section) => section.id === activeSectionId) ?? menuItems[0],
+    [activeSectionId, menuItems]
   );
 
   const activeSectionItems = useMemo(() => {
     const items = SETTINGS_BY_SECTION[activeSection?.id] ?? [];
-    return items.map((item) => ({
-      ...item,
-      value: Object.prototype.hasOwnProperty.call(item, "value")
-        ? item.value
-        : settingsState[item.id],
-    }));
-  }, [activeSection?.id, settingsState]);
+    return items.map((item) => {
+      const hydratedItem = hydrateItemLabel(t, item);
+      return {
+        ...hydratedItem,
+        value: Object.prototype.hasOwnProperty.call(item, "value")
+          ? item.value
+          : settingsState[item.id],
+      };
+    });
+  }, [activeSection?.id, settingsState, t]);
 
   const activeDrilldown = useMemo(() => {
     if (!activeDrilldownId) {
@@ -81,12 +117,16 @@ export default function useSettingsController() {
 
     return {
       ...group,
-      controls: group.controls.map((control) => ({
-        ...control,
-        value: settingsState[control.id],
-      })),
+      title: t(group.titleKey, {}, group.id),
+      controls: group.controls.map((control) => {
+        const hydratedControl = hydrateItemLabel(t, control);
+        return {
+          ...hydratedControl,
+          value: settingsState[control.id],
+        };
+      }),
     };
-  }, [activeDrilldownId, settingsState]);
+  }, [activeDrilldownId, settingsState, t]);
 
   const updateSetting = (settingId, value) => {
     setSettingsState((previous) => {
@@ -99,6 +139,10 @@ export default function useSettingsController() {
         [settingId]: value,
       };
     });
+
+    if (settingId === "interface-language" && supportedLocales.includes(value)) {
+      setLocale(value);
+    }
   };
 
   const handleSelectSection = (sectionId) => {
@@ -142,7 +186,7 @@ export default function useSettingsController() {
       scrollContainerRef,
       asideRef,
     },
-    menuItems: SETTINGS_MENU,
+    menuItems,
     activeSection,
     activeSectionItems,
     activeDrilldown,
