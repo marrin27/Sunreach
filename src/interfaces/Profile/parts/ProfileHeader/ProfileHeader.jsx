@@ -200,7 +200,7 @@ export default function ProfileHeader({
               onClick={onOpenReputationDialog}
               aria-haspopup="dialog"
             >
-              <span className={styles.reputationLabel}>Reputación</span>
+              <span className={styles.reputationLabel}>{t("profile.reputation", {}, "Reputación")}</span>
               <div className={styles.reputationRow}>
                 <div
                   className={styles.reputationBarShell}
@@ -215,7 +215,7 @@ export default function ProfileHeader({
                     max="120"
                     value={reputationValue}
                     readOnly
-                    aria-label="Nivel de reputación"
+                    aria-label={t("profile.reputationLevel", {}, "Nivel de reputación")}
                     aria-readonly="true"
                     className={styles.reputationBar}
                   />
@@ -227,7 +227,7 @@ export default function ProfileHeader({
 
           {hasProfileTags ? (
             <div className={styles.tagsBlock}>
-              <span className={styles.tagsLabel}>Coberturas destacadas</span>
+              <span className={styles.tagsLabel}>{t("profile.highlights", {}, "Coberturas destacadas")}</span>
               <ul className={tagChipStyles.chipList}>
                 {profileTags.map((tag) => (
                   <li key={`${profile.id}-${tag}`} className={tagChipStyles.chipListItem}>

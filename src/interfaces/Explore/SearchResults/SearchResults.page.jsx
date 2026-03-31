@@ -31,6 +31,7 @@ import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { SidebarActionsProvider } from "../../../shared/contexts/SidebarActionsContext";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
 import { useExploreSearchContext } from "../../../shared/contexts/ExploreSearchContext";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 import { NewsProfileProvider } from "../../../shared/contexts/NewsProfileContext";
 import useQueryHydration from "../../../shared/hooks/useQueryHydration";
 import useViewNavigationActions from "../../../shared/hooks/useViewNavigationActions";
@@ -46,6 +47,7 @@ import AppThreeColumnScreen from "../../../shared/layout/AppThreeColumnScreen";
  * existente, simulando la disposición observada en la captura de referencia.
  */
 export default function SearchResultsView() {
+  const { t } = useI18n();
   const {
     searchValue,
     submittedQuery,
@@ -292,7 +294,7 @@ export default function SearchResultsView() {
 
               {activeSections.isEmpty ? (
                 <p className={styles.emptyState}>
-                  No hay resultados disponibles en esta pestaña todavía.
+                  {t("search.noResults", {}, "No hay resultados disponibles en esta pestaña todavía.")}
                 </p>
               ) : null}
             </div>

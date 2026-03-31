@@ -175,8 +175,8 @@ export default function ProfilePage({
             />
             <ConfirmationDialog
               isOpen={detailActions.isReputationDialogOpen}
-              title="Reputación del usuario"
-              description="La reputación va de 0 a 120. Un valor bajo indica noticias falsas o de mala calidad, mientras que un valor alto indica noticias fiables y de buena calidad."
+              title={t("profile.userReputation", {}, "Reputación del usuario")}
+              description={t("profile.reputationDescription", {}, "La reputación va de 0 a 120. Un valor bajo indica noticias falsas o de mala calidad, mientras que un valor alto indica noticias fiables y de buena calidad.")}
               closeLabel="Cerrar"
               onClose={detailActions.handlers.handleCloseReputationDialog}
             />

@@ -10,6 +10,7 @@ import { LIMITS } from "../../../../shared/constants/constants";
 import useModalState from "../../../../shared/hooks/useModalState";
 import tagChipStyles from "../../../../shared/styles/TagList.module.css";
 import entityEditorPatterns from "../../../../shared/styles/EntityEditorPatterns.module.css";
+import { useI18n } from "../../../../shared/contexts/I18nContext";
 import {
   addCoverTagDraft,
   applyConfirmedCrop,
@@ -24,6 +25,7 @@ import partStyles from "./ProfileEditorModal.module.css";
 import { AVATAR_CROP_OPTIONS, COVER_CROP_OPTIONS } from "./feature-data";
 
 export default function ProfileEditorModal({ isOpen, onRequestClose, profile, onSave }) {
+  const { t } = useI18n();
   const avatarFileInputRef = useRef(null);
   const coverFileInputRef = useRef(null);
   const coverTagInputRef = useRef(null);
@@ -352,14 +354,14 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
 
           <EditorField>
             <div className={entityEditorPatterns.fieldLabelRow}>
-              <span>Reconocimientos</span>
-              <button type="button" className={entityEditorPatterns.addItemButton} onClick={handleAddHighlight} disabled={!canAddMoreHighlights}><i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir</button>
+              <span>{t("profile.recognitions", {}, "Reconocimientos")}</span>
+              <button type="button" className={entityEditorPatterns.addItemButton} onClick={handleAddHighlight} disabled={!canAddMoreHighlights}><i className="fa-solid fa-plus" aria-hidden="true"></i> {t("profile.addHighlight", {}, "Añadir")}</button>
             </div>
             <ul className={entityEditorPatterns.editableList}>
-              {(editableProfile.highlights ?? []).length === 0 ? <li className={entityEditorPatterns.editableEmpty}>Añade tu primer reconocimiento.</li> : editableProfile.highlights.map((highlight, index) => (
+              {(editableProfile.highlights ?? []).length === 0 ? <li className={entityEditorPatterns.editableEmpty}>{t("profile.addRecognition", {}, "Añade tu primer reconocimiento.")}</li> : editableProfile.highlights.map((highlight, index) => (
                 <li key={`editable-highlight-${index}`} className={entityEditorPatterns.editableItem}>
-                  <input type="text" value={highlight} onChange={(event) => handleHighlightChange(index, event.target.value)} placeholder="Reconocimiento obtenido" className={entityEditorPatterns.editableInput} />
-                  <div className={entityEditorPatterns.editableActions}><button type="button" className={entityEditorPatterns.removeItemButton} onClick={() => handleRemoveHighlight(index)} aria-label="Eliminar reconocimiento"><i className="fa-solid fa-trash" aria-hidden="true"></i></button></div>
+                  <input type="text" value={highlight} onChange={(event) => handleHighlightChange(index, event.target.value)} placeholder={t("profile.recognitionPlaceholder", {}, "Reconocimiento obtenido")} className={entityEditorPatterns.editableInput} />
+                  <div className={entityEditorPatterns.editableActions}><button type="button" className={entityEditorPatterns.removeItemButton} onClick={() => handleRemoveHighlight(index)} aria-label={t("profile.removeRecognition", {}, "Eliminar reconocimiento")}><i className="fa-solid fa-trash" aria-hidden="true"></i></button></div>
                 </li>
               ))}
             </ul>
@@ -367,15 +369,15 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
 
           <EditorField>
             <div className={entityEditorPatterns.fieldLabelRow}>
-              <span>Coberturas destacadas</span>
+              <span>{t("profile.highlights", {}, "Coberturas destacadas")}</span>
               <button type="button" className={entityEditorPatterns.addItemButton} onClick={handleAddCoverTag} disabled={!canAddMoreCoverTags}>
-                <i className="fa-solid fa-plus" aria-hidden="true"></i> Añadir
+                <i className="fa-solid fa-plus" aria-hidden="true"></i> {t("profile.addHighlight", {}, "Añadir")}
               </button>
             </div>
           </EditorField>
 
           <div className={partStyles.coverTagEditor}>
-            {currentCoverTags.length === 0 ? <p className={entityEditorPatterns.editableEmpty}>Añade tus coberturas más relevantes.</p> : (
+            {currentCoverTags.length === 0 ? <p className={entityEditorPatterns.editableEmpty}>{t("profile.emptyCoverTags", {}, "Añade tus coberturas más relevantes.")}</p> : (
               <ul className={tagChipStyles.chipList}>
                 {currentCoverTags.map((tag, index) => {
                   const isEditingTag = editingTagIndex === index;
