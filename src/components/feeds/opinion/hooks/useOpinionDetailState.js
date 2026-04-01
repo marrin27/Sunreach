@@ -11,7 +11,7 @@ import {
   subscribeToPollState,
 } from "../../../../shared/utils/polls";
 
-export function useOpinionDetailState({ safeOpinion, basePositions, buildInitials }) {
+export function useOpinionDetailState({ safeOpinion, basePositions, buildInitials, t }) {
   const [localPositions, setLocalPositions] = useState([]);
   const lastOpinionIdRef = useRef(null);
   const [activeCommentFilter, setActiveCommentFilter] = useState("todos");
@@ -84,11 +84,11 @@ export function useOpinionDetailState({ safeOpinion, basePositions, buildInitial
   const opinionStatus = formatOpinionStatus({
     status: safeOpinion.status,
     participantCount: safeOpinion.participantCount,
-  });
-  const opinionFormatLabel = formatOpinionFormat(safeOpinion.format);
+  }, t);
+  const opinionFormatLabel = formatOpinionFormat(safeOpinion.format, t);
   const specialFormatMetaLabel =
     safeOpinion.format && safeOpinion.format !== "default" && opinionFormatLabel
-      ? `Formato: ${opinionFormatLabel}`
+      ? t("feed.formatLabel", { format: opinionFormatLabel }, "Formato: {{format}}")
       : "";
   const isOpinionAuthor = useMemo(() => {
     const createdHandle = normalizeProfileHandle(createdByProfile.handle ?? safeOpinion.handle);

@@ -107,12 +107,12 @@ export function useNewsComposerController({
 
   const opinionTypeOptions = useMemo(
     () => [
-      { value: "default", label: "Sin formato", icon: "fa-regular fa-message" },
-      { value: "ama", label: "AMA", icon: "fa-solid fa-microphone-lines" },
-      { value: "debate", label: "Debate", icon: "fa-solid fa-scale-balanced" },
-      { value: "poll", label: "Encuesta", icon: "fa-solid fa-square-poll-vertical" },
+      { value: "default", label: t("composer.opinionTypes.default", {}, "Sin formato"), icon: "fa-regular fa-message" },
+      { value: "ama", label: t("composer.opinionTypes.ama", {}, "AMA"), icon: "fa-solid fa-microphone-lines" },
+      { value: "debate", label: t("composer.opinionTypes.debate", {}, "Debate"), icon: "fa-solid fa-scale-balanced" },
+      { value: "poll", label: t("composer.opinionTypes.poll", {}, "Encuesta"), icon: "fa-solid fa-square-poll-vertical" },
     ],
-    []
+    [t]
   );
 
   const activeOpinionType = useMemo(

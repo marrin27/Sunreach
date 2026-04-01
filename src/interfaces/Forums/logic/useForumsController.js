@@ -17,6 +17,7 @@ import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
 import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
 import { normalizeProfileHandle } from "../../../shared/repositories/profile/normalizers";
 import { getExploreParaTiTopTrends } from "../../../shared/repositories/exploreRepository";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
 import { normalizeForosTab, normalizeForumDetailTab } from "./forumsLogic.helpers";
 import useForumsDerivedData from "./useForumsDerivedData";
@@ -47,6 +48,7 @@ export default function useForumsController({
 }) {
   const navigate = useNavigate();
   const { onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } = useAppShell();
+  const { t } = useI18n();
   const { showFeedback } = useFeedback();
   const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = useFeedInteraction();
   const viewStateScope = useViewStateScope();
@@ -124,6 +126,22 @@ export default function useForumsController({
   const currentUserHandle = useMemo(() => normalizeProfileHandle(CURRENT_PROFILE_HANDLE), []);
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const featuredSources = useMemo(() => FOROS_FEATURED_SOURCES, []);
+  const localizedMainTabs = useMemo(
+    () =>
+      FOROS_MAIN_TABS.map((tab) => ({
+        ...tab,
+        label: t(tab.labelKey, {}, tab.fallbackLabel ?? tab.label ?? tab.id),
+      })),
+    [t]
+  );
+  const localizedTopicFilters = useMemo(
+    () =>
+      FOROS_TOPIC_FILTERS.map((topic) => ({
+        ...topic,
+        label: t(topic.labelKey, {}, topic.fallbackLabel ?? topic.label ?? topic.id),
+      })),
+    [t]
+  );
 
   const { rememberState: rememberForosStateHook, didRememberRef } = useScrollRestore({
     scrollContainerRef,
@@ -423,8 +441,8 @@ export default function useForumsController({
     refs: { scrollContainerRef, asideRef, forumBannerFileInputRef },
     topExploreTrends,
     featuredSources,
-    forosMainTabs: FOROS_MAIN_TABS,
-    forosTopicFilters: FOROS_TOPIC_FILTERS,
+    forosMainTabs: localizedMainTabs,
+    forosTopicFilters: localizedTopicFilters,
     navigation: {
       handleNavigate,
       handleAddNews,
