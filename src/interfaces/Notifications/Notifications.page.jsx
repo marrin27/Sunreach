@@ -55,7 +55,7 @@ export default function NotificacionesPage() {
                     className={styles.notificationsDetailPanel}
                     news={selectedNews}
                     onBack={detailActions.handleCloseDetail}
-                    backButtonAriaLabel="Volver a notificaciones"
+                    backButtonAriaLabel={t("notifications.backToNotifications", {}, "Volver a notificaciones")}
                     visibilityRootRef={refs.contentRegionRef}
                     initialConversationMode="comentarios"
                     initialSelectedCommentId={selectedCommentId}

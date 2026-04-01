@@ -38,7 +38,7 @@ export default function ForosPage(props) {
       {detailSelection.activeForumRules.length ? (
         <section className={styles.forumRulesCard} aria-label={t("forums.rulesCardLabel", {}, "Normas del foro")}>
           <div className={styles.forumRulesCardHeader}>
-            <h2 className={styles.forumRulesCardTitle}>Normas</h2>
+            <h2 className={styles.forumRulesCardTitle}>{t("forum.rules", {}, "Normas")}</h2>
           </div>
           <ol className={styles.forumRulesList}>
             {detailSelection.activeForumRules.map((rule, index) => (
@@ -52,7 +52,7 @@ export default function ForosPage(props) {
         title={t("forums.featuredSourcesTitle", {}, "Fuentes destacadas")}
         titleId="foros-featured-sources-title"
         items={featuredSources}
-        headerActionLabel="Ver todas las recomendaciones"
+        headerActionLabel={t("common.viewAllRecommendations", {}, "Ver todas las recomendaciones")}
         onItemClick={(item) => navigation.handleOpenProfile(item)}
       />
     </>

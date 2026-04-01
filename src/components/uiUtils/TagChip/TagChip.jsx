@@ -1,6 +1,7 @@
 import PropTypes from "prop-types";
 import styles from "./TagChip.module.css";
 import { LIMITS } from "../../../shared/constants/constants";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 
 /**
  * Componente reutilizable que alterna entre el formulario de edición y la
@@ -27,6 +28,7 @@ const TagChip = ({
   inputRef,
   variant,
 }) => {
+  const { t } = useI18n();
   // Determina el estilo visual aplicado cuando la pastilla está en modo lectura.
   const variantClassName = variant === "static" ? styles.chipStatic : styles.chipInteractive;
   // Permite mezclar los estilos del consumidor con los del componente base.
@@ -37,6 +39,7 @@ const TagChip = ({
   ]
     .filter(Boolean)
     .join(" ");
+  const resolvedRemoveAriaLabel = removeAriaLabel || t("buttons.removeItem", {}, "Eliminar elemento");
 
   // Reproduce los atajos de teclado usados previamente (Enter confirma, Escape cancela).
   const handleKeyDown = (event) => {
@@ -54,6 +57,8 @@ const TagChip = ({
 
   if (isEditing) {
     const confirmDisabled = !draftValue.trim();
+    const resolvedCancelLabel = cancelLabel || t("buttons.cancel", {}, "Cancelar");
+    const resolvedConfirmLabel = confirmLabel || t("buttons.save", {}, "Guardar");
     return (
       <div className={combinedClassName}>
         <input
@@ -71,7 +76,7 @@ const TagChip = ({
             className={styles.cancelButton}
             onClick={onCancel}
           >
-            {cancelLabel}
+            {resolvedCancelLabel}
           </button>
           <button
             type="button"
@@ -79,7 +84,7 @@ const TagChip = ({
             onClick={onConfirm}
             disabled={confirmDisabled}
           >
-            {confirmLabel}
+            {resolvedConfirmLabel}
           </button>
         </div>
       </div>
@@ -115,7 +120,7 @@ const TagChip = ({
             event.stopPropagation();
             onRemove();
           }}
-          aria-label={removeAriaLabel}
+          aria-label={resolvedRemoveAriaLabel}
         >
           <i className="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
@@ -153,9 +158,9 @@ TagChip.defaultProps = {
   draftValue: "",
   placeholder: "",
   maxLength: LIMITS.tagChipMaxLength,
-  confirmLabel: "Guardar",
-  cancelLabel: "Cancelar",
-  removeAriaLabel: "Eliminar elemento",
+  confirmLabel: "",
+  cancelLabel: "",
+  removeAriaLabel: "",
   chipAriaLabel: undefined,
   className: "",
   inputRef: undefined,

@@ -2,6 +2,7 @@ import styles from "./NotificationsList.module.css";
 import { useI18n } from "../../../../shared/contexts/I18nContext";
 
 function NotificationItem({
+  t,
   notification,
   isSeen,
   onOpenNotification,
@@ -22,7 +23,7 @@ function NotificationItem({
           type="button"
           className={styles.notificationAvatarButton}
           onClick={(event) => onOpenProfile(event, notification)}
-          aria-label={`Abrir perfil de ${notification.displayName}`}
+          aria-label={t("aside.openProfileAria", { name: notification.displayName }, `Abrir perfil de ${notification.displayName}`)}
         >
           {notification.avatarUrl ? (
             <img src={notification.avatarUrl} alt="" className={styles.notificationAvatarImage} />
@@ -76,6 +77,7 @@ export default function NotificationsList({
             {notifications.map((notification) => (
               <NotificationItem
                 key={notification.id}
+                t={t}
                 notification={notification}
                 isSeen={seenNotificationIds.has(String(notification.id))}
                 onOpenNotification={onOpenNotification}
@@ -85,7 +87,9 @@ export default function NotificationsList({
             ))}
           </ul>
         ) : (
-          <p className={styles.emptyState}>No hay notificaciones en esta categoría por ahora.</p>
+          <p className={styles.emptyState}>
+            {t("notifications.emptyByCategory", {}, "No hay notificaciones en esta categoría por ahora.")}
+          </p>
         )}
       </section>
     </div>

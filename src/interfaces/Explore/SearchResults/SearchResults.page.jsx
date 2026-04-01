@@ -229,7 +229,7 @@ export default function SearchResultsView() {
   const mainContent = (
     <section
       className={`${exploreSharedStyles.exploreFeed} ${styles.searchResults}`.trim()}
-      aria-label="Resultados de búsqueda"
+      aria-label={t("search.searchResults", {}, "Resultados de búsqueda")}
     >
       <div className={resultsScrollClassName.join(" ")} ref={resultsScrollRef}>
         {selectedNews ? (
@@ -237,7 +237,7 @@ export default function SearchResultsView() {
             news={selectedNews}
             className={styles.resultsDetailPanel}
             onBack={handleCloseNewsDetail}
-            backButtonAriaLabel="Volver a los resultados"
+            backButtonAriaLabel={t("search.backToResults", {}, "Volver a los resultados")}
             onEditNews={handleEditNews}
             visibilityRootRef={contentRegionRef}
             initialConversationMode={detailConversationMode}
@@ -253,7 +253,7 @@ export default function SearchResultsView() {
                 onSubmit={handleSubmit}
                 onClose={onBack}
                 maxLength={LIMITS.searchMaxLength}
-                filterAriaLabel="Abrir filtros de búsqueda"
+                filterAriaLabel={t("search.openFilters", {}, "Abrir filtros de búsqueda")}
                 classNames={{
                   searchRow: exploreSharedStyles.searchRow,
                   searchRowSearchResults: styles.searchHeader,

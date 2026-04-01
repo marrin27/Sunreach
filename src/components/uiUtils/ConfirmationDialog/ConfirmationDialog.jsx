@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 
 import IconButton from "../IconButton";
 import styles from "./ConfirmationDialog.module.css";
@@ -7,17 +8,21 @@ export default function ConfirmationDialog({
   isOpen,
   title,
   description,
-  confirmLabel = "Confirmar",
-  cancelLabel = "Cancelar",
-  closeLabel = "Cerrar",
+  confirmLabel = "",
+  cancelLabel = "",
+  closeLabel = "",
   onConfirm,
   onCancel,
   onClose,
 }) {
+  const { t } = useI18n();
   const titleId = useId();
   const descriptionId = useId();
   const hasDescription = Boolean(description);
   const closeHandler = onClose ?? onCancel;
+  const resolvedConfirmLabel = confirmLabel || t("buttons.confirm", {}, "Confirmar");
+  const resolvedCancelLabel = cancelLabel || t("buttons.cancel", {}, "Cancelar");
+  const resolvedCloseLabel = closeLabel || t("buttons.close", {}, "Cerrar");
 
   if (!isOpen) {
     return null;
@@ -56,7 +61,7 @@ export default function ConfirmationDialog({
             <IconButton
               className={styles.confirmCloseButton}
               icon="fa-solid fa-xmark"
-              label={closeLabel}
+              label={resolvedCloseLabel}
               onClick={handleCloseClick}
             />
           ) : null}
@@ -73,7 +78,7 @@ export default function ConfirmationDialog({
               className={styles.confirmSecondaryButton}
               onClick={onCancel}
             >
-              {cancelLabel}
+              {resolvedCancelLabel}
             </button>
           ) : null}
           {onConfirm ? (
@@ -82,7 +87,7 @@ export default function ConfirmationDialog({
               className={styles.confirmPrimaryButton}
               onClick={onConfirm}
             >
-              {confirmLabel}
+              {resolvedConfirmLabel}
             </button>
           ) : null}
         </div>

@@ -1,5 +1,6 @@
 import EntityEditorModal, { EntityEditorForm } from "../EntityEditorModal";
 import { LIMITS } from "../../../shared/constants/constants";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 
 export default function ListEditorModal({
   isOpen,
@@ -10,6 +11,7 @@ export default function ListEditorModal({
   onConfirm,
   confirmLabel,
 }) {
+  const { t } = useI18n();
   if (!isOpen) {
     return null;
   }
@@ -69,7 +71,7 @@ export default function ListEditorModal({
         disabled: isNameEmpty,
       }}
       secondaryAction={{
-        label: "Cancelar",
+        label: t("buttons.cancel", {}, "Cancelar"),
         onClick: onCancel,
       }}
     >

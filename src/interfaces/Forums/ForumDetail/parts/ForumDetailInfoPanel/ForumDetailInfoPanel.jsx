@@ -2,6 +2,7 @@ import TagChip from "../../../../../components/uiUtils/TagChip";
 import ProfileActionGroup from "../../../../../components/uiUtils/ProfileActionGroup";
 import { formatCreatedMonthYear } from "../../../../../shared/utils/date";
 import { formatNumber } from "../../../../../shared/utils/numbers";
+import { useI18n } from "../../../../../shared/contexts/I18nContext";
 import styles from "./ForumDetailInfoPanel.module.css";
 
 export function ForumDetailInfoPanel({
@@ -14,6 +15,7 @@ export function ForumDetailInfoPanel({
   onOpenProfile,
   forumMenuItems,
 }) {
+  const { t } = useI18n();
   const membersPreview = forum.members.slice(0, 5);
 
   return (
@@ -37,7 +39,7 @@ export function ForumDetailInfoPanel({
         <div
           className={styles.memberAvatars}
           role="group"
-          aria-label={`Miembros destacados: ${membersPreview
+          aria-label={`${t("forums.featuredMembers", {}, "Miembros destacados")}: ${membersPreview
             .map((member) => member.profile?.displayName)
             .filter(Boolean)
             .join(", ")}`}
@@ -64,7 +66,7 @@ export function ForumDetailInfoPanel({
           ))}
           <span className={styles.memberCountButton}>
             <strong>{formatNumber(forum.memberCount)}</strong>
-            <span>miembros</span>
+            <span>{t("forums.members", {}, "miembros")}</span>
           </span>
         </div>
         <div className={styles.entityProfile}>
@@ -72,13 +74,13 @@ export function ForumDetailInfoPanel({
             <ProfileActionGroup
               notificationsEnabled={notificationsEnabled}
               onToggleNotifications={onToggleNotifications}
-              notificationsAriaLabel="Activar notificaciones del foro"
+              notificationsAriaLabel={t("forums.enableNotifications", {}, "Activar notificaciones del foro")}
               menuItems={forumMenuItems}
-              menuAriaLabel="Opciones del foro"
-              primaryLabel={isCurrentUserMember ? "Abandonar" : "Unirme"}
+              menuAriaLabel={t("forums.optionsMenu", {}, "Opciones del foro")}
+              primaryLabel={isCurrentUserMember ? t("forums.leave", {}, "Abandonar") : t("forums.join", {}, "Unirme")}
               onPrimaryAction={() => onToggleMembership?.(forum.id)}
               primaryActive={isCurrentUserMember}
-              primaryAriaLabel={isCurrentUserMember ? "Abandonar foro" : "Unirme al foro"}
+              primaryAriaLabel={isCurrentUserMember ? t("forums.leaveAria", {}, "Abandonar foro") : t("forums.joinAria", {}, "Unirme al foro")}
             />
           </div>
         </div>

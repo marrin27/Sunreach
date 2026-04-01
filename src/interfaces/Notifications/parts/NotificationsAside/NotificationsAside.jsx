@@ -25,9 +25,9 @@ export default function NotificationsAside({
         title={t("notifications.sourcesTitle", {}, "Fuentes que te mantienen al día")}
         titleId="notifications-featured-sources"
         items={notificationSources}
-        headerActionLabel="Gestionar listas"
+        headerActionLabel={t("notifications.manageLists", {}, "Gestionar listas")}
         headerActionIcon="fa-solid fa-list-check"
-        onHeaderAction={() => onNavigate("Listas")}
+        onHeaderAction={() => onNavigate(t("nav.items.lists", {}, "Listas"))}
         onItemClick={(profile) => onOpenProfile(null, profile)}
       />
     </>

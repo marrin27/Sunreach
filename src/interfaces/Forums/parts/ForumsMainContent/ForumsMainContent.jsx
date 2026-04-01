@@ -7,8 +7,10 @@ import { ForumsHomeTab } from "../ForumsHomeTab";
 import { ForumsTopControls } from "../ForumsTopControls";
 import { ForumList } from "../ForumList";
 import styles from "./ForumsMainContent.module.css";
+import { useI18n } from "../../../../shared/contexts/I18nContext";
 
 export default function ForumsMainContent({ detailSelection, filters, forosMainTabs, forosTopicFilters, navigation, refs }) {
+  const { t } = useI18n();
   if (detailSelection.activeForum) {
     return (
       <ForumDetailProvider value={detailSelection.forumDetailContextValue}>
@@ -21,7 +23,7 @@ export default function ForumsMainContent({ detailSelection, filters, forosMainT
     return (
       <NewsDetailPanel
         news={detailSelection.selectedHomeNews}
-        backButtonAriaLabel="Volver al inicio de foros"
+        backButtonAriaLabel={t("forums.backToHome", {}, "Volver al inicio de foros")}
         onBack={detailSelection.handleCloseHomeFeedNewsDetail}
         visibilityRootRef={refs.scrollContainerRef}
         initialConversationMode={detailSelection.newsDetailConversationMode}
@@ -49,8 +51,8 @@ export default function ForumsMainContent({ detailSelection, filters, forosMainT
       {filters.forumLimitNotice ? (
         <ContextNoticeBar
           text={filters.forumLimitNotice}
-          actionLabel="Cerrar"
-          actionAriaLabel="Cerrar aviso"
+          actionLabel={t("buttons.close", {}, "Cerrar")}
+          actionAriaLabel={t("forums.closeNotice", {}, "Cerrar aviso")}
           onAction={filters.clearForumLimitNotice}
         />
       ) : null}

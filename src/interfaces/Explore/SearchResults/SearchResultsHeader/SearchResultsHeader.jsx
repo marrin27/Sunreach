@@ -14,7 +14,7 @@ export default function SearchResultsHeader({
       <div className={styles.resultsHeadline}>
         <h1 className={styles.resultsTitle}>{t("search.results", {}, "Resultados")}</h1>
         <p className={styles.queryLabel}>
-          Mostrando coincidencias para <strong>{submittedQuery || "tu búsqueda"}</strong>
+          {t("search.showingMatches", {}, "Mostrando coincidencias para")} <strong>{submittedQuery || t("aside.searchFallbackQuery", {}, "tu búsqueda")}</strong>
         </p>
       </div>
 
