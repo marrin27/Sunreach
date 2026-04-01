@@ -1,6 +1,8 @@
 import styles from "./NewsComposerLinkList.module.css";
+import { useI18n } from "../../../../../shared/contexts/I18nContext";
 
 export default function NewsComposerLinkList({ links, onRemove, canEdit = false }) {
+  const { t } = useI18n();
   if (!links.length) {
     return null;
   }
@@ -20,7 +22,7 @@ export default function NewsComposerLinkList({ links, onRemove, canEdit = false 
               type="button"
               className={styles.composerRemoveLink}
               onClick={() => onRemove?.(item.id)}
-              aria-label="Quitar enlace"
+              aria-label={t("composer.removeLinkLabel", {}, "Quitar enlace")}
             >
               <i className="fa-solid fa-xmark" aria-hidden="true"></i>
             </button>

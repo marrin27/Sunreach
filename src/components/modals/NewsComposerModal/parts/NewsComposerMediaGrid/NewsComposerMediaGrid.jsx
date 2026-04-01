@@ -1,4 +1,5 @@
 import styles from "./NewsComposerMediaGrid.module.css";
+import { useI18n } from "../../../../../shared/contexts/I18nContext";
 
 export default function NewsComposerMediaGrid({
   items,
@@ -6,6 +7,7 @@ export default function NewsComposerMediaGrid({
   onRemove,
   canEdit = false,
 }) {
+  const { t } = useI18n();
   if (!items.length) {
     return null;
   }
@@ -41,8 +43,8 @@ export default function NewsComposerMediaGrid({
               type="button"
               className={styles.composerCropAttachment}
               onClick={() => onCrop?.(item)}
-              aria-label="Seleccionar recorte"
-              title="Seleccionar recorte"
+              aria-label={t("composer.selectCropLabel", {}, "Seleccionar recorte")}
+              title={t("composer.selectCropLabel", {}, "Seleccionar recorte")}
             >
               <i className="fa-solid fa-crop" aria-hidden="true"></i>
             </button>
@@ -52,7 +54,7 @@ export default function NewsComposerMediaGrid({
               type="button"
               className={styles.composerRemoveAttachment}
               onClick={() => onRemove?.(item.id)}
-              aria-label="Quitar archivo"
+              aria-label={t("composer.removeFileLabel", {}, "Quitar archivo")}
             >
               <i className="fa-solid fa-xmark" aria-hidden="true"></i>
             </button>

@@ -24,12 +24,17 @@ export default function ListsAside({
         originView="lists"
         onRememberState={() => rememberSnapshot()}
       />
-      <TrendPanel title="Tendencias del vecindario" titleId="lists-trends-title" items={topExploreTrends} onAction={() => handleNavigate("Explorar")} />
+      <TrendPanel
+        title={t("home.neighborhoodTrendsTitle", {}, "Tendencias del vecindario")}
+        titleId="lists-trends-title"
+        items={topExploreTrends}
+        onAction={() => handleNavigate("Explorar")}
+      />
       <FeaturedSourcesPanel
         title={t("lists.sourcesThatFeedListsTitle", {}, "Fuentes que alimentan tus listas")}
         titleId="lists-featured-sources"
         items={featuredSources}
-        headerActionLabel="Ir a 'Ver más tarde'"
+        headerActionLabel={t("lists.goToReadLater", {}, "Ir a 'Ver más tarde'")}
         headerActionIcon="fa-solid fa-list-check"
         onHeaderAction={() => handleOpenList("ver-mas-tarde")}
         onItemClick={handleOpenProfile}

@@ -163,8 +163,8 @@ export function FeedDetailPanel({
   const renderReactionButtons = ({ reaction, onLike, onDislike }) => (
     <>
       <FeedItemCommentActionButton
-        label="Me gusta"
-        title="Me gusta"
+        label={t("feed.likeButtonLabel", {}, "Me gusta")}
+        title={t("feed.likeButtonLabel", {}, "Me gusta")}
         icon="fa-regular fa-thumbs-up"
         activeIcon="fa-solid fa-thumbs-up"
         count={reaction?.likes ?? 0}
@@ -172,8 +172,8 @@ export function FeedDetailPanel({
         onClick={onLike}
       />
       <FeedItemCommentActionButton
-        label="No me gusta"
-        title="No me gusta"
+        label={t("feed.dislikeButtonLabel", {}, "No me gusta")}
+        title={t("feed.dislikeButtonLabel", {}, "No me gusta")}
         icon="fa-regular fa-thumbs-down"
         activeIcon="fa-solid fa-thumbs-down"
         count={reaction?.dislikes ?? 0}
@@ -350,7 +350,7 @@ export function FeedDetailPanel({
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
           main={(
-            <section className={styles.routeMainPanel} aria-label="Detalle de publicación">
+            <section className={styles.routeMainPanel} aria-label={t("feed.detailSectionLabel", {}, "Detalle de publicación")}>
               {detailPanelContent}
             </section>
           )}
@@ -358,16 +358,16 @@ export function FeedDetailPanel({
             <>
               <AsideSearch className={styles.routeAsideSearch} onSubmit={onSubmitGlobalSearch} />
               <TrendPanel
-                title="Tendencias"
+                title={t("feed.trendsTitle", {}, "Tendencias")}
                 titleId="feed-detail-trends-title"
                 items={topExploreTrends}
                 onAction={() => handleNavigate("Explorar")}
               />
               <FeaturedSourcesPanel
-                title="Fuentes destacadas"
+                title={t("feed.featuredSourcesTitle", {}, "Fuentes destacadas")}
                 titleId="feed-detail-featured-sources-title"
                 items={featuredSources}
-                headerActionLabel="Ver perfiles"
+                headerActionLabel={t("search.people", {}, "Ver perfiles")}
                 headerActionIcon="fa-solid fa-user-group"
                 onHeaderAction={() => handleNavigate("Siguiendo")}
                 onItemClick={(profile) => resolvedOpenProfile?.(profile)}

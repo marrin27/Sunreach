@@ -88,11 +88,12 @@ export default function MediaCropModal({
   autoOption = null,
   initialCrop = null, // lo ignoramos a propósito: tu modelo anterior no era un cropper real
   selectionShape = "rect",
-  title = "Seleccionar recorte",
+  title,
   onConfirm,
   onClose,
 }) {
   const { t } = useI18n();
+  const resolvedTitle = title ?? t("composer.selectCropLabel", {}, "Seleccionar recorte");
   const [isCloseConfirmOpen, setIsCloseConfirmOpen] = useState(false);
 
   const stageRef = useRef(null);
@@ -357,11 +358,11 @@ export default function MediaCropModal({
           className={styles.cropModal}
           role="dialog"
           aria-modal="true"
-          aria-label={title}
+          aria-label={resolvedTitle}
           onClick={(event) => event.stopPropagation()}
         >
           <header className={styles.cropModalHeader}>
-            <span className={styles.modalTitle}>{title}</span>
+            <span className={styles.modalTitle}>{resolvedTitle}</span>
             <IconButton
               className={styles.modalClose}
               icon="fa-solid fa-xmark"
@@ -433,8 +434,8 @@ export default function MediaCropModal({
                   type="button"
                   className={styles.cropControlButton}
                   onClick={handleResetCrop}
-                  title="Restablecer recorte"
-                  aria-label="Restablecer recorte"
+                  title={t("media.resetCropLabel", {}, "Restablecer recorte")}
+                  aria-label={t("media.resetCropLabel", {}, "Restablecer recorte")}
                 >
                   <i className="fa-solid fa-rotate-left" aria-hidden="true"></i>
                 </button>
@@ -449,7 +450,7 @@ export default function MediaCropModal({
                   step="0.01"
                   value={state?.zoom ?? 1}
                   onChange={(event) => setZoom(Number(event.target.value))}
-                  aria-label="Zoom de la imagen"
+                  aria-label={t("media.zoomLabel", {}, "Zoom de la imagen")}
                 />
                 <i className="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
               </div>
@@ -459,7 +460,7 @@ export default function MediaCropModal({
                 className={styles.cropConfirmButton}
                 onClick={handleConfirmCrop}
               >
-                Confirmar
+                {t("buttons.confirm", {}, "Confirmar")}
               </button>
             </div>
           </div>
@@ -468,7 +469,7 @@ export default function MediaCropModal({
 
       <ConfirmationDialog
         isOpen={isCloseConfirmOpen}
-        title="Descartar ajustes"
+        title={t("media.discardChangesLabel", {}, "Descartar ajustes")}
         description={t("modals.loseChangesConfirm", {}, "Si cierras ahora, se perderán los cambios del recorte. ¿Quieres continuar?")}
         confirmLabel={t("buttons.close", {}, "Cerrar")}
         cancelLabel={t("buttons.cancel", {}, "Cancelar")}

@@ -1,5 +1,6 @@
 import { TabsNav } from "../../../../menus/TabsNav/TabsNav";
 import { COMMENT_ORDER_TABS } from "../../utils/feedDetailConstants";
+import { useI18n } from "../../../../../shared/contexts/I18nContext";
 import styles from "./FeedDetailConversationHeader.module.css";
 
 export default function FeedDetailConversationHeader({
@@ -9,6 +10,7 @@ export default function FeedDetailConversationHeader({
   onConversationModeToggle,
   onCommentOrderChange,
 }) {
+  const { t } = useI18n();
   return (
     <div className={styles.commentsHeader}>
       <div className={styles.commentTitleGroup}>
@@ -27,11 +29,13 @@ export default function FeedDetailConversationHeader({
               aria-hidden="true"
             ></i>
             <span className={styles.commentModeLabel}>
-              {isDiscussionMode ? "Aportaciones" : "Comentarios"}
+              {isDiscussionMode
+                ? t("feed.contributions", {}, "Aportaciones")
+                : t("comments.sectionLabel", {}, "Comentarios")}
             </span>
           </button>
         ) : (
-          <span className={styles.commentModeLabel}>Comentarios</span>
+          <span className={styles.commentModeLabel}>{t("comments.sectionLabel", {}, "Comentarios")}</span>
         )}
       </div>
       <div className={styles.commentsHeaderActions}>
@@ -39,7 +43,7 @@ export default function FeedDetailConversationHeader({
           tabs={COMMENT_ORDER_TABS}
           activeTab={commentOrder}
           onTabChange={onCommentOrderChange}
-          ariaLabel="Ordenar comentarios"
+          ariaLabel={t("comments.sortLabel", {}, "Ordenar comentarios")}
           className={`${styles.commentsTabs} ${styles.commentModeTabs}`.trim()}
         />
       </div>

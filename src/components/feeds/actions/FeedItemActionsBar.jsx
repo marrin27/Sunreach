@@ -354,8 +354,8 @@ export default function FeedItemActionsBar({
             <button
               type="button"
               className={`${styles.newsActionButton} ${styles.discussionShortcutButton}`.trim()}
-              aria-label="Editar noticia"
-              title="Editar noticia"
+              aria-label={t("feed.editPostLabel", {}, "Editar noticia")}
+              title={t("feed.editPostLabel", {}, "Editar noticia")}
               onClick={(event) => {
                 event.stopPropagation();
                 onEditNews?.(feedItem);
@@ -368,8 +368,8 @@ export default function FeedItemActionsBar({
             <button
               type="button"
               className={`${styles.newsActionButton} ${styles.discussionShortcutButton}`.trim()}
-              aria-label="Añadir aportacion"
-              title="Añadir aportacion"
+              aria-label={t("feed.addContributionLabel", {}, "Añadir aportación")}
+              title={t("feed.addContributionLabel", {}, "Añadir aportación")}
               onClick={(event) => {
                 event.stopPropagation();
                 onOpenDiscussion?.();
@@ -383,7 +383,7 @@ export default function FeedItemActionsBar({
             className={`${styles.newsActionButton} ${styles.saveButton} ${
               isSaved ? styles.newsActionButtonActive : ""
             }`.trim()}
-            aria-label="Guardar en listas"
+            aria-label={t("lists.savePostLabel", {}, "Guardar en listas")}
             aria-haspopup="true"
             aria-expanded={isSaveMenuOpen}
             onClick={handleToggleSaveMenu}
@@ -399,7 +399,7 @@ export default function FeedItemActionsBar({
 
           {isSaveMenuOpen && (
             <div className={styles.saveMenu} ref={menuRef} role="menu">
-              <p className={styles.saveMenuHeader}>Tus listas</p>
+              <p className={styles.saveMenuHeader}>{t("lists.yourLists", {}, "Tus listas")}</p>
               <div className={styles.saveMenuList}>
                 {saveOptions.map((list) => (
                   <button
@@ -434,7 +434,7 @@ export default function FeedItemActionsBar({
                 }}
               >
                 <i className="fa-solid fa-plus" aria-hidden="true"></i>
-                <span>Crear nueva lista</span>
+                <span>{t("lists.createNewListLabel", {}, "Crear nueva lista")}</span>
               </button>
             </div>
           )}
@@ -443,8 +443,8 @@ export default function FeedItemActionsBar({
 
       <ListEditorModal
         isOpen={isCreateModalOpen}
-        title="Crear lista"
-        confirmLabel="Crear"
+        title={t("lists.createList", {}, "Crear lista")}
+        confirmLabel={t("buttons.create", {}, "Crear")}
         values={listDraft}
         onChange={setListDraft}
         onCancel={handleCancelCreateList}
