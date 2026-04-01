@@ -164,8 +164,13 @@ const fr = {
     sourcesThatFeedListsTitle: "Sources qui alimentent vos listes",
     yourLists: "Vos listes",
     createNewListLabel: "Créer une nouvelle liste",
-    goToReadLater: "Aller à 'Voir plus tard'",
-  },
+    goToReadLater: "Aller à 'Voir plus tard'",    errors: {
+      titleRequired: "Le titre de la liste ne peut pas être vide.",
+    },
+    addNewsMainSectionLabel: "Ajouter des actualités à une liste",
+    savedListsMainSectionLabel: "Listes enregistrées",
+    savePostLabel: "Enregistrer dans les listes",
+    sourcesThatFeedListsTitle: "Sources qui alimentent vos listes",  },
   profile: {
     back: "Retour à la vue précédente",
     searchInProfile: "Rechercher dans le profil",
@@ -415,6 +420,7 @@ const fr = {
     emptyNameError: "Le nom du forum ne peut pas être vide.",
     updateError: "Impossible de modifier le forum.",
     updated: "Forum mis à jour.",
+    noForumsLabel: "Vous n'appartenez pas à des forums pour le moment.",
     openFilters: "Ouvrir les filtres de forum",
     searchForums: "Rechercher des forums",
     sections: "Sections du forum",
@@ -571,8 +577,7 @@ const fr = {
     },
     url: {
       placeholder: "https://",
-    },
-  },
+    },    loadingNews: "Chargement des news...",  },
   media: {
     openVideoLabel: "Ouvrir la vidéo",
     viewerLabel: "Visionneur multimédia de la publication",
@@ -611,6 +616,13 @@ const fr = {
     feedSectionLabel: "Actualités les plus récentes",
     neighborhoodTrendsTitle: "Tendances du quartier",
     featuredSourcesTitle: "Sources en vedette",
+    subscriptionFilterLabel: "Abonnements",
+    noSubscriptionsLabel: "Vous n'êtes pas abonné à des sources pour le moment.",
+    showingNewsFrom: "Affichage des actualités de",
+    removeFilterLabel: "Supprimer le filtre",
+    removeFilterAria: "Supprimer le filtre d'actualités",
+    noRecentNews: "Aucune actualité récente de cet abonnement.",
+    noNewsAvailable: "Aucune actualité disponible pour le moment.",
   },
   notFound: {
     description: "L'URL que vous avez essayé d'ouvrir n'existe pas ou n'est plus disponible.",

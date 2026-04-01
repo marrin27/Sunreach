@@ -123,6 +123,9 @@ const es = {
       visibilityPrivate: "Privada",
       newsCount: "{{count}} noticias",
     },
+    errors: {
+      titleRequired: "El titulo no se puede dejar vacio.",
+    },
     unavailableForDelete: "Lista no disponible para eliminar",
     selectList: "Seleccionar {{name}}",
     actionsFor: "Acciones para {{name}}",
@@ -398,7 +401,8 @@ const es = {
     name: "Nombre",
     description: "Descripción",
     limitReached: "Has alcanzado el límite de {{limit}} foros.",
-    notFound: "No se encontró el foro.",
+    notFound: "No se encontró el 
+    noForumsLabel: "Aún no perteneces a foros.",foro.",
     emptyNameError: "El nombre del foro no puede estar vacío.",
     updateError: "No se pudo editar el foro.",
     updated: "Foro actualizado.",
@@ -558,6 +562,7 @@ const es = {
     url: {
       placeholder: "https://",
     },
+    loadingNews: "Cargando noticias...",
   },
   media: {
     openVideoLabel: "Abrir video",
@@ -611,6 +616,13 @@ const es = {
     feedSectionLabel: "Noticias más recientes",
     neighborhoodTrendsTitle: "Tendencias del vecindario",
     featuredSourcesTitle: "Fuentes destacadas",
+    subscriptionFilterLabel: "Siguiendo",
+    noSubscriptionsLabel: "Aún no sigues a ningún medio.",
+    showingNewsFrom: "Mostrando noticias de",
+    removeFilterLabel: "Quitar filtro",
+    removeFilterAria: "Quitar filtro de noticias",
+    noRecentNews: "No hay noticias recientes de esta suscripción.",
+    noNewsAvailable: "Aún no hay noticias disponibles.",
   },
   notFound: {
     description: "La URL que intentaste abrir no existe o ya no está disponible.",

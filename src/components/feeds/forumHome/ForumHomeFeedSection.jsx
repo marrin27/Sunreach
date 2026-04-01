@@ -1,6 +1,7 @@
 import { FEED_ITEM_TYPE, FeedItemList } from "../index";
 import EntityFilterBar from "../../uiUtils/EntityFilterBar";
 import ContextNoticeBar from "../../uiUtils/ContextNoticeBar";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 import styles from "./ForumHomeFeedSection.module.css";
 
 export default function ForumHomeFeedSection({
@@ -13,6 +14,7 @@ export default function ForumHomeFeedSection({
   emptyMessage,
   onOpenProfile,
 }) {
+  const { t } = useI18n();
   return (
     <section className={styles.homeTab}>
       <EntityFilterBar
@@ -25,7 +27,7 @@ export default function ForumHomeFeedSection({
           setActiveForumFeedId(null);
           handleSelectForumsTab?.("mis-foros");
         }}
-        emptyLabel="Aún no perteneces a foros."
+        emptyLabel={t("forums.noForumsLabel", {}, "Aún no perteneces a foros.")}
         mediaVariant="banner"
       />
 
@@ -33,10 +35,10 @@ export default function ForumHomeFeedSection({
         <ContextNoticeBar
           text={
             <>
-              Mostrando publicaciones de <strong>{activeForumFeed.title}</strong>.
+              {t("common.of", { name: activeForumFeed.title }, "Mostrando publicaciones de")} <strong>{activeForumFeed.title}</strong>.
             </>
           }
-          actionLabel="Quitar filtro"
+          actionLabel={t("home.removeFilterLabel", {}, "Quitar filtro")}
           actionAriaLabel="Quitar filtro de publicaciones"
           onAction={() => setActiveForumFeedId(null)}
         />

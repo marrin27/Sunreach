@@ -161,6 +161,13 @@ const en = {
     yourLists: "Your lists",
     createNewListLabel: "Create new list",
     goToReadLater: "Go to 'Read later'",
+    errors: {
+      titleRequired: "List title cannot be empty.",
+    },
+    addNewsMainSectionLabel: "Add news to a list",
+    savedListsMainSectionLabel: "Saved lists",
+    savePostLabel: "Save to lists",
+    sourcesThatFeedListsTitle: "Sources that feed your lists",
   },
   profile: {
     back: "Back to previous view",
@@ -404,6 +411,7 @@ const en = {
     emptyNameError: "Forum name cannot be empty.",
     updateError: "Could not edit forum.",
     updated: "Forum updated.",
+    noForumsLabel: "You don't belong to any forums yet.",
     openFilters: "Open forum filters",
     searchForums: "Search forums",
     sections: "Forum sections",
@@ -560,6 +568,7 @@ const en = {
     url: {
       placeholder: "https://",
     },
+    loadingNews: "Loading news...",
   },
   media: {
     openVideoLabel: "Open video",
@@ -599,6 +608,13 @@ const en = {
     feedSectionLabel: "Latest news",
     neighborhoodTrendsTitle: "Neighborhood trends",
     featuredSourcesTitle: "Featured sources",
+    subscriptionFilterLabel: "Following",
+    noSubscriptionsLabel: "You are not subscribing to any sources yet.",
+    showingNewsFrom: "Showing news from",
+    removeFilterLabel: "Remove filter",
+    removeFilterAria: "Remove news filter",
+    noRecentNews: "No recent news from this subscription.",
+    noNewsAvailable: "No news available yet.",
   },
   notFound: {
     description: "The URL you tried to open does not exist or is no longer available.",

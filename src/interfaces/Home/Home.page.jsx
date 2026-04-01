@@ -148,7 +148,7 @@ export default function HomePage({
                 </span>
               )}
               <span className={styles.composerLauncherText}>
-                ¿Qué está pasando?
+                {t("composer.whatsHappening", {}, "¿Qué está pasando?")}
               </span>
             </button>
             <TabsNav
@@ -164,20 +164,20 @@ export default function HomePage({
                   items={subscriptions}
                   activeId={activeSubscription?.id ?? null}
                   onToggle={handleToggleSubscription}
-                  actionLabel="Siguiendo"
+                  actionLabel={t("home.subscriptionFilterLabel", {}, "Siguiendo")}
                   actionIcon="fa-solid fa-user-check"
                   onAction={handleOpenSubscriptionsPanel}
-                  emptyLabel="Aún no sigues a ningún medio."
+                  emptyLabel={t("home.noSubscriptionsLabel", {}, "Aún no sigues a ningún medio.")}
                 />
                 {activeSubscription ? (
                   <ContextNoticeBar
                     text={
                       <>
-                        Mostrando noticias de <strong>{activeSubscription.displayName}</strong>.
+                        {t("home.showingNewsFrom", {}, "Mostrando noticias de")} <strong>{activeSubscription.displayName}</strong>.
                       </>
                     }
-                    actionLabel="Quitar filtro"
-                    actionAriaLabel="Quitar filtro de noticias"
+                    actionLabel={t("home.removeFilterLabel", {}, "Quitar filtro")}
+                    actionAriaLabel={t("home.removeFilterAria", {}, "Quitar filtro de noticias")}
                     onAction={() => handleToggleSubscription(activeSubscription.id)}
                   />
                 ) : null}
@@ -186,11 +186,11 @@ export default function HomePage({
                   items={timelineNews}
                   isLoading={isLoadingNews}
                   error={newsError}
-                  loadingMessage="Cargando noticias..."
+                  loadingMessage={t("ui.loadingNews", {}, "Cargando noticias...")}
                   emptyMessage={
                     activeSubscription
-                      ? "No hay noticias recientes de esta suscripción."
-                      : "Aún no hay noticias disponibles."
+                      ? t("home.noRecentNews", {}, "No hay noticias recientes de esta suscripción.")
+                      : t("home.noNewsAvailable", {}, "Aún no hay noticias disponibles.")
                   }
                   onOpenDiscussion={handleOpenDiscussionShortcut}
                   onEditNews={handleEditNews}
