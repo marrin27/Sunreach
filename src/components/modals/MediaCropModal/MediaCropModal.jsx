@@ -366,7 +366,7 @@ export default function MediaCropModal({
             <IconButton
               className={styles.modalClose}
               icon="fa-solid fa-xmark"
-              label="Cerrar"
+              label={t("buttons.close", {}, "Cerrar")}
               onClick={handleRequestClose}
             />
           </header>

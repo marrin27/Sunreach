@@ -331,6 +331,13 @@ const fr = {
     communityNoteAria: "Note de la communauté",
     viewFullContribution: "Voir la contribution complète",
     contributions: "Contributions",
+    opinionTypes: {
+      poll: "Sondage",
+      debate: "Débat",
+      ama: "AMA",
+      opinion: "Opinion",
+    },
+    amaQuestionsCount: "{{count}} questions",
     detailSectionLabel: "Détail de la publication",
     opinions: {
       positions: {
@@ -407,6 +414,8 @@ const fr = {
     emptyHomeNews: "Aucune news dans vos forums pour le moment.",
     mainSectionLabel: "Forums",
     rulesCardLabel: "Règles du forum",
+    backToHome: "Retour à l’accueil des forums",
+    closeNotice: "Fermer l’avis",
     trendsTitle: "Tendances",
     featuredSourcesTitle: "Sources en vedette",
     errors: {
@@ -442,6 +451,9 @@ const fr = {
     add: "Ajouter",
     edit: "Modifier",
     confirm: "Confirmer",
+    saveChanges: "Enregistrer les modifications",
+    saving: "Enregistrement...",
+    closeEditor: "Fermer l’éditeur",
     create: "Créer",
     retry: "Réessayer",
     done: "Terminé",
@@ -542,9 +554,23 @@ const fr = {
     zoomLabel: "Zoom de l'image",
     discardChangesLabel: "Abandonner les modifications",
     settingsLabel: "Paramètres",
+    volumeControlLabel: "Contrôle du volume",
+    videoSettingsUnavailableLabel: "Paramètres vidéo (indisponibles)",
     errors: {
-      readImage: "Impossible de lire l'image",
+      readImage: "Impossible de lire l’image",
       readVideo: "Impossible de lire la vidéo",
+    },
+    validation: {
+      defaultFileName: "Le fichier",
+      imageLabel: "image",
+      videoLabel: "vidéo",
+      format: "{{name}} n’est pas un {{mediaLabel}} autorisé.",
+      sizeMin: "{{name}} est en dessous de la taille minimale.",
+      sizeMax: "{{name}} dépasse la taille maximale autorisée.",
+      ratio: "{{name}} ne respecte pas les ratios autorisés.",
+      resolutionMin: "{{name}} n’atteint pas la résolution minimale.",
+      durationMax: "{{name}} dépasse la durée maximale.",
+      default: "{{name}} ne respecte pas les exigences.",
     },
   },
   comments: {
