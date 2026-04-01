@@ -9,11 +9,12 @@ import useNewsComposerController from "./hooks/useNewsComposerController";
 import NewsComposerEntriesList from "./parts/NewsComposerEntriesList";
 import NewsComposerHeaderBar from "./parts/NewsComposerHeaderBar";
 import NewsComposerModalShell from "./parts/NewsComposerModalShell";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 
 export default function NewsComposerModal({
   isOpen,
-  title = NEWS_COMPOSER_MODAL_TITLE,
-  ariaLabel = NEWS_COMPOSER_MODAL_ARIA_LABEL,
+  title,
+  ariaLabel,
   onClose,
   onPublish,
   presetNews,
@@ -21,6 +22,10 @@ export default function NewsComposerModal({
   forumContext = null,
   availableForums = [],
 }) {
+  const { t } = useI18n();
+  const resolvedTitle = title ?? t(NEWS_COMPOSER_MODAL_TITLE, {}, "Crear noticia");
+  const resolvedAriaLabel =
+    ariaLabel ?? t(NEWS_COMPOSER_MODAL_ARIA_LABEL, {}, "Añadir noticia");
   const { state, derived, actions, refs } = useNewsComposerController({
     isOpen,
     onClose,
@@ -51,7 +56,7 @@ export default function NewsComposerModal({
         refs={refs}
         data={{ availableForums }}
       >
-        <NewsComposerModalShell ariaLabel={ariaLabel} title={title} onClose={handleClose}>
+        <NewsComposerModalShell ariaLabel={resolvedAriaLabel} title={resolvedTitle} onClose={handleClose}>
           <form className={composerClassNames.join(" ")} onSubmit={handleModalSubmit}>
             <div className={styles.composerBody}>
               <span className={styles.composerAvatar} aria-hidden="true">

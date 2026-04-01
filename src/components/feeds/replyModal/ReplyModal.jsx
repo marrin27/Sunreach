@@ -166,7 +166,7 @@ export default function ReplyModal({
                 {CURRENT_USER_AVATAR_URL ? (
                   <img
                     src={CURRENT_USER_AVATAR_URL}
-                    alt="Avatar del autor"
+                    alt={t("profile.avatarAlt", { name: t("nav.items.profile", {}, "perfil") }, "Avatar de {{name}}")}
                     className={styles.replyComposerAvatarImage}
                   />
                 ) : (
@@ -334,7 +334,9 @@ export default function ReplyModal({
                     onClose?.();
                   }}
                 >
-                  {isDiscussionMode ? "Aportar" : "Publicar"}
+                  {isDiscussionMode
+                    ? t("feed.contributeAction", {}, "Aportar")
+                    : t("composer.publish", {}, "Publicar")}
                 </button>
               </div>
             </div>

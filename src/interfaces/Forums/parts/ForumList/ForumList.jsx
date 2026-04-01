@@ -1,9 +1,11 @@
 import TagChip from "../../../../components/uiUtils/TagChip";
 import { formatNumber } from "../../../../shared/utils/numbers";
+import { useI18n } from "../../../../shared/contexts/I18nContext";
 
 import styles from "./ForumList.module.css";
 
 export default function ForumList({ forums, getCurrentRoleLabel, handleOpenForumDetail, handleOpenProfile, showRoleChip = false }) {
+  const { t } = useI18n();
   return (
     <ul className={styles.forumList}>
       {forums.map((forum) => {
@@ -34,7 +36,9 @@ export default function ForumList({ forums, getCurrentRoleLabel, handleOpenForum
                     {roleLabel ? <TagChip label={roleLabel} variant="static" /> : null}
                   </div>
                   <div className={styles.forumMembersRow}>
-                    <p className={styles.forumMeta}>{formatNumber(forum.memberCount)} miembros</p>
+                    <p className={styles.forumMeta}>
+                      {t("forums.memberCount", { count: formatNumber(forum.memberCount) }, "{{count}} miembros")}
+                    </p>
                     <div className={styles.memberAvatars} role="group">
                       {avatarMembers.map((member) => (
                         <button

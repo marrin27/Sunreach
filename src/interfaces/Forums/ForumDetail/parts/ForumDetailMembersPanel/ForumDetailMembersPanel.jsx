@@ -1,7 +1,9 @@
 import { SecondaryOptionsMenu } from "../../../../../components/menus/SecondaryOptionsMenu";
+import { useI18n } from "../../../../../shared/contexts/I18nContext";
 import styles from "./ForumDetailMembersPanel.module.css";
 
 export function ForumDetailMembersPanel({ forumId, sections, onOpenProfile, getMemberMenuItems }) {
+  const { t } = useI18n();
   return (
     <div className={styles.memberPanel}>
       {sections.map((section) => (
@@ -34,7 +36,11 @@ export function ForumDetailMembersPanel({ forumId, sections, onOpenProfile, getM
                   <div className={styles.memberRowActions}>
                     <SecondaryOptionsMenu
                       className={styles.memberOptionsWrap}
-                      buttonAriaLabel={`Opciones de ${member.profile?.displayName ?? member.handle}`}
+                      buttonAriaLabel={t(
+                        "forums.memberOptions",
+                        { name: member.profile?.displayName ?? member.handle },
+                        "Opciones de {{name}}"
+                      )}
                       items={getMemberMenuItems(member)}
                     />
                   </div>

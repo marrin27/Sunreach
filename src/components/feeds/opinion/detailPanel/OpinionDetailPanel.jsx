@@ -78,7 +78,7 @@ export default function OpinionDetailPanel({
     shouldShowPollResults,
     pollPercentages,
     pollInfoLabel,
-  } = useOpinionDetailState({ safeOpinion, basePositions, buildInitials });
+  } = useOpinionDetailState({ safeOpinion, basePositions, buildInitials, t });
 
   const amaQuestions = useMemo(() => {
     if (!isAma) {

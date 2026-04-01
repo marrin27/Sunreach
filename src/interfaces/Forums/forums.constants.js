@@ -1,21 +1,21 @@
 export const FOROS_MAIN_TABS = [
-  { id: "home", label: "Inicio" },
-  { id: "my-forums", label: "Mis foros" },
-  { id: "suggested", label: "Sugeridos" },
+  { id: "home", labelKey: "forums.mainTabs.home", fallbackLabel: "Inicio" },
+  { id: "my-forums", labelKey: "forums.mainTabs.myForums", fallbackLabel: "Mis foros" },
+  { id: "suggested", labelKey: "forums.mainTabs.suggested", fallbackLabel: "Sugeridos" },
 ];
 
 export const FOROS_TOPIC_FILTERS = [
-  { id: "para-ti", label: "Para ti", sourceTab: "para-ti" },
-  { id: "tecnologia", label: "Tecnología ", sourceTab: "tecnologia" },
-  { id: "economia", label: "Economía ", sourceTab: "economia" },
-  { id: "ciencia", label: "Ciencia", sourceTab: "ciencia" },
-  { id: "medioambiente", label: "Medioambiente", sourceTab: "medioambiente" },
-  { id: "movilidad", label: "Movilidad", sourceTab: "movilidad" },
-  { id: "arte", label: "Arte", sourceTab: "arte" },
-  { id: "politica", label: "Política", sourceTab: "politica" },
-  { id: "entretenimiento", label: "Entretenimiento", sourceTab: "entretenimiento" },
-  { id: "moda", label: "Moda", sourceTab: "moda" },
-  { id: "deportes", label: "Deportes", sourceTab: "deportes" },
+  { id: "para-ti", labelKey: "forums.topicFilters.forYou", fallbackLabel: "Para ti", sourceTab: "para-ti" },
+  { id: "tecnologia", labelKey: "forums.topicFilters.technology", fallbackLabel: "Tecnología", sourceTab: "tecnologia" },
+  { id: "economia", labelKey: "forums.topicFilters.economy", fallbackLabel: "Economía", sourceTab: "economia" },
+  { id: "ciencia", labelKey: "forums.topicFilters.science", fallbackLabel: "Ciencia", sourceTab: "ciencia" },
+  { id: "medioambiente", labelKey: "forums.topicFilters.environment", fallbackLabel: "Medioambiente", sourceTab: "medioambiente" },
+  { id: "movilidad", labelKey: "forums.topicFilters.mobility", fallbackLabel: "Movilidad", sourceTab: "movilidad" },
+  { id: "arte", labelKey: "forums.topicFilters.art", fallbackLabel: "Arte", sourceTab: "arte" },
+  { id: "politica", labelKey: "forums.topicFilters.politics", fallbackLabel: "Política", sourceTab: "politica" },
+  { id: "entretenimiento", labelKey: "forums.topicFilters.entertainment", fallbackLabel: "Entretenimiento", sourceTab: "entretenimiento" },
+  { id: "moda", labelKey: "forums.topicFilters.fashion", fallbackLabel: "Moda", sourceTab: "moda" },
+  { id: "deportes", labelKey: "forums.topicFilters.sports", fallbackLabel: "Deportes", sourceTab: "deportes" },
 ];
 
 export const FORUM_BANNER_ASPECTS = [{ id: "banner", label: "Banner" }];

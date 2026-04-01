@@ -49,6 +49,7 @@ export default function ForumsTopControls({
       <div className={styles.tablist} role="tablist" aria-label={t("forums.sections", {}, "Secciones de foros")}>
         {forosMainTabs.map((tab) => {
           const isActive = tab.id === activeTab;
+          const tabLabel = t(tab.labelKey, {}, tab.fallbackLabel ?? tab.label ?? tab.id);
           return (
             <button
               key={tab.id}
@@ -58,7 +59,7 @@ export default function ForumsTopControls({
               className={`${styles.tabButton} ${isActive ? styles.tabButtonActive : ""}`.trim()}
               onClick={() => handleSelectTab(tab.id)}
             >
-              {tab.label}
+              {tabLabel}
             </button>
           );
         })}
