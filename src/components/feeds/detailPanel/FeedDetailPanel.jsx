@@ -1,5 +1,4 @@
-import { useMemo, useRef } from "react";
-import styles from "./FeedDetailPanel.module.css";
+import { useMemo, useRef } from "react";import styles from "./FeedDetailPanel.module.css";
 import FeedItemCommentActionButton from "../comments/parts/FeedItemCommentActionButton";
 import FeedDetailHeader from "./parts/FeedDetailHeader";
 import FeedDetailMeta from "./parts/FeedDetailMeta";
@@ -21,6 +20,7 @@ import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
 import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
 import { getExploreParaTiTopTrends } from "../../../shared/repositories/exploreRepository";
 import AppThreeColumnScreen from "../../../shared/layout/AppThreeColumnScreen";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 
 export function FeedDetailPanel({
   className = "",
@@ -54,6 +54,7 @@ export function FeedDetailPanel({
   disableInlineMediaViewer = false,
   disableRouteShell = false
 }) {
+  const { t } = useI18n();
   const resolvedConfig = config ?? newsConfig;
   const resolvedNews = resolvedConfig.mapItemToNews?.(item) ?? item;
   const panelProps = resolvedConfig.getPanelProps?.({ item: resolvedNews, news: resolvedNews }) ?? {};
