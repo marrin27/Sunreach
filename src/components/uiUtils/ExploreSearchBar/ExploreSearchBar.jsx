@@ -76,8 +76,8 @@ export default function ExploreSearchBar({
 
           <input
             type="search"
-            placeholder="Buscar noticias"
-            aria-label="Buscar noticias"
+            placeholder={t("ui.search.placeholderNews", {}, "Buscar noticias")}
+            aria-label={t("ui.search.labelNews", {}, "Buscar noticias")}
             value={value}
             maxLength={maxLength}
             onChange={(event) => onValueChange?.(event.target.value)}

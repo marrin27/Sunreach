@@ -254,14 +254,24 @@ const en = {
       culture: "Culture",
       sports: "Sports",
     },
+    trendRelatedPostsLabel: "Posts linked to the trend",
+    mainFeedLabel: "Discovery",
+    trendsSectionLabel: "Featured topics",
+    newsTitle: "News",
+    featuredSourcesTitle: "Featured sources",
   },
   history: {
     tabs: {
       news: "News",
       live: "Live",
       people: "People",
-    },
-  },
+    },    categoryTabsLabel: "History categories",
+    mainSectionLabel: "Recent activity",
+    newsHistoryLabel: "Publications history",
+    followedProfilesLabel: "Recently followed profiles",
+    directsHistoryLabel: "Live broadcasts history",
+    followedTrendsTitle: "Trends you follow",
+    sourcesTitle: "Sources keeping you updated",  },
   notifications: {
     tabs: {
       all: "All",
@@ -270,6 +280,11 @@ const en = {
       mentions: "Mentions",
       forums: "Forums",
     },
+    categoryTabsLabel: "Notification categories",
+    listLabel: "Notifications list",
+    mainSectionLabel: "Notifications",
+    followedTrendsTitle: "Trends you follow",
+    sourcesTitle: "Sources keeping you updated",
   },
   feed: {
     actions: {
@@ -349,8 +364,14 @@ const en = {
     searchForums: "Search forums",
     sections: "Forum sections",
     suggestedTopics: "Suggested topics",
-    emptyHomeNews: "No news in your forums yet.",
-  },
+    emptyHomeNews: "No news in your forums yet.",    mainSectionLabel: "Forums",
+    rulesCardLabel: "Forum rules",
+    trendsTitle: "Trends",
+    featuredSourcesTitle: "Featured sources",
+    errors: {
+      notFound: "Forum not found.",
+      updateFailed: "Could not edit the forum.",
+    },  },
   time: {
     ago: {
       eightHours: "8 hours ago",
@@ -444,6 +465,68 @@ const en = {
     linkPlaceholder: "Paste the link here...",
     editTopicOptional: "Edit topic (optional)",
     addTopicOptional: "Add topic (optional)",
+    openLabel: "Open news composer",
+    selectCropLabel: "Select crop",
+    removeFileLabel: "Remove file",
+    removeLinkLabel: "Remove link",
+    addOptionLabel: "Add option",
+    attachMediaLabel: "Attach media",
+    addLinkLabel: "Add link",
+  },
+  login: {
+    emailPlaceholder: "you@email.com",
+    passwordPlaceholder: "********",
+    errors: {
+      emptyFields: "Complete email and password",
+      invalidCredentials: "Invalid credentials",
+    },
+  },
+  ui: {
+    search: {
+      placeholderNews: "Search news",
+      labelNews: "Search news",
+    },
+    url: {
+      placeholder: "https://",
+    },
+  },
+  media: {
+    openVideoLabel: "Open video",
+    viewerLabel: "Post media viewer",
+    openEnlargedLabel: "Open enlarged image",
+    resetCropLabel: "Reset crop",
+    zoomLabel: "Image zoom",
+    discardChangesLabel: "Discard adjustments",
+    settingsLabel: "Settings",
+    errors: {
+      readImage: "Could not read the image",
+      readVideo: "Could not read the video",
+    },
+  },
+  comments: {
+    replyPlaceholder: "Reply to this comment...",
+  },
+  following: {
+    followedProfiles: "Profiles you follow",
+    limitReached: "You have reached the maximum of {{limit}} profiles followed.",
+    avatarAlt: "{{name}} avatar",
+    hasNewPosts: "{{name}} has new posts",
+    disableAlerts: "Disable {{name}} alerts",
+    enableAlerts: "Enable {{name}} alerts",
+    unfollowAria: "Unfollow {{name}}",
+    followAria: "Follow {{name}}",
+    following: "Following",
+    follow: "Follow",
+    unfollow: "Unfollow",
+    relatedTrendsTitle: "Related trends",
+  },
+  home: {
+    feedSectionLabel: "Latest news",
+    neighborhoodTrendsTitle: "Neighborhood trends",
+    featuredSourcesTitle: "Featured sources",
+  },
+  notFound: {
+    description: "The URL you tried to open does not exist or is no longer available.",
   },
 };
 

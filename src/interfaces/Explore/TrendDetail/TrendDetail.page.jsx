@@ -7,6 +7,7 @@ import IconButton from "../../../components/uiUtils/IconButton";
 import { SidebarActionsProvider } from "../../../shared/contexts/SidebarActionsContext";
 import { NewsProfileProvider } from "../../../shared/contexts/NewsProfileContext";
 import AppThreeColumnScreen from "../../../shared/layout/AppThreeColumnScreen";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 import useTrendDetailController, { conversationTabs } from "./TrendDetail.logic";
 
 /**
@@ -24,6 +25,7 @@ export default function TrendDetailPage({
   initialScrollTop = 0,
   onRememberState,
 }) {
+  const { t } = useI18n();
   const {
     activeConversationTab,
     activityLabel,
@@ -100,7 +102,7 @@ export default function TrendDetailPage({
                       {trendNews.length > 0 ? (
                         <section
                           className={styles.detailNews}
-                          aria-label="Publicaciones vinculadas a la tendencia"
+                          aria-label={t("explore.trendRelatedPostsLabel", {}, "Publicaciones vinculadas a la tendencia")}
                         >
                           <header className={styles.newsHeader}>
                             <h2 className={styles.newsTitle}>Conversación</h2>
@@ -129,7 +131,7 @@ export default function TrendDetailPage({
   ) : (
     <NewsDetailPanel
       news={selectedNews}
-      title="Noticia"
+      title={t("explore.newsTitle", {}, "Noticia")}
       onBack={handleCloseNewsDetail}
       backButtonAriaLabel="Volver a la conversación de la tendencia"
       showReplyButton={!isInlineComposerVisible}
@@ -148,7 +150,7 @@ export default function TrendDetailPage({
 
   const asideContent = (
     <FeaturedSourcesPanel
-      title="Fuentes destacadas"
+      title={t("explore.featuredSourcesTitle", {}, "Fuentes destacadas")}
       titleId="trend-detail-featured-sources-title"
       items={featuredVoices}
       headerActionLabel="Ver todas las recomendaciones"

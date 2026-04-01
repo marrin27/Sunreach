@@ -525,7 +525,7 @@ export default function FeedVideoPlayer({
               type="button"
               className={styles.videoOverlayButton}
               onClick={handleExpand}
-              aria-label="Abrir video"
+              aria-label={t("media.openVideoLabel", {}, "Abrir video")}
             >
               {labelContent}
             </button>
@@ -629,7 +629,7 @@ export default function FeedVideoPlayer({
                 type="button"
                 className={styles.controlButton}
                 aria-label="Configuración del video (no disponible)"
-                title="Configuración"
+                title={t("media.settingsLabel", {}, "Configuración")}
               >
                 <i className={`fa-solid fa-gear ${styles.icon}`} aria-hidden="true"></i>
               </button>

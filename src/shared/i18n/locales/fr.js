@@ -155,6 +155,10 @@ const fr = {
     removeListTitle: "Retirer la liste \"{{name}}\"",
     removeListDescription: "Cette liste n'apparaîtra plus dans votre collection enregistrée. Continuer ?",
     deleteSelectedTitle: "Supprimer les listes sélectionnées",
+    addNewsMainSectionLabel: "Ajouter des actualités à une liste",
+    savedListsMainSectionLabel: "Listes enregistrées",
+    savePostLabel: "Enregistrer dans les listes",
+    sourcesThatFeedListsTitle: "Sources qui alimentent vos listes",
   },
   profile: {
     back: "Retour à la vue précédente",
@@ -228,6 +232,7 @@ const fr = {
     following: "Abonné",
     follow: "Suivre",
     unfollow: "Ne plus suivre",
+    relatedTrendsTitle: "Tendances associées",
   },
   secondaryMenu: {
     reportContent: "Signaler / reporter {{contentLabel}}",
@@ -254,6 +259,11 @@ const fr = {
       culture: "Culture",
       sports: "Sports",
     },
+    trendRelatedPostsLabel: "Publications liées à la tendance",
+    mainFeedLabel: "Découverte",
+    trendsSectionLabel: "Sujets en vedette",
+    newsTitle: "Actualités",
+    featuredSourcesTitle: "Sources en vedette",
   },
   history: {
     tabs: {
@@ -261,6 +271,13 @@ const fr = {
       live: "En direct",
       people: "Personnes",
     },
+    categoryTabsLabel: "Catégories de l'historique",
+    mainSectionLabel: "Activité récente",
+    newsHistoryLabel: "Historique des publications",
+    followedProfilesLabel: "Profils suivis récemment",
+    directsHistoryLabel: "Historique des directs",
+    followedTrendsTitle: "Tendances que vous suivez",
+    sourcesTitle: "Sources qui vous tiennent à jour",
   },
   notifications: {
     tabs: {
@@ -270,6 +287,11 @@ const fr = {
       mentions: "Mentions",
       forums: "Forums",
     },
+    categoryTabsLabel: "Catégories de notifications",
+    listLabel: "Liste des notifications",
+    mainSectionLabel: "Notifications",
+    followedTrendsTitle: "Tendances que vous suivez",
+    sourcesTitle: "Sources qui vous tiennent à jour",
   },
   feed: {
     actions: {
@@ -279,6 +301,21 @@ const fr = {
       dislike: "Je n'aime pas",
       views: "Vues",
     },
+    pollOptions: {
+      other: "Autre",
+    },
+    replyTypeComment: "Commentaire",
+    replyTypeContribution: "Contribution",
+    communityNoteLabel: "Les lecteurs ont ajouté un contexte",
+    replyModalLabel: "Répondre à la publication",
+    originalPostLabel: "Publication originale",
+    replyComposerLabel: "Compositeur de réponse",
+    editPostLabel: "Modifier l'actualité",
+    addContributionLabel: "Ajouter une contribution",
+    likeButtonLabel: "J'aime",
+    dislikeButtonLabel: "Je n'aime pas",
+    trendsTitle: "Tendances",
+    featuredSourcesTitle: "Sources en vedette",
     opinions: {
       positions: {
         favor: "Favorable",
@@ -325,6 +362,7 @@ const fr = {
     addResultsDefault: "Ajouter à la liste",
     showingResults: "Affichage des résultats pour \"{{query}}\"",
     suggestionsLabel: "Personnes correspondant à {{query}}",
+    featuredSourcesTitle: "Sources en vedette",
   },
   forum: {
     rules: "Règles",
@@ -351,6 +389,14 @@ const fr = {
     sections: "Sections du forum",
     suggestedTopics: "Thématiques suggérées",
     emptyHomeNews: "Aucune news dans vos forums pour le moment.",
+    mainSectionLabel: "Forums",
+    rulesCardLabel: "Règles du forum",
+    trendsTitle: "Tendances",
+    featuredSourcesTitle: "Sources en vedette",
+    errors: {
+      notFound: "Forum introuvable.",
+      updateFailed: "Impossible de modifier le forum.",
+    },
   },
   time: {
     ago: {
@@ -446,6 +492,54 @@ const fr = {
     linkPlaceholder: "Collez le lien ici...",
     editTopicOptional: "Modifier la thématique (optionnel)",
     addTopicOptional: "Ajouter une thématique (optionnel)",
+    openLabel: "Ouvrir le compositeur d'actualités",
+    selectCropLabel: "Sélectionner le recadrage",
+    removeFileLabel: "Supprimer le fichier",
+    removeLinkLabel: "Supprimer le lien",
+    addOptionLabel: "Ajouter une option",
+    attachMediaLabel: "Joindre un média",
+    addLinkLabel: "Ajouter un lien",
+  },
+  login: {
+    emailPlaceholder: "vous@email.com",
+    passwordPlaceholder: "********",
+    errors: {
+      emptyFields: "Complétez l'e-mail et le mot de passe",
+      invalidCredentials: "Identifiants invalides",
+    },
+  },
+  ui: {
+    search: {
+      placeholderNews: "Rechercher les actualités",
+      labelNews: "Rechercher les actualités",
+    },
+    url: {
+      placeholder: "https://",
+    },
+  },
+  media: {
+    openVideoLabel: "Ouvrir la vidéo",
+    viewerLabel: "Visionneur multimédia de la publication",
+    openEnlargedLabel: "Ouvrir l'image agrandie",
+    resetCropLabel: "Réinitialiser le recadrage",
+    zoomLabel: "Zoom de l'image",
+    discardChangesLabel: "Abandonner les modifications",
+    settingsLabel: "Paramètres",
+    errors: {
+      readImage: "Impossible de lire l'image",
+      readVideo: "Impossible de lire la vidéo",
+    },
+  },
+  comments: {
+    replyPlaceholder: "Répondre à ce commentaire...",
+  },
+  home: {
+    feedSectionLabel: "Actualités les plus récentes",
+    neighborhoodTrendsTitle: "Tendances du quartier",
+    featuredSourcesTitle: "Sources en vedette",
+  },
+  notFound: {
+    description: "L'URL que vous avez essayé d'ouvrir n'existe pas ou n'est plus disponible.",
   },
 };
 

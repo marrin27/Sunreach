@@ -60,7 +60,7 @@ export default function HistorialPage() {
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
           main={
-            <section className={styles.historyMain} aria-label="Actividad reciente">
+            <section className={styles.historyMain} aria-label={t("history.mainSectionLabel", {}, "Actividad reciente")}>
               <div className={styles.historyScrollArea} ref={scrollContainerRef}>
                 {selectedNews ? (
                   <NewsDetailPanel
@@ -85,7 +85,7 @@ export default function HistorialPage() {
                       {activeTab === "news" ? (
                         <section
                           id="history-panel-news"
-                          aria-label="Historial de publicaciones"
+                          aria-label={t("history.newsHistoryLabel", {}, "Historial de publicaciones")}
                           role="tabpanel"
                           tabIndex={0}
                         >
@@ -102,7 +102,7 @@ export default function HistorialPage() {
                       {activeTab === "personas" ? (
                         <section
                           id="history-panel-personas"
-                          aria-label="Perfiles seguidos recientemente"
+                          aria-label={t("history.followedProfilesLabel", {}, "Perfiles seguidos recientemente")}
                           role="tabpanel"
                           tabIndex={0}
                         >
@@ -116,7 +116,7 @@ export default function HistorialPage() {
                       {activeTab === "directo" ? (
                         <section
                           id="history-panel-directo"
-                          aria-label="Historial de directos"
+                          aria-label={t("history.directsHistoryLabel", {}, "Historial de directos")}
                           role="tabpanel"
                           tabIndex={0}
                         >
@@ -135,14 +135,14 @@ export default function HistorialPage() {
             <>
               <AsideSearch className={styles.asideSearch} onSubmit={handleAsideSearchSubmit} />
               <TrendPanel
-                title="Tendencias que sigues"
+                title={t("history.followedTrendsTitle", {}, "Tendencias que sigues")}
                 titleId="history-trends-title"
                 items={topExploreTrends}
                 onAction={() => handleNavigate("Explorar")}
               />
 
               <FeaturedSourcesPanel
-                title="Fuentes que te mantienen al día"
+                title={t("history.sourcesTitle", {}, "Fuentes que te mantienen al día")}
                 titleId="history-featured-sources"
                 items={HISTORY_SOURCES}
                 headerActionLabel="Gestionar listas"

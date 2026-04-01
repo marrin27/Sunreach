@@ -158,6 +158,10 @@ const es = {
     removeListDescription:
       "Esta lista dejará de aparecer en tu colección guardada. ¿Seguro que quieres continuar?",
     deleteSelectedTitle: "Eliminar listas seleccionadas",
+    addNewsMainSectionLabel: "Añadir noticias a una lista",
+    savedListsMainSectionLabel: "Listas guardadas",
+    savePostLabel: "Guardar en listas",
+    sourcesThatFeedListsTitle: "Fuentes que alimentan tus listas",
   },
   profile: {
     back: "Volver a la vista anterior",
@@ -219,19 +223,6 @@ const es = {
       lists: "Listas del perfil",
     },
   },
-  following: {
-    followedProfiles: "Perfiles que sigues",
-    limitReached: "Has alcanzado el máximo de {{limit}} perfiles seguidos.",
-    avatarAlt: "Avatar de {{name}}",
-    hasNewPosts: "{{name}} tiene publicaciones nuevas",
-    disableAlerts: "Desactivar avisos de {{name}}",
-    enableAlerts: "Activar avisos de {{name}}",
-    unfollowAria: "Dejar de seguir a {{name}}",
-    followAria: "Seguir a {{name}}",
-    following: "Siguiendo",
-    follow: "Seguir",
-    unfollow: "Dejar de seguir",
-  },
   secondaryMenu: {
     reportContent: "Denunciar / reportar {{contentLabel}}",
     reportForumViolation: "Avisar infracción de normas del foro",
@@ -257,6 +248,11 @@ const es = {
       culture: "Cultura",
       sports: "Deportes",
     },
+    trendRelatedPostsLabel: "Publicaciones vinculadas a la tendencia",
+    mainFeedLabel: "Descubrimiento",
+    trendsSectionLabel: "Temas destacados",
+    newsTitle: "Noticia",
+    featuredSourcesTitle: "Fuentes destacadas",
   },
   history: {
     tabs: {
@@ -264,6 +260,13 @@ const es = {
       live: "Directo",
       people: "Personas",
     },
+    categoryTabsLabel: "Categorías del historial",
+    mainSectionLabel: "Actividad reciente",
+    newsHistoryLabel: "Historial de publicaciones",
+    followedProfilesLabel: "Perfiles seguidos recientemente",
+    directsHistoryLabel: "Historial de directos",
+    followedTrendsTitle: "Tendencias que sigues",
+    sourcesTitle: "Fuentes que te mantienen al día",
   },
   notifications: {
     tabs: {
@@ -273,6 +276,11 @@ const es = {
       mentions: "Menciones",
       forums: "Foros",
     },
+    categoryTabsLabel: "Categorías de notificaciones",
+    listLabel: "Listado de notificaciones",
+    mainSectionLabel: "Notificaciones",
+    followedTrendsTitle: "Tendencias que sigues",
+    sourcesTitle: "Fuentes que te mantienen al día",
   },
   feed: {
     actions: {
@@ -315,6 +323,21 @@ const es = {
       alignSources: "Alinear las fuentes antes de publicar.",
       defineResponsibles: "Definir responsables por turno para validar incidencias.",
     },
+    pollOptions: {
+      other: "Otra",
+    },
+    replyTypeComment: "Comentario",
+    replyTypeContribution: "Aportación",
+    communityNoteLabel: "Los lectores añadieron contexto",
+    replyModalLabel: "Responder publicación",
+    originalPostLabel: "Publicación original",
+    replyComposerLabel: "Compositor de respuesta",
+    editPostLabel: "Editar noticia",
+    addContributionLabel: "Añadir aportacion",
+    likeButtonLabel: "Me gusta",
+    dislikeButtonLabel: "No me gusta",
+    trendsTitle: "Tendencias",
+    featuredSourcesTitle: "Fuentes destacadas",
   },
   search: {
     results: "Resultados",
@@ -353,6 +376,14 @@ const es = {
     sections: "Secciones de foros",
     suggestedTopics: "Temáticas sugeridas",
     emptyHomeNews: "Aún no hay noticias en tus foros.",
+    mainSectionLabel: "Foros",
+    rulesCardLabel: "Normas del foro",
+    trendsTitle: "Tendencias",
+    featuredSourcesTitle: "Fuentes destacadas",
+    errors: {
+      notFound: "No se encontró el foro.",
+      updateFailed: "No se pudo editar el foro.",
+    },
   },
   time: {
     ago: {
@@ -447,6 +478,68 @@ const es = {
     linkPlaceholder: "Pega aquí el enlace...",
     editTopicOptional: "Editar temática (opcional)",
     addTopicOptional: "Añadir temática (opcional)",
+    openLabel: "Abrir compositor de noticias",
+    selectCropLabel: "Seleccionar recorte",
+    removeFileLabel: "Quitar archivo",
+    removeLinkLabel: "Quitar enlace",
+    addOptionLabel: "Añadir opción",
+    attachMediaLabel: "Adjuntar multimedia",
+    addLinkLabel: "Añadir enlace",
+  },
+  login: {
+    emailPlaceholder: "tu@correo.com",
+    passwordPlaceholder: "********",
+    errors: {
+      emptyFields: "Completa email y contraseña",
+      invalidCredentials: "Credenciales incorrectas",
+    },
+  },
+  ui: {
+    search: {
+      placeholderNews: "Buscar noticias",
+      labelNews: "Buscar noticias",
+    },
+    url: {
+      placeholder: "https://",
+    },
+  },
+  media: {
+    openVideoLabel: "Abrir video",
+    viewerLabel: "Visor multimedia de la publicación",
+    openEnlargedLabel: "Abrir imagen ampliada",
+    resetCropLabel: "Restablecer recorte",
+    zoomLabel: "Zoom de la imagen",
+    discardChangesLabel: "Descartar ajustes",
+    settingsLabel: "Configuración",
+    errors: {
+      readImage: "No se pudo leer la imagen",
+      readVideo: "No se pudo leer el video",
+    },
+  },
+  comments: {
+    replyPlaceholder: "Responder a este comentario...",
+  },
+  following: {
+    followedProfiles: "Perfiles que sigues",
+    limitReached: "Has alcanzado el máximo de {{limit}} perfiles seguidos.",
+    avatarAlt: "Avatar de {{name}}",
+    hasNewPosts: "{{name}} tiene publicaciones nuevas",
+    disableAlerts: "Desactivar avisos de {{name}}",
+    enableAlerts: "Activar avisos de {{name}}",
+    unfollowAria: "Dejar de seguir a {{name}}",
+    followAria: "Seguir a {{name}}",
+    following: "Siguiendo",
+    follow: "Seguir",
+    unfollow: "Dejar de seguir",
+    relatedTrendsTitle: "Tendencias relacionadas",
+  },
+  home: {
+    feedSectionLabel: "Noticias más recientes",
+    neighborhoodTrendsTitle: "Tendencias del vecindario",
+    featuredSourcesTitle: "Fuentes destacadas",
+  },
+  notFound: {
+    description: "La URL que intentaste abrir no existe o ya no está disponible.",
   },
 };
 

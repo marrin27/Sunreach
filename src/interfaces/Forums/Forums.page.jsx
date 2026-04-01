@@ -10,13 +10,15 @@ import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsCont
 import { ForumsMainContent } from "./parts/ForumsMainContent";
 import { ForumEditorModal } from "./parts/ForumEditorModal";
 import { useForumsController } from "./logic";
+import { useI18n } from "../../shared/contexts/I18nContext";
 
 export default function ForosPage(props) {
+  const { t } = useI18n();
   const controller = useForumsController(props);
   const { refs, topExploreTrends, featuredSources, forosMainTabs, forosTopicFilters, navigation, filters, detailSelection, editorState } = controller;
 
   const mainContent = (
-    <section className={styles.forosFeed} aria-label="Foros">
+    <section className={styles.forosFeed} aria-label={t("forums.mainSectionLabel", {}, "Foros")}>
       <div className={shared.scrollArea}>
         <ForumsMainContent
           detailSelection={detailSelection}
@@ -34,7 +36,7 @@ export default function ForosPage(props) {
     <>
       <AsideSearch onSubmit={navigation.handleAsideSearchSubmit} />
       {detailSelection.activeForumRules.length ? (
-        <section className={styles.forumRulesCard} aria-label="Normas del foro">
+        <section className={styles.forumRulesCard} aria-label={t("forums.rulesCardLabel", {}, "Normas del foro")}>
           <div className={styles.forumRulesCardHeader}>
             <h2 className={styles.forumRulesCardTitle}>Normas</h2>
           </div>
@@ -45,9 +47,9 @@ export default function ForosPage(props) {
           </ol>
         </section>
       ) : null}
-      <TrendPanel title="Tendencias" items={topExploreTrends} />
+      <TrendPanel title={t("forums.trendsTitle", {}, "Tendencias")} items={topExploreTrends} />
       <FeaturedSourcesPanel
-        title="Fuentes destacadas"
+        title={t("forums.featuredSourcesTitle", {}, "Fuentes destacadas")}
         titleId="foros-featured-sources-title"
         items={featuredSources}
         headerActionLabel="Ver todas las recomendaciones"

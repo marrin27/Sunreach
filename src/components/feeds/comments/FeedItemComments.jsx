@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 import { useNewsProfileAction } from "../../../shared/contexts/NewsProfileContext";
 import { NewsThreadProvider, useNewsThread } from "../../../shared/contexts/NewsThreadContext";
 import ContextNoticeBar from "../../uiUtils/ContextNoticeBar";
@@ -43,6 +44,7 @@ function FeedItemCommentsContent({
   variant = "default",
 }) {
   const threadContext = useNewsThread();
+  const { t } = useI18n();
   const selectedCommentId = selectedCommentIdProp ?? threadContext?.selectedCommentId;
   const selectedComment = selectedCommentProp ?? threadContext?.selectedComment;
   const selectedReplies = selectedRepliesProp ?? threadContext?.selectedReplies;
@@ -327,7 +329,7 @@ function FeedItemCommentsContent({
                     {activeReplyTarget?.commentId === comment.id && !activeReplyTarget?.replyId ? (
                       <FeedItemCommentComposer
                         target={{ commentId: comment.id }}
-                        placeholder="Responder a este comentario..."
+                        placeholder={t("comments.replyPlaceholder", {}, "Responder a este comentario...")}
                         value={replyDrafts[comment.id] ?? ""}
                         onChange={handleReplyDraftChange}
                         onSubmit={handleReplyDraftSubmit}

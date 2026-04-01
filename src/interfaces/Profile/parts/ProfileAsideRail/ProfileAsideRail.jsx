@@ -2,6 +2,7 @@ import AsideSearch from "../../../../components/aside/AsideSearch";
 import FeaturedSourcesPanel from "../../../../components/aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../../../components/aside/TrendPanel";
 import styles from "./ProfileAsideRail.module.css";
+import { useI18n } from "../../../../shared/contexts/I18nContext";
 import {
   buildProfileAsideTrends,
   mapRelatedProfiles,
@@ -14,6 +15,7 @@ export default function ProfileAsideRail({
   onOpenProfile,
   onNavigate,
 }) {
+  const { t } = useI18n();
   const relatedProfiles = mapRelatedProfiles(profile);
   const trendItems = buildProfileAsideTrends();
 
@@ -27,7 +29,7 @@ export default function ProfileAsideRail({
         onAction={() => onNavigate?.("Explorar")}
       />
       <FeaturedSourcesPanel
-        title="Perfiles relacionados"
+        title={t("aside.relatedProfilesTitle", {}, "Perfiles relacionados")}
         titleId="profile-featured-sources-title"
         items={relatedProfiles}
         headerActionLabel="Ver todo"

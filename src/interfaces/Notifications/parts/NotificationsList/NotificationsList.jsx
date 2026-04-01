@@ -1,4 +1,5 @@
 import styles from "./NotificationsList.module.css";
+import { useI18n } from "../../../../shared/contexts/I18nContext";
 
 function NotificationItem({
   notification,
@@ -61,13 +62,14 @@ export default function NotificationsList({
   onOpenProfile,
   onNotificationKeyDown,
 }) {
+  const { t } = useI18n();
   return (
     <div className={styles.notificationsBody}>
       <section
         id={`notifications-panel-${activeTab}`}
         role="tabpanel"
         tabIndex={0}
-        aria-label="Listado de notificaciones"
+        aria-label={t("notifications.listLabel", {}, "Listado de notificaciones")}
       >
         {notifications.length > 0 ? (
           <ul className={styles.notificationsList}>

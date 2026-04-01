@@ -219,7 +219,7 @@ export default function ExplorePage({
   }
 
   const mainContent = (
-    <section className={sharedStyles.exploreFeed} aria-label="Descubrimiento">
+    <section className={sharedStyles.exploreFeed} aria-label={t("explore.mainFeedLabel", {}, "Descubrimiento")}>
       <div className={styles.scrollArea}>
         <div className={styles.stickyRegion}>
                   <ExploreSearchBar
@@ -267,7 +267,7 @@ export default function ExplorePage({
 
         <div className={styles.timeline}>
           <div className={styles.mainColumn}>
-            <section className={styles.trendSection} aria-label="Temas destacados">
+            <section className={styles.trendSection} aria-label={t("explore.trendsSectionLabel", {}, "Temas destacados")}>
               <ul className={styles.trendList}>
                           {decoratedTimelineEntries.map((trend) => {
                             const voiceProfiles = trend.voiceProfiles;
@@ -367,7 +367,7 @@ export default function ExplorePage({
 
   const asideContent = (
     <FeaturedSourcesPanel
-      title="Fuentes destacadas"
+      title={t("explore.featuredSourcesTitle", {}, "Fuentes destacadas")}
       titleId="explore-featured-sources-title"
       items={communityVoices.map((voice) => ({
         id: voice.id,

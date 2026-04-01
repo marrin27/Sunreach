@@ -113,7 +113,7 @@ export default function ReplyModal({
       className={styles.modalBackdrop}
       role="dialog"
       aria-modal="true"
-      aria-label="Responder publicación"
+      aria-label={t("feed.replyModalLabel", {}, "Responder publicación")}
       onClick={(event) => event.stopPropagation()}
     >
       <div className={styles.replyModalSurface} onClick={(event) => event.stopPropagation()}>
@@ -127,7 +127,7 @@ export default function ReplyModal({
           />
         </header>
         <div className={styles.replyModalBody}>
-          <article className={styles.replyPreview} aria-label="Publicación original">
+          <article className={styles.replyPreview} aria-label={t("feed.originalPostLabel", {}, "Publicación original")}>
             <button
               type="button"
               className={`${styles.replyPreviewAvatar} ${styles.replyPreviewAvatarButton}`.trim()}
@@ -158,7 +158,7 @@ export default function ReplyModal({
             </div>
           </article>
 
-          <section className={composerClassName} aria-label="Compositor de respuesta">
+          <section className={composerClassName} aria-label={t("feed.replyComposerLabel", {}, "Compositor de respuesta")}>
             <div className={styles.replyComposerBody}>
               <div className={styles.replyComposerAvatar} aria-hidden="true">
                 {CURRENT_USER_AVATAR_URL ? (
@@ -181,7 +181,7 @@ export default function ReplyModal({
                       aria-pressed={mode === "comentarios"}
                     >
                       <i className="fa-regular fa-comment-dots" aria-hidden="true"></i>
-                      <span>Comentario</span>
+                      <span>{t("feed.replyTypeComment", {}, "Comentario")}</span>
                     </button>
                     <button
                       type="button"
@@ -190,7 +190,7 @@ export default function ReplyModal({
                       aria-pressed={mode === "discursion"}
                     >
                       <i className="fa-solid fa-pen-nib" aria-hidden="true"></i>
-                      <span>Aportación</span>
+                      <span>{t("feed.replyTypeContribution", {}, "Aportación")}</span>
                     </button>
                   </div>
                 ) : null}
@@ -302,7 +302,7 @@ export default function ReplyModal({
                                   const sanitized = sanitizeStanceDraft(event.target.value);
                                   setStanceDraft(sanitized);
                                 }}
-                                placeholder="Otra"
+                                placeholder={t("feed.pollOptions.other", {}, "Otra")}
                                 maxLength={30}
                               />
                               {stanceDraft ? (

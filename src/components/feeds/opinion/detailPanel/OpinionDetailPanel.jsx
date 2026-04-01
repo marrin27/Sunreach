@@ -121,7 +121,7 @@ export default function OpinionDetailPanel({
         <label className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()}>
           <input className={styles.hiddenInput} type="file" accept="image/*,video/*" multiple />
           <i className="fa-regular fa-image" aria-hidden="true"></i>
-          <span className="sr-only">Adjuntar multimedia</span>
+          <span className="sr-only">{t("composer.attachMediaLabel", {}, "Adjuntar multimedia")}</span>
         </label>
         <button
           type="button"
@@ -129,7 +129,7 @@ export default function OpinionDetailPanel({
           aria-pressed={false}
         >
           <i className="fa-solid fa-link" aria-hidden="true"></i>
-          <span className="sr-only">Añadir enlace</span>
+          <span className="sr-only">{t("composer.addLinkLabel", {}, "Añadir enlace")}</span>
         </button>
         {stanceSelectOptions.length ? (
           <div className={styles.commentComposerStanceRow}>
@@ -159,7 +159,7 @@ export default function OpinionDetailPanel({
                     const sanitized = sanitizeStanceDraft(event.target.value);
                     setStanceDraft(sanitized);
                   }}
-                  placeholder="Otra"
+                  placeholder={t("feed.pollOptions.other", {}, "Otra")}
                   maxLength={30}
                 />
                 {stanceDraft ? (

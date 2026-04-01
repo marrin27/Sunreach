@@ -1,12 +1,14 @@
 import styles from "./NotificationsTabs.module.css";
+import { useI18n } from "../../../../shared/contexts/I18nContext";
 
 export default function NotificationsTabs({ tabs, activeTab, onTabChange }) {
+  const { t } = useI18n();
   return (
     <div className={styles.notificationsSticky}>
       <div
         className={styles.notificationsTablist}
         role="tablist"
-        aria-label="Categorías de notificaciones"
+        aria-label={t("notifications.categoryTabsLabel", {}, "Categorías de notificaciones")}
       >
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;

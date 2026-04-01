@@ -14,6 +14,7 @@ import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
 import { NewsProfileProvider } from "../../shared/contexts/NewsProfileContext";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
+import { useI18n } from "../../shared/contexts/I18nContext";
 import { HOME_FEED_TABS, normalizeHomeFeedTab } from "../../shared/navigation/homeFeedTabs";
 import {
   CURRENT_USER,
@@ -33,6 +34,7 @@ export default function HomePage({
   composerPresetNews = null,
   composerForumContext = null,
 } = {}) {
+  const { t } = useI18n();
   const viewStateScope = useViewStateScope();
   const resolvedInitialScrollTop =
     initialScrollTop ?? viewStateScope?.initialScrollTop ?? 0;
@@ -111,7 +113,7 @@ export default function HomePage({
   });
 
   const mainContent = (
-    <section className={styles.feed} aria-label="Noticias más recientes">
+    <section className={styles.feed} aria-label={t("home.feedSectionLabel", {}, "Noticias más recientes")}>
       {selectedFeedEntity ? (
         <NewsDetailPanel
           className={styles.feedDetail}
@@ -132,7 +134,7 @@ export default function HomePage({
               type="button"
               className={styles.composerLauncher}
               onClick={handleOpenModal}
-              aria-label="Abrir compositor de noticias"
+              aria-label={t("composer.openLabel", {}, "Abrir compositor de noticias")}
             >
               {CURRENT_USER?.avatarUrl ? (
                 <img
@@ -215,13 +217,13 @@ export default function HomePage({
     <>
       <AsideSearch className={styles.asideSearch} onSubmit={handleAsideSearchSubmit} />
       <TrendPanel
-        title="Tendencias del vecindario"
+        title={t("home.neighborhoodTrendsTitle", {}, "Tendencias del vecindario")}
         titleId="home-trends-title"
         items={topExploreTrends}
         onAction={handleOpenExplore}
       />
       <FeaturedSourcesPanel
-        title="Fuentes destacadas"
+        title={t("home.featuredSourcesTitle", {}, "Fuentes destacadas")}
         titleId="home-featured-sources-title"
         items={HOME_SOURCES}
         headerActionLabel="Ver todas"

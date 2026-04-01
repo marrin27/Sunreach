@@ -48,7 +48,7 @@ export default function NotificacionesPage() {
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
           main={
-            <section className={styles.notificationsMain} aria-label="Notificaciones">
+            <section className={styles.notificationsMain} aria-label={t("notifications.mainSectionLabel", {}, "Notificaciones")}>
               <div className={styles.notificationsScrollArea} ref={refs.scrollContainerRef}>
                 {selectedNews ? (
                   <NewsDetailPanel

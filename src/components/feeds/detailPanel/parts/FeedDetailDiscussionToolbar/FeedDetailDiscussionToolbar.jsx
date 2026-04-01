@@ -1,4 +1,5 @@
 import styles from "./FeedDetailDiscussionToolbar.module.css";
+import { useI18n } from "../../../../../shared/contexts/I18nContext";
 
 export default function FeedDetailDiscussionToolbar({
   discussionIntent,
@@ -15,6 +16,7 @@ export default function FeedDetailDiscussionToolbar({
   onLinkDraftChange,
   onConfirmLink,
 }) {
+  const { t } = useI18n();
   return (
     <div className={styles.discussionToolbar}>
       <div className={styles.discussionToolbarActions}>
@@ -69,10 +71,10 @@ export default function FeedDetailDiscussionToolbar({
         ) : null}
         {isAddingDiscussionLink ? (
           <div className={styles.discussionLinkInputRow}>
-            <input type="url" value={discussionLinkDraft} onChange={(event) => onLinkDraftChange(event.target.value)} placeholder="https://" />
+            <input type="url" value={discussionLinkDraft} onChange={(event) => onLinkDraftChange(event.target.value)} placeholder={t("ui.url.placeholder", {}, "https://")} />
             <div className={styles.discussionLinkActions}>
-              <button type="button" className={styles.discussionLinkCancel} onClick={onToggleLinkInput}>Cancelar</button>
-              <button type="button" className={styles.discussionLinkConfirm} onClick={onConfirmLink} disabled={!discussionLinkDraft.trim()}>Añadir</button>
+              <button type="button" className={styles.discussionLinkCancel} onClick={onToggleLinkInput}>{t("buttons.cancel", {}, "Cancelar")}</button>
+              <button type="button" className={styles.discussionLinkConfirm} onClick={onConfirmLink} disabled={!discussionLinkDraft.trim()}>{t("buttons.add", {}, "Añadir")}</button>
             </div>
           </div>
         ) : null}

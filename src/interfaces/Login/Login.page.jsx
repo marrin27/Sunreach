@@ -2,8 +2,10 @@ import { useState } from "react";
 import { loginWithEmail } from "./login.api";
 import styles from "./Login.module.css";
 import { highlights } from "./feature-data";
+import { useI18n } from "../../shared/contexts/I18nContext";
 
 export default function LoginPage({ onLogin } = {}) {
+  const { t } = useI18n();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -137,7 +139,7 @@ export default function LoginPage({ onLogin } = {}) {
                         className="form-control form-control-lg"
                         style={{ borderColor: "#d0d5dd" }}
                         type="email"
-                        placeholder="tu@correo.com"
+                        placeholder={t("login.emailPlaceholder", {}, "tu@correo.com")}
                         autoComplete="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
@@ -154,7 +156,7 @@ export default function LoginPage({ onLogin } = {}) {
                           className="form-control form-control-lg pe-5"
                           style={{ borderColor: "#d0d5dd" }}
                           type={showPassword ? "text" : "password"}
-                          placeholder="********"
+                          placeholder={t("login.passwordPlaceholder", {}, "********")}
                           autoComplete="current-password"
                           value={password}
                           onChange={(e) => setPassword(e.target.value)}

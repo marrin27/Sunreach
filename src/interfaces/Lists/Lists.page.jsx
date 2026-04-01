@@ -6,6 +6,7 @@ import ListDetail from "./ListDetail";
 import AddNewsToListView from "./AddNewsToList";
 import { NewsProfileProvider } from "../../shared/contexts/NewsProfileContext";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
+import { useI18n } from "../../shared/contexts/I18nContext";
 import { ListDetailProvider } from "./contexts/ListDetailContext";
 import { AddNewsToListProvider } from "./contexts/AddNewsToListContext";
 import ListsOverviewToolbar from "./parts/ListsOverviewToolbar/ListsOverviewToolbar";
@@ -15,6 +16,7 @@ import ListsModalHost from "./parts/ListsModalHost/ListsModalHost";
 import { useListsController } from "./logic";
 
 export default function ListasPage() {
+  const { t } = useI18n();
   const controller = useListsController();
 
   const addingNewsForList = controller.detailActions.addNewsState.addingNewsForList;
@@ -42,7 +44,7 @@ export default function ListasPage() {
           sidebar={<NavigationSidebar />}
           main={
             addingNewsForList ? (
-              <section className={styles.addNewsMain} aria-label="Añadir noticias a una lista">
+              <section className={styles.addNewsMain} aria-label={t("lists.addNewsMainSectionLabel", {}, "Añadir noticias a una lista")}>
                 {selectedAddNewsNews ? (
                   <NewsDetailPanel
                     news={selectedAddNewsNews}
@@ -63,7 +65,7 @@ export default function ListasPage() {
                 )}
               </section>
             ) : (
-              <section className={styles.listsMain} aria-label="Listas guardadas">
+              <section className={styles.listsMain} aria-label={t("lists.savedListsMainSectionLabel", {}, "Listas guardadas")}>
                 <div className={styles.listsColumn}>
                   <div className={scrollAreaClassName}>
                     {controller.derivedData.selectedNews ? (
