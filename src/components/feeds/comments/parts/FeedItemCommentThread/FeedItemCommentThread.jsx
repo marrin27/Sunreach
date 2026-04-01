@@ -1,4 +1,5 @@
 import FeedItemCommentComposer from "../FeedItemCommentComposer";
+import { useI18n } from "../../../../../shared/contexts/I18nContext";
 import { combineClassNames, resolveProfileForEntry } from "../../hooks/threadUtils";
 import threadStyles from "./FeedItemCommentThread.module.css";
 
@@ -20,6 +21,8 @@ export default function FeedItemCommentThread({
   onReplyDraftSubmit,
   mapCommentMediaItems,
 }) {
+  const { t } = useI18n();
+  
   return (
     <div ref={isActive ? activeThreadContainerRef : null} className={threadStyles.commentInlineThread}>
       <div ref={isActive ? threadSentinelRef : null} className={threadStyles.threadSentinel} aria-hidden="true" />
@@ -58,7 +61,7 @@ export default function FeedItemCommentThread({
                       {activeReplyTarget?.commentId === comment.id && activeReplyTarget?.replyId === reply.id ? (
                         <FeedItemCommentComposer
                           target={{ commentId: comment.id, replyId: reply.id }}
-                          placeholder={`Responder a ${reply.displayName}...`}
+                          placeholder={t('comments.replyToUserPlaceholder', { name: reply.displayName }, `Responder a ${reply.displayName}...`)}
                           value={replyDrafts[`${comment.id}-${reply.id}`] ?? ""}
                           onChange={onReplyDraftChange}
                           onSubmit={onReplyDraftSubmit}
@@ -72,7 +75,7 @@ export default function FeedItemCommentThread({
           })}
         </ul>
       ) : (
-        <p className={threadStyles.commentReplyEmpty}>No hay respuestas aún</p>
+        <p className={threadStyles.commentReplyEmpty}>{t('comments.noRepliesYet', {}, 'No hay respuestas aún')}</p>
       )}
     </div>
   );

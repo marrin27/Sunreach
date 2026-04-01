@@ -1,4 +1,5 @@
 import ContextNoticeBar from "../../../../uiUtils/ContextNoticeBar/ContextNoticeBar";
+import { useI18n } from "../../../../../shared/contexts/I18nContext";
 import styles from "./FeedDetailMeta.module.css";
 
 export default function FeedDetailMeta({
@@ -7,6 +8,8 @@ export default function FeedDetailMeta({
   threadNoticeBarRef,
   onDismiss,
 }) {
+  const { t } = useI18n();
+  
   if (!threadNotice || !isThreadNoticeDocked) {
     return null;
   }
@@ -26,11 +29,11 @@ export default function FeedDetailMeta({
           Viendo respuestas de <strong>{threadNotice.displayName ?? ""}</strong>.
         </>
       }
-      actionLabel="Cerrar hilo"
+      actionLabel={t('feed.closeThread', {}, 'Cerrar hilo')}
       actionAriaLabel={
         threadNotice.displayName
-          ? `Cerrar hilo de respuestas de ${threadNotice.displayName}`
-          : "Cerrar hilo de respuestas"
+          ? t('feed.closeThreadUser', { name: threadNotice.displayName }, `Cerrar hilo de respuestas de ${threadNotice.displayName}`)
+          : t('feed.closeThread', {}, 'Cerrar hilo')
       }
       onAction={onDismiss}
     />

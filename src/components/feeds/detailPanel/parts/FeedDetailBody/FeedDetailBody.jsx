@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import FeedItemComments from "../../../comments/FeedItemComments";
+import { useI18n } from "../../../../../shared/contexts/I18nContext";
 import styles from "./FeedDetailBody.module.css";
 
 export default function FeedDetailBody({
@@ -18,6 +19,7 @@ export default function FeedDetailBody({
   isDiscussionMode,
   conversationMode,
 }) {
+  const { t } = useI18n();
   const contributionsSectionRef = useRef(null);
 
   useEffect(() => {
@@ -47,8 +49,8 @@ export default function FeedDetailBody({
               <div className={styles.commentsEmpty}>
                 <p className={styles.commentsEmptyText}>
                   {isDiscussionMode
-                    ? "No hay aportaciones todavía."
-                    : "No hay comentarios todavía."}
+                    ? t('feed.noContributionsYet', {}, 'No hay aportaciones todavía.')
+                    : t('feed.noCommentsYet', {}, 'No hay comentarios todavía.')}
                 </p>
               </div>
             )}

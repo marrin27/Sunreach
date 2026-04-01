@@ -346,11 +346,11 @@ function FeedItemCommentsContent({
                         Viendo respuestas de <strong>{threadNotice?.displayName ?? ""}</strong>.
                       </>
                     }
-                    actionLabel="Cerrar hilo"
+                    actionLabel={t('feed.closeThread', {}, 'Cerrar hilo')}
                     actionAriaLabel={
                       threadNotice?.displayName
-                        ? `Cerrar hilo de respuestas de ${threadNotice.displayName}`
-                        : "Cerrar hilo de respuestas"
+                        ? t('feed.closeThreadUser', { name: threadNotice.displayName }, `Cerrar hilo de respuestas de ${threadNotice.displayName}`)
+                        : t('feed.closeThread', {}, 'Cerrar hilo')
                     }
                     onAction={(event) => {
                       event.stopPropagation();

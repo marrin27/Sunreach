@@ -235,7 +235,7 @@ export default function ExplorePage({
                     highlightedSuggestionIndex={highlightedSuggestionIndex}
                     onSuggestionClick={handleSuggestionClick}
                     maxLength={limitSearchMaxLength}
-                    filterAriaLabel="Abrir filtros de exploración"
+                    filterAriaLabel={t("aria.openExploreFilters", {}, "Abrir filtros de exploración")}
                     classNames={{
                       searchRow: sharedStyles.searchRow,
                       filterButton: sharedStyles.filterButton,
@@ -257,7 +257,7 @@ export default function ExplorePage({
                   />
 
                   <TabsNav
-                    ariaLabel="Secciones de exploración"
+                    ariaLabel={t("explore.sectionsAria", {}, "Secciones de exploración")}
                     variant="menu-line"
                     tabs={hydratedExploreTabs}
                     activeTab={activeTab}
@@ -276,7 +276,7 @@ export default function ExplorePage({
                             const voiceGroupProps = voiceProfiles.length
                               ? {
                                   role: "group",
-                                  "aria-label": `Perfiles que difunden ${trend.topic}: ${voiceNames.join(", ")}`,
+                                  "aria-label": t("explore.trendVoicesLabel", { topic: trend.topic, voices: voiceNames.join(", ") }, `Perfiles que difunden ${trend.topic}: ${voiceNames.join(", ")}`),
                                 }
                               : { "aria-hidden": true };
 
@@ -377,7 +377,7 @@ export default function ExplorePage({
         description: voice.bio,
         avatarColor: voice.accent,
       }))}
-      headerActionLabel="Ver todas las recomendaciones"
+      headerActionLabel={t("explore.viewAllRecommendations", {}, "Ver todas las recomendaciones")}
       onItemClick={(item) => {
         const resolvedProfile = getProfileByHandle(item.handle, item);
         handleProfileOpen(resolvedProfile ?? item);

@@ -2,6 +2,7 @@ import FeedItemActions from "../../../actions/FeedItemActionsBar";
 import { buildFeedItemActions } from "../../../actions/actionsFactory";
 import FeedVideoPlayer from "../../../media/FeedVideoPlayer";
 import FeedItemLinkPreviews from "../../../feedCard/parts/FeedItemLinkPreviews";
+import { useI18n } from "../../../../../shared/contexts/I18nContext";
 
 //feedCard/parts/FeedItemLinkPreviews";
 import FeedItemSecondaryMenu from "../../../feedCard/parts/FeedItemSecondaryMenu";
@@ -20,6 +21,8 @@ function FeedDetailMiniMediaGrid({
   mediaPlaybackState,
   onMediaPlaybackStateChange,
 }) {
+  const { t } = useI18n();
+  
   if (!mediaItems?.length) return null;
 
   if (mediaItems.length === 1) {
@@ -54,7 +57,7 @@ function FeedDetailMiniMediaGrid({
             type="button"
             className={`${styles.miniNewsMediaButton} ${styles.miniNewsMediaSingle}`.trim()}
             onClick={() => onMediaSelect?.(item)}
-            aria-label="Abrir imagen ampliada"
+            aria-label={t("media.openImageLabel", {}, "Abrir imagen ampliada")}
           >
             <img
               src={item.url}
@@ -102,7 +105,7 @@ function FeedDetailMiniMediaGrid({
                 type="button"
                 className={styles.miniNewsMediaButton}
                 onClick={() => onMediaSelect?.(item)}
-                aria-label="Abrir imagen ampliada"
+                aria-label={t("media.openImageLabel", {}, "Abrir imagen ampliada")}
               >
                 <img
                   src={item.url}

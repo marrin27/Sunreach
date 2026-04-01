@@ -1,6 +1,7 @@
 import { CURRENT_PROFILE_HANDLE } from "../../../../../shared/domain/profiles";
 import partStyles from "./FeedItemBody.module.css";
 import FeedItemActions from "../../../actions/FeedItemActionsBar";
+import { useI18n } from "../../../../../shared/contexts/I18nContext";
 import { buildFeedItemActions } from "../../../actions/actionsFactory";
 import FeedItemMediaGrid from "../FeedItemMediaGrid";
 import FeedItemLinkPreviews from "../FeedItemLinkPreviews";
@@ -26,6 +27,7 @@ export default function FeedItemBody({
   onOpenCommunityContribution,
   onEditNews,
 }) {
+  const { t } = useI18n();
   const reputationState = getReputationState(item);
   const normalizedAuthorHandle =
     (feedItem?.author?.handle ?? item?.createdBy?.handle ?? item?.handle ?? "")
@@ -43,7 +45,7 @@ export default function FeedItemBody({
         mediaItems={normalizedMediaItems}
         onMediaSelect={handleMediaClick}
         classes={styles.mediaClasses}
-        imageAriaLabel="Abrir imagen ampliada"
+        imageAriaLabel={t('media.openImageLabel', {}, 'Abrir imagen ampliada')}
         getItemKey={(mediaItem, index) => mediaItem.id ?? `${feedItem.id}-media-${index}`}
         renderVideo={(mediaItem, index) => {
           const mediaId = mediaItem.id ?? mediaItem.url;

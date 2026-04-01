@@ -574,7 +574,7 @@ export default function FeedVideoPlayer({
                   style={{
                     background: `linear-gradient(90deg, #2563eb 0%, #2563eb ${progress}%, #cbd5e1 ${progress}%, #cbd5e1 100%)`,
                   }}
-                  aria-label="Barra de progreso del video"
+                  aria-label={t('media.videoProgressBar', {}, 'Barra de progreso del video')}
                 />
                 <div className={styles.timeMarker}>
                   <span className={styles.timeValue}>{formatTime(currentTime)}</span>

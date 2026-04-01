@@ -75,7 +75,7 @@ export function buildOpinionAfterNews({
                   </span>
                   <p className={styles.amaQuestionText}>{question.comment.text}</p>
                   {isOpinionAuthor ? (
-                    <button type="button" className={styles.amaReplyButton} disabled aria-label="Responder pregunta">
+                    <button type="button" className={styles.amaReplyButton} disabled aria-label={t("common.replyToQuestion", {}, "Responder pregunta")}>
                       <i className="fa-solid fa-pen-to-square" aria-hidden="true" />
                     </button>
                   ) : null}

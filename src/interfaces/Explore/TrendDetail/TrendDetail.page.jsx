@@ -74,7 +74,7 @@ export default function TrendDetailPage({
                         <IconButton
                           className={styles.backButton}
                           icon="fa-solid fa-arrow-left"
-                          label="Volver a explorar"
+                          label={t("explore.backToExplore", {}, "Volver a explorar")}
                           onClick={handleBack}
                         />
                         <div className={styles.headerContent}>
@@ -95,7 +95,7 @@ export default function TrendDetailPage({
                         </div>
                       ) : (
                         <p className={styles.detailBodyFallback}>
-                          No hemos encontrado información sobre la tendencia seleccionada.
+                          {t("explore.trendNotFoundMessage", {}, "No hemos encontrado información sobre la tendencia seleccionada.")}
                         </p>
                       )}
 
@@ -105,7 +105,7 @@ export default function TrendDetailPage({
                           aria-label={t("explore.trendRelatedPostsLabel", {}, "Publicaciones vinculadas a la tendencia")}
                         >
                           <header className={styles.newsHeader}>
-                            <h2 className={styles.newsTitle}>Conversación</h2>
+                            <h2 className={styles.newsTitle}>{t("explore.conversationTitle", {}, "Conversación")}</h2>
                             <TabsNav
                               ariaLabel="Filtro de publicaciones de la tendencia"
                               className={styles.newsTabs}
@@ -133,7 +133,7 @@ export default function TrendDetailPage({
       news={selectedNews}
       title={t("explore.newsTitle", {}, "Noticia")}
       onBack={handleCloseNewsDetail}
-      backButtonAriaLabel="Volver a la conversación de la tendencia"
+      backButtonAriaLabel={t("explore.backToTrendConversation", {}, "Volver a la conversación de la tendencia")}
       showReplyButton={!isInlineComposerVisible}
       onReply={handleFocusInlineComposer}
       onEditNews={handleEditNews}

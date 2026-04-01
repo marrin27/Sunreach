@@ -118,7 +118,7 @@ export default function HomePage({
         <NewsDetailPanel
           className={styles.feedDetail}
           news={selectedFeedEntity}
-          backButtonAriaLabel="Volver al inicio"
+          backButtonAriaLabel={t("aria.backToHome", {}, "Volver al inicio")}
           onBack={handleCloseNewsDetail}
           onCreateComment={createNewsComment}
           onNewsUpdate={handleDetailNewsUpdate}
@@ -156,7 +156,7 @@ export default function HomePage({
               variant="menu-panel"
               activeTab={activeFeedTab}
               onTabChange={handleSelectFeedTab}
-              ariaLabel="Tipo de feed en inicio"
+              ariaLabel={t("home.feedTabsAria", {}, "Tipo de feed en inicio")}
             />
             {activeFeedTab === "following" ? (
               <>
@@ -226,7 +226,7 @@ export default function HomePage({
         title={t("home.featuredSourcesTitle", {}, "Fuentes destacadas")}
         titleId="home-featured-sources-title"
         items={HOME_SOURCES}
-        headerActionLabel="Ver todas"
+        headerActionLabel={t("home.viewAllSources", {}, "Ver todas")}
         onHeaderAction={handleOpenSubscriptionsPanel}
         onItemClick={handleOpenFeaturedSourceProfile}
       />

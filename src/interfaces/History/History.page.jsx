@@ -67,7 +67,7 @@ export default function HistorialPage() {
                     className={styles.historyDetailPanel}
                     news={selectedNews}
                     onBack={handleCloseNewsDetail}
-                    backButtonAriaLabel="Volver al historial"
+                    backButtonAriaLabel={t("aria.backToHistory", {}, "Volver al historial")}
                     onEditNews={handleEditNews}
                     visibilityRootRef={contentRegionRef}
                     initialConversationMode={detailConversationMode}
@@ -145,7 +145,7 @@ export default function HistorialPage() {
                 title={t("history.sourcesTitle", {}, "Fuentes que te mantienen al día")}
                 titleId="history-featured-sources"
                 items={HISTORY_SOURCES}
-                headerActionLabel="Gestionar listas"
+                headerActionLabel={t("history.manageLists", {}, "Gestionar listas")}
                 headerActionIcon="fa-solid fa-list-check"
                 onHeaderAction={() => handleNavigate("Listas")}
                 onItemClick={handleOpenProfile}

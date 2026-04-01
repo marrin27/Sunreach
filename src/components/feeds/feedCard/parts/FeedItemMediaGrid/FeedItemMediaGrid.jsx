@@ -1,11 +1,16 @@
+import { useI18n } from "../../../../../shared/contexts/I18nContext";
+
 export default function FeedItemMediaGrid({
   mediaItems = [],
   onMediaSelect,
   classes,
   renderVideo,
-  imageAriaLabel = "Abrir imagen ampliada",
+  imageAriaLabel,
   getItemKey,
 }) {
+  const { t } = useI18n();
+  const finalImageAriaLabel = imageAriaLabel ?? t("media.openImageLabel", {}, "Abrir imagen ampliada");
+  
   const visibleItems = mediaItems.slice(0, 4);
 
   if (!visibleItems.length) return null;
@@ -38,7 +43,7 @@ export default function FeedItemMediaGrid({
             type="button"
             className={classes?.singleMedia ?? ""}
             onClick={(event) => onMediaSelect?.(event, 0)}
-            aria-label={imageAriaLabel}
+            aria-label={finalImageAriaLabel}
           >
             <img
               src={singleItem.url}
@@ -64,7 +69,7 @@ export default function FeedItemMediaGrid({
                   type="button"
                   className={classes?.mediaGridButton ?? ""}
                   onClick={(event) => onMediaSelect?.(event, index)}
-                  aria-label={imageAriaLabel}
+                  aria-label={finalImageAriaLabel}
                 >
                   <img
                     src={item.url}

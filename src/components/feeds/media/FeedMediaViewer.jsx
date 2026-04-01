@@ -147,7 +147,7 @@ export function FeedMediaViewer({
     if (!currentItem) {
       return (
         <div className={styles.mediaEmpty}>
-          <p>No hay contenido gráfico disponible.</p>
+          <p>{t('media.noGraphicContent', {}, 'No hay contenido gráfico disponible.')}</p>
         </div>
       );
     }
@@ -287,7 +287,7 @@ export function FeedMediaViewer({
       className={styles.overlay}
       role="dialog"
       aria-modal="true"
-      aria-label="Visor multimedia de la publicación"
+      aria-label={t('media.mediaViewerLabel', {}, 'Visor multimedia de la publicación')}
       onKeyDown={handleKeyDown}
       onClick={handleOverlayClick}
       tabIndex={-1}
@@ -334,7 +334,7 @@ export function FeedMediaViewer({
               type="button"
               className={`${styles.navButton} ${styles.navButtonPrev}`}
               onClick={onPrevious}
-              aria-label="Contenido anterior"
+              aria-label={t('media.previousContent', {}, 'Contenido anterior')}
             >
               <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
             </button>
@@ -344,7 +344,7 @@ export function FeedMediaViewer({
                 resolvedShowComments ? styles.navButtonShifted : ""
               }`}
               onClick={onNext}
-              aria-label="Contenido siguiente"
+              aria-label={t('media.nextContent', {}, 'Contenido siguiente')}
             >
               <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </button>
