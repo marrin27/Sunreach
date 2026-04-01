@@ -1,4 +1,5 @@
 import { getReputationState } from "../../../shared/utils/reputation";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 import styles from "./FeedCommunityNote.module.css";
 
 function resolveLinkLabel(link, fallbackIndex) {
@@ -87,6 +88,7 @@ export default function FeedCommunityNote({
   onOpenContribution,
   reputationState: reputationStateProp = null,
 }) {
+  const { t } = useI18n();
   const reputationState = reputationStateProp ?? getReputationState(news);
   const hasNegativeReputation = reputationState?.status === "dudosa" || reputationState?.status === "falsa";
   const communityContributions = Array.isArray(news?.comments)
@@ -117,10 +119,10 @@ export default function FeedCommunityNote({
       : [];
 
   return (
-    <section className={styles.communityNote} aria-label="Nota de la comunidad">
+    <section className={styles.communityNote} aria-label={t("feed.communityNoteAria", {}, "Nota de la comunidad")}>
       <header className={styles.communityNoteHeader}>
         <i className="fa-solid fa-circle-info" aria-hidden="true"></i>
-        <span>Los lectores añadieron contexto</span>
+        <span>{t("feed.communityNoteLabel", {}, "Los lectores añadieron contexto")}</span>
       </header>
       <p className={styles.communityNoteText}>{highlightedContribution.text}</p>
 
@@ -133,7 +135,7 @@ export default function FeedCommunityNote({
             onOpenContribution(highlightedContribution);
           }}
         >
-          Ver aportación completa
+          {t("feed.viewFullContribution", {}, "Ver aportación completa")}
         </button>
       ) : null}
 

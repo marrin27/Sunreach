@@ -9,11 +9,6 @@ import { useI18n } from "../../../shared/contexts/I18nContext";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL = "";
-const DISCUSSION_INTENT_OPTIONS = [
-  { id: "aclarar", label: "Aclarar", icon: "fa-regular fa-lightbulb" },
-  { id: "refutar", label: "Refutar", icon: "fa-regular fa-shield-halved" },
-];
-
 export default function ReplyModal({
   isOpen,
   onClose,
@@ -40,6 +35,13 @@ export default function ReplyModal({
   const contextOpenProfile = useNewsProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
   const textareaRef = useRef(null);
+  const discussionIntentOptions = useMemo(
+    () => [
+      { id: "aclarar", label: t("feed.discussionIntentClarify", {}, "Aclarar"), icon: "fa-regular fa-lightbulb" },
+      { id: "refutar", label: t("feed.discussionIntentRefute", {}, "Refutar"), icon: "fa-regular fa-shield-halved" },
+    ],
+    [t]
+  );
   const otherStanceOption = useMemo(() => ({ id: "__stance-other__", label: t("common.other", {}, "Otra") }), [t]);
   const stanceSelectOptions = useMemo(
     () => (stanceOptions.length ? [...stanceOptions, otherStanceOption] : []),
@@ -200,8 +202,8 @@ export default function ReplyModal({
                     className={styles.replyComposerTextarea}
                     placeholder={
                       isDiscussionMode
-                        ? "Escribe una aportación pública"
-                        : "Escribe un comentario público…"
+                        ? t("feed.discussionContributionPlaceholder", {}, "Escribe una aportación pública")
+                        : t("feed.publicCommentPlaceholder", {}, "Escribe un comentario público…")
                     }
                     value={text}
                     onChange={(event) => {
@@ -223,7 +225,7 @@ export default function ReplyModal({
                       <label className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}>
                         <input className={styles.hiddenInput} type="file" accept="image/*,video/*" multiple />
                         <i className="fa-regular fa-image" aria-hidden="true"></i>
-                        <span className="sr-only">Adjuntar multimedia</span>
+                        <span className="sr-only">{t("composer.attachMediaLabel", {}, "Adjuntar multimedia")}</span>
                       </label>
                       <button
                         type="button"
@@ -232,10 +234,10 @@ export default function ReplyModal({
                         onClick={() => setIsAddingLink((prev) => !prev)}
                       >
                         <i className="fa-solid fa-link" aria-hidden="true"></i>
-                        <span className="sr-only">Añadir enlace</span>
+                        <span className="sr-only">{t("composer.addLinkLabel", {}, "Añadir enlace")}</span>
                       </button>
                       <div className={styles.discussionToggleGroup}>
-                        {DISCUSSION_INTENT_OPTIONS.map((option) => {
+                        {discussionIntentOptions.map((option) => {
                           const isActive = option.id === discussionIntent;
                           return (
                             <button
@@ -265,20 +267,20 @@ export default function ReplyModal({
                           multiple
                         />
                         <i className="fa-regular fa-image" aria-hidden="true"></i>
-                        <span className="sr-only">Adjuntar multimedia</span>
+                        <span className="sr-only">{t("composer.attachMediaLabel", {}, "Adjuntar multimedia")}</span>
                       </label>
                       <button
                         type="button"
                         className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()}
                       >
                         <i className="fa-solid fa-link" aria-hidden="true"></i>
-                        <span className="sr-only">Añadir enlace</span>
+                        <span className="sr-only">{t("composer.addLinkLabel", {}, "Añadir enlace")}</span>
                       </button>
                       {hasStanceOptions ? (
                         <div className={styles.replyComposerStanceRow}>
                           <select
                             className={styles.replyComposerStanceSelect}
-                            aria-label="Seleccionar newsura"
+                            aria-label={t("feed.selectStanceLabel", {}, "Seleccionar postura")}
                             value={
                               isOtherStanceSelected
                                 ? otherStanceOption.id
@@ -310,7 +312,7 @@ export default function ReplyModal({
                                   type="button"
                                   className={styles.replyComposerStanceOtherClear}
                                   onClick={() => setStanceDraft("")}
-                                  aria-label="Borrar newsura"
+                                  aria-label={t("feed.clearStanceLabel", {}, "Borrar postura")}
                                 >
                                   <i className="fa-solid fa-xmark" aria-hidden="true"></i>
                                 </button>

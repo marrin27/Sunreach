@@ -306,7 +306,7 @@ export default function SearchResultsView() {
 
   const asideContent = (
     <FeaturedSourcesPanel
-      title="Fuentes destacadas"
+      title={t("explore.featuredSourcesTitle", {}, "Fuentes destacadas")}
       titleId="explore-search-featured-sources-title"
       items={communityVoices.map((voice) => ({
         id: voice.id,
@@ -316,7 +316,7 @@ export default function SearchResultsView() {
         description: voice.bio,
         avatarColor: voice.accent,
       }))}
-      headerActionLabel="Ver todas las recomendaciones"
+      headerActionLabel={t("common.viewAllRecommendations", {}, "Ver todas las recomendaciones")}
       onItemClick={(item) => {
         const resolvedProfile = getProfileByHandle(item.handle, item);
         handleProfileOpen(resolvedProfile ?? item);

@@ -230,8 +230,8 @@ function FeedItemCommentsContent({
 
   if (!normalizedComments.length) {
     return (
-      <section className={listSectionClassName} aria-label="Comentarios">
-        <p className={styles.commentEmpty}>No hay comentarios aún</p>
+      <section className={listSectionClassName} aria-label={t("comments.sectionLabel", {}, "Comentarios")}>
+        <p className={styles.commentEmpty}>{t("comments.empty", {}, "No hay comentarios aún")}</p>
       </section>
     );
   }
@@ -258,7 +258,7 @@ function FeedItemCommentsContent({
   );
 
   return (
-    <section className={listSectionClassName} aria-label="Comentarios">
+    <section className={listSectionClassName} aria-label={t("comments.sectionLabel", {}, "Comentarios")}>
       <div className={styles.commentListWrapper}>
         <ul className={styles.commentList}>
           {normalizedComments.map((comment) => {

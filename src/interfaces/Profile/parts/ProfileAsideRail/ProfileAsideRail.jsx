@@ -23,7 +23,7 @@ export default function ProfileAsideRail({
     <>
       <AsideSearch className={layoutStyles?.layoutAsideSearch} onSubmit={onSearchSubmit} />
       <TrendPanel
-        title="Tendencias"
+        title={t("feed.trendsTitle", {}, "Tendencias")}
         titleId="profile-trends-title"
         items={trendItems}
         onAction={() => onNavigate?.("Explorar")}
@@ -32,7 +32,7 @@ export default function ProfileAsideRail({
         title={t("aside.relatedProfilesTitle", {}, "Perfiles relacionados")}
         titleId="profile-featured-sources-title"
         items={relatedProfiles}
-        headerActionLabel="Ver todo"
+        headerActionLabel={t("common.viewAll", {}, "Ver todo")}
         headerActionIcon="fa-solid fa-user-group"
         onHeaderAction={() => onNavigate?.("Siguiendo")}
         onItemClick={(recommended) => onOpenProfile?.(recommended)}

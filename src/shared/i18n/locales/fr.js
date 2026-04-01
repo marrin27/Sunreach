@@ -94,6 +94,9 @@ const fr = {
     conversation: "Conversation",
     backToResults: "Retour aux résultats",
     backToConversation: "Retour à la conversation de la tendance",
+    attachment: "Pièce jointe",
+    viewAll: "Voir tout",
+    viewAllRecommendations: "Voir toutes les recommandations",
   },
   tabs: {
     following: "Abonnements",
@@ -159,6 +162,9 @@ const fr = {
     savedListsMainSectionLabel: "Listes enregistrées",
     savePostLabel: "Enregistrer dans les listes",
     sourcesThatFeedListsTitle: "Sources qui alimentent vos listes",
+    yourLists: "Vos listes",
+    createNewListLabel: "Créer une nouvelle liste",
+    goToReadLater: "Aller à 'Voir plus tard'",
   },
   profile: {
     back: "Retour à la vue précédente",
@@ -316,6 +322,16 @@ const fr = {
     dislikeButtonLabel: "Je n'aime pas",
     trendsTitle: "Tendances",
     featuredSourcesTitle: "Sources en vedette",
+    discussionIntentClarify: "Clarifier",
+    discussionIntentRefute: "Réfuter",
+    discussionContributionPlaceholder: "Écrire une contribution publique",
+    publicCommentPlaceholder: "Écrire un commentaire public…",
+    selectStanceLabel: "Sélectionner une position",
+    clearStanceLabel: "Effacer la position",
+    communityNoteAria: "Note de la communauté",
+    viewFullContribution: "Voir la contribution complète",
+    contributions: "Contributions",
+    detailSectionLabel: "Détail de la publication",
     opinions: {
       positions: {
         favor: "Favorable",
@@ -426,6 +442,7 @@ const fr = {
     add: "Ajouter",
     edit: "Modifier",
     confirm: "Confirmer",
+    create: "Créer",
     retry: "Réessayer",
     done: "Terminé",
   },
@@ -532,6 +549,10 @@ const fr = {
   },
   comments: {
     replyPlaceholder: "Répondre à ce commentaire...",
+    replyToUser: "Répondre à {{name}}",
+    sectionLabel: "Commentaires",
+    empty: "Aucun commentaire pour le moment",
+    sortLabel: "Trier les commentaires",
   },
   home: {
     feedSectionLabel: "Actualités les plus récentes",

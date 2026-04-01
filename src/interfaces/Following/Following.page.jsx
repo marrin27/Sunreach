@@ -6,8 +6,10 @@ import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsCont
 import FollowingProfilesSection from "./parts/FollowingProfilesSection/FollowingProfilesSection";
 import FollowingAside from "./parts/FollowingAside/FollowingAside";
 import { useFollowingController } from "./logic";
+import { useI18n } from "../../shared/contexts/I18nContext";
 
 export default function SiguiendoPage() {
+  const { t } = useI18n();
   const controller = useFollowingController();
   const { refs, profiles, followingLimit, canFollowMore, topExploreTrends, navigation, detailActions } =
     controller;
@@ -65,10 +67,10 @@ export default function SiguiendoPage() {
         />
         <ConfirmationDialog
           isOpen={detailActions.isUnfollowConfirmOpen}
-          title={`Dejar de seguir a ${detailActions.pendingUnfollowProfile?.displayName ?? ""}`}
-          description="Esta acción detendrá los avisos y la actividad destacada de este perfil en tu inicio. Podrás volver a seguirlo en cualquier momento desde su ficha."
-          confirmLabel="Dejar de seguir"
-          cancelLabel="Cancelar"
+          title={t("profile.unfollowTitle", { name: detailActions.pendingUnfollowProfile?.displayName ?? "" }, "Dejar de seguir a {{name}}")}
+          description={t("profile.unfollowDescription", {}, "Esta acción detendrá los avisos y la actividad destacada de este perfil en tu inicio. Podrás volver a seguirlo en cualquier momento desde su ficha.")}
+          confirmLabel={t("profile.unfollow", {}, "Dejar de seguir")}
+          cancelLabel={t("buttons.cancel", {}, "Cancelar")}
           onCancel={detailActions.cancelUnfollowConfirm}
           onConfirm={detailActions.confirmUnfollow}
         />

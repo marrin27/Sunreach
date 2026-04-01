@@ -36,11 +36,11 @@ export default function FeedDetailDiscussionToolbar({
         <label className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()}>
           <input type="file" accept="image/*,video/*" multiple hidden onChange={onFileSelect} />
           <i className="fa-regular fa-image" aria-hidden="true"></i>
-          <span className={styles.discussionSwitchLabelSrOnly}>Adjuntar multimedia</span>
+          <span className={styles.discussionSwitchLabelSrOnly}>{t("composer.attachMediaLabel", {}, "Adjuntar multimedia")}</span>
         </label>
         <button type="button" className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()} onClick={onToggleLinkInput}>
           <i className="fa-solid fa-link" aria-hidden="true"></i>
-          <span className={styles.discussionSwitchLabelSrOnly}>Añadir enlace</span>
+          <span className={styles.discussionSwitchLabelSrOnly}>{t("composer.addLinkLabel", {}, "Añadir enlace")}</span>
         </button>
       </div>
       <div className={styles.discussionFields}>
@@ -48,7 +48,7 @@ export default function FeedDetailDiscussionToolbar({
           <div className={styles.discussionMediaGrid}>
             {(discussionAttachments.media ?? []).map((media) => (
               <div key={media.id} className={styles.discussionMediaItem}>
-                <img src={media.url} alt={media.name ?? "Adjunto"} className={styles.discussionMedia} />
+                <img src={media.url} alt={media.name ?? t("common.attachment", {}, "Adjunto")} className={styles.discussionMedia} />
                 <button type="button" className={styles.discussionRemoveAttachment} onClick={() => onRemoveMedia(media.id)}>
                   <i className="fa-solid fa-xmark" aria-hidden="true"></i>
                 </button>
@@ -78,7 +78,7 @@ export default function FeedDetailDiscussionToolbar({
             </div>
           </div>
         ) : null}
-        {discussionError ? <p className={styles.discussionError}>Añade al menos una evidencia multimedia o enlace.</p> : null}
+        {discussionError ? <p className={styles.discussionError}>{t("composer.attachmentsRequired", {}, "Añade al menos una evidencia multimedia o enlace.")}</p> : null}
       </div>
     </div>
   );

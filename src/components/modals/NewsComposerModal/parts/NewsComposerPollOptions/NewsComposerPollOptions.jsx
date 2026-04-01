@@ -90,7 +90,7 @@ export default function NewsComposerPollOptions(props) {
           disabled={isPollOptionLimitReached}
         >
           <i className="fa-solid fa-plus" aria-hidden="true"></i>
-          <span>Añadir opción</span>
+          <span>{t("composer.addOptionLabel", {}, "Añadir opción")}</span>
         </button>
       </div>
     </div>
