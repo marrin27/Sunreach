@@ -97,7 +97,7 @@ export default function OpinionDetailPanel({
     return null;
   }
 
-  const otherStanceOption = { id: "__stance-other__", label: "Otra" };
+  const otherStanceOption = { id: "__stance-other__", label: t("feed.pollOptions.other", {}, "Otra") };
   const stanceSelectOptions = displayedPositions.length
     ? [...displayedPositions, otherStanceOption]
     : [];
@@ -135,7 +135,7 @@ export default function OpinionDetailPanel({
           <div className={styles.commentComposerStanceRow}>
             <select
               className={styles.commentComposerStanceSelect}
-              aria-label="Seleccionar newsura"
+              aria-label={t("feed.selectStanceLabel", {}, "Seleccionar postura")}
               value={
                 isOtherStanceSelected
                   ? otherStanceOption.id
@@ -167,7 +167,7 @@ export default function OpinionDetailPanel({
                     type="button"
                     className={styles.commentComposerStanceOtherClear}
                     onClick={() => setStanceDraft("")}
-                    aria-label="Borrar newsura"
+                    aria-label={t("feed.clearStanceLabel", {}, "Borrar postura")}
                   >
                     <i className="fa-solid fa-xmark" aria-hidden="true"></i>
                   </button>
@@ -215,14 +215,14 @@ export default function OpinionDetailPanel({
     .join(" ");
 
   const panelTitle = isPoll
-    ? "Encuesta"
+    ? t("feed.opinionTypes.poll", {}, "Encuesta")
     : shouldUseStanceMode
-    ? "Debate"
+    ? t("feed.opinionTypes.debate", {}, "Debate")
     : isAma
-    ? "AMA"
-    : "Opinión";
+    ? t("feed.opinionTypes.ama", {}, "AMA")
+    : t("feed.opinionTypes.opinion", {}, "Opinión");
   const amaStatusDetail = isAma
-    ? `${amaQuestions.length} preguntas`
+    ? t("feed.amaQuestionsCount", { count: amaQuestions.length }, "{{count}} preguntas")
     : "";
   const statusDetailLabel = isPoll
     ? pollInfoLabel

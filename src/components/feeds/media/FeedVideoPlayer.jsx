@@ -620,7 +620,7 @@ export default function FeedVideoPlayer({
                     style={{
                       background: `linear-gradient(90deg, #2563eb 0%, #2563eb ${volumeProgress}%, #cbd5e1 ${volumeProgress}%, #cbd5e1 100%)`,
                     }}
-                    aria-label="Control de volumen"
+                    aria-label={t("media.volumeControlLabel", {}, "Control de volumen")}
                   />
                   <span className={styles.volumeValue}>{Math.round(displayedVolume * 100)}%</span>
                 </div>
@@ -628,7 +628,7 @@ export default function FeedVideoPlayer({
               <button
                 type="button"
                 className={styles.controlButton}
-                aria-label="Configuración del video (no disponible)"
+                aria-label={t("media.videoSettingsUnavailableLabel", {}, "Configuración del video (no disponible)")}
                 title={t("media.settingsLabel", {}, "Configuración")}
               >
                 <i className={`fa-solid fa-gear ${styles.icon}`} aria-hidden="true"></i>

@@ -1,4 +1,5 @@
 import { MEDIA_SPECS } from "../constants/constants";
+import { translateStatic } from "../i18n/translateStatic";
 
 const {
   images: imageSpecs,
@@ -31,7 +32,7 @@ const loadImageMetadata = (file) =>
 
     image.onerror = () => {
       URL.revokeObjectURL(url);
-      reject(new Error("No se pudo leer la imagen"));
+      reject(new Error(translateStatic("media.errors.readImage", {}, "No se pudo leer la imagen")));
     };
 
     image.src = url;
@@ -54,7 +55,7 @@ const loadVideoMetadata = (file) =>
 
     video.onerror = () => {
       URL.revokeObjectURL(url);
-      reject(new Error("No se pudo leer el video"));
+      reject(new Error(translateStatic("media.errors.readVideo", {}, "No se pudo leer el video")));
     };
 
     video.src = url;
@@ -155,24 +156,28 @@ export const validateMediaFile = async (file) => {
 };
 
 export const getMediaValidationMessage = (file, reason) => {
-  const name = file?.name ? `“${file.name}”` : "El archivo";
+  const name = file?.name
+    ? `“${file.name}”`
+    : translateStatic("media.validation.defaultFileName", {}, "El archivo");
   const isVideo = file?.type?.startsWith("video/");
-  const mediaLabel = isVideo ? "video" : "imagen";
+  const mediaLabel = isVideo
+    ? translateStatic("media.validation.videoLabel", {}, "video")
+    : translateStatic("media.validation.imageLabel", {}, "imagen");
 
   switch (reason) {
     case "format":
-      return `${name} no es un ${mediaLabel} permitido.`;
+      return translateStatic("media.validation.format", { name, mediaLabel }, "{{name}} no es un {{mediaLabel}} permitido.");
     case "size-min":
-      return `${name} está por debajo del peso mínimo.`;
+      return translateStatic("media.validation.sizeMin", { name }, "{{name}} está por debajo del peso mínimo.");
     case "size-max":
-      return `${name} supera el peso máximo permitido.`;
+      return translateStatic("media.validation.sizeMax", { name }, "{{name}} supera el peso máximo permitido.");
     case "ratio":
-      return `${name} no respeta las relaciones de aspecto permitidas.`;
+      return translateStatic("media.validation.ratio", { name }, "{{name}} no respeta las relaciones de aspecto permitidas.");
     case "resolution-min":
-      return `${name} no alcanza la resolución mínima.`;
+      return translateStatic("media.validation.resolutionMin", { name }, "{{name}} no alcanza la resolución mínima.");
     case "duration-max":
-      return `${name} supera la duración máxima.`;
+      return translateStatic("media.validation.durationMax", { name }, "{{name}} supera la duración máxima.");
     default:
-      return `${name} no cumple con los requisitos.`;
+      return translateStatic("media.validation.default", { name }, "{{name}} no cumple con los requisitos.");
   }
 };

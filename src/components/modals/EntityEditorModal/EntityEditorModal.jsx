@@ -2,6 +2,7 @@ import { useState } from "react";
 import IconButton from "../../uiUtils/IconButton";
 import ConfirmationDialog from "../../uiUtils/ConfirmationDialog";
 import modalStyles from "../../../shared/styles/ModalEditor.module.css";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 
 /**
  * Shell del modal:
@@ -26,14 +27,15 @@ export default function EntityEditorModal({
   isSaving = false,
   showFooter,
   onSave,
-  saveLabel = "Guardar cambios",
+  saveLabel = "",
   closeConfirmTitle,
   closeConfirmDescription,
-  closeConfirmLabel = "Cerrar",
-  closeCancelLabel = "Cancelar",
+  closeConfirmLabel = "",
+  closeCancelLabel = "",
   children,
   isSaveDisabled = false,
 }) {
+  const { t } = useI18n();
   const [isCloseConfirmOpen, setIsCloseConfirmOpen] = useState(false);
 
   if (!isOpen) {
@@ -41,9 +43,12 @@ export default function EntityEditorModal({
   }
 
   const hasCloseConfirmation = Boolean(closeConfirmTitle && closeConfirmDescription);
+  const resolvedSaveLabel = saveLabel || t("buttons.saveChanges", {}, "Guardar cambios");
+  const resolvedCloseConfirmLabel = closeConfirmLabel || t("buttons.close", {}, "Cerrar");
+  const resolvedCloseCancelLabel = closeCancelLabel || t("buttons.cancel", {}, "Cancelar");
   const fallbackPrimaryAction = onSave
     ? {
-        label: saveLabel,
+        label: resolvedSaveLabel,
         onClick: onSave,
         disabled: isSaveDisabled,
       }
@@ -51,7 +56,9 @@ export default function EntityEditorModal({
   const resolvedPrimaryAction = primaryAction ?? fallbackPrimaryAction;
   const shouldRenderFooter = showFooter ?? Boolean(resolvedPrimaryAction || secondaryAction);
 
-  const primaryLabel = isSaving ? "Guardando..." : resolvedPrimaryAction?.label;
+  const primaryLabel = isSaving
+    ? t("buttons.saving", {}, "Guardando...")
+    : resolvedPrimaryAction?.label;
   const isPrimaryDisabled = Boolean(isSaving || resolvedPrimaryAction?.disabled);
   const isSecondaryDisabled = Boolean(isSaving || secondaryAction?.disabled);
 
@@ -77,7 +84,7 @@ export default function EntityEditorModal({
             <IconButton
               className={modalStyles.modalCloseButton}
               icon="fa-solid fa-xmark"
-              label="Cerrar editor"
+              label={t("buttons.closeEditor", {}, "Cerrar editor")}
               onClick={handleRequestClose}
             />
           </header>
@@ -120,8 +127,8 @@ export default function EntityEditorModal({
           isOpen={isCloseConfirmOpen}
           title={closeConfirmTitle}
           description={closeConfirmDescription}
-          confirmLabel={closeConfirmLabel}
-          cancelLabel={closeCancelLabel}
+          confirmLabel={resolvedCloseConfirmLabel}
+          cancelLabel={resolvedCloseCancelLabel}
           onCancel={() => setIsCloseConfirmOpen(false)}
           onConfirm={handleConfirmClose}
         />
