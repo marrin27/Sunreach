@@ -1,5 +1,6 @@
 import avatarIndicatorStyles from "../../../shared/styles/AvatarPresenceIndicator.module.css";
 import styles from "./EntityFilterBar.module.css";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 
 export default function EntityFilterBar({
   items = [],
@@ -11,6 +12,7 @@ export default function EntityFilterBar({
   emptyLabel = "",
   mediaVariant = "avatar",
 }) {
+  const { t } = useI18n();
   const isBannerVariant = mediaVariant === "banner";
 
   if (!items.length) {
@@ -81,7 +83,7 @@ export default function EntityFilterBar({
                   <>
                     <span className={avatarIndicatorStyles.indicator} aria-hidden="true"></span>
                     <span className={avatarIndicatorStyles.visuallyHidden}>
-                      {`${item.displayName} tiene publicaciones nuevas`}
+                      {t("following.hasNewPosts", { name: item.displayName }, `${item.displayName} tiene publicaciones nuevas`)}
                     </span>
                   </>
                 ) : null}

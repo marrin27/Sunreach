@@ -15,10 +15,12 @@ import {
   ForumDetailTabs,
 } from "./parts";
 import { useForumDetailController } from "./forumDetailController";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 
 export default function ForumDetailView({
   forum,
 }) {
+  const { t } = useI18n();
   const {
     opinionItems = [],
     newsItems = [],
@@ -98,9 +100,9 @@ export default function ForumDetailView({
     return (
       <ForumDetailItemPanel
         title={selectedCommunicationItem.title}
-        countLabel={`${formatNumber(selectedCommunicationItem.opinionCount)} comunicaciones`}
-        ariaLabel={`Comunicaciones agrupadas: ${selectedCommunicationItem.title}`}
-        backLabel="Volver a comunicaciones"
+        countLabel={t("forums.communicationCount", { count: formatNumber(selectedCommunicationItem.opinionCount) }, "{{count}} comunicaciones")}
+        ariaLabel={t("forums.groupedCommunications", { title: selectedCommunicationItem.title }, "Comunicaciones agrupadas: {{title}}")}
+        backLabel={t("forums.backToCommunications", {}, "Volver a comunicaciones")}
         onBack={() => setSelectedCommunicationItemId(null)}
       >
         <OpinionProfileProvider onOpenProfile={resolvedOpenProfile}>

@@ -1,4 +1,5 @@
-import { useMemo, useRef } from "react";import styles from "./FeedDetailPanel.module.css";
+import { useMemo, useRef } from "react";
+import styles from "./FeedDetailPanel.module.css";
 import FeedItemCommentActionButton from "../comments/parts/FeedItemCommentActionButton";
 import FeedDetailHeader from "./parts/FeedDetailHeader";
 import FeedDetailMeta from "./parts/FeedDetailMeta";
@@ -24,8 +25,8 @@ import { useI18n } from "../../../shared/contexts/I18nContext";
 
 export function FeedDetailPanel({
   className = "",
-  title = "Noticia",
-  backButtonAriaLabel = "Volver a la vista anterior",
+  title = "",
+  backButtonAriaLabel = "",
   onBack,
   item,
   config,
@@ -58,8 +59,10 @@ export function FeedDetailPanel({
   const resolvedConfig = config ?? newsConfig;
   const resolvedNews = resolvedConfig.mapItemToNews?.(item) ?? item;
   const panelProps = resolvedConfig.getPanelProps?.({ item: resolvedNews, news: resolvedNews }) ?? {};
-  const resolvedTitle = panelProps.title ?? title;
-  const resolvedBackButtonAriaLabel = panelProps.backButtonAriaLabel ?? backButtonAriaLabel;
+  const resolvedTitle = panelProps.title ?? title ?? t("explore.newsTitle", {}, "Noticia");
+  const resolvedBackButtonAriaLabel = panelProps.backButtonAriaLabel
+    ?? backButtonAriaLabel
+    ?? t("aria.backButton", {}, "Volver a la vista anterior");
   const resolvedAllowDiscussion = panelProps.allowDiscussion ?? allowDiscussion;
   const resolvedShowReputation = panelProps.showReputation ?? showReputation;
   const resolvedHideConversation = panelProps.hideConversation ?? hideConversation;
@@ -329,7 +332,7 @@ export function FeedDetailPanel({
   }
 
   const handleNavigate = (label) => {
-    if (label === "Perfil") {
+    if (label === t("nav.items.profile", {}, "Perfil")) {
       const currentProfile = getProfileByHandle(CURRENT_PROFILE_HANDLE);
       if (currentProfile) {
         resolvedOpenProfile?.(currentProfile);
@@ -362,7 +365,7 @@ export function FeedDetailPanel({
                 title={t("feed.trendsTitle", {}, "Tendencias")}
                 titleId="feed-detail-trends-title"
                 items={topExploreTrends}
-                onAction={() => handleNavigate("Explorar")}
+                onAction={() => handleNavigate(t("nav.items.explore", {}, "Explorar"))}
               />
               <FeaturedSourcesPanel
                 title={t("feed.featuredSourcesTitle", {}, "Fuentes destacadas")}
@@ -370,7 +373,7 @@ export function FeedDetailPanel({
                 items={featuredSources}
                 headerActionLabel={t("search.people", {}, "Ver perfiles")}
                 headerActionIcon="fa-solid fa-user-group"
-                onHeaderAction={() => handleNavigate("Siguiendo")}
+                onHeaderAction={() => handleNavigate(t("nav.items.following", {}, "Siguiendo"))}
                 onItemClick={(profile) => resolvedOpenProfile?.(profile)}
               />
             </>

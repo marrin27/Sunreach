@@ -31,7 +31,7 @@ export default function ProfileHeader({
 }) {
   const { t } = useI18n();
   const { profileDisplayName, coverAlt, avatarAlt, websiteHref, statsItems } =
-    buildProfileHeaderData(profile);
+    buildProfileHeaderData(profile, t);
 
   return (
     <>

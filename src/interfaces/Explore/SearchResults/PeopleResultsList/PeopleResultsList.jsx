@@ -1,11 +1,13 @@
 import { getInitials } from "../../../../shared/utils/trends";
 import { getProfileByHandle } from "../../../../shared/repositories/profile/selectors";
+import { useI18n } from "../../../../shared/contexts/I18nContext";
 import styles from "./PeopleResultsList.module.css";
 
 export default function PeopleResultsList({ people, onOpenProfile }) {
+  const { t } = useI18n();
   return (
-    <section aria-label="Personas relacionadas">
-      <h2 className={styles.sectionTitle}>Personas</h2>
+    <section aria-label={t("search.relatedPeople", {}, "Personas relacionadas")}>
+      <h2 className={styles.sectionTitle}>{t("search.people", {}, "Personas")}</h2>
       <ul className={styles.peopleList}>
         {people.map((person) => (
           <li key={person.id}>
@@ -25,7 +27,7 @@ export default function PeopleResultsList({ people, onOpenProfile }) {
                   );
                   onOpenProfile?.(resolvedProfile ?? fallbackProfile);
                 }}
-                aria-label={`Abrir perfil de ${person.name}`}
+                aria-label={t("aside.openProfileAria", { name: person.name }, `Abrir perfil de ${person.name}`)}
               >
                 <span className={styles.personAvatar} aria-hidden="true">
                   {getInitials(person.name)}
@@ -37,7 +39,7 @@ export default function PeopleResultsList({ people, onOpenProfile }) {
                 </div>
               </button>
               <button type="button" className={styles.followButton}>
-                Seguir
+                {t("following.follow", {}, "Seguir")}
               </button>
             </article>
           </li>

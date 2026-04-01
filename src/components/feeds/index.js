@@ -1,6 +1,7 @@
 import NewsCard from "./news/NewsCard";
 import OpinionCard from "./opinion/card/OpinionCard";
 import styles from "./FeedItemList.module.css";
+import { useI18n } from "../../shared/contexts/I18nContext";
 
 export { default as FeedItemCard, FEED_ITEM_TYPE } from "./feedCard/FeedItemCard";
 export { default as FeedDetailPanel } from "./detailPanel/FeedDetailPanel";
@@ -17,12 +18,16 @@ export function FeedItemList({
   items,
   isLoading = false,
   error = "",
-  loadingMessage = "Cargando contenido...",
-  emptyMessage = "No hay contenido disponible.",
+  loadingMessage = "",
+  emptyMessage = "",
   ...cardProps
 }) {
+  const { t } = useI18n();
+  const resolvedLoadingMessage = loadingMessage || t("messages.loadingContent", {}, "Cargando contenido...");
+  const resolvedEmptyMessage = emptyMessage || t("messages.noContent", {}, "No hay contenido disponible.");
+
   if (isLoading) {
-    return <div className={styles.statusMessage}>{loadingMessage}</div>;
+    return <div className={styles.statusMessage}>{resolvedLoadingMessage}</div>;
   }
 
   if (error) {
@@ -30,7 +35,7 @@ export function FeedItemList({
   }
 
   if (!Array.isArray(items) || items.length === 0) {
-    return <div className={styles.statusMessage}>{emptyMessage}</div>;
+    return <div className={styles.statusMessage}>{resolvedEmptyMessage}</div>;
   }
 
   const CardComponent = type === "opinion" ? OpinionCard : NewsCard;
