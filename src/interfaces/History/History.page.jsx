@@ -92,14 +92,14 @@ export default function HistorialPage() {
                           <FeedItemList
                             type={FEED_ITEM_TYPE.news}
                             items={activeNews}
-                            emptyMessage="Todavía no guardaste publicaciones aquí."
+                            emptyMessage={t("history.emptyNews", {}, "Todavía no guardaste publicaciones aquí.")}
                             onOpenDiscussion={handleOpenDiscussionShortcut}
                             onEditNews={handleEditNews}
                           />
                         </section>
                       ) : null}
 
-                      {activeTab === "personas" ? (
+                      {activeTab === "people" ? (
                         <section
                           id="history-panel-personas"
                           aria-label={t("history.followedProfilesLabel", {}, "Perfiles seguidos recientemente")}
@@ -113,7 +113,7 @@ export default function HistorialPage() {
                         </section>
                       ) : null}
 
-                      {activeTab === "directo" ? (
+                      {activeTab === "direct" ? (
                         <section
                           id="history-panel-directo"
                           aria-label={t("history.directsHistoryLabel", {}, "Historial de directos")}
@@ -121,7 +121,7 @@ export default function HistorialPage() {
                           tabIndex={0}
                         >
                           <p className={styles.emptyState}>
-                            Los directos estarán disponibles próximamente en esta sección.
+                            {t("history.emptyDirect", {}, "Los directos estarán disponibles próximamente en esta sección.")}
                           </p>
                         </section>
                       ) : null}

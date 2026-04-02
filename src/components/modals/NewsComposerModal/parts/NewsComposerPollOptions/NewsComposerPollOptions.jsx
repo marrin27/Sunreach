@@ -18,6 +18,7 @@ export default function NewsComposerPollOptions(props) {
   const pollDurationDays = props.pollDurationDays ?? resolvedState?.pollDurationDays;
   const isPollOptionLimitReached =
     props.isPollOptionLimitReached ?? resolvedDerived?.isPollOptionLimitReached;
+  const isEditingPollPreset = props.isEditingPollPreset ?? resolvedDerived?.isEditingPollPreset;
 
   const onToggleAllowsMultiple =
     props.onToggleAllowsMultiple ?? resolvedActions?.setPollAllowsMultiple;
@@ -39,6 +40,7 @@ export default function NewsComposerPollOptions(props) {
             type="checkbox"
             checked={pollAllowsMultiple}
             onChange={(event) => onToggleAllowsMultiple?.(event.target.checked)}
+            disabled={isEditingPollPreset}
           />
           <span>{t("composer.multipleAnswer", {}, "Respuesta múltiple")}</span>
         </label>
@@ -50,8 +52,9 @@ export default function NewsComposerPollOptions(props) {
               placeholder={t("composer.optionNumber", { number: index + 1 }, `Opción ${index + 1}`)}
               value={option}
               onChange={(event) => onPollOptionChange?.(index, event.target.value)}
+              disabled={isEditingPollPreset}
             />
-            {pollOptions.length > 2 ? (
+            {pollOptions.length > 2 && !isEditingPollPreset ? (
               <button
                 type="button"
                 className={styles.composerPollRemove}
@@ -80,6 +83,7 @@ export default function NewsComposerPollOptions(props) {
             max={7}
             value={pollDurationDays}
             onChange={(event) => onPollDurationChange?.(event.target.value)}
+            disabled={isEditingPollPreset}
           />
         </label>
         <button
@@ -87,7 +91,7 @@ export default function NewsComposerPollOptions(props) {
           className={styles.composerPollAdd}
           onClick={onAddPollOption}
           aria-disabled={isPollOptionLimitReached}
-          disabled={isPollOptionLimitReached}
+          disabled={isPollOptionLimitReached || isEditingPollPreset}
         >
           <i className="fa-solid fa-plus" aria-hidden="true"></i>
           <span>{t("composer.addOptionLabel", {}, "Añadir opción")}</span>

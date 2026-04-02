@@ -18,6 +18,7 @@ export default function NewsComposerEntryEditor({ state, derived, actions, refs,
     canAddPage,
     isPollMode,
     isPollOptionLimitReached,
+    isEditingPollPreset,
     topicButtonTitle,
     opinionTypeOptions,
     activeOpinionType,
@@ -175,6 +176,7 @@ export default function NewsComposerEntryEditor({ state, derived, actions, refs,
         pollError={pollError}
         pollDurationDays={pollDurationDays}
         isPollOptionLimitReached={isPollOptionLimitReached}
+        isEditingPollPreset={isEditingPollPreset}
       />
       <NewsComposerFooter
         shouldRequireAttachments={shouldRequireAttachments}
@@ -189,6 +191,7 @@ export default function NewsComposerEntryEditor({ state, derived, actions, refs,
         canAddPage={canAddPage}
         canPublish={canPublish}
         isPublishing={composerDraft.isPublishing}
+        isEditingPollPreset={isEditingPollPreset}
       />
     </>
   );

@@ -3,6 +3,7 @@ import ProfileActionGroup from "../../../../../components/uiUtils/ProfileActionG
 import { formatCreatedMonthYear } from "../../../../../shared/utils/date";
 import { formatNumber } from "../../../../../shared/utils/numbers";
 import { useI18n } from "../../../../../shared/contexts/I18nContext";
+import { getForumRoleLabel } from "../../../logic/forumRoleLabels";
 import styles from "./ForumDetailInfoPanel.module.css";
 
 export function ForumDetailInfoPanel({
@@ -17,14 +18,7 @@ export function ForumDetailInfoPanel({
 }) {
   const { t } = useI18n();
   const membersPreview = forum.members.slice(0, 5);
-  const currentRoleLabel =
-    currentMemberRole === "admin"
-      ? t("forums.roles.admin", {}, "Admin")
-      : currentMemberRole === "moderator"
-        ? t("forums.roles.moderators", {}, "Moderadores")
-        : currentMemberRole === "member"
-          ? t("forums.roles.members", {}, "Miembros")
-          : currentMemberRole;
+  const currentRoleLabel = getForumRoleLabel(currentMemberRole, t);
 
   return (
     <div className={styles.infoPanel}>

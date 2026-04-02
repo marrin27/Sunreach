@@ -3,6 +3,7 @@ import {
   NEWS_COMPOSER_MODAL_ARIA_LABEL,
   NEWS_COMPOSER_MODAL_TITLE,
 } from "./feature-data";
+import { isOpinionPresetNews } from "./NewsComposerModal.helpers";
 import styles from "./NewsComposerModal.module.css";
 import { NewsComposerProvider } from "./context/NewsComposerContext";
 import useNewsComposerController from "./hooks/useNewsComposerController";
@@ -23,7 +24,15 @@ export default function NewsComposerModal({
   availableForums = [],
 }) {
   const { t } = useI18n();
-  const resolvedTitle = title ?? t(NEWS_COMPOSER_MODAL_TITLE, {}, "Crear noticia");
+  const isEditingPreset = Boolean(presetNews?.id);
+  const isOpinionEditPreset = isEditingPreset && isOpinionPresetNews(presetNews);
+  const resolvedTitle =
+    title ??
+    (isEditingPreset
+      ? isOpinionEditPreset
+        ? t("composer.editOpinionTitle", {}, "Editar opinión")
+        : t("composer.editNewsTitle", {}, "Editar noticia")
+      : t(NEWS_COMPOSER_MODAL_TITLE, {}, "Crear noticia"));
   const resolvedAriaLabel =
     ariaLabel ?? t(NEWS_COMPOSER_MODAL_ARIA_LABEL, {}, "Añadir noticia");
   const { state, derived, actions, refs } = useNewsComposerController({

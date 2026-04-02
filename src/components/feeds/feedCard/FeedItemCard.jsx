@@ -193,6 +193,7 @@ function BaseFeedItemCard({
   const contextOpenProfile = useNewsProfileAction();
   const mediaViewer = useFeedItemMediaViewer(aggregatedViewerMediaItems, item?.id);
   const [isReplyModalOpen, setIsReplyModalOpen] = useState(false);
+  const [replyModalInitialMode, setReplyModalInitialMode] = useState("comentarios");
   const defaultSelectHandler =
     itemType === ITEM_TYPE.opinion ? openOpinionDetail : openNewsDetail;
   const handlePrimarySelect =
@@ -266,7 +267,8 @@ function BaseFeedItemCard({
     mediaViewer.openMediaViewer(index);
   };
 
-  const handleDiscussionShortcut = () => {
+  const handleOpenReplyModal = (mode = "comentarios") => {
+    setReplyModalInitialMode(mode === "discursion" ? "discursion" : "comentarios");
     setIsReplyModalOpen(true);
   };
 
@@ -334,7 +336,7 @@ function BaseFeedItemCard({
         isInteractive={isInteractive}
         handlePrimarySelect={handlePrimarySelect}
         handleMediaClick={handleMediaClick}
-        handleDiscussionShortcut={handleDiscussionShortcut}
+        handleDiscussionShortcut={handleOpenReplyModal}
         mediaPlaybackState={mediaViewer.mediaPlaybackState}
         onMediaPlaybackStateChange={handleMediaPlaybackStateChange}
         onOpenCommunityContribution={handleOpenCommunityContribution}
@@ -366,7 +368,7 @@ function BaseFeedItemCard({
         onSubmit={handleCloseReplyModal}
         news={mappedItem}
         allowDiscussion
-        initialMode="discursion"
+        initialMode={replyModalInitialMode}
         onOpenProfile={handleOpenProfile}
       />
     </article>
