@@ -472,10 +472,12 @@ const es = {
     joinAria: "Unirme al foro",
     communicationCount: "{{count}} comunicaciones",
     memberCount: "{{count}} miembros",
+    newsCount: "{{count}} noticias",
     opinionCount: "{{count}} opiniones",
     memberOptions: "Opciones de {{name}}",
     groupedCommunications: "Comunicaciones agrupadas: {{title}}",
     backToCommunications: "Volver a comunicaciones",
+    backToForums: "Volver a foros",
     detailTabs: {
       opinions: "Opiniones",
       news: "Noticias",
@@ -502,7 +504,9 @@ const es = {
     },
     roles: {
       admin: "Admin",
+      moderator: "Moderador",
       moderators: "Moderadores",
+      member: "Miembro",
       members: "Miembros",
     },
     menu: {
