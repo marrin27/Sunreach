@@ -176,8 +176,14 @@ const fr = {
     feedback: {
       deleted: "Liste \"{{name}}\" supprimée",
       removedSaved: "Liste \"{{name}}\" retirée des enregistrées",
+      saved: "Liste \"{{name}}\" enregistrée",
       created: "Liste \"{{name}}\" créée",
       updated: "Liste \"{{name}}\" mise à jour",
+    },
+    editor: {
+      fieldName: "Titre",
+      fieldDescription: "Description",
+      fieldPrivacy: "Confidentialité",
     },
   },
   profile: {
@@ -336,6 +342,7 @@ const fr = {
     replyQuestionAria: "Répondre à la question",
     opinions: {
       conclusions: "Conclusions",
+      positionsTitle: "Positions",
       coreLabels: {
         immediateImpact: "Impact immédiat sur les services",
         estimatedAffected: "Nombre estimé de personnes affectées",
@@ -393,6 +400,11 @@ const fr = {
     },
     newsTitle: "News",
     pagesCount: "{{count}} pages",
+    newsContentAria: "Contenu de la publication",
+    pollVotes: "{{count}} votes",
+    singleAnswer: "Réponse unique",
+    pollStatusClosed: "Sondage terminé",
+    pollStatusRemaining: "{{time}} restants",
     ama: {
       questionsAndAnswers: "Questions et réponses",
       noAnswersYet: "Pas encore de réponse.",

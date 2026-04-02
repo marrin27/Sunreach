@@ -9,6 +9,7 @@ import { getLinkLabel } from "../../../../shared/utils/links";
 import timelineStyles from "./ProfileTimeline.module.css";
 import useProfileTimelineLogic from "./ProfileTimeline.logic";
 import { useI18n } from "../../../../shared/contexts/I18nContext";
+import { getListDisplayName } from "../../../../shared/utils/listLocalization";
 
 export default function ProfileTimeline({
   activeTab,
@@ -44,6 +45,7 @@ export default function ProfileTimeline({
   });
 
   const renderListPreview = (list) => {
+    const listDisplayName = getListDisplayName(list, t);
     const previewNews = list.news?.[0] ?? null;
     const previewText = previewNews?.text ?? "";
     const previewLineClamp = Math.min(14, Math.max(3, Math.ceil(previewText.length / 70)));
@@ -59,12 +61,12 @@ export default function ProfileTimeline({
         <button
           type="button"
           className={timelineStyles.listEntryButton}
-          aria-label={t("lists.openList", { name: list.name }, `Abrir la lista ${list.name}`)}
+          aria-label={t("lists.openList", { name: listDisplayName }, `Abrir la lista ${listDisplayName}`)}
         >
           <div className={timelineStyles.listEntryContent}>
             <div className={timelineStyles.listHeader}>
               <div className={timelineStyles.listInfo}>
-                <h3 className={timelineStyles.listTitle}>{list.name}</h3>
+                <h3 className={timelineStyles.listTitle}>{listDisplayName}</h3>
                 <p className={timelineStyles.listMeta}>{newsCountLabel}</p>
               </div>
               {!isOwnProfile ? (

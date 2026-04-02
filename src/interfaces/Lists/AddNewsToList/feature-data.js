@@ -4,8 +4,8 @@ import { buildMockNews } from "../../../shared/repositories/news/selectors";
 import { LIMITS } from "../../../shared/constants/constants";
 
 export const addNewsTabs = [
-  { id: "top", label: "Top" },
-  { id: "recientes", label: "Recientes" },
+  { id: "top", labelKey: "tabs.top", fallbackLabel: "Top" },
+  { id: "recientes", labelKey: "tabs.recent", fallbackLabel: "Recientes" },
 ];
 
 function normalizeUserTimelineNews() {

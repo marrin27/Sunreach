@@ -33,7 +33,10 @@ export function getCommunityVoices() {
 }
 
 export function getExploreParaTiTopTrends(limit = 3) {
-  const paraTiEntries = exploreData.exploreTimelines["para-ti"]?.entries ?? [];
+  const paraTiEntries =
+    exploreData.exploreTimelines["for-you"]?.entries ??
+    exploreData.exploreTimelines["para-ti"]?.entries ??
+    [];
 
   return paraTiEntries.slice(0, limit).map((trend) => ({
     id: trend.id,
