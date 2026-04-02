@@ -17,12 +17,20 @@ export function ForumDetailInfoPanel({
 }) {
   const { t } = useI18n();
   const membersPreview = forum.members.slice(0, 5);
+  const currentRoleLabel =
+    currentMemberRole === "admin"
+      ? t("forums.roles.admin", {}, "Admin")
+      : currentMemberRole === "moderator"
+        ? t("forums.roles.moderators", {}, "Moderadores")
+        : currentMemberRole === "member"
+          ? t("forums.roles.members", {}, "Miembros")
+          : currentMemberRole;
 
   return (
     <div className={styles.infoPanel}>
       <div className={styles.detailIdentityRow}>
         <h1 className={styles.detailName}>{forum.title}</h1>
-        {currentMemberRole ? <TagChip label={currentMemberRole} variant="static" /> : null}
+        {currentRoleLabel ? <TagChip label={currentRoleLabel} variant="static" /> : null}
       </div>
       <p className={styles.detailDescription}>{forum.description}</p>
       <p className={styles.detailMetaInfo}>

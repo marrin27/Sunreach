@@ -3,10 +3,12 @@ import { useCallback, useEffect, useMemo } from "react";
 import { useFeedback } from "../../../../shared/contexts/FeedbackContext";
 import { useFeedInteraction } from "../../../../shared/contexts/FeedInteractionContext";
 import { useUserLists } from "../../../../shared/contexts/UserListsContext";
+import { useI18n } from "../../../../shared/contexts/I18nContext";
 import useDetailSelection from "../../../../shared/hooks/useDetailSelection";
 import { LISTS_OVERVIEW } from "../../../../shared/repositories/listRepository";
 import { CURRENT_PROFILE_HANDLE } from "../../../../shared/domain/profiles";
 import { getOpinionsByProfileHandle } from "../../../../shared/repositories/opinion/selectors";
+import { getListDisplayName } from "../../../../shared/utils/listLocalization";
 
 export default function useProfileTimelineLogic({
   profile,
@@ -29,6 +31,7 @@ export default function useProfileTimelineLogic({
     closeDetail: closeOpinionDetail,
   } = useDetailSelection();
   const { lists: savedLists, saveList, removeList } = useUserLists();
+  const { t } = useI18n();
   const { showFeedback } = useFeedback();
   const { openFeedDetail, closeFeedDetail } = useFeedInteraction();
 
@@ -214,14 +217,26 @@ export default function useProfileTimelineLogic({
 
       if (savedListIds.has(list.id)) {
         removeList(list.id);
-        showFeedback({ message: `Lista "${list.name}" quitada de guardadas` });
+        showFeedback({
+          message: t(
+            "lists.feedback.removedSaved",
+            { name: getListDisplayName(list, t) },
+            `Lista "${getListDisplayName(list, t)}" quitada de guardadas`
+          ),
+        });
         return;
       }
 
       saveList(list);
-      showFeedback({ message: `Lista "${list.name}" guardada` });
+      showFeedback({
+        message: t(
+          "lists.feedback.saved",
+          { name: getListDisplayName(list, t) },
+          `Lista "${getListDisplayName(list, t)}" guardada`
+        ),
+      });
     },
-    [removeList, saveList, savedListIds, showFeedback]
+    [removeList, saveList, savedListIds, showFeedback, t]
   );
 
   return {

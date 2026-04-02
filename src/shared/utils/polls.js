@@ -91,7 +91,13 @@ const formatRemainingTime = (diffMs) => {
   return `${totalDays} d`;
 };
 
-export const getPollTimeStatus = (endsAt, { now = Date.now() } = {}) => {
+export const getPollTimeStatus = (
+  endsAt,
+  {
+    now = Date.now(),
+    t = (_key, _params, fallback = "") => fallback,
+  } = {}
+) => {
   if (!endsAt) {
     return { isClosed: false, label: "" };
   }
@@ -106,24 +112,32 @@ export const getPollTimeStatus = (endsAt, { now = Date.now() } = {}) => {
   }
 
   if (now >= endsAtTime) {
-    return { isClosed: true, label: "Encuesta finalizada" };
+    return { isClosed: true, label: t("feed.pollStatusClosed", {}, "Encuesta finalizada") };
   }
 
-  return { isClosed: false, label: `${formatRemainingTime(endsAtTime - now)} restantes` };
+  return {
+    isClosed: false,
+    label: t(
+      "feed.pollStatusRemaining",
+      { time: formatRemainingTime(endsAtTime - now) },
+      "{{time}} restantes"
+    ),
+  };
 };
 
 export const buildPollInfoLabel = ({
   totalVotes = 0,
   timeLabel = "",
   allowMultiple,
+  t = (_key, _params, fallback = "") => fallback,
 } = {}) => {
-  const votesLabel = `${formatNumber(totalVotes)} votos`;
+  const votesLabel = t("feed.pollVotes", { count: formatNumber(totalVotes) }, "{{count}} votos");
   const responseLabel =
     allowMultiple === undefined
       ? ""
       : allowMultiple
-      ? "Respuesta múltiple"
-      : "Respuesta única";
+      ? t("feed.multipleAnswer", {}, "Respuesta múltiple")
+      : t("feed.singleAnswer", {}, "Respuesta única");
   const parts = [votesLabel];
   if (responseLabel) {
     parts.push(responseLabel);

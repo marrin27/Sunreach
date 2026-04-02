@@ -11,6 +11,10 @@ export default function FeedDetailConversationHeader({
   onCommentOrderChange,
 }) {
   const { t } = useI18n();
+  const localizedCommentOrderTabs = COMMENT_ORDER_TABS.map((tab) => ({
+    ...tab,
+    label: t(tab.labelKey, {}, tab.fallbackLabel ?? tab.id),
+  }));
   return (
     <div className={styles.commentsHeader}>
       <div className={styles.commentTitleGroup}>
@@ -40,7 +44,7 @@ export default function FeedDetailConversationHeader({
       </div>
       <div className={styles.commentsHeaderActions}>
         <TabsNav
-          tabs={COMMENT_ORDER_TABS}
+          tabs={localizedCommentOrderTabs}
           activeTab={commentOrder}
           onTabChange={onCommentOrderChange}
           ariaLabel={t("comments.sortLabel", {}, "Ordenar comentarios")}

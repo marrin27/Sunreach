@@ -140,6 +140,7 @@ export default function FeedDetailMiniNewsSection({
   onOpenContributionSection,
   showMenu = true,
 }) {
+  const { t } = useI18n();
   if (!news) return null;
 
   const displayName = news.displayName ?? news.author?.displayName ?? "";
@@ -154,17 +155,17 @@ export default function FeedDetailMiniNewsSection({
   const links = Array.isArray(news?.attachments?.links) ? news.attachments.links : [];
   const totalPages = Array.isArray(news.pages) ? news.pages.length + 1 : 0;
   const secondaryMeta = mergedContentComponentProps?.secondaryMeta ?? null;
-  const detailReputationState = showReputation && !news?.isPage ? getReputationState(news) : null;
+  const detailReputationState = showReputation && !news?.isPage ? getReputationState(news, { t }) : null;
   const defaultSecondaryMeta = secondaryMeta ?? (
     <>
       <NewsStatusLabel status={detailReputationState?.status} label={detailReputationState?.label} icon={detailReputationState?.icon} />
       {pageLabel ? <span className={styles.miniNewsPageCount}>{pageLabel}</span> : null}
-      {!pageLabel && totalPages > 1 ? <span className={styles.miniNewsPageCount}>{totalPages} páginas</span> : null}
+      {!pageLabel && totalPages > 1 ? <span className={styles.miniNewsPageCount}>{t("feed.pagesCount", { count: totalPages }, `${totalPages} páginas`)}</span> : null}
     </>
   );
 
   return (
-    <section className={styles.miniNewsBlock} aria-label="Contenido del news">
+    <section className={styles.miniNewsBlock} aria-label={t("feed.newsContentAria", {}, "Contenido de la noticia")}>
       <div className={styles.miniNewsHeaderRow}>
         <button
           type="button"
@@ -173,7 +174,7 @@ export default function FeedDetailMiniNewsSection({
             e.stopPropagation();
             onOpenProfile?.(resolvedProfile ?? news);
           }}
-          aria-label={`Abrir perfil de ${displayName || handle || "la cuenta"}`}
+          aria-label={t("aria.openProfileAria", { name: displayName || handle || "la cuenta" }, `Abrir perfil de ${displayName || handle || "la cuenta"}`)}
         >
           {avatarUrl ? (
             <img src={avatarUrl} alt="" className={styles.miniNewsAvatar} />
@@ -191,7 +192,7 @@ export default function FeedDetailMiniNewsSection({
                 event.stopPropagation();
                 onOpenProfile?.(resolvedProfile ?? news);
               }}
-              aria-label={`Abrir perfil de ${displayName || handle || "la cuenta"}`}
+              aria-label={t("aria.openProfileAria", { name: displayName || handle || "la cuenta" }, `Abrir perfil de ${displayName || handle || "la cuenta"}`)}
             >
               <span className={styles.miniNewsDisplayName}>{displayName}</span>
               {normalizedHandle ? <span className={styles.miniNewsHandle}>{normalizedHandle}</span> : null}

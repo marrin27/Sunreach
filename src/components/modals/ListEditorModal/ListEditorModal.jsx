@@ -28,7 +28,7 @@ export default function ListEditorModal({
     {
       id: "list-title",
       type: "text",
-      label: "Título",
+      label: t("lists.editor.fieldName", {}, "Título"),
       value: safeValues.name,
       maxLength: LIMITS.listTitleMaxLength,
       onChange: (event) =>
@@ -38,7 +38,7 @@ export default function ListEditorModal({
     {
       id: "list-description",
       type: "textarea",
-      label: "Descripción",
+      label: t("lists.editor.fieldDescription", {}, "Descripción"),
       value: safeValues.description,
       maxLength: LIMITS.listDescriptionMaxLength,
       onChange: (event) =>
@@ -47,14 +47,14 @@ export default function ListEditorModal({
     {
       id: "list-visibility",
       type: "radio",
-      label: "Privacidad",
+      label: t("lists.editor.fieldPrivacy", {}, "Privacidad"),
       name: "list-visibility",
       value: safeValues.visibility,
       onChange: (event) =>
         onChange?.({ ...safeValues, visibility: event.target.value }),
       options: [
-        { id: "visibility-public", value: "public", label: "Pública" },
-        { id: "visibility-private", value: "private", label: "Privada" },
+        { id: "visibility-public", value: "public", label: t("lists.meta.visibilityPublic", {}, "Pública") },
+        { id: "visibility-private", value: "private", label: t("lists.meta.visibilityPrivate", {}, "Privada") },
       ],
     },
   ];

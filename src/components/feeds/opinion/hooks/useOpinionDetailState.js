@@ -31,7 +31,14 @@ export function useOpinionDetailState({ safeOpinion, basePositions, buildInitial
 
   const poll = safeOpinion.poll ?? null;
   const pollOptions = useMemo(
-    () => (Array.isArray(poll?.options) ? poll.options.filter(Boolean) : []),
+    () =>
+      (Array.isArray(poll?.options) ? poll.options : [])
+        .filter(Boolean)
+        .map((option) => ({
+          ...option,
+          label: option?.label ?? option?.labelKey ?? "",
+        }))
+        .filter((option) => Boolean(option.label)),
     [poll?.options]
   );
 
@@ -98,12 +105,12 @@ export function useOpinionDetailState({ safeOpinion, basePositions, buildInitial
 
   const pollVoteState = pollState.voteState ?? {};
   const selectedPollOptions = pollState.selectedOptions ?? [];
-  const { isClosed: isPollClosed } = getPollTimeStatus(poll?.endsAt);
+  const { isClosed: isPollClosed } = getPollTimeStatus(poll?.endsAt, { t });
   const shouldShowPollResults = Boolean(pollOptions.length && (isPollClosed || selectedPollOptions.length));
   const pollPercentages = getPollPercentages(pollOptions, pollVoteState);
   const pollTotalVotes = getPollTotalVotes(pollOptions, pollVoteState);
   const pollInfoLabel = pollOptions.length
-    ? buildPollInfoLabel({ totalVotes: pollTotalVotes, allowMultiple: poll?.allowMultiple })
+    ? buildPollInfoLabel({ totalVotes: pollTotalVotes, allowMultiple: poll?.allowMultiple, t })
     : "";
 
   return {

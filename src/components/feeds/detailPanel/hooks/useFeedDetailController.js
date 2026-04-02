@@ -631,6 +631,14 @@ export function useFeedDetailController({
   }, [buildDetailAggregatedViewerMediaItems, currentNews, disableInlineMediaViewer, effectiveRouteMediaId, resolvedNews]);
 
   const mediaPlaybackState = getNewsPlaybackState(currentNews?.id ?? resolvedNews?.id);
+  const localizedDiscussionIntentOptions = useMemo(
+    () =>
+      DISCUSSION_INTENT_OPTIONS.map((option) => ({
+        ...option,
+        label: t(option.labelKey, {}, option.fallbackLabel ?? option.id),
+      })),
+    [t]
+  );
 
   const discussionShortcutProps = shouldShowEditShortcut
     ? { showEditShortcut: true, onEditNews }
@@ -694,7 +702,7 @@ export function useFeedDetailController({
       updateInlineViewerMediaPlaybackState,
     },
     derived: {
-      discussionIntentOptions: DISCUSSION_INTENT_OPTIONS,
+      discussionIntentOptions: localizedDiscussionIntentOptions,
       currentUserAvatarUrl: CURRENT_USER_AVATAR_URL,
       currentUserInitials: CURRENT_USER_INITIALS,
       isDiscussionMode,
