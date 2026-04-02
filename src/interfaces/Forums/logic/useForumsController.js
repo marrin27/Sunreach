@@ -432,9 +432,11 @@ export default function useForumsController({
       if (!role) {
         return null;
       }
-      return role.charAt(0).toUpperCase() + role.slice(1);
+      if (role === "admin") return t("forums.roles.admin", {}, "Admin");
+      if (role === "moderator") return t("forums.roles.moderators", {}, "Moderadores");
+      return t("forums.roles.members", {}, "Miembros");
     },
-    [currentUserHandle]
+    [currentUserHandle, t]
   );
 
   return {

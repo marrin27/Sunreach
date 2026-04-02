@@ -13,6 +13,7 @@ import IconButton from "../../../components/uiUtils/IconButton";
 import { FEED_ITEM_TYPE, FeedItemList } from "../../../components/feeds";
 import { useAddNewsToListContext } from "../contexts/AddNewsToListContext";
 import { useI18n } from "../../../shared/contexts/I18nContext";
+import { getListDisplayName } from "../../../shared/utils/listLocalization";
 
 /**
  * Vista de "Añadir noticias a una lista".
@@ -37,6 +38,14 @@ export default function AddNewsToListView({
   const resultsScrollRef = useRef(null);
 
   const defaultDataset = useMemo(() => buildUserDefaultDataset(), []);
+  const localizedTabs = useMemo(
+    () =>
+      addNewsTabs.map((tab) => ({
+        ...tab,
+        label: t(tab.labelKey, {}, tab.fallbackLabel ?? tab.id),
+      })),
+    [t]
+  );
   const isSearchMode = submittedQuery.trim().length > 0;
   const datasetByMode = isSearchMode ? addNewsSearchDataset : defaultDataset;
 
@@ -68,8 +77,9 @@ export default function AddNewsToListView({
 
   const scrollClasses = [styles.resultsScrollArea].join(" ");
 
-  const listHeadline = targetList?.name
-    ? t("search.addResultsTo", { listName: targetList.name }, `Añadir a "${targetList.name}"`)
+  const targetListName = getListDisplayName(targetList, t);
+  const listHeadline = targetListName
+    ? t("search.addResultsTo", { listName: targetListName }, `Añadir a "${targetListName}"`)
     : t("search.addResultsDefault", {}, "Añadir a la lista");
 
   const queryLabel = isSearchMode
@@ -124,7 +134,7 @@ export default function AddNewsToListView({
             <TabsNav
               ariaLabel={t("search.filterResults", {}, "Filtrar resultados")}
               className={styles.resultsNav}
-              tabs={addNewsTabs}
+              tabs={localizedTabs}
               activeTab={activeTab}
               onTabChange={setActiveTab}
             />

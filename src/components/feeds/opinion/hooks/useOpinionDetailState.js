@@ -4,6 +4,7 @@ import { normalizeProfileHandle } from "../../../../shared/repositories/profile/
 import { formatOpinionFormat, formatOpinionStatus } from "../../../../shared/feature-data/opinionFormatting";
 import {
   buildPollInfoLabel,
+  localizePollOptions,
   getPollPercentages,
   getPollState,
   getPollTimeStatus,
@@ -30,10 +31,10 @@ export function useOpinionDetailState({ safeOpinion, basePositions, buildInitial
   );
 
   const poll = safeOpinion.poll ?? null;
-  const pollOptions = useMemo(
-    () => (Array.isArray(poll?.options) ? poll.options.filter(Boolean) : []),
-    [poll?.options]
-  );
+  const pollOptions = useMemo(() => {
+    const baseOptions = Array.isArray(poll?.options) ? poll.options : [];
+    return localizePollOptions(baseOptions, t);
+  }, [poll?.options, t]);
 
   const pollState = useSyncExternalStore(
     (callback) => subscribeToPollState(safeOpinion.id, callback),
@@ -98,12 +99,12 @@ export function useOpinionDetailState({ safeOpinion, basePositions, buildInitial
 
   const pollVoteState = pollState.voteState ?? {};
   const selectedPollOptions = pollState.selectedOptions ?? [];
-  const { isClosed: isPollClosed } = getPollTimeStatus(poll?.endsAt);
+  const { isClosed: isPollClosed } = getPollTimeStatus(poll?.endsAt, { t });
   const shouldShowPollResults = Boolean(pollOptions.length && (isPollClosed || selectedPollOptions.length));
   const pollPercentages = getPollPercentages(pollOptions, pollVoteState);
   const pollTotalVotes = getPollTotalVotes(pollOptions, pollVoteState);
   const pollInfoLabel = pollOptions.length
-    ? buildPollInfoLabel({ totalVotes: pollTotalVotes, allowMultiple: poll?.allowMultiple })
+    ? buildPollInfoLabel({ totalVotes: pollTotalVotes, allowMultiple: poll?.allowMultiple, t })
     : "";
 
   return {

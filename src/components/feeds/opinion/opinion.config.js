@@ -4,6 +4,7 @@ import { formatNewsRelativeTimeLabel } from "../../../shared/utils/date";
 import { formatOpinionFormat, formatOpinionStatus } from "../../../shared/feature-data/opinionFormatting";
 import {
   buildPollInfoLabel,
+  localizePollOptions,
   getPollPercentages,
   getPollTimeStatus,
   getPollTotalVotes,
@@ -40,7 +41,14 @@ export function buildOpinionFeedItem(opinion = {}) {
 export function useOpinionCardConfig(opinion) {
   const { t } = useI18n();
   const poll = opinion?.poll ?? null;
-  const { pollOptions, state, onToggleOption } = useOpinionPollState(opinion?.id ?? "opinion", poll);
+  const localizedPoll = useMemo(
+    () => ({
+      ...(poll ?? {}),
+      options: localizePollOptions(poll?.options ?? [], t),
+    }),
+    [poll, t]
+  );
+  const { pollOptions, state, onToggleOption } = useOpinionPollState(opinion?.id ?? "opinion", localizedPoll);
   const selectedPollOptions = useMemo(() => state.selectedOptions ?? [], [state.selectedOptions]);
   const pollVoteState = useMemo(() => state.voteState ?? {}, [state.voteState]);
 
@@ -54,12 +62,12 @@ export function useOpinionCardConfig(opinion) {
       opinion?.format && opinion.format !== "default" && opinionFormatLabel
         ? t("feed.formatLabel", { format: opinionFormatLabel }, "Formato: {{format}}")
         : "";
-    const { isClosed } = getPollTimeStatus(poll?.endsAt);
+    const { isClosed } = getPollTimeStatus(localizedPoll?.endsAt, { t });
     const shouldShowPollResults = Boolean(pollOptions.length && (isClosed || selectedPollOptions.length));
     const pollPercentages = getPollPercentages(pollOptions, pollVoteState);
     const pollTotalVotes = getPollTotalVotes(pollOptions, pollVoteState);
     const pollInfoLabel = pollOptions.length
-      ? buildPollInfoLabel({ totalVotes: pollTotalVotes, allowMultiple: poll?.allowMultiple })
+      ? buildPollInfoLabel({ totalVotes: pollTotalVotes, allowMultiple: localizedPoll?.allowMultiple, t })
       : "";
 
     return {
@@ -157,7 +165,7 @@ export function useOpinionCardConfig(opinion) {
       DetailPanelComponent: OpinionDetailPanel,
       buildDetailPanelProps: (nextOpinion) => ({ opinion: nextOpinion }),
     };
-  }, [onToggleOption, opinion, poll, pollOptions, pollVoteState, selectedPollOptions, t]);
+  }, [localizedPoll, onToggleOption, opinion, pollOptions, pollVoteState, selectedPollOptions, t]);
 }
 
 const buildOpinionDetailConfig = ({
