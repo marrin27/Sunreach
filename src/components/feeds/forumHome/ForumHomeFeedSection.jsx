@@ -21,7 +21,7 @@ export default function ForumHomeFeedSection({
         items={feedForumItems}
         activeId={activeForumFeedId}
         onToggle={(forumId) => setActiveForumFeedId((current) => (current === forumId ? null : forumId))}
-        actionLabel="Foros"
+        actionLabel={t("tabs.forums", {}, "Foros")}
         actionIcon="fa-solid fa-comments"
         onAction={() => {
           setActiveForumFeedId(null);
@@ -39,7 +39,7 @@ export default function ForumHomeFeedSection({
             </>
           }
           actionLabel={t("home.removeFilterLabel", {}, "Quitar filtro")}
-          actionAriaLabel="Quitar filtro de publicaciones"
+          actionAriaLabel={t("forums.removePublicationFilter", {}, "Quitar filtro de publicaciones")}
           onAction={() => setActiveForumFeedId(null)}
         />
       ) : null}
@@ -49,7 +49,7 @@ export default function ForumHomeFeedSection({
         items={homeFeedNews}
         isLoading={false}
         error={null}
-        emptyMessage={emptyMessage ?? "Aún no hay noticias en tus foros."}
+        emptyMessage={emptyMessage ?? t("forums.emptyHomeNews", {}, "Aún no hay noticias en tus foros.")}
         onOpenProfile={onOpenProfile}
       />
     </section>

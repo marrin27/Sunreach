@@ -1,5 +1,6 @@
 import IconButton from "../../../../../components/uiUtils/IconButton";
 import { useI18n } from "../../../../../shared/contexts/I18nContext";
+import { getListDisplayName } from "../../../../../shared/utils/listLocalization";
 import ListContextMenu from "../../../parts/ListContextMenu/ListContextMenu";
 import styles from "../../ListDetail.module.css";
 
@@ -16,6 +17,7 @@ export default function ListDetailHeader({
   onAddNewsToList,
 }) {
   const { t } = useI18n();
+  const displayName = getListDisplayName(list, t);
   return (
     <header className={styles.detailHeader}>
       <IconButton
@@ -27,7 +29,7 @@ export default function ListDetailHeader({
       <div className={styles.headerContent}>
         <div className={styles.headerTopRow}>
           <div className={styles.headerText}>
-            <h1 className={styles.detailTitle}>{list.name}</h1>
+            <h1 className={styles.detailTitle}>{displayName}</h1>
             <p className={styles.detailMeta}>{metaLabel}</p>
           </div>
 

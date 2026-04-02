@@ -9,6 +9,11 @@ function NotificationItem({
   onOpenProfile,
   onNotificationKeyDown,
 }) {
+  const eventText = t(
+    `notifications.events.${notification.type}`,
+    {},
+    notification.eventText
+  );
   return (
     <li>
       <article
@@ -47,7 +52,7 @@ function NotificationItem({
             <span className={styles.notificationTime}>{notification.time}</span>
           </div>
 
-          <p className={styles.notificationSummary}>{notification.eventText}</p>
+          <p className={styles.notificationSummary}>{eventText}</p>
           <p className={styles.notificationContext}>{notification.previewText}</p>
         </div>
       </article>

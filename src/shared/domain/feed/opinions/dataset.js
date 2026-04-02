@@ -5,26 +5,26 @@ import { OPINION_MEDIA_BY_ID } from "./media";
 export const DEFAULT_OPINION_POSITIONS = [
   {
     "id": "a-favor",
-    "labelKey": "feed.opinions.positions.favor"
+    "label": "A favor"
   },
   {
     "id": "en-contra",
-    "labelKey": "feed.opinions.positions.against"
+    "label": "En contra"
   },
   {
     "id": "neutral",
-    "labelKey": "feed.opinions.positions.neutral"
+    "label": "Neutral"
   }
 ];
 
 export const DEFAULT_OPINION_CONCLUSIONS = [
   {
     id: "align-sources",
-    labelKey: "feed.conclusions.alignSources"
+    label: "Alinear las fuentes antes de publicar.",
   },
   {
     id: "define-responsibles",
-    labelKey: "feed.conclusions.defineResponsibles"
+    label: "Definir responsables por turno para validar incidencias.",
   }
 ];
 

@@ -12,6 +12,7 @@ import OpinionDetailPanel from "./detailPanel/OpinionDetailPanel";
 import styles from "./card/OpinionCard.module.css";
 import feedCardStyles from "../feedCard/FeedItemCard.module.css";
 import { useOpinionPollState } from "../feedCard/hooks/useOpinionPollState";
+import { useI18n } from "../../../shared/contexts/I18nContext";
 
 
 export function buildOpinionFeedItem(opinion = {}) {
@@ -37,6 +38,7 @@ export function buildOpinionFeedItem(opinion = {}) {
 }
 
 export function useOpinionCardConfig(opinion) {
+  const { t } = useI18n();
   const poll = opinion?.poll ?? null;
   const { pollOptions, state, onToggleOption } = useOpinionPollState(opinion?.id ?? "opinion", poll);
   const selectedPollOptions = useMemo(() => state.selectedOptions ?? [], [state.selectedOptions]);
@@ -46,11 +48,11 @@ export function useOpinionCardConfig(opinion) {
     const status = formatOpinionStatus({
       status: opinion?.status,
       participantCount: opinion?.participantCount,
-    });
-    const opinionFormatLabel = formatOpinionFormat(opinion?.format);
+    }, t);
+    const opinionFormatLabel = formatOpinionFormat(opinion?.format, t);
     const specialFormatMetaLabel =
       opinion?.format && opinion.format !== "default" && opinionFormatLabel
-        ? `Formato: ${opinionFormatLabel}`
+        ? t("feed.formatLabel", { format: opinionFormatLabel }, "Formato: {{format}}")
         : "";
     const { isClosed } = getPollTimeStatus(poll?.endsAt);
     const shouldShowPollResults = Boolean(pollOptions.length && (isClosed || selectedPollOptions.length));
@@ -155,7 +157,7 @@ export function useOpinionCardConfig(opinion) {
       DetailPanelComponent: OpinionDetailPanel,
       buildDetailPanelProps: (nextOpinion) => ({ opinion: nextOpinion }),
     };
-  }, [onToggleOption, opinion, poll, pollOptions, pollVoteState, selectedPollOptions]);
+  }, [onToggleOption, opinion, poll, pollOptions, pollVoteState, selectedPollOptions, t]);
 }
 
 const buildOpinionDetailConfig = ({

@@ -30,7 +30,7 @@ export default function ProfileHeader({
   buildCropImageStyle,
 }) {
   const { t } = useI18n();
-  const { profileDisplayName, coverAlt, avatarAlt, websiteHref, statsItems } =
+  const { profileDisplayName, coverAlt, avatarAlt, websiteHref, statsItems, joinedLabel } =
     buildProfileHeaderData(profile, t);
 
   return (
@@ -176,7 +176,7 @@ export default function ProfileHeader({
               ) : null}
               <li className={styles.metaItem}>
                 <i className={`fa-regular fa-calendar ${shared.metaIcon}`.trim()} aria-hidden="true"></i>
-                <span>{profile.joined}</span>
+                <span>{joinedLabel || profile.joined}</span>
               </li>
             </ul>
           </div>

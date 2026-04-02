@@ -64,7 +64,7 @@ export function buildOpinionAfterNews({
       <div className={styles.amaSection}>
         <section className={styles.opinionSection}>
           <div className={styles.opinionSectionHeader}>
-            <h2 className={styles.opinionSectionTitle}>Preguntas y respuestas</h2>
+            <h2 className={styles.opinionSectionTitle}>{t("feed.ama.questionsAndAnswers", {}, "Preguntas y respuestas")}</h2>
           </div>
           <ul className={styles.amaList}>
             {amaQuestions.map((question) => (
@@ -89,7 +89,7 @@ export function buildOpinionAfterNews({
                       <p className={styles.amaAnswerText}>{question.answer.text}</p>
                     </div>
                   ) : (
-                    <p className={styles.amaAnswerPending}>Sin respuesta todavía.</p>
+                    <p className={styles.amaAnswerPending}>{t("feed.ama.noAnswersYet", {}, "Sin respuesta todavía.")}</p>
                   )}
                 </div>
               </li>
@@ -105,7 +105,7 @@ export function buildOpinionAfterNews({
       <div className={styles.opinionExtras}>
         <section className={styles.opinionSection}>
           <div className={styles.opinionSectionHeader}>
-            <h2 className={styles.opinionSectionTitle}>Newsuras</h2>
+            <h2 className={styles.opinionSectionTitle}>{t("feed.opinions.positionsTitle", {}, "Posturas")}</h2>
           </div>
           <div className={styles.opinionPositions}>
             <button
@@ -115,7 +115,7 @@ export function buildOpinionAfterNews({
               }`.trim()}
               onClick={() => setActiveCommentFilter("todos")}
             >
-              <span className={styles.opinionPositionLabel}>Todos</span>
+              <span className={styles.opinionPositionLabel}>{t("common.all", {}, "Todos")}</span>
             </button>
             {displayedPositions.map((position) => {
               const isActive = position.id === activeCommentFilter;
@@ -140,7 +140,9 @@ export function buildOpinionAfterNews({
             <h2 className={styles.opinionSectionTitle}>{t("feed.opinions.conclusions")}</h2>
             <ul className={styles.opinionConclusionList}>
               {conclusions.map((item, index) => (
-                <li key={`${opinion.id}-conclusion-${index}`}>{t(item.labelKey)}</li>
+                <li key={`${opinion.id}-conclusion-${index}`}>
+                  {item.label ?? item.text ?? item.name ?? item.labelKey}
+                </li>
               ))}
             </ul>
           </section>

@@ -9,7 +9,7 @@ import FeedDetailDiscussionToolbar from "./parts/FeedDetailDiscussionToolbar";
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
 import { NewsProfileProvider, useNewsProfileAction } from "../../../shared/contexts/NewsProfileContext";
 import { NewsThreadProvider } from "../../../shared/contexts/NewsThreadContext";
-import newsConfig from "../news/news.config";
+import { createNewsCardConfig } from "../news/news.config";
 import { useFeedDetailController } from "./hooks/useFeedDetailController";
 import { NavigationSidebar } from "../../menus/NavigationSidebar";
 import AsideSearch from "../../aside/AsideSearch";
@@ -56,7 +56,8 @@ export function FeedDetailPanel({
   disableRouteShell = false
 }) {
   const { t } = useI18n();
-  const resolvedConfig = config ?? newsConfig;
+  const defaultNewsConfig = useMemo(() => createNewsCardConfig(t), [t]);
+  const resolvedConfig = config ?? defaultNewsConfig;
   const resolvedNews = resolvedConfig.mapItemToNews?.(item) ?? item;
   const panelProps = resolvedConfig.getPanelProps?.({ item: resolvedNews, news: resolvedNews }) ?? {};
   const resolvedTitle = panelProps.title ?? title ?? t("explore.newsTitle", {}, "Noticia");

@@ -22,6 +22,7 @@ import { normalizeProfileHandle } from "../../../../shared/repositories/profile/
 import { useMediaPlayback } from "../../../../shared/contexts/MediaPlaybackContext";
 import { useFeedInteraction } from "../../../../shared/contexts/FeedInteractionContext";
 import useFeedRouteBridge from "../../../../shared/hooks/useFeedRouteBridge";
+import { useI18n } from "../../../../shared/contexts/I18nContext";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL =
@@ -36,6 +37,7 @@ export function useFeedDetailController({
   onEditNews,
   visibilityRootRef,
 }) {
+  const { t } = useI18n();
   const {
     resolvedAllowDiscussion,
     initialConversationMode,
@@ -475,9 +477,17 @@ export function useFeedDetailController({
     );
   }, [discussionAttachments, isDiscussionMode]);
 
-  const composerPlaceholder = isDiscussionMode ? "Escribe una aportación pública" : "Escribe un comentario público…";
-  const composerAriaLabel = isDiscussionMode ? "Añade una discursión con evidencias" : "Escribe un comentario público";
-  const composerSubmitLabel = isDiscussionMode ? "Aportar" : isSubmittingInlineComment ? "Comentando..." : "Comentar";
+  const composerPlaceholder = isDiscussionMode
+    ? t("feed.discussionContributionPlaceholder", {}, "Escribe una aportación pública")
+    : t("feed.publicCommentPlaceholder", {}, "Escribe un comentario público…");
+  const composerAriaLabel = isDiscussionMode
+    ? t("feed.discussionComposerAria", {}, "Añade una discusión con evidencias")
+    : t("feed.publicCommentPlaceholder", {}, "Escribe un comentario público");
+  const composerSubmitLabel = isDiscussionMode
+    ? t("feed.contributeAction", {}, "Aportar")
+    : isSubmittingInlineComment
+    ? t("feed.commenting", {}, "Comentando...")
+    : t("feed.commentAction", {}, "Comentar");
 
   const isComposerSubmitDisabled =
     isSubmittingInlineComment || !inlineCommentValue.trim() || (isDiscussionMode && !hasDiscussionEvidence);

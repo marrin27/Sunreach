@@ -4,7 +4,7 @@ import {
   buildTargetKey,
   combineClassNames,
 } from "../../hooks/threadUtils";
-
+import { useI18n } from "../../../../../shared/contexts/I18nContext";
 import styles from "./FeedItemCommentComposer.module.css";
 
 function autosizeTextarea(element) {
@@ -21,18 +21,22 @@ export default function FeedItemCommentComposer({
   onSubmit,
   className = "",
 }) {
+  const { t } = useI18n();
   const composerKey = buildTargetKey(target);
 
   return (
-    <div className={combineClassNames(styles.inlineReplyComposer, className)} aria-label="Responder comentario">
+    <div
+      className={combineClassNames(styles.inlineReplyComposer, className)}
+      aria-label={t("comments.replyComposerLabel", {}, "Responder comentario")}
+    >
       <div className={styles.inlineReplyComposerBody} data-target-key={composerKey}>
         <div className={styles.inlineReplyComposerAvatar} aria-hidden="true">
           {CURRENT_USER_AVATAR_URL ? (
-            <img
-              src={CURRENT_USER_AVATAR_URL}
-              alt="Avatar del autor"
-              className={styles.inlineReplyComposerAvatarImage}
-            />
+              <img
+                src={CURRENT_USER_AVATAR_URL}
+                alt={t("profile.avatarAlt", { name: t("nav.items.profile", {}, "perfil") }, "Avatar de {{name}}")}
+                className={styles.inlineReplyComposerAvatarImage}
+              />
           ) : (
             <span>{CURRENT_USER_INITIALS}</span>
           )}
@@ -61,7 +65,7 @@ export default function FeedItemCommentComposer({
                 disabled={!value.trim()}
                 onClick={() => onSubmit?.(target)}
               >
-                Responder
+                {t("feed.actions.reply", {}, "Responder")}
               </button>
             </div>
           </div>

@@ -5,6 +5,7 @@ import ListEditorModal from "../../modals/ListEditorModal";
 import { useFeedback } from "../../../shared/contexts/FeedbackContext";
 import { useUserLists } from "../../../shared/contexts/UserListsContext";
 import { useI18n } from "../../../shared/contexts/I18nContext";
+import { getListDisplayName } from "../../../shared/utils/listLocalization";
 import { formatNumber } from "../../../shared/utils/numbers";
 
 const ACTION_ITEMS_BASE = [
@@ -401,29 +402,32 @@ export default function FeedItemActionsBar({
             <div className={styles.saveMenu} ref={menuRef} role="menu">
               <p className={styles.saveMenuHeader}>{t("lists.yourLists", {}, "Tus listas")}</p>
               <div className={styles.saveMenuList}>
-                {saveOptions.map((list) => (
-                  <button
-                    key={list.id}
-                    type="button"
-                    className={`${styles.saveMenuItem} ${
-                      isNewsInList(feedItem?.id, list.id) ? styles.saveMenuItemActive : ""
-                    }`}
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      handleSaveToList(list.id);
-                    }}
-                  >
-                    <i
-                      className={`${
-                        isNewsInList(feedItem?.id, list.id)
-                          ? "fa-solid fa-bookmark"
-                          : "fa-regular fa-bookmark"
-                      } ${styles.saveMenuItemIcon}`}
-                      aria-hidden="true"
-                    ></i>
-                    <span>{list.name}</span>
-                  </button>
-                ))}
+                {saveOptions.map((list) => {
+                  const displayName = getListDisplayName(list, t);
+                  return (
+                    <button
+                      key={list.id}
+                      type="button"
+                      className={`${styles.saveMenuItem} ${
+                        isNewsInList(feedItem?.id, list.id) ? styles.saveMenuItemActive : ""
+                      }`}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        handleSaveToList(list.id);
+                      }}
+                    >
+                      <i
+                        className={`${
+                          isNewsInList(feedItem?.id, list.id)
+                            ? "fa-solid fa-bookmark"
+                            : "fa-regular fa-bookmark"
+                        } ${styles.saveMenuItemIcon}`}
+                        aria-hidden="true"
+                      ></i>
+                      <span>{displayName}</span>
+                    </button>
+                  );
+                })}
               </div>
               <button
                 type="button"

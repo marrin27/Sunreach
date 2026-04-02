@@ -137,7 +137,7 @@ export default function ExploreSearchBar({
                             {suggestion.displayLabel}
                           </span>
                           <span className={classNames.suggestionMeta}>
-                            Explora resultados relacionados
+                            {t("aside.searchRelated", {}, "Explora resultados relacionados")}
                           </span>
                         </>
                       )}

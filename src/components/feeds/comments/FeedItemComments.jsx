@@ -343,7 +343,8 @@ function FeedItemCommentsContent({
                     className={styles.threadNoticeBarInFlow}
                     text={
                       <>
-                        Viendo respuestas de <strong>{threadNotice?.displayName ?? ""}</strong>.
+                        {t("feed.viewingRepliesFrom", {}, "Viendo respuestas de")}{" "}
+                        <strong>{threadNotice?.displayName ?? ""}</strong>.
                       </>
                     }
                     actionLabel={t('feed.closeThread', {}, 'Cerrar hilo')}
