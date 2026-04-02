@@ -99,6 +99,7 @@ const fr = {
     attachment: "Pièce jointe",
     viewAll: "Voir tout",
     viewAllRecommendations: "Voir toutes les recommandations",
+    all: "Tous",
   },
   tabs: {
     following: "Abonnements",
@@ -111,6 +112,7 @@ const fr = {
     lists: "Listes",
   },
   lists: {
+    readLaterName: "À lire plus tard",
     openList: "Ouvrir la liste {{name}}",
     removeSavedList: "Retirer la liste enregistrée",
     saveList: "Enregistrer la liste",
@@ -171,6 +173,12 @@ const fr = {
     yourLists: "Vos listes",
     createNewListLabel: "Créer une nouvelle liste",
     goToReadLater: "Aller à 'À lire plus tard'",
+    feedback: {
+      deleted: "Liste \"{{name}}\" supprimée",
+      removedSaved: "Liste \"{{name}}\" retirée des enregistrées",
+      created: "Liste \"{{name}}\" créée",
+      updated: "Liste \"{{name}}\" mise à jour",
+    },
   },
   profile: {
     back: "Retour à la vue précédente",
@@ -183,6 +191,13 @@ const fr = {
     followAria: "Suivre {{name}}",
     unfollowAria: "Ne plus suivre {{name}}",
     joinedOn: "Inscrit en {{month}} {{year}}",
+    stats: {
+      news: "Publications",
+      following: "Abonnements",
+      followerSingular: "Abonné",
+      followerPlural: "Abonnés",
+      forums: "Forums",
+    },
     notifyNewPosts: "Notifier les nouveaux messages",
     sections: "Sections du profil",
     crop: {
@@ -315,15 +330,11 @@ const fr = {
     detailAndCommentsLabel: "Détail et commentaires de la publication",
     closeThread: "Fermer le fil",
     closeThreadUser: "Fermer le fil de réponse de {{name}}",
+    viewingRepliesFrom: "Affichage des réponses de",
     noContributionsYet: "Aucune contribution pour l'instant.",
     noCommentsYet: "Aucun commentaire pour l'instant.",
     replyQuestionAria: "Répondre à la question",
     opinions: {
-      positions: {
-        favor: "En faveur",
-        against: "Contre",
-        neutral: "Neutre",
-      },
       conclusions: "Conclusions",
       coreLabels: {
         immediateImpact: "Impact immédiat sur les services",
@@ -347,10 +358,6 @@ const fr = {
         contractingPlatform: "Plateforme de passation de marchés",
       },
     },
-    conclusions: {
-      alignSources: "Alignez les sources avant de publier.",
-      defineResponsibles: "Définir les responsables par quart de travail pour valider les incidents.",
-    },
     pollOptions: {
       other: "Autre",
     },
@@ -370,6 +377,9 @@ const fr = {
     discussionIntentRefute: "Réfuter",
     discussionContributionPlaceholder: "Écrivez une contribution publique",
     publicCommentPlaceholder: "Écrivez un commentaire public…",
+    discussionComposerAria: "Ajoutez une discussion avec preuves",
+    commenting: "Commentaire en cours...",
+    commentAction: "Commenter",
     selectStanceLabel: "Sélectionnez une position",
     clearStanceLabel: "Effacer la position",
     communityNoteAria: "Note de la communauté",
@@ -380,6 +390,12 @@ const fr = {
       debate: "Débat",
       ama: "AMA",
       opinion: "Opinion",
+    },
+    newsTitle: "News",
+    pagesCount: "{{count}} pages",
+    ama: {
+      questionsAndAnswers: "Questions et réponses",
+      noAnswersYet: "Pas encore de réponse.",
     },
     amaQuestionsCount: "{{count}} questions",
     contributeAction: "Contribuer",
@@ -476,6 +492,26 @@ const fr = {
       entertainment: "Divertissement",
       fashion: "Mode",
       sports: "Sports",
+    },
+    roles: {
+      admin: "Admin",
+      moderators: "Modérateurs",
+      members: "Membres",
+    },
+    menu: {
+      shareForum: "Partager le forum",
+      muteForum: "Mettre le forum en sourdine",
+      publishCommunication: "Publier une communication",
+      editForum: "Modifier le forum",
+      removeModerator: "Retirer modérateur",
+      assignModerator: "Nommer modérateur",
+      assignAdmin: "Nommer admin",
+      expel: "Expulser",
+      ban: "Bannir",
+    },
+    feedback: {
+      linkCopied: "Lien du forum copié.",
+      notificationsMuted: "Notifications du forum mises en sourdine.",
     },
     trendsTitle: "Tendances",
     featuredSourcesTitle: "Sources mises en avant",
@@ -672,6 +708,30 @@ const fr = {
       default: "{{name}} ne répondit pas aux exigences.",
     },
   },
+  reputation: {
+    status: {
+      veraz: {
+        label: "Vérifiée",
+        description:
+          "Cette news a été confirmée par l'algorithme de vérification et dispose de preuves cohérentes.",
+      },
+      "no-verificada": {
+        label: "Non vérifiée",
+        description:
+          "Cette news n'a pas encore été vérifiée par l'algorithme. Sa fiabilité est en attente de révision.",
+      },
+      dudosa: {
+        label: "Douteuse",
+        description:
+          "Cette news manque de preuves solides ou les preuves disponibles sont de faible qualité.",
+      },
+      falsa: {
+        label: "Fausse",
+        description:
+          "Cette news a été démentie par l'algorithme après détection de données trompeuses ou de sophismes.",
+      },
+    },
+  },
   comments: {
     replyPlaceholder: "Répondre à ce commentaire...",
     replyToUser: "Répondre à {{name}}",
@@ -680,6 +740,7 @@ const fr = {
     sectionLabel: "Commentaires",
     empty: "Aucun commentaire pour l'instant",
     sortLabel: "Trier les commentaires",
+    replyComposerLabel: "Répondre au commentaire",
   },
   following: {
     followedProfiles: "Profils que vous suivez",

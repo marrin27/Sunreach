@@ -29,7 +29,7 @@ const STATUS_CONFIG = {
 
 const DEFAULT_STATUS = "no-verificada";
 
-export function getReputationState(news, { now = Date.now() } = {}) {
+export function getReputationState(news, { now = Date.now(), t = null } = {}) {
   if (!news) {
     return {
       status: DEFAULT_STATUS,
@@ -58,6 +58,10 @@ export function getReputationState(news, { now = Date.now() } = {}) {
   return {
     status,
     ...STATUS_CONFIG[status],
+    label: t ? t(`reputation.status.${status}.label`, {}, STATUS_CONFIG[status].label) : STATUS_CONFIG[status].label,
+    description: t
+      ? t(`reputation.status.${status}.description`, {}, STATUS_CONFIG[status].description)
+      : STATUS_CONFIG[status].description,
     updatedLabel,
   };
 }

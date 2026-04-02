@@ -39,9 +39,11 @@ export function buildNewsFeedItem(news = {}) {
   };
 }
 
-const newsCardConfig = {
-  type: "news",
-  styles: {
+export function createNewsCardConfig(t) {
+  const tx = (key, params, fallback) => (typeof t === "function" ? t(key, params, fallback) : fallback);
+  return {
+    type: "news",
+    styles: {
     card: styles.card,
     cardInteractive: styles.cardInteractive,
     menuWrapper: styles.menuWrapper,
@@ -78,9 +80,9 @@ const newsCardConfig = {
       title: styles.linkPreviewTitle,
     },
   },
-  buildHeader: ({ item, feedItem }) => {
+    buildHeader: ({ item, feedItem }) => {
     const relativeTimeLabel = formatNewsRelativeTimeLabel(feedItem.createdAt);
-    const reputationState = getReputationState(item);
+    const reputationState = getReputationState(item, { t });
     const totalPages = Array.isArray(item?.pages) ? item.pages.length + 1 : 1;
 
     return {
@@ -92,7 +94,7 @@ const newsCardConfig = {
       renderSecondary: () => (
         <>
           <NewsStatusLabel status={reputationState?.status} label={reputationState?.label} icon={reputationState?.icon} />
-          {totalPages > 1 ? <span className={styles.secondaryMetaText}>{totalPages} páginas</span> : null}
+          {totalPages > 1 ? <span className={styles.secondaryMetaText}>{tx("feed.pagesCount", { count: totalPages }, `${totalPages} páginas`)}</span> : null}
         </>
       ),
     };
@@ -116,17 +118,19 @@ const newsCardConfig = {
   DetailPanelComponent: NewsDetailPanel,
   buildDetailPanelProps: (news) => ({ news }),
   mapItemToNews: (item) => item,
-  getPanelProps: () => ({
-    entityType: "news",
-    title: "Noticia",
-    backButtonAriaLabel: "Volver a la vista anterior",
+    getPanelProps: () => ({
+      entityType: "news",
+      title: tx("feed.newsTitle", {}, "Noticia"),
+      backButtonAriaLabel: tx("aria.backButton", {}, "Volver a la vista anterior"),
     contentComponentProps: {
       showActions: true,
     },
     replyModalProps: {
       initialMode: "discursion",
     },
-  }),
-};
+    }),
+  };
+}
 
+const newsCardConfig = createNewsCardConfig();
 export default newsCardConfig;

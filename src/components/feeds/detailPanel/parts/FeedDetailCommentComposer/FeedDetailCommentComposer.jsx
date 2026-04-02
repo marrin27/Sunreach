@@ -1,4 +1,5 @@
 import styles from "./FeedDetailCommentComposer.module.css";
+import { useI18n } from "../../../../../shared/contexts/I18nContext";
 
 export default function FeedDetailCommentComposer({
   currentUserAvatarUrl,
@@ -16,12 +17,17 @@ export default function FeedDetailCommentComposer({
   handleInlineCommentSubmit,
   composerSubmitLabel,
 }) {
+  const { t } = useI18n();
   return (
     <section className={styles.commentComposer}>
       <div className={styles.commentComposerTop}>
         <div className={styles.commentComposerAvatar} aria-hidden="true">
           {currentUserAvatarUrl ? (
-            <img src={currentUserAvatarUrl} alt="Avatar del autor" className={styles.commentComposerAvatarImage} />
+            <img
+              src={currentUserAvatarUrl}
+              alt={t("profile.avatarAlt", { name: t("nav.items.profile", {}, "perfil") }, "Avatar de {{name}}")}
+              className={styles.commentComposerAvatarImage}
+            />
           ) : (
             <span aria-hidden="true">{currentUserInitials}</span>
           )}

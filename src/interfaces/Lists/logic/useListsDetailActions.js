@@ -1,6 +1,8 @@
 import { useCallback, useMemo, useState } from "react";
 
 import useConfirmAction from "../../../shared/hooks/useConfirmAction";
+import { useI18n } from "../../../shared/contexts/I18nContext";
+import { getListDisplayName } from "../../../shared/utils/listLocalization";
 
 export default function useListsDetailActions({
   activeList,
@@ -27,6 +29,7 @@ export default function useListsDetailActions({
   updateList,
   cancelBulkDelete,
 }) {
+  const { t } = useI18n();
   const [selectedAddNewsNews, setLocalSelectedAddNewsNews] = useState(null);
   const [addNewsConversationMode, setLocalAddNewsConversationMode] = useState("comentarios");
   const [addingNewsForList, setLocalAddingNewsForList] = useState(null);
@@ -81,7 +84,8 @@ export default function useListsDetailActions({
         rememberSnapshot({ activeListId: null, selectedNewsId: null });
       }
       closeListMenu();
-      showFeedback({ message: `Lista "${list.name}" eliminada` });
+      const listName = getListDisplayName(list, t);
+      showFeedback({ message: t("lists.feedback.deleted", { name: listName }, `Lista "${listName}" eliminada`) });
     },
   });
 
@@ -95,7 +99,8 @@ export default function useListsDetailActions({
         rememberSnapshot({ activeListId: null, selectedNewsId: null });
       }
       closeListMenu();
-      showFeedback({ message: `Lista "${list.name}" quitada de guardadas` });
+      const listName = getListDisplayName(list, t);
+      showFeedback({ message: t("lists.feedback.removedSaved", { name: listName }, `Lista "${listName}" quitada de guardadas`) });
     },
   });
 
@@ -119,17 +124,19 @@ export default function useListsDetailActions({
   const handleSaveList = useCallback(() => {
     if (isCreatingList) {
       const createdList = createList(editValues);
-      showFeedback({ message: `Lista "${createdList.name}" creada` });
+      const listName = getListDisplayName(createdList, t);
+      showFeedback({ message: t("lists.feedback.created", { name: listName }, `Lista "${listName}" creada`) });
       setEditValues({ name: "", description: "", visibility: "public" });
       return;
     }
 
     if (editingList) {
       updateList(editingList.id, editValues);
-      showFeedback({ message: `Lista "${editValues.name}" actualizada` });
+      const listName = editValues?.name ?? "";
+      showFeedback({ message: t("lists.feedback.updated", { name: listName }, `Lista "${listName}" actualizada`) });
       closeListEditorModal();
     }
-  }, [closeListEditorModal, createList, editValues, editingList, isCreatingList, setEditValues, showFeedback, updateList]);
+  }, [closeListEditorModal, createList, editValues, editingList, isCreatingList, setEditValues, showFeedback, t, updateList]);
 
   const handleCloseAllModals = useCallback(() => {
     closeListEditorModal();

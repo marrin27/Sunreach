@@ -1,4 +1,5 @@
 import { getLinkLabel } from "../../../../shared/utils/links";
+import { getListDisplayName } from "../../../../shared/utils/listLocalization";
 import { useI18n } from "../../../../shared/contexts/I18nContext";
 import { buildListPreviewModel } from "../../lists.helpers";
 import { getListPermissions } from "../../listActions.helpers";
@@ -19,16 +20,17 @@ export default function ListsOverviewItem({
   onRemoveSaved,
 }) {
   const { t } = useI18n();
+  const displayName = getListDisplayName(list, t);
   const { previewNews, previewLineClamp, canShowMediaPreview, metaLabel } = buildListPreviewModel(list, t);
   const { isWatchLater, ...menuPermissions } = getListPermissions(list);
 
   return (
     <article className={styles.listEntry}>
-      <button type="button" className={styles.listEntryButton} onClick={() => onOpenList(list.routeId ?? list.id)} aria-label={t("lists.openList", { name: list.name }, `Abrir la lista ${list.name}`)}>
+      <button type="button" className={styles.listEntryButton} onClick={() => onOpenList(list.routeId ?? list.id)} aria-label={t("lists.openList", { name: displayName }, `Abrir la lista ${displayName}`)}>
         <div className={styles.listEntryContent}>
           <div className={styles.listHeader}>
             <div className={styles.listInfo}>
-              <h3 className={styles.listTitle}>{list.name}</h3>
+              <h3 className={styles.listTitle}>{displayName}</h3>
               <p className={styles.listMeta}>{metaLabel}</p>
             </div>
             <div className={styles.listHeaderActions}>
@@ -40,7 +42,7 @@ export default function ListsOverviewItem({
                     checked={isSelected}
                     disabled={isWatchLater}
                     onChange={() => onToggleSelection(list)}
-                    aria-label={isWatchLater ? t("lists.unavailableForDelete", {}, "Lista no disponible para eliminar") : t("lists.selectList", { name: list.name }, `Seleccionar ${list.name}`)}
+                    aria-label={isWatchLater ? t("lists.unavailableForDelete", {}, "Lista no disponible para eliminar") : t("lists.selectList", { name: displayName }, `Seleccionar ${displayName}`)}
                   />
                   <span className={styles.listEntryCheckboxIndicator}></span>
                 </label>
@@ -51,7 +53,7 @@ export default function ListsOverviewItem({
                     className={styles.listEntryMenuButton}
                     aria-haspopup="menu"
                     aria-expanded={isMenuOpen}
-                    aria-label={t("lists.actionsFor", { name: list.name }, `Acciones para ${list.name}`)}
+                    aria-label={t("lists.actionsFor", { name: displayName }, `Acciones para ${displayName}`)}
                     onClick={(event) => {
                       event.stopPropagation();
                       onToggleMenu(list);
