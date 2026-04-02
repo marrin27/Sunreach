@@ -4,6 +4,7 @@ import { formatNewsRelativeTimeLabel } from "../../../shared/utils/date";
 import { formatOpinionFormat, formatOpinionStatus } from "../../../shared/feature-data/opinionFormatting";
 import {
   buildPollInfoLabel,
+  localizePollOptions,
   getPollPercentages,
   getPollTimeStatus,
   getPollTotalVotes,

@@ -11,6 +11,32 @@ export const buildPollVoteState = (pollOptions = []) =>
     return acc;
   }, {});
 
+export const resolvePollOptionLabel = (
+  option = {},
+  t = (_key, _params, fallback = "") => fallback
+) => {
+  if (!option) return "";
+  if (typeof option.label === "string" && option.label.trim()) {
+    return option.label;
+  }
+  if (typeof option.labelKey === "string" && option.labelKey.trim()) {
+    return t(option.labelKey, {}, option.labelKey);
+  }
+  return "";
+};
+
+export const localizePollOptions = (
+  pollOptions = [],
+  t = (_key, _params, fallback = "") => fallback
+) =>
+  pollOptions
+    .filter(Boolean)
+    .map((option) => ({
+      ...option,
+      label: resolvePollOptionLabel(option, t),
+    }))
+    .filter((option) => Boolean(option.label));
+
 export const getPollTotalVotes = (pollOptions = [], voteState = {}) =>
   pollOptions.reduce((total, option) => {
     const optionId = option?.id ?? option?.label;

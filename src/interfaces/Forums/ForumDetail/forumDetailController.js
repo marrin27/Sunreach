@@ -12,7 +12,7 @@ function logForumDetailDebug(step, payload) {
 
 export function useForumDetailController({
   forum,
-  initialActiveTab = "opinions",
+  initialActiveTab = "opiniones",
   opinionItems = [],
   newsItems = [],
   communicationItems = [],
@@ -44,15 +44,15 @@ export function useForumDetailController({
       return;
     }
 
-    setActiveTab(initialActiveTab ?? "opinions");
+    setActiveTab(initialActiveTab ?? "opiniones");
     setSelectedOpinionItemId(null);
     setSelectedCommunicationItemId(null);
     prevForumRef.current = forumId;
   }, [forum?.id, initialActiveTab]);
 
   useEffect(() => {
-    if (selectedNewsId && activeTab !== "news") {
-      setActiveTab("news");
+    if (selectedNewsId && activeTab !== "noticias") {
+      setActiveTab("noticias");
     }
   }, [activeTab, selectedNewsId]);
 
