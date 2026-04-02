@@ -14,6 +14,21 @@ import { HISTORY_PEOPLE, HISTORY_NEWS } from "../../../shared/repositories/histo
 import { buildHistorialTabPath } from "../../../app/routes/viewRouteHelpers";
 import { createHistorySnapshot, persistHistorySnapshot } from "../historyController.helpers";
 
+const HISTORY_TAB_IDS = {
+  NEWS: "news",
+  DIRECT: "direct",
+  PEOPLE: "people",
+};
+
+const normalizeHistoryTab = (tabId) => {
+  if (tabId === HISTORY_TAB_IDS.NEWS || tabId === HISTORY_TAB_IDS.DIRECT || tabId === HISTORY_TAB_IDS.PEOPLE) {
+    return tabId;
+  }
+  if (tabId === "directo") return HISTORY_TAB_IDS.DIRECT;
+  if (tabId === "personas") return HISTORY_TAB_IDS.PEOPLE;
+  return HISTORY_TAB_IDS.NEWS;
+};
+
 export default function useHistorialController() {
   const navigate = useNavigate();
   const {
@@ -24,7 +39,7 @@ export default function useHistorialController() {
     onSubmitGlobalSearch,
   } = useAppShell();
   const viewStateScope = useViewStateScope();
-  const resolvedInitialActiveTab = viewStateScope?.initialActiveTab ?? "news";
+  const resolvedInitialActiveTab = normalizeHistoryTab(viewStateScope?.initialActiveTab);
   const resolvedInitialSelectedNewsId = viewStateScope?.initialSelectedNewsId ?? null;
   const resolvedInitialScrollTop = viewStateScope?.initialScrollTop ?? 0;
   const resolvedRememberState = viewStateScope?.onRememberState;
@@ -61,7 +76,7 @@ export default function useHistorialController() {
       return;
     }
 
-    const normalizedInitialTab = resolvedInitialActiveTab ?? "news";
+    const normalizedInitialTab = normalizeHistoryTab(resolvedInitialActiveTab);
     setActiveTab((previousTab) =>
       previousTab === normalizedInitialTab ? previousTab : normalizedInitialTab
     );
@@ -126,11 +141,11 @@ export default function useHistorialController() {
   }, [limitedHistoryNews]);
 
   const activeNews = useMemo(
-    () => (activeTab === "news" ? limitedHistoryNews : []),
+    () => (activeTab === HISTORY_TAB_IDS.NEWS ? limitedHistoryNews : []),
     [activeTab, limitedHistoryNews]
   );
   const activePeople = useMemo(
-    () => (activeTab === "personas" ? limitedHistoryPeople : []),
+    () => (activeTab === HISTORY_TAB_IDS.PEOPLE ? limitedHistoryPeople : []),
     [activeTab, limitedHistoryPeople]
   );
 
@@ -139,9 +154,10 @@ export default function useHistorialController() {
       return;
     }
 
-    setActiveTab(tabId);
+    const nextTabId = normalizeHistoryTab(tabId);
+    setActiveTab(nextTabId);
     setSelectedNewsId(null);
-    navigate(buildHistorialTabPath(tabId));
+    navigate(buildHistorialTabPath(nextTabId));
 
     const node = scrollContainerRef.current;
     if (node) {
@@ -235,7 +251,9 @@ export default function useHistorialController() {
       return;
     }
 
-    setSelectedNewsId(news.id);
+    if (typeof openFeedDetail !== "function") {
+      setSelectedNewsId(news.id);
+    }
     openFeedDetail?.({ entityType: "news", entity: news, options });
     setDetailConversationMode("comentarios");
   }, [openFeedDetail]);
@@ -254,7 +272,9 @@ export default function useHistorialController() {
       return;
     }
 
-    setSelectedNewsId(news.id);
+    if (typeof openFeedDetail !== "function") {
+      setSelectedNewsId(news.id);
+    }
     openFeedDetail?.({
       entityType: "news",
       entity: news,

@@ -25,6 +25,7 @@ import useForumEditorController from "./useForumEditorController";
 import useForumsForumActions from "./useForumsForumActions";
 import useForumsNewsActions from "./useForumsNewsActions";
 import useForumsHydration from "./useForumsHydration";
+import { getForumRoleLabel } from "./forumRoleLabels";
 import {
   buildForosTabPath,
   buildForumPath,
@@ -431,12 +432,7 @@ export default function useForumsController({
       const role = forum?.members?.find(
         (member) => normalizeProfileHandle(member.handle) === currentUserHandle
       )?.role;
-      if (!role) {
-        return null;
-      }
-      if (role === "admin") return t("forums.roles.admin", {}, "Admin");
-      if (role === "moderator") return t("forums.roles.moderators", {}, "Moderadores");
-      return t("forums.roles.members", {}, "Miembros");
+      return getForumRoleLabel(role, t);
     },
     [currentUserHandle, t]
   );

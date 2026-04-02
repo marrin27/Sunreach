@@ -100,6 +100,35 @@ export const buildComposerDraftFromNews = (news) => ({
   isPublishing: false,
 });
 
+export const isOpinionPresetNews = (presetNews) =>
+  Boolean(
+    presetNews?.context != null ||
+      (presetNews?.type && String(presetNews.type).toLowerCase() === "opinion")
+  );
+
+export const resolveOpinionTypeFromPresetNews = (presetNews) => {
+  if (Array.isArray(presetNews?.poll?.options) && presetNews.poll.options.length > 0) {
+    return "poll";
+  }
+  const format = String(presetNews?.format ?? "").toLowerCase();
+  if (format === "ama" || format === "debate" || format === "poll") {
+    return format;
+  }
+  return "default";
+};
+
+export const resolvePollOptionsFromPresetNews = (presetNews) => {
+  const options = Array.isArray(presetNews?.poll?.options)
+    ? presetNews.poll.options.map((option) => (option?.label ?? "").trim()).filter(Boolean)
+    : [];
+
+  if (!options.length) {
+    return ["", ""];
+  }
+
+  return options;
+};
+
 export const CROP_RATIO_OPTIONS = [
   {
     id: "square",

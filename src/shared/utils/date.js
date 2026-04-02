@@ -1,11 +1,30 @@
-const DATE_TIME_FORMATTER = new Intl.DateTimeFormat("en-US", {
-  hour: "numeric",
-  minute: "2-digit",
-  hour12: true,
-  month: "short",
-  day: "numeric",
-  year: "numeric",
-});
+import { DEFAULT_LOCALE, I18N_STORAGE_KEY } from "../i18n/resources";
+
+const LOCALE_TO_INTL = {
+  es: "es-ES",
+  en: "en-US",
+  fr: "fr-FR",
+};
+
+const formatterCache = new Map();
+
+function getActiveLocale() {
+  if (typeof window === "undefined") {
+    return DEFAULT_LOCALE;
+  }
+
+  const storedLocale = window.localStorage.getItem(I18N_STORAGE_KEY);
+  return LOCALE_TO_INTL[storedLocale] ? storedLocale : DEFAULT_LOCALE;
+}
+
+function getFormatter(locale, options) {
+  const key = `${locale}:${JSON.stringify(options)}`;
+  if (!formatterCache.has(key)) {
+    const intlLocale = LOCALE_TO_INTL[locale] ?? LOCALE_TO_INTL[DEFAULT_LOCALE];
+    formatterCache.set(key, new Intl.DateTimeFormat(intlLocale, options));
+  }
+  return formatterCache.get(key);
+}
 
 function ensureDateInstance(value) {
   const date = value instanceof Date ? value : new Date(value);
@@ -18,7 +37,15 @@ export function formatAbsoluteTime(value) {
     return "";
   }
 
-  return DATE_TIME_FORMATTER.format(date);
+  const locale = getActiveLocale();
+  return getFormatter(locale, {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  }).format(date);
 }
 
 export function formatRelativeTime(value, { now = Date.now() } = {}) {
@@ -48,16 +75,14 @@ export function formatRelativeTime(value, { now = Date.now() } = {}) {
     return `${diffInDays} d`;
   }
 
-  const monthFormatter = new Intl.DateTimeFormat("es-ES", {
-    day: "numeric",
-    month: "short",
-  });
+  const locale = getActiveLocale();
+  const monthFormatter = getFormatter(locale, { day: "numeric", month: "short" });
 
   if (diffInDays < 365) {
     return monthFormatter.format(date);
   }
 
-  const yearFormatter = new Intl.DateTimeFormat("es-ES", {
+  const yearFormatter = getFormatter(locale, {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -81,10 +106,6 @@ export function formatCreatedMonthYear(value) {
     return "";
   }
 
-  const formatter = new Intl.DateTimeFormat("es-ES", {
-    month: "long",
-    year: "numeric",
-  });
-
-  return `Se creó en ${formatter.format(date)}`;
+  const locale = getActiveLocale();
+  return getFormatter(locale, { month: "short", year: "numeric" }).format(date);
 }

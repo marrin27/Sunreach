@@ -31,6 +31,7 @@ export default function NewsComposerFooter(props) {
   const canAddPage = props.canAddPage ?? resolvedDerived?.canAddPage;
   const canPublish = props.canPublish ?? resolvedDerived?.canPublish;
   const isPublishing = props.isPublishing ?? resolvedState?.composerDraft?.isPublishing;
+  const isEditingPollPreset = props.isEditingPollPreset ?? resolvedDerived?.isEditingPollPreset;
 
   const opinionTypeButtonRef = props.opinionTypeButtonRef ?? resolvedRefs?.opinionTypeButtonRef;
   const opinionTypeListRef = props.opinionTypeListRef ?? resolvedRefs?.opinionTypeListRef;
@@ -130,6 +131,8 @@ export default function NewsComposerFooter(props) {
               type="button"
               className={`${sharedStyles.composerOpinionTypeButton} ${sharedStyles.composerOpinionTypeButtonActive}`.trim()}
               onClick={onToggleOpinionTypeList}
+              disabled={isEditingPollPreset}
+              aria-disabled={isEditingPollPreset}
               aria-haspopup="listbox"
               aria-expanded={isOpinionTypeListOpen}
             >

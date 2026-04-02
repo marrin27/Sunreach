@@ -20,6 +20,9 @@ import {
   createComposerDraft,
   createComposerEntry,
   findCropOptionByAspect,
+  isOpinionPresetNews,
+  resolveOpinionTypeFromPresetNews,
+  resolvePollOptionsFromPresetNews,
 } from "../NewsComposerModal.helpers.js";
 
 export function useNewsComposerController({
@@ -68,10 +71,10 @@ export function useNewsComposerController({
       setComposerDraft(nextDraft);
       setIsFocused(false);
       setComposerMode(options.composerMode ?? (forcedComposerMode ?? "noticia"));
-      setOpinionType("default");
-      setPollOptions(["", ""]);
-      setPollDurationDays(3);
-      setPollAllowsMultiple(false);
+      setOpinionType(options.opinionType ?? "default");
+      setPollOptions(options.pollOptions ?? ["", ""]);
+      setPollDurationDays(options.pollDurationDays ?? 3);
+      setPollAllowsMultiple(options.pollAllowsMultiple ?? false);
       setPollError("");
       setSelectedForumIds(() => (forumContext?.forumId ? [forumContext.forumId] : []));
       setIsOpinionTypeListOpen(false);
@@ -243,12 +246,15 @@ export function useNewsComposerController({
     }
 
     if (presetNews) {
-      const isOpinionPreset = Boolean(
-        presetNews?.context != null ||
-          (presetNews?.type && String(presetNews.type).toLowerCase() === "opinion")
-      );
+      const isOpinionPreset = isOpinionPresetNews(presetNews);
+      const nextOpinionType = isOpinionPreset
+        ? resolveOpinionTypeFromPresetNews(presetNews)
+        : "default";
       resetComposerState(buildComposerDraftFromNews(presetNews), {
         composerMode: isOpinionPreset ? "opinion" : "noticia",
+        opinionType: nextOpinionType,
+        pollOptions: nextOpinionType === "poll" ? resolvePollOptionsFromPresetNews(presetNews) : ["", ""],
+        pollAllowsMultiple: Boolean(presetNews?.poll?.allowMultiple),
       });
       return;
     }
@@ -807,6 +813,8 @@ export function useNewsComposerController({
     return entryEmpty || (shouldRequireAttachments && entryAttachmentsEmpty);
   });
   const isPollMode = composerMode === "opinion" && opinionType === "poll";
+  const isEditingPreset = Boolean(presetNews?.id);
+  const isEditingPollPreset = isEditingPreset && isPollMode;
   const filledPollOptionsCount = isPollMode ? pollOptions.map((opt) => opt.trim()).filter(Boolean).length : 0;
   const isPollOptionLimitReached = isPollMode && pollOptions.length >= pollOptionLimit;
   const canPublish = !hasInvalidEntries && (!isPollMode || filledPollOptionsCount >= 2);
@@ -868,6 +876,8 @@ export function useNewsComposerController({
       activeOpinionType,
       isComposerModeLocked,
       isForumAudienceLocked,
+      isEditingPreset,
+      isEditingPollPreset,
     },
     actions: {
       setIsFocused,
