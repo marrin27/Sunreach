@@ -271,6 +271,7 @@ Objetivo: el tab cambia por interacción del usuario sin ser “pisado” por re
 # Recordatorio adicional
 
 - No añadir etiquetas o textos explicativos nuevos a menos que el usuario lo solicite de forma explícita.
+- Toda etiqueta visible en UI (incluyendo headers de modales en modo edición/creación, placeholders, empty states y textos de fallback) debe salir de `shared/i18n/locales/*` mediante `t(...)`; no se permite texto hardcodeado en componentes.
 - Evitar el uso de estilos de “carta” en modales o composiciones nuevas; mantener superficies lisas y consistentes con el compositor de NewsDetailPanel.
 - Al crear compositores (incluidos modales), replica la estructura y comportamiento del compositor de NewsDetailPanel: línea separadora pegada al campo, crecimiento automático del textarea y acciones alineadas.
 - En notificaciones, el texto principal debe ser automático y genérico (evento + origen), nunca un resumen interpretativo del contenido.

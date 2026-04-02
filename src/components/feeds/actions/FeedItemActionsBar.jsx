@@ -295,6 +295,14 @@ export default function FeedItemActionsBar({
     showEditShortcut && typeof onEditNews === "function";
   const shouldShowDiscussionShortcut =
     showDiscussionShortcut && !shouldShowEditShortcut;
+  const editLabelKey =
+    String(feedItem?.type ?? "").toLowerCase() === "opinion"
+      ? "feed.editOpinionLabel"
+      : "feed.editPostLabel";
+  const editLabelFallback =
+    String(feedItem?.type ?? "").toLowerCase() === "opinion"
+      ? "Editar opinión"
+      : "Editar noticia";
 
   return (
     <div className={rowClassName}>
@@ -355,8 +363,8 @@ export default function FeedItemActionsBar({
             <button
               type="button"
               className={`${styles.newsActionButton} ${styles.discussionShortcutButton}`.trim()}
-              aria-label={t("feed.editPostLabel", {}, "Editar noticia")}
-              title={t("feed.editPostLabel", {}, "Editar noticia")}
+              aria-label={t(editLabelKey, {}, editLabelFallback)}
+              title={t(editLabelKey, {}, editLabelFallback)}
               onClick={(event) => {
                 event.stopPropagation();
                 onEditNews?.(feedItem);
