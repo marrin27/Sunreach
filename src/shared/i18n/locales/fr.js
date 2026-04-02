@@ -343,11 +343,6 @@ const fr = {
     opinions: {
       conclusions: "Conclusions",
       positionsTitle: "Positions",
-      coreLabels: {
-        immediateImpact: "Impact immédiat sur les services",
-        estimatedAffected: "Nombre estimé de personnes affectées",
-        verificationLevel: "Niveau de vérification disponible",
-      },
       links: {
         transportCommunication: "Centre de communication des transports",
         energyData: "Données énergétiques publiques",

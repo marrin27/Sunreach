@@ -343,11 +343,6 @@ const en = {
     opinions: {
       conclusions: "Conclusions",
       positionsTitle: "Stances",
-      coreLabels: {
-        immediateImpact: "Immediate impact on services",
-        estimatedAffected: "Estimated number affected",
-        verificationLevel: "Available verification level",
-      },
       links: {
         transportCommunication: "Transport communication center",
         energyData: "Public energy data",

@@ -31,10 +31,17 @@ export function useOpinionDetailState({ safeOpinion, basePositions, buildInitial
   );
 
   const poll = safeOpinion.poll ?? null;
-  const pollOptions = useMemo(() => {
-    const baseOptions = Array.isArray(poll?.options) ? poll.options : [];
-    return localizePollOptions(baseOptions, t);
-  }, [poll?.options, t]);
+  const pollOptions = useMemo(
+    () =>
+      (Array.isArray(poll?.options) ? poll.options : [])
+        .filter(Boolean)
+        .map((option) => ({
+          ...option,
+          label: option?.label ?? option?.labelKey ?? "",
+        }))
+        .filter((option) => Boolean(option.label)),
+    [poll?.options]
+  );
 
   const pollState = useSyncExternalStore(
     (callback) => subscribeToPollState(safeOpinion.id, callback),

@@ -428,7 +428,9 @@ export default function useForumsController({
 
   const getCurrentRoleLabel = useCallback(
     (forum) => {
-      const role = forum?.members?.find((member) => member.handle === currentUserHandle)?.role;
+      const role = forum?.members?.find(
+        (member) => normalizeProfileHandle(member.handle) === currentUserHandle
+      )?.role;
       if (!role) {
         return null;
       }

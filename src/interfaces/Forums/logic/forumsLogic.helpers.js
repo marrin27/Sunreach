@@ -33,6 +33,14 @@ export const EMPTY_FORUM_DRAFT = {
 
 
 export const normalizeForumDetailTab = (tabId) =>
-  tabId === "opiniones" || tabId === "noticias" || tabId === "comunicaciones" || tabId === "miembros"
+  tabId === "opinions" || tabId === "news" || tabId === "communications" || tabId === "members"
     ? tabId
-    : "opiniones";
+    : tabId === "opiniones"
+      ? "opinions"
+      : tabId === "noticias"
+        ? "news"
+        : tabId === "comunicaciones"
+          ? "communications"
+          : tabId === "miembros"
+            ? "members"
+            : "opinions";

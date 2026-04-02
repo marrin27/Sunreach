@@ -44,9 +44,15 @@ export function useOpinionCardConfig(opinion) {
   const localizedPoll = useMemo(
     () => ({
       ...(poll ?? {}),
-      options: localizePollOptions(poll?.options ?? [], t),
+      options: (Array.isArray(poll?.options) ? poll.options : [])
+        .filter(Boolean)
+        .map((option) => ({
+          ...option,
+          label: option?.label ?? option?.labelKey ?? "",
+        }))
+        .filter((option) => Boolean(option.label)),
     }),
-    [poll, t]
+    [poll]
   );
   const { pollOptions, state, onToggleOption } = useOpinionPollState(opinion?.id ?? "opinion", localizedPoll);
   const selectedPollOptions = useMemo(() => state.selectedOptions ?? [], [state.selectedOptions]);

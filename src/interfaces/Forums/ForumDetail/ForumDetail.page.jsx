@@ -150,7 +150,7 @@ export default function ForumDetailView({
       />
 
       <div className={styles.detailPanel}>
-        {activeTab === "opiniones" ? (
+        {activeTab === "opinions" ? (
           <OpinionProfileProvider onOpenProfile={resolvedOpenProfile}>
             <FeedItemList
               type={FEED_ITEM_TYPE.opinion}
@@ -162,7 +162,7 @@ export default function ForumDetailView({
               canModerateForumContent={canModerateForum}
             />
           </OpinionProfileProvider>
-        ) : activeTab === "noticias" ? (
+        ) : activeTab === "news" ? (
           <FeedItemList
             type={FEED_ITEM_TYPE.news}
             items={newsNews}
@@ -172,7 +172,7 @@ export default function ForumDetailView({
             }
             canModerateForumContent={canModerateForum}
           />
-        ) : activeTab === "comunicaciones" ? (
+        ) : activeTab === "communications" ? (
           <ForumDetailCommunicationList
             items={communicationItems}
             onSelectItem={setSelectedCommunicationItemId}
