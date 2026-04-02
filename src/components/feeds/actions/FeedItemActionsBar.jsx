@@ -367,7 +367,7 @@ export default function FeedItemActionsBar({
               title={t(editLabelKey, {}, editLabelFallback)}
               onClick={(event) => {
                 event.stopPropagation();
-                onEditNews?.(feedItem);
+                onEditNews?.(feedItem?.raw ?? feedItem);
               }}
             >
               <i className="fa-solid fa-pen-to-square" aria-hidden="true"></i>

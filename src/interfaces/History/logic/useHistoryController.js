@@ -251,7 +251,9 @@ export default function useHistorialController() {
       return;
     }
 
-    setSelectedNewsId(news.id);
+    if (typeof openFeedDetail !== "function") {
+      setSelectedNewsId(news.id);
+    }
     openFeedDetail?.({ entityType: "news", entity: news, options });
     setDetailConversationMode("comentarios");
   }, [openFeedDetail]);
@@ -270,7 +272,9 @@ export default function useHistorialController() {
       return;
     }
 
-    setSelectedNewsId(news.id);
+    if (typeof openFeedDetail !== "function") {
+      setSelectedNewsId(news.id);
+    }
     openFeedDetail?.({
       entityType: "news",
       entity: news,
