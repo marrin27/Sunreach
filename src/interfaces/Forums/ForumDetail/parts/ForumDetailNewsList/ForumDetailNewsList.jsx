@@ -1,7 +1,9 @@
 import { formatNumber } from "../../../../../shared/utils/numbers";
+import { useI18n } from "../../../../../shared/contexts/I18nContext";
 import styles from "./ForumDetailNewsList.module.css";
 
 export function ForumDetailNewsList({ items, isCurrentUserMember, onSelectItem }) {
+  const { t } = useI18n();
   return (
     <ul className={styles.newsList}>
       {items.map((item) => {
@@ -17,7 +19,7 @@ export function ForumDetailNewsList({ items, isCurrentUserMember, onSelectItem }
               <div className={styles.newsItem}>
                 <span className={styles.newsTitle}>{item.title}</span>
                 <span className={styles.newsCount}>
-                  {formatNumber(item.newsCount)} noticias · {item.relativeDateLabel}
+                  {t("forums.newsCount", { count: formatNumber(item.newsCount) }, "{{count}} noticias")} · {item.relativeDateLabel}
                 </span>
               </div>
             </button>
