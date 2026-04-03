@@ -59,12 +59,14 @@ export function useNewsComposerController({
   const topicInputRef = useRef(null);
   const composerTextareaRef = useRef(null);
 
+  const isEditingPreset = Boolean(presetNews?.id);
+
   const forcedComposerMode =
     forumContext?.composerMode === "opinion" || forumContext?.composerMode === "noticia"
       ? forumContext.composerMode
       : null;
-  const isComposerModeLocked = Boolean(forumContext?.lockComposerMode && forcedComposerMode);
-  const isForumAudienceLocked = Boolean(forumContext?.lockForumAudience && forumContext?.forumId);
+  const isComposerModeLocked = Boolean(forumContext?.lockComposerMode && forcedComposerMode) || isEditingPreset;
+  const isForumAudienceLocked = Boolean(forumContext?.lockForumAudience && forumContext?.forumId) || isEditingPreset;
 
   const resetComposerState = useCallback(
     (nextDraft = createComposerDraft(), options = {}) => {
@@ -813,7 +815,6 @@ export function useNewsComposerController({
     return entryEmpty || (shouldRequireAttachments && entryAttachmentsEmpty);
   });
   const isPollMode = composerMode === "opinion" && opinionType === "poll";
-  const isEditingPreset = Boolean(presetNews?.id);
   const isEditingPollPreset = isEditingPreset && isPollMode;
   const filledPollOptionsCount = isPollMode ? pollOptions.map((opt) => opt.trim()).filter(Boolean).length : 0;
   const isPollOptionLimitReached = isPollMode && pollOptions.length >= pollOptionLimit;

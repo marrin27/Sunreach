@@ -71,7 +71,7 @@ export function useViewNavigationActions({
     ]
   );
 
-  const handleAddNews = useCallback(() => {
+  const handleAddNews = useCallback((options = {}) => {
     const snapshot = rememberOnAddNews ? buildSnapshot() : undefined;
     if (markRememberOnAddNews) {
       markRemembered();
@@ -82,6 +82,7 @@ export function useViewNavigationActions({
       originSection,
       stateSnapshot: snapshot,
       ...(getAddNewsPayload?.({ snapshot }) ?? {}),
+      ...options,
     });
   }, [
     buildSnapshot,
