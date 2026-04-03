@@ -6,6 +6,7 @@ import { UserListsProvider } from "../shared/contexts/UserListsContext";
 import { MediaPlaybackProvider } from "../shared/contexts/MediaPlaybackContext";
 import { AppStateProvider } from "../shared/contexts/AppStateContext";
 import { I18nProvider } from "../shared/contexts/I18nContext";
+import { AppearanceProvider } from "../shared/contexts/AppearanceContext";
 import { UiStoreProvider } from "./state/uiStore";
 import { PageMemoryProvider } from "./state/pageMemoryStore";
 import ComposerProvider from "./features/composer/ComposerProvider";
@@ -17,19 +18,21 @@ import ComposerProvider from "./features/composer/ComposerProvider";
 export default function AppProviders({ children }) {
   return (
     <I18nProvider>
-      <AppStateProvider>
-      <UiStoreProvider>
-        <UserListsProvider>
-          <FeedbackProvider>
-            <MediaPlaybackProvider>
-              <PageMemoryProvider>
-                <ComposerProvider>{children}</ComposerProvider>
-              </PageMemoryProvider>
-            </MediaPlaybackProvider>
-          </FeedbackProvider>
-        </UserListsProvider>
-      </UiStoreProvider>
-      </AppStateProvider>
+      <AppearanceProvider>
+        <AppStateProvider>
+          <UiStoreProvider>
+            <UserListsProvider>
+              <FeedbackProvider>
+                <MediaPlaybackProvider>
+                  <PageMemoryProvider>
+                    <ComposerProvider>{children}</ComposerProvider>
+                  </PageMemoryProvider>
+                </MediaPlaybackProvider>
+              </FeedbackProvider>
+            </UserListsProvider>
+          </UiStoreProvider>
+        </AppStateProvider>
+      </AppearanceProvider>
     </I18nProvider>
   );
 }

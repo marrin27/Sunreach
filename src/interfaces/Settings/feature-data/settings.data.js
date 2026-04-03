@@ -75,6 +75,17 @@ export const SETTINGS_BY_SECTION = {
         { id: "dark", labelKey: "settings.options.dark" },
       ],
     },
+    {
+      id: "font-size",
+      labelKey: "settings.items.fontSize",
+      type: "select",
+      defaultValue: "medium",
+      options: [
+        { id: "small", labelKey: "settings.options.small" },
+        { id: "medium", labelKey: "settings.options.medium" },
+        { id: "large", labelKey: "settings.options.large" },
+      ],
+    },
     { id: "compact-mode", labelKey: "settings.items.compactMode", type: "toggle", defaultValue: false },
   ],
   accessibility: [
