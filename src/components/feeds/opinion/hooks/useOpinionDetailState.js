@@ -4,7 +4,6 @@ import { normalizeProfileHandle } from "../../../../shared/repositories/profile/
 import { formatOpinionFormat, formatOpinionStatus } from "../../../../shared/feature-data/opinionFormatting";
 import {
   buildPollInfoLabel,
-  localizePollOptions,
   getPollPercentages,
   getPollState,
   getPollTimeStatus,
