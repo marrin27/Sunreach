@@ -5,9 +5,12 @@
   --color-brand-primary-rgb: 37, 99, 235;
   --color-brand-primary-strong: #1d4ed8;
   --color-text-primary: #0f172a;
-  --color-text-muted: #657786;
+  --color-text-muted: #475569;
   --color-border-default: #e5e7eb;
+  --color-border-soft: rgba(15, 23, 42, 0.12);
   --color-surface-muted: #f5f8fa;
+  --color-surface-base: #ffffff;
+  --color-surface-raised: #ffffff;
   --color-white: #ffffff;
 
   /* Alias semánticos para compatibilidad progresiva */
@@ -101,10 +104,13 @@
   --color-text-primary: #f8fafc;
   --color-text-muted: #cbd5e1;
   --color-border-default: #475569;
+  --color-border-soft: rgba(148, 163, 184, 0.3);
   --color-surface-muted: #334155;
+  --color-surface-base: #0f172a;
+  --color-surface-raised: #1e293b;
   --color-input-border: #64748b;
   --color-input-bg: #1e293b;
-  --color-white: #334155;
+  --color-white: #1e293b;
   --color-overlay-backdrop: rgba(15, 23, 42, 0.9);
   --color-scrim-strong: rgba(15, 20, 25, 0.98);
   --scrollbar-thumb: rgba(255, 255, 255, 0.25);
@@ -113,7 +119,7 @@
 
 /* Font size - Small */
 [data-font-size="small"] {
-  --font-scale: 0.8;
+  --font-scale: 0.94;
 }
 
 /* Font size - Medium (default) */
@@ -124,5 +130,5 @@
 
 /* Font size - Large */
 [data-font-size="large"] {
-  --font-scale: 1.35;
+  --font-scale: 1.14;
 }
