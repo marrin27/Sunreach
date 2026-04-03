@@ -66,6 +66,13 @@
   color: var(--news-composer-color-primary-strong);
 }
 
+.composerModeButton:disabled,
+.composerOpinionTypeButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 .composerForumSelect {
   margin-left: 2px;
 }

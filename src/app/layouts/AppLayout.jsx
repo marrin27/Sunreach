@@ -7,6 +7,8 @@ import { AppShellProvider } from "../../shared/contexts/AppShellContext";
 import { FeedInteractionProvider } from "../../shared/contexts/FeedInteractionContext";
 import { CURRENT_PROFILE_HANDLE } from "../../shared/domain/profiles";
 import { getProfileByHandle } from "../../shared/repositories/profile/selectors";
+import { getForosByMemberHandle } from "../../shared/repositories/forum";
+import { CURRENT_USER } from "../../interfaces/Home/feature-data";
 import { useComposerContext } from "../features/composer/ComposerProvider";
 import { useUiStore } from "../state/uiStore";
 import useNavigateTo from "../routes/useNavigateTo";
@@ -74,7 +76,15 @@ export default function AppLayout() {
       setIsAuthenticated(false);
       navigate("/login", { replace: true });
     },
-    onRequestAddNews: (options = {}) => openComposer(options),
+    onRequestAddNews: (options = {}) => openComposer({
+      ...options,
+      availableForums: getForosByMemberHandle(CURRENT_USER.handle).map((forum) => ({
+        id: forum.id,
+        title: forum.title,
+        bannerUrl: forum.bannerUrl ?? null,
+        bannerAlt: forum.bannerAlt ?? forum.title,
+      })),
+    }),
     onOpenProfile: (profile) => {
       const resolved = profile?.handle ? profile : getProfileByHandle(profile?.handle, profile);
       if (!resolved?.handle) return;
