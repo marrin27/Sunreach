@@ -15,12 +15,12 @@
 
 .statusInactive {
   background: rgba(148, 163, 184, 0.2);
-  color: #475569;
+  color: var(--color-text-muted);
 }
 
 .metaDetail {
   font-size: var(--font-size-caption);
-  color: var(--muted-text, #64748b);
+  color: var(--color-text-muted);
   font-weight: 500;
 }
 

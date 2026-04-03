@@ -64,7 +64,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  color: #475569;
+  color: var(--color-text-muted);
   font-size: 0.92rem;
 }
 
@@ -74,16 +74,16 @@
 }
 
 .replyPreviewHandle {
-  color: #475569;
+  color: var(--color-text-muted);
 }
 
 .replyPreviewTime {
-  color: #64748b;
+  color: var(--color-text-muted);
 }
 
 .replyPreviewText {
   margin: 0;
-  color: #0f172a;
+  color: var(--color-text-primary);
   line-height: 1.5;
 }
 

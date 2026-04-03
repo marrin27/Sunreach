@@ -28,6 +28,29 @@ function SettingsControl({ item, onToggle, onSelect, onOpenDrilldown }) {
     );
   }
 
+  if (item.type === "buttonGroup") {
+    return (
+      <div className={styles.buttonGroupField}>
+        <span className={styles.settingLabel}>{item.label}</span>
+        <div className={styles.buttonGroup} role="group" aria-label={item.label}>
+          {item.options?.map((option) => (
+            <button
+              key={option.id}
+              type="button"
+              className={`${styles.buttonGroupItem} ${item.value === option.id ? styles.buttonGroupItemActive : ""}`.trim()}
+              onClick={() => onSelect(item.id, option.id)}
+              aria-pressed={item.value === option.id}
+              title={option.label}
+            >
+              {option.icon && <i className={option.icon} aria-hidden="true"></i>}
+              <span>{option.label}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   if (item.type === "drilldown") {
     return (
       <button

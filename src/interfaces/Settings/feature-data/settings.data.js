@@ -67,15 +67,25 @@ export const SETTINGS_BY_SECTION = {
     {
       id: "theme",
       labelKey: "settings.items.theme",
-      type: "select",
+      type: "buttonGroup",
       defaultValue: "system",
       options: [
-        { id: "system", labelKey: "settings.options.system" },
-        { id: "light", labelKey: "settings.options.light" },
-        { id: "dark", labelKey: "settings.options.dark" },
+        { id: "system", labelKey: "settings.options.system", icon: "fa-solid fa-circle-half-stroke" },
+        { id: "light", labelKey: "settings.options.light", icon: "fa-solid fa-sun" },
+        { id: "dark", labelKey: "settings.options.dark", icon: "fa-solid fa-moon" },
       ],
     },
-    { id: "compact-mode", labelKey: "settings.items.compactMode", type: "toggle", defaultValue: false },
+    {
+      id: "font-size",
+      labelKey: "settings.items.fontSize",
+      type: "buttonGroup",
+      defaultValue: "medium",
+      options: [
+        { id: "small", labelKey: "settings.options.small" },
+        { id: "medium", labelKey: "settings.options.medium" },
+        { id: "large", labelKey: "settings.options.large" },
+      ],
+    },
   ],
   accessibility: [
     { id: "reduce-motion", labelKey: "settings.items.reduceMotion", type: "toggle", defaultValue: false },

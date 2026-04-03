@@ -1,18 +1,89 @@
 /**
  * @file Estado y persistencia de vista para la aplicación: uiStore.
  */
-import { createContext, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useMemo, useState, useEffect } from "react";
 
 const UiStoreContext = createContext(null);
+
+const THEME_STORAGE_KEY = "app-theme";
+const FONT_SIZE_STORAGE_KEY = "app-font-size";
+
+function getCurrentTheme() {
+  if (typeof window === "undefined") return "system";
+  const stored = localStorage.getItem(THEME_STORAGE_KEY) || "system";
+  return stored;
+}
+
+function getCurrentFontSize() {
+  if (typeof window === "undefined") return "medium";
+  const stored = localStorage.getItem(FONT_SIZE_STORAGE_KEY) || "medium";
+  return stored;
+}
+
+function getSystemTheme() {
+  if (typeof window === "undefined") return "light";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function applyTheme(theme) {
+  if (typeof document === "undefined") return;
+  const effectiveTheme = theme === "system" ? getSystemTheme() : theme;
+  document.documentElement.setAttribute("data-theme", effectiveTheme);
+  localStorage.setItem(THEME_STORAGE_KEY, theme);
+}
+
+function applyFontSize(size) {
+  if (typeof document === "undefined") return;
+  document.documentElement.setAttribute("data-font-size", size);
+  localStorage.setItem(FONT_SIZE_STORAGE_KEY, size);
+}
 
 export function UiStoreProvider({ children }) {
   const [isAuthenticated, setIsAuthenticated] = useState(() =>
     Boolean(typeof window !== "undefined" && localStorage.getItem("token"))
   );
+  
+  const [theme, setThemeState] = useState(() => getCurrentTheme());
+  const [fontSize, setFontSizeState] = useState(() => getCurrentFontSize());
+
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
+
+  useEffect(() => {
+    applyFontSize(fontSize);
+  }, [fontSize]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const handleChange = () => {
+      if (theme === "system") {
+        applyTheme("system");
+      }
+    };
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, [theme]);
+
+  const setTheme = (newTheme) => {
+    setThemeState(newTheme);
+  };
+
+  const setFontSize = (newSize) => {
+    setFontSizeState(newSize);
+  };
 
   const value = useMemo(
-    () => ({ isAuthenticated, setIsAuthenticated }),
-    [isAuthenticated]
+    () => ({
+      isAuthenticated,
+      setIsAuthenticated,
+      theme,
+      setTheme,
+      fontSize,
+      setFontSize,
+    }),
+    [isAuthenticated, theme, fontSize]
   );
 
   return <UiStoreContext.Provider value={value}>{children}</UiStoreContext.Provider>;

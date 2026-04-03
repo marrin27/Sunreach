@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
@@ -6,6 +6,7 @@ import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
 import { buildSettingsPath } from "../../../app/routes/viewRouteHelpers";
 import { useI18n } from "../../../shared/contexts/I18nContext";
+import { useUiStore } from "../../../app/state/uiStore";
 import {
   SETTINGS_BY_SECTION,
   SETTINGS_DRILLDOWN,
@@ -62,6 +63,7 @@ export default function useSettingsController() {
   const navigate = useNavigate();
   const viewStateScope = useViewStateScope();
   const { locale, setLocale, supportedLocales, t } = useI18n();
+  const { setTheme, setFontSize, theme: uiTheme, fontSize: uiFontSize } = useUiStore();
   const initialSectionId = viewStateScope?.initialSectionId ?? null;
   const { onNavigateSection, onRequestAddNews, onLogout, onSubmitGlobalSearch, onOpenProfile } =
     useAppShell();
@@ -77,10 +79,21 @@ export default function useSettingsController() {
   const [settingsState, setSettingsState] = useState(() => {
     const baseState = buildInitialSettingsState();
     baseState["interface-language"] = supportedLocales.includes(locale) ? locale : "es";
+    baseState["theme"] = uiTheme;
+    baseState["font-size"] = uiFontSize;
     return baseState;
   });
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
+
+  // Sincronizar estado local con uiStore
+  useEffect(() => {
+    setSettingsState((prev) => ({
+      ...prev,
+      theme: uiTheme,
+      "font-size": uiFontSize,
+    }));
+  }, [uiTheme, uiFontSize]);
 
   const menuItems = useMemo(
     () => SETTINGS_MENU.map((item) => ({ ...item, label: t(item.labelKey, {}, item.id) })),
@@ -142,6 +155,14 @@ export default function useSettingsController() {
 
     if (settingId === "interface-language" && supportedLocales.includes(value)) {
       setLocale(value);
+    }
+
+    if (settingId === "theme") {
+      setTheme(value);
+    }
+
+    if (settingId === "font-size") {
+      setFontSize(value);
     }
   };
 

@@ -19,7 +19,8 @@
   min-height: 0;
   border-left: 1px solid var(--border-color);
   border-right: 1px solid var(--border-color);
-  background: #ffffff;
+  background: var(--color-white);
+  color: var(--color-text-primary);
 }
 
 .header {
@@ -32,12 +33,13 @@
   min-height: 56px;
   padding: 0 16px;
   border-bottom: 1px solid var(--border-color);
-  background: #ffffff;
+  background: var(--color-white);
+  color: var(--color-text-primary);
 }
 
 .header h1 {
   margin: 0;
-  font-size: 1.35rem;
+  font-size: var(--font-size-5);
   line-height: 1.2;
 }
 
@@ -91,7 +93,7 @@
 }
 
 .menuItem > i {
-  color: #64748b;
+  color: var(--color-text-muted);
 }
 
 .detailScreen {
@@ -111,8 +113,9 @@
 }
 
 .settingLabel {
-  font-size: 0.98rem;
-  font-weight: 500;
+  font-size: var(--font-size-body);
+  font-weight: 600;
+  color: var(--color-text-primary);
 }
 
 .toggleControl,
@@ -142,8 +145,8 @@
 }
 
 .staticValue {
-  color: #475569;
-  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-meta);
 }
 
 .toggleTrack {
@@ -187,6 +190,59 @@
   border-radius: 999px;
   border: 1px solid var(--border-color);
   padding: 0 12px;
-  font-size: 0.9rem;
-  background: #ffffff;
+  font-size: var(--font-size-body);
+  background: var(--color-white);
+  color: var(--color-text-primary);
+}
+
+.buttonGroupField {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 96px;
+  padding: 12px 0;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.buttonGroupItem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--color-white);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-body);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 200ms ease;
+  white-space: nowrap;
+}
+
+.buttonGroupItem:hover:not(:disabled) {
+  border-color: var(--color-brand-primary);
+  background: var(--color-primary-soft);
+}
+
+.buttonGroupItemActive {
+  border-color: var(--color-brand-primary) !important;
+  background: var(--color-brand-primary) !important;
+  color: var(--color-white) !important;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.2);
+}
+
+.buttonGroupItem i {
+  font-size: 1rem;
+}
+
+.asideSearch {
+  margin-bottom: 0;
 }

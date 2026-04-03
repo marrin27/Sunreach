@@ -95,7 +95,7 @@
 
 .opinionPositionCount {
   font-size: 0.78rem;
-  color: var(--muted-text, #64748b);
+  color: var(--color-text-muted);
 }
 
 .opinionPositionForm {

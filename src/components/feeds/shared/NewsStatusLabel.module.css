@@ -15,7 +15,7 @@
 }
 
 .statusLabel[data-status="no-verificada"] {
-  color: #64748b;
+  color: var(--color-text-muted);
 }
 
 .statusLabel[data-status="dudosa"] {
