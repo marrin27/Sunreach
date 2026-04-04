@@ -44,16 +44,13 @@
   overflow: hidden;
   background: transparent;
 
-  transform: translateZ(0);
-  will-change: transform;
-
 }
 
 .videoElement {
   width: 100%;
   height: 100%;
   display: block;
-  background: #0b1220;
+  background: var(--color-text-primary);
   max-width: 100%;
   max-height: 100%;
 
@@ -66,13 +63,13 @@
   gap: var(--space-2);
   padding: 6px 10px;
   border-radius: var(--radius-pill);
-  background: rgba(15, 23, 42, 0.72);
-  color: #fff;
+  background: var(--color-scrim-strong);
+  color: var(--color-static-white);
   font-size: var(--font-size-caption);
   font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid var(--color-border-soft);
   pointer-events: none;
 }
 
@@ -114,7 +111,7 @@
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 12px;
-  color: #fff;
+  color: var(--color-static-white);
   background: transparent;
   border-radius: 14px;
   box-shadow: none;
@@ -169,7 +166,7 @@
   left: 50%;
   transform: translateX(-50%);
   background: var(--color-surface-base);
-  border: 1px solid rgba(15, 23, 42, 0.12);
+  border: 1px solid var(--color-border-soft);
   border-radius: 12px;
   padding: 8px 10px;
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
@@ -193,7 +190,7 @@
   width: 140px;
   appearance: none;
   height: 5px;
-  background: linear-gradient(90deg, var(--color-brand-primary) 0%, #cbd5e1 100%);
+  background: linear-gradient(90deg, var(--color-brand-primary) 0%, var(--color-control-track) 100%);
   border-radius: var(--radius-pill);
   outline: none;
   cursor: pointer;
@@ -204,7 +201,7 @@
   width: 12px;
   height: 12px;
   border-radius: var(--radius-round);
-  background: #fff;
+  background: var(--color-surface-base);
   border: 2px solid var(--color-brand-primary);
   box-shadow: 0 0 0 3px rgba(var(--color-brand-primary-rgb), 0.16);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -214,7 +211,7 @@
   width: 12px;
   height: 12px;
   border-radius: var(--radius-round);
-  background: #fff;
+  background: var(--color-surface-base);
   border: 2px solid var(--color-brand-primary);
   box-shadow: 0 0 0 3px rgba(var(--color-brand-primary-rgb), 0.16);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -225,13 +222,13 @@
 .volumeSlider:active::-moz-range-thumb,
 .volumeSlider:focus-visible::-moz-range-thumb {
   transform: scale(1.08);
-  box-shadow: 0 0 0 6px rgba(96, 165, 250, 0.32);
+  box-shadow: 0 0 0 6px rgba(var(--color-brand-primary-rgb), 0.32);
 }
 
 .volumeValue {
   font-size: var(--font-size-caption);
   font-weight: 700;
-  color: #000;
+  color: var(--color-black);
 }
 
 .controlButton {
@@ -240,7 +237,7 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  color: var(--color-white);
+  color: var(--color-static-white);
   cursor: pointer;
   border-radius: 10px;
   background: transparent;
@@ -288,13 +285,13 @@
 }
 
 .timeline::-webkit-slider-runnable-track {
-  background: linear-gradient(90deg, var(--color-brand-primary) 0%, #cbd5e1 100%);
+  background: linear-gradient(90deg, var(--color-brand-primary) 0%, var(--color-control-track) 100%);
   height: 5px;
   border-radius: var(--radius-pill);
 }
 
 .timeline::-moz-range-track {
-  background: linear-gradient(90deg, var(--color-brand-primary) 0%, #cbd5e1 100%);
+  background: linear-gradient(90deg, var(--color-brand-primary) 0%, var(--color-control-track) 100%);
   height: 5px;
   border-radius: var(--radius-pill);
 }
@@ -304,7 +301,7 @@
   width: 12px;
   height: 12px;
   border-radius: var(--radius-round);
-  background: #fff;
+  background: var(--color-surface-base);
   border: 2px solid var(--color-brand-primary);
   box-shadow: 0 0 0 3px rgba(var(--color-brand-primary-rgb), 0.16);
   margin-top: -4px;
@@ -315,7 +312,7 @@
   width: 12px;
   height: 12px;
   border-radius: var(--radius-round);
-  background: #fff;
+  background: var(--color-surface-base);
   border: 2px solid var(--color-brand-primary);
   box-shadow: 0 0 0 3px rgba(var(--color-brand-primary-rgb), 0.16);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -326,7 +323,7 @@
 .timeline:active::-moz-range-thumb,
 .timeline:focus-visible::-moz-range-thumb {
   transform: scale(1.08);
-  box-shadow: 0 0 0 6px rgba(96, 165, 250, 0.32);
+  box-shadow: 0 0 0 6px rgba(var(--color-brand-primary-rgb), 0.32);
 }
 
 .timeMarker {
@@ -341,12 +338,12 @@
 
 .timeValue {
   text-align: right;
-  color: #fff;
+  color: var(--color-static-white);
 }
 
 .separator {
   opacity: 0.8;
-  color: #fff;
+  color: var(--color-static-white);
 }
 
 @media (max-width: 720px) {

@@ -572,7 +572,7 @@ export default function FeedVideoPlayer({
                   onChange={handleSeek}
                   className={styles.timeline}
                   style={{
-                    background: `linear-gradient(90deg, #2563eb 0%, #2563eb ${progress}%, #cbd5e1 ${progress}%, #cbd5e1 100%)`,
+                    background: `linear-gradient(90deg, var(--color-brand-primary) 0%, var(--color-brand-primary) ${progress}%, var(--color-control-track) ${progress}%, var(--color-control-track) 100%)`,
                   }}
                   aria-label={t('media.videoProgressBar', {}, 'Barra de progreso del video')}
                 />
@@ -618,7 +618,7 @@ export default function FeedVideoPlayer({
                     onChange={handleVolumeSlider}
                     className={styles.volumeSlider}
                     style={{
-                      background: `linear-gradient(90deg, #2563eb 0%, #2563eb ${volumeProgress}%, #cbd5e1 ${volumeProgress}%, #cbd5e1 100%)`,
+                      background: `linear-gradient(90deg, var(--color-brand-primary) 0%, var(--color-brand-primary) ${volumeProgress}%, var(--color-control-track) ${volumeProgress}%, var(--color-control-track) 100%)`,
                     }}
                     aria-label={t("media.volumeControlLabel", {}, "Control de volumen")}
                   />

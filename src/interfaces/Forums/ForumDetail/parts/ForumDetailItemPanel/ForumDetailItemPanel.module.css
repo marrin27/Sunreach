@@ -13,7 +13,7 @@
   gap: 16px;
   padding: 14px 20px 12px;
   border-bottom: 1px solid var(--border-color);
-  background-color: rgba(255, 255, 255, 0.97);
+  background-color: var(--color-surface-translucent);
   backdrop-filter: blur(12px);
 }
 

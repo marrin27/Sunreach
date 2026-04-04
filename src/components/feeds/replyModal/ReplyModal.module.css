@@ -179,7 +179,7 @@
 }
 
 .replyComposerStanceSelect {
-  border: 1px solid var(--border-color, #e5e7eb);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-pill);
   padding: 6px 12px;
   background: var(--color-surface-base);
@@ -191,7 +191,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border: 1px solid var(--border-color, #e5e7eb);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-pill);
   padding: 4px 8px 4px 12px;
   background: var(--color-surface-base);
@@ -207,13 +207,13 @@
 }
 
 .replyComposerStanceOtherInput::placeholder {
-  color: #94a3b8;
+  color: var(--color-input-border);
 }
 
 .replyComposerStanceOtherClear {
   border: none;
   background: transparent;
-  color: #64748b;
+  color: var(--color-text-muted);
   width: 24px;
   height: 24px;
   display: inline-flex;
@@ -225,7 +225,7 @@
 
 .replyComposerStanceOtherClear:hover,
 .replyComposerStanceOtherClear:focus-visible {
-  background: rgba(148, 163, 184, 0.2);
+  background: var(--color-surface-selected);
   color: var(--color-brand-primary);
   outline: none;
 }
@@ -243,8 +243,8 @@
   gap: var(--space-2);
   padding: 8px 12px;
   border-radius: var(--radius-pill);
-  border: 1px solid #cbd5e1;
-  background: #f1f5f9;
+  border: 1px solid var(--color-control-track);
+  background: var(--color-surface-muted);
   color: var(--color-text-primary);
   cursor: pointer;
   transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
@@ -371,8 +371,8 @@
   padding: 6px 14px;
   height: 34px;
   border-radius: 10px;
-  border: 1px solid #cbd5e1;
-  background: #f1f5f9;
+  border: 1px solid var(--color-control-track);
+  background: var(--color-surface-muted);
   color: var(--color-text-primary);
   gap: var(--space-2);
   font-weight: 600;
@@ -410,8 +410,8 @@
   width: 34px;
   height: 34px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(148, 163, 184, 0.4);
-  background-color: rgba(148, 163, 184, 0.12);
+  border: 1px solid var(--color-border-soft);
+  background-color: var(--color-primary-soft);
   color: var(--color-text-muted);
   cursor: pointer;
   transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
@@ -424,8 +424,8 @@
 .composerActionButton:hover,
 .composerActionButton:focus-visible {
   color: var(--color-brand-primary);
-  background-color: rgba(148, 163, 184, 0.2);
-  border-color: rgba(148, 163, 184, 0.6);
+  background-color: var(--color-surface-selected);
+  border-color: var(--color-border-soft);
   outline: none;
 }
 
@@ -438,7 +438,7 @@
 .composerActionButtonRequired:hover,
 .composerActionButtonRequired:focus-visible {
   color: var(--color-brand-primary);
-  background-color: #eff6ff;
+  background-color: rgba(var(--color-brand-primary-rgb), 0.08);
   border-color: var(--color-brand-primary);
 }
 
@@ -453,7 +453,7 @@
 .modalBackdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.55);
+  background: var(--color-overlay-backdrop);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: flex-start;

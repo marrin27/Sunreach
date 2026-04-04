@@ -24,7 +24,7 @@
   border-bottom: none;
   border-radius: 0;
   background-color: var(--color-surface-raised, var(--color-white));
-  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
+  box-shadow: var(--shadow-elevation-xl);
   max-width: 840px;
   width: 100%;
   --sticky-header-offset: 0px;

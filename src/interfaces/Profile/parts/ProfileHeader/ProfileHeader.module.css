@@ -166,7 +166,7 @@
 
 .profileHandle {
   composes: compactHandle from "../../../../shared/styles/NewsOpinionHeaderBody.module.css";
-  color: var(--muted-text, #657786);
+  color: var(--muted-text);
   font-size: 0.96rem;
 }
 
@@ -183,7 +183,7 @@
   padding: 0;
   margin: 0;
   list-style: none;
-  color: var(--muted-text, #657786);
+  color: var(--muted-text);
 }
 
 .metaItem {
@@ -192,6 +192,10 @@
   padding-top: 2px;
   gap: var(--space-2);
   font-size: 0.92rem;
+}
+
+.metaItem i {
+  color: var(--color-static-white);
 }
 
 .metaLink {
@@ -224,7 +228,7 @@
 }
 
 .statButton span {
-  color: var(--muted-text, #657786);
+  color: var(--muted-text);
 }
 
 .statButton[aria-pressed="true"] strong {
@@ -242,7 +246,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted-text, #657786);
+  color: var(--muted-text);
 }
 
 .reputationBlock {
@@ -264,7 +268,7 @@
 
 .reputationButton:hover .reputationLabel,
 .reputationButton:focus-visible .reputationLabel {
-  color: var(--muted-text, #657786);
+  color: var(--muted-text);
 }
 
 .reputationButton:hover .reputationValue,
@@ -288,7 +292,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted-text, #657786);
+  color: var(--muted-text);
 }
 
 .reputationRow {
@@ -316,7 +320,7 @@
   height: 6px;
   border-radius: var(--radius-pill);
   transform: translateY(-50%);
-  background-color: rgba(15, 23, 42, 0.12);
+  background-color: var(--color-border-soft);
   z-index: 0;
 }
 
@@ -329,7 +333,7 @@
   height: 6px;
   border-radius: var(--radius-pill);
   transform: translateY(-50%);
-  background-image: linear-gradient(to right, #ef4444 0%, #f59e0b 50%, #22c55e 100%);
+  background-image: linear-gradient(to right, var(--color-danger) 0%, var(--color-warning) 50%, var(--color-success) 100%);
   clip-path: inset(0 calc(100% - var(--reputation-progress, 0%)) 0 0);
   z-index: 1;
 }
@@ -396,13 +400,13 @@
 .reputationBar::-moz-range-track {
   height: 6px;
   border-radius: var(--radius-pill);
-  background-color: rgba(15, 23, 42, 0.12);
+  background-color: var(--color-border-soft);
 }
 
 .reputationBar::-moz-range-progress {
   height: 6px;
   border-radius: var(--radius-pill);
-  background-image: linear-gradient(to right, #ef4444 0%, #f59e0b 50%, #22c55e 100%);
+  background-image: linear-gradient(to right, var(--color-danger) 0%, var(--color-warning) 50%, var(--color-success) 100%);
   background-repeat: no-repeat;
   background-position: left center;
   background-size: calc(100% / var(--reputation-frac, 1)) 100%;

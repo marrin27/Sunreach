@@ -33,7 +33,7 @@
 .commentsEmptyText { 
     margin: 0; 
     font-size: 0.95rem; 
-    color: var(--muted-text, #64748b); 
+    color: var(--muted-text); 
     font-weight: 600; 
 }
 
