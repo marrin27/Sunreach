@@ -4,7 +4,7 @@
   gap: var(--space-2);
   padding: 10px 24px;
   background: var(--button-primary-gradient, var(--color-brand-primary));
-  color: #ffffff;
+  color: var(--color-white);
   font-size: 1rem;
   font-weight: 600;
   border-radius: 0;
@@ -20,7 +20,7 @@
   width: 6px;
   height: 24px;
   border-radius: 10px;
-  background: #ffffff;
+  background: var(--color-white);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
   flex-shrink: 0;
 }
@@ -40,9 +40,9 @@
   padding: 4px 10px;
   font-size: 1rem;
   font-weight: 600;
-  background-color: #ffffff;
+  background-color: var(--color-surface-base);
   color: var(--color-brand-primary);
-  border: 1.5px solid #ffffff;
+  border: 1.5px solid var(--color-white);
   border-radius: 10px;
   cursor: pointer;
   transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);

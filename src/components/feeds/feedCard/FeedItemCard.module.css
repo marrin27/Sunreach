@@ -165,7 +165,7 @@
 .linkPreviewTitle {
   font-size: 0.95rem;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--color-text-primary);
 }
 
 .card {

@@ -24,7 +24,7 @@
   width: 100%;
   padding: 10px 12px 10px 11px;
   background: var(--button-primary-gradient, var(--color-brand-primary));
-  color: #ffffff;
+  color: var(--color-white);
   border-radius: 14px;
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
   pointer-events: auto;
@@ -36,7 +36,7 @@
   width: 6px;
   height: 34px;
   border-radius: 10px;
-  background: #ffffff;
+  background: var(--color-white);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
 }
 
@@ -59,10 +59,10 @@
   font-size: 1rem;
   font-weight: 600;
 
-  background-color: #ffffff;
+  background-color: var(--color-surface-base);
   color: var(--color-brand-primary);
 
-  border: 1.5px solid #ffffff;  /* queda perfecto sobre fondo azul */
+  border: 1.5px solid var(--color-white);  /* queda perfecto sobre fondo azul */
   border-radius: 10px;          /* rectangular con esquinas suavemente redondeadas */
 
   cursor: pointer;

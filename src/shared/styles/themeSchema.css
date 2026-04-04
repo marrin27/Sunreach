@@ -119,7 +119,7 @@
 
 /* Font size - Small */
 [data-font-size="small"] {
-  --font-scale: 0.88;
+  --font-scale: 0.85;
 }
 
 /* Font size - Medium (default) */
@@ -130,5 +130,5 @@
 
 /* Font size - Large */
 [data-font-size="large"] {
-  --font-scale: 1.14;
+  --font-scale: 1.2;
 }

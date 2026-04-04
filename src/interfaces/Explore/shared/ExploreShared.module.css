@@ -25,7 +25,7 @@
   border-top: none;
   border-bottom: none;
   border-radius: 0;
-  background-color: #ffffff;
+  background-color: var(--color-surface-base);
   box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
   --sticky-header-offset: 0px;
   --explore-header-height: 76px;
@@ -81,7 +81,7 @@
 
 .searchInputCommandMode {
   color: transparent;
-  caret-color: #0f172a;
+  caret-color: var(--color-text-primary);
 }
 
 .searchValueOverlay {
@@ -101,7 +101,7 @@
 }
 
 .search:focus-within {
-  background-color: #ffffff;
+  background-color: var(--color-surface-base);
   border-color: rgba(var(--color-brand-primary-rgb), 0.35);
   box-shadow: 0 0 0 3px rgba(var(--color-brand-primary-rgb), 0.12);
 }
@@ -123,7 +123,7 @@
 
 .filterButton:hover,
 .filterButton:focus-visible {
-  background-color: #ffffff;
+  background-color: var(--color-surface-base);
   border: 1px solid var(--color-brand-primary);
   outline: none;
 }

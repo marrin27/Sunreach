@@ -67,7 +67,7 @@
 
 .filterButton:hover,
 .filterButton:focus-visible {
-  background-color: #ffffff;
+  background-color: var(--color-surface-base);
   border-color: var(--color-brand-primary);
   outline: none;
 }
@@ -101,7 +101,7 @@
 }
 
 .searchField:focus-within {
-  background-color: #ffffff;
+  background-color: var(--color-surface-base);
   border-color: rgba(var(--color-brand-primary-rgb), 0.35);
   box-shadow: 0 0 0 3px rgba(var(--color-brand-primary-rgb), 0.12);
 }

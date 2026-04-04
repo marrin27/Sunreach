@@ -21,7 +21,7 @@
   border-top: none;
   border-bottom: none;
   border-radius: 0;
-  background-color: #ffffff;
+  background-color: var(--color-surface-base);
   box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
   --sticky-header-offset: 0px;
 }
@@ -39,7 +39,7 @@
   padding: 16px;
   border: var(--border-default);
   border-radius: 16px;
-  background-color: #ffffff;
+  background-color: var(--color-surface-base);
 }
 
 .forumRulesCardHeader {

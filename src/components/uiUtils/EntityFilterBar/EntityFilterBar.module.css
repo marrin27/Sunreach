@@ -139,7 +139,7 @@
   height: 100%;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
+  color: var(--color-white);
   background-color: var(--avatar-color, var(--color-brand-primary));
   font-weight: 700;
 }
@@ -167,7 +167,7 @@
   min-width: 72px;
   border: 1.5px solid var(--color-brand-primary);
   border-radius: 18px;
-  background: #ffffff;
+  background: var(--color-surface-base);
   color: var(--color-brand-primary);
   font-size: var(--font-size-caption);
   font-weight: 700;

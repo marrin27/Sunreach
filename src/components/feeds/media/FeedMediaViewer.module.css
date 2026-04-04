@@ -44,10 +44,10 @@
   gap: var(--space-2);
   padding: 8px 10px;
   border-radius: 12px;
-  background: #ffffff;
+  background: var(--color-surface-base);
   border: 1px solid rgba(15, 23, 42, 0.1);
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
-  color: #0f172a;
+  color: var(--color-text-primary);
 }
 
 .closeButton {
@@ -152,7 +152,7 @@
   right: 16px;
   padding: 8px 10px;
   border-radius: 8px;
-  color: #0f172a;
+  color: var(--color-text-primary);
   font-weight: 700;
   font-size: var(--font-size-sm);
   z-index: 12;
@@ -177,9 +177,9 @@
   height: 44px;
   border-radius: 8px;
   border: 1px solid rgba(15, 23, 42, 0.1);
-  background: #ffffff;
+  background: var(--color-surface-base);
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
-  color: #0f172a;
+  color: var(--color-text-primary);
   cursor: pointer;
 }
 

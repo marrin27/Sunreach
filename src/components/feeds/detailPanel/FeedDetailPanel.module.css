@@ -12,7 +12,7 @@
   padding-top: calc(var(--news-detail-header-height) + var(--news-detail-notice-offset));
   overflow-x: hidden;
   overflow-y: visible;
-  background-color: #ffffff;
+  background-color: var(--color-surface-base);
 }
 
 .newsDetailCompact {

@@ -19,7 +19,7 @@
   border-radius: var(--radius-round);
   padding: 0;
   color: var(--color-brand-primary);
-  background: #ffffff;
+  background: var(--color-surface-base);
   font-size: 0.98rem;
   cursor: pointer;
   transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
@@ -79,7 +79,7 @@
 }
 
 .search:focus-within {
-  background-color: #ffffff;
+  background-color: var(--color-surface-base);
   border-color: rgba(var(--color-brand-primary-rgb), 0.35);
   box-shadow: 0 0 0 3px rgba(var(--color-brand-primary-rgb), 0.12);
 }
@@ -101,7 +101,7 @@
 
 .filterButton:hover,
 .filterButton:focus-visible {
-  background-color: #ffffff;
+  background-color: var(--color-surface-base);
   border: 1px solid var(--color-brand-primary);
   outline: none;
 }

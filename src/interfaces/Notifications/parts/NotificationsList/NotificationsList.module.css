@@ -64,7 +64,7 @@
   align-items: center;
   justify-content: center;
   background: linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-primary));
-  color: #ffffff;
+  color: var(--color-white);
   font-size: 1rem;
   font-weight: 700;
 }

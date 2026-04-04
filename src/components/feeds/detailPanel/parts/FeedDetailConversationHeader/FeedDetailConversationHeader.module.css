@@ -21,7 +21,7 @@
     border-radius: 12px; 
     background: transparent; 
     border: 1px solid transparent; 
-    color: #0f172a; 
+    color: var(--color-text-primary); 
 }
 
 .commentModeToggle:hover { 
@@ -33,7 +33,7 @@
     margin:0; 
     font-size:1.2rem; 
     font-weight:700; 
-    color: var(--primary-color,#0f172a); 
+    color: var(--color-text-primary); 
 }
 
 .commentModeToggleIcon { 

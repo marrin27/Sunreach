@@ -31,7 +31,7 @@
   flex-direction: column;
   gap: var(--space-2);
   padding: 4px 4px 8px;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   transition: background-color 0.16s ease, box-shadow 0.16s ease;
   position: relative;
 }
@@ -85,12 +85,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #0f172a;
+  color: var(--color-text-primary);
 }
 
 .listEntryMenuButton:hover,
 .listEntryMenuButton:focus-visible {
-  background-color: #ffffff;
+  background-color: var(--color-surface-base);
   border-color: var(--color-brand-primary);
   outline: none;
 }
@@ -102,8 +102,8 @@
   padding: 12px 14px;
   max-height: 420px;
   border: var(--border-default);
-  border-radius: 10px;
-  background: #ffffff;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-base);
   overflow: hidden;
 }
 
@@ -116,7 +116,7 @@
 
 .previewSource {
   font-weight: 600;
-  color: #0f172a;
+  color: var(--color-text-primary);
 }
 
 .previewHandle {
@@ -127,7 +127,7 @@
   margin: 0;
   font-size: 0.95rem;
   line-height: 1.5;
-  color: #1f2937;
+  color: var(--color-text-primary);
   display: -webkit-box;
   -webkit-box-orient: vertical;
   line-clamp: var(--preview-lines, 7);
@@ -173,9 +173,9 @@
 .previewLinkItem {
   display: block;
   padding: 8px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: rgba(var(--color-brand-primary-rgb), 0.06);
-  color: #0f172a;
+  color: var(--color-text-primary);
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;

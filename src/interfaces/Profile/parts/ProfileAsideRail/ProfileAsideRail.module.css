@@ -9,7 +9,7 @@
   padding: 16px;
   border: var(--border-default);
   border-radius: 16px;
-  background-color: #ffffff;
+  background-color: var(--color-surface-base);
 }
 
 .secondaryActionsTitle {

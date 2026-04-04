@@ -40,7 +40,7 @@
   padding: 8px 10px;
   font: inherit;
   color: var(--news-composer-color-text);
-  background: #ffffff;
+  background: var(--color-surface-base);
 }
 
 .composerPollRemove {
@@ -57,7 +57,7 @@
 
 .composerPollRemove:hover,
 .composerPollRemove:focus-visible {
-  color: #64748b;
+  color: var(--color-text-muted);
   background-color: rgba(148, 163, 184, 0.2);
   outline: none;
 }
@@ -96,7 +96,7 @@
   padding: 4px 10px;
   font: inherit;
   color: var(--news-composer-color-text);
-  background: #ffffff;
+  background: var(--color-surface-base);
   width: 64px;
   text-align: center;
 }

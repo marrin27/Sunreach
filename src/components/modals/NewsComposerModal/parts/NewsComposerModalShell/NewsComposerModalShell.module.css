@@ -9,8 +9,8 @@
   --news-composer-radius-xl: 20px;
   --news-composer-color-primary: var(--color-brand-primary);
   --news-composer-color-primary-strong: var(--color-brand-primary-strong);
-  --news-composer-color-muted: #475569;
-  --news-composer-color-text: #0f172a;
+  --news-composer-color-muted: var(--color-text-muted);
+  --news-composer-color-text: var(--color-text-primary);
   --news-composer-color-danger: #ef4444;
   position: fixed;
   inset: 0;
@@ -29,7 +29,7 @@
   width: min(760px, 100%);
   border-radius: var(--news-composer-radius-xl);
   overflow: hidden;
-  background-color: #ffffff;
+  background-color: var(--color-surface-base);
   box-shadow: 0 30px 60px rgba(15, 23, 42, 0.18);
 }
 
@@ -39,5 +39,5 @@
   width: 100%;
   border-radius: var(--news-composer-radius-xl);
   overflow: hidden;
-  background-color: #ffffff;
+  background-color: var(--color-surface-base);
 }

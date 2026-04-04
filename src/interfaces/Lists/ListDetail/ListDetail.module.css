@@ -10,7 +10,7 @@
   --detail-header-safe-area: var(--detail-header-height, 112px);
   border-left: 1px solid var(--border-color);
   border-right: 1px solid var(--border-color);
-  background-color: #ffffff;
+  background-color: var(--color-surface-base);
   box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
   overflow: visible;
 }
@@ -77,7 +77,7 @@
 
 .listEntryMenuButton:hover,
 .listEntryMenuButton:focus-visible {
-  background-color: #ffffff;
+  background-color: var(--color-surface-base);
   border-color: var(--color-brand-primary);
   outline: none;
 }
@@ -86,7 +86,7 @@
   position: absolute;
   top: 42px;
   right: 0;
-  background: #ffffff;
+  background: var(--color-surface-base);
   border-radius: 14px;
   padding: 8px 0;
   box-shadow: 0 14px 42px rgba(15, 23, 42, 0.16);
@@ -204,7 +204,7 @@
 
 /* Fuerza el estilo de las opciones del dropdown */
 .sortSelect option {
-  background-color: #ffffff;      /* Misma estética clara */
+  background-color: var(--color-surface-base);      /* Misma estética clara */
   color: var(--color-brand-primary);                 /* Azul consistente */
   font-weight: 700;               /* Igual que el seleccionado */
   font-size: 0.95rem;

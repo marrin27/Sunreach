@@ -69,7 +69,7 @@
   height: 8px;
   border-radius: var(--radius-pill);
   background: var(--color-brand-primary);
-  box-shadow: 0 0 0 2px #ffffff;
+  box-shadow: 0 0 0 2px var(--color-white);
 }
 
 .navBadge {
@@ -81,13 +81,13 @@
   padding: 0 4px;
   border-radius: var(--radius-pill);
   background: var(--color-brand-primary);
-  color: #ffffff;
+  color: var(--color-white);
   font-size: 0.65rem;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 0 2px #ffffff;
+  box-shadow: 0 0 0 2px var(--color-white);
 }
 
 .logoutButton {
@@ -126,7 +126,7 @@
   font-weight: 600;
   cursor: pointer;
   background: var(--button-primary-gradient, var(--color-brand-primary));
-  color: var(--button-primary-text-color, #ffffff);
+  color: var(--button-primary-text-color, var(--color-white));
   transition: background-color var(--transition-base), color var(--transition-base);
 }
 

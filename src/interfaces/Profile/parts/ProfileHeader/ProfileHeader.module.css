@@ -1,7 +1,7 @@
 .profileHeader {
   display: flex;
   flex-direction: column;
-  background-color: #ffffff;
+  background-color: var(--color-surface-base);
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -11,11 +11,11 @@
   z-index: 5;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--layout-main-gap);
   padding: 0 24px;
   min-height: var(--profile-header-height, 76px);
   border-bottom: 1px solid var(--border-color);
-  background-color: rgba(255, 255, 255, 0.96);
+  background-color: var(--color-surface-raised);
   backdrop-filter: blur(12px);
 }
 
@@ -95,7 +95,7 @@
   width: 144px;
   height: 144px;
   border-radius: var(--radius-round);
-  border: 6px solid #ffffff;
+  border: 6px solid var(--color-white);
   box-shadow: 0 18px 42px rgba(15, 23, 42, 0.28);
   overflow: hidden;
   background: linear-gradient(135deg, rgba(var(--color-brand-primary-rgb), 0.85), rgba(var(--color-brand-primary-rgb), 0.72));
@@ -132,7 +132,7 @@
   height: 100%;
   font-size: 2.4rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--color-white);
   background: var(--profile-accent, linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-primary)));
 }
 
@@ -157,7 +157,7 @@
 .profileName {
   font-size: clamp(1.4rem, 2vw, 2rem);
   font-weight: 800;
-  color: #0f172a;
+  color: var(--color-text-primary);
 }
 
 .verifiedIcon {
@@ -173,7 +173,7 @@
 .profileBio {
   font-size: 1rem;
   line-height: 1.68;
-  color: #0f172a;
+  color: var(--color-text-primary);
 }
 
 .metaList {
@@ -215,7 +215,7 @@
   background: none;
   padding: 0;
   cursor: pointer;
-  color: #0f172a;
+  color: var(--color-text-primary);
   font-size: 0.96rem;
 }
 
@@ -378,7 +378,7 @@
   width: 10px;
   height: 10px;
   border-radius: var(--radius-round);
-  background-color: #111827;
+  background-color: var(--color-text-primary);
   border: none;
   box-shadow: 0 3px 6px rgba(15, 23, 42, 0.25);
   margin-top: -2px;
@@ -388,7 +388,7 @@
   width: 10px;
   height: 10px;
   border-radius: var(--radius-round);
-  background-color: #111827;
+  background-color: var(--color-text-primary);
   border: none;
   box-shadow: 0 3px 6px rgba(15, 23, 42, 0.25);
 }
@@ -412,7 +412,7 @@
   min-width: 32px;
   text-align: right;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-text-primary);
 }
 
 .editProfileButton {
@@ -428,7 +428,7 @@
   border: none;
   cursor: pointer;
   background-color: var(--color-brand-primary);
-  color: #ffffff;
+  color: var(--color-white);
   transition: background-color var(--transition-base), color var(--transition-base);
 }
 

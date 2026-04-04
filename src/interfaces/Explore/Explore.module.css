@@ -27,7 +27,7 @@
   z-index: 10;
   border-radius: 16px;
   border: 1px solid rgba(15, 23, 42, 0.12);
-  background-color: #ffffff;
+  background-color: var(--color-surface-base);
   box-shadow: 0 20px 46px rgba(15, 23, 42, 0.22);
   overflow: hidden;
   animation: suggestionFadeIn var(--transition-base);
@@ -74,7 +74,7 @@
   justify-content: center;
   border-radius: var(--radius-round);
   background: linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-primary));
-  color: #ffffff;
+  color: var(--color-white);
   font-weight: 600;
   font-size: var(--font-size-sm);
 }
@@ -114,7 +114,7 @@
 .suggestionItem:hover,
 .suggestionItem:focus-visible,
 .suggestionItemActive {
-  background-color: #ffffff;
+  background-color: var(--color-surface-base);
   border: 1px solid var(--color-brand-primary);
   outline: none;
 }
@@ -222,7 +222,7 @@
   font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: #ffffff;
+  color: var(--color-white);
   background: var(--trend-avatar-accent);
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.15);
 }
@@ -338,7 +338,7 @@
   padding: 16px 28px;
   border: none;
   border-top: 1px solid var(--border-color);
-  background: #ffffff;
+  background: var(--color-surface-base);
   color: var(--color-brand-primary);
   font-weight: 600;
   cursor: pointer;

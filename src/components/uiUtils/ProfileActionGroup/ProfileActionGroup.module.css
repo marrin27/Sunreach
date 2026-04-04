@@ -26,11 +26,11 @@
 .iconButton:focus-visible {
   outline: none;
   border-color: var(--color-brand-primary);
-  background-color: #ffffff;
+  background-color: var(--color-surface-base);
 }
 
 .iconButton[data-active="true"] {
-  background-color: #ffffff;
+  background-color: var(--color-surface-base);
   color: var(--color-brand-primary);
   border: 1.5px solid var(--color-brand-primary);
   box-shadow: none;
@@ -44,11 +44,11 @@
   height: 44px;
   border-radius: var(--radius-pill);
   font-weight: 600;
-  font-size: 0.98rem;
+  font-size: var(--font-size-body);
   border: none;
   cursor: pointer;
   background-color: var(--color-brand-primary);
-  color: #ffffff;
+  color: var(--color-white);
   box-shadow: none;
   transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
 }
@@ -60,7 +60,7 @@
 }
 
 .primaryButton[data-active="true"] {
-  background-color: #ffffff;
+  background-color: var(--color-surface-base);
   color: var(--color-brand-primary);
   border: 1.5px solid var(--color-brand-primary);
 }
@@ -68,6 +68,6 @@
 .primaryButton[data-active="true"]:hover,
 .primaryButton[data-active="true"]:focus-visible {
   background-color: #ef4444;
-  color: #ffffff;
+  color: var(--color-white);
   border-color: #ef4444;
 }
