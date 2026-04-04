@@ -37,11 +37,11 @@
   --layout-sidebar-width: 264px;
 
   /* Tipografía */
-  --font-size-body: calc(1rem * var(--font-scale));
-  --font-size-meta: calc(0.88rem * var(--font-scale));
+  --font-size-body: 1rem;
+  --font-size-meta: 0.88rem;
 
-  --font-size-sm: calc(0.9rem * var(--font-scale));
-  --font-size-caption: calc(0.85rem * var(--font-scale));
+  --font-size-sm: 0.9rem;
+  --font-size-caption: 0.85rem;
 
   --space-2: 8px;
 
@@ -83,11 +83,11 @@
 
   /* Font Size Scale */
   --font-scale: 1;
-  --font-size-1: calc(0.813rem * var(--font-scale));
-  --font-size-2: calc(0.875rem * var(--font-scale));
-  --font-size-3: calc(1rem * var(--font-scale));
-  --font-size-4: calc(1.125rem * var(--font-scale));
-  --font-size-5: calc(1.5rem * var(--font-scale));
+  --font-size-1: 0.813rem;
+  --font-size-2: 0.875rem;
+  --font-size-3: 1rem;
+  --font-size-4: 1.125rem;
+  --font-size-5: 1.5rem;
 }
 
 /* Light theme (default) */

@@ -14,7 +14,7 @@ body,
 }
 
 html {
-  font-size: var(--font-size-body);
+  font-size: calc(16px * var(--font-scale, 1));
 }
 
 body {

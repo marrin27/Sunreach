@@ -1,16 +1,9 @@
-:root {
-  --secondary-color: #0f172a;
-  --muted-text: #657786;
-  --border-color: #e5e7eb;
-  --background-muted: #f5f8fa;
-}
-
 .page {
   display: flex;
   justify-content: center;
   min-height: 100vh;
-  color: #0f172a;
-  font-family: "Inter", "Segoe UI", sans-serif;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-base);
   background-color: var(--background-muted);
   --page-padding-y: 0px; /* mantenla */
   padding-inline: 8px;
@@ -70,12 +63,12 @@
 }
 
 .contentRegion::-webkit-scrollbar-thumb {
-  background-color: rgba(15, 23, 42, 0.18);
+  background-color: var(--scrollbar-thumb);
   border-radius: var(--radius-pill);
 }
 
 .contentRegion:hover::-webkit-scrollbar-thumb {
-  background-color: rgba(15, 23, 42, 0.28);
+  background-color: var(--scrollbar-thumb-hover);
 }
 
 @media (max-width: 1400px) {
