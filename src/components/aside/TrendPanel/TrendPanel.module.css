@@ -3,7 +3,7 @@
   flex-direction: column;
   border: var(--border-default);
   border-radius: 28px;
-  background-color: #ffffff;
+  background-color: var(--color-surface-raised, var(--color-white));
   box-shadow: none;
   overflow: hidden;
 }
