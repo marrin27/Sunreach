@@ -11,7 +11,7 @@
 }
 
 .statusLabel[data-status="veraz"] {
-  color: #16a34a;
+  color: var(--color-success);
 }
 
 .statusLabel[data-status="no-verificada"] {
@@ -19,9 +19,9 @@
 }
 
 .statusLabel[data-status="dudosa"] {
-  color: #d97706;
+  color: var(--color-warning);
 }
 
 .statusLabel[data-status="falsa"] {
-  color: #dc2626;
+  color: var(--color-danger);
 }

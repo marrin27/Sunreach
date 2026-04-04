@@ -101,12 +101,12 @@
 .navItemActive {
   font-weight: 700;
   color: var(--secondary-color);
-  background-color: rgba(15, 23, 42, 0.1);
+  background-color: var(--color-surface-selected);
 }
 
 .navItem:hover {
   color: var(--secondary-color);
-  background-color: rgba(15, 23, 42, 0.08);
+  background-color: var(--color-surface-selected);
 }
 
 .navItem:focus-visible {

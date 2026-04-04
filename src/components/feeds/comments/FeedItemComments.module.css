@@ -89,7 +89,7 @@
 }
 
 .commentItem:hover {
-  background-color: rgba(15, 23, 42, 0.03);
+  background-color: var(--color-surface-hover);
 }
 
 .commentItem:focus-visible {
@@ -192,12 +192,12 @@
 
 .commentHandle,
 .commentTime {
-  color: var(--muted-text, #657786);
+  color: var(--muted-text);
 }
 
 .commentText {
   margin: 0;
-  color: #1f2937;
+  color: var(--color-text-primary);
   font-size: 0.94rem;
   line-height: 1.5;
   text-align: left;
@@ -224,7 +224,7 @@
   margin: 0;
   padding: 24px 0;
   text-align: center;
-  color: var(--muted-text, #657786);
+  color: var(--muted-text);
   font-size: 0.95rem;
 }
 
@@ -254,14 +254,14 @@
   position: relative;
   overflow: hidden;
   border-radius: 12px;
-  background: #fff;
+  background: var(--color-surface-base);
   aspect-ratio: var(--media-aspect-ratio, 16 / 9);
 }
 
 .commentMediaSingle {
   width: 100%;
   height: 100%;
-  background: #000;
+  background: var(--color-black);
 }
 
 .commentMediaVisual {
@@ -276,7 +276,7 @@
   display: flex;
   flex-direction: column;
   border-radius: 12px;
-  border: 1px solid var(--border-color, #e5e7eb);
+  border: 1px solid var(--border-color);
   text-decoration: none;
   color: inherit;
   overflow: hidden;
@@ -286,14 +286,14 @@
 
 .commentLinkPreview:hover,
 .commentLinkPreview:focus-visible {
-  background-color: rgba(15, 23, 42, 0.02);
+  background-color: var(--color-primary-soft);
   outline: none;
 }
 
 .commentLinkMedia {
   width: 100%;
   aspect-ratio: 16 / 9;
-  background-color: #f1f5f9;
+  background-color: var(--color-surface-muted);
   overflow: hidden;
 }
 
@@ -315,7 +315,7 @@
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.02em;
-  color: var(--muted-text, #64748b);
+  color: var(--muted-text);
   font-weight: 600;
 }
 
@@ -327,7 +327,7 @@
 
 .commentLinkDescription {
   font-size: var(--font-size-caption);
-  color: var(--muted-text, #64748b);
+  color: var(--muted-text);
 }
 
 .threadNoticeBarInFlow {

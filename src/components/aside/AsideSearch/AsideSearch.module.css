@@ -48,7 +48,7 @@
   border-radius: 16px;
   border: 1px solid var(--color-border-soft, rgba(15, 23, 42, 0.12));
   background-color: var(--color-surface-raised, var(--color-white));
-  box-shadow: 0 20px 46px rgba(15, 23, 42, 0.22);
+  box-shadow: var(--shadow-popover-strong);
   overflow: hidden;
   animation: suggestionFadeIn var(--transition-base);
 }
