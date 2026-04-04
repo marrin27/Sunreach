@@ -61,7 +61,7 @@
    * líneas.
    */
   border-bottom: 1px solid var(--border-color);
-  background-color: rgba(255, 255, 255, 0.98);
+  background-color: var(--color-surface-translucent);
   backdrop-filter: blur(10px);
 }
 
@@ -97,7 +97,7 @@
   padding: 24px 32px 0px;
   font-size: 1rem;
   line-height: 1.6;
-  color: #1f2937;
+  color: var(--color-text-primary);
 }
 
 .detailBody p {
@@ -132,8 +132,8 @@
   justify-content: space-between;
   gap: 16px;
   padding: 12px 32px;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-  background-color: rgba(255, 255, 255, 0.98);
+  border-bottom: 1px solid var(--color-border-soft);
+  background-color: var(--color-surface-translucent);
   backdrop-filter: blur(10px);
 }
 
