@@ -90,7 +90,7 @@
 .forumDescription {
   margin: 0;
   font-size: 0.95rem;
-  color: rgba(15, 23, 42, 0.7);
+  color: var(--muted-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
