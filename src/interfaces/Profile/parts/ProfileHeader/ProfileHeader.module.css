@@ -194,6 +194,10 @@
   font-size: 0.92rem;
 }
 
+.metaItem i {
+  color: var(--color-static-white);
+}
+
 .metaLink {
   color: var(--color-brand-primary);
   text-decoration: none;

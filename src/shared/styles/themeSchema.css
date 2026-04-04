@@ -12,6 +12,7 @@
   --color-surface-base: #ffffff;
   --color-surface-raised: #ffffff;
   --color-white: #ffffff;
+  --color-static-white: #ffffff;
   --color-black: #000000;
   --color-surface-translucent: rgba(255, 255, 255, 0.97);
   --color-surface-hover: rgba(15, 23, 42, 0.03);
@@ -134,6 +135,7 @@
   --color-success: #22c55e;
   --color-success-strong: #34d399;
   --color-white: #1e293b;
+  --color-static-white: #ffffff;
   --color-black: #f8fafc;
   --color-surface-translucent: rgba(15, 23, 42, 0.94);
   --color-surface-hover: rgba(148, 163, 184, 0.16);

@@ -64,7 +64,7 @@
   padding: 6px 10px;
   border-radius: var(--radius-pill);
   background: var(--color-scrim-strong);
-  color: var(--color-text-inverse);
+  color: var(--color-static-white);
   font-size: var(--font-size-caption);
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -111,7 +111,7 @@
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 12px;
-  color: var(--color-text-inverse);
+  color: var(--color-static-white);
   background: transparent;
   border-radius: 14px;
   box-shadow: none;
@@ -237,7 +237,7 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  color: var(--color-white);
+  color: var(--color-static-white);
   cursor: pointer;
   border-radius: 10px;
   background: transparent;
@@ -338,12 +338,12 @@
 
 .timeValue {
   text-align: right;
-  color: var(--color-text-inverse);
+  color: var(--color-static-white);
 }
 
 .separator {
   opacity: 0.8;
-  color: var(--color-text-inverse);
+  color: var(--color-static-white);
 }
 
 @media (max-width: 720px) {
