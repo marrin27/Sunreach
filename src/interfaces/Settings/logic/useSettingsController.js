@@ -7,6 +7,7 @@ import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContex
 import { buildSettingsPath } from "../../../app/routes/viewRouteHelpers";
 import { useI18n } from "../../../shared/contexts/I18nContext";
 import { useUiStore } from "../../../app/state/uiStore";
+import { logFontSizeDebug, readFontSizeDomSnapshot } from "../../../shared/utils/debug/fontSizeDebug";
 import {
   SETTINGS_BY_SECTION,
   SETTINGS_DRILLDOWN,
@@ -88,6 +89,12 @@ export default function useSettingsController() {
 
   // Sincronizar estado local con uiStore
   useEffect(() => {
+    logFontSizeDebug("settings-controller.sync-from-ui-store", {
+      uiTheme,
+      uiFontSize,
+      domSnapshot: readFontSizeDomSnapshot(),
+    });
+
     setSettingsState((prev) => ({
       ...prev,
       theme: uiTheme,
@@ -162,6 +169,11 @@ export default function useSettingsController() {
     }
 
     if (settingId === "font-size") {
+      logFontSizeDebug("settings-controller.update-font-size", {
+        selectedValue: value,
+        previousSettingsFontSize: settingsState[settingId],
+        domSnapshot: readFontSizeDomSnapshot(),
+      });
       setFontSize(value);
     }
   };
