@@ -21,9 +21,9 @@
   gap: 16px;
   align-items: center;
   padding: 16px 20px;
-  border: 1px solid rgba(15, 23, 42, 0.08);
+  border: 1px solid var(--color-border-soft);
   border-radius: 18px;
-  background-color: rgba(15, 23, 42, 0.02);
+  background-color: var(--color-primary-soft);
   transition: border-color var(--transition-base), background-color var(--transition-base),
     transform var(--transition-base);
 }

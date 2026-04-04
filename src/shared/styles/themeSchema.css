@@ -18,6 +18,8 @@
   --color-surface-selected: rgba(15, 23, 42, 0.1);
   --color-control-track: #cbd5e1;
   --color-text-inverse: #ffffff;
+  --color-surface-overlay-soft: rgba(255, 255, 255, 0.65);
+  --color-surface-overlay-strong: rgba(255, 255, 255, 0.84);
 
   /* Alias semánticos para compatibilidad progresiva */
   --primary-color: var(--color-text-primary);
@@ -123,6 +125,8 @@
   --color-surface-selected: rgba(148, 163, 184, 0.24);
   --color-control-track: #64748b;
   --color-text-inverse: #f8fafc;
+  --color-surface-overlay-soft: rgba(15, 23, 42, 0.72);
+  --color-surface-overlay-strong: rgba(15, 23, 42, 0.88);
   --color-overlay-backdrop: rgba(15, 23, 42, 0.9);
   --color-scrim-strong: rgba(15, 20, 25, 0.98);
   --scrollbar-thumb: rgba(255, 255, 255, 0.25);
