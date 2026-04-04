@@ -12,7 +12,7 @@
   gap: var(--space-2);
   padding: 0 24px;
   background: var(--button-primary-gradient, var(--color-brand-primary));
-  color: #fff;
+  color: var(--color-text-inverse);
   font-size: 1rem;
   font-weight: 600;
   opacity: var(--p);

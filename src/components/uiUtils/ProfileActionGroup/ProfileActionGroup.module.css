@@ -16,7 +16,7 @@
   height: 44px;
   border-radius: var(--radius-round);
   border: 1px solid transparent;
-  background-color: rgba(15, 23, 42, 0.08);
+  background-color: var(--color-surface-selected);
   color: var(--secondary-color);
   cursor: pointer;
   transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
@@ -67,7 +67,7 @@
 
 .primaryButton[data-active="true"]:hover,
 .primaryButton[data-active="true"]:focus-visible {
-  background-color: #ef4444;
+  background-color: var(--color-danger);
   color: var(--color-white);
-  border-color: #ef4444;
+  border-color: var(--color-danger);
 }
