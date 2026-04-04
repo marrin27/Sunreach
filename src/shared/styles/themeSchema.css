@@ -36,6 +36,9 @@
   --color-input-border: #cfd9de;
   --color-input-bg: #f8fafc;
   --color-danger: #d92d20;
+  --color-warning: #d97706;
+  --color-success: #16a34a;
+  --color-success-strong: #047857;
   --color-primary-soft: rgba(var(--color-brand-primary-rgb), 0.08);
   --color-primary-ring: rgba(var(--color-brand-primary-rgb), 0.15);
 
@@ -118,6 +121,9 @@
   --color-surface-raised: #1e293b;
   --color-input-border: #64748b;
   --color-input-bg: #1e293b;
+  --color-warning: #f59e0b;
+  --color-success: #22c55e;
+  --color-success-strong: #34d399;
   --color-white: #1e293b;
   --color-black: #f8fafc;
   --color-surface-translucent: rgba(15, 23, 42, 0.94);
