@@ -1,6 +1,6 @@
 .miniNewsBlock { 
     padding: 12px 16px 10px; 
-    border-bottom:1px solid rgba(15,23,42,.08); 
+    border-bottom:1px solid var(--color-border-soft); 
 }
 
 .miniNewsHeaderRow { 
@@ -32,7 +32,7 @@
     display:grid;
     place-items:center;
     font-weight:700;
-    background:#e2e8f0;
+    background:var(--color-border-default);
     color: var(--color-text-primary);
 }
 
@@ -79,7 +79,7 @@
 .miniNewsBottomRow { 
     gap:8px; 
     font-size:.85rem; 
-    color: var(--muted-text,#657786); 
+    color: var(--muted-text); 
 }
 
 
@@ -90,7 +90,7 @@
     gap:0;
     min-width:0;
     font-size:.82rem;
-    color:var(--muted-text,#657786)
+    color:var(--muted-text)
 }
 
 .miniNewsSecondaryMetaRow > * + * {
@@ -100,7 +100,7 @@
 .miniNewsSecondaryMetaRow > * + *::before {
     content: "·";
     margin-right: 8px;
-    color: var(--muted-text,#657786);
+    color: var(--muted-text);
     font-weight: 500;
 }
 
@@ -122,7 +122,7 @@
 
 .miniNewsPageCount{
     font-weight:500;
-    color:var(--muted-text,#657786)
+    color:var(--muted-text)
 }
 
 
@@ -136,7 +136,7 @@
     aspect-ratio:var(--media-aspect-ratio,16/9);
     overflow:hidden;
     border-radius:16px;
-    background:#fff;
+    background:var(--color-surface-base);
     margin-top:6px
 }
 
@@ -184,7 +184,7 @@
     position:relative;
     overflow:hidden;
     border-radius:12px;
-    background:#fff
+    background:var(--color-surface-base)
 }
     
 .miniNewsMediaSingle{
@@ -205,19 +205,19 @@
 }
 
 .miniNewsReputationveraz{
-    color:#16a34a
+    color:var(--color-success)
 }
 
 .miniNewsReputationnoverificada{
-    color:#64748b
+    color:var(--color-text-muted)
 }
 
 .miniNewsReputationdudosa{
-    color:#d97706
+    color:var(--color-warning)
 }
 
 .miniNewsReputationfalsa{
-    color:#dc2626
+    color:var(--color-danger)
 }
 
 
@@ -235,18 +235,18 @@
 .linkPreviewCard {
     display: grid;
     grid-template-columns: 120px minmax(0, 1fr);
-    border: 1px solid rgba(15, 23, 42, 0.12);
+    border: 1px solid var(--color-border-soft);
     border-radius: 12px;
     overflow: hidden;
     text-decoration: none;
     color: inherit;
-    background: #fff;
+    background: var(--color-surface-base);
 }
 
 .linkPreviewMedia {
     height: 100%;
     min-height: 88px;
-    background: #e2e8f0;
+    background: var(--color-border-default);
 }
 
 .linkPreviewMedia img {
@@ -266,7 +266,7 @@
 
 .linkPreviewDomain {
     font-size: 0.75rem;
-    color: var(--muted-text,#657786);
+    color: var(--muted-text);
 }
 
 .linkPreviewTitle {
@@ -283,6 +283,6 @@
     margin-top: 8px;
     display: block;
     font-size: 0.78rem;
-    color: var(--muted-text,#657786);
+    color: var(--muted-text);
     font-weight: 700;
 }

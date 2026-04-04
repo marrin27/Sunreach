@@ -45,7 +45,7 @@
   border-left: 1px solid var(--border-color);
   border-right: 1px solid var(--border-color);
   border-radius: 0;
-  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.1);
+  box-shadow: var(--shadow-elevation-md);
 }
 
 @media (max-width: 768px) {

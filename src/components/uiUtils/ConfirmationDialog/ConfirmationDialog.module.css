@@ -6,7 +6,7 @@
   align-items: center;
   justify-content: center;
   padding: 48px 16px;
-  background-color: rgba(15, 23, 42, 0.55);
+  background-color: var(--color-overlay-backdrop);
 }
 
 .confirmModal {
@@ -17,7 +17,7 @@
   border-radius: 20px;
   padding: 28px 32px;
   background-color: var(--color-surface-base);
-  box-shadow: 0 30px 60px rgba(15, 23, 42, 0.18);
+  box-shadow: var(--shadow-modal);
 }
 
 .confirmHeader {
@@ -62,7 +62,7 @@
   height: 40px;
   padding: 0 20px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(148, 163, 184, 0.6);
+  border: 1px solid var(--color-border-soft);
   background-color: transparent;
   color: var(--secondary-color);
   font-weight: 600;

@@ -12,7 +12,7 @@
   display: flex;
   flex-direction: column;
   gap: 0;
-  background-color: rgba(255, 255, 255, 0.97);
+  background-color: var(--color-surface-translucent);
   backdrop-filter: blur(12px);
 }
 
@@ -26,9 +26,9 @@
   right: 24px;
   z-index: 10;
   border-radius: 16px;
-  border: 1px solid rgba(15, 23, 42, 0.12);
+  border: 1px solid var(--color-border-soft);
   background-color: var(--color-surface-base);
-  box-shadow: 0 20px 46px rgba(15, 23, 42, 0.22);
+  box-shadow: var(--shadow-popover-strong);
   overflow: hidden;
   animation: suggestionFadeIn var(--transition-base);
 }
@@ -61,7 +61,7 @@
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-round);
-  background-color: rgba(15, 23, 42, 0.06);
+  background-color: var(--color-primary-soft);
   color: var(--secondary-color);
   font-size: 0.95rem;
 }
@@ -105,7 +105,7 @@
 
 .suggestionMeta {
   font-size: 0.8rem;
-  color: rgba(15, 23, 42, 0.6);
+  color: var(--muted-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -196,7 +196,7 @@
 
 .trendItem:hover,
 .trendItem:focus-visible {
-  background-color: rgba(15, 23, 42, 0.04);
+  background-color: var(--color-surface-hover);
 }
 
 .trendItem:focus-visible {
@@ -224,7 +224,7 @@
   text-transform: uppercase;
   color: var(--color-white);
   background: var(--trend-avatar-accent);
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.15);
+  box-shadow: var(--shadow-soft);
 }
 
 .trendText {
@@ -255,7 +255,7 @@
   margin: 0;
   font-size: 0.95rem;
   line-height: 1.5;
-  color: #334155;
+  color: var(--color-text-muted);
 }
 
 .trendActivity {
@@ -264,7 +264,7 @@
   gap: 6px;
   font-size: var(--font-size-caption);
   font-weight: 600;
-  color: rgba(15, 23, 42, 0.65);
+  color: var(--muted-text);
 }
 
 .trendActivityWithSpacing {
@@ -278,7 +278,7 @@
   margin: 0 4px;
   font-size: 1rem;
   line-height: 1;
-  color: rgba(15, 23, 42, 0.38);
+  color: var(--color-text-muted);
 }
 
 .trendActivityText {
@@ -295,8 +295,8 @@
   height: 120px;
   border-radius: 20px;
   overflow: hidden;
-  background: rgba(15, 23, 42, 0.05);
-  box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.2);
+  background: var(--color-primary-soft);
+  box-shadow: inset 0 0 0 1px var(--color-border-soft);
 }
 
 .trendMedia img {

@@ -22,7 +22,7 @@
   flex-direction: column;
   gap: 12px;
   padding-bottom: 16px;
-  border-bottom: 1px solid var(--border-color, #e5e7eb);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .opinionSection:last-child {
@@ -66,7 +66,7 @@
 }
 
 .opinionPositionButton {
-  border: 1px solid var(--border-color, #e5e7eb);
+  border: 1px solid var(--border-color);
   background-color: var(--color-surface-base);
   color: var(--secondary-color, var(--color-text-primary));
   border-radius: var(--radius-pill);
@@ -105,7 +105,7 @@
 }
 
 .opinionPositionInput {
-  border: 1px solid var(--border-color, #e5e7eb);
+  border: 1px solid var(--border-color);
   border-radius: 10px;
   padding: 8px 12px;
   font: inherit;
@@ -131,7 +131,7 @@
 }
 
 .opinionPositionCancel {
-  background-color: rgba(15, 23, 42, 0.08);
+  background-color: var(--color-surface-selected);
   color: var(--color-text-primary);
 }
 
@@ -160,7 +160,7 @@
   flex-direction: column;
   gap: 10px;
   padding-bottom: 14px;
-  border-bottom: 1px solid var(--border-color, #e5e7eb);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .amaItem:last-child {
@@ -198,7 +198,7 @@
 }
 
 .amaAnswerText {
-  color: #1f2937;
+  color: var(--color-text-primary);
 }
 
 .amaAnswerContent {
@@ -211,7 +211,7 @@
 .amaAnswerPending {
   margin: 0;
   font-size: var(--font-size-sm);
-  color: #94a3b8;
+  color: var(--color-input-border);
   font-weight: 600;
 }
 
@@ -224,7 +224,7 @@
 .amaMediaItem {
   border-radius: 12px;
   overflow: hidden;
-  background: rgba(148, 163, 184, 0.12);
+  background: var(--color-primary-soft);
 }
 
 .amaMediaItem img {
@@ -248,8 +248,8 @@
   color: inherit;
   padding: 8px 10px;
   border-radius: 12px;
-  border: 1px solid rgba(148, 163, 184, 0.35);
-  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid var(--color-border-soft);
+  background: var(--color-primary-soft);
 }
 
 .amaLinkItem:hover,
@@ -263,7 +263,7 @@
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #64748b;
+  color: var(--color-text-muted);
   font-weight: 700;
 }
 
@@ -274,9 +274,9 @@
 }
 
 .amaReplyButton {
-  border: 1px solid rgba(148, 163, 184, 0.5);
-  background: rgba(148, 163, 184, 0.12);
-  color: #64748b;
+  border: 1px solid var(--color-border-soft);
+  background: var(--color-primary-soft);
+  color: var(--color-text-muted);
   width: 30px;
   height: 30px;
   border-radius: var(--radius-pill);
@@ -312,8 +312,8 @@
   width: 34px;
   height: 34px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(148, 163, 184, 0.4);
-  background-color: rgba(148, 163, 184, 0.12);
+  border: 1px solid var(--color-border-soft);
+  background-color: var(--color-primary-soft);
   color: var(--color-text-muted);
   cursor: pointer;
   transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
@@ -326,8 +326,8 @@
 .composerActionButton:hover,
 .composerActionButton:focus-visible {
   color: var(--color-brand-primary);
-  background-color: rgba(148, 163, 184, 0.2);
-  border-color: rgba(148, 163, 184, 0.6);
+  background-color: var(--color-surface-selected);
+  border-color: var(--color-border-soft);
   outline: none;
 }
 
@@ -347,7 +347,7 @@
 }
 
 .commentComposerStanceSelect {
-  border: 1px solid var(--border-color, #e5e7eb);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-pill);
   padding: 6px 12px;
   background: var(--color-surface-base);
@@ -359,7 +359,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border: 1px solid var(--border-color, #e5e7eb);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-pill);
   padding: 4px 8px 4px 12px;
   background: var(--color-surface-base);
@@ -375,13 +375,13 @@
 }
 
 .commentComposerStanceOtherInput::placeholder {
-  color: #94a3b8;
+  color: var(--color-input-border);
 }
 
 .commentComposerStanceOtherClear {
   border: none;
   background: transparent;
-  color: #64748b;
+  color: var(--color-text-muted);
   width: 24px;
   height: 24px;
   display: inline-flex;
@@ -393,7 +393,7 @@
 
 .commentComposerStanceOtherClear:hover,
 .commentComposerStanceOtherClear:focus-visible {
-  background: rgba(148, 163, 184, 0.2);
+  background: var(--color-surface-selected);
   color: var(--color-brand-primary);
   outline: none;
 }
@@ -429,18 +429,18 @@
 }
 
 .pollStatusActive {
-  background: rgba(16, 185, 129, 0.14);
-  color: #047857;
+  background: rgba(22, 163, 74, 0.14);
+  color: var(--color-success-strong);
 }
 
 .pollStatusInactive {
-  background: rgba(148, 163, 184, 0.2);
+  background: var(--color-surface-selected);
   color: var(--color-text-muted);
 }
 
 .metaDetail {
   font-size: var(--font-size-sm);
-  color: var(--muted-text, #64748b);
+  color: var(--muted-text);
   font-weight: 500;
 }
 
@@ -454,7 +454,7 @@
 
 .pollLimit {
   font-size: var(--font-size-caption);
-  color: var(--muted-text, #64748b);
+  color: var(--muted-text);
   font-weight: 600;
 }
 
@@ -477,7 +477,7 @@
   gap: 12px;
   padding: 10px 12px;
   border-radius: 12px;
-  border: 1px solid rgba(148, 163, 184, 0.4);
+  border: 1px solid var(--color-border-soft);
   background: var(--color-surface-base);
   color: var(--color-text-primary);
   font: inherit;
@@ -509,7 +509,7 @@
   width: 18px;
   height: 18px;
   border-radius: var(--radius-pill);
-  border: 2px solid #94a3b8;
+  border: 2px solid var(--color-input-border);
   flex-shrink: 0;
 }
 
