@@ -30,7 +30,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 20px;
-  color: var(--muted-text, #657786);
+  color: var(--muted-text);
   font-size: 0.92rem;
 }
 
@@ -42,7 +42,7 @@
 }
 
 .detailMetaInfoItem i {
-  color: rgba(15, 23, 42, 0.55);
+  color: var(--color-static-white);
 }
 
 .entityProfile {
@@ -121,7 +121,7 @@
 }
 
 .memberCountButton span {
-  color: var(--muted-text, #657786);
+  color: var(--muted-text);
 }
 
 @media (max-width: 960px) {

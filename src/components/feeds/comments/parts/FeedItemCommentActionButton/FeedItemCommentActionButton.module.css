@@ -6,7 +6,7 @@
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--muted-text, #657786);
+  color: var(--muted-text);
   font-size: var(--font-size-caption);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
