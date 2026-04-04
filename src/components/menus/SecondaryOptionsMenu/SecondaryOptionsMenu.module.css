@@ -32,7 +32,7 @@
   background-color: var(--color-surface-base);
   border: 1px solid var(--color-border-soft);
   border-radius: 12px;
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+  box-shadow: var(--shadow-flyout);
   overflow-y: auto;
   overflow-x: hidden;
   z-index: 2400;
