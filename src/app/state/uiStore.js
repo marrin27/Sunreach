@@ -2,6 +2,7 @@
  * @file Estado y persistencia de vista para la aplicación: uiStore.
  */
 import { createContext, useContext, useMemo, useState, useEffect } from "react";
+import { logFontSizeDebug, readFontSizeDomSnapshot } from "../../shared/utils/debug/fontSizeDebug";
 
 const UiStoreContext = createContext(null);
 
@@ -34,8 +35,17 @@ function applyTheme(theme) {
 
 function applyFontSize(size) {
   if (typeof document === "undefined") return;
+
+  const snapshotBefore = readFontSizeDomSnapshot();
   document.documentElement.setAttribute("data-font-size", size);
   localStorage.setItem(FONT_SIZE_STORAGE_KEY, size);
+
+  const snapshotAfter = readFontSizeDomSnapshot();
+  logFontSizeDebug("ui-store.apply-font-size", {
+    requestedSize: size,
+    snapshotBefore,
+    snapshotAfter,
+  });
 }
 
 export function UiStoreProvider({ children }) {
@@ -71,6 +81,11 @@ export function UiStoreProvider({ children }) {
   };
 
   const setFontSize = (newSize) => {
+    logFontSizeDebug("ui-store.set-font-size", {
+      previousSize: fontSize,
+      nextSize: newSize,
+      domSnapshot: readFontSizeDomSnapshot(),
+    });
     setFontSizeState(newSize);
   };
 

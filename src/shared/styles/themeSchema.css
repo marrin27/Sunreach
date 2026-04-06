@@ -156,8 +156,7 @@
 }
 
 /* Font size - Medium (default) */
-[data-font-size="medium"],
-:root {
+[data-font-size="medium"] {
   --font-scale: 1;
 }
 
