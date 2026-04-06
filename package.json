@@ -15,12 +15,12 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "start": "node --no-deprecation ./node_modules/react-scripts/bin/react-scripts.js start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject",
-    "check:profile-css-boundaries": "./scripts/check_profile_css_boundaries.sh"
-  },
+  "dev": "next dev",
+  "build": "next build",
+  "start": "next start",
+  "test": "react-scripts test",
+  "check:profile-css-boundaries": "./scripts/check_profile_css_boundaries.sh"
+},
   "eslintConfig": {
     "extends": [
       "react-app",
