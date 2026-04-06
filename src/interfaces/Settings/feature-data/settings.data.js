@@ -9,6 +9,11 @@ export const SETTINGS_MENU = [
     labelKey: "settings.menu.notifications",
     icon: "fa-regular fa-bell",
   },
+  {
+    id: "moderation",
+    labelKey: "settings.menu.moderation",
+    icon: "fa-solid fa-shield-halved",
+  },
   { id: "content", labelKey: "settings.menu.content", icon: "fa-regular fa-window-maximize" },
   { id: "appearance", labelKey: "settings.menu.appearance", icon: "fa-solid fa-desktop" },
   {
@@ -57,6 +62,55 @@ export const SETTINGS_BY_SECTION = {
         { id: "daily", labelKey: "settings.options.daily" },
         { id: "twice", labelKey: "settings.options.twice" },
       ],
+    },
+  ],
+  moderation: [
+    {
+      id: "hidden-content-preference",
+      labelKey: "settings.items.hiddenContentPreference",
+      type: "select",
+      defaultValue: "warn",
+      options: [
+        { id: "warn", labelKey: "settings.options.warn" },
+        { id: "hide", labelKey: "settings.options.hide" },
+        { id: "show", labelKey: "settings.options.show" },
+      ],
+    },
+    {
+      id: "manage-muted-content",
+      labelKey: "settings.items.manageMutedContent",
+      type: "drilldown",
+      defaultValue: null,
+    },
+    {
+      id: "manage-muted-accounts",
+      labelKey: "settings.items.manageMutedAccounts",
+      type: "drilldown",
+      defaultValue: null,
+    },
+    {
+      id: "manage-muted-forums",
+      labelKey: "settings.items.manageMutedForums",
+      type: "drilldown",
+      defaultValue: null,
+    },
+    {
+      id: "manage-blocked-accounts",
+      labelKey: "settings.items.manageBlockedAccounts",
+      type: "drilldown",
+      defaultValue: null,
+    },
+    {
+      id: "manage-blocked-forums",
+      labelKey: "settings.items.manageBlockedForums",
+      type: "drilldown",
+      defaultValue: null,
+    },
+    {
+      id: "manage-blocked-words",
+      labelKey: "settings.items.manageBlockedWords",
+      type: "drilldown",
+      defaultValue: null,
     },
   ],
   content: [
@@ -134,6 +188,118 @@ export const SETTINGS_BY_SECTION = {
 };
 
 export const SETTINGS_DRILLDOWN = {
+  "manage-muted-content": {
+    id: "manage-muted-content",
+    titleKey: "settings.items.manageMutedContent",
+    controls: [
+      {
+        id: "muted-content-count",
+        labelKey: "settings.items.mutedContentCount",
+        type: "static",
+        value: "12",
+      },
+      {
+        id: "mute-media-previews",
+        labelKey: "settings.items.muteMediaPreviews",
+        type: "toggle",
+        defaultValue: false,
+      },
+    ],
+  },
+  "manage-muted-accounts": {
+    id: "manage-muted-accounts",
+    titleKey: "settings.items.manageMutedAccounts",
+    controls: [
+      {
+        id: "muted-accounts-count",
+        labelKey: "settings.items.mutedAccountsCount",
+        type: "static",
+        value: "8",
+      },
+      {
+        id: "mute-unknown-accounts",
+        labelKey: "settings.items.muteUnknownAccounts",
+        type: "toggle",
+        defaultValue: false,
+      },
+    ],
+  },
+  "manage-muted-forums": {
+    id: "manage-muted-forums",
+    titleKey: "settings.items.manageMutedForums",
+    controls: [
+      {
+        id: "muted-forums-count",
+        labelKey: "settings.items.mutedForumsCount",
+        type: "static",
+        value: "5",
+      },
+      {
+        id: "mute-new-forums-by-default",
+        labelKey: "settings.items.muteNewForumsByDefault",
+        type: "toggle",
+        defaultValue: false,
+      },
+    ],
+  },
+  "manage-blocked-accounts": {
+    id: "manage-blocked-accounts",
+    titleKey: "settings.items.manageBlockedAccounts",
+    controls: [
+      {
+        id: "blocked-accounts-count",
+        labelKey: "settings.items.blockedAccountsCount",
+        type: "static",
+        value: "4",
+      },
+      {
+        id: "block-new-mentions",
+        labelKey: "settings.items.blockNewMentions",
+        type: "toggle",
+        defaultValue: true,
+      },
+    ],
+  },
+  "manage-blocked-forums": {
+    id: "manage-blocked-forums",
+    titleKey: "settings.items.manageBlockedForums",
+    controls: [
+      {
+        id: "blocked-forums-count",
+        labelKey: "settings.items.blockedForumsCount",
+        type: "static",
+        value: "3",
+      },
+      {
+        id: "hide-blocked-forum-search",
+        labelKey: "settings.items.hideBlockedForumSearch",
+        type: "toggle",
+        defaultValue: true,
+      },
+    ],
+  },
+  "manage-blocked-words": {
+    id: "manage-blocked-words",
+    titleKey: "settings.items.manageBlockedWords",
+    controls: [
+      {
+        id: "blocked-words-count",
+        labelKey: "settings.items.blockedWordsCount",
+        type: "static",
+        value: "17",
+      },
+      {
+        id: "word-block-mode",
+        labelKey: "settings.items.wordBlockMode",
+        type: "select",
+        defaultValue: "exact",
+        options: [
+          { id: "exact", labelKey: "settings.options.exact" },
+          { id: "contains", labelKey: "settings.options.contains" },
+        ],
+      },
+    ],
+  },
   "translation-preferences": {
     id: "translation-preferences",
     titleKey: "settings.items.translationPreferences",
