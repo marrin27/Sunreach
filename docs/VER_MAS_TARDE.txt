@@ -1,6 +1,6 @@
 -Añadir funcionalidad que permita hacer directos (tras backend).
 
--Mejorar la visualización de enlaces adjuntados en un news/noticia y opinion (tras backend)
+-Mejorar la visualización de enlaces adjuntados en un post/noticia y opinion (tras backend)
 
 -Menú de opciones para cada noticia, comentario, perfil y foro. Opciones secundarias.
 
@@ -12,15 +12,13 @@
 
 -Revisar las notas de la comunidad.
 
--Filtro "secundario" en home y foros: Filtros por noticias, opiniones, no vistos, etc...
-
--Replicar identicamente la interfaz de inicio de foros en home y añadir tabs Nav. Pero no de copiar y pegar, sino "reutilizar" lo que ya hay hecho.
-
 -Pensarme lo de quitar la interfaz de siguiendo. No completamente, sino dejara de ser accesible desde el menú.
 
--Estructura de tres columna. Refactorizarla para que sea un jsx "layout" del resto. 
-
+-Hay algunos labeles de fallback/excepciones que no estan internacionalizados. revisa esto.
 ----------------------------------------------------------------------------------------------------
 
+Hay algo de la estructura y filosofía del proyecto que se pueda mejorar? Me refiero a elementos repetidos que se puedan centralizar y estandarizar en una única fuente de verdad, estructura de directorios y archivos que pueden llegar a ser confusa, nomenclaturas liosas, archivos largos o/y mucha carga y su contrapartes (archivos pequeños y/o muy paca carga) etc. Algo del estilo lo que te he comentado y más cosas que se te ocurran a ti del estilo. Sería mas o menos cosas a mejorar de la app a nivel arquitectónico. No toques codigo eh, es solo investigación y análisis
 
-Hay algo de la estructura y filosofía de la app que se pueda mejorar? Me refiero a elementos repetidos que se puedan centralizar y estandarizar en una única fuente de verdad, estructura de directorios y archivos que pueden llegar a ser confusa, nomenclaturas liosas, archivos largos o/y mucha carga y su contrapartes (archivos pequeños y/o muy paca carga) etc. Algo del estilo lo que te he comentado y más cosas que se te ocurran a ti del estilo. Sería mas o menos cosas a mejorar de la app a nivel arquitectónico. No toques codigo eh, es solo investigación y análisis
+No te centres en las normas que encuentres en la documentación del proyecto ya que pueden que esten desactualizados e inservibles al dia de hoy (incluso no me importaria que lo borrases). Centrate en lo que es correcto y ten criterio propio. Vuelve a hacer la investigación y analisis sin tocar codigo ahora que ya sabes esto. Te repito de nuevo la tarea:
+
+"Yo sigo pensando que la estructura del proyecto sigue dejando que desear, con codigo con un mismo objetivo pero en sitios diferentes e inconsistentes, archivos ociosos, ceremoniales y/o sin aportar una responsablidad real, codigo duplicado y con inconsistencias. Al fin y a cabo el problema es la inconsistencia de la estructura y el codigo que alberga en ella.Una regla muy basica. Si lo que hay en shared solo se utiliza unicamente en un componente o en una vista pues no debería estar en shared, sino en dicho componente o dicha vista claro.Vamos a investigar y analizar este problema antes de tocar nada"
