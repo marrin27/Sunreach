@@ -9,27 +9,29 @@ import usePageMemory from "../state/usePageMemory";
 
 function logExploreRouteDebug() {}
 
-export default function ExplorePageRoute() {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const { tab } = useParams();
+export function ExplorePageRouteView({
+  pathname,
+  routeState,
+  tab,
+  onNavigate,
+}) {
   const { memory } = usePageMemory("explore", {});
 
   const restoreSnapshot = useMemo(() => {
-    const snapshot = location.state?.restoreSnapshot;
+    const snapshot = routeState?.restoreSnapshot;
     if (!snapshot || typeof snapshot !== "object") {
       return null;
     }
 
     return snapshot;
-  }, [location.state]);
+  }, [routeState]);
 
   const resolvedMemory = restoreSnapshot ? { ...memory, ...restoreSnapshot } : memory;
   const resolvedTab = tab ?? resolvedMemory.activeTab;
 
   logExploreRouteDebug("render", {
     tab,
-    routeState: location.state ?? null,
+    routeState: routeState ?? null,
     memory,
     restoreSnapshot,
     resolvedMemory,
@@ -40,7 +42,7 @@ export default function ExplorePageRoute() {
     <ScopedPageRoute
       component={ExplorePage}
       pageKey="explore"
-      providerKey={() => location.pathname}
+      providerKey={() => pathname}
       scope={{
         routeKey: `explore:${resolvedTab ?? "para-ti"}`,
         initialActiveTab: resolvedTab,
@@ -48,11 +50,43 @@ export default function ExplorePageRoute() {
       getPageProps={() => ({
         onOpenTrend: (trendId, stateSnapshot) => {
           logExploreRouteDebug("open-trend", { trendId, stateSnapshot });
-          navigate(`/explore/trend/${trendId}`, {
+          onNavigate(`/explore/trend/${trendId}`, {
             state: { exploreSnapshot: stateSnapshot ?? null },
           });
         },
       })}
+    />
+  );
+}
+
+export function ExplorePageRouteStandalone({ pathname = "/explore", routeState = null, tab, onNavigate } = {}) {
+  const navigateFallback = (targetPath) => {
+    if (typeof window !== "undefined") {
+      window.location.assign(targetPath);
+    }
+  };
+
+  return (
+    <ExplorePageRouteView
+      pathname={pathname}
+      routeState={routeState}
+      tab={tab}
+      onNavigate={onNavigate ?? navigateFallback}
+    />
+  );
+}
+
+export default function ExplorePageRoute() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { tab } = useParams();
+
+  return (
+    <ExplorePageRouteView
+      pathname={location.pathname}
+      routeState={location.state}
+      tab={tab}
+      onNavigate={navigate}
     />
   );
 }
