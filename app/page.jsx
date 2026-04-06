@@ -1,7 +1,7 @@
 "use client";
 
-import AppRoot from "../src/app/AppRoot";
+import AppShell from "../src/app/AppShell";
 
 export default function Page() {
-  return <AppRoot />;
+  return <AppShell />;
 }
