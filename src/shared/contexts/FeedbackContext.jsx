@@ -32,6 +32,7 @@ function buildFeedbackItem(payload) {
 export function FeedbackProvider({ children }) {
   const { t } = useI18n();
   const [messages, setMessages] = useState([]);
+  const [isMounted, setIsMounted] = useState(false);
   const timersRef = useRef(new Map());
 
   const clearTimer = useCallback((id) => {
@@ -83,14 +84,14 @@ export function FeedbackProvider({ children }) {
   );
 
   useEffect(() => {
-  const timers = timersRef.current;
+    setIsMounted(true);
+    const timers = timersRef.current;
 
-  return () => {
-    timers.forEach((timer) => clearTimeout(timer));
-    timers.clear();
-  };
-}, []);
-
+    return () => {
+      timers.forEach((timer) => clearTimeout(timer));
+      timers.clear();
+    };
+  }, []);
 
   const value = useMemo(
     () => ({
@@ -104,22 +105,24 @@ export function FeedbackProvider({ children }) {
     <FeedbackContext.Provider value={value}>
       {children}
 
-      <div
-        className={toastStyles.stack}
-        role="region"
-        aria-live="polite"
-        aria-label={t("aria.confirmationMessages", {}, "Mensajes de confirmación")}
-      >
-        {messages.map((item) => (
-          <ConfirmationToast
-            key={item.id}
-            message={item.message}
-            actionLabel={item.actionLabel}
-            onAction={item.onAction ? () => handleAction(item.id) : undefined}
-            duration={item.duration}
-          />
-        ))}
-      </div>
+      {isMounted ? (
+        <div
+          className={toastStyles.stack}
+          role="region"
+          aria-live="polite"
+          aria-label={t("aria.confirmationMessages", {}, "Mensajes de confirmación")}
+        >
+          {messages.map((item) => (
+            <ConfirmationToast
+              key={item.id}
+              message={item.message}
+              actionLabel={item.actionLabel}
+              onAction={item.onAction ? () => handleAction(item.id) : undefined}
+              duration={item.duration}
+            />
+          ))}
+        </div>
+      ) : null}
     </FeedbackContext.Provider>
   );
 }
