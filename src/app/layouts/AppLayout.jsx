@@ -16,6 +16,7 @@ import { buildSearchResultsPath } from "../routes/viewRouteHelpers";
 import { resolveNavigationSectionLabelFromPath } from "../routes/navigationRegistry";
 import resolveActiveSection from "../../shared/shell/resolveActiveSection";
 import { readNavigationContext } from "../../shared/navigation/nextNavigationContract";
+import { clearClientAuthSession } from "../../shared/navigation/authNavigationContract";
 
 function logAppLayoutFeedDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
@@ -69,7 +70,7 @@ export default function AppLayout() {
       goToSection(section);
     },
     onLogout: () => {
-      localStorage.removeItem("token");
+      clearClientAuthSession();
       setIsAuthenticated(false);
       navigate("/login", { replace: true });
     },
