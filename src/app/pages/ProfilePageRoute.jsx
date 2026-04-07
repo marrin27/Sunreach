@@ -6,6 +6,7 @@ import ProfilePage from "../../interfaces/Profile";
 import ScopedPageRoute from "../state/createScopedPageRoute";
 import usePageMemory from "../state/usePageMemory";
 import NotFoundPage from "../../interfaces/NotFound";
+import { readNavigationContext } from "../../shared/navigation/nextNavigationContract";
 
 function logProfileRouteDebug() {}
 
@@ -16,6 +17,7 @@ export default function ProfilePageRoute() {
   const decodedHandle = rawHandle.replace(/^@+/, "");
   const normalizedHandle = decodedHandle ? `@${decodedHandle}` : "@";
   const { memory } = usePageMemory(`profile:${normalizedHandle}`, {});
+  const navigationContext = readNavigationContext({ search: location.search ?? "", state: location.state ?? null });
 
   logProfileRouteDebug("render", {
     handle,
@@ -40,7 +42,7 @@ export default function ProfilePageRoute() {
       getPageProps={() => ({
         profileHandle: normalizedHandle,
         fallbackProfile: null,
-        showProfileBackButton: location.state?.profileEntryPoint !== "sidebar-menu",
+        showProfileBackButton: location.state?.profileEntryPoint !== "sidebar-menu" || Boolean(navigationContext.returnTo),
       })}
     />
   );
