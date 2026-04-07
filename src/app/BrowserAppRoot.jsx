@@ -1,12 +1,12 @@
 "use client";
 
 import { BrowserRouter } from "react-router-dom";
-import AppShell from "./AppShell";
+import AppRouter from "./AppRouter";
 
 export default function BrowserAppRoot() {
   return (
-    <BrowserRouter>
-      <AppShell />
+    <BrowserRouter basename="/legacy">
+      <AppRouter />
     </BrowserRouter>
   );
 }
