@@ -6,12 +6,17 @@ import { FeedDetailPanel, OpinionDetailPanel } from "../../components/feeds";
 import { buildProfilePath } from "../routes/viewRouteHelpers";
 import NextRouteHost from "./NextRouteHost";
 
-export default function FeedEntityNextPage({ entityType, entity }) {
+export default function FeedEntityNextPage({ entityType, entity, fallbackBackPath = null }) {
   const router = useRouter();
 
   const handleBack = useCallback(() => {
+    if (fallbackBackPath) {
+      router.push(fallbackBackPath);
+      return;
+    }
+
     router.back();
-  }, [router]);
+  }, [fallbackBackPath, router]);
 
   const handleOpenProfile = useCallback(
     (profile) => {
