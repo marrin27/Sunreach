@@ -8,9 +8,10 @@ import {
 import { resolveFeedEntity } from "@/shared/repositories/feedEntityRepository";
 import { resolveSafeReturnPath } from "@/shared/navigation/nextNavigationContract";
 
-export default function ScopedOpinionDetailPage({ params, searchParams }) {
-  const scopeContext = resolveScopeContext(params?.scope);
-  const opinionId = params?.opinionId;
+export default async function ScopedOpinionDetailPage({ params, searchParams }) {
+  const resolvedParams = await params;
+  const scopeContext = resolveScopeContext(resolvedParams?.scope);
+  const opinionId = resolvedParams?.opinionId;
   const entity = resolveFeedEntity("opinion", opinionId);
 
   if (!scopeContext || !opinionId || !entity || !isEntityInsideScope(scopeContext, entity)) {

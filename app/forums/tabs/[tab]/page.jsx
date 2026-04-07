@@ -1,5 +1,6 @@
 "use client";
 
+import { use } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ForumsPageRouteStandalone } from "@/app/pages/ForumsPageRoute";
 import NextRouteHost from "@/app/next/NextRouteHost";
@@ -7,7 +8,8 @@ import NextRouteHost from "@/app/next/NextRouteHost";
 export default function ForumsTabRoutePage({ params }) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const tab = params?.tab;
+  const resolvedParams = use(params);
+  const tab = resolvedParams?.tab;
   const search = searchParams.toString();
 
   return (

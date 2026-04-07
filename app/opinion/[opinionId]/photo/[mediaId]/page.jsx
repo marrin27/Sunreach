@@ -6,9 +6,10 @@ import {
 } from "@/app/next/feedMediaRouteUtils";
 import { resolveFeedEntity } from "@/shared/repositories/feedEntityRepository";
 
-export default function OpinionMediaPhotoPage({ params, searchParams }) {
-  const opinionId = params?.opinionId;
-  const mediaId = params?.mediaId;
+export default async function OpinionMediaPhotoPage({ params, searchParams }) {
+  const resolvedParams = await params;
+  const opinionId = resolvedParams?.opinionId;
+  const mediaId = resolvedParams?.mediaId;
   const entity = resolveFeedEntity("opinion", opinionId);
 
   if (!opinionId || !mediaId || !entity) {

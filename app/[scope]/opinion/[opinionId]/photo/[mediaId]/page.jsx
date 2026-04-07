@@ -8,10 +8,11 @@ import {
 } from "@/app/next/scopedRouteUtils";
 import { resolveFeedEntity } from "@/shared/repositories/feedEntityRepository";
 
-export default function ScopedOpinionMediaPhotoPage({ params, searchParams }) {
-  const scopeContext = resolveScopeContext(params?.scope);
-  const opinionId = params?.opinionId;
-  const mediaId = params?.mediaId;
+export default async function ScopedOpinionMediaPhotoPage({ params, searchParams }) {
+  const resolvedParams = await params;
+  const scopeContext = resolveScopeContext(resolvedParams?.scope);
+  const opinionId = resolvedParams?.opinionId;
+  const mediaId = resolvedParams?.mediaId;
   const entity = resolveFeedEntity("opinion", opinionId);
 
   if (!scopeContext || !opinionId || !mediaId || !entity || !isEntityInsideScope(scopeContext, entity)) {
