@@ -1,17 +1,21 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ForumsPageRouteStandalone } from "../../src/app/pages/ForumsPageRoute";
 import NextRouteHost from "../../src/app/next/NextRouteHost";
 
 export default function ForumsRoutePage() {
+  const router = useRouter();
   const searchParams = useSearchParams();
-  const topic = searchParams.get("topic");
-  const search = topic ? `?topic=${encodeURIComponent(topic)}` : "";
+  const search = searchParams.toString();
 
   return (
     <NextRouteHost>
-      <ForumsPageRouteStandalone pathname="/forums" search={search} />
+      <ForumsPageRouteStandalone
+        pathname="/forums"
+        search={search ? `?${search}` : ""}
+        onNavigatePath={(targetPath) => router.push(targetPath)}
+      />
     </NextRouteHost>
   );
 }

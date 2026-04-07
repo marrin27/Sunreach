@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
 
 import { FOROS_FEATURED_SOURCES, getForoById } from "../../../shared/repositories/forum";
 import { FOROS_MAIN_TABS, FOROS_TOPIC_FILTERS } from "../forums.constants";
@@ -31,6 +30,7 @@ import {
   buildForumPath,
   buildForumsSearchPath,
 } from "../../../app/routes/viewRouteHelpers";
+import { appendReturnToQuery } from "../../../shared/navigation/nextNavigationContract";
 
 function logForosDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
@@ -38,6 +38,9 @@ function logForosDebug(step, payload) {
 }
 
 export default function useForumsController({
+  onNavigatePath,
+  currentPathForReturn = "/forums",
+  detailReturnPath = "/forums",
   onRememberState,
   initialScrollTop = 0,
   initialActiveTab = "inicio",
@@ -47,7 +50,6 @@ export default function useForumsController({
   initialActiveForumTab = "opiniones",
   initialActiveTopicFilter = "para-ti",
 }) {
-  const navigate = useNavigate();
   const { onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } = useAppShell();
   const { t } = useI18n();
   const { showFeedback } = useFeedback();
@@ -267,14 +269,16 @@ export default function useForumsController({
 
   const handleForumRouteChange = useCallback((forumId) => {
     const targetForum = forumId ? getForoById(forumId) ?? activeForum ?? null : null;
-    const targetPath = targetForum ? buildForumPath(targetForum.routeId ?? targetForum.id) : "/forums";
+    const targetPath = targetForum
+      ? appendReturnToQuery(buildForumPath(targetForum.routeId ?? targetForum.id), currentPathForReturn)
+      : detailReturnPath;
     logForosDebug("handleForumRouteChange:navigate", {
       forumId,
       targetPath,
       routeForumId: targetForum?.routeId ?? null,
     });
-    navigate(targetPath);
-  }, [activeForum, navigate]);
+    onNavigatePath?.(targetPath);
+  }, [activeForum, currentPathForReturn, detailReturnPath, onNavigatePath]);
 
   const handleTabRouteChange = useCallback(
     (tabId, topicId = null) => {
@@ -286,10 +290,10 @@ export default function useForumsController({
         targetPath,
       });
       if (targetPath) {
-        navigate(targetPath);
+        onNavigatePath?.(targetPath);
       }
     },
-    [activeTopicFilter, navigate]
+    [activeTopicFilter, onNavigatePath]
   );
 
   const handleForumDetailTabRouteChange = useCallback(
@@ -300,10 +304,10 @@ export default function useForumsController({
 
       const targetPath = activeForum ? buildForumPath(activeForum.routeId ?? activeForum.id, forumTab) : null;
       if (targetPath) {
-        navigate(targetPath);
+        onNavigatePath?.(targetPath);
       }
     },
-    [activeForum, activeForumId, navigate]
+    [activeForum, activeForumId, onNavigatePath]
   );
 
   const handleSearchRouteChange = useCallback((query) => {
@@ -318,8 +322,8 @@ export default function useForumsController({
       targetPath,
     });
 
-    navigate(targetPath);
-  }, [navigate]);
+    onNavigatePath?.(targetPath);
+  }, [onNavigatePath]);
 
 
   const {

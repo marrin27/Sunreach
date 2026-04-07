@@ -154,10 +154,13 @@ export default function SearchPageRoute({ scope = "explore" }) {
   const navigate = useNavigate();
   const location = useLocation();
   const isExploreScope = scope === "explore";
+  const isForumsScope = scope === "forums";
   const { shouldRenderLegacy } = useLegacyRouteHandoff({
     pathname: location.pathname,
     search: location.search,
-    enabled: isExploreScope && location.pathname === "/explore/search",
+    enabled:
+      (isExploreScope && location.pathname === "/explore/search")
+      || (isForumsScope && location.pathname === "/forums/search"),
   });
 
   if (!shouldRenderLegacy) {
