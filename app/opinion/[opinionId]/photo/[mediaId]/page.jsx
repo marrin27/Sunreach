@@ -1,14 +1,15 @@
 import { notFound } from "next/navigation";
-import FeedMediaNextPage from "../../../../../src/app/next/FeedMediaNextPage";
+import FeedMediaNextPage from "@/app/next/FeedMediaNextPage";
 import {
   resolveMediaSelection,
   resolveMediaReturnPath,
-} from "../../../../../src/app/next/feedMediaRouteUtils";
-import { resolveFeedEntity } from "../../../../../src/shared/repositories/feedEntityRepository";
+} from "@/app/next/feedMediaRouteUtils";
+import { resolveFeedEntity } from "@/shared/repositories/feedEntityRepository";
 
-export default function OpinionMediaPhotoPage({ params, searchParams }) {
-  const opinionId = params?.opinionId;
-  const mediaId = params?.mediaId;
+export default async function OpinionMediaPhotoPage({ params, searchParams }) {
+  const resolvedParams = await params;
+  const opinionId = resolvedParams?.opinionId;
+  const mediaId = resolvedParams?.mediaId;
   const entity = resolveFeedEntity("opinion", opinionId);
 
   if (!opinionId || !mediaId || !entity) {

@@ -1,9 +1,10 @@
 import { notFound } from "next/navigation";
-import ProfileNextPage from "../../src/app/next/ProfileNextPage";
-import { resolveScopeContext } from "../../src/app/next/scopedRouteUtils";
+import ProfileNextPage from "@/app/next/ProfileNextPage";
+import { resolveScopeContext } from "@/app/next/scopedRouteUtils";
 
-export default function ScopedProfileRoutePage({ params }) {
-  const scopeContext = resolveScopeContext(params?.scope);
+export default async function ScopedProfileRoutePage({ params }) {
+  const resolvedParams = await params;
+  const scopeContext = resolveScopeContext(resolvedParams?.scope);
 
   if (!scopeContext || scopeContext.scopeType !== "profile") {
     notFound();

@@ -1,14 +1,15 @@
 import { notFound } from "next/navigation";
-import FeedMediaNextPage from "../../../../../src/app/next/FeedMediaNextPage";
+import FeedMediaNextPage from "@/app/next/FeedMediaNextPage";
 import {
   resolveMediaSelection,
   resolveMediaReturnPath,
-} from "../../../../../src/app/next/feedMediaRouteUtils";
-import { resolveFeedEntity } from "../../../../../src/shared/repositories/feedEntityRepository";
+} from "@/app/next/feedMediaRouteUtils";
+import { resolveFeedEntity } from "@/shared/repositories/feedEntityRepository";
 
-export default function NewsMediaPhotoPage({ params, searchParams }) {
-  const newsId = params?.newsId;
-  const mediaId = params?.mediaId;
+export default async function NewsMediaPhotoPage({ params, searchParams }) {
+  const resolvedParams = await params;
+  const newsId = resolvedParams?.newsId;
+  const mediaId = resolvedParams?.mediaId;
   const entity = resolveFeedEntity("news", newsId);
 
   if (!newsId || !mediaId || !entity) {

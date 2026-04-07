@@ -1,17 +1,18 @@
 import { notFound } from "next/navigation";
-import FeedMediaNextPage from "../../../../../../src/app/next/FeedMediaNextPage";
-import { resolveMediaReturnPath, resolveMediaSelection } from "../../../../../../src/app/next/feedMediaRouteUtils";
+import FeedMediaNextPage from "@/app/next/FeedMediaNextPage";
+import { resolveMediaReturnPath, resolveMediaSelection } from "@/app/next/feedMediaRouteUtils";
 import {
   buildScopedEntityDetailPath,
   isEntityInsideScope,
   resolveScopeContext,
-} from "../../../../../../src/app/next/scopedRouteUtils";
-import { resolveFeedEntity } from "../../../../../../src/shared/repositories/feedEntityRepository";
+} from "@/app/next/scopedRouteUtils";
+import { resolveFeedEntity } from "@/shared/repositories/feedEntityRepository";
 
-export default function ScopedNewsMediaPhotoPage({ params, searchParams }) {
-  const scopeContext = resolveScopeContext(params?.scope);
-  const newsId = params?.newsId;
-  const mediaId = params?.mediaId;
+export default async function ScopedNewsMediaPhotoPage({ params, searchParams }) {
+  const resolvedParams = await params;
+  const scopeContext = resolveScopeContext(resolvedParams?.scope);
+  const newsId = resolvedParams?.newsId;
+  const mediaId = resolvedParams?.mediaId;
   const entity = resolveFeedEntity("news", newsId);
 
   if (!scopeContext || !newsId || !mediaId || !entity || !isEntityInsideScope(scopeContext, entity)) {

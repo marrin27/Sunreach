@@ -1,12 +1,14 @@
 "use client";
 
+import { use } from "react";
 import { useRouter } from "next/navigation";
-import { ListsPageRouteStandalone } from "../../../../src/app/pages/ListsPageRoute";
-import NextRouteHost from "../../../../src/app/next/NextRouteHost";
+import { ListsPageRouteStandalone } from "@/app/pages/ListsPageRoute";
+import NextRouteHost from "@/app/next/NextRouteHost";
 
 export default function ListDetailRoutePage({ params }) {
   const router = useRouter();
-  const listId = params?.listId;
+  const resolvedParams = use(params);
+  const listId = resolvedParams?.listId;
 
   return (
     <NextRouteHost>

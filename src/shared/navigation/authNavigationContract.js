@@ -50,6 +50,5 @@ export function clearClientAuthSession() {
 
 export function hasClientAuthSession() {
   if (typeof window === "undefined") return false;
-  if (localStorage.getItem("token")) return true;
   return document.cookie.split(";").some((entry) => entry.trim().startsWith(`${AUTH_TOKEN_COOKIE_KEY}=`));
 }

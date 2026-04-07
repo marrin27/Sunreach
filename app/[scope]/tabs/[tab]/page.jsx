@@ -1,11 +1,12 @@
 import { notFound } from "next/navigation";
-import ProfileNextPage from "../../../../src/app/next/ProfileNextPage";
-import { normalizeProfileTab } from "../../../../src/app/next/profileRouteUtils";
-import { resolveScopeContext } from "../../../../src/app/next/scopedRouteUtils";
+import ProfileNextPage from "@/app/next/ProfileNextPage";
+import { normalizeProfileTab } from "@/app/next/profileRouteUtils";
+import { resolveScopeContext } from "@/app/next/scopedRouteUtils";
 
-export default function ScopedProfileTabRoutePage({ params }) {
-  const scopeContext = resolveScopeContext(params?.scope);
-  const normalizedTab = normalizeProfileTab(params?.tab);
+export default async function ScopedProfileTabRoutePage({ params }) {
+  const resolvedParams = await params;
+  const scopeContext = resolveScopeContext(resolvedParams?.scope);
+  const normalizedTab = normalizeProfileTab(resolvedParams?.tab);
 
   if (!scopeContext || scopeContext.scopeType !== "profile" || !normalizedTab) {
     notFound();

@@ -1,12 +1,14 @@
 "use client";
 
+import { use } from "react";
 import { useRouter } from "next/navigation";
-import { HistoryPageRouteStandalone } from "../../../../../src/app/pages/HistoryPageRoute";
-import NextRouteHost from "../../../../../src/app/next/NextRouteHost";
+import { HistoryPageRouteStandalone } from "@/app/pages/HistoryPageRoute";
+import NextRouteHost from "@/app/next/NextRouteHost";
 
 export default function HistoryTabRoutePage({ params }) {
   const router = useRouter();
-  const tab = params?.tab;
+  const resolvedParams = use(params);
+  const tab = resolvedParams?.tab;
 
   return (
     <NextRouteHost>

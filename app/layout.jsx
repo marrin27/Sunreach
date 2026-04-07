@@ -1,5 +1,5 @@
 import "./globals.css";
-import "../src/shared/styles/index.css";
+import "@/shared/styles/index.css";
 
 export const metadata = {
   title: "App Noticias",
@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="es">
+    <html lang="es" data-scroll-behavior="smooth">
       <head>
         {/* Bootstrap CSS from CDN */}
         <link

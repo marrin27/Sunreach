@@ -2,10 +2,10 @@
 
 import { useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import AppProviders from "../../src/app/AppProviders";
-import { LoginPageRouteStandalone } from "../../src/app/pages/LoginPageRoute";
-import { useUiStore } from "../../src/app/state/uiStore";
-import { resolveAuthFromPath } from "../../src/shared/navigation/authNavigationContract";
+import AppProviders from "@/app/AppProviders";
+import { LoginPageRouteStandalone } from "@/app/pages/LoginPageRoute";
+import { useUiStore } from "@/app/state/uiStore";
+import { resolveAuthFromPath } from "@/shared/navigation/authNavigationContract";
 
 function LoginRouteContent() {
   const router = useRouter();
