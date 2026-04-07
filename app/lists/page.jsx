@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { ListsPageRouteStandalone } from "../../src/app/pages/ListsPageRoute";
-import NextRouteHost from "../../src/app/next/NextRouteHost";
+import { ListsPageRouteStandalone } from "@/app/pages/ListsPageRoute";
+import NextRouteHost from "@/app/next/NextRouteHost";
 
 export default function ListsRoutePage() {
   const router = useRouter();

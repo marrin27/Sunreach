@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
-import FeedEntityNextPage from "../../../../src/app/next/FeedEntityNextPage";
+import FeedEntityNextPage from "@/app/next/FeedEntityNextPage";
 import {
   buildScopedDetailBackPath,
   isEntityInsideScope,
   resolveScopeContext,
-} from "../../../../src/app/next/scopedRouteUtils";
-import { resolveFeedEntity } from "../../../../src/shared/repositories/feedEntityRepository";
-import { resolveSafeReturnPath } from "../../../../src/shared/navigation/nextNavigationContract";
+} from "@/app/next/scopedRouteUtils";
+import { resolveFeedEntity } from "@/shared/repositories/feedEntityRepository";
+import { resolveSafeReturnPath } from "@/shared/navigation/nextNavigationContract";
 
 export default function ScopedOpinionDetailPage({ params, searchParams }) {
   const scopeContext = resolveScopeContext(params?.scope);

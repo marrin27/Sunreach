@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { TrendPageRouteStandalone } from "../../../../../src/app/pages/TrendPageRoute";
-import NextRouteHost from "../../../../../src/app/next/NextRouteHost";
+import { TrendPageRouteStandalone } from "@/app/pages/TrendPageRoute";
+import NextRouteHost from "@/app/next/NextRouteHost";
 
 export default function ExploreTrendRoutePage({ params }) {
   const router = useRouter();

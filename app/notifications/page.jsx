@@ -1,8 +1,8 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { NotificationsPageRouteStandalone } from "../../src/app/pages/NotificationsPageRoute";
-import NextRouteHost from "../../src/app/next/NextRouteHost";
+import { NotificationsPageRouteStandalone } from "@/app/pages/NotificationsPageRoute";
+import NextRouteHost from "@/app/next/NextRouteHost";
 
 export default function NotificationsRoutePage() {
   const searchParams = useSearchParams();
