@@ -100,3 +100,39 @@ export default function ForumsPageRoute() {
     />
   );
 }
+
+export function ForumsPageRouteStandalone({ pathname = "/forums", search = "", tab, forumId, forumTab } = {}) {
+  return (
+    <ForumsPageRouteView
+      pathname={pathname}
+      search={search}
+      tab={tab}
+      forumId={forumId}
+      forumTab={forumTab}
+    />
+  );
+}
+
+export default function ForumsPageRoute() {
+  const { tab, forumId, forumTab } = useParams();
+  const location = useLocation();
+  const { shouldRenderLegacy } = useLegacyRouteHandoff({
+    pathname: location.pathname,
+    search: location.search,
+    enabled: location.pathname === "/forums" && !tab && !forumId && !forumTab,
+  });
+
+  if (!shouldRenderLegacy) {
+    return null;
+  }
+
+  return (
+    <ForumsPageRouteView
+      pathname={location.pathname}
+      search={location.search}
+      tab={tab}
+      forumId={forumId}
+      forumTab={forumTab}
+    />
+  );
+}
