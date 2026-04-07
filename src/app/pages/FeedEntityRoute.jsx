@@ -1,14 +1,18 @@
 /**
  * @file Ruta de aplicación para FeedEntity.
  */
-import { useCallback, useMemo } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { FeedDetailPanel, OpinionDetailPanel } from "../../components/feeds";
 import { buildProfilePath } from "../routes/viewRouteHelpers";
 import DynamicScopedPageRoute from "../state/createDynamicScopedPageRoute";
 import NotFoundPage from "../../interfaces/NotFound";
 import { resolveFeedEntity } from "../../shared/repositories/feedEntityRepository";
-import { readNavigationContext } from "../../shared/navigation/nextNavigationContract";
+import {
+  buildLegacyBridgePath,
+  readNavigationContext,
+  shouldBypassLegacyBridge,
+} from "../../shared/navigation/nextNavigationContract";
 
 export default function FeedEntityRoute({ entityType }) {
   const navigate = useNavigate();
@@ -16,6 +20,7 @@ export default function FeedEntityRoute({ entityType }) {
   const params = useParams();
 
   const entityId = params.newsId ?? params.opinionId ?? params.newsId;
+  const bypassLegacyBridge = useMemo(() => shouldBypassLegacyBridge(location.search), [location.search]);
   const pageKey = `feed:${entityType}:${entityId}`;
   const navigationContext = useMemo(
     () => readNavigationContext({ search: location.search ?? "", state: location.state ?? null }),
@@ -34,6 +39,18 @@ export default function FeedEntityRoute({ entityType }) {
     entityType,
     routeEntity,
   ]);
+
+  useEffect(() => {
+    if (bypassLegacyBridge) return;
+    if (typeof window === "undefined") return;
+
+    const currentPath = `${location.pathname}${location.search ?? ""}`;
+    window.location.assign(buildLegacyBridgePath(currentPath));
+  }, [bypassLegacyBridge, location.pathname, location.search]);
+
+  if (!bypassLegacyBridge) {
+    return null;
+  }
 
   const handleBack = useCallback(() => {
     const rememberedPath = navigationContext.nonMediaReturnTo ?? navigationContext.returnTo ?? null;
