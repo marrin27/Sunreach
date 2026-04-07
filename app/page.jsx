@@ -1,7 +1,5 @@
-"use client";
-
-import AppShell from "../src/app/AppShell";
+import { redirect } from "next/navigation";
 
 export default function Page() {
-  return <AppShell />;
+  redirect("/home");
 }
