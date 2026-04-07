@@ -15,7 +15,7 @@ import useHistorialController from "./logic/useHistoryController";
 import { HistoryTabs } from "./parts/HistoryTabs";
 import { HistoryPeoplePanel } from "./parts/HistoryPeoplePanel";
 
-export default function HistorialPage() {
+export default function HistorialPage({ onNavigatePath } = {}) {
   const { t } = useI18n();
   const {
     activeTab,
@@ -36,7 +36,7 @@ export default function HistorialPage() {
     scrollContainerRef,
     selectedNews,
     topExploreTrends,
-  } = useHistorialController();
+  } = useHistorialController({ onNavigatePath });
 
   const hydratedHistoryTabs = useMemo(
     () => HISTORY_TABS_DATA.map((tab) => ({

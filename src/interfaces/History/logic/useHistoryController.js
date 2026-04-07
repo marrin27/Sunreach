@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
 
 import { getExploreParaTiTopTrends } from "../../../shared/repositories/exploreRepository";
 import { LIMITS } from "../../../shared/constants/constants";
@@ -29,8 +28,7 @@ const normalizeHistoryTab = (tabId) => {
   return HISTORY_TAB_IDS.NEWS;
 };
 
-export default function useHistorialController() {
-  const navigate = useNavigate();
+export default function useHistorialController({ onNavigatePath } = {}) {
   const {
     onNavigateSection,
     onLogout,
@@ -157,7 +155,7 @@ export default function useHistorialController() {
     const nextTabId = normalizeHistoryTab(tabId);
     setActiveTab(nextTabId);
     setSelectedNewsId(null);
-    navigate(buildHistorialTabPath(nextTabId));
+    onNavigatePath?.(buildHistorialTabPath(nextTabId));
 
     const node = scrollContainerRef.current;
     if (node) {
