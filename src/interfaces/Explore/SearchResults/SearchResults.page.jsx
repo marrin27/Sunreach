@@ -3,7 +3,6 @@ import {
   useEffect,
   useMemo,
   useRef,
-  useState,
 } from "react";
 
 import exploreSharedStyles from "../shared/ExploreShared.module.css";
@@ -51,13 +50,13 @@ export default function SearchResultsView() {
   const {
     searchValue,
     submittedQuery,
+    activeTab,
     onSearchValueChange,
     onSubmitSearch,
+    onTabChange,
     onBack,
   } = useExploreSearchContext();
   const viewStateScope = useViewStateScope();
-  const resolvedInitialActiveTab =
-    viewStateScope?.initialActiveTab ?? "top";
   const resolvedInitialScrollTop =
     viewStateScope?.initialScrollTop ?? 0;
   const resolvedInitialSelectedNewsId =
@@ -72,8 +71,6 @@ export default function SearchResultsView() {
     onRequestAddNews,
     onOpenProfile,
   } = useAppShell();
-  // Controla qué pestaña de resultados está activa (Top, Recientes o Personas).
-  const [activeTab, setActiveTab] = useState(resolvedInitialActiveTab);
   // Referencia al contenedor desplazable para recordar la posición actual del listado.
   const resultsScrollRef = useRef(null);
   const contentRegionRef = useRef(null);
@@ -154,10 +151,6 @@ export default function SearchResultsView() {
     onSubmitSearch?.();
   };
 
-  const handleTabChange = (tabId) => {
-    setActiveTab(tabId);
-  };
-
   const handleProfileOpen = useProfileNavigation({
     onOpenProfile,
     rememberState: rememberSearchHook,
@@ -182,12 +175,10 @@ export default function SearchResultsView() {
 
   useEffect(() => {
     hydrateOncePerEntity(() => {
-      setActiveTab(resolvedInitialActiveTab ?? "top");
       latestScrollTopRef.current = resolvedInitialScrollTop ?? 0;
     });
   }, [
     hydrateOncePerEntity,
-    resolvedInitialActiveTab,
     resolvedInitialScrollTop,
     latestScrollTopRef,
   ]);
@@ -270,12 +261,12 @@ export default function SearchResultsView() {
             </div>
 
             <div className={styles.resultsBody}>
-              <SearchResultsHeader
-                submittedQuery={submittedQuery}
-                tabs={searchResultTabs}
-                activeTab={activeTab}
-                onTabChange={handleTabChange}
-              />
+                <SearchResultsHeader
+                  submittedQuery={submittedQuery}
+                  tabs={searchResultTabs}
+                  activeTab={activeTab}
+                  onTabChange={onTabChange}
+                />
 
               {activeSections.showPeopleSection ? (
                 <PeopleResultsList

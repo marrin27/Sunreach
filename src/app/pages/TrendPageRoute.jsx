@@ -4,22 +4,15 @@
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import TrendDetailPage from "../../interfaces/Explore/TrendDetail";
 import ScopedPageRoute from "../state/createScopedPageRoute";
+import useLegacyRouteHandoff from "../routes/useLegacyRouteHandoff";
+import { readNavigationContext, resolveSafeReturnPath } from "../../shared/navigation/nextNavigationContract";
 
-export default function TrendPageRoute() {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const { trendId } = useParams();
+function resolveTrendReturnPath(search = "") {
+  const navigationContext = readNavigationContext({ search });
+  return resolveSafeReturnPath(navigationContext.returnTo, "/explore");
+}
 
-  const handleCloseTrend = () => {
-    const restoreSnapshot = location.state?.exploreSnapshot ?? null;
-
-    navigate("/explore", {
-      state: {
-        restoreSnapshot,
-      },
-    });
-  };
-
+export function TrendPageRouteView({ trendId, onCloseTrend } = {}) {
   return (
     <ScopedPageRoute
       component={TrendDetailPage}
@@ -27,8 +20,43 @@ export default function TrendPageRoute() {
       scope={{ routeKey: `trend:${trendId}` }}
       getPageProps={() => ({
         trendId,
-        onCloseTrend: handleCloseTrend,
+        onCloseTrend,
       })}
+    />
+  );
+}
+
+export function TrendPageRouteStandalone({ trendId, search = "", onNavigatePath } = {}) {
+  const handleCloseTrend = () => {
+    onNavigatePath?.(resolveTrendReturnPath(search));
+  };
+
+  return (
+    <TrendPageRouteView
+      trendId={trendId}
+      onCloseTrend={handleCloseTrend}
+    />
+  );
+}
+
+export default function TrendPageRoute() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { trendId } = useParams();
+  const { shouldRenderLegacy } = useLegacyRouteHandoff({
+    pathname: location.pathname,
+    search: location.search,
+    enabled: location.pathname.startsWith("/explore/trend/") && Boolean(trendId),
+  });
+
+  if (!shouldRenderLegacy) {
+    return null;
+  }
+
+  return (
+    <TrendPageRouteView
+      trendId={trendId}
+      onCloseTrend={() => navigate(resolveTrendReturnPath(location.search))}
     />
   );
 }
