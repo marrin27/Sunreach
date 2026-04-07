@@ -2,7 +2,7 @@
  * @file Layout de aplicación para AppLayout.
  */
 import { Outlet, useLocation } from "react-router-dom";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { AppShellProvider } from "../../shared/contexts/AppShellContext";
 import { FeedInteractionProvider } from "../../shared/contexts/FeedInteractionContext";
 import { CURRENT_PROFILE_HANDLE } from "../../shared/domain/profiles";
@@ -14,6 +14,8 @@ import { useUiStore } from "../state/uiStore";
 import useNavigateTo from "../routes/useNavigateTo";
 import { buildSearchResultsPath } from "../routes/viewRouteHelpers";
 import { resolveNavigationSectionLabelFromPath } from "../routes/navigationRegistry";
+import resolveActiveSection from "../../shared/shell/resolveActiveSection";
+import { readNavigationContext } from "../../shared/navigation/nextNavigationContract";
 
 function logAppLayoutFeedDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
@@ -34,25 +36,20 @@ function resolveEntity(payload = {}) {
 export default function AppLayout() {
   const location = useLocation();
   const { setIsAuthenticated } = useUiStore();
+  const navigationContext = useMemo(
+    () => readNavigationContext({ search: location.search ?? "", state: location.state ?? null }),
+    [location.search, location.state]
+  );
   const { openComposer } = useComposerContext();
   const { navigate, goToSection, goToProfile, openEntity } = useNavigateTo();
   const [pendingSearchQuery, setPendingSearchQuery] = useState(null);
   const [pendingSearchInput, setPendingSearchInput] = useState(null);
 
-  const activeSection = (() => {
-    const pathname = location.pathname;
-    if (pathname.startsWith("/@")) {
-      if (location.state?.profileEntryPoint === "sidebar-menu") {
-        return "Perfil";
-      }
-
-      return location.state?.sidebarSection
-        ?? resolveNavigationSectionLabelFromPath(location.state?.nonMediaReturnTo ?? location.state?.returnTo ?? "")
-        ?? "";
-    }
-
-    return resolveNavigationSectionLabelFromPath(pathname);
-  })();
+  const activeSection = resolveActiveSection({
+    pathname: location.pathname,
+    state: location.state,
+    navigationContext,
+  });
 
   const appShellValue = {
     activeSection,
@@ -90,7 +87,7 @@ export default function AppLayout() {
       if (!resolved?.handle) return;
 
       const currentPath = `${location.pathname}${location.search ?? ""}`;
-      const fallbackReturnPath = location.state?.nonMediaReturnTo ?? location.state?.returnTo ?? "/home";
+      const fallbackReturnPath = navigationContext.nonMediaReturnTo ?? navigationContext.returnTo ?? "/home";
       const nonMediaReturnTo = isMediaPath(currentPath) ? fallbackReturnPath : currentPath;
 
       goToProfile(resolved.handle, {
@@ -102,12 +99,7 @@ export default function AppLayout() {
       });
     },
     onCloseProfile: () => {
-      const rememberedPath =
-        typeof location.state?.nonMediaReturnTo === "string"
-          ? location.state.nonMediaReturnTo
-          : typeof location.state?.returnTo === "string"
-            ? location.state.returnTo
-            : null;
+      const rememberedPath = navigationContext.nonMediaReturnTo ?? navigationContext.returnTo ?? null;
 
       if (rememberedPath) {
         navigate(rememberedPath, { replace: true });
