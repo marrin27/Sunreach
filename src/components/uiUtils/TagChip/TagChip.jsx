@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import styles from "./TagChip.module.css";
 import { LIMITS } from "../../../shared/constants/constants";
 import { useI18n } from "../../../shared/contexts/I18nContext";
@@ -127,29 +126,6 @@ const TagChip = ({
       ) : null}
     </div>
   );
-};
-
-TagChip.propTypes = {
-  label: PropTypes.string,
-  isEditing: PropTypes.bool,
-  draftValue: PropTypes.string,
-  onDraftChange: PropTypes.func,
-  onConfirm: PropTypes.func,
-  onCancel: PropTypes.func,
-  onRemove: PropTypes.func,
-  onEditRequest: PropTypes.func,
-  placeholder: PropTypes.string,
-  maxLength: PropTypes.number,
-  confirmLabel: PropTypes.string,
-  cancelLabel: PropTypes.string,
-  removeAriaLabel: PropTypes.string,
-  chipAriaLabel: PropTypes.string,
-  className: PropTypes.string,
-  inputRef: PropTypes.oneOfType([
-    PropTypes.func,
-    PropTypes.shape({ current: PropTypes.any }),
-  ]),
-  variant: PropTypes.oneOf(["interactive", "static"]),
 };
 
 TagChip.defaultProps = {
