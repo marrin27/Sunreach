@@ -3,6 +3,7 @@ import { loginWithEmail } from "./login.api";
 import styles from "./Login.module.css";
 import { highlights } from "./feature-data";
 import { useI18n } from "../../shared/contexts/I18nContext";
+import { persistClientAuthToken } from "../../shared/navigation/authNavigationContract";
 
 export default function LoginPage({ onLogin } = {}) {
   const { t } = useI18n();
@@ -23,7 +24,7 @@ export default function LoginPage({ onLogin } = {}) {
 
     try {
       const res = await loginWithEmail({ email, password });
-      localStorage.setItem("token", res.token);
+      persistClientAuthToken(res.token);
       if (typeof onLogin === "function") {
         onLogin(res.user);
       }
