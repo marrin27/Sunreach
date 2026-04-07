@@ -1,10 +1,8 @@
 /**
  * @file Ruta de aplicación para TrendPage.
  */
-import { useLocation, useNavigate, useParams } from "react-router-dom";
 import TrendDetailPage from "../../interfaces/Explore/TrendDetail";
 import ScopedPageRoute from "../state/createScopedPageRoute";
-import useLegacyRouteHandoff from "../routes/useLegacyRouteHandoff";
 import { readNavigationContext, resolveSafeReturnPath } from "../../shared/navigation/nextNavigationContract";
 
 function resolveTrendReturnPath(search = "") {
@@ -20,6 +18,7 @@ export function TrendPageRouteView({ trendId, onCloseTrend } = {}) {
       scope={{ routeKey: `trend:${trendId}` }}
       getPageProps={() => ({
         trendId,
+        onCloseTrend,
         onCloseTrend,
       })}
     />
@@ -40,23 +39,5 @@ export function TrendPageRouteStandalone({ trendId, search = "", onNavigatePath 
 }
 
 export default function TrendPageRoute() {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const { trendId } = useParams();
-  const { shouldRenderLegacy } = useLegacyRouteHandoff({
-    pathname: location.pathname,
-    search: location.search,
-    enabled: location.pathname.startsWith("/explore/trend/") && Boolean(trendId),
-  });
-
-  if (!shouldRenderLegacy) {
-    return null;
-  }
-
-  return (
-    <TrendPageRouteView
-      trendId={trendId}
-      onCloseTrend={() => navigate(resolveTrendReturnPath(location.search))}
-    />
-  );
+  return <TrendPageRouteStandalone />;
 }

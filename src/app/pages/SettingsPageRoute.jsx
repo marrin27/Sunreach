@@ -3,14 +3,14 @@
  */
 import SettingsPage from "../../interfaces/Settings";
 import ScopedPageRoute from "../state/createScopedPageRoute";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
-import useLegacyRouteHandoff from "../routes/useLegacyRouteHandoff";
 
+export function SettingsPageRouteView({ pathname, section, onNavigatePath } = {}) {
 export function SettingsPageRouteView({ pathname, section, onNavigatePath } = {}) {
   return (
     <ScopedPageRoute
       component={SettingsPage}
       pageKey="settings"
+      providerKey={() => pathname}
       providerKey={() => pathname}
       scope={{ routeKey: "settings", initialSectionId: section ?? null }}
       getPageProps={() => ({
@@ -31,24 +31,5 @@ export function SettingsPageRouteStandalone({ pathname = "/settings", section, o
 }
 
 export default function SettingsPageRoute() {
-  const location = useLocation();
-  const navigate = useNavigate();
-  const { section } = useParams();
-  const { shouldRenderLegacy } = useLegacyRouteHandoff({
-    pathname: location.pathname,
-    search: location.search,
-    enabled: location.pathname === "/settings" || (location.pathname.startsWith("/settings/") && Boolean(section)),
-  });
-
-  if (!shouldRenderLegacy) {
-    return null;
-  }
-
-  return (
-    <SettingsPageRouteView
-      pathname={location.pathname}
-      section={section}
-      onNavigatePath={navigate}
-    />
-  );
+  return <SettingsPageRouteStandalone />;
 }

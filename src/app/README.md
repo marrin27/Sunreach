@@ -10,10 +10,9 @@ Este módulo centraliza el arranque de la aplicación y su infraestructura de en
 - **Tests fuera del código productivo** en `src/app/__tests__/...`.
 - **Una sola fuente de verdad de navegación** dentro de `routes/`:
   - `routePaths.js`: contrato de paths.
-  - `routeGuards.jsx`: guards de autenticación.
   - `navigationRegistry.js`: mapeo sidebar/path.
   - `feedRouteHelpers.js` y `viewRouteHelpers.js`: helpers de construcción/parseo.
-  - `useNavigateTo.js` y `openFeedEntity.js`: navegación imperativa reutilizable.
+  - `openFeedEntity.js`: navegación imperativa reutilizable.
 
 ## Mapa rápido
 
