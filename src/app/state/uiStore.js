@@ -50,7 +50,7 @@ function applyFontSize(size) {
 
 export function UiStoreProvider({ children }) {
   const [isAuthenticated, setIsAuthenticated] = useState(() =>
-    Boolean(typeof document !== "undefined" && document.cookie.split("; ").some((entry) => entry.startsWith("app_token=")))
+    Boolean(typeof window !== "undefined" && localStorage.getItem("token"))
   );
   
   const [theme, setThemeState] = useState(() => getCurrentTheme());
