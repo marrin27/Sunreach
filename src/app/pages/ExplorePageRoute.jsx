@@ -15,16 +15,9 @@ export function ExplorePageRouteView({
   tab,
   onNavigate,
 }) {
-export function ExplorePageRouteView({
-  pathname,
-  routeState,
-  tab,
-  onNavigate,
-}) {
   const { memory } = usePageMemory("explore", {});
 
   const restoreSnapshot = useMemo(() => {
-    const snapshot = routeState?.restoreSnapshot;
     const snapshot = routeState?.restoreSnapshot;
     if (!snapshot || typeof snapshot !== "object") {
       return null;
@@ -32,14 +25,12 @@ export function ExplorePageRouteView({
 
     return snapshot;
   }, [routeState]);
-  }, [routeState]);
 
   const resolvedMemory = restoreSnapshot ? { ...memory, ...restoreSnapshot } : memory;
   const resolvedTab = tab ?? resolvedMemory.activeTab;
 
   logExploreRouteDebug("render", {
     tab,
-    routeState: routeState ?? null,
     routeState: routeState ?? null,
     memory,
     restoreSnapshot,
@@ -52,7 +43,6 @@ export function ExplorePageRouteView({
       component={ExplorePage}
       pageKey="explore"
       providerKey={() => pathname}
-      providerKey={() => pathname}
       scope={{
         routeKey: `explore:${resolvedTab ?? "para-ti"}`,
         initialActiveTab: resolvedTab,
@@ -63,15 +53,31 @@ export function ExplorePageRouteView({
           const targetPath = appendReturnToQuery(`/explore/trend/${trendId}`, returnTo);
           logExploreRouteDebug("open-trend", { trendId, targetPath });
           onNavigate(targetPath);
-        onOpenTrend: (trendId) => {
-          const returnTo = pathname || "/explore";
-          const targetPath = appendReturnToQuery(`/explore/trend/${trendId}`, returnTo);
-          logExploreRouteDebug("open-trend", { trendId, targetPath });
-          onNavigate(targetPath);
         },
       })}
     />
   );
+}
+
+export function ExplorePageRouteStandalone({ pathname = "/explore", routeState = null, tab, onNavigate } = {}) {
+  const navigateFallback = (targetPath) => {
+    if (typeof window !== "undefined") {
+      window.location.assign(targetPath);
+    }
+  };
+
+  return (
+    <ExplorePageRouteView
+      pathname={pathname}
+      routeState={routeState}
+      tab={tab}
+      onNavigate={onNavigate ?? navigateFallback}
+    />
+  );
+}
+
+export default function ExplorePageRoute() {
+  return <ExplorePageRouteStandalone />;
 }
 
 export function ExplorePageRouteStandalone({ pathname = "/explore", routeState = null, tab, onNavigate } = {}) {

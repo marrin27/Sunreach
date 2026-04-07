@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
-import { useLocation } from "react-router-dom";
+import { useClientLocation } from "../../../shared/navigation/clientRouter";
 
 import { FEED_ITEM_TYPE } from "../../../components/feeds";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
@@ -20,7 +20,7 @@ export default function useHomeInteractions({
   scrollContainerRef,
   updateNewsInCollection,
 }) {
-  const location = useLocation();
+  const location = useClientLocation();
   const { closeFeedDetail, openFeedDetail, registerInteractionHandlers } = useFeedInteraction();
 
   const previousRouteEntityRef = useRef(null);

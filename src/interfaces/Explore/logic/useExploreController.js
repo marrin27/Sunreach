@@ -5,7 +5,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { useNavigate } from "react-router-dom";
+import { useClientNavigate } from "../../../shared/navigation/clientRouter";
 
 import { LIMITS } from "../../../shared/constants/constants";
 import useRememberState from "../../../shared/hooks/useRememberState";
@@ -46,7 +46,7 @@ export default function useExploreController({
   onExitExploreSearch,
   scrollContainerRef,
 }) {
-  const navigate = useNavigate();
+  const navigate = useClientNavigate();
   const [activeTab, setActiveTab] = useState(initialActiveTab);
   const [isSearchActive, setSearchActive] = useState(false);
   const [searchInputValue, setSearchInputValue] = useState("");

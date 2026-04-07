@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useClientLocation, useClientNavigate } from "../navigation/clientRouter";
 import {
   buildFeedMediaViewerPath,
   buildFeedEntityPath,
@@ -23,8 +23,8 @@ export default function useFeedRouteBridge({
   shouldRestoreScroll = null,
   closeFeedMedia,
 }) {
-  const navigate = useNavigate();
-  const location = useLocation();
+  const navigate = useClientNavigate();
+  const location = useClientLocation();
   const returnPathRef = useRef(null);
   const returnScrollTopRef = useRef(0);
   const returnEntityIdRef = useRef(null);

@@ -7,10 +7,9 @@ import useHomeInteractions from "../useHomeInteractions";
 const mockNavigate = jest.fn();
 let mockLocation = { pathname: "/home", search: "" };
 
-jest.mock("react-router-dom", () => ({
-  ...jest.requireActual("react-router-dom"),
-  useNavigate: () => mockNavigate,
-  useLocation: () => mockLocation,
+jest.mock("../../../../shared/navigation/clientRouter", () => ({
+  useClientNavigate: () => mockNavigate,
+  useClientLocation: () => ({ ...mockLocation, state: null }),
 }));
 
 function InteractionBridge({ onReady }) {

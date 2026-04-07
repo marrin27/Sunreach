@@ -5,7 +5,6 @@ Este módulo centraliza el arranque de la aplicación y su infraestructura de en
 ## Convenciones
 
 - **Nombres explícitos** para archivos de entrada:
-  - `AppRouter.jsx`: árbol de rutas principal.
   - `AppProviders.jsx`: composición global de providers.
 - **Tests fuera del código productivo** en `src/app/__tests__/...`.
 - **Una sola fuente de verdad de navegación** dentro de `routes/`:
@@ -16,9 +15,8 @@ Este módulo centraliza el arranque de la aplicación y su infraestructura de en
 
 ## Mapa rápido
 
-- `AppRouter.jsx`
 - `AppProviders.jsx`
-- `layouts/`
+- `next/`
 - `pages/`
 - `routes/`
 - `state/`

@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+import { useClientNavigate } from "../../../shared/navigation/clientRouter";
 
 import useHomeComposer from "./useHomeComposer";
 import useHomeFeedState from "./useHomeFeedState";
@@ -25,7 +25,7 @@ export default function useHomeController({
   onOpenProfile,
   onSubmitGlobalSearch,
 } = {}) {
-  const navigate = useNavigate();
+  const navigate = useClientNavigate();
   const shouldRenderFullLayout = !renderOnlyComposer;
 
   const navigation = useHomeNavigationState({

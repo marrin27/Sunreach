@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useClientNavigate } from "../../../shared/navigation/clientRouter";
 
 import { useFeedback } from "../../../shared/contexts/FeedbackContext";
 import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
@@ -18,7 +18,7 @@ export default function useProfileController({
   initialActiveTab = "news",
   onRememberState,
 }) {
-  const navigate = useNavigate();
+  const navigate = useClientNavigate();
 
   const refs = {
     scrollContainerRef: useRef(null),

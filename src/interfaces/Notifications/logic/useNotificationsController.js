@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useClientNavigate } from "../../../shared/navigation/clientRouter";
 
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
@@ -16,7 +16,7 @@ import { buildNotificacionesTabPath } from "../../../app/routes/viewRouteHelpers
 function logNotificationsControllerDebug() {}
 
 export default function useNotificationsController() {
-  const navigate = useNavigate();
+  const navigate = useClientNavigate();
   const { onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } =
     useAppShell();
   const viewStateScope = useViewStateScope();

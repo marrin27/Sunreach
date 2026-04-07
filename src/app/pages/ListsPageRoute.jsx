@@ -6,12 +6,10 @@ import ScopedPageRoute from "../state/createScopedPageRoute";
 import useLegacyRouteHandoff from "../routes/useLegacyRouteHandoff";
 
 export function ListsPageRouteView({ pathname, listId, onNavigatePath } = {}) {
-export function ListsPageRouteView({ pathname, listId, onNavigatePath } = {}) {
   return (
     <ScopedPageRoute
       component={ListasPage}
       pageKey="lists"
-      providerKey={() => pathname}
       providerKey={() => pathname}
       scope={{
         routeKey: "lists",
