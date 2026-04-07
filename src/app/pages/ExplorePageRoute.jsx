@@ -7,6 +7,7 @@ import ExplorePage from "../../interfaces/Explore";
 import ScopedPageRoute from "../state/createScopedPageRoute";
 import usePageMemory from "../state/usePageMemory";
 import useLegacyRouteHandoff from "../routes/useLegacyRouteHandoff";
+import { appendReturnToQuery } from "../../shared/navigation/nextNavigationContract";
 
 function logExploreRouteDebug() {}
 
@@ -49,11 +50,11 @@ export function ExplorePageRouteView({
         initialActiveTab: resolvedTab,
       }}
       getPageProps={() => ({
-        onOpenTrend: (trendId, stateSnapshot) => {
-          logExploreRouteDebug("open-trend", { trendId, stateSnapshot });
-          onNavigate(`/explore/trend/${trendId}`, {
-            state: { exploreSnapshot: stateSnapshot ?? null },
-          });
+        onOpenTrend: (trendId) => {
+          const returnTo = pathname || "/explore";
+          const targetPath = appendReturnToQuery(`/explore/trend/${trendId}`, returnTo);
+          logExploreRouteDebug("open-trend", { trendId, targetPath });
+          onNavigate(targetPath);
         },
       })}
     />
