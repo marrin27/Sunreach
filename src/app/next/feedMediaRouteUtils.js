@@ -1,17 +1,9 @@
 import { buildAggregatedViewerMediaItems } from "../../components/feeds/detailPanel/utils/inlineMediaViewer";
 import { normalizeMediaCollection } from "../../components/feeds/shared/media/normalizeMediaItem";
-
-function normalizeReturnToCandidate(value) {
-  if (typeof value !== "string") return null;
-  const trimmed = value.trim();
-  if (!trimmed.startsWith("/")) return null;
-  if (trimmed.startsWith("//")) return null;
-  if (/^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(trimmed)) return null;
-  return trimmed;
-}
+import { resolveSafeReturnPath } from "../../shared/navigation/nextNavigationContract";
 
 export function resolveMediaReturnPath(returnTo, fallbackPath) {
-  return normalizeReturnToCandidate(returnTo) ?? fallbackPath;
+  return resolveSafeReturnPath(returnTo, fallbackPath);
 }
 
 function buildOpinionMediaItems(opinion) {

@@ -10,6 +10,7 @@ import {
   shouldRestoreFeedScroll,
 } from "./feedRouteScrollPolicy";
 import { normalizeDetailOrigin, resolveFeedReturnPath } from "../navigation/feedNavigationContract";
+import { buildPathWithQuery, readNavigationContext } from "../navigation/nextNavigationContract";
 
 function logFeedDebug() {}
 
@@ -30,9 +31,12 @@ export default function useFeedRouteBridge({
   const returnNewsIdRef = useRef(null);
 
   const currentPath = `${location.pathname}${location.search ?? ""}`;
-  const routeReturnTo = typeof location.state?.returnTo === "string" ? location.state.returnTo : null;
-  const nonMediaReturnTo =
-    typeof location.state?.nonMediaReturnTo === "string" ? location.state.nonMediaReturnTo : null;
+  const navigationContext = useMemo(
+    () => readNavigationContext({ search: location.search ?? "", state: location.state ?? null }),
+    [location.search, location.state]
+  );
+  const routeReturnTo = navigationContext.returnTo;
+  const nonMediaReturnTo = navigationContext.nonMediaReturnTo;
   const currentDetailOrigin = useMemo(
     () => normalizeDetailOrigin(location.state?.detailOrigin ?? null),
     [location.state]
@@ -166,7 +170,13 @@ export default function useFeedRouteBridge({
         ? currentPath.split("?")[0]
         : buildFeedEntityPath(selectedEntityType, selectedNewsId);
 
-      navigate(buildFeedMediaViewerPath(basePath, mediaId, mediaType), {
+      const nextPath = buildFeedMediaViewerPath(basePath, mediaId, mediaType);
+      const nextPathWithQuery = buildPathWithQuery(nextPath, {
+        returnTo: currentPath,
+        nonMediaReturnTo: nonMediaReturnTo ?? currentPath,
+      });
+
+      navigate(nextPathWithQuery, {
         state: {
           ...(currentDetailOrigin ? { detailOrigin: currentDetailOrigin } : {}),
           returnTo: currentPath,
@@ -176,7 +186,7 @@ export default function useFeedRouteBridge({
 
       logFeedDebug("handleMediaViewerRouteChange:navigate", {
         basePath,
-        nextPath: buildFeedMediaViewerPath(basePath, mediaId, mediaType),
+        nextPath: nextPathWithQuery,
         state: {
           ...(currentDetailOrigin ? { detailOrigin: currentDetailOrigin } : {}),
           returnTo: currentPath,

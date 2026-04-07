@@ -1,11 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import AppProviders from "../AppProviders";
 import { AppShellProvider } from "../../shared/contexts/AppShellContext";
 import { FeedInteractionProvider } from "../../shared/contexts/FeedInteractionContext";
 import { resolveNavigationSectionLabelFromPath } from "../routes/navigationRegistry";
+import { resolveSafeReturnPath } from "../../shared/navigation/nextNavigationContract";
 
 function normalizeSectionPath(section) {
   const normalized = String(section ?? "").trim().toLowerCase();
@@ -20,12 +21,14 @@ function normalizeSectionPath(section) {
 
 export default function NextRouteHost({ children }) {
   const pathname = usePathname() ?? "/";
+  const searchParams = useSearchParams();
   const router = useRouter();
   const [pendingSearchQuery, setPendingSearchQuery] = useState(null);
   const [pendingSearchInput, setPendingSearchInput] = useState(null);
 
   const appShellValue = useMemo(() => {
     const activeSection = resolveNavigationSectionLabelFromPath(pathname);
+    const returnToParam = searchParams.get("returnTo");
 
     return {
       activeSection,
@@ -40,7 +43,14 @@ export default function NextRouteHost({ children }) {
       },
       onRequestAddNews: () => {},
       onOpenProfile: () => {},
-      onCloseProfile: () => router.back(),
+      onCloseProfile: () => {
+        const returnPath = resolveSafeReturnPath(returnToParam, "");
+        if (returnPath) {
+          router.push(returnPath);
+          return;
+        }
+        router.back();
+      },
       isProfileNavActive: false,
       onOpenTrend: (trendId) => router.push(`/explore/trend/${trendId}`),
       onCloseTrend: () => router.push("/explore"),
@@ -61,7 +71,7 @@ export default function NextRouteHost({ children }) {
         router.push("/explore");
       },
     };
-  }, [pathname, pendingSearchInput, pendingSearchQuery, router]);
+  }, [pathname, pendingSearchInput, pendingSearchQuery, router, searchParams]);
 
   return (
     <AppProviders>
