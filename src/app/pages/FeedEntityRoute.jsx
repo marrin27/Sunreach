@@ -8,6 +8,7 @@ import { buildProfilePath } from "../routes/viewRouteHelpers";
 import DynamicScopedPageRoute from "../state/createDynamicScopedPageRoute";
 import NotFoundPage from "../../interfaces/NotFound";
 import { resolveFeedEntity } from "../../shared/repositories/feedEntityRepository";
+import { readNavigationContext } from "../../shared/navigation/nextNavigationContract";
 
 export default function FeedEntityRoute({ entityType }) {
   const navigate = useNavigate();
@@ -16,6 +17,10 @@ export default function FeedEntityRoute({ entityType }) {
 
   const entityId = params.newsId ?? params.opinionId ?? params.newsId;
   const pageKey = `feed:${entityType}:${entityId}`;
+  const navigationContext = useMemo(
+    () => readNavigationContext({ search: location.search ?? "", state: location.state ?? null }),
+    [location.search, location.state]
+  );
   const routeEntity = useMemo(() => {
     if (location.state?.feedEntity && typeof location.state.feedEntity === "object") {
       return location.state.feedEntity;
@@ -31,12 +36,7 @@ export default function FeedEntityRoute({ entityType }) {
   ]);
 
   const handleBack = useCallback(() => {
-    const rememberedPath =
-      typeof location.state?.nonMediaReturnTo === "string"
-        ? location.state.nonMediaReturnTo
-        : typeof location.state?.returnTo === "string"
-          ? location.state.returnTo
-          : null;
+    const rememberedPath = navigationContext.nonMediaReturnTo ?? navigationContext.returnTo ?? null;
 
     if (rememberedPath) {
       navigate(rememberedPath);
@@ -44,7 +44,7 @@ export default function FeedEntityRoute({ entityType }) {
     }
 
     navigate(-1);
-  }, [location.state, navigate]);
+  }, [navigate, navigationContext.nonMediaReturnTo, navigationContext.returnTo]);
 
   const handleOpenProfile = useCallback(
     (profile) => {
