@@ -79,24 +79,3 @@ export function ExplorePageRouteStandalone({ pathname = "/explore", routeState =
 export default function ExplorePageRoute() {
   return <ExplorePageRouteStandalone />;
 }
-
-export function ExplorePageRouteStandalone({ pathname = "/explore", routeState = null, tab, onNavigate } = {}) {
-  const navigateFallback = (targetPath) => {
-    if (typeof window !== "undefined") {
-      window.location.assign(targetPath);
-    }
-  };
-
-  return (
-    <ExplorePageRouteView
-      pathname={pathname}
-      routeState={routeState}
-      tab={tab}
-      onNavigate={onNavigate ?? navigateFallback}
-    />
-  );
-}
-
-export default function ExplorePageRoute() {
-  return <ExplorePageRouteStandalone />;
-}
