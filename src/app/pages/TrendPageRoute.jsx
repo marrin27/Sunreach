@@ -19,6 +19,7 @@ export function TrendPageRouteView({ trendId, onCloseTrend } = {}) {
       getPageProps={() => ({
         trendId,
         onCloseTrend,
+        onCloseTrend,
       })}
     />
   );

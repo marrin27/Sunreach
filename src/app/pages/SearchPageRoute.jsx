@@ -8,6 +8,7 @@ import DynamicScopedPageRoute from "../state/createDynamicScopedPageRoute";
 import usePageMemory from "../state/usePageMemory";
 import { buildForumsSearchPath, buildSearchResultsPath } from "../routes/viewRouteHelpers";
 import { parseRouteTextToken } from "../../shared/navigation/routeText";
+import useLegacyRouteHandoff from "../routes/useLegacyRouteHandoff";
 
 function logSearchRouteDebug() {}
 
@@ -39,7 +40,26 @@ export function SearchPageRouteView({
   onNavigatePath,
 } = {}) {
   const decodedSearchId = normalizeSearchRouteValue(search);
+function normalizeSearchTab(searchParams = "") {
+  const params = new URLSearchParams(searchParams);
+  const tab = String(params.get("tab") ?? "").trim().toLowerCase();
+
+  if (tab === "top" || tab === "recent" || tab === "people") {
+    return tab;
+  }
+
+  return "top";
+}
+
+export function SearchPageRouteView({
+  scope = "explore",
+  pathname = "/explore/search",
+  search = "",
+  onNavigatePath,
+} = {}) {
+  const decodedSearchId = normalizeSearchRouteValue(search);
   const normalizedSearchId = decodedSearchId || "resultados";
+  const activeTab = normalizeSearchTab(search);
   const activeTab = normalizeSearchTab(search);
   const isForumsScope = scope === "forums";
   const buildSearchPath = isForumsScope ? buildForumsSearchPath : buildSearchResultsPath;
@@ -51,8 +71,15 @@ export function SearchPageRouteView({
   useEffect(() => {
     setSearchValue(decodedSearchId);
   }, [decodedSearchId]);
+  const submittedQuery = decodedSearchId;
+
+  useEffect(() => {
+    setSearchValue(decodedSearchId);
+  }, [decodedSearchId]);
 
   const routeKey = useMemo(
+    () => `${pageKey}:${search ?? ""}`,
+    [search, pageKey]
     () => `${pageKey}:${search ?? ""}`,
     [search, pageKey]
   );
@@ -61,11 +88,14 @@ export function SearchPageRouteView({
     const normalizedQuery = String(searchValue ?? "").trim();
     if (!normalizedQuery) {
       onNavigatePath?.(isForumsScope ? "/forums" : "/explore");
+      onNavigatePath?.(isForumsScope ? "/forums" : "/explore");
       return;
     }
 
     const existingParams = new URLSearchParams(search ?? "");
+    const existingParams = new URLSearchParams(search ?? "");
     existingParams.delete("q");
+    existingParams.set("tab", activeTab);
     existingParams.set("tab", activeTab);
     const targetPath = buildSearchPath(normalizedQuery, {
       queryParams: Object.fromEntries(existingParams.entries()),
@@ -76,6 +106,7 @@ export function SearchPageRouteView({
       queryParams: existingParams.toString(),
     });
     onNavigatePath?.(targetPath);
+    onNavigatePath?.(targetPath);
   };
 
   const handleBack = () => {
@@ -83,8 +114,20 @@ export function SearchPageRouteView({
       searchId: normalizedSearchId,
       scope,
       queryParams: search ?? "",
+      queryParams: search ?? "",
     });
 
+    onNavigatePath?.(isForumsScope ? "/forums" : "/explore");
+  };
+
+  const handleTabChange = (nextTab) => {
+    const normalizedTab = String(nextTab ?? "").trim().toLowerCase();
+    if (!normalizedTab || normalizedTab === activeTab) return;
+
+    const existingParams = new URLSearchParams(search ?? "");
+    existingParams.set("tab", normalizedTab);
+    const queryText = existingParams.toString();
+    onNavigatePath?.(`${pathname}${queryText ? `?${queryText}` : ""}`);
     onNavigatePath?.(isForumsScope ? "/forums" : "/explore");
   };
 
@@ -102,6 +145,7 @@ export function SearchPageRouteView({
     searchId: normalizedSearchId,
     scope,
     queryParams: search ?? "",
+    queryParams: search ?? "",
     memory,
   });
 
@@ -112,6 +156,7 @@ export function SearchPageRouteView({
         routeKey,
         initialSearchQuery: submittedQuery,
         initialActiveTab: activeTab,
+        initialActiveTab: activeTab,
       }}
       render={() => (
         <ExploreSearchProvider
@@ -119,8 +164,10 @@ export function SearchPageRouteView({
             searchValue,
             submittedQuery,
             activeTab,
+            activeTab,
             onSearchValueChange: setSearchValue,
             onSubmitSearch: handleSubmitSearch,
+            onTabChange: handleTabChange,
             onTabChange: handleTabChange,
             onBack: handleBack,
           }}

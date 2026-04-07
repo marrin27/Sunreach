@@ -23,11 +23,23 @@ function resolveForumsRouteContract(pathname = "/forums", search = "") {
 }
 
 export function ForumsPageRouteView({ pathname, search = "", tab, forumId, forumTab, onNavigatePath }) {
+function resolveForumsRouteContract(pathname = "/forums", search = "") {
+  const currentPath = `${pathname}${search ?? ""}`;
+  const navigationContext = readNavigationContext({ search });
+  const detailReturnPath = resolveSafeReturnPath(navigationContext.returnTo, "/forums");
+  return {
+    currentPathForReturn: currentPath,
+    detailReturnPath,
+  };
+}
+
+export function ForumsPageRouteView({ pathname, search = "", tab, forumId, forumTab, onNavigatePath }) {
   const { memory } = usePageMemory("forums", {});
   const resolvedTab = tab ?? memory.activeTab;
   const resolvedRouteForum = forumId ? getForoByRouteId(forumId) : null;
   const resolvedForumId = resolvedRouteForum?.id ?? forumId ?? memory.activeForumId;
   const resolvedForumTab = forumTab ?? memory.activeForumTab;
+  const searchParams = new URLSearchParams(search);
   const searchParams = new URLSearchParams(search);
   const routeTopic = searchParams.get("topic") ?? undefined;
   const resolvedTopic = routeTopic ?? memory.activeTopicFilter;
@@ -35,12 +47,14 @@ export function ForumsPageRouteView({ pathname, search = "", tab, forumId, forum
     ? `forums:detail:${resolvedForumId}:${resolvedForumTab ?? "opiniones"}`
     : `forums:overview:${resolvedTab ?? "inicio"}:${resolvedTopic ?? "para-ti"}`;
   const routeContract = resolveForumsRouteContract(pathname, search);
+  const routeContract = resolveForumsRouteContract(pathname, search);
 
   logForosRouteDebug("render", { tab, forumId, forumTab, resolvedTab, resolvedForumId, resolvedForumTab, resolvedTopic, routeKey });
 
   return (
     <DynamicScopedPageRoute
       pageKey="forums"
+      providerKey={pathname}
       providerKey={pathname}
       scope={{
         routeKey,

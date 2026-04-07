@@ -5,7 +5,9 @@ import HomePage from "../../interfaces/Home";
 import ScopedPageRoute from "../state/createScopedPageRoute";
 import usePageMemory from "../state/usePageMemory";
 import { normalizeHomeFeedTab } from "../../shared/navigation/homeFeedTabs";
+import useLegacyRouteHandoff from "../routes/useLegacyRouteHandoff";
 
+export function HomePageRouteView({ pathname, tab }) {
 export function HomePageRouteView({ pathname, tab }) {
   const { memory } = usePageMemory("home", {});
   const resolvedFeedTab = normalizeHomeFeedTab(tab ?? memory.activeFeedTab ?? "following");
@@ -14,6 +16,7 @@ export function HomePageRouteView({ pathname, tab }) {
     <ScopedPageRoute
       component={HomePage}
       pageKey="home"
+      providerKey={() => pathname}
       providerKey={() => pathname}
       scope={{
         routeKey: `home:${resolvedFeedTab}`,

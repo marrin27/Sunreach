@@ -6,10 +6,17 @@ import { useUiStore } from "../state/uiStore";
 import { resolveAuthFromPath } from "../../shared/navigation/authNavigationContract";
 
 export function LoginPageRouteView({ search = "", stateFrom = null, onNavigatePath } = {}) {
+export function LoginPageRouteView({ search = "", stateFrom = null, onNavigatePath } = {}) {
   const { setIsAuthenticated } = useUiStore();
 
   const handleLogin = () => {
     setIsAuthenticated(true);
+    const targetPath = resolveAuthFromPath({
+      search,
+      stateFrom,
+      fallbackPath: "/home",
+    });
+    onNavigatePath?.(targetPath);
     const targetPath = resolveAuthFromPath({
       search,
       stateFrom,
