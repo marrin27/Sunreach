@@ -15,9 +15,9 @@ import ListsAside from "./parts/ListsAside/ListsAside";
 import ListsModalHost from "./parts/ListsModalHost/ListsModalHost";
 import { useListsController } from "./logic";
 
-export default function ListasPage() {
+export default function ListasPage({ onNavigatePath } = {}) {
   const { t } = useI18n();
-  const controller = useListsController();
+  const controller = useListsController({ onNavigatePath });
 
   const addingNewsForList = controller.detailActions.addNewsState.addingNewsForList;
   const selectedAddNewsNews = controller.detailActions.addNewsState.selectedAddNewsNews;

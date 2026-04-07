@@ -1,5 +1,4 @@
 import { useMemo, useRef, useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
@@ -60,8 +59,7 @@ function hydrateItemLabel(t, item) {
   };
 }
 
-export default function useSettingsController() {
-  const navigate = useNavigate();
+export default function useSettingsController({ onNavigatePath } = {}) {
   const viewStateScope = useViewStateScope();
   const { locale, setLocale, supportedLocales, t } = useI18n();
   const { setTheme, setFontSize, theme: uiTheme, fontSize: uiFontSize } = useUiStore();
@@ -183,7 +181,7 @@ export default function useSettingsController() {
     setActiveDrilldownId(null);
     setActiveSectionId(sectionId);
     setActiveLevel("detail");
-    navigate(buildSettingsPath(sectionId));
+    onNavigatePath?.(buildSettingsPath(sectionId));
   };
 
   const handleOpenDrilldown = (drilldownId) => {
@@ -203,7 +201,7 @@ export default function useSettingsController() {
   const handleBackToMenu = () => {
     setActiveDrilldownId(null);
     setActiveLevel("menu");
-    navigate(buildSettingsPath());
+    onNavigatePath?.(buildSettingsPath());
   };
 
   const handleToggle = (settingId) => {
