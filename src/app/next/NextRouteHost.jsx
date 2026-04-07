@@ -1,12 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import AppProviders from "../AppProviders";
 import { AppShellProvider } from "../../shared/contexts/AppShellContext";
 import { FeedInteractionProvider } from "../../shared/contexts/FeedInteractionContext";
 import resolveActiveSection from "../../shared/shell/resolveActiveSection";
 import { resolveSafeReturnPath } from "../../shared/navigation/nextNavigationContract";
+import { buildLoginPath } from "../../shared/navigation/authNavigationContract";
 
 function normalizeSectionPath(section) {
   const normalized = String(section ?? "").trim().toLowerCase();
@@ -25,6 +26,14 @@ export default function NextRouteHost({ children }) {
   const router = useRouter();
   const [pendingSearchQuery, setPendingSearchQuery] = useState(null);
   const [pendingSearchInput, setPendingSearchInput] = useState(null);
+  const searchText = searchParams.toString();
+
+  useEffect(() => {
+    const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
+    if (token) return;
+    const currentPath = `${pathname}${searchText ? `?${searchText}` : ""}`;
+    router.replace(buildLoginPath(currentPath));
+  }, [pathname, router, searchText]);
 
   const appShellValue = useMemo(() => {
     const returnToParam = searchParams.get("returnTo");
