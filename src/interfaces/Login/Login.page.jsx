@@ -17,8 +17,10 @@ export default function LoginPage({ onLogin } = {}) {
   const canSubmit = Boolean(email.trim() && password.trim());
 
   async function handleSubmit(e) {
-    e.preventDefault();
-    if (!canSubmit) return;
+    if (e) e.preventDefault();
+    if (!canSubmit) {
+      return;
+    }
     setLoading(true);
     setError("");
 
@@ -189,7 +191,7 @@ export default function LoginPage({ onLogin } = {}) {
                     <button
                       className={styles.submitButton}
                       type="submit"
-                      disabled={!canSubmit || loading}
+                      disabled={loading}
                     >
                       {loading ? (
                         <>

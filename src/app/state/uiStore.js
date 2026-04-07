@@ -50,10 +50,17 @@ function applyFontSize(size) {
 }
 
 export function UiStoreProvider({ children }) {
-  const [isAuthenticated, setIsAuthenticated] = useState(() => hasClientAuthSession());
+  // CRITICAL: Initialize as false always to avoid hydration mismatch.
+  // isAuthenticated will be synced in useEffect after hydration completes.
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   
   const [theme, setThemeState] = useState(() => getCurrentTheme());
   const [fontSize, setFontSizeState] = useState(() => getCurrentFontSize());
+
+  // Sync isAuthenticated after hydration
+  useEffect(() => {
+    setIsAuthenticated(hasClientAuthSession());
+  }, []);
 
   useEffect(() => {
     applyTheme(theme);

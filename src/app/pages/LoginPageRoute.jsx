@@ -9,13 +9,23 @@ export function LoginPageRouteView({ search = "", stateFrom = null, onNavigatePa
   const { setIsAuthenticated } = useUiStore();
 
   const handleLogin = () => {
+    console.log("handleLogin called in LoginPageRouteView");
     setIsAuthenticated(true);
     const targetPath = resolveAuthFromPath({
       search,
       stateFrom,
       fallbackPath: "/home",
     });
-    onNavigatePath?.(targetPath);
+    console.log("Redirecting to:", targetPath);
+    
+    // Use window.location.assign to force server request where middleware can verify cookie
+    if (typeof window !== "undefined") {
+      console.log("Using window.location.assign");
+      window.location.assign(targetPath);
+    } else if (typeof onNavigatePath === "function") {
+      console.log("Using onNavigatePath callback (server-side)");
+      onNavigatePath(targetPath);
+    }
   };
 
   return <LoginPage onLogin={handleLogin} />;
