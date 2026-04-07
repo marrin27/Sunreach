@@ -1,19 +1,36 @@
 /**
  * @file Ruta de aplicación para LoginPage.
  */
-import { useLocation, useNavigate } from "react-router-dom";
 import LoginPage from "../../interfaces/Login";
 import { useUiStore } from "../state/uiStore";
+import { resolveAuthFromPath } from "../../shared/navigation/authNavigationContract";
 
-export default function LoginPageRoute() {
+export function LoginPageRouteView({ search = "", stateFrom = null, onNavigatePath } = {}) {
   const { setIsAuthenticated } = useUiStore();
-  const navigate = useNavigate();
-  const location = useLocation();
 
   const handleLogin = () => {
     setIsAuthenticated(true);
-    navigate(location.state?.from?.pathname ?? "/home", { replace: true });
+    const targetPath = resolveAuthFromPath({
+      search,
+      stateFrom,
+      fallbackPath: "/home",
+    });
+    onNavigatePath?.(targetPath);
   };
 
   return <LoginPage onLogin={handleLogin} />;
+}
+
+export function LoginPageRouteStandalone({ search = "", stateFrom = null, onNavigatePath } = {}) {
+  return (
+    <LoginPageRouteView
+      search={search}
+      stateFrom={stateFrom}
+      onNavigatePath={onNavigatePath}
+    />
+  );
+}
+
+export default function LoginPageRoute() {
+  return <LoginPageRouteStandalone />;
 }

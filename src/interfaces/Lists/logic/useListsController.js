@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
 
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { useFeedback } from "../../../shared/contexts/FeedbackContext";
@@ -19,8 +18,7 @@ import useListsDetailActions from "./useListsDetailActions";
 import useListsNavigation from "./useListsNavigation";
 import { buildListPath } from "../../../app/routes/viewRouteHelpers";
 
-export default function useListsController() {
-  const navigate = useNavigate();
+export default function useListsController({ onNavigatePath } = {}) {
   const { activeSection, onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } =
     useAppShell();
   const viewStateScope = useViewStateScope();
@@ -123,12 +121,12 @@ export default function useListsController() {
   const handleOpenList = useCallback(
     (listId) => {
       closeListMenu();
-      navigate(buildListPath(listId));
+      onNavigatePath?.(buildListPath(listId));
       setActiveListId(listId);
       setSelectedNewsId(null);
       rememberSnapshot({ activeListId: listId, selectedNewsId: null, scrollTop: 0 });
     },
-    [closeListMenu, navigate, rememberSnapshot, setSelectedNewsId]
+    [closeListMenu, onNavigatePath, rememberSnapshot, setSelectedNewsId]
   );
 
   const handleEditNews = useCallback(

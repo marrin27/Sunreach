@@ -1,5 +1,4 @@
 import { useMemo, useRef } from "react";
-import { Navigate } from "react-router-dom";
 
 import styles from "./Explore.module.css";
 import sharedStyles from "./shared/ExploreShared.module.css";
@@ -209,13 +208,10 @@ export default function ExplorePage({
 
   if (isSearchActive) {
     const searchTerm = submittedQuery || searchInputValue || "";
-    return (
-      <Navigate
-        to={buildSearchResultsPath(searchTerm)}
-        replace={false}
-        state={{ exploreSnapshot: { activeTab, scrollTop: viewStateScope?.scrollTop } }}
-      />
-    );
+    if (typeof window !== "undefined") {
+      window.location.assign(buildSearchResultsPath(searchTerm));
+    }
+    return null;
   }
 
   const mainContent = (

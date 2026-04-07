@@ -4,7 +4,7 @@
 import SiguiendoPage from "../../interfaces/Following";
 import ScopedPageRoute from "../state/createScopedPageRoute";
 
-export default function FollowingPageRoute() {
+export function FollowingPageRouteView() {
   return (
     <ScopedPageRoute
       component={SiguiendoPage}
@@ -12,4 +12,12 @@ export default function FollowingPageRoute() {
       scope={{ routeKey: "following" }}
     />
   );
+}
+
+export function FollowingPageRouteStandalone() {
+  return <FollowingPageRouteView />;
+}
+
+export default function FollowingPageRoute() {
+  return <FollowingPageRouteStandalone />;
 }

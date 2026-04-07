@@ -5,10 +5,9 @@ import useFeedRouteBridge from "../useFeedRouteBridge";
 const mockNavigate = jest.fn();
 let mockLocation = { pathname: "/home", search: "" };
 
-jest.mock("react-router-dom", () => ({
-  ...jest.requireActual("react-router-dom"),
-  useNavigate: () => mockNavigate,
-  useLocation: () => mockLocation,
+jest.mock("../../navigation/clientRouter", () => ({
+  useClientNavigate: () => mockNavigate,
+  useClientLocation: () => ({ ...mockLocation, state: null }),
 }));
 
 describe("useFeedRouteBridge integración por vista", () => {

@@ -4,12 +4,9 @@
 import HomePage from "../../interfaces/Home";
 import ScopedPageRoute from "../state/createScopedPageRoute";
 import usePageMemory from "../state/usePageMemory";
-import { useLocation, useParams } from "react-router-dom";
 import { normalizeHomeFeedTab } from "../../shared/navigation/homeFeedTabs";
 
-export default function HomePageRoute() {
-  const location = useLocation();
-  const { tab } = useParams();
+export function HomePageRouteView({ pathname, tab }) {
   const { memory } = usePageMemory("home", {});
   const resolvedFeedTab = normalizeHomeFeedTab(tab ?? memory.activeFeedTab ?? "following");
 
@@ -17,7 +14,7 @@ export default function HomePageRoute() {
     <ScopedPageRoute
       component={HomePage}
       pageKey="home"
-      providerKey={() => location.pathname}
+      providerKey={() => pathname}
       scope={{
         routeKey: `home:${resolvedFeedTab}`,
         initialActiveFeedTab: resolvedFeedTab,
@@ -26,4 +23,12 @@ export default function HomePageRoute() {
       }}
     />
   );
+}
+
+export function HomePageRouteStandalone({ pathname = "/home", tab } = {}) {
+  return <HomePageRouteView pathname={pathname} tab={tab} />;
+}
+
+export default function HomePageRoute() {
+  return <HomePageRouteStandalone />;
 }

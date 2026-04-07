@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useClientLocation, useClientNavigate } from "../navigation/clientRouter";
 import {
   buildFeedMediaViewerPath,
   buildFeedEntityPath,
@@ -10,6 +10,7 @@ import {
   shouldRestoreFeedScroll,
 } from "./feedRouteScrollPolicy";
 import { normalizeDetailOrigin, resolveFeedReturnPath } from "../navigation/feedNavigationContract";
+import { buildPathWithQuery, readNavigationContext } from "../navigation/nextNavigationContract";
 
 function logFeedDebug() {}
 
@@ -22,17 +23,20 @@ export default function useFeedRouteBridge({
   shouldRestoreScroll = null,
   closeFeedMedia,
 }) {
-  const navigate = useNavigate();
-  const location = useLocation();
+  const navigate = useClientNavigate();
+  const location = useClientLocation();
   const returnPathRef = useRef(null);
   const returnScrollTopRef = useRef(0);
   const returnEntityIdRef = useRef(null);
   const returnNewsIdRef = useRef(null);
 
   const currentPath = `${location.pathname}${location.search ?? ""}`;
-  const routeReturnTo = typeof location.state?.returnTo === "string" ? location.state.returnTo : null;
-  const nonMediaReturnTo =
-    typeof location.state?.nonMediaReturnTo === "string" ? location.state.nonMediaReturnTo : null;
+  const navigationContext = useMemo(
+    () => readNavigationContext({ search: location.search ?? "", state: location.state ?? null }),
+    [location.search, location.state]
+  );
+  const routeReturnTo = navigationContext.returnTo;
+  const nonMediaReturnTo = navigationContext.nonMediaReturnTo;
   const currentDetailOrigin = useMemo(
     () => normalizeDetailOrigin(location.state?.detailOrigin ?? null),
     [location.state]
@@ -166,7 +170,13 @@ export default function useFeedRouteBridge({
         ? currentPath.split("?")[0]
         : buildFeedEntityPath(selectedEntityType, selectedNewsId);
 
-      navigate(buildFeedMediaViewerPath(basePath, mediaId, mediaType), {
+      const nextPath = buildFeedMediaViewerPath(basePath, mediaId, mediaType);
+      const nextPathWithQuery = buildPathWithQuery(nextPath, {
+        returnTo: currentPath,
+        nonMediaReturnTo: nonMediaReturnTo ?? currentPath,
+      });
+
+      navigate(nextPathWithQuery, {
         state: {
           ...(currentDetailOrigin ? { detailOrigin: currentDetailOrigin } : {}),
           returnTo: currentPath,
@@ -176,7 +186,7 @@ export default function useFeedRouteBridge({
 
       logFeedDebug("handleMediaViewerRouteChange:navigate", {
         basePath,
-        nextPath: buildFeedMediaViewerPath(basePath, mediaId, mediaType),
+        nextPath: nextPathWithQuery,
         state: {
           ...(currentDetailOrigin ? { detailOrigin: currentDetailOrigin } : {}),
           returnTo: currentPath,
