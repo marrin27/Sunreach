@@ -3,6 +3,7 @@
  */
 import ListasPage from "../../interfaces/Lists";
 import ScopedPageRoute from "../state/createScopedPageRoute";
+import useLegacyRouteHandoff from "../routes/useLegacyRouteHandoff";
 
 export function ListsPageRouteView({ pathname, listId, onNavigatePath } = {}) {
   return (

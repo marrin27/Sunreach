@@ -8,6 +8,7 @@ import DynamicScopedPageRoute from "../state/createDynamicScopedPageRoute";
 import usePageMemory from "../state/usePageMemory";
 import { buildForumsSearchPath, buildSearchResultsPath } from "../routes/viewRouteHelpers";
 import { parseRouteTextToken } from "../../shared/navigation/routeText";
+import useLegacyRouteHandoff from "../routes/useLegacyRouteHandoff";
 
 function logSearchRouteDebug() {}
 
