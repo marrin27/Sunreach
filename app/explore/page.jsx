@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { ExplorePageRouteStandalone } from "../../src/app/pages/ExplorePageRoute";
-import NextRouteHost from "../../src/app/next/NextRouteHost";
+import { ExplorePageRouteStandalone } from "@/app/pages/ExplorePageRoute";
+import NextRouteHost from "@/app/next/NextRouteHost";
 
 export default function ExploreRoutePage() {
   const router = useRouter();

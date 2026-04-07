@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
-import FeedMediaNextPage from "../../../../../../src/app/next/FeedMediaNextPage";
-import { resolveMediaReturnPath, resolveMediaSelection } from "../../../../../../src/app/next/feedMediaRouteUtils";
+import FeedMediaNextPage from "@/app/next/FeedMediaNextPage";
+import { resolveMediaReturnPath, resolveMediaSelection } from "@/app/next/feedMediaRouteUtils";
 import {
   buildScopedEntityDetailPath,
   isEntityInsideScope,
   resolveScopeContext,
-} from "../../../../../../src/app/next/scopedRouteUtils";
-import { resolveFeedEntity } from "../../../../../../src/shared/repositories/feedEntityRepository";
+} from "@/app/next/scopedRouteUtils";
+import { resolveFeedEntity } from "@/shared/repositories/feedEntityRepository";
 
 export default function ScopedOpinionMediaPhotoPage({ params, searchParams }) {
   const scopeContext = resolveScopeContext(params?.scope);

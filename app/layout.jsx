@@ -1,5 +1,5 @@
 import "./globals.css";
-import "../src/shared/styles/index.css";
+import "@/shared/styles/index.css";
 
 export const metadata = {
   title: "App Noticias",
