@@ -3,18 +3,31 @@
  */
 import SettingsPage from "../../interfaces/Settings";
 import ScopedPageRoute from "../state/createScopedPageRoute";
-import { useLocation, useParams } from "react-router-dom";
 
-export default function SettingsPageRoute() {
-  const location = useLocation();
-  const { section } = useParams();
-
+export function SettingsPageRouteView({ pathname, section, onNavigatePath } = {}) {
   return (
     <ScopedPageRoute
       component={SettingsPage}
       pageKey="settings"
-      providerKey={() => location.pathname}
+      providerKey={() => pathname}
       scope={{ routeKey: "settings", initialSectionId: section ?? null }}
+      getPageProps={() => ({
+        onNavigatePath,
+      })}
     />
   );
+}
+
+export function SettingsPageRouteStandalone({ pathname = "/settings", section, onNavigatePath } = {}) {
+  return (
+    <SettingsPageRouteView
+      pathname={pathname}
+      section={section}
+      onNavigatePath={onNavigatePath}
+    />
+  );
+}
+
+export default function SettingsPageRoute() {
+  return <SettingsPageRouteStandalone />;
 }

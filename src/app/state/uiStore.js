@@ -3,6 +3,7 @@
  */
 import { createContext, useContext, useMemo, useState, useEffect } from "react";
 import { logFontSizeDebug, readFontSizeDomSnapshot } from "../../shared/utils/debug/fontSizeDebug";
+import { hasClientAuthSession } from "../../shared/navigation/authNavigationContract";
 
 const UiStoreContext = createContext(null);
 
@@ -49,9 +50,7 @@ function applyFontSize(size) {
 }
 
 export function UiStoreProvider({ children }) {
-  const [isAuthenticated, setIsAuthenticated] = useState(() =>
-    Boolean(typeof window !== "undefined" && localStorage.getItem("token"))
-  );
+  const [isAuthenticated, setIsAuthenticated] = useState(() => hasClientAuthSession());
   
   const [theme, setThemeState] = useState(() => getCurrentTheme());
   const [fontSize, setFontSizeState] = useState(() => getCurrentFontSize());

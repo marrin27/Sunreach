@@ -213,7 +213,6 @@ export default function ExplorePage({
       <Navigate
         to={buildSearchResultsPath(searchTerm)}
         replace={false}
-        state={{ exploreSnapshot: { activeTab, scrollTop: viewStateScope?.scrollTop } }}
       />
     );
   }

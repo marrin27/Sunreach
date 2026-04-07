@@ -1,8 +1,7 @@
 /**
  * @file Ruta de aplicación para SearchPage.
  */
-import { useMemo, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
 import SearchResultsView from "../../interfaces/Explore/SearchResults";
 import { ExploreSearchProvider } from "../../shared/contexts/ExploreSearchContext";
 import DynamicScopedPageRoute from "../state/createDynamicScopedPageRoute";
@@ -22,34 +21,52 @@ function normalizeSearchRouteValue(searchParams = "") {
   return "";
 }
 
-export default function SearchPageRoute({ scope = "explore" }) {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const decodedSearchId = normalizeSearchRouteValue(location.search ?? "");
+function normalizeSearchTab(searchParams = "") {
+  const params = new URLSearchParams(searchParams);
+  const tab = String(params.get("tab") ?? "").trim().toLowerCase();
+
+  if (tab === "top" || tab === "recent" || tab === "people") {
+    return tab;
+  }
+
+  return "top";
+}
+
+export function SearchPageRouteView({
+  scope = "explore",
+  pathname = "/explore/search",
+  search = "",
+  onNavigatePath,
+} = {}) {
+  const decodedSearchId = normalizeSearchRouteValue(search);
   const normalizedSearchId = decodedSearchId || "resultados";
+  const activeTab = normalizeSearchTab(search);
   const isForumsScope = scope === "forums";
   const buildSearchPath = isForumsScope ? buildForumsSearchPath : buildSearchResultsPath;
   const pageKey = `${scope}:search:${normalizedSearchId}`;
   const { memory } = usePageMemory(pageKey, {});
-
   const [searchValue, setSearchValue] = useState(memory.initialSearchQuery ?? decodedSearchId);
-  const [submittedQuery, setSubmittedQuery] = useState(memory.initialSearchQuery ?? decodedSearchId);
+  const submittedQuery = decodedSearchId;
+
+  useEffect(() => {
+    setSearchValue(decodedSearchId);
+  }, [decodedSearchId]);
 
   const routeKey = useMemo(
-    () => `${pageKey}:${location.search ?? ""}`,
-    [location.search, pageKey]
+    () => `${pageKey}:${search ?? ""}`,
+    [search, pageKey]
   );
 
   const handleSubmitSearch = () => {
     const normalizedQuery = String(searchValue ?? "").trim();
     if (!normalizedQuery) {
-      navigate(isForumsScope ? "/forums" : "/explore");
+      onNavigatePath?.(isForumsScope ? "/forums" : "/explore");
       return;
     }
 
-    setSubmittedQuery(normalizedQuery);
-    const existingParams = new URLSearchParams(location.search ?? "");
+    const existingParams = new URLSearchParams(search ?? "");
     existingParams.delete("q");
+    existingParams.set("tab", activeTab);
     const targetPath = buildSearchPath(normalizedQuery, {
       queryParams: Object.fromEntries(existingParams.entries()),
     });
@@ -58,31 +75,33 @@ export default function SearchPageRoute({ scope = "explore" }) {
       targetPath,
       queryParams: existingParams.toString(),
     });
-    navigate(targetPath);
+    onNavigatePath?.(targetPath);
   };
 
   const handleBack = () => {
-    const restoreSnapshot = location.state?.exploreSnapshot ?? null;
     logSearchRouteDebug("close-search", {
       searchId: normalizedSearchId,
       scope,
-      restoreSnapshot,
-      queryParams: location.search ?? "",
-      routeState: location.state ?? null,
+      queryParams: search ?? "",
     });
 
-    navigate(isForumsScope ? "/forums" : "/explore", {
-      state: {
-        restoreSnapshot,
-      },
-    });
+    onNavigatePath?.(isForumsScope ? "/forums" : "/explore");
+  };
+
+  const handleTabChange = (nextTab) => {
+    const normalizedTab = String(nextTab ?? "").trim().toLowerCase();
+    if (!normalizedTab || normalizedTab === activeTab) return;
+
+    const existingParams = new URLSearchParams(search ?? "");
+    existingParams.set("tab", normalizedTab);
+    const queryText = existingParams.toString();
+    onNavigatePath?.(`${pathname}${queryText ? `?${queryText}` : ""}`);
   };
 
   logSearchRouteDebug("render", {
     searchId: normalizedSearchId,
     scope,
-    queryParams: location.search ?? "",
-    routeState: location.state ?? null,
+    queryParams: search ?? "",
     memory,
   });
 
@@ -92,14 +111,17 @@ export default function SearchPageRoute({ scope = "explore" }) {
       scope={{
         routeKey,
         initialSearchQuery: submittedQuery,
+        initialActiveTab: activeTab,
       }}
       render={() => (
         <ExploreSearchProvider
           value={{
             searchValue,
             submittedQuery,
+            activeTab,
             onSearchValueChange: setSearchValue,
             onSubmitSearch: handleSubmitSearch,
+            onTabChange: handleTabChange,
             onBack: handleBack,
           }}
         >
@@ -108,4 +130,24 @@ export default function SearchPageRoute({ scope = "explore" }) {
       )}
     />
   );
+}
+
+export function SearchPageRouteStandalone({
+  scope = "explore",
+  pathname = "/explore/search",
+  search = "",
+  onNavigatePath,
+} = {}) {
+  return (
+    <SearchPageRouteView
+      scope={scope}
+      pathname={pathname}
+      search={search}
+      onNavigatePath={onNavigatePath}
+    />
+  );
+}
+
+export default function SearchPageRoute({ scope = "explore" }) {
+  return <SearchPageRouteStandalone scope={scope} />;
 }
