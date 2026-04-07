@@ -91,7 +91,7 @@ function SettingsControl({ item, onToggle, onSelect, onOpenDrilldown }) {
   );
 }
 
-export default function SettingsPage() {
+export default function SettingsPage({ onNavigatePath } = {}) {
   const { t } = useI18n();
   const {
     refs,
@@ -103,7 +103,7 @@ export default function SettingsPage() {
     topExploreTrends,
     featuredSources,
     actions,
-  } = useSettingsController();
+  } = useSettingsController({ onNavigatePath });
   const headerTitle =
     activeLevel === "drilldown" && activeDrilldown
       ? activeDrilldown.title

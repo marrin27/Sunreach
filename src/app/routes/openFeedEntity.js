@@ -2,6 +2,7 @@
  * @file Helper de navegación de aplicación: openFeedEntity.
  */
 import { buildFeedEntityPath, buildFeedMediaViewerPath } from "./feedRouteHelpers";
+import { buildPathWithQuery } from "../../shared/navigation/nextNavigationContract";
 
 function logOpenFeedEntityDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
@@ -36,7 +37,6 @@ function deriveRouteContext(type, entity = null, routeContext = null) {
   const isForumScoped = Boolean(entity?.forumOnly);
   const handle = entity?.handle ?? entity?.createdBy?.handle ?? null;
 
-  // Regla 2: Si es forumOnly, SIEMPRE usar forum como scope
   if (isForumScoped && forum) {
     return {
       forum,
@@ -45,7 +45,6 @@ function deriveRouteContext(type, entity = null, routeContext = null) {
     };
   }
 
-  // Regla 3: Preferir handle si existe y no es forumOnly
   if (handle) {
     return {
       handle,
@@ -54,7 +53,6 @@ function deriveRouteContext(type, entity = null, routeContext = null) {
     };
   }
 
-  // Regla 4: Fallback a forum si no hay handle
   if (forum) {
     return {
       handle,
@@ -95,16 +93,21 @@ export default function openFeedEntity({
     feedEntity: entity ?? null,
   };
 
+  const targetPathWithQuery = buildPathWithQuery(targetPath, {
+    returnTo: currentPath,
+    nonMediaReturnTo: nonMediaReturnTo ?? currentPath,
+  });
+
   logOpenFeedEntityDebug("navigate", {
     type,
     id,
     routeContext,
     resolvedRouteContext,
-    targetPath,
+    targetPath: targetPathWithQuery,
     nextState,
   });
 
-  navigate(targetPath, {
+  navigate(targetPathWithQuery, {
     state: nextState,
   });
 }

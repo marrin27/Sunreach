@@ -3,8 +3,10 @@
  */
 import SiguiendoPage from "../../interfaces/Following";
 import ScopedPageRoute from "../state/createScopedPageRoute";
+import { useLocation } from "react-router-dom";
+import useLegacyRouteHandoff from "../routes/useLegacyRouteHandoff";
 
-export default function FollowingPageRoute() {
+export function FollowingPageRouteView() {
   return (
     <ScopedPageRoute
       component={SiguiendoPage}
@@ -12,4 +14,23 @@ export default function FollowingPageRoute() {
       scope={{ routeKey: "following" }}
     />
   );
+}
+
+export function FollowingPageRouteStandalone() {
+  return <FollowingPageRouteView />;
+}
+
+export default function FollowingPageRoute() {
+  const location = useLocation();
+  const { shouldRenderLegacy } = useLegacyRouteHandoff({
+    pathname: location.pathname,
+    search: location.search,
+    enabled: location.pathname === "/following",
+  });
+
+  if (!shouldRenderLegacy) {
+    return null;
+  }
+
+  return <FollowingPageRouteView />;
 }

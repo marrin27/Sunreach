@@ -1,0 +1,96 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import AppProviders from "../AppProviders";
+import { AppShellProvider } from "../../shared/contexts/AppShellContext";
+import { FeedInteractionProvider } from "../../shared/contexts/FeedInteractionContext";
+import resolveActiveSection from "../../shared/shell/resolveActiveSection";
+import { resolveSafeReturnPath } from "../../shared/navigation/nextNavigationContract";
+import { buildLoginPath } from "../../shared/navigation/authNavigationContract";
+
+function normalizeSectionPath(section) {
+  const normalized = String(section ?? "").trim().toLowerCase();
+
+  if (normalized === "inicio" || normalized === "home") return "/home";
+  if (normalized === "explorar" || normalized === "explore") return "/explore";
+  if (normalized === "foros" || normalized === "forums") return "/forums";
+  if (normalized === "notificaciones" || normalized === "notifications") return "/notifications";
+
+  return null;
+}
+
+export default function NextRouteHost({ children }) {
+  const pathname = usePathname() ?? "/";
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const [pendingSearchQuery, setPendingSearchQuery] = useState(null);
+  const [pendingSearchInput, setPendingSearchInput] = useState(null);
+  const searchText = searchParams.toString();
+
+  useEffect(() => {
+    const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
+    if (token) return;
+    const currentPath = `${pathname}${searchText ? `?${searchText}` : ""}`;
+    router.replace(buildLoginPath(currentPath));
+  }, [pathname, router, searchText]);
+
+  const appShellValue = useMemo(() => {
+    const returnToParam = searchParams.get("returnTo");
+    const activeSection = resolveActiveSection({
+      pathname,
+      state: null,
+      navigationContext: { returnTo: returnToParam, nonMediaReturnTo: returnToParam },
+    });
+
+    return {
+      activeSection,
+      onNavigateSection: (section) => {
+        const targetPath = normalizeSectionPath(section);
+        if (!targetPath) return;
+        router.push(targetPath);
+      },
+      onLogout: () => {
+        localStorage.removeItem("token");
+        router.push("/login");
+      },
+      onRequestAddNews: () => {},
+      onOpenProfile: () => {},
+      onCloseProfile: () => {
+        const returnPath = resolveSafeReturnPath(returnToParam, "");
+        if (returnPath) {
+          router.push(returnPath);
+          return;
+        }
+        router.back();
+      },
+      isProfileNavActive: false,
+      onOpenTrend: (trendId) => router.push(`/explore/trend/${trendId}`),
+      onCloseTrend: () => router.push("/explore"),
+      pendingSearchQuery,
+      pendingSearchInput,
+      onPendingSearchHandled: () => setPendingSearchQuery(null),
+      onPendingSearchInputHandled: () => setPendingSearchInput(null),
+      onExitExploreSearch: () => {},
+      onPrefillExploreSearch: (query) => {
+        const normalizedQuery = String(query ?? "").trim();
+        setPendingSearchInput(normalizedQuery || null);
+        router.push("/explore");
+      },
+      onSubmitGlobalSearch: (query) => {
+        const normalizedQuery = String(query ?? "").trim();
+        setPendingSearchInput(null);
+        setPendingSearchQuery(normalizedQuery || null);
+        router.push("/explore");
+      },
+    };
+  }, [pathname, pendingSearchInput, pendingSearchQuery, router, searchParams]);
+
+  return (
+    <AppProviders>
+      <AppShellProvider value={appShellValue}>
+        <FeedInteractionProvider>{children}</FeedInteractionProvider>
+      </AppShellProvider>
+    </AppProviders>
+  );
+}
