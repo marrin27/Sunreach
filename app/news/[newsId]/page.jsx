@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
-import FeedEntityNextPage from "../../../src/app/next/FeedEntityNextPage";
-import { resolveFeedEntity } from "../../../src/shared/repositories/feedEntityRepository";
-import { resolveSafeReturnPath } from "../../../src/shared/navigation/nextNavigationContract";
+import FeedEntityNextPage from "@/app/next/FeedEntityNextPage";
+import { resolveFeedEntity } from "@/shared/repositories/feedEntityRepository";
+import { resolveSafeReturnPath } from "@/shared/navigation/nextNavigationContract";
 
 export default function NewsDetailPage({ params, searchParams }) {
   const newsId = params?.newsId;

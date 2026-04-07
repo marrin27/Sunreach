@@ -1,6 +1,6 @@
 "use client";
 
-import BrowserAppRoot from "../../src/app/BrowserAppRoot";
+import BrowserAppRoot from "@/app/BrowserAppRoot";
 
 export default function LegacyFallbackPage() {
   return <BrowserAppRoot />;
