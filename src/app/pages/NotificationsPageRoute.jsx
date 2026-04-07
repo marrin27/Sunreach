@@ -4,6 +4,7 @@
 import { useLocation, useParams } from "react-router-dom";
 import NotificacionesPage from "../../interfaces/Notifications";
 import ScopedPageRoute from "../state/createScopedPageRoute";
+import useLegacyRouteHandoff from "../routes/useLegacyRouteHandoff";
 
 export function NotificationsPageRouteView({ pathname, tab }) {
   return (
@@ -26,6 +27,15 @@ export function NotificationsPageRouteStandalone({ pathname = "/notifications", 
 export default function NotificationsPageRoute() {
   const { tab } = useParams();
   const location = useLocation();
+  const { shouldRenderLegacy } = useLegacyRouteHandoff({
+    pathname: location.pathname,
+    search: location.search,
+    enabled: location.pathname === "/notifications" && !tab,
+  });
+
+  if (!shouldRenderLegacy) {
+    return null;
+  }
 
   return <NotificationsPageRouteView pathname={location.pathname} tab={tab} />;
 }

@@ -6,6 +6,7 @@ import ScopedPageRoute from "../state/createScopedPageRoute";
 import usePageMemory from "../state/usePageMemory";
 import { useLocation, useParams } from "react-router-dom";
 import { normalizeHomeFeedTab } from "../../shared/navigation/homeFeedTabs";
+import useLegacyRouteHandoff from "../routes/useLegacyRouteHandoff";
 
 export function HomePageRouteView({ pathname, tab }) {
   const { memory } = usePageMemory("home", {});
@@ -33,6 +34,15 @@ export function HomePageRouteStandalone({ pathname = "/home", tab } = {}) {
 export default function HomePageRoute() {
   const location = useLocation();
   const { tab } = useParams();
+  const { shouldRenderLegacy } = useLegacyRouteHandoff({
+    pathname: location.pathname,
+    search: location.search,
+    enabled: location.pathname === "/home" && !tab,
+  });
+
+  if (!shouldRenderLegacy) {
+    return null;
+  }
 
   return <HomePageRouteView pathname={location.pathname} tab={tab} />;
 }

@@ -6,6 +6,7 @@ import ForosPage from "../../interfaces/Forums";
 import DynamicScopedPageRoute from "../state/createDynamicScopedPageRoute";
 import usePageMemory from "../state/usePageMemory";
 import { getForoByRouteId } from "../../shared/repositories/forum";
+import useLegacyRouteHandoff from "../routes/useLegacyRouteHandoff";
 
 function logForosRouteDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
@@ -58,6 +59,15 @@ export function ForumsPageRouteStandalone({ pathname = "/forums", search = "", t
 export default function ForumsPageRoute() {
   const { tab, forumId, forumTab } = useParams();
   const location = useLocation();
+  const { shouldRenderLegacy } = useLegacyRouteHandoff({
+    pathname: location.pathname,
+    search: location.search,
+    enabled: location.pathname === "/forums" && !tab && !forumId && !forumTab,
+  });
+
+  if (!shouldRenderLegacy) {
+    return null;
+  }
 
   return (
     <ForumsPageRouteView

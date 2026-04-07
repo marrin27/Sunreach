@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import AppProviders from "../AppProviders";
 import { AppShellProvider } from "../../shared/contexts/AppShellContext";
 import { FeedInteractionProvider } from "../../shared/contexts/FeedInteractionContext";
-import { resolveNavigationSectionLabelFromPath } from "../routes/navigationRegistry";
+import resolveActiveSection from "../../shared/shell/resolveActiveSection";
 import { resolveSafeReturnPath } from "../../shared/navigation/nextNavigationContract";
 
 function normalizeSectionPath(section) {
@@ -27,8 +27,12 @@ export default function NextRouteHost({ children }) {
   const [pendingSearchInput, setPendingSearchInput] = useState(null);
 
   const appShellValue = useMemo(() => {
-    const activeSection = resolveNavigationSectionLabelFromPath(pathname);
     const returnToParam = searchParams.get("returnTo");
+    const activeSection = resolveActiveSection({
+      pathname,
+      state: null,
+      navigationContext: { returnTo: returnToParam, nonMediaReturnTo: returnToParam },
+    });
 
     return {
       activeSection,

@@ -6,6 +6,7 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import ExplorePage from "../../interfaces/Explore";
 import ScopedPageRoute from "../state/createScopedPageRoute";
 import usePageMemory from "../state/usePageMemory";
+import useLegacyRouteHandoff from "../routes/useLegacyRouteHandoff";
 
 function logExploreRouteDebug() {}
 
@@ -80,6 +81,15 @@ export default function ExplorePageRoute() {
   const navigate = useNavigate();
   const location = useLocation();
   const { tab } = useParams();
+  const { shouldRenderLegacy } = useLegacyRouteHandoff({
+    pathname: location.pathname,
+    search: location.search,
+    enabled: location.pathname === "/explore" && !tab,
+  });
+
+  if (!shouldRenderLegacy) {
+    return null;
+  }
 
   return (
     <ExplorePageRouteView

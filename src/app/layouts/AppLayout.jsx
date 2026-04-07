@@ -14,6 +14,7 @@ import { useUiStore } from "../state/uiStore";
 import useNavigateTo from "../routes/useNavigateTo";
 import { buildSearchResultsPath } from "../routes/viewRouteHelpers";
 import { resolveNavigationSectionLabelFromPath } from "../routes/navigationRegistry";
+import resolveActiveSection from "../../shared/shell/resolveActiveSection";
 import { readNavigationContext } from "../../shared/navigation/nextNavigationContract";
 
 function logAppLayoutFeedDebug(step, payload) {
@@ -44,20 +45,11 @@ export default function AppLayout() {
   const [pendingSearchQuery, setPendingSearchQuery] = useState(null);
   const [pendingSearchInput, setPendingSearchInput] = useState(null);
 
-  const activeSection = (() => {
-    const pathname = location.pathname;
-    if (pathname.startsWith("/@")) {
-      if (location.state?.profileEntryPoint === "sidebar-menu") {
-        return "Perfil";
-      }
-
-      return location.state?.sidebarSection
-        ?? resolveNavigationSectionLabelFromPath(navigationContext.nonMediaReturnTo ?? navigationContext.returnTo ?? "")
-        ?? "";
-    }
-
-    return resolveNavigationSectionLabelFromPath(pathname);
-  })();
+  const activeSection = resolveActiveSection({
+    pathname: location.pathname,
+    state: location.state,
+    navigationContext,
+  });
 
   const appShellValue = {
     activeSection,
