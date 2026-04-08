@@ -364,7 +364,7 @@ export default function useForumsController({
       }
       setActiveTopicFilter(topicId);
       rememberForosState({ activeTopicFilter: topicId }, { markRemembered: true });
-      handleTabRouteChange("sugeridos", topicId);
+      handleTabRouteChange("suggested", topicId);
     },
     [activeTopicFilter, handleTabRouteChange, rememberForosState]
   );

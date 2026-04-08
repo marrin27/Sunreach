@@ -6,6 +6,8 @@ import DynamicScopedPageRoute from "../state/createDynamicScopedPageRoute";
 import usePageMemory from "../state/usePageMemory";
 import { getForoByRouteOrId } from "../../shared/repositories/forum";
 import { readNavigationContext, resolveSafeReturnPath } from "../../shared/navigation/nextNavigationContract";
+import { normalizeForumsTab } from "../../shared/navigation/forumsTabs";
+import { normalizeForumDetailTab } from "../../interfaces/Forums/logic/forumsLogic.helpers";
 
 function logForosRouteDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
@@ -24,10 +26,10 @@ function resolveForumsRouteContract(pathname = "/forums", search = "") {
 
 export function ForumsPageRouteView({ pathname, search = "", tab, forumId, forumTab, onNavigatePath }) {
   const { memory } = usePageMemory("forums", {});
-  const resolvedTab = tab ?? memory.activeTab;
+  const resolvedTab = normalizeForumsTab(tab ?? memory.activeTab);
   const resolvedRouteForum = forumId ? getForoByRouteOrId(forumId) : null;
   const resolvedForumId = forumId ? resolvedRouteForum?.id ?? null : memory.activeForumId;
-  const resolvedForumTab = forumTab ?? memory.activeForumTab;
+  const resolvedForumTab = normalizeForumDetailTab(forumTab ?? memory.activeForumTab);
   const searchParams = new URLSearchParams(search);
   const routeTopic = searchParams.get("topic") ?? undefined;
   const resolvedTopic = routeTopic ?? memory.activeTopicFilter;

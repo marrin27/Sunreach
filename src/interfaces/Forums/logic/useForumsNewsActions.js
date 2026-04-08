@@ -39,7 +39,9 @@ export default function useForumsNewsActions({
       }
       const routeContext = buildForumRouteContext(opinion);
       logForosFeedDebug("select-opinion", { opinionId: opinion.id, routeContext, forumId: activeForum?.id ?? null, options });
-      openFeedDetail?.({ entityType: "opinion", entity: opinion, options: { ...options, routeContext } });
+      if (options?.mediaId && typeof openFeedDetail === "function") {
+        openFeedDetail({ entityType: "opinion", entity: opinion, options: { ...options, routeContext } });
+      }
       openOpinionDetail(opinion.id);
       setSelectedNewsId(null);
       rememberForosState({ selectedNewsId: null, selectedOpinionId: opinion.id });
@@ -74,16 +76,10 @@ export default function useForumsNewsActions({
       if (!news?.id) {
         return;
       }
-      const routeContext = buildForumRouteContext(news);
-      openFeedDetail?.({
-        entityType: "news",
-        entity: news,
-        options: routeContext ? { routeContext } : undefined,
-      });
       openNewsDetail(news.id);
       rememberForosState({ selectedNewsId: news.id, selectedOpinionId: null });
     },
-    [buildForumRouteContext, openFeedDetail, openNewsDetail, rememberForosState]
+    [openNewsDetail, rememberForosState]
   );
 
   const handleCloseHomeFeedNewsDetail = useCallback(() => {
