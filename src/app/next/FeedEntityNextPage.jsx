@@ -34,7 +34,7 @@ export default function FeedEntityNextPage({ entityType, entity, fallbackBackPat
   return (
     <NextRouteHost>
       {entityType === "opinion" ? (
-        <OpinionDetailPanel opinion={entity} onBack={handleBack} onOpenProfile={handleOpenProfile} />
+        <OpinionDetailPanel opinion={entity} onBack={handleBack} onOpenProfile={handleOpenProfile} disableRouteShell={false} />
       ) : (
         <FeedDetailPanel
           item={entity}
@@ -43,6 +43,7 @@ export default function FeedEntityNextPage({ entityType, entity, fallbackBackPat
           onCreateComment={() => {}}
           onNewsUpdate={() => {}}
           onEditNews={() => {}}
+          disableRouteShell={false}
         />
       )}
     </NextRouteHost>
