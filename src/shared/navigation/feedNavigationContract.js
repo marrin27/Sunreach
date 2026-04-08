@@ -1,12 +1,13 @@
 import { createFeedSelection, normalizeFeedSelection } from "./feedSelection";
 import {
-  buildLegacyFeedPath,
   buildPathFromLegacyOrigin,
   normalizeLegacyOriginViewKey,
   normalizeLegacyPath,
   resolveLegacyOriginViewKey,
   sanitizeLegacySegment,
 } from "./legacyFeedNavigation";
+import { buildFeedEntityPath, buildFeedMediaViewerPath } from "../../app/routes/feedRouteHelpers";
+import { deriveFeedRouteContext } from "./feedRouteContext";
 import {
   buildLegacyDetailOriginFields,
   buildLegacySelectionPayload,
@@ -229,7 +230,16 @@ export function createFeedNavigationContract({
       });
     }
 
-    const targetPath = buildLegacyFeedPath(normalizedEntityType, entityId, mediaId);
+    const feedEntity = asObject(entity || options.entity);
+    const routeContext = deriveFeedRouteContext(
+      normalizedEntityType,
+      feedEntity,
+      options.routeContext ?? null
+    );
+    const detailPath = buildFeedEntityPath(normalizedEntityType, entityId, routeContext);
+    const targetPath = mediaId
+      ? buildFeedMediaViewerPath(detailPath, mediaId, options.mediaType ?? "photo")
+      : detailPath;
     if (!targetPath) {
       logFeedDebug("openFeedDetail:missing-target-path", {
         targetType: normalizedEntityType,
@@ -238,8 +248,6 @@ export function createFeedNavigationContract({
       });
       return detailOrigin;
     }
-
-    const feedEntity = asObject(entity || options.entity);
 
     logFeedDebug("openFeedDetail:navigate", {
       targetPath,
