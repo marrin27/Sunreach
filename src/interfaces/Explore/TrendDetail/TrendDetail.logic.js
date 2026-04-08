@@ -30,6 +30,7 @@ import useDetailSelection from "../../../shared/hooks/useDetailSelection";
 import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { useI18n } from "../../../shared/contexts/I18nContext";
+import openFeedDetailIfAvailable from "../../../shared/navigation/openFeedDetailIfAvailable";
 
 export const conversationTabs = [
   { id: "top", label: "Top" },
@@ -204,10 +205,16 @@ export default function useTrendDetailController({
       }
       rememberTrendState();
       setInlineComposerVisible(true);
-      if (typeof openFeedDetail === "function" && options?.mediaId) {
-        openFeedDetail({ entityType: "news", entity: news, options });
+      const openedOnRoute = openFeedDetailIfAvailable({
+        openFeedDetail,
+        entityType: "news",
+        entity: news,
+        options,
+      });
+
+      if (!openedOnRoute) {
+        openDetail(news.id, options);
       }
-      openDetail(news.id, options);
     },
     [openDetail, openFeedDetail, rememberTrendState]
   );

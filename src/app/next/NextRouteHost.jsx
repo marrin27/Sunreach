@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import AppProviders from "../AppProviders";
 import { AppShellProvider } from "../../shared/contexts/AppShellContext";
 import { FeedInteractionProvider } from "../../shared/contexts/FeedInteractionContext";
+import { createFeedNavigationContract } from "../../shared/navigation/feedNavigationContract";
 import resolveActiveSection from "../../shared/shell/resolveActiveSection";
 import { resolveSafeReturnPath } from "../../shared/navigation/nextNavigationContract";
 import {
@@ -89,10 +90,35 @@ export default function NextRouteHost({ children }) {
     };
   }, [pathname, pendingSearchInput, pendingSearchQuery, router, searchParams]);
 
+  const feedNavigationContract = useMemo(
+    () =>
+      createFeedNavigationContract({
+        activeSection: appShellValue.activeSection,
+        navigateToPath: (targetPath, navigateOptions = {}) => {
+          if (!targetPath) return;
+          const shouldReplace = Boolean(navigateOptions?.replace);
+          if (shouldReplace) {
+            router.replace(targetPath);
+            return;
+          }
+          router.push(targetPath);
+        },
+      }),
+    [appShellValue.activeSection, router]
+  );
+
   return (
     <AppProviders>
       <AppShellProvider value={appShellValue}>
-        <FeedInteractionProvider>{children}</FeedInteractionProvider>
+        <FeedInteractionProvider
+          openFeedDetail={feedNavigationContract.openFeedDetail}
+          openFeedMedia={feedNavigationContract.openFeedMedia}
+          closeFeedSelection={feedNavigationContract.closeFeedSelection}
+          closeFeedDetail={feedNavigationContract.closeFeedDetail}
+          closeFeedMedia={feedNavigationContract.closeFeedMedia}
+        >
+          {children}
+        </FeedInteractionProvider>
       </AppShellProvider>
     </AppProviders>
   );

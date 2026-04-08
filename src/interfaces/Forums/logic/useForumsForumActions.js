@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 
-import { getForumMemberLimit, moderateForumMember, setForumMemberRole, toggleForumMembership, transferForumAdmin } from "../../../shared/repositories/forum";
+import { getForumMemberLimit, getForoByRouteOrId, moderateForumMember, setForumMemberRole, toggleForumMembership, transferForumAdmin } from "../../../shared/repositories/forum";
 import { useI18n } from "../../../shared/contexts/I18nContext";
 
 
@@ -26,11 +26,16 @@ export default function useForumsForumActions({
         return;
       }
 
-      onForumRouteChange?.(forumId);
-      setActiveForumId(forumId);
+      const resolvedForum = getForoByRouteOrId(forumId);
+      if (!resolvedForum?.id) {
+        return;
+      }
+
+      onForumRouteChange?.(resolvedForum.id);
+      setActiveForumId(resolvedForum.id);
       setSelectedOpinionId(null);
       setSelectedNewsId(null);
-      rememberForosState({ activeForumId: forumId, selectedNewsId: null, selectedOpinionId: null }, { markRemembered: true });
+      rememberForosState({ activeForumId: resolvedForum.id, selectedNewsId: null, selectedOpinionId: null }, { markRemembered: true });
     },
     [onForumRouteChange, rememberForosState, setActiveForumId, setSelectedNewsId, setSelectedOpinionId]
   );
