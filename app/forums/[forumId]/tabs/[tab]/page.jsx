@@ -1,6 +1,6 @@
 "use client";
 
-import { use } from "react";
+import { use, useEffect } from "react";
 import { getForoByRouteOrId } from "@/shared/repositories/forum";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ForumsPageRouteStandalone } from "@/app/pages/ForumsPageRoute";
@@ -30,15 +30,17 @@ export default function ForumDetailTabRoutePage({ params }) {
     isInvalidForumRoute,
   });
 
-  if (isInvalidForumRoute) {
+  useEffect(() => {
+    if (!isInvalidForumRoute) return;
     logForumTabRoutePageDebug("redirect-invalid-forum", {
       forumId,
       tab,
       targetPath: "/forums",
     });
     router.replace("/forums");
-    return null;
-  }
+  }, [forumId, isInvalidForumRoute, router, tab]);
+
+  if (isInvalidForumRoute) return null;
 
   return (
     <NextRouteHost>

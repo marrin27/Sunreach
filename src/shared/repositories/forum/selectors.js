@@ -3,6 +3,12 @@ import { normalizeProfileHandle } from "../profile/normalizers";
 import { MAX_FORUM_RULES } from "../../../interfaces/Forums/forums.constants";
 import { FOROS_BY_TAB, FOROS_INDEX, FORUM_ROLE, FORUM_MEMBER_LIMIT } from "./seed";
 
+function normalizeForumRouteToken(value) {
+  const decodedValue = decodeURIComponent(String(value ?? "").trim().toLowerCase());
+  if (!decodedValue) return "";
+  return decodedValue.replace(/\+/g, "-");
+}
+
 export const getForosForTab = (tabId) => {
   const orderedIds = FOROS_BY_TAB[tabId] ?? [];
   if (orderedIds.length) {
@@ -24,7 +30,15 @@ export const getForoByRouteId = (forumRouteId) => {
     return null;
   }
 
-  return Array.from(FOROS_INDEX.values()).find((forum) => forum.routeId === forumRouteId) ?? null;
+  const normalizedCandidate = normalizeForumRouteToken(forumRouteId);
+
+  return (
+    Array.from(FOROS_INDEX.values()).find((forum) => {
+      const normalizedRouteId = normalizeForumRouteToken(forum.routeId);
+      const normalizedForumId = normalizeForumRouteToken(forum.id);
+      return normalizedRouteId === normalizedCandidate || normalizedForumId === normalizedCandidate;
+    }) ?? null
+  );
 };
 
 export const getForoByRouteOrId = (forumRouteIdOrId) => {
