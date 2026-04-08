@@ -51,11 +51,10 @@ export default function useNotificationsDetailActions({
         targetCommentId: notification.targetCommentId ?? null,
         entityType: "news",
       });
-      if (typeof openFeedDetail === "function") {
-        openFeedDetail({ entityType: "news", entity: news });
-      } else {
-        setSelectedNewsIdFallback(newsId);
+      if (typeof openFeedDetail === "function" && notification?.targetMediaId) {
+        openFeedDetail({ entityType: "news", entity: news, options: { mediaId: notification.targetMediaId } });
       }
+      setSelectedNewsIdFallback(newsId);
       setSelectedCommentId(notification.targetCommentId ?? null);
     },
     [openFeedDetail, newsById, rememberSnapshot]

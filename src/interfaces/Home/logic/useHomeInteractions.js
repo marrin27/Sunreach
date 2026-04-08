@@ -118,19 +118,10 @@ export default function useHomeInteractions({
       const newsId = news?.id ?? null;
       rememberHomeState();
       if (newsId) {
-        if (typeof openFeedDetail === "function" && news?.mediaId) {
-          openFeedDetail({
-            entityType: news?.type === "opinion" ? "opinion" : news?.type === "news" ? "news" : "news",
-            entity: news,
-            options: { conversationMode: "discursion" },
-          });
-          return;
-        }
-
         openDiscussion(newsId);
       }
     },
-    [openDiscussion, openFeedDetail, rememberHomeState]
+    [openDiscussion, rememberHomeState]
   );
 
   const handleCloseNewsDetail = useCallback(() => {
