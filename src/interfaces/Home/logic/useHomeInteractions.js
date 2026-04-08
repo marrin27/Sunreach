@@ -10,6 +10,7 @@ import {
 } from "../../../shared/hooks/feedRouteScrollPolicy";
 import { createNewsComment } from "../feature-data";
 import { parseDetailRoute } from "../../../app/routes/feedRouteHelpers";
+import openFeedDetailIfAvailable from "../../../shared/navigation/openFeedDetailIfAvailable";
 
 export default function useHomeInteractions({
   initialSelectedNewsId,
@@ -187,11 +188,13 @@ export default function useHomeInteractions({
           newsId: news.id,
           scrollTop: latestScrollTopRef.current ?? 0,
         };
-        const openedOnRoute = typeof openFeedDetail === "function" && Boolean(options?.mediaId);
-        if (openedOnRoute) {
-          openFeedDetail({ entityType: "news", entity: news, options });
-          return;
-        }
+        const openedOnRoute = openFeedDetailIfAvailable({
+          openFeedDetail,
+          entityType: "news",
+          entity: news,
+          options,
+        });
+        if (openedOnRoute) return;
 
         setSelectedNewsId(news.id);
         if (options?.conversationMode === "discursion") {
@@ -207,11 +210,13 @@ export default function useHomeInteractions({
           newsId: opinion.id,
           scrollTop: latestScrollTopRef.current ?? 0,
         };
-        const openedOnRoute = typeof openFeedDetail === "function" && Boolean(options?.mediaId);
-        if (openedOnRoute) {
-          openFeedDetail({ entityType: "opinion", entity: opinion, options });
-          return;
-        }
+        const openedOnRoute = openFeedDetailIfAvailable({
+          openFeedDetail,
+          entityType: "opinion",
+          entity: opinion,
+          options,
+        });
+        if (openedOnRoute) return;
 
         setSelectedNewsId(opinion.id);
       },

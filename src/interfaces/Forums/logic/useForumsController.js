@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { FOROS_FEATURED_SOURCES, getForoById } from "../../../shared/repositories/forum";
+import { FOROS_FEATURED_SOURCES, getForoById, getForoByRouteOrId } from "../../../shared/repositories/forum";
 import { FOROS_MAIN_TABS, FOROS_TOPIC_FILTERS } from "../forums.constants";
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
@@ -272,7 +272,7 @@ export default function useForumsController({
   });
 
   const handleForumRouteChange = useCallback((forumId) => {
-    const targetForum = forumId ? getForoById(forumId) ?? activeForum ?? null : null;
+    const targetForum = forumId ? getForoByRouteOrId(forumId) ?? activeForum ?? null : null;
     const targetPath = targetForum
       ? appendReturnToQuery(buildForumPath(targetForum.routeId ?? targetForum.id), currentPathForReturn)
       : detailReturnPath;
@@ -280,6 +280,7 @@ export default function useForumsController({
       forumId,
       targetPath,
       routeForumId: targetForum?.routeId ?? null,
+      resolvedForumId: targetForum?.id ?? null,
     });
     onNavigatePath?.(targetPath);
   }, [activeForum, currentPathForReturn, detailReturnPath, onNavigatePath]);
