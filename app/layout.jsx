@@ -1,5 +1,6 @@
 import "./globals.css";
 import "@/shared/styles/index.css";
+import Providers from "./providers";
 
 export const metadata = {
   title: "App Noticias",
@@ -25,7 +26,9 @@ export default function RootLayout({ children }) {
           referrerPolicy="no-referrer"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }

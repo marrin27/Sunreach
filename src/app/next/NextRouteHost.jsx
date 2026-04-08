@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import AppProviders from "../AppProviders";
 import { AppShellProvider } from "../../shared/contexts/AppShellContext";
 import { FeedInteractionProvider } from "../../shared/contexts/FeedInteractionContext";
 import { createFeedNavigationContract } from "../../shared/navigation/feedNavigationContract";
@@ -108,18 +107,16 @@ export default function NextRouteHost({ children }) {
   );
 
   return (
-    <AppProviders>
-      <AppShellProvider value={appShellValue}>
-        <FeedInteractionProvider
-          openFeedDetail={feedNavigationContract.openFeedDetail}
-          openFeedMedia={feedNavigationContract.openFeedMedia}
-          closeFeedSelection={feedNavigationContract.closeFeedSelection}
-          closeFeedDetail={feedNavigationContract.closeFeedDetail}
-          closeFeedMedia={feedNavigationContract.closeFeedMedia}
-        >
-          {children}
-        </FeedInteractionProvider>
-      </AppShellProvider>
-    </AppProviders>
+    <AppShellProvider value={appShellValue}>
+      <FeedInteractionProvider
+        openFeedDetail={feedNavigationContract.openFeedDetail}
+        openFeedMedia={feedNavigationContract.openFeedMedia}
+        closeFeedSelection={feedNavigationContract.closeFeedSelection}
+        closeFeedDetail={feedNavigationContract.closeFeedDetail}
+        closeFeedMedia={feedNavigationContract.closeFeedMedia}
+      >
+        {children}
+      </FeedInteractionProvider>
+    </AppShellProvider>
   );
 }

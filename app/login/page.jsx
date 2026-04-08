@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import AppProviders from "@/app/AppProviders";
 import { LoginPageRouteStandalone } from "@/app/pages/LoginPageRoute";
 import { useUiStore } from "@/app/state/uiStore";
 import { resolveAuthFromPath } from "@/shared/navigation/authNavigationContract";
@@ -35,9 +34,5 @@ function LoginRouteContent() {
 }
 
 export default function LoginRoutePage() {
-  return (
-    <AppProviders>
-      <LoginRouteContent />
-    </AppProviders>
-  );
+  return <LoginRouteContent />;
 }
