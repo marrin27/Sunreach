@@ -12,6 +12,7 @@ import useNotificationsDerivedData from "./useNotificationsDerivedData";
 import useNotificationsDetailActions from "./useNotificationsDetailActions";
 import useNotificationsNavigation from "./useNotificationsNavigation";
 import { buildNotificacionesTabPath } from "../../../app/routes/viewRouteHelpers";
+import { normalizeNotificationsTab } from "../feature-data/notifications.repository";
 
 function logNotificationsControllerDebug() {}
 
@@ -21,7 +22,7 @@ export default function useNotificationsController() {
     useAppShell();
   const viewStateScope = useViewStateScope();
 
-  const resolvedInitialActiveTab = viewStateScope?.initialActiveTab ?? "todos";
+  const resolvedInitialActiveTab = normalizeNotificationsTab(viewStateScope?.initialActiveTab);
   const resolvedInitialScrollTop = viewStateScope?.initialScrollTop ?? 0;
   const resolvedRememberState = viewStateScope?.onRememberState;
   const routeIdentity = viewStateScope?.routeKey ?? "notifications";

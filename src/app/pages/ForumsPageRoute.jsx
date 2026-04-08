@@ -4,7 +4,7 @@
 import ForosPage from "../../interfaces/Forums";
 import DynamicScopedPageRoute from "../state/createDynamicScopedPageRoute";
 import usePageMemory from "../state/usePageMemory";
-import { getForoByRouteId } from "../../shared/repositories/forum";
+import { getForoByRouteOrId } from "../../shared/repositories/forum";
 import { readNavigationContext, resolveSafeReturnPath } from "../../shared/navigation/nextNavigationContract";
 
 function logForosRouteDebug(step, payload) {
@@ -25,8 +25,8 @@ function resolveForumsRouteContract(pathname = "/forums", search = "") {
 export function ForumsPageRouteView({ pathname, search = "", tab, forumId, forumTab, onNavigatePath }) {
   const { memory } = usePageMemory("forums", {});
   const resolvedTab = tab ?? memory.activeTab;
-  const resolvedRouteForum = forumId ? getForoByRouteId(forumId) : null;
-  const resolvedForumId = resolvedRouteForum?.id ?? forumId ?? memory.activeForumId;
+  const resolvedRouteForum = forumId ? getForoByRouteOrId(forumId) : null;
+  const resolvedForumId = forumId ? resolvedRouteForum?.id ?? null : memory.activeForumId;
   const resolvedForumTab = forumTab ?? memory.activeForumTab;
   const searchParams = new URLSearchParams(search);
   const routeTopic = searchParams.get("topic") ?? undefined;

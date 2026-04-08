@@ -9,6 +9,8 @@ function NotificationItem({
   onOpenProfile,
   onNotificationKeyDown,
 }) {
+  const isForumNotification =
+    notification.type === "forums" || notification.type === "foros";
   const eventText = t(
     `notifications.events.${notification.type}`,
     {},
@@ -18,8 +20,8 @@ function NotificationItem({
     <li>
       <article
         className={`${styles.notificationCard} ${isSeen ? "" : styles.notificationCardUnseen}`.trim()}
-        role={notification.type === "foros" ? "group" : "button"}
-        tabIndex={notification.type === "foros" ? -1 : 0}
+        role={isForumNotification ? "group" : "button"}
+        tabIndex={isForumNotification ? -1 : 0}
         onClick={() => onOpenNotification(notification)}
         onKeyDown={(event) => onNotificationKeyDown(event, notification)}
         data-notification-id={String(notification.id)}
