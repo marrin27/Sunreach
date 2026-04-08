@@ -27,6 +27,14 @@ export const getForoByRouteId = (forumRouteId) => {
   return Array.from(FOROS_INDEX.values()).find((forum) => forum.routeId === forumRouteId) ?? null;
 };
 
+export const getForoByRouteOrId = (forumRouteIdOrId) => {
+  if (!forumRouteIdOrId) {
+    return null;
+  }
+
+  return getForoByRouteId(forumRouteIdOrId) ?? getForoById(forumRouteIdOrId) ?? null;
+};
+
 export const getForoRules = (forumId) => {
   const forum = getForoById(forumId);
   return Array.isArray(forum?.rules) ? forum.rules.slice(0, MAX_FORUM_RULES) : [];

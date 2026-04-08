@@ -5,6 +5,23 @@
 import { formatRelativeTime } from "../../../shared/utils/date";
 
 const MAX_PREVIEW_LENGTH = 160;
+const NOTIFICATIONS_TAB_ALIASES = {
+  todos: "all",
+  all: "all",
+  suscripciones: "subscriptions",
+  subscriptions: "subscriptions",
+  respuestas: "replies",
+  replies: "replies",
+  menciones: "mentions",
+  mentions: "mentions",
+  foros: "forums",
+  forums: "forums",
+};
+
+export function normalizeNotificationsTab(tabId) {
+  const normalized = String(tabId ?? "").trim().toLowerCase();
+  return NOTIFICATIONS_TAB_ALIASES[normalized] ?? "all";
+}
 
 export function getPreviewText(value) {
   if (!value) {
@@ -28,11 +45,12 @@ export function buildNotifications(items, now) {
 }
 
 export function filterNotificationsByTab(items, activeTab) {
-  if (activeTab === "todos") {
+  const normalizedTab = normalizeNotificationsTab(activeTab);
+  if (normalizedTab === "all") {
     return items;
   }
 
-  return items.filter((notification) => notification.type === activeTab);
+  return items.filter((notification) => notification.type === normalizedTab);
 }
 
 export function buildNewsById(news) {
