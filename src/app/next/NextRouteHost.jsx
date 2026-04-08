@@ -8,6 +8,8 @@ import { FeedInteractionProvider } from "../../shared/contexts/FeedInteractionCo
 import { createFeedNavigationContract } from "../../shared/navigation/feedNavigationContract";
 import resolveActiveSection from "../../shared/shell/resolveActiveSection";
 import { resolveSafeReturnPath } from "../../shared/navigation/nextNavigationContract";
+import { buildProfilePath, getPathForSection } from "../routes/viewRouteHelpers";
+import { CURRENT_PROFILE_HANDLE } from "../../shared/domain/profiles";
 import {
   buildLoginPath,
   clearClientAuthSession,
@@ -15,14 +17,12 @@ import {
 } from "../../shared/navigation/authNavigationContract";
 
 function normalizeSectionPath(section) {
-  const normalized = String(section ?? "").trim().toLowerCase();
-
-  if (normalized === "inicio" || normalized === "home") return "/home";
-  if (normalized === "explorar" || normalized === "explore") return "/explore";
-  if (normalized === "foros" || normalized === "forums") return "/forums";
-  if (normalized === "notificaciones" || normalized === "notifications") return "/notifications";
-
-  return null;
+  const normalized = String(section ?? "").trim();
+  if (!normalized) return null;
+  if (normalized.toLowerCase() === "perfil" || normalized.toLowerCase() === "profile") {
+    return buildProfilePath(CURRENT_PROFILE_HANDLE);
+  }
+  return getPathForSection(normalized);
 }
 
 export default function NextRouteHost({ children }) {

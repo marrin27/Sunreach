@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import FeedMediaNextPage from "@/app/next/FeedMediaNextPage";
 import { resolveMediaReturnPath, resolveMediaSelection } from "@/app/next/feedMediaRouteUtils";
+import { resolveServerRouteProps } from "@/app/next/resolveServerRouteProps";
 import {
   buildScopedEntityDetailPath,
   isEntityInsideScope,
@@ -9,7 +10,10 @@ import {
 import { resolveFeedEntity } from "@/shared/repositories/feedEntityRepository";
 
 export default async function ScopedOpinionMediaPhotoPage({ params, searchParams }) {
-  const resolvedParams = await params;
+  const { params: resolvedParams, searchParams: resolvedSearchParams } = await resolveServerRouteProps({
+    params,
+    searchParams,
+  });
   const scopeContext = resolveScopeContext(resolvedParams?.scope);
   const opinionId = resolvedParams?.opinionId;
   const mediaId = resolvedParams?.mediaId;
@@ -30,7 +34,10 @@ export default async function ScopedOpinionMediaPhotoPage({ params, searchParams
   }
 
   const scopedDetailPath = buildScopedEntityDetailPath(scopeContext, "opinion", opinionId);
-  const returnPath = resolveMediaReturnPath(searchParams?.returnTo, scopedDetailPath ?? `/opinion/${encodeURIComponent(opinionId)}`);
+  const returnPath = resolveMediaReturnPath(
+    resolvedSearchParams?.returnTo,
+    scopedDetailPath ?? `/opinion/${encodeURIComponent(opinionId)}`
+  );
 
   return (
     <FeedMediaNextPage

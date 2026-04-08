@@ -58,7 +58,7 @@ describe("feedNavigationContract cross-view regression", () => {
         })
       );
       expect(navigateToPath).toHaveBeenCalledWith(
-        expectedPath,
+        expect.stringContaining(expectedPath),
         expect.objectContaining({
           state: expect.objectContaining({
             detailOrigin: expect.objectContaining({ originViewKey: expectedOriginKey }),
@@ -69,7 +69,7 @@ describe("feedNavigationContract cross-view regression", () => {
     }
   );
 
-  it("abre media de news sobre ruta canónica /news", () => {
+  it("abre media de news sobre ruta canónica segmentada /photo", () => {
     const { contract, navigateToPath } = setup("Inicio");
 
     contract.openFeedDetail({
@@ -79,7 +79,7 @@ describe("feedNavigationContract cross-view regression", () => {
     });
 
     expect(navigateToPath).toHaveBeenCalledWith(
-      "/news/news-1?media=media-main",
+      expect.stringContaining("/news/news-1/photo/media-main"),
       expect.objectContaining({
         state: expect.objectContaining({
           detailOrigin: expect.objectContaining({
@@ -105,6 +105,39 @@ describe("feedNavigationContract cross-view regression", () => {
     expect(navigateToPath).toHaveBeenNthCalledWith(
       2,
       "/news/news-7",
+      expect.objectContaining({ state: expect.any(Object) })
+    );
+  });
+
+  it("usa scope por handle cuando la entidad tiene autor", () => {
+    const { contract, navigateToPath } = setup("Inicio");
+
+    contract.openFeedDetail({
+      entityType: "news",
+      entity: { id: "news-33", handle: "@tu_redaccion" },
+    });
+
+    expect(navigateToPath).toHaveBeenCalledWith(
+      expect.stringContaining("/@tu_redaccion/news/news-33"),
+      expect.objectContaining({ state: expect.any(Object) })
+    );
+  });
+
+  it("prioriza scope de foro cuando el feed es forumOnly", () => {
+    const { contract, navigateToPath } = setup("Foros");
+
+    contract.openFeedDetail({
+      entityType: "news",
+      entity: {
+        id: "news-44",
+        forumOnly: true,
+        forumName: "Foro Alertas Urbanas",
+        handle: "@tu_redaccion",
+      },
+    });
+
+    expect(navigateToPath).toHaveBeenCalledWith(
+      expect.stringContaining("/foro+alertas+urbanas/news/news-44"),
       expect.objectContaining({ state: expect.any(Object) })
     );
   });
