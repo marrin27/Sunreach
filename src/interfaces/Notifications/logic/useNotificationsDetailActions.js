@@ -13,7 +13,8 @@ export default function useNotificationsDetailActions({
 }) {
   const { closeFeedDetail, openFeedDetail } = useFeedInteraction();
   const [selectedCommentId, setSelectedCommentId] = useState(null);
-  const selectedNewsId = selectedFeedSelection?.id ?? null;
+  const [selectedNewsIdFallback, setSelectedNewsIdFallback] = useState(null);
+  const selectedNewsId = selectedFeedSelection?.id ?? selectedNewsIdFallback ?? null;
   const selectedEntityType = selectedFeedSelection?.type ?? null;
 
   const selectedNews = useMemo(() => {
@@ -28,7 +29,7 @@ export default function useNotificationsDetailActions({
     (notification) => {
       logNotificationsDebug("open-notification:input", { notification });
 
-      if (!notification || notification.type === "foros") {
+      if (!notification || notification.type === "forums" || notification.type === "foros") {
         logNotificationsDebug("open-notification:skip", { reason: "invalid-or-foros", notification });
         return;
       }
@@ -50,7 +51,10 @@ export default function useNotificationsDetailActions({
         targetCommentId: notification.targetCommentId ?? null,
         entityType: "news",
       });
-      openFeedDetail?.({ entityType: "news", entity: news });
+      if (typeof openFeedDetail === "function" && notification?.targetMediaId) {
+        openFeedDetail({ entityType: "news", entity: news, options: { mediaId: notification.targetMediaId } });
+      }
+      setSelectedNewsIdFallback(newsId);
       setSelectedCommentId(notification.targetCommentId ?? null);
     },
     [openFeedDetail, newsById, rememberSnapshot]
@@ -80,6 +84,7 @@ export default function useNotificationsDetailActions({
       },
     });
     setSelectedCommentId(null);
+    setSelectedNewsIdFallback(null);
   }, [closeFeedDetail, detailOrigin, rememberSnapshot]);
 
   const handleTabChange = useCallback(
@@ -89,6 +94,7 @@ export default function useNotificationsDetailActions({
       }
 
       setSelectedCommentId(null);
+      setSelectedNewsIdFallback(null);
       setActiveTab(tabId);
 
       const node = scrollContainerRef.current;

@@ -67,6 +67,12 @@ const ITEM_TYPE = {
   opinion: "opinion",
 };
 
+function logFeedCardDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  // eslint-disable-next-line no-console
+  console.log(`[viewport-debug][feed-card] ${step}`, payload);
+}
+
 export default function FeedItemCard({
   item,
   feedItem,
@@ -189,7 +195,7 @@ function BaseFeedItemCard({
     return [...baseItems, ...pageItems];
   }, [item?.id, item?.pages, itemType, normalizedMediaItems]);
 
-  const { openNewsDetail, openOpinionDetail } = useFeedInteraction();
+  const { openFeedDetail, openNewsDetail, openOpinionDetail } = useFeedInteraction();
   const contextOpenProfile = useNewsProfileAction();
   const mediaViewer = useFeedItemMediaViewer(aggregatedViewerMediaItems, item?.id);
   const [isReplyModalOpen, setIsReplyModalOpen] = useState(false);
@@ -213,6 +219,11 @@ function BaseFeedItemCard({
     .join(" ");
 
   const handleClick = () => {
+    logFeedCardDebug("card-click", {
+      itemId: item?.id ?? null,
+      itemType,
+      isInteractive,
+    });
     if (isInteractive) {
       handlePrimarySelect(item);
     }
@@ -258,7 +269,16 @@ function BaseFeedItemCard({
     event?.stopPropagation();
 
     const selectedMediaItem = aggregatedViewerMediaItems[index] ?? normalizedMediaItems[index] ?? null;
-    if (isInteractive && selectedMediaItem?.id) {
+    const canOpenMediaRoute = typeof openFeedDetail === "function";
+    logFeedCardDebug("media-click", {
+      itemId: item?.id ?? null,
+      itemType,
+      mediaId: selectedMediaItem?.id ?? null,
+      mediaType: selectedMediaItem?.type ?? null,
+      isInteractive,
+      canOpenMediaRoute,
+    });
+    if (isInteractive && selectedMediaItem?.id && canOpenMediaRoute) {
       const mediaType = selectedMediaItem?.type === "video" ? "video" : "photo";
       handlePrimarySelect(item, { mediaId: selectedMediaItem.id, mediaType });
       return;

@@ -1,11 +1,7 @@
 import { formatRelativeTime } from "../../../shared/utils/date";
+import { normalizeForumsTab } from "../../../shared/navigation/forumsTabs";
 
-export const normalizeForosTab = (tabId) => {
-  if (tabId === "para-ti") {
-    return "suggested";
-  }
-  return tabId === "home" || tabId === "suggested" || tabId === "my-forums" ? tabId : "home";
-};
+export const normalizeForosTab = (tabId) => normalizeForumsTab(tabId);
 
 export const decorateComment = (comment, nowRef) => ({
   ...comment,

@@ -204,7 +204,9 @@ export default function useTrendDetailController({
       }
       rememberTrendState();
       setInlineComposerVisible(true);
-      openFeedDetail?.({ entityType: "news", entity: news, options });
+      if (typeof openFeedDetail === "function" && options?.mediaId) {
+        openFeedDetail({ entityType: "news", entity: news, options });
+      }
       openDetail(news.id, options);
     },
     [openDetail, openFeedDetail, rememberTrendState]
