@@ -4,10 +4,14 @@ import {
   resolveMediaSelection,
   resolveMediaReturnPath,
 } from "@/app/next/feedMediaRouteUtils";
+import { resolveServerRouteProps } from "@/app/next/resolveServerRouteProps";
 import { resolveFeedEntity } from "@/shared/repositories/feedEntityRepository";
 
 export default async function OpinionMediaPhotoPage({ params, searchParams }) {
-  const resolvedParams = await params;
+  const { params: resolvedParams, searchParams: resolvedSearchParams } = await resolveServerRouteProps({
+    params,
+    searchParams,
+  });
   const opinionId = resolvedParams?.opinionId;
   const mediaId = resolvedParams?.mediaId;
   const entity = resolveFeedEntity("opinion", opinionId);
@@ -27,7 +31,7 @@ export default async function OpinionMediaPhotoPage({ params, searchParams }) {
   }
 
   const fallbackPath = `/opinion/${encodeURIComponent(opinionId)}`;
-  const returnPath = resolveMediaReturnPath(searchParams?.returnTo, fallbackPath);
+  const returnPath = resolveMediaReturnPath(resolvedSearchParams?.returnTo, fallbackPath);
 
   return (
     <FeedMediaNextPage
