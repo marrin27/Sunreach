@@ -42,7 +42,7 @@ export default function ForumDetailView({
     onTransferAdmin,
     onModerateMember,
     onTabRouteChange,
-    initialActiveTab = "opiniones",
+    initialActiveTab = "opinions",
   } = useForumDetailContext();
 
   const resolvedOpenProfile = useForumProfileAction();

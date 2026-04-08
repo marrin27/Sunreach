@@ -2,6 +2,7 @@ export { FOROS_FEATURED_SOURCES, FORUM_ROLE } from "./seed";
 export {
   canCreateOrJoinMoreForums,
   getForoById,
+  getForoByRouteOrId,
   getForoByRouteId,
   getForoRules,
   getForosByMemberHandle,

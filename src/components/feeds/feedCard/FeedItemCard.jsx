@@ -189,7 +189,7 @@ function BaseFeedItemCard({
     return [...baseItems, ...pageItems];
   }, [item?.id, item?.pages, itemType, normalizedMediaItems]);
 
-  const { openNewsDetail, openOpinionDetail } = useFeedInteraction();
+  const { openFeedDetail, openNewsDetail, openOpinionDetail } = useFeedInteraction();
   const contextOpenProfile = useNewsProfileAction();
   const mediaViewer = useFeedItemMediaViewer(aggregatedViewerMediaItems, item?.id);
   const [isReplyModalOpen, setIsReplyModalOpen] = useState(false);
@@ -258,7 +258,8 @@ function BaseFeedItemCard({
     event?.stopPropagation();
 
     const selectedMediaItem = aggregatedViewerMediaItems[index] ?? normalizedMediaItems[index] ?? null;
-    if (isInteractive && selectedMediaItem?.id) {
+    const canOpenMediaRoute = typeof openFeedDetail === "function";
+    if (isInteractive && selectedMediaItem?.id && canOpenMediaRoute) {
       const mediaType = selectedMediaItem?.type === "video" ? "video" : "photo";
       handlePrimarySelect(item, { mediaId: selectedMediaItem.id, mediaType });
       return;

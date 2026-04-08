@@ -130,7 +130,7 @@ export function normalizeNotificationShape(notification = {}) {
   return {
     ...safeNotification,
     id: String(safeNotification.id ?? ""),
-    type: safeNotification.type ?? "todos",
+    type: safeNotification.type ?? "all",
     handle: safeNotification.handle ?? "",
     postedAt: safeNotification.postedAt ?? null,
     eventText: safeNotification.eventText ?? "",
