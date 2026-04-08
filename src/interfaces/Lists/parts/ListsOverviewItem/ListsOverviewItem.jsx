@@ -23,10 +23,22 @@ export default function ListsOverviewItem({
   const displayName = getListDisplayName(list, t);
   const { previewNews, previewLineClamp, canShowMediaPreview, metaLabel } = buildListPreviewModel(list, t);
   const { isWatchLater, ...menuPermissions } = getListPermissions(list);
+  const handleOpenList = () => onOpenList(list.routeId ?? list.id);
 
   return (
     <article className={styles.listEntry}>
-      <button type="button" className={styles.listEntryButton} onClick={() => onOpenList(list.routeId ?? list.id)} aria-label={t("lists.openList", { name: displayName }, `Abrir la lista ${displayName}`)}>
+      <div
+        role="button"
+        tabIndex={0}
+        className={styles.listEntryButton}
+        onClick={handleOpenList}
+        onKeyDown={(event) => {
+          if (event.key !== "Enter" && event.key !== " ") return;
+          event.preventDefault();
+          handleOpenList();
+        }}
+        aria-label={t("lists.openList", { name: displayName }, `Abrir la lista ${displayName}`)}
+      >
         <div className={styles.listEntryContent}>
           <div className={styles.listHeader}>
             <div className={styles.listInfo}>
@@ -107,7 +119,7 @@ export default function ListsOverviewItem({
             )}
           </div>
         </div>
-      </button>
+      </div>
     </article>
   );
 }
