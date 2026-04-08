@@ -8,7 +8,6 @@ import {
 } from "./legacyFeedNavigation";
 import { buildFeedEntityPath, buildFeedMediaViewerPath } from "../../app/routes/feedRouteHelpers";
 import { deriveFeedRouteContext } from "./feedRouteContext";
-import { buildPathWithQuery } from "./nextNavigationContract";
 import {
   buildLegacyDetailOriginFields,
   buildLegacySelectionPayload,
@@ -232,11 +231,13 @@ export function createFeedNavigationContract({
     }
 
     const feedEntity = asObject(entity || options.entity);
-    const routeContext = deriveFeedRouteContext(
-      normalizedEntityType,
-      feedEntity,
-      options.routeContext ?? null
-    );
+    const explicitRouteContext = options.routeContext ?? null;
+    const supportsScopedNavigation = activeSection === "Foros" || activeSection === "Perfil";
+    const routeContext =
+      explicitRouteContext ??
+      (supportsScopedNavigation || Boolean(feedEntity?.forumOnly)
+        ? deriveFeedRouteContext(normalizedEntityType, feedEntity, null)
+        : null);
     const detailPath = buildFeedEntityPath(normalizedEntityType, entityId, routeContext);
     const targetPath = mediaId
       ? buildFeedMediaViewerPath(detailPath, mediaId, options.mediaType ?? "photo")
@@ -249,11 +250,6 @@ export function createFeedNavigationContract({
       });
       return detailOrigin;
     }
-    const targetPathWithReturnContext = buildPathWithQuery(targetPath, {
-      returnTo: originPath,
-      nonMediaReturnTo: originPath,
-    });
-
     logFeedDebug("openFeedDetail:navigate", {
       targetPath: targetPathWithReturnContext,
       state: {
