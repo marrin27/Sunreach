@@ -22,6 +22,7 @@ export default function OpinionDetailPanel({
   onMediaSelect,
   activeMediaState,
   className = "",
+  disableRouteShell = true,
 }) {
   const { t } = useI18n();
   const safeOpinion = opinion ?? {};
@@ -311,6 +312,7 @@ export default function OpinionDetailPanel({
       variant={variant}
       onMediaSelect={onMediaSelect}
       activeMediaState={activeMediaState}
+      disableRouteShell={disableRouteShell}
       />
     </NewsProfileProvider>
   );
