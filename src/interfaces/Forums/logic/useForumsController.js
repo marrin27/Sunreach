@@ -181,9 +181,13 @@ export default function useForumsController({
 
   useEffect(() => {
     if (activeForumId && !activeForum) {
+      logForosDebug("active-forum-missing-reset", {
+        activeForumId,
+        routeIdentity,
+      });
       setActiveForumId(null);
     }
-  }, [activeForum, activeForumId]);
+  }, [activeForum, activeForumId, routeIdentity]);
 
   useEffect(() => {
     const handleForumContentPublished = () => {
@@ -360,7 +364,7 @@ export default function useForumsController({
       }
       setActiveTopicFilter(topicId);
       rememberForosState({ activeTopicFilter: topicId }, { markRemembered: true });
-      handleTabRouteChange("sugeridos", topicId);
+      handleTabRouteChange("suggested", topicId);
     },
     [activeTopicFilter, handleTabRouteChange, rememberForosState]
   );

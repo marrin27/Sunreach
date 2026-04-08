@@ -118,7 +118,7 @@ export default function useHomeInteractions({
       const newsId = news?.id ?? null;
       rememberHomeState();
       if (newsId) {
-        if (typeof openFeedDetail === "function") {
+        if (typeof openFeedDetail === "function" && news?.mediaId) {
           openFeedDetail({
             entityType: news?.type === "opinion" ? "opinion" : news?.type === "news" ? "news" : "news",
             entity: news,
@@ -196,7 +196,7 @@ export default function useHomeInteractions({
           newsId: news.id,
           scrollTop: latestScrollTopRef.current ?? 0,
         };
-        const openedOnRoute = typeof openFeedDetail === "function";
+        const openedOnRoute = typeof openFeedDetail === "function" && Boolean(options?.mediaId);
         if (openedOnRoute) {
           openFeedDetail({ entityType: "news", entity: news, options });
           return;
@@ -216,7 +216,7 @@ export default function useHomeInteractions({
           newsId: opinion.id,
           scrollTop: latestScrollTopRef.current ?? 0,
         };
-        const openedOnRoute = typeof openFeedDetail === "function";
+        const openedOnRoute = typeof openFeedDetail === "function" && Boolean(options?.mediaId);
         if (openedOnRoute) {
           openFeedDetail({ entityType: "opinion", entity: opinion, options });
           return;

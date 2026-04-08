@@ -5,6 +5,7 @@ import { ROUTE_PATHS } from "./routePaths";
 import { getNavigationPath } from "./navigationRegistry";
 import { buildRouteQueryString } from "../../shared/navigation/routeText";
 import { normalizeHomeFeedTab } from "../../shared/navigation/homeFeedTabs";
+import { normalizeForumsTab } from "../../shared/navigation/forumsTabs";
 
 export function getPathForSection(sectionLabel) {
   return getNavigationPath(sectionLabel);
@@ -65,8 +66,9 @@ export function buildExploreTabPath(tabId) {
 }
 
 export function buildForosTabPath(tabId, options = {}) {
-  const basePath = tabId ? ROUTE_PATHS.forumsTab(tabId) : ROUTE_PATHS.forums;
-  if (tabId !== "sugeridos") {
+  const normalizedTab = tabId ? normalizeForumsTab(tabId) : null;
+  const basePath = normalizedTab ? ROUTE_PATHS.forumsTab(normalizedTab) : ROUTE_PATHS.forums;
+  if (normalizedTab !== "suggested") {
     return basePath;
   }
   return buildSearchLikePath(basePath, "", {
