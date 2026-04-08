@@ -251,14 +251,14 @@ export function createFeedNavigationContract({
       return detailOrigin;
     }
     logFeedDebug("openFeedDetail:navigate", {
-      targetPath,
+      targetPath: targetPathWithReturnContext,
       state: {
         detailOrigin,
         feedEntity,
       },
     });
 
-    navigateToPath(targetPath, {
+    navigateToPath(targetPathWithReturnContext, {
       state: {
         detailOrigin,
         feedEntity,
