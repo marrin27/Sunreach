@@ -58,7 +58,7 @@ describe("feedNavigationContract cross-view regression", () => {
         })
       );
       expect(navigateToPath).toHaveBeenCalledWith(
-        expectedPath,
+        expect.stringContaining(expectedPath),
         expect.objectContaining({
           state: expect.objectContaining({
             detailOrigin: expect.objectContaining({ originViewKey: expectedOriginKey }),
@@ -79,7 +79,7 @@ describe("feedNavigationContract cross-view regression", () => {
     });
 
     expect(navigateToPath).toHaveBeenCalledWith(
-      "/news/news-1/photo/media-main",
+      expect.stringContaining("/news/news-1/photo/media-main"),
       expect.objectContaining({
         state: expect.objectContaining({
           detailOrigin: expect.objectContaining({
@@ -118,7 +118,7 @@ describe("feedNavigationContract cross-view regression", () => {
     });
 
     expect(navigateToPath).toHaveBeenCalledWith(
-      "/@tu_redaccion/news/news-33",
+      expect.stringContaining("/@tu_redaccion/news/news-33"),
       expect.objectContaining({ state: expect.any(Object) })
     );
   });
@@ -137,7 +137,7 @@ describe("feedNavigationContract cross-view regression", () => {
     });
 
     expect(navigateToPath).toHaveBeenCalledWith(
-      "/foro+alertas+urbanas/news/news-44",
+      expect.stringContaining("/foro+alertas+urbanas/news/news-44"),
       expect.objectContaining({ state: expect.any(Object) })
     );
   });

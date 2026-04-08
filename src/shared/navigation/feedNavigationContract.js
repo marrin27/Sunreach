@@ -8,6 +8,7 @@ import {
 } from "./legacyFeedNavigation";
 import { buildFeedEntityPath, buildFeedMediaViewerPath } from "../../app/routes/feedRouteHelpers";
 import { deriveFeedRouteContext } from "./feedRouteContext";
+import { buildPathWithQuery } from "./nextNavigationContract";
 import {
   buildLegacyDetailOriginFields,
   buildLegacySelectionPayload,
@@ -248,16 +249,20 @@ export function createFeedNavigationContract({
       });
       return detailOrigin;
     }
+    const targetPathWithReturnContext = buildPathWithQuery(targetPath, {
+      returnTo: originPath,
+      nonMediaReturnTo: originPath,
+    });
 
     logFeedDebug("openFeedDetail:navigate", {
-      targetPath,
+      targetPath: targetPathWithReturnContext,
       state: {
         detailOrigin,
         feedEntity,
       },
     });
 
-    navigateToPath(targetPath, {
+    navigateToPath(targetPathWithReturnContext, {
       state: {
         detailOrigin,
         feedEntity,
