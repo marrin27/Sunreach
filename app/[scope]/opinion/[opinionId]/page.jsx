@@ -5,11 +5,15 @@ import {
   isEntityInsideScope,
   resolveScopeContext,
 } from "@/app/next/scopedRouteUtils";
+import { resolveServerRouteProps } from "@/app/next/resolveServerRouteProps";
 import { resolveFeedEntity } from "@/shared/repositories/feedEntityRepository";
 import { resolveSafeReturnPath } from "@/shared/navigation/nextNavigationContract";
 
 export default async function ScopedOpinionDetailPage({ params, searchParams }) {
-  const resolvedParams = await params;
+  const { params: resolvedParams, searchParams: resolvedSearchParams } = await resolveServerRouteProps({
+    params,
+    searchParams,
+  });
   const scopeContext = resolveScopeContext(resolvedParams?.scope);
   const opinionId = resolvedParams?.opinionId;
   const entity = resolveFeedEntity("opinion", opinionId);
@@ -19,7 +23,7 @@ export default async function ScopedOpinionDetailPage({ params, searchParams }) 
   }
 
   const scopedFallbackPath = buildScopedDetailBackPath(scopeContext, "opinion", opinionId);
-  const fallbackBackPath = resolveSafeReturnPath(searchParams?.returnTo, scopedFallbackPath);
+  const fallbackBackPath = resolveSafeReturnPath(resolvedSearchParams?.returnTo, scopedFallbackPath);
 
   return <FeedEntityNextPage entityType="opinion" entity={entity} fallbackBackPath={fallbackBackPath} />;
 }
