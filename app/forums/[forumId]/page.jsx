@@ -6,6 +6,12 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { ForumsPageRouteStandalone } from "@/app/pages/ForumsPageRoute";
 import NextRouteHost from "@/app/next/NextRouteHost";
 
+function logForumRoutePageDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  // eslint-disable-next-line no-console
+  console.log(`[viewport-debug][forums-route-page] ${step}`, payload);
+}
+
 export default function ForumDetailRoutePage({ params }) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -15,8 +21,18 @@ export default function ForumDetailRoutePage({ params }) {
   const normalizedForumRouteId = resolvedForum?.routeId ?? null;
   const search = searchParams.toString();
   const isInvalidForumRoute = Boolean(forumId) && !resolvedForum;
+  logForumRoutePageDebug("resolve", {
+    forumId: forumId ?? null,
+    resolvedForumId: resolvedForum?.id ?? null,
+    resolvedForumRouteId: normalizedForumRouteId,
+    isInvalidForumRoute,
+  });
 
   if (isInvalidForumRoute) {
+    logForumRoutePageDebug("redirect-invalid-forum", {
+      forumId,
+      targetPath: "/forums",
+    });
     router.replace("/forums");
     return null;
   }

@@ -181,9 +181,13 @@ export default function useForumsController({
 
   useEffect(() => {
     if (activeForumId && !activeForum) {
+      logForosDebug("active-forum-missing-reset", {
+        activeForumId,
+        routeIdentity,
+      });
       setActiveForumId(null);
     }
-  }, [activeForum, activeForumId]);
+  }, [activeForum, activeForumId, routeIdentity]);
 
   useEffect(() => {
     const handleForumContentPublished = () => {

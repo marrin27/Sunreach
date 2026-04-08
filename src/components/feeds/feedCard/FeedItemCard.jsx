@@ -67,6 +67,12 @@ const ITEM_TYPE = {
   opinion: "opinion",
 };
 
+function logFeedCardDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  // eslint-disable-next-line no-console
+  console.log(`[viewport-debug][feed-card] ${step}`, payload);
+}
+
 export default function FeedItemCard({
   item,
   feedItem,
@@ -213,6 +219,11 @@ function BaseFeedItemCard({
     .join(" ");
 
   const handleClick = () => {
+    logFeedCardDebug("card-click", {
+      itemId: item?.id ?? null,
+      itemType,
+      isInteractive,
+    });
     if (isInteractive) {
       handlePrimarySelect(item);
     }
@@ -259,6 +270,14 @@ function BaseFeedItemCard({
 
     const selectedMediaItem = aggregatedViewerMediaItems[index] ?? normalizedMediaItems[index] ?? null;
     const canOpenMediaRoute = typeof openFeedDetail === "function";
+    logFeedCardDebug("media-click", {
+      itemId: item?.id ?? null,
+      itemType,
+      mediaId: selectedMediaItem?.id ?? null,
+      mediaType: selectedMediaItem?.type ?? null,
+      isInteractive,
+      canOpenMediaRoute,
+    });
     if (isInteractive && selectedMediaItem?.id && canOpenMediaRoute) {
       const mediaType = selectedMediaItem?.type === "video" ? "video" : "photo";
       handlePrimarySelect(item, { mediaId: selectedMediaItem.id, mediaType });
