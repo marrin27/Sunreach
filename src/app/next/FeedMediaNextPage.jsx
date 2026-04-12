@@ -1,11 +1,11 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { FeedMediaViewer } from "../../components/feeds/media/FeedMediaViewer";
 import { buildProfilePath } from "../routes/viewRouteHelpers";
 import NextRouteHost from "./NextRouteHost";
-import { appendReturnToQuery } from "../../shared/navigation/nextNavigationContract";
+import { navigateBackOrPush } from "./navigationBack";
 
 export default function FeedMediaNextPage({
   entity,
@@ -13,23 +13,20 @@ export default function FeedMediaNextPage({
   initialActiveIndex,
   returnPath,
 }) {
-  const pathname = usePathname() ?? "/";
-  const searchParams = useSearchParams();
   const router = useRouter();
   const [activeIndex, setActiveIndex] = useState(initialActiveIndex);
-  const currentPath = `${pathname}${searchParams.toString() ? `?${searchParams.toString()}` : ""}`;
 
   const handleClose = useCallback(() => {
-    router.push(returnPath);
+    navigateBackOrPush(router, returnPath ?? "/home");
   }, [returnPath, router]);
 
   const handleOpenProfile = useCallback(
     (profile) => {
       if (!profile?.handle) return;
       const profilePath = buildProfilePath(String(profile.handle).replace(/^@+/, ""));
-      router.push(appendReturnToQuery(profilePath, currentPath));
+      router.push(profilePath);
     },
-    [currentPath, router]
+    [router]
   );
 
   const activeMediaItem = useMemo(() => {

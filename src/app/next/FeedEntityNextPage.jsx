@@ -1,34 +1,26 @@
 "use client";
 
 import { useCallback } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { FeedDetailPanel, OpinionDetailPanel } from "../../components/feeds";
 import { buildProfilePath } from "../routes/viewRouteHelpers";
 import NextRouteHost from "./NextRouteHost";
-import { appendReturnToQuery } from "../../shared/navigation/nextNavigationContract";
+import { navigateBackOrPush } from "./navigationBack";
 
 export default function FeedEntityNextPage({ entityType, entity, fallbackBackPath = null }) {
-  const pathname = usePathname() ?? "/";
-  const searchParams = useSearchParams();
   const router = useRouter();
-  const currentPath = `${pathname}${searchParams.toString() ? `?${searchParams.toString()}` : ""}`;
 
   const handleBack = useCallback(() => {
-    if (fallbackBackPath) {
-      router.push(fallbackBackPath);
-      return;
-    }
-
-    router.back();
+    navigateBackOrPush(router, fallbackBackPath ?? "/home");
   }, [fallbackBackPath, router]);
 
   const handleOpenProfile = useCallback(
     (profile) => {
       if (!profile?.handle) return;
       const profilePath = buildProfilePath(String(profile.handle).replace(/^@+/, ""));
-      router.push(appendReturnToQuery(profilePath, currentPath));
+      router.push(profilePath);
     },
-    [currentPath, router]
+    [router]
   );
 
   return (
