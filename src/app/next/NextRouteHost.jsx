@@ -24,6 +24,18 @@ function normalizeSectionPath(section) {
   return getPathForSection(normalized);
 }
 
+function resolveProfileFromOpenArgs(profileOrEvent, maybeProfile) {
+  const hasEventShape =
+    profileOrEvent && typeof profileOrEvent === "object" && typeof profileOrEvent.stopPropagation === "function";
+
+  if (hasEventShape) {
+    profileOrEvent.stopPropagation();
+    return maybeProfile ?? null;
+  }
+
+  return profileOrEvent ?? maybeProfile ?? null;
+}
+
 export default function NextRouteHost({ children }) {
   const pathname = usePathname() ?? "/";
   const searchParams = useSearchParams();
@@ -58,7 +70,12 @@ export default function NextRouteHost({ children }) {
         router.push("/login");
       },
       onRequestAddNews: () => {},
-      onOpenProfile: () => {},
+      onOpenProfile: (profileOrEvent, maybeProfile) => {
+        const resolvedProfile = resolveProfileFromOpenArgs(profileOrEvent, maybeProfile);
+        const profileHandle = resolvedProfile?.handle ?? resolvedProfile?.createdBy?.handle ?? null;
+        if (!profileHandle) return;
+        router.push(buildProfilePath(profileHandle));
+      },
       onCloseProfile: () => {
         const returnPath = resolveSafeReturnPath(returnToParam, "");
         if (returnPath) {
