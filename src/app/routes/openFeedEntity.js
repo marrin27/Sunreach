@@ -3,7 +3,7 @@
  */
 import { buildFeedEntityPath, buildFeedMediaViewerPath } from "./feedRouteHelpers";
 import { buildPathWithQuery } from "../../shared/navigation/nextNavigationContract";
-import { deriveFeedRouteContext } from "../../shared/navigation/feedRouteContext";
+import { resolveFeedRouteContext } from "../../shared/navigation/feedRouteContext";
 
 function logOpenFeedEntityDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
@@ -25,7 +25,11 @@ export default function openFeedEntity({
   mediaId = null,
   mediaType = "photo",
 }) {
-  const resolvedRouteContext = deriveFeedRouteContext(type, entity, routeContext);
+  const resolvedRouteContext = resolveFeedRouteContext({
+    entityType: type,
+    entity,
+    routeContext,
+  });
   const basePath = buildFeedEntityPath(type, id, resolvedRouteContext);
   if (!basePath) return;
 
