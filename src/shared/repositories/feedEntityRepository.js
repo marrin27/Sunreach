@@ -68,15 +68,11 @@ export function resolveFeedEntity(type, id) {
   if (!type || !id) return null;
 
   if (type === "news") {
-    return findNewsById(id);
+    return findNewsById(id) ?? findForumNewsGroupById(id);
   }
 
   if (type === "opinion") {
     return getOpinionById(id) ?? findForumOpinionGroupById(id);
-  }
-
-  if (type === "news") {
-    return findNewsById(id) ?? findForumNewsGroupById(id);
   }
 
   return null;

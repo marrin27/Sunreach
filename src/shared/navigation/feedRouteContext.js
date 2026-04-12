@@ -1,5 +1,13 @@
 function resolveEntityForum(entity = {}) {
-  return entity?.forum?.routeId ?? entity?.forumName ?? entity?.forumTitle ?? entity?.forum?.title ?? null;
+  return (
+    entity?.forum?.routeId ??
+    entity?.forumId ??
+    entity?.forum?.id ??
+    entity?.forumName ??
+    entity?.forumTitle ??
+    entity?.forum?.title ??
+    null
+  );
 }
 
 function resolveEntityHandle(entity = {}) {
@@ -42,4 +50,16 @@ export function deriveFeedRouteContext(entityType, entity = null, routeContext =
   }
 
   return null;
+}
+
+export function resolveFeedRouteContext({
+  entityType,
+  entity = null,
+  routeContext = null,
+} = {}) {
+  if (routeContext) {
+    return routeContext;
+  }
+
+  return deriveFeedRouteContext(entityType, entity, null);
 }
