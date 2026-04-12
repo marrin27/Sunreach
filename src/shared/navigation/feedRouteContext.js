@@ -43,3 +43,15 @@ export function deriveFeedRouteContext(entityType, entity = null, routeContext =
 
   return null;
 }
+
+export function resolveFeedRouteContext({
+  entityType,
+  entity = null,
+  routeContext = null,
+} = {}) {
+  if (routeContext) {
+    return routeContext;
+  }
+
+  return deriveFeedRouteContext(entityType, entity, null);
+}
