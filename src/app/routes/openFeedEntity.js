@@ -2,7 +2,6 @@
  * @file Helper de navegación de aplicación: openFeedEntity.
  */
 import { buildFeedEntityPath, buildFeedMediaViewerPath } from "./feedRouteHelpers";
-import { buildPathWithQuery } from "../../shared/navigation/nextNavigationContract";
 import { resolveFeedRouteContext } from "../../shared/navigation/feedRouteContext";
 
 function logOpenFeedEntityDebug(step, payload) {
@@ -47,21 +46,16 @@ export default function openFeedEntity({
     feedEntity: entity ?? null,
   };
 
-  const targetPathWithQuery = buildPathWithQuery(targetPath, {
-    returnTo: currentPath,
-    nonMediaReturnTo: nonMediaReturnTo ?? currentPath,
-  });
-
   logOpenFeedEntityDebug("navigate", {
     type,
     id,
     routeContext,
     resolvedRouteContext,
-    targetPath: targetPathWithQuery,
+    targetPath,
     nextState,
   });
 
-  navigate(targetPathWithQuery, {
+  navigate(targetPath, {
     state: nextState,
   });
 }

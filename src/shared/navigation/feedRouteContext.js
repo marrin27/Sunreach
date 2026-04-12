@@ -1,5 +1,13 @@
 function resolveEntityForum(entity = {}) {
-  return entity?.forum?.routeId ?? entity?.forumName ?? entity?.forumTitle ?? entity?.forum?.title ?? null;
+  return (
+    entity?.forum?.routeId ??
+    entity?.forumId ??
+    entity?.forum?.id ??
+    entity?.forumName ??
+    entity?.forumTitle ??
+    entity?.forum?.title ??
+    null
+  );
 }
 
 function resolveEntityHandle(entity = {}) {
