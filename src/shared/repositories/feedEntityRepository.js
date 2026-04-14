@@ -4,11 +4,22 @@ import { getOpinionById } from "./opinion/selectors";
 import { getListsOverview } from "./listRepository";
 import { getNotificationNews } from "./notificationRepository";
 import { getForoNewsItems, getForoOpinionItems, getForosForTab } from "./forum";
+import { getAllProfiles } from "./profile/selectors";
+
+function getProfileTimelineNews() {
+  return getAllProfiles().flatMap((profile) =>
+    Array.isArray(profile?.timeline) ? profile.timeline : []
+  );
+}
 
 function findNewsById(newsId) {
   if (!newsId) return null;
 
-  const newsCollection = [...buildMockNews(), ...getNotificationNews()];
+  const newsCollection = [
+    ...buildMockNews(),
+    ...getNotificationNews(),
+    ...getProfileTimelineNews(),
+  ];
 
   for (const news of newsCollection) {
     if (String(news.id) === String(newsId)) return news;
