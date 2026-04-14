@@ -17,6 +17,8 @@ function normalizeForumScopeSegment(value) {
 
 function normalizeEntityForumScope(entity = {}) {
   return (
+    normalizeForumScopeSegment(entity?.forumId) ??
+    normalizeForumScopeSegment(entity?.forum?.id) ??
     normalizeForumScopeSegment(entity?.forumName) ??
     normalizeForumScopeSegment(entity?.forumTitle) ??
     normalizeForumScopeSegment(entity?.forum?.title) ??
