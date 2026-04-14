@@ -32,11 +32,6 @@ import {
   buildForumsSearchPath,
 } from "../../../app/routes/viewRouteHelpers";
 
-function logForosDebug(step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  console.log("[viewport-debug][foros] " + step, payload);
-}
-
 export default function useForumsController({
   onRememberState,
   initialScrollTop = 0,
@@ -120,7 +115,7 @@ export default function useForumsController({
     setActiveForumId,
     resolvedInitialActiveTopicFilter,
     setActiveTopicFilter,
-    onHydrationDebug: logForosDebug,
+    onHydrationDebug: null,
   });
 
 
@@ -268,11 +263,6 @@ export default function useForumsController({
   const handleForumRouteChange = useCallback((forumId) => {
     const targetForum = forumId ? getForoById(forumId) ?? activeForum ?? null : null;
     const targetPath = targetForum ? buildForumPath(targetForum.routeId ?? targetForum.id) : "/forums";
-    logForosDebug("handleForumRouteChange:navigate", {
-      forumId,
-      targetPath,
-      routeForumId: targetForum?.routeId ?? null,
-    });
     navigate(targetPath);
   }, [activeForum, navigate]);
 
@@ -280,10 +270,6 @@ export default function useForumsController({
     (tabId, topicId = null) => {
       const targetPath = buildForosTabPath(tabId, {
         topicId: tabId === "suggested" ? topicId ?? activeTopicFilter : null,
-      });
-      logForosDebug("handleTabRouteChange:navigate", {
-        tabId,
-        targetPath,
       });
       if (targetPath) {
         navigate(targetPath);
@@ -312,12 +298,6 @@ export default function useForumsController({
         source: "foros",
       },
     });
-
-    logForosDebug("search:submit", {
-      query,
-      targetPath,
-    });
-
     navigate(targetPath);
   }, [navigate]);
 
