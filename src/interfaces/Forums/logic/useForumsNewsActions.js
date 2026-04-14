@@ -1,11 +1,6 @@
 import { getForoById } from "../../../shared/repositories/forum";
 import { useCallback, useEffect } from "react";
 
-function logForosFeedDebug(step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  console.log("[viewport-debug][forum-detail-feed] " + step, payload);
-}
-
 export default function useForumsNewsActions({
   activeForum,
   activeTab,
@@ -38,7 +33,6 @@ export default function useForumsNewsActions({
         return;
       }
       const routeContext = buildForumRouteContext(opinion);
-      logForosFeedDebug("select-opinion", { opinionId: opinion.id, routeContext, forumId: activeForum?.id ?? null, options });
       openFeedDetail?.({ entityType: "opinion", entity: opinion, options: { ...options, routeContext } });
       openOpinionDetail(opinion.id);
       setSelectedNewsId(null);
@@ -54,7 +48,6 @@ export default function useForumsNewsActions({
           if (!opinion?.id) return;
           if (options?.mediaId) {
             const routeContext = buildForumRouteContext(opinion);
-            logForosFeedDebug("select-opinion-media", { opinionId: opinion.id, routeContext, options });
             openFeedDetail?.({ entityType: "opinion", entity: opinion, options: { ...options, routeContext } });
             openOpinionDetail(opinion.id);
             setSelectedNewsId(null);
@@ -144,13 +137,6 @@ export default function useForumsNewsActions({
       }
 
       const routeContext = buildForumRouteContext(previewNews);
-      logForosFeedDebug("news:select", {
-        newsItemId: newsItem.id ?? null,
-        newsId: previewNews.id,
-        activeForumId: activeForum?.id ?? null,
-        routeContext,
-        options,
-      });
 
       openFeedDetail?.({
         entityType: "news",
@@ -168,9 +154,6 @@ export default function useForumsNewsActions({
   );
 
   const handleCloseNewsDetail = useCallback(() => {
-    logForosFeedDebug("news-group:close", {
-      activeForumId: activeForum?.id ?? null,
-    });
     setSelectedNewsId(null);
     rememberForosState({ selectedNewsId: null });
   }, [activeForum?.id, rememberForosState, setSelectedNewsId]);

@@ -4,6 +4,7 @@ import { getOpinionById } from "./opinion/selectors";
 import { getListsOverview } from "./listRepository";
 import { getNotificationNews } from "./notificationRepository";
 import { getForoNewsItems, getForoOpinionItems, getForosForTab } from "./forum";
+import { logFeedScopeDebug } from "../utils/debug/feedScopeDebug";
 
 function findNewsById(newsId) {
   if (!newsId) return null;
@@ -68,16 +69,33 @@ export function resolveFeedEntity(type, id) {
   if (!type || !id) return null;
 
   if (type === "news") {
-    return findNewsById(id);
+    const directNews = findNewsById(id);
+    logFeedScopeDebug("feedEntityRepository:resolve-news-direct", {
+      id,
+      found: Boolean(directNews),
+      source: directNews ? "news|notifications|lists" : "none",
+    });
+    return directNews;
   }
 
   if (type === "opinion") {
-    return getOpinionById(id) ?? findForumOpinionGroupById(id);
+    const opinion = getOpinionById(id) ?? findForumOpinionGroupById(id);
+    logFeedScopeDebug("feedEntityRepository:resolve-opinion", {
+      id,
+      found: Boolean(opinion),
+    });
+    return opinion;
   }
 
   if (type === "news") {
-    return findNewsById(id) ?? findForumNewsGroupById(id);
+    const news = findNewsById(id) ?? findForumNewsGroupById(id);
+    logFeedScopeDebug("feedEntityRepository:resolve-news-with-forum-fallback", {
+      id,
+      found: Boolean(news),
+    });
+    return news;
   }
 
+  logFeedScopeDebug("feedEntityRepository:resolve-unsupported-type", { type, id });
   return null;
 }
