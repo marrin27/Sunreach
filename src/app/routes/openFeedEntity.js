@@ -2,7 +2,11 @@
  * @file Helper de navegación de aplicación: openFeedEntity.
  */
 import { buildFeedEntityPath, buildFeedMediaViewerPath } from "./feedRouteHelpers";
-import { logFeedScopeDebug } from "../../shared/utils/debug/feedScopeDebug";
+
+function logOpenFeedEntityDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log("[viewport-debug][open-feed-entity] " + step, payload);
+}
 
 function isMediaRoute(pathname = "", search = "") {
   return pathname.includes("/video/") || pathname.includes("/photo/") || search.includes("media=");
@@ -91,7 +95,7 @@ export default function openFeedEntity({
     feedEntity: entity ?? null,
   };
 
-  logFeedScopeDebug("openFeedEntity:navigate", {
+  logOpenFeedEntityDebug("navigate", {
     type,
     id,
     routeContext,
