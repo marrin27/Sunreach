@@ -1,14 +1,13 @@
 /**
  * @file Ruta de aplicación para FeedEntity.
  */
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { FeedDetailPanel, OpinionDetailPanel } from "../../components/feeds";
 import { buildProfilePath } from "../routes/viewRouteHelpers";
 import DynamicScopedPageRoute from "../state/createDynamicScopedPageRoute";
 import NotFoundPage from "../../interfaces/NotFound";
 import { resolveFeedEntity } from "../../shared/repositories/feedEntityRepository";
-import { logFeedScopeDebug } from "../../shared/utils/debug/feedScopeDebug";
 
 export default function FeedEntityRoute({ entityType }) {
   const navigate = useNavigate();
@@ -30,16 +29,6 @@ export default function FeedEntityRoute({ entityType }) {
     entityType,
     routeEntity,
   ]);
-
-  useEffect(() => {
-    logFeedScopeDebug("FeedEntityRoute:resolve", {
-      entityType,
-      entityId,
-      hasRouteEntity: Boolean(routeEntity),
-      resolvedFromRepository: !routeEntity,
-      resolvedEntityId: entity?.id ?? null,
-    });
-  }, [entity?.id, entityId, entityType, routeEntity]);
 
   const handleBack = useCallback(() => {
     const rememberedPath =
@@ -66,12 +55,6 @@ export default function FeedEntityRoute({ entityType }) {
   );
 
   if (!entity || !entityId) {
-    logFeedScopeDebug("FeedEntityRoute:not-found", {
-      entityType,
-      entityId,
-      hasRouteEntity: Boolean(routeEntity),
-      locationPath: `${location.pathname}${location.search ?? ""}`,
-    });
     return <NotFoundPage />;
   }
 

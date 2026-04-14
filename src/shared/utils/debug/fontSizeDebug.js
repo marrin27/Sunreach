@@ -1,3 +1,5 @@
+const FONT_SIZE_DEBUG_PREFIX = "[font-size-debug]";
+
 function shouldLogFontSizeDebug() {
   return typeof window !== "undefined";
 }
@@ -24,6 +26,5 @@ export function readFontSizeDomSnapshot() {
 
 export function logFontSizeDebug(step, payload = {}) {
   if (!shouldLogFontSizeDebug()) return;
-  void step;
-  void payload;
+  console.log(`${FONT_SIZE_DEBUG_PREFIX} ${step}`, payload);
 }

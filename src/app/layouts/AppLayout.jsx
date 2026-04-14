@@ -15,6 +15,11 @@ import useNavigateTo from "../routes/useNavigateTo";
 import { buildSearchResultsPath } from "../routes/viewRouteHelpers";
 import { resolveNavigationSectionLabelFromPath } from "../routes/navigationRegistry";
 
+function logAppLayoutFeedDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log("[viewport-debug][app-layout] " + step, payload);
+}
+
 function isMediaPath(path = "") {
   return path.includes("/video/") || path.includes("/photo/");
 }
@@ -144,7 +149,14 @@ export default function AppLayout() {
     <AppShellProvider value={appShellValue}>
       <FeedInteractionProvider
         openFeedDetail={(payload = {}) => {
-          const { entityType, entityId } = resolveEntity(payload);
+          const { entityType, entityId, entity } = resolveEntity(payload);
+
+          logAppLayoutFeedDebug("openFeedDetail:input", {
+            payload,
+            entityType,
+            entityId,
+            hasEntity: Boolean(entity),
+          });
 
           if (!entityType || !entityId) return;
           openEntity({
