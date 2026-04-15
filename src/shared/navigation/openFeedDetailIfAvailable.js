@@ -12,11 +12,11 @@ export default function openFeedDetailIfAvailable({
     return false;
   }
 
-  openFeedDetail({
+  const openResult = openFeedDetail({
     entityType,
     entity,
     options,
   });
 
-  return true;
+  return Boolean(openResult);
 }

@@ -13,6 +13,7 @@ import {
   buildLegacySelectionPayload,
   readLegacySelection,
 } from "./feedNavigationLegacyCompat";
+import { resolveFeedEntity } from "../repositories/feedEntityRepository";
 
 function logFeedDebug() {}
 
@@ -230,7 +231,19 @@ export function createFeedNavigationContract({
       });
     }
 
-    const feedEntity = asObject(entity || options.entity);
+    const requestedFeedEntity = asObject(entity || options.entity);
+    const canonicalFeedEntity =
+      resolveFeedEntity(normalizedEntityType, entityId) ?? requestedFeedEntity;
+    const feedEntity = asObject(canonicalFeedEntity);
+
+    if (!feedEntity?.id) {
+      logFeedDebug("openFeedDetail:missing-canonical-entity", {
+        targetType: normalizedEntityType,
+        entityId,
+      });
+      return null;
+    }
+
     const routeContext = resolveFeedRouteContext({
       entityType: normalizedEntityType,
       entity: feedEntity,
@@ -246,7 +259,7 @@ export function createFeedNavigationContract({
         entityId,
         mediaId,
       });
-      return detailOrigin;
+      return null;
     }
     logFeedDebug("openFeedDetail:navigate", {
       targetPath,

@@ -214,14 +214,47 @@ export function useFeedDetailController({
     if (isCompact) return;
     const node = containerRef.current;
     if (!node) return;
+
     const updateHeaderBounds = () => {
       const rect = node.getBoundingClientRect();
       node.style.setProperty("--news-detail-header-left", `${rect.left}px`);
       node.style.setProperty("--news-detail-header-width", `${rect.width}px`);
     };
+
+    let rafId = null;
+    const scheduleUpdateHeaderBounds = () => {
+      if (rafId != null) {
+        cancelAnimationFrame(rafId);
+      }
+      rafId = requestAnimationFrame(() => {
+        updateHeaderBounds();
+      });
+    };
+
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => {
+            scheduleUpdateHeaderBounds();
+          })
+        : null;
+
+    resizeObserver?.observe(node);
+    if (node.parentElement) {
+      resizeObserver?.observe(node.parentElement);
+    }
+
     updateHeaderBounds();
-    window.addEventListener("resize", updateHeaderBounds);
-    return () => window.removeEventListener("resize", updateHeaderBounds);
+    scheduleUpdateHeaderBounds();
+
+    window.addEventListener("resize", scheduleUpdateHeaderBounds);
+
+    return () => {
+      window.removeEventListener("resize", scheduleUpdateHeaderBounds);
+      resizeObserver?.disconnect();
+      if (rafId != null) {
+        cancelAnimationFrame(rafId);
+      }
+    };
   }, [isCompact]);
 
   useEffect(() => {
