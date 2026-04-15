@@ -1,5 +1,4 @@
-import { formatRelativeTime } from "./date";
-import { exploreVoiceProfiles } from "../repositories/exploreRepository";
+import { getCanonicalNewsEntities } from "../repositories/feedEntityRepository";
 
 // Duraciones ficticias reutilizables para mostrar etiquetas del tipo "Hace …".
 const DEFAULT_SINCE_LABELS_KEYS = [
@@ -93,80 +92,40 @@ export function findTrendById(timelines, trendId) {
  * Construye publicaciones ficticias que reutilizan los perfiles de voz de la
  * tendencia para poblar la conversación con comentarios y respuestas.
  */
-export function buildTrendNews(trend, { now = Date.now() } = {}) {
+function hashTrendSeed(value = "") {
+  const normalized = String(value ?? "");
+  let hash = 0;
+  for (let index = 0; index < normalized.length; index += 1) {
+    hash = (hash * 31 + normalized.charCodeAt(index)) % 2147483647;
+  }
+  return Math.abs(hash);
+}
+
+export function buildTrendNews(trend) {
   if (!trend) {
     return [];
   }
 
-  const voiceProfiles = Array.isArray(trend.voiceProfiles) && trend.voiceProfiles.length
-    ? trend.voiceProfiles
-    : (trend.voices ?? []).map((id) => exploreVoiceProfiles[id]).filter(Boolean);
+  const canonicalNews = getCanonicalNewsEntities();
+  if (!canonicalNews.length) {
+    return [];
+  }
 
-  const participants = voiceProfiles.length ? voiceProfiles : Object.values(exploreVoiceProfiles);
+  const selectionSize = 3;
+  const seed = hashTrendSeed(trend?.id ?? trend?.topic ?? "trend");
 
-  const buildHandle = (name) =>
-    `@${name
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-zA-Z0-9 ]/g, "")
-      .trim()
-      .toLowerCase()
-      .replace(/\s+/g, "") || "voz"}`;
+  return Array.from({ length: Math.min(selectionSize, canonicalNews.length) }, (_, position) => {
+    const index = (seed + position) % canonicalNews.length;
+    const baseNews = canonicalNews[index];
 
-  // Uniformamos el texto que se mostrará en las publicaciones simuladas para
-  // evitar mensajes genéricos si faltara algún dato en la tendencia origen.
-  const topicLabel = (trend.topic ?? "esta cobertura").toLowerCase();
-  const description = trend.description ?? trend.topic ?? "";
-
-  return participants.slice(0, 3).map((profile, index) => {
-    const postedAtDate = new Date(now - (index * 45 + 20) * 60 * 1000);
-    const postedAt = postedAtDate.toISOString();
-    const commentAuthor = participants[(index + 1) % participants.length];
-    const replyAuthor = participants[(index + 2) % participants.length];
+    if (!baseNews) {
+      return null;
+    }
 
     return {
-      id: `${trend.id}-news-${index + 1}`,
-      displayName: profile.name,
-      handle: buildHandle(profile.name),
-      initials: getInitials(profile.name),
-      tone: profile.role,
-      postedAt,
-      time: formatRelativeTime(postedAt, { now }),
-      // Cada entrada simula una publicación periodística que cita el foco de la
-      // tendencia con lenguaje informativo y sin llamadas a la participación.
-      text: `${profile.role} informa: ${description}`,
-      media: index === 0 ? trend.media ?? null : null,
-      stats: {
-        replies: 6 + index * 3,
-        retweets: 18 + index * 5,
-        likes: 140 + index * 30,
-        dislikes: index,
-        views: 2800 + index * 500,
-      },
-      comments: [
-        {
-          id: `${trend.id}-news-${index + 1}-comment-1`,
-          displayName: commentAuthor.name,
-          handle: buildHandle(commentAuthor.name),
-          initials: getInitials(commentAuthor.name),
-          postedAt: new Date(postedAtDate.getTime() + 12 * 60 * 1000).toISOString(),
-          text: `Contrastamos el expediente oficial y citamos a las fuentes implicadas para sostener la cobertura sobre ${topicLabel}.`,
-          likes: 12 + index * 2,
-          dislikes: 0,
-          replies: [
-            {
-              id: `${trend.id}-news-${index + 1}-reply-1`,
-              displayName: replyAuthor.name,
-              handle: buildHandle(replyAuthor.name),
-              initials: getInitials(replyAuthor.name),
-              postedAt: new Date(postedAtDate.getTime() + 22 * 60 * 1000).toISOString(),
-              text: `Sumamos los documentos enviados a la redacción y verificamos los datos clave para ${topicLabel}.`,
-              likes: 5 + index * 2,
-              dislikes: 0,
-            },
-          ],
-        },
-      ],
+      ...baseNews,
+      media: position === 0 ? trend.media ?? baseNews.media ?? null : baseNews.media ?? null,
+      mediaAlt: position === 0 ? trend.mediaAlt ?? baseNews.mediaAlt ?? null : baseNews.mediaAlt ?? null,
     };
-  });
+  }).filter(Boolean);
 }

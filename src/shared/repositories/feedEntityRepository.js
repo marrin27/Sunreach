@@ -12,14 +12,18 @@ function getProfileTimelineNews() {
   );
 }
 
-function findNewsById(newsId) {
-  if (!newsId) return null;
-
-  const newsCollection = [
+export function getCanonicalNewsEntities() {
+  return [
     ...buildMockNews(),
     ...getNotificationNews(),
     ...getProfileTimelineNews(),
   ];
+}
+
+function findNewsById(newsId) {
+  if (!newsId) return null;
+
+  const newsCollection = getCanonicalNewsEntities();
 
   for (const news of newsCollection) {
     if (String(news.id) === String(newsId)) return news;
