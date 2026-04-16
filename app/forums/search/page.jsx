@@ -1,24 +1,20 @@
 "use client";
 
-import { Suspense } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
 import { SearchPageRouteStandalone } from "@/app/pages/SearchPageRoute";
-import NextRouteHost from "@/app/next/NextRouteHost";
+import RoutePageShell from "@/app/next/RoutePageShell";
 
-function ForumsSearchRoutePageContent() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const search = searchParams.toString();
-
+export default function ForumsSearchRoutePage() {
   return (
-    <NextRouteHost>
-      <SearchPageRouteStandalone
-        scope="forums"
-        pathname="/forums/search"
-        search={search ? `?${search}` : ""}
-        onNavigatePath={(targetPath) => router.push(targetPath)}
-      />
-    </NextRouteHost>
+    <RoutePageShell>
+      {({ searchWithPrefix, push }) => (
+        <SearchPageRouteStandalone
+          scope="forums"
+          pathname="/forums/search"
+          search={searchWithPrefix}
+          onNavigatePath={push}
+        />
+      )}
+    </RoutePageShell>
   );
 }
 

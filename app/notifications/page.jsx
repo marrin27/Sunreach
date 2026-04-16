@@ -1,18 +1,15 @@
 "use client";
 
-import { Suspense } from "react";
-import { useSearchParams } from "next/navigation";
 import { NotificationsPageRouteStandalone } from "@/app/pages/NotificationsPageRoute";
-import NextRouteHost from "@/app/next/NextRouteHost";
+import RoutePageShell from "@/app/next/RoutePageShell";
 
-function NotificationsRoutePageContent() {
-  const searchParams = useSearchParams();
-  const tab = searchParams.get("tab") ?? undefined;
-
+export default function NotificationsRoutePage() {
   return (
-    <NextRouteHost>
-      <NotificationsPageRouteStandalone pathname="/notifications" tab={tab} />
-    </NextRouteHost>
+    <RoutePageShell>
+      {({ searchParams }) => (
+        <NotificationsPageRouteStandalone pathname="/notifications" tab={searchParams.get("tab") ?? undefined} />
+      )}
+    </RoutePageShell>
   );
 }
 

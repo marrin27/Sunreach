@@ -2,9 +2,9 @@
 
 import { Suspense, use, useEffect } from "react";
 import { getForoByRouteOrId } from "@/shared/repositories/forum";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { ForumsPageRouteStandalone } from "@/app/pages/ForumsPageRoute";
-import NextRouteHost from "@/app/next/NextRouteHost";
+import RoutePageShell from "@/app/next/RoutePageShell";
 
 function logForumTabRoutePageDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
@@ -14,13 +14,11 @@ function logForumTabRoutePageDebug(step, payload) {
 
 function ForumDetailTabRoutePageContent({ params }) {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const resolvedParams = use(params);
   const forumId = resolvedParams?.forumId;
   const resolvedForum = forumId ? getForoByRouteOrId(forumId) : null;
   const normalizedForumRouteId = resolvedForum?.routeId ?? null;
   const tab = resolvedParams?.tab;
-  const search = searchParams.toString();
   const isInvalidForumRoute = Boolean(forumId) && !resolvedForum;
   logForumTabRoutePageDebug("resolve", {
     forumId: forumId ?? null,
@@ -43,15 +41,17 @@ function ForumDetailTabRoutePageContent({ params }) {
   if (isInvalidForumRoute) return null;
 
   return (
-    <NextRouteHost>
-      <ForumsPageRouteStandalone
-        pathname={normalizedForumRouteId && tab ? `/forums/${normalizedForumRouteId}/tabs/${tab}` : "/forums"}
-        search={search ? `?${search}` : ""}
-        forumId={normalizedForumRouteId}
-        forumTab={tab}
-        onNavigatePath={(targetPath) => router.push(targetPath)}
-      />
-    </NextRouteHost>
+    <RoutePageShell>
+      {({ searchWithPrefix, push }) => (
+        <ForumsPageRouteStandalone
+          pathname={normalizedForumRouteId && tab ? `/forums/${normalizedForumRouteId}/tabs/${tab}` : "/forums"}
+          search={searchWithPrefix}
+          forumId={normalizedForumRouteId}
+          forumTab={tab}
+          onNavigatePath={push}
+        />
+      )}
+    </RoutePageShell>
   );
 }
 

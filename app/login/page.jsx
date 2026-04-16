@@ -1,25 +1,24 @@
 "use client";
 
-import { Suspense, useEffect } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { LoginPageRouteStandalone } from "@/app/pages/LoginPageRoute";
 import { useUiStore } from "@/app/state/uiStore";
 import { resolveAuthFromPath } from "@/shared/navigation/authNavigationContract";
+import RoutePageShell from "@/app/next/RoutePageShell";
 
-function LoginRouteContent() {
+function LoginRouteContent({ searchWithPrefix, replace }) {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const { isAuthenticated } = useUiStore();
-  const search = searchParams.toString();
 
   useEffect(() => {
     if (!isAuthenticated) return;
     const targetPath = resolveAuthFromPath({
-      search: search ? `?${search}` : "",
+      search: searchWithPrefix,
       fallbackPath: "/home",
     });
     router.replace(targetPath);
-  }, [isAuthenticated, router, search]);
+  }, [isAuthenticated, router, searchWithPrefix]);
 
   if (isAuthenticated) {
     return null;
@@ -27,16 +26,18 @@ function LoginRouteContent() {
 
   return (
     <LoginPageRouteStandalone
-      search={search ? `?${search}` : ""}
-      onNavigatePath={(targetPath) => router.replace(targetPath)}
+      search={searchWithPrefix}
+      onNavigatePath={replace}
     />
   );
 }
 
 export default function LoginRoutePage() {
   return (
-    <Suspense fallback={null}>
-      <LoginRouteContent />
-    </Suspense>
+    <RoutePageShell withRouteHost={false}>
+      {({ searchWithPrefix, replace }) => (
+        <LoginRouteContent searchWithPrefix={searchWithPrefix} replace={replace} />
+      )}
+    </RoutePageShell>
   );
 }
