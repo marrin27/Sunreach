@@ -16,11 +16,3 @@ export default function ExploreRoutePage() {
     </RoutePageShell>
   );
 }
-
-export default function ExploreRoutePage() {
-  return (
-    <Suspense fallback={null}>
-      <ExploreRoutePageContent />
-    </Suspense>
-  );
-}

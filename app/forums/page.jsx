@@ -12,11 +12,3 @@ export default function ForumsRoutePage() {
     </RoutePageShell>
   );
 }
-
-export default function ForumsRoutePage() {
-  return (
-    <Suspense fallback={null}>
-      <ForumsRoutePageContent />
-    </Suspense>
-  );
-}

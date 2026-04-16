@@ -54,11 +54,3 @@ function ForumDetailTabRoutePageContent({ params }) {
     </RoutePageShell>
   );
 }
-
-export default function ForumDetailTabRoutePage({ params }) {
-  return (
-    <Suspense fallback={null}>
-      <ForumDetailTabRoutePageContent params={params} />
-    </Suspense>
-  );
-}

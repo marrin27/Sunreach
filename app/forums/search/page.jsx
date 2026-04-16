@@ -17,11 +17,3 @@ export default function ForumsSearchRoutePage() {
     </RoutePageShell>
   );
 }
-
-export default function ForumsSearchRoutePage() {
-  return (
-    <Suspense fallback={null}>
-      <ForumsSearchRoutePageContent />
-    </Suspense>
-  );
-}

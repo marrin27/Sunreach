@@ -21,11 +21,3 @@ export default function ForumsTabRoutePage({ params }) {
     </RoutePageShell>
   );
 }
-
-export default function ForumsTabRoutePage({ params }) {
-  return (
-    <Suspense fallback={null}>
-      <ForumsTabRoutePageContent params={params} />
-    </Suspense>
-  );
-}
