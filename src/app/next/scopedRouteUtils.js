@@ -1,18 +1,16 @@
-import { buildRouteTextToken } from "../../shared/navigation/routeText";
 import { buildProfilePath } from "../routes/viewRouteHelpers";
 import { getForoByRouteId } from "../../shared/repositories/forum";
 import { normalizeProfileHandle } from "../../shared/repositories/profile/normalizers";
 import { hasProfileHandle } from "../../shared/repositories/profile/selectors";
 import { buildFeedEntityPath } from "../routes/feedRouteHelpers";
+import {
+  normalizeReservedScopeSegment,
+  resolveReservedScopePath,
+  resolveReservedScopeTabPath,
+} from "../routes/reservedRouteScopes";
 
 function normalizeForumScopeSegment(value) {
-  const normalized = buildRouteTextToken(value, {
-    lowercase: false,
-    normalizeDiacritics: false,
-    preserveSlash: false,
-  });
-
-  return normalized ? normalized.toLowerCase() : null;
+  return normalizeReservedScopeSegment(value);
 }
 
 function normalizeEntityForumScope(entity = {}) {
@@ -80,6 +78,8 @@ export function resolveScopeContext(scopeParam) {
     forum,
   };
 }
+
+export { resolveReservedScopePath, resolveReservedScopeTabPath };
 
 export function isEntityInsideScope(scopeContext, entity) {
   if (!scopeContext || !entity) return false;
