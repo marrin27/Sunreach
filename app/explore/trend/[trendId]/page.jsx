@@ -1,11 +1,11 @@
 "use client";
 
-import { use } from "react";
+import { Suspense, use } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { TrendPageRouteStandalone } from "@/app/pages/TrendPageRoute";
 import NextRouteHost from "@/app/next/NextRouteHost";
 
-export default function ExploreTrendRoutePage({ params }) {
+function ExploreTrendRoutePageContent({ params }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const resolvedParams = use(params);
@@ -20,5 +20,13 @@ export default function ExploreTrendRoutePage({ params }) {
         onNavigatePath={(targetPath) => router.push(targetPath)}
       />
     </NextRouteHost>
+  );
+}
+
+export default function ExploreTrendRoutePage({ params }) {
+  return (
+    <Suspense fallback={null}>
+      <ExploreTrendRoutePageContent params={params} />
+    </Suspense>
   );
 }

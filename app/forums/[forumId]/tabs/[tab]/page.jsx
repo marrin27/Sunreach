@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useEffect } from "react";
+import { Suspense, use, useEffect } from "react";
 import { getForoByRouteOrId } from "@/shared/repositories/forum";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ForumsPageRouteStandalone } from "@/app/pages/ForumsPageRoute";
@@ -12,7 +12,7 @@ function logForumTabRoutePageDebug(step, payload) {
   console.log(`[viewport-debug][forums-tab-route-page] ${step}`, payload);
 }
 
-export default function ForumDetailTabRoutePage({ params }) {
+function ForumDetailTabRoutePageContent({ params }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const resolvedParams = use(params);
@@ -52,5 +52,13 @@ export default function ForumDetailTabRoutePage({ params }) {
         onNavigatePath={(targetPath) => router.push(targetPath)}
       />
     </NextRouteHost>
+  );
+}
+
+export default function ForumDetailTabRoutePage({ params }) {
+  return (
+    <Suspense fallback={null}>
+      <ForumDetailTabRoutePageContent params={params} />
+    </Suspense>
   );
 }

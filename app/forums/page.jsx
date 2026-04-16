@@ -1,10 +1,11 @@
 "use client";
 
+import { Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ForumsPageRouteStandalone } from "@/app/pages/ForumsPageRoute";
 import NextRouteHost from "@/app/next/NextRouteHost";
 
-export default function ForumsRoutePage() {
+function ForumsRoutePageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const search = searchParams.toString();
@@ -17,5 +18,13 @@ export default function ForumsRoutePage() {
         onNavigatePath={(targetPath) => router.push(targetPath)}
       />
     </NextRouteHost>
+  );
+}
+
+export default function ForumsRoutePage() {
+  return (
+    <Suspense fallback={null}>
+      <ForumsRoutePageContent />
+    </Suspense>
   );
 }
