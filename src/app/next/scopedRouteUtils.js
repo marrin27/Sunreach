@@ -1,42 +1,16 @@
-import { buildRouteTextToken } from "../../shared/navigation/routeText";
 import { buildProfilePath } from "../routes/viewRouteHelpers";
 import { getForoByRouteId } from "../../shared/repositories/forum";
 import { normalizeProfileHandle } from "../../shared/repositories/profile/normalizers";
 import { hasProfileHandle } from "../../shared/repositories/profile/selectors";
 import { buildFeedEntityPath } from "../routes/feedRouteHelpers";
-import { ROUTE_PATHS } from "../routes/routePaths";
-
-const RESERVED_SCOPES = new Map([
-  ["home", () => ROUTE_PATHS.home],
-  ["explore", () => ROUTE_PATHS.explore],
-  ["forums", () => ROUTE_PATHS.forums],
-  ["following", () => ROUTE_PATHS.following],
-  ["history", () => ROUTE_PATHS.history],
-  ["notifications", () => ROUTE_PATHS.notifications],
-  ["lists", () => ROUTE_PATHS.lists],
-  ["settings", () => ROUTE_PATHS.settings],
-  ["login", () => ROUTE_PATHS.login],
-  ["legacy", () => "/legacy"],
-  ["news", () => "/news"],
-  ["opinion", () => "/opinion"],
-]);
-
-const RESERVED_SCOPE_TABS = new Map([
-  ["home", (tab) => ROUTE_PATHS.homeTab(tab)],
-  ["explore", (tab) => ROUTE_PATHS.exploreTab(tab)],
-  ["forums", (tab) => ROUTE_PATHS.forumsTab(tab)],
-  ["history", (tab) => ROUTE_PATHS.historyTab(tab)],
-  ["notifications", (tab) => ROUTE_PATHS.notificationsTab(tab)],
-]);
+import {
+  normalizeReservedScopeSegment,
+  resolveReservedScopePath,
+  resolveReservedScopeTabPath,
+} from "../routes/reservedRouteScopes";
 
 function normalizeForumScopeSegment(value) {
-  const normalized = buildRouteTextToken(value, {
-    lowercase: false,
-    normalizeDiacritics: false,
-    preserveSlash: false,
-  });
-
-  return normalized ? normalized.toLowerCase() : null;
+  return normalizeReservedScopeSegment(value);
 }
 
 function normalizeEntityForumScope(entity = {}) {
@@ -105,25 +79,7 @@ export function resolveScopeContext(scopeParam) {
   };
 }
 
-export function resolveReservedScopePath(scopeParam) {
-  const normalizedScope = normalizeForumScopeSegment(scopeParam);
-  if (!normalizedScope) return null;
-  const resolver = RESERVED_SCOPES.get(normalizedScope);
-  return typeof resolver === "function" ? resolver() : null;
-}
-
-export function resolveReservedScopeTabPath(scopeParam, tabParam) {
-  const normalizedScope = normalizeForumScopeSegment(scopeParam);
-  const normalizedTab = buildRouteTextToken(tabParam, {
-    lowercase: true,
-    normalizeDiacritics: false,
-    preserveSlash: false,
-  });
-
-  if (!normalizedScope || !normalizedTab) return null;
-  const resolver = RESERVED_SCOPE_TABS.get(normalizedScope);
-  return typeof resolver === "function" ? resolver(normalizedTab) : null;
-}
+export { resolveReservedScopePath, resolveReservedScopeTabPath };
 
 export function isEntityInsideScope(scopeContext, entity) {
   if (!scopeContext || !entity) return false;
