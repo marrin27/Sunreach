@@ -1,10 +1,11 @@
 "use client";
 
+import { Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { SearchPageRouteStandalone } from "@/app/pages/SearchPageRoute";
 import NextRouteHost from "@/app/next/NextRouteHost";
 
-export default function ExploreSearchRoutePage() {
+function ExploreSearchRoutePageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const search = searchParams.toString();
@@ -18,5 +19,13 @@ export default function ExploreSearchRoutePage() {
         onNavigatePath={(targetPath) => router.push(targetPath)}
       />
     </NextRouteHost>
+  );
+}
+
+export default function ExploreSearchRoutePage() {
+  return (
+    <Suspense fallback={null}>
+      <ExploreSearchRoutePageContent />
+    </Suspense>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { LoginPageRouteStandalone } from "@/app/pages/LoginPageRoute";
 import { useUiStore } from "@/app/state/uiStore";
@@ -34,5 +34,9 @@ function LoginRouteContent() {
 }
 
 export default function LoginRoutePage() {
-  return <LoginRouteContent />;
+  return (
+    <Suspense fallback={null}>
+      <LoginRouteContent />
+    </Suspense>
+  );
 }
