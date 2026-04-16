@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useEffect } from "react";
+import { Suspense, use, useEffect } from "react";
 import { getForoByRouteOrId } from "@/shared/repositories/forum";
 import { useRouter } from "next/navigation";
 import { ForumsPageRouteStandalone } from "@/app/pages/ForumsPageRoute";
@@ -12,7 +12,7 @@ function logForumRoutePageDebug(step, payload) {
   console.log(`[viewport-debug][forums-route-page] ${step}`, payload);
 }
 
-export default function ForumDetailRoutePage({ params }) {
+function ForumDetailRoutePageContent({ params }) {
   const router = useRouter();
   const resolvedParams = use(params);
   const forumId = resolvedParams?.forumId;
@@ -48,5 +48,13 @@ export default function ForumDetailRoutePage({ params }) {
         />
       )}
     </RoutePageShell>
+  );
+}
+
+export default function ForumDetailRoutePage({ params }) {
+  return (
+    <Suspense fallback={null}>
+      <ForumDetailRoutePageContent params={params} />
+    </Suspense>
   );
 }

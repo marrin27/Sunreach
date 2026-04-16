@@ -12,3 +12,11 @@ export default function NotificationsRoutePage() {
     </RoutePageShell>
   );
 }
+
+export default function NotificationsRoutePage() {
+  return (
+    <Suspense fallback={null}>
+      <NotificationsRoutePageContent />
+    </Suspense>
+  );
+}

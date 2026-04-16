@@ -17,3 +17,11 @@ export default function ExploreSearchRoutePage() {
     </RoutePageShell>
   );
 }
+
+export default function ExploreSearchRoutePage() {
+  return (
+    <Suspense fallback={null}>
+      <ExploreSearchRoutePageContent />
+    </Suspense>
+  );
+}

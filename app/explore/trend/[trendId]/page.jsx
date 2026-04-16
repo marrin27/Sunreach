@@ -16,3 +16,11 @@ export default function ExploreTrendRoutePage({ params }) {
     </RoutePageShell>
   );
 }
+
+export default function ExploreTrendRoutePage({ params }) {
+  return (
+    <Suspense fallback={null}>
+      <ExploreTrendRoutePageContent params={params} />
+    </Suspense>
+  );
+}
