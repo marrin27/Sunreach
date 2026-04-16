@@ -2,9 +2,9 @@
 
 import { use, useEffect } from "react";
 import { getForoByRouteOrId } from "@/shared/repositories/forum";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { ForumsPageRouteStandalone } from "@/app/pages/ForumsPageRoute";
-import NextRouteHost from "@/app/next/NextRouteHost";
+import RoutePageShell from "@/app/next/RoutePageShell";
 
 function logForumRoutePageDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
@@ -14,12 +14,10 @@ function logForumRoutePageDebug(step, payload) {
 
 export default function ForumDetailRoutePage({ params }) {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const resolvedParams = use(params);
   const forumId = resolvedParams?.forumId;
   const resolvedForum = forumId ? getForoByRouteOrId(forumId) : null;
   const normalizedForumRouteId = resolvedForum?.routeId ?? null;
-  const search = searchParams.toString();
   const isInvalidForumRoute = Boolean(forumId) && !resolvedForum;
   logForumRoutePageDebug("resolve", {
     forumId: forumId ?? null,
@@ -40,13 +38,15 @@ export default function ForumDetailRoutePage({ params }) {
   if (isInvalidForumRoute) return null;
 
   return (
-    <NextRouteHost>
-      <ForumsPageRouteStandalone
-        pathname={normalizedForumRouteId ? `/forums/${normalizedForumRouteId}` : "/forums"}
-        search={search ? `?${search}` : ""}
-        forumId={normalizedForumRouteId}
-        onNavigatePath={(targetPath) => router.push(targetPath)}
-      />
-    </NextRouteHost>
+    <RoutePageShell>
+      {({ searchWithPrefix, push }) => (
+        <ForumsPageRouteStandalone
+          pathname={normalizedForumRouteId ? `/forums/${normalizedForumRouteId}` : "/forums"}
+          search={searchWithPrefix}
+          forumId={normalizedForumRouteId}
+          onNavigatePath={push}
+        />
+      )}
+    </RoutePageShell>
   );
 }

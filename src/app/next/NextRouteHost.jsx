@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AppShellProvider } from "../../shared/contexts/AppShellContext";
 import { FeedInteractionProvider } from "../../shared/contexts/FeedInteractionContext";
@@ -36,7 +36,7 @@ function resolveProfileFromOpenArgs(profileOrEvent, maybeProfile) {
   return profileOrEvent ?? maybeProfile ?? null;
 }
 
-export default function NextRouteHost({ children }) {
+function NextRouteHostContent({ children }) {
   const pathname = usePathname() ?? "/";
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -135,5 +135,13 @@ export default function NextRouteHost({ children }) {
         {children}
       </FeedInteractionProvider>
     </AppShellProvider>
+  );
+}
+
+export default function NextRouteHost({ children }) {
+  return (
+    <Suspense fallback={null}>
+      <NextRouteHostContent>{children}</NextRouteHostContent>
+    </Suspense>
   );
 }
