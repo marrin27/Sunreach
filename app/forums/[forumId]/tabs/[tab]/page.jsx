@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useEffect } from "react";
+import { Suspense, use, useEffect } from "react";
 import { getForoByRouteOrId } from "@/shared/repositories/forum";
 import { useRouter } from "next/navigation";
 import { ForumsPageRouteStandalone } from "@/app/pages/ForumsPageRoute";
@@ -12,7 +12,7 @@ function logForumTabRoutePageDebug(step, payload) {
   console.log(`[viewport-debug][forums-tab-route-page] ${step}`, payload);
 }
 
-export default function ForumDetailTabRoutePage({ params }) {
+function ForumDetailTabRoutePageContent({ params }) {
   const router = useRouter();
   const resolvedParams = use(params);
   const forumId = resolvedParams?.forumId;
