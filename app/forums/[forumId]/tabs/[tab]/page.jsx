@@ -40,16 +40,13 @@ function ForumDetailTabRoutePageContent({ params }) {
   if (isInvalidForumRoute) return null;
 
   return (
-    <RoutePageShell>
-      {({ searchWithPrefix, push }) => (
-        <ForumsPageRouteStandalone
-          pathname={normalizedForumRouteId && tab ? `/forums/${normalizedForumRouteId}/tabs/${tab}` : "/forums"}
-          search={searchWithPrefix}
-          forumId={normalizedForumRouteId}
-          forumTab={tab}
-          onNavigatePath={push}
-        />
-      )}
-    </RoutePageShell>
+    <NextRouteHost>
+      <ForumsPageRouteStandalone
+        pathname={normalizedForumRouteId && tab ? `/forums/${normalizedForumRouteId}/tabs/${tab}` : "/forums"}
+        forumId={normalizedForumRouteId}
+        forumTab={tab}
+        onNavigatePath={(targetPath) => router.push(targetPath)}
+      />
+    </NextRouteHost>
   );
 }

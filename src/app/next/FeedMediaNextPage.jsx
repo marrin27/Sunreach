@@ -1,12 +1,12 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { FeedMediaViewer } from "../../components/feeds/media/FeedMediaViewer";
 import NewsDetailPanel from "../../components/feeds/news/NewsDetailPanel";
 import OpinionDetailPanel from "../../components/feeds/opinion/detailPanel/OpinionDetailPanel";
 import { buildProfilePath } from "../routes/viewRouteHelpers";
-import { buildFeedMediaViewerPath } from "../routes/feedRouteHelpers";
+import { buildFeedMediaViewerPath, parseDetailRoute } from "../routes/feedRouteHelpers";
 import NextRouteHost from "./NextRouteHost";
 
 export default function FeedMediaNextPage({
@@ -47,6 +47,10 @@ export default function FeedMediaNextPage({
 
   const detailPanelComponent = entityType === "opinion" ? OpinionDetailPanel : NewsDetailPanel;
   const detailPanelProps = entityType === "opinion" ? { opinion: entity } : { news: entity };
+  const currentRouteMediaId = useMemo(() => {
+    const parsedRoute = parseDetailRoute(pathname || "");
+    return parsedRoute?.params?.mediaId ?? null;
+  }, [pathname]);
 
   const navigateToMediaPath = useCallback(
     (nextMediaItem) => {
@@ -61,21 +65,21 @@ export default function FeedMediaNextPage({
 
   const handleNext = useCallback(() => {
     if (!mediaItems.length) return;
-    setActiveIndex((prev) => {
-      const nextIndex = (prev + 1) % mediaItems.length;
-      navigateToMediaPath(mediaItems[nextIndex]);
-      return nextIndex;
-    });
-  }, [mediaItems, navigateToMediaPath]);
+    setActiveIndex((prev) => (prev + 1) % mediaItems.length);
+  }, [mediaItems]);
 
   const handlePrevious = useCallback(() => {
     if (!mediaItems.length) return;
-    setActiveIndex((prev) => {
-      const nextIndex = (prev - 1 + mediaItems.length) % mediaItems.length;
-      navigateToMediaPath(mediaItems[nextIndex]);
-      return nextIndex;
-    });
-  }, [mediaItems, navigateToMediaPath]);
+    setActiveIndex((prev) => (prev - 1 + mediaItems.length) % mediaItems.length);
+  }, [mediaItems]);
+
+  useEffect(() => {
+    if (!mediaItems.length) return;
+    const activeMedia = mediaItems[activeIndex] ?? null;
+    if (!activeMedia?.id) return;
+    if (String(activeMedia.id) === String(currentRouteMediaId ?? "")) return;
+    navigateToMediaPath(activeMedia);
+  }, [activeIndex, currentRouteMediaId, mediaItems, navigateToMediaPath]);
 
   return (
     <NextRouteHost>

@@ -37,15 +37,12 @@ function ForumDetailRoutePageContent({ params }) {
   if (isInvalidForumRoute) return null;
 
   return (
-    <RoutePageShell>
-      {({ searchWithPrefix, push }) => (
-        <ForumsPageRouteStandalone
-          pathname={normalizedForumRouteId ? `/forums/${normalizedForumRouteId}` : "/forums"}
-          search={searchWithPrefix}
-          forumId={normalizedForumRouteId}
-          onNavigatePath={push}
-        />
-      )}
-    </RoutePageShell>
+    <NextRouteHost>
+      <ForumsPageRouteStandalone
+        pathname={normalizedForumRouteId ? `/forums/${normalizedForumRouteId}` : "/forums"}
+        forumId={normalizedForumRouteId}
+        onNavigatePath={(targetPath) => router.push(targetPath)}
+      />
+    </NextRouteHost>
   );
 }
