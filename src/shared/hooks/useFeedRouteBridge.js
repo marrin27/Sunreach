@@ -17,6 +17,26 @@ import { logFeedDebug } from "../navigation/feedDebug";
 const debugRouteBridge = (step, payload) =>
   logFeedDebug("route-bridge", step, payload);
 
+function resolveRouteContextFromParsedDetailRoute(detailRoute = null) {
+  const scopeParam = detailRoute?.params?.scope;
+  if (!scopeParam) return null;
+
+  const decodedScope = decodeURIComponent(String(scopeParam));
+  if (!decodedScope) return null;
+
+  if (decodedScope.startsWith("@")) {
+    return {
+      handle: decodedScope,
+      scopeType: "handle",
+    };
+  }
+
+  return {
+    forum: decodedScope,
+    scopeType: "forum",
+  };
+}
+
 export default function useFeedRouteBridge({
   selectedNewsId,
   selectedEntityType = "news",
