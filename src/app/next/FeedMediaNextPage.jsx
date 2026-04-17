@@ -95,6 +95,7 @@ export default function FeedMediaNextPage({
         onSelectMedia={(payload) => {
           const nextIndex = mediaItems.findIndex((mediaItem) => mediaItem.id === payload?.id);
           if (nextIndex >= 0) {
+            navigateToMediaPath(mediaItems[nextIndex]);
             setActiveIndex(nextIndex);
           }
         }}
