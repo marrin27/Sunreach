@@ -2,7 +2,16 @@ import { buildAggregatedViewerMediaItems } from "../../components/feeds/detailPa
 import { normalizeMediaCollection } from "../../components/feeds/shared/media/normalizeMediaItem";
 import { resolveSafeReturnPath } from "../../shared/navigation/nextNavigationContract";
 
-export function resolveMediaReturnPath(returnTo, fallbackPath) {
+function resolveOptionalPath(candidatePath) {
+  return resolveSafeReturnPath(candidatePath, "");
+}
+
+export function resolveMediaReturnPath({ nonMediaReturnTo, returnTo, fallbackPath }) {
+  const nonMediaPath = resolveOptionalPath(nonMediaReturnTo);
+  if (nonMediaPath) {
+    return nonMediaPath;
+  }
+
   return resolveSafeReturnPath(returnTo, fallbackPath);
 }
 

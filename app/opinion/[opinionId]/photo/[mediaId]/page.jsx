@@ -31,7 +31,11 @@ export default async function OpinionMediaPhotoPage({ params, searchParams }) {
   }
 
   const fallbackPath = `/opinion/${encodeURIComponent(opinionId)}`;
-  const returnPath = resolveMediaReturnPath(resolvedSearchParams?.returnTo, fallbackPath);
+  const returnPath = resolveMediaReturnPath({
+    nonMediaReturnTo: resolvedSearchParams?.nonMediaReturnTo,
+    returnTo: resolvedSearchParams?.returnTo,
+    fallbackPath,
+  });
   const search = new URLSearchParams(resolvedSearchParams ?? {}).toString();
 
   return (
