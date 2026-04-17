@@ -1,9 +1,12 @@
 import { buildAggregatedViewerMediaItems } from "../../components/feeds/detailPanel/utils/inlineMediaViewer";
 import { normalizeMediaCollection } from "../../components/feeds/shared/media/normalizeMediaItem";
-import { resolveSafeReturnPath } from "../../shared/navigation/nextNavigationContract";
+import { sanitizeNonMediaReturnPath } from "../../shared/navigation/nonMediaReturnPath";
 
-export function resolveMediaReturnPath(returnTo, fallbackPath) {
-  return resolveSafeReturnPath(returnTo, fallbackPath);
+export function resolveMediaReturnPath({ nonMediaReturnTo, fallbackPath }) {
+  return sanitizeNonMediaReturnPath({
+    candidatePath: nonMediaReturnTo,
+    fallbackPath,
+  });
 }
 
 function buildOpinionMediaItems(opinion) {

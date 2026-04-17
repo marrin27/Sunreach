@@ -56,6 +56,7 @@ Reglas adicionales:
 
 ## Recordatorios del usuario
 
+* No dejar código legacy inservible ni rutas/contratos duplicados: si algo queda obsoleto, se elimina.
 * En la interfaz de Listas no debe haber cabeceras descriptivas con botones antes del grid: se entra directamente al listado.
 * Nunca modifiques los límites de ancho/espaciado definidos por `ThreeColumnLayout.module.css`; la columna principal debe aprovecharlos sin sobrescribirlos.
 * El aside de todas las vistas (excepto Explore) debe mantener los mismos bloques que el resto (buscador, tendencias, fuentes destacadas) y reutilizar sus estilos base.

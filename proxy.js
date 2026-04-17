@@ -20,7 +20,7 @@ function resolveSafeInternalPath(candidate, fallback = "/home") {
   return trimmed;
 }
 
-export function middleware(request) {
+export function proxy(request) {
   const { pathname, search } = request.nextUrl;
 
   if (isStaticPath(pathname)) {
