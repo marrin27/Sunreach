@@ -12,7 +12,7 @@ function logForumRoutePageDebug(step, payload) {
   console.log(`[viewport-debug][forums-route-page] ${step}`, payload);
 }
 
-export default function ForumDetailRoutePage({ params }) {
+function ForumDetailRoutePageContent({ params }) {
   const router = useRouter();
   const forumId = params?.forumId;
   const resolvedForum = forumId ? getForoByRouteOrId(forumId) : null;
