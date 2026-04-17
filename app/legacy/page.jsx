@@ -1,7 +1,5 @@
-"use client";
-
-import BrowserAppRoot from "@/app/BrowserAppRoot";
+import { redirect } from "next/navigation";
 
 export default function LegacyFallbackPage() {
-  return <BrowserAppRoot />;
+  redirect("/home");
 }

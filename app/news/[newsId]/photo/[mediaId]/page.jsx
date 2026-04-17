@@ -32,13 +32,16 @@ export default async function NewsMediaPhotoPage({ params, searchParams }) {
 
   const fallbackPath = `/news/${encodeURIComponent(newsId)}`;
   const returnPath = resolveMediaReturnPath(resolvedSearchParams?.returnTo, fallbackPath);
+  const search = new URLSearchParams(resolvedSearchParams ?? {}).toString();
 
   return (
     <FeedMediaNextPage
+      entityType="news"
       entity={entity}
       mediaItems={mediaItems}
       initialActiveIndex={activeIndex}
       returnPath={returnPath}
+      search={search}
     />
   );
 }

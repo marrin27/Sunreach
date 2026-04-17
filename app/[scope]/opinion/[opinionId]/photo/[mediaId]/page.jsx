@@ -38,13 +38,16 @@ export default async function ScopedOpinionMediaPhotoPage({ params, searchParams
     resolvedSearchParams?.returnTo,
     scopedDetailPath ?? `/opinion/${encodeURIComponent(opinionId)}`
   );
+  const search = new URLSearchParams(resolvedSearchParams ?? {}).toString();
 
   return (
     <FeedMediaNextPage
+      entityType="opinion"
       entity={entity}
       mediaItems={mediaItems}
       initialActiveIndex={activeIndex}
       returnPath={returnPath}
+      search={search}
     />
   );
 }
