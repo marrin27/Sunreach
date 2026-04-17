@@ -14,6 +14,26 @@ import { buildPathWithQuery, readNavigationContext } from "../navigation/nextNav
 
 function logFeedDebug() {}
 
+function resolveRouteContextFromParsedDetailRoute(detailRoute = null) {
+  const scopeParam = detailRoute?.params?.scope;
+  if (!scopeParam) return null;
+
+  const decodedScope = decodeURIComponent(String(scopeParam));
+  if (!decodedScope) return null;
+
+  if (decodedScope.startsWith("@")) {
+    return {
+      handle: decodedScope,
+      scopeType: "handle",
+    };
+  }
+
+  return {
+    forum: decodedScope,
+    scopeType: "forum",
+  };
+}
+
 export default function useFeedRouteBridge({
   selectedNewsId,
   selectedEntityType = "news",
@@ -52,6 +72,10 @@ export default function useFeedRouteBridge({
   }, [currentParsedDetailRoute?.params?.mediaId, currentParsedDetailRoute?.params?.mediaType, currentPath]);
 
   const activeRouteEntityType = currentParsedDetailRoute?.type ?? selectedEntityType;
+  const currentRouteContext = useMemo(
+    () => resolveRouteContextFromParsedDetailRoute(currentParsedDetailRoute),
+    [currentParsedDetailRoute]
+  );
 
   const routeMediaId = useMemo(() => {
     if (!selectedNewsId) return null;
@@ -260,9 +284,10 @@ export default function useFeedRouteBridge({
     }
 
     const fallbackPath =
+      nonMediaReturnTo ??
       routeReturnTo ??
       (typeof fallbackDetailPath === "function" ? fallbackDetailPath(selectedNewsId) : fallbackDetailPath) ??
-      buildFeedEntityPath(activeRouteEntityType, selectedNewsId);
+      buildFeedEntityPath(activeRouteEntityType, selectedNewsId, currentRouteContext);
 
     const resolvedFallbackPath = currentDetailOrigin
       ? resolveFeedReturnPath(currentDetailOrigin, fallbackPath)
@@ -303,6 +328,7 @@ export default function useFeedRouteBridge({
     nonMediaReturnTo,
     restoreCapturedScroll,
     activeRouteEntityType,
+    currentRouteContext,
     routeReturnTo,
     selectedNewsId,
   ]);
