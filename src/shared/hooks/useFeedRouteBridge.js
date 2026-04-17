@@ -55,7 +55,6 @@ export default function useFeedRouteBridge({
     () => readNavigationContext({ search: location.search ?? "", state: location.state ?? null }),
     [location.search, location.state]
   );
-  const routeReturnTo = navigationContext.returnTo;
   const nonMediaReturnTo = navigationContext.nonMediaReturnTo;
   const currentDetailOrigin = useMemo(
     () => normalizeDetailOrigin(location.state?.detailOrigin ?? null),
@@ -94,13 +93,12 @@ export default function useFeedRouteBridge({
       isCurrentPathMediaViewerRoute,
       currentPath,
       selectedNewsId,
-      routeReturnTo,
       nonMediaReturnTo,
     });
 
     if (isCurrentPathMediaViewerRoute) {
       if (!returnPathRef.current) {
-        const preservedPath = nonMediaReturnTo ?? routeReturnTo ?? null;
+        const preservedPath = nonMediaReturnTo ?? null;
         if (preservedPath) {
           returnPathRef.current = preservedPath;
           returnEntityIdRef.current = getFeedRouteEntityId(preservedPath);
@@ -129,7 +127,6 @@ export default function useFeedRouteBridge({
     isCurrentPathMediaViewerRoute,
     latestScrollTopRef,
     nonMediaReturnTo,
-    routeReturnTo,
     scrollContainerRef,
     selectedNewsId,
   ]);
@@ -196,14 +193,12 @@ export default function useFeedRouteBridge({
 
       const nextPath = buildFeedMediaViewerPath(basePath, mediaId, mediaType);
       const nextPathWithQuery = buildPathWithQuery(nextPath, {
-        returnTo: currentPath,
         nonMediaReturnTo: nonMediaReturnTo ?? currentPath,
       });
 
       navigate(nextPathWithQuery, {
         state: {
           ...(currentDetailOrigin ? { detailOrigin: currentDetailOrigin } : {}),
-          returnTo: currentPath,
           nonMediaReturnTo: nonMediaReturnTo ?? currentPath,
         },
       });
@@ -213,7 +208,6 @@ export default function useFeedRouteBridge({
         nextPath: nextPathWithQuery,
         state: {
           ...(currentDetailOrigin ? { detailOrigin: currentDetailOrigin } : {}),
-          returnTo: currentPath,
           nonMediaReturnTo: nonMediaReturnTo ?? currentPath,
         },
       });
@@ -230,7 +224,6 @@ export default function useFeedRouteBridge({
       returnEntityId: returnEntityIdRef.current,
       returnNewsId: returnNewsIdRef.current,
       returnScrollTop: returnScrollTopRef.current,
-      routeReturnTo,
       fallbackDetailPath,
       activeRouteEntityType,
       currentDetailOrigin,
@@ -285,7 +278,6 @@ export default function useFeedRouteBridge({
 
     const fallbackPath =
       nonMediaReturnTo ??
-      routeReturnTo ??
       (typeof fallbackDetailPath === "function" ? fallbackDetailPath(selectedNewsId) : fallbackDetailPath) ??
       buildFeedEntityPath(activeRouteEntityType, selectedNewsId, currentRouteContext);
 
@@ -329,7 +321,6 @@ export default function useFeedRouteBridge({
     restoreCapturedScroll,
     activeRouteEntityType,
     currentRouteContext,
-    routeReturnTo,
     selectedNewsId,
   ]);
 

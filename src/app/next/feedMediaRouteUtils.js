@@ -6,13 +6,13 @@ function resolveOptionalPath(candidatePath) {
   return resolveSafeReturnPath(candidatePath, "");
 }
 
-export function resolveMediaReturnPath({ nonMediaReturnTo, returnTo, fallbackPath }) {
+export function resolveMediaReturnPath({ nonMediaReturnTo, fallbackPath }) {
   const nonMediaPath = resolveOptionalPath(nonMediaReturnTo);
   if (nonMediaPath) {
     return nonMediaPath;
   }
 
-  return resolveSafeReturnPath(returnTo, fallbackPath);
+  return resolveSafeReturnPath("", fallbackPath);
 }
 
 function buildOpinionMediaItems(opinion) {
