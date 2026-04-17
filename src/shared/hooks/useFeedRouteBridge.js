@@ -11,8 +11,11 @@ import {
 } from "./feedRouteScrollPolicy";
 import { normalizeDetailOrigin, resolveFeedReturnPath } from "../navigation/feedNavigationContract";
 import { buildPathWithQuery, readNavigationContext } from "../navigation/nextNavigationContract";
+import { sanitizeNonMediaReturnPath } from "../navigation/nonMediaReturnPath";
+import { logFeedDebug } from "../navigation/feedDebug";
 
-function logFeedDebug() {}
+const debugRouteBridge = (step, payload) =>
+  logFeedDebug("route-bridge", step, payload);
 
 export default function useFeedRouteBridge({
   selectedNewsId,
@@ -35,7 +38,6 @@ export default function useFeedRouteBridge({
     () => readNavigationContext({ search: location.search ?? "", state: location.state ?? null }),
     [location.search, location.state]
   );
-  const routeReturnTo = navigationContext.returnTo;
   const nonMediaReturnTo = navigationContext.nonMediaReturnTo;
   const currentDetailOrigin = useMemo(
     () => normalizeDetailOrigin(location.state?.detailOrigin ?? null),
@@ -52,6 +54,16 @@ export default function useFeedRouteBridge({
   }, [currentParsedDetailRoute?.params?.mediaId, currentParsedDetailRoute?.params?.mediaType, currentPath]);
 
   const activeRouteEntityType = currentParsedDetailRoute?.type ?? selectedEntityType;
+  const sanitizedNonMediaReturnPath = useMemo(
+    () =>
+      sanitizeNonMediaReturnPath({
+        candidatePath: nonMediaReturnTo,
+        fallbackPath: "",
+        entityType: activeRouteEntityType,
+        entityId: selectedNewsId,
+      }),
+    [activeRouteEntityType, nonMediaReturnTo, selectedNewsId]
+  );
 
   const routeMediaId = useMemo(() => {
     if (!selectedNewsId) return null;
@@ -66,17 +78,16 @@ export default function useFeedRouteBridge({
   }, [currentParsedDetailRoute, selectedNewsId]);
 
   const captureRouteBeforeMediaOpen = useCallback(() => {
-    logFeedDebug("captureRouteBeforeMediaOpen:start", {
+    debugRouteBridge("captureRouteBeforeMediaOpen:start", {
       isCurrentPathMediaViewerRoute,
       currentPath,
       selectedNewsId,
-      routeReturnTo,
-      nonMediaReturnTo,
+      nonMediaReturnTo: sanitizedNonMediaReturnPath,
     });
 
     if (isCurrentPathMediaViewerRoute) {
       if (!returnPathRef.current) {
-        const preservedPath = nonMediaReturnTo ?? routeReturnTo ?? null;
+        const preservedPath = sanitizedNonMediaReturnPath || null;
         if (preservedPath) {
           returnPathRef.current = preservedPath;
           returnEntityIdRef.current = getFeedRouteEntityId(preservedPath);
@@ -94,7 +105,7 @@ export default function useFeedRouteBridge({
     returnScrollTopRef.current =
       scrollContainerRef?.current?.scrollTop ?? latestScrollTopRef?.current ?? 0;
 
-    logFeedDebug("captureRouteBeforeMediaOpen:captured", {
+    debugRouteBridge("captureRouteBeforeMediaOpen:captured", {
       returnPath: returnPathRef.current,
       returnEntityId: returnEntityIdRef.current,
       returnNewsId: returnNewsIdRef.current,
@@ -104,8 +115,7 @@ export default function useFeedRouteBridge({
     currentPath,
     isCurrentPathMediaViewerRoute,
     latestScrollTopRef,
-    nonMediaReturnTo,
-    routeReturnTo,
+    sanitizedNonMediaReturnPath,
     scrollContainerRef,
     selectedNewsId,
   ]);
@@ -146,7 +156,7 @@ export default function useFeedRouteBridge({
     (mediaId, mediaType = "photo") => {
       if (!selectedNewsId || !mediaId) return;
 
-      logFeedDebug("handleMediaViewerRouteChange:input", {
+      debugRouteBridge("handleMediaViewerRouteChange:input", {
         mediaId,
         mediaType,
         selectedNewsId,
@@ -171,42 +181,46 @@ export default function useFeedRouteBridge({
         : buildFeedEntityPath(selectedEntityType, selectedNewsId);
 
       const nextPath = buildFeedMediaViewerPath(basePath, mediaId, mediaType);
+      const effectiveNonMediaReturnPath =
+        sanitizedNonMediaReturnPath ||
+        sanitizeNonMediaReturnPath({
+          candidatePath: currentPath,
+          fallbackPath: buildFeedEntityPath(selectedEntityType, selectedNewsId),
+          entityType: selectedEntityType,
+          entityId: selectedNewsId,
+        });
       const nextPathWithQuery = buildPathWithQuery(nextPath, {
-        returnTo: currentPath,
-        nonMediaReturnTo: nonMediaReturnTo ?? currentPath,
+        nonMediaReturnTo: effectiveNonMediaReturnPath,
       });
 
       navigate(nextPathWithQuery, {
         state: {
           ...(currentDetailOrigin ? { detailOrigin: currentDetailOrigin } : {}),
-          returnTo: currentPath,
-          nonMediaReturnTo: nonMediaReturnTo ?? currentPath,
+          nonMediaReturnTo: effectiveNonMediaReturnPath,
         },
       });
 
-      logFeedDebug("handleMediaViewerRouteChange:navigate", {
+      debugRouteBridge("handleMediaViewerRouteChange:navigate", {
         basePath,
         nextPath: nextPathWithQuery,
         state: {
           ...(currentDetailOrigin ? { detailOrigin: currentDetailOrigin } : {}),
-          returnTo: currentPath,
-          nonMediaReturnTo: nonMediaReturnTo ?? currentPath,
+          nonMediaReturnTo: effectiveNonMediaReturnPath,
         },
       });
     },
-    [captureRouteBeforeMediaOpen, currentDetailOrigin, currentParsedDetailRoute, currentPath, navigate, nonMediaReturnTo, selectedEntityType, selectedNewsId]
+    [captureRouteBeforeMediaOpen, currentDetailOrigin, currentParsedDetailRoute, currentPath, navigate, sanitizedNonMediaReturnPath, selectedEntityType, selectedNewsId]
   );
 
   const handleMediaViewerRouteClose = useCallback(() => {
     if (!selectedNewsId) return;
 
-    logFeedDebug("handleMediaViewerRouteClose:start", {
+    debugRouteBridge("handleMediaViewerRouteClose:start", {
       selectedNewsId,
       returnPath: returnPathRef.current,
       returnEntityId: returnEntityIdRef.current,
       returnNewsId: returnNewsIdRef.current,
       returnScrollTop: returnScrollTopRef.current,
-      routeReturnTo,
       fallbackDetailPath,
       activeRouteEntityType,
       currentDetailOrigin,
@@ -227,7 +241,7 @@ export default function useFeedRouteBridge({
         const closeResult = closeFeedMedia({
           detailOrigin: currentDetailOrigin,
           fallbackPath: returnPath,
-          nonMediaReturnTo: nonMediaReturnTo ?? returnPath,
+          nonMediaReturnTo: sanitizedNonMediaReturnPath || returnPath,
         });
         handledByInteraction = Boolean(closeResult);
       }
@@ -237,15 +251,15 @@ export default function useFeedRouteBridge({
           replace: true,
           state: {
             ...(currentDetailOrigin ? { detailOrigin: currentDetailOrigin } : {}),
-            nonMediaReturnTo: nonMediaReturnTo ?? returnPath,
+            nonMediaReturnTo: sanitizedNonMediaReturnPath || returnPath,
           },
         });
 
-        logFeedDebug("handleMediaViewerRouteClose:navigate-returnPath", {
+        debugRouteBridge("handleMediaViewerRouteClose:navigate-returnPath", {
           returnPath,
           state: {
             ...(currentDetailOrigin ? { detailOrigin: currentDetailOrigin } : {}),
-            nonMediaReturnTo: nonMediaReturnTo ?? returnPath,
+            nonMediaReturnTo: sanitizedNonMediaReturnPath || returnPath,
           },
         });
       }
@@ -260,9 +274,15 @@ export default function useFeedRouteBridge({
     }
 
     const fallbackPath =
-      routeReturnTo ??
-      (typeof fallbackDetailPath === "function" ? fallbackDetailPath(selectedNewsId) : fallbackDetailPath) ??
-      buildFeedEntityPath(activeRouteEntityType, selectedNewsId);
+      sanitizedNonMediaReturnPath ||
+      sanitizeNonMediaReturnPath({
+        candidatePath: currentPath,
+        fallbackPath:
+          (typeof fallbackDetailPath === "function" ? fallbackDetailPath(selectedNewsId) : fallbackDetailPath) ??
+          buildFeedEntityPath(activeRouteEntityType, selectedNewsId),
+        entityType: activeRouteEntityType,
+        entityId: selectedNewsId,
+      });
 
     const resolvedFallbackPath = currentDetailOrigin
       ? resolveFeedReturnPath(currentDetailOrigin, fallbackPath)
@@ -273,7 +293,7 @@ export default function useFeedRouteBridge({
       const closeResult = closeFeedMedia({
         detailOrigin: currentDetailOrigin,
         fallbackPath: resolvedFallbackPath,
-        nonMediaReturnTo: nonMediaReturnTo ?? resolvedFallbackPath,
+        nonMediaReturnTo: sanitizedNonMediaReturnPath || resolvedFallbackPath,
       });
       handledByInteraction = Boolean(closeResult);
     }
@@ -283,27 +303,27 @@ export default function useFeedRouteBridge({
         replace: true,
         state: {
           ...(currentDetailOrigin ? { detailOrigin: currentDetailOrigin } : {}),
-          nonMediaReturnTo: nonMediaReturnTo ?? resolvedFallbackPath,
+          nonMediaReturnTo: sanitizedNonMediaReturnPath || resolvedFallbackPath,
         },
       });
 
-      logFeedDebug("handleMediaViewerRouteClose:navigate-fallback", {
+      debugRouteBridge("handleMediaViewerRouteClose:navigate-fallback", {
         resolvedFallbackPath,
         state: {
           ...(currentDetailOrigin ? { detailOrigin: currentDetailOrigin } : {}),
-          nonMediaReturnTo: nonMediaReturnTo ?? resolvedFallbackPath,
+          nonMediaReturnTo: sanitizedNonMediaReturnPath || resolvedFallbackPath,
         },
       });
     }
   }, [
     closeFeedMedia,
     currentDetailOrigin,
+    currentPath,
     fallbackDetailPath,
     navigate,
-    nonMediaReturnTo,
+    sanitizedNonMediaReturnPath,
     restoreCapturedScroll,
     activeRouteEntityType,
-    routeReturnTo,
     selectedNewsId,
   ]);
 

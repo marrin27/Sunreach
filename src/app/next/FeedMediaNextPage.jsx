@@ -7,6 +7,7 @@ import NewsDetailPanel from "../../components/feeds/news/NewsDetailPanel";
 import OpinionDetailPanel from "../../components/feeds/opinion/detailPanel/OpinionDetailPanel";
 import { buildProfilePath } from "../routes/viewRouteHelpers";
 import { buildFeedMediaViewerPath, parseDetailRoute } from "../routes/feedRouteHelpers";
+import { logFeedDebug } from "../../shared/navigation/feedDebug";
 import NextRouteHost from "./NextRouteHost";
 
 export default function FeedMediaNextPage({
@@ -28,8 +29,14 @@ export default function FeedMediaNextPage({
     : "";
 
   const handleClose = useCallback(() => {
+    logFeedDebug("media-next-page", "close", {
+      pathname,
+      returnPath: returnPath ?? "/home",
+      activeIndex,
+      activeMediaId: mediaItems?.[activeIndex]?.id ?? null,
+    });
     router.replace(returnPath ?? "/home");
-  }, [returnPath, router]);
+  }, [activeIndex, mediaItems, pathname, returnPath, router]);
 
   const handleOpenProfile = useCallback(
     (profile) => {
@@ -58,6 +65,12 @@ export default function FeedMediaNextPage({
       const currentBasePath = pathname || returnPath || "/home";
       const nextPath = buildFeedMediaViewerPath(currentBasePath, nextMediaItem.id, nextMediaItem.type ?? "photo");
       const nextPathWithQuery = searchWithPrefix ? `${nextPath}${searchWithPrefix}` : nextPath;
+      logFeedDebug("media-next-page", "navigateToMediaPath", {
+        pathname,
+        currentBasePath,
+        nextPathWithQuery,
+        selectedMediaId: nextMediaItem.id,
+      });
       router.replace(nextPathWithQuery);
     },
     [pathname, returnPath, router, searchWithPrefix]
@@ -78,8 +91,14 @@ export default function FeedMediaNextPage({
     const activeMedia = mediaItems[activeIndex] ?? null;
     if (!activeMedia?.id) return;
     if (String(activeMedia.id) === String(currentRouteMediaId ?? "")) return;
+    logFeedDebug("media-next-page", "syncRouteMediaId", {
+      pathname,
+      activeIndex,
+      activeMediaId: activeMedia.id,
+      currentRouteMediaId,
+    });
     navigateToMediaPath(activeMedia);
-  }, [activeIndex, currentRouteMediaId, mediaItems, navigateToMediaPath]);
+  }, [activeIndex, currentRouteMediaId, mediaItems, navigateToMediaPath, pathname]);
 
   return (
     <NextRouteHost>
