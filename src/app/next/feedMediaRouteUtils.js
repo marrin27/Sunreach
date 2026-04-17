@@ -1,18 +1,12 @@
 import { buildAggregatedViewerMediaItems } from "../../components/feeds/detailPanel/utils/inlineMediaViewer";
 import { normalizeMediaCollection } from "../../components/feeds/shared/media/normalizeMediaItem";
-import { resolveSafeReturnPath } from "../../shared/navigation/nextNavigationContract";
-
-function resolveOptionalPath(candidatePath) {
-  return resolveSafeReturnPath(candidatePath, "");
-}
+import { sanitizeNonMediaReturnPath } from "../../shared/navigation/nonMediaReturnPath";
 
 export function resolveMediaReturnPath({ nonMediaReturnTo, fallbackPath }) {
-  const nonMediaPath = resolveOptionalPath(nonMediaReturnTo);
-  if (nonMediaPath) {
-    return nonMediaPath;
-  }
-
-  return resolveSafeReturnPath("", fallbackPath);
+  return sanitizeNonMediaReturnPath({
+    candidatePath: nonMediaReturnTo,
+    fallbackPath,
+  });
 }
 
 function buildOpinionMediaItems(opinion) {
