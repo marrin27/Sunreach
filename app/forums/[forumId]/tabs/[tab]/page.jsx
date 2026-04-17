@@ -1,8 +1,8 @@
 "use client";
 
-import { use, useEffect } from "react";
+import { useEffect } from "react";
 import { getForoByRouteOrId } from "@/shared/repositories/forum";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { ForumsPageRouteStandalone } from "@/app/pages/ForumsPageRoute";
 import NextRouteHost from "@/app/next/NextRouteHost";
 
@@ -14,13 +14,10 @@ function logForumTabRoutePageDebug(step, payload) {
 
 export default function ForumDetailTabRoutePage({ params }) {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const resolvedParams = use(params);
-  const forumId = resolvedParams?.forumId;
+  const forumId = params?.forumId;
   const resolvedForum = forumId ? getForoByRouteOrId(forumId) : null;
   const normalizedForumRouteId = resolvedForum?.routeId ?? null;
-  const tab = resolvedParams?.tab;
-  const search = searchParams.toString();
+  const tab = params?.tab;
   const isInvalidForumRoute = Boolean(forumId) && !resolvedForum;
   logForumTabRoutePageDebug("resolve", {
     forumId: forumId ?? null,
@@ -46,7 +43,6 @@ export default function ForumDetailTabRoutePage({ params }) {
     <NextRouteHost>
       <ForumsPageRouteStandalone
         pathname={normalizedForumRouteId && tab ? `/forums/${normalizedForumRouteId}/tabs/${tab}` : "/forums"}
-        search={search ? `?${search}` : ""}
         forumId={normalizedForumRouteId}
         forumTab={tab}
         onNavigatePath={(targetPath) => router.push(targetPath)}

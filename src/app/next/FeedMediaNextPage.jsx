@@ -1,23 +1,34 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { FeedMediaViewer } from "../../components/feeds/media/FeedMediaViewer";
+import NewsDetailPanel from "../../components/feeds/news/NewsDetailPanel";
+import OpinionDetailPanel from "../../components/feeds/opinion/detailPanel/OpinionDetailPanel";
 import { buildProfilePath } from "../routes/viewRouteHelpers";
+import { buildFeedMediaViewerPath, parseDetailRoute } from "../routes/feedRouteHelpers";
 import NextRouteHost from "./NextRouteHost";
-import { navigateBackOrPush } from "./navigationBack";
 
 export default function FeedMediaNextPage({
+  entityType = "news",
   entity,
   mediaItems,
   initialActiveIndex,
   returnPath,
+  search = "",
 }) {
   const router = useRouter();
+  const pathname = usePathname() ?? "";
   const [activeIndex, setActiveIndex] = useState(initialActiveIndex);
+  const normalizedSearch = String(search ?? "");
+  const searchWithPrefix = normalizedSearch
+    ? normalizedSearch.startsWith("?")
+      ? normalizedSearch
+      : `?${normalizedSearch}`
+    : "";
 
   const handleClose = useCallback(() => {
-    navigateBackOrPush(router, returnPath ?? "/home");
+    router.replace(returnPath ?? "/home");
   }, [returnPath, router]);
 
   const handleOpenProfile = useCallback(
@@ -34,13 +45,41 @@ export default function FeedMediaNextPage({
     return mediaItems[activeIndex] ?? mediaItems[0] ?? null;
   }, [activeIndex, mediaItems]);
 
+  const detailPanelComponent = entityType === "opinion" ? OpinionDetailPanel : NewsDetailPanel;
+  const detailPanelProps = entityType === "opinion" ? { opinion: entity } : { news: entity };
+  const currentRouteMediaId = useMemo(() => {
+    const parsedRoute = parseDetailRoute(pathname || "");
+    return parsedRoute?.params?.mediaId ?? null;
+  }, [pathname]);
+
+  const navigateToMediaPath = useCallback(
+    (nextMediaItem) => {
+      if (!nextMediaItem?.id) return;
+      const currentBasePath = pathname || returnPath || "/home";
+      const nextPath = buildFeedMediaViewerPath(currentBasePath, nextMediaItem.id, nextMediaItem.type ?? "photo");
+      const nextPathWithQuery = searchWithPrefix ? `${nextPath}${searchWithPrefix}` : nextPath;
+      router.replace(nextPathWithQuery);
+    },
+    [pathname, returnPath, router, searchWithPrefix]
+  );
+
   const handleNext = useCallback(() => {
+    if (!mediaItems.length) return;
     setActiveIndex((prev) => (prev + 1) % mediaItems.length);
-  }, [mediaItems.length]);
+  }, [mediaItems]);
 
   const handlePrevious = useCallback(() => {
+    if (!mediaItems.length) return;
     setActiveIndex((prev) => (prev - 1 + mediaItems.length) % mediaItems.length);
-  }, [mediaItems.length]);
+  }, [mediaItems]);
+
+  useEffect(() => {
+    if (!mediaItems.length) return;
+    const activeMedia = mediaItems[activeIndex] ?? null;
+    if (!activeMedia?.id) return;
+    if (String(activeMedia.id) === String(currentRouteMediaId ?? "")) return;
+    navigateToMediaPath(activeMedia);
+  }, [activeIndex, currentRouteMediaId, mediaItems, navigateToMediaPath]);
 
   return (
     <NextRouteHost>
@@ -59,6 +98,9 @@ export default function FeedMediaNextPage({
             setActiveIndex(nextIndex);
           }
         }}
+        DetailPanelComponent={detailPanelComponent}
+        detailPanelProps={detailPanelProps}
+        showComments={false}
         activeMediaState={
           activeMediaItem
             ? {

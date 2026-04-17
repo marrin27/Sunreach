@@ -38,13 +38,16 @@ export default async function ScopedNewsMediaPhotoPage({ params, searchParams })
     resolvedSearchParams?.returnTo,
     scopedDetailPath ?? `/news/${encodeURIComponent(newsId)}`
   );
+  const search = new URLSearchParams(resolvedSearchParams ?? {}).toString();
 
   return (
     <FeedMediaNextPage
+      entityType="news"
       entity={entity}
       mediaItems={mediaItems}
       initialActiveIndex={activeIndex}
       returnPath={returnPath}
+      search={search}
     />
   );
 }
