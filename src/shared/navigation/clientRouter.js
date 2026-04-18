@@ -2,6 +2,8 @@ import { useCallback, useSyncExternalStore } from "react";
 
 const CLIENT_LOCATION_EVENT = "app:client-location-change";
 const HISTORY_PATCH_FLAG = "__appClientRouterHistoryPatched__";
+const SERVER_LOCATION_SNAPSHOT = { pathname: "/", search: "", state: null };
+let cachedClientSnapshot = null;
 
 function readClientLocation() {
   if (typeof window === "undefined") {
@@ -58,11 +60,23 @@ function subscribeToClientLocation(onStoreChange) {
 }
 
 function getClientLocationSnapshot() {
-  return readClientLocation();
+  const nextSnapshot = readClientLocation();
+
+  if (
+    cachedClientSnapshot &&
+    cachedClientSnapshot.pathname === nextSnapshot.pathname &&
+    cachedClientSnapshot.search === nextSnapshot.search &&
+    cachedClientSnapshot.state === nextSnapshot.state
+  ) {
+    return cachedClientSnapshot;
+  }
+
+  cachedClientSnapshot = nextSnapshot;
+  return cachedClientSnapshot;
 }
 
 function getServerLocationSnapshot() {
-  return { pathname: "/", search: "", state: null };
+  return SERVER_LOCATION_SNAPSHOT;
 }
 
 export function useClientLocation() {
