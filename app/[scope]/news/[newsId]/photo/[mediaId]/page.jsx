@@ -34,10 +34,13 @@ export default async function ScopedNewsMediaPhotoPage({ params, searchParams })
   }
 
   const scopedDetailPath = buildScopedEntityDetailPath(scopeContext, "news", newsId);
-  const returnPath = resolveMediaReturnPath(
-    resolvedSearchParams?.returnTo,
-    scopedDetailPath ?? `/news/${encodeURIComponent(newsId)}`
-  );
+  const returnPath = resolveMediaReturnPath({
+    nonMediaReturnTo: resolvedSearchParams?.nonMediaReturnTo,
+    fallbackPath: scopedDetailPath ?? `/news/${encodeURIComponent(newsId)}`,
+    entityType: "news",
+    entityId: newsId,
+    routeContext: scopeContext,
+  });
   const search = new URLSearchParams(resolvedSearchParams ?? {}).toString();
 
   return (

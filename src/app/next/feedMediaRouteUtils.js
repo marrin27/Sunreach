@@ -1,9 +1,33 @@
 import { buildAggregatedViewerMediaItems } from "../../components/feeds/detailPanel/utils/inlineMediaViewer";
 import { normalizeMediaCollection } from "../../components/feeds/shared/media/normalizeMediaItem";
-import { resolveSafeReturnPath } from "../../shared/navigation/nextNavigationContract";
+import { sanitizeNonMediaReturnPath } from "../../shared/navigation/nonMediaReturnPath";
+import { logFeedDebug } from "../../shared/navigation/feedDebug";
 
-export function resolveMediaReturnPath(returnTo, fallbackPath) {
-  return resolveSafeReturnPath(returnTo, fallbackPath);
+export function resolveMediaReturnPath({
+  nonMediaReturnTo,
+  fallbackPath,
+  entityType = "news",
+  entityId = null,
+  routeContext = null,
+}) {
+  const resolvedPath = sanitizeNonMediaReturnPath({
+    candidatePath: nonMediaReturnTo,
+    fallbackPath,
+    entityType,
+    entityId,
+    routeContext,
+  });
+
+  logFeedDebug("media-route-utils", "resolveMediaReturnPath", {
+    nonMediaReturnTo,
+    fallbackPath,
+    entityType,
+    entityId,
+    routeContext,
+    resolvedPath,
+  });
+
+  return resolvedPath;
 }
 
 function buildOpinionMediaItems(opinion) {
