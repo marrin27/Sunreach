@@ -34,6 +34,8 @@ export default async function NewsMediaPhotoPage({ params, searchParams }) {
   const returnPath = resolveMediaReturnPath({
     nonMediaReturnTo: resolvedSearchParams?.nonMediaReturnTo,
     fallbackPath,
+    entityType: "news",
+    entityId: newsId,
   });
   const search = new URLSearchParams(resolvedSearchParams ?? {}).toString();
 

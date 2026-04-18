@@ -17,26 +17,6 @@ import { logFeedDebug } from "../navigation/feedDebug";
 const debugRouteBridge = (step, payload) =>
   logFeedDebug("route-bridge", step, payload);
 
-function resolveRouteContextFromParsedDetailRoute(detailRoute = null) {
-  const scopeParam = detailRoute?.params?.scope;
-  if (!scopeParam) return null;
-
-  const decodedScope = decodeURIComponent(String(scopeParam));
-  if (!decodedScope) return null;
-
-  if (decodedScope.startsWith("@")) {
-    return {
-      handle: decodedScope,
-      scopeType: "handle",
-    };
-  }
-
-  return {
-    forum: decodedScope,
-    scopeType: "forum",
-  };
-}
-
 export default function useFeedRouteBridge({
   selectedNewsId,
   selectedEntityType = "news",
@@ -115,6 +95,10 @@ export default function useFeedRouteBridge({
           returnScrollTopRef.current =
             scrollContainerRef?.current?.scrollTop ?? latestScrollTopRef?.current ?? 0;
         }
+        debugRouteBridge("captureRouteBeforeMediaOpen:media-route-without-preserved-path", {
+          currentPath,
+          sanitizedNonMediaReturnPath,
+        });
       }
       return;
     }
@@ -263,6 +247,10 @@ export default function useFeedRouteBridge({
           fallbackPath: returnPath,
           nonMediaReturnTo: sanitizedNonMediaReturnPath || returnPath,
         });
+        debugRouteBridge("handleMediaViewerRouteClose:closeFeedMedia-returnPath", {
+          closeResult,
+          returnPath,
+        });
         handledByInteraction = Boolean(closeResult);
       }
 
@@ -308,6 +296,13 @@ export default function useFeedRouteBridge({
       ? resolveFeedReturnPath(currentDetailOrigin, fallbackPath)
       : fallbackPath;
 
+    debugRouteBridge("handleMediaViewerRouteClose:resolved-fallback", {
+      currentPath,
+      fallbackPath,
+      resolvedFallbackPath,
+      currentDetailOrigin,
+    });
+
     let handledByInteraction = false;
     if (typeof closeFeedMedia === "function") {
       const closeResult = closeFeedMedia({
@@ -315,10 +310,20 @@ export default function useFeedRouteBridge({
         fallbackPath: resolvedFallbackPath,
         nonMediaReturnTo: sanitizedNonMediaReturnPath || resolvedFallbackPath,
       });
+      debugRouteBridge("handleMediaViewerRouteClose:closeFeedMedia-fallback", {
+        closeResult,
+        resolvedFallbackPath,
+      });
       handledByInteraction = Boolean(closeResult);
     }
 
     if (!handledByInteraction) {
+      if (String(resolvedFallbackPath) === String(currentPath)) {
+        debugRouteBridge("handleMediaViewerRouteClose:potential-loop-same-path", {
+          currentPath,
+          resolvedFallbackPath,
+        });
+      }
       navigate(resolvedFallbackPath, {
         replace: true,
         state: {

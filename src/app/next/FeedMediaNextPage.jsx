@@ -90,7 +90,15 @@ export default function FeedMediaNextPage({
     if (!mediaItems.length) return;
     const activeMedia = mediaItems[activeIndex] ?? null;
     if (!activeMedia?.id) return;
-    if (String(activeMedia.id) === String(currentRouteMediaId ?? "")) return;
+    if (String(activeMedia.id) === String(currentRouteMediaId ?? "")) {
+      logFeedDebug("media-next-page", "syncRouteMediaId:already-synced", {
+        pathname,
+        activeIndex,
+        activeMediaId: activeMedia.id,
+        currentRouteMediaId,
+      });
+      return;
+    }
     logFeedDebug("media-next-page", "syncRouteMediaId", {
       pathname,
       activeIndex,

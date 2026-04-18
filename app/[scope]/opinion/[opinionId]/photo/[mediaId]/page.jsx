@@ -37,6 +37,9 @@ export default async function ScopedOpinionMediaPhotoPage({ params, searchParams
   const returnPath = resolveMediaReturnPath({
     nonMediaReturnTo: resolvedSearchParams?.nonMediaReturnTo,
     fallbackPath: scopedDetailPath ?? `/opinion/${encodeURIComponent(opinionId)}`,
+    entityType: "opinion",
+    entityId: opinionId,
+    routeContext: scopeContext,
   });
   const search = new URLSearchParams(resolvedSearchParams ?? {}).toString();
 
