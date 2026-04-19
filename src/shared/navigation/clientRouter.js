@@ -4,6 +4,7 @@ const CLIENT_LOCATION_EVENT = "app:client-location-change";
 const HISTORY_PATCH_FLAG = "__appClientRouterHistoryPatched__";
 const SERVER_LOCATION_SNAPSHOT = { pathname: "/", search: "", state: null };
 let cachedClientSnapshot = null;
+let isLocationEventQueued = false;
 
 function readClientLocation() {
   if (typeof window === "undefined") {
@@ -19,7 +20,13 @@ function readClientLocation() {
 
 function emitClientLocationChange() {
   if (typeof window === "undefined") return;
-  window.dispatchEvent(new Event(CLIENT_LOCATION_EVENT));
+  if (isLocationEventQueued) return;
+
+  isLocationEventQueued = true;
+  setTimeout(() => {
+    isLocationEventQueued = false;
+    window.dispatchEvent(new Event(CLIENT_LOCATION_EVENT));
+  }, 0);
 }
 
 function patchHistoryEvents() {
