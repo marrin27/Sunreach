@@ -292,7 +292,7 @@ export function createFeedNavigationContract({
       logFeedDebug("closeFeedSelection:navigate-fallback", {
         safeFallbackPath,
       });
-      navigateToPath(safeFallbackPath);
+      navigateToPath(safeFallbackPath, { replace: true });
       return safeFallbackPath;
     }
 
@@ -300,7 +300,7 @@ export function createFeedNavigationContract({
     logFeedDebug("closeFeedSelection:navigate-resolved", {
       targetPath,
     });
-    navigateToPath(targetPath);
+    navigateToPath(targetPath, { replace: true });
     return targetPath;
   };
 
