@@ -26,11 +26,6 @@ export default async function ScopedNewsDetailPage({ params, searchParams }) {
   const scopedFallbackPath = buildScopedDetailBackPath(scopeContext, "news", newsId);
   const fallbackBackPath = resolveDetailBackPathFromSearchParams(resolvedSearchParams, scopedFallbackPath);
 
-  const fallbackBackPath = resolveSafeReturnPath(
-    resolvedSearchParams?.returnTo,
-    scopedFallbackPath
-  );
-
   const nonMediaReturnTo = resolveSafeReturnPath(
     resolvedSearchParams?.nonMediaReturnTo,
     fallbackBackPath
