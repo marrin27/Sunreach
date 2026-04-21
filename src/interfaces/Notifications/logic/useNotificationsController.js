@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "../../../shared/navigation/routerHooks";
 
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
@@ -11,7 +11,7 @@ import useSeenNotifications from "../hooks/useSeenNotifications";
 import useNotificationsDerivedData from "./useNotificationsDerivedData";
 import useNotificationsDetailActions from "./useNotificationsDetailActions";
 import useNotificationsNavigation from "./useNotificationsNavigation";
-import { buildNotificacionesTabPath } from "../../../app/routes/viewRouteHelpers";
+import { buildNotificacionesTabPath } from "../../../shared/navigation/routes/viewRouteHelpers";
 
 function logNotificationsControllerDebug() {}
 

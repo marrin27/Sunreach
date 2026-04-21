@@ -5,7 +5,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "../../../shared/navigation/routerHooks";
 
 import { LIMITS } from "../../../shared/constants/constants";
 import useRememberState from "../../../shared/hooks/useRememberState";
@@ -16,7 +16,7 @@ import {
   SEARCH_SUGGESTION_PROFILES as searchSuggestionProfiles,
   SEARCH_SUGGESTION_QUICK_ACTIONS as searchSuggestionQuickActions,
 } from "../../../shared/repositories/searchRepository";
-import { buildExploreTabPath, buildSearchResultsPath } from "../../../app/routes/viewRouteHelpers";
+import { buildExploreTabPath, buildSearchResultsPath } from "../../../shared/navigation/routes/viewRouteHelpers";
 import { buildSearchSuggestionEntries } from "../../../shared/utils/searchSuggestions";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;

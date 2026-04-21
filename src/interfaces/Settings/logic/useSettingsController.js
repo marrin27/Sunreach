@@ -1,12 +1,12 @@
 import { useMemo, useRef, useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "../../../shared/navigation/routerHooks";
 
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
-import { buildSettingsPath } from "../../../app/routes/viewRouteHelpers";
+import { buildSettingsPath } from "../../../shared/navigation/routes/viewRouteHelpers";
 import { useI18n } from "../../../shared/contexts/I18nContext";
-import { useUiStore } from "../../../app/state/uiStore";
+import { useUiStore } from "../../../shared/contexts/UiStoreContext";
 import { logFontSizeDebug, readFontSizeDomSnapshot } from "../../../shared/utils/debug/fontSizeDebug";
 import {
   SETTINGS_BY_SECTION,

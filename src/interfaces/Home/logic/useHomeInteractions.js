@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "../../../shared/navigation/routerHooks";
 
 import { FEED_ITEM_TYPE } from "../../../components/feeds";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
@@ -9,7 +9,7 @@ import {
   shouldRestoreFeedScroll,
 } from "../../../shared/hooks/feedRouteScrollPolicy";
 import { createNewsComment } from "../feature-data";
-import { parseDetailRoute } from "../../../app/routes/feedRouteHelpers";
+import { parseDetailRoute } from "../../../shared/navigation/routes/feedRouteHelpers";
 
 export default function useHomeInteractions({
   initialSelectedNewsId,

@@ -1,4 +1,4 @@
-import { parseDetailRoute } from "../../app/routes/feedRouteHelpers";
+import { parseDetailRoute } from "../navigation/routes/feedRouteHelpers";
 
 function normalizePath(path = "") {
   return typeof path === "string" ? path : "";

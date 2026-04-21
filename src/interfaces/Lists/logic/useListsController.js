@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "../../../shared/navigation/routerHooks";
 
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { useFeedback } from "../../../shared/contexts/FeedbackContext";
@@ -17,7 +17,7 @@ import useListSelection from "../hooks/useListSelection";
 import useListsDerivedData from "./useListsDerivedData";
 import useListsDetailActions from "./useListsDetailActions";
 import useListsNavigation from "./useListsNavigation";
-import { buildListPath } from "../../../app/routes/viewRouteHelpers";
+import { buildListPath } from "../../../shared/navigation/routes/viewRouteHelpers";
 
 export default function useListsController() {
   const navigate = useNavigate();
