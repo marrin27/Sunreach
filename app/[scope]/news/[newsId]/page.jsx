@@ -7,7 +7,7 @@ import {
 } from "@/app/next/scopedRouteUtils";
 import { resolveServerRouteProps } from "@/app/next/resolveServerRouteProps";
 import { resolveFeedEntity } from "@/shared/repositories/feedEntityRepository";
-import { resolveSafeReturnPath } from "@/shared/navigation/nextNavigationContract";
+import { resolveDetailBackPathFromSearchParams } from "@/app/next/feedNavigationPaths";
 
 export default async function ScopedNewsDetailPage({ params, searchParams }) {
   const { params: resolvedParams, searchParams: resolvedSearchParams } = await resolveServerRouteProps({
@@ -23,7 +23,7 @@ export default async function ScopedNewsDetailPage({ params, searchParams }) {
   }
 
   const scopedFallbackPath = buildScopedDetailBackPath(scopeContext, "news", newsId);
-  const fallbackBackPath = resolveSafeReturnPath(resolvedSearchParams?.returnTo, scopedFallbackPath);
+  const fallbackBackPath = resolveDetailBackPathFromSearchParams(resolvedSearchParams, scopedFallbackPath);
 
   return <FeedEntityNextPage entityType="news" entity={entity} fallbackBackPath={fallbackBackPath} />;
 }

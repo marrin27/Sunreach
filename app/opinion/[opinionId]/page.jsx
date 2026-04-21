@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import FeedEntityNextPage from "@/app/next/FeedEntityNextPage";
 import { resolveServerRouteProps } from "@/app/next/resolveServerRouteProps";
 import { resolveFeedEntity } from "@/shared/repositories/feedEntityRepository";
-import { resolveSafeReturnPath } from "@/shared/navigation/nextNavigationContract";
+import { resolveDetailBackPathFromSearchParams } from "@/app/next/feedNavigationPaths";
 
 export default async function OpinionDetailPage({ params, searchParams }) {
   const { params: resolvedParams, searchParams: resolvedSearchParams } = await resolveServerRouteProps({
@@ -16,7 +16,7 @@ export default async function OpinionDetailPage({ params, searchParams }) {
     notFound();
   }
 
-  const fallbackBackPath = resolveSafeReturnPath(resolvedSearchParams?.returnTo, "/home");
+  const fallbackBackPath = resolveDetailBackPathFromSearchParams(resolvedSearchParams, "/home");
 
   return <FeedEntityNextPage entityType="opinion" entity={entity} fallbackBackPath={fallbackBackPath} />;
 }
