@@ -1,4 +1,5 @@
 import { useCallback, useSyncExternalStore } from "react";
+import { logFeedDebug } from "./feedDebug";
 
 const CLIENT_LOCATION_EVENT = "app:client-location-change";
 const HISTORY_PATCH_FLAG = "__appClientRouterHistoryPatched__";
@@ -7,6 +8,9 @@ let cachedClientSnapshot = null;
 let isLocationEventQueued = false;
 const scheduleNavigation = (callback) => {
   setTimeout(callback, 0);
+};
+const logClientRouterDebug = (step, payload) => {
+  logFeedDebug("client-router", step, payload);
 };
 
 function readClientLocation() {
@@ -25,9 +29,19 @@ function emitClientLocationChange() {
   if (typeof window === "undefined") return;
   if (isLocationEventQueued) return;
 
+  logClientRouterDebug("emit:queue", {
+    pathname: window.location.pathname ?? "/",
+    search: window.location.search ?? "",
+    historyLength: window.history.length ?? null,
+  });
   isLocationEventQueued = true;
   setTimeout(() => {
     isLocationEventQueued = false;
+    logClientRouterDebug("emit:dispatch", {
+      pathname: window.location.pathname ?? "/",
+      search: window.location.search ?? "",
+      historyLength: window.history.length ?? null,
+    });
     window.dispatchEvent(new Event(CLIENT_LOCATION_EVENT));
   }, 0);
 }
@@ -41,7 +55,21 @@ function patchHistoryEvents() {
     if (typeof originalMethod !== "function") return;
 
     window.history[methodName] = function patchedHistoryMethod(...args) {
+      logClientRouterDebug("history:before", {
+        methodName,
+        args,
+        pathname: window.location.pathname ?? "/",
+        search: window.location.search ?? "",
+        historyLength: window.history.length ?? null,
+      });
       const result = originalMethod.apply(this, args);
+      logClientRouterDebug("history:after", {
+        methodName,
+        args,
+        pathname: window.location.pathname ?? "/",
+        search: window.location.search ?? "",
+        historyLength: window.history.length ?? null,
+      });
       emitClientLocationChange();
       return result;
     };
@@ -58,14 +86,24 @@ function subscribeToClientLocation(onStoreChange) {
   }
 
   patchHistoryEvents();
-  window.addEventListener("popstate", onStoreChange);
-  window.addEventListener("hashchange", onStoreChange);
-  window.addEventListener(CLIENT_LOCATION_EVENT, onStoreChange);
+  const handleStoreChange = (event) => {
+    logClientRouterDebug("subscribe:event", {
+      type: event?.type ?? "unknown",
+      pathname: window.location.pathname ?? "/",
+      search: window.location.search ?? "",
+      historyState: window.history.state ?? null,
+      historyLength: window.history.length ?? null,
+    });
+    onStoreChange();
+  };
+  window.addEventListener("popstate", handleStoreChange);
+  window.addEventListener("hashchange", handleStoreChange);
+  window.addEventListener(CLIENT_LOCATION_EVENT, handleStoreChange);
 
   return () => {
-    window.removeEventListener("popstate", onStoreChange);
-    window.removeEventListener("hashchange", onStoreChange);
-    window.removeEventListener(CLIENT_LOCATION_EVENT, onStoreChange);
+    window.removeEventListener("popstate", handleStoreChange);
+    window.removeEventListener("hashchange", handleStoreChange);
+    window.removeEventListener(CLIENT_LOCATION_EVENT, handleStoreChange);
   };
 }
 
@@ -82,6 +120,7 @@ function getClientLocationSnapshot() {
   }
 
   cachedClientSnapshot = nextSnapshot;
+  logClientRouterDebug("snapshot:update", cachedClientSnapshot);
   return cachedClientSnapshot;
 }
 
@@ -113,10 +152,28 @@ export function useClientNavigate() {
     const isSameOrigin = resolvedUrl.origin === window.location.origin;
     const relativeTarget = `${resolvedUrl.pathname}${resolvedUrl.search}${resolvedUrl.hash}`;
     const nextState = options?.state ?? window.history.state ?? null;
+    logClientRouterDebug("navigate:request", {
+      target: normalizedTarget,
+      isSameOrigin,
+      replace: Boolean(options?.replace),
+      relativeTarget,
+      nextState,
+      pathname: window.location.pathname ?? "/",
+      search: window.location.search ?? "",
+      historyLength: window.history.length ?? null,
+    });
 
     if (isSameOrigin) {
       scheduleNavigation(() => {
         patchHistoryEvents();
+        logClientRouterDebug("navigate:scheduled", {
+          target: relativeTarget,
+          replace: Boolean(options?.replace),
+          nextState,
+          pathname: window.location.pathname ?? "/",
+          search: window.location.search ?? "",
+          historyLength: window.history.length ?? null,
+        });
         if (options?.replace) {
           window.history.replaceState(nextState, "", relativeTarget);
           return;
