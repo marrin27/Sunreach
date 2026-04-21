@@ -77,12 +77,8 @@ function NextRouteHostContent({ children }) {
         router.push(buildProfilePath(profileHandle));
       },
       onCloseProfile: () => {
-        const returnPath = resolveSafeReturnPath(returnToParam, "");
-        if (returnPath) {
-          router.push(returnPath);
-          return;
-        }
-        router.back();
+        const returnPath = resolveSafeReturnPath(returnToParam, "/home");
+        router.replace(returnPath);
       },
       isProfileNavActive: false,
       onOpenTrend: (trendId) => router.push(`/explore/trend/${trendId}`),

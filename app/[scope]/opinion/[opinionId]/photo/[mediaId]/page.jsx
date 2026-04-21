@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import FeedMediaNextPage from "@/app/next/FeedMediaNextPage";
 import { resolveMediaReturnPath, resolveMediaSelection } from "@/app/next/feedMediaRouteUtils";
 import { resolveServerRouteProps } from "@/app/next/resolveServerRouteProps";
+import { resolveNonMediaReturnTo } from "@/app/next/feedNavigationPaths";
 import {
   buildScopedEntityDetailPath,
   isEntityInsideScope,
@@ -35,7 +36,7 @@ export default async function ScopedOpinionMediaPhotoPage({ params, searchParams
 
   const scopedDetailPath = buildScopedEntityDetailPath(scopeContext, "opinion", opinionId);
   const returnPath = resolveMediaReturnPath({
-    nonMediaReturnTo: resolvedSearchParams?.nonMediaReturnTo,
+    nonMediaReturnTo: resolveNonMediaReturnTo(resolvedSearchParams),
     fallbackPath: scopedDetailPath ?? `/opinion/${encodeURIComponent(opinionId)}`,
     entityType: "opinion",
     entityId: opinionId,

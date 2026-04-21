@@ -335,8 +335,7 @@ export function useFeedDetailController({
   const handleBackClick = useCallback(() => {
     persistScrollPosition();
     if (typeof onBack === "function") return onBack(currentNews);
-    if (window.history.length > 1) return window.history.back();
-    window.location.assign("/");
+    window.location.assign("/home");
   }, [currentNews, onBack, persistScrollPosition]);
 
   const handleConversationModeToggle = useCallback(() => {

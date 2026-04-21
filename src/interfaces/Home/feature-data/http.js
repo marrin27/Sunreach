@@ -2,6 +2,15 @@ import { getEnv } from "../../../shared/config/env";
 
 const BASE_URL = getEnv("REACT_APP_API_URL", "http://localhost:3001/api");
 const DEFAULT_TIMEOUT = 15000;
+const API_MODE = String(
+  getEnv("NEXT_PUBLIC_API_MODE", getEnv("REACT_APP_API_MODE", getEnv("API_MODE", "mock")))
+)
+  .trim()
+  .toLowerCase();
+
+export function isMockApiMode() {
+  return API_MODE === "mock";
+}
 
 function withTimeout(promise, timeout = DEFAULT_TIMEOUT) {
   return new Promise((resolve, reject) => {
