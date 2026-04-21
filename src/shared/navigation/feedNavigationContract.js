@@ -16,6 +16,16 @@ import {
 import { resolveFeedEntity } from "../repositories/feedEntityRepository";
 
 function logFeedDebug() {}
+function readHistoryDebugInfo() {
+  if (typeof window === "undefined") {
+    return { historyLength: null, currentPath: null };
+  }
+
+  return {
+    historyLength: window.history.length ?? null,
+    currentPath: `${window.location.pathname ?? "/"}${window.location.search ?? ""}`,
+  };
+}
 
 function isNonEmptyString(value) {
   return typeof value === "string" && value.trim().length > 0;
@@ -281,26 +291,30 @@ export function createFeedNavigationContract({
 
   const closeFeedSelection = ({ detailOrigin = null, fallbackPath = "/home" } = {}) => {
     const normalizedOrigin = normalizeDetailOrigin(detailOrigin);
+    const historyDebugInfo = readHistoryDebugInfo();
     logFeedDebug("closeFeedSelection:input", {
       detailOrigin,
       normalizedOrigin,
       fallbackPath,
+      ...historyDebugInfo,
     });
 
     if (!normalizedOrigin) {
       const safeFallbackPath = normalizeLegacyPath(fallbackPath, "/home");
       logFeedDebug("closeFeedSelection:navigate-fallback", {
         safeFallbackPath,
+        ...historyDebugInfo,
       });
-      navigateToPath(safeFallbackPath);
+      navigateToPath(safeFallbackPath, { replace: true });
       return safeFallbackPath;
     }
 
     const targetPath = resolveFeedReturnPath(normalizedOrigin, fallbackPath);
     logFeedDebug("closeFeedSelection:navigate-resolved", {
       targetPath,
+      ...historyDebugInfo,
     });
-    navigateToPath(targetPath);
+    navigateToPath(targetPath, { replace: true });
     return targetPath;
   };
 
