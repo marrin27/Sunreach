@@ -2,7 +2,7 @@
  * @file Helper de navegación de aplicación: useNavigateTo.
  */
 import { useCallback } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "../routerHooks";
 import { buildProfilePath, getPathForSection } from "./viewRouteHelpers";
 import openFeedEntity from "./openFeedEntity";
 

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "../../../shared/navigation/routerHooks";
 
 import { FOROS_FEATURED_SOURCES, getForoById } from "../../../shared/repositories/forum";
 import { FOROS_MAIN_TABS, FOROS_TOPIC_FILTERS } from "../forums.constants";
@@ -30,7 +30,7 @@ import {
   buildForosTabPath,
   buildForumPath,
   buildForumsSearchPath,
-} from "../../../app/routes/viewRouteHelpers";
+} from "../../../shared/navigation/routes/viewRouteHelpers";
 
 function logForosDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;

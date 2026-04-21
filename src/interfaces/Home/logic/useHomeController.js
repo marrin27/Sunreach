@@ -1,11 +1,11 @@
 import { useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "../../../shared/navigation/routerHooks";
 
 import useHomeComposer from "./useHomeComposer";
 import useHomeFeedState from "./useHomeFeedState";
 import useHomeInteractions from "./useHomeInteractions";
 import useHomeNavigationState from "./useHomeNavigationState";
-import { buildHomeFeedPath } from "../../../app/routes/viewRouteHelpers";
+import { buildHomeFeedPath } from "../../../shared/navigation/routes/viewRouteHelpers";
 
 export default function useHomeController({
   shouldOpenComposer = false,

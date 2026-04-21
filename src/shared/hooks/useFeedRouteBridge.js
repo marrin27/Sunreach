@@ -1,10 +1,10 @@
 import { useCallback, useMemo, useRef } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "../navigation/routerHooks";
 import {
   buildFeedMediaViewerPath,
   buildFeedEntityPath,
   parseDetailRoute,
-} from "../../app/routes/feedRouteHelpers";
+} from "../navigation/routes/feedRouteHelpers";
 import {
   getFeedRouteEntityId,
   shouldRestoreFeedScroll,

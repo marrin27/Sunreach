@@ -1,8 +1,8 @@
 /**
  * @file Estado y persistencia de vista para la aplicación: PageViewStateScope.
  */
-import { ViewStateScopeProvider } from "../../shared/contexts/ViewStateScopeContext";
-import { buildViewStateScopeValue } from "../../shared/contexts/viewStateScope.helpers";
+import { ViewStateScopeProvider } from "../../contexts/ViewStateScopeContext";
+import { buildViewStateScopeValue } from "../../contexts/viewStateScope.helpers";
 import usePageMemory from "./usePageMemory";
 
 export default function PageViewStateScope({

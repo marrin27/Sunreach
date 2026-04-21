@@ -3,8 +3,8 @@
  */
 import { ROUTE_PATHS } from "./routePaths";
 import { getNavigationPath } from "./navigationRegistry";
-import { buildRouteQueryString } from "../../shared/navigation/routeText";
-import { normalizeHomeFeedTab } from "../../shared/navigation/homeFeedTabs";
+import { buildRouteQueryString } from "../routeText";
+import { normalizeHomeFeedTab } from "../homeFeedTabs";
 
 export function getPathForSection(sectionLabel) {
   return getNavigationPath(sectionLabel);
