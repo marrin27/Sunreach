@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import FeedEntityNextPage from "@/app/next/FeedEntityNextPage";
 import { resolveServerRouteProps } from "@/app/next/resolveServerRouteProps";
 import { resolveFeedEntity } from "@/shared/repositories/feedEntityRepository";
-import { resolveDetailBackPath } from "@/app/next/feedNavigationPaths";
+import { resolveDetailBackPathFromSearchParams } from "@/app/next/feedNavigationPaths";
 
 export default async function NewsDetailPage({ params, searchParams }) {
   const { params: resolvedParams, searchParams: resolvedSearchParams } = await resolveServerRouteProps({
@@ -16,11 +16,7 @@ export default async function NewsDetailPage({ params, searchParams }) {
     notFound();
   }
 
-  const fallbackBackPath = resolveDetailBackPath({
-    nonMediaReturnTo: resolvedSearchParams?.nonMediaReturnTo,
-    returnTo: resolvedSearchParams?.returnTo,
-    fallbackPath: "/home",
-  });
+  const fallbackBackPath = resolveDetailBackPathFromSearchParams(resolvedSearchParams, "/home");
 
   return <FeedEntityNextPage entityType="news" entity={entity} fallbackBackPath={fallbackBackPath} />;
 }
