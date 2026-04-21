@@ -1,5 +1,5 @@
 import { useMemo, useRef } from "react";
-import { Navigate } from "../../shared/navigation/routerHooks";
+import { Navigate } from "react-router-dom";
 
 import styles from "./Explore.module.css";
 import sharedStyles from "./shared/ExploreShared.module.css";
@@ -17,7 +17,7 @@ import ExploreSearchBar from "../../components/uiUtils/ExploreSearchBar";
 import { CURRENT_PROFILE_HANDLE } from "../../shared/domain/profiles";
 import { getProfileByHandle } from "../../shared/repositories/profile/selectors";
 import { LIMITS } from "../../shared/constants/constants";
-import { buildSearchResultsPath } from "../../shared/navigation/routes/viewRouteHelpers";
+import { buildSearchResultsPath } from "../../app/routes/viewRouteHelpers";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";

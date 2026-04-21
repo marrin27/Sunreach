@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "../../../shared/navigation/routerHooks";
+import { useNavigate } from "react-router-dom";
 
 import { getExploreParaTiTopTrends } from "../../../shared/repositories/exploreRepository";
 import { LIMITS } from "../../../shared/constants/constants";
@@ -11,7 +11,7 @@ import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionCont
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
 import { HISTORY_PEOPLE, HISTORY_NEWS } from "../../../shared/repositories/historyRepository";
-import { buildHistorialTabPath } from "../../../shared/navigation/routes/viewRouteHelpers";
+import { buildHistorialTabPath } from "../../../app/routes/viewRouteHelpers";
 import { createHistorySnapshot, persistHistorySnapshot } from "../historyController.helpers";
 
 const HISTORY_TAB_IDS = {

@@ -2,7 +2,7 @@
  * @file Estado y persistencia de vista para la aplicación: uiStore.
  */
 import { createContext, useContext, useMemo, useState, useEffect } from "react";
-import { logFontSizeDebug, readFontSizeDomSnapshot } from "../utils/debug/fontSizeDebug";
+import { logFontSizeDebug, readFontSizeDomSnapshot } from "../../shared/utils/debug/fontSizeDebug";
 
 const UiStoreContext = createContext(null);
 
