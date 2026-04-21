@@ -5,13 +5,12 @@ import { useRouter } from "next/navigation";
 import { FeedDetailPanel, OpinionDetailPanel } from "../../components/feeds";
 import { buildProfilePath } from "../routes/viewRouteHelpers";
 import NextRouteHost from "./NextRouteHost";
-import { navigateBackOrPush } from "./navigationBack";
 
 export default function FeedEntityNextPage({ entityType, entity, fallbackBackPath = null }) {
   const router = useRouter();
 
   const handleBack = useCallback(() => {
-    navigateBackOrPush(router, fallbackBackPath ?? "/home");
+    router.replace(fallbackBackPath ?? "/home");
   }, [fallbackBackPath, router]);
 
   const handleOpenProfile = useCallback(
