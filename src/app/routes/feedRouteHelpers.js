@@ -2,7 +2,7 @@
  * @file Utilidad de enrutado y contratos de rutas: feedRouteHelpers.
  */
 import { ROUTE_PATHS } from "./routePaths";
-import { buildRouteTextToken } from "../routeText";
+import { buildRouteTextToken } from "../../shared/navigation/routeText";
 
 function normalizeMediaType(value) {
   return String(value).toLowerCase() === "video" ? "video" : "photo";

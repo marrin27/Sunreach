@@ -1,4 +1,4 @@
-import { Link } from "../../shared/navigation/routerHooks";
+import { Link } from "react-router-dom";
 import { notFoundContent } from "./feature-data";
 import styles from "./NotFound.module.css";
 

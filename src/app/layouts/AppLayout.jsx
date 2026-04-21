@@ -1,17 +1,24 @@
-"use client";
-
+/**
+ * @file Layout de aplicación para AppLayout.
+ */
+import { Outlet, useLocation } from "react-router-dom";
 import { useState } from "react";
-import { AppShellProvider } from "../../contexts/AppShellContext";
-import { FeedInteractionProvider } from "../../contexts/FeedInteractionContext";
-import { CURRENT_PROFILE_HANDLE } from "../../domain/profiles";
-import { getProfileByHandle } from "../../repositories/profile/selectors";
-import { getForosByMemberHandle } from "../../repositories/forum";
-import { CURRENT_USER } from "../../../interfaces/Home/feature-data";
-import { useComposerContext } from "../../contexts/ComposerContext";
-import { useUiStore } from "../../contexts/UiStoreContext";
+import { AppShellProvider } from "../../shared/contexts/AppShellContext";
+import { FeedInteractionProvider } from "../../shared/contexts/FeedInteractionContext";
+import { CURRENT_PROFILE_HANDLE } from "../../shared/domain/profiles";
+import { getProfileByHandle } from "../../shared/repositories/profile/selectors";
+import { getForosByMemberHandle } from "../../shared/repositories/forum";
+import { CURRENT_USER } from "../../interfaces/Home/feature-data";
+import { useComposerContext } from "../features/composer/ComposerProvider";
+import { useUiStore } from "../state/uiStore";
 import useNavigateTo from "../routes/useNavigateTo";
 import { buildSearchResultsPath } from "../routes/viewRouteHelpers";
 import { resolveNavigationSectionLabelFromPath } from "../routes/navigationRegistry";
+
+function logAppLayoutFeedDebug(step, payload) {
+  if (process.env.NODE_ENV === "production") return;
+  console.log("[viewport-debug][app-layout] " + step, payload);
+}
 
 function isMediaPath(path = "") {
   return path.includes("/video/") || path.includes("/photo/");
@@ -24,10 +31,11 @@ function resolveEntity(payload = {}) {
   return { entityType, entityId, entity };
 }
 
-export default function AppShellLayout({ children }) {
-  const { location, navigate, goToSection, goToProfile, openEntity } = useNavigateTo();
+export default function AppLayout() {
+  const location = useLocation();
   const { setIsAuthenticated } = useUiStore();
   const { openComposer } = useComposerContext();
+  const { navigate, goToSection, goToProfile, openEntity } = useNavigateTo();
   const [pendingSearchQuery, setPendingSearchQuery] = useState(null);
   const [pendingSearchInput, setPendingSearchInput] = useState(null);
 
@@ -80,9 +88,11 @@ export default function AppShellLayout({ children }) {
     onOpenProfile: (profile) => {
       const resolved = profile?.handle ? profile : getProfileByHandle(profile?.handle, profile);
       if (!resolved?.handle) return;
+
       const currentPath = `${location.pathname}${location.search ?? ""}`;
       const fallbackReturnPath = location.state?.nonMediaReturnTo ?? location.state?.returnTo ?? "/home";
       const nonMediaReturnTo = isMediaPath(currentPath) ? fallbackReturnPath : currentPath;
+
       goToProfile(resolved.handle, {
         state: {
           returnTo: currentPath,
@@ -98,10 +108,12 @@ export default function AppShellLayout({ children }) {
           : typeof location.state?.returnTo === "string"
             ? location.state.returnTo
             : null;
+
       if (rememberedPath) {
         navigate(rememberedPath, { replace: true });
         return;
       }
+
       navigate(-1);
     },
     isProfileNavActive: location.pathname.startsWith("/@") && location.state?.profileEntryPoint === "sidebar-menu",
@@ -137,7 +149,15 @@ export default function AppShellLayout({ children }) {
     <AppShellProvider value={appShellValue}>
       <FeedInteractionProvider
         openFeedDetail={(payload = {}) => {
-          const { entityType, entityId } = resolveEntity(payload);
+          const { entityType, entityId, entity } = resolveEntity(payload);
+
+          logAppLayoutFeedDebug("openFeedDetail:input", {
+            payload,
+            entityType,
+            entityId,
+            hasEntity: Boolean(entity),
+          });
+
           if (!entityType || !entityId) return;
           openEntity({
             type: entityType,
@@ -150,7 +170,7 @@ export default function AppShellLayout({ children }) {
           });
         }}
       >
-        {children}
+        <Outlet />
       </FeedInteractionProvider>
     </AppShellProvider>
   );
