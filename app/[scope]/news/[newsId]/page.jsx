@@ -7,7 +7,7 @@ import {
 } from "@/app/next/scopedRouteUtils";
 import { resolveServerRouteProps } from "@/app/next/resolveServerRouteProps";
 import { resolveFeedEntity } from "@/shared/repositories/feedEntityRepository";
-import { resolveSafeReturnPath } from "@/shared/navigation/nextNavigationContract";
+import { resolveDetailBackPath } from "@/app/next/feedNavigationPaths";
 
 export default async function ScopedNewsDetailPage({ params, searchParams }) {
   const { params: resolvedParams, searchParams: resolvedSearchParams } = await resolveServerRouteProps({
