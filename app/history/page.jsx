@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { HistoryPageRouteStandalone } from "@/app/pages/HistoryPageRoute";
-import NextRouteHost from "@/app/next/NextRouteHost";
+import { HistoryPageRouteStandalone } from "@/shared/routing/pages/HistoryPageRoute";
+import NextRouteHost from "@/shared/routing/next/NextRouteHost";
 
 export default function HistoryRoutePage() {
   const router = useRouter();

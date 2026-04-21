@@ -9,7 +9,7 @@ import {
   shouldRestoreFeedScroll,
 } from "../../../shared/hooks/feedRouteScrollPolicy";
 import { createNewsComment } from "../feature-data";
-import { parseDetailRoute } from "../../../app/routes/feedRouteHelpers";
+import { parseDetailRoute } from "../../../shared/routing/helpers/feedRouteHelpers";
 import openFeedDetailIfAvailable from "../../../shared/navigation/openFeedDetailIfAvailable";
 
 export default function useHomeInteractions({

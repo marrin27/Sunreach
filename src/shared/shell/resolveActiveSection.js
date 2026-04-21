@@ -1,4 +1,4 @@
-import { resolveNavigationSectionLabelFromPath } from "../../app/routes/navigationRegistry";
+import { resolveNavigationSectionLabelFromPath } from "../routing/helpers/navigationRegistry";
 
 export default function resolveActiveSection({ pathname = "", state = null, navigationContext = null }) {
   if (pathname.startsWith("/@")) {

@@ -4,7 +4,7 @@ import {
   buildFeedMediaViewerPath,
   buildFeedEntityPath,
   parseDetailRoute,
-} from "../../app/routes/feedRouteHelpers";
+} from "../routing/helpers/feedRouteHelpers";
 import {
   getFeedRouteEntityId,
   shouldRestoreFeedScroll,

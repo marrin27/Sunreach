@@ -3,8 +3,8 @@
 import { useEffect } from "react";
 import { getForoByRouteOrId } from "@/shared/repositories/forum";
 import { useRouter } from "next/navigation";
-import { ForumsPageRouteStandalone } from "@/app/pages/ForumsPageRoute";
-import RoutePageShell from "@/app/next/RoutePageShell";
+import { ForumsPageRouteStandalone } from "@/shared/routing/pages/ForumsPageRoute";
+import RoutePageShell from "@/shared/routing/next/RoutePageShell";
 
 function logForumRoutePageDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
